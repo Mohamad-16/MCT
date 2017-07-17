@@ -1,0 +1,35 @@
+import { Routes } from '@angular/router';
+
+import { AdminLayoutComponent } from './layouts/admin/admin-layout.component';
+import { AuthLayoutComponent } from './layouts/auth/auth-layout.component';
+
+export const AppRoutes: Routes = [{
+  path: '',
+  redirectTo: 'login',
+  pathMatch: 'full',
+}, {
+  path: '',
+  component: AdminLayoutComponent,
+  children: [{
+    path: 'home',
+    loadChildren: './dashboard/dashboard.module#DashboardModule'
+  }, {
+    path: 'apps',
+    loadChildren: './apps/apps.module#AppsModule'
+  },
+    {
+      path: 'calenderView',
+      loadChildren: './calender/calenderView.module#CalenderViewModule'
+    }]
+}, {
+  path: '',
+  component: AuthLayoutComponent,
+  children: [{
+    path: 'login',
+   // loadChildren: './session/session.module#SessionModule'
+    loadChildren: './login/login.module#LogindModule'
+  }]
+}, {
+  path: '**',
+  redirectTo: 'session/404'
+}];

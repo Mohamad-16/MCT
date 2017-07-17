@@ -1,0 +1,18 @@
+.calender-btns {
+  button {
+    background-color:darkgray;
+    &.activeView {
+      background-color: #00b0ff !important;
+    }
+  }
+
+}
+.calender-filters {
+  button {
+    background-color:darkgray;
+    &.activeView {
+      background-color: #00b0ff !important;
+    }
+  }
+
+}

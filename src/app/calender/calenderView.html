@@ -1,0 +1,36 @@
+<div class="row">
+    <div class="col-md-4">
+        <button md-button (click)="newEvent()" >+ New Event</button>
+        <span class="arrowprevNxt" > < </span>
+        <span> {{calenderTile}}</span>
+        <span class="arrowprevNxt" (click)="nextPrevfunc('next')"> > </span>
+    </div>
+    <div class="col-md-4 mdl-button-group calender-filters">
+        <button md-button (click)="changeFilter('all')" [ngClass]="calenderFilterView == 'all' ? 'activeView' : ''">All</button>
+        <button md-button (click)="changeFilter('live')" [ngClass]="calenderFilterView == 'live' ? 'activeView' : ''">Live</button>
+        <button md-button (click)="changeFilter('draft')" [ngClass]="calenderFilterView == 'draft' ? 'activeView' : ''">Draft</button>
+        <md-select floatPlaceholder="always"  placeholder="Category" [(ngModel)]="selectedValue">
+            <md-option *ngFor="let list of categoryList" [value]="list.id">
+                {{list.label}}
+            </md-option>
+        </md-select>
+    </div>
+    <div class="col-md-4 mdl-button-group calender-btns">
+        <button md-button (click)="changeCalendarView('month')" [ngClass]="calenderActiveView == 'month' ? 'activeView' : ''">Month</button>
+        <button md-button (click)="changeCalendarView('basicWeek')" [ngClass]="calenderActiveView == 'basicWeek' ? 'activeView' : ''">Week</button>
+        <button md-button (click)="changeCalendarView('agendaDay')" [ngClass]="calenderActiveView == 'agendaDay' ? 'activeView' : ''">Day</button>
+        <button md-button (click)="changeCalendarView('listMonth')" [ngClass]="calenderActiveView == 'listMonth' ? 'activeView' : ''">list</button>
+        <button md-button (click)="nextPrevfunc('today')" [ngClass]="calenderActiveView == 'today' ? 'activeView' : ''">today</button>
+    </div>
+</div>
+
+
+<!--<button md-button (click)="nextPrevfunc('next')">Next</button>
+<button md-button (click)="nextPrevfunc('prev')">prev</button>-->
+
+<div class="row">
+    <div>
+        <angular2-fullcalendar [options]="calendarOptions" *ngIf="tog" id="calendar"></angular2-fullcalendar>
+    </div>
+</div>
+
