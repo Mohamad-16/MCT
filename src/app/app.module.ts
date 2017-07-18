@@ -15,6 +15,7 @@ import { AppComponent } from './app.component';
 import { AdminLayoutComponent } from './layouts/admin/admin-layout.component';
 import { AuthLayoutComponent } from './layouts/auth/auth-layout.component';
 import { SharedModule } from './shared/shared.module';
+import {TopNav} from './topNav/topNav';
 
 export function createTranslateLoader(http: Http) {
   return new TranslateStaticLoader(http, './assets/i18n', '.json');
@@ -25,6 +26,7 @@ export function createTranslateLoader(http: Http) {
     AppComponent,
     AdminLayoutComponent,
     AuthLayoutComponent,
+    TopNav
   ],
   imports: [
     BrowserModule,

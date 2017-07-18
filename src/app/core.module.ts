@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { NgModule , Component , ViewChild , Output , ElementRef } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { MdIconModule, MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule, MdMenuModule ,MdSelectModule } from '@angular/material';
@@ -9,6 +9,10 @@ import { FormsModule } from '@angular/forms';
 @NgModule({
     exports : [
         CommonModule,
+        Component,
+        ViewChild ,
+        Output,
+        ElementRef,
         MdIconModule,
         MdCardModule,
         MdButtonModule,

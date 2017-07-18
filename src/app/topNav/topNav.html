@@ -1,0 +1,36 @@
+<md-toolbar class="main-header">
+    <div class="branding1">
+
+    </div>
+    <div class="search-bar" fxFlex>
+      <form class="search-form" fxShow="false" fxShow.gt-xs>
+        <md-icon>search</md-icon>
+        <input type="text" placeholder="Search for athletes, coaches, events" autofocus="true" />
+      </form>
+    </div>
+    <button (click)="end.toggle()" md-icon-button class="ml-xs overflow-visible">
+      <md-icon>notifications</md-icon>
+      <span class="notification-label">5</span>
+    </button>
+    <button [md-menu-trigger-for]="user" md-icon-button class="ml-xs">
+      <md-icon>person</md-icon>
+    </button>
+    <md-menu #user="mdMenu" x-position="before">
+      <button md-menu-item>
+        <md-icon>settings</md-icon>
+        Settings
+      </button>
+      <button md-menu-item>
+        <md-icon>account_box</md-icon>
+        Profile
+      </button>
+      <button md-menu-item>
+        <md-icon>notifications_off</md-icon>
+        Disable notifications
+      </button>
+      <button md-menu-item (click)="signOut()">
+        <md-icon>exit_to_app</md-icon>
+        Sign Out
+      </button>
+    </md-menu>
+  </md-toolbar>

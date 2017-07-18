@@ -1,4 +1,4 @@
-import {Component,  ViewChild} from '@angular/core';
+    import {Component,  ViewChild} from '@angular/core';
 import { Router } from '@angular/router';
 import * as moment from 'moment';
 import {CalendarComponent} from "angular2-fullcalendar/src/calendar/calendar";
