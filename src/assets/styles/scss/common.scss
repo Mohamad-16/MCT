@@ -1,4 +1,7 @@
 /********************** margin styles*************************/
+.m-auto {
+  margin: 0 auto !important;
+}
 .mlr0{
   margin-left: 0 !important;
   margin-right: 0 !important;
@@ -93,46 +96,35 @@
 .mt15{
   margin-top: 15px;
 }
+.mt75 {
+  margin-top: 75px;
+}
+.mt100{
+  margin-top: 100px !important;
+}
 .mtb12 {
   margin-top: 12px;
   margin-bottom: 12px;
 }
-.dis_block {
-  display: inline-block;
-}
 .mt20{
   margin-top: 20px;
 }
-._mar25{
-  margin-top:-25px;
-}
-.mb38{
-  margin-bottom: 38px !important;
-}
-.mb32{
-  margin-bottom: 32px !important;
-}
+
+
 .mt25 {
   margin-top: 25px;
 }
 .mt28{
   margin-top: 28px;
 }
-.mt19{
-  margin-top: 19px !important;
-}
-.mt37 {
-  margin-top: 37px;
-}
+
 .mt30{
   margin-top: 30px;
 }
 .mt45{
   margin-top: 45px;
 }
-.mt44{
-  margin-top: 44px;
-}
+
 
 .mt40{
   margin-top: 40px;
@@ -419,31 +411,105 @@
 .txtCenter {
   text-align: center;
 }
+.txt-right {
+  text-align: right;
+}
+.txt-dec-none {
+  text-decoration: none !important;
+}
+.pull-right {
+  float: right;
+}
+
+.width100 {
+  width : 100% !important;
+}
+.width75 {
+  width : 75% !important;
+}
 
 
+/*******************Position css****************************/
+.pos-absolute {
+  position : absolute !important;
+}
+
+/*******************Position css ends****************************/
+/*******************Display css ****************************/
+.dis-inherit{
+  display:inherit !important;
+}
+.dis-inline-blk
+{
+  display: inline-block !important;
+}
+.dis-table {
+  display: table;
+}
+.dis-table-cell {
+  display: table-cell;
+}
+.vAlign-middle {
+  vertical-align: middle !important;
+}
+.vAlign-top {
+  vertical-align: top !important;
+}
+.vAlign-bottom {
+  vertical-align: bottom !important;
+}
+
+/*******************Display css ends****************************/
+/*******************color  css ****************************/
+.color-normal {
+  color: rgba(0, 0, 0, 0.87);
+}
+a.noHover:hover {
+  text-decoration: none !important;
+  color: inherit;
+}
+/*******************color css ends****************************/
+label {
+  color: #4c4c4c;
+  font-family: Open Sans,sans-serif;
+  font-weight: 400 !important;
+  -webkit-font-smoothing: antialiased;
+}
 
 
-md-sidenav,
+/*md-sidenav,
 md-sidenav.md-locked-open,
 md-sidenav.md-closed.md-locked-open-add-active {
   min-width: 56px !important;
   width: 56px !important;
+}*/
+
+md-sidenav-container {
+  .mat-sidenav.mat-sidenav-closed.customeSideMenu , md-sidenav.md-closed.customeSideMenu {
+    min-width: 56px !important;
+    width: 56px !important;
+    visibility: visible !important;
+    transform: translate3d(-0%,0,0) !important;
+  }
 }
 
+
+
+
 .main-header {
-  height: 68px !important;
-  background-color: #9999ff;
+/*  height: 68px !important;
+  background-color: #9999ff;*/
  /* .branding1 {
     background-color: #fff;
     width: 56px !important;
     height: 100%;
   }*/
 }
-md-toolbar.main-header .search-bar .search-form {
+/*md-toolbar.main-header .search-bar .search-form {
   border-radius: 15px;
   .material-icons {
     right: 10px;
     left: inherit !important;
   }
-}
+}*/
 

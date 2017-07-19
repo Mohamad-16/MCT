@@ -7,7 +7,7 @@ $gutter: 1rem !default;
 //
 // Widths
 //
-$sidebar-width: 1rem !default;
+$sidebar-width: 15rem !default;
 $compact-sidebar-width: 100px !default;
 $collapsed-sidebar-width: 80px !default;
 $sidebar-width-mobile: 18rem !default;
@@ -47,26 +47,26 @@ $spacer:   1rem !default;
 $spacer-x: $spacer !default;
 $spacer-y: $spacer !default;
 $spacers: (
-  0: (
-    x: 0,
-    y: 0
-  ),
-  xs: (
-    x: ($spacer-x / 1.8),
-    y: ($spacer-y / 1.8)
-  ),
-  1: (
-    x: $spacer-x,
-    y: $spacer-y
-  ),
-  2: (
-    x: ($spacer-x * 1.5),
-    y: ($spacer-y * 1.5)
-  ),
-  3: (
-    x: ($spacer-x * 3),
-    y: ($spacer-y * 3)
-  )
+        0: (
+                x: 0,
+                y: 0
+        ),
+        xs: (
+                x: ($spacer-x / 1.8),
+                y: ($spacer-y / 1.8)
+        ),
+        1: (
+                x: $spacer-x,
+                y: $spacer-y
+        ),
+        2: (
+                x: ($spacer-x * 1.5),
+                y: ($spacer-y * 1.5)
+        ),
+        3: (
+                x: ($spacer-x * 3),
+                y: ($spacer-y * 3)
+        )
 ) !default;
 $border-width: 1px !default;
 
@@ -80,15 +80,15 @@ $border-width: 1px !default;
 // adapting to different screen sizes, for use in media queries.
 $grid-breakpoints: (
   // Extra small screen / phone
-  xs: 0,
+        xs: 0,
   // Small screen / phone
-  sm: 600px,
+        sm: 600px,
   // Medium screen / tablet
-  md: 960px,
+        md: 960px,
   // Large screen / desktop
-  lg: 1280px,
+        lg: 1280px,
   // Extra large screen / wide desktop
-  xl: 1920px
+        xl: 1920px
 ) !default;
 
 
@@ -96,10 +96,10 @@ $grid-breakpoints: (
 //
 // Define the maximum width of `.container` for different screen sizes.
 $container-max-widths: (
-  sm: 576px,
-  md: 720px,
-  lg: 940px,
-  xl: 1140px
+        sm: 576px,
+        md: 720px,
+        lg: 940px,
+        xl: 1140px
 ) !default;
 
 

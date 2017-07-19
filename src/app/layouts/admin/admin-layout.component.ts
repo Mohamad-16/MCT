@@ -94,9 +94,16 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     }
   }
 
-  signOut(){
-    localStorage.clear();
-    this.router.navigate(['/login']);
+  addMenuItem(): void {
+    this.menuItems.add({
+      state: 'menu',
+      name: 'MENU',
+      type: 'sub',
+      icon: 'trending_flat',
+      children: [
+        {state: 'menu', name: 'MENU'},
+        {state: 'timelmenuine', name: 'MENU'}
+      ]
+    });
   }
-
 }

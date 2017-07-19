@@ -1,16 +1,72 @@
-<h1>Login page here...
-</h1>
-<button (click)="testFunction()">Go to dashboard..</button>
+
 <div class="row mlr0 loginContainer">
     <div class="col-md-8 leftPan">
-        fasdf
     </div>
-    <div class="col-md-4 rightPan ">
-        <p class="txtCenter">Login into your account</p>
-       <!-- <form class="example-form">
-            <md-input-container>
-                <input mdInput placeholder="Favorite food" value="Sushi">
-            </md-input-container>
-        </form>-->
+    <div class="col-md-4 rightPan">
+        <div class="row width75 m-auto" *ngIf="showLogin">
+            <div class="col-md-12 mt75">
+                <h4 class="txtCenter">Login into your account</h4>
+                <form (ngSubmit)="loginFn()" class="mt75" novalidate>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <label>EMail</label>
+                                <input type="text" [(ngModel)]="login.emailId"  name="loginEmail" (blur)="validateLogin(1)"    class="form-control dark_input"  />
+                                <span class="text-danger" *ngIf="errorMap.get('emailId')!=null">{{errorMap.get('emailId')}}</span>
+                            </div>
+                        </div>
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <label>Password</label>
+                                <input type="password" [(ngModel)]="login.pwd" (blur)="validateLogin(2)"  name="loginPassword"  class="form-control dark_input" />
+                                <span class="text-danger" *ngIf="errorMap.get('pwd')!=null">{{errorMap.get('pwd')}}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 text-right fpass">
+                        <a href="javascript:void(0);" (click)="showLogin=false" class="txt-dec-none color-normal noHover">Forgot Password?</a>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-xs-12 mt25">
+                            <input type="submit" value="Login" class="btn btn-block btn-accent btnLoginOut"/>
+                            <!-- <button md-raised-button color="primary" type="submit">Login</button>-->
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+        <div class="row width75 m-auto" *ngIf="!showLogin">
+            <div class="col-md-12 pos-absolute bckToLogin" >
+                <a href="javascript:void(0);" (click)="showLogin=true" class="dis-table txt-dec-none color-normal noHover">
+                    <i class="material-icons dis-table-cell vAlign-middle">keyboard_arrow_left</i>
+                    Back to Login
+                </a>
+            </div>
+            <div class="col-md-12 mt75">
+                <h4 class="title text-center">Forgot Password?</h4>
+                <form (ngSubmit)="forgotFn()" class="mt75" novalidate>
+                    <div class="row">
+<!--
+                        <small class="text-muted">Note : Enter registered email ID to which temporary password should be sent</small>
+-->
+                        <p>Enter your registered Email ID. We will send the password to you.</p>
+                        <div class="col-xs-12 padlr0 mt15">
+                            <div class="form-group">
+                                <label>EMail</label>
+                                <input type="text" [(ngModel)]="forgot.emailId" name="forgotEmail" (blur)="validateForgot(1)"   class="form-control dark_input"  />
+                                <span class="text-danger" *ngIf="errorMap.get('forgotEmail')!=null">{{errorMap.get('forgotEmail')}}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt15">
+                        <div class="col-xs-12 padlr0">
+                            <input type="submit" value="Submit" class="btn btn-block btn-accent btnLoginOut" />
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
     </div>
 </div>

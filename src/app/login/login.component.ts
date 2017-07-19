@@ -1,5 +1,9 @@
 import {Component} from '@angular/core';
 import { Router } from '@angular/router';
+import { FormBuilder, FormGroup, Validators, FormControl, ReactiveFormsModule } from '@angular/forms';
+import {MapService} from '../services/errMapServices/errMapService';
+import {MESSAGES} from "../services/messages/messages.services";
+import {REGEX} from "../services/regx.service";
 
 
 @Component({
@@ -9,13 +13,109 @@ import { Router } from '@angular/router';
 })
 
 export class LoginComponent {
+    login : any;
+    forgot : any;
+    showLogin : boolean = true;
+    errorMap : any;
 
     constructor( private router: Router){
-
+        this.errorMap = new MapService();
     }
 
-    testFunction() {
-        this.router.navigate(['/home']);
+    ngOnInit(){
+        this.login = {
+            emailId : '',
+            pwd : ''
+        };
+
+        this.forgot = {
+            emailId : ''
+        }
+
+        /* this.form = this.fb.group ( {
+             uname: [null , Validators.compose ( [ Validators.required ] )] , password: [null , Validators.compose ( [ Validators.required ] )]
+         } );*/
+    }
+
+    loginFn(){
+        if(this.validateLogin(0)){
+            console.log('login succrss');
+            this.router.navigate(['/home']);
+        }
+    }
+
+    forgotFn(){
+        console.log('pppp' , this.validateForgot(0));
+        if(this.validateForgot(0)){
+            console.log('forgotFn succrss');
+        }
+    }
+
+
+
+    validateLogin(validateCode:number) {
+        if (validateCode == 0){
+            this.errorMap = new MapService();
+        }
+        if (validateCode == 0 || validateCode == 1) {
+            if (this.login.emailId == undefined
+                || this.login.emailId == null
+                || this.login.emailId == "") {
+                this.errorMap.put("emailId",MESSAGES.msg["ERR1"]);
+            } else{
+                var regexp = new RegExp(REGEX.email);
+                if (!regexp.test(this.login.emailId)) {
+                    this.errorMap.put("emailId",MESSAGES.msg["ERR2"]);
+                }else{
+                    this.errorMap.remove("emailId");
+                }
+            }
+        }
+        if (validateCode == 0 || validateCode == 2) {
+            if (this.login.pwd == undefined
+                || this.login.pwd == null
+                || this.login.pwd == "") {
+                this.errorMap.put("pwd",MESSAGES.msg["ERR3"]);
+            }else{
+                this.errorMap.remove("pwd");
+            }
+        }
+
+        if(this.errorMap.isEmpty()){
+            return true;
+        }else{
+            return false;
+        }
+    }
+    validateForgot(validateCode:number) {
+        if (validateCode == 0){
+            this.errorMap = new MapService();
+        }
+        if (validateCode == 0 || validateCode == 1) {
+            if (this.forgot.emailId == undefined
+                || this.forgot.emailId == null
+                || this.forgot.emailId == "") {
+                this.errorMap.put("forgotEmail",MESSAGES.msg["ERR1"]);
+            } else{
+                var regexp = new RegExp(REGEX.email);
+                if (!regexp.test(this.forgot.emailId)) {
+                    this.errorMap.put("forgotEmail",MESSAGES.msg["ERR2"]);
+                }else{
+                    this.errorMap.remove("forgotEmail");
+                }
+            }
+        }
+
+        if(this.errorMap.isEmpty()){
+            return true;
+        }else{
+            return false;
+        }
+    }
+
+    toggleLoginForgot(){
+        this.errorMap = new MapService();
+        this.showLogin = !this.showLogin;
     }
 }
 
