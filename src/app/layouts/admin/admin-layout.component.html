@@ -10,7 +10,7 @@
     <div class="search-bar" fxFlex>
       <form class="search-form" fxShow="false" fxShow.gt-xs>
         <md-icon>search</md-icon>
-        <input type="text" placeholder="Search" autofocus="true" />
+        <input type="text" placeholder="Search for athletes, coaches, events" autofocus="true" />
       </form>
     </div>
     <button (click)="end.toggle()" md-icon-button class="ml-xs overflow-visible">
@@ -45,7 +45,8 @@
       <md-nav-list appAccordion class="navigation">
         <md-list-item appAccordionLink *ngFor="let menuitem of menuItems.getAll()" group="{{menuitem.state}}">
           <a appAccordionToggle class="relative" md-ripple [routerLink]="['/', menuitem.state]" *ngIf="menuitem.type === 'link'">
-            <md-icon>{{ menuitem.icon }}</md-icon>
+            <!--<md-icon>{{ menuitem.icon }}</md-icon>-->
+            <span class="icon-athlete"> </span>
             <span>{{ menuitem.name | translate }}</span>
             <span fxFlex></span>
             <span class="menu-badge mat-{{ badge.type }}" *ngFor="let badge of menuitem.badge">{{ badge.value }}</span>
@@ -75,13 +76,13 @@
             </md-list-item>
           </md-nav-list>
         </md-list-item>
-        <md-divider></md-divider>
+       <!-- <md-divider></md-divider>
         <md-list-item>
           <a (click)="addMenuItem()">
             <md-icon>add</md-icon>
             <span>Add</span>
           </a>
-        </md-list-item>
+        </md-list-item>-->
       </md-nav-list>
     </md-sidenav>
     <md-sidenav #end align="end" class="chat-panel" mode="over" opened="false">

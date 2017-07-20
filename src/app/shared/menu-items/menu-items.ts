@@ -23,11 +23,11 @@ export interface Menu {
 const MENUITEMS = [
   {
     state: 'home',
-    name: 'HOME',
+    name: 'Dashboard',
     type: 'link',
     icon: 'explore'
   },
-  {
+ /* {
     state: 'apps',
     name: 'APPS',
     type: 'sub',
@@ -42,44 +42,44 @@ const MENUITEMS = [
       {state: 'social', name: 'SOCIAL'},
       {state: 'chat', name: 'CHAT'}
     ]
-  },
-  {
+  },*/
+ /* {
     state: 'widgets',
     name: 'WIDGETS',
     type: 'link',
     icon: 'photo'
+  },*/
+  {
+    state: 'athelete',
+    name: 'Athlete',
+    type: 'link',
+    icon: 'icon-athlete'
   },
   {
-    state: 'material',
-    name: 'MATERIAL',
-    type: 'sub',
-    icon: 'equalizer',
-    badge: [
-      {type: 'purple', value: '10'}
-    ],
-    children: [
-      {state: 'button', name: 'BUTTON'},
-      {state: 'cards', name: 'CARDS'},
-      {state: 'select', name: 'SELECT'},
-      {state: 'autocomplete', name: 'AUTOCOMPLETE'},
-      {state: 'chips', name: 'CHIPS'},
-      {state: 'input', name: 'INPUT'},
-      {state: 'checkbox', name: 'CHECKBOX'},
-      {state: 'radio', name: 'RADIO'},
-      {state: 'toolbar', name: 'TOOLBAR'},
-      {state: 'lists', name: 'LISTS'},
-      {state: 'grid', name: 'GRID'},
-      {state: 'progress', name: 'PROGRESS'},
-      {state: 'tabs', name: 'TABS'},
-      {state: 'switch', name: 'SWITCH'},
-      {state: 'tooltip', name: 'TOOLTIP'},
-      {state: 'menu', name: 'MENU'},
-      {state: 'slider', name: 'SLIDER'},
-      {state: 'snackbar', name: 'SNACKBAR'},
-      {state: 'dialog', name: 'DIALOG'}
-    ]
+    state: 'Calendar',
+    name: 'Calendar',
+    type: 'link',
+    icon: 'equalizer'
   },
   {
+    state: 'Staff',
+    name: 'Staff',
+    type: 'link',
+    icon: 'equalizer'
+  },
+  {
+    state: 'Teams',
+    name: 'Teams',
+    type: 'link',
+    icon: 'equalizer'
+  },
+  {
+    state: 'Settings',
+    name: 'Settings',
+    type: 'link',
+    icon: 'equalizer'
+  },
+/*  {
     state: 'forms',
     name: 'FORMS',
     type: 'sub',
@@ -90,8 +90,8 @@ const MENUITEMS = [
       {state: 'upload', name: 'UPLOAD'},
       {state: 'tree', name: 'TREE'},
     ]
-  },
-  {
+  },*/
+ /* {
     state: 'tables',
     name: 'TABLES',
     type: 'sub',
@@ -109,8 +109,8 @@ const MENUITEMS = [
       {state: 'pinning', name: 'PINNING'},
       {state: 'selection', name: 'SELECTION'},
     ]
-  },
-  {
+  },*/
+  /*{
     state: 'charts',
     name: 'CHARTS',
     type: 'link',
@@ -168,7 +168,7 @@ const MENUITEMS = [
     name: 'DOCS',
     type: 'extTabLink',
     icon: 'local_library'
-  }
+  }*/
 ];
 
 @Injectable()

@@ -3,13 +3,15 @@
         "name": "Ethel Price",
         "gender": "female",
         "company": "My company name is very long and funny because funny is fun",
-        "age": 22
+        "age": 22,
+        "status" : "active"
     },
     {
         "name": "Claudine Neal",
         "gender": "female",
         "company": "Sealoud",
-        "age": 55
+        "age": 55,
+        "status" : "deActive"
     },
     {
         "name": "Beryl Rice",

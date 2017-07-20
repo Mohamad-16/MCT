@@ -476,13 +476,7 @@ label {
   -webkit-font-smoothing: antialiased;
 }
 
-
-/*md-sidenav,
-md-sidenav.md-locked-open,
-md-sidenav.md-closed.md-locked-open-add-active {
-  min-width: 56px !important;
-  width: 56px !important;
-}*/
+/*header abd side  nav*/
 
 md-sidenav-container {
   .mat-sidenav.mat-sidenav-closed.customeSideMenu , md-sidenav.md-closed.customeSideMenu {
@@ -491,25 +485,40 @@ md-sidenav-container {
     visibility: visible !important;
     transform: translate3d(-0%,0,0) !important;
   }
+
 }
 
-
-
-
-.main-header {
-/*  height: 68px !important;
-  background-color: #9999ff;*/
- /* .branding1 {
-    background-color: #fff;
-    width: 56px !important;
-    height: 100%;
-  }*/
+md-list-item.open.mat-list-item {
+  color : #9999FF;
 }
-/*md-toolbar.main-header .search-bar .search-form {
-  border-radius: 15px;
-  .material-icons {
-    right: 10px;
+
+md-toolbar-row .search-bar {
+  md-icon {
     left: inherit !important;
+    right: 15px !important;
+    color: #ccced0 !important;
   }
-}*/
+  input {
+    height: 30px;
+  }
+}
 
+
+/*header abd side  nav ends..*/
+
+.myChreesTribContainer {
+  padding-left: 56px !important;
+}
+
+/*dataTable css*/
+
+.athleteTable .pager li > a, .pager li > span {
+    border: 0px !important;
+}
+
+.athleteTable .ngx-datatable.material .datatable-footer .datatable-pager li.active a {
+  border-radius: 50%;
+  background: #9999ff;
+}
+
+/*dataTable css ends*/

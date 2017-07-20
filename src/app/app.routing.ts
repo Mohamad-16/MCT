@@ -20,7 +20,12 @@ export const AppRoutes: Routes = [{
     {
       path: 'calenderView',
       loadChildren: './calender/calenderView.module#CalenderViewModule'
-    }]
+    },
+    {
+      path: 'athelete',
+      loadChildren: './athlete/athlete.module#AthleteModule'
+    }
+  ]
 }, {
   path: '',
   component: AuthLayoutComponent,

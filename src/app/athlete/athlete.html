@@ -1,0 +1,42 @@
+<div class="myChreesTribContainer">
+    <div class="row mlr0" *ngIf="showHideTable">
+        <md-tab-group (selectChange)="onChangeTab()" [(selectedIndex)]="indx">
+            <md-tab label="Pending Request">
+                <div *ngIf="titleDummy; then logout else myAthletetable"></div>
+            </md-tab>
+            <md-tab label="Active">
+                <div *ngIf="titleDummy; then logout else myAthletetable"></div>
+            </md-tab>
+            <md-tab label="Rejected">
+                <div *ngIf="titleDummy; then logout else myAthletetable"></div>
+            </md-tab>
+            <md-tab label="Deactivation Requests">
+                <div *ngIf="titleDummy; then logout else myAthletetable"></div>
+            </md-tab>
+            <md-tab label="Injury Report">
+                <div *ngIf="titleDummy; then logout else myAthletetable"></div>
+            </md-tab>
+        </md-tab-group>
+    </div>
+
+    <ng-template #myAthletetable>
+        <div class="athleteTable">
+          <!--  <ngx-datatable
+                    class="material"
+                    [rows]="rows"
+                    [columns]="columns"
+                    [sortType]="'multi'"
+                    [columnMode]="'force'"
+                    [headerHeight]="50"
+                    [footerHeight]="50"
+                    [rowHeight]="'auto'"
+                    [externalPaging]="true"
+                    [count]="count"
+                    [offset]="offset"
+                    [limit]="limit"
+                    (page)='onPage($event)'>
+            </ngx-datatable>-->
+        </div>
+    </ng-template>
+    <ng-template #logout>Some Error..</ng-template>
+</div>
