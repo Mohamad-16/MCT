@@ -469,6 +469,13 @@ a.noHover:hover {
   color: inherit;
 }
 /*******************color css ends****************************/
+
+/*******************font css****************************/
+.font-24 {
+  font-size: 24px !important;
+}
+/*******************font css ends****************************/
+
 label {
   color: #4c4c4c;
   font-family: Open Sans,sans-serif;
@@ -476,39 +483,12 @@ label {
   -webkit-font-smoothing: antialiased;
 }
 
-/*header abd side  nav*/
-
-md-sidenav-container {
-  .mat-sidenav.mat-sidenav-closed.customeSideMenu , md-sidenav.md-closed.customeSideMenu {
-    min-width: 56px !important;
-    width: 56px !important;
-    visibility: visible !important;
-    transform: translate3d(-0%,0,0) !important;
-  }
-
-}
-
-md-list-item.open.mat-list-item {
-  color : #9999FF;
-}
-
-md-toolbar-row .search-bar {
-  md-icon {
-    left: inherit !important;
-    right: 15px !important;
-    color: #ccced0 !important;
-  }
-  input {
-    height: 30px;
-  }
-}
-
-
 /*header abd side  nav ends..*/
 
 .myChreesTribContainer {
   padding-left: 56px !important;
 }
+
 
 /*dataTable css*/
 

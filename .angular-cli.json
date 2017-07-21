@@ -28,8 +28,9 @@
         "assets/fonts/pe/css/pe-icon-set-weather.css",
         "assets/fonts/data-table/icons.css",
         "assets/styles/app.scss",
+        "../node_modules/fullcalendar/dist/fullcalendar.min.css",
         "assets/mycheerTribeIcons/style.css",
-        "../node_modules/fullcalendar/dist/fullcalendar.min.css"
+        "../node_modules/font-awesome/css/font-awesome.css"
       ],
       "scripts": [
         "../node_modules/jquery/dist/jquery.min.js",

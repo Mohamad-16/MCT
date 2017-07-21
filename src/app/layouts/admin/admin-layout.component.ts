@@ -67,11 +67,12 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   }
 
   isOver(): boolean {
-    if (this.url === '/apps/messages' || this.url === '/apps/calendar' || this.url === '/apps/media' || this.url === '/maps/leaflet') {
+  /*  if (this.url === '/apps/messages' || this.url === '/apps/calendar' || this.url === '/apps/media' || this.url === '/maps/leaflet') {
       return true;
     } else {
       return window.matchMedia(`(max-width: 960px)`).matches;
-    }
+    }*/
+  return true;
   }
 
   isMac(): boolean {
@@ -94,16 +95,5 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     }
   }
 
-  addMenuItem(): void {
-    this.menuItems.add({
-      state: 'menu',
-      name: 'MENU',
-      type: 'sub',
-      icon: 'trending_flat',
-      children: [
-        {state: 'menu', name: 'MENU'},
-        {state: 'timelmenuine', name: 'MENU'}
-      ]
-    });
-  }
+
 }

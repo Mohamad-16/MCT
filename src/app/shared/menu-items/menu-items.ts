@@ -25,7 +25,7 @@ const MENUITEMS = [
     state: 'home',
     name: 'Dashboard',
     type: 'link',
-    icon: 'explore'
+    icon: 'micondashboard'
   },
  /* {
     state: 'apps',
@@ -50,34 +50,35 @@ const MENUITEMS = [
     icon: 'photo'
   },*/
   {
-    state: 'athelete',
-    name: 'Athlete',
-    type: 'link',
-    icon: 'icon-athlete'
-  },
-  {
     state: 'Calendar',
     name: 'Calendar',
     type: 'link',
-    icon: 'equalizer'
+    icon: 'miconcalender1'
   },
+  {
+    state: 'athelete',
+    name: 'Athlete',
+    type: 'link',
+    icon: 'miconathlete'
+  },
+
   {
     state: 'Staff',
     name: 'Staff',
     type: 'link',
-    icon: 'equalizer'
+    icon: 'miconStaff'
   },
   {
     state: 'Teams',
     name: 'Teams',
     type: 'link',
-    icon: 'equalizer'
+    icon: 'miconTeams'
   },
   {
     state: 'Settings',
     name: 'Settings',
     type: 'link',
-    icon: 'equalizer'
+    icon: 'miconsettings'
   },
 /*  {
     state: 'forms',
