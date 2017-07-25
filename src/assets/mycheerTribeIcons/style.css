@@ -1,10 +1,10 @@
 @font-face {
   font-family: 'icomoon';
-  src:  url('fonts/icomoon.eot?bkdg7m');
-  src:  url('fonts/icomoon.eot?bkdg7m#iefix') format('embedded-opentype'),
-    url('fonts/icomoon.ttf?bkdg7m') format('truetype'),
-    url('fonts/icomoon.woff?bkdg7m') format('woff'),
-    url('fonts/icomoon.svg?bkdg7m#icomoon') format('svg');
+  src:  url('fonts/icomoon.eot?vj5kvk');
+  src:  url('fonts/icomoon.eot?vj5kvk#iefix') format('embedded-opentype'),
+    url('fonts/icomoon.ttf?vj5kvk') format('truetype'),
+    url('fonts/icomoon.woff?vj5kvk') format('woff'),
+    url('fonts/icomoon.svg?vj5kvk#icomoon') format('svg');
   font-weight: normal;
   font-style: normal;
 }
@@ -24,21 +24,29 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-.miconStaff:before {
-  content: "\e905";
-}
-.miconsettings:before {
-  content: "\e900";
-}
-.miconTeams:before {
-  content: "\e901";
+.miconstatusInactive:before {
+  content: "\e907";
+  color: #fb3948;
 }
 .miconathlete:before {
-  content: "\e902";
+  content: "\e900";
 }
 .miconcalender1:before {
-  content: "\e903";
+  content: "\e901";
 }
 .micondashboard:before {
+  content: "\e902";
+}
+.miconsettings:before {
+  content: "\e903";
+}
+.miconStaff:before {
   content: "\e904";
+}
+.miconstatusActive:before {
+  content: "\e905";
+  color: #39b54a;
+}
+.miconTeams:before {
+  content: "\e906";
 }

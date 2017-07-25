@@ -1,42 +1,133 @@
 <div class="myChreesTribContainer">
-    <div class="row mlr0" *ngIf="showHideTable">
-        <md-tab-group (selectChange)="onChangeTab()" [(selectedIndex)]="indx">
-            <md-tab label="Pending Request">
-                <div *ngIf="titleDummy; then logout else myAthletetable"></div>
+    <div class="row mlr0 tab-container ">
+
+        <md-tab-group (selectChange)="onChangeTab()" [(selectedIndex)]="selectedTabIndx">
+            <md-tab>
+                <ng-template md-tab-label>
+                    Pending Request
+                </ng-template>
             </md-tab>
-            <md-tab label="Active">
-                <div *ngIf="titleDummy; then logout else myAthletetable"></div>
+            <md-tab>
+                <ng-template md-tab-label>
+                    Active
+                </ng-template>
             </md-tab>
-            <md-tab label="Rejected">
-                <div *ngIf="titleDummy; then logout else myAthletetable"></div>
+            <md-tab>
+                <ng-template md-tab-label>
+                    Rejected
+                </ng-template>
             </md-tab>
-            <md-tab label="Deactivation Requests">
-                <div *ngIf="titleDummy; then logout else myAthletetable"></div>
+            <md-tab>
+                <ng-template md-tab-label>
+                    Deactivation Requests
+                </ng-template>
             </md-tab>
-            <md-tab label="Injury Report">
-                <div *ngIf="titleDummy; then logout else myAthletetable"></div>
+            <md-tab>
+                <ng-template md-tab-label>
+                    Injury Report
+                </ng-template>
             </md-tab>
         </md-tab-group>
+
+        <div class=" col-md-12 search-container">
+            <form class="" novalidate>
+                <div class="row">
+                    <div class="col-xs-4 mt15 srchText">
+                        <div class="form-group">
+                            <md-icon role="img" class="material-icons mat-icon" aria-label="search">search</md-icon>
+                            <input type="text"   class="form-control dark_input" placeholder="Search" />
+                        </div>
+                    </div>
+                    <div class="col-xs-6 mt15">
+                        <div class="row mlr0">
+                            <div class="col-xs-5">
+                                <div class="form-group">
+                                    <span class="label-datepicker">From</span>
+                                    <material-datepicker (onSelect)="dateFilter('frmDte')" [placeholder] = "''" [style]="'border-radius: 4px;'" ></material-datepicker>
+                                   <!-- <input type="text"   class="form-control dark_input"  />-->
+                                </div>
+                            </div>
+                            <div class="col-xs-5">
+                                <div class="form-group">
+                                    <span class="label-datepicker">To</span>
+                                    <material-datepicker (onSelect)="dateFilter('toDte')" [placeholder] = "''"></material-datepicker>
+                                </div>
+                            </div>
+                            <div class="col-xs-2">
+                                <button class="goBtn" (click)="doFilter()">Go</button>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="col-xs-2 mt15">
+                        <exportBtn>
+                            <button class="exportBtn">Export</button>
+                        </exportBtn>
+
+                    </div>
+                </div>
+            </form>
+        </div>
     </div>
 
-    <ng-template #myAthletetable>
-        <div class="athleteTable">
-          <!--  <ngx-datatable
-                    class="material"
-                    [rows]="rows"
-                    [columns]="columns"
-                    [sortType]="'multi'"
-                    [columnMode]="'force'"
-                    [headerHeight]="50"
-                    [footerHeight]="50"
-                    [rowHeight]="'auto'"
-                    [externalPaging]="true"
-                    [count]="count"
-                    [offset]="offset"
-                    [limit]="limit"
-                    (page)='onPage($event)'>
-            </ngx-datatable>-->
-        </div>
-    </ng-template>
-    <ng-template #logout>Some Error..</ng-template>
+    <div class="row mlr0 table-container">
+        <ngx-datatable
+                class="material"
+                [columnMode]="'force'"
+                [headerHeight]="50"
+                [footerHeight]="50"
+                [rowHeight]="'auto'"
+                [rows]="rows"
+                [externalPaging]="true"
+                [count]="totalCount"
+                [limit]="filterQuery.limit"
+                [loadingIndicator]="loading"
+                (page)='getMoreRecords($event)'>
+
+            <!--<ngx-datatable-column name="company" [width]="100">
+                <ng-template let-row="row" let-value="row.company" ngx-datatable-cell-template>
+                    {{row.company}}
+                </ng-template>
+            </ngx-datatable-column>-->
+            <ngx-datatable-column name="{{list.label}}" [width]="100" *ngFor="let list of columnList">
+                <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'status'">
+                    <div [ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'"></div>
+                </ng-template>
+                <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'activeInactive'">
+                          <ul class="statusclm">
+                              <li [ngClass]="row?.activeInactive == 'Active' ? 'userActive' : 'userInactive'"></li>
+                              <li>{{row[list.key]}}</li>
+                          </ul>
+                </ng-template>
+
+                <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key != 'activeInactive' &&  list.key != 'status'">
+                    {{row[list.key]}}
+                </ng-template>
+            </ngx-datatable-column>
+        </ngx-datatable>
+      <!--  <ngx-datatable
+                class="material"
+                [columnMode]="'force'"
+                [headerHeight]="50"
+                [footerHeight]="50"
+                [rowHeight]="'auto'"
+                [externalPaging]="true"
+                [count]="totalCount"
+                [limit]="filterQuery.limit"
+                [rows]="rows"
+                [externalSorting]="true"
+                [loadingIndicator]="loading"
+                (page)='getMoreRecords($event)'
+                [reorderable]="reorderable">
+            <ngx-datatable-column *ngFor="let props of columnList" [name]="props.label" [prop]="props.key" [flexGrow]="3" >
+                <ng-template let-value="value" let-row="row" let-index = "index" ngx-datatable-cell-template>
+                <span [class.underline]="props.label=='Name'"
+                      (click)="checkRoute(props.label,row.id)">
+                  {{value}}
+                </span>
+                </ng-template>
+            </ngx-datatable-column>
+        </ngx-datatable>-->
+    </div>
+
 </div>

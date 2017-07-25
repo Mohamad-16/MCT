@@ -1,3 +1,9 @@
+.cursorPt {
+  cursor : pointer !important;
+}
+ul {
+  list-style-type: none !important;
+}
 /********************** margin styles*************************/
 .m-auto {
   margin: 0 auto !important;
@@ -52,6 +58,11 @@
 {
   margin-left: 32px !important;
   margin-right: 32px !important;
+}
+.mtb0
+{
+  margin-top: 0px !important;
+  margin-bottom: 0px !important;
 }
 .mtb5
 {
@@ -502,3 +513,68 @@ label {
 }
 
 /*dataTable css ends*/
+
+.mat-tab-label.mat-tab-ripple {
+  background-color: red !important;
+}
+
+.ngx-datatable.material {
+  margin: 0px !important;
+  .datatable-header {
+    .datatable-header-cell {
+      .datatable-header-cell-label , .sort-btn {
+        color: rgba(0,0,0,0.5);
+        font-size: 13px;
+      }
+    }
+  }
+  .datatable-body {
+    .datatable-body-cell {
+      .datatable-body-cell-label {
+        color: rgba(0,0,0,0.87);
+        font-size: 13px;
+        ul.statusclm{
+          li {
+            display: inline-block;
+            &.userActive {
+              width: 8px;
+              height: 8px;
+              background-color: #39b54a;
+              border-radius: 50%;
+              display: inline-block;
+            }
+            &.userInactive {
+              width: 8px;
+              height: 8px;
+              background-color: #fb3948;
+              border-radius: 50%;
+              display: inline-block;
+            }
+          }
+
+        }
+      }
+    }
+  }
+
+  datatable-footer {
+    datatable-pager {
+      ul.pager {
+        li {
+          a {
+          border:none !important;
+
+        }
+          &.active a {
+            border-radius: 50%;
+            background-color: #9999ff;
+            font-size: 12px;
+          }
+
+      }
+    }
+
+    }
+  }
+}
+
