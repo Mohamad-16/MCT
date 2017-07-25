@@ -70,7 +70,7 @@
         </div>
     </div>
 
-    <div class="row mlr0 table-container">
+    <div class="row mlr0 table-container" *ngIf="drawAgain">
         <ngx-datatable
                 class="material"
                 [columnMode]="'force'"
@@ -105,29 +105,6 @@
                 </ng-template>
             </ngx-datatable-column>
         </ngx-datatable>
-      <!--  <ngx-datatable
-                class="material"
-                [columnMode]="'force'"
-                [headerHeight]="50"
-                [footerHeight]="50"
-                [rowHeight]="'auto'"
-                [externalPaging]="true"
-                [count]="totalCount"
-                [limit]="filterQuery.limit"
-                [rows]="rows"
-                [externalSorting]="true"
-                [loadingIndicator]="loading"
-                (page)='getMoreRecords($event)'
-                [reorderable]="reorderable">
-            <ngx-datatable-column *ngFor="let props of columnList" [name]="props.label" [prop]="props.key" [flexGrow]="3" >
-                <ng-template let-value="value" let-row="row" let-index = "index" ngx-datatable-cell-template>
-                <span [class.underline]="props.label=='Name'"
-                      (click)="checkRoute(props.label,row.id)">
-                  {{value}}
-                </span>
-                </ng-template>
-            </ngx-datatable-column>
-        </ngx-datatable>-->
     </div>
 
 </div>

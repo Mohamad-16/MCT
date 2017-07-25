@@ -18,9 +18,10 @@ export class AthleteComponent {
     count = 0;
     rows = [];
     columnList : any;
-    totalCount:number=100;
+    totalCount:number = 0;
     filterQuery:any;
     metaJsonfile : any;
+    drawAgain : boolean  = false;
 
 
     constructor( private router: Router){
@@ -98,16 +99,22 @@ export class AthleteComponent {
          }else{
          // this.userList(this.modelSearchReq);
          }*/
+        this.drawAgain = false;
         this.fetch((data) => {
             const start = this.filterQuery.index
             const end = start + this.filterQuery.limit;
             const rows = [];
+            this.totalCount = data.length;
+          //  console.log('totalCount', this.totalCount);
             for (let i = start; i < end; i++) {
-                data[i]['setindex'] = i+1;
-                rows[i] = data[i];
+                if(data[i]){
+                    data[i]['setindex'] = i+1;
+                    rows[i] = data[i];
+                }
             }
             this.rows = rows;
             console.log('rows' , rows);
+            this.drawAgain = true;
         });
     }
 

@@ -8,13 +8,16 @@
         <input type="text" placeholder="Search for athletes, coaches, events" autofocus="true" />
       </form>
     </div>
+
     <button (click)="end.toggle()" md-icon-button class="ml-xs overflow-visible">
       <md-icon>notifications</md-icon>
       <span class="notification-label">5</span>
     </button>
+
     <button [md-menu-trigger-for]="user" md-icon-button class="ml-xs">
       <md-icon>person</md-icon>
     </button>
+
     <md-menu #user="mdMenu" x-position="before">
       <button md-menu-item>
         <md-icon>settings</md-icon>
