@@ -6,7 +6,7 @@ import { FormsModule } from '@angular/forms';
 import { HttpModule, Http } from '@angular/http';
 
 import { TranslateModule, TranslateLoader, TranslateStaticLoader } from 'ng2-translate/ng2-translate';
-import { MaterialModule , MdSelectModule } from '@angular/material';
+import { MaterialModule , MdSelectModule, MdRadioModule } from '@angular/material';
 import { FlexLayoutModule } from '@angular/flex-layout';
 
 
@@ -44,6 +44,7 @@ export function createTranslateLoader(http: Http) {
     MaterialModule,
     MdSelectModule,
     FlexLayoutModule,
+    MdRadioModule
   ],
   providers: [],
   entryComponents: [ ],

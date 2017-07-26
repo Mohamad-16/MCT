@@ -4,6 +4,14 @@
 ul {
   list-style-type: none !important;
 }
+.li-inline {
+  li {
+    display: inline-block;
+  }
+}
+i.fa {
+  cursor: pointer;
+}
 /********************** margin styles*************************/
 .m-auto {
   margin: 0 auto !important;
@@ -11,6 +19,10 @@ ul {
 .mlr0{
   margin-left: 0 !important;
   margin-right: 0 !important;
+}
+.mlr5 {
+  margin-left: 5px !important;
+  margin-right: 5px !important;
 }
 .mlr10{
   margin-left: 10px !important;
@@ -356,6 +368,10 @@ ul {
   padding-top: 10px !important;
   padding-bottom: 10px !important;
 }
+.ptb15{
+  padding-top: 15px !important;
+  padding-bottom: 15px !important;
+}
 .ptb20{
   padding-top: 20px !important;
   padding-bottom: 20px !important;
@@ -431,6 +447,9 @@ ul {
 .pull-right {
   float: right;
 }
+.pull-left {
+  float: left;
+}
 
 .width100 {
   width : 100% !important;
@@ -485,7 +504,24 @@ a.noHover:hover {
 .font-24 {
   font-size: 24px !important;
 }
+.font-13 {
+  font-size: 13px !important;
+}
 /*******************font css ends****************************/
+
+/*******************border css****************************/
+.brdr-btm-ccc-1 {
+  border-bottom: 1px solid #ccc;
+}
+/*******************border css ends****************************/
+
+/*text colors*/
+.ptextColor {
+  color: $primary-text-pink !important;
+}
+.clr-00-Opcty5{
+  color: rgba(0,0,0,0.5);
+}
 
 label {
   color: #4c4c4c;
@@ -576,5 +612,14 @@ label {
 
     }
   }
+}
+
+
+/*Radio button*/
+.mat-radio-inner-circle {
+  background-color: #a096ff;
+}
+.mat-radio-checked .mat-radio-outer-circle {
+  border-color: #a096ff
 }
 

@@ -1,0 +1,26 @@
+[
+  {
+    "name": "sibi",
+    "age": 22,
+    "id" : "A0012",
+    "type" : "Athlete",
+    "contact" : "+40 4654654654",
+    "email" : "david@gmail.com"
+  },
+  {
+    "name": "sibi",
+    "age": 22,
+    "id" : "A0012",
+    "type" : "Athlete",
+    "contact" : "+40 4654654654",
+    "email" : "david@gmail.com"
+  },
+  {
+    "name": "sibi",
+    "age": 22,
+    "id" : "A0012",
+    "type" : "Athlete",
+    "contact" : "+40 4654654654",
+    "email" : "david@gmail.com"
+  }
+]

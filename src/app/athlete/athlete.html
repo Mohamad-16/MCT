@@ -84,24 +84,19 @@
                 [loadingIndicator]="loading"
                 (page)='getMoreRecords($event)'>
 
-            <!--<ngx-datatable-column name="company" [width]="100">
-                <ng-template let-row="row" let-value="row.company" ngx-datatable-cell-template>
-                    {{row.company}}
-                </ng-template>
-            </ngx-datatable-column>-->
-            <ngx-datatable-column name="{{list.label}}" [width]="100" *ngFor="let list of columnList">
+            <ngx-datatable-column name="{{list.label}}" [width]="100" *ngFor="let list of columnList" >
                 <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'status'">
-                    <div [ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'"></div>
+                    <div [ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'" (click)="viewDetail(row)"></div>
                 </ng-template>
                 <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'activeInactive'">
-                          <ul class="statusclm">
+                          <ul class="statusclm" (click)="viewDetail(row)">
                               <li [ngClass]="row?.activeInactive == 'Active' ? 'userActive' : 'userInactive'"></li>
                               <li>{{row[list.key]}}</li>
                           </ul>
                 </ng-template>
 
                 <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key != 'activeInactive' &&  list.key != 'status'">
-                    {{row[list.key]}}
+                   <div (click)="viewDetail(row)">{{row[list.key]}}</div>
                 </ng-template>
             </ngx-datatable-column>
         </ngx-datatable>

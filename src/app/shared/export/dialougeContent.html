@@ -1,1 +1,45 @@
-<p> Hi, I'm a dialog! </p>
+<div class="exportDialougeContainer">
+    <div class="row mlr0 tab-container ">
+        <md-tab-group (selectChange)="onExprtTabChange()" [(selectedIndex)]="selectedTabIndx">
+            <md-tab>
+                <ng-template md-tab-label>
+                    Athelte Details
+                </ng-template>
+                <div class="row">
+                    <div class="col-md-4">
+                        PDF
+                    </div>
+                    <div class="col-md-4">
+                        Ms Excel
+                    </div>
+                    <div class="col-md-4">
+                        Numbers
+                    </div>
+                    <div class="col-md-4">
+                        <button>Download</button>
+                    </div>
+                </div>
+            </md-tab>
+            <md-tab>
+                <ng-template md-tab-label>
+                    Forms
+                </ng-template>
+                <div class="row">
+                    <div class="col-md-12">
+
+
+                        <md-radio-group name="more_options" [(ngModel)]="selectedForm"  fxLayout="column">
+                            <md-radio-button *ngFor="let season of downloadOption" name="more_options" [value]="season.value">
+                                {{season.label}}
+                            </md-radio-button>
+                        </md-radio-group>
+
+                    </div>
+                    <div class="col-md-4">
+                        <button>Download</button>
+                    </div>
+                </div>
+            </md-tab>
+        </md-tab-group>
+    </div>
+</div>

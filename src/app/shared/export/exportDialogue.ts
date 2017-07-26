@@ -1,13 +1,7 @@
 import { NgModule , Component , ViewChild , Output , ElementRef } from '@angular/core';
 import {CoreModule} from "../../core.module";
-import { MdDialogModule , MdDialog, MdDialogRef} from '@angular/material';
+import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
 
-
-@NgModule({
-    imports : [
-        MdDialogModule , CoreModule
-    ]
-})
 
 @Component({
     selector : "exportBtn",
@@ -17,6 +11,21 @@ import { MdDialogModule , MdDialog, MdDialogRef} from '@angular/material';
 
 export class ExportFile  {
 
+    dialogRef: MdDialogRef<JazzDialogComponent>;
+    lastCloseResult: string;
+    config: MdDialogConfig = {
+        disableClose: false,
+        width: '',
+        height: '',
+        position: {
+            top: '',
+            bottom: '',
+            left: '',
+            right: ''
+        }
+    };
+   // selectedTabIndx : number = 0;
+
     ngOnInit(){
 
     }
@@ -24,10 +33,11 @@ export class ExportFile  {
     constructor(public dialog: MdDialog){}
 
     openExportModel(){
-        let dialogRef = this.dialog.open(DialogOverviewExampleDialog);
-        /*dialogRef.afterClosed().subscribe(result => {
-
-        });*/
+        this.dialogRef = this.dialog.open(JazzDialogComponent, this.config);
+        this.dialogRef.afterClosed().subscribe(result => {
+            this.lastCloseResult = result;
+            this.dialogRef = null;
+        });
        console.log('triggerd model...')
     }
 }
@@ -37,4 +47,27 @@ export class ExportFile  {
     templateUrl: 'dialougeContent.html',
 })
 
-export class DialogOverviewExampleDialog {}
+export class JazzDialogComponent {
+    jazzMessage = 'Jazzy jazz jazz';
+    selectedTabIndx : number = 0;
+    selectedForm : string;
+    downloadOption : any = [
+        {
+        label : 'AASCF waiver / medical release & appearance form',
+        value : 'appearanceForm'
+    },
+        {
+            label : 'AASCF membership registration form',
+            value : 'registrationForm'
+        }
+    ]
+    constructor(public dialogRef: MdDialogRef <JazzDialogComponent> ) {}
+
+    onExprtTabChange(){
+        console.log(this.selectedTabIndx)
+    }
+
+    ngOnInit(){
+
+    }
+}

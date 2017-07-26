@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import {MapService} from '../services/errMapServices/errMapService';
 import {MESSAGES} from "../services/messages/messages.services";
 import {REGEX} from "../services/regx.service";
+import {JazzDialogComponent} from "../shared/export/exportDialogue";
 
 
 @Component({
@@ -174,6 +175,11 @@ export class AthleteComponent {
 
     exportFun(){
 
+    }
+
+    viewDetail(obj){
+        console.log('obj', obj);
+        this.router.navigate(['/atheleteDetail/'+obj.id]);
     }
 
 
