@@ -40,7 +40,7 @@ export class LoginComponent {
     loginFn(){
         if(this.validateLogin(0)){
             console.log('login succrss');
-            this.router.navigate(['/home']);
+            this.router.navigate(['/athelete']);
         }
     }
 

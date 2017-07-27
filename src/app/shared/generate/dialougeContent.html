@@ -1,0 +1,18 @@
+<span class="generate-dialouge">
+    <div class="row mlr0 dialouge-header">
+    <div class="col-md-12 ptb10">
+        <span class="dialouge-title font-w-500">Generate</span>
+    </div>
+</div>
+<div class="row mlr0 dialouge-body mtb15">
+    <div class="col-md-6 dis-table" (click)="selectedForm = 1">
+        <p class="options font-13" [ngClass]="selectedForm == 1 ? 'active' : ''">AASCF membership registrationform</p>
+    </div>
+    <div class="col-md-6 dis-table" (click)="selectedForm = 2">
+        <p class="options font-13" [ngClass]="selectedForm == 2 ? 'active' : ''">AASCF waiver/ Medical release & appearance form</p>
+    </div>
+</div>
+    <div class="row mlr15 mb15">
+        <button class="bnt-generate">Download</button>
+    </div>
+</span>

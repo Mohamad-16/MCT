@@ -1,7 +1,7 @@
 import { NgModule , Component , ViewChild , Output , ElementRef } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { MdIconModule, MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule, MdMenuModule ,MdSelectModule , MdDialogModule } from '@angular/material';
+import { MdIconModule, MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule, MdMenuModule ,MdSelectModule , MdDialogModule , MdChipsModule} from '@angular/material';
 import { FlexLayoutModule } from '@angular/flex-layout';
 import { FormsModule } from '@angular/forms';
 import { DatepickerModule } from 'angular2-material-datepicker';
@@ -25,7 +25,8 @@ import { DatepickerModule } from 'angular2-material-datepicker';
         MdSelectModule,
         FormsModule,
         DatepickerModule,
-        MdDialogModule
+        MdDialogModule,
+        MdChipsModule
     ],
     declarations: [ ]
 })

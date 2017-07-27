@@ -6,6 +6,7 @@ import {REGEX} from "../services/regx.service";
 import {JazzDialogComponent} from "../shared/export/exportDialogue";
 
 
+
 @Component({
     selector : 'atheleteDetail',
     templateUrl : './athleteDetail.html',
@@ -20,7 +21,8 @@ export class AthleteDetailComponent {
     totalCount:number = 0;
     filterQuery:any;
     metaJsonfile : any;
-    metaColumnList : any
+    metaColumnList : any;
+    dte_dob : any ;
     count = 0;
     rows = [];
     drawAgain : boolean  = false;
@@ -34,8 +36,15 @@ export class AthleteDetailComponent {
             label : 'Inactive',
             value : 'inactive'
         }
-    ]
-
+    ];
+    tabListArr : any = ['Family Unit', 'Teams' , 'Classes' , 'Attendance' , 'Upcoming Events' , 'Absence Requests' , 'Injury Report'];
+    athleteDetail : any;
+    availableColors = [
+        { name: 'none', color: '' },
+        { name: 'Primary', color: 'primary' },
+        { name: 'Accent', color: 'accent' },
+        { name: 'Warn', color: 'warn' }
+    ];
     constructor( private router: Router){
         this.errorMap = new MapService();
     }
@@ -45,11 +54,14 @@ export class AthleteDetailComponent {
             'assets/data/athleteDetail/familyUnit.json',
             'assets/data/athleteDetail/teams.json',
             'assets/data/athleteDetail/classes.json',
-            'assets/data/athlete/deactivationReq.json',
-            'assets/data/athlete/injuryReport.json'
+            'assets/data/athleteDetail/attendance.json',
+            'assets/data/athleteDetail/upcomingEvents.json',
+            'assets/data/athleteDetail/absenceRequest.json',
+            'assets/data/athleteDetail/injuryReport.json',
         ];
-
-        this.metaColumnList = [{
+        this.athleteDetail = {};
+        this.metaColumnList = [
+            {
             mycolumn : [
                 {
                     label: '#',
@@ -118,15 +130,172 @@ export class AthleteDetailComponent {
                         key:'deleteAction'
                     },
                 ]
+            },
+            {
+                mycolumn : [
+                    {
+                        label: '#',
+                        key:'setindex'
+                    },
+                    {
+                        label: 'ID',
+                        key:'id'
+                    }, {
+                        label: 'Event Name',
+                        key:'eventName'
+                    },
+                    {
+                        label: 'Team Name',
+                        key:'teamName'
+                    },
+                    {
+                        label: 'Type',
+                        key:'type'
+                    },
+                    {
+                        label: 'Date',
+                        key:'dte'
+                    },
+                    {
+                        label: 'Status',
+                        key:'statusAction'
+                    },
+                ]
+            },
+            {
+                mycolumn : [
+                    {
+                        label: '#',
+                        key:'setindex'
+                    },
+                    {
+                        label: 'ID',
+                        key:'id'
+                    },
+                    {
+                        label: 'Date',
+                        key:'dte'
+                    },
+                    {
+                        label: 'Event Name',
+                        key:'eventName'
+                    },
+                    {
+                        label: 'Type',
+                        key:'type'
+                    },
+                    {
+                        label: 'Team Name',
+                        key:'teamName'
+                    },
+                    {
+                        label: '',
+                        key:'moreAcion'
+                    },
+                ]
+            },
+            {
+                mycolumn : [
+                    {
+                        label: '#',
+                        key:'setindex'
+                    },
+                    {
+                        label: 'ID',
+                        key:'id'
+                    },
+                    {
+                        label: 'From',
+                        key:'fDte'
+                    },
+                    {
+                        label: 'To',
+                        key:'toDte'
+                    },
+                    {
+                        label: 'Notes',
+                        key:'notes'
+                    },
+                    {
+                        label: 'Coach Remark',
+                        key:'coachRemark'
+                    },
+                    {
+                        label: 'Status',
+                        key:'status'
+                    },
+                ]
+            },
+            {
+                mycolumn : [
+                    {
+                        label: '#',
+                        key:'setindex'
+                    },
+                    {
+                        label: 'ID2',
+                        key:'id'
+                    }, {
+                        label: 'Injuiry Date',
+                        key:'injuryDte'
+                    },
+                    {
+                        label: 'Submitted By',
+                        key:'createdby'
+                    },
+                ]
             }
         ]
-
         this.getInitialData();
     }
 
     getInitialData(){
+        this.getAtheleteDetail();
         this.athleteDetailTabChange();
     }
+
+    getAtheleteDetail(){
+        this.athleteDetail = {
+            "id" : "A00234",
+            "fname": "John",
+            "lname" : "Deo",
+            "sex" : "female",
+            "isVerified":true ,
+            "userStatus" : "active",
+            "contactNumb" : "04600001200",
+            "DOB" : "12/2/1996",
+            "age" : "20",
+            "billingMailId" : "john@gmail.com",
+            "address1" : "ALPURRURULAM",
+            "address2" : "NT",
+            "suburb" : "UARBRY, NSW",
+            "state" : "QLD",
+            "postCode" : "4825",
+            "mappedLocation" : [{"id" : "1", "value" : "sydney"} , {"id" : "2", "value" : "Melbourne"}, {"id" : "3", "value" : "Brisbane"}],
+            "illness" : "",
+            "injuries" : "",
+            "contacts" : [{
+                "fname" : "Abaram",
+                "lname" : "Deo",
+                "emailId" : "abraham@gmail.com",
+                "mNumber" : { "code" : "+61" , "number" : "454545485"},
+                "isPrimary" : true,
+                "contactType" : "Parent"
+            }, {
+                "fname" : "Abaram",
+                "lname" : "Deo",
+                "emailId" : "abraham@gmail.com",
+                "mNumber" : { "code" : "+61" , "number" : "454545485"},
+                "isPrimary" : false,
+                "contactType" : "Parent"
+            } ],
+            "isDeactivaeReq" : true,
+            "deactivateReason" : "I would like to take a break .."
+        }
+        this.dte_dob = new Date(this.athleteDetail.DOB);
+    }
+
+
 
 
     athleteDetailTabChange(){
@@ -204,6 +373,36 @@ export class AthleteDetailComponent {
 
     deleteAction(key, indx){
             console.log('key, indx', key, indx)
+    }
+
+    calculateAge(){
+        console.log('dte_dob', this.dte_dob);
+        var dateOfBirth = new Date(this.dte_dob);
+        var dateToCalculate = new Date();
+        var calculateYear = dateToCalculate.getFullYear();
+        var calculateMonth = dateToCalculate.getMonth();
+        var calculateDay = dateToCalculate.getDate();
+
+        var birthYear = dateOfBirth.getFullYear();
+        var birthMonth = dateOfBirth.getMonth();
+        var birthDay = dateOfBirth.getDate();
+
+        var age = calculateYear - birthYear;
+        var ageMonth = calculateMonth - birthMonth;
+        var ageDay = calculateDay - birthDay;
+        var gotAge;
+
+        if (ageMonth < 0 || (ageMonth == 0 && ageDay < 0)) {
+            age = age - 1;
+        }
+        console.log('calculateAge', age)
+        this.athleteDetail.age = age;
+    }
+
+
+    removeLocation(indx , locationId){
+        console.log('indx , locationId' , indx , locationId);
+        this.athleteDetail.mappedLocation.splice(indx , 1);
     }
 
 

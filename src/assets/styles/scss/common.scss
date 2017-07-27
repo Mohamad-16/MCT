@@ -129,6 +129,10 @@ i.fa {
   margin-top: 12px;
   margin-bottom: 12px;
 }
+.mtb15 {
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
 .mt20{
   margin-top: 20px;
 }
@@ -364,6 +368,10 @@ i.fa {
   padding-bottom:35px !important;
 
 }
+.ptb7{
+  padding-top: 7px !important;
+  padding-bottom: 7px !important;
+}
 .ptb10{
   padding-top: 10px !important;
   padding-bottom: 10px !important;
@@ -375,6 +383,10 @@ i.fa {
 .ptb20{
   padding-top: 20px !important;
   padding-bottom: 20px !important;
+}
+.ptb30 {
+  padding-top: 30px !important;
+  padding-bottom: 30px !important;
 }
 .ptb5{
   padding-top: 5px !important;
@@ -457,6 +469,11 @@ i.fa {
 .width75 {
   width : 75% !important;
 }
+.height-90 {
+  height: 90px !important;
+}
+
+
 
 
 /*******************Position css****************************/
@@ -507,21 +524,68 @@ a.noHover:hover {
 .font-13 {
   font-size: 13px !important;
 }
+.font-15 {
+  font-size: 15px !important;
+}
+.font-w-500 {
+  font-weight: 500 !important;
+}
 /*******************font css ends****************************/
 
 /*******************border css****************************/
 .brdr-btm-ccc-1 {
   border-bottom: 1px solid #ccc;
 }
+.brdr-rds-15 {
+  border-radius: 15px;
+}
+.brdr-primary-btn {
+  border: 1px solid #e1e1e1;
+}
+
 /*******************border css ends****************************/
 
-/*text colors*/
-.ptextColor {
+/*text colors and bgs*/
+.ptextColor , .clr-primary {
   color: $primary-text-pink !important;
+}
+.color-W {
+  color: #ffffff !important;
 }
 .clr-00-Opcty5{
   color: rgba(0,0,0,0.5);
 }
+.clr-blck-opcty7{
+  color: rgba(0,0,0,0.7);
+}
+
+
+
+.clr-fff {
+  color: #fff !important;
+}
+.clr-000 {
+  color: #000000 !important;
+}
+
+.primaryBg {
+  background-color: $primarybg !important;
+}
+
+.danger-clr {
+  color: $inActiveColor;
+}
+.danger-bg {
+  background-color: $inActiveColor;
+}
+.active-clr {
+  color: $activeColor;
+}
+.active-bg {
+  background-color: $activeColor;
+}
+
+/*text colors and bgs*/
 
 label {
   color: #4c4c4c;
@@ -621,5 +685,52 @@ label {
 }
 .mat-radio-checked .mat-radio-outer-circle {
   border-color: #a096ff
+}
+
+.mat-dialog-container {
+  padding: 0px !important;
+}
+
+.dialouge-header {
+  height: 52px;
+  background-color: #fafafa;
+  .dialouge-title {
+    opacity: 0.54;
+    color: #151515;
+    font-family: Roboto;
+    font-size: 15px;
+    font-weight: 300;
+  }
+}
+
+.generate-dialouge {
+  .dialouge-body {
+    .options {
+      border:1px solid #ccc;
+      min-height: 100px;
+      max-height: 100px;
+      height: 100px;
+      display: table-cell;
+      vertical-align: middle;
+      text-align: center;
+      &.active {
+        border: 2px solid #9999ff;
+      }
+    }
+  }
+  .bnt-generate {
+    color: #ffffff;
+    border-radius: 15px;
+    border: 1px solid #e1e1e1;
+    padding: 5px 25px;
+    background-color: #39b54a;
+  }
+}
+
+.markPrimary-dialouge {
+  color: rgb(0,174,255);
+  font-family: Roboto;
+  font-size: 13px;
+  font-weight: 400;
 }
 

@@ -1,0 +1,11 @@
+.dialouge-body {
+  .options {
+    border:1px solid #ccc;
+    &.active {
+      border: 2px solid #9999ff;
+    }
+  }
+}
+.dialouge-body {
+  background-color: blue;
+}
