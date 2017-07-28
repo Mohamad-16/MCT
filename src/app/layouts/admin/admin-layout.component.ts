@@ -95,5 +95,10 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     }
   }
 
+  signOut(){
+    localStorage.clear();
+    this.router.navigate(['']);
+  }
+
 
 }

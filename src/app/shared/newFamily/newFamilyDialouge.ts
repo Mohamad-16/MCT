@@ -49,5 +49,12 @@ export class NewFamilyModelDialoueComponet {
 
     constructor(public dialogRef: MdDialogRef <NewFamilyModelDialoueComponet> ) {}
 
+    cancel(){
+        this.dialogRef.close();
+    }
+
+    save(){
+        this.dialogRef.close();
+    }
 
 }

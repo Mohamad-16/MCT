@@ -60,14 +60,17 @@ export class JazzDialogComponent {
             label : 'AASCF membership registration form',
             value : 'registrationForm'
         }
-    ]
+    ];
+    selectedOption : number;
     constructor(public dialogRef: MdDialogRef <JazzDialogComponent> ) {}
 
     onExprtTabChange(){
         console.log(this.selectedTabIndx)
     }
 
-    ngOnInit(){
+    ngOnInit(){ }
 
+    downloadFun(){
+        this.dialogRef.close();
     }
 }

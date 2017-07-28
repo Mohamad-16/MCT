@@ -1,4 +1,5 @@
 .loginContainer {
+  font-family: Avenir;
   position: relative;
   height: 100%;
   .leftPan {
@@ -19,6 +20,24 @@
 }
 
 .btnLoginOut {
-  background-color: #5C9BF2;
+  font-family: Avenir;
+  border-radius: 21px;
+  background-color: #9999ff;
   color: #fff;
+}
+
+.logintext {
+  color: rgba(0,0,0,0.87);
+  font-family: Avenir;
+  font-size: 13px;
+  font-weight: 300;
+}
+
+.fpass {
+  opacity: 0.87;
+  color: #494949;
+  font-family: Avenir;
+  font-size: 13px;
+  font-weight: 400;
+
 }

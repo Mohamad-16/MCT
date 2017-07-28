@@ -1,105 +1,105 @@
 <div class="myChreesTribContainer">
-    <div class="row mlr0 tab-container ">
+    <div class="atheleteContainer">
+        <div class="row mlr0 tab-container ">
 
-        <md-tab-group (selectChange)="onChangeTab()" [(selectedIndex)]="selectedTabIndx">
-            <md-tab>
-                <ng-template md-tab-label>
-                    Pending Request
-                </ng-template>
-            </md-tab>
-            <md-tab>
-                <ng-template md-tab-label>
-                    Active
-                </ng-template>
-            </md-tab>
-            <md-tab>
-                <ng-template md-tab-label>
-                    Rejected
-                </ng-template>
-            </md-tab>
-            <md-tab>
-                <ng-template md-tab-label>
-                    Deactivation Requests
-                </ng-template>
-            </md-tab>
-            <md-tab>
-                <ng-template md-tab-label>
-                    Injury Report
-                </ng-template>
-            </md-tab>
-        </md-tab-group>
+            <md-tab-group (selectChange)="onChangeTab()" [(selectedIndex)]="selectedTabIndx">
+                <md-tab>
+                    <ng-template md-tab-label>
+                        Pending Request
+                    </ng-template>
+                </md-tab>
+                <md-tab>
+                    <ng-template md-tab-label>
+                        Active
+                    </ng-template>
+                </md-tab>
+                <md-tab>
+                    <ng-template md-tab-label>
+                        Rejected
+                    </ng-template>
+                </md-tab>
+                <md-tab>
+                    <ng-template md-tab-label>
+                        Deactivation Requests
+                    </ng-template>
+                </md-tab>
+                <md-tab>
+                    <ng-template md-tab-label>
+                        Injury Report
+                    </ng-template>
+                </md-tab>
+            </md-tab-group>
 
-        <div class=" col-md-12 search-container">
-            <form class="" novalidate>
-                <div class="row">
-                    <div class="col-xs-4 mt15 srchText">
-                        <div class="form-group">
-                            <md-icon role="img" class="material-icons mat-icon" aria-label="search">search</md-icon>
-                            <input type="text"   class="form-control dark_input" placeholder="Search" />
-                        </div>
-                    </div>
-                    <div class="col-xs-6 mt15">
-                        <div class="row mlr0">
-                            <div class="col-xs-5">
-                                <div class="form-group">
-                                    <span class="label-datepicker">From</span>
-                                    <material-datepicker (onSelect)="dateFilter('frmDte')" [placeholder] = "''" [style]="'border-radius: 4px;'" ></material-datepicker>
-                                   <!-- <input type="text"   class="form-control dark_input"  />-->
-                                </div>
-                            </div>
-                            <div class="col-xs-5">
-                                <div class="form-group">
-                                    <span class="label-datepicker">To</span>
-                                    <material-datepicker (onSelect)="dateFilter('toDte')" [placeholder] = "''"></material-datepicker>
-                                </div>
-                            </div>
-                            <div class="col-xs-2">
-                                <button class="goBtn" (click)="doFilter()">Go</button>
+            <div class=" col-md-12 search-container">
+                <form class="" novalidate>
+                    <div class="row">
+                        <div class="col-xs-4 mt15 srchText">
+                            <div class="form-group">
+                                <md-icon role="img" class="material-icons mat-icon" aria-label="search">search</md-icon>
+                                <input type="text"   class="form-control dark_input" placeholder="Search" />
                             </div>
                         </div>
+                        <div class="col-xs-6 mt15">
+                            <div class="row mlr0">
+                                <div class="col-xs-5">
+                                    <div class="form-group">
+                                        <span class="label-datepicker">From</span>
+                                        <material-datepicker (onSelect)="dateFilter('frmDte')" [placeholder] = "''" [style]="'border-radius: 4px;'" ></material-datepicker>
+                                        <!-- <input type="text"   class="form-control dark_input"  />-->
+                                    </div>
+                                </div>
+                                <div class="col-xs-5">
+                                    <div class="form-group">
+                                        <span class="label-datepicker">To</span>
+                                        <material-datepicker (onSelect)="dateFilter('toDte')" [placeholder] = "''"></material-datepicker>
+                                    </div>
+                                </div>
+                                <div class="col-xs-2">
+                                    <button class="goBtn" (click)="doFilter()">Go</button>
+                                </div>
+                            </div>
 
-                    </div>
-                    <div class="col-xs-2 mt15">
-                        <exportBtn>
-                            <button class="exportBtn">Export</button>
-                        </exportBtn>
+                        </div>
+                        <div class="col-xs-2 mt15">
+                            <exportBtn>
+                                <button class="exportBtn">Export</button>
+                            </exportBtn>
 
+                        </div>
                     </div>
-                </div>
-            </form>
+                </form>
+            </div>
+        </div>
+        <div class="row mlr0 table-container" *ngIf="drawAgain">
+            <ngx-datatable
+                    class="material"
+                    [columnMode]="'force'"
+                    [headerHeight]="50"
+                    [footerHeight]="50"
+                    [rowHeight]="'auto'"
+                    [rows]="rows"
+                    [externalPaging]="true"
+                    [count]="totalCount"
+                    [limit]="filterQuery.limit"
+                    [loadingIndicator]="loading"
+                    (page)='getMoreRecords($event)'>
+
+                <ngx-datatable-column name="{{list.label}}" [width]="100" *ngFor="let list of columnList" >
+                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'status'">
+                        <div [ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'" (click)="viewDetail(row)"></div>
+                    </ng-template>
+                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'activeInactive'">
+                        <ul class="statusclm" (click)="viewDetail(row)">
+                            <li [ngClass]="row?.activeInactive == 'Active' ? 'userActive' : 'userInactive'"></li>
+                            <li>{{row[list.key]}}</li>
+                        </ul>
+                    </ng-template>
+
+                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key != 'activeInactive' &&  list.key != 'status'">
+                        <div (click)="viewDetail(row)">{{row[list.key]}}</div>
+                    </ng-template>
+                </ngx-datatable-column>
+            </ngx-datatable>
         </div>
     </div>
-
-    <div class="row mlr0 table-container" *ngIf="drawAgain">
-        <ngx-datatable
-                class="material"
-                [columnMode]="'force'"
-                [headerHeight]="50"
-                [footerHeight]="50"
-                [rowHeight]="'auto'"
-                [rows]="rows"
-                [externalPaging]="true"
-                [count]="totalCount"
-                [limit]="filterQuery.limit"
-                [loadingIndicator]="loading"
-                (page)='getMoreRecords($event)'>
-
-            <ngx-datatable-column name="{{list.label}}" [width]="100" *ngFor="let list of columnList" >
-                <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'status'">
-                    <div [ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'" (click)="viewDetail(row)"></div>
-                </ng-template>
-                <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'activeInactive'">
-                          <ul class="statusclm" (click)="viewDetail(row)">
-                              <li [ngClass]="row?.activeInactive == 'Active' ? 'userActive' : 'userInactive'"></li>
-                              <li>{{row[list.key]}}</li>
-                          </ul>
-                </ng-template>
-
-                <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key != 'activeInactive' &&  list.key != 'status'">
-                   <div (click)="viewDetail(row)">{{row[list.key]}}</div>
-                </ng-template>
-            </ngx-datatable-column>
-        </ngx-datatable>
-    </div>
-
 </div>

@@ -1,3 +1,27 @@
+.loginContainer {
+  .mat-indigo {
+    background: url("../../assets/cheerTribeImages/loginBckImg.png"), no-repeat;
+    -webkit-background-size: cover;
+    background-size: cover;
+    width: 100%;
+    height: 100%;
+  }
+  .session-content {
+    background-color: rgba(153,153,255,0.93);
+  }
+  .mat-card {
+    border-radius: 4px !important;
+  }
+  .mat-card-content {
+    border-radius: 4px !important;
+    background-color: #eeeeee
+  }
+  .form-control {
+    border: 1px solid #e1e1e1;
+  }
+}
+
+
 .cursorPt {
   cursor : pointer !important;
 }
@@ -505,7 +529,12 @@ i.fa {
 .vAlign-bottom {
   vertical-align: bottom !important;
 }
-
+.dis-flex {
+  display: flex;
+}
+.align-center {
+  align-items: center;
+}
 /*******************Display css ends****************************/
 /*******************color  css ****************************/
 .color-normal {
@@ -520,6 +549,9 @@ a.noHover:hover {
 /*******************font css****************************/
 .font-24 {
   font-size: 24px !important;
+}
+.font-35 {
+  font-size: 35px !important;
 }
 .font-13 {
   font-size: 13px !important;
@@ -725,6 +757,9 @@ label {
     padding: 5px 25px;
     background-color: #39b54a;
   }
+  .checkBoxs {
+
+  }
 }
 
 .markPrimary-dialouge {
@@ -734,3 +769,61 @@ label {
   font-weight: 400;
 }
 
+.bnt-generate {
+  color: #ffffff;
+  border-radius: 15px;
+  border: 1px solid #e1e1e1;
+  padding: 5px 25px;
+  background-color: #39b54a;
+}
+
+.example-radio-group {
+  display: inline-flex;
+  flex-direction: column;
+}
+
+.example-radio-button {
+  margin: 5px;
+}
+
+.example-selected-value {
+  margin: 15px 0;
+}
+
+.downloadOptions {
+  width: 200px;
+  height: 130px;
+  border: 1px solid #ccc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  span {
+    display: block;
+  }
+
+  &.active {
+    border: 2px solid blue;
+  }
+
+  &:not(:first-child){
+    margin-left: 15px;
+  }
+
+}
+
+input.datepicker__input {
+  display: block;
+  width: 100%;
+  height: 34px;
+  padding: 6px 12px;
+  font-size: 14px;
+  line-height: 1.42857143;
+  color: #555;
+  background-color: #fff;
+  background-image: none;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075);
+  transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
+}

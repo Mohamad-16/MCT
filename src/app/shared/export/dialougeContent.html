@@ -5,18 +5,34 @@
                 <ng-template md-tab-label>
                     Athelte Details
                 </ng-template>
-                <div class="row">
-                    <div class="col-md-4">
-                        PDF
+                <div class="row mlr0 pad15">
+                    <div class="col-md-4 downloadOptions" (click)="selectedOption = 1" [ngClass]="selectedOption == 1 ? 'active' : ''">
+                        <span>
+                            <i class="fa fa-file-pdf-o font-35" aria-hidden="true"></i>
+                        </span>
+                            <span class="font-15 mt20">  PDF</span>
                     </div>
-                    <div class="col-md-4">
-                        Ms Excel
+                    <div class="col-md-4 downloadOptions" (click)="selectedOption = 2" [ngClass]="selectedOption == 2 ? 'active' : ''">
+                        <span>
+                            <i class="fa fa-file-excel-o font-35" aria-hidden="true"></i>
+                        </span>
+                        <span class="font-15 mt20"> Ms Excel</span>
+
                     </div>
-                    <div class="col-md-4">
-                        Numbers
+                    <div class="col-md-4 downloadOptions " (click)="selectedOption = 3" [ngClass]="selectedOption == 3 ? 'active' : ''">
+                        <span>
+                            <i class="fa fa-line-chart font-35" aria-hidden="true"></i>
+                        </span>
+                        <span class="font-15 mt20">
+                            Numbers
+                        </span>
+
                     </div>
+
+                </div>
+                <div class="row mlr0 pb15">
                     <div class="col-md-4">
-                        <button>Download</button>
+                        <button class="bnt-generate" (click)="downloadFun()">Download</button>
                     </div>
                 </div>
             </md-tab>
@@ -24,19 +40,17 @@
                 <ng-template md-tab-label>
                     Forms
                 </ng-template>
-                <div class="row">
-                    <div class="col-md-12">
-
-
-                        <md-radio-group name="more_options" [(ngModel)]="selectedForm"  fxLayout="column">
-                            <md-radio-button *ngFor="let season of downloadOption" name="more_options" [value]="season.value">
+                <div class="row mlr0 pad15 checkBoxs">
+                    <div class="col-md-12 mb15">
+                        <md-radio-group name="more_options" class="example-radio-group" [(ngModel)]="selectedForm"  fxLayout="column">
+                            <md-radio-button class="example-radio-button" *ngFor="let season of downloadOption" name="more_options" [value]="season.value">
                                 {{season.label}}
                             </md-radio-button>
                         </md-radio-group>
 
                     </div>
                     <div class="col-md-4">
-                        <button>Download</button>
+                        <button class="bnt-generate" (click)="downloadFun()">Download</button>
                     </div>
                 </div>
             </md-tab>

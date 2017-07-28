@@ -6,6 +6,7 @@ import {MESSAGES} from "../services/messages/messages.services";
 import {REGEX} from "../services/regx.service";
 
 
+
 @Component({
     selector : 'app-login',
     templateUrl : './login.component.html',
@@ -17,8 +18,9 @@ export class LoginComponent {
     forgot : any;
     showLogin : boolean = true;
     errorMap : any;
+    public form: FormGroup;
 
-    constructor( private router: Router){
+    constructor( private fb: FormBuilder, private router: Router){
         this.errorMap = new MapService();
     }
 
@@ -31,6 +33,10 @@ export class LoginComponent {
         this.forgot = {
             emailId : ''
         }
+
+        this.form = this.fb.group ( {
+            uname: [null , Validators.compose ( [ Validators.required ] )] , password: [null , Validators.compose ( [ Validators.required ] )]
+        } );
 
         /* this.form = this.fb.group ( {
              uname: [null , Validators.compose ( [ Validators.required ] )] , password: [null , Validators.compose ( [ Validators.required ] )]

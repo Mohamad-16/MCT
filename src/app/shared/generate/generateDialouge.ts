@@ -51,6 +51,8 @@ export class GenerateDialoueComponet {
 
     constructor(public dialogRef: MdDialogRef <GenerateDialoueComponet> ) {}
 
-
+    downloadFun(){
+        this.dialogRef.close();
+    }
 
 }
