@@ -40,18 +40,24 @@ export class AthleteComponent {
         this.columnList=[
             {
                 label: '#',
-                key:'setindex'
+                key:'setindex',
+                width : 10
             },
             {
                 label: 'ID',
-                key:'id'
+                key:'id',
+                width : 40
+            },
+            {
+                label: 'Name',
+                key:'name'
             },
             {
                 label: 'Contact',
                 key:'contact'
             },
             {
-                label: 'primary Parent',
+                label: 'Primary Parent',
                 key:'primaryParent'
             },
             {
@@ -59,12 +65,12 @@ export class AthleteComponent {
                 key:'pContact'
             },
             {
-                label: 'Emergency Contact Name',
+                label: 'Emg Contact Name',
                 key:'emergencyContactName'
             },
 
             {
-                label: 'Emergency Contact',
+                label: 'Emg Contact',
                 key:'emergencyContact'
             },
             {
@@ -73,7 +79,8 @@ export class AthleteComponent {
             },
             {
                 label: 'Status',
-                key:'status'
+                key:'status',
+                width : 30
             },
             {
                 label: 'Active/Inactive',

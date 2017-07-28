@@ -6,7 +6,7 @@
                     Athelte Details
                 </ng-template>
                 <div class="row mlr0 pad15">
-                    <div class="col-md-4 downloadOptions" (click)="selectedOption = 1" [ngClass]="selectedOption == 1 ? 'active' : ''">
+                    <!--<div class="col-md-4 downloadOptions" (click)="selectedOption = 1" [ngClass]="selectedOption == 1 ? 'active' : ''">
                         <span>
                             <i class="fa fa-file-pdf-o font-35" aria-hidden="true"></i>
                         </span>
@@ -27,12 +27,18 @@
                             Numbers
                         </span>
 
-                    </div>
+                    </div>-->
+                    <md-radio-group name="form_options" class="example-radio-group" [(ngModel)]="selectedForm1"  fxLayout="column">
+                        <md-radio-button class="example-radio-button" *ngFor="let season of formOption" name="form_options" [value]="season.value">
+                            {{season.label}}
+                        </md-radio-button>
+                    </md-radio-group>
+                <!--</div>-->
 
                 </div>
-                <div class="row mlr0 pb15">
-                    <div class="col-md-4">
-                        <button class="bnt-generate" (click)="downloadFun()">Download</button>
+                <div class="row mlr0">
+                    <div class="col-md-12 model-footer brdr-top-ccc-1 pad15 mlr0">
+                        <button class="bnt-generate pull-right" (click)="downloadFun()">Download</button>
                     </div>
                 </div>
             </md-tab>
@@ -40,17 +46,16 @@
                 <ng-template md-tab-label>
                     Forms
                 </ng-template>
-                <div class="row mlr0 pad15 checkBoxs">
-                    <div class="col-md-12 mb15">
+                <div class="row mlr0 checkBoxs">
+                    <div class="col-md-12 pad15">
                         <md-radio-group name="more_options" class="example-radio-group" [(ngModel)]="selectedForm"  fxLayout="column">
                             <md-radio-button class="example-radio-button" *ngFor="let season of downloadOption" name="more_options" [value]="season.value">
                                 {{season.label}}
                             </md-radio-button>
                         </md-radio-group>
-
                     </div>
-                    <div class="col-md-4">
-                        <button class="bnt-generate" (click)="downloadFun()">Download</button>
+                    <div class="col-md-12 model-footer brdr-top-ccc-1 pad15 mlr0">
+                        <button class="bnt-generate pull-right" (click)="downloadFun()">Download</button>
                     </div>
                 </div>
             </md-tab>

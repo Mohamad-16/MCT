@@ -37,7 +37,7 @@ export class AthleteDetailComponent {
             value : 'inactive'
         }
     ];
-    tabListArr : any = ['Family Unit', 'Teams' , 'Classes' , 'Attendance' , 'Upcoming Events' , 'Absence Requests' , 'Injury Report'];
+    tabListArr : any = ['Family Unit', 'Teams' , 'Classes' , 'Attendance' , 'Upcoming Events' , 'Absence Requests'];
     athleteDetail : any;
     availableColors = [
         { name: 'none', color: '' },
@@ -65,11 +65,13 @@ export class AthleteDetailComponent {
             mycolumn : [
                 {
                     label: '#',
-                    key:'setindex'
+                    key:'setindex',
+                    width : 10
                 },
                 {
                     label: 'ID',
-                    key:'id'
+                    key:'id',
+                    width : 40
                 },
                 {
                     label: 'Name',
@@ -89,7 +91,8 @@ export class AthleteDetailComponent {
                 },
                 {
                     label: 'Action',
-                    key:'deleteAction'
+                    key:'deleteAction',
+                    width : 30
                 },
             ]
         },
@@ -97,18 +100,21 @@ export class AthleteDetailComponent {
                 mycolumn : [
                     {
                         label: '#',
-                        key:'setindex'
+                        key:'setindex',
+                        width : 10
                     },
                     {
-                        label: 'ID2',
-                        key:'id'
+                        label: 'ID',
+                        key:'id',
+                        width : 30
                     }, {
                         label: 'Team Name',
                         key:'name'
                     },
                     {
                         label: 'Action',
-                        key:'deleteAction'
+                        key:'deleteAction',
+                        width : 30
                     },
                 ]
             },
@@ -116,18 +122,21 @@ export class AthleteDetailComponent {
                 mycolumn : [
                     {
                         label: '#',
-                        key:'setindex'
+                        key:'setindex',
+                        width : 10
                     },
                     {
-                        label: 'ID2',
-                        key:'id'
+                        label: 'ID',
+                        key:'id',
+                        width : 30
                     }, {
                         label: 'Class Name',
                         key:'name'
                     },
                     {
                         label: 'Action',
-                        key:'deleteAction'
+                        key:'deleteAction',
+                        width : 30
                     },
                 ]
             },
@@ -135,11 +144,13 @@ export class AthleteDetailComponent {
                 mycolumn : [
                     {
                         label: '#',
-                        key:'setindex'
+                        key:'setindex',
+                        width : 10
                     },
                     {
                         label: 'ID',
-                        key:'id'
+                        key:'id',
+                        width : 50
                     }, {
                         label: 'Event Name',
                         key:'eventName'
@@ -158,7 +169,8 @@ export class AthleteDetailComponent {
                     },
                     {
                         label: 'Status',
-                        key:'statusAction'
+                        key:'status',
+                        width : 50
                     },
                 ]
             },
@@ -166,11 +178,13 @@ export class AthleteDetailComponent {
                 mycolumn : [
                     {
                         label: '#',
-                        key:'setindex'
+                        key:'setindex',
+                        width : 5
                     },
                     {
                         label: 'ID',
-                        key:'id'
+                        key:'id',
+                        width : 30
                     },
                     {
                         label: 'Date',
@@ -190,7 +204,8 @@ export class AthleteDetailComponent {
                     },
                     {
                         label: '',
-                        key:'moreAcion'
+                        key:'moreAcion',
+                        width : 30
                     },
                 ]
             },
@@ -198,11 +213,13 @@ export class AthleteDetailComponent {
                 mycolumn : [
                     {
                         label: '#',
-                        key:'setindex'
+                        key:'setindex',
+                        width : 5
                     },
                     {
                         label: 'ID',
-                        key:'id'
+                        key:'id',
+                        width : 30
                     },
                     {
                         label: 'From',
@@ -222,7 +239,8 @@ export class AthleteDetailComponent {
                     },
                     {
                         label: 'Status',
-                        key:'status'
+                        key:'status',
+                        width : 30
                     },
                 ]
             },
@@ -230,11 +248,13 @@ export class AthleteDetailComponent {
                 mycolumn : [
                     {
                         label: '#',
-                        key:'setindex'
+                        key:'setindex',
+                        width : 5
                     },
                     {
-                        label: 'ID2',
-                        key:'id'
+                        label: 'ID',
+                        key:'id',
+                        width : 30
                     }, {
                         label: 'Injuiry Date',
                         key:'injuryDte'
@@ -275,22 +295,30 @@ export class AthleteDetailComponent {
             "illness" : "",
             "injuries" : "",
             "contacts" : [{
-                "fname" : "Abaram",
-                "lname" : "Deo",
-                "emailId" : "abraham@gmail.com",
+                "fname" : "Clare",
+                "lname" : "Ashley",
+                "emailId" : "Ashley@gmail.com",
                 "mNumber" : { "code" : "+61" , "number" : "454545485"},
                 "isPrimary" : true,
                 "contactType" : "Parent"
             }, {
-                "fname" : "Abaram",
-                "lname" : "Deo",
-                "emailId" : "abraham@gmail.com",
-                "mNumber" : { "code" : "+61" , "number" : "454545485"},
+                "fname" : "Sybill",
+                "lname" : "Martinez",
+                "emailId" : "Martinez@gmail.com",
+                "mNumber" : { "code" : "+61" , "number" : "23941429"},
                 "isPrimary" : false,
                 "contactType" : "Parent"
-            } ],
+            },
+                {
+                    "fname" : "Cathleen",
+                    "lname" : "Boyer",
+                    "emailId" : "Boyer@gmail.com",
+                    "mNumber" : { "code" : "+61" , "number" : "43733139"},
+                    "isPrimary" : false,
+                    "contactType" : "Emergency"
+                } ],
             "isDeactivaeReq" : true,
-            "deactivateReason" : "I would like to take a break .."
+            "deactivateReason" : "I would like to take a break"
         }
         this.dte_dob = new Date(this.athleteDetail.DOB);
     }

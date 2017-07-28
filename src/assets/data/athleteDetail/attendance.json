@@ -5,7 +5,7 @@
     "teamName" : "Sydney rockers",
     "type" : "Competition",
     "dte" : "2 Feb 2016",
-    "status" : "leave"
+    "status" : "Leave"
   },
   {
     "eventName": "S3 Special Training Exercise ",
@@ -13,7 +13,7 @@
     "teamName" : "Sydney rockers",
     "type" : "Class - Cheerleading",
     "dte" : "25 Jan 2016",
-    "status" : "absent"
+    "status" : "Absent"
   },
   {
     "eventName": "22nd Grand Championship ",
@@ -21,6 +21,6 @@
     "teamName" : "Sydney rockers",
     "type" : "Competition",
     "dte" : "2 Feb 2016",
-    "status" : "leave"
+    "status" : "Leave"
   }
 ]

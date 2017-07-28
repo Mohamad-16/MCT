@@ -15,8 +15,8 @@ export class ExportFile  {
     lastCloseResult: string;
     config: MdDialogConfig = {
         disableClose: false,
-        width: '',
         height: '',
+        width: '550px',
         position: {
             top: '',
             bottom: '',
@@ -51,6 +51,7 @@ export class JazzDialogComponent {
     jazzMessage = 'Jazzy jazz jazz';
     selectedTabIndx : number = 0;
     selectedForm : string;
+    selectedForm1 : string;
     downloadOption : any = [
         {
         label : 'AASCF waiver / medical release & appearance form',
@@ -59,6 +60,20 @@ export class JazzDialogComponent {
         {
             label : 'AASCF membership registration form',
             value : 'registrationForm'
+        }
+    ];
+    formOption : any = [
+        {
+            label : 'PDF',
+            value : 'pdf'
+        },
+        {
+            label : 'Ms Excel',
+            value : 'msExcel'
+        },
+        {
+            label : 'Numbers',
+            value : 'numbers'
         }
     ];
     selectedOption : number;

@@ -1,26 +1,26 @@
 [
   {
-    "name": "sibi",
+    "name": "Teagan Mathews",
     "age": 22,
     "id" : "A0012",
     "type" : "Athlete",
     "contact" : "+40 4654654654",
-    "email" : "david@gmail.com"
+    "email" : "Mathews@gmail.com"
   },
   {
-    "name": "sibi",
+    "name": "Tashya Zamora",
     "age": 22,
     "id" : "A0012",
     "type" : "Athlete",
     "contact" : "+40 4654654654",
-    "email" : "david@gmail.com"
+    "email" : "Zamora@gmail.com"
   },
   {
-    "name": "sibi",
+    "name": "Nadine Leach",
     "age": 22,
     "id" : "A0012",
     "type" : "Athlete",
     "contact" : "+40 4654654654",
-    "email" : "david@gmail.com"
+    "email" : "Leach@gmail.com"
   }
 ]

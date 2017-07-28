@@ -1,10 +1,10 @@
 @font-face {
   font-family: 'icomoon';
-  src:  url('fonts/icomoon.eot?vj5kvk');
-  src:  url('fonts/icomoon.eot?vj5kvk#iefix') format('embedded-opentype'),
-    url('fonts/icomoon.ttf?vj5kvk') format('truetype'),
-    url('fonts/icomoon.woff?vj5kvk') format('woff'),
-    url('fonts/icomoon.svg?vj5kvk#icomoon') format('svg');
+  src:  url('fonts/icomoon.eot?jczl99');
+  src:  url('fonts/icomoon.eot?jczl99#iefix') format('embedded-opentype'),
+    url('fonts/icomoon.ttf?jczl99') format('truetype'),
+    url('fonts/icomoon.woff?jczl99') format('woff'),
+    url('fonts/icomoon.svg?jczl99#icomoon') format('svg');
   font-weight: normal;
   font-style: normal;
 }
@@ -24,12 +24,26 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+.miconcloseX:before {
+  content: "\e908";
+}
+.miconselectDownArrow:before {
+  content: "\e909";
+}
+.miconaddContact:before {
+  content: "\e90a";
+  color: #99f;
+}
+.micondelete:before {
+  content: "\e90b";
+}
 .miconstatusInactive:before {
   content: "\e907";
   color: #fb3948;
 }
 .miconathlete:before {
   content: "\e900";
+  color: #99f;
 }
 .miconcalender1:before {
   content: "\e901";

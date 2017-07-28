@@ -1,6 +1,6 @@
 <div class="myChreesTribContainer">
-    <div class="row  mlr5 athletedetailContainerr" >
-        <div class="col-md-12 plr0">
+    <div class="row pad15" >
+        <div class="col-md-10 plr0 athletedetailContainerr">
             <div class="row mlr0 athletedetailHeader pad15">
                     <div class="col-md-6 plr0 left-panel">
                         <ul class="li-inline plr0 mb0">
@@ -9,7 +9,8 @@
                                <span class="miconstatusInactive"></span>  Unverified
                             </li>
                             <li class="active-clr font-w-500 font-13 pl10" *ngIf="athleteDetail.isVerified">
-                                <span class="miconstatusActive "></span>  verified
+                                <span class="miconstatusActive "></span>
+                                <span class="font-w-500">Verified</span>
                             </li>
                         </ul>
                     </div>
@@ -40,107 +41,123 @@
             </div>
             <div class="row mlr0 athletedetailBody">
                 <div class="col-md-12 padlr0">
-                    <div class="row mlr0 ptb20 brdr-btm-ccc-1">
-                        <div class="col-xs-3">
-                            <div class="form-group">
-                                <label>First Name</label>
-                                <input type="text" [(ngModel)]="athleteDetail.fname"  class="form-control dark_input" />
+                    <div class="row mlr0 pad20 brdr-btm-ccc-1">
+                        <div class="col-md-12 plr0">
+                            <div class="row">
+                                <div class="col-xs-2">
+                                    <div class="form-group">
+                                        <label>First Name</label>
+                                        <input type="text" [(ngModel)]="athleteDetail.fname"  class="form-control dark_input" />
+                                    </div>
+                                </div>
+                                <div class="col-xs-2">
+                                    <div class="form-group">
+                                        <label>Last Name</label>
+                                        <input type="text" [(ngModel)]="athleteDetail.lname"   class="form-control dark_input" />
+                                    </div>
+                                </div>
+                                <div class="col-xs-2">
+                                    <div class="form-group">
+                                        <label>Sex</label>
+                                        <select class="form-control" [(ngModel)]="athleteDetail.sex">
+                                            <option value="male">Male</option>
+                                            <option value="female">Female</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-xs-3">
+                                    <div class="form-group">
+                                        <p class="cus-label">Active / Inactive</p>
+                                        <md-radio-group name="active_inactive" [(ngModel)]="athleteDetail.userStatus"  fxLayout="column">
+                                            <md-radio-button *ngFor="let season of radioBtn_1" name="active_inactive" [value]="season.value" class="radio-activInact">
+                                                {{season.label}}
+                                            </md-radio-button>
+                                        </md-radio-group>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div class="col-xs-3">
-                            <div class="form-group">
-                                <label>Last Name</label>
-                                <input type="text" [(ngModel)]="athleteDetail.lname"   class="form-control dark_input" />
-                            </div>
-                        </div>
-                        <div class="col-xs-3">
-                            <div class="form-group">
-                                <label>Sex</label>
-                                <select class="form-control" [(ngModel)]="athleteDetail.sex">
-                                    <option value="male">Male</option>
-                                    <option value="female">Female</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="col-xs-3">
-                            <div class="form-group">
-                                <p>Active / Inactive</p>
-                                <md-radio-group name="active_inactive" [(ngModel)]="athleteDetail.userStatus"  fxLayout="column">
-                                    <md-radio-button *ngFor="let season of radioBtn_1" name="active_inactive" [value]="season.value" class="radio-activInact">
-                                        {{season.label}}
-                                    </md-radio-button>
-                                </md-radio-group>
-                            </div>
-                        </div>
-                        <div class="col-xs-3">
-                            <div class="form-group">
-                                <label>Contact</label>
-                                <input type="text" [(ngModel)]="athleteDetail.contactNumb"   class="form-control dark_input" />
-                            </div>
-                        </div>
-                        <div class="col-xs-3">
-                            <div class="form-group">
-                               <label>DOB</label>
-                                <material-datepicker [(date)]="dte_dob" [dateFormat]="'MM-DD-YYYY'" (onSelect)="calculateAge()" [placeholder] = "''" [style]="'border-radius: 4px;'" ></material-datepicker>
-                                <!-- <input type="text"   class="form-control dark_input"  />-->
-                            </div>
-                        </div>
-                        <div class="col-xs-3">
-                            <div class="form-group">
-                                <label>Age</label>
-                                <input type="text" [(ngModel)]="athleteDetail.age"   class="form-control dark_input" disabled />
-                            </div>
-                        </div>
-                        <div class="col-xs-3">
-                            <div class="form-group">
-                                <label>Billing Email ID</label>
-                                <input type="text" [(ngModel)]="athleteDetail.billingMailId"   class="form-control dark_input" />
+                        <div class="col-md-12 plr0">
+                            <div class="row">
+                                <div class="col-xs-2">
+                                    <div class="form-group">
+                                        <label>Contact</label>
+                                        <input type="text" [(ngModel)]="athleteDetail.contactNumb"   class="form-control dark_input" />
+                                    </div>
+                                </div>
+                                <div class="col-xs-2">
+                                    <div class="form-group">
+                                        <label class="dis-block">DOB</label>
+                                        <material-datepicker [(date)]="dte_dob" [dateFormat]="'MM-DD-YYYY'" (onSelect)="calculateAge()" [placeholder] = "''" [style]="'border-radius: 4px;'" ></material-datepicker>
+                                        <!-- <input type="text"   class="form-control dark_input"  />-->
+                                    </div>
+                                </div>
+                                <div class="col-xs-2">
+                                    <div class="form-group">
+                                        <label>Age</label>
+                                        <input type="text" [(ngModel)]="athleteDetail.age"   class="form-control dark_input" disabled />
+                                    </div>
+                                </div>
+                                <div class="col-xs-2">
+                                    <div class="form-group">
+                                        <label>Billing Email ID</label>
+                                        <input type="text" [(ngModel)]="athleteDetail.billingMailId"   class="form-control dark_input" />
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
                     <div class="row mlr0 ptb20 brdr-btm-ccc-1">
-                        <div class="col-xs-3">
-                            <div class="form-group">
-                                <label>Address line 1</label>
-                                <input type="text"   class="form-control dark_input"  [(ngModel)]="athleteDetail.address1"/>
+                        <div class="col-xs-8">
+                            <div class="row plr0">
+                                <div class="col-xs-6">
+                                    <div class="form-group">
+                                        <label>Address line 1</label>
+                                        <input type="text"   class="form-control dark_input"  [(ngModel)]="athleteDetail.address1"/>
+                                    </div>
+                                </div>
+                                <div class="col-xs-6">
+                                    <div class="form-group">
+                                        <label>Address line 2</label>
+                                        <input type="text"   class="form-control dark_input" [(ngModel)]="athleteDetail.address2" />
+                                    </div>
+                                </div>
+                                <div class="col-xs-6">
+                                    <div class="form-group">
+                                        <label>Suburb</label>
+                                        <input type="text"   class="form-control dark_input" [(ngModel)]="athleteDetail.suburb" />
+                                    </div>
+                                </div>
+                                <div class="col-xs-6">
+                                    <div class="form-group">
+                                        <label>State</label>
+                                        <input type="text"   class="form-control dark_input" [(ngModel)]="athleteDetail.state" />
+                                    </div>
+                                </div>
+                                <div class="col-xs-6">
+                                    <div class="form-group">
+                                        <label>Post Code</label>
+                                        <input type="text"   class="form-control dark_input" [(ngModel)]="athleteDetail.postCode" />
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div class="col-xs-3">
-                            <div class="form-group">
-                                <label>Address line 2</label>
-                                <input type="text"   class="form-control dark_input" [(ngModel)]="athleteDetail.address2" />
-                            </div>
-                        </div>
-                        <div class="col-xs-3">
-                            <div class="form-group">
-                                <label>Suburb</label>
-                                <input type="text"   class="form-control dark_input" [(ngModel)]="athleteDetail.suburb" />
-                            </div>
-                        </div>
-                        <div class="col-xs-3">
-                            <p>Mapped Location</p>
-                           <div class="form-group mapedLocation">
+                        <div class="col-xs-4">
+                            <div class="row ">
+                                <div class="col-xs-12 ">
+                                    <p class="cus-label">Mapped Location</p>
+                                    <div class="form-group mapedLocation">
                                 <span class="tagText" *ngFor="let lList of athleteDetail.mappedLocation; let i = index">
                                     {{lList.value}}
-                                    <span class="close-icon cursorPt" (click)="removeLocation(i,lList.id)">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
+                                    <span class="close-icon cursorPt pl10" (click)="removeLocation(i,lList.id)">
+                                        <i class="miconcloseX" aria-hidden="true"></i>
                                     </span>
                                 </span>
-                               <span class=" pl10 clr-primary font-13 cursorPt">
+                                        <span class=" pl10 clr-primary font-13 cursorPt newLocation">
                                    + New Location
                                </span>
-                            </div>
-                        </div>
-                        <div class="col-xs-3">
-                            <div class="form-group">
-                                <label>State</label>
-                                <input type="text"   class="form-control dark_input" [(ngModel)]="athleteDetail.state" />
-                            </div>
-                        </div>
-                        <div class="col-xs-3">
-                            <div class="form-group">
-                                <label>Post Code</label>
-                                <input type="text"   class="form-control dark_input" [(ngModel)]="athleteDetail.postCode" />
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -153,20 +170,20 @@
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label>Any illness</label>
+                                <label>Any injuries</label>
                                 <textarea class="form-control height-90"></textarea>
                             </div>
                         </div>
                         <div class="col-md-4 deactivation" *ngIf="athleteDetail.isDeactivaeReq">
                             <div class="form-group">
                                 <label class="danger-clr">Deactivation reason</label>
-                                <textarea class="form-control height-90 danger-clr">
-                                   {{athleteDetail.deactivateReason}}
+                                <textarea class="form-control height-90 danger-clr" [(ngModel)]="athleteDetail.deactivateReason">
+
                                 </textarea>
                             </div>
                         </div>
                     </div>
-                    <div class="row mlr0 ptb20 brdr-btm-ccc-1 address-container pl15">
+                    <div class="row mlr0 pt20 pb30 brdr-btm-ccc-1 address-container pl15">
                         <p class="clr-00-Opcty5 font-13">Contacts</p>
                         <div class="col-md-2 address-box pad15" *ngFor="let clist of athleteDetail.contacts; let ix = index">
                                 <p class="width100 mb0 ptextColor">{{clist?.fname}} {{clist?.lname}}
@@ -180,14 +197,13 @@
                                 <li>{{clist?.mNumber?.code}} {{clist.mNumber?.number}}</li>
                             </ul>
                         </div>
-                        <div class="col-md-2 ml24 address-add-box">
+                        <div class="col-md-2 address-add-box">
                             <div class="row plusIcon">
-                                <p class="ptextColor"><i class="fa fa-plus-circle" aria-hidden="true"></i></p>
+                                <p class="ptextColor">
+                                    <i class="miconaddContact" aria-hidden="true"></i></p>
                                 <p class="ptextColor">Add Contact</p>
                             </div>
-
                         </div>
-
                     </div>
                     <div class="row mlr0 brdr-btm-ccc-1 tab-container plr0">
                         <md-tab-group (selectChange)="athleteDetailTabChange()" [(selectedIndex)]="selectedTabIndx">
@@ -197,44 +213,43 @@
                                 </ng-template>
                             </md-tab>
                         </md-tab-group>
-                        <div class="col-md-12 tab-header plr0 dis-table">
-                            <div class="row mlr0 vAlign-middle dis-table-cell">
+                        <div class="col-md-12 tab-header plr0">
+
                                 <newfamily *ngIf="tabListArr[selectedTabIndx] == 'Family Unit'">
-                                    <button class="addBtn pull-right" >+ New Family</button>
+                                    <button class="addBtn pull-right mtb13" >+ New Family</button>
                                 </newfamily>
                                 <newTeam *ngIf="tabListArr[selectedTabIndx] == 'Teams'">
-                                    <button class="addBtn pull-right">+ New Team</button>
+                                    <button class="addBtn pull-right mtb13">+ New Team</button>
                                 </newTeam>
                                 <newClass *ngIf="tabListArr[selectedTabIndx] == 'Classes'">
-                                    <button class="addBtn pull-right" >+ New Class</button>
+                                    <button class="addBtn pull-right mtb13" >+ New Class</button>
                                 </newClass>
-                            </div>
-                            <div class="row mlr0 dis-flex align-center" *ngIf="tabListArr[selectedTabIndx] == 'Attendance'">
+
+                            <div class="row mlr0 " *ngIf="tabListArr[selectedTabIndx] == 'Attendance'">
                                     <div class="col-md-6 plr0">
                                         <div class="row mlr0">
-                                            <div class="col-md-5">
+                                            <div class="col-md-4">
                                                 <div class="form-group">
-                                                    <span class="label-datepicker pr10">From</span>
+                                                    <span class="label-datepicker dis-block">From</span>
                                                     <material-datepicker (onSelect)="dateFilter('frmDte')" [placeholder] = "''" [style]="'border-radius: 4px;'" ></material-datepicker>
                                                     <!-- <input type="text"   class="form-control dark_input"  />-->
                                                 </div>
                                             </div>
-                                            <div class="col-md-5">
+                                            <div class="col-md-4">
                                                 <div class="form-group">
-                                                    <span class="label-datepicker pr10">To</span>
+                                                    <span class="label-datepicker dis-block">To</span>
                                                     <material-datepicker (onSelect)="dateFilter('toDte')" [placeholder] = "''"></material-datepicker>
                                                 </div>
                                             </div>
-                                            <div class="col-md-2">
-                                                <button class="primaryBg brdr-rds-15 brdr-primary-btn ptb7 plr20 color-W font-13 " (click)="doFilter()">Go</button>
+                                            <div class="col-md-2 plr0">
+                                                <button class="primaryBg brdr-rds-15 brdr-primary-btn btn-go color-W font-13 mt15 " (click)="doFilter()">Go</button>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-6">
+                                    <div class="col-md-4">
                                         <div class="row">
-                                            <div class="col-md-2"></div>
-                                            <div class="col-md-4">
-                                                <div class="form-group">
+                                            <div class="col-md-6">
+                                                <div class="form-group ">
                                                     <span class="pr10">Event Type</span>
                                                     <select class="form-control">
                                                         <option>All</option>
@@ -244,7 +259,7 @@
                                                     </select>
                                                 </div>
                                             </div>
-                                            <div class="col-md-4">
+                                            <div class="col-md-6 ">
                                                 <div class="form-group">
                                                     <span class="pr10">Status</span>
                                                     <select class="form-control">
@@ -257,24 +272,24 @@
                                         </div>
                                     </div>
                             </div>
-                            <div class="row mlr0 dis-flex align-center" *ngIf="tabListArr[selectedTabIndx] == 'Upcoming Events'">
+                            <div class="row mlr0 " *ngIf="tabListArr[selectedTabIndx] == 'Upcoming Events'">
                                 <div class="col-md-6 plr0">
                                     <div class="row mlr0">
-                                        <div class="col-md-5">
+                                        <div class="col-md-4">
                                             <div class="form-group">
-                                                <span class="label-datepicker pr10">From</span>
+                                                <span class="label-datepicker dis-block">From</span>
                                                 <material-datepicker (onSelect)="dateFilter('frmDte')" [placeholder] = "''" [style]="'border-radius: 4px;'" ></material-datepicker>
                                                 <!-- <input type="text"   class="form-control dark_input"  />-->
                                             </div>
                                         </div>
-                                        <div class="col-md-5">
+                                        <div class="col-md-4">
                                             <div class="form-group">
-                                                <span class="label-datepicker pr10">To</span>
+                                                <span class="label-datepicker dis-block">To</span>
                                                 <material-datepicker (onSelect)="dateFilter('toDte')" [placeholder] = "''"></material-datepicker>
                                             </div>
                                         </div>
-                                        <div class="col-md-2">
-                                            <button class="primaryBg brdr-rds-15 brdr-primary-btn ptb7 plr20 color-W font-13 " (click)="doFilter()">Go</button>
+                                        <div class="col-md-2 plr0">
+                                            <button class="primaryBg brdr-rds-15 brdr-primary-btn btn-go color-W font-13 mt15" (click)="doFilter()">Go</button>
                                         </div>
                                     </div>
                                 </div>
@@ -295,24 +310,24 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="row mlr0 dis-flex align-center" *ngIf="tabListArr[selectedTabIndx] == 'Absence Requests'">
+                            <div class="row mlr0 " *ngIf="tabListArr[selectedTabIndx] == 'Absence Requests'">
                                 <div class="col-md-6 plr0">
                                     <div class="row mlr0">
-                                        <div class="col-md-5">
+                                        <div class="col-md-4">
                                             <div class="form-group">
-                                                <span class="label-datepicker pr10">From</span>
+                                                <span class="label-datepicker dis-block">From</span>
                                                 <material-datepicker (onSelect)="dateFilter('frmDte')" [placeholder] = "''" [style]="'border-radius: 4px;'" ></material-datepicker>
                                                 <!-- <input type="text"   class="form-control dark_input"  />-->
                                             </div>
                                         </div>
-                                        <div class="col-md-5">
+                                        <div class="col-md-4">
                                             <div class="form-group">
-                                                <span class="label-datepicker pr10">To</span>
+                                                <span class="label-datepicker dis-block">To</span>
                                                 <material-datepicker (onSelect)="dateFilter('toDte')" [placeholder] = "''"></material-datepicker>
                                             </div>
                                         </div>
-                                        <div class="col-md-2">
-                                            <button class="primaryBg brdr-rds-15 brdr-primary-btn ptb7 plr20 color-W font-13 " (click)="doFilter()">Go</button>
+                                        <div class="col-md-2 plr0">
+                                            <button class="primaryBg brdr-rds-15 brdr-primary-btn btn-go color-W font-13 mt15 " (click)="doFilter()">Go</button>
                                         </div>
                                     </div>
                                 </div>
@@ -332,24 +347,24 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="row mlr0 dis-flex align-center" *ngIf="tabListArr[selectedTabIndx] == 'Injury Report'">
+                            <div class="row mlr0" *ngIf="tabListArr[selectedTabIndx] == 'Injury Report'">
                                 <div class="col-md-6 plr0">
                                     <div class="row mlr0">
-                                        <div class="col-md-5">
+                                        <div class="col-md-4">
                                             <div class="form-group">
-                                                <span class="label-datepicker pr10">From</span>
+                                                <span class="label-datepicker dis-block">From</span>
                                                 <material-datepicker (onSelect)="dateFilter('frmDte')" [placeholder] = "''" [style]="'border-radius: 4px;'" ></material-datepicker>
                                                 <!-- <input type="text"   class="form-control dark_input"  />-->
                                             </div>
                                         </div>
-                                        <div class="col-md-5">
+                                        <div class="col-md-4">
                                             <div class="form-group">
-                                                <span class="label-datepicker pr10">To</span>
+                                                <span class="label-datepicker dis-block">To</span>
                                                 <material-datepicker (onSelect)="dateFilter('toDte')" [placeholder] = "''"></material-datepicker>
                                             </div>
                                         </div>
-                                        <div class="col-md-2">
-                                            <button class="primaryBg brdr-rds-15 brdr-primary-btn ptb7 plr20 color-W font-13 " (click)="doFilter()">Go</button>
+                                        <div class="col-md-2 plr0">
+                                            <button class="primaryBg brdr-rds-15 brdr-primary-btn btn-go color-W font-13 mt15" (click)="doFilter()">Go</button>
                                         </div>
                                     </div>
                                 </div>
@@ -384,13 +399,29 @@
                                     [loadingIndicator]="loading"
                                     (page)='getMoreRecords($event)'>
 
-                                <ngx-datatable-column name="{{list.label}}" [width]="100" *ngFor="let list of columnList" >
+                                <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList" >
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'deleteAction'">
-                                        <i class="fa fa-trash " aria-hidden="true" (click)="deleteAction(list?.key , row['setindex'])"></i>
+                                        <div class="micondelete dlteIcon" aria-hidden="true" (click)="deleteAction(list?.key , row['setindex'])">
+
+                                        </div>
+                                        <!--<i class="micondelete dlteIcon" aria-hidden="true" (click)="deleteAction(list?.key , row['setindex'])"></i>-->
                                     </ng-template>
 
-                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key != 'deleteAction' &&  list.key != 'statusAction'">
-                                        <div (click)="viewDetail(row)">{{row[list.key]}}</div>
+                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key != 'deleteAction' &&  list.key != 'moreAcion' &&  list.key != 'status'">
+                                        <div (click)="viewDetail(row)" mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'" class="{{row[list.key]}}">
+                                            {{row[list.key]}}
+                                        </div>
+                                    </ng-template>
+                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key == 'status'">
+                                        <div (click)="viewDetail(row)" class="status-clr {{row[list.key]}}">
+                                            {{row[list.key]}}
+                                        </div>
+                                    </ng-template>
+
+                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key == 'moreAcion'">
+                                        <div (click)="viewDetail(row)" class="link-more">
+                                            more >>
+                                        </div>
                                     </ng-template>
                                 </ngx-datatable-column>
                             </ngx-datatable>

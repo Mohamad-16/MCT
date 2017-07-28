@@ -12,10 +12,10 @@
     "emergencyContact" : "+40 4654654654",
     "location" : "Melbourne",
     "status" : "available",
-    "activeInactive" : "InActive"
+    "activeInactive" : "Inactive"
   },
   {
-    "name": "sibi",
+    "name": "Alexis York",
     "gender": "female",
     "company": "aaaa",
     "age": 22,
@@ -27,10 +27,10 @@
     "emergencyContact" : "+40 4654654654",
     "location" : "Queensland",
     "status" : "available",
-    "activeInactive" : "InActive"
+    "activeInactive" : "Inactive"
   },
   {
-    "name": "sibi",
+    "name": "Valentine",
     "gender": "female",
     "company": "aaaa",
     "age": 22,
@@ -42,10 +42,10 @@
     "emergencyContact" : "+61 9543 9522",
     "location" : "New South Wales",
     "status" : "available",
-    "activeInactive" : "InActive"
+    "activeInactive" : "Inactive"
   },
   {
-    "name": "sibi",
+    "name": "Joelle Booker",
     "gender": "female",
     "company": "aaaa",
     "age": 22,
@@ -57,10 +57,10 @@
     "emergencyContact" : "+40 4654654654",
     "location" : "New South Wales",
     "status" : "available",
-    "activeInactive" : "InActive"
+    "activeInactive" : "Inactive"
   },
   {
-    "name": "sibi",
+    "name": "Sean Buckner",
     "gender": "female",
     "company": "aaaa",
     "age": 22,
@@ -72,9 +72,9 @@
     "emergencyContact" : "+40 4654654654",
     "location" : "VIC",
     "status" : "available",
-    "activeInactive" : "InActive"
+    "activeInactive" : "Inactive"
   },{
-  "name": "sibi",
+  "name": "Griffith",
   "gender": "female",
   "company": "aaaa",
   "age": 22,
@@ -86,9 +86,9 @@
   "emergencyContact" : "+40 4654654654",
   "location" : "South Australia",
   "status" : "available",
-  "activeInactive" : "InActive"
+  "activeInactive" : "Inactive"
 },{
-  "name": "sibi",
+  "name": "Kareem Z.",
   "gender": "female",
   "company": "aaaa",
   "age": 22,
@@ -100,9 +100,9 @@
   "emergencyContact" : "+40 4654654654",
   "location" : "New South Wales",
   "status" : "available",
-  "activeInactive" : "InActive"
+  "activeInactive" : "Inactive"
 },{
-  "name": "sibi",
+  "name": "Malone",
   "gender": "female",
   "company": "aaaa",
   "age": 22,
@@ -114,9 +114,9 @@
   "emergencyContact" : "+40 4654654654",
   "location" : "Queensland",
   "status" : "available",
-  "activeInactive" : "InActive"
+  "activeInactive" : "Inactive"
 },{
-  "name": "sibi",
+  "name": "Everett",
   "gender": "female",
   "company": "aaaa",
   "age": 22,
@@ -128,9 +128,9 @@
   "emergencyContact" : "+40 4654654654",
   "location" : "New South Wales",
   "status" : "available",
-  "activeInactive" : "InActive"
+  "activeInactive" : "Inactive"
 },{
-  "name": "sibi",
+  "name": " Belle M.",
   "gender": "female",
   "company": "aaaa",
   "age": 22,
@@ -142,10 +142,10 @@
   "emergencyContact" : "+40 4654654654",
   "location" : "SA",
   "status" : "available",
-  "activeInactive" : "InActive"
+  "activeInactive" : "Inactive"
 },
   {
-    "name": "sibi",
+    "name": "Joelle Booker",
     "gender": "female",
     "company": "aaaa",
     "age": 22,
@@ -157,10 +157,10 @@
     "emergencyContact" : "+40 4654654654",
     "location" : "WA",
     "status" : "available",
-    "activeInactive" : "InActive"
+    "activeInactive" : "Inactive"
   },
   {
-    "name": "sibi",
+    "name": "Crosby",
     "gender": "female",
     "company": "aaaa",
     "age": 22,
@@ -172,10 +172,10 @@
     "emergencyContact" : "+40 4654654654",
     "location" : "Western Australia",
     "status" : "available",
-    "activeInactive" : "InActive"
+    "activeInactive" : "Inactive"
   },
   {
-    "name": "sibi",
+    "name": "Glenn, Belle M.",
     "gender": "female",
     "company": "aaaa",
     "age": 22,
@@ -187,9 +187,9 @@
     "emergencyContact" : "+40 4654654654",
     "location" : "QLD",
     "status" : "available",
-    "activeInactive" : "InActive"
+    "activeInactive" : "Inactive"
   },{
-  "name": "sibi",
+  "name": "Joelle Booker",
   "gender": "female",
   "company": "aaaa",
   "age": 22,
@@ -201,9 +201,9 @@
   "emergencyContact" : "+40 4654654654",
   "location" : "NSW",
   "status" : "available",
-  "activeInactive" : "InActive"
+  "activeInactive" : "Inactive"
 },{
-  "name": "sibi",
+  "name": "Belle Lindsay",
   "gender": "female",
   "company": "aaaa",
   "age": 22,
@@ -215,7 +215,7 @@
   "emergencyContact" : "+40 4654654654",
   "location" : "Queensland",
   "status" : "available",
-  "activeInactive" : "InActive"
+  "activeInactive" : "Inactive"
 }
 
 ]

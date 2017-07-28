@@ -31,12 +31,12 @@ export class NewTeamModel  {
     constructor(public dialog: MdDialog){}
 
     openExportModel(){
-        this.dialogRef = this.dialog.open(NewTeamModelDialoueComponet, this.config);
+       /* this.dialogRef = this.dialog.open(NewTeamModelDialoueComponet, this.config);
         this.dialogRef.afterClosed().subscribe(result => {
             this.lastCloseResult = result;
             this.dialogRef = null;
         });
-        console.log('triggerd model...')
+        console.log('triggerd model...')*/
     }
 }
 

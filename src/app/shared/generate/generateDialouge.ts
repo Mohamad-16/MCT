@@ -14,8 +14,8 @@ export class GenerateModel  {
     lastCloseResult: string;
     config: MdDialogConfig = {
         disableClose: false,
-        width: '',
-        height: '',
+        height: '200px',
+        width: '472px',
         position: {
             top: '',
             bottom: '',
@@ -23,7 +23,16 @@ export class GenerateModel  {
             right: ''
         }
     };
-    // selectedTabIndx : number = 0;
+    downloadOption : any = [
+        {
+            label : 'AASCF Waiver / Medical Release & Appearance Form',
+            value : 'appearanceForm'
+        },
+        {
+            label : 'AASCF Membership Registration Form',
+            value : 'registrationForm'
+        }
+    ];
 
     ngOnInit(){
 
@@ -32,7 +41,9 @@ export class GenerateModel  {
     constructor(public dialog: MdDialog){}
 
     openExportModel(){
-        this.dialogRef = this.dialog.open(GenerateDialoueComponet, this.config);
+        this.dialogRef = this.dialog.open(GenerateDialoueComponet, {
+            width: '600px',
+        });
         this.dialogRef.afterClosed().subscribe(result => {
             this.lastCloseResult = result;
             this.dialogRef = null;
@@ -48,6 +59,16 @@ export class GenerateModel  {
 
 export class GenerateDialoueComponet {
     selectedForm : number;
+    downloadOption : any = [
+        {
+            label : 'AASCF waiver / medical release & appearance form',
+            value : 'appearanceForm'
+        },
+        {
+            label : 'AASCF membership registration form',
+            value : 'registrationForm'
+        }
+    ];
 
     constructor(public dialogRef: MdDialogRef <GenerateDialoueComponet> ) {}
 
