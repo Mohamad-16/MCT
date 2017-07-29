@@ -324,14 +324,17 @@ export class AthleteDetailComponent {
                     "isPrimary" : false,
                     "contactType" : "Emergency"
                 } ],
-            "isDeactivaeReq" : true,
+            "isDeactivaeReq" : false,
             "deactivateReason" : "I would like to take a break"
         };
         console.log(this.param)
         if( this.param.status == 'unapproved'){
             this.athleteDetail.isVerified = false;
-            this.athleteDetail.isDeactivaeReq = false;
         }
+        else if(this.param.status == 'deReq'){
+            this.athleteDetail.isDeactivaeReq = true;
+        }
+
         this.dte_dob = new Date(this.athleteDetail.DOB);
     }
 

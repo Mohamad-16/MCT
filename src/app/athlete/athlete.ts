@@ -193,6 +193,9 @@ export class AthleteComponent {
         }else {
             url = '/atheleteDetail/'+obj.id+'/unapproved';
         }
+        if(this.selectedTabIndx == 3){
+            url = '/atheleteDetail/'+obj.id+'/deReq';
+        }
         this.router.navigate([url]);
     }
 

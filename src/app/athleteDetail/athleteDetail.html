@@ -2,7 +2,7 @@
     <div class="row pad15" >
         <div class="col-md-10 plr0 athletedetailContainerr">
             <div class="row mlr0 athletedetailHeader pad15">
-                    <div class="col-md-6 plr0 left-panel">
+                    <div class="col-md-4 plr0 left-panel">
                         <ul class="li-inline plr0 mb0">
                             <li class="athlete-label font-w-500 font-15 clr-blck-opcty7">Athlete #: {{athleteDetail?.id}}</li>
                             <li class="danger-clr font-w-500 font-13 pl10" *ngIf="!athleteDetail.isVerified">
@@ -14,8 +14,11 @@
                             </li>
                         </ul>
                     </div>
-                    <div class="col-md-6 plr0 right-panel">
+                    <div class="col-md-8 plr0 right-panel">
                         <ul class="li-inline plr0 mb0 pull-right">
+                            <li *ngIf="athleteDetail.isDeactivaeReq">
+                                <button class="btn-deActivation font-13 ">Deactivation Request</button>
+                            </li>
                             <li class="resetPass">
                                 Reset Password
                             </li>
