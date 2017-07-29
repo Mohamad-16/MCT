@@ -121,7 +121,8 @@ export class AthleteComponent {
                 }
             }
             this.rows = rows;
-            console.log('rows' , rows);
+            console.log('rows' , this.rows);
+          //  this.rows = [{"name":"Barbara Dejesus","gender":"female","company":"aaaa","age":22,"id":"A0021","contact":"Contact","primaryParent":"Quentin Jordan","pContact":"+61 3546 7940","emergencyContactName":"Valentine, Jacob I.","emergencyContact":"+40 4654654654","location":"WA","status":"available","activeInactive":"Active","setindex":11},{"name":"Amity Faulkner","gender":"female","company":"aaaa","age":22,"id":"A0022","contact":"Contact","primaryParent":"Reed Dunn","pContact":"+61 2676 2471","emergencyContactName":"Thompson, Wynter B.","emergencyContact":"+40 4654654654","location":"Western Australia","status":"available","activeInactive":"Active","setindex":12},{"name":"Hu Mcneil","gender":"female","company":"aaaa","age":22,"id":"A0023","contact":"Contact","primaryParent":"Garrett Crosby","pContact":"+61 6155 3605","emergencyContactName":"Rush, Keiko V.","emergencyContact":"+40 4654654654","location":"QLD","status":"available","activeInactive":"Active","setindex":13},{"name":"Mckay, Zena T.","gender":"female","company":"aaaa","age":22,"id":"A0024","contact":"Contact","primaryParent":"Linda John","pContact":"+40 4654654654","emergencyContactName":"Ball, Kirsten Y.","emergencyContact":"+40 4654654654","location":"NSW","status":"available","activeInactive":"Active","setindex":14},{"name":"Regan Hawkins","gender":"female","company":"aaaa","age":22,"id":"A0025","contact":"Contact","primaryParent":"Ali Wilkinson","pContact":"+61 9825 8542","emergencyContactName":"Griffith, Trevor S.","emergencyContact":"+40 4654654654","location":"Queensland","status":"available","activeInactive":"Active","setindex":15}]
             this.drawAgain = true;
         });
     }
@@ -186,7 +187,13 @@ export class AthleteComponent {
 
     viewDetail(obj){
         console.log('obj', obj);
-        this.router.navigate(['/atheleteDetail/'+obj.id]);
+        var url = '/atheleteDetail/'+obj.id;
+        if(obj.status == 'available'){
+            url = '/atheleteDetail/'+obj.id+'/approved';
+        }else {
+            url = '/atheleteDetail/'+obj.id+'/unapproved';
+        }
+        this.router.navigate([url]);
     }
 
 

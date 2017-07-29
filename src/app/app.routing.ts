@@ -26,7 +26,7 @@ export const AppRoutes: Routes = [{
       loadChildren: './athlete/athlete.module#AthleteModule'
     },
     {
-      path: 'atheleteDetail/:athleteId',
+      path: 'atheleteDetail/:athleteId/:status',
       loadChildren: './athleteDetail/athleteDetail.module#AthleteDetailModule'
     },
     {

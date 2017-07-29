@@ -11,7 +11,7 @@
     "emergencyContactName" : "Chase, Micah M.",
     "emergencyContact" : "+40 4654654654",
     "location" : "Melbourne",
-    "status" : "available",
+    "status" : "ntavail",
     "activeInactive" : "Inactive"
   },
   {
@@ -26,7 +26,7 @@
     "emergencyContactName" : "Oneil, Erasmus X.",
     "emergencyContact" : "+40 4654654654",
     "location" : "Queensland",
-    "status" : "available",
+    "status" : "ntavail",
     "activeInactive" : "Active"
   },
   {
@@ -41,7 +41,7 @@
     "emergencyContactName" : "Davenport, Thane G.",
     "emergencyContact" : "+61 9543 9522",
     "location" : "New South Wales",
-    "status" : "available",
+    "status" : "ntavail",
     "activeInactive" : "Active"
   },
   {
@@ -56,7 +56,7 @@
     "emergencyContactName" : "Davenport, Thane G.",
     "emergencyContact" : "+40 4654654654",
     "location" : "New South Wales",
-    "status" : "available",
+    "status" : "ntavail",
     "activeInactive" : "Active"
   },
   {
@@ -71,7 +71,7 @@
     "emergencyContactName" : "Ryan, Jordan M.",
     "emergencyContact" : "+40 4654654654",
     "location" : "VIC",
-    "status" : "available",
+    "status" : "ntavail",
     "activeInactive" : "Inactive"
   },{
   "name": " Belle M.",
@@ -85,7 +85,7 @@
   "emergencyContactName" : "Mcguire, Chester T.",
   "emergencyContact" : "+40 4654654654",
   "location" : "South Australia",
-  "status" : "available",
+  "status" : "ntavail",
   "activeInactive" : "Active"
 },{
   "name": "Everett",
@@ -99,7 +99,7 @@
   "emergencyContactName" : "Warren, Scarlet W.",
   "emergencyContact" : "+40 4654654654",
   "location" : "New South Wales",
-  "status" : "available",
+  "status" : "ntavail",
   "activeInactive" : "Active"
 },{
   "name": "Malone",
@@ -113,7 +113,7 @@
   "emergencyContactName" : "Schroeder, Slade X.",
   "emergencyContact" : "+40 4654654654",
   "location" : "Queensland",
-  "status" : "available",
+  "status" : "ntavail",
   "activeInactive" : "Inactive"
 },{
   "name": "Kareem Z.",
@@ -127,94 +127,7 @@
   "emergencyContactName" : "Wood, Hadley Y.",
   "emergencyContact" : "+40 4654654654",
   "location" : "New South Wales",
-  "status" : "available",
-  "activeInactive" : "Active"
-},{
-  "name": "Griffith",
-  "gender": "female",
-  "company": "aaaa",
-  "age": 22,
-  "id" : "A0020",
-  "contact" : "Contact",
-  "primaryParent" : "Colette Suarez",
-  "pContact" : "+61 3495 5768",
-  "emergencyContactName" : "Thornton, Sandra G.",
-  "emergencyContact" : "+40 4654654654",
-  "location" : "SA",
-  "status" : "available",
-  "activeInactive" : "Inactive"
-},
-  {
-    "name": "Sean Buckner",
-    "gender": "female",
-    "company": "aaaa",
-    "age": 22,
-    "id" : "A0021",
-    "contact" : "Contact",
-    "primaryParent" : "Quentin Jordan",
-    "pContact" : "+61 3546 7940",
-    "emergencyContactName" : "Valentine, Jacob I.",
-    "emergencyContact" : "+40 4654654654",
-    "location" : "WA",
-    "status" : "available",
-    "activeInactive" : "Active"
-  },
-  {
-    "name": "Joelle Booker",
-    "gender": "female",
-    "company": "aaaa",
-    "age": 22,
-    "id" : "A0022",
-    "contact" : "Contact",
-    "primaryParent" : "Reed Dunn",
-    "pContact" : "+61 2676 2471",
-    "emergencyContactName" : "Thompson, Wynter B.",
-    "emergencyContact" : "+40 4654654654",
-    "location" : "Western Australia",
-    "status" : "available",
-    "activeInactive" : "Active"
-  },
-  {
-    "name": "Valentine",
-    "gender": "female",
-    "company": "aaaa",
-    "age": 22,
-    "id" : "A0023",
-    "contact" : "Contact",
-    "primaryParent" : "Garrett Crosby",
-    "pContact" : "+61 6155 3605",
-    "emergencyContactName" : "Rush, Keiko V.",
-    "emergencyContact" : "+40 4654654654",
-    "location" : "QLD",
-    "status" : "available",
-    "activeInactive" : "Active"
-  },{
-  "name": "Alexis York",
-  "gender": "female",
-  "company": "aaaa",
-  "age": 22,
-  "id" : "A0024",
-  "contact" : "Contact",
-  "primaryParent" : "Linda John",
-  "pContact" : "+40 4654654654",
-  "emergencyContactName" : "Ball, Kirsten Y.",
-  "emergencyContact" : "+40 4654654654",
-  "location" : "NSW",
-  "status" : "available",
-  "activeInactive" : "Inactive"
-},{
-  "name": "Belle Lindsay",
-  "gender": "female",
-  "company": "aaaa",
-  "age": 22,
-  "id" : "A0025",
-  "contact" : "Contact",
-  "primaryParent" : "Ali Wilkinson",
-  "pContact" : "+61 9825 8542",
-  "emergencyContactName" : "Griffith, Trevor S.",
-  "emergencyContact" : "+40 4654654654",
-  "location" : "Queensland",
-  "status" : "available",
+  "status" : "ntavail",
   "activeInactive" : "Active"
 }
 

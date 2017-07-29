@@ -1,5 +1,5 @@
 import {Component} from '@angular/core';
-import { Router } from '@angular/router';
+import { Router , ActivatedRoute } from '@angular/router';
 import {MapService} from '../services/errMapServices/errMapService';
 import {MESSAGES} from "../services/messages/messages.services";
 import {REGEX} from "../services/regx.service";
@@ -26,6 +26,8 @@ export class AthleteDetailComponent {
     count = 0;
     rows = [];
     drawAgain : boolean  = false;
+    param : any;
+    sub : any;
     ansRadio_1 : string;
     radioBtn_1 : any = [
         {
@@ -45,8 +47,9 @@ export class AthleteDetailComponent {
         { name: 'Accent', color: 'accent' },
         { name: 'Warn', color: 'warn' }
     ];
-    constructor( private router: Router){
+    constructor( private router: Router , private route: ActivatedRoute){
         this.errorMap = new MapService();
+
     }
 
     ngOnInit(){
@@ -265,8 +268,12 @@ export class AthleteDetailComponent {
                     },
                 ]
             }
-        ]
+        ];
+       // console.log(this.router.)
+         this.route.params.subscribe( params =>
+             this.param = params);
         this.getInitialData();
+
     }
 
     getInitialData(){
@@ -319,6 +326,11 @@ export class AthleteDetailComponent {
                 } ],
             "isDeactivaeReq" : true,
             "deactivateReason" : "I would like to take a break"
+        };
+        console.log(this.param)
+        if( this.param.status == 'unapproved'){
+            this.athleteDetail.isVerified = false;
+            this.athleteDetail.isDeactivaeReq = false;
         }
         this.dte_dob = new Date(this.athleteDetail.DOB);
     }
