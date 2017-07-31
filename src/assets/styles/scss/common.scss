@@ -838,7 +838,7 @@ label {
   }
 
   &.active {
-    border: 2px solid blue;
+    border: 2px solid #9999ff;
   }
 
   &:not(:first-child){
@@ -915,3 +915,17 @@ input.datepicker__input {
   color: rgba(0,0,0,0.5);
 }
 
+.btn:focus ,  button {
+  outline: none;
+}
+.mat-tab-label:focus{
+  opacity: 0;
+  background-color: inherit !important;
+}
+
+.link-click {
+  color: blue;
+  text-transform: capitalize;
+  text-decoration: underline;
+  cursor: pointer;
+}

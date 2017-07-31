@@ -16,7 +16,7 @@ export class ExportFile  {
     config: MdDialogConfig = {
         disableClose: false,
         height: '',
-        width: '550px',
+        width: '700px',
         position: {
             top: '',
             bottom: '',

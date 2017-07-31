@@ -43,7 +43,6 @@
 }
 .miconathlete:before {
   content: "\e900";
-  color: #99f;
 }
 .miconcalender1:before {
   content: "\e901";

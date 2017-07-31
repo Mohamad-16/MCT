@@ -3,13 +3,12 @@ import { RouterModule } from '@angular/router';
 import { CalenderViewRoutes } from './calenderView.routin';
 import { CalenderView } from './calenderView';
 import {CalendarComponent} from "angular2-fullcalendar/src/calendar/calendar";
-import {CoreModule} from "../core.module";
+//import {CoreModule} from "../core.module";
 
 
 @NgModule({
     imports : [
-        RouterModule.forChild(CalenderViewRoutes),
-        CoreModule
+        RouterModule.forChild(CalenderViewRoutes)
     ],
     declarations: [ CalenderView, CalendarComponent ]
 })

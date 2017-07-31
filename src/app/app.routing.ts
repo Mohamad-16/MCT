@@ -18,7 +18,7 @@ export const AppRoutes: Routes = [{
     loadChildren: './apps/apps.module#AppsModule'
   },
     {
-      path: 'calenderView',
+      path: 'Calendar',
       loadChildren: './calender/calenderView.module#CalenderViewModule'
     },
     {

@@ -104,7 +104,7 @@
                                  <a [routerLink]="['/session/signup']">Sign up for a new account.</a>
                              </div>
                          </form>-->
-                        <form (ngSubmit)="loginFn()" class="mt75" novalidate  *ngIf="showLogin">
+                        <form (ngSubmit)="loginFn()" class="mt75" novalidate  *ngIf="showLogin && !pass_resetDone">
                             <div class="text-xs-center pb-1">
                                 <img src="../../assets/cheerTribeImages/cheerTribeLogo.png">
                               <!--  <p class="logintext">Sign in with your app id to continue.</p>-->
@@ -136,7 +136,7 @@
                             </div>
 
                         </form>
-                        <form (ngSubmit)="forgotFn()" class="mt75" novalidate *ngIf="!showLogin">
+                        <form (ngSubmit)="forgotFn()" class="mt75" novalidate *ngIf="!showLogin && !pass_resetDone">
                             <div class="text-xs-center pb-1">
                                 <img src="../../assets/cheerTribeImages/cheerTribeLogo.png">
                                 <p class="logintext">Enter your email and we'll send you
@@ -145,8 +145,8 @@
                             <div class="row">
                                 <div class="col-xs-12">
                                     <div class="form-group">
-                                        <input type="text" [(ngModel)]="login.emailId"  name="loginEmail" (blur)="validateLogin(1)"    class="form-control dark_input" placeholder="Email"  />
-                                        <span class="text-danger" *ngIf="errorMap.get('emailId')!=null">{{errorMap.get('emailId')}}</span>
+                                        <input type="text" [(ngModel)]="forgot.emailId"  name="loginEmail" (blur)="validateForgot(1)"    class="form-control dark_input" placeholder="Email"  />
+                                        <span class="text-danger" *ngIf="errorMap.get('forgotEmail')!=null">{{errorMap.get('forgotEmail')}}</span>
                                     </div>
                                 </div>
                             </div>
@@ -162,6 +162,20 @@
                                 </div>
                             </div>
                         </form>
+                        <form (ngSubmit)="forgotFn()" class="mt75" novalidate *ngIf="pass_resetDone">
+                            <div class="text-xs-center pb-1">
+                                <img src="../../assets/cheerTribeImages/cheerTribeLogo.png">
+                                <p class="logintext">Your Password has been
+                                    successfully sent to your Email ID.</p>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-xs-12 mt25">
+                                    <input type="submit" value="Login" class="btn btn-block btn-accent btnLoginOut" (click)="donePassReset()"/>
+                                </div>
+                            </div>
+                        </form>
+
                         <!-- <form [formGroup]="form" (ngSubmit)="onSubmit()">
                              <div class="text-xs-center pb-1">
                                  <img src="assets/images/logo-dark.png" alt=""/>

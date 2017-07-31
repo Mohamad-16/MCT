@@ -41,24 +41,26 @@
                         </div>
                         <div class="col-xs-6 mt15">
                             <div class="row mlr0">
-                                <div class="col-xs-5 plr0 text-center">
+                                <div class="col-xs-5 col-lg-5 col-md-5 plr0 text-center">
                                     <div class="form-group">
                                         <span class="label-datepicker">From</span>
                                         <material-datepicker (onSelect)="dateFilter('frmDte')" [placeholder] = "''" [style]="'border-radius: 4px;'" ></material-datepicker>
                                         <!-- <input type="text"   class="form-control dark_input"  />-->
+                                        <i class="miconcalender1 datePickerIcon"></i>
                                     </div>
                                 </div>
-                                <div class="col-xs-4 plr0">
+                                <div class="col-xs-5 col-lg-5 col-md-5 plr0 text-center">
                                     <div class="form-group">
                                         <span class="label-datepicker">To</span>
-                                        <material-datepicker (onSelect)="dateFilter('toDte')" [placeholder] = "''"></material-datepicker>
+                                        <material-datepicker (onSelect)="dateFilter('toDte')" [placeholder] = "''">
+                                        </material-datepicker>
+                                        <i class="miconcalender1 datePickerIcon"></i>
                                     </div>
                                 </div>
-                                <div class="col-xs-2">
+                                <div class="col-xs-2 col-lg-2 col-md-2 plr0 text-center">
                                     <button class="goBtn btn-go" (click)="doFilter()">Go</button>
                                 </div>
                             </div>
-
                         </div>
                         <div class="col-xs-2 mt15 text-right">
                             <exportBtn>
@@ -70,7 +72,7 @@
                 </form>
             </div>
         </div>
-        <div class="row mlr0 table-container" *ngIf="drawAgain">
+        <div class="row mlr0 table-container">
             <ngx-datatable
                     class="material"
                     [columnMode]="'force'"
@@ -82,21 +84,25 @@
                     [count]="totalCount"
                     [limit]="filterQuery.limit"
                     [loadingIndicator]="loading"
-                    (page)='getMoreRecords($event)'>
+                    (page)='getMoreRecords($event)'
+                    [offset]="currentPage">
 
-                <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList" >
+                <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList"  [resizeable]="false"  >
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'status'">
-                        <div [ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'" (click)="viewDetail(row)"></div>
+                        <div [ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'"></div>
                     </ng-template>
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'activeInactive'">
-                        <ul class="statusclm plr0" (click)="viewDetail(row)">
+                        <ul class="statusclm plr0">
                             <li [ngClass]="row?.activeInactive == 'Active' ? 'userActive' : 'userInactive'"></li>
                             <li class="pl7">{{row[list.key]}}</li>
                         </ul>
                     </ng-template>
 
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key != 'activeInactive' &&  list.key != 'status'" >
-                        <div (click)="viewDetail(row)" mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">{{row[list.key]}}</div>
+                        <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
+                          <span *ngIf="list.key != 'id'">{{row[list.key]}}</span>
+                          <span *ngIf="list.key == 'id'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>
+                        </div>
                     </ng-template>
                 </ngx-datatable-column>
             </ngx-datatable>

@@ -1,9 +1,12 @@
-import {Component} from '@angular/core';
+import {Component ,ChangeDetectorRef , ViewChild} from '@angular/core';
 import { Router } from '@angular/router';
 import {MapService} from '../services/errMapServices/errMapService';
 import {MESSAGES} from "../services/messages/messages.services";
 import {REGEX} from "../services/regx.service";
 import {JazzDialogComponent} from "../shared/export/exportDialogue";
+import { NgxDatatableModule } from '@swimlane/ngx-datatable';
+
+import * as $ from "jquery";
 
 
 @Component({
@@ -22,10 +25,12 @@ export class AthleteComponent {
     totalCount:number = 0;
     filterQuery:any;
     metaJsonfile : any;
-    drawAgain : boolean  = false;
+    drawAgain : boolean  = true;
+    loading: boolean = false;
+    currentPage : number = 0;
+    @ViewChild(NgxDatatableModule) datatable;
 
-
-    constructor( private router: Router){
+    constructor( private router: Router , private cd: ChangeDetectorRef){
         this.errorMap = new MapService();
     }
 
@@ -41,7 +46,7 @@ export class AthleteComponent {
             {
                 label: '#',
                 key:'setindex',
-                width : 10
+                width : 30
             },
             {
                 label: 'ID',
@@ -101,34 +106,33 @@ export class AthleteComponent {
         console.log(event);
         event.offset = event.offset+1;
         this.filterQuery.index =(event.offset-1)*this.filterQuery.limit;
-        console.log("count",this.filterQuery);
-        /*  if (this.filterQuery.text != null && this.filterQuery.text != '') {
-         // this.searchFilter(this.modelSearchReq);
-         }else{
-         // this.userList(this.modelSearchReq);
-         }*/
-        this.drawAgain = false;
         this.fetch((data) => {
             const start = this.filterQuery.index
             const end = start + this.filterQuery.limit;
-            const rows = [];
             this.totalCount = data.length;
-          //  console.log('totalCount', this.totalCount);
             for (let i = start; i < end; i++) {
                 if(data[i]){
                     data[i]['setindex'] = i+1;
-                    rows[i] = data[i];
+                }
+
+            }
+            this.rows = [];
+           // this.rows = data.splice(start, end);
+            var updateRow = data.splice(start, end);
+            if(this.drawAgain){
+                for(let obj of updateRow){
+                    this.rows.push(obj);
                 }
             }
-            this.rows = rows;
-            console.log('rows' , this.rows);
-          //  this.rows = [{"name":"Barbara Dejesus","gender":"female","company":"aaaa","age":22,"id":"A0021","contact":"Contact","primaryParent":"Quentin Jordan","pContact":"+61 3546 7940","emergencyContactName":"Valentine, Jacob I.","emergencyContact":"+40 4654654654","location":"WA","status":"available","activeInactive":"Active","setindex":11},{"name":"Amity Faulkner","gender":"female","company":"aaaa","age":22,"id":"A0022","contact":"Contact","primaryParent":"Reed Dunn","pContact":"+61 2676 2471","emergencyContactName":"Thompson, Wynter B.","emergencyContact":"+40 4654654654","location":"Western Australia","status":"available","activeInactive":"Active","setindex":12},{"name":"Hu Mcneil","gender":"female","company":"aaaa","age":22,"id":"A0023","contact":"Contact","primaryParent":"Garrett Crosby","pContact":"+61 6155 3605","emergencyContactName":"Rush, Keiko V.","emergencyContact":"+40 4654654654","location":"QLD","status":"available","activeInactive":"Active","setindex":13},{"name":"Mckay, Zena T.","gender":"female","company":"aaaa","age":22,"id":"A0024","contact":"Contact","primaryParent":"Linda John","pContact":"+40 4654654654","emergencyContactName":"Ball, Kirsten Y.","emergencyContact":"+40 4654654654","location":"NSW","status":"available","activeInactive":"Active","setindex":14},{"name":"Regan Hawkins","gender":"female","company":"aaaa","age":22,"id":"A0025","contact":"Contact","primaryParent":"Ali Wilkinson","pContact":"+61 9825 8542","emergencyContactName":"Griffith, Trevor S.","emergencyContact":"+40 4654654654","location":"Queensland","status":"available","activeInactive":"Active","setindex":15}]
-            this.drawAgain = true;
+            console.log('rowData',  this.rows);
         });
+       // this.cd.markForCheck();
     }
 
     onChangeTab(){
         console.log(this.selectedTabIndx);
+        this.drawAgain = false;
+        this.currentPage = 0;
         var init = {
             offset : 0
         };
@@ -137,7 +141,9 @@ export class AthleteComponent {
             "limit": 10,
             "filters":[]
         };
+        console.log('init' , init);
         this.getMoreRecords(init);
+        this.drawAgain = true;
     }
 
     doFilter(){
@@ -149,6 +155,8 @@ export class AthleteComponent {
             "limit": 10,
             "filters":[]
         };
+      //  this.currentPage = 0;
+
         this.getMoreRecords(init);
         this.getAthleteList();
     }
@@ -197,6 +205,10 @@ export class AthleteComponent {
             url = '/atheleteDetail/'+obj.id+'/deReq';
         }
         this.router.navigate([url]);
+    }
+
+    ngAfterViewInit(){
+        $('.datatable-header-cell').removeClass('resizeable');
     }
 
 

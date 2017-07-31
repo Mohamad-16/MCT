@@ -18,6 +18,7 @@ export class LoginComponent {
     forgot : any;
     showLogin : boolean = true;
     errorMap : any;
+    pass_resetDone : boolean = false;
     public form: FormGroup;
 
     constructor( private fb: FormBuilder, private router: Router){
@@ -54,6 +55,7 @@ export class LoginComponent {
         console.log('pppp' , this.validateForgot(0));
         if(this.validateForgot(0)){
             console.log('forgotFn succrss');
+            this.pass_resetDone = true;
         }
     }
 
@@ -122,6 +124,11 @@ export class LoginComponent {
     toggleLoginForgot(){
         this.errorMap = new MapService();
         this.showLogin = !this.showLogin;
+    }
+
+    donePassReset(){
+        this.showLogin=true;
+        this.pass_resetDone=false;
     }
 }
 
