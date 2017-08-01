@@ -1,11 +1,11 @@
-import {Component} from '@angular/core';
+import {Component , ViewChild} from '@angular/core';
 import { Router , ActivatedRoute } from '@angular/router';
 import {MapService} from '../services/errMapServices/errMapService';
 import {MESSAGES} from "../services/messages/messages.services";
 import {REGEX} from "../services/regx.service";
-import {JazzDialogComponent} from "../shared/export/exportDialogue";
-
-
+import {AbsenceReqModel , ApprovRejComponent} from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
+import {NewFamilyModel , NewFamilyModelDialoueComponet} from "../shared/newFamily/newFamilyDialouge";
+import {MdSnackBar , MdSnackBarConfig} from '@angular/material';
 
 @Component({
     selector : 'atheleteDetail',
@@ -28,6 +28,7 @@ export class AthleteDetailComponent {
     drawAgain : boolean  = false;
     param : any;
     sub : any;
+    setValToDialogue : any = {};
     ansRadio_1 : string;
     radioBtn_1 : any = [
         {
@@ -41,13 +42,10 @@ export class AthleteDetailComponent {
     ];
     tabListArr : any = ['Family Unit', 'Teams' , 'Classes' , 'Attendance' , 'Upcoming Events' , 'Absence Requests'];
     athleteDetail : any;
-    availableColors = [
-        { name: 'none', color: '' },
-        { name: 'Primary', color: 'primary' },
-        { name: 'Accent', color: 'accent' },
-        { name: 'Warn', color: 'warn' }
-    ];
-    constructor( private router: Router , private route: ActivatedRoute){
+    toEnableEditLink : any = [0 , 4, 5];
+    @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
+    @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
+    constructor( private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar,){
         this.errorMap = new MapService();
 
     }
@@ -204,12 +202,7 @@ export class AthleteDetailComponent {
                     {
                         label: 'Team Name',
                         key:'teamName'
-                    },
-                    {
-                        label: '',
-                        key:'moreAcion',
-                        width : 30
-                    },
+                    }
                 ]
             },
             {
@@ -298,7 +291,7 @@ export class AthleteDetailComponent {
             "suburb" : "UARBRY, NSW",
             "state" : "QLD",
             "postCode" : "4825",
-            "mappedLocation" : [{"id" : "1", "value" : "sydney"} , {"id" : "2", "value" : "Melbourne"}, {"id" : "3", "value" : "Brisbane"}],
+            "mappedLocation" : [{"id" : 1, "name" : "sydney" , "status" : "true"} , {"id" : 2, "name" : "Melbourne", "status" : "true"}, {"id" : 3, "name" : "Brisbane", "status" : "true"}],
             "illness" : "",
             "injuries" : "",
             "contacts" : [{
@@ -447,6 +440,48 @@ export class AthleteDetailComponent {
         console.log('indx , locationId' , indx , locationId);
         this.athleteDetail.mappedLocation.splice(indx , 1);
     }
+
+    letOpenPopup(obj){
+        console.log('detail page ->',obj);
+        this.setValToDialogue = {};
+        if(obj){
+            if(this.selectedTabIndx == 5){
+                this.setValToDialogue = obj;
+                console.log('this.setValToDialogue', this.setValToDialogue);
+                this.absenceReqModel.openExportModel(obj);
+            }
+
+
+        }
+
+    }
+
+    updateLocation(res){
+        console.log('arr', res);
+        this.athleteDetail.mappedLocation = res;
+
+    }
+
+    updateContact(res){
+        console.log('testtttt', res);
+        if(res.uIndx == 'new'){
+            this.athleteDetail.contacts.push(res);
+        }
+        else {
+            console.log('elseee')
+            this.athleteDetail.contacts[res.uIndx] = res;
+        }
+       // this.athleteDetail.mappedLocation = res;
+
+    }
+
+   resetPass(){
+        this.snackBar.open('Password has been successfully sent to registered Email ID','', {
+            duration: 3000
+        });
+   }
+
+
 
 
 

@@ -1,0 +1,76 @@
+<div class="exportDialougeContainer ">
+    <div class="row mlr0 dialouge-header">
+        <div class="col-md-12 ptb10">
+            <span class="dialouge-title font-w-500">
+            Leave Request #{{dataObj?.id}}</span>
+        </div>
+    </div>
+    <div class="row mlr0 dialouge-body mtb15">
+        <div class="col-md-12">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group  datepicker-component-levReq">
+                                <span class="label-datepicker pull-left">From</span>
+                                <div class="dtePickAndIcon">
+                                    <material-datepicker [(date)]="fDte" (onSelect)="dateFilter('frmDte')" [placeholder] = "''"></material-datepicker>
+                                    <!-- <input type="text"   class="form-control dark_input"  />-->
+                                    <span class="miconcalender1 datePickerIcon"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group datepicker-component-levReq">
+                                <span class="label-datepicker pull-left">To</span>
+                                <div class="dtePickAndIcon">
+                                    <material-datepicker [(date)]="toDte" (onSelect)="dateFilter('toDte')" [placeholder] = "''"></material-datepicker>
+                                    <span class="miconcalender1 datePickerIcon"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="">Notes</label>
+                                <textarea class="form-control height-90" [(ngModel)]="dataObj.notes" disabled>
+
+                                </textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="">Remarks</label>
+                                <textarea class="form-control height-90"[(ngModel)]="dataObj.coachRemark" >
+
+                                </textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <span *ngIf="dataObj.status=='approved'">
+                         <p>Approved by</p>
+                    <p>Linda Rose</p>
+                    </span>
+                    <span *ngIf="dataObj.status=='rejected'">
+                         <p>Rejected by</p>
+                            <p>Linda Rose</p>
+                    </span>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mlr0 model-footer-custom">
+        <div class="col-md-12 brdr-top-ccc-1 pad15 mlr0">
+            <button class="bnt-generate pull-right" (click)="approveFun()" [ngClass]="dataObj.status !='pending' ? 'cursorNotAllowed' : ''"  [disabled]="datas.status !='pending'">Approve</button>
+            <button class="bnt-reject pull-right mr15" (click)="RejectFun()" [ngClass]="dataObj.status !='pending' ? 'cursorNotAllowed' : ''" [disabled]="datas.status !='pending'">Reject</button>
+
+        </div>
+    </div>
+
+</div>

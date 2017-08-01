@@ -51,9 +51,9 @@
       border-radius: 4px;
       border: 1px solid #e1e1e1;
       background-color: #ffffff;
-      height: 90px;
+      min-height: 90px;
       position: relative;
-      padding: 10px;
+      /*padding: 10px;*/
       .tagText {
         font-size: 13px;
         border: 1px solid #ccc;
@@ -61,6 +61,8 @@
         margin-right: 10px;
         border-radius: 4px;
         text-transform: capitalize;
+        display: inline-block;
+        margin: 5px;
         .close-icon {
             i {
               font-size: 10px;
@@ -81,6 +83,8 @@
         background-color: #ffffff;
         min-height: 126px;
         margin-right:24px;
+        margin-top: 15px;
+        cursor: pointer;
       }
       .address-add-box .plusIcon{
         position: relative;
@@ -149,7 +153,7 @@ label  , .cus-label{
   font-size: 13px;
   font-weight: 700;
   font-family: Roboto;
-  &.Leave {
+  &.Leave , &.rejected {
     color: rgb(251, 57, 72);
   }
   &.Absent , &.approved {

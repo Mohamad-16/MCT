@@ -19,7 +19,7 @@
                             <li *ngIf="athleteDetail.isDeactivaeReq">
                                 <button class="btn-deActivation font-13 ">Deactivation Request</button>
                             </li>
-                            <li class="resetPass">
+                            <li class="resetPass cursorPt" (click)="resetPass()">
                                 Reset Password
                             </li>
                             <li *ngIf="!athleteDetail.isVerified">
@@ -89,10 +89,13 @@
                                     </div>
                                 </div>
                                 <div class="col-xs-2">
-                                    <div class="form-group">
-                                        <label class="dis-block">DOB</label>
-                                        <material-datepicker [(date)]="dte_dob" [dateFormat]="'MM-DD-YYYY'" (onSelect)="calculateAge()" [placeholder] = "''" [style]="'border-radius: 4px;'" ></material-datepicker>
-                                        <!-- <input type="text"   class="form-control dark_input"  />-->
+                                    <div class="form-group datepicker-component">
+                                        <label class="dis-blocklabel-datepicker pull-lef">DOB</label>
+                                        <div class="dtePickAndIcon">
+                                            <material-datepicker [(date)]="dte_dob" [dateFormat]="'MM-DD-YYYY'" (onSelect)="calculateAge()" [placeholder] = "''" [style]="'border-radius: 4px;'" ></material-datepicker>
+                                            <span class="miconcalender1 datePickerIcon"></span>
+                                        </div>
+
                                     </div>
                                 </div>
                                 <div class="col-xs-2">
@@ -151,14 +154,17 @@
                                     <p class="cus-label">Mapped Location</p>
                                     <div class="form-group mapedLocation">
                                 <span class="tagText" *ngFor="let lList of athleteDetail.mappedLocation; let i = index">
-                                    {{lList.value}}
+                                    {{lList.name}}
                                     <span class="close-icon cursorPt pl10" (click)="removeLocation(i,lList.id)">
                                         <i class="miconcloseX" aria-hidden="true"></i>
                                     </span>
                                 </span>
-                                        <span class=" pl10 clr-primary font-13 cursorPt newLocation">
+                                        <new_location_c [selectedLocation]="athleteDetail.mappedLocation" (emitfun)="updateLocation($event ,res)">
+                                               <span class=" pl10 clr-primary font-13 cursorPt newLocation">
                                    + New Location
                                </span>
+                                        </new_location_c>
+
                                     </div>
                                 </div>
                             </div>
@@ -187,25 +193,31 @@
                         </div>
                     </div>
                     <div class="row mlr0 pt20 pb30 brdr-btm-ccc-1 address-container pl15">
-                        <p class="clr-00-Opcty5 font-13">Contacts</p>
+                        <p class="clr-00-Opcty5 font-13 nomargin">Contacts</p>
                         <div class="col-md-2 address-box pad15" *ngFor="let clist of athleteDetail.contacts; let ix = index">
+                            <newfamily (emitfun)="updateContact($event , res)" [myindex]="ix" [data]="clist">
                                 <p class="width100 mb0 ptextColor">{{clist?.fname}} {{clist?.lname}}
-                                <span class="pull-right" *ngIf="clist?.isPrimary">
+                                    <span class="pull-right" *ngIf="clist?.isPrimary">
                                     <i class="fa fa-star" aria-hidden="true"></i>
                                 </span>
                                 </p>
                                 <p class="clr-00-Opcty5">{{clist?.contactType}}</p>
-                            <ul class="plr0 mb0">
-                                <li>{{clist?.emailId}}</li>
-                                <li>{{clist?.mNumber?.code}} {{clist.mNumber?.number}}</li>
-                            </ul>
+                                <ul class="plr0 mb0">
+                                    <li>{{clist?.emailId}}</li>
+                                    <li>{{clist?.mNumber?.code}} {{clist.mNumber?.number}}</li>
+                                </ul>
+                            </newfamily>
+
                         </div>
                         <div class="col-md-2 address-add-box">
-                            <div class="row plusIcon">
-                                <p class="ptextColor">
-                                    <i class="miconaddContact" aria-hidden="true"></i></p>
-                                <p class="ptextColor">Add Contact</p>
-                            </div>
+                            <newfamily (emitfun)="updateContact($event , res)" [myindex]="'new'">
+                                <div class="row plusIcon">
+                                    <p class="ptextColor">
+                                        <i class="miconaddContact" aria-hidden="true"></i></p>
+                                    <p class="ptextColor">Add Contact</p>
+                                </div>
+                            </newfamily>
+
                         </div>
                     </div>
                     <div class="row mlr0 brdr-btm-ccc-1 tab-container plr0">
@@ -218,9 +230,9 @@
                         </md-tab-group>
                         <div class="col-md-12 tab-header plr0">
 
-                                <newfamily *ngIf="tabListArr[selectedTabIndx] == 'Family Unit'">
+                                <span *ngIf="tabListArr[selectedTabIndx] == 'Family Unit'">
                                     <button class="addBtn pull-right mtb13" >+ New Family</button>
-                                </newfamily>
+                                </span>
                                 <newTeam *ngIf="tabListArr[selectedTabIndx] == 'Teams'">
                                     <button class="addBtn pull-right mtb13">+ New Team</button>
                                 </newTeam>
@@ -232,16 +244,23 @@
                                     <div class="col-md-6 plr0">
                                         <div class="row mlr0">
                                             <div class="col-md-4">
-                                                <div class="form-group">
-                                                    <span class="label-datepicker dis-block">From</span>
-                                                    <material-datepicker (onSelect)="dateFilter('frmDte')" [placeholder] = "''" [style]="'border-radius: 4px;'" ></material-datepicker>
+                                                <div class="form-group datepicker-component-levReq">
+                                                    <span class="label-datepicker pull-left">From</span>
+                                                    <div class="dtePickAndIcon">
+                                                        <material-datepicker (onSelect)="dateFilter('frmDte')" [placeholder] = "''" [style]="'border-radius: 4px;'" ></material-datepicker>
+                                                        <span class="miconcalender1 datePickerIcon"></span>
+                                                    </div>
+
                                                     <!-- <input type="text"   class="form-control dark_input"  />-->
                                                 </div>
                                             </div>
                                             <div class="col-md-4">
-                                                <div class="form-group">
-                                                    <span class="label-datepicker dis-block">To</span>
-                                                    <material-datepicker (onSelect)="dateFilter('toDte')" [placeholder] = "''"></material-datepicker>
+                                                <div class="form-group datepicker-component-levReq">
+                                                    <span class="label-datepicker pull-left">To</span>
+                                                    <div class="dtePickAndIcon">
+                                                        <material-datepicker (onSelect)="dateFilter('toDte')" [placeholder] = "''"></material-datepicker>
+                                                        <span class="miconcalender1 datePickerIcon"></span>
+                                                    </div>
                                                 </div>
                                             </div>
                                             <div class="col-md-2 plr0">
@@ -279,16 +298,23 @@
                                 <div class="col-md-6 plr0">
                                     <div class="row mlr0">
                                         <div class="col-md-4">
-                                            <div class="form-group">
-                                                <span class="label-datepicker dis-block">From</span>
-                                                <material-datepicker (onSelect)="dateFilter('frmDte')" [placeholder] = "''" [style]="'border-radius: 4px;'" ></material-datepicker>
+                                            <div class="form-group datepicker-component-levReq">
+                                                <span class="label-datepicker pull-left">From</span>
+                                                <div class="dtePickAndIcon">
+                                                    <material-datepicker (onSelect)="dateFilter('frmDte')" [placeholder] = "''" [style]="'border-radius: 4px;'" ></material-datepicker>
+                                                    <span class="miconcalender1 datePickerIcon"></span>
+                                                </div>
+
                                                 <!-- <input type="text"   class="form-control dark_input"  />-->
                                             </div>
                                         </div>
                                         <div class="col-md-4">
-                                            <div class="form-group">
-                                                <span class="label-datepicker dis-block">To</span>
-                                                <material-datepicker (onSelect)="dateFilter('toDte')" [placeholder] = "''"></material-datepicker>
+                                            <div class="form-group datepicker-component-levReq">
+                                                <span class="label-datepicker pull-left">To</span>
+                                                <div class="dtePickAndIcon">
+                                                    <material-datepicker (onSelect)="dateFilter('toDte')" [placeholder] = "''"></material-datepicker>
+                                                    <span class="miconcalender1 datePickerIcon"></span>
+                                                </div>
                                             </div>
                                         </div>
                                         <div class="col-md-2 plr0">
@@ -317,16 +343,22 @@
                                 <div class="col-md-6 plr0">
                                     <div class="row mlr0">
                                         <div class="col-md-4">
-                                            <div class="form-group">
-                                                <span class="label-datepicker dis-block">From</span>
-                                                <material-datepicker (onSelect)="dateFilter('frmDte')" [placeholder] = "''" [style]="'border-radius: 4px;'" ></material-datepicker>
-                                                <!-- <input type="text"   class="form-control dark_input"  />-->
+                                            <div class="form-group  datepicker-component-levReq">
+                                                <span class="label-datepicker pull-left">From</span>
+                                                <div class="dtePickAndIcon">
+                                                    <material-datepicker (onSelect)="dateFilter('frmDte')" [placeholder] = "''" [style]="'border-radius: 4px;'" ></material-datepicker>
+                                                    <span class="miconcalender1 datePickerIcon"></span>
+                                                </div>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
-                                            <div class="form-group">
-                                                <span class="label-datepicker dis-block">To</span>
-                                                <material-datepicker (onSelect)="dateFilter('toDte')" [placeholder] = "''"></material-datepicker>
+                                            <div class="form-group datepicker-component-levReq">
+                                                <span class="label-datepicker pull-left">From</span>
+                                                <div class="dtePickAndIcon">
+                                                    <material-datepicker (onSelect)="dateFilter('toDte')" [placeholder] = "''"></material-datepicker>
+                                                    <span class="miconcalender1 datePickerIcon"></span>
+                                                </div>
+
                                             </div>
                                         </div>
                                         <div class="col-md-2 plr0">
@@ -402,7 +434,7 @@
                                     [loadingIndicator]="loading"
                                     (page)='getMoreRecords($event)'>
 
-                                <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList" >
+                                <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList" [resizeable]="false" >
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'deleteAction'">
                                         <div class="micondelete dlteIcon" aria-hidden="true" (click)="deleteAction(list?.key , row['setindex'])">
 
@@ -410,22 +442,32 @@
                                         <!--<i class="micondelete dlteIcon" aria-hidden="true" (click)="deleteAction(list?.key , row['setindex'])"></i>-->
                                     </ng-template>
 
-                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key != 'deleteAction' &&  list.key != 'moreAcion' &&  list.key != 'status'">
-                                        <div (click)="viewDetail(row)" mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'" class="{{row[list.key]}}">
-                                            {{row[list.key]}}
+                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key != 'deleteAction' &&  list.key != 'status'">
+                                        <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'" class="{{row[list.key]}}">
+                                            <span *ngIf="list.key == 'id'">
+                                                  <span *ngIf="toEnableEditLink.indexOf(this.selectedTabIndx) == -1" >
+                                                      {{row[list.key]}}
+                                                  </span>
+                                            <span *ngIf="toEnableEditLink.indexOf(this.selectedTabIndx) != -1"  class="link-click" (click)="letOpenPopup(row)">
+                                                {{row[list.key]}}
+                                            </span>
+                                            </span>
+                                            <span *ngIf="list.key != 'id'">
+                                                    {{row[list.key]}}
+                                            </span>
                                         </div>
                                     </ng-template>
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key == 'status'">
-                                        <div (click)="viewDetail(row)" class="status-clr {{row[list.key]}}">
+                                        <div  class="status-clr {{row[list.key]}}">
                                             {{row[list.key]}}
                                         </div>
                                     </ng-template>
 
-                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key == 'moreAcion'">
+                                   <!-- <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key == 'moreAcion'">
                                         <div (click)="viewDetail(row)" class="link-more">
                                             more >>
                                         </div>
-                                    </ng-template>
+                                    </ng-template>-->
                                 </ngx-datatable-column>
                             </ngx-datatable>
                         </div>
@@ -435,5 +477,11 @@
             </div>
         </div>
     </div>
+
+    <approveReject_absenceReq_c>
+    </approveReject_absenceReq_c>
+
+    <!--<newfamily (emitfun)="updateContact($event , res)" [clist]="athleteDetail.contacts"></newfamily>-->
+
 
 </div>

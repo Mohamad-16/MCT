@@ -15,7 +15,7 @@ export class ExportFile  {
     lastCloseResult: string;
     config: MdDialogConfig = {
         disableClose: false,
-        height: '',
+        height: '400px',
         width: '700px',
         position: {
             top: '',
