@@ -15,6 +15,7 @@ import {NewTeamModel, NewTeamModelDialoueComponet} from "../shared/newTeam/newTe
 import {NewClassModel, NewClassModelDialoueComponet} from "../shared/newClass/newClassDialouge";
 import {AbsenceReqModel , ApprovRejComponent} from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
 import {NewlocationModel, NewlocationComponent} from "../shared/dialouges/new_location/newLocationDialogue";
+import {ConfirmDeleteModel, ConfirmDeleteComponent} from "../shared/dialouges/deleteConfirm/deleteConfirmDialogue";
 @NgModule({
     imports : [
         RouterModule.forChild(AthleteDetailRoutes),
@@ -23,9 +24,10 @@ import {NewlocationModel, NewlocationComponent} from "../shared/dialouges/new_lo
         ,CommonModule , NgxDatatableModule , DatepickerModule , MdDialogModule , MdRadioModule , MdTooltipModule , MdCheckboxModule, MdSnackBarModule
     ],
     declarations: [ AthleteDetailComponent, GenerateModel , GenerateDialoueComponet , NewFamilyModel , NewFamilyModelDialoueComponet,
-        NewTeamModel, NewTeamModelDialoueComponet , NewClassModel, NewClassModelDialoueComponet , AbsenceReqModel , ApprovRejComponent, NewlocationModel, NewlocationComponent],
+        NewTeamModel, NewTeamModelDialoueComponet , NewClassModel, NewClassModelDialoueComponet , AbsenceReqModel , ApprovRejComponent, NewlocationModel, NewlocationComponent,
+        ConfirmDeleteModel, ConfirmDeleteComponent],
     entryComponents: [ GenerateDialoueComponet , NewFamilyModelDialoueComponet , NewTeamModelDialoueComponet , NewClassModelDialoueComponet,
-        ApprovRejComponent , NewlocationComponent],
+        ApprovRejComponent , NewlocationComponent , ConfirmDeleteComponent],
 })
 
 export class AthleteDetailModule {}

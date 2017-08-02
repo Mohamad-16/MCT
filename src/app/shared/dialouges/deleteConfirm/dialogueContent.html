@@ -1,0 +1,18 @@
+<div class="exportDialougeContainer">
+    <div class="row mlr0 dialouge-header">
+        <div class="col-md-12 ptb10">
+            <span class="dialouge-title font-w-500">
+            Confirmation</span>
+            <span class="pull-right miconcloseX closeX pos-rel top5 cursorPt" (click)="cancelFunc()"></span>
+        </div>
+    </div>
+    <div class="row mlr0 dialouge-body mtb15">
+        <p class="txtCenter pos-rel top-50">Really want to delete this one ? </p>
+    </div>
+    <div class="row mlr0 model-footer-custom">
+        <div class="col-md-12 brdr-top-ccc-1 pad15 mlr0">
+            <button class="bnt-generate pull-right" (click)="confirmdelete()">Confirm</button>
+            <button class="bnt-reject pull-right mr15" (click)="cancelFunc()">Cancel</button>
+        </div>
+    </div>
+</div>

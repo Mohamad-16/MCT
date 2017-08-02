@@ -81,6 +81,8 @@ export class ApprovRejComponent {
     RejectFun(){
         this.dataObj.status = 'rejected';
         this.dialogRef.close();
+    }
+    cancel(){
         this.dialogRef.close();
     }
 }

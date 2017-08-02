@@ -21,7 +21,11 @@
   }
 }
 
-
+.ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .cursorPt {
   cursor : pointer !important;
 }
@@ -277,6 +281,9 @@ i.fa {
 .pl15{
   padding-left:15px !important;
 }
+.pl48{
+  padding-left:48px !important;
+}
 .pl24{
   padding-left:24px !important;
 }
@@ -354,6 +361,9 @@ i.fa {
 }
 .pt65{
   padding-top:65px !important;
+}
+.pt75{
+  padding-top:75px !important;
 }
 .pt5{
   padding-top:5px !important;
@@ -504,6 +514,12 @@ i.fa {
 .width75 {
   width : 75% !important;
 }
+.width90 {
+  width : 90% !important;
+}
+.max-width90 {
+  max-width : 90% !important;
+}
 .height-90 {
   height: 90px !important;
 }
@@ -521,6 +537,9 @@ i.fa {
 }
 .top5 {
   top: 5px !important;
+}
+.top-50 {
+  top: 50px !important;
 }
 .btm-25 {
   bottom: 25px !important;
@@ -1012,4 +1031,15 @@ input.datepicker__input {
 
 .mat-checkbox-checked.mat-accent .mat-checkbox-background {
   background-color: #9999ff;
+}
+
+
+.radio-activInact {
+  padding-right: 15px !important;
+  .mat-radio-label {
+    color: rgba(0, 0, 0 , 0.54);
+    font-family: Roboto;
+    font-size: 13px;
+    font-weight: 400;
+  }
 }

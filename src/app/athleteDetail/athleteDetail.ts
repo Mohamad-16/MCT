@@ -5,7 +5,7 @@ import {MESSAGES} from "../services/messages/messages.services";
 import {REGEX} from "../services/regx.service";
 import {AbsenceReqModel , ApprovRejComponent} from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
 import {NewFamilyModel , NewFamilyModelDialoueComponet} from "../shared/newFamily/newFamilyDialouge";
-import {MdSnackBar , MdSnackBarConfig} from '@angular/material';
+import {MdSnackBar} from '@angular/material';
 
 @Component({
     selector : 'atheleteDetail',
@@ -407,8 +407,17 @@ export class AthleteDetailComponent {
     };
 
 
-    deleteAction(key, indx){
-            console.log('key, indx', key, indx)
+    deleteAction(res){
+        console.log('delete confirm...' , res);
+        var afterDelete =  JSON.parse(JSON.stringify(this.rows));
+        console.log('afterDelete' , afterDelete);
+        afterDelete.splice(res-1,1);
+        this.rows = [];
+        for(let i=0; i < afterDelete.length; i++ ){
+            afterDelete[i]['setindex'] = i+1;
+            this.rows.push( afterDelete[i]);
+        }
+        console.log('  this.rows' ,   this.rows)
     }
 
     calculateAge(){
@@ -480,6 +489,8 @@ export class AthleteDetailComponent {
             duration: 3000
         });
    }
+
+
 
 
 

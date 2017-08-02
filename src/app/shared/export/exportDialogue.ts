@@ -1,6 +1,7 @@
 import { NgModule , Component , ViewChild , Output , ElementRef } from '@angular/core';
 import {CoreModule} from "../../core.module";
 import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
+import {MdSnackBar} from '@angular/material';
 
 
 @Component({
@@ -77,7 +78,7 @@ export class JazzDialogComponent {
         }
     ];
     selectedOption : number;
-    constructor(public dialogRef: MdDialogRef <JazzDialogComponent> ) {}
+    constructor(public dialogRef: MdDialogRef <JazzDialogComponent> ,  public snackBar: MdSnackBar ) {}
 
     onExprtTabChange(){
         console.log(this.selectedTabIndx)
@@ -86,6 +87,9 @@ export class JazzDialogComponent {
     ngOnInit(){ }
 
     downloadFun(){
+        this.snackBar.open('File will download soon','', {
+            duration: 3000
+        });
         this.dialogRef.close();
     }
 }
