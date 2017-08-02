@@ -30,6 +30,10 @@ export const AppRoutes: Routes = [{
       loadChildren: './athleteDetail/athleteDetail.module#AthleteDetailModule'
     },
     {
+      path: 'injuryReport/:id',
+      loadChildren: './injuryReport/injuryReport.module#InjuryReportModule'
+    },
+    {
       path: 'Settings',
       loadChildren: './settings/settings.module#SettingModule'
     },

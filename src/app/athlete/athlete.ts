@@ -92,6 +92,7 @@ export class AthleteComponent {
                 key:'activeInactive'
             }
         ];
+
         this.getInitialData();
     }
 
@@ -114,10 +115,8 @@ export class AthleteComponent {
                 if(data[i]){
                     data[i]['setindex'] = i+1;
                 }
-
             }
             this.rows = [];
-           // this.rows = data.splice(start, end);
             var updateRow = data.splice(start, end);
             if(this.drawAgain){
                 for(let obj of updateRow){
@@ -126,7 +125,6 @@ export class AthleteComponent {
             }
             console.log('rowData',  this.rows);
         });
-       // this.cd.markForCheck();
     }
 
     onChangeTab(){
@@ -142,6 +140,36 @@ export class AthleteComponent {
             "filters":[]
         };
         console.log('init' , init);
+        if(this.selectedTabIndx == 4){
+            this.columnList=[
+                {
+                    label: '#',
+                    key:'setindex',
+                    width : 30
+                },
+                {
+                    label: 'ID',
+                    key:'id',
+                    width : 40
+                },
+                {
+                    label: 'Name',
+                    key:'name'
+                },
+                {
+                    label: 'Date of Injuiry',
+                    key:'contact'
+                },
+                {
+                    label: 'DOB',
+                    key:'primaryParent'
+                },
+                {
+                    label: 'Age',
+                    key:'pContact'
+                }
+            ];
+        }
         this.getMoreRecords(init);
         this.drawAgain = true;
     }
@@ -203,6 +231,9 @@ export class AthleteComponent {
         }
         if(this.selectedTabIndx == 3){
             url = '/atheleteDetail/'+obj.id+'/deReq';
+        }
+        if(this.selectedTabIndx == 4){
+            url = '/injuryReport/'+obj.id;
         }
         this.router.navigate([url]);
     }

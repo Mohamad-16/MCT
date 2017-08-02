@@ -23,11 +23,11 @@
                         Deactivation Requests
                     </ng-template>
                 </md-tab>
-               <!-- <md-tab>
+                <md-tab>
                     <ng-template md-tab-label>
                         Injury Report
                     </ng-template>
-                </md-tab>-->
+                </md-tab>
             </md-tab-group>
 
             <div class=" col-md-12 search-container">
@@ -39,8 +39,8 @@
                                 <input type="text"   class="form-control dark_input" placeholder="Search" />
                             </div>
                         </div>
-                        <div class="col-xs-6 mt15">
-                            <div class="row mlr0">
+                        <div class="col-xs-6 mt15" >
+                            <div class="row mlr0" *ngIf="selectedTabIndx != 4">
                                 <div class="col-xs-5 col-lg-5 col-md-5 plr0 text-center">
                                     <div class="form-group  datepicker-component">
                                         <span class="label-datepicker pull-left">From</span>
@@ -63,6 +63,9 @@
                                 <div class="col-xs-2 col-lg-2 col-md-2 plr0 text-center">
                                     <button class="goBtn btn-go" (click)="doFilter()">Go</button>
                                 </div>
+                            </div>
+                            <div class="row mlr0" *ngIf="selectedTabIndx == 4">
+                                <button class="exportBtn">+ New Injuiry Report</button>
                             </div>
                         </div>
                         <div class="col-xs-2 mt15 text-right">
