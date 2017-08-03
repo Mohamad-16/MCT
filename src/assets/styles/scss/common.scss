@@ -413,6 +413,10 @@ i.fa {
   padding-bottom:35px !important;
 
 }
+.ptb3{
+  padding-top: 3px !important;
+  padding-bottom: 3px !important;
+}
 .ptb7{
   padding-top: 7px !important;
   padding-bottom: 7px !important;
@@ -488,6 +492,11 @@ i.fa {
   padding-left: 20px;
   padding-right: 20px;
 }
+.plr40
+{
+  padding-left: 40px;
+  padding-right: 40px;
+}
 .pad-6-6{
   padding: 6px 6px !important;
 }
@@ -507,7 +516,12 @@ i.fa {
 .pull-left {
   float: left;
 }
-
+.width66px {
+  width: 66px !important;
+}
+.height66px {
+  height: 66px !important;
+}
 .width100 {
   width : 100% !important;
 }
@@ -552,6 +566,9 @@ i.fa {
 }
 .rit-50 {
   right: 50px !important;
+}
+.rit-100 {
+  right: 100px !important;
 }
 /*******************Position css ends****************************/
 /*******************Display css ****************************/
@@ -619,6 +636,9 @@ a.noHover:hover {
 .brdr-btm-ccc-1 {
   border-bottom: 1px solid #ccc;
 }
+.brdr-btm-black-1 {
+  border-bottom: 1px solid rgba(0,0,0,.1);
+}
 .brdr-top-ccc-1 {
   border-top: 1px solid #ccc;
 }
@@ -629,13 +649,43 @@ a.noHover:hover {
   border: 1px solid #e1e1e1;
 }
 
+.brdr-rds-50 {
+  border-radius: 50%;
+}
+
 /*******************border css ends****************************/
 
 /*******************buttons css ends****************************/
 .btn-go {
   padding: 5px 20px;
 }
+.btn-primaryClr {
+  border: 1px solid $primary-text-pink;
+  background-color: $primary-text-pink;
+}
+.btn-basic {
+  border-radius: 15px;
+  color: rgb(255, 255, 255);
+  font-family: Roboto;
+  font-size: 13px;
+  font-weight: 400;
+}
+.btn-noclr {
+  border: 1px solid rgb(225, 225, 225);
+  background-color: rgba(0, 0, 0, 0.1);
+  color: rgb(0, 0, 0) !important;
+}
+.bg-fff {
+  background-color: #fff !important;
+}
 /*******************buttons css ends****************************/
+
+
+/*******************box-shadows css ends****************************/
+  .box-shadow-details {
+    box-shadow: 0 0 7px rgba(0, 0, 0, 0.2);
+  }
+/*******************box-shadows css ends****************************/
 
 /*text colors and bgs*/
 .ptextColor , .clr-primary {
@@ -650,6 +700,9 @@ a.noHover:hover {
 .clr-blck-opcty7{
   color: rgba(0,0,0,0.7);
 }
+.clr-blck-opcty087 {
+  color: rgba(0,0,0,0.87);
+}
 
 
 
@@ -662,6 +715,9 @@ a.noHover:hover {
 
 .primaryBg {
   background-color: $primarybg !important;
+}
+.bg-header-detail {
+  background-color: #f5f5f5 !important;
 }
 
 .danger-clr {
@@ -978,6 +1034,14 @@ input.datepicker__input {
   text-transform: capitalize;
   text-decoration: underline;
   cursor: pointer;
+}
+.link-viewProfile {
+  opacity: 0.87;
+  color: rgb(0, 174, 255);
+  font-family: Roboto;
+  font-size: 13px;
+  font-weight: 400;
+  text-decoration: underline;
 }
 .model-footer-custom {
   position: absolute !important;
