@@ -47,7 +47,14 @@ export class LoginComponent {
     loginFn(){
         if(this.validateLogin(0)){
             console.log('login succrss');
-            this.router.navigate(['/athelete']);
+            this.errorMap = new MapService();
+            if(this.login.emailId == 'test@gmail.com' && this.login.pwd == '1234'){
+                this.router.navigate(['/athelete']);
+            }
+            else {
+                this.errorMap.put("invalidCred",'Invalid credentials');
+            }
+
         }
     }
 

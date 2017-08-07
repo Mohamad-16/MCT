@@ -7,5 +7,6 @@ export const MESSAGES = {
         "ERR5":"Name is required",
         "ERR6":"Number is required",
         "ERR7":"Number is not valid",
+        "ERR8":"Invalid credentials"
     }
 }

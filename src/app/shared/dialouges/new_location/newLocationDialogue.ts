@@ -111,7 +111,6 @@ export class NewlocationComponent {
         });
 
         console.log(this.locationListArr);
-
     }
     saveFun(){
         this.finalLocation = [];

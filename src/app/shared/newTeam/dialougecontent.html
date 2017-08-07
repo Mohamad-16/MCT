@@ -1,3 +1,4 @@
+<!--
 <span class="generate-dialouge">
     <div class="row mlr0 dialouge-header">
     <div class="col-md-12 ptb10">
@@ -53,4 +54,30 @@
 
 
 </div>
-</span>
+</span>-->
+
+<div class="exportDialougeContainer">
+    <div class="row mlr0 dialouge-header">
+        <div class="col-md-12 ptb10">
+            <span class="dialouge-title font-w-500">
+            Select Team</span>
+            <span class="pull-right miconcloseX closeX pos-rel top5 cursorPt" (click)="closeModel()"></span>
+        </div>
+    </div>
+    <div class="row mlr0 dialouge-body mtb15">
+        <div class="col-md-12">
+            <div class="row">
+                <!-- {{locationListArr|json}}-->
+                <div class="col-md-4 mb5" *ngFor="let list of teamListArr">
+                    <md-checkbox [(ngModel)]="list.status">{{list.name}}</md-checkbox>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mlr0 model-footer-custom">
+        <div class="col-md-12 brdr-top-ccc-1 pad15 mlr0">
+            <button class="bnt-generate pull-right" (click)="saveFun()">Save</button>
+            <button class="bnt-reject pull-right mr15" (click)="closeModel()">Cancel</button>
+        </div>
+    </div>
+</div>

@@ -79,12 +79,12 @@ export class AthleteDetailComponent {
                     key:'name'
                 },
                 {
-                    label: 'Type',
-                    key:'type'
+                    label: 'Relation',
+                    key:'relationType'
                 },
                 {
                     label: 'Contact',
-                    key:'contact'
+                    key:'contactNumb'
                 },
                 {
                     label: 'Email',
@@ -262,7 +262,6 @@ export class AthleteDetailComponent {
                 ]
             }
         ];
-       // console.log(this.router.)
          this.route.params.subscribe( params =>
              this.param = params);
         this.getInitialData();
@@ -412,11 +411,13 @@ export class AthleteDetailComponent {
         var afterDelete =  JSON.parse(JSON.stringify(this.rows));
         console.log('afterDelete' , afterDelete);
         afterDelete.splice(res-1,1);
+        this.totalCount = afterDelete.length;
         this.rows = [];
         for(let i=0; i < afterDelete.length; i++ ){
             afterDelete[i]['setindex'] = i+1;
             this.rows.push( afterDelete[i]);
         }
+
         console.log('  this.rows' ,   this.rows)
     }
 
@@ -482,6 +483,31 @@ export class AthleteDetailComponent {
         }
        // this.athleteDetail.mappedLocation = res;
 
+    }
+    addNewFamily2(res){
+        var afterDelete =  JSON.parse(JSON.stringify(this.rows));
+        console.log('afterDelete' , afterDelete);
+        afterDelete.push(res);
+        this.totalCount = afterDelete.length;
+        this.rows = [];
+        for(let i=0; i < afterDelete.length; i++ ){
+            afterDelete[i]['setindex'] = i+1;
+            this.rows.push( afterDelete[i]);
+        }
+
+    }
+
+    addNewTeam(res){
+        console.log('addNewTeam', res);
+        var afterDelete =  JSON.parse(JSON.stringify(this.rows));
+        console.log('afterDelete' , afterDelete);
+       // afterDelete.push(res);
+        this.totalCount = res.length;
+        this.rows = [];
+        for(let i=0; i < res.length; i++ ){
+            res[i]['setindex'] = i+1;
+            this.rows.push( res[i]);
+        }
     }
 
    resetPass(){

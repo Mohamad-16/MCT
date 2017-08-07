@@ -11,8 +11,8 @@
                 <div class="form-group">
                     <label>Type</label>
                     <select class="form-control" [(ngModel)]="data.contactType">
-                        <option>Parent</option>
-                        <option>Emergency</option>
+                        <option value="Parent">Parent</option>
+                        <option value="Emergency">Emergency</option>
                      </select>
                     <span class="text-danger" *ngIf="errorMap.get('contactType')!=null">{{errorMap.get('contactType')}}</span>
                 </div>

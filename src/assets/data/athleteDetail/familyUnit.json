@@ -3,24 +3,32 @@
     "name": "Teagan Mathews",
     "age": 22,
     "id" : "A0012",
-    "type" : "Athlete",
-    "contact" : "+40 4654654654",
+    "relationType" : "Parent",
+    "contactNumb" : "+40 4654654654",
     "email" : "Mathews@gmail.com"
   },
   {
     "name": "Tashya Zamora",
     "age": 22,
     "id" : "A0012",
-    "type" : "Athlete",
-    "contact" : "+40 4654654654",
+    "relationType" : "Emergency",
+    "contactNumb" : "+40 4654654654",
     "email" : "Zamora@gmail.com"
   },
   {
     "name": "Nadine Leach",
     "age": 22,
     "id" : "A0012",
-    "type" : "Athlete",
-    "contact" : "+40 4654654654",
+    "relationType" : "Emergency",
+    "contactNumb" : "+40 4654654654",
+    "email" : "Leach@gmail.com"
+  },
+  {
+    "name": "Nadine 2",
+    "age": 22,
+    "id" : "A0012",
+    "relationType" : "Emergency",
+    "contactNumb" : "+40 4654654654",
     "email" : "Leach@gmail.com"
   }
 ]

@@ -21,6 +21,7 @@ export class AthleteComponent {
     selectedTabIndx : number = 0;
     count = 0;
     rows = [];
+    globalColumnList : any;
     columnList : any;
     totalCount:number = 0;
     filterQuery:any;
@@ -42,7 +43,7 @@ export class AthleteComponent {
             'assets/data/athlete/deactivationReq.json',
             'assets/data/athlete/injuryReport.json'
         ]
-        this.columnList=[
+        this.globalColumnList=[
             {
                 label: '#',
                 key:'setindex',
@@ -92,7 +93,7 @@ export class AthleteComponent {
                 key:'activeInactive'
             }
         ];
-
+        this.columnList = this.globalColumnList
         this.getInitialData();
     }
 
@@ -141,6 +142,7 @@ export class AthleteComponent {
         };
         console.log('init' , init);
         if(this.selectedTabIndx == 4){
+            this.columnList = [];
             this.columnList=[
                 {
                     label: '#',
@@ -162,13 +164,20 @@ export class AthleteComponent {
                 },
                 {
                     label: 'DOB',
-                    key:'primaryParent'
+                    key:'dob'
                 },
                 {
                     label: 'Age',
-                    key:'pContact'
+                    key:'age'
+                },
+                {
+                    label: 'Submitted By',
+                    key:'submittedBy'
                 }
             ];
+        }
+        else {
+            this.columnList = this.globalColumnList
         }
         this.getMoreRecords(init);
         this.drawAgain = true;

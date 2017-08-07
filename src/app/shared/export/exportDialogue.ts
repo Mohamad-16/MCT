@@ -92,4 +92,8 @@ export class JazzDialogComponent {
         });
         this.dialogRef.close();
     }
+
+    closeModel(){
+        this.dialogRef.close();
+    }
 }

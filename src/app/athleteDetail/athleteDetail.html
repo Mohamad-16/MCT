@@ -6,7 +6,11 @@
                         <ul class="li-inline plr0 mb0">
                             <li class="athlete-label font-w-500 font-15 clr-blck-opcty7">Athlete #: {{athleteDetail?.id}}</li>
                             <li class="danger-clr font-w-500 font-13 pl10" *ngIf="!athleteDetail.isVerified">
-                               <span class="miconstatusInactive"></span>  Unverified
+                               <!--<span class="miconstatusInactive"></span>-->
+                                <span>
+                                    <img src="../../assets/cheerTribeImages/inactive1.png">
+                                </span>
+                                Unverified
                             </li>
                             <li class="active-clr font-w-500 font-13 pl10" *ngIf="athleteDetail.isVerified">
                                 <span class="miconstatusActive "></span>
@@ -218,7 +222,9 @@
                             <newfamily (emitfun)="updateContact($event , res)" [myindex]="'new'">
                                 <div class="row plusIcon">
                                     <p class="ptextColor">
-                                        <i class="miconaddContact" aria-hidden="true"></i></p>
+                                      <!--  <i class="miconaddContact" aria-hidden="true"></i>-->
+                                        <img src="../../assets/cheerTribeImages/roundPlus.png">
+                                    </p>
                                     <p class="ptextColor">Add Contact</p>
                                 </div>
                             </newfamily>
@@ -236,12 +242,14 @@
                         <div class="col-md-12 tab-header plr0">
 
                                 <span *ngIf="tabListArr[selectedTabIndx] == 'Family Unit'">
-                                    <button class="addBtn pull-right mtb13" >+ New Family</button>
+                                    <newfamily2 (emitfun)="addNewFamily2($event, res)">
+                                         <button class="addBtn pull-right mtb13" >+ New Family</button>
+                                    </newfamily2>
                                 </span>
-                                <newTeam *ngIf="tabListArr[selectedTabIndx] == 'Teams'">
+                                <newTeam *ngIf="tabListArr[selectedTabIndx] == 'Teams'" [alreadySelectedTeam]="rows" (emitfun)="addNewTeam($event, res)">
                                     <button class="addBtn pull-right mtb13">+ New Team</button>
                                 </newTeam>
-                                <newClass *ngIf="tabListArr[selectedTabIndx] == 'Classes'">
+                                <newClass *ngIf="tabListArr[selectedTabIndx] == 'Classes'" [alreadySelectedClass]="rows" (emitfun)="addNewTeam($event, res)">
                                     <button class="addBtn pull-right mtb13" >+ New Class</button>
                                 </newClass>
 
