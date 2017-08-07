@@ -61,7 +61,7 @@
                                     </div>
                                 </div>
                                 <div class="col-xs-2 col-lg-2 col-md-2 plr0 text-center">
-                                    <button class="goBtn btn-go" (click)="doFilter()">Go</button>
+                                    <button class="goBtn btn-go pull-left" (click)="doFilter()">Go</button>
                                 </div>
                             </div>
                             <div class="row mlr0" *ngIf="selectedTabIndx == 4">
@@ -95,7 +95,11 @@
 
                 <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList"  [resizeable]="false"  >
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'status'">
-                        <div [ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'" [mdTooltipPosition]="'above'" [mdTooltip]="row?.status == 'available' ? 'Verified' : 'Unverified'"></div>
+                        <!--[ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'"-->
+                        <div class="activInactivStatus" [mdTooltipPosition]="'above'" [mdTooltip]="row?.status == 'available' ? 'Verified' : 'Unverified'">
+                            <img src="../../assets/cheerTribeImages/statusActive.png" *ngIf="row?.status == 'available'">
+                            <img src="../../assets/cheerTribeImages/inactive1.png" *ngIf="row?.status != 'available'">
+                        </div>
                     </ng-template>
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'activeInactive'">
                         <ul class="statusclm plr0">

@@ -14,8 +14,8 @@ export class ConfirmDeleteModel  {
     lastCloseResult: string;
     config: MdDialogConfig = {
         disableClose: false,
-        height: '300px',
-        width: '500px',
+        height: '200px',
+        width: '600px',
         position: {
             top: '',
             bottom: '',

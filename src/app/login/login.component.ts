@@ -49,7 +49,7 @@ export class LoginComponent {
             console.log('login succrss');
             this.errorMap = new MapService();
             if(this.login.emailId == 'test@gmail.com' && this.login.pwd == '1234'){
-                this.router.navigate(['/athelete']);
+                this.router.navigate(['/home']);
             }
             else {
                 this.errorMap.put("invalidCred",'Invalid credentials');

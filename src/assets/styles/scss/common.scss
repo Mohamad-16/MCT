@@ -11,14 +11,22 @@
   }
   .mat-card {
     border-radius: 4px !important;
+    min-height: 350px;
+    background-color: #eeeeee
   }
   .mat-card-content {
     border-radius: 4px !important;
-    background-color: #eeeeee
+   /* background-color: #eeeeee*/
   }
   .form-control {
     border: 1px solid #e1e1e1;
   }
+}
+
+.comin-soon {
+  position: relative;
+  top: 50%;
+  left: 50%;
 }
 
 .ellipsis {
@@ -28,6 +36,9 @@
 }
 .cursorPt {
   cursor : pointer !important;
+}
+.pointerNone {
+  pointer-events: none !important;
 }
 ul {
   list-style-type: none !important;
@@ -492,6 +503,11 @@ i.fa {
   padding-left: 20px;
   padding-right: 20px;
 }
+.plr25
+{
+  padding-left: 20px;
+  padding-right: 20px;
+}
 .plr40
 {
   padding-left: 40px;
@@ -537,7 +553,9 @@ i.fa {
 .height-90 {
   height: 90px !important;
 }
-
+.height-100p {
+  height: 100% !important;
+}
 
 
 
@@ -794,8 +812,14 @@ label {
           text-overflow: ellipsis;
         }
 
-        ul.statusclm{
+        .activInactivStatus{
+          text-align: center;
+        }
 
+        ul.statusclm{
+          border-radius: 11px;
+          border: 1px solid rgb(225, 225, 225);
+          text-align: center;
           li {
             display: inline-block;
             &.userActive {
@@ -864,6 +888,13 @@ label {
   }
 }
 
+.deleteConfirm {
+  .dialouge-body{
+    position: relative;
+    top: 35px;
+  }
+}
+
 .generate-dialouge {
   .dialouge-body {
     .options {
@@ -884,7 +915,8 @@ label {
     border-radius: 15px;
     border: 1px solid #e1e1e1;
     padding: 5px 25px;
-    background-color: #39b54a;
+   /* background-color: #39b54a;*/
+    background-color: rgb(153, 153, 255);
   }
 
   .checkBoxs {
@@ -992,20 +1024,29 @@ input.datepicker__input {
 
 
   .tab-container {
-    md-tab-group md-tab-header .mat-tab-label-container .mat-tab-list .mat-tab-labels {
+    md-tab-group md-tab-header
+    {
+      background-color: rgba(153, 153, 255, .23);
+      .mat-tab-label-container .mat-tab-list .mat-tab-labels {
 
         .mat-tab-label {
-          color: #bbbbff;
+          //color: #bbbbff;
           font-family: Roboto;
           font-size: 13px;
           opacity: 1 !important;
+          color: rgba(0, 0, 0, .6);
         }
-      .mat-tab-label-active {
-        font-weight: 500 !important;
-        color: #9999ff;
-        opacity: 1 !important;
+        .mat-tab-label-active {
+          font-weight: 500 !important;
+          /*color: #9999ff;
+          */
+          opacity: 1 !important;
+          font-weight: 500 !important;
+          color: rgba(0, 0, 0, .9);
+        }
       }
     }
+
     .mat-ink-bar {
       height: 3px;
       background-color: #9999ff;
@@ -1047,6 +1088,22 @@ input.datepicker__input {
   position: absolute !important;
   bottom: 0px !important;
   width: 100% !important;
+}
+
+.btn-myCheer-cancel {
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0,.12);
+  background-color: rgba(245, 245, 245, .12);
+  color: rgb(108, 108, 108);
+  font-size: 12px;
+}
+
+.btn-myCheer-save {
+  border-radius: 12px;
+  background-color: rgb(153, 153, 255);
+  border: 0px solid rgba(0, 0, 0,.12);
+  color: rgb(255, 255, 255);
+  font-size: 12px;
 }
 
 .datepicker-component{
@@ -1111,7 +1168,7 @@ input.datepicker__input {
 .ng2-auto-complete-wrapper input {
   display: block;
   width: 100%;
-  height: 34px;
+  height: 25px !important;
   padding: 6px 12px;
   font-size: 14px;
   line-height: 1.42857143;
@@ -1122,4 +1179,15 @@ input.datepicker__input {
   border-radius: 4px;
   box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075);
   transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
+}
+
+.custom-form-style {
+  .form-control {
+    height: 25px !important;
+    padding: 1px 12px;
+    color: rgba(0, 0, 0, 0.87);
+    font-family: Roboto;
+    font-size: 13px;
+    font-weight: 400;
+  }
 }

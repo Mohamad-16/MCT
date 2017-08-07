@@ -14,8 +14,8 @@
                         <div class="col-md-6">
                             <div class="form-group  datepicker-component-levReq">
                                 <span class="label-datepicker pull-left">From</span>
-                                <div class="dtePickAndIcon">
-                                    <material-datepicker [(date)]="fDte" (onSelect)="dateFilter('frmDte')" [placeholder] = "''"></material-datepicker>
+                                <div class="dtePickAndIcon pointerNone">
+                                    <material-datepicker [(date)]="fDte" (onSelect)="dateFilter('frmDte')" [placeholder] = "''" [disabled]="disabled" ></material-datepicker>
                                     <!-- <input type="text"   class="form-control dark_input"  />-->
                                     <span class="miconcalender1 datePickerIcon"></span>
                                 </div>
@@ -24,7 +24,7 @@
                         <div class="col-md-6">
                             <div class="form-group datepicker-component-levReq">
                                 <span class="label-datepicker pull-left">To</span>
-                                <div class="dtePickAndIcon">
+                                <div class="dtePickAndIcon pointerNone">
                                     <material-datepicker [(date)]="toDte" (onSelect)="dateFilter('toDte')" [placeholder] = "''"></material-datepicker>
                                     <span class="miconcalender1 datePickerIcon"></span>
                                 </div>
@@ -68,8 +68,8 @@
     </div>
     <div class="row mlr0 model-footer-custom">
         <div class="col-md-12 brdr-top-ccc-1 pad15 mlr0">
-            <button class="bnt-generate pull-right" (click)="approveFun()" [ngClass]="dataObj.status !='pending' ? 'cursorNotAllowed' : ''"  [disabled]="datas.status !='pending'">Approve</button>
-            <button class="bnt-reject pull-right mr15" (click)="RejectFun()" [ngClass]="dataObj.status !='pending' ? 'cursorNotAllowed' : ''" [disabled]="datas.status !='pending'">Reject</button>
+            <button class="btn-myCheer-save ptb5 plr25 pull-right" (click)="approveFun()" [ngClass]="dataObj.status !='pending' ? 'cursorNotAllowed' : ''"  [disabled]="datas.status !='pending'">Approve</button>
+            <button class="btn-myCheer-cancel ptb5 plr25 pull-right mr15" (click)="RejectFun()" [ngClass]="dataObj.status !='pending' ? 'cursorNotAllowed' : ''" [disabled]="datas.status !='pending'">Reject</button>
 
         </div>
     </div>

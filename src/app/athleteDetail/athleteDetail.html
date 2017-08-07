@@ -13,7 +13,10 @@
                                 Unverified
                             </li>
                             <li class="active-clr font-w-500 font-13 pl10" *ngIf="athleteDetail.isVerified">
-                                <span class="miconstatusActive "></span>
+                               <!-- <span class="miconstatusActive "></span>-->
+                                <span>
+                                    <img src="../../assets/cheerTribeImages/statusActive.png">
+                                </span>
                                 <span class="font-w-500">Verified</span>
                             </li>
                         </ul>
@@ -27,10 +30,15 @@
                                 Reset Password
                             </li>
                             <li *ngIf="!athleteDetail.isVerified">
-                                <button class="btn-reject font-13 ">Reject</button>
+                                <confirmDelete>
+                                    <button class="btn-reject font-13 ">Reject</button>
+                                </confirmDelete>
                             </li>
                             <li *ngIf="!athleteDetail.isVerified">
-                                <button class="btn-approve font-13" >Approve</button>
+                                <confirmDelete>
+                                    <button class="btn-approve font-13" >Approve</button>
+                                </confirmDelete>
+
                             </li>
                             <li *ngIf="athleteDetail.isVerified">
                                 <generateBtn>
