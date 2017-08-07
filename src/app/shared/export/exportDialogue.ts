@@ -55,11 +55,11 @@ export class JazzDialogComponent {
     selectedForm1 : string;
     downloadOption : any = [
         {
-        label : 'AASCF waiver / medical release & appearance form',
+        label : 'AASCF Waiver / Medical Release & Appearance Form',
         value : 'appearanceForm'
     },
         {
-            label : 'AASCF membership registration form',
+            label : 'AASCF Membership Registration Form',
             value : 'registrationForm'
         }
     ];

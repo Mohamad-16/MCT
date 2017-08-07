@@ -17,6 +17,7 @@
                        (valueChanged)="valueChanged($event)"
                        placeholder="enter text">
                       <input [ngModel]="data.value" />
+                      <i class="fa fa-caret-down" aria-hidden="true"></i>
                       <span class="text-danger" *ngIf="errorMap.get('athlete')!=null">{{errorMap.get('athlete')}}</span>
                   </div>
                 </div>

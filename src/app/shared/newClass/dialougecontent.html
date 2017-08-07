@@ -2,7 +2,7 @@
     <div class="row mlr0 dialouge-header">
         <div class="col-md-12 ptb10">
             <span class="dialouge-title font-w-500">
-            Select Team</span>
+            Select Class</span>
             <span class="pull-right miconcloseX closeX pos-rel top5 cursorPt" (click)="closeModel()"></span>
         </div>
     </div>
@@ -10,16 +10,19 @@
         <div class="col-md-12">
             <div class="row">
                 <!-- {{locationListArr|json}}-->
-                <div class="col-md-4 mb5" *ngFor="let list of classListArr">
+                <!--<div class="col-md-4 mb5" *ngFor="let list of classListArr">
                     <md-checkbox [(ngModel)]="list.status">{{list.name}}</md-checkbox>
+                </div>-->
+                <div class="height-100p text-center">
+                    <span class="pos-rel top-50p">Coming Soon...</span>
                 </div>
             </div>
         </div>
     </div>
     <div class="row mlr0 model-footer-custom">
         <div class="col-md-12 brdr-top-ccc-1 pad15 mlr0">
-            <button class="bnt-generate pull-right" (click)="saveFun()">Save</button>
-            <button class="bnt-reject pull-right mr15" (click)="closeModel()">Cancel</button>
+            <!--<button class="btn-myCheer-save ptb5 plr25 pull-right" (click)="saveFun()">Save</button>
+            <button class="btn-myCheer-cancel ptb5 plr25 pull-right mr15" (click)="closeModel()">Cancel</button>-->
         </div>
     </div>
 </div>

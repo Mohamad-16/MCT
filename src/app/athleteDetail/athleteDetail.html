@@ -4,20 +4,20 @@
             <div class="row mlr0 athletedetailHeader pad15">
                     <div class="col-md-4 plr0 left-panel">
                         <ul class="li-inline plr0 mb0">
-                            <li class="athlete-label font-w-500 font-15 clr-blck-opcty7">Athlete #: {{athleteDetail?.id}}</li>
+                            <li class="athlete-label font-w-500 font-15 clr-blck-opcty7">Athlete ID :  {{athleteDetail?.id}}</li>
                             <li class="danger-clr font-w-500 font-13 pl10" *ngIf="!athleteDetail.isVerified">
                                <!--<span class="miconstatusInactive"></span>-->
                                 <span>
                                     <img src="../../assets/cheerTribeImages/inactive1.png">
                                 </span>
-                                Unverified
+                                <span class="font-w-500 pos-rel top2">Unverified</span>
                             </li>
                             <li class="active-clr font-w-500 font-13 pl10" *ngIf="athleteDetail.isVerified">
                                <!-- <span class="miconstatusActive "></span>-->
                                 <span>
                                     <img src="../../assets/cheerTribeImages/statusActive.png">
                                 </span>
-                                <span class="font-w-500">Verified</span>
+                                <span class="font-w-500 pos-rel top2">Verified</span>
                             </li>
                         </ul>
                     </div>
