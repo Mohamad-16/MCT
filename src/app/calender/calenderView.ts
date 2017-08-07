@@ -1,7 +1,7 @@
     import {Component,  ViewChild} from '@angular/core';
 import { Router } from '@angular/router';
 import * as moment from 'moment';
-import {CalendarComponent} from "angular2-fullcalendar/src/calendar/calendar";
+//import {CalendarComponent} from "angular2-fullcalendar/src/calendar/calendar";
 @Component({
     selector : 'calenderView',
     templateUrl : './calenderView.html',
@@ -20,13 +20,13 @@ export class CalenderView {events: any;
     localFilterArr : any;
     categoryfilter : any;
     selectedValue: any;
-    @ViewChild(CalendarComponent) myCalendar: CalendarComponent;
+  //  @ViewChild(CalendarComponent) myCalendar: CalendarComponent;
     constructor(private router: Router){
 
     }
 
     ngOnInit(){
-        this.categoryList = [
+        /*this.categoryList = [
             { label : 'All' , id : ''},
             { label : 'class' , id : 'basicWeek'},
             { label : 'competition' , id : 'competition'},
@@ -42,11 +42,11 @@ export class CalenderView {events: any;
             defaultDate: new Date(),
             editable: false,
             eventLimit: false, // allow "more" link when too many events
-          /*  header: {
+          /!*  header: {
                 left: 'prev,next',
                 center: 'title',
                 right: 'today, month,agendaWeek,agendaDay,listWeek'
-            },*/
+            },*!/
             events: []
         };
         this.calendarOptions['events'] = [
@@ -78,14 +78,14 @@ export class CalenderView {events: any;
 
         ];
         this.tog = true;
-        this.calenderTile = moment(new Date()).format('MMMM YY');
+        this.calenderTile = moment(new Date()).format('MMMM YY');*/
     }
     ngAfterViewInit(){
 
 
     }
 
-    changeCalendarView(view) {
+ /*   changeCalendarView(view) {
         this.calenderActiveView = view;
         this.myCalendar.fullCalendar('changeView', view);
         this.getTile();
@@ -105,7 +105,8 @@ export class CalenderView {events: any;
 
     changeFilter(param){
         this.calenderFilterView = param;
-    }
+    }*/
+
     newEvent(){
 
     }

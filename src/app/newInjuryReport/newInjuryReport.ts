@@ -1,0 +1,52 @@
+import {Component , ViewChild} from '@angular/core';
+import { Router , ActivatedRoute } from '@angular/router';
+import {MapService} from '../services/errMapServices/errMapService';
+import {MESSAGES} from "../services/messages/messages.services";
+import {REGEX} from "../services/regx.service";
+
+@Component({
+    selector : 'newInjuryReport',
+    templateUrl : './newInjuryReport.html',
+    styleUrls : ['./newInjuryReport.scss']
+})
+
+export class NewInjuryReportComponent {
+
+    radioBtn_1 : any = [
+        {
+            label : 'Athlete',
+            value : 'athlete'
+        },
+        {
+            label : 'Coach',
+            value : 'coach'
+        }
+    ];
+    dte_dob :any = new Date();
+
+
+
+    calculateAge(){
+        console.log('dte_dob', this.dte_dob);
+        var dateOfBirth = new Date(this.dte_dob);
+        var dateToCalculate = new Date();
+        var calculateYear = dateToCalculate.getFullYear();
+        var calculateMonth = dateToCalculate.getMonth();
+        var calculateDay = dateToCalculate.getDate();
+
+        var birthYear = dateOfBirth.getFullYear();
+        var birthMonth = dateOfBirth.getMonth();
+        var birthDay = dateOfBirth.getDate();
+
+        var age = calculateYear - birthYear;
+        var ageMonth = calculateMonth - birthMonth;
+        var ageDay = calculateDay - birthDay;
+        var gotAge;
+
+        if (ageMonth < 0 || (ageMonth == 0 && ageDay < 0)) {
+            age = age - 1;
+        }
+        console.log('calculateAge', age)
+        // this.athleteDetail.age = age;
+    }
+}

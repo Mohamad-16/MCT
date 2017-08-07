@@ -225,12 +225,15 @@ export class AthleteComponent {
         console.log('obj', obj);
         var url = '/atheleteDetail/'+obj.id;
         if(obj.status == 'available'){
-            url = '/atheleteDetail/'+obj.id+'/approved';
+          //  url = '/atheleteDetail/'+obj.id+'/approved';
+            url += '/approved';
         }else {
-            url = '/atheleteDetail/'+obj.id+'/unapproved';
+            //url = '/atheleteDetail/'+obj.id+'/unapproved';
+            url += '/unapproved';
         }
         if(this.selectedTabIndx == 3){
-            url = '/atheleteDetail/'+obj.id+'/deReq';
+          //  url = '/atheleteDetail/'+obj.id+'/deReq';
+            url += '/deReq';
         }
         if(this.selectedTabIndx == 4){
             url = '/injuryReport/'+obj.id;

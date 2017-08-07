@@ -8,9 +8,10 @@ import {CalendarComponent} from "angular2-fullcalendar/src/calendar/calendar";
 
 @NgModule({
     imports : [
-        RouterModule.forChild(CalenderViewRoutes)
+        RouterModule.forChild(CalenderViewRoutes),
+        CalendarComponent
     ],
-    declarations: [ CalenderView, CalendarComponent ]
+    declarations: [ CalenderView ]
 })
 
 export class CalenderViewModule {}

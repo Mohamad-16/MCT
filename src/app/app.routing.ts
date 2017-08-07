@@ -19,7 +19,7 @@ export const AppRoutes: Routes = [{
   },
     {
       path: 'Calendar',
-      loadChildren: './calender/calenderView.module#CalenderViewModule'
+      loadChildren: './calender1/calender.module#CalenderNewdModule'
     },
     {
       path: 'athelete',
@@ -32,6 +32,10 @@ export const AppRoutes: Routes = [{
     {
       path: 'injuryReport/:id',
       loadChildren: './injuryReport/injuryReport.module#InjuryReportModule'
+    },
+    {
+      path: 'athelete/newInjuryReport',
+      loadChildren: './newInjuryReport/newInjuryReport.module#NewInjuryReportModule'
     },
     {
       path: 'Settings',
