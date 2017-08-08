@@ -250,10 +250,5 @@ export class AthleteComponent {
         this.router.navigate([url]);
     }
 
-    ngAfterViewInit(){
-        $('.datatable-header-cell').removeClass('resizeable');
-    }
-
-
 }
 

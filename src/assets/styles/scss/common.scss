@@ -1214,3 +1214,11 @@ input.datepicker__input {
     font-weight: 400;
   }
 }
+
+.formStatus {
+  font-family: Roboto;
+  font-size: 13px;
+  &.Downloaded {
+    color: rgb(57, 181, 74);
+  }
+}
