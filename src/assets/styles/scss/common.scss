@@ -535,6 +535,9 @@ i.fa {
 .width66px {
   width: 66px !important;
 }
+.width30px {
+  width: 30px !important;
+}
 .height66px {
   height: 66px !important;
 }
@@ -547,6 +550,9 @@ i.fa {
 .width90 {
   width : 90% !important;
 }
+.width50 {
+  width : 50% !important;
+}
 .max-width90 {
   max-width : 90% !important;
 }
@@ -555,6 +561,24 @@ i.fa {
 }
 .height-100p {
   height: 100% !important;
+}
+.width-60p {
+  width: 60% !important;
+}
+
+.width-70p {
+  width: 70% !important;
+}
+
+.widtht-40p {
+  width: 40% !important;
+}
+
+.widtht-20p {
+  width: 20% !important;
+}
+.widtht-10p {
+  width: 10% !important;
 }
 
 
@@ -602,6 +626,9 @@ i.fa {
 .dis-block{
   display:block !important;
 }
+.dis-inline{
+  display:inline !important;
+}
 .dis-inline-blk
 {
   display: inline-block !important;
@@ -626,6 +653,9 @@ i.fa {
 }
 .align-center {
   align-items: center;
+}
+.lineH-2 {
+  line-height: 2 !important;
 }
 /*******************Display css ends****************************/
 /*******************color  css ****************************/
@@ -653,6 +683,9 @@ a.noHover:hover {
 }
 .font-w-500 {
   font-weight: 500 !important;
+}
+.opacity-5{
+  opacity: 0.5 !important;
 }
 /*******************font css ends****************************/
 
@@ -1222,3 +1255,24 @@ input.datepicker__input {
     color: rgb(57, 181, 74);
   }
 }
+
+/*check boxx---*/
+.mat-checkbox-inner-container{
+  height: 15px !important;
+  width: 15px !important;
+}
+.mat-checkbox-frame {
+  border-width: 1px !important;
+}
+
+/*------Injury Report open/close starts -------*/
+.openCloseChild{
+  display: none;
+  &.open{
+    display: block;
+  }
+  &.close {
+    display: none;
+  }
+}
+/*------Injury Report open/close end-------*/

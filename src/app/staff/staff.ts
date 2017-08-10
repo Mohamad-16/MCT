@@ -151,7 +151,7 @@ export class StaffComponent {
                 },
                 {
                     label: 'Date of Injuiry',
-                    key:'contact'
+                    key:'doi'
                 },
                 {
                     label: 'DOB',
@@ -232,6 +232,7 @@ export class StaffComponent {
         if(this.selectedTabIndx == 4){
             url = '/injuryReport/'+obj.id;
         }
+        console.log('url', url);
         this.router.navigate([url]);
     }
 }

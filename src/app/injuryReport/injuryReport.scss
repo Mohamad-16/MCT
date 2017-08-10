@@ -28,4 +28,7 @@ label  , .cus-label {
   text-transform: capitalize;
   margin-left: 15px;
   margin-top: 15px;
+  &:nth-child(2){
+    margin-left: 0px !important;
+  }
 }

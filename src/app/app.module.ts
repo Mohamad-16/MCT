@@ -4,7 +4,7 @@ import { RouterModule } from '@angular/router';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpModule, Http } from '@angular/http';
-
+import {CoreModule} from 'app/core.module';
 import { TranslateModule, TranslateLoader, TranslateStaticLoader } from 'ng2-translate/ng2-translate';
 import { MaterialModule , MdSelectModule, MdRadioModule } from '@angular/material';
 import { FlexLayoutModule } from '@angular/flex-layout';
@@ -16,7 +16,6 @@ import { AdminLayoutComponent } from './layouts/admin/admin-layout.component';
 import { AuthLayoutComponent } from './layouts/auth/auth-layout.component';
 import { SharedModule } from './shared/shared.module';
 import {TopNav} from './topNav/topNav';
-
 
 export function createTranslateLoader(http: Http) {
   return new TranslateStaticLoader(http, './assets/i18n', '.json');
@@ -44,7 +43,8 @@ export function createTranslateLoader(http: Http) {
     MaterialModule,
     MdSelectModule,
     FlexLayoutModule,
-    MdRadioModule
+    MdRadioModule,
+      CoreModule.forRoot()
   ],
   providers: [],
   entryComponents: [ ],

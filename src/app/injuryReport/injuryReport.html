@@ -22,20 +22,30 @@
                             </div>
                         </div>
                         <div class="col-xs-3">
-                            <div class="form-group mb0">
-                                <label></label>
-                                <p class="link-viewProfile cursorPt">View Profile</p>
+                            <div class="form-group">
+                                <label>Last Name</label>
+                                <input type="text"   class="form-control dark_input" />
                             </div>
                         </div>
                         <div class="col-xs-3">
-                            <div class="form-group">
-                                <p class="cus-label">Athlete / Coach</p>
-                                <md-radio-group name="active_inactive"  fxLayout="column">
-                                    <md-radio-button *ngFor="let season of radioBtn_1" name="active_inactive" [value]="season.value" class="radio-activInact">
-                                        {{season.label}}
-                                    </md-radio-button>
-                                </md-radio-group>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group mb0">
+                                        <label></label>
+                                        <p class="link-viewProfile cursorPt">View Profile</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="cus-label">Athlete / Coach</label>
+                                        <select class="form-control">
+                                            <option>Athlete</option>
+                                            <option>Coach</option>
+                                        </select>
+                                    </div>
+                                </div>
                             </div>
+
                         </div>
                         <div class="col-xs-3">
                                 <div class="form-group datepicker-component">
@@ -69,7 +79,7 @@
                         <div class="col-xs-3">
                             <div class="form-group">
                                 <label>Age</label>
-                                <input type="text"   class="form-control dark_input" />
+                                <input type="text"  class="form-control dark_input width50" />
                             </div>
                         </div>
                     </div>
@@ -98,26 +108,26 @@
                         <div class="col-xs-3">
                             <div class="form-group">
                                 <label>AASCF Membership Number</label>
-                                <input type="text"   class="form-control dark_input" />
+                                <input type="text"   class="form-control dark_input " />
                             </div>
                         </div>
                         <div class="col-xs-3">
                             <div class="form-group">
                                 <label>ISAF Squad Level - Min Age</label>
-                                <input type="text"   class="form-control dark_input" />
+                                <input type="text"   class="form-control dark_input width50" />
                             </div>
                         </div>
                         <div class="col-xs-3">
                             <div class="form-group">
                                 <label>ISAF Squad Level - Max Age</label>
-                                <input type="text"   class="form-control dark_input" />
+                                <input type="text"   class="form-control dark_input width50" />
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-12">
                     <div class="row bg-header-detail brdr-btm-black-1 ptb15">
-                        <p class="col-md-12">Report Details</p>
+                        <p class="col-md-12 mtb0">Report Details</p>
                     </div>
                     <div class="row">
                         <div class="col-md-12 ptb15 brdr-btm-black-1">

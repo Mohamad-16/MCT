@@ -28,6 +28,7 @@ export class NewFamilyModel  {
 
     @Input() myindex : any;
     @Input() data : any;
+    @Input() type : any;
 
     ngOnInit(){
 
@@ -47,6 +48,7 @@ export class NewFamilyModel  {
            };
        }
         this.dialogRef.componentInstance.data = this.data;
+        this.dialogRef.componentInstance.type = this.type;
         this.dialogRef.afterClosed().subscribe(result => {
             this.lastCloseResult = result;
             this.dialogRef = null;
@@ -68,6 +70,7 @@ export class NewFamilyModel  {
 export class NewFamilyModelDialoueComponet {
 
     @Input() data : any;
+    @Input() type : any;
     @Output() emitParent = new EventEmitter()
     errorMap : any;
     constructor(public dialogRef: MdDialogRef <NewFamilyModelDialoueComponet> ) {
@@ -76,6 +79,9 @@ export class NewFamilyModelDialoueComponet {
 
     ngOnInit(){
         this.errorMap = new MapService();
+        if(this.type == 'coach'){
+            this.data.contactType = 'Emergency' ;
+        }
     }
 
     cancel(){

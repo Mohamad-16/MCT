@@ -6,11 +6,11 @@
 </div>
 <div class="row mlr0 dialouge-body mtb15">
     <div class="col-md-12 custom-form-style">
-        <div class="row mlr0">
+        <div class="row mlr0" *ngIf="type != 'coach'">
               <div class="col-md-6">
                 <div class="form-group">
                     <label>Type</label>
-                    <select class="form-control" [(ngModel)]="data.contactType">
+                    <select class="form-control" [(ngModel)]="data.contactType" >
                         <option value="Parent">Parent</option>
                         <option value="Emergency">Emergency</option>
                      </select>
@@ -55,6 +55,15 @@
                     <label class="">Email</label>
                     <input type="text" class="form-control" [(ngModel)]="data.emailId">
                     <span class="text-danger" *ngIf="errorMap.get('emailId')!=null">{{errorMap.get('emailId')}}</span>
+                </div>
+            </div>
+        </div>
+        <div class="row mlr0" *ngIf="type == 'coach'">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label></label>
+                     <p></p>
+                     <md-checkbox [(ngModel)]="data.isPrimary">Mark as Primary</md-checkbox>
                 </div>
             </div>
         </div>

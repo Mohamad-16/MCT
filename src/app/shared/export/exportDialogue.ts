@@ -1,5 +1,7 @@
-import { NgModule , Component , ViewChild , Output , ElementRef } from '@angular/core';
-import {CoreModule} from "../../core.module";
+import { NgModule, Component , Input} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { MdTabsModule , MdIconModule , MdTooltipModule, MdDialogModule} from '@angular/material';
 import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
 import {MdSnackBar} from '@angular/material';
 
@@ -25,7 +27,7 @@ export class ExportFile  {
             right: ''
         }
     };
-   // selectedTabIndx : number = 0;
+    selectedTabIndx : number = 0;
 
     ngOnInit(){
 
@@ -35,6 +37,7 @@ export class ExportFile  {
 
     openExportModel(){
         this.dialogRef = this.dialog.open(JazzDialogComponent, this.config);
+        this.dialogRef.componentInstance.selectedTabIndx = this.selectedTabIndx;
         this.dialogRef.afterClosed().subscribe(result => {
             this.lastCloseResult = result;
             this.dialogRef = null;
@@ -50,7 +53,7 @@ export class ExportFile  {
 
 export class JazzDialogComponent {
     jazzMessage = 'Jazzy jazz jazz';
-    selectedTabIndx : number = 0;
+    @Input() selectedTabIndx : number;
     selectedForm : string;
     selectedForm1 : string;
     downloadOption : any = [

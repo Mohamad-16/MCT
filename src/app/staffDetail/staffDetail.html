@@ -4,7 +4,7 @@
             <div class="row mlr0 athletedetailHeader pad15">
                 <div class="col-md-4 plr0 left-panel">
                     <ul class="li-inline plr0 mb0">
-                        <li class="athlete-label font-w-500 font-15 clr-blck-opcty7">Athlete ID :  {{athleteDetail?.id}}</li>
+                        <li class="athlete-label font-w-500 font-15 clr-blck-opcty7">Coach ID :  {{athleteDetail?.id}}</li>
                         <li class="danger-clr font-w-500 font-13 pl10" *ngIf="!athleteDetail.isVerified">
                             <!--<span class="miconstatusInactive"></span>-->
                             <span>
@@ -102,7 +102,7 @@
                                 </div>
                                 <div class="col-xs-2">
                                     <div class="form-group datepicker-component">
-                                        <label class="dis-blocklabel-datepicker pull-lef">DOB</label>
+                                        <label class=" pull-left">DOB</label>
                                         <div class="dtePickAndIcon">
                                             <material-datepicker [(date)]="dte_dob" [dateFormat]="'MM-DD-YYYY'" (onSelect)="calculateAge()" [placeholder] = "''" ></material-datepicker>
                                             <span class="miconcalender1 datePickerIcon"></span>
@@ -125,41 +125,7 @@
                         </div>
                     </div>
                     <div class="row mlr0 ptb20 brdr-btm-ccc-1">
-                        <div class="col-xs-8">
-                            <div class="row plr0">
-                                <div class="col-xs-6">
-                                    <div class="form-group">
-                                        <label>Address line 1</label>
-                                        <input type="text"   class="form-control dark_input"  [(ngModel)]="athleteDetail.address1"/>
-                                    </div>
-                                </div>
-                                <div class="col-xs-6">
-                                    <div class="form-group">
-                                        <label>Address line 2</label>
-                                        <input type="text"   class="form-control dark_input" [(ngModel)]="athleteDetail.address2" />
-                                    </div>
-                                </div>
-                                <div class="col-xs-6">
-                                    <div class="form-group">
-                                        <label>Suburb</label>
-                                        <input type="text"   class="form-control dark_input" [(ngModel)]="athleteDetail.suburb" />
-                                    </div>
-                                </div>
-                                <div class="col-xs-6">
-                                    <div class="form-group">
-                                        <label>State</label>
-                                        <input type="text"   class="form-control dark_input" [(ngModel)]="athleteDetail.state" />
-                                    </div>
-                                </div>
-                                <div class="col-xs-6">
-                                    <div class="form-group">
-                                        <label>Post Code</label>
-                                        <input type="text"   class="form-control dark_input" [(ngModel)]="athleteDetail.postCode" />
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-xs-4">
+                        <div class="col-xs-6">
                             <div class="row ">
                                 <div class="col-xs-12 ">
                                     <p class="cus-label">Mapped Location</p>
@@ -181,6 +147,41 @@
 
                                     </div>
                                 </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-6">
+                            <div class="row ">
+                                <div class="col-xs-12 ">
+                                    <p class="cus-label">Employment Contract</p>
+                                    <div class="row mappedFiles" *ngFor="let list of contractFiles;let myindex = index">
+                                        <div class="col-md-5">
+                                            <img class="width30px" src="../../assets/svgIcons/fileIcon.svg">
+                                            <span>{{list}}</span>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group datepicker-component">
+                                                <label class=" pull-left pr10">Valid till</label>
+                                                <div class="dtePickAndIcon">
+                                                    <material-datepicker [(date)]="dte_dob" [dateFormat]="'MM-DD-YYYY'" (onSelect)="calculateAge()" [placeholder] = "''" ></material-datepicker>
+                                                    <span class="miconcalender1 datePickerIcon rit-50"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-1">
+                                            <span class="micondelete cursorPt opacity-5" (click)="deleteContarctfile(myindex,list)"></span>
+                                        </div>
+                                    </div>
+                                    <div *ngIf="contractFiles.length == 0" class="font-13">
+                                        No Contract Available.
+                                    </div>
+                                 <span class="dis-block">
+                                       <fileUpload1 (emitfun)="fileUpload1($event ,res)">
+                                               <span class=" pl10 clr-primary font-13 cursorPt newLocation">
+                                   + New Upload
+                               </span>
+                                        </fileUpload1>
+                                 </span>
+                                    </div>
                             </div>
                         </div>
                     </div>
@@ -218,7 +219,7 @@
                                     <i class="fa fa-star" aria-hidden="true"></i>
                                 </span>
                                 </p>
-                                <p class="clr-00-Opcty5">{{clist?.contactType}}</p>
+                                <p class="clr-00-Opcty5"></p>
                                 <ul class="plr0 mb0">
                                     <li class="ellipsis">{{clist?.emailId}}</li>
                                     <li>{{clist?.mNumber?.code}} {{clist.mNumber?.number}}</li>
@@ -227,7 +228,7 @@
 
                         </div>
                         <div class="col-md-2 address-add-box">
-                            <newfamily (emitfun)="updateContact($event , res)" [myindex]="'new'">
+                            <newfamily (emitfun)="updateContact($event , res)" [myindex]="'new'" [type]="'coach'">
                                 <div class="row plusIcon">
                                     <p class="ptextColor">
                                         <!--  <i class="miconaddContact" aria-hidden="true"></i>-->

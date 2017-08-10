@@ -40,11 +40,12 @@ export class StaffDetailComponent {
             value : 'inactive'
         }
     ];
-    tabListArr : any = ['Family Unit', 'Teams' , 'Classes' , 'Attendance' , 'Upcoming Events' , 'Absence Requests'];
+    tabListArr : any = [ 'Teams' , 'Classes' , 'Upcoming Events' , 'Absence Requests'];
     athleteDetail : any;
     toEnableEditLink : any = [0 , 4, 5];
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
+    contractFiles : any = ['empterms.pdf']
     constructor( private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar,){
         this.errorMap = new MapService();
 
@@ -52,51 +53,13 @@ export class StaffDetailComponent {
 
     ngOnInit(){
         this.metaJsonfile = [
-            'assets/data/athleteDetail/familyUnit.json',
-            'assets/data/athleteDetail/teams.json',
-            'assets/data/athleteDetail/classes.json',
-            'assets/data/athleteDetail/attendance.json',
-            'assets/data/athleteDetail/upcomingEvents.json',
-            'assets/data/athleteDetail/absenceRequest.json',
-            'assets/data/athleteDetail/injuryReport.json',
+            'assets/data/staffDetail/teams.json',
+            'assets/data/staffDetail/classes.json',
+            'assets/data/staffDetail/upcomingEvents.json',
+            'assets/data/staffDetail/absenceRequest.json'
         ];
         this.athleteDetail = {};
         this.metaColumnList = [
-            {
-                mycolumn : [
-                    {
-                        label: '#',
-                        key:'setindex',
-                        width : 10
-                    },
-                    {
-                        label: 'ID',
-                        key:'id',
-                        width : 40
-                    },
-                    {
-                        label: 'Name',
-                        key:'name'
-                    },
-                    {
-                        label: 'Relation',
-                        key:'relationType'
-                    },
-                    {
-                        label: 'Contact',
-                        key:'contactNumb'
-                    },
-                    {
-                        label: 'Email',
-                        key:'email'
-                    },
-                    {
-                        label: 'Action',
-                        key:'deleteAction',
-                        width : 30
-                    },
-                ]
-            },
             {
                 mycolumn : [
                     {
@@ -188,36 +151,6 @@ export class StaffDetailComponent {
                         width : 30
                     },
                     {
-                        label: 'Date',
-                        key:'dte'
-                    },
-                    {
-                        label: 'Event Name',
-                        key:'eventName'
-                    },
-                    {
-                        label: 'Type',
-                        key:'type'
-                    },
-                    {
-                        label: 'Team Name',
-                        key:'teamName'
-                    }
-                ]
-            },
-            {
-                mycolumn : [
-                    {
-                        label: '#',
-                        key:'setindex',
-                        width : 5
-                    },
-                    {
-                        label: 'ID',
-                        key:'id',
-                        width : 30
-                    },
-                    {
                         label: 'From',
                         key:'fDte'
                     },
@@ -237,27 +170,6 @@ export class StaffDetailComponent {
                         label: 'Status',
                         key:'status',
                         width : 30
-                    },
-                ]
-            },
-            {
-                mycolumn : [
-                    {
-                        label: '#',
-                        key:'setindex',
-                        width : 5
-                    },
-                    {
-                        label: 'ID',
-                        key:'id',
-                        width : 30
-                    }, {
-                        label: 'Injuiry Date',
-                        key:'injuryDte'
-                    },
-                    {
-                        label: 'Submitted By',
-                        key:'createdby'
                     },
                 ]
             }
@@ -298,23 +210,20 @@ export class StaffDetailComponent {
                 "lname" : "Ashley",
                 "emailId" : "Ashley@gmail.com",
                 "mNumber" : { "code" : "+61" , "number" : "454545485"},
-                "isPrimary" : true,
-                "contactType" : "Parent"
+                "isPrimary" : true
             }, {
                 "fname" : "Sybill",
                 "lname" : "Martinez",
                 "emailId" : "Martinez@gmail.com",
                 "mNumber" : { "code" : "+61" , "number" : "23941429"},
                 "isPrimary" : false,
-                "contactType" : "Parent"
             },
                 {
                     "fname" : "Cathleen",
                     "lname" : "Boyer",
                     "emailId" : "Boyer@gmail.com",
                     "mNumber" : { "code" : "+61" , "number" : "43733139"},
-                    "isPrimary" : false,
-                    "contactType" : "Emergency"
+                    "isPrimary" : false
                 } ],
             "isDeactivaeReq" : false,
             "deactivateReason" : "I would like to take a break"
@@ -470,6 +379,15 @@ export class StaffDetailComponent {
         console.log('arr', res);
         this.athleteDetail.mappedLocation = res;
 
+    }
+
+    fileUpload1(res){
+        console.log('res',res);
+        this.contractFiles.push(res.target.files[0].name);
+    }
+
+    deleteContarctfile(i, file){
+        this.contractFiles.splice(i,1);
     }
 
     updateContact(res){

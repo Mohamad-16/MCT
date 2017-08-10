@@ -1,11 +1,11 @@
 export const MESSAGES = {
     msg : {
-        "ERR1":"EmailId is required",
-        "ERR2":"EmailId is not valid",
-        "ERR3":"Password is required",
-        "ERR4":"Type is required",
-        "ERR5":"Name is required",
-        "ERR6":"Number is required",
+        "ERR1":"Email ID is mandatory",
+        "ERR2":"Email ID is not valid",
+        "ERR3":"Password is mandatory",
+        "ERR4":"Type is mandatory",
+        "ERR5":"Name is mandatory",
+        "ERR6":"Number is mandatory",
         "ERR7":"Number is not valid",
         "ERR8":"Invalid credentials"
     }

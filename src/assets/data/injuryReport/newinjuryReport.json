@@ -1,0 +1,133 @@
+{
+  "reportList": [
+    {
+      "name": "Type of Stunt / Tumbling Pass at Injuiry",
+      "id": "p1",
+      "status": false,
+      "others": {
+        "value": "test",
+        "status": false
+      },
+      "childReport": []
+    },
+    {
+      "name": "Activity While Injured",
+      "id": "p2",
+      "others": {
+        "value": "",
+        "status": false
+      },
+      "childReport": []
+    },
+    {
+      "name": "Position Being Performed at time of Injuiry",
+      "id": "p2",
+      "others": {
+        "value": ""
+      },
+      "childReport": [
+        {
+          "name": "Right Side Base",
+          "id": "c1"
+        },
+        {
+          "name": "Back Spotter",
+          "id": "c2"
+        },
+        {
+          "name": "Tumbling",
+          "id": "c2"
+        },
+        {
+          "name": "Left Side Base",
+          "id": "c1"
+        },
+        {
+          "name": "Extra Spotter",
+          "id": "c2"
+        },
+        {
+          "name": "Dancer",
+          "id": "c2"
+        },
+        {
+          "name": "Front Spotter",
+          "id": "c1"
+        },
+        {
+          "name": "Flyer",
+          "id": "c2"
+        },
+        {
+          "name": "Standing In Cheer Line",
+          "id": "c2"
+        }
+      ]
+    },
+    {
+      "name": "Injuiry occured during",
+      "id": "p2",
+      "others": {
+        "value": ""
+      },
+      "childReport": []
+    },
+    {
+      "name": "Type of Ground / Floor",
+      "id": "p2",
+      "others": {
+        "value": ""
+      },
+      "childReport": [
+        {
+          "name": "Flyer",
+          "id": "c1"
+        },
+        {
+          "name": "Tumbling",
+          "id": "c2"
+        }
+      ]
+    },
+    {
+      "name": "Location while Injuiry occured",
+      "id": "p2",
+      "others": {
+        "value": ""
+      },
+      "childReport": []
+    },
+    {
+      "name": "Situtation (Physical cause of Injuiry)",
+      "id": "p2",
+      "others": {
+        "value": ""
+      },
+      "childReport": []
+    },
+    {
+      "name": "Physical body part Injuired",
+      "id": "p2",
+      "others": {
+        "value": ""
+      },
+      "childReport": []
+    },
+    {
+      "name": "Primary Type of Injuired",
+      "id": "p2",
+      "others": {
+        "value": ""
+      },
+      "childReport": []
+    }
+  ],
+  "injuryHappened": {
+    "value": "",
+    "status": false
+  },
+  "treatment": {
+    "value": "",
+    "status": false
+  }
+}

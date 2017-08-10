@@ -1,6 +1,6 @@
 <div class="exportDialougeContainer">
     <div class="row mlr0 tab-container ">
-        <md-tab-group (selectChange)="onExprtTabChange()" [(selectedIndex)]="selectedTabIndx">
+        <md-tab-group (selectChange)="onExprtTabChange()" >
             <md-tab>
                 <ng-template md-tab-label>
                     Athlete Details
@@ -26,21 +26,8 @@
                         <span class="font-15 mt20">
                             Numbers
                         </span>
-
                     </div>
-                 <!--   <md-radio-group name="form_options" class="example-radio-group" [(ngModel)]="selectedForm1"  fxLayout="column">
-                        <md-radio-button class="example-radio-button" *ngFor="let season of formOption" name="form_options" [value]="season.value">
-                            {{season.label}}
-                        </md-radio-button>
-                    </md-radio-group>-->
-                <!--</div>-->
-
                 </div>
-                <!--<div class="row mlr0 ">
-                    <div class="col-md-12 brdr-top-ccc-1 pad15 mlr0">
-                        <button class="bnt-generate pull-right" (click)="downloadFun()">Download</button>
-                    </div>
-                </div>-->
             </md-tab>
             <md-tab>
                 <ng-template md-tab-label>
@@ -54,9 +41,6 @@
                             </md-radio-button>
                         </md-radio-group>
                     </div>
-                  <!--  <div class="col-md-12 model-footer brdr-top-ccc-1 pad15 mlr0">
-                        <button class="bnt-generate pull-right" (click)="downloadFun()">Download</button>
-                    </div>-->
                 </div>
             </md-tab>
         </md-tab-group>

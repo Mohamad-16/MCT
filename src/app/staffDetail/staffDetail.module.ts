@@ -18,6 +18,7 @@ import {AbsenceReqModel , ApprovRejComponent} from "../shared/dialouges/adsence_
 import {NewlocationModel, NewlocationComponent} from "../shared/dialouges/new_location/newLocationDialogue";
 import {ConfirmDeleteModel, ConfirmDeleteComponent} from "../shared/dialouges/deleteConfirm/deleteConfirmDialogue";
 import { Ng2AutoCompleteModule } from 'ng2-auto-complete';
+import {fileUpload1} from '../shared/fileUpload/fileUplod';
 @NgModule({
     imports : [
         RouterModule.forChild(StaffDetailRoutes),
@@ -28,7 +29,7 @@ import { Ng2AutoCompleteModule } from 'ng2-auto-complete';
     ],
     declarations: [ StaffDetailComponent, GenerateModel , GenerateDialoueComponet , NewFamilyModel , NewFamilyModelDialoueComponet,
         NewTeamModel, NewTeamModelDialoueComponet , NewClassModel, NewClassModelDialoueComponet , AbsenceReqModel , ApprovRejComponent, NewlocationModel, NewlocationComponent,
-        ConfirmDeleteModel, ConfirmDeleteComponent , NewFamily2Model , NewFamily2ModelDialoueComponet],
+        ConfirmDeleteModel, ConfirmDeleteComponent , NewFamily2Model , NewFamily2ModelDialoueComponet , fileUpload1],
     entryComponents: [ GenerateDialoueComponet , NewFamilyModelDialoueComponet , NewTeamModelDialoueComponet , NewClassModelDialoueComponet,
         ApprovRejComponent , NewlocationComponent , ConfirmDeleteComponent , NewFamily2ModelDialoueComponet],
 })

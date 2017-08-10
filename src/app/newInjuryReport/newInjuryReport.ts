@@ -23,6 +23,32 @@ export class NewInjuryReportComponent {
         }
     ];
     dte_dob :any = new Date();
+    list :any = {
+        status : false
+    }
+
+    reportObj : any ={};
+    createDOM : boolean = false;
+
+    ngOnInit(){
+        this.fetch((data) => {
+            console.log('data' , data);
+              this.reportObj = data;
+              this.createDOM = true
+        });
+    }
+
+    fetch(cb) {
+        const req = new XMLHttpRequest();
+        req.open('GET', 'assets/data/injuryReport/newinjuryReport.json');
+
+        req.onload = () => {
+            cb(JSON.parse(req.response));
+        };
+
+        req.send();
+
+    };
 
 
 

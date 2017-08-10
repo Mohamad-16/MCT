@@ -71,6 +71,11 @@
         }
       }
     }
+    .mappedFiles {
+      &:not(:first-child){
+        margin-top: 10px;
+      }
+    }
     .deactivation {
       .form-control {
         border-color: #fb3948;

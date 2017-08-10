@@ -164,7 +164,7 @@ export class AthleteComponent {
                 },
                 {
                     label: 'DOB',
-                    key:'dob'
+                    key:'doi'
                 },
                 {
                     label: 'Age',

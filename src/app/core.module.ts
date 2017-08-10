@@ -1,20 +1,22 @@
-import { NgModule , Component , ViewChild , Output , ElementRef } from '@angular/core';
+import { NgModule, ModuleWithProviders} from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { MdIconModule, MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule, MdMenuModule ,MdSelectModule , MdDialogModule , MdChipsModule} from '@angular/material';
+import { MdIconModule, MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule, MdMenuModule ,MdSelectModule , MdDialogModule , MdChipsModule,
+    MdInputModule, MdRadioModule , MdTooltipModule , MdTabsModule} from '@angular/material';
 import { FlexLayoutModule } from '@angular/flex-layout';
 import { FormsModule } from '@angular/forms';
 import { DatepickerModule } from 'angular2-material-datepicker';
-//import {ExportFile} from 'shared/export/exportDialogue';
+
+
+// compnents.
+import {ExportFile} from './shared/export/exportDialogue';
+import {JazzDialogComponent} from "./shared/export/exportDialogue";
+import {ExportinjuryComp , ExportFileInjury} from "./shared/export_injuryReport/exportDialogue";
 
 
 @NgModule({
-    exports : [
+    imports : [
         CommonModule,
-        Component,
-        ViewChild ,
-        Output,
-        ElementRef,
         MdIconModule,
         MdCardModule,
         MdButtonModule,
@@ -26,9 +28,21 @@ import { DatepickerModule } from 'angular2-material-datepicker';
         FormsModule,
         DatepickerModule,
         MdDialogModule,
-        MdChipsModule
+        MdChipsModule,
+        MdInputModule , MdDialogModule , MdRadioModule,
+        MdTooltipModule,
+        FormsModule
     ],
-    declarations: [ ]
+    exports : [ExportFile , JazzDialogComponent , ExportinjuryComp , ExportFileInjury],
+    declarations: [ ExportFile , JazzDialogComponent , ExportinjuryComp , ExportFileInjury],
+    entryComponents: [JazzDialogComponent , ExportinjuryComp]
 })
 
-export class CoreModule {}
+export class CoreModule {
+    static forRoot(): ModuleWithProviders {
+        return {
+            ngModule: CoreModule,
+
+        }
+    }
+}
