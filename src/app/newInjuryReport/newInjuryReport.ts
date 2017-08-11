@@ -131,4 +131,8 @@ export class NewInjuryReportComponent {
             this.router.navigate(['/Staff']);
         }
     }
+
+    autoCompleteChanged(){
+
+    }
 }
