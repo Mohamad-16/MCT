@@ -36,10 +36,16 @@ export class InjuryReportComponent {
         this.route.params.subscribe( params =>
             this.param = params);
         console.log('this.param' , this.param);
+
         this.data = {
             fname : 'Steve',
             lanme : 'Jone',
-            dob : new Date('20-09-1992')
+            dob :new Date("1991-03-25"),
+            doi : new Date("200-03-5"),
+            age : 26,
+            membershipNumber : '',
+            minAge : '20',
+            maxAge : '35'
         }
     }
 
@@ -54,8 +60,8 @@ export class InjuryReportComponent {
 
 
     calculateAge(){
-        console.log('dte_dob', this.dte_dob);
-        var dateOfBirth = new Date(this.dte_dob);
+        console.log('dte_dob', this.data.dob);
+        var dateOfBirth = new Date(this.data.dob);
         var dateToCalculate = new Date();
         var calculateYear = dateToCalculate.getFullYear();
         var calculateMonth = dateToCalculate.getMonth();
@@ -73,6 +79,7 @@ export class InjuryReportComponent {
         if (ageMonth < 0 || (ageMonth == 0 && ageDay < 0)) {
             age = age - 1;
         }
+        this.data.age = age;
         console.log('calculateAge', age)
        // this.athleteDetail.age = age;
     }

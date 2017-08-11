@@ -23,13 +23,13 @@
                         <div class="col-xs-3">
                             <div class="form-group">
                                 <label>First Name</label>
-                                <input type="text"  [(ngModel)]="data.fnamne" class="form-control dark_input" />
+                                <input type="text" [(ngModel)]="data.fname"  class="form-control dark_input" />
                             </div>
                         </div>
                         <div class="col-xs-3">
                             <div class="form-group">
                                 <label>Last Name</label>
-                                <input type="text" [(ngModel)]="data.lanme"  class="form-control dark_input" />
+                                <input type="text"  [(ngModel)]="data.lanme" class="form-control dark_input" />
                             </div>
                         </div>
                         <div class="col-xs-3">
@@ -56,7 +56,7 @@
                                 <div class="form-group datepicker-component">
                                     <label class="dis-blocklabel-datepicker pull-lef">Date of Injuiry</label>
                                     <div class="dtePickAndIcon">
-                                        <material-datepicker [(date)]="data.dob" [dateFormat]="'MM-DD-YYYY'" (onSelect)="calculateAge()" [placeholder] = "''" ></material-datepicker>
+                                        <material-datepicker [dateFormat]="'MM-DD-YYYY'" [(date)]="data.dob" (onSelect)="calculateAge()" [placeholder] = "''" ></material-datepicker>
                                         <span class="miconcalender1 datePickerIcon rit-100"></span>
                                     </div>
                                 </div>
@@ -76,7 +76,7 @@
                             <div class="form-group datepicker-component">
                                 <label class="dis-blocklabel-datepicker pull-lef">DOB</label>
                                 <div class="dtePickAndIcon">
-                                    <material-datepicker [(date)]="dte_dob" [dateFormat]="'MM-DD-YYYY'" (onSelect)="calculateAge()" [placeholder] = "''" ></material-datepicker>
+                                    <material-datepicker [(date)]="data.dob" [dateFormat]="'MM-DD-YYYY'" (onSelect)="calculateAge()" [placeholder] = "''" ></material-datepicker>
                                     <span class="miconcalender1 datePickerIcon rit-100"></span>
                                 </div>
                             </div>
@@ -84,7 +84,7 @@
                         <div class="col-xs-3">
                             <div class="form-group">
                                 <label>Age</label>
-                                <input type="text"  class="form-control dark_input width50" />
+                                <input type="text" [(ngModel)]="data.age"  class="form-control dark_input width50" />
                             </div>
                         </div>
                     </div>
@@ -113,19 +113,19 @@
                         <div class="col-xs-3">
                             <div class="form-group">
                                 <label>AASCF Membership Number</label>
-                                <input type="text"   class="form-control dark_input " />
+                                <input type="text" [(ngModel)]="data.membershipNumber"  class="form-control dark_input " />
                             </div>
                         </div>
                         <div class="col-xs-3">
                             <div class="form-group">
                                 <label>ISAF Squad Level - Min Age</label>
-                                <input type="text"   class="form-control dark_input width50" />
+                                <input type="text" [(ngModel)]="data.minAge"   class="form-control dark_input width50" />
                             </div>
                         </div>
                         <div class="col-xs-3">
                             <div class="form-group">
                                 <label>ISAF Squad Level - Max Age</label>
-                                <input type="text"   class="form-control dark_input width50" />
+                                <input type="text"  [(ngModel)]="data.maxAge" class="form-control dark_input width50" />
                             </div>
                         </div>
                     </div>
