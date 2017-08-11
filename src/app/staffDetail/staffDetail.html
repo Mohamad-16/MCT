@@ -7,7 +7,7 @@
             <div class="row mlr0 athletedetailHeader pad15">
                 <div class="col-md-4 plr0 left-panel">
                     <ul class="li-inline plr0 mb0">
-                        <li class="athlete-label font-w-500 font-15 clr-blck-opcty7">Coach ID :  {{athleteDetail?.id}}</li>
+                        <li class="athlete-label font-w-500 font-15 clr-blck-opcty7">{{headerLabel}} :  {{athleteDetail?.id}}</li>
                         <li class="danger-clr font-w-500 font-13 pl10" *ngIf="!athleteDetail.isVerified">
                             <!--<span class="miconstatusInactive"></span>-->
                             <span>
@@ -83,7 +83,7 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-xs-3">
+                                <!--<div class="col-xs-3">
                                     <div class="form-group">
                                         <p class="cus-label">Active / Inactive</p>
                                         <md-radio-group name="active_inactive" [(ngModel)]="athleteDetail.userStatus"  fxLayout="column">
@@ -91,6 +91,24 @@
                                                 {{season.label}}
                                             </md-radio-button>
                                         </md-radio-group>
+                                    </div>
+                                </div>  -->
+                                <div class="col-xs-2">
+                                    <div class="form-group">
+                                        <label>Coach / Receptionist</label>
+                                        <select class="form-control" [(ngModel)]="coachOrRecp">
+                                            <option value="coach">Coach</option>
+                                            <option value="receptionist">Receptionist</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-xs-2">
+                                    <div class="form-group">
+                                        <label>Type</label>
+                                        <select class="form-control" [(ngModel)]="coachLevel">
+                                            <option value="coach">Coach</option>
+                                            <option value="seniourCoach">senior Coach</option>
+                                        </select>
                                     </div>
                                 </div>
                             </div>
@@ -120,7 +138,7 @@
                                 </div>
                                 <div class="col-xs-2">
                                     <div class="form-group">
-                                        <label>Billing Email ID</label>
+                                        <label> Email ID</label>
                                         <input type="text" [(ngModel)]="athleteDetail.billingMailId"   class="form-control dark_input" />
                                     </div>
                                 </div>
@@ -152,7 +170,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-xs-6">
+                        <div class="col-xs-6" *ngIf="param.type == 'Coach' || param.type == 'coach'">
                             <div class="row ">
                                 <div class="col-xs-12 ">
                                     <p class="cus-label">Employment Contract</p>
@@ -218,9 +236,9 @@
                                     <span class="max-width90 ellipsis">
                                         {{clist?.fname}} {{clist?.lname}}
                                     </span>
-                                    <span class="pull-right" *ngIf="clist?.isPrimary">
+                                   <!-- <span class="pull-right" *ngIf="clist?.isPrimary">
                                     <i class="fa fa-star" aria-hidden="true"></i>
-                                </span>
+                                </span>-->
                                 </p>
                                 <p class="clr-00-Opcty5"></p>
                                 <ul class="plr0 mb0">
@@ -230,7 +248,7 @@
                             </newfamily>
 
                         </div>
-                        <div class="col-md-2 address-add-box">
+                        <div class="col-md-2 address-add-box" *ngIf="param.type == 'Coach' || param.type == 'coach'">
                             <newfamily (emitfun)="updateContact($event , res)" [myindex]="'new'" [type]="'coach'">
                                 <div class="row plusIcon">
                                     <p class="ptextColor">

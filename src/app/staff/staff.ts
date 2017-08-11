@@ -220,14 +220,14 @@ export class StaffComponent {
         var url = '/staffDetail/'+obj.id;
         if(obj.status == 'available'){
             //  url = '/atheleteDetail/'+obj.id+'/approved';
-            url += '/approved';
+            url += '/approved/'+obj.type;
         }else {
             //url = '/atheleteDetail/'+obj.id+'/unapproved';
-            url += '/unapproved';
+            url += '/unapproved/'+obj.type;
         }
         if(this.selectedTabIndx == 3){
             //  url = '/atheleteDetail/'+obj.id+'/deReq';
-            url += '/deReq';
+            url += '/deReq/'+obj.type;
         }
         if(this.selectedTabIndx == 4){
             url = '/injuryReport/staff/'+obj.id;

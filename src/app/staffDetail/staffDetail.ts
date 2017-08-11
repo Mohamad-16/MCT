@@ -40,9 +40,12 @@ export class StaffDetailComponent {
             value : 'inactive'
         }
     ];
+    coachOrRecp : string ='coach';
     tabListArr : any = [ 'Teams' , 'Classes' , 'Upcoming Events' , 'Absence Requests'];
     athleteDetail : any;
-    toEnableEditLink : any = [0 , 4, 5];
+    coachLevel : string = 'coach';
+    headerLabel : string = 'Coach ID';
+    toEnableEditLink : any = [0 , 3];
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
     contractFiles : any = ['empterms.pdf']
@@ -52,131 +55,183 @@ export class StaffDetailComponent {
     }
 
     ngOnInit(){
-        this.metaJsonfile = [
-            'assets/data/staffDetail/teams.json',
-            'assets/data/staffDetail/classes.json',
-            'assets/data/staffDetail/upcomingEvents.json',
-            'assets/data/staffDetail/absenceRequest.json'
-        ];
+
         this.athleteDetail = {};
-        this.metaColumnList = [
-            {
-                mycolumn : [
-                    {
-                        label: '#',
-                        key:'setindex',
-                        width : 10
-                    },
-                    {
-                        label: 'ID',
-                        key:'id',
-                        width : 30
-                    }, {
-                        label: 'Team Name',
-                        key:'name'
-                    },
-                    {
-                        label: 'Action',
-                        key:'deleteAction',
-                        width : 30
-                    },
-                ]
-            },
-            {
-                mycolumn : [
-                    {
-                        label: '#',
-                        key:'setindex',
-                        width : 10
-                    },
-                    {
-                        label: 'ID',
-                        key:'id',
-                        width : 30
-                    }, {
-                        label: 'Class Name',
-                        key:'name'
-                    },
-                    {
-                        label: 'Action',
-                        key:'deleteAction',
-                        width : 30
-                    },
-                ]
-            },
-            {
-                mycolumn : [
-                    {
-                        label: '#',
-                        key:'setindex',
-                        width : 10
-                    },
-                    {
-                        label: 'ID',
-                        key:'id',
-                        width : 50
-                    }, {
-                        label: 'Event Name',
-                        key:'eventName'
-                    },
-                    {
-                        label: 'Team Name',
-                        key:'teamName'
-                    },
-                    {
-                        label: 'Type',
-                        key:'type'
-                    },
-                    {
-                        label: 'Date',
-                        key:'dte'
-                    },
-                    {
-                        label: 'Status',
-                        key:'status',
-                        width : 50
-                    },
-                ]
-            },
-            {
-                mycolumn : [
-                    {
-                        label: '#',
-                        key:'setindex',
-                        width : 5
-                    },
-                    {
-                        label: 'ID',
-                        key:'id',
-                        width : 30
-                    },
-                    {
-                        label: 'From',
-                        key:'fDte'
-                    },
-                    {
-                        label: 'To',
-                        key:'toDte'
-                    },
-                    {
-                        label: 'Notes',
-                        key:'notes'
-                    },
-                    {
-                        label: 'Coach Remark',
-                        key:'coachRemark'
-                    },
-                    {
-                        label: 'Status',
-                        key:'status',
-                        width : 30
-                    },
-                ]
-            }
-        ];
         this.route.params.subscribe( params =>
             this.param = params);
+        console.log('this.param', this.param.type)
+        if(this.param.type == 'Receptionist'){
+            this.headerLabel = 'Receptionist ID';
+            this.coachOrRecp = 'receptionist';
+            this.tabListArr = [ 'Absence Requests'];
+            this.toEnableEditLink = [0];
+            this.metaColumnList = [
+                {
+                    mycolumn : [
+                        {
+                            label: '#',
+                            key:'setindex',
+                            width : 5
+                        },
+                        {
+                            label: 'ID',
+                            key:'id',
+                            width : 30
+                        },
+                        {
+                            label: 'From',
+                            key:'fDte'
+                        },
+                        {
+                            label: 'To',
+                            key:'toDte'
+                        },
+                        {
+                            label: 'Notes',
+                            key:'notes'
+                        },
+                        {
+                            label: 'Coach Remark',
+                            key:'coachRemark'
+                        },
+                        {
+                            label: 'Status',
+                            key:'status',
+                            width : 30
+                        },
+                    ]
+                }
+            ];
+            this.metaJsonfile = ['assets/data/staffDetail/absenceRequest.json']
+        }
+        else {
+
+            console.log('inside Receptionist');
+            this.metaColumnList = [
+                {
+                    mycolumn : [
+                        {
+                            label: '#',
+                            key:'setindex',
+                            width : 10
+                        },
+                        {
+                            label: 'ID',
+                            key:'id',
+                            width : 30
+                        }, {
+                            label: 'Team Name',
+                            key:'name'
+                        },
+                        {
+                            label: 'Action',
+                            key:'deleteAction',
+                            width : 30
+                        },
+                    ]
+                },
+                {
+                    mycolumn : [
+                        {
+                            label: '#',
+                            key:'setindex',
+                            width : 10
+                        },
+                        {
+                            label: 'ID',
+                            key:'id',
+                            width : 30
+                        }, {
+                            label: 'Class Name',
+                            key:'name'
+                        },
+                        {
+                            label: 'Action',
+                            key:'deleteAction',
+                            width : 30
+                        },
+                    ]
+                },
+                {
+                    mycolumn : [
+                        {
+                            label: '#',
+                            key:'setindex',
+                            width : 10
+                        },
+                        {
+                            label: 'ID',
+                            key:'id',
+                            width : 50
+                        }, {
+                            label: 'Event Name',
+                            key:'eventName'
+                        },
+                        {
+                            label: 'Team Name',
+                            key:'teamName'
+                        },
+                        {
+                            label: 'Type',
+                            key:'type'
+                        },
+                        {
+                            label: 'Date',
+                            key:'dte'
+                        },
+                        {
+                            label: 'Status',
+                            key:'status',
+                            width : 50
+                        },
+                    ]
+                },
+                {
+                    mycolumn : [
+                        {
+                            label: '#',
+                            key:'setindex',
+                            width : 5
+                        },
+                        {
+                            label: 'ID',
+                            key:'id',
+                            width : 30
+                        },
+                        {
+                            label: 'From',
+                            key:'fDte'
+                        },
+                        {
+                            label: 'To',
+                            key:'toDte'
+                        },
+                        {
+                            label: 'Notes',
+                            key:'notes'
+                        },
+                        {
+                            label: 'Coach Remark',
+                            key:'coachRemark'
+                        },
+                        {
+                            label: 'Status',
+                            key:'status',
+                            width : 30
+                        },
+                    ]
+                }
+            ];
+            this.metaJsonfile = [
+                'assets/data/staffDetail/teams.json',
+                'assets/data/staffDetail/classes.json',
+                'assets/data/staffDetail/upcomingEvents.json',
+                'assets/data/staffDetail/absenceRequest.json'
+            ];
+        }
         this.getInitialData();
+
+        console.log('this.selectedTabIndx ' , this.selectedTabIndx );
 
     }
 
@@ -211,20 +266,7 @@ export class StaffDetailComponent {
                 "emailId" : "Ashley@gmail.com",
                 "mNumber" : { "code" : "+61" , "number" : "454545485"},
                 "isPrimary" : true
-            }, {
-                "fname" : "Sybill",
-                "lname" : "Martinez",
-                "emailId" : "Martinez@gmail.com",
-                "mNumber" : { "code" : "+61" , "number" : "23941429"},
-                "isPrimary" : false,
-            },
-                {
-                    "fname" : "Cathleen",
-                    "lname" : "Boyer",
-                    "emailId" : "Boyer@gmail.com",
-                    "mNumber" : { "code" : "+61" , "number" : "43733139"},
-                    "isPrimary" : false
-                } ],
+            } ],
             "isDeactivaeReq" : false,
             "deactivateReason" : "I would like to take a break"
         };
@@ -257,6 +299,7 @@ export class StaffDetailComponent {
     }
 
     getColumnList(){
+        console.log('this.selectedTabIndx' , this.selectedTabIndx);
         this.columnList = this.metaColumnList[this.selectedTabIndx]['mycolumn'];
         console.log('this.columnList', this.columnList);
     }
@@ -364,10 +407,18 @@ export class StaffDetailComponent {
         console.log('detail page ->',obj);
         this.setValToDialogue = {};
         if(obj){
-            if(this.selectedTabIndx == 5){
+            if(this.selectedTabIndx == 3){
                 this.setValToDialogue = obj;
                 console.log('this.setValToDialogue', this.setValToDialogue);
                 this.absenceReqModel.openExportModel(obj);
+            }
+
+            if(this.param.type == 'Receptionist'){
+                if(this.selectedTabIndx == 0){
+                    this.setValToDialogue = obj;
+                    console.log('this.setValToDialogue', this.setValToDialogue);
+                    this.absenceReqModel.openExportModel(obj);
+                }
             }
 
 
