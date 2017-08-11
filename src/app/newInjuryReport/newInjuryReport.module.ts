@@ -7,14 +7,14 @@ import {MdInputModule , MdIconModule, MdCardModule, MdButtonModule, MdListModule
     ,MdSelectModule , MdTabsModule , MdDialogModule , MdRadioModule , MdTooltipModule , MdCheckboxModule , MdSnackBarModule} from '@angular/material';
 import { CommonModule } from '@angular/common';
 import { DatepickerModule } from 'angular2-material-datepicker';
-
+import { Ng2AutoCompleteModule } from 'ng2-auto-complete';
 
 @NgModule({
     imports : [
         RouterModule.forChild(NewInjuryReportRoutes),
         FormsModule,
         MdInputModule , MdIconModule, MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule, MdMenuModule ,MdSelectModule , MdTabsModule
-        ,CommonModule  , DatepickerModule , MdDialogModule , MdRadioModule , MdTooltipModule , MdCheckboxModule, MdSnackBarModule
+        ,CommonModule  , DatepickerModule , MdDialogModule , MdRadioModule , MdTooltipModule , MdCheckboxModule, MdSnackBarModule , Ng2AutoCompleteModule
     ],
     declarations:  [NewInjuryReportComponent],
     entryComponents : []

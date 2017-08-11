@@ -8,7 +8,101 @@
         "value": "test",
         "status": false
       },
-      "childReport": []
+      "childReport": [
+        {
+        "name": "Thigh Stand ",
+        "id": "c1"
+      },
+        {
+          "name": "Shoulder Sit / Stand ",
+          "id": "c1"
+        },
+        {
+          "name": "Prep or Extended Elevator",
+          "id": "c1"
+        },
+        {
+          "name": "Prep or Extended Awesome",
+          "id": "c1"
+        },{
+          "name": "Prep or Extended Heel Stretch",
+          "id": "c1"
+        },{
+          "name": "Prep or Extended Y Scale",
+          "id": "c1"
+        },{
+          "name": "Prep or Extended Scorpio",
+          "id": "c1"
+        },{
+          "name": "Prep or Extended Cradle ",
+          "id": "c1"
+        },{
+          "name": "Prep or Ext. Full Down Cradle",
+          "id": "c1"
+        },{
+          "name": "Prep or Ext. Dbl. Down Cradle",
+          "id": "c1"
+        },{
+          "name": "Prep or Ext. Bow & Arrow",
+          "id": "c1"
+        },{
+          "name": "Prep or Ext. Chin Strap",
+          "id": "c1"
+        },{
+          "name": "V-Sits",
+          "id": "c1"
+        },{
+          "name": "Pendulums",
+          "id": "c1"
+        },{
+          "name": "Front Roll",
+          "id": "c1"
+        },{
+          "name": "Black Roll",
+          "id": "c1"
+        },{
+          "name": "Cartwheel",
+          "id": "c1"
+        },{
+          "name": "Round Off",
+          "id": "c1"
+        },{
+          "name": "Cartwheel",
+          "id": "c1"
+        },{
+          "name": "Round off Back Handspring",
+          "id": "c1"
+        },{
+          "name": "Standing Back Tuck",
+          "id": "c1"
+        },{
+          "name": "Round off Back Tuck",
+          "id": "c1"
+        },{
+          "name": "Standing Back Handspring Back",
+          "id": "c1"
+        },{
+          "name": "Round off Back Handspring Back",
+          "id": "c1"
+        },{
+          "name": "Round off Layout",
+          "id": "c1"
+        },{
+          "name": "Round off Back Handspring Layout",
+          "id": "c1"
+        },{
+          "name": "Round off Full Twisting Layout",
+          "id": "c1"
+        },{
+          "name": "Round off Double Full Twist Layout",
+          "id": "c1"
+        },{
+          "name": "Sideline Cheer No Stunt or Tumble",
+          "id": "c1"
+        },{
+          "name": "Dancing - No Stunt or Tumbling",
+          "id": "c1"
+        }]
     },
     {
       "name": "Activity While Injured",
@@ -17,7 +111,59 @@
         "value": "",
         "status": false
       },
-      "childReport": []
+      "childReport": [
+        {
+          "name": "Supporting",
+          "id": "c1"
+        },
+        {
+          "name": "Throwing ",
+          "id": "c1"
+        }, {
+          "name": "Catching",
+          "id": "c1"
+        }, {
+          "name": "Flying",
+          "id": "c1"
+        }, {
+          "name": "Spotting",
+          "id": "c1"
+        }, {
+          "name": "High Kicking",
+          "id": "c1"
+        }, {
+          "name": "Dropping",
+          "id": "c1"
+        }, {
+          "name": "Lifting",
+          "id": "c1"
+        }, {
+          "name": "Mounting",
+          "id": "c1"
+        }, {
+          "name": "Dismounting",
+          "id": "c1"
+        }, {
+          "name": "Vaulting",
+          "id": "c1"
+        }, {
+          "name": "Tumbling",
+          "id": "c1"
+        }, {
+          "name": "Running",
+          "id": "c1"
+        }, {
+          "name": "Standing",
+          "id": "c1"
+        }, {
+          "name": "Jumping",
+          "id": "c1"
+        }, {
+          "name": "Dancing",
+          "id": "c1"
+        }
+
+      ]
     },
     {
       "name": "Position Being Performed at time of Injuiry",
@@ -70,7 +216,49 @@
       "others": {
         "value": ""
       },
-      "childReport": []
+      "childReport": [
+        {
+          "name": "Travel to/from game, practice or comp",
+          "id": "c1"
+        },
+        {
+          "name": "Before game/practice/competition",
+          "id": "c1"
+        },
+        {
+          "name": "Practice: Early",
+          "id": "c1"
+        }, {
+          "name": "Practice: Mid",
+          "id": "c1"
+        },
+        {
+          "name": "Practice: Late",
+          "id": "c1"
+        },
+        {
+          "name": "After game/practice/competition",
+          "id": "c1"
+        },
+        {
+          "name": "Sideline Performance",
+          "id": "c1"
+        },
+        {
+          "name": "Halftime Performance",
+          "id": "c1"
+        },
+        {
+          "name": "Competitive Cheer Event",
+          "id": "c1"
+        },
+        {
+          "name": "Non Sport Outing",
+          "id": "c1"
+        }
+
+
+      ]
     },
     {
       "name": "Type of Ground / Floor",
@@ -80,11 +268,23 @@
       },
       "childReport": [
         {
-          "name": "Flyer",
+          "name": "Grass",
           "id": "c1"
         },
         {
-          "name": "Tumbling",
+          "name": "Dirt",
+          "id": "c2"
+        },
+        {
+          "name": "Concrete",
+          "id": "c2"
+        },
+        {
+          "name": "Flat, Non Spring",
+          "id": "c2"
+        },
+        {
+          "name": "Spring",
           "id": "c2"
         }
       ]
@@ -95,7 +295,37 @@
       "others": {
         "value": ""
       },
-      "childReport": []
+      "childReport": [
+        {
+          "name": "On Field",
+          "id": "c2"
+        },
+        {
+          "name": "End Zone",
+          "id": "c2"
+        },
+        {
+          "name": "Sidelines",
+          "id": "c2"
+        },{
+          "name": "Indoor Competition Area",
+          "id": "c2"
+        },
+        {
+          "name": "Indoor Practice Area",
+          "id": "c2"
+        },{
+          "name": "Warm Up Room",
+          "id": "c2"
+        },{
+          "name": "Spectator Area",
+          "id": "c2"
+        }
+
+
+
+
+      ]
     },
     {
       "name": "Situtation (Physical cause of Injuiry)",
@@ -103,7 +333,32 @@
       "others": {
         "value": ""
       },
-      "childReport": []
+      "childReport": [
+        {
+          "name": "Contact with ground",
+          "id": "c2"
+        },
+        {
+          "name": "Collision/Contact with squad member",
+          "id": "c2"
+        },
+        {
+          "name": "Supporting weight",
+          "id": "c2"
+        },
+        {
+          "name": "Throwing",
+          "id": "c2"
+        },
+        {
+          "name": "Catching",
+          "id": "c2"
+        }, {
+          "name": "Non Contact",
+          "id": "c2"
+        }
+
+      ]
     },
     {
       "name": "Physical body part Injuired",
@@ -111,7 +366,90 @@
       "others": {
         "value": ""
       },
-      "childReport": []
+      "childReport": [
+        {
+          "name": "Eye(s)",
+          "id": "c2"
+        },
+        {
+          "name": "Ear(s)",
+          "id": "c2"
+        },
+        {
+          "name": "Nose",
+          "id": "c2"
+        }, {
+          "name": "Cheek",
+          "id": "c2"
+        }, {
+          "name": "Chin",
+          "id": "c2"
+        }, {
+          "name": "Jaw",
+          "id": "c2"
+        }, {
+          "name": "Mouth/teeth",
+          "id": "c2"
+        }, {
+          "name": "Head",
+          "id": "c2"
+        }, {
+          "name": "Chest",
+          "id": "c2"
+        }, {
+          "name": "Stomach",
+          "id": "c2"
+        }, {
+          "name": "Hip",
+          "id": "c2"
+        }, {
+          "name": "Groin",
+          "id": "c2"
+        }, {
+          "name": "Back",
+          "id": "c2"
+        }, {
+          "name": "Neck",
+          "id": "c2"
+        }, {
+          "name": "Shoulder",
+          "id": "c2"
+        }, {
+          "name": "Upper Arm",
+          "id": "c2"
+        }, {
+          "name": "Elbow",
+          "id": "c2"
+        }, {
+          "name": "Forearm",
+          "id": "c2"
+        }, {
+          "name": "Wrist",
+          "id": "c2"
+        }, {
+          "name": "Hand",
+          "id": "c2"
+        }, {
+          "name": "Finger(s)/Thumb",
+          "id": "c2"
+        }, {
+          "name": "Thigh",
+          "id": "c2"
+        }, {
+          "name": "Shin",
+          "id": "c2"
+        }, {
+          "name": "Knee",
+          "id": "c2"
+        }, {
+          "name": "Ankle",
+          "id": "c2"
+        }, {
+          "name": "Foot",
+          "id": "c2"
+        }
+
+      ]
     },
     {
       "name": "Primary Type of Injuired",
@@ -119,7 +457,41 @@
       "others": {
         "value": ""
       },
-      "childReport": []
+      "childReport": [
+        {
+          "name": "Cut/Scrape",
+          "id": "c2"
+        },
+        {
+          "name": "Bruise/Contusion",
+          "id": "c2"
+        },
+        {
+          "name": "Joint Sprain",
+          "id": "c2"
+        },
+        {
+          "name": "Dislocation",
+          "id": "c2"
+        },
+        {
+          "name": "Concussion",
+          "id": "c2"
+        },
+        {
+          "name": "Heat Illness",
+          "id": "c2"
+        },
+        {
+          "name": "Dental",
+          "id": "c2"
+        },
+        {
+          "name": "Pulled Muscle",
+          "id": "c2"
+        }
+
+      ]
     }
   ],
   "injuryHappened": {

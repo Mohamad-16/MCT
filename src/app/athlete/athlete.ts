@@ -147,12 +147,12 @@ export class AthleteComponent {
                 {
                     label: '#',
                     key:'setindex',
-                    width : 30
+                    width : 10
                 },
                 {
                     label: 'ID',
                     key:'id',
-                    width : 40
+                    width : 20
                 },
                 {
                     label: 'Name',
@@ -160,15 +160,16 @@ export class AthleteComponent {
                 },
                 {
                     label: 'Date of Injuiry',
-                    key:'contact'
-                },
-                {
-                    label: 'DOB',
                     key:'doi'
                 },
                 {
+                    label: 'DOB',
+                    key:'dob'
+                },
+                {
                     label: 'Age',
-                    key:'age'
+                    key:'age',
+                    width : 10
                 },
                 {
                     label: 'Submitted By',

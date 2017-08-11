@@ -1275,4 +1275,10 @@ input.datepicker__input {
     display: none;
   }
 }
+
+.mat-checkbox-label {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis  !important;
+}
 /*------Injury Report open/close end-------*/
