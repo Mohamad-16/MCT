@@ -25,6 +25,7 @@ export class InjuryReportComponent {
     dte_dob :any = new Date();
 
     param : any;
+    data :any;
 
     constructor(private router: Router , private route: ActivatedRoute){
 
@@ -35,6 +36,11 @@ export class InjuryReportComponent {
         this.route.params.subscribe( params =>
             this.param = params);
         console.log('this.param' , this.param);
+        this.data = {
+            fname : 'Steve',
+            lanme : 'Jone',
+            dob : new Date('20-09-1992')
+        }
     }
 
 
