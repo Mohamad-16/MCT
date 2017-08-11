@@ -29,14 +29,26 @@ export class NewInjuryReportComponent {
 
     reportObj : any ={};
     createDOM : boolean = false;
+    param : any;
+
+    constructor(private router: Router , private route: ActivatedRoute){
+
+    }
 
     ngOnInit(){
+
+        this.route.params.subscribe( params =>
+            this.param = params);
+        console.log('this.param' , this.param);
+
         this.fetch((data) => {
             console.log('data' , data);
               this.reportObj = data;
               this.createDOM = true
         });
     }
+
+
 
     fetch(cb) {
         const req = new XMLHttpRequest();
@@ -74,5 +86,17 @@ export class NewInjuryReportComponent {
         }
         console.log('calculateAge', age)
         // this.athleteDetail.age = age;
+    }
+
+
+    backFun(){
+
+        if(this.param.param == 'athelete'){
+            console.log('athelete', this.param);
+            this.router.navigate(['/athelete']);
+        }else {
+            console.log('Staff', this.param);
+            this.router.navigate(['/Staff']);
+        }
     }
 }

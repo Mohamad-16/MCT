@@ -435,7 +435,10 @@ export class StaffDetailComponent {
     }
 
 
-
+    backFun(){
+        console.log('/////');
+        this.router.navigate(['/Staff']);
+    }
 
 
 

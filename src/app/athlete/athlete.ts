@@ -245,7 +245,7 @@ export class AthleteComponent {
             url += '/deReq';
         }
         if(this.selectedTabIndx == 4){
-            url = '/injuryReport/'+obj.id;
+            url = '/injuryReport/athlete/'+obj.id;
         }
         this.router.navigate([url]);
     }

@@ -24,6 +24,27 @@ export class InjuryReportComponent {
     ];
     dte_dob :any = new Date();
 
+    param : any;
+
+    constructor(private router: Router , private route: ActivatedRoute){
+
+    }
+
+
+    ngOnInit(){
+        this.route.params.subscribe( params =>
+            this.param = params);
+        console.log('this.param' , this.param);
+    }
+
+
+    backFun(){
+        if(this.param.purl == 'athelete'){
+            this.router.navigate(['/athelete']);
+        }else {
+            this.router.navigate(['/Staff']);
+        }
+    }
 
 
     calculateAge(){

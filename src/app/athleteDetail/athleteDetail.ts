@@ -518,7 +518,9 @@ export class AthleteDetailComponent {
 
 
 
-
+    backFun(){
+        this.router.navigate(['/athelete']);
+    }
 
 
 
