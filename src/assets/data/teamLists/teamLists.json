@@ -1,99 +1,122 @@
 [
   {
     "name": "Baby Bandits",
-    "id" : "A0032"
+    "id" : "A0032",
+    "location" : "New South Wales"
   },
   {
     "name": "Bandits",
-    "id" : "A0033"
+    "id" : "A0033",
+    "location" : "QLD"
   },
   {
     "name": "Blaze",
-    "id" : "A0034"
+    "id" : "A0034",
+    "location" : "NSW"
   },
   {
     "name": "Bombshells",
-    "id" : "A0035"
+    "id" : "A0035",
+    "location" : "New South Wales"
   },
   {
     "name": "Bullets",
-    "id" : "A0036"
+    "id" : "A0036",
+    "location" : "Victoria"
   },
   {
     "name": "C4",
-    "id" : "A0037"
+    "id" : "A0037",
+    "location" : "New South Wales"
   },
   {
     "name": "Deputies",
-    "id" : "A0038"
+    "id" : "A0038",
+    "location" : "VIC"
   },
   {
     "name": "Fugitives",
-    "id" : "A0039"
+    "id" : "A0039",
+    "location" : "South Australia"
   },
   {
     "name": "Golden Girls",
-    "id" : "A0040"
+    "id" : "A 0040",
+    "location" : "SA"
   },
   {
     "name": "Hot Shots",
-    "id" : "A0041"
+    "id" : "A0041",
+    "location" : "Victoria"
   },
 
 
   {
     "name": "Kelly Girls",
-    "id" : "A0042"
+    "id" : "A0042",
+    "location" : "NSW"
   },
   {
     "name": "Legends",
-    "id" : "A0043"
+    "id" : "A0043",
+    "location" : "New South Wales"
   },
   {
     "name": "Notorious",
-    "id" : "A0044"
+    "id" : "A0044",
+    "location" : "South Australia"
   },
   {
     "name": "Rebels",
-    "id" : "A0045"
+    "id" : "A0045",
+    "location" : "WA"
   },
   {
     "name": "Ricochets",
-    "id" : "A0046"
+    "id" : "A0046",
+    "location" : "New South Wales"
   },
   {
     "name": "Rogues",
-    "id" : "A0047"
+    "id" : "A0047",
+    "location" : "Queensland"
   },
   {
     "name": "Sharpshooters",
-    "id" : "A0048"
+    "id" : "A0048",
+    "location" : "New South Wales"
   },
   {
     "name": "Sheriffs",
-    "id" : "A0049"
+    "id" : "A0049",
+    "location" : "Australian Capital Territory"
   },
   {
     "name": "Shooters",
-    "id" : "A0050"
+    "id" : "A0050",
+    "location" : "NSW"
   },
   {
     "name": "Smoke",
-    "id" : "A0051"
+    "id" : "A0051",
+    "location" : "New South Wales"
   },
 
 
   {
     "name": "Triggers",
-    "id" : "A0052"
+    "id" : "A0052",
+    "location" : "NSW"
   },
   {
     "name": "NINJA Class",
-    "id" : "A0053"
+    "id" : "A0053",
+    "location" : "New South Wales"
   },
   {
     "name": "NA (dance/tumble/flyers student only)",
-    "id" : "A0054"
+    "id" : "A0054",
+    "location" : "QLD"
   }
 
 ]

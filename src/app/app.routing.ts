@@ -52,7 +52,11 @@ export const AppRoutes: Routes = [{
     {
       path: 'Teams',
       loadChildren: './teams/teams.module#TeamModule'
-    }
+    },
+      {
+          path: 'newTeam',
+          loadChildren: './newTeam/newTeam.module#NewTeamModule'
+      }
   ]
 }, {
   path: '',

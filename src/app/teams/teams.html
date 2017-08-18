@@ -1,3 +1,52 @@
 <div class="myChreesTribContainer height-100p">
-    <span class="comin-soon">Coming Soon...</span>
+    <div class="atheleteContainer">
+        <div class="tab-container">
+            <div class=" col-md-8 search-container">
+                <div class="row">
+                    <div class="col-xs-4 mt15">
+                        <div class="row mlr0" >
+                            <button class="exportBtn" [routerLink]="['/newTeam']">+ New Team</button>
+                        </div>
+                    </div>
+                    <div class="col-xs-4 mt15">
+                        <div class="row mlr0" >
+                            <button class="exportBtn">Copy Team Emails</button>
+                        </div>
+                    </div>
+                    <div class="col-xs-4 mt15 srchText">
+                        <div class="form-group">
+                            <md-icon role="img" class="material-icons mat-icon" aria-label="search">search</md-icon>
+                            <input type="text"   class="form-control dark_input" placeholder="Search" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-8 plr0">
+                <ngx-datatable
+                        class="material"
+                        [columnMode]="'force'"
+                        [headerHeight]="50"
+                        [footerHeight]="50"
+                        [rowHeight]="'auto'"
+                        [rows]="rows"
+                        [externalPaging]="true"
+                        [count]="totalCount"
+                        [limit]="filterQuery.limit"
+                        [loadingIndicator]="loading"
+                        (page)='getMoreRecords($event)'
+                        [offset]="currentPage">
+
+                    <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList"  [resizeable]="false"  >
+
+                        <ng-template let-row="row" let-value="value" ngx-datatable-cell-template>
+                            <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
+                                <span *ngIf="list.key != 'id'">{{row[list.key]}}</span>
+                                <span *ngIf="list.key == 'id'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>
+                            </div>
+                        </ng-template>
+                    </ngx-datatable-column>
+                </ngx-datatable>
+            </div>
+        </div>
+    </div>
 </div>

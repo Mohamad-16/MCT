@@ -706,6 +706,10 @@ a.noHover:hover {
   border: 1px solid #e1e1e1;
 }
 
+.brdr-0 {
+  border: 0px !important;
+}
+
 .brdr-rds-50 {
   border-radius: 50%;
 }
@@ -788,6 +792,12 @@ a.noHover:hover {
 }
 .active-bg {
   background-color: $activeColor;
+}
+.btn-reject {
+  background-color: rgb(247, 114, 125);
+}
+.btn-approve{
+  background-color: rgb(96, 195, 110);
 }
 
 /*text colors and bgs*/

@@ -1,0 +1,43 @@
+[
+  {
+    "id" : "L001",
+    "name" : "South Australia"
+  },
+  {
+    "id" : "L002",
+    "name" : "VIC"
+  },
+  {
+  "id" : "L003",
+  "name" : "New South Wales"
+},
+  {
+  "id" : "L004",
+  "name" : "QLD"
+},
+  {
+    "id" : "L005",
+    "name" : "Queensland"
+  },
+  {
+    "id" : "L006",
+    "name" : "NSW"
+  },
+  {
+  "id" : "L007",
+  "name" : "Victoria"
+},
+  {
+    "id" : "L008",
+    "name" : "WA"
+  },
+  {
+  "id" : "L009",
+  "name" : "Western Australia"
+}
+
+
+
+
+
+]

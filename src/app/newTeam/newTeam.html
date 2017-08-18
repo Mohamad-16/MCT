@@ -1,0 +1,87 @@
+<div class="myChreesTribContainer">
+    <div class="row mlr15 mt15">
+        <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3" [routerLink]="['/Teams']">Back</button>
+    </div>
+    <div class="row mlr15 mtb15" >
+        <div class="col-md-10 athletedetailContainerr box-shadow-details">
+            <div class="row bg-header-detail brdr-btm-black-1 ptb15" >
+                <div class="col-md-12 athlete-label font-w-500 font-15 clr-blck-opcty7">
+                    <span>Team Detail</span>
+                    <ul class="pull-right mb0">
+                        <li class="dis-inline-blk pr15"><button class=" font-13 plr40 ptb3 clr-fff brdr-0 brdr-rds-15 btn-approve">Copy Team Emails</button></li>
+                        <li class="dis-inline-blk pr15"><button class=" font-13 btn-reject plr40 brdr-rds-15 clr-fff ptb3 brdr-0">Delete</button></li>
+                        <li class="dis-inline-blk pr15"><button class="btn-gen font-13 plr40 ptb3 btn-basic brdr-rds-15 btn-noclr">Cancel</button></li>
+                        <li class="dis-inline-blk"><button class=" font-13 btn-primaryClr btn-basic plr40 ptb3">save</button></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="row athletedetailBody">
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="col-md-4 ">
+                            <div class="form-group">
+                                <label>Name</label>
+                                <input type="text"  class="form-control dark_input" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Location</label>
+                                <select class="form-control">
+                                    <option *ngFor="let lList of locationListArr" value="lList.id">{{lList.name}}</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row tab-container">
+                <md-tab-group (selectChange)="athleteDetailTabChange()" [(selectedIndex)]="selectedTabIndx">
+                    <md-tab *ngFor="let tabName of tabListArr">
+                        <ng-template md-tab-label>
+                            {{tabName}}
+                        </ng-template>
+                    </md-tab>
+                </md-tab-group>
+            </div>
+            <div class="row tab-container">
+                <ngx-datatable
+                        class="material"
+                        [columnMode]="'force'"
+                        [headerHeight]="50"
+                        [footerHeight]="50"
+                        [rowHeight]="'auto'"
+                        [rows]="rows"
+                        [externalPaging]="true"
+                        [count]="totalCount"
+                        [limit]="filterQuery.limit"
+                        [loadingIndicator]="loading"
+                        (page)='getMoreRecords($event)'
+                        [offset]="currentPage">
+
+                    <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList"  [resizeable]="false"  >
+
+                        <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key != 'deleteAction'">
+                            <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
+                                <span *ngIf="list.key != 'id'">{{row[list.key]}}</span>
+                                <span *ngIf="list.key == 'id'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>
+                            </div>
+                        </ng-template>
+
+                        <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'deleteAction'">
+                            <div class="dlteIcon" aria-hidden="true">
+                                <confirmDelete (emitFun)="deleteAction($event, res)" [arrIndex]="row['setindex']">
+                                    <span class="micondelete"></span>
+                                </confirmDelete>
+                            </div>
+                            <!--<i class="micondelete dlteIcon" aria-hidden="true" (click)="deleteAction(list?.key , row['setindex'])"></i>-->
+                        </ng-template>
+
+                    </ngx-datatable-column>
+                </ngx-datatable>
+            </div>
+        </div>
+    </div>
+</div>

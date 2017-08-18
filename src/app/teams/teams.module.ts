@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { MdIconModule, MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule, MdMenuModule } from '@angular/material';
+import { MdIconModule, MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule, MdMenuModule , MdTooltipModule } from '@angular/material';
 import { FlexLayoutModule } from '@angular/flex-layout';
 
 import { ChartsModule } from 'ng2-charts/ng2-charts';
@@ -22,7 +22,8 @@ import { TeamRoutes } from './teams.routing';
         MdMenuModule,
         ChartsModule,
         NgxDatatableModule,
-        FlexLayoutModule
+        FlexLayoutModule,
+        MdTooltipModule
     ],
     declarations: [ TeamComponent ]
 })
