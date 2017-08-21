@@ -54,6 +54,10 @@ export const AppRoutes: Routes = [{
       loadChildren: './teams/teams.module#TeamModule'
     },
       {
+          path: 'editTeam/:teamlId',
+          loadChildren: './newTeam/newTeam.module#NewTeamModule'
+      },
+      {
           path: 'newTeam',
           loadChildren: './newTeam/newTeam.module#NewTeamModule'
       }

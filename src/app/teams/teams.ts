@@ -101,4 +101,17 @@ export class TeamComponent {
             console.log('rowData',  this.rows);
         });
     }
+
+    getCellClass(){
+        return ' testShellclass';
+    }
+
+    onSelect(selected){
+        console.log('selected' , selected);
+    }
+
+    viewDetail(data){
+        this.router.navigate(['editTeam/'+data.id]);
+        console.log(data);
+    }
 }

@@ -428,6 +428,10 @@ i.fa {
   padding-top: 3px !important;
   padding-bottom: 3px !important;
 }
+.ptb6 {
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+}
 .ptb7{
   padding-top: 7px !important;
   padding-bottom: 7px !important;
@@ -579,6 +583,9 @@ i.fa {
 }
 .widtht-10p {
   width: 10% !important;
+}
+.widtht-15p {
+  width: 15% !important;
 }
 
 
@@ -1292,3 +1299,7 @@ input.datepicker__input {
   text-overflow: ellipsis  !important;
 }
 /*------Injury Report open/close end-------*/
+
+.testShellclass {
+  width: 40px !important;
+}

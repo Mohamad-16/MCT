@@ -8,20 +8,24 @@
                 <div class="col-md-12 athlete-label font-w-500 font-15 clr-blck-opcty7">
                     <span>Team Detail</span>
                     <ul class="pull-right mb0">
-                        <li class="dis-inline-blk pr15"><button class=" font-13 plr40 ptb3 clr-fff brdr-0 brdr-rds-15 btn-approve">Copy Team Emails</button></li>
-                        <li class="dis-inline-blk pr15"><button class=" font-13 btn-reject plr40 brdr-rds-15 clr-fff ptb3 brdr-0">Delete</button></li>
+                        <li class="dis-inline-blk pr15"><button class=" font-13 plr40 ptb3 clr-fff brdr-0 brdr-rds-15 btn-approve" (click)="copyEmailId()">Copy Team Emails</button></li>
+                        <li class="dis-inline-blk pr15" *ngIf="editOrNew=='edit'">
+                            <confirmDelete (emitFun)="deleteTeam($event, res)">
+                                <button class=" font-13 btn-reject plr40 brdr-rds-15 clr-fff ptb3 brdr-0">Delete</button>
+                            </confirmDelete>
+                        </li>
                         <li class="dis-inline-blk pr15"><button class="btn-gen font-13 plr40 ptb3 btn-basic brdr-rds-15 btn-noclr">Cancel</button></li>
                         <li class="dis-inline-blk"><button class=" font-13 btn-primaryClr btn-basic plr40 ptb3">save</button></li>
                     </ul>
                 </div>
             </div>
-            <div class="row athletedetailBody">
+            <div class="row athletedetailBody ptb15">
                 <div class="col-md-12">
                     <div class="row">
                         <div class="col-md-4 ">
                             <div class="form-group">
                                 <label>Name</label>
-                                <input type="text"  class="form-control dark_input" />
+                                <input type="text" [(ngModel)]="teamdata.name"  class="form-control dark_input" />
                             </div>
                         </div>
                     </div>
@@ -29,8 +33,9 @@
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label>Location</label>
-                                <select class="form-control">
-                                    <option *ngFor="let lList of locationListArr" value="lList.id">{{lList.name}}</option>
+                                <select class="form-control" [(ngModel)]="teamdata.location">
+                                    <option value="''"></option>
+                                    <option *ngFor="let lList of locationListArr" [value]="lList.id">{{lList.name}}</option>
                                 </select>
                             </div>
                         </div>
@@ -45,6 +50,21 @@
                         </ng-template>
                     </md-tab>
                 </md-tab-group>
+            </div>
+            <div class="row tab-header ptb6 plr10 bg-header-detail">
+                <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15" *ngIf="selectedTabIndx == 0">Add Athlete</button>
+                <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15" *ngIf="selectedTabIndx == 1">Add Coach</button>
+                <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15" *ngIf="selectedTabIndx == 2">New Event</button>
+                <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15" *ngIf="selectedTabIndx == 2">Add To Existing Event</button>
+                <div class="form-group pos-rel widtht-15p plr15" *ngIf="selectedTabIndx == 2">
+                    <span class="pr10">Event Type</span>
+                    <select class="form-control">
+                        <option>All</option>
+                        <option>Competition</option>
+                        <option>Class</option>
+                        <option>Social Event</option>
+                    </select>
+                </div>
             </div>
             <div class="row tab-container">
                 <ngx-datatable
@@ -72,7 +92,7 @@
 
                         <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'deleteAction'">
                             <div class="dlteIcon" aria-hidden="true">
-                                <confirmDelete (emitFun)="deleteAction($event, res)" [arrIndex]="row['setindex']">
+                                <confirmDelete (emitFun)="deleteAction_list($event, res)" [arrIndex]="row['setindex']">
                                     <span class="micondelete"></span>
                                 </confirmDelete>
                             </div>

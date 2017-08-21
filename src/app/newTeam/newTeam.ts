@@ -1,5 +1,6 @@
 import {Component} from '@angular/core';
 import { Router , ActivatedRoute } from '@angular/router';
+import {MdSnackBar} from '@angular/material';
 import {MapService} from '../services/errMapServices/errMapService';
 import {MESSAGES} from "../services/messages/messages.services";
 import {REGEX} from "../services/regx.service";
@@ -27,16 +28,24 @@ export class NewTeamComponent {
     selectedTabIndx : number = 0;
     columnList : any;
     locationListArr : any;
+    teamdata : any;
+    editOrNew : string = 'new';
 
-    constructor(private router: Router , private route: ActivatedRoute){
+    constructor(private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar){
 
     }
 
     ngOnInit(){
 
-       /* this.route.params.subscribe( params =>
+        this.route.params.subscribe( params =>
             this.param = params);
-        console.log('this.param' , this.param);*/
+        console.log('this.param' , this.param);
+        this.teamdata = {};
+        if(this.param.teamlId){
+            this.editOrNew = 'edit';
+            this.teamdata.name = 'Bullets';
+            this.teamdata.location = 'L006';
+        }
 
         this.filterQuery= {
             "index": 0,
@@ -189,7 +198,7 @@ export class NewTeamComponent {
     }
 
 
-    deleteAction(res){
+    deleteAction_list(res){
         var afterDelete =  JSON.parse(JSON.stringify(this.rows));
         afterDelete.splice(res-1,1);
         this.totalCount = afterDelete.length;
@@ -202,6 +211,11 @@ export class NewTeamComponent {
         console.log('  this.rows' ,   this.rows)
     }
 
+    deleteTeam(res){
+        console.log('team deleted..');
+        this.router.navigate(['Teams']);
+    }
+
     locationList(){
         const req = new XMLHttpRequest();
         req.open('GET', 'assets/data/location/locationList.json');
@@ -212,6 +226,12 @@ export class NewTeamComponent {
         };
 
         req.send();
+    }
+
+    copyEmailId(){
+        this.snackBar.open(MESSAGES.msg["copyMailIds"],'', {
+            duration: 3000
+        });
     }
 
 

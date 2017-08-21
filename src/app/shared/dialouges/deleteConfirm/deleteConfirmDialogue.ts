@@ -41,7 +41,6 @@ export class ConfirmDeleteModel  {
             this.emitFun.emit(this.arrIndex);
         });
 
-        console.log('triggerd model...')
     }
 }
 
