@@ -52,7 +52,9 @@
                 </md-tab-group>
             </div>
             <div class="row tab-header ptb6 plr10 bg-header-detail">
-                <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15" *ngIf="selectedTabIndx == 0">Add Athlete</button>
+                <addAthlete *ngIf="selectedTabIndx == 0" [data]="rows">
+                    <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15" >Add Athlete</button>
+                </addAthlete>
                 <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15" *ngIf="selectedTabIndx == 1">Add Coach</button>
                 <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15" *ngIf="selectedTabIndx == 2">New Event</button>
                 <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15" *ngIf="selectedTabIndx == 2">Add To Existing Event</button>

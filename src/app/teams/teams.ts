@@ -2,7 +2,8 @@ import { Component } from '@angular/core';
 import { Router , ActivatedRoute } from '@angular/router';
 import {MapService} from '../services/errMapServices/errMapService';
 import {MESSAGES} from "../services/messages/messages.services";
-import {REGEX} from "../services/regx.service";
+import {MdSnackBar} from '@angular/material';
+
 
 @Component({
     selector: 'team',
@@ -19,7 +20,7 @@ export class TeamComponent {
     totalCount : number = 10;
     filterQuery:any;
 
-    constructor(private router: Router , private route: ActivatedRoute,) {
+    constructor(private router: Router , private route: ActivatedRoute,public snackBar: MdSnackBar) {
         //this.fetch((data) => { this.rows = data; });
     }
 
@@ -113,5 +114,11 @@ export class TeamComponent {
     viewDetail(data){
         this.router.navigate(['editTeam/'+data.id]);
         console.log(data);
+    }
+
+    copyEmailId(){
+        this.snackBar.open(MESSAGES.msg["copyMailIds"],'', {
+            duration: 3000
+        });
     }
 }

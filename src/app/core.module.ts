@@ -2,16 +2,26 @@ import { NgModule, ModuleWithProviders} from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { MdIconModule, MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule, MdMenuModule ,MdSelectModule , MdDialogModule , MdChipsModule,
-    MdInputModule, MdRadioModule , MdTooltipModule , MdTabsModule} from '@angular/material';
+    MdInputModule, MdRadioModule , MdTooltipModule , MdTabsModule , MdCheckboxModule} from '@angular/material';
 import { FlexLayoutModule } from '@angular/flex-layout';
 import { FormsModule } from '@angular/forms';
 import { DatepickerModule } from 'angular2-material-datepicker';
-
+import { Ng2AutoCompleteModule } from 'ng2-auto-complete';
+import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 
 // compnents.
 import {ExportFile} from './shared/export/exportDialogue';
 import {JazzDialogComponent} from "./shared/export/exportDialogue";
 import {ExportinjuryComp , ExportFileInjury} from "./shared/export_injuryReport/exportDialogue";
+import {ConfirmDeleteModel, ConfirmDeleteComponent} from "./shared/dialouges/deleteConfirm/deleteConfirmDialogue";
+import {GenerateDialoueComponet , GenerateModel} from './shared/generate/generateDialouge';
+import {NewFamilyModel , NewFamilyModelDialoueComponet} from "./shared/newFamily/newFamilyDialouge";
+import {NewTeamModel, NewTeamModelDialoueComponet} from "./shared/newTeam/newTeamDialouge";
+import {NewClassModel, NewClassModelDialoueComponet} from "./shared/newClass/newClassDialouge";
+import {NewFamily2Model , NewFamily2ModelDialoueComponet} from "./shared/newFamily2/newFamilyDialouge";
+import {AbsenceReqModel , ApprovRejComponent} from "./shared/dialouges/adsence_approvNreject/approvRejectDialouge";
+import {NewlocationModel, NewlocationComponent} from "./shared/dialouges/new_location/newLocationDialogue";
+import {AddAthleteModel , AddAthleteModelDialoueComponet} from './shared/addAthlete/addAthleteDialouge';
 
 
 @NgModule({
@@ -29,13 +39,27 @@ import {ExportinjuryComp , ExportFileInjury} from "./shared/export_injuryReport/
         DatepickerModule,
         MdDialogModule,
         MdChipsModule,
-        MdInputModule , MdDialogModule , MdRadioModule,
+        MdInputModule , MdDialogModule , MdRadioModule, MdTabsModule,
         MdTooltipModule,
-        FormsModule
+        FormsModule,
+        MdCheckboxModule,
+        Ng2AutoCompleteModule,
+        NgxDatatableModule
     ],
-    exports : [ExportFile , JazzDialogComponent , ExportinjuryComp , ExportFileInjury],
-    declarations: [ ExportFile , JazzDialogComponent , ExportinjuryComp , ExportFileInjury],
-    entryComponents: [JazzDialogComponent , ExportinjuryComp]
+    exports : [ExportFile , JazzDialogComponent , ExportinjuryComp , ExportFileInjury , ConfirmDeleteModel, ConfirmDeleteComponent,
+        GenerateDialoueComponet , GenerateModel , NewFamilyModel , NewFamilyModelDialoueComponet, NewTeamModel, NewTeamModelDialoueComponet,
+        NewClassModel, NewClassModelDialoueComponet , NewFamily2Model , NewFamily2ModelDialoueComponet , AbsenceReqModel , ApprovRejComponent,
+        NewlocationModel, NewlocationComponent , AddAthleteModel , AddAthleteModelDialoueComponet],
+
+    declarations: [ ExportFile , JazzDialogComponent , ExportinjuryComp , ExportFileInjury, ConfirmDeleteModel, ConfirmDeleteComponent,
+        GenerateDialoueComponet , GenerateModel , NewFamilyModel , NewFamilyModelDialoueComponet ,NewTeamModel, NewTeamModelDialoueComponet,
+        NewClassModel, NewClassModelDialoueComponet , NewFamily2Model , NewFamily2ModelDialoueComponet , AbsenceReqModel , ApprovRejComponent ,
+        NewlocationModel, NewlocationComponent, AddAthleteModel , AddAthleteModelDialoueComponet],
+
+
+    entryComponents: [JazzDialogComponent , ExportinjuryComp , ConfirmDeleteComponent , GenerateDialoueComponet,
+        NewFamilyModelDialoueComponet ,NewTeamModelDialoueComponet , NewClassModelDialoueComponet ,NewFamily2ModelDialoueComponet,
+        ApprovRejComponent , NewlocationComponent , AddAthleteModelDialoueComponet]
 })
 
 export class CoreModule {
