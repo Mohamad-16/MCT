@@ -7,15 +7,19 @@
     </div>
 </div>
 <div class="row mlr0 dialouge-body mtb15">
+
     <div class="col-md-12 custom-form-style">
         <div class="row mlr0">
-              <div class="col-md-6">
+              <div class="col-md-4">
                 <div class="form-group">
                     <label>Athlete Name</label>
                   <div ng2-auto-complete
                        [source]="arrayOfStrings"
                        (valueChanged)="valueChanged($event)"
-                       placeholder="enter text">
+                       placeholder="enter text"
+                       [list-formatter]="autocompleListFormatter"
+                       value-property-name="id"
+                       display-property-name="value">
                       <input [ngModel]="data.value" />
                       <i class="fa fa-caret-down" aria-hidden="true"></i>
                       <span class="text-danger" *ngIf="errorMap.get('athlete')!=null">{{errorMap.get('athlete')}}</span>
@@ -26,22 +30,21 @@
                 <button class="btn-myCheer-save ptb5 plr25 pos-rel top-25 " (click)="addMore()">Add</button>
             </div>
         </div>
-        <div class="row mlr0">
+        <div class="row mlr0 mt15">
 
             <ngx-datatable
                     class="material"
                     [columnMode]="'force'"
                     [headerHeight]="50"
                     [footerHeight]="50"
-                    [rows]="data"
+                    [rows]="records"
                     [externalPaging]="true"
                     [count]="totalCount"
                     [limit]="filterQuery.limit"
                     [loadingIndicator]="loading"
                     (page)='getMoreRecords($event)'
                     [offset]="currentPage"
-                    [scrollbarV]="true"
-                    [rowHeight]="50">
+                    [rowHeight]="'auto'">
 
                     <ngx-datatable-column name="{{list.label}}"  *ngFor="let list of columnList"  [resizeable]="false"  >
 

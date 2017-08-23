@@ -55,7 +55,9 @@
                 <addAthlete *ngIf="selectedTabIndx == 0" [data]="rows">
                     <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15" >Add Athlete</button>
                 </addAthlete>
-                <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15" *ngIf="selectedTabIndx == 1">Add Coach</button>
+                <addCoach *ngIf="selectedTabIndx == 1" [data]="rows">
+                    <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15">Add Coach</button>
+                </addCoach>
                 <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15" *ngIf="selectedTabIndx == 2">New Event</button>
                 <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15" *ngIf="selectedTabIndx == 2">Add To Existing Event</button>
                 <div class="form-group pos-rel widtht-15p plr15" *ngIf="selectedTabIndx == 2">

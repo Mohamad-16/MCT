@@ -22,7 +22,7 @@ import {NewFamily2Model , NewFamily2ModelDialoueComponet} from "./shared/newFami
 import {AbsenceReqModel , ApprovRejComponent} from "./shared/dialouges/adsence_approvNreject/approvRejectDialouge";
 import {NewlocationModel, NewlocationComponent} from "./shared/dialouges/new_location/newLocationDialogue";
 import {AddAthleteModel , AddAthleteModelDialoueComponet} from './shared/addAthlete/addAthleteDialouge';
-
+import {AddCoachModel , AddCoachModelDialoueComponet} from './shared/addCoach/addCoachDialouge';
 
 @NgModule({
     imports : [
@@ -49,17 +49,17 @@ import {AddAthleteModel , AddAthleteModelDialoueComponet} from './shared/addAthl
     exports : [ExportFile , JazzDialogComponent , ExportinjuryComp , ExportFileInjury , ConfirmDeleteModel, ConfirmDeleteComponent,
         GenerateDialoueComponet , GenerateModel , NewFamilyModel , NewFamilyModelDialoueComponet, NewTeamModel, NewTeamModelDialoueComponet,
         NewClassModel, NewClassModelDialoueComponet , NewFamily2Model , NewFamily2ModelDialoueComponet , AbsenceReqModel , ApprovRejComponent,
-        NewlocationModel, NewlocationComponent , AddAthleteModel , AddAthleteModelDialoueComponet],
+        NewlocationModel, NewlocationComponent , AddAthleteModel , AddAthleteModelDialoueComponet, AddCoachModel , AddCoachModelDialoueComponet],
 
     declarations: [ ExportFile , JazzDialogComponent , ExportinjuryComp , ExportFileInjury, ConfirmDeleteModel, ConfirmDeleteComponent,
         GenerateDialoueComponet , GenerateModel , NewFamilyModel , NewFamilyModelDialoueComponet ,NewTeamModel, NewTeamModelDialoueComponet,
         NewClassModel, NewClassModelDialoueComponet , NewFamily2Model , NewFamily2ModelDialoueComponet , AbsenceReqModel , ApprovRejComponent ,
-        NewlocationModel, NewlocationComponent, AddAthleteModel , AddAthleteModelDialoueComponet],
+        NewlocationModel, NewlocationComponent, AddAthleteModel , AddAthleteModelDialoueComponet, AddCoachModel , AddCoachModelDialoueComponet],
 
 
     entryComponents: [JazzDialogComponent , ExportinjuryComp , ConfirmDeleteComponent , GenerateDialoueComponet,
         NewFamilyModelDialoueComponet ,NewTeamModelDialoueComponet , NewClassModelDialoueComponet ,NewFamily2ModelDialoueComponet,
-        ApprovRejComponent , NewlocationComponent , AddAthleteModelDialoueComponet]
+        ApprovRejComponent , NewlocationComponent , AddAthleteModelDialoueComponet , AddCoachModelDialoueComponet]
 })
 
 export class CoreModule {

@@ -3,6 +3,7 @@ import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
 import {MapService} from '../../services/errMapServices/errMapService';
 import {MESSAGES} from "../../services/messages/messages.services";
 import {REGEX} from "../../services/regx.service";
+import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
 
 @Component({
     selector : "addAthlete",
@@ -72,13 +73,49 @@ export class AddAthleteModelDialoueComponet {
     @Output() emitParent = new EventEmitter()
     errorMap : any;
     columnList :  any;
-    totalCount : number = 10;
-    constructor(public dialogRef: MdDialogRef <AddAthleteModelDialoueComponet> ) {
+    totalCount : number;
+    arrayOfStrings : any =  [
+        {
+        "id": 'A9714',
+        "value": "Olivia Hughes",
+        "email" : "Dorsey@hm.com",
+        "number" : "+61 0278 5603"
+    },
+        {
+            "id": 'A8035',
+            "value": "Sara Hernandez",
+            "email" : "GonzaleJaden@hm.com",
+            "contactNumb" : "++61 2279 8301"
+        },
+        {
+            "id": 'A9347',
+            "value": "Shay Shaw",
+            "email" : "WillaKnox@gm.com",
+            "contactNumb" : "+61 3180 6772"
+        },
+        {
+            "id": 'A5485',
+            "value": "Ella Fleming",
+            "email" : "Deirdrerichmond@gm.com",
+            "contactNumb" : "+61 5281 3542"
+        },
+        {
+            "id": 'A6166',
+            "value": "Morgan Richard",
+            "email" : "Yardley@gm.com",
+            "contactNumb" : "+61 3180 6772"
+        }
+    ];
+    currentPage : number = 0;
+    records : any;
+    constructor(public dialogRef: MdDialogRef <AddAthleteModelDialoueComponet> , private _sanitizer: DomSanitizer) {
 
     }
 
     ngOnInit(){
-        this.columnList = [{
+
+        this.columnList = [
+            {
             label: '#',
             key:'setindex',
             width : 10
@@ -99,19 +136,11 @@ export class AddAthleteModelDialoueComponet {
             }];
         this.filterQuery= {
             "index": 0,
-            "limit": 10,
+            "limit": 5,
             "filters":[]
         };
-
-        console.log('data..' , this.data);
-      /*  this.data = {
-            contactNumb : '',
-            email : '',
-            relationType : '',
-            athlete : '',
-            value : '',
-            name : ''
-        }*/
+        this.totalCount = this.data.length;
+        this.getMoreRecords({offset : 0});
         this.errorMap = new MapService();
 
     }
@@ -146,13 +175,31 @@ export class AddAthleteModelDialoueComponet {
     }
 
     valueChanged(newVal) {
-        this.data = newVal;
-        this.data.name = newVal.value;
         console.log("Case 2: value is changed to ", newVal);
     }
 
     closeModel(){
         this.dialogRef.close();
+    }
+
+    getMoreRecords(event){
+        event.offset = event.offset+1;
+        this.filterQuery.index =(event.offset-1)*this.filterQuery.limit;
+            const start = this.filterQuery.index
+            const end = start + this.filterQuery.limit;
+            for (let i = start; i < end; i++) {
+                if(this.data[i]){
+                    this.data[i]['setindex'] = i+1;
+                }
+            }
+            this.records = [];
+            var rec = JSON.parse(JSON.stringify(this.data));
+            this.records = rec.splice(start, end);
+    }
+
+    autocompleListFormatter = (data: any) => {
+        let html = `<span>${data.value} ( ${data.id} ) </span>`;
+        return this._sanitizer.bypassSecurityTrustHtml(html);
     }
 
 }
