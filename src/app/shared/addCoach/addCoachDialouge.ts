@@ -4,7 +4,8 @@ import {MapService} from '../../services/errMapServices/errMapService';
 import {MESSAGES} from "../../services/messages/messages.services";
 import {REGEX} from "../../services/regx.service";
 import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
-
+import {MdSnackBar} from '@angular/material';
+import * as _ from 'underscore';
 
 @Component({
     selector : "addCoach",
@@ -74,47 +75,21 @@ export class AddCoachModelDialoueComponet {
     @Output() emitParent = new EventEmitter()
     errorMap : any;
     columnList :  any;
-    totalCount : number;
-    arrayOfStrings : any =  [
-        {
-            "id": 'A9714',
-            "value": "Olivia Hughes",
-            "email" : "Dorsey@hm.com",
-            "number" : "+61 0278 5603"
-        },
-        {
-            "id": 'A8035',
-            "value": "Sara Hernandez",
-            "email" : "GonzaleJaden@hm.com",
-            "contactNumb" : "++61 2279 8301"
-        },
-        {
-            "id": 'A9347',
-            "value": "Shay Shaw",
-            "email" : "WillaKnox@gm.com",
-            "contactNumb" : "+61 3180 6772"
-        },
-        {
-            "id": 'A5485',
-            "value": "Ella Fleming",
-            "email" : "Deirdrerichmond@gm.com",
-            "contactNumb" : "+61 5281 3542"
-        },
-        {
-            "id": 'A6166',
-            "value": "Morgan Richard",
-            "email" : "Yardley@gm.com",
-            "contactNumb" : "+61 3180 6772"
-        }
-    ];
+    totalCount : number = 0;
+    coachLists : any ;
     currentPage : number = 0;
     records : any;
-    constructor(public dialogRef: MdDialogRef <AddCoachModelDialoueComponet> , private _sanitizer: DomSanitizer ) {
+    tempData : any;
+    autoCompSelectedval  : any;
+    constructor(public dialogRef: MdDialogRef <AddCoachModelDialoueComponet> , private _sanitizer: DomSanitizer,
+                public snackBar: MdSnackBar) {
 
     }
 
     ngOnInit(){
-        this.columnList = [{
+        this.data = [];
+        this.columnList = [
+            {
             label: '#',
             key:'setindex',
             width : 10
@@ -138,8 +113,8 @@ export class AddCoachModelDialoueComponet {
             "limit": 5,
             "filters":[]
         };
-        this.totalCount = this.data.length;
-        this.getMoreRecords({offset : 0});
+        this.getMoreRecords({offset : this.currentPage});
+        this.getCoachList();
         this.errorMap = new MapService();
 
     }
@@ -148,8 +123,19 @@ export class AddCoachModelDialoueComponet {
         this.dialogRef.close();
     }
 
-    addMore(){
-        console.log('data.value' , this.data.value);
+    addCoach(){
+        if(this.tempData ){
+            this.data.push(this.tempData);
+            this.removeAutoCompleteSource(this.tempData['id'].toString());
+            this.tempData = '';
+            this.autoCompSelectedval = '';
+            this.getMoreRecords({offset : this.currentPage});
+        }
+        else {
+            this.snackBar.open(MESSAGES.msg["sele_athlete"],'', {
+                duration: 3000
+            });
+        }
     }
 
     saveFun(){
@@ -174,9 +160,7 @@ export class AddCoachModelDialoueComponet {
     }
 
     valueChanged(newVal) {
-        this.data = newVal;
-        this.data.name = newVal.value;
-        console.log("Case 2: value is changed to ", newVal);
+        this.tempData = newVal;
     }
 
     closeModel(){
@@ -184,23 +168,71 @@ export class AddCoachModelDialoueComponet {
     }
 
     getMoreRecords(event){
-        event.offset = event.offset+1;
-        this.filterQuery.index =(event.offset-1)*this.filterQuery.limit;
-        const start = this.filterQuery.index
-        const end = start + this.filterQuery.limit;
-        for (let i = start; i < end; i++) {
-            if(this.data[i]){
-                this.data[i]['setindex'] = i+1;
+        if(this.data.length > 0){
+            event.offset = event.offset+1;
+            this.filterQuery.index =(event.offset-1)*this.filterQuery.limit;
+            const start = this.filterQuery.index
+            const end = start + this.filterQuery.limit;
+            for (let i = start; i < end; i++) {
+                if(this.data[i]){
+                    this.data[i]['setindex'] = i+1;
+                }
             }
+            this.records = [];
+            this.totalCount = this.data.length;
+            var rec = JSON.parse(JSON.stringify(this.data));
+            this.records = rec.splice(start, end);
         }
-        this.records = [];
-        var rec = JSON.parse(JSON.stringify(this.data));
-        this.records = rec.splice(start, end);
+        else {
+            this.records = [];
+            this.totalCount = 0;
+        }
+
     }
 
     autocompleListFormatter = (data: any) => {
-        let html = `<span>${data.value} ( ${data.id} ) </span>`;
+        let html = `<span>${data.name} ( ${data.id} ) </span>`;
         return this._sanitizer.bypassSecurityTrustHtml(html);
+    }
+
+    getCoachList(){
+        this.fetchCoachList((data) => {
+            console.log('data.....' , data)
+            this.coachLists = data;
+        });
+    }
+
+    fetchCoachList(cb) {
+        const req = new XMLHttpRequest();
+
+        req.open('GET', 'assets/data/staff/active.json');
+
+        req.onload = () => {
+            cb(JSON.parse(req.response));
+        };
+
+        req.send();
+
+    };
+
+    removeAutoCompleteSource(cId){
+        let listIds = _.pluck(this.coachLists, 'id');
+        listIds = listIds.map(String);
+        let index =  listIds.indexOf(cId);
+        if(index !=  -1){
+            this.coachLists.splice(index, 1);
+        }
+    }
+
+    addAutoCompleteSourcr(obj){
+        this.coachLists.push(obj);
+    }
+
+    deleteAction_list(myindx , obj){
+        console.log('myindx', myindx);
+        this.data.splice(myindx-1, 1);
+        this.getMoreRecords({offset : this.currentPage});
+        this.addAutoCompleteSourcr(obj)
     }
 
 }

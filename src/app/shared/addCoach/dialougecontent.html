@@ -12,22 +12,22 @@
         <div class="row mlr0">
              <div class="col-md-4">
                 <div class="form-group">
-                    <label>Athlete Name</label>
+                    <label>Coach Name</label>
                   <div ng2-auto-complete
-                       [source]="arrayOfStrings"
+                       [source]="coachLists"
                        (valueChanged)="valueChanged($event)"
                        placeholder="enter text"
                        [list-formatter]="autocompleListFormatter"
                        value-property-name="id"
-                       display-property-name="value">
-                      <input [ngModel]="data.value" />
+                       display-property-name="name">
+                      <input [ngModel]="autoCompSelectedval" />
                       <i class="fa fa-caret-down" aria-hidden="true"></i>
                       <span class="text-danger" *ngIf="errorMap.get('athlete')!=null">{{errorMap.get('athlete')}}</span>
                   </div>
                 </div>
               </div>
             <div class="col-md-6">
-                <button class="btn-myCheer-save ptb5 plr25 pos-rel top-25 " (click)="addMore()">Add</button>
+                <button class="btn-myCheer-save ptb5 plr25 pos-rel top-25 " (click)="addCoach()">Add</button>
             </div>
         </div>
         <div class="row mlr0">
@@ -57,9 +57,10 @@
 
                         <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'deleteAction'">
                             <div class="dlteIcon" aria-hidden="true">
-                                <confirmDelete (emitFun)="deleteAction_list($event, res)" [arrIndex]="row['setindex']">
+                                 <span class="micondelete" (click)="deleteAction_list(row['setindex'],row )"></span>
+                             <!--   <confirmDelete (emitFun)="deleteAction_list($event, res)" [arrIndex]="row['setindex']">
                                     <span class="micondelete"></span>
-                                </confirmDelete>
+                                </confirmDelete>-->
                             </div>
                             <!--<i class="micondelete dlteIcon" aria-hidden="true" (click)="deleteAction(list?.key , row['setindex'])"></i>-->
                         </ng-template>

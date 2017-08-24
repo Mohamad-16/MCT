@@ -8,6 +8,8 @@ export const MESSAGES = {
         "ERR6":"Number is mandatory.",
         "ERR7":"Number is not valid.",
         "ERR8":"Invalid credentials.",
-        "copyMailIds" : "Email ids are copied."
+        "copyMailIds" : "Email ids are copied.",
+        "sele_athlete" : "Please select a athlete.",
+        "sele_coach" : "Please select a coach."
     }
 }

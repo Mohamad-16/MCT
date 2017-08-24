@@ -4,6 +4,8 @@ import {MapService} from '../../services/errMapServices/errMapService';
 import {MESSAGES} from "../../services/messages/messages.services";
 import {REGEX} from "../../services/regx.service";
 import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
+import {MdSnackBar} from '@angular/material';
+import * as _ from 'underscore';
 
 @Component({
     selector : "addAthlete",
@@ -53,8 +55,6 @@ export class AddAthleteModel  {
             this.dialogRef = null;
         });
         this.dialogRef.componentInstance.emitParent.subscribe(res =>{
-            console.log('res' , res);
-            res['uIndx'] = this.myindex;
             this.emitfun.emit(res);
         });
         console.log('triggerd model...')
@@ -73,47 +73,19 @@ export class AddAthleteModelDialoueComponet {
     @Output() emitParent = new EventEmitter()
     errorMap : any;
     columnList :  any;
-    totalCount : number;
-    arrayOfStrings : any =  [
-        {
-        "id": 'A9714',
-        "value": "Olivia Hughes",
-        "email" : "Dorsey@hm.com",
-        "number" : "+61 0278 5603"
-    },
-        {
-            "id": 'A8035',
-            "value": "Sara Hernandez",
-            "email" : "GonzaleJaden@hm.com",
-            "contactNumb" : "++61 2279 8301"
-        },
-        {
-            "id": 'A9347',
-            "value": "Shay Shaw",
-            "email" : "WillaKnox@gm.com",
-            "contactNumb" : "+61 3180 6772"
-        },
-        {
-            "id": 'A5485',
-            "value": "Ella Fleming",
-            "email" : "Deirdrerichmond@gm.com",
-            "contactNumb" : "+61 5281 3542"
-        },
-        {
-            "id": 'A6166',
-            "value": "Morgan Richard",
-            "email" : "Yardley@gm.com",
-            "contactNumb" : "+61 3180 6772"
-        }
-    ];
+    totalCount : number = 0;
+    athleteLists : any;
     currentPage : number = 0;
     records : any;
-    constructor(public dialogRef: MdDialogRef <AddAthleteModelDialoueComponet> , private _sanitizer: DomSanitizer) {
+    tempData : any;
+    autoCompSelectedval  : any;
+    constructor(public dialogRef: MdDialogRef <AddAthleteModelDialoueComponet> , private _sanitizer: DomSanitizer,
+                public snackBar: MdSnackBar) {
 
     }
 
     ngOnInit(){
-
+        this.data = [];
         this.columnList = [
             {
             label: '#',
@@ -139,8 +111,8 @@ export class AddAthleteModelDialoueComponet {
             "limit": 5,
             "filters":[]
         };
-        this.totalCount = this.data.length;
-        this.getMoreRecords({offset : 0});
+        this.getMoreRecords({offset : this.currentPage});
+        this.getAthleteList();
         this.errorMap = new MapService();
 
     }
@@ -149,8 +121,25 @@ export class AddAthleteModelDialoueComponet {
         this.dialogRef.close();
     }
 
-    addMore(){
-        console.log('data.value' , this.data.value);
+    addAthlete(){
+        if(this.tempData ){
+            console.log('this.tempData' , this.tempData);
+            this.data.push(this.tempData);
+            this.removeAutoCompleteSource(this.tempData['id'].toString());
+            this.tempData = '';
+            this.autoCompSelectedval = '';
+            this.getMoreRecords({offset : this.currentPage});
+
+
+        }
+        else {
+            console.log('Please select a athlete.');
+            this.snackBar.open(MESSAGES.msg["sele_athlete"],'', {
+                duration: 3000
+            });
+        }
+
+
     }
 
     saveFun(){
@@ -175,7 +164,7 @@ export class AddAthleteModelDialoueComponet {
     }
 
     valueChanged(newVal) {
-        console.log("Case 2: value is changed to ", newVal);
+        this.tempData = newVal;
     }
 
     closeModel(){
@@ -183,8 +172,10 @@ export class AddAthleteModelDialoueComponet {
     }
 
     getMoreRecords(event){
-        event.offset = event.offset+1;
-        this.filterQuery.index =(event.offset-1)*this.filterQuery.limit;
+
+        if(this.data.length > 0){
+            event.offset = event.offset+1;
+            this.filterQuery.index =(event.offset-1)*this.filterQuery.limit;
             const start = this.filterQuery.index
             const end = start + this.filterQuery.limit;
             for (let i = start; i < end; i++) {
@@ -193,13 +184,60 @@ export class AddAthleteModelDialoueComponet {
                 }
             }
             this.records = [];
+            this.totalCount = this.data.length;
             var rec = JSON.parse(JSON.stringify(this.data));
             this.records = rec.splice(start, end);
+            console.log(' this.records' ,  this.records);
+        }
+        else {
+            this.records = [];
+            this.totalCount = 0;
+        }
+
     }
 
     autocompleListFormatter = (data: any) => {
-        let html = `<span>${data.value} ( ${data.id} ) </span>`;
+        let html = `<span>${data.name} ( ${data.id} ) </span>`;
         return this._sanitizer.bypassSecurityTrustHtml(html);
     }
 
+    getAthleteList(){
+        this.fetchAthleteList((data) => {
+           this.athleteLists = data;
+        });
+
+    }
+
+    fetchAthleteList(cb) {
+        const req = new XMLHttpRequest();
+
+        req.open('GET', 'assets/data/athlete/active.json');
+
+        req.onload = () => {
+            cb(JSON.parse(req.response));
+        };
+
+        req.send();
+
+    };
+
+    removeAutoCompleteSource(cId){
+        let listIds = _.pluck(this.athleteLists, 'id');
+            listIds = listIds.map(String);
+        let index =  listIds.indexOf(cId);
+       if(index !=  -1){
+           this.athleteLists.splice(index, 1);
+       }
+    }
+
+    deleteAction_list(myindx , obj){
+        console.log('myindx', myindx);
+        this.data.splice(myindx-1, 1);
+        this.getMoreRecords({offset : this.currentPage});
+        this.addAutoCompleteSourcr(obj)
+    }
+
+    addAutoCompleteSourcr(obj){
+        this.athleteLists.push(obj);
+    }
 }

@@ -52,10 +52,10 @@
                 </md-tab-group>
             </div>
             <div class="row tab-header ptb6 plr10 bg-header-detail">
-                <addAthlete *ngIf="selectedTabIndx == 0" [data]="rows">
+                <addAthlete *ngIf="selectedTabIndx == 0" (emitfun)="addNewAthlete($event,res)">
                     <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15" >Add Athlete</button>
                 </addAthlete>
-                <addCoach *ngIf="selectedTabIndx == 1" [data]="rows">
+                <addCoach *ngIf="selectedTabIndx == 1" (emitfun)="addNewCoach($event,res)">
                     <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15">Add Coach</button>
                 </addCoach>
                 <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15" *ngIf="selectedTabIndx == 2">New Event</button>
@@ -80,7 +80,7 @@
                         [rows]="rows"
                         [externalPaging]="true"
                         [count]="totalCount"
-                        [limit]="filterQuery.limit"
+                        [limit]="5"
                         [loadingIndicator]="loading"
                         (page)='getMoreRecords($event)'
                         [offset]="currentPage">

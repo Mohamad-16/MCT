@@ -49,13 +49,13 @@ export class NewTeamComponent {
 
         this.filterQuery= {
             "index": 0,
-            "limit": 10,
+            "limit": 5,
             "filters":[]
         };
 
         this.metaJsonfile = [
-            'assets/data/athlete/active.json',
-            'assets/data/staff/active.json',
+            'assets/data/newTeam/athlete.json',
+            'assets/data/newTeam/coach.json',
             'assets/data/event/eventList.json'
         ];
 
@@ -160,7 +160,7 @@ export class NewTeamComponent {
         };
         this.filterQuery= {
             "index": 0,
-            "limit": 10,
+            "limit": 5,
             "filters":[]
         };
         this.getColumnList();
@@ -174,25 +174,21 @@ export class NewTeamComponent {
 
     //pagination Event
     getMoreRecords(event) {
-        console.log(event);
         event.offset = event.offset+1;
         this.filterQuery.index =(event.offset-1)*this.filterQuery.limit;
-        console.log("count",this.filterQuery);
         this.drawAgain = false;
         this.fetch((data) => {
-            const start = this.filterQuery.index
+            const start = this.filterQuery.index;
             const end = start + this.filterQuery.limit;
-            const rows = [];
             this.totalCount = data.length;
-            //  console.log('totalCount', this.totalCount);
             for (let i = start; i < end; i++) {
                 if(data[i]){
                     data[i]['setindex'] = i+1;
-                    rows[i] = data[i];
                 }
             }
-            this.rows = rows;
-            console.log('rows' , rows);
+            this.rows = [];
+            var rec = JSON.parse(JSON.stringify(data));
+            this.rows = rec.splice(start, end);
             this.drawAgain = true;
         });
     }
@@ -232,6 +228,28 @@ export class NewTeamComponent {
         this.snackBar.open(MESSAGES.msg["copyMailIds"],'', {
             duration: 3000
         });
+    }
+
+
+    addNewAthlete(res){
+        console.log('addNewAthlete emiteddd' , res);
+        this.addAction(res);
+    }
+
+    addNewCoach(res){
+        console.log('addNewCoach emiteddd' , res);
+        this.addAction(res);
+    }
+
+    addAction(res){
+        if(res.length > 0) {
+            for(let list of res){
+                list['setindex'] = this.rows.length + 1;
+                this.rows.push(list);
+            }
+            this.totalCount = this.rows.length;
+            console.log('addAction..' ,   this.rows)
+        }
     }
 
 
