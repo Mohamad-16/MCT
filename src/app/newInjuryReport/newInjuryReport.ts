@@ -3,6 +3,7 @@ import { Router , ActivatedRoute } from '@angular/router';
 import {MapService} from '../services/errMapServices/errMapService';
 import {MESSAGES} from "../services/messages/messages.services";
 import {REGEX} from "../services/regx.service";
+import * as $ from 'jquery';
 
 @Component({
     selector : 'newInjuryReport',
@@ -71,7 +72,14 @@ export class NewInjuryReportComponent {
 
         this.route.params.subscribe( params =>
             this.param = params);
-        console.log('this.param' , this.param);
+
+        $('.mat-list-item').removeClass('open');  // remoce active class
+
+        if(this.param.param == 'athelete'){
+            $('.athelete_state').addClass('open');
+        }else {
+            $('.Staff_state').addClass('open');  // set active route class
+        }
 
         this.fetch((data) => {
             console.log('data' , data);

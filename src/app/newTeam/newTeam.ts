@@ -39,6 +39,7 @@ export class NewTeamComponent {
 
     ngOnInit(){
         this.errorMap = new MapService();
+        $('.mat-list-item').removeClass('open');  // remoce active class
         $('.Teams_state').addClass('open');
 
         this.route.params.subscribe( params =>
