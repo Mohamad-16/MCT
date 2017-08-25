@@ -78,7 +78,10 @@ const MENUITEMS = [
     state: 'Settings',
     name: 'Settings',
     type: 'link',
-    icon: 'miconsettings'
+    icon: 'miconsettings',
+      children: [
+          {state: 'editor', name: 'EDITOR'}
+      ]
   },
 /*  {
     state: 'forms',

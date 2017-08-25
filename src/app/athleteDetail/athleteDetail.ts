@@ -6,6 +6,7 @@ import {REGEX} from "../services/regx.service";
 import {AbsenceReqModel , ApprovRejComponent} from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
 import {NewFamilyModel , NewFamilyModelDialoueComponet} from "../shared/newFamily/newFamilyDialouge";
 import {MdSnackBar} from '@angular/material';
+import * as $ from 'jquery';
 
 @Component({
     selector : 'atheleteDetail',
@@ -51,6 +52,9 @@ export class AthleteDetailComponent {
     }
 
     ngOnInit(){
+        $('.mat-list-item').removeClass('open');  // remoce active class
+        $('.athelete_state').addClass('open');  // set active route class
+
         this.metaJsonfile = [
             'assets/data/athleteDetail/familyUnit.json',
             'assets/data/athleteDetail/teams.json',

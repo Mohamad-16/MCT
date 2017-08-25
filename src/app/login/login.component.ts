@@ -49,6 +49,7 @@ export class LoginComponent {
             console.log('login succrss');
             this.errorMap = new MapService();
             if(this.login.emailId == 'test@gmail.com' && this.login.pwd == '1234'){
+                localStorage.setItem('mct_auth', 'as584ndfrfm7esqxie013');
                 this.router.navigate(['/home']);
             }
             else {

@@ -6,6 +6,7 @@ import {REGEX} from "../services/regx.service";
 import {AbsenceReqModel , ApprovRejComponent} from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
 import {NewFamilyModel , NewFamilyModelDialoueComponet} from "../shared/newFamily/newFamilyDialouge";
 import {MdSnackBar} from '@angular/material';
+import * as $ from 'jquery';
 
 @Component({
     selector : 'staffDetail',
@@ -55,6 +56,8 @@ export class StaffDetailComponent {
     }
 
     ngOnInit(){
+        $('.mat-list-item').removeClass('open');  // remoce active class
+        $('.Staff_state').addClass('open');  // set active route class
 
         this.athleteDetail = {};
         this.route.params.subscribe( params =>

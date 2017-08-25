@@ -4,6 +4,7 @@ import {MdSnackBar} from '@angular/material';
 import {MapService} from '../services/errMapServices/errMapService';
 import {MESSAGES} from "../services/messages/messages.services";
 import {REGEX} from "../services/regx.service";
+import * as $ from 'jquery';
 
 @Component({
     selector : 'newTeam',
@@ -30,17 +31,23 @@ export class NewTeamComponent {
     locationListArr : any;
     teamdata : any;
     editOrNew : string = 'new';
+    errorMap : any;
 
     constructor(private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar){
 
     }
 
     ngOnInit(){
+        this.errorMap = new MapService();
+        $('.Teams_state').addClass('open');
 
         this.route.params.subscribe( params =>
             this.param = params);
         console.log('this.param' , this.param);
-        this.teamdata = {};
+        this.teamdata = {
+            name : '',
+            location : ''
+        };
         if(this.param.teamlId){
             this.editOrNew = 'edit';
             this.teamdata.name = 'Bullets';
@@ -164,7 +171,9 @@ export class NewTeamComponent {
             "filters":[]
         };
         this.getColumnList();
-        this.getMoreRecords(init);
+        if(this.editOrNew == 'edit'){
+            this.getMoreRecords(init);
+        }
     }
 
     getColumnList(){
@@ -208,8 +217,13 @@ export class NewTeamComponent {
     }
 
     deleteTeam(res){
-        console.log('team deleted..');
-        this.router.navigate(['Teams']);
+        this.snackBar.open(MESSAGES.msg["delete_success"],'', {
+            duration: 1500
+        });
+
+        setTimeout(()=>{
+            this.router.navigate(['Teams']);
+        }, 1500)
     }
 
     locationList(){
@@ -250,6 +264,45 @@ export class NewTeamComponent {
             this.totalCount = this.rows.length;
             console.log('addAction..' ,   this.rows)
         }
+    }
+
+    saveTeam(){
+        if(this.validation_saveTeam(0)){
+            this.snackBar.open(MESSAGES.msg["save_success"],'', {
+                duration: 1500
+            });
+
+            setTimeout(()=>{
+                this.router.navigate(['Teams']);
+            }, 1500)
+        }
+    }
+
+    validation_saveTeam(vCode){
+        this.errorMap = new MapService();
+        var regexp_empty = new RegExp(REGEX.replaceEmpty);
+        this.teamdata.name = this.teamdata.name.replace(regexp_empty , '');
+        this.teamdata.location = this.teamdata.location.replace(regexp_empty, '');
+
+        if(!this.teamdata.name || this.teamdata.name == ''){
+            this.errorMap.put("teamName",MESSAGES.msg["ERR5"]);
+        }
+
+        if(!this.teamdata.location || this.teamdata.location == ''){
+            this.errorMap.put("teamLocation",MESSAGES.msg["ERR9"]);
+        }
+
+        console.log('this.teamdata', this.teamdata);
+
+        if(this.errorMap.isEmpty()){
+            return true;
+        }else{
+            return false;
+        }
+    }
+
+    cancelFun(){
+        this.router.navigate(['Teams']);
     }
 
 

@@ -14,8 +14,8 @@
                                 <button class=" font-13 btn-reject plr40 brdr-rds-15 clr-fff ptb3 brdr-0">Delete</button>
                             </confirmDelete>
                         </li>
-                        <li class="dis-inline-blk pr15"><button class="btn-gen font-13 plr40 ptb3 btn-basic brdr-rds-15 btn-noclr">Cancel</button></li>
-                        <li class="dis-inline-blk"><button class=" font-13 btn-primaryClr btn-basic plr40 ptb3">save</button></li>
+                        <li class="dis-inline-blk pr15"><button class="btn-gen font-13 plr40 ptb3 btn-basic brdr-rds-15 btn-noclr" (click)="cancelFun()">Cancel</button></li>
+                        <li class="dis-inline-blk"><button class=" font-13 btn-primaryClr btn-basic plr40 ptb3" (click)="saveTeam()">save</button></li>
                     </ul>
                 </div>
             </div>
@@ -26,6 +26,7 @@
                             <div class="form-group">
                                 <label>Name</label>
                                 <input type="text" [(ngModel)]="teamdata.name"  class="form-control dark_input" />
+                                <span class="text-danger" *ngIf="errorMap.get('teamName')!=null">{{errorMap.get('teamName')}}</span>
                             </div>
                         </div>
                     </div>
@@ -34,9 +35,10 @@
                             <div class="form-group">
                                 <label>Location</label>
                                 <select class="form-control" [(ngModel)]="teamdata.location">
-                                    <option value="''"></option>
+                                    <option value="''" selected>Select a location</option>
                                     <option *ngFor="let lList of locationListArr" [value]="lList.id">{{lList.name}}</option>
                                 </select>
+                                <span class="text-danger" *ngIf="errorMap.get('teamLocation')!=null">{{errorMap.get('teamLocation')}}</span>
                             </div>
                         </div>
                     </div>
@@ -89,8 +91,8 @@
 
                         <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key != 'deleteAction'">
                             <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
-                                <span *ngIf="list.key != 'id'">{{row[list.key]}}</span>
-                                <span *ngIf="list.key == 'id'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>
+                                <span>{{row[list.key]}}</span>
+                               <!-- <span *ngIf="list.key == 'id'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>-->
                             </div>
                         </ng-template>
 

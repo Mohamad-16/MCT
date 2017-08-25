@@ -24,19 +24,17 @@
             <div class="col-md-8 plr0">
                 <ngx-datatable
                         class="material"
+                        [rows]="rows"
                         [columnMode]="'force'"
                         [headerHeight]="50"
                         [footerHeight]="50"
                         [rowHeight]="'auto'"
-                        [rows]="rows"
-                        [externalPaging]="true"
-                        [count]="totalCount"
-                        [limit]="filterQuery.limit"
-                        [loadingIndicator]="loading"
-                        (page)='getMoreRecords($event)'
-                        [offset]="currentPage"
+                        [limit]="10"
+                        [selected]="selected"
                         [selectionType]="'checkbox'"
-                        (select)='onSelect($event)'>
+                        (activate)="onActivate($event)"
+                        (select)='onSelect($event)'
+                >
 
                     <ngx-datatable-column [resizeable]="false" [headerCheckboxable]="true" [checkboxable]="true" [cellClass]="getCellClass" headerClass="testShellclass">
 

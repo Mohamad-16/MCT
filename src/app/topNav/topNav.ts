@@ -11,7 +11,6 @@ export class TopNav {
     }
 
     signOut(){
-        console.log('hirtttt');
         localStorage.clear();
         this.router.navigate(['']);
     }

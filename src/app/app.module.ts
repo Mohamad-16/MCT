@@ -17,6 +17,11 @@ import { AuthLayoutComponent } from './layouts/auth/auth-layout.component';
 import { SharedModule } from './shared/shared.module';
 import {TopNav} from './topNav/topNav';
 
+
+// services.
+import {AuthServiceCheck} from './services/authService';
+
+
 export function createTranslateLoader(http: Http) {
   return new TranslateStaticLoader(http, './assets/i18n', '.json');
 }
@@ -46,7 +51,7 @@ export function createTranslateLoader(http: Http) {
     MdRadioModule,
       CoreModule.forRoot()
   ],
-  providers: [],
+  providers: [AuthServiceCheck],
   entryComponents: [ ],
   bootstrap: [AppComponent]
 })

@@ -837,6 +837,14 @@ label {
   background: #9999ff;
 }
 
+.datatable-checkbox input[type='checkbox']:checked:before {
+  border-color: #9999ff;
+}
+
+/*.datatable-footer-inner .page-count span{
+  display: none;
+}*/
+
 /*dataTable css ends*/
 
 .mat-tab-label.mat-tab-ripple {

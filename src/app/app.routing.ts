@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 
 import { AdminLayoutComponent } from './layouts/admin/admin-layout.component';
 import { AuthLayoutComponent } from './layouts/auth/auth-layout.component';
+import {AuthServiceCheck} from './services/authService';
 
 export const AppRoutes: Routes = [{
   path: '',
@@ -12,54 +13,66 @@ export const AppRoutes: Routes = [{
   component: AdminLayoutComponent,
   children: [{
     path: 'home',
-    loadChildren: './dashboard/dashboard.module#DashboardModule'
+    loadChildren: './dashboard/dashboard.module#DashboardModule',
+      canActivate: [AuthServiceCheck]
   }, {
     path: 'apps',
     loadChildren: './apps/apps.module#AppsModule'
   },
     {
       path: 'Calendar',
-      loadChildren: './calender1/calender.module#CalenderNewdModule'
+      loadChildren: './calender1/calender.module#CalenderNewdModule',
+        canActivate: [AuthServiceCheck]
     },
     {
       path: 'athelete',
-      loadChildren: './athlete/athlete.module#AthleteModule'
+      loadChildren: './athlete/athlete.module#AthleteModule',
+        canActivate: [AuthServiceCheck]
     },
     {
       path: 'atheleteDetail/:athleteId/:status',
-      loadChildren: './athleteDetail/athleteDetail.module#AthleteDetailModule'
+      loadChildren: './athleteDetail/athleteDetail.module#AthleteDetailModule',
+        canActivate: [AuthServiceCheck]
     },
     {
       path: 'staffDetail/:athleteId/:status/:type',
-      loadChildren: './staffDetail/staffDetail.module#StaffDetailModule'
+      loadChildren: './staffDetail/staffDetail.module#StaffDetailModule',
+        canActivate: [AuthServiceCheck]
     },
     {
       path: 'injuryReport/:purl/:id',
-      loadChildren: './injuryReport/injuryReport.module#InjuryReportModule'
+      loadChildren: './injuryReport/injuryReport.module#InjuryReportModule',
+        canActivate: [AuthServiceCheck]
     },
     {
       path: 'newInjuryReport/:param',
-      loadChildren: './newInjuryReport/newInjuryReport.module#NewInjuryReportModule'
+      loadChildren: './newInjuryReport/newInjuryReport.module#NewInjuryReportModule',
+        canActivate: [AuthServiceCheck]
     },
     {
       path: 'Settings',
-      loadChildren: './settings/settings.module#SettingModule'
+      loadChildren: './settings/settings.module#SettingModule',
+        canActivate: [AuthServiceCheck]
     },
     {
       path: 'Staff',
-      loadChildren: './staff/staff.module#StaffModule'
+      loadChildren: './staff/staff.module#StaffModule',
+        canActivate: [AuthServiceCheck]
     },
     {
       path: 'Teams',
-      loadChildren: './teams/teams.module#TeamModule'
+      loadChildren: './teams/teams.module#TeamModule',
+        canActivate: [AuthServiceCheck]
     },
       {
           path: 'editTeam/:teamlId',
-          loadChildren: './newTeam/newTeam.module#NewTeamModule'
+          loadChildren: './newTeam/newTeam.module#NewTeamModule',
+          canActivate: [AuthServiceCheck]
       },
       {
           path: 'newTeam',
-          loadChildren: './newTeam/newTeam.module#NewTeamModule'
+          loadChildren: './newTeam/newTeam.module#NewTeamModule',
+          canActivate: [AuthServiceCheck]
       }
   ]
 }, {
