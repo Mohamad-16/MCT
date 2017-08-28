@@ -227,7 +227,7 @@ export class StaffComponent {
         }
         if(this.selectedTabIndx == 3){
             //  url = '/atheleteDetail/'+obj.id+'/deReq';
-            url += '/deReq/'+obj.type;
+            url = '/staffDetail/'+obj.id+'/deReq/'+obj.type;
         }
         if(this.selectedTabIndx == 4){
             url = '/injuryReport/staff/'+obj.id;

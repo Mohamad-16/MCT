@@ -116,7 +116,8 @@ export class StaffDetailComponent {
                         {
                             label: '#',
                             key:'setindex',
-                            width : 10
+                            width : 10,
+                            dynamicClass : 'width60px'
                         },
                         {
                             label: 'ID',
@@ -138,7 +139,8 @@ export class StaffDetailComponent {
                         {
                             label: '#',
                             key:'setindex',
-                            width : 10
+                            width : 10,
+                            dynamicClass : 'width60px'
                         },
                         {
                             label: 'ID',
@@ -160,33 +162,30 @@ export class StaffDetailComponent {
                         {
                             label: '#',
                             key:'setindex',
-                            width : 10
+                            width : 5,
+                            dynamicClass : 'width60px'
                         },
                         {
                             label: 'ID',
                             key:'id',
-                            width : 50
-                        }, {
-                            label: 'Event Name',
-                            key:'eventName'
-                        },
-                        {
-                            label: 'Team Name',
-                            key:'teamName'
-                        },
-                        {
-                            label: 'Type',
-                            key:'type'
+                            width : 30
                         },
                         {
                             label: 'Date',
                             key:'dte'
                         },
                         {
-                            label: 'Status',
-                            key:'status',
-                            width : 50
+                            label: 'Event Name',
+                            key:'eventName'
                         },
+                        {
+                            label: 'Type',
+                            key:'type'
+                        },
+                        {
+                            label: 'Team Name',
+                            key:'teamName'
+                        }
                     ]
                 },
                 {
@@ -194,7 +193,8 @@ export class StaffDetailComponent {
                         {
                             label: '#',
                             key:'setindex',
-                            width : 5
+                            width : 5,
+                            dynamicClass : 'width60px'
                         },
                         {
                             label: 'ID',
@@ -495,7 +495,9 @@ export class StaffDetailComponent {
     }
 
 
-
+    setDynamicClass(prm){
+        return prm;
+    }
 
 }
 

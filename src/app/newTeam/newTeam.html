@@ -87,7 +87,7 @@
                         (page)='getMoreRecords($event)'
                         [offset]="currentPage">
 
-                    <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList"  [resizeable]="false"  >
+                    <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList"  [resizeable]="false" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)" >
 
                         <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key != 'deleteAction'">
                             <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
@@ -99,7 +99,7 @@
                         <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'deleteAction'">
                             <div class="dlteIcon" aria-hidden="true">
                                 <confirmDelete (emitFun)="deleteAction_list($event, res)" [arrIndex]="row['setindex']">
-                                    <span class="micondelete"></span>
+                                    <span class="micondelete cursorPt"></span>
                                 </confirmDelete>
                             </div>
                             <!--<i class="micondelete dlteIcon" aria-hidden="true" (click)="deleteAction(list?.key , row['setindex'])"></i>-->

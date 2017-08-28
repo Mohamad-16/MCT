@@ -71,7 +71,8 @@ export class AthleteDetailComponent {
                 {
                     label: '#',
                     key:'setindex',
-                    width : 10
+                    width : 10,
+                    dynamicClass : 'width60px'
                 },
                 {
                     label: 'ID',
@@ -106,7 +107,8 @@ export class AthleteDetailComponent {
                     {
                         label: '#',
                         key:'setindex',
-                        width : 10
+                        width : 10,
+                        dynamicClass : 'width60px'
                     },
                     {
                         label: 'ID',
@@ -128,7 +130,8 @@ export class AthleteDetailComponent {
                     {
                         label: '#',
                         key:'setindex',
-                        width : 10
+                        width : 10,
+                        dynamicClass : 'width60px'
                     },
                     {
                         label: 'ID',
@@ -150,7 +153,8 @@ export class AthleteDetailComponent {
                     {
                         label: '#',
                         key:'setindex',
-                        width : 10
+                        width : 10,
+                        dynamicClass : 'width60px'
                     },
                     {
                         label: 'ID',
@@ -184,7 +188,8 @@ export class AthleteDetailComponent {
                     {
                         label: '#',
                         key:'setindex',
-                        width : 5
+                        width : 5,
+                        dynamicClass : 'width60px'
                     },
                     {
                         label: 'ID',
@@ -214,7 +219,8 @@ export class AthleteDetailComponent {
                     {
                         label: '#',
                         key:'setindex',
-                        width : 5
+                        width : 5,
+                        dynamicClass : 'width60px'
                     },
                     {
                         label: 'ID',
@@ -249,7 +255,8 @@ export class AthleteDetailComponent {
                     {
                         label: '#',
                         key:'setindex',
-                        width : 5
+                        width : 5,
+                        dynamicClass : 'width60px'
                     },
                     {
                         label: 'ID',
@@ -526,7 +533,9 @@ export class AthleteDetailComponent {
         this.router.navigate(['/athelete']);
     }
 
-
+    setDynamicClass(prm){
+        return prm;
+    }
 
 }
 

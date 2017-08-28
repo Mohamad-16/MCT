@@ -370,6 +370,9 @@ i.fa {
 .pt12{
   padding-top:12px !important;
 }
+.pt25{
+  padding-top:25px !important;
+}
 .pt65{
   padding-top:65px !important;
 }
@@ -542,8 +545,20 @@ i.fa {
 .width30px {
   width: 30px !important;
 }
+.width20px {
+  width: 20px !important;
+}
+.width40px {
+  width: 40px !important;
+}
+.width60px {
+  width: 60px !important;
+}
 .height66px {
   height: 66px !important;
+}
+.height482px {
+  height: 482px !important;
 }
 .width100 {
   width : 100% !important;
@@ -751,6 +766,27 @@ a.noHover:hover {
 }
 /*******************buttons css ends****************************/
 
+/*******************overflow css ****************************/
+.over-y {
+  overflow-y: auto !important;
+}
+/*******************overflow css ends****************************/
+
+/******************** scroll bar customise.********************/
+.custom_scrol::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom_scrol::-webkit-scrollbar-track {
+  -webkit-box-shadow: inset 0 0 6px #ffffff;
+}
+
+.custom_scrol::-webkit-scrollbar-thumb {
+  background-color: $primary-text-pink;
+  border-radius: 6px;
+}
+
+/******************** scroll bar customise end********************/
 
 /*******************box-shadows css ends****************************/
   .box-shadow-details {
@@ -1310,10 +1346,6 @@ input.datepicker__input {
   text-overflow: ellipsis  !important;
 }
 /*------Injury Report open/close end-------*/
-
-.testShellclass {
-  width: 40px !important;
-}
 
 .ng2-auto-complete ul {
   color: rgba(0, 0, 0, 0.87);

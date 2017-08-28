@@ -73,7 +73,8 @@ export class NewTeamComponent {
                     {
                         label: '#',
                         key:'setindex',
-                        width : 10
+                        width : 10,
+                        dynamicClass : 'width60px'
                     },
                     {
                         label: 'ID',
@@ -96,7 +97,8 @@ export class NewTeamComponent {
                     {
                         label: '#',
                         key:'setindex',
-                        width : 10
+                        width : 10,
+                        dynamicClass : 'width60px'
                     },
                     {
                         label: 'ID',
@@ -118,7 +120,8 @@ export class NewTeamComponent {
                     {
                         label: '#',
                         key:'setindex',
-                        width : 10
+                        width : 10,
+                        dynamicClass : 'width60px'
                     },
                     {
                         label: 'ID',
@@ -304,6 +307,11 @@ export class NewTeamComponent {
 
     cancelFun(){
         this.router.navigate(['Teams']);
+    }
+
+
+    setDynamicClass(prm){
+        return prm;
     }
 
 

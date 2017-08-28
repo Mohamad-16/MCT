@@ -250,7 +250,7 @@
                                 </ng-template>
                             </md-tab>
                         </md-tab-group>
-                        <div class="col-md-12 tab-header plr0">
+                        <div class="col-md-12 tab-header plr0" *ngIf="selectedTabIndx != 6">
 
                                 <span *ngIf="tabListArr[selectedTabIndx] == 'Family Unit'">
                                     <newfamily2 (emitfun)="addNewFamily2($event, res)">
@@ -458,7 +458,7 @@
                                     [loadingIndicator]="loading"
                                     (page)='getMoreRecords($event)'>
 
-                                <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList" [resizeable]="false" >
+                                <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList" [resizeable]="false" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)" >
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'deleteAction'">
                                         <div class="dlteIcon" aria-hidden="true">
                                                 <confirmDelete (emitFun)="deleteAction($event, res)" [arrIndex]="row['setindex']">

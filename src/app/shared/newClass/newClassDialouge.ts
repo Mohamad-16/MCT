@@ -13,8 +13,8 @@ export class NewClassModel  {
     lastCloseResult: string;
     config: MdDialogConfig = {
         disableClose: false,
-        height: '400px',
-        width: '500px',
+        height: '600px',
+        width: '900px',
         position: {
             top: '',
             bottom: '',

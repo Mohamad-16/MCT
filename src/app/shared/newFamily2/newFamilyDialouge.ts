@@ -3,6 +3,7 @@ import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
 import {MapService} from '../../services/errMapServices/errMapService';
 import {MESSAGES} from "../../services/messages/messages.services";
 import {REGEX} from "../../services/regx.service";
+import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
 
 @Component({
     selector : "newfamily2",
@@ -101,7 +102,7 @@ export class NewFamily2ModelDialoueComponet {
             "contactNumb" : "+61 3180 6772"
         }
     ];
-    constructor(public dialogRef: MdDialogRef <NewFamily2ModelDialoueComponet> ) {
+    constructor(public dialogRef: MdDialogRef <NewFamily2ModelDialoueComponet>, private _sanitizer: DomSanitizer ) {
 
     }
 
@@ -179,6 +180,11 @@ export class NewFamily2ModelDialoueComponet {
 
     closeModel(){
         this.dialogRef.close();
+    }
+
+    autocompleListFormatter = (data: any) => {
+        let html = `<span>${data.value} ( ${data.id} ) </span>`;
+        return this._sanitizer.bypassSecurityTrustHtml(html);
     }
 
 }

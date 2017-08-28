@@ -242,8 +242,8 @@ export class AthleteComponent {
             url += '/unapproved';
         }
         if(this.selectedTabIndx == 3){
-          //  url = '/atheleteDetail/'+obj.id+'/deReq';
-            url += '/deReq';
+            url = '/atheleteDetail/'+obj.id+'/deReq';
+           // url += '/deReq';
         }
         if(this.selectedTabIndx == 4){
             url = '/injuryReport/athlete/'+obj.id;

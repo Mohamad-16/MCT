@@ -57,7 +57,7 @@
 
                         <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'deleteAction'">
                             <div class="dlteIcon" aria-hidden="true">
-                                <span class="micondelete" (click)="deleteAction_list(row['setindex'], row)"></span>
+                                <span class="micondelete cursorPt" (click)="deleteAction_list(row['setindex'], row)"></span>
                                <!-- <confirmDelete (emitFun)="deleteAction_list($event, res)" [arrIndex]="row['setindex']">
                                     <span class="micondelete"></span>
                                 </confirmDelete>-->

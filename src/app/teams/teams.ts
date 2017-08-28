@@ -38,7 +38,8 @@ export class TeamComponent {
                     {
                         label: '#',
                         key:'setindex',
-                        width : 10
+                        width : 10,
+                        dynamicClass : 'width60px'
                     },
                     {
                         label: 'ID',
@@ -89,47 +90,9 @@ export class TeamComponent {
         req.open('GET', 'assets/data/teamLists/teamLists.json');
         req.onload = () => {
             cb(JSON.parse(req.response));
-            /*const rows = JSON.parse(req.response);
-            for(const row of rows) {
-               // row.height = Math.floor(Math.random() * 80) + 50;
-                row.height = 50;
-            }
-
-            cb(rows);*/
         };
         req.send();
     }
-
-    /*getMoreRecords(event) {
-        console.log(event);
-        event.offset = event.offset+1;
-        this.filterQuery.index =(event.offset-1)*this.filterQuery.limit;
-        this.getInitialData((data) => {
-            console.log('data' , data);
-            const start = this.filterQuery.index
-            const end = start + this.filterQuery.limit;
-            this.totalCount = data.length;
-            console.log('start' , start , 'end' , end);
-            this.rows = [];
-            for (let i = start; i < end; i++) {
-                if(data[i]){
-                    data[i]['setindex'] = i+1;
-                }
-            }
-
-           // var updateRow = data.splice(start, end);
-           /!* console.log('updateRow', updateRow);
-            for(let obj of updateRow){
-                this.rows.push(obj);
-            }*!/
-            console.log('rowData',  this.rows);
-        });
-    }*/
-
-    getCellClass(){
-        return ' testShellclass';
-    }
-
 
     viewDetail(data){
         this.router.navigate(['editTeam/'+data.id]);
@@ -152,6 +115,10 @@ export class TeamComponent {
 
     onActivate(event) {
         console.log('Activate Event', event);
+    }
+
+    setDynamicClass(prm){
+        return prm;
     }
 
 }
