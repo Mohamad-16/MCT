@@ -2,9 +2,9 @@ import { NgModule, ModuleWithProviders} from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { MdIconModule, MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule, MdMenuModule ,MdSelectModule , MdDialogModule , MdChipsModule,
-    MdInputModule, MdRadioModule , MdTooltipModule , MdTabsModule , MdCheckboxModule} from '@angular/material';
+    MdInputModule, MdRadioModule , MdTooltipModule , MdTabsModule , MdCheckboxModule , MdAutocompleteModule} from '@angular/material';
 import { FlexLayoutModule } from '@angular/flex-layout';
-import { FormsModule } from '@angular/forms';
+import { FormsModule , ReactiveFormsModule} from '@angular/forms';
 import { DatepickerModule } from 'angular2-material-datepicker';
 import { Ng2AutoCompleteModule } from 'ng2-auto-complete';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
@@ -39,9 +39,9 @@ import {AddCoachModel , AddCoachModelDialoueComponet} from './shared/addCoach/ad
         DatepickerModule,
         MdDialogModule,
         MdChipsModule,
-        MdInputModule , MdDialogModule , MdRadioModule, MdTabsModule,
+        MdInputModule , MdDialogModule , MdRadioModule, MdTabsModule,MdAutocompleteModule,
         MdTooltipModule,
-        FormsModule,
+        FormsModule,ReactiveFormsModule,
         MdCheckboxModule,
         Ng2AutoCompleteModule,
         NgxDatatableModule

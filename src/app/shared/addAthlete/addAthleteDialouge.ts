@@ -5,7 +5,9 @@ import {MESSAGES} from "../../services/messages/messages.services";
 import {REGEX} from "../../services/regx.service";
 import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
 import {MdSnackBar} from '@angular/material';
+import {FormControl} from '@angular/forms';
 import * as _ from 'underscore';
+import {Observable} from 'rxjs/Observable'
 
 @Component({
     selector : "addAthlete",
@@ -74,16 +76,43 @@ export class AddAthleteModelDialoueComponet {
     errorMap : any;
     columnList :  any;
     totalCount : number = 0;
-    athleteLists : any;
+    athleteLists : any = [];
     currentPage : number = 0;
     records : any;
     tempData : any;
     autoCompSelectedval  : any;
 
+    //******************************************
+    myControl = new FormControl();
+    options = [
+        {name : 'sibi' , id : 1},
+        {name : 'nosibi' , id : 2},
+        {name : 'ssibi', id : 3},
+    ];
+    filteredOptions: any;
+    //******************************************
+
     constructor(public dialogRef: MdDialogRef <AddAthleteModelDialoueComponet> , private _sanitizer: DomSanitizer,
                 public snackBar: MdSnackBar) {
 
+        this.filteredOptions = this.myControl.valueChanges
+            .startWith(null)
+            .map(user => user && typeof user === 'object' ? user.name : user)
+            .map(name => name ? this.filter(name) : this.athleteLists.slice());
     }
+
+    filter(name: string){
+        return this.athleteLists.filter(option => new RegExp(`^${name}`, 'gi').test(option.name));
+    }
+
+    displayFn(user): string {
+        return user ? user.name : user;
+    }
+
+    tryfunc(obj){
+        console.log('optionSelections***********', obj);
+    }
+
 
     ngOnInit(){
         this.data = [];

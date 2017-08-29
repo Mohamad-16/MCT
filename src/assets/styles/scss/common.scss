@@ -628,11 +628,17 @@ i.fa {
 .top-25 {
   top: 25px !important;
 }
+.top-30px {
+  top: 30px !important;
+}
 .btm-25 {
   bottom: 25px !important;
 }
 .btm-20 {
   bottom: 20px !important;
+}
+.rit-30px {
+  right: 30px !important;
 }
 .rit-40 {
   right: 40px !important;
@@ -1347,8 +1353,28 @@ input.datepicker__input {
 }
 /*------Injury Report open/close end-------*/
 
+
+
+/*------Autocomplete - material-------*/
 .ng2-auto-complete ul {
   color: rgba(0, 0, 0, 0.87);
   font-family: Roboto;
   font-size: 13px;
 }
+.customAutoComplete {
+  .mat-input-container {
+    width: 100%;
+    .mat-input-wrapper {
+      margin: 0px !important;
+    }
+    .mat-input-underline {
+      display: none;
+    }
+    .mat-input-infix {
+      input {
+        border: 1px solid #ccc !important;
+      }
+    }
+  }
+}
+/*------Autocomplete end-------*/
