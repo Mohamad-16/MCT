@@ -79,6 +79,7 @@ export class AddAthleteModelDialoueComponet {
     records : any;
     tempData : any;
     autoCompSelectedval  : any;
+
     constructor(public dialogRef: MdDialogRef <AddAthleteModelDialoueComponet> , private _sanitizer: DomSanitizer,
                 public snackBar: MdSnackBar) {
 
@@ -111,6 +112,7 @@ export class AddAthleteModelDialoueComponet {
             "limit": 5,
             "filters":[]
         };
+        this.athleteLists = [];
         this.getMoreRecords({offset : this.currentPage});
         this.getAthleteList();
         this.errorMap = new MapService();
