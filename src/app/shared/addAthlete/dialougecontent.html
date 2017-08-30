@@ -9,7 +9,7 @@
 <div class="row mlr0 dialouge-body mtb15">
 
     <div class="col-md-12 custom-form-style">
-        <div class="row mlr0">
+        <!--<div class="row mlr0">
               <div class="col-md-4">
                 <div class="form-group">
                     <label>Athlete Name</label>
@@ -29,7 +29,7 @@
             <div class="col-md-6">
                 <button class="btn-myCheer-save ptb5 plr25 pos-rel top-25 " (click)="addAthlete()">Add</button>
             </div>
-        </div>
+        </div>-->
         <div class="row mlr0">
              <div class="col-md-4">
                 <div class="form-group customAutoComplete">
@@ -39,7 +39,7 @@
    <input type="text" mdInput [formControl]="myControl" [mdAutocomplete]="auto" class="form-control">
 </md-input-container>
                <md-autocomplete #auto="mdAutocomplete" [displayWith]="displayFn">
-   <md-option *ngFor="let option of filteredOptions | async" [value]="option" (onSelectionChange)="tryfunc(option)">
+   <md-option *ngFor="let option of filteredOptions | async" [value]="option" (onSelectionChange)="onSelectAutocomplete(option)">
       {{ option.name }} ( {{option.id}} )
    </md-option>
 </md-autocomplete>

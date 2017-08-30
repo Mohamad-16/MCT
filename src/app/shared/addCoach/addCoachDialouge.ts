@@ -5,6 +5,7 @@ import {MESSAGES} from "../../services/messages/messages.services";
 import {REGEX} from "../../services/regx.service";
 import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
 import {MdSnackBar} from '@angular/material';
+import {FormControl} from '@angular/forms';
 import * as _ from 'underscore';
 
 @Component({
@@ -76,14 +77,36 @@ export class AddCoachModelDialoueComponet {
     errorMap : any;
     columnList :  any;
     totalCount : number = 0;
-    coachLists : any ;
+    coachLists : any = [];
     currentPage : number = 0;
     records : any;
     tempData : any;
     autoCompSelectedval  : any;
+
+    //******************************************
+    myControl = new FormControl();
+    filteredOptions: any;
+    //******************************************
+
     constructor(public dialogRef: MdDialogRef <AddCoachModelDialoueComponet> , private _sanitizer: DomSanitizer,
                 public snackBar: MdSnackBar) {
 
+        this.filteredOptions = this.myControl.valueChanges
+            .startWith(null)
+            .map(user => user && typeof user === 'object' ? user.name : user)
+            .map(name => name ? this.filter(name) : this.coachLists.slice());
+    }
+
+    filter(name: string){
+        return this.coachLists.filter(option => new RegExp(`^${name}`, 'gi').test(option.name));
+    }
+
+    displayFn(user): string {
+        return user ? user.name : user;
+    }
+
+    onSelectAutocomplete(obj){
+        this.tempData = obj;
     }
 
     ngOnInit(){

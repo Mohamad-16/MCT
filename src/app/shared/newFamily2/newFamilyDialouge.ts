@@ -4,6 +4,7 @@ import {MapService} from '../../services/errMapServices/errMapService';
 import {MESSAGES} from "../../services/messages/messages.services";
 import {REGEX} from "../../services/regx.service";
 import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
+import {FormControl} from '@angular/forms';
 
 @Component({
     selector : "newfamily2",
@@ -75,7 +76,8 @@ export class NewFamily2ModelDialoueComponet {
         "id": 'A9714',
         "value": "Olivia Hughes",
         "email" : "Dorsey@hm.com",
-        "number" : "+61 0278 5603"
+        "number" : "+61 0278 5603",
+        "contactNumb" : "++61 2579 984"
     },
         {
             "id": 'A8035',
@@ -102,8 +104,27 @@ export class NewFamily2ModelDialoueComponet {
             "contactNumb" : "+61 3180 6772"
         }
     ];
+
+    //******************************************
+    myControl = new FormControl();
+    filteredOptions: any;
+    //******************************************
+
     constructor(public dialogRef: MdDialogRef <NewFamily2ModelDialoueComponet>, private _sanitizer: DomSanitizer ) {
 
+        this.filteredOptions = this.myControl.valueChanges
+            .startWith(null)
+            .map(user => user && typeof user === 'object' ? user.value : user)
+            .map(name => name ? this.filter(name) : this.arrayOfStrings.slice());
+
+    }
+
+    filter(name: string){
+        return this.arrayOfStrings.filter(option => new RegExp(`^${name}`, 'gi').test(option.value));
+    }
+
+    displayFn(user): string {
+        return user ? user.value : user;
     }
 
     ngOnInit(){
@@ -172,10 +193,15 @@ export class NewFamily2ModelDialoueComponet {
         }
     }
 
-    valueChanged(newVal) {
+  /*  valueChanged(newVal) {
         this.data = newVal;
         this.data.name = newVal.value;
         console.log("Case 2: value is changed to ", newVal);
+    }*/
+    onSelectAutocomplete(obj){
+        this.data = obj;
+        this.data.name = obj.value;
+        console.log("Case 2: value is changed to ", obj);
     }
 
     closeModel(){

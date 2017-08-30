@@ -84,11 +84,6 @@ export class AddAthleteModelDialoueComponet {
 
     //******************************************
     myControl = new FormControl();
-    options = [
-        {name : 'sibi' , id : 1},
-        {name : 'nosibi' , id : 2},
-        {name : 'ssibi', id : 3},
-    ];
     filteredOptions: any;
     //******************************************
 
@@ -109,8 +104,8 @@ export class AddAthleteModelDialoueComponet {
         return user ? user.name : user;
     }
 
-    tryfunc(obj){
-        console.log('optionSelections***********', obj);
+    onSelectAutocomplete(obj){
+        this.tempData = obj;
     }
 
 
