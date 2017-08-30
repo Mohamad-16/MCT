@@ -1393,7 +1393,35 @@ input.datepicker__input {
 }
 /*------Autocomplete end-------*/
 
-select option:hover {
-  //box-shadow: 0 0 10px 100px #1882A8 inset;
-  background-color: red !important;
+md-option {
+  background-color: #fff !important;
+  border-bottom: 1px solid #ccc;
+  height: 40px !important;
+  line-height: 3;
+  color: rgba(0, 0, 0, 0.87);
+  font-family: Roboto !important;
+  font-size: 13px !important;
 }
+.mat-autocomplete-panel.mat-autocomplete-panel-below  {
+  top : 0 !important;
+}
+
+.mat-autocomplete-panel {
+  border: 1px solid #ccced0;
+  border-top: 0px;
+  box-shadow: none;
+}
+
+.mat-autocomplete-panel::-webkit-scrollbar {
+  width: 6px;
+}
+
+.mat-autocomplete-panel::-webkit-scrollbar-track {
+  -webkit-box-shadow: inset 0 0 6px #ffffff;
+}
+
+.mat-autocomplete-panel::-webkit-scrollbar-thumb {
+  background-color: $primary-text-pink;
+  border-radius: 6px;
+}
+
