@@ -694,6 +694,9 @@ i.fa {
 .align-center {
   align-items: center;
 }
+.text-center {
+  text-align: center !important;
+}
 .lineH-2 {
   line-height: 2 !important;
 }
@@ -934,13 +937,14 @@ label {
         }
 
         .activInactivStatus{
-          /*text-align: center;*/
+          text-align: center;
         }
 
         ul.statusclm{
           border-radius: 11px;
           border: 1px solid rgb(225, 225, 225);
           width: 100px;
+          text-align: center;
           li {
             display: inline-block;
             &.userActive {

@@ -87,7 +87,8 @@ export class AthleteComponent {
             {
                 label: 'Status',
                 key:'status',
-                width : 30
+                width : 30,
+                dynamicClass : 'text-center'
             },
             {
                 label: 'Active/Inactive',
