@@ -47,7 +47,8 @@ export class AthleteComponent {
             {
                 label: '#',
                 key:'setindex',
-                width : 30
+                width : 30,
+                dynamicClass : 'width60px'
             },
             {
                 label: 'ID',
@@ -147,7 +148,8 @@ export class AthleteComponent {
                 {
                     label: '#',
                     key:'setindex',
-                    width : 10
+                    width : 10,
+                    dynamicClass : 'width60px'
                 },
                 {
                     label: 'ID',
@@ -249,6 +251,15 @@ export class AthleteComponent {
             url = '/injuryReport/athlete/'+obj.id;
         }
         this.router.navigate([url]);
+    }
+
+
+    setDynamicClass(prm){
+        return prm;
+    }
+
+    ngAfterViewInit(){
+        $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
     }
 
 }

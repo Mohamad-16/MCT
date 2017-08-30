@@ -356,6 +356,12 @@ export class AthleteDetailComponent {
         };
         this.getColumnList();
         this.getMoreRecords(init);
+
+        var myDom = $('.tab-header material-datepicker .datepicker');
+
+        if(!myDom.hasClass( "dtePicIconClr" )){
+            myDom.append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-5"></span>');
+        }
     }
 
     getColumnList(){
@@ -535,6 +541,10 @@ export class AthleteDetailComponent {
 
     setDynamicClass(prm){
         return prm;
+    }
+
+    ngAfterViewInit(){
+        $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-5"></span>');
     }
 
 }

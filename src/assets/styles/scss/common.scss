@@ -631,11 +631,20 @@ i.fa {
 .top-30px {
   top: 30px !important;
 }
+.btm-5 {
+  bottom: 5px !important;
+}
+.btm-10 {
+  bottom: 10px !important;
+}
 .btm-25 {
   bottom: 25px !important;
 }
 .btm-20 {
   bottom: 20px !important;
+}
+.rit-15px {
+  right: 15px !important;
 }
 .rit-30px {
   right: 30px !important;
@@ -696,6 +705,9 @@ i.fa {
 a.noHover:hover {
   text-decoration: none !important;
   color: inherit;
+}
+.dtePicIconClr {
+  color : rgba(0, 0, 0, 0.25) !important;
 }
 /*******************color css ends****************************/
 
@@ -922,7 +934,7 @@ label {
         }
 
         .activInactivStatus{
-          text-align: center;
+          /*text-align: center;*/
         }
 
         ul.statusclm{
@@ -960,14 +972,16 @@ label {
         li {
           a {
           border:none !important;
-
+            border-radius: 50% !important;
         }
           &.active a {
-            border-radius: 50%;
+            border-radius: 50% !important;
             background-color: #9999ff;
             font-size: 12px;
           }
-
+        &:not(.pages){
+            display: none !important;
+        }
       }
     }
 
@@ -1378,3 +1392,8 @@ input.datepicker__input {
   }
 }
 /*------Autocomplete end-------*/
+
+select option:hover {
+  //box-shadow: 0 0 10px 100px #1882A8 inset;
+  background-color: red !important;
+}
