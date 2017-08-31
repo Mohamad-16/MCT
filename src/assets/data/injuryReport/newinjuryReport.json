@@ -1,7 +1,7 @@
 {
   "reportList": [
     {
-      "name": "Type of Stunt / Tumbling Pass at Injuiry",
+      "name": "Type of Stunt / Tumbling Pass at Injury",
       "id": "p1",
       "status": false,
       "others": {
@@ -166,7 +166,7 @@
       ]
     },
     {
-      "name": "Position Being Performed at time of Injuiry",
+      "name": "Position Being Performed at time of Injury",
       "id": "p2",
       "others": {
         "value": ""
@@ -211,7 +211,7 @@
       ]
     },
     {
-      "name": "Injuiry occured during",
+      "name": "Injury occured during",
       "id": "p2",
       "others": {
         "value": ""
@@ -290,7 +290,7 @@
       ]
     },
     {
-      "name": "Location while Injuiry occured",
+      "name": "Location while Injury occured",
       "id": "p2",
       "others": {
         "value": ""
@@ -328,7 +328,7 @@
       ]
     },
     {
-      "name": "Situtation (Physical cause of Injuiry)",
+      "name": "Situtation (Physical cause of Injury)",
       "id": "p2",
       "others": {
         "value": ""

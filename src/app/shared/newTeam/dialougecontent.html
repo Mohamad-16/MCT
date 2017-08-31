@@ -69,7 +69,7 @@
             <div class="row">
                 <!-- {{locationListArr|json}}-->
                 <div class="col-md-4 mb5" *ngFor="let list of teamListArr">
-                    <md-checkbox [(ngModel)]="list.status">{{list.name}}</md-checkbox>
+                    <md-checkbox mdRipple="false" [(ngModel)]="list.status" [disableRipple]="true" >{{list.name}}</md-checkbox>
                 </div>
             </div>
         </div>

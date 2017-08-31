@@ -162,7 +162,7 @@ export class AthleteComponent {
                     key:'name'
                 },
                 {
-                    label: 'Date of Injuiry',
+                    label: 'Date of Injury',
                     key:'doi'
                 },
                 {
