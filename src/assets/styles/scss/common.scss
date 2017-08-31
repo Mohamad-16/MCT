@@ -953,7 +953,7 @@ label {
               background-color: #39b54a;
               border-radius: 50%;
               display: inline-block;
-              margin-left: 15px;
+              /*margin-left: 15px;*/
             }
             &.userInactive {
               width: 8px;
@@ -961,7 +961,7 @@ label {
               background-color: #fb3948;
               border-radius: 50%;
               display: inline-block;
-              margin-left: 15px;
+              /*margin-left: 15px;*/
             }
           }
 
@@ -975,8 +975,9 @@ label {
       ul.pager {
         li {
           a {
-          border:none !important;
+            border:none !important;
             border-radius: 50% !important;
+            min-width: 22px !important;
         }
           &.active a {
             border-radius: 50% !important;

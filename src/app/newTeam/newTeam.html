@@ -1,6 +1,6 @@
 <div class="myChreesTribContainer">
     <div class="row mlr15 mt15">
-        <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3" [routerLink]="['/Teams']">Back</button>
+        <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb5" [routerLink]="['/Teams']">Back</button>
     </div>
     <div class="row mlr15 mtb15" >
         <div class="col-md-10 athletedetailContainerr box-shadow-details">
@@ -8,14 +8,14 @@
                 <div class="col-md-12 athlete-label font-w-500 font-15 clr-blck-opcty7">
                     <span>Team Detail</span>
                     <ul class="pull-right mb0">
-                        <li class="dis-inline-blk pr15"><button class=" font-13 plr40 ptb3 clr-fff brdr-0 brdr-rds-15 btn-approve" (click)="copyEmailId()">Copy Team Emails</button></li>
+                        <li class="dis-inline-blk pr15"><button class=" font-13 plr40 ptb5 clr-fff brdr-0 brdr-rds-15 btn-approve" (click)="copyEmailId()">Copy Team Emails</button></li>
                         <li class="dis-inline-blk pr15" *ngIf="editOrNew=='edit'">
                             <confirmDelete (emitFun)="deleteTeam($event, res)">
-                                <button class=" font-13 btn-reject plr40 brdr-rds-15 clr-fff ptb3 brdr-0">Delete</button>
+                                <button class=" font-13 btn-reject plr40 brdr-rds-15 clr-fff ptb5 brdr-0">Delete</button>
                             </confirmDelete>
                         </li>
-                        <li class="dis-inline-blk pr15"><button class="btn-gen font-13 plr40 ptb3 btn-basic brdr-rds-15 btn-noclr" (click)="cancelFun()">Cancel</button></li>
-                        <li class="dis-inline-blk"><button class=" font-13 btn-primaryClr btn-basic plr40 ptb3" (click)="saveTeam()">save</button></li>
+                        <li class="dis-inline-blk pr15"><button class="btn-gen font-13 plr40 ptb5 btn-basic brdr-rds-15 btn-noclr" (click)="cancelFun()">Cancel</button></li>
+                        <li class="dis-inline-blk"><button class=" font-13 btn-primaryClr btn-basic plr40 ptb5" (click)="saveTeam()">save</button></li>
                     </ul>
                 </div>
             </div>
