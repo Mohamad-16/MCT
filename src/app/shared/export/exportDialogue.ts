@@ -81,10 +81,17 @@ export class JazzDialogComponent {
         }
     ];
     selectedOption : number;
+    buttonText : string = 'Download';
     constructor(public dialogRef: MdDialogRef <JazzDialogComponent> ,  public snackBar: MdSnackBar ) {}
 
     onExprtTabChange(){
         console.log(this.selectedTabIndx)
+        if(this.selectedTabIndx == 1){
+            this.buttonText = 'Generate';
+        }
+        else {
+            this.buttonText = 'Download';
+        }
     }
 
     ngOnInit(){ }

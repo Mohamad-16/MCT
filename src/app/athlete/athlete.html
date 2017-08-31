@@ -15,6 +15,11 @@
                 </md-tab>
                 <md-tab>
                     <ng-template md-tab-label>
+                        Inactive
+                    </ng-template>
+                </md-tab>
+                <md-tab>
+                    <ng-template md-tab-label>
                         Rejected
                     </ng-template>
                 </md-tab>
@@ -33,7 +38,7 @@
             <div class=" col-md-12 search-container">
                 <form class="" novalidate>
                     <div class="row">
-                        <div class="col-xs-2 mt15" *ngIf="selectedTabIndx == 4">
+                        <div class="col-xs-2 mt15" *ngIf="selectedTabIndx == 5">
                             <div class="row mlr0" >
                                 <button class="exportBtn" [routerLink]="['/newInjuryReport', 'athelete']">+ New Injuiry Report</button>
                             </div>
@@ -44,7 +49,7 @@
                                 <input type="text"   class="form-control dark_input" placeholder="Search" />
                             </div>
                         </div>
-                        <div class="col-xs-6 mt15" *ngIf="selectedTabIndx != 4">
+                        <div class="col-xs-6 mt15" *ngIf="selectedTabIndx != 5">
                             <div class="row mlr0">
                                 <div class="col-xs-5 col-lg-5 col-md-5 plr0 text-center">
                                     <div class="form-group  datepicker-component">
@@ -70,12 +75,12 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-xs-3 mt15 text-right" *ngIf="selectedTabIndx != 4">
+                        <div class="col-xs-3 mt15 text-right" *ngIf="selectedTabIndx != 5">
                             <exportBtn>
                                 <button class="exportBtn">Export</button>
                             </exportBtn>
                         </div>
-                        <div class="col-xs-2 col-xs-offset-4 mt15 text-right" *ngIf="selectedTabIndx == 4">
+                        <div class="col-xs-2 col-xs-offset-4 mt15 text-right" *ngIf="selectedTabIndx == 5">
                             <exportBtn_injury >
                                 <button class="exportBtn">Export</button>
                             </exportBtn_injury>

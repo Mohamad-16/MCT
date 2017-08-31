@@ -37,6 +37,7 @@ export class StaffComponent {
         this.metaJsonfile = [
             'assets/data/staff/pending.json',
             'assets/data/staff/active.json',
+            'assets/data/staff/inactive.json',
             'assets/data/staff/rejected.json',
             'assets/data/staff/deactivationReq.json',
             'assets/data/staff/injuryReport.json'
@@ -134,7 +135,7 @@ export class StaffComponent {
             "filters":[]
         };
         console.log('init' , init);
-        if(this.selectedTabIndx == 4){
+        if(this.selectedTabIndx == 5){
             this.columnList = [];
             this.columnList=[
                 {
@@ -228,11 +229,11 @@ export class StaffComponent {
             //url = '/atheleteDetail/'+obj.id+'/unapproved';
             url += '/unapproved/'+obj.type;
         }
-        if(this.selectedTabIndx == 3){
+        if(this.selectedTabIndx == 4){
             //  url = '/atheleteDetail/'+obj.id+'/deReq';
             url = '/staffDetail/'+obj.id+'/deReq/'+obj.type;
         }
-        if(this.selectedTabIndx == 4){
+        if(this.selectedTabIndx == 5){
             url = '/injuryReport/staff/'+obj.id;
         }
         console.log('url', url);

@@ -39,6 +39,7 @@ export class AthleteComponent {
         this.metaJsonfile = [
             'assets/data/athlete/pending.json',
             'assets/data/athlete/active.json',
+            'assets/data/athlete/inactive.json',
             'assets/data/athlete/rejected.json',
             'assets/data/athlete/deactivationReq.json',
             'assets/data/athlete/injuryReport.json'
@@ -143,7 +144,7 @@ export class AthleteComponent {
             "filters":[]
         };
         console.log('init' , init);
-        if(this.selectedTabIndx == 4){
+        if(this.selectedTabIndx == 5){
             this.columnList = [];
             this.columnList=[
                 {
@@ -244,11 +245,11 @@ export class AthleteComponent {
             //url = '/atheleteDetail/'+obj.id+'/unapproved';
             url += '/unapproved';
         }
-        if(this.selectedTabIndx == 3){
+        if(this.selectedTabIndx == 4){
             url = '/atheleteDetail/'+obj.id+'/deReq';
            // url += '/deReq';
         }
-        if(this.selectedTabIndx == 4){
+        if(this.selectedTabIndx == 5){
             url = '/injuryReport/athlete/'+obj.id;
         }
         this.router.navigate([url]);
