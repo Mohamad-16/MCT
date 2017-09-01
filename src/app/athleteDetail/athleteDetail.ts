@@ -41,7 +41,7 @@ export class AthleteDetailComponent {
             value : 'inactive'
         }
     ];
-    tabListArr : any = ['Family Unit', 'Teams' , 'Classes' , 'Attendance' , 'Upcoming Events' , 'Absence Requests' , 'Injuiry Report'];
+    tabListArr : any = ['Family Unit', 'Teams' , 'Classes' , 'Attendance' , 'Upcoming Events' , 'Absence Requests' , 'Injury Report'];
     athleteDetail : any;
     toEnableEditLink : any = [0 , 4, 5];
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
