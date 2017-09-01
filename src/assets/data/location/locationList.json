@@ -1,39 +1,48 @@
 [
   {
     "id" : "L001",
-    "name" : "South Australia"
+    "name" : "South Australia",
+    "cDate" : "12 Jan 2017"
   },
   {
     "id" : "L002",
-    "name" : "VIC"
+    "name" : "VIC",
+    "cDate" : "23 Feb 2017"
   },
   {
   "id" : "L003",
-  "name" : "New South Wales"
+  "name" : "New South Wales",
+    "cDate" : "02 Dec 2016"
 },
   {
   "id" : "L004",
-  "name" : "QLD"
+  "name" : "QLD",
+    "cDate" : "17 Jan 2017"
 },
   {
     "id" : "L005",
-    "name" : "Queensland"
+    "name" : "Queensland",
+    "cDate" : "11 Aug 2017"
   },
   {
     "id" : "L006",
-    "name" : "NSW"
+    "name" : "NSW",
+    "cDate" : "29 Mar 2017"
   },
   {
   "id" : "L007",
-  "name" : "Victoria"
+  "name" : "Victoria",
+    "cDate" : "09 Apr 2017"
 },
   {
     "id" : "L008",
-    "name" : "WA"
+    "name" : "WA",
+    "cDate" : "21 Jan 2017"
   },
   {
   "id" : "L009",
-  "name" : "Western Australia"
+  "name" : "Western Australia",
+    "cDate" : "12 Jan 2017"
 }
 
 

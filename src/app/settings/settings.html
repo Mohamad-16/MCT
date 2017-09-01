@@ -1,4 +1,77 @@
 <div class="myChreesTribContainer height-100p">
-    <span class="comin-soon">Coming Soon...</span>
+    <!--<span class="comin-soon">Coming Soon...</span>-->
+    <div class="atheleteContainer">
+        <div class="row mlr0">
+            <div class="col-md-6 tab-container plr0">
+                <md-tab-group (selectChange)="onChangeTab()" [(selectedIndex)]="selectedTabIndx">
+                    <md-tab>
+                        <ng-template md-tab-label>
+                            Location
+                        </ng-template>
+                    </md-tab>
+                    <md-tab>
+                        <ng-template md-tab-label>
+                            Documnets
+                        </ng-template>
+                    </md-tab>
+                    <md-tab>
+                        <ng-template md-tab-label>
+                            Music
+                        </ng-template>
+                    </md-tab>
+                    <md-tab>
+                        <ng-template md-tab-label>
+                            club Info
+                        </ng-template>
+                    </md-tab>
+                </md-tab-group>
+                <div class=" col-md-12 search-container" *ngIf="selectedTabIndx != 3">
+                    <div class="row">
+                        <div class="col-xs-6 mt15">
+                            <div class="row mlr0" >
+                                <button class="exportBtn" *ngIf="selectedTabIndx == 0">+ New Location</button>
+                                <button class="exportBtn" *ngIf="selectedTabIndx == 1">+ New Document</button>
+                                <button class="exportBtn" *ngIf="selectedTabIndx == 2">+ New Music</button>
+                            </div>
+                        </div>
+                        <div class="col-xs-6 mt15 srchText">
+                            <div class="form-group">
+                                <md-icon role="img" class="material-icons mat-icon" aria-label="search">search</md-icon>
+                                <input type="text"   class="form-control dark_input" placeholder="Search" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 plr0" *ngIf="selectedTabIndx != 3">
+                    <ngx-datatable
+                            class="material"
+                            [rows]="rows"
+                            [columnMode]="'force'"
+                            [headerHeight]="50"
+                            [footerHeight]="50"
+                            [rowHeight]="'auto'"
+                            [limit]="10"
+                    >
+                        <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList"  [resizeable]="false" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)">
+
+                            <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key != 'deleteAction'">
+                                <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
+                                    <span *ngIf="list.key != 'id'">{{row[list.key]}}</span>
+                                    <span *ngIf="list.key == 'id'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>
+                                </div>
+                            </ng-template>
+                            <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'deleteAction'">
+                                <div class="dlteIcon txtCenter" aria-hidden="true">
+                                    <confirmDelete (emitFun)="deleteAction($event, res)" [arrIndex]="row['setindex']">
+                                        <span class="micondelete"></span>
+                                    </confirmDelete>
+                                </div>
+                            </ng-template>
+                        </ngx-datatable-column>
+                    </ngx-datatable>
+                </div>
+            </div>
+        </div>
+    </div>
 
 </div>
