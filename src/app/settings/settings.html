@@ -29,9 +29,9 @@
                     <div class="row">
                         <div class="col-xs-6 mt15">
                             <div class="row mlr0" >
-                                <button class="exportBtn" *ngIf="selectedTabIndx == 0">+ New Location</button>
-                                <button class="exportBtn" *ngIf="selectedTabIndx == 1">+ New Document</button>
-                                <button class="exportBtn" *ngIf="selectedTabIndx == 2">+ New Music</button>
+                                <button class="exportBtn" *ngIf="selectedTabIndx == 0" (click)="toShowRightContainer('new')">+ New Location</button>
+                                <button class="exportBtn" *ngIf="selectedTabIndx == 1" (click)="toShowRightContainer('new')">+ New Document</button>
+                                <button class="exportBtn" *ngIf="selectedTabIndx == 2" (click)="toShowRightContainer('new')">+ New Music</button>
                             </div>
                         </div>
                         <div class="col-xs-6 mt15 srchText">
@@ -57,7 +57,7 @@
                             <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key != 'deleteAction'">
                                 <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
                                     <span *ngIf="list.key != 'id'">{{row[list.key]}}</span>
-                                    <span *ngIf="list.key == 'id'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>
+                                    <span *ngIf="list.key == 'id'" class="link-click" (click)="toShowRightContainer(row , rowIndex)">{{row[list.key]}}</span>
                                 </div>
                             </ng-template>
                             <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'deleteAction'">
@@ -70,6 +70,147 @@
                         </ngx-datatable-column>
                     </ngx-datatable>
                 </div>
+            </div>
+            <div class="col-md-6 pr0">
+                <div class="row mlr0 brdr-ccc-1" *ngIf="selectedTabIndx == 0">
+                   <!-- [@doAnimation]='state'-->
+                    <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
+                        Location
+                    </div>
+                    <div class="col-md-12 ptb35">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Name</label>
+                                    <input type="text" class="form-control" [(ngModel)]="location_datas.name">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group datepicker-component-levReq">
+                                    <span class="label-datepicker pull-left">Created On</span>
+                                    <br>
+                                    <div class="dtePickAndIcon">
+                                        <material-datepicker [(date)]="location_datas.cDate"  [placeholder] = "''"></material-datepicker>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div >
+                <div class="row mlr0 brdr-ccc-1" *ngIf="selectedTabIndx == 1">
+                   <!-- [@doAnimation]='state'-->
+                   <!-- <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
+                        Details
+                    </div>
+                    <div class="col-md-12 ptb35">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Name</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <md-checkbox mdRipple="false" >Share it to Club</md-checkbox>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group datepicker-component-levReq">
+                                    <span class="label-datepicker pull-left">Uploaded On</span>
+                                    <br>
+                                    <div class="dtePickAndIcon">
+                                        <material-datepicker (onSelect)="dateFilter('toDte')" [placeholder] = "''"></material-datepicker>
+                                        &lt;!&ndash; <span class="miconcalender1 datePickerIcon"></span>&ndash;&gt;
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>-->
+                    <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
+                        <span class="lineH-2">New Document</span>
+                        <span class="pull-right">
+                             <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25 ">Cancel</button>
+                            <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15">Save</button>
+                        </span>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="row">
+                            <fileUpload1 (emitfun)="fileUpload1($event ,res)">
+                                <button class="font-13 btn-primaryClr btn-basic mtb13 ptb5  plr25 mlr15">+ Upload Files</button>
+                            </fileUpload1>
+                        </div>
+                        <div class="row">
+                            <ngx-datatable
+                                    class="material"
+                                    [rows]="rowList_musicDoc"
+                                    [columnMode]="'force'"
+                                    [headerHeight]="50"
+                                    [footerHeight]="50"
+                                    [rowHeight]="'auto'"
+                                    [limit]="5"
+                            >
+                                <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList_musicDoc; let rowIndex = index"  [resizeable]="false" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)">
+
+                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key != 'deleteAction' && list?.key != 'sharedStatus'">
+                                        <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
+                                            <span *ngIf="list.key != 'id'">{{row[list.key]}}</span>
+                                            <span *ngIf="list.key == 'id'" class="link-click" (click)="toShowRightContainer(row , rowIndex)">{{row[list.key]}}</span>
+                                        </div>
+                                    </ng-template>
+                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'deleteAction'">
+                                        <div class="dlteIcon txtCenter" aria-hidden="true">
+                                            <confirmDelete (emitFun)="delete_musicDoc($event, res)" [arrIndex]="row['setindex']">
+                                                <span class="micondelete"></span>
+                                            </confirmDelete>
+                                        </div>
+                                    </ng-template>
+
+                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'sharedStatus'">
+                                        <md-radio-group class="example-radio-group">
+                                            <md-radio-button class="example-radio-button">ss
+                                            </md-radio-button>
+                                        </md-radio-group>
+                                    </ng-template>
+
+                                </ngx-datatable-column>
+                            </ngx-datatable>
+                        </div>
+                    </div>
+                </div >
+                <div class="row mlr0 brdr-ccc-1" *ngIf="selectedTabIndx == 2">
+                    <!-- [@doAnimation]='state'-->
+                    <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
+                        Details
+                    </div>
+                    <div class="col-md-12 ptb35">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Name</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <md-checkbox mdRipple="false" >Share it to Club</md-checkbox>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group datepicker-component-levReq">
+                                    <span class="label-datepicker pull-left">Uploaded On</span>
+                                    <br>
+                                    <div class="dtePickAndIcon">
+                                        <material-datepicker (onSelect)="dateFilter('toDte')" [placeholder] = "''"></material-datepicker>
+                                        <!-- <span class="miconcalender1 datePickerIcon"></span>-->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div >
             </div>
         </div>
     </div>

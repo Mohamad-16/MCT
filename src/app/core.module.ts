@@ -9,6 +9,7 @@ import { DatepickerModule } from 'angular2-material-datepicker';
 import { Ng2AutoCompleteModule } from 'ng2-auto-complete';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 // compnents.
 import {ExportFile} from './shared/export/exportDialogue';
 import {JazzDialogComponent} from "./shared/export/exportDialogue";
@@ -23,6 +24,8 @@ import {AbsenceReqModel , ApprovRejComponent} from "./shared/dialouges/adsence_a
 import {NewlocationModel, NewlocationComponent} from "./shared/dialouges/new_location/newLocationDialogue";
 import {AddAthleteModel , AddAthleteModelDialoueComponet} from './shared/addAthlete/addAthleteDialouge';
 import {AddCoachModel , AddCoachModelDialoueComponet} from './shared/addCoach/addCoachDialouge';
+import {fileUpload1} from './shared/fileUpload/fileUplod';
+
 
 @NgModule({
     imports : [
@@ -49,17 +52,19 @@ import {AddCoachModel , AddCoachModelDialoueComponet} from './shared/addCoach/ad
     exports : [ExportFile , JazzDialogComponent , ExportinjuryComp , ExportFileInjury , ConfirmDeleteModel, ConfirmDeleteComponent,
         GenerateDialoueComponet , GenerateModel , NewFamilyModel , NewFamilyModelDialoueComponet, NewTeamModel, NewTeamModelDialoueComponet,
         NewClassModel, NewClassModelDialoueComponet , NewFamily2Model , NewFamily2ModelDialoueComponet , AbsenceReqModel , ApprovRejComponent,
-        NewlocationModel, NewlocationComponent , AddAthleteModel , AddAthleteModelDialoueComponet, AddCoachModel , AddCoachModelDialoueComponet],
+        NewlocationModel, NewlocationComponent , AddAthleteModel , AddAthleteModelDialoueComponet, AddCoachModel , AddCoachModelDialoueComponet,
+        fileUpload1],
 
     declarations: [ ExportFile , JazzDialogComponent , ExportinjuryComp , ExportFileInjury, ConfirmDeleteModel, ConfirmDeleteComponent,
         GenerateDialoueComponet , GenerateModel , NewFamilyModel , NewFamilyModelDialoueComponet ,NewTeamModel, NewTeamModelDialoueComponet,
         NewClassModel, NewClassModelDialoueComponet , NewFamily2Model , NewFamily2ModelDialoueComponet , AbsenceReqModel , ApprovRejComponent ,
-        NewlocationModel, NewlocationComponent, AddAthleteModel , AddAthleteModelDialoueComponet, AddCoachModel , AddCoachModelDialoueComponet],
+        NewlocationModel, NewlocationComponent, AddAthleteModel , AddAthleteModelDialoueComponet, AddCoachModel , AddCoachModelDialoueComponet,
+        fileUpload1],
 
 
     entryComponents: [JazzDialogComponent , ExportinjuryComp , ConfirmDeleteComponent , GenerateDialoueComponet,
         NewFamilyModelDialoueComponet ,NewTeamModelDialoueComponet , NewClassModelDialoueComponet ,NewFamily2ModelDialoueComponet,
-        ApprovRejComponent , NewlocationComponent , AddAthleteModelDialoueComponet , AddCoachModelDialoueComponet]
+        ApprovRejComponent , NewlocationComponent , AddAthleteModelDialoueComponet , AddCoachModelDialoueComponet, fileUpload1]
 })
 
 export class CoreModule {

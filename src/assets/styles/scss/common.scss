@@ -455,6 +455,10 @@ i.fa {
   padding-top: 30px !important;
   padding-bottom: 30px !important;
 }
+.ptb35 {
+  padding-top: 35px !important;
+  padding-bottom: 35px !important;
+}
 .ptb5{
   padding-top: 5px !important;
   padding-bottom: 5px !important;
@@ -481,8 +485,9 @@ i.fa {
 .pl40{
   padding-left: 40px !important;
 }
-.pr5{
-  padding-right: 5px !important;
+
+.pr0{
+  padding-right: 0px !important;
 }
 .pr10{
   padding-right: 10px !important;
@@ -738,6 +743,9 @@ a.noHover:hover {
 /*******************border css****************************/
 .brdr-btm-ccc-1 {
   border-bottom: 1px solid #ccc;
+}
+.brdr-ccc-1 {
+  border: 1px solid #ccc;
 }
 .brdr-btm-black-1 {
   border-bottom: 1px solid rgba(0,0,0,.1);

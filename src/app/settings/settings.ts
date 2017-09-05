@@ -4,14 +4,29 @@ import {MapService} from '../services/errMapServices/errMapService';
 import {MESSAGES} from "../services/messages/messages.services";
 import {REGEX} from "../services/regx.service";
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
+import { trigger,state,style,transition,animate,keyframes } from '@angular/animations';
 import * as $ from "jquery";
 
 @Component({
     selector: 'setting',
     templateUrl: './settings.html',
-    styleUrls: ['./settings.scss']
+    styleUrls: ['./settings.scss'],
+  /*  animations: [
+        trigger('doAnimation', [
+            state('slideIn', style({
+                transform: 'scale(1)',
+            })),
+            state('slideOut', style({
+                transform: 'scale(1.2)',
+            })),
+            transition('slideIn <=> slideOut', animate('300ms ease-in', style({
+                transform: 'translateY(40px)'})))
+        ]),
+    ]*/
 })
 export class SettingComponent {
+
+    state: string = 'slideOut';
 
     errorMap : any;
     selectedTabIndx : number = 0;
@@ -25,14 +40,25 @@ export class SettingComponent {
     drawAgain : boolean  = true;
     loading: boolean = false;
     currentPage : number = 0;
+    columnList_musicDoc : any;
+    rowList_musicDoc : any;
     @ViewChild(NgxDatatableModule) datatable;
+
+
+    location_datas :any;
 
     constructor(private router: Router , private cd: ChangeDetectorRef) {
       //  this.fetch((data) => { this.rows = data; });
         this.errorMap = new MapService();
     }
 
+    animateMe() {
+        this.state = (this.state === 'slideOut' ? 'slideIn' : 'slideOut');
+    }
+
     ngOnInit(){
+
+
         this.metaJsonfile = [
             'assets/data/location/locationList.json',
             'assets/data/setup/document.json',
@@ -141,8 +167,43 @@ export class SettingComponent {
             }
         ];
 
+        this.columnList_musicDoc = [
+            {
+                label: '#',
+                key:'setindex',
+                width : 30,
+                dynamicClass : 'width60px'
+            },
+            {
+                label: 'File Name',
+                key:'fileName'
+            },
+            {
+                label: 'Share it to club',
+                key:'sharedStatus'
+            },
+            {
+                label: 'Action',
+                key:'deleteAction',
+                dynamicClass : 'width60px'
+            }
+        ];
+
+        this.rowList_musicDoc = [
+            {
+                setindex : 1,
+                fileName : "static file",
+                sharedStatus : true
+            }
+        ];
+
+        this.location_datas = {
+            name : "",
+            cDate : new Date()
+        }
 
       this.onChangeTab();
+
 
     };
 
@@ -176,6 +237,7 @@ export class SettingComponent {
 
 
         console.log('this.rows', this.rows);
+        $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
     }
 
     viewDetail(){
@@ -193,7 +255,71 @@ export class SettingComponent {
         }
     }
 
+    delete_musicDoc(res){
+        var afterDelete =  JSON.parse(JSON.stringify(this.rowList_musicDoc));
+        afterDelete.splice(res-1,1);
+        this.rowList_musicDoc = [];
+        for(let i=0; i < afterDelete.length; i++ ){
+            afterDelete[i]['setindex'] = i+1;
+            this.rowList_musicDoc.push( afterDelete[i]);
+        }
+    }
+
     setDynamicClass(prm){
         return prm;
+    }
+
+    ngAfterViewInit(){
+        $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
+    }
+
+    fileUpload1(res){
+        console.log('res',res);
+        var obj = {
+            fileName : res.target.files[0].name,
+            cDate : new Date(),
+            setindex : this.rowList_musicDoc.length + 1
+
+        }
+        this.rowList_musicDoc.push(obj)
+        //rowList_musicDoc
+        //this.contractFiles.push(res.target.files[0].name);
+    }
+
+    toShowRightContainer(obj, index){
+        console.log(obj , index)
+        if(this.selectedTabIndx == 0){
+            if(obj == 'new'){
+                this.location_datas = {
+                    name : "myname",
+                    cDate : new Date()
+                }
+            }
+            else {
+                this.location_datas = {
+                    name : obj.name,
+                    cDate : obj.cDate
+                }
+            }
+        }
+        else if(this.selectedTabIndx == 1) {
+            if(obj == 'new'){
+
+            }
+            else {
+
+            }
+        }
+        else if(this.selectedTabIndx == 2){
+            if(obj == 'new'){
+
+            }
+            else {
+
+            }
+        }
+        else {
+
+        }
     }
 }
