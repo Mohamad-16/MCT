@@ -6,6 +6,7 @@ import {REGEX} from "../services/regx.service";
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { trigger,state,style,transition,animate,keyframes } from '@angular/animations';
 import * as $ from "jquery";
+import * as moment from 'moment';
 
 @Component({
     selector: 'setting',
@@ -46,6 +47,11 @@ export class SettingComponent {
 
 
     location_datas :any;
+    document_datas :any;
+    music_datas :any;
+    openRightContainer : boolean = false;
+    isNewDoc : boolean = true;
+    cIndex : any;
 
     constructor(private router: Router , private cd: ChangeDetectorRef) {
       //  this.fetch((data) => { this.rows = data; });
@@ -190,16 +196,26 @@ export class SettingComponent {
         ];
 
         this.rowList_musicDoc = [
-            {
+           /* {
                 setindex : 1,
                 fileName : "static file",
                 sharedStatus : true
-            }
+            }*/
         ];
 
         this.location_datas = {
             name : "",
-            cDate : new Date()
+            cDate :new Date()
+        };
+        this.music_datas = {
+            name : '',
+            cDate : new Date(),
+            isShared : false
+        };
+        this.document_datas = {
+            name : '',
+            cDate : new Date(),
+            isShared : false
         }
 
       this.onChangeTab();
@@ -218,6 +234,8 @@ export class SettingComponent {
     }
 
     onChangeTab(){
+        this.openRightContainer = false;
+        this.cIndex = '';
         if(this.selectedTabIndx != 3){
             this.columnList = this.globalColumnList[this.selectedTabIndx]['list'];
             this.getInitialData((data) => {
@@ -287,39 +305,110 @@ export class SettingComponent {
     }
 
     toShowRightContainer(obj, index){
-        console.log(obj , index)
+        console.log(obj , index);
+        this.openRightContainer = true;
+        this.isNewDoc = obj == 'new' ? true : false;
+        this.cIndex = index ? index-1 : '';
+
         if(this.selectedTabIndx == 0){
             if(obj == 'new'){
                 this.location_datas = {
-                    name : "myname",
+                    name : "",
                     cDate : new Date()
                 }
             }
             else {
                 this.location_datas = {
                     name : obj.name,
-                    cDate : obj.cDate
+                    cDate : new Date(obj.cDate)
                 }
             }
         }
         else if(this.selectedTabIndx == 1) {
             if(obj == 'new'){
-
+                this.document_datas = {
+                    name : '',
+                    cDate : new Date(),
+                    isShared : false
+                }
             }
             else {
-
+                this.document_datas = {
+                    name : obj.fileName,
+                    cDate : new Date(obj.cDate),
+                    isShared : false
+                }
             }
         }
         else if(this.selectedTabIndx == 2){
             if(obj == 'new'){
-
+                this.music_datas = {
+                    name : '',
+                    cDate : new Date(),
+                    isShared : false
+                }
             }
             else {
-
+                this.music_datas = {
+                    name : obj.fileName,
+                    cDate : new Date(obj.cDate),
+                    isShared : false
+                }
             }
         }
         else {
 
+        }
+    }
+
+    savefun() {
+        if (this.selectedTabIndx == 0) {
+            if (this.validations(0)) {
+                this.saveLoaction();
+            }
+        }
+    }
+
+    saveLoaction(){
+        if(!this.cIndex){
+            this.location_datas['setindex'] = this.rows.length + 1;
+            this.location_datas['id'] = 'L00' + (this.rows.length + 1);
+            this.location_datas['cDate'] = moment().format('DD MMM YYYY');
+            this.rows.push(this.location_datas);
+        }
+        else {
+            this.rows[this.cIndex] = this.location_datas;
+            this.cIndex = '';
+        }
+
+
+        this.location_datas = {
+            name : "",
+            cDate : new Date()
+        }
+    }
+
+    cancelfun(){
+        this.openRightContainer = false;
+    }
+
+
+    validations(vCode){
+        this.errorMap = new MapService();
+        var regexp_empty = new RegExp(REGEX.replaceEmpty);
+        if(this.selectedTabIndx == 0){
+
+            this.location_datas.name = this.location_datas.name.replace(regexp_empty , '');
+
+            if(!this.location_datas['name'] || this.location_datas['name'] == ''){
+                this.errorMap.put("locationName",MESSAGES.msg["ERR5"]);
+            }
+        }
+
+        if(this.errorMap.isEmpty()){
+            return true;
+        }else{
+            return false;
         }
     }
 }
