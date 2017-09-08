@@ -54,10 +54,27 @@
                     >
                         <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList"  [resizeable]="false" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)">
 
-                            <ng-template let-row="row" let-i="index" let-value="value" ngx-datatable-cell-template *ngIf="list?.key != 'deleteAction'">
+                            <ng-template let-row="row" let-i="index" let-value="value" ngx-datatable-cell-template *ngIf="list?.key != 'deleteAction' && list?.key != 'sharedStatus' && list?.key != 'cDate'">
                                 <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
                                     <span *ngIf="list.key != 'id'">{{row[list.key]}}</span>
                                     <span *ngIf="list.key == 'id'" class="link-click" (click)="toShowRightContainer(row , row['setindex'])">{{row[list.key]}}</span>
+                                </div>
+                            </ng-template>
+
+                            <ng-template let-row="row" let-i="index" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'cDate'">
+                                <div mdTooltip="{{row[list.key] | timeForamter : 'customDate1'}}" [mdTooltipPosition]="'above'">
+                                    <span>{{row[list.key] | timeForamter : 'customDate1'}}</span>
+                                </div>
+                            </ng-template>
+
+                            <ng-template let-row="row" let-i="index" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'sharedStatus'">
+                                <div [mdTooltip]="row[list.key]?'Shared' : 'Private'" [mdTooltipPosition]="'above'">
+                                    <span *ngIf="row[list.key]">
+                                        Shared
+                                    </span>
+                                    <span *ngIf="!row[list.key]">
+                                        Private
+                                    </span>
                                 </div>
                             </ng-template>
                             <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'deleteAction'">
@@ -70,12 +87,72 @@
                         </ngx-datatable-column>
                     </ngx-datatable>
                 </div>
+                <div class="col-md-12 plr0 custom-frm-control" *ngIf="selectedTabIndx == 3">
+                    <div class="col-md-12 bg-header-detai brdr-btm-black-1 ptb15">
+                        <span class="lineH-2">Club Info </span>
+                        <span class="pull-right">
+                             <!--<button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25 " (click)="cancelfun()">Cancel</button>-->
+                            <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15" (click)="savefun()">Update</button>
+                        </span>
+                    </div>
+                    <div class="col-md-12 mtb15 ptb15">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group pos-rel">
+                                    <label class="dis-block">Logo</label>
+                                    <img class="width30px mr15" *ngIf="clubLogo" [src]="clubLogo" >
+                                    <img class="width30px mr15" *ngIf="!clubLogo" src="../../assets/svgIcons/clubLogoIcon.svg">
+                                    <fileUpload1 (emitfun)="fileUpload_clubLogo($event ,res)">
+                                        <span class="pos-absolute btm-0 link-click">Change</span>
+                                    </fileUpload1>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                           <div class="col-md-6">
+                               <div class="form-group">
+                                   <label>Name of the Insured Organization</label>
+                                   <input type="text" class="form-control">
+                               </div>
+                           </div>
+                           <div class="col-md-6">
+                               <div class="form-group">
+                                   <label>ABN</label>
+                                   <input type="text" class="form-control">
+                               </div>
+                           </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Club Contact</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Website</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Club Address</label>
+                                    <textarea  class="form-control height-90"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
             <div class="col-md-6 pr0">
                 <div class="row mlr0 brdr-ccc-1" *ngIf="selectedTabIndx == 0 && openRightContainer">
                    <!-- [@doAnimation]='state'-->
                     <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
-                        <span class="lineH-2">Location</span>
+                        <span class="lineH-2">Location <span *ngIf="location_datas.id"> : # {{location_datas.id}}</span></span>
                         <span class="pull-right">
                              <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25 " (click)="cancelfun()">Cancel</button>
                             <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15" (click)="savefun()">Save</button>
@@ -108,10 +185,10 @@
                    <!-- [@doAnimation]='state'-->
                     <span *ngIf="!isNewDoc">
                     <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
-                        <span class="lineH-2">Details</span>
+                        <span class="lineH-2">Details <span *ngIf="document_datas.id"> : # {{document_datas.id}}</span></span>
                         <span class="pull-right">
-                             <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25 ">Cancel</button>
-                            <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15">Save</button>
+                             <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25" (click)="cancelfun()">Cancel</button>
+                            <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15" (click)="savefun()">Save</button>
                         </span>
                     </div>
                     <div class="col-md-12 ptb35">
@@ -119,11 +196,11 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Name</label>
-                                    <input type="text" class="form-control" [(ngModel)]="document_datas.name">
+                                    <input type="text" class="form-control" [(ngModel)]="document_datas.fileName">
                                 </div>
                             </div>
                             <div class="col-md-6">
-                                <md-checkbox mdRipple="false" >Share it to Club</md-checkbox>
+                                <md-checkbox mdRipple="false" [(ngModel)]="document_datas.sharedStatus">Share it to Club</md-checkbox>
                             </div>
                         </div>
                         <div class="row">
@@ -144,8 +221,8 @@
                     <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
                         <span class="lineH-2">New Document</span>
                         <span class="pull-right">
-                             <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25 ">Cancel</button>
-                            <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15">Save</button>
+                             <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25" (click)="cancelfun()">Cancel</button>
+                            <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15" (click)="savefun()">Save</button>
                         </span>
                     </div>
                     <div class="col-md-12">
@@ -153,6 +230,7 @@
                             <fileUpload1 (emitfun)="fileUpload1($event ,res)">
                                 <button class="font-13 btn-primaryClr btn-basic mtb13 ptb5  plr25 mlr15">+ Upload Files</button>
                             </fileUpload1>
+                            <span class="text-danger" *ngIf="errorMap.get('emptyArr')!=null">{{errorMap.get('emptyArr')}}</span>
                         </div>
                         <div class="row">
                             <ngx-datatable
@@ -169,7 +247,7 @@
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key != 'deleteAction' && list?.key != 'sharedStatus'">
                                         <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
                                             <span *ngIf="list.key != 'id'">{{row[list.key]}}</span>
-                                            <span *ngIf="list.key == 'id'" class="link-click" (click)="toShowRightContainer(row , rowIndex)">{{row[list.key]}}</span>
+                                            <span *ngIf="list.key == 'id'" class="link-click" (click)="toShowRightContainer(row , row['setindex'])">{{row[list.key]}}</span>
                                         </div>
                                     </ng-template>
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'deleteAction'">
@@ -181,10 +259,7 @@
                                     </ng-template>
 
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'sharedStatus'">
-                                        <md-radio-group class="example-radio-group">
-                                            <md-radio-button class="example-radio-button">ss
-                                            </md-radio-button>
-                                        </md-radio-group>
+                                        <md-checkbox class="example-margin" [(ngModel)]="row['sharedStatus']"></md-checkbox>
                                     </ng-template>
 
                                 </ngx-datatable-column>
@@ -192,15 +267,15 @@
                         </div>
                     </div>
                         </span>
-                </div >
+                </div>
                 <div class="row mlr0 brdr-ccc-1" *ngIf="selectedTabIndx == 2 && openRightContainer">
                     <!-- [@doAnimation]='state'-->
                     <span *ngIf="!isNewDoc">
                         <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
-                            <span class="lineH-2">Details</span>
+                            <span class="lineH-2">Details  <span *ngIf="music_datas.id"> : # {{music_datas.id}}</span></span>
                         <span class="pull-right">
-                             <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25 ">Cancel</button>
-                            <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15">Save</button>
+                             <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25" (click)="cancelfun()">Cancel</button>
+                            <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15" (click)="savefun()">Save</button>
                         </span>
                         </div>
                         <div class="col-md-12 ptb35">
@@ -208,11 +283,11 @@
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Name</label>
-                                        <input type="text" class="form-control" [(ngModel)]="music_datas.name">
+                                        <input type="text" class="form-control" [(ngModel)]="music_datas.fileName">
                                     </div>
                                 </div>
                                 <div class="col-md-6">
-                                    <md-checkbox mdRipple="false" >Share it to Club</md-checkbox>
+                                    <md-checkbox mdRipple="false" [(ngModel)]="music_datas.sharedStatus">Share it to Club</md-checkbox>
                                 </div>
                             </div>
                             <div class="row">
@@ -233,8 +308,8 @@
                         <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
                         <span class="lineH-2">New Document</span>
                         <span class="pull-right">
-                             <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25 ">Cancel</button>
-                            <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15">Save</button>
+                             <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25" (click)="cancelfun()">Cancel</button>
+                            <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15" (click)="savefun()">Save</button>
                         </span>
                     </div>
                     <div class="col-md-12">
@@ -242,6 +317,7 @@
                             <fileUpload1 (emitfun)="fileUpload1($event ,res)">
                                 <button class="font-13 btn-primaryClr btn-basic mtb13 ptb5  plr25 mlr15">+ Upload Files</button>
                             </fileUpload1>
+                            <span class="text-danger" *ngIf="errorMap.get('emptyArr')!=null">{{errorMap.get('emptyArr')}}</span>
                         </div>
                         <div class="row">
                             <ngx-datatable
@@ -258,7 +334,7 @@
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key != 'deleteAction' && list?.key != 'sharedStatus'">
                                         <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
                                             <span *ngIf="list.key != 'id'">{{row[list.key]}}</span>
-                                            <span *ngIf="list.key == 'id'" class="link-click" (click)="toShowRightContainer(row , rowIndex)">{{row[list.key]}}</span>
+                                            <span *ngIf="list.key == 'id'" class="link-click" (click)="toShowRightContainer(row , row['setindex'])">{{row[list.key]}}</span>
                                         </div>
                                     </ng-template>
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'deleteAction'">

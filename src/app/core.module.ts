@@ -26,6 +26,9 @@ import {AddAthleteModel , AddAthleteModelDialoueComponet} from './shared/addAthl
 import {AddCoachModel , AddCoachModelDialoueComponet} from './shared/addCoach/addCoachDialouge';
 import {fileUpload1} from './shared/fileUpload/fileUplod';
 
+//pipes
+import {TimeFormatterPipe} from "./pipes/dateFormette.pipe";
+
 
 @NgModule({
     imports : [
@@ -53,18 +56,18 @@ import {fileUpload1} from './shared/fileUpload/fileUplod';
         GenerateDialoueComponet , GenerateModel , NewFamilyModel , NewFamilyModelDialoueComponet, NewTeamModel, NewTeamModelDialoueComponet,
         NewClassModel, NewClassModelDialoueComponet , NewFamily2Model , NewFamily2ModelDialoueComponet , AbsenceReqModel , ApprovRejComponent,
         NewlocationModel, NewlocationComponent , AddAthleteModel , AddAthleteModelDialoueComponet, AddCoachModel , AddCoachModelDialoueComponet,
-        fileUpload1],
+        fileUpload1, TimeFormatterPipe],
 
     declarations: [ ExportFile , JazzDialogComponent , ExportinjuryComp , ExportFileInjury, ConfirmDeleteModel, ConfirmDeleteComponent,
         GenerateDialoueComponet , GenerateModel , NewFamilyModel , NewFamilyModelDialoueComponet ,NewTeamModel, NewTeamModelDialoueComponet,
         NewClassModel, NewClassModelDialoueComponet , NewFamily2Model , NewFamily2ModelDialoueComponet , AbsenceReqModel , ApprovRejComponent ,
         NewlocationModel, NewlocationComponent, AddAthleteModel , AddAthleteModelDialoueComponet, AddCoachModel , AddCoachModelDialoueComponet,
-        fileUpload1],
+        fileUpload1, TimeFormatterPipe],
 
 
     entryComponents: [JazzDialogComponent , ExportinjuryComp , ConfirmDeleteComponent , GenerateDialoueComponet,
         NewFamilyModelDialoueComponet ,NewTeamModelDialoueComponet , NewClassModelDialoueComponet ,NewFamily2ModelDialoueComponet,
-        ApprovRejComponent , NewlocationComponent , AddAthleteModelDialoueComponet , AddCoachModelDialoueComponet, fileUpload1]
+        ApprovRejComponent , NewlocationComponent , AddAthleteModelDialoueComponet , AddCoachModelDialoueComponet, fileUpload1 ]
 })
 
 export class CoreModule {

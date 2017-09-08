@@ -61,4 +61,16 @@
   text-align: center;
 }
 
+.custom-frm-control {
+  .form-control {
+    height: 25px;
+    padding: 1px 12px;
+    color: rgba(0, 0, 0, 0.87);
+    font-family: Roboto;
+    font-size: 13px;
+    font-weight: 400;
+  }
+}
+
+
 

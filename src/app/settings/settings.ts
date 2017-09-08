@@ -5,6 +5,7 @@ import {MESSAGES} from "../services/messages/messages.services";
 import {REGEX} from "../services/regx.service";
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { trigger,state,style,transition,animate,keyframes } from '@angular/animations';
+import {FileReaderEvent} from "../interface/fileReader.interface";
 import * as $ from "jquery";
 import * as moment from 'moment';
 
@@ -52,6 +53,7 @@ export class SettingComponent {
     openRightContainer : boolean = false;
     isNewDoc : boolean = true;
     cIndex : any;
+    clubLogo : any;
 
     constructor(private router: Router , private cd: ChangeDetectorRef) {
       //  this.fetch((data) => { this.rows = data; });
@@ -205,15 +207,17 @@ export class SettingComponent {
 
         this.location_datas = {
             name : "",
-            cDate :new Date()
+            cDate :new Date(),
+            id : '',
+            setindex : ''
         };
         this.music_datas = {
-            name : '',
+            fileName : '',
             cDate : new Date(),
             isShared : false
         };
         this.document_datas = {
-            name : '',
+            fileName : '',
             cDate : new Date(),
             isShared : false
         }
@@ -304,6 +308,16 @@ export class SettingComponent {
         //this.contractFiles.push(res.target.files[0].name);
     }
 
+    fileUpload_clubLogo(event: any,res){
+        console.log('res',res);
+        var reader = new FileReader();
+        reader.onload = (e: FileReaderEvent)=> {
+            this.clubLogo = e.target.result;
+        };
+        reader.readAsDataURL(event.target.files[0]);
+
+    }
+
     toShowRightContainer(obj, index){
         console.log(obj , index);
         this.openRightContainer = true;
@@ -314,78 +328,163 @@ export class SettingComponent {
             if(obj == 'new'){
                 this.location_datas = {
                     name : "",
-                    cDate : new Date()
+                    cDate : new Date(),
+                    id : '',
+                    setindex : ''
                 }
             }
             else {
                 this.location_datas = {
                     name : obj.name,
-                    cDate : new Date(obj.cDate)
+                    cDate : new Date(obj.cDate),
+                    id : obj.id,
+                    setindex : obj.setindex
                 }
             }
         }
         else if(this.selectedTabIndx == 1) {
             if(obj == 'new'){
                 this.document_datas = {
-                    name : '',
+                    fileName : '',
                     cDate : new Date(),
-                    isShared : false
+                    sharedStatus : false,
+                    id : obj.id,
+                    setindex : obj.setindex
                 }
             }
             else {
                 this.document_datas = {
-                    name : obj.fileName,
+                    fileName : obj.fileName,
                     cDate : new Date(obj.cDate),
-                    isShared : false
+                    sharedStatus : obj.sharedStatus,
+                    id : obj.id,
+                    setindex : obj.setindex
                 }
             }
         }
         else if(this.selectedTabIndx == 2){
             if(obj == 'new'){
                 this.music_datas = {
-                    name : '',
+                    fileName : '',
                     cDate : new Date(),
-                    isShared : false
+                    sharedStatus : false,
+                    id : obj.id,
+                    setindex : obj.setindex
                 }
             }
             else {
                 this.music_datas = {
-                    name : obj.fileName,
+                    fileName : obj.fileName,
                     cDate : new Date(obj.cDate),
-                    isShared : false
+                    sharedStatus : obj.sharedStatus,
+                    id : obj.id,
+                    setindex : obj.setindex
                 }
             }
         }
         else {
 
         }
+
+        console.log(this.music_datas , this.document_datas, this.location_datas);
     }
 
     savefun() {
+        console.log('savefunc In');
         if (this.selectedTabIndx == 0) {
             if (this.validations(0)) {
                 this.saveLoaction();
             }
         }
+        else if(this.selectedTabIndx == 1){
+            if (this.validations(1)) {
+                this.saveDocument();
+            }
+        }
+        else if(this.selectedTabIndx == 2){
+            console.log('savefunc sent valdidation');
+            if (this.validations(2)) {
+                console.log('savefunc succ valdidation');
+                this.saveMusic();
+            }
+        }
     }
 
     saveLoaction(){
-        if(!this.cIndex){
+        console.log('this.cIndex', this.cIndex);
+        if(this.cIndex || this.cIndex == 0){
+            console.log('this.location_datas' , this.location_datas);
+            this.rows[this.cIndex] = this.location_datas;
+            this.updateMainTable();
+        }
+        else {
             this.location_datas['setindex'] = this.rows.length + 1;
             this.location_datas['id'] = 'L00' + (this.rows.length + 1);
             this.location_datas['cDate'] = moment().format('DD MMM YYYY');
             this.rows.push(this.location_datas);
         }
+
+
+        this.location_datas = {
+            name : "",
+            cDate : new Date(),
+            id : "",
+            setindex : ""
+        }
+    }
+
+    saveDocument(){
+        if(this.cIndex || this.cIndex == 0){
+
+            console.log('this.cIndex - > true..', this.document_datas , this.cIndex);
+            this.rows[this.cIndex] = this.document_datas;
+            this.updateMainTable();
+        }
         else {
-            this.rows[this.cIndex] = this.location_datas;
-            this.cIndex = '';
+            console.log('!this.cIndex', this.cIndex , this.rowList_musicDoc);
+            for(let list of this.rowList_musicDoc){
+                list['setindex'] = this.rows.length + 1;
+                list['id'] = 'D00' + (this.rows.length + 1);
+                list['cDate'] = moment().format('DD MMM YYYY');
+                this.rows.push(list);
+            }
         }
 
 
         this.location_datas = {
             name : "",
-            cDate : new Date()
+            cDate : new Date(),
+            id : ""
         }
+    }
+
+    saveMusic(){
+        console.log('saveMusic In');
+        if(this.cIndex || this.cIndex == 0){
+
+            console.log('musiccc else', this.music_datas , this.cIndex);
+            this.rows[this.cIndex] = this.music_datas;
+            this.updateMainTable();
+        }
+        else {
+            console.log('musiccc', this.cIndex);
+            for(let list of this.rowList_musicDoc){
+                list['setindex'] = this.rows.length + 1;
+                list['id'] = 'D00' + (this.rows.length + 1);
+                list['cDate'] = moment().format('DD MMM YYYY');
+                this.rows.push(list);
+            }
+
+        }
+
+    }
+
+    updateMainTable(){
+        // just to refresh table data, if we using api we can remove it.
+        var copyRow = JSON.parse(JSON.stringify(this.rows));
+        this.rows = [];
+        this.rows = copyRow;
+        this.cIndex = '';
     }
 
     cancelfun(){
@@ -395,6 +494,7 @@ export class SettingComponent {
 
     validations(vCode){
         this.errorMap = new MapService();
+        console.log('this.isNewDoc' , this.isNewDoc);
         var regexp_empty = new RegExp(REGEX.replaceEmpty);
         if(this.selectedTabIndx == 0){
 
@@ -404,6 +504,19 @@ export class SettingComponent {
                 this.errorMap.put("locationName",MESSAGES.msg["ERR5"]);
             }
         }
+        else if(this.selectedTabIndx == 1 && this.isNewDoc){
+            if(this.rowList_musicDoc.length == 0){
+                console.log('errrr found...')
+                this.errorMap.put("emptyArr",MESSAGES.msg["ERR10"]);
+            }
+        }
+        else if(this.selectedTabIndx == 2 && this.isNewDoc){
+            console.log('errrr...')
+            if(this.rowList_musicDoc.length == 0){
+                this.errorMap.put("emptyArr",MESSAGES.msg["ERR10"]);
+            }
+        }
+
 
         if(this.errorMap.isEmpty()){
             return true;

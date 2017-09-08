@@ -2,61 +2,61 @@
   {
   "id": "D001",
   "fileName" : "Privacy.pdf",
-  "sharedStatus" : "Shared",
+  "sharedStatus" : true,
   "cDate" : "12 Jan 2017"
 },
   {
     "id": "D002",
     "fileName" : "terms&conditions.pdf",
-    "sharedStatus" : "Private",
+    "sharedStatus" : false,
     "cDate" : "02 Dec 2016"
   },
   {
     "id": "D003",
     "fileName" : "ranks.pdf",
-    "sharedStatus" : "Private",
+    "sharedStatus" : false,
     "cDate" : "11 May 2017"
   },
   {
     "id": "D004",
     "fileName" : "fees structure.pdf",
-    "sharedStatus" : "Shared",
+    "sharedStatus" : true,
     "cDate" : "09 Jun 2017"
   },
   {
     "id": "D005",
     "fileName" : "Policy.pdf",
-    "sharedStatus" : "Private",
+    "sharedStatus" : false,
     "cDate" : "02 Aug 2017"
   },
   {
     "id": "D006",
     "fileName" : "terms&conditions.pdf",
-    "sharedStatus" : "Private",
+    "sharedStatus" : false,
     "cDate" : "22 Jan 2017"
   },
   {
     "id": "D007",
     "fileName" : "plans.pdf",
-    "sharedStatus" : "Shared",
+    "sharedStatus" : true,
     "cDate" : "10 Dec 2016"
   },
   {
     "id": "D008",
     "fileName" : "benefits.pdf",
-    "sharedStatus" : "Private",
+    "sharedStatus" : false,
     "cDate" : "23 Mar 2017"
   },
   {
     "id": "D009",
     "fileName" : "achievement.pdf",
-    "sharedStatus" : "Shared",
+    "sharedStatus" : true,
     "cDate" : "10 Dec 2016"
   },
   {
     "id": "D0010",
     "fileName" : "goals.pdf",
-    "sharedStatus" : "Private",
+    "sharedStatus" : false,
     "cDate" : "01 Mar 2017"
   }
 ]
