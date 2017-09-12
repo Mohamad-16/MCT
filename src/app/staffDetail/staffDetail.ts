@@ -7,6 +7,7 @@ import {AbsenceReqModel , ApprovRejComponent} from "../shared/dialouges/adsence_
 import {NewFamilyModel , NewFamilyModelDialoueComponet} from "../shared/newFamily/newFamilyDialouge";
 import {MdSnackBar} from '@angular/material';
 import * as $ from 'jquery';
+import {Location} from '@angular/common';
 
 @Component({
     selector : 'staffDetail',
@@ -50,7 +51,7 @@ export class StaffDetailComponent {
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
     contractFiles : any = ['empterms.pdf']
-    constructor( private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar,){
+    constructor( private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar,private _location: Location){
         this.errorMap = new MapService();
 
     }
@@ -496,8 +497,9 @@ export class StaffDetailComponent {
 
 
     backFun(){
-        console.log('/////');
-        this.router.navigate(['/Staff']);
+        /*console.log('/////');
+        this.router.navigate(['/Staff']);*/
+        this._location.back();
     }
 
 

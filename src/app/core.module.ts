@@ -8,7 +8,8 @@ import { FormsModule , ReactiveFormsModule} from '@angular/forms';
 import { DatepickerModule } from 'angular2-material-datepicker';
 import { Ng2AutoCompleteModule } from 'ng2-auto-complete';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
-
+//import { QuillEditorModule } from 'ngx-quill-editor';
+import { CKEditorModule } from 'ng2-ckeditor';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 // compnents.
 import {ExportFile} from './shared/export/exportDialogue';
@@ -50,7 +51,8 @@ import {TimeFormatterPipe} from "./pipes/dateFormette.pipe";
         FormsModule,ReactiveFormsModule,
         MdCheckboxModule,
         Ng2AutoCompleteModule,
-        NgxDatatableModule
+        NgxDatatableModule,
+        CKEditorModule
     ],
     exports : [ExportFile , JazzDialogComponent , ExportinjuryComp , ExportFileInjury , ConfirmDeleteModel, ConfirmDeleteComponent,
         GenerateDialoueComponet , GenerateModel , NewFamilyModel , NewFamilyModelDialoueComponet, NewTeamModel, NewTeamModelDialoueComponet,

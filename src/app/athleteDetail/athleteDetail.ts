@@ -6,6 +6,7 @@ import {REGEX} from "../services/regx.service";
 import {AbsenceReqModel , ApprovRejComponent} from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
 import {NewFamilyModel , NewFamilyModelDialoueComponet} from "../shared/newFamily/newFamilyDialouge";
 import {MdSnackBar} from '@angular/material';
+import {Location} from '@angular/common';
 import * as $ from 'jquery';
 
 @Component({
@@ -43,10 +44,10 @@ export class AthleteDetailComponent {
     ];
     tabListArr : any = ['Family Unit', 'Teams' , 'Classes' , 'Attendance' , 'Upcoming Events' , 'Absence Requests' , 'Injury Report'];
     athleteDetail : any;
-    toEnableEditLink : any = [0 , 4, 5];
+    toEnableEditLink : any = [0 , 4, 5, 6];
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
-    constructor( private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar,){
+    constructor( private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar,private _location: Location){
         this.errorMap = new MapService();
 
     }
@@ -477,6 +478,9 @@ export class AthleteDetailComponent {
                 console.log('this.setValToDialogue', this.setValToDialogue);
                 this.absenceReqModel.openExportModel(obj);
             }
+            else if(this.selectedTabIndx == 6){
+                this.router.navigate(['/injuryReport/athlete/'+obj.id]);
+            }
 
 
         }
@@ -536,7 +540,8 @@ export class AthleteDetailComponent {
 
 
     backFun(){
-        this.router.navigate(['/athelete']);
+        /*this.router.navigate(['/athelete']);*/
+        this._location.back();
     }
 
     setDynamicClass(prm){

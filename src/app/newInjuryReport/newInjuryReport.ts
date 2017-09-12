@@ -3,6 +3,7 @@ import { Router , ActivatedRoute } from '@angular/router';
 import {MapService} from '../services/errMapServices/errMapService';
 import {MESSAGES} from "../services/messages/messages.services";
 import {REGEX} from "../services/regx.service";
+import {Location} from '@angular/common';
 import * as $ from 'jquery';
 
 @Component({
@@ -64,7 +65,7 @@ export class NewInjuryReportComponent {
         }
     ];
 
-    constructor(private router: Router , private route: ActivatedRoute){
+    constructor(private router: Router , private route: ActivatedRoute, private _location: Location){
 
     }
 
@@ -131,13 +132,14 @@ export class NewInjuryReportComponent {
 
     backFun(){
 
-        if(this.param.param == 'athelete'){
+     /*   if(this.param.param == 'athelete'){
             console.log('athelete', this.param);
             this.router.navigate(['/athelete']);
         }else {
             console.log('Staff', this.param);
             this.router.navigate(['/Staff']);
-        }
+        }*/
+        this._location.back();
     }
 
     autoCompleteChanged(){

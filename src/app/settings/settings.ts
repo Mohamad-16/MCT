@@ -54,10 +54,12 @@ export class SettingComponent {
     isNewDoc : boolean = true;
     cIndex : any;
     clubLogo : any;
+    content : any;
 
     constructor(private router: Router , private cd: ChangeDetectorRef) {
       //  this.fetch((data) => { this.rows = data; });
         this.errorMap = new MapService();
+        this.content = `<p>My HTML</p>`;
     }
 
     animateMe() {

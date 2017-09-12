@@ -3,6 +3,7 @@ import { Router , ActivatedRoute } from '@angular/router';
 import {MapService} from '../services/errMapServices/errMapService';
 import {MESSAGES} from "../services/messages/messages.services";
 import {REGEX} from "../services/regx.service";
+import {Location} from '@angular/common';
 
 @Component({
     selector : 'injuryReport',
@@ -27,7 +28,7 @@ export class InjuryReportComponent {
     param : any;
     data :any;
 
-    constructor(private router: Router , private route: ActivatedRoute){
+    constructor(private router: Router , private route: ActivatedRoute, private _location: Location){
 
     }
 
@@ -51,11 +52,12 @@ export class InjuryReportComponent {
 
 
     backFun(){
-        if(this.param.purl == 'athelete'){
+       /* if(this.param.purl == 'athelete'){
             this.router.navigate(['/athelete']);
         }else {
             this.router.navigate(['/Staff']);
-        }
+        }*/
+        this._location.back();
     }
 
 

@@ -100,8 +100,8 @@
                             <div class="col-md-6">
                                 <div class="form-group pos-rel">
                                     <label class="dis-block">Logo</label>
-                                    <img class="width30px mr15" *ngIf="clubLogo" [src]="clubLogo" >
-                                    <img class="width30px mr15" *ngIf="!clubLogo" src="../../assets/svgIcons/clubLogoIcon.svg">
+                                    <img class="logoImg mr15" *ngIf="clubLogo" [src]="clubLogo" >
+                                    <img class="logoImg mr15" *ngIf="!clubLogo" src="../../assets/svgIcons/clubLogoIcon.svg">
                                     <fileUpload1 (emitfun)="fileUpload_clubLogo($event ,res)">
                                         <span class="pos-absolute btm-0 link-click">Change</span>
                                     </fileUpload1>
@@ -144,6 +144,12 @@
                                     <textarea  class="form-control height-90"></textarea>
                                 </div>
                             </div>
+                        </div>
+                        <div class="row">
+                            <ckeditor [(ngModel)]="content" debounce="500">
+                                <p>Hello <strong>world</strong></p>
+                            </ckeditor>
+                            check meee...
                         </div>
                     </div>
                 </div>
