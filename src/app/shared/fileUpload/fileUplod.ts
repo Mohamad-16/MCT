@@ -31,7 +31,7 @@ export class fileUpload1  {
                 if(this.filetypes.indexOf(ext)!=-1){
                     this.emitfun.emit(event);
                 }else{
-                    this.snackBar.open(MESSAGES.msg["delete_success"],'', {
+                    this.snackBar.open(MESSAGES.msg["ERR14"],'', {
                         duration: 1500
                     });
                 }
