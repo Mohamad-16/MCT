@@ -29,6 +29,13 @@
                                 <span class="text-danger" *ngIf="errorMap.get('teamName')!=null">{{errorMap.get('teamName')}}</span>
                             </div>
                         </div>
+                        <div class="col-md-2 ">
+                            <div class="form-group">
+                                <label>Maximum athlete</label>
+                                <input type="text" [(ngModel)]="teamdata.maxAthelte"  class="form-control dark_input width-100-px" />
+                                <span class="text-danger" *ngIf="errorMap.get('maxAthelte')!=null">{{errorMap.get('maxAthelte')}}</span>
+                            </div>
+                        </div>
                     </div>
                     <div class="row">
                         <div class="col-md-4">
@@ -41,6 +48,20 @@
                                 <span class="text-danger" *ngIf="errorMap.get('teamLocation')!=null">{{errorMap.get('teamLocation')}}</span>
                             </div>
                         </div>
+                        <div class="col-md-2 ">
+                            <div class="form-group">
+                                <label>Maximum coach</label>
+                                <input type="text" [(ngModel)]="teamdata.maxCoach"  class="form-control dark_input width-100-px" />
+                                <span class="text-danger" *ngIf="errorMap.get('maxCoach')!=null">{{errorMap.get('maxCoach')}}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="row mlr0">
+                        <span class="text-danger" *ngIf="errorMap.get('athleteListLonger')!=null">{{errorMap.get('athleteListLonger')}}</span>
+                        <br>
+                        <span class="text-danger" *ngIf="errorMap.get('coachlistLonger')!=null">{{errorMap.get('coachlistLonger')}}</span>
                     </div>
                 </div>
             </div>
@@ -75,17 +96,14 @@
             <div class="row tab-container">
                 <ngx-datatable
                         class="material"
+                        [rows]="rows"
                         [columnMode]="'force'"
                         [headerHeight]="50"
                         [footerHeight]="50"
                         [rowHeight]="'auto'"
-                        [rows]="rows"
-                        [externalPaging]="true"
-                        [count]="totalCount"
                         [limit]="5"
-                        [loadingIndicator]="loading"
-                        (page)='getMoreRecords($event)'
-                        [offset]="currentPage">
+                        (activate)="onActivate($event)"
+                        (select)='onSelect($event)'>
 
                     <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList"  [resizeable]="false" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)" >
 

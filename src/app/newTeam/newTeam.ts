@@ -32,6 +32,10 @@ export class NewTeamComponent {
     teamdata : any;
     editOrNew : string = 'new';
     errorMap : any;
+    athleteListArr : any;
+    coachListArr : any;
+    allArrList : any;
+    selected = [];
 
     constructor(private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar){
 
@@ -47,7 +51,9 @@ export class NewTeamComponent {
         console.log('this.param' , this.param);
         this.teamdata = {
             name : '',
-            location : ''
+            location : '',
+            maxAthelte : 5,
+            maxCoach : 5
         };
         if(this.param.teamlId){
             this.editOrNew = 'edit';
@@ -66,6 +72,8 @@ export class NewTeamComponent {
             'assets/data/newTeam/coach.json',
             'assets/data/event/eventList.json'
         ];
+
+        this.allArrList = ['athleteListArr', 'coachListArr'];
 
         this.metaColumnList = [
             {
@@ -166,6 +174,9 @@ export class NewTeamComponent {
 
     athleteDetailTabChange(){
         console.log(this.selectedTabIndx);
+        console.log(this.allArrList[this.selectedTabIndx]);
+        console.log(this[this.allArrList[this.selectedTabIndx]]);
+
         var init = {
             offset : 0
         };
@@ -175,9 +186,16 @@ export class NewTeamComponent {
             "filters":[]
         };
         this.getColumnList();
-        if(this.editOrNew == 'edit'){
-            this.getMoreRecords(init);
+        if(typeof this[this.allArrList[this.selectedTabIndx]] == 'undefined'){
+            if(this.editOrNew == 'edit'){
+                this.getMoreRecords(init);
+            }
         }
+        else {
+            console.log('in else partttt');
+            this.rows =  this[this.allArrList[this.selectedTabIndx]]
+        }
+
     }
 
     getColumnList(){
@@ -185,24 +203,16 @@ export class NewTeamComponent {
         console.log('this.columnList', this.columnList);
     }
 
-    //pagination Event
     getMoreRecords(event) {
-        event.offset = event.offset+1;
-        this.filterQuery.index =(event.offset-1)*this.filterQuery.limit;
-        this.drawAgain = false;
         this.fetch((data) => {
-            const start = this.filterQuery.index;
-            const end = start + this.filterQuery.limit;
-            this.totalCount = data.length;
-            for (let i = start; i < end; i++) {
-                if(data[i]){
-                    data[i]['setindex'] = i+1;
-                }
-            }
+            var i = 1;
             this.rows = [];
-            var rec = JSON.parse(JSON.stringify(data));
-            this.rows = rec.splice(start, end);
-            this.drawAgain = true;
+            for(let obj of data){
+                obj['setindex'] = i;
+                this.rows.push(obj);
+                i++;
+            }
+            this[this.allArrList[this.selectedTabIndx]] = JSON.parse(JSON.stringify(this.rows));
         });
     }
 
@@ -210,13 +220,13 @@ export class NewTeamComponent {
     deleteAction_list(res){
         var afterDelete =  JSON.parse(JSON.stringify(this.rows));
         afterDelete.splice(res-1,1);
-        this.totalCount = afterDelete.length;
+       // this.totalCount = afterDelete.length;
         this.rows = [];
         for(let i=0; i < afterDelete.length; i++ ){
             afterDelete[i]['setindex'] = i+1;
             this.rows.push( afterDelete[i]);
         }
-
+        this[this.allArrList[this.selectedTabIndx]] = JSON.parse(JSON.stringify(this.rows));
         console.log('  this.rows' ,   this.rows)
     }
 
@@ -265,7 +275,9 @@ export class NewTeamComponent {
                 list['setindex'] = this.rows.length + 1;
                 this.rows.push(list);
             }
-            this.totalCount = this.rows.length;
+            this[this.allArrList[this.selectedTabIndx]] = JSON.parse(JSON.stringify(this.rows));
+
+            // this.totalCount = this.rows.length;
             console.log('addAction..' ,   this.rows)
         }
     }
@@ -285,6 +297,7 @@ export class NewTeamComponent {
     validation_saveTeam(vCode){
         this.errorMap = new MapService();
         var regexp_empty = new RegExp(REGEX.replaceEmpty);
+        var regexp_number = new RegExp(REGEX.number);
         this.teamdata.name = this.teamdata.name.replace(regexp_empty , '');
         this.teamdata.location = this.teamdata.location.replace(regexp_empty, '');
 
@@ -295,8 +308,23 @@ export class NewTeamComponent {
         if(!this.teamdata.location || this.teamdata.location == ''){
             this.errorMap.put("teamLocation",MESSAGES.msg["ERR9"]);
         }
-
-        console.log('this.teamdata', this.teamdata);
+        if(!this.teamdata.maxAthelte || this.teamdata.maxAthelte == '' || !regexp_number.test(this.teamdata.maxAthelte)){
+            this.errorMap.put("maxAthelte",MESSAGES.msg["ERR11"]);
+        }
+        else {
+            console.log('loggini', parseInt(this.teamdata.maxAthelte) > this.athleteListArr.length, this.teamdata.maxAthelte, this.athleteListArr.length)
+            if(typeof this.athleteListArr != 'undefined' && parseInt(this.teamdata.maxAthelte) < this.athleteListArr.length){
+                this.errorMap.put("athleteListLonger",MESSAGES.msg["ERR12"]);
+            }
+        }
+        if(!this.teamdata.maxCoach || this.teamdata.maxCoach == '' || !regexp_number.test(this.teamdata.maxCoach)){
+            this.errorMap.put("maxCoach",MESSAGES.msg["ERR11"]);
+        }
+        else {
+            if(typeof this.coachListArr != 'undefined' && parseInt(this.teamdata.maxCoach) < this.coachListArr.length){
+                this.errorMap.put("coachlistLonger",MESSAGES.msg["ERR13"]);
+            }
+        }
 
         if(this.errorMap.isEmpty()){
             return true;
@@ -312,6 +340,17 @@ export class NewTeamComponent {
 
     setDynamicClass(prm){
         return prm;
+    }
+
+    onSelect({ selected }) {
+        console.log('Select Event', selected, this.selected);
+
+        this.selected.splice(0, this.selected.length);
+        this.selected.push(...selected);
+    }
+
+    onActivate(event) {
+        console.log('Activate Event', event);
     }
 
 

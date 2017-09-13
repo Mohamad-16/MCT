@@ -8,6 +8,7 @@ import { trigger,state,style,transition,animate,keyframes } from '@angular/anima
 import {FileReaderEvent} from "../interface/fileReader.interface";
 import * as $ from "jquery";
 import * as moment from 'moment';
+import {MdSnackBar} from '@angular/material';
 
 @Component({
     selector: 'setting',
@@ -56,7 +57,13 @@ export class SettingComponent {
     clubLogo : any;
     content : any;
 
-    constructor(private router: Router , private cd: ChangeDetectorRef) {
+    fileTypes_music : any = ['mp3'];
+    fileTypes_doc : any = ['pdf'];
+    fileType_logo : any = ["jpg","gif","bmp","png","jpeg"];
+    clubInfo : any;
+    selected = [];
+
+    constructor(private router: Router , private cd: ChangeDetectorRef, public snackBar: MdSnackBar) {
       //  this.fetch((data) => { this.rows = data; });
         this.errorMap = new MapService();
         this.content = `<p>My HTML</p>`;
@@ -68,6 +75,13 @@ export class SettingComponent {
 
     ngOnInit(){
 
+        this.clubInfo = {
+            clubname : 'Outlaws Edge',
+            abn : '99 106 378 741 ',
+            contact : '03 9729 4539',
+            web : 'http://www.outlawsedge.com',
+            address : '11 Ricdanic Drive,Bayswater,VIC 3153'
+        }
 
         this.metaJsonfile = [
             'assets/data/location/locationList.json',
@@ -241,7 +255,9 @@ export class SettingComponent {
 
     onChangeTab(){
         this.openRightContainer = false;
+        this.currentPage = 0;
         this.cIndex = '';
+        this.rowList_musicDoc = [];
         if(this.selectedTabIndx != 3){
             this.columnList = this.globalColumnList[this.selectedTabIndx]['list'];
             this.getInitialData((data) => {
@@ -261,7 +277,13 @@ export class SettingComponent {
 
 
         console.log('this.rows', this.rows);
-        $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
+        setTimeout(()=>{
+            var myDom = $('material-datepicker .datepicker');
+            if(!myDom.hasClass( "dtePicIconClr" )){
+                myDom.append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-5"></span>');
+            }
+        }, 100)
+       // $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
     }
 
     viewDetail(){
@@ -294,7 +316,7 @@ export class SettingComponent {
     }
 
     ngAfterViewInit(){
-        $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
+        this.appendDatePickerIcon();
     }
 
     fileUpload1(res){
@@ -387,7 +409,7 @@ export class SettingComponent {
         else {
 
         }
-
+        this.appendDatePickerIcon();
         console.log(this.music_datas , this.document_datas, this.location_datas);
     }
 
@@ -413,17 +435,19 @@ export class SettingComponent {
     }
 
     saveLoaction(){
-        console.log('this.cIndex', this.cIndex);
-        if(this.cIndex || this.cIndex == 0){
-            console.log('this.location_datas' , this.location_datas);
-            this.rows[this.cIndex] = this.location_datas;
-            this.updateMainTable();
-        }
-        else {
+        console.log('this.cIndex', this.cIndex, typeof this.cIndex);
+        if(typeof this.cIndex == 'string' ){
             this.location_datas['setindex'] = this.rows.length + 1;
             this.location_datas['id'] = 'L00' + (this.rows.length + 1);
             this.location_datas['cDate'] = moment().format('DD MMM YYYY');
             this.rows.push(this.location_datas);
+            console.log('added as new reccc', this.rows)
+            this.updateMainTable();
+        }
+        else {
+            console.log('this.location_datas' , this.location_datas);
+            this.rows[this.cIndex] = this.location_datas;
+            this.updateMainTable();
         }
 
 
@@ -436,24 +460,25 @@ export class SettingComponent {
     }
 
     saveDocument(){
-        if(this.cIndex || this.cIndex == 0){
-
-            console.log('this.cIndex - > true..', this.document_datas , this.cIndex);
-            this.rows[this.cIndex] = this.document_datas;
-            this.updateMainTable();
-        }
-        else {
+        if(typeof this.cIndex == 'string' ){
             console.log('!this.cIndex', this.cIndex , this.rowList_musicDoc);
             for(let list of this.rowList_musicDoc){
                 list['setindex'] = this.rows.length + 1;
                 list['id'] = 'D00' + (this.rows.length + 1);
                 list['cDate'] = moment().format('DD MMM YYYY');
                 this.rows.push(list);
+                this.updateMainTable();
             }
+        }
+        else {
+
+            console.log('this.cIndex - > true..', this.document_datas , this.cIndex);
+            this.rows[this.cIndex] = this.document_datas;
+            this.updateMainTable();
         }
 
 
-        this.location_datas = {
+        this.document_datas = {
             name : "",
             cDate : new Date(),
             id : ""
@@ -462,22 +487,27 @@ export class SettingComponent {
 
     saveMusic(){
         console.log('saveMusic In');
-        if(this.cIndex || this.cIndex == 0){
-
-            console.log('musiccc else', this.music_datas , this.cIndex);
-            this.rows[this.cIndex] = this.music_datas;
-            this.updateMainTable();
-        }
-        else {
+        if(typeof this.cIndex == 'string' ){
             console.log('musiccc', this.cIndex);
             for(let list of this.rowList_musicDoc){
                 list['setindex'] = this.rows.length + 1;
                 list['id'] = 'D00' + (this.rows.length + 1);
                 list['cDate'] = moment().format('DD MMM YYYY');
                 this.rows.push(list);
+                this.updateMainTable();
             }
-
         }
+        else {
+            console.log('musiccc else', this.music_datas , this.cIndex);
+            this.rows[this.cIndex] = this.music_datas;
+            this.updateMainTable();
+        }
+
+        this.music_datas = {
+            fileName : '',
+            cDate : new Date(),
+            isShared : false
+        };
 
     }
 
@@ -487,6 +517,7 @@ export class SettingComponent {
         this.rows = [];
         this.rows = copyRow;
         this.cIndex = '';
+        this.rowList_musicDoc = [];
     }
 
     cancelfun(){
@@ -519,11 +550,40 @@ export class SettingComponent {
             }
         }
 
-
+        console.log('this.errorMap', this.errorMap);
         if(this.errorMap.isEmpty()){
             return true;
         }else{
             return false;
         }
+    }
+
+    appendDatePickerIcon(){
+        setTimeout(()=>{
+            var myDom = $('material-datepicker .datepicker');
+            if(!myDom.hasClass( "dtePicIconClr" )){
+                myDom.append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-5"></span>');
+            }
+        }, 100)
+    }
+
+    updateClubInfo(){
+        this.snackBar.open(MESSAGES.msg["ERR15"],'', {
+            duration: 1500
+        });
+    }
+
+    onSelect({ selected }) {
+        console.log('Select Event', selected, this.selected);
+
+        this.selected.splice(0, this.selected.length);
+        this.selected.push(...selected);
+    }
+
+    onActivate(event) {
+        console.log('Activate Event', event);
+    }
+    onChange(event: any): void {
+        this.currentPage = event.offset;
     }
 }

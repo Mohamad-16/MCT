@@ -568,6 +568,9 @@ i.fa {
 .width100 {
   width : 100% !important;
 }
+.width-100-px {
+  width : 100px !important;
+}
 .width75 {
   width : 75% !important;
 }
@@ -1147,7 +1150,7 @@ input.datepicker__input {
   transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s
 }
 
-.athletedetailContainerr , .exportDialougeContainer {
+.athletedetailContainerr , .exportDialougeContainer , .custom-frm-control {
   input.datepicker__input {
     display: block;
     width: 100%;

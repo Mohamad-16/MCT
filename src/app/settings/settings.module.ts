@@ -9,8 +9,8 @@ import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { FormsModule } from '@angular/forms';
 import { SettingComponent } from './settings';
 import { SettingRoutes } from './seeting.routing';
-window['CKEDITOR_BASEPATH'] = '//cdn.ckeditor.com/4.6.0/full/'
-import { CKEditorModule } from 'ng2-ckeditor';
+//window['CKEDITOR_BASEPATH'] = '//cdn.ckeditor.com/4.6.0/full/'
+//import { CKEditorModule } from 'ng2-ckeditor';
 
 @NgModule({
     imports: [
@@ -28,8 +28,7 @@ import { CKEditorModule } from 'ng2-ckeditor';
         FormsModule,
         MdTooltipModule,
         DatepickerModule,
-        MdCheckboxModule,
-        CKEditorModule
+        MdCheckboxModule
     ],
     declarations: [ SettingComponent ]
 })

@@ -51,6 +51,10 @@
                             [footerHeight]="50"
                             [rowHeight]="'auto'"
                             [limit]="10"
+                            [offset]="currentPage"
+                            (select)='onSelect($event)'
+                            (activate)="onActivate($event)"
+                            (page)="onChange($event)"
                     >
                         <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList"  [resizeable]="false" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)">
 
@@ -92,7 +96,7 @@
                         <span class="lineH-2">Club Info </span>
                         <span class="pull-right">
                              <!--<button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25 " (click)="cancelfun()">Cancel</button>-->
-                            <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15" (click)="savefun()">Update</button>
+                            <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15" (click)="updateClubInfo()">Update</button>
                         </span>
                     </div>
                     <div class="col-md-12 mtb15 ptb15">
@@ -100,9 +104,12 @@
                             <div class="col-md-6">
                                 <div class="form-group pos-rel">
                                     <label class="dis-block">Logo</label>
-                                    <img class="logoImg mr15" *ngIf="clubLogo" [src]="clubLogo" >
-                                    <img class="logoImg mr15" *ngIf="!clubLogo" src="../../assets/svgIcons/clubLogoIcon.svg">
-                                    <fileUpload1 (emitfun)="fileUpload_clubLogo($event ,res)">
+                                    <span *ngIf="clubLogo">
+                                        <!--<a href="javascript:void(0);"><i class="fa fa-times-circle"></i></a>-->
+                                        <img class="logoImg mr15" [src]="clubLogo" >
+                                    </span>
+                                        <img class="logoImg mr15" *ngIf="!clubLogo" src="../../assets/svgIcons/clubLogoIcon.svg">
+                                    <fileUpload1 (emitfun)="fileUpload_clubLogo($event ,res)"  [filetypes]="fileType_logo">
                                         <span class="pos-absolute btm-0 link-click">Change</span>
                                     </fileUpload1>
 
@@ -113,13 +120,13 @@
                            <div class="col-md-6">
                                <div class="form-group">
                                    <label>Name of the Insured Organization</label>
-                                   <input type="text" class="form-control">
+                                   <input type="text" [(ngModel)]="clubInfo.clubname" class="form-control">
                                </div>
                            </div>
                            <div class="col-md-6">
                                <div class="form-group">
                                    <label>ABN</label>
-                                   <input type="text" class="form-control">
+                                   <input type="text" [(ngModel)]="clubInfo.abn" class="form-control">
                                </div>
                            </div>
                         </div>
@@ -127,13 +134,13 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Club Contact</label>
-                                    <input type="text" class="form-control">
+                                    <input type="text" [(ngModel)]="clubInfo.contact" class="form-control">
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Website</label>
-                                    <input type="text" class="form-control">
+                                    <input type="text" [(ngModel)]="clubInfo.web" class="form-control">
                                 </div>
                             </div>
                         </div>
@@ -141,20 +148,19 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Club Address</label>
-                                    <textarea  class="form-control height-90"></textarea>
+                                    <textarea  class="form-control height-90" [(ngModel)]="clubInfo.address"></textarea>
                                 </div>
                             </div>
                         </div>
-                        <div class="row">
+                      <!--  <div class="row">
                             <ckeditor [(ngModel)]="content" debounce="500">
                                 <p>Hello <strong>world</strong></p>
                             </ckeditor>
-                            check meee...
-                        </div>
+                        </div>-->
                     </div>
                 </div>
             </div>
-            <div class="col-md-6 pr0">
+            <div class="col-md-6 pr0 custom-frm-control">
                 <div class="row mlr0 brdr-ccc-1" *ngIf="selectedTabIndx == 0 && openRightContainer">
                    <!-- [@doAnimation]='state'-->
                     <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
@@ -233,7 +239,7 @@
                     </div>
                     <div class="col-md-12">
                         <div class="row">
-                            <fileUpload1 (emitfun)="fileUpload1($event ,res)">
+                            <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="fileTypes_doc">
                                 <button class="font-13 btn-primaryClr btn-basic mtb13 ptb5  plr25 mlr15">+ Upload Files</button>
                             </fileUpload1>
                             <span class="text-danger" *ngIf="errorMap.get('emptyArr')!=null">{{errorMap.get('emptyArr')}}</span>
@@ -247,6 +253,8 @@
                                     [footerHeight]="50"
                                     [rowHeight]="'auto'"
                                     [limit]="5"
+                                    [offset]="currentPage"
+                                    (select)='onSelect($event)'
                             >
                                 <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList_musicDoc, let rowIndex = index"  [resizeable]="false" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)">
 
@@ -320,7 +328,7 @@
                     </div>
                     <div class="col-md-12">
                         <div class="row">
-                            <fileUpload1 (emitfun)="fileUpload1($event ,res)">
+                            <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="fileTypes_music">
                                 <button class="font-13 btn-primaryClr btn-basic mtb13 ptb5  plr25 mlr15">+ Upload Files</button>
                             </fileUpload1>
                             <span class="text-danger" *ngIf="errorMap.get('emptyArr')!=null">{{errorMap.get('emptyArr')}}</span>

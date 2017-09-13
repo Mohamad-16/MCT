@@ -81,16 +81,16 @@ export class JazzDialogComponent {
         }
     ];
     selectedOption : number;
-    buttonText : string = 'Download';
+    buttonText : string = 'Export';
     constructor(public dialogRef: MdDialogRef <JazzDialogComponent> ,  public snackBar: MdSnackBar ) {}
 
     onExprtTabChange(){
         console.log(this.selectedTabIndx)
         if(this.selectedTabIndx == 1){
-            this.buttonText = 'Generate';
+            this.buttonText = 'Download';
         }
         else {
-            this.buttonText = 'Download';
+            this.buttonText = 'Export';
         }
     }
 
