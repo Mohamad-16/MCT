@@ -29,21 +29,6 @@
                                 <span class="text-danger" *ngIf="errorMap.get('teamName')!=null">{{errorMap.get('teamName')}}</span>
                             </div>
                         </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-4">
-                            <div class="form-group">
-                                <label>Location</label>
-                                <select class="form-control" [(ngModel)]="teamdata.location">
-                                    <option value="''" selected>Select a location</option>
-                                    <option *ngFor="let lList of locationListArr" [value]="lList.id">{{lList.name}}</option>
-                                </select>
-                                <span class="text-danger" *ngIf="errorMap.get('teamLocation')!=null">{{errorMap.get('teamLocation')}}</span>
-                            </div>
-                        </div>
-
-                    </div>
-                    <div class="row">
                         <div class="col-md-2 ">
                             <div class="form-group">
                                 <label>Maximum athlete</label>
@@ -58,6 +43,19 @@
                                 <span class="text-danger" *ngIf="errorMap.get('maxCoach')!=null">{{errorMap.get('maxCoach')}}</span>
                             </div>
                         </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Location</label>
+                                <select class="form-control" [(ngModel)]="teamdata.location">
+                                    <option value="''" selected>Select a location</option>
+                                    <option *ngFor="let lList of locationListArr" [value]="lList.id">{{lList.name}}</option>
+                                </select>
+                                <span class="text-danger" *ngIf="errorMap.get('teamLocation')!=null">{{errorMap.get('teamLocation')}}</span>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
                 <div class="col-md-12">
