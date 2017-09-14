@@ -11,7 +11,7 @@
                     </md-tab>
                     <md-tab>
                         <ng-template md-tab-label>
-                            Documnets
+                            Documents
                         </ng-template>
                     </md-tab>
                     <md-tab>
@@ -62,7 +62,7 @@
                             <ng-template let-row="row" let-i="index" let-value="value" ngx-datatable-cell-template *ngIf="list?.key != 'deleteAction' && list?.key != 'sharedStatus' && list?.key != 'cDate'">
                                 <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
                                     <span *ngIf="list.key != 'id'">{{row[list.key]}}</span>
-                                    <span *ngIf="list.key == 'id'" class="link-click" (click)="toShowRightContainer(row , row['setindex']);trysetActive($event)">{{row[list.key]}}</span>
+                                    <span *ngIf="list.key == 'id'" class="link-click {{row[list.key]}}" (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row[list.key])">{{row[list.key]}}</span>
                                 </div>
                             </ng-template>
 
@@ -162,7 +162,7 @@
                 </div>
             </div>
             <div class="col-md-6 pr0 custom-frm-control">
-                <div class="row mlr0 brdr-ccc-1 max-height-400px" *ngIf="selectedTabIndx == 0 && openRightContainer">
+                <div class="row mlr0 brdr-ccc-1 custom-height" *ngIf="selectedTabIndx == 0 && openRightContainer">
                    <!-- [@doAnimation]='state'-->
                     <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
                         <span class="lineH-2">Location <span *ngIf="location_datas.id"> : # {{location_datas.id}}</span></span>
@@ -197,7 +197,7 @@
                         </div>
                     </div>
                 </div >
-                <div class="row mlr0 brdr-ccc-1 max-height-400px" *ngIf="selectedTabIndx == 1 && openRightContainer">
+                <div class="row mlr0 brdr-ccc-1 custom-height" *ngIf="selectedTabIndx == 1 && openRightContainer">
                    <!-- [@doAnimation]='state'-->
                     <span *ngIf="!isNewDoc">
                     <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
@@ -290,7 +290,7 @@
                     </div>
                         </span>
                 </div>
-                <div class="row mlr0 brdr-ccc-1 max-height-400px" *ngIf="selectedTabIndx == 2 && openRightContainer">
+                <div class="row mlr0 brdr-ccc-1 custom-height" *ngIf="selectedTabIndx == 2 && openRightContainer">
                     <!-- [@doAnimation]='state'-->
                     <span *ngIf="!isNewDoc">
                         <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">

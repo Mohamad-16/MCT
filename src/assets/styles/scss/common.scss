@@ -940,6 +940,9 @@ label {
 .ngx-datatable.material.single-selection .datatable-body-row.active, .ngx-datatable.material.single-selection .datatable-body-row.active .datatable-row-group, .ngx-datatable.material.multi-selection .datatable-body-row.active, .ngx-datatable.material.multi-selection .datatable-body-row.active .datatable-row-group {
   background: rgba(0,0,0,.1) !important;
 }
+.highlightRow-custom {
+  background: rgba(0,0,0,.1) !important;
+}
 
 .ngx-datatable.material {
   margin: 0px !important;

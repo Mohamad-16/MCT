@@ -565,6 +565,8 @@ export class SettingComponent {
             if(!myDom.hasClass( "dtePicIconClr" )){
                 myDom.append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-5"></span>');
             }
+            var leftpanHeight = $('.tab-container').height();
+            $('.custom-height').css({height:leftpanHeight+"px"})
         }, 100)
     }
 
@@ -588,7 +590,10 @@ export class SettingComponent {
         this.currentPage = event.offset;
     }
 
-    trysetActive(e){
+    trysetActive(e, ids){
         console.log('trysetActive',e);
+       // e.css({'background': 'red'});
+        $(".datatable-row-center.datatable-row-group").removeClass('highlightRow-custom');
+        $(".link-click."+ids).parent().parent().parent().parent().addClass('highlightRow-custom');
     }
 }
