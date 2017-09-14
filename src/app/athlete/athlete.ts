@@ -261,6 +261,8 @@ export class AthleteComponent {
     }
 
     ngAfterViewInit(){
+        $('.mat-list-item').removeClass('open');  // remoce active class
+        $('.athelete_state').addClass('open');  // set active route class
         $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
     }
 

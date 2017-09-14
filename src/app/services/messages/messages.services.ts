@@ -15,6 +15,7 @@ export const MESSAGES = {
         "ERR13" : "* coach limit exceded, Please remove from cocah list or increase the maximum coach limit.",
         "ERR14" : "Invalid file format.",
         "ERR15" : "Successfully Updated.",
+        "ERR16" : "File size shouldn't greater than 5MB",
         "copyMailIds" : "Email ids are copied.",
         "sele_athlete" : "Please select a athlete.",
         "sele_coach" : "Please select a coach.",

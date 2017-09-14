@@ -583,6 +583,9 @@ i.fa {
 .max-width90 {
   max-width : 90% !important;
 }
+.max-height-400px {
+  min-height : 400px !important;
+}
 .height-90 {
   height: 90px !important;
 }
@@ -790,6 +793,10 @@ a.noHover:hover {
   border: 1px solid $primary-text-pink;
   background-color: $primary-text-pink;
 }
+.btn-deleteClr {
+  border: 1px solid #f7727d;
+  background-color: #f7727d;
+}
 .btn-basic {
   border-radius: 15px;
   color: rgb(255, 255, 255);
@@ -845,6 +852,7 @@ a.noHover:hover {
 .clr-00-Opcty5{
   color: rgba(0,0,0,0.5);
 }
+
 .clr-blck-opcty7{
   color: rgba(0,0,0,0.7);
 }
@@ -928,6 +936,11 @@ label {
   background-color: red !important;
 }
 
+/**set selected row active**/
+.ngx-datatable.material.single-selection .datatable-body-row.active, .ngx-datatable.material.single-selection .datatable-body-row.active .datatable-row-group, .ngx-datatable.material.multi-selection .datatable-body-row.active, .ngx-datatable.material.multi-selection .datatable-body-row.active .datatable-row-group {
+  background: rgba(0,0,0,.1) !important;
+}
+
 .ngx-datatable.material {
   margin: 0px !important;
   .datatable-header {
@@ -939,7 +952,12 @@ label {
     }
   }
   .datatable-body {
+
     .datatable-row-wrapper {
+
+      .datatable-body-row active {
+        background: rgba(0,0,0,.1) !important;
+      }
 
       &:not(:last-child){
         border-bottom: 1px solid rgba(204, 204, 204, 0.5);
@@ -1257,6 +1275,7 @@ input.datepicker__input {
   color: rgb(255, 255, 255);
   font-size: 12px;
 }
+
 
 .datepicker-component{
   .label-datepicker {

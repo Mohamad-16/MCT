@@ -58,7 +58,7 @@ export class SettingComponent {
     content : any;
 
     fileTypes_music : any = ['mp3'];
-    fileTypes_doc : any = ['pdf'];
+    fileTypes_doc : any = ['pdf', 'doc'];
     fileType_logo : any = ["jpg","gif","bmp","png","jpeg"];
     clubInfo : any;
     selected = [];
@@ -118,11 +118,11 @@ export class SettingComponent {
                         label: 'Created On',
                         key:'cDate'
                     },
-                    {
+                   /* {
                         label: 'Action',
                         key:'deleteAction',
                         dynamicClass : 'width60px'
-                    }
+                    }*/
                 ],
             },
             {
@@ -150,11 +150,11 @@ export class SettingComponent {
                         label: 'Uploaded On',
                         key:'cDate'
                     },
-                    {
+                   /* {
                         label: 'Action',
                         key:'deleteAction',
                         dynamicClass : 'width60px'
-                    }
+                    }*/
                 ]
             },
             {
@@ -182,11 +182,11 @@ export class SettingComponent {
                         label: 'Uploaded On',
                         key:'cDate'
                     },
-                    {
+                  /*  {
                         label: 'Action',
                         key:'deleteAction',
                         dynamicClass : 'width60px'
-                    }
+                    }*/
                 ]
             }
         ];
@@ -299,6 +299,7 @@ export class SettingComponent {
             afterDelete[i]['setindex'] = i+1;
             this.rows.push( afterDelete[i]);
         }
+        this.toShowRightContainer('new');
     }
 
     delete_musicDoc(res){
@@ -342,7 +343,7 @@ export class SettingComponent {
 
     }
 
-    toShowRightContainer(obj, index){
+    toShowRightContainer(obj, index?:any){
         console.log(obj , index);
         this.openRightContainer = true;
         this.isNewDoc = obj == 'new' ? true : false;
@@ -585,5 +586,9 @@ export class SettingComponent {
     }
     onChange(event: any): void {
         this.currentPage = event.offset;
+    }
+
+    trysetActive(e){
+        console.log('trysetActive',e);
     }
 }

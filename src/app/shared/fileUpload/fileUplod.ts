@@ -27,14 +27,22 @@ export class fileUpload1  {
       //  console.log('event changeee...', event);
         if(typeof this.filetypes != 'undefined' && this.filetypes.length > 0) {
             var ext = this.getExtension(event.target.files[0].name);
+            var fileSize = event.target.files[0].size / 1048576;
             if(ext){
-                if(this.filetypes.indexOf(ext)!=-1){
-                    this.emitfun.emit(event);
-                }else{
+                if(this.filetypes.indexOf(ext.toLowerCase())==-1){
                     this.snackBar.open(MESSAGES.msg["ERR14"],'', {
                         duration: 1500
                     });
+                }else if(fileSize > 5){
+                    this.snackBar.open(MESSAGES.msg["ERR16"],'', {
+                        duration: 1500
+                    });
                 }
+                else {
+                    this.emitfun.emit(event);
+                }
+
+
             }
         }
         else {
