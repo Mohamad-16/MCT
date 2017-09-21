@@ -9,7 +9,13 @@
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="stylesheet" href="assets/vendor/pace/themes/green/pace-theme-flash.css"/>
   <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,700|Material+Icons" rel="stylesheet">
-
+  <script src="https://www.gstatic.com/charts/loader.js"></script>
+  <script>
+      // !important: You want to give this variable(var googleLoaded = false;). This is used to run multiple chart in your jade.
+      var googleLoaded = false;
+      // !important: Define which chart packages to preload.Because this package uses ChartWrappers you can use any chart type that Google supports, but if it // isn't loaded it will load it on demand.
+      var googleChartsPackagesToLoad = ['geochart'];
+  </script>
 
   <style type="text/css">
     .pace .pace-activity {top: 70px;} .pace .pace-progress-inner {box-shadow: none;}

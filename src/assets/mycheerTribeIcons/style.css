@@ -1,10 +1,10 @@
 @font-face {
   font-family: 'icomoon';
-  src:  url('fonts/icomoon.eot?jczl99');
-  src:  url('fonts/icomoon.eot?jczl99#iefix') format('embedded-opentype'),
-    url('fonts/icomoon.ttf?jczl99') format('truetype'),
-    url('fonts/icomoon.woff?jczl99') format('woff'),
-    url('fonts/icomoon.svg?jczl99#icomoon') format('svg');
+  src:  url('fonts/icomoon.eot?mrjsc2');
+  src:  url('fonts/icomoon.eot?mrjsc2#iefix') format('embedded-opentype'),
+    url('fonts/icomoon.ttf?mrjsc2') format('truetype'),
+    url('fonts/icomoon.woff?mrjsc2') format('woff'),
+    url('fonts/icomoon.svg?mrjsc2#icomoon') format('svg');
   font-weight: normal;
   font-style: normal;
 }
@@ -24,6 +24,16 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+.micondash_athlete1:before {
+  content: "\e90c";
+}
+.micondash_athlete2:before {
+  content: "\e90d";
+  color: #7f7f7f;
+}
+.micondash_coach:before {
+  content: "\e90e";
+}
 .miconcloseX:before {
   content: "\e908";
 }

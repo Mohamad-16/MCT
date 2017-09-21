@@ -1,12 +1,14 @@
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { MdIconModule, MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule, MdMenuModule } from '@angular/material';
+import {MdTabsModule ,  MdIconModule, MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule, MdMenuModule, MdTooltipModule
+    , MdCheckboxModule} from '@angular/material';
 import { FlexLayoutModule } from '@angular/flex-layout';
-
+import {CoreModule} from 'app/core.module';
 import { ChartsModule } from 'ng2-charts/ng2-charts';
+import { DatepickerModule } from 'angular2-material-datepicker';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
-
+import { FormsModule } from '@angular/forms';
 import { DashboardComponent } from './dashboard.component';
 import { DashboardRoutes } from './dashboard.routing';
 
@@ -15,14 +17,17 @@ import { DashboardRoutes } from './dashboard.routing';
     CommonModule,
     RouterModule.forChild(DashboardRoutes),
     MdIconModule,
-    MdCardModule,
+    MdCardModule,MdTabsModule,MdCheckboxModule,
     MdButtonModule,
     MdListModule,
     MdProgressBarModule,
     MdMenuModule,
     ChartsModule,
     NgxDatatableModule,
-    FlexLayoutModule
+    FlexLayoutModule,
+    CoreModule,
+    DatepickerModule,
+    FormsModule
   ],
   declarations: [ DashboardComponent ]
 })

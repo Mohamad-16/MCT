@@ -323,6 +323,9 @@ i.fa {
 .pad7{
   padding:7px !important;
 }
+.pad8{
+  padding:8px !important;
+}
 .pad10{
   padding:10px !important;
 }
@@ -451,6 +454,10 @@ i.fa {
   padding-top: 20px !important;
   padding-bottom: 20px !important;
 }
+.ptb25{
+  padding-top: 25px !important;
+  padding-bottom: 25px !important;
+}
 .ptb30 {
   padding-top: 30px !important;
   padding-bottom: 30px !important;
@@ -529,6 +536,13 @@ i.fa {
   padding: 6px 6px !important;
 }
 
+.pad-1-12 {
+  padding: 1px 12px !important;
+}
+.pad-1-15 {
+  padding: 1px 15px !important;
+}
+
 .txtCenter {
   text-align: center;
 }
@@ -558,6 +572,9 @@ i.fa {
 }
 .width60px {
   width: 60px !important;
+}
+.height25px {
+  height: 25px !important;
 }
 .height66px {
   height: 66px !important;
@@ -711,8 +728,17 @@ i.fa {
 .text-center {
   text-align: center !important;
 }
+.text-trans-upper {
+  text-transform: uppercase;
+}
 .lineH-2 {
   line-height: 2 !important;
+}
+.lineH-3 {
+  line-height: 3 !important;
+}
+.lineH-5 {
+  line-height: 5 !important;
 }
 /*******************Display css ends****************************/
 /*******************color  css ****************************/
@@ -741,8 +767,20 @@ a.noHover:hover {
 .font-15 {
   font-size: 15px !important;
 }
+.font-16 {
+  font-size: 16px !important;
+}
+.font-20 {
+  font-size: 20px !important;
+}
+.font-64 {
+  font-size: 64px !important;
+}
 .font-w-500 {
   font-weight: 500 !important;
+}
+.font-w-300 {
+  font-weight: 300 !important;
 }
 .opacity-5{
   opacity: 0.5 !important;
@@ -768,8 +806,14 @@ a.noHover:hover {
 .brdr-top-ccc-1 {
   border-top: 1px solid #ccc;
 }
+.brdr-rds-11 {
+  border-radius: 11px;
+}
 .brdr-rds-15 {
   border-radius: 15px;
+}
+.brdr-rds-4 {
+  border-radius: 4px;
 }
 .brdr-primary-btn {
   border: 1px solid #e1e1e1;
@@ -852,12 +896,22 @@ a.noHover:hover {
 .clr-00-Opcty5{
   color: rgba(0,0,0,0.5);
 }
+.clr-00-Opcty4{
+  color: rgba(0,0,0,0.4);
+}
+
+.clr-00-Opcty56{
+  color: rgba(0,0,0,0.56);
+}
 
 .clr-blck-opcty7{
   color: rgba(0,0,0,0.7);
 }
 .clr-blck-opcty087 {
   color: rgba(0,0,0,0.87);
+}
+.clr-00-8 {
+  color: rgba(0,0,0,0.8);
 }
 
 
@@ -1376,6 +1430,21 @@ input.datepicker__input {
     font-size: 13px;
     font-weight: 400;
   }
+}
+
+.form-control-duplicate {
+  min-width: 100px;
+  height: 34px;
+  padding: 6px 12px;
+  font-size: 14px;
+  line-height: 1.42857143;
+  color: #555;
+  background-color: #fff;
+  background-image: none;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075);
+  transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
 }
 
 .formStatus {
