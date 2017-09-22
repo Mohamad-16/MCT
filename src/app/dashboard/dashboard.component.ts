@@ -14,7 +14,7 @@ export class DashboardComponent {
   rows = [];
   selectedTabIndx : number = 0;
   currentSession : string = '';
-  currentDateTime : any = new Date();
+  currentDateTime : any;
     public line_ChartData = [
         ['Year', 'Sales', 'Expenses'],
         ['2004', 1000, 400],
@@ -72,6 +72,7 @@ export class DashboardComponent {
   }
 
   findTime(){
+      this.currentDateTime = new Date();
       var today = new Date()
       var curHr = today.getHours();
         console.log('curHr' , curHr);
