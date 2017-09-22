@@ -17,7 +17,6 @@ import { AuthLayoutComponent } from './layouts/auth/auth-layout.component';
 import { SharedModule } from './shared/shared.module';
 import {TopNav} from './topNav/topNav';
 
-import {GoogleChart} from 'angular2-google-chart/directives/angular2-google-chart.directive';
 
 // services.
 import {AuthServiceCheck} from './services/authService';

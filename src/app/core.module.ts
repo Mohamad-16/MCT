@@ -26,7 +26,7 @@ import {NewlocationModel, NewlocationComponent} from "./shared/dialouges/new_loc
 import {AddAthleteModel , AddAthleteModelDialoueComponet} from './shared/addAthlete/addAthleteDialouge';
 import {AddCoachModel , AddCoachModelDialoueComponet} from './shared/addCoach/addCoachDialouge';
 import {fileUpload1} from './shared/fileUpload/fileUplod';
-import {GoogleChart} from 'angular2-google-chart/directives/angular2-google-chart.directive';
+
 
 //pipes
 import {TimeFormatterPipe} from "./pipes/dateFormette.pipe";
