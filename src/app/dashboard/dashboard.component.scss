@@ -36,6 +36,12 @@
   height: 50px;
   border-radius: 50%;
 }
+.userImg-47-47{
+  object-fit: cover;
+  width: 47px;
+  height: 47px;
+  border-radius: 50%;
+}
 .eventIcon {
   width: 35px;
   height: 33px;
@@ -76,4 +82,19 @@
 .box-shadow-1 {
   box-shadow: 0 2px 1px -2px rgba(0,0,0,.2), 0 2px 2px 0 rgba(0, 0, 0, 0), 0 1px 5px 0 rgba(0,0,0,.12);
 
+}
+
+.feedsTab {
+  .write-new {
+    border-radius: 0 0 4px 4px;
+    border: 1px solid rgb(225, 225, 225);
+    background-color: rgb(231, 231, 255);
+  }
+  .bg-f1efff{
+    background-color: #f1efff;
+  }
+}
+
+.bg-f9f9fe {
+  background-color: #f9f9fe;
 }

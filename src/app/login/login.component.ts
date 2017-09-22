@@ -50,6 +50,7 @@ export class LoginComponent {
             this.errorMap = new MapService();
             if(this.login.emailId == 'test@gmail.com' && this.login.pwd == '1234'){
                 localStorage.setItem('mct_auth', 'as584ndfrfm7esqxie013');
+                localStorage.setItem('mct_userName', 'test');
                 this.router.navigate(['/home']);
             }
             else {

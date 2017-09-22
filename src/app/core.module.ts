@@ -30,6 +30,7 @@ import {fileUpload1} from './shared/fileUpload/fileUplod';
 
 //pipes
 import {TimeFormatterPipe} from "./pipes/dateFormette.pipe";
+import {TimeAgoPipe} from "./pipes/timeAgo";
 
 
 @NgModule({
@@ -58,13 +59,13 @@ import {TimeFormatterPipe} from "./pipes/dateFormette.pipe";
         GenerateDialoueComponet , GenerateModel , NewFamilyModel , NewFamilyModelDialoueComponet, NewTeamModel, NewTeamModelDialoueComponet,
         NewClassModel, NewClassModelDialoueComponet , NewFamily2Model , NewFamily2ModelDialoueComponet , AbsenceReqModel , ApprovRejComponent,
         NewlocationModel, NewlocationComponent , AddAthleteModel , AddAthleteModelDialoueComponet, AddCoachModel , AddCoachModelDialoueComponet,
-        fileUpload1, TimeFormatterPipe],
+        fileUpload1, TimeFormatterPipe , TimeAgoPipe ],
 
     declarations: [ ExportFile , JazzDialogComponent , ExportinjuryComp , ExportFileInjury, ConfirmDeleteModel, ConfirmDeleteComponent,
         GenerateDialoueComponet , GenerateModel , NewFamilyModel , NewFamilyModelDialoueComponet ,NewTeamModel, NewTeamModelDialoueComponet,
         NewClassModel, NewClassModelDialoueComponet , NewFamily2Model , NewFamily2ModelDialoueComponet , AbsenceReqModel , ApprovRejComponent ,
         NewlocationModel, NewlocationComponent, AddAthleteModel , AddAthleteModelDialoueComponet, AddCoachModel , AddCoachModelDialoueComponet,
-        fileUpload1, TimeFormatterPipe],
+        fileUpload1, TimeFormatterPipe , TimeAgoPipe ],
 
 
     entryComponents: [JazzDialogComponent , ExportinjuryComp , ConfirmDeleteComponent , GenerateDialoueComponet,

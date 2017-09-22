@@ -539,13 +539,13 @@
                     </div>
                 </div>
                 <div class="row mlr0" *ngIf="selectedTabIndx == 1">
-                    <div class="col-md-12 brdr-black-1">
+                    <div class="col-md-12 brdr-black-1 feedsTab">
                         <div class="row bg-header-detail pad15 clr-000 font-16 text-center">
                            <ul class="li-inline">
                                <li>
                                    <input type="text" class="form-control-duplicate" placeholder="search">
                                </li>
-                               <li>
+                               <li class="pl15">
                                        <span class="dis-inline Show label-datepicker font-13">Show</span>
                                        <select class="form-control-duplicate dis-inline">
                                            <option>Club Feeds</option>
@@ -553,7 +553,7 @@
                                            <option>Coach Feeds</option>
                                        </select>
                                </li>
-                               <li>
+                               <li class="pl15">
                                    <span class="dis-inline Show label-datepicker font-13">Sort by</span>
                                    <select class="form-control-duplicate dis-inline">
                                        <option>Latest First</option>
@@ -563,6 +563,82 @@
                                    </select>
                                </li>
                            </ul>
+                        </div>
+                        <div class="row pad15 clr-000 font-16">
+                                <div class="col-md-8 col-md-offset-2">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="brdr-black-1 pad15 brdr-bottom-0">
+                                                <p class="font-13 clr-00-Opcty54">Write your description here</p>
+                                            </div>
+                                            <div class="brdr-black-1 write-new plr0">
+                                                <ul class="li-inline font-13 clr-blck-opcty6 mtb0 plr0 dis-inline-blk bg-f1efff">
+                                                    <li class="brdr-right-black-1 ptb5 plr15">
+                                                        <span class="miconlinkIcon pr5"></span>
+                                                        Link</li>
+                                                    <li class="plr15 brdr-right-black-1 ptb5">
+                                                        <span class="miconuploadImg pr5"></span>
+                                                        Upload Image</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- feed list-->
+                                    <div class="row mtb15 mlr0 brdr-black-1" *ngFor="let list of feedListDate; let feedIndex = index">
+                                        <!-- feed creater -->
+                                        <div class="col-md-12 bg-header-detail ptb10 ">
+                                            <div class="dis-table-cell vAlign-top">
+                                                <img class="userImg-47-47" src="../../assets/cheerTribeImages/noImgIcon.png">
+                                            </div>
+                                            <div class="dis-table-cell font-13 pl10">
+                                                <p class="clr-blck-opcty087 mb5">{{list.createrName}} <span class="clr-blck-opcty6 font-w-300">{{list.feedOn}} on club feeds</span></p>
+                                                <p class="clr-00-Opcty4 mb5">{{list.cDate | askmeTime}} </p>
+                                            </div>
+                                        </div>
+                                        <!-- feed content-->
+                                        <div class="col-md-12 feedContent font-13 clr-blck-opcty087 mtb15">
+                                            <p>{{list.content}}
+                                            </p>
+                                            <p class="linkUrl">https://www.youtube.com/watch?v=XIxvjqFqcOM</p>
+                                        </div>
+                                        <!-- comment starts-->
+                                        <div class="col-md-12 feedComments brdr-top-black-1 bg-f9f9fe" >
+                                            <p class="font-13 clr-blck-opcty6 ptb15 mtb0" *ngIf="list.comments.length">{{list?.comments?.length}} Comments</p>
+                                            <p class="font-13 clr-blck-opcty6 ptb15 mtb0" *ngIf="!list.comments.length">0 Comments</p>
+                                            <div class="row">
+                                                <!-- add new comment -->
+                                                <div class="col-md-12 mb15">
+                                                    <div class="dis-table-cell vAlign-top">
+                                                        <img class="userImg-47-47" src="../../assets/cheerTribeImages/noImgIcon.png">
+                                                    </div>
+                                                    <div class="dis-table-cell font-13 pl10 width100">
+                                                        <textarea class="form-control" [(ngModel)]="userComment[feedIndex]"></textarea>
+                                                        <span class="text-danger" *ngIf="errorMap.get('commentBox')!=null">{{errorMap.get('commentBox')}}</span>
+                                                    </div>
+                                                    <div class="pull-right mt10">
+                                                        <button class="btn-myCheer-save ptb5 plr20" (click)="addMyComment(list, feedIndex)">Post Comment</button>
+                                                    </div>
+                                                </div>
+                                                <!-- comment lists-->
+                                                <div class="col-md-12 mb15" *ngFor="let clist of list.comments">
+                                                    <div class="dis-table-cell vAlign-top">
+                                                        <img class="userImg-47-47" src="../../assets/cheerTribeImages/noImgIcon.png">
+                                                    </div>
+                                                    <div class="dis-table-cell font-13 pl10 clr-blck-opcty087">
+                                                        <p class=" mb5 opacity-87 clr-primary text-trans-capatlize">{{clist.commenterName}} </p>
+                                                        <p class="mb5">{{clist.content}} </p>
+                                                        <p class="clr-00-Opcty4 mb5">{{clist.cDate | askmeTime}} </p>
+                                                    </div>
+                                                </div>
+                                                <!-- view more-->
+                                                <div class="col-md-12 pad10 primaryBg clr-fff font-13" *ngIf="list.comments.length > 2">
+                                                        <span class="pull-right txt-dec-underline">View more comments</span>
+                                                    </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
                         </div>
                     </div>
                 </div>

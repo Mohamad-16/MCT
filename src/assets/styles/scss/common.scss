@@ -496,6 +496,9 @@ i.fa {
 .pr0{
   padding-right: 0px !important;
 }
+.pr5{
+  padding-right: 5px !important;
+}
 .pr10{
   padding-right: 10px !important;
 }
@@ -551,6 +554,9 @@ i.fa {
 }
 .txt-dec-none {
   text-decoration: none !important;
+}
+.txt-dec-underline {
+  text-decoration: underline !important;
 }
 .pull-right {
   float: right;
@@ -734,6 +740,9 @@ i.fa {
 .text-trans-upper {
   text-transform: uppercase;
 }
+.text-trans-capatlize {
+  text-transform: capitalize;
+}
 .lineH-2 {
   line-height: 2 !important;
 }
@@ -788,6 +797,9 @@ a.noHover:hover {
 .opacity-5{
   opacity: 0.5 !important;
 }
+.opacity-87{
+  opacity: 0.87 !important;
+}
 /*******************font css ends****************************/
 
 /*******************border css****************************/
@@ -801,7 +813,13 @@ a.noHover:hover {
   border-bottom: 1px solid rgba(0,0,0,.1);
 }
 .brdr-top-black-1 {
-  border-bottom: 1px solid rgba(0,0,0,.1);
+  border-top: 1px solid rgba(0,0,0,.1);
+}
+.brdr-right-black-1 {
+  border-right: 1px solid rgba(0,0,0,.1);
+}
+.brdr-left-black-1 {
+  border-left: 1px solid rgba(0,0,0,.1);
 }
 .brdr-black-1 {
   border: 1px solid rgba(0,0,0,.1);
@@ -911,8 +929,17 @@ a.noHover:hover {
   color: rgba(0,0,0,0.4);
 }
 
+
+.clr-00-Opcty54{
+  color: rgba(0,0,0,0.54);
+}
+
 .clr-00-Opcty56{
   color: rgba(0,0,0,0.56);
+}
+
+.clr-blck-opcty6{
+  color: rgba(0,0,0,0.6);
 }
 
 .clr-blck-opcty7{

@@ -2,6 +2,11 @@ import { Component } from '@angular/core';
 import * as $ from "jquery";
 import * as moment from "moment";
 import _date = moment.unitOfTime._date;
+import {REGEX} from "../services/regx.service";
+import {MESSAGES} from "../services/messages/messages.services";
+import {MapService} from '../services/errMapServices/errMapService';
+
+
 
 
 @Component({
@@ -12,16 +17,12 @@ import _date = moment.unitOfTime._date;
 export class DashboardComponent {
 
   rows = [];
-  selectedTabIndx : number = 0;
+    errorMap : any;
+  feedListDate : any
+  selectedTabIndx : number = 1;
+  currentUrl : string = ''
   currentSession : string = '';
   currentDateTime : any;
-    public line_ChartData = [
-        ['Year', 'Sales', 'Expenses'],
-        ['2004', 1000, 400],
-        ['2005', 1170, 460],
-        ['2006', 660, 1120],
-        ['2007', 1030, 540]];
-
     globalChartOptions: any = {
         responsive: true,
         legend: {
@@ -30,12 +31,6 @@ export class DashboardComponent {
         }
     };
 
-    pieChartLabels: string[] = ['Download Sales', 'In-Store Sales', 'Mail Sales'];
-    pieChartData: number[] = [300, 500, 100];
-    pieChartType = 'pie';
-    doughnutChartColors: any[] = [{
-        backgroundColor: ['#f44336', '#3f51b5', '#ffeb3b', '#4caf50', '#2196f']
-    }];
     appUsersChartColors: any[] = [{
         backgroundColor: ['#7ee4d6', '#fcbbc1', '#a7adff']
     }];
@@ -51,8 +46,6 @@ export class DashboardComponent {
     appUsersChartData: number[] = [120, 23, 2];
     activNInactivChartData: number[] = [120, 23];
     locationWiseChartData: number[] = [88, 40];
-    doughnutChartLabels: string[] = ['Download Sales', 'In-Store Sales', 'Mail-Order Sales'];
-    doughnutChartData: number[] = [350, 450, 100];
     doughnutChartType = 'doughnut';
     doughnutOptions: any = Object.assign({
         elements: {
@@ -62,13 +55,19 @@ export class DashboardComponent {
         }
     }, this.globalChartOptions);
 
+    // feed starts
+    userComment : any = [];
+    // feed ends
+
 
   constructor() {
+      this.errorMap = new MapService();
     this.fetch((data) => { this.rows = data; });
   }
 
   ngOnInit(){
       this.findTime();
+      this.onChangeTab();
   }
 
   findTime(){
@@ -88,21 +87,50 @@ export class DashboardComponent {
 
     onChangeTab(){
         $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
+    if(this.selectedTabIndx == 0) {
+
+    } else if(this.selectedTabIndx == 1){
+        this.currentUrl = "assets/data/dashboard/feedlist.json"
+        this.fetch((data) => { this.feedListDate = data;
+            console.log('feedListDate' , this.feedListDate);
+        });
+
     }
+  }
 
   // project table
   fetch(cb) {
     const req = new XMLHttpRequest();
-    req.open('GET', `assets/data/projects.json`);
+    req.open('GET', this.currentUrl);
     req.onload = () => {
       cb(JSON.parse(req.response));
     };
-    req.send();
+
+    if(this.currentUrl) {
+        req.send();
+    }
+
   }
 
+    addMyComment(obj , indx){
+        var regexp_empty = new RegExp(REGEX.replaceEmpty);
+        this.userComment[indx] = this.userComment[indx].replace(regexp_empty , '');
+        if(!this.userComment[indx] || this.userComment[indx] == '' ) {
+            this.errorMap.put("commentBox",MESSAGES.msg["ERR17"]);
+        }
+        else {
+            let cmtObj = {
+                commenterName : localStorage.getItem('mct_userName'),
+                content : this.userComment[indx],
+                cDate : new Date(),
+                commentId : obj.feedId + obj.comments.length
+            }
+            obj.comments.unshift(cmtObj);
+            this.userComment[indx] = '';
+        }
+    }
+
     ngAfterViewInit(){
-      /*let lHeight =   $('.loction-container').outerHeight();
-      $('.QkAcess-container').css({'height': lHeight+'px'});*/
       $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
   }
 }
