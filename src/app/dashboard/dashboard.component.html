@@ -94,12 +94,33 @@
                     <!-- Overall statistics starts -->
                     <div class="col-md-12 bg-header-detail brdr-black-1 ptb5 mt15 brdr-bottom-0">
                         <div class="row">
-                            <div class="col-md-6 lineH-2 clr-000 font-16">
+                            <div class="col-md-4 lineH-2 clr-000 font-16">
                                 Overall statistics
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-md-8">
                                 <div class="row mlr0">
-                                    <div class="col-xs-5 col-lg-5 col-md-5 plr0 text-center">
+                                    <ul class="li-inline pull-right">
+                                        <li class="pr15">
+                                            <div class=" datepicker-component">
+                                                <span class="label-datepicker pr15">From</span>
+                                                <div class="dtePickAndIcon dis-inline">
+                                                    <material-datepicker  [placeholder] = "''"></material-datepicker>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class=" datepicker-component">
+                                                <span class="label-datepicker pr15">To</span>
+                                                <div class="dtePickAndIcon dis-inline">
+                                                    <material-datepicker [placeholder] = "''"></material-datepicker>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15">Go</button>
+                                        </li>
+                                    </ul>
+                                    <!--<div class="col-xs-5 col-lg-5 col-md-5 plr0 text-center">
                                         <div class=" datepicker-component">
                                             <span class="label-datepicker pr15">From</span>
                                             <div class="dtePickAndIcon dis-inline">
@@ -117,7 +138,7 @@
                                     </div>
                                     <div class="col-xs-2 col-lg-2 col-md-2 plr0 text-center">
                                         <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15">Go</button>
-                                    </div>
+                                    </div>-->
                                 </div>
                             </div>
                         </div>
