@@ -102,7 +102,7 @@
                                     <ul class="li-inline pull-right">
                                         <li class="pr15">
                                             <div class=" datepicker-component">
-                                                <span class="label-datepicker pr15">From</span>
+                                                <span class="label-datepicker pr15 font-13">From</span>
                                                 <div class="dtePickAndIcon dis-inline">
                                                     <material-datepicker  [placeholder] = "''"></material-datepicker>
                                                 </div>
@@ -110,7 +110,7 @@
                                         </li>
                                         <li>
                                             <div class=" datepicker-component">
-                                                <span class="label-datepicker pr15">To</span>
+                                                <span class="label-datepicker pr15 font-13">To</span>
                                                 <div class="dtePickAndIcon dis-inline">
                                                     <material-datepicker [placeholder] = "''"></material-datepicker>
                                                 </div>
@@ -227,7 +227,7 @@
                                     </div>
                                     <div class="col-md-6">
                                         <div class="pull-right">
-                                            <span class="label-datepicker pr15 dis-inline">Location</span>
+                                            <span class="label-datepicker pr15 dis-inline font-13">Location</span>
                                             <select class="form-control-duplicate dis-inline">
                                                 <option>Melbourne</option>
                                                 <option>sydney</option>
@@ -254,7 +254,7 @@
                                             <div class="col-md-6">
                                                 <p>
                                                     <!-- height25px pad-1-12-->
-                                                    <span class="label-datepicker pr15 dis-inline">Class Name / ID</span>
+                                                    <span class="label-datepicker pr15 dis-inline font-13">Class Name / ID</span>
                                                     <select class="form-control-duplicate dis-inline">
                                                         <option>Class Name / ID</option>
                                                     </select>
@@ -395,7 +395,7 @@
                                     </div>
                                     <div class="col-md-4 pad8">
                                         <div class="form-group mtb0 pull-right mr15">
-                                            <span class="dis-inline Show label-datepicker">Show</span>
+                                            <span class="dis-inline Show label-datepicker font-13">Show</span>
                                             <select class="form-control-duplicate dis-inline">
                                                 <option>All</option>
                                                 <option>Coach</option>
@@ -503,7 +503,7 @@
                                     </div>
                                     <div class="col-md-4 pad8">
                                         <div class="form-group mtb0 pull-right mr15">
-                                            <span class="dis-inline Show label-datepicker">Show</span>
+                                            <span class="dis-inline Show label-datepicker font-13">Show</span>
                                             <select class="form-control-duplicate dis-inline">
                                                 <option>All</option>
                                                 <option>Coach</option>
@@ -535,6 +535,34 @@
                                     </div>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mlr0" *ngIf="selectedTabIndx == 1">
+                    <div class="col-md-12 brdr-black-1">
+                        <div class="row bg-header-detail pad15 clr-000 font-16 text-center">
+                           <ul class="li-inline">
+                               <li>
+                                   <input type="text" class="form-control-duplicate" placeholder="search">
+                               </li>
+                               <li>
+                                       <span class="dis-inline Show label-datepicker font-13">Show</span>
+                                       <select class="form-control-duplicate dis-inline">
+                                           <option>Club Feeds</option>
+                                           <option>Team Feeds</option>
+                                           <option>Coach Feeds</option>
+                                       </select>
+                               </li>
+                               <li>
+                                   <span class="dis-inline Show label-datepicker font-13">Sort by</span>
+                                   <select class="form-control-duplicate dis-inline">
+                                       <option>Latest First</option>
+                                       <option>Last Week</option>
+                                       <option>Last Month</option>
+                                       <option>Past 6 Month</option>
+                                   </select>
+                               </li>
+                           </ul>
                         </div>
                     </div>
                 </div>
