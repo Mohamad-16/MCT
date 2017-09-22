@@ -3,7 +3,7 @@
     <div class="row mlr0 bg-fff">
         <div class="col-md-12 ">
             <div class="row greetin-row mlr0 ptb15">
-                Good Morning! Tuesday, 23 Jan 2017
+                {{currentSession}}! {{currentDateTime | timeForamter : 'dashboard'}}
             </div>
             <div class="col-md-12 tab-container plr0">
                 <md-tab-group (selectChange)="onChangeTab()" [(selectedIndex)]="selectedTabIndx">

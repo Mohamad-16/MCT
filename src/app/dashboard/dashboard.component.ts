@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
 import * as $ from "jquery";
+import * as moment from "moment";
+import _date = moment.unitOfTime._date;
 
 
 @Component({
@@ -11,6 +13,8 @@ export class DashboardComponent {
 
   rows = [];
   selectedTabIndx : number = 0;
+  currentSession : string = '';
+  currentDateTime : any = new Date();
     public line_ChartData = [
         ['Year', 'Sales', 'Expenses'],
         ['2004', 1000, 400],
@@ -58,8 +62,26 @@ export class DashboardComponent {
         }
     }, this.globalChartOptions);
 
+
   constructor() {
     this.fetch((data) => { this.rows = data; });
+  }
+
+  ngOnInit(){
+      this.findTime();
+  }
+
+  findTime(){
+      var today = new Date()
+      var curHr = today.getHours();
+        console.log('curHr' , curHr);
+      if (curHr < 12) {
+          this.currentSession = 'Good Morning'
+      } else if (curHr < 18) {
+          this.currentSession = 'Good Afternoon';
+      } else {
+          this.currentSession = 'Good Evening';
+      }
   }
 
 

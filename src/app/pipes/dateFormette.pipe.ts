@@ -27,6 +27,9 @@ export class TimeFormatterPipe implements PipeTransform {
                 return moment(obj).format('DD MMM YYYY');
                 //return moment(obj).format("ddd, hA");
             }
+            else if(format == 'dashboard'){
+                return moment(obj).format('dddd, DD MMM YYYY');
+            }
         }
     }
 
