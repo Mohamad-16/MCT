@@ -677,6 +677,9 @@ i.fa {
 .rit-15px {
   right: 15px !important;
 }
+.rit-25px {
+  right: 25px !important;
+}
 .rit-30px {
   right: 30px !important;
 }
@@ -813,7 +816,7 @@ a.noHover:hover {
   border-radius: 15px;
 }
 .brdr-rds-4 {
-  border-radius: 4px;
+  border-radius: 4px !important;
 }
 .brdr-primary-btn {
   border: 1px solid #e1e1e1;
@@ -825,6 +828,14 @@ a.noHover:hover {
 
 .brdr-rds-50 {
   border-radius: 50%;
+}
+
+.brdr-top-0 {
+  border-top : 0px !important;
+}
+
+.brdr-bottom-0 {
+  border-bottom: 0px !important;
 }
 
 /*******************border css ends****************************/
@@ -918,6 +929,9 @@ a.noHover:hover {
 
 .clr-fff {
   color: #fff !important;
+}
+.clr-fff-9 {
+  color: rgba(255,255,255,0.9) !important;
 }
 .clr-000 {
   color: #000000 !important;

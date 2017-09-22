@@ -64,7 +64,7 @@ export class DashboardComponent {
 
 
     onChangeTab(){
-
+        $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
     }
 
   // project table
@@ -78,7 +78,8 @@ export class DashboardComponent {
   }
 
     ngAfterViewInit(){
-      let lHeight =   $('.loction-container').outerHeight();
-      $('.QkAcess-container').css({'height': lHeight+'px'});
+      /*let lHeight =   $('.loction-container').outerHeight();
+      $('.QkAcess-container').css({'height': lHeight+'px'});*/
+      $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
   }
 }

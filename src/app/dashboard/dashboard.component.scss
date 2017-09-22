@@ -36,3 +36,44 @@
   height: 50px;
   border-radius: 50%;
 }
+.eventIcon {
+  width: 35px;
+  height: 33px;
+  object-fit: cover;
+}
+
+.tagText {
+  font-size: 13px;
+  border: 1px solid #ccc;
+  padding: 5px 10px;
+  margin-right: 10px;
+  border-radius: 4px;
+  text-transform: capitalize;
+  display: inline-block;
+  margin: 5px;
+  min-width: 100px;
+  text-align: center;
+  opacity: 0.87;
+  color: #000000;
+}
+
+.qckAcss-bg-violet1 {
+  background-color: #8ea1ff;
+}
+.qckAcss-bg-meroun {
+  background-color: #ff9187;
+}
+.qckAcss-bg-pink {
+  background-color: #d2adec;
+}
+.qckAcss-bg-green {
+  background-color: #1ccfc0;
+}
+.pad-07rem-1rem {
+  padding: .7rem 1rem !important;
+}
+
+.box-shadow-1 {
+  box-shadow: 0 2px 1px -2px rgba(0,0,0,.2), 0 2px 2px 0 rgba(0, 0, 0, 0), 0 1px 5px 0 rgba(0,0,0,.12);
+
+}
