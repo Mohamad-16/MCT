@@ -17,6 +17,8 @@ export const MESSAGES = {
         "ERR15" : "Successfully Updated.",
         "ERR16" : "File size shouldn't greater than 5MB",
         "ERR17" : "Comment is mandatory",
+        "ERR18" : "Description is mandatory",
+        "ERR19" : "URL is not vaild",
         "copyMailIds" : "Email ids are copied.",
         "sele_athlete" : "Please select a athlete.",
         "sele_coach" : "Please select a coach.",

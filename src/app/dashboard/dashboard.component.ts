@@ -5,7 +5,7 @@ import _date = moment.unitOfTime._date;
 import {REGEX} from "../services/regx.service";
 import {MESSAGES} from "../services/messages/messages.services";
 import {MapService} from '../services/errMapServices/errMapService';
-
+import * as _ from 'underscore';
 
 
 
@@ -18,8 +18,9 @@ export class DashboardComponent {
 
   rows = [];
     errorMap : any;
-  feedListDate : any
-  selectedTabIndx : number = 1;
+  feedListDate : any;
+  pollListDate : any;
+  selectedTabIndx : number = 2;
   currentUrl : string = ''
   currentSession : string = '';
   currentDateTime : any;
@@ -90,11 +91,35 @@ export class DashboardComponent {
     if(this.selectedTabIndx == 0) {
 
     } else if(this.selectedTabIndx == 1){
-        this.currentUrl = "assets/data/dashboard/feedlist.json"
-        this.fetch((data) => { this.feedListDate = data;
+        this.currentUrl = "assets/data/dashboard/feedlist.json";
+        this.fetch((data) => {
+            for(var list of data){
+                if(list.sharedTo.length > 0){
+                    list['toTooltip'] =  _.pluck(list.sharedTo, 'name').toString();
+                }
+            }
+            setTimeout(()=>{
+                this.feedListDate = data;
+            }, 100)
             console.log('feedListDate' , this.feedListDate);
         });
 
+    }
+    else if(this.selectedTabIndx == 2){
+        this.currentUrl = "assets/data/dashboard/polllist.json";
+        this.fetch((data) => {
+
+            for(let obj of data){
+                for(var opt of obj.options){
+                    opt['percentage_calc'] = Math.round((opt.count/obj.responceAudience)*100)+'%'
+                }
+            }
+
+            setTimeout(()=>{
+                this.pollListDate = data;
+            }, 100)
+            console.log('pollListDate' , this.pollListDate);
+        });
     }
   }
 
@@ -129,6 +154,16 @@ export class DashboardComponent {
             this.userComment[indx] = '';
         }
     }
+
+    upadateFeed(res){
+        console.log('upadateFeed' , res);
+        // settingup the tooltip.
+        if(res.sharedTo.length > 0){
+            res['toTooltip'] =  _.pluck(res.sharedTo, 'name').toString();
+        }
+        this.feedListDate.unshift(res);
+    }
+
 
     ngAfterViewInit(){
       $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');

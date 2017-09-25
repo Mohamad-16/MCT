@@ -542,11 +542,12 @@
                     <div class="col-md-12 brdr-black-1 feedsTab">
                         <div class="row bg-header-detail pad15 clr-000 font-16 text-center">
                            <ul class="li-inline">
-                               <li>
+                               <li class="pos-rel">
                                    <input type="text" class="form-control-duplicate" placeholder="search">
+                                   <i class="fa fa-search pos-absolute rit-15px btm-10 clr-ccced0" aria-hidden="true"></i>
                                </li>
                                <li class="pl15">
-                                       <span class="dis-inline Show label-datepicker font-13">Show</span>
+                                       <span class="dis-inline Show label-datepicker font-13 pr10">Show</span>
                                        <select class="form-control-duplicate dis-inline">
                                            <option>Club Feeds</option>
                                            <option>Team Feeds</option>
@@ -554,7 +555,7 @@
                                        </select>
                                </li>
                                <li class="pl15">
-                                   <span class="dis-inline Show label-datepicker font-13">Sort by</span>
+                                   <span class="dis-inline Show label-datepicker font-13 pr10">Sort by</span>
                                    <select class="form-control-duplicate dis-inline">
                                        <option>Latest First</option>
                                        <option>Last Week</option>
@@ -567,21 +568,23 @@
                         <div class="row pad15 clr-000 font-16">
                                 <div class="col-md-8 col-md-offset-2">
                                     <div class="row">
-                                        <div class="col-md-12">
-                                            <div class="brdr-black-1 pad15 brdr-bottom-0">
-                                                <p class="font-13 clr-00-Opcty54">Write your description here</p>
+                                        <new_feed class="cursorPt" (emitfun)="upadateFeed($event ,res)">
+                                            <div class="col-md-12">
+                                                <div class="brdr-black-1 pad15 brdr-bottom-0">
+                                                    <p class="font-13 clr-00-Opcty54">Write your description here</p>
+                                                </div>
+                                                <div class="brdr-black-1 write-new plr0">
+                                                    <ul class="li-inline font-13 clr-blck-opcty6 mtb0 plr0 dis-inline-blk bg-f1efff">
+                                                        <li class="brdr-right-black-1 ptb5 plr15">
+                                                            <span class="miconlinkIcon pr5"></span>
+                                                            Link</li>
+                                                        <li class="plr15 brdr-right-black-1 ptb5">
+                                                            <span class="miconuploadImg pr5"></span>
+                                                            Upload Image</li>
+                                                    </ul>
+                                                </div>
                                             </div>
-                                            <div class="brdr-black-1 write-new plr0">
-                                                <ul class="li-inline font-13 clr-blck-opcty6 mtb0 plr0 dis-inline-blk bg-f1efff">
-                                                    <li class="brdr-right-black-1 ptb5 plr15">
-                                                        <span class="miconlinkIcon pr5"></span>
-                                                        Link</li>
-                                                    <li class="plr15 brdr-right-black-1 ptb5">
-                                                        <span class="miconuploadImg pr5"></span>
-                                                        Upload Image</li>
-                                                </ul>
-                                            </div>
-                                        </div>
+                                        </new_feed>
                                     </div>
                                     <!-- feed list-->
                                     <div class="row mtb15 mlr0 brdr-black-1" *ngFor="let list of feedListDate; let feedIndex = index">
@@ -591,15 +594,23 @@
                                                 <img class="userImg-47-47" src="../../assets/cheerTribeImages/noImgIcon.png">
                                             </div>
                                             <div class="dis-table-cell font-13 pl10">
-                                                <p class="clr-blck-opcty087 mb5">{{list.createrName}} <span class="clr-blck-opcty6 font-w-300">{{list.feedOn}} on club feeds</span></p>
+                                                <p class="clr-blck-opcty087 mb5 text text-trans-capatlize">{{list.createrName}} <span class="clr-blck-opcty6 font-w-300"> posted on {{list.feedOn}} feeds</span></p>
                                                 <p class="clr-00-Opcty4 mb5">{{list.cDate | askmeTime}} </p>
+                                            </div>
+                                            <div class="dis-table-cell font-13 pos-absolute rit-15px top-10" *ngIf="list.feedOn == 'team'">
+                                                <button class="btn-myCheer-cancel ptb3 plr15 bg-fff" mdTooltip="{{list.toTooltip}}" [mdTooltipPosition]="'right'">Teams</button>
                                             </div>
                                         </div>
                                         <!-- feed content-->
                                         <div class="col-md-12 feedContent font-13 clr-blck-opcty087 mtb15">
-                                            <p>{{list.content}}
+                                            <p class="text-trans-capatlize">{{list.content}}
                                             </p>
-                                            <p class="linkUrl">https://www.youtube.com/watch?v=XIxvjqFqcOM</p>
+                                            <p class="linkUrl">
+                                            <a *ngFor="let link of list.links" [href]="link" class="link-click" target="_blank"> {{link}}</a>
+                                            </p>
+                                            <p *ngFor="let image of list.images">
+                                                <img class="max-width522 max-height-232px obj-fit-cover" [src]="image" src-fallback="">
+                                            </p>
                                         </div>
                                         <!-- comment starts-->
                                         <div class="col-md-12 feedComments brdr-top-black-1 bg-f9f9fe" >
@@ -639,6 +650,102 @@
                                         </div>
                                     </div>
                                 </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mlr0" *ngIf="selectedTabIndx == 2">
+                    <div class="col-md-12 brdr-black-1 feedsTab">
+                        <div class="row bg-header-detail pad15 clr-000 font-16 text-center">
+                            <ul class="li-inline">
+                                <li class="pos-rel">
+                                    <input type="text" class="form-control-duplicate" placeholder="search">
+                                    <i class="fa fa-search pos-absolute rit-15px btm-10 clr-ccced0" aria-hidden="true"></i>
+                                </li>
+                                <li class="pl15">
+                                    <span class="dis-inline Show label-datepicker font-13 pr10">Show</span>
+                                    <select class="form-control-duplicate dis-inline">
+                                        <option>Club Feeds</option>
+                                        <option>Team Feeds</option>
+                                        <option>Coach Feeds</option>
+                                    </select>
+                                </li>
+                                <li class="pl15">
+                                    <span class="dis-inline Show label-datepicker font-13 pr10">Sort by</span>
+                                    <select class="form-control-duplicate dis-inline">
+                                        <option>Latest First</option>
+                                        <option>Last Week</option>
+                                        <option>Last Month</option>
+                                        <option>Past 6 Month</option>
+                                    </select>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="row pad15 clr-000 font-16">
+                            <div class="col-md-8 col-md-offset-2">
+                                <div class="row">
+                                    <div class="col-md-12 brdr-black-1 pad15">
+                                        <p class="font-13 clr-00-Opcty54 mtb0">  Creat a New Poll </p>
+                                    </div>
+                                </div>
+                                <div class="row mtb15 brdr-black-1" *ngFor="let list of pollListDate">
+                                    <!-- poll header -->
+                                    <div class="col-md-12 bg-header-detail ptb10 ">
+                                        <div class="dis-table-cell vAlign-top">
+                                            <img class="userImg-47-47" src="../../assets/cheerTribeImages/noImgIcon.png">
+                                        </div>
+                                        <div class="dis-table-cell font-13 pl10">
+                                            <p class="clr-blck-opcty087 mb5 text text-trans-capatlize">name
+                                                <span class="clr-blck-opcty6 font-w-300"> posted this poll in Morington, Bayswater teams
+                                                </span>
+                                            </p>
+                                            <p class="clr-00-Opcty4 mb5">22/09/1991
+                                        <div class="dis-table-cell font-13 pos-absolute rit-15px top-10">
+                                            <ul class="li-inline">
+                                                <li class="plr5">
+                                                    <button class="bg-f3102c plr10 clr-fff brdr-rds-5 font-14 font-w-500 text-trans-upper brdr-0">Live</button>
+                                                </li>
+                                                <li class="plr5">
+                                                    <button>...</button>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    </div>
+                                    <div class="col-md-12 feedContent font-13 clr-blck-opcty087 mtb15 brdr-btm-black-1" >
+                                        <p class="">Who is the best coach of the year 2017 ?​​​​​​​​​​​​​​</p>
+                                    </div>
+                                    <div class="col-md-12 feedContent font-13 clr-blck-opcty087">
+                                        <div class="row ptb5" *ngFor="let option of list.options">
+                                            <div class="col-md-6">
+                                               {{option.name}}
+                                            </div>
+                                            <div class="col-md-4" mdTooltip="{{option.percentage_calc}}" [mdTooltipPosition]="'above'">
+                                                <div class="height16px width100 bg-000 pos-absolute"> </div>
+                                                <div class="height16px primaryBg pos-absolute" [ngStyle]="{width : option.percentage_calc }"> </div>
+                                                <!--<span class="height16px width90"></span>-->
+                                            </div>
+                                            <div class="col-md-1 col-md-offset-1">
+                                                <span class="bg-00-65 brdr-rds-8 font-13 clr-fff font-w-300 plr5 ptb3">
+                                                    {{option.count}}
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12 brdr-black-1 brdr-bottom-0 ptb10">
+                                                <div class="dis-inline-blk brdr-right-black-1 pr20"> Response <span class="pl10 clr-primary">92</span></div>
+                                                <div class="dis-inline-blk plr15">Total Audience <span class="plr10 clr-primary">92</span></div>
+                                            </div>
+                                            <div class="col-md-12 brdr-black-1 brdr-bottom-0 ptb10 primaryBg font-14 clr-fff font-w-500">
+                                                <img src="../../assets/cheerTribeImages/pollends.png">
+                                                <span class="pos-rel top2 left-5">Ends 22.7.2017  |  14:50</span>
+                                            </div>
+                                            <div class="col-md-12 brdr-black-1 brdr-bottom-0 ptb10 bg-000-15 font-14 clr-00-8 font-w-500">
+                                                <img src="../../assets/cheerTribeImages/pollends_black.png">
+                                                <span class="pos-rel top2 left-5">Poll Closed</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
                         </div>
                     </div>
                 </div>

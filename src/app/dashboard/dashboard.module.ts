@@ -17,7 +17,7 @@ import { DashboardRoutes } from './dashboard.routing';
     CommonModule,
     RouterModule.forChild(DashboardRoutes),
     MdIconModule,
-    MdCardModule,MdTabsModule,MdCheckboxModule,
+    MdCardModule,MdTabsModule,MdCheckboxModule,MdTooltipModule,
     MdButtonModule,
     MdListModule,
     MdProgressBarModule,
