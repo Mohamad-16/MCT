@@ -5,7 +5,11 @@
   "question" : "Who is the best coach of the year 2017 ?​​​​​​​",
   "totalAudience" : 110,
   "responceAudience" : 90,
-  "pollEnds" : "2013-10-21T13:28:06.419Z",
+  "pollEnds" : "2018-10-21T13:28:06.419Z",
+  "pollOn" : "team",
+  "responseType" : 1,
+  "pollStarts" : "2017-10-21T13:28:06.419Z",
+  "pollTo" : [],
   "options" : [
     {
     "name" : "Carol Susan",

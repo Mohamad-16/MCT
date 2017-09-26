@@ -595,7 +595,7 @@
                                             </div>
                                             <div class="dis-table-cell font-13 pl10">
                                                 <p class="clr-blck-opcty087 mb5 text text-trans-capatlize">{{list.createrName}} <span class="clr-blck-opcty6 font-w-300"> posted on {{list.feedOn}} feeds</span></p>
-                                                <p class="clr-00-Opcty4 mb5">{{list.cDate | askmeTime}} </p>
+                                                <p class="clr-00-Opcty4 mb5">{{list.cDate | timeForamter : 'dateTime'}} </p>
                                             </div>
                                             <div class="dis-table-cell font-13 pos-absolute rit-15px top-10" *ngIf="list.feedOn == 'team'">
                                                 <button class="btn-myCheer-cancel ptb3 plr15 bg-fff" mdTooltip="{{list.toTooltip}}" [mdTooltipPosition]="'right'">Teams</button>
@@ -638,7 +638,7 @@
                                                     <div class="dis-table-cell font-13 pl10 clr-blck-opcty087">
                                                         <p class=" mb5 opacity-87 clr-primary text-trans-capatlize">{{clist.commenterName}} </p>
                                                         <p class="mb5">{{clist.content}} </p>
-                                                        <p class="clr-00-Opcty4 mb5">{{clist.cDate | askmeTime}} </p>
+                                                        <p class="clr-00-Opcty4 mb5">{{clist.cDate | timeForamter : 'dateTime'}} </p>
                                                     </div>
                                                 </div>
                                                 <!-- view more-->
@@ -683,36 +683,47 @@
                         <div class="row pad15 clr-000 font-16">
                             <div class="col-md-8 col-md-offset-2">
                                 <div class="row">
-                                    <div class="col-md-12 brdr-black-1 pad15">
-                                        <p class="font-13 clr-00-Opcty54 mtb0">  Creat a New Poll </p>
-                                    </div>
+                                    <new_poll (emitfun)="callbackNewPoll($event,res)" [isEdit]="false">
+                                        <div class="col-md-12 brdr-black-1 pad15">
+                                            <p class="font-13 clr-00-Opcty54 mtb0">  Creat a New Poll </p>
+                                        </div>
+                                    </new_poll>
                                 </div>
-                                <div class="row mtb15 brdr-black-1" *ngFor="let list of pollListDate">
+                                <div class="row mtb15 brdr-black-1" *ngFor="let list of pollListDate; let listI = index">
                                     <!-- poll header -->
                                     <div class="col-md-12 bg-header-detail ptb10 ">
                                         <div class="dis-table-cell vAlign-top">
                                             <img class="userImg-47-47" src="../../assets/cheerTribeImages/noImgIcon.png">
                                         </div>
                                         <div class="dis-table-cell font-13 pl10">
-                                            <p class="clr-blck-opcty087 mb5 text text-trans-capatlize">name
+                                            <p class="clr-blck-opcty087 mb5 text text-trans-capatlize"> You
                                                 <span class="clr-blck-opcty6 font-w-300"> posted this poll in Morington, Bayswater teams
                                                 </span>
                                             </p>
-                                            <p class="clr-00-Opcty4 mb5">22/09/1991
+                                            <p class="clr-00-Opcty4 mb5">{{ list.cDate | timeForamter : 'dateTime'}}  </p>
                                         <div class="dis-table-cell font-13 pos-absolute rit-15px top-10">
                                             <ul class="li-inline">
                                                 <li class="plr5">
-                                                    <button class="bg-f3102c plr10 clr-fff brdr-rds-5 font-14 font-w-500 text-trans-upper brdr-0">Live</button>
+                                                    <button class="bg-f3102c plr10 clr-fff brdr-rds-5 font-14 font-w-500 text-trans-upper brdr-0" *ngIf="!isPollEnds(list.pollEnds)">Live</button>
+                                                    <button class=" plr10 bg-215-5 clr-blck-opcty6 brdr-rds-5 font-14 font-w-500 text-trans-upper brdr-0" *ngIf="isPollEnds(list.pollEnds)">Ended</button>
                                                 </li>
-                                                <li class="plr5">
-                                                    <button>...</button>
+                                                <li class="plr5" *ngIf="!isPollEnds(list.pollEnds)">
+                                                    <button md-icon-button [mdMenuTriggerFor]="menu">
+                                                        <img src="../../assets/cheerTribeImages/more_horizontalDots.png">
+                                                    </button>
+                                                    <md-menu #menu="mdMenu">
+                                                       <p class="pad10 brdr-btm-black-1 cursorPt" (click)="pollMarkClose(list)">Mark as Close</p>
+                                                        <new_poll (emitfun)="callbackUpdatePoll($event,res)" [editObj]="list" [isEdit]="true" [editIndex]="listI">
+                                                            <p class="pad10 mtb0 cursorPt">Edit</p>
+                                                        </new_poll>
+                                                    </md-menu>
                                                 </li>
                                             </ul>
                                         </div>
                                     </div>
                                     </div>
                                     <div class="col-md-12 feedContent font-13 clr-blck-opcty087 mtb15 brdr-btm-black-1" >
-                                        <p class="">Who is the best coach of the year 2017 ?​​​​​​​​​​​​​​</p>
+                                        <p class="">{{list.question}}​​​​​​​​​​​​​​</p>
                                     </div>
                                     <div class="col-md-12 feedContent font-13 clr-blck-opcty087">
                                         <div class="row ptb5" *ngFor="let option of list.options">
@@ -732,14 +743,14 @@
                                         </div>
                                         <div class="row">
                                             <div class="col-md-12 brdr-black-1 brdr-bottom-0 ptb10">
-                                                <div class="dis-inline-blk brdr-right-black-1 pr20"> Response <span class="pl10 clr-primary">92</span></div>
-                                                <div class="dis-inline-blk plr15">Total Audience <span class="plr10 clr-primary">92</span></div>
+                                                <div class="dis-inline-blk brdr-right-black-1 pr20"> Response <span class="pl10 clr-primary">{{list.responceAudience}}</span></div>
+                                                <div class="dis-inline-blk plr15">Total Audience <span class="plr10 clr-primary">{{list.totalAudience}}</span></div>
                                             </div>
-                                            <div class="col-md-12 brdr-black-1 brdr-bottom-0 ptb10 primaryBg font-14 clr-fff font-w-500">
+                                            <div class="col-md-12 brdr-black-1 brdr-bottom-0 ptb10 primaryBg font-14 clr-fff font-w-500" *ngIf="!isPollEnds(list.pollEnds)">
                                                 <img src="../../assets/cheerTribeImages/pollends.png">
-                                                <span class="pos-rel top2 left-5">Ends 22.7.2017  |  14:50</span>
+                                                <span class="pos-rel top2 left-5">Ends {{ list.pollEnds | timeForamter : 'customDate1'}}  |  {{ list.pollEnds | timeForamter : 'onlyTime'}}</span>
                                             </div>
-                                            <div class="col-md-12 brdr-black-1 brdr-bottom-0 ptb10 bg-000-15 font-14 clr-00-8 font-w-500">
+                                            <div class="col-md-12 brdr-black-1 brdr-bottom-0 ptb10 bg-000-15 font-14 clr-00-8 font-w-500" *ngIf="isPollEnds(list.pollEnds)">
                                                 <img src="../../assets/cheerTribeImages/pollends_black.png">
                                                 <span class="pos-rel top2 left-5">Poll Closed</span>
                                             </div>

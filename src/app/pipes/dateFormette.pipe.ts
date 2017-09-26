@@ -30,6 +30,12 @@ export class TimeFormatterPipe implements PipeTransform {
             else if(format == 'dashboard'){
                 return moment(obj).format('dddd, DD MMM YYYY');
             }
+            else if(format == 'onlyTime'){
+                return moment(obj).format('HH : mm');
+            }
+            else if(format == 'dateTime'){
+                return moment(obj).format('DD MMM YYYY HH : mm');
+            }
         }
     }
 

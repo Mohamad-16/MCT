@@ -110,7 +110,9 @@ export class DashboardComponent {
         this.fetch((data) => {
 
             for(let obj of data){
+               // obj.responceAudience = obj.responceAudience ? obj.responceAudience : 0;
                 for(var opt of obj.options){
+                    //opt.count = opt.count ? opt.count  : 0;
                     opt['percentage_calc'] = Math.round((opt.count/obj.responceAudience)*100)+'%'
                 }
             }
@@ -162,6 +164,32 @@ export class DashboardComponent {
             res['toTooltip'] =  _.pluck(res.sharedTo, 'name').toString();
         }
         this.feedListDate.unshift(res);
+    }
+
+    isPollEnds(dte){
+        if(moment(new Date()).isBefore(dte)){  // live pole
+                return false
+        }
+        else {
+            return true  // closed pole.
+        }
+    }
+
+    pollMarkClose(obj){
+        console.log('pollMarkRead' , obj);
+        obj['pollEnds'] = moment();
+    }
+
+    pollEdit(obj){
+        console.log('pollEdit' , obj);
+    }
+
+    callbackNewPoll(res){
+        console.log('callbackNewPoll', res);
+        this.pollListDate.unshift(res);
+    }
+    callbackUpdatePoll(res){
+        this.pollListDate[res.updateIndex] = res;
     }
 
 
