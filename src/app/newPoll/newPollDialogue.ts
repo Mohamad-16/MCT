@@ -130,6 +130,7 @@ export class NewPollComponent {
             this.optionsArr = this.editObj['options'];
             this.alreadySelectedItems = JSON.parse(JSON.stringify(this.polldata.pollTo));
             this.polldata.pollTo = [];
+            this.seperateTime();
         }
     }
 
@@ -248,6 +249,17 @@ export class NewPollComponent {
         this.polldata.pollStarts = moment(startDate).format();
         this.polldata.pollEnds = moment(endDate).format();
         return true;
+    }
+
+    seperateTime(){
+       /* this.pollStartDate = new Date(this.polldata['pollStarts']);
+        this.pollEndDate = new Date(this.polldata['pollEnds']);*/
+
+        this.pollStartHour = moment(this.polldata['pollStarts']).format('HH');
+        this.pollStartMin = moment(this.polldata['pollStarts']).format('MM');
+
+        this.pollEndHour = moment(this.polldata['pollEnds']).format('HH');
+        this.pollEndMin = moment(this.polldata['pollEnds']).format('MM');
     }
 
     singleToDouble(srt){
