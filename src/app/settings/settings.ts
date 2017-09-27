@@ -63,6 +63,26 @@ export class SettingComponent {
     clubInfo : any;
     selected = [];
 
+    public editor;
+    public editor_privacyPolicy = `<h3>I am Example content</h3>`;
+    public editor_absenceP = `<h3>I am Example content</h3>`;
+    public editor_aboutUs = `<h3>I am Example content</h3>`;
+    public editorOptions = {
+        placeholder: "insert content...",
+        modules: {
+            toolbar: [
+                ['bold', 'italic', 'underline', 'strike'],
+                [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+                [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
+                [{ 'color': [] }, { 'background': [] }],
+                [{ 'font': [] }],
+                [{ 'align': [] }],
+                ['link', 'image'],
+                ['clean']
+            ]
+        }
+    };
+
     constructor(private router: Router , private cd: ChangeDetectorRef, public snackBar: MdSnackBar) {
       //  this.fetch((data) => { this.rows = data; });
         this.errorMap = new MapService();
@@ -73,7 +93,35 @@ export class SettingComponent {
         this.state = (this.state === 'slideOut' ? 'slideIn' : 'slideOut');
     }
 
+
+    onEditorBlured(quill) {
+        console.log('editor blur!', quill);
+    }
+
+    onEditorFocused(quill) {
+        console.log('editor focus!', quill);
+    }
+
+    onEditorCreated(quill) {
+        this.editor = quill;
+        console.log('quill is ready! this is current quill instance object', quill);
+    }
+
+    onContentChanged({ quill, html, text }) {
+        console.log('quill content is changed!', quill, html, text);
+    }
+
     ngOnInit(){
+
+        setTimeout(() => {
+            this.editor_privacyPolicy = '<p>We collect information to provide better services to all of our users – from figuring out basic stuff like which language you speak, to more complex things like which ads you’ll find most useful,' +
+                ' the people who matter most to you online, or which YouTube videos you might like.</p>';
+            this.editor_absenceP = '<p>Excused absences are those designated by outlaws-edge law, State Board of Education policy, and Forsyth County School Board policy</p>';
+            this.editor_aboutUs = '<p>The story of Outlaws All Stars actually starts at Dancers Edge… Born from a dance school, but destined to become a home to many students,' +
+                ' coaches, and families from all over the world.</p>';
+
+            // this.editor.disable();
+        }, 2800)
 
         this.clubInfo = {
             clubname : 'Outlaws Edge',

@@ -11,6 +11,7 @@ import { SettingComponent } from './settings';
 import { SettingRoutes } from './seeting.routing';
 //window['CKEDITOR_BASEPATH'] = '//cdn.ckeditor.com/4.6.0/full/'
 //import { CKEditorModule } from 'ng2-ckeditor';
+import { QuillEditorModule } from 'ngx-quill-editor';
 
 @NgModule({
     imports: [
@@ -28,7 +29,8 @@ import { SettingRoutes } from './seeting.routing';
         FormsModule,
         MdTooltipModule,
         DatepickerModule,
-        MdCheckboxModule
+        MdCheckboxModule,
+        QuillEditorModule
     ],
     declarations: [ SettingComponent ]
 })

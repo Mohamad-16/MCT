@@ -15,61 +15,64 @@
     </div>
     <div class="row mlr0 dialouge-body mtb15">
         <div class="col-md-12">
-            <div class="row mb15">
-                <div class="col-md-12">
-                    <div class="form-group">
-                        <label>Post Description</label>
-                        <textarea class="form-control" [(ngModel)]="feedDesc"></textarea>
-                        <span class="text-danger" *ngIf="errorMap.get('feeddesc')!=null">{{errorMap.get('feeddesc')}}</span>
-                    </div>
-                </div>
-                <div class="col-md-12">
-                    <div class="form-group">
-                        <label>Link</label>
-                        <input type="text" class="form-control" [(ngModel)]="feedLink">
-                        <span class="text-danger" *ngIf="errorMap.get('validUrl')!=null">{{errorMap.get('validUrl')}}</span>
-                    </div>
-                </div>
-                <div class="col-md-12">
-                    <div class="dis-inline-blk pr15" *ngFor="let img of newFeedData.images">
-                        <img [src]="img" class="height76px width76px brdr-rds-2 obj-fit-cover">
-                    </div>
-
-                    <div class="dis-inline-blk pr15">
-                        <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="uploadFileType">
-                            <div class="width76px height76px brdr-rds-2 brdr-dotted-2px-b7b7b7 bg-ededed text-center cursorPt">
-                                <img class="pos-rel top-25"  src="../../assets/cheerTribeImages/plusIcon.png">
+            <div class="row mlr0">
+                <div class="col-md-12 brdr-black-1 ptb15">
+                    <div class="row mb15 brdr-btm-black-1 pb15">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label>Post Description</label>
+                                <textarea class="form-control" [(ngModel)]="feedDesc"></textarea>
+                                <span class="text-danger" *ngIf="errorMap.get('feeddesc')!=null">{{errorMap.get('feeddesc')}}</span>
                             </div>
-                        </fileUpload1>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label>Link</label>
+                                <input type="text" class="form-control" [(ngModel)]="feedLink">
+                                <span class="text-danger" *ngIf="errorMap.get('validUrl')!=null">{{errorMap.get('validUrl')}}</span>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="dis-inline-blk pr15" *ngFor="let img of newFeedData.images">
+                                <img [src]="img" class="height76px width76px brdr-rds-2 obj-fit-cover">
+                            </div>
+
+                            <div class="dis-inline-blk pr15">
+                                <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="uploadFileType">
+                                    <div class="width76px height76px brdr-rds-2 brdr-dotted-2px-b7b7b7 bg-ededed text-center cursorPt">
+                                        <img class="pos-rel top-25"  src="../../assets/cheerTribeImages/plusIcon.png">
+                                    </div>
+                                </fileUpload1>
+                            </div>
+
+                        </div>
                     </div>
-
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group custom-form-style">
+                                <label>Post it to</label>
+                                <select class="form-control width30-pcnt" [(ngModel)]="feedOn" (change)="onChnageFeedOn()">
+                                    <option value="team">Teams</option>
+                                    <option value="coach">Coaches</option>
+                                    <option value="club">Clubs</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <hr>
+                        </div>
+                    </div>
+                    <p class="mtb15" *ngIf="feedOn == 'team'">Select teams</p>
+                    <p class="mtb15" *ngIf="feedOn == 'coach'">Select coaches</p>
+                    <p class="mtb15" *ngIf="feedOn == 'club'">Select clubs</p>
+                    <div class="row height180px over-y custom_scrol">
+                        <!-- {{locationListArr|json}}-->
+                        <div class="col-md-4 mb5" *ngFor="let list of listArr">
+                            <md-checkbox mdRipple="false" [(ngModel)]="list.status" [disableRipple]="true" >{{list.name}}</md-checkbox>
+                        </div>
+                        <div class="text-center" *ngIf="listArr.length == 0">No records found.</div>
+                    </div>
                 </div>
-            </div>
-            <div class="row">
-               <div class="col-md-12">
-                   <div class="form-group custom-form-style">
-                       <label>Post it to</label>
-                       <select class="form-control width30-pcnt" [(ngModel)]="feedOn" (change)="onChnageFeedOn()">
-                           <option value="team">Teams</option>
-                           <option value="coach">Coaches</option>
-                           <option value="club">Clubs</option>
-                       </select>
-                   </div>
-               </div>
-                <div class="col-md-12">
-                    <hr>
-                </div>
-            </div>
-            <p class="mtb15" *ngIf="feedOn == 'team'">Select teams</p>
-            <p class="mtb15" *ngIf="feedOn == 'coach'">Select coaches</p>
-            <p class="mtb15" *ngIf="feedOn == 'club'">Select clubs</p>
-
-            <div class="row height272px over-y custom_scrol">
-                <!-- {{locationListArr|json}}-->
-                <div class="col-md-4 mb5" *ngFor="let list of listArr">
-                    <md-checkbox mdRipple="false" [(ngModel)]="list.status" [disableRipple]="true" >{{list.name}}</md-checkbox>
-                </div>
-                <div class="text-center" *ngIf="listArr.length == 0">No records found.</div>
             </div>
         </div>
     </div>

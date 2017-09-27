@@ -42,7 +42,7 @@ export class InjuryReportComponent {
             fname : 'Steve',
             lanme : 'Jone',
             dob :new Date("1991-03-25"),
-            doi : new Date("200-03-5"),
+            doi : new Date("2000-03-5"),
             age : 26,
             membershipNumber : '',
             minAge : '20',

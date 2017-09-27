@@ -167,6 +167,10 @@ i.fa {
 .mt100{
   margin-top: 100px !important;
 }
+.mtb10 {
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
 .mtb12 {
   margin-top: 12px;
   margin-bottom: 12px;
@@ -571,6 +575,9 @@ i.fa {
 .pull-left {
   float: left;
 }
+.width8px {
+  width: 8px !important;
+}
 .width66px {
   width: 66px !important;
 }
@@ -589,6 +596,9 @@ i.fa {
 .width76px {
   width: 76px !important;
 }
+.height8px {
+  height: 8px !important;
+}
 .height16px {
   height: 16px !important;
 }
@@ -600,6 +610,12 @@ i.fa {
 }
 .height76px {
   height: 76px !important;
+}
+.height180px {
+  height: 180px !important;
+}
+.height200px {
+  height: 200px !important;
 }
 .height272px {
   height: 272px !important;
@@ -625,6 +641,9 @@ i.fa {
 .width50 {
   width : 50% !important;
 }
+.min-width45px {
+  min-width : 45px;
+}
 .min-width30-pcnt {
   min-width : 30% !important;
 }
@@ -639,6 +658,12 @@ i.fa {
 }
 .max-height-400px {
   max-height : 400px !important;
+}
+.height-1 {
+  height: 1px !important;
+}
+.height-21 {
+  height: 21px !important;
 }
 .height-90 {
   height: 90px !important;
@@ -734,6 +759,13 @@ i.fa {
 }
 .left-5 {
   left: 5px !important;
+}
+
+.left-100 {
+  left: 100px !important;
+}
+.left-250 {
+  left: 250px !important;
 }
 /*******************Position css ends****************************/
 /*******************Display css ****************************/
@@ -849,6 +881,9 @@ a.noHover:hover {
 .brdr-btm-ccc-1 {
   border-bottom: 1px solid #ccc;
 }
+.brdr-top-ccc-1 {
+  border-top: 1px solid #ccc;
+}
 .brdr-ccc-1 {
   border: 1px solid #ccc;
 }
@@ -950,11 +985,17 @@ a.noHover:hover {
 .bg-ededed {
   background-color: #EDEDED !important;
 }
+.bg-4fBe0d {
+  background-color: #4FBE0D !important;
+}
 /*******************buttons css ends****************************/
 
 /*******************overflow css ****************************/
 .over-y {
   overflow-y: auto !important;
+}
+.overflow-hid {
+  overflow: hidden !important;
 }
 /*******************overflow css ends****************************/
 
@@ -1037,6 +1078,15 @@ a.noHover:hover {
 }
 .bg-header-detail {
   background-color: #f5f5f5 !important;
+}
+.bg-215-5 {
+  background-color: rgba(215, 214, 218,0.5);
+}
+.bg-f1efff{
+  background-color: #f1efff;
+}
+.bg-e8e4ff{
+  background-color: #e8e4ff;
 }
 
 .danger-clr {
@@ -1653,5 +1703,42 @@ md-option {
 .mat-autocomplete-panel::-webkit-scrollbar-thumb {
   background-color: $primary-text-pink;
   border-radius: 6px;
+}
+
+.newPoll-setpper {
+  .mycircle{
+    width: 11px;
+    height: 11px;
+    border: 2px solid rgb(0, 0, 0);
+    opacity: 0.2;
+    border-radius: 50%;
+  }
+  .active {
+    border: 2px solid rgb(79, 190, 13);
+    opacity: 0.8;
+    .mycircle {
+      width: 8px;
+      height: 8px;
+      background-color: rgb(79, 190, 13);
+      border: 1px solid rgb(79, 190, 13);
+      opacity: 0.8;
+    }
+  }
+  .parent-circle {
+    padding: 5px 0;
+    &.active {
+      padding: 5px;
+    }
+  }
+  .wizardLine1:after {
+    content: '';
+    position: absolute;
+    width: 100px;
+    background-color: #efefef;
+    height: 1px;
+    left: 20px;
+    top: 10px;
+  }
+
 }
 

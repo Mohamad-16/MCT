@@ -8,6 +8,8 @@ import { FormsModule , ReactiveFormsModule} from '@angular/forms';
 import { DatepickerModule } from 'angular2-material-datepicker';
 import { Ng2AutoCompleteModule } from 'ng2-auto-complete';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
+
+//import { ModalModule,BsDropdownModule,TooltipModule ,TimepickerModule,AlertModule,AccordionModule } from 'ng2-bootstrap';
 //import { QuillEditorModule } from 'ngx-quill-editor';
 //import { CKEditorModule } from 'ng2-ckeditor';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
@@ -27,7 +29,7 @@ import {AddAthleteModel , AddAthleteModelDialoueComponet} from './shared/addAthl
 import {AddCoachModel , AddCoachModelDialoueComponet} from './shared/addCoach/addCoachDialouge';
 import {fileUpload1} from './shared/fileUpload/fileUplod';
 import {NewFeedModel , NewFeedComponent} from './newFeed/newFeedDialogue'
-
+import {NewPollModel , NewPollComponent} from './newPoll/newPollDialogue';
 //pipes
 import {TimeFormatterPipe} from "./pipes/dateFormette.pipe";
 import {TimeAgoPipe} from "./pipes/timeAgo";
@@ -59,18 +61,19 @@ import {TimeAgoPipe} from "./pipes/timeAgo";
         GenerateDialoueComponet , GenerateModel , NewFamilyModel , NewFamilyModelDialoueComponet, NewTeamModel, NewTeamModelDialoueComponet,
         NewClassModel, NewClassModelDialoueComponet , NewFamily2Model , NewFamily2ModelDialoueComponet , AbsenceReqModel , ApprovRejComponent,
         NewlocationModel, NewlocationComponent , AddAthleteModel , AddAthleteModelDialoueComponet, AddCoachModel , AddCoachModelDialoueComponet,
-        fileUpload1, TimeFormatterPipe , TimeAgoPipe , NewFeedModel, NewFeedComponent ],
+        fileUpload1, TimeFormatterPipe , TimeAgoPipe , NewFeedModel, NewFeedComponent, NewPollModel , NewPollComponent ],
 
     declarations: [ ExportFile , JazzDialogComponent , ExportinjuryComp , ExportFileInjury, ConfirmDeleteModel, ConfirmDeleteComponent,
         GenerateDialoueComponet , GenerateModel , NewFamilyModel , NewFamilyModelDialoueComponet ,NewTeamModel, NewTeamModelDialoueComponet,
         NewClassModel, NewClassModelDialoueComponet , NewFamily2Model , NewFamily2ModelDialoueComponet , AbsenceReqModel , ApprovRejComponent ,
         NewlocationModel, NewlocationComponent, AddAthleteModel , AddAthleteModelDialoueComponet, AddCoachModel , AddCoachModelDialoueComponet,
-        fileUpload1, TimeFormatterPipe , TimeAgoPipe, NewFeedModel, NewFeedComponent ],
+        fileUpload1, TimeFormatterPipe , TimeAgoPipe, NewFeedModel, NewFeedComponent, NewPollModel , NewPollComponent ],
 
 
     entryComponents: [JazzDialogComponent , ExportinjuryComp , ConfirmDeleteComponent , GenerateDialoueComponet,
         NewFamilyModelDialoueComponet ,NewTeamModelDialoueComponet , NewClassModelDialoueComponet ,NewFamily2ModelDialoueComponet,
-        ApprovRejComponent , NewlocationComponent , AddAthleteModelDialoueComponet , AddCoachModelDialoueComponet, fileUpload1, NewFeedModel, NewFeedComponent]
+        ApprovRejComponent , NewlocationComponent , AddAthleteModelDialoueComponet , AddCoachModelDialoueComponet, fileUpload1, NewFeedModel, NewFeedComponent,
+        NewPollComponent]
 })
 
 export class CoreModule {

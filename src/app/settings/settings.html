@@ -153,11 +153,39 @@
                                 </div>
                             </div>
                         </div>
-                      <!--  <div class="row">
-                            <ckeditor [(ngModel)]="content" debounce="500">
-                                <p>Hello <strong>world</strong></p>
-                            </ckeditor>
-                        </div>-->
+                        <div class="row">
+                            <div class="col-md-12 brdr-top-ccc-1 mtb15">
+                                <p class="mtb15">Privacy Policy</p>
+                                <quill-editor [(ngModel)]="editor_privacyPolicy"
+                                              [options]="editorOptions"
+                                              (blur)="onEditorBlured($event)"
+                                              (focus)="onEditorFocused($event)"
+                                              (ready)="onEditorCreated($event)"
+                                              (change)="onContentChanged($event)"></quill-editor>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 brdr-top-ccc-1 mtb15">
+                                <p class="mtb15">Absence Policy</p>
+                                <quill-editor [(ngModel)]="editor_absenceP"
+                                              [options]="editorOptions"
+                                              (blur)="onEditorBlured($event)"
+                                              (focus)="onEditorFocused($event)"
+                                              (ready)="onEditorCreated($event)"
+                                              (change)="onContentChanged($event)"></quill-editor>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 brdr-top-ccc-1 mtb15">
+                                <p class="mtb15">About Us</p>
+                                <quill-editor [(ngModel)]="editor_aboutUs"
+                                              [options]="editorOptions"
+                                              (blur)="onEditorBlured($event)"
+                                              (focus)="onEditorFocused($event)"
+                                              (ready)="onEditorCreated($event)"
+                                              (change)="onContentChanged($event)"></quill-editor>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

@@ -20,7 +20,7 @@ export class DashboardComponent {
     errorMap : any;
   feedListDate : any;
   pollListDate : any;
-  selectedTabIndx : number = 2;
+  selectedTabIndx : number = 0;
   currentUrl : string = ''
   currentSession : string = '';
   currentDateTime : any;

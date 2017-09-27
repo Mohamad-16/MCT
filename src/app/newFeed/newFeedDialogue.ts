@@ -18,7 +18,7 @@ export class NewFeedModel  {
     lastCloseResult: string;
     config: MdDialogConfig = {
         disableClose: false,
-        height: '500px',
+        height: '700px',
         width: '700px',
         position: {
             top: '',
