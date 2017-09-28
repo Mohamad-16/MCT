@@ -324,6 +324,9 @@ i.fa {
 .nopadding{
   padding: 0px !important;
 }
+.pad4{
+  padding:4px !important;
+}
 .pad5{
   padding:5px !important;
 }
@@ -575,6 +578,9 @@ i.fa {
 .pull-left {
   float: left;
 }
+.width6px {
+  width: 6px !important;
+}
 .width8px {
   width: 8px !important;
 }
@@ -595,6 +601,9 @@ i.fa {
 }
 .width76px {
   width: 76px !important;
+}
+.height6px {
+  height: 6px !important;
 }
 .height8px {
   height: 8px !important;
@@ -845,6 +854,9 @@ a.noHover:hover {
 .font-35 {
   font-size: 35px !important;
 }
+.font-11 {
+  font-size: 11px !important;
+}
 .font-13 {
   font-size: 13px !important;
 }
@@ -922,6 +934,9 @@ a.noHover:hover {
 }
 .brdr-rds-8 {
   border-radius: 8px !important;
+}
+.brdr-rds-10 {
+  border-radius: 10px !important;
 }
 .brdr-primary-btn {
   border: 1px solid #e1e1e1;
@@ -1227,6 +1242,10 @@ label {
 
         }
       }
+
+    }
+    .datatable-row-detail {
+      background-color: #ffffff !important;
     }
   }
 

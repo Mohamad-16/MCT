@@ -5,7 +5,8 @@
     "notes" : "Sister Marriage...",
     "fDte" : "9 Aug 2017",
     "toDte" : "12 Aug 2017",
-    "status" : "pending"
+    "status" : "pending",
+    "expandRow" : true
   },
   {
     "id" : "E2310",
@@ -13,7 +14,8 @@
     "notes" : "Family Vacation...",
     "fDte" : "2 Feb 2017",
     "toDte" : "8 Feb 2017",
-    "status" : "approved"
+    "status" : "approved",
+    "expandRow" : true
   },
   {
     "id" : "E2308",
@@ -21,6 +23,7 @@
     "notes" : "Vacation",
     "fDte" : "2 Jan 2017",
     "toDte" : "2 Jan 2017",
-    "status" : "approved"
+    "status" : "approved",
+    "expandRow" : true
   }
 ]

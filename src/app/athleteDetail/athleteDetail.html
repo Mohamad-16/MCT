@@ -453,7 +453,8 @@
                         </div>
                         <div class="col-md-12 tab-content plr0" *ngIf="drawAgain">
                             <ngx-datatable
-                                    class="material"
+                                    #myTable
+                                    class="material expandable"
                                     [columnMode]="'force'"
                                     [headerHeight]="50"
                                     [footerHeight]="50"
@@ -464,17 +465,46 @@
                                     [limit]="filterQuery.limit"
                                     [loadingIndicator]="loading"
                                     (page)='getMoreRecords($event)'>
+                                <!-- Row Detail Template -->
+                                <ngx-datatable-row-detail [rowHeight]="'auto'" #myDetailRow (toggle)="onDetailToggle($event)">
+                                    <ng-template let-row="row" let-expanded="expanded" ngx-datatable-row-detail-template>
+                                        <div class="row mlr0 brdr-black-1">
+                                            <div class="col-md-12 bg-header-detail pad10 font-13 clr-blck-opcty087">
+                                                <div class="height6px width6px brdr-rds-50 bg-4fBe0d mr5 dis-inline-blk"></div>
+                                                <div class="dis-inline-blk">Present ({{row.presents.length}})</div>
+                                            </div>
+                                            <div class="col-md-12 pad15">
+                                                <span class="font-11 brdr-black-1 pad4 brdr-rds-10 mr10" *ngFor="let pdte of row.presents">{{pdte}} </span>
+                                                <!--<span class="font-11 brdr-black-1 pad4 brdr-rds-10 mr10">04/07/2017 </span>-->
+                                            </div>
+                                            <div class="col-md-12 bg-header-detail pad10 font-13 clr-blck-opcty087">
+                                                <div class="height6px width6px brdr-rds-50 danger-bg mr5 dis-inline-blk"></div>
+                                                <div class="dis-inline-blk"> Absent ({{row.absents.length}})</div>
+                                            </div>
+                                            <div class="col-md-12 pad15">
+                                                <span class="font-11 brdr-black-1 pad4 brdr-rds-10 mr10" *ngFor="let adte of row.absents">{{adte}} </span>
+                                            </div>
+                                        </div>
+                                    </ng-template>
+                                </ngx-datatable-row-detail>
 
                                 <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList" [resizeable]="false" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)" >
+
+                                    <ng-template let-row="row" let-expanded="expanded" ngx-datatable-cell-template *ngIf="list?.key == 'expandRow'">
+                                        <div
+                                                title="Expand/Collapse Row"
+                                                (click)="toggleExpandRow(row)">
+                                            <i class="fa fa-caret-right" aria-hidden="true" *ngIf="!row.expanded"></i>
+                                            <i class="fa fa-caret-down" aria-hidden="true" *ngIf="row.expanded"></i>
+                                        </div>
+                                    </ng-template>
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'deleteAction'">
                                         <div class="dlteIcon" aria-hidden="true">
                                                 <confirmDelete (emitFun)="deleteAction($event, res)" [arrIndex]="row['setindex']">
                                                     <span class="micondelete"></span>
                                                 </confirmDelete>
                                         </div>
-                                        <!--<i class="micondelete dlteIcon" aria-hidden="true" (click)="deleteAction(list?.key , row['setindex'])"></i>-->
                                     </ng-template>
-
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key != 'deleteAction' &&  list.key != 'status'">
                                         <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'" class="{{row[list.key]}}">
                                             <span *ngIf="list.key == 'id'">
@@ -496,12 +526,8 @@
                                         </div>
                                     </ng-template>
 
-                                   <!-- <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key == 'moreAcion'">
-                                        <div (click)="viewDetail(row)" class="link-more">
-                                            more >>
-                                        </div>
-                                    </ng-template>-->
                                 </ngx-datatable-column>
+
                             </ngx-datatable>
                         </div>
                     </div>

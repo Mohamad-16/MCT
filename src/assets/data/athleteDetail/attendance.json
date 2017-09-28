@@ -5,7 +5,12 @@
     "teamName" : "Sydney rockers",
     "type" : "Competition",
     "dte" : "2 Feb 2016",
-    "status" : "Absent"
+    "status" : "Absent",
+    "frmDte" : "2 Feb 2017",
+    "toDte" : "9 Feb 2017",
+    "presents" : ["02/02/2017","03/02/2017", "05/02/2017","08/02/2017"],
+    "absents" : ["04/02/2017","06/02/2017", "07/02/2017","09/02/2017"],
+    "pcent" : "50%"
   },
   {
     "eventName": "S3 Special Training Exercise ",
@@ -13,7 +18,12 @@
     "teamName" : "Sydney rockers",
     "type" : "Class - Cheerleading",
     "dte" : "25 Jan 2016",
-    "status" : "Unexplained"
+    "status" : "Unexplained",
+    "frmDte" : "1 Mar 2017",
+    "toDte" : "9 Mar 2017",
+    "presents" : ["02/03/2017","03/03/2017", "05/03/2017","08/03/2017"],
+    "absents" : ["04/03/2017","06/03/2017", "07/03/2017","09/03/2017"],
+    "pcent" : "50%"
   },
   {
     "eventName": "22nd Grand Championship ",
@@ -21,6 +31,11 @@
     "teamName" : "Sydney rockers",
     "type" : "Competition",
     "dte" : "2 Feb 2016",
-    "status" : "Attended"
+    "status" : "Attended",
+    "frmDte" : "2 Apr 2017",
+    "toDte" : "9 Apr 2017",
+    "presents" : ["02/04/2017","03/04/2017", "05/04/2017","08/04/2017","04/04/2017","06/04/2017", "07/04/2017"],
+    "absents" : ["09/04/2017"],
+    "pcent" : "87.5%"
   }
 ]

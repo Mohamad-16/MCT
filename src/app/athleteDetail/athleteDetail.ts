@@ -45,6 +45,8 @@ export class AthleteDetailComponent {
     tabListArr : any = ['Family Unit', 'Teams' , 'Classes' , 'Attendance' , 'Upcoming Events' , 'Absence Requests' , 'Injury Report'];
     athleteDetail : any;
     toEnableEditLink : any = [0 , 4, 5, 6];
+    expanded: any = {};
+    @ViewChild('myTable') table: any;
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
     constructor( private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar,private _location: Location){
@@ -152,6 +154,12 @@ export class AthleteDetailComponent {
             {
                 mycolumn : [
                     {
+                        label: '',
+                        key:'expandRow',
+                        width : 5,
+                        dynamicClass : 'width60px'
+                    },
+                    {
                         label: '#',
                         key:'setindex',
                         width : 10,
@@ -174,12 +182,16 @@ export class AthleteDetailComponent {
                         key:'type'
                     },
                     {
-                        label: 'Date',
-                        key:'dte'
+                        label: 'From',
+                        key:'frmDte'
                     },
                     {
-                        label: 'Status',
-                        key:'status',
+                        label: 'To',
+                        key:'toDte'
+                    },
+                    {
+                        label: 'Attendance %',
+                        key:'pcent',
                         width : 50
                     },
                 ]
@@ -217,6 +229,7 @@ export class AthleteDetailComponent {
             },
             {
                 mycolumn : [
+
                     {
                         label: '#',
                         key:'setindex',
@@ -550,6 +563,17 @@ export class AthleteDetailComponent {
 
     ngAfterViewInit(){
         $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-5"></span>');
+    }
+
+
+    toggleExpandRow(row) {
+        console.log('Toggled Expand Row!', row);
+        row.expanded = !row.expanded;
+        this.table.rowDetail.toggleExpandRow(row);
+    }
+
+    onDetailToggle(event) {
+        console.log('Detail Toggled', event);
     }
 
 }
