@@ -602,6 +602,9 @@ i.fa {
 .width76px {
   width: 76px !important;
 }
+.width200px {
+  width: 200px !important;
+}
 .height6px {
   height: 6px !important;
 }
@@ -1045,6 +1048,9 @@ a.noHover:hover {
 }
 .color-W {
   color: #ffffff !important;
+}
+.clr-00-Opct1{
+  color: rgba(0,0,0,1);
 }
 .clr-00-Opcty5{
   color: rgba(0,0,0,0.5);
@@ -1730,37 +1736,43 @@ md-option {
 .newPoll-setpper {
 
   .mycircle{
-    width: 11px;
-    height: 11px;
-    border: 2px solid rgb(0, 0, 0);
-    opacity: 0.2;
+    width: 8px;
+    height: 8px;
+    border: 2px solid rgba(0, 0, 0,.2);
     border-radius: 50%;
   }
   .active {
-    border: 2px solid rgb(79, 190, 13);
+    border: 2px solid #9999FF;
     opacity: 0.8;
     .mycircle {
-      width: 8px;
-      height: 8px;
-      background-color: rgb(79, 190, 13);
-      border: 1px solid rgb(79, 190, 13);
+      background-color: #9999FF;
+      border: 1px solid #9999FF;
       opacity: 0.8;
     }
   }
   .parent-circle {
-    padding: 5px 0;
-    &.active {
-      padding: 5px;
+    padding: 5px;
+    border: 2px solid rgba(0, 0, 0,.2);
+    &.active{
+      border: 2px solid #9999FF;
     }
   }
   .wizardLine1:after {
     content: '';
     position: absolute;
-    width: 100px;
+    width: 105px;
     background-color: #efefef;
-    height: 1px;
+    height: 2px;
     left: 20px;
     top: 10px;
+  }
+
+  .step1 {
+    left: -8px;
+  }
+
+  .step2 {
+    left: 118px;
   }
 
 }
