@@ -31,10 +31,10 @@ export class TimeFormatterPipe implements PipeTransform {
                 return moment(obj).format('dddd, DD MMM YYYY');
             }
             else if(format == 'onlyTime'){
-                return moment(obj).format('HH : MM');
+                return moment(obj).format('HH : mm');
             }
             else if(format == 'dateTime'){
-                return moment(obj).format('DD MMM YYYY HH : MM');
+                return moment(obj).format('DD MMM YYYY HH : mm');
             }
         }
     }

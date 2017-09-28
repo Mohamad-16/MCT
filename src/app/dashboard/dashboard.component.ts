@@ -140,10 +140,12 @@ export class DashboardComponent {
   }
 
     addMyComment(obj , indx){
+        this.errorMap = new MapService();
         var regexp_empty = new RegExp(REGEX.replaceEmpty);
+        this.userComment[indx] = this.userComment[indx] ? this.userComment[indx] : '';
         this.userComment[indx] = this.userComment[indx].replace(regexp_empty , '');
         if(!this.userComment[indx] || this.userComment[indx] == '' ) {
-            this.errorMap.put("commentBox",MESSAGES.msg["ERR17"]);
+            this.errorMap.put("commentBox"+indx,MESSAGES.msg["ERR17"]);
         }
         else {
             let cmtObj = {

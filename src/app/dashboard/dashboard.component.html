@@ -624,7 +624,7 @@
                                                     </div>
                                                     <div class="dis-table-cell font-13 pl10 width100">
                                                         <textarea class="form-control" [(ngModel)]="userComment[feedIndex]"></textarea>
-                                                        <span class="text-danger" *ngIf="errorMap.get('commentBox')!=null">{{errorMap.get('commentBox')}}</span>
+                                                        <span class="text-danger" *ngIf="errorMap.get('commentBox'+feedIndex)!=null">{{errorMap.get('commentBox'+feedIndex)}}</span>
                                                     </div>
                                                     <div class="pull-right mt10">
                                                         <button class="btn-myCheer-save ptb5 plr20" (click)="addMyComment(list, feedIndex)">Post Comment</button>
