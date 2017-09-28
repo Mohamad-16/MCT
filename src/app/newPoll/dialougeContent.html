@@ -20,8 +20,8 @@
             <span class="pad15 brdr-rds-50" [ngClass]="activeStepper == 1 ? 'primaryBg' : 'bg-000'" (click)="changeStepper(1)">1</span>
             <span class="pad15 brdr-rds-50 bg-000"(click)="changeStepper(2)" [ngClass]="activeStepper == 2 ? 'primaryBg' : 'bg-000'">2</span>
         </div>-->
-        <div class="col-md-12 mtb10 newPoll-setpper">
-            <div class="pos-rel left-250">
+        <div class="col-md-12 mtb10 newPoll-setpper height40px">
+            <div class="pos-absolute left-250">
                 <div class="brdr-rds-50 dis-inline-blk wizardLine1 pos-rel parent-circle cursorPt" [ngClass]="activeStepper == 1 ? 'active' : ''" (click)="changeStepper(1)" >
                     <div class="mycircle"></div>
                 </div>
