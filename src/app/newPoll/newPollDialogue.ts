@@ -19,7 +19,7 @@ export class NewPollModel  {
     lastCloseResult: string;
     config: MdDialogConfig = {
         disableClose: false,
-        height: '700px',
+        height: '600px',
         width: '700px',
         position: {
             top: '',
