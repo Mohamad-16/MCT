@@ -102,7 +102,9 @@ export class NewFeedComponent {
     onChnageFeedOn(){
         console.log('onChnageFeedOn' ,this.feedOn);
         this.newFeedData.feedOn = this.feedOn;
-        this.getListArr();
+        if(this.feedOn == 'team'){
+            this.getListArr();
+        }
     }
 
     closeModel(){

@@ -298,7 +298,10 @@ export class NewPollComponent {
 
     onChnageFeedOn(){
         // this.polldata.pollOn = this.pollOn;
-        this.getListArr();
+        if(this.polldata.pollOn == 'team'){
+            this.getListArr();
+        }
+
     }
 
     changeStepper(key){

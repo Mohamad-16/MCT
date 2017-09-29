@@ -129,7 +129,7 @@
                                 <label>Post it to</label>
                                 <select class="form-control width30-pcnt" [(ngModel)]="polldata.pollOn" (change)="onChnageFeedOn()">
                                     <option value="team">Teams</option>
-                                    <option value="coach">Coaches</option>
+                                    <option value="coach">Staff</option>
                                     <option value="club">Clubs</option>
                                 </select>
                             </div>
@@ -138,13 +138,14 @@
                             <hr>
                         </div>
                         <div class="col-md-12">
-                            <p class="mtb15" *ngIf="pollOn == 'team'">Select teams</p>
-                            <p class="mtb15" *ngIf="pollOn == 'coach'">Select coaches</p>
-                            <p class="mtb15" *ngIf="pollOn == 'club'">Select clubs</p>
+                            <p class="mtb15" *ngIf="polldata.pollOn == 'team'">Select teams</p>
+                           <!-- <p class="mtb15" *ngIf="pollOn == 'coach'">Select coaches</p>
+                            <p class="mtb15" *ngIf="pollOn == 'club'">Select clubs</p>-->
+                            <!-- -->
                         </div>
 
                     </div>
-                    <div class="row height272px over-y custom_scrol brdr-btm-black-1 mb15">
+                    <div class="row height272px over-y custom_scrol brdr-btm-black-1 mb15" *ngIf="polldata.pollOn == 'team'">
                         <!-- {{locationListArr|json}}-->
                         <div class="col-md-4 mb5" *ngFor="let list of listArr" mdTooltip="{{list.name}}" [mdTooltipPosition]="'above'">
                             <md-checkbox mdRipple="false" [(ngModel)]="list.status" [disableRipple]="true" >{{list.name}}</md-checkbox>

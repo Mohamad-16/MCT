@@ -53,8 +53,8 @@
                                 <label>Post it to</label>
                                 <select class="form-control width30-pcnt" [(ngModel)]="feedOn" (change)="onChnageFeedOn()">
                                     <option value="team">Teams</option>
-                                    <option value="coach">Coaches</option>
-                                    <option value="club">Clubs</option>
+                                    <option value="coach">Staff</option>
+                                    <option value="club">Club</option>
                                 </select>
                             </div>
                         </div>
@@ -63,9 +63,9 @@
                         </div>
                     </div>
                     <p class="mtb15" *ngIf="feedOn == 'team'">Select teams</p>
-                    <p class="mtb15" *ngIf="feedOn == 'coach'">Select coaches</p>
-                    <p class="mtb15" *ngIf="feedOn == 'club'">Select clubs</p>
-                    <div class="row height180px over-y custom_scrol">
+                   <!-- <p class="mtb15" *ngIf="feedOn == 'coach'">Select coaches</p>
+                    <p class="mtb15" *ngIf="feedOn == 'club'">Select clubs</p>-->
+                    <div class="row height180px over-y custom_scrol" *ngIf="feedOn == 'team'">
                         <!-- {{locationListArr|json}}-->
                         <div class="col-md-4 mb5" *ngFor="let list of listArr">
                             <md-checkbox mdRipple="false" [(ngModel)]="list.status" [disableRipple]="true" >{{list.name}}</md-checkbox>
