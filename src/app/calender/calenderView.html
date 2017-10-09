@@ -1,40 +1,113 @@
-<!--<div class="row mlr0">
-    <div class="col-md-4">
-        <button md-button (click)="newEvent()" >+ New Event</button>
-        <span class="arrowprevNxt" > < </span>
-        <span> {{calenderTile}}</span>
-        <span class="arrowprevNxt" (click)="nextPrevfunc('next')"> > </span>
-    </div>
-    <div class="col-md-4 mdl-button-group calender-filters">
-        <button md-button (click)="changeFilter('all')" [ngClass]="calenderFilterView == 'all' ? 'activeView' : ''">All</button>
-        <button md-button (click)="changeFilter('live')" [ngClass]="calenderFilterView == 'live' ? 'activeView' : ''">Live</button>
-        <button md-button (click)="changeFilter('draft')" [ngClass]="calenderFilterView == 'draft' ? 'activeView' : ''">Draft</button>
-        <md-select floatPlaceholder="always"  placeholder="Category" [(ngModel)]="selectedValue">
-            <md-option *ngFor="let list of categoryList" [value]="list.id">
-                {{list.label}}
-            </md-option>
-        </md-select>
-    </div>
-    <div class="col-md-4 mdl-button-group calender-btns">
-        <button md-button (click)="changeCalendarView('month')" [ngClass]="calenderActiveView == 'month' ? 'activeView' : ''">Month</button>
-        <button md-button (click)="changeCalendarView('basicWeek')" [ngClass]="calenderActiveView == 'basicWeek' ? 'activeView' : ''">Week</button>
-        <button md-button (click)="changeCalendarView('agendaDay')" [ngClass]="calenderActiveView == 'agendaDay' ? 'activeView' : ''">Day</button>
-        <button md-button (click)="changeCalendarView('listMonth')" [ngClass]="calenderActiveView == 'listMonth' ? 'activeView' : ''">list</button>
-        <button md-button (click)="nextPrevfunc('today')" [ngClass]="calenderActiveView == 'today' ? 'activeView' : ''">today</button>
-    </div>
-</div>
-
-
-&lt;!&ndash;<button md-button (click)="nextPrevfunc('next')">Next</button>
-<button md-button (click)="nextPrevfunc('prev')">prev</button>&ndash;&gt;
-
-<div class="row mlr0">
-    <div>
-        <angular2-fullcalendar [options]="calendarOptions" *ngIf="tog" id="calendar"></angular2-fullcalendar>
-    </div>
-</div>-->
 <div class="myChreesTribContainer">
-    <span class="comin-soon">Coming Soon...</span>
+    <div class="row mlr0 mtb15">
+        <div class="col-md-4">
+           <br>
+            <button  (click)="newEvent()" class="font-13 btn-primaryClr btn-basic ptb5  plr25" >+ New Event</button>
+            <div class="dis-inline ml30 font-24 clr-fff font-fam-monst-sb">
+                <span class="arrowprevNxt font-18" (click)="nextPrevfunc('prev')"> <i class="fa fa-chevron-left" aria-hidden="true"></i> </span>
+                <span class="plr10"> {{calenderTitle}}</span>
+                <span class="arrowprevNxt font-18" (click)="nextPrevfunc('next')"> <i class="fa fa-chevron-right" aria-hidden="true"></i></span>
+            </div>
+
+        </div>
+        <div class="col-md-4 calender-filters">
+
+            <div class="btn-group">
+                <p class="dis-block">Event Status</p>
+                <button class="btn brdr-388FF2-1 brdr-rds-t-l-4 brdr-rds-b-l-4"  (click)="changeFilter('all')" [ngClass]="calenderFilterView == 'all' ? 'activeView' : ''">All</button>
+                <button class="btn brdr-388FF2-1"  (click)="changeFilter('live')" [ngClass]="calenderFilterView == 'live' ? 'activeView' : ''">Live</button>
+                <button class="btn brdr-388FF2-1"  (click)="changeFilter('draft')" [ngClass]="calenderFilterView == 'draft' ? 'activeView' : ''">Draft</button>
+            </div>
+            <div class="btn-group pl20">
+                <p class="width120px">Categories</p>
+                <select  class="form-control dis-inline width120px">
+                    <option *ngFor="let list of categoryList" [value]="list.id">
+                        {{list.label}}
+                    </option>
+                </select>
+            </div>
+        </div>
+        <div class="col-md-4 calender-btns">
+            <div class="btn-group">
+                <br>
+                <button class="btn brdr-388FF2-1 brdr-rds-t-l-4 brdr-rds-b-l-4"  (click)="changeCalendarView('month')" [ngClass]="calenderActiveView == 'month' ? 'activeView' : ''">Month</button>
+                <button class="btn brdr-388FF2-1"  (click)="changeCalendarView('basicWeek')" [ngClass]="calenderActiveView == 'basicWeek' ? 'activeView' : ''">Week</button>
+                <button class="btn brdr-388FF2-1"  (click)="changeCalendarView('agendaDay')" [ngClass]="calenderActiveView == 'agendaDay' ? 'activeView' : ''">Day</button>
+                <button class="btn brdr-388FF2-1"  (click)="changeCalendarView('listMonth')" [ngClass]="calenderActiveView == 'listMonth' ? 'activeView' : ''">List</button>
+                <button class="btn brdr-388FF2-1"  (click)="nextPrevfunc('today')" [ngClass]="calenderActiveView == 'today' ? 'activeView' : ''">Today</button>
+            </div>
+        </div>
+    </div>
+    <div class="row mlr0 mb15">
+        <div class="col-md-12">
+            <angular2-fullcalendar [options]="calendarOptions" (initialized)="onCalendarInit($event)"></angular2-fullcalendar>
+        </div>
+    </div>
 </div>
+
+<!-- native calender..-->
+<!--<md-toolbar color="primary">
+   &lt;!&ndash; <span fxFlex fxHide="false" fxHide.gt-xs>{{ viewDate | calendarDate:(view + 'ViewTitle'):'en' }}</span>&ndash;&gt;
+    <md-toolbar-row>
+       &lt;!&ndash; <span fxFlex fxShow="false" fxShow.gt-xs>{{ viewDate | calendarDate:(view + 'ViewTitle'):'en' }}</span>&ndash;&gt;
+
+        <div fxShow="false" fxShow.gt-xs>
+            <button md-button (click)="view = 'month'" [class.active]="view === 'month'">Month</button>
+            <button md-button (click)="view = 'week'" [class.active]="view === 'week'">Week</button>
+            <button md-button (click)="view = 'day'" [class.active]="view === 'day'">Day</button>
+        </div>
+
+        <div fxHide="false" fxHide.gt-xs>
+            <button md-icon-button (click)="view = 'month'" [class.active]="view === 'month'"><md-icon>view_module</md-icon></button>
+            <button md-icon-button (click)="view = 'week'" [class.active]="view === 'week'"><md-icon>view_week</md-icon></button>
+            <button md-icon-button (click)="view = 'day'" [class.active]="view === 'day'"><md-icon>view_day</md-icon></button>
+        </div>
+
+        <span fxFlex fxHide="false" fxHide.gt-xs></span>
+
+        &lt;!&ndash;<button md-icon-button mwlCalendarPreviousView
+                [view]="view"
+                [(viewDate)]="viewDate"><md-icon>chevron_left</md-icon></button>
+        <button md-icon-button mwlCalendarToday
+                [(viewDate)]="viewDate"><md-icon>today</md-icon></button>
+        <button md-icon-button mwlCalendarNextView
+                [view]="view"
+                [(viewDate)]="viewDate"><md-icon>chevron_right</md-icon></button>&ndash;&gt;
+    </md-toolbar-row>
+</md-toolbar>
+
+<md-card>
+    <div [ngSwitch]="view">
+        <mwl-calendar-month-view
+                *ngSwitchCase="'month'"
+                [viewDate]="viewDate"
+                [events]="events"
+                [refresh]="refresh"
+                [activeDayIsOpen]="activeDayIsOpen"
+                (dayClicked)="dayClicked($event.day)"
+                (eventClicked)="handleEvent('Clicked', $event.event)"
+                (eventTimesChanged)="eventTimesChanged($event)">
+        </mwl-calendar-month-view>
+        <mwl-calendar-week-view
+                *ngSwitchCase="'week'"
+                [viewDate]="viewDate"
+                [events]="events"
+                [refresh]="refresh"
+                (eventClicked)="handleEvent('Clicked', $event.event)"
+                (eventTimesChanged)="eventTimesChanged($event)">
+        </mwl-calendar-week-view>
+        <mwl-calendar-day-view
+                *ngSwitchCase="'day'"
+                [viewDate]="viewDate"
+                [events]="events"
+                [refresh]="refresh"
+                (eventClicked)="handleEvent('Clicked', $event.event)"
+                (eventTimesChanged)="eventTimesChanged($event)">
+        </mwl-calendar-day-view>
+    </div>
+</md-card>-->
+<!-- native calender..-->
+
+
 
 

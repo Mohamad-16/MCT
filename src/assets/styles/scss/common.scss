@@ -1,3 +1,7 @@
+body{
+  font-family: Montserrat-medium;
+}
+
 .loginContainer {
   .mat-indigo {
     background: url("../../assets/cheerTribeImages/loginBckImg.png"), no-repeat;
@@ -21,6 +25,14 @@
   .form-control {
     border: 1px solid #e1e1e1;
   }
+}
+
+.myChreesTribContainer{
+  background: url("../../assets/cheerTribeImages/bgImgBody.png"), no-repeat;
+  -webkit-background-size: cover;
+  background-size: cover;
+  width: 100%;
+  height: 100%;
 }
 
 .comin-soon {
@@ -82,6 +94,9 @@ i.fa {
 }
 .ml24{
   margin-left: 24px !important;
+}
+.ml30{
+  margin-left: 30px !important;
 }
 .mr5
 {
@@ -596,11 +611,17 @@ i.fa {
 .width40px {
   width: 40px !important;
 }
+.width50px {
+  width: 50px !important;
+}
 .width60px {
   width: 60px !important;
 }
 .width76px {
   width: 76px !important;
+}
+.width120px {
+  width: 120px !important;
 }
 .width200px {
   width: 200px !important;
@@ -619,6 +640,9 @@ i.fa {
 }
 .height40px {
   height: 40px !important;
+}
+.height50px {
+  height: 50px !important;
 }
 .height66px {
   height: 66px !important;
@@ -836,6 +860,9 @@ i.fa {
 .lineH-3 {
   line-height: 3 !important;
 }
+.lineH-4 {
+  line-height: 4 !important;
+}
 .lineH-5 {
   line-height: 5 !important;
 }
@@ -863,6 +890,9 @@ a.noHover:hover {
 .font-11 {
   font-size: 11px !important;
 }
+.font-12 {
+  font-size: 12px !important;
+}
 .font-13 {
   font-size: 13px !important;
 }
@@ -875,6 +905,9 @@ a.noHover:hover {
 .font-16 {
   font-size: 16px !important;
 }
+.font-18 {
+  font-size: 18px !important;
+}
 .font-20 {
   font-size: 20px !important;
 }
@@ -886,6 +919,12 @@ a.noHover:hover {
 }
 .font-w-300 {
   font-weight: 300 !important;
+}
+.font-fam-monst-m {
+  font-family: Montserrat-medium !important;
+}
+.font-fam-monst-sb {
+  font-family: Montserrat-semiBold !important;
 }
 .opacity-5{
   opacity: 0.5 !important;
@@ -904,6 +943,12 @@ a.noHover:hover {
 }
 .brdr-ccc-1 {
   border: 1px solid #ccc;
+}
+.brdr-388FF2-1 {
+  border: 1px solid #388FF2;
+}
+.brdr-7979ce-1 {
+  border: 1px solid #7979ce;
 }
 .brdr-btm-black-1 {
   border-bottom: 1px solid rgba(0,0,0,.1);
@@ -944,6 +989,15 @@ a.noHover:hover {
 .brdr-rds-10 {
   border-radius: 10px !important;
 }
+.brdr-rds-top-10 {
+  border-radius: 10px 10px 0 0 !important;
+}
+.brdr-rds-t-l-4 {
+  border-top-left-radius: 4px !important;
+}
+.brdr-rds-b-l-4 {
+  border-bottom-left-radius: 4px !important;
+}
 .brdr-primary-btn {
   border: 1px solid #e1e1e1;
 }
@@ -968,6 +1022,10 @@ a.noHover:hover {
   border: 2px dashed #B7B7B7;
 }
 
+.brdr-0-lastChild:last-child {
+  border:0px !important;
+}
+
 /*******************border css ends****************************/
 
 /*******************buttons css ends****************************/
@@ -985,7 +1043,7 @@ a.noHover:hover {
 .btn-basic {
   border-radius: 15px;
   color: rgb(255, 255, 255);
-  font-family: Roboto;
+  font-family: Montserrat-medium;
   font-size: 13px;
   font-weight: 400;
 }
@@ -1008,6 +1066,9 @@ a.noHover:hover {
 }
 .bg-4fBe0d {
   background-color: #4FBE0D !important;
+}
+.bg-bebeff {
+  background-color: #bebeff !important;
 }
 /*******************buttons css ends****************************/
 
@@ -1093,6 +1154,9 @@ a.noHover:hover {
 .clr-fff-9 {
   color: rgba(255,255,255,0.9) !important;
 }
+.clr-fff-8 {
+  color: rgba(255,255,255,0.8) !important;
+}
 .clr-000 {
   color: #000000 !important;
 }
@@ -1111,6 +1175,9 @@ a.noHover:hover {
 }
 .bg-e8e4ff{
   background-color: #e8e4ff;
+}
+.bg-F7F6F6{
+  background-color: #F7F6F6;
 }
 
 .danger-clr {
@@ -1142,7 +1209,7 @@ a.noHover:hover {
 
 label {
   color: #4c4c4c;
-  font-family: Open Sans,sans-serif;
+  font-family: Montserrat-medium,sans-serif;
   font-weight: 400 !important;
   -webkit-font-smoothing: antialiased;
 }
@@ -1300,7 +1367,7 @@ label {
   .dialouge-title {
     opacity: 0.54;
     color: #151515;
-    font-family: Roboto;
+    font-family: Montserrat-medium;
     font-size: 15px;
     font-weight: 300;
   }
@@ -1352,7 +1419,7 @@ label {
 
 .markPrimary-dialouge {
   color: rgb(0,174,255);
-  font-family: Roboto;
+  font-family: Montserrat-medium;
   font-size: 13px;
   font-weight: 400;
 }
@@ -1448,28 +1515,24 @@ input.datepicker__input {
     {
       background-color: rgba(153, 153, 255, .23);
       .mat-tab-label-container .mat-tab-list .mat-tab-labels {
-
+        background-color: #a3a3ff;
+        border-radius: 10px 10px 0 0;
         .mat-tab-label {
-          //color: #bbbbff;
-          font-family: Roboto;
-          font-size: 13px;
-          opacity: 1 !important;
-          color: rgba(0, 0, 0, .6);
+          font-family: Montserrat-medium;
+          font-size: 16px;
+          font-weight: 400;
+          color: rgba(255,255,255,0.7);
         }
         .mat-tab-label-active {
-          font-weight: 500 !important;
-          /*color: #9999ff;
-          */
           opacity: 1 !important;
-          font-weight: 500 !important;
-          color: rgba(0, 0, 0, .9);
+          color: #ffffff;
         }
       }
     }
 
     .mat-ink-bar {
       height: 3px;
-      background-color: #9999ff;
+      background-color: #ffffff;
     }
   }
 
@@ -1490,6 +1553,10 @@ input.datepicker__input {
   background-color: inherit !important;
 }
 
+.blue-link {
+  color: #40b9ff !important;
+}
+
 .link-click , .link-click:hover {
   color: rgb(153, 153, 255);
   text-transform: capitalize;
@@ -1499,7 +1566,7 @@ input.datepicker__input {
 .link-viewProfile {
   opacity: 0.87;
   color: rgb(0, 174, 255);
-  font-family: Roboto;
+  font-family: Montserrat-medium;
   font-size: 13px;
   font-weight: 400;
   text-decoration: underline;
@@ -1579,7 +1646,7 @@ input.datepicker__input {
   padding-right: 15px !important;
   .mat-radio-label {
     color: rgba(0, 0, 0 , 0.54);
-    font-family: Roboto;
+    font-family: Montserrat-medium;
     font-size: 13px;
     font-weight: 400;
   }
@@ -1619,7 +1686,7 @@ input.datepicker__input {
     height: 25px !important;
     padding: 1px 12px;
     color: rgba(0, 0, 0, 0.87);
-    font-family: Roboto;
+    font-family: Montserrat-medium;
     font-size: 13px;
     font-weight: 400;
   }
@@ -1641,7 +1708,7 @@ input.datepicker__input {
 }
 
 .formStatus {
-  font-family: Roboto;
+  font-family: Montserrat-medium;
   font-size: 13px;
   &.Downloaded {
     color: rgb(57, 181, 74);
@@ -1680,7 +1747,7 @@ input.datepicker__input {
 /*------Autocomplete - material-------*/
 .ng2-auto-complete ul {
   color: rgba(0, 0, 0, 0.87);
-  font-family: Roboto;
+  font-family: Montserrat-medium;
   font-size: 13px;
 }
 .customAutoComplete {
@@ -1707,7 +1774,7 @@ md-option {
   height: 40px !important;
   line-height: 3;
   color: rgba(0, 0, 0, 0.87);
-  font-family: Roboto !important;
+  font-family: Montserrat-medium !important;
   font-size: 13px !important;
 }
 .mat-autocomplete-panel.mat-autocomplete-panel-below  {
@@ -1777,3 +1844,17 @@ md-option {
 
 }
 
+select{
+  color: rgba(0,0,0,.5) !important;
+  font-size: 13px !important;
+}
+
+.no-userImg{
+  border: 1px solid #7979ce;
+  background-color: #bebeff !important;
+}
+
+/*calender*/
+.fc-view {
+  background: #ffffff;
+}

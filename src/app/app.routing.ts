@@ -21,7 +21,8 @@ export const AppRoutes: Routes = [{
   },
     {
       path: 'Calendar',
-      loadChildren: './calender1/calender.module#CalenderNewdModule',
+      //loadChildren: './calender1/calender.module#CalenderNewdModule',
+      loadChildren: './calender/calenderView.module#CalenderViewModule',
         canActivate: [AuthServiceCheck]
     },
     {

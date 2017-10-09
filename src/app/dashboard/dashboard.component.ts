@@ -36,16 +36,16 @@ export class DashboardComponent {
         backgroundColor: ['#7ee4d6', '#fcbbc1', '#a7adff']
     }];
     appUsersChartLabels: string[] = ['Athletes', 'Coaches', 'Receptionist'];
-    activNInactivChartLabels: string[] = ['ACTIVE', 'INACTIVE'];
+    activNInactivChartLabels: string[] = ['Age 2-7', 'Age 8-12 ' , 'Age 13-17 ' , 'Age 18+'];
     activNInactivChartColors: any[] = [{
-        backgroundColor: ['#f9da49', '#66d2f1']
+        backgroundColor: ['#a7adff', '#66d2f1', '#f9da49', '#f9ab57']
     }];
     locationWiseChartLabels: string[] = ['ATHLETES ENROLLED', 'SEATS LEFT '];
     locationWiseChartColors: any[] = [{
         backgroundColor: ['#7ed367', '#a793f1']
     }];
     appUsersChartData: number[] = [120, 23, 2];
-    activNInactivChartData: number[] = [120, 23];
+    activNInactivChartData: number[] = [7, 23 , 71, 19];
     locationWiseChartData: number[] = [88, 40];
     doughnutChartType = 'doughnut';
     doughnutOptions: any = Object.assign({
@@ -59,6 +59,31 @@ export class DashboardComponent {
     // feed starts
     userComment : any = [];
     // feed ends
+
+    //dashboard
+    data_dashboard : any = {
+        userName : '',
+        leaveReq : [
+            {id : "C4564" , name : "Kenny",lname : "Sebastian", cDate : "10 mins ago" , time : "28 Aug 2017 - 31 Aug 2017 ( 2 Classes )" , mediakey : "../../assets/cheerTribeImages/progImg4.png"  },
+            {id : "C4565" , name : "Nash", lname : "Bradshaw", cDate : "50 mins ago" , time : "28 Aug 2017 - 31 Aug 2017 ( 2 Classes )" ,  mediakey : "../../assets/cheerTribeImages/progImg5.png"  },
+            {id : "C4566" , name : "Carly", lname : "Fisher", cDate : "2 day ago" , time : "28 Aug 2017 - 31 Aug 2017 ( 2 Classes )" ,  mediakey : "../../assets/cheerTribeImages/progImg6.png"  },
+            {id : "C4567" , name : "Kirsten", lname : "Hudson",cDate : "2 day ago" , time : "28 Aug 2017 - 31 Aug 2017 ( 2 Classes )",  mediakey : "../../assets/cheerTribeImages/progImg7.png"   },
+            {id : "C4568" , name : "Olivia", lname : "Hughes" , cDate : "4 day ago" , time : "28 Aug 2017 - 31 Aug 2017 ( 2 Classes )",  mediakey : ""   }
+            ],
+        pendingApproval : [
+            {id : "A4574" , name : "Kenny", lname : "Sebastian",  cDate : "50 mins ago" , time : "28 Aug 2017 - 31 Aug 2017" , role : "Athlete" },
+            {id : "A4577" , name : "Nash", lname : "Bradshaw" ,cDate : "2 day ago" , time : "28 Aug 2017 - 31 Aug 2017" , role : "Athlete" },
+            {id : "C4578" , name : "Carly",lname : "Fisher",  cDate : "4 day ago" , time : "28 Aug 2017 - 31 Aug 2017" , role : "Coach" },
+            {id : "A4579" , name : "Kirsten", lname : "Hudson", cDate : "4 day ago" , time : "28 Aug 2017 - 31 Aug 2017" , role : "Athlete" },
+        ],
+        events : [
+            { id : "E4545" ,lname : "" ,  name : "The 22nd Aussie got Talent Show" , location:"Victoria Stadium, Melbourne" , time : "21 Feb 2017 - 22 Feb 2017" , teams : ["Melbourne rockers", "Cheer Sydney"] }
+        ],
+        deactiveReq : [
+            {id : "A4578" ,lname : "Sebastian",  name : "Kenny", cDate : "50 mins ago" , role : "Athlete"  },
+            {id : "A4589" , lname : "Bradshaw",  name : "Nash", cDate : "1 day ago" , role : "Athlete"  },
+        ]
+    }
 
 
   constructor() {

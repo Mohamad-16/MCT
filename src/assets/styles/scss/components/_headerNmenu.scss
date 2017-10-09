@@ -14,6 +14,10 @@ md-toolbar.main-header {
   background: #9999ff url("./../../assets/cheerTribeImages/headerBanner.png");
 }
 
+.mat-sidenav-content {
+  padding:  0px !important;
+}
+
 .headerProfileImg img {
   width: 28px;
   height: 28px;

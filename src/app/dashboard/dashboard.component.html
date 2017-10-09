@@ -1,9 +1,10 @@
 <div class="myChreesTribContainer height-100p">
     <!--<span class="comin-soon">Coming Soon...</span>-->
-    <div class="row mlr0 bg-fff">
+    <div class="row mlr0">
         <div class="col-md-12 ">
             <div class="row greetin-row mlr0 ptb15">
-                {{currentSession}}! {{currentDateTime | timeForamter : 'dashboard'}}
+                {{currentSession}}, Kenny! <!--{{currentDateTime | timeForamter : 'dashboard'}}-->
+                <span class="pull-right font-14">Last Login : Thu 5 Oct, 08:50pm </span>
             </div>
             <div class="col-md-12 tab-container plr0">
                 <md-tab-group (selectChange)="onChangeTab()" [(selectedIndex)]="selectedTabIndx">
@@ -25,30 +26,42 @@
                 </md-tab-group>
                 <div class="row mlr0" *ngIf="selectedTabIndx == 0">
                     <!-- Quick Access starts -->
-                    <div class="col-md-12 brdr-black-1">
-                        <div class="row bg-header-detail pad15 clr-000 font-16">
-                            Quick Access
-                        </div>
-                        <div class="row ptb10">
-                            <div class="col-md-3">
-                                <md-card class="card-widget">
-                                    <div md-card-widget class="qckAcss-bg-green pad-07rem-1rem brdr-rds-4">
-                                        <div class="pos-absolute rit-30px font-35 clr-fff-9">
-                                            <!-- <i class="fa fa-plus" aria-hidden="true"></i>-->
+                    <div class="col-md-12">
+                        <div class="row ptb15 font-fam-monst-m">
+                            <div class="col-md-2">
+                                    <div class="qckAcss-bg-green pad-1rem brdr-rds-10">
+                                       <!-- <div class="pos-absolute rit-30px font-35 clr-fff-9">
+                                            &lt;!&ndash; <i class="fa fa-plus" aria-hidden="true"></i>&ndash;&gt;
                                             <img src="../../assets/cheerTribeImages/plusIcon.png">
                                         </div>
                                         <div class="pl-0">
                                             <h5 md-card-widget-title class="font-20 clr-fff">Location</h5>
                                             <p class="font-13 clr-blck-opcty7">3 Locations</p>
+                                        </div>-->
+                                        <div class="dis-table width100">
+                                            <div class="dis-table-cell clr-fff-8 font-20">02</div>
+                                            <div class="dis-table-cell font-16">Location</div>
+                                            <div class="dis-table-cell clr-fff-9 font-20">
+                                                <i class="fa fa-plus" aria-hidden="true"></i>
+                                            </div>
                                         </div>
                                     </div>
-                                </md-card>
                             </div>
-                            <div class="col-md-3">
-                                <md-card class="card-widget">
+                            <div class="col-md-2">
+                                <div class="qckAcss-bg-meroun pad-1rem brdr-rds-10">
+                                    <div class="dis-table width100">
+                                        <div class="dis-table-cell clr-fff-8 font-20">23</div>
+                                        <div class="dis-table-cell font-16">Coaches</div>
+                                        <div class="dis-table-cell clr-fff-9 font-20">
+                                            <i class="fa fa-plus" aria-hidden="true"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                               <!-- <md-card class="card-widget">
                                     <div md-card-widget class="qckAcss-bg-pink pad-07rem-1rem brdr-rds-4">
                                         <div class="pos-absolute rit-25px font-35 clr-fff-9">
-                                            <!--<i class="fa fa-plus" aria-hidden="true"></i>-->
+                                            &lt;!&ndash;<i class="fa fa-plus" aria-hidden="true"></i>&ndash;&gt;
                                             <img src="../../assets/cheerTribeImages/plusIcon.png">
                                         </div>
                                         <div class="pl-0">
@@ -56,14 +69,23 @@
                                             <p class="font-13 clr-blck-opcty7">23 Coaches</p>
                                         </div>
                                     </div>
-                                </md-card>
+                                </md-card>-->
                             </div>
-                            <div class="col-md-3">
-                                <md-card class="card-widget ">
+                            <div class="col-md-2">
+                                <div class="qckAcss-bg-blue pad-1rem brdr-rds-10">
+                                    <div class="dis-table width100">
+                                        <div class="dis-table-cell clr-fff-8 font-20">23</div>
+                                        <div class="dis-table-cell font-16">Teams</div>
+                                        <div class="dis-table-cell clr-fff-9 font-20">
+                                            <i class="fa fa-plus" aria-hidden="true"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                               <!-- <md-card class="card-widget ">
                                     <div md-card-widget class="qckAcss-bg-meroun pad-07rem-1rem brdr-rds-4">
                                         <div class="pos-absolute rit-25px font-35 clr-fff-9">
-                                            <!-- <md-icon>  <i class="fa fa-plus" aria-hidden="true"></i></md-icon>-->
-                                            <!--<i class="fa fa-plus" aria-hidden="true"></i>-->
+                                            &lt;!&ndash; <md-icon>  <i class="fa fa-plus" aria-hidden="true"></i></md-icon>&ndash;&gt;
+                                            &lt;!&ndash;<i class="fa fa-plus" aria-hidden="true"></i>&ndash;&gt;
                                             <img src="../../assets/cheerTribeImages/plusIcon.png">
                                         </div>
                                         <div class="pl-0">
@@ -71,14 +93,23 @@
                                             <p class="font-13 clr-blck-opcty7">3 Teams</p>
                                         </div>
                                     </div>
-                                </md-card>
+                                </md-card>-->
                             </div>
-                            <div class="col-md-3">
-                                <md-card class="card-widget ">
+                            <div class="col-md-2">
+                                <div class="qckAcss-bg-orange pad-1rem brdr-rds-10">
+                                    <div class="dis-table width100">
+                                        <div class="dis-table-cell clr-fff-8 font-20">23</div>
+                                        <div class="dis-table-cell font-16">Classes</div>
+                                        <div class="dis-table-cell clr-fff-9 font-20">
+                                            <i class="fa fa-plus" aria-hidden="true"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--<md-card class="card-widget ">
                                     <div md-card-widget class="qckAcss-bg-violet1 pad-07rem-1rem brdr-rds-4">
                                         <div class="pos-absolute rit-25px font-35 clr-fff-9">
-                                           <!-- <md-icon>  <i class="fa fa-plus" aria-hidden="true"></i></md-icon>-->
-                                            <!--<i class="fa fa-plus" aria-hidden="true"></i>-->
+                                           &lt;!&ndash; <md-icon>  <i class="fa fa-plus" aria-hidden="true"></i></md-icon>&ndash;&gt;
+                                            &lt;!&ndash;<i class="fa fa-plus" aria-hidden="true"></i>&ndash;&gt;
                                             <img src="../../assets/cheerTribeImages/plusIcon.png">
                                         </div>
                                         <div class="pl-0">
@@ -86,69 +117,38 @@
                                             <p class="font-13 clr-blck-opcty7">23 Classes</p>
                                         </div>
                                     </div>
-                                </md-card>
+                                </md-card>-->
                             </div>
                         </div>
-                    </div>
-                    <!-- Quick Access ends -->
-                    <!-- Overall statistics starts -->
-                    <div class="col-md-12 bg-header-detail brdr-black-1 ptb5 mt15 brdr-bottom-0">
                         <div class="row">
-                            <div class="col-md-4 lineH-2 clr-000 font-16">
-                                Overall statistics
-                            </div>
-                            <div class="col-md-8">
-                                <div class="row mlr0">
-                                    <ul class="li-inline pull-right">
-                                        <li class="pr15">
-                                            <div class=" datepicker-component">
-                                                <span class="label-datepicker pr15 font-13">From</span>
-                                                <div class="dtePickAndIcon dis-inline">
-                                                    <material-datepicker  [placeholder] = "''"></material-datepicker>
+                            <div class="col-md-6">
+                                <div class="row mlr0 brdr-rds-10 brdr-black-1 bg-fff">
+                                    <div class="col-md-12 primaryBg brdr-rds-top-10 ptb10 font-16 clr-fff">Overall Statistics</div>
+                                    <div class="col-md-12 brdr-btm-black-1">
+                                        <ul class="li-inline mtb0 ptb10">
+                                            <li class="pr15">
+                                                <div class=" datepicker-component">
+                                                    <span class="label-datepicker pr15 font-13">From</span>
+                                                    <div class="dtePickAndIcon dis-inline">
+                                                        <material-datepicker  [placeholder] = "''"></material-datepicker>
+                                                    </div>
                                                 </div>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class=" datepicker-component">
-                                                <span class="label-datepicker pr15 font-13">To</span>
-                                                <div class="dtePickAndIcon dis-inline">
-                                                    <material-datepicker [placeholder] = "''"></material-datepicker>
+                                            </li>
+                                            <li>
+                                                <div class=" datepicker-component">
+                                                    <span class="label-datepicker pr15 font-13">To</span>
+                                                    <div class="dtePickAndIcon dis-inline">
+                                                        <material-datepicker [placeholder] = "''"></material-datepicker>
+                                                    </div>
                                                 </div>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15">Go</button>
-                                        </li>
-                                    </ul>
-                                    <!--<div class="col-xs-5 col-lg-5 col-md-5 plr0 text-center">
-                                        <div class=" datepicker-component">
-                                            <span class="label-datepicker pr15">From</span>
-                                            <div class="dtePickAndIcon dis-inline">
-                                                <material-datepicker  [placeholder] = "''"></material-datepicker>
-                                            </div>
-                                        </div>
+                                            </li>
+                                            <li>
+                                                <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15">Go</button>
+                                            </li>
+                                        </ul>
                                     </div>
-                                    <div class="col-xs-5 col-lg-5 col-md-5 plr0 text-center">
-                                        <div class=" datepicker-component">
-                                            <span class="label-datepicker pr15">To</span>
-                                            <div class="dtePickAndIcon dis-inline">
-                                                <material-datepicker [placeholder] = "''"></material-datepicker>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-xs-2 col-lg-2 col-md-2 plr0 text-center">
-                                        <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15">Go</button>
-                                    </div>-->
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-md-12 plr0">
-                        <div class="row mlr0 brdr-black-1 ptb25 brdr-top-0">
-                            <div class="col-md-8">
-                                <div class="row">
-                                    <div class="col-md-4 text-center">
+                                    <div class="col-md-4 text-center ptb15">
+                                        <p class="clr-00-8 font-13">App users</p>
                                         <canvas height="200" baseChart class="chart"
                                                 [data]="appUsersChartData"
                                                 [labels]="appUsersChartLabels"
@@ -157,23 +157,9 @@
                                                 [chartType]="doughnutChartType">
 
                                         </canvas>
-                                        <p class="clr-00-8 font-20 pt20">App users</p>
                                     </div>
-                                    <div class="col-md-2">
-                                        <p class="">
-                                            <span class="clr-blck-opcty087 font-13 font-w-300 text-trans-upper">Athletes</span>
-                                            <span class="dis-block chart-label-green font-20 font-w-500" >120</span>
-                                        </p>
-                                        <p class="">
-                                            <span class="clr-blck-opcty087 font-13 font-w-300 text-trans-upper">Coaches</span>
-                                            <span class="dis-block chart-label-meroun font-20 font-w-500">23</span>
-                                        </p>
-                                        <p class="">
-                                            <span class="clr-blck-opcty087 font-13 font-w-300 text-trans-upper">Receptionist</span>
-                                            <span class="dis-block chart-label-violet font-20 font-w-500">02</span>
-                                        </p>
-                                    </div>
-                                    <div class="col-md-4 text-center">
+                                    <div class="col-md-4 col-md-offset-2 text-center ptb15">
+                                        <p class="clr-00-8 font-13 ">Age wise Athlete </p>
                                         <canvas height="200" baseChart class="chart"
                                                 [data]="activNInactivChartData"
                                                 [labels]="activNInactivChartLabels"
@@ -182,313 +168,199 @@
                                                 [chartType]="doughnutChartType">
 
                                         </canvas>
-                                        <p class="clr-00-8 font-20 pt20 ">Active vs Inactive </p>
                                     </div>
-                                    <div class="col-md-2">
-                                        <p class="">
-                                            <span class="clr-blck-opcty087 font-13 font-w-300 text-trans-upper">ACTIVE</span>
-                                            <span class="dis-block chart-yellow font-20 font-w-500" >120</span>
-                                        </p>
-                                        <p class="">
-                                            <span class="clr-blck-opcty087 font-13 font-w-300 text-trans-upper">INACTIVE</span>
-                                            <span class="dis-block chart-lightGreen font-20 font-w-500">23</span>
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="row">
-                                    <div class="col-md-5 border-00-1 brdr-rds-4 ptb15 box-shadow-1">
-                                        <div class="text-center">
-                                            <p class="micondash_athlete1 clr-00-Opcty5 font-64"></p>
-                                            <p class="font-64 font-w-500 clr-00-Opcty56">120</p>
-                                            <p class="dis-block clr-blck-opcty7 font-20">Athletes
-                                                <span class="dis-block">Enrolled</span></p>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-5 col-md-offset-1 border-00-1 brdr-rds-4 ptb15 box-shadow-1">
-                                            <div class="text-center">
-                                                <p class="micondash_coach clr-00-Opcty5 font-64"></p>
-                                                <p class="font-64 font-w-500 clr-00-Opcty56">30</p>
-                                                <p class="dis-block clr-blck-opcty7 font-20">Coaches
-                                                    <span class="dis-block">Registered</span>
-                                                </p>
+                                    <div class="col-md-6">
+                                        <div class="dis-table text-center pb15">
+                                            <div class="dis-table-cell plr10">
+                                                <span class="clr-blck-opcty087 font-13 font-w-300 text-trans-upper">Athletes</span>
+                                                <span class="dis-block chart-label-green font-20 font-w-500" >120</span>
                                             </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- 2nd -->
-                        <div class="row mlr0 mtb15">
-                            <div class="col-md-12">
-                                <div class="row bg-header-detail brdr-black-1 ptb5 mr0 loction-container brdr-bottom-0">
-                                    <div class="col-md-6 lineH-2 clr-000 font-16">
-                                        Location wise report
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="pull-right">
-                                            <span class="label-datepicker pr15 dis-inline font-13">Location</span>
-                                            <select class="form-control-duplicate dis-inline">
-                                                <option>Melbourne</option>
-                                                <option>sydney</option>
-                                            </select>
+                                            <div class="dis-table-cell plr10">
+                                                <span class="clr-blck-opcty087 font-13 font-w-300 text-trans-upper">Coaches</span>
+                                                <span class="dis-block chart-label-meroun font-20 font-w-500">23</span>
+                                            </div>
+                                            <div class="dis-table-cell plr10">
+                                                <span class="clr-blck-opcty087 font-13 font-w-300 text-trans-upper">Receptionist</span>
+                                                <span class="dis-block chart-label-violet font-20 font-w-500">02</span>
+                                            </div>
                                         </div>
-                                    </div>
-                                </div>
-                                <div class="row mr0 ptb15 brdr-black-1 brdr-top-0">
-                                    <div class="col-md-6">
-                                        <div class="row">
-                                            <div class="col-md-6 text-center">
-                                                <canvas height="200" baseChart class="chart"
-                                                        [data]="locationWiseChartData"
-                                                        [labels]="locationWiseChartLabels"
-                                                        [options]="doughnutOptions"
-                                                        [colors]="locationWiseChartColors"
-                                                        [chartType]="doughnutChartType">
 
-                                                </canvas>
-                                                <!--<p class="mt10">60 athletes enrolled</p>
-                                                <p>08 seats left</p>-->
-                                                <p class="clr-00-8 font-20 pt20 ">Capacity of class vs Openings left </p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="dis-table text-center pb15">
+                                            <div class="dis-table-cell plr10">
+                                                <span class="clr-blck-opcty087 font-13 font-w-300 text-trans-upper">Age 2-7</span>
+                                                <span class="dis-block chart-label-violet font-20 font-w-500" >7</span>
                                             </div>
-                                            <div class="col-md-6">
-                                                <p>
-                                                    <!-- height25px pad-1-12-->
-                                                    <span class="label-datepicker pr15 dis-inline font-13">Class Name / ID</span>
-                                                    <select class="form-control-duplicate dis-inline">
-                                                        <option>Class Name / ID</option>
-                                                    </select>
-                                                </p>
-                                                <p class="">
-                                                    <span class="clr-blck-opcty087 font-13 font-w-300 text-trans-upper">ATHLETES ENROLLED</span>
-                                                    <span class="dis-block chart-label-green2 font-20 font-w-500" >88</span>
-                                                </p>
-                                                <p class="">
-                                                    <span class="clr-blck-opcty087 font-13 font-w-300 text-trans-upper">SEATS LEFT</span>
-                                                    <span class="dis-block chart-label-violet2 font-20 font-w-500">40</span>
-                                                </p>
+                                            <div class="dis-table-cell plr10">
+                                                <span class="clr-blck-opcty087 font-13 font-w-300 text-trans-upper">Age 8-12 </span>
+                                                <span class="dis-block chart-lightGreen font-20 font-w-500">23</span>
+                                            </div>
+                                            <div class="dis-table-cell plr10">
+                                                <span class="clr-blck-opcty087 font-13 font-w-300 text-trans-upper">Age 13-17 </span>
+                                                <span class="dis-block font-20 font-w-500 chart-yellow">71</span>
+                                            </div>
+                                            <div class="dis-table-cell plr10">
+                                                <span class="clr-blck-opcty087 font-13 font-w-300 text-trans-upper">Age 18+ </span>
+                                                <span class="dis-block font-20 font-w-500 chart-orange">19</span>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-6">
-                                        <div class="row">
-                                            <div class="col-md-5 border-00-1 brdr-rds-4 ptb15 box-shadow-1">
-                                                <div class="text-center">
-                                                    <p class="micondash_athlete1 clr-00-Opcty5 font-64"></p>
-                                                    <p class="font-64 font-w-500 clr-00-Opcty56">49</p>
-                                                    <p class="dis-block clr-blck-opcty7 font-20">Average athletes
-                                                        <span class="dis-block"> in each class</span></p>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-5 col-md-offset-1 border-00-1 brdr-rds-4 ptb15 box-shadow-1">
-                                                <div class="text-center">
-                                                    <p class="micondash_athlete2 clr-00-Opcty5 font-64"></p>
-                                                    <p class="font-64 font-w-500 clr-00-Opcty56">81</p>
-                                                    <p class="dis-block clr-blck-opcty7 font-20">Unique athletes
-                                                        <span class="dis-block"> ​​​​​​​in entire club</span>
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        </div>
+                                    <div class="col-md-12 text-center brdr-top-black-1">
+                                        <p class="ptb10 mtb0">
+                                           <span class="clr-00-Opcty5 font-24 plr5">
+                                               <i class="micondash_athlete1 font-24"></i>
+                                           </span> 120 Athletes Enrolled
+                                            <span class="font-24 plr10 setBar-bfore" ></span>
+                                            <i class="micondash_coach font-20 clr-00-Opcty5 plr5"></i>
+                                            30 Coaches Registered
+                                        </p>
                                     </div>
                                 </div>
                             </div>
-                            <!--<div class="col-md-4">
-                                <div class="row bg-header-detail brdr-black-1 ptb5 ml0 plr15 QkAcess-container dis-flex vAlign-middle align-center">
-                                    <p class="mtb0 ">Quick Access</p>
-                                </div>
-                                <div class="row ml0 brdr-black-1">
-                                    <div class="col-md-12 pad15 brdr-btm-black-1">
-                                        <div class="dis-inline">3 Locations</div>
-                                        <div class="dis-inline pull-right"><button >New location</button></div>
+                            <div class="col-md-6">
+                                <div class="row mlr0 brdr-rds-10 brdr-black-1 bg-fff">
+                                    <div class="col-md-12 primaryBg brdr-rds-top-10 ptb10 font-16 clr-fff">
+                                        Location-wise Report
                                     </div>
-                                    <div class="col-md-12 pad15 brdr-btm-black-1">
-                                        <div class="dis-inline">23 Coaches</div>
-                                        <div class="dis-inline pull-right"><button >New Coach</button></div>
+                                    <div class="col-md-12 brdr-btm-black-1">
+                                        <ul class="li-inline  mtb0 ptb10">
+                                            <li class="pr15">
+                                                <span class="label-datepicker pr15 dis-inline font-13">Location</span>
+                                                <select class="form-control-duplicate dis-inline">
+                                                    <option>Melbourne</option>
+                                                    <option>Sydney</option>
+                                                </select>
+                                            </li>
+                                            <li>
+                                                <span class="label-datepicker pr15 dis-inline font-13">Class Name / ID</span>
+                                                <select class="form-control-duplicate dis-inline">
+                                                    <option>Cheer Class</option>
+                                                </select>
+                                            </li>
+                                        </ul>
                                     </div>
-                                    <div class="col-md-12 pad15 brdr-btm-black-1">
-                                        <div class="dis-inline">16  Teams</div>
-                                        <div class="dis-inline pull-right"><button >New Team</button></div>
+                                    <div class="col-md-12 text-center pt15">
+                                        <p class="clr-00-8 font-13">Capacity of class vs Opening left</p>
                                     </div>
-                                    <div class="col-md-12 pad15">
-                                        <div class="dis-inline">19  Classes</div>
-                                        <div class="dis-inline pull-right"><button >New Classe</button></div>
+                                    <div class="col-md-4 col-md-offset-4 text-center pb15">
+                                        <canvas height="200" baseChart class="chart"
+                                                [data]="locationWiseChartData"
+                                                [labels]="locationWiseChartLabels"
+                                                [options]="doughnutOptions"
+                                                [colors]="locationWiseChartColors"
+                                                [chartType]="doughnutChartType">
+
+                                        </canvas>
+                                    </div>
+                                    <div class="col-md-12 text-center">
+                                        <div class="dis-table pb15 m-auto">
+                                            <div class="dis-table-cell plr10">
+                                                <span class="clr-blck-opcty087 font-13 font-w-300 text-trans-upper">Athletes Enrolled</span>
+                                                <span class="dis-block  font-20 font-w-500 chart-label-green2" >88</span>
+                                            </div>
+                                            <div class="dis-table-cell plr10">
+                                                <span class="clr-blck-opcty087 font-13  font-w-300 text-trans-upper">Seats Left</span>
+                                                <span class="dis-block chart-label-violet font-20 font-w-500">40</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 text-center brdr-top-black-1">
+                                        <p class="ptb10 mtb0">
+                                           <span class="clr-00-Opcty5 font-24 plr5">
+                                               <i class="micondash_athlete1 font-24"></i>
+                                           </span> 49 Average Athletes in each class
+                                            <span class="font-24 setBar-bfore plr10" ></span>
+                                            <i class="micondash_coach font-20 clr-00-Opcty5 plr5"></i>
+                                            81 Unique athletes in entire club
+                                        </p>
                                     </div>
 
                                 </div>
-                            </div>-->
+                            </div>
                         </div>
-                        <!-- 3rd -->
-                        <div class="row mlr0 mtb15">
+                        <div class="row mtb15">
                             <div class="col-md-6">
-                                <div class="row bg-header-detail brdr-black-1 brdr-bottom-0 mr0">
-                                    <div class="col-md-12 pad15">
-                                        <p class="mtb0 clr-000 font-16">Coach Leave Request</p>
+                                <div class="row mlr0 brdr-rds-10 brdr-black-1 bg-fff">
+                                    <div class="col-md-12 primaryBg brdr-rds-top-10 ptb10 font-16 clr-fff">
+                                        Coach Leave Request
+                                        <span class="pull-right font-13 cursorPt">View more</span>
                                     </div>
-                                </div>
-                                <div class="row mr0">
-                                    <div class="col-md-12 brdr-black-1 brdr-top-0">
-                                        <div class="row brdr-btm-black-1 pad10">
-                                            <div class="col-md-8 ">
-                                                <div class="dis-table-cell vAlign-top">
-                                                    <img class="userImg" src="../../assets/cheerTribeImages/noImgIcon.png">
-                                                </div>
-                                                <div class="dis-table-cell vAlign-top pl10 font-13">
-                                                    <p class="clr-blck-opcty087 font-13">Sherlock Holmes <span class="link-click">C4564  </span></p>
-                                                    <p class="clr-00-Opcty4 font-13">Coach</p>
-                                                    <p class="clr-00-Opcty4 font-13">1 day ago</p>
-                                                </div>
+                                    <div class="col-md-12 pad10 brdr-btm-black-1 brdr-0-lastChild" *ngFor="let list of data_dashboard.leaveReq">
+                                        <div class="dis-table width100">
+                                            <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center " *ngIf="list.mediakey">
+                                                <img class="userImg" [src]="list.mediakey" >
                                             </div>
-                                            <div class="col-md-4">
-                                                <div class="dis-table-cell vAlign-top pull-right">
-                                                    <p class="brdr-rds-11 brdr-primary-btn pad-1-15 font-13">Pending</p>
-                                                </div>
+                                            <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg" *ngIf="!list.mediakey">
+                                                <span class="lineH-4 text-trans-upper clr-fff">{{list.name | substringText : 0 : 1}} {{list.lname | substringText : 0 : 1}}</span>
                                             </div>
-                                        </div>
-                                        <div class="row brdr-btm-black-1 pad10">
-                                            <div class="col-md-8 ">
-                                                <div class="dis-table-cell vAlign-top">
-                                                    <img class="userImg" src="../../assets/cheerTribeImages/noImgIcon.png">
-                                                </div>
-                                                <div class="dis-table-cell vAlign-top pl10 font-13">
-                                                    <p class="clr-blck-opcty087 font-13">Oliver Grey <span class="link-click">C45102  </span></p>
-                                                    <p class="clr-00-Opcty4 font-13">Coach</p>
-                                                    <p class="clr-00-Opcty4 font-13">1 day ago</p>
-                                                </div>
+                                            <div class="dis-table-cell vAlign-middle pl10 font-13">
+                                                <p class="clr-blck-opcty087 font-13 mtb0"><span class="blue-link pr5">{{list.id}}  </span> {{list.name}} {{list.lname}} </p>
+                                                <p class="clr-00-Opcty4 font-13 mtb0">{{list.time}}   </p>
                                             </div>
-                                            <div class="col-md-4">
-                                                <div class="dis-table-cell vAlign-top pull-right">
-                                                    <p class="brdr-rds-11 brdr-primary-btn pad-1-15 font-13">Pending</p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="row brdr-btm-black-1 pad10">
-                                            <div class="col-md-8 ">
-                                                <div class="dis-table-cell vAlign-top">
-                                                    <img class="userImg" src="../../assets/cheerTribeImages/noImgIcon.png">
-                                                </div>
-                                                <div class="dis-table-cell vAlign-top pl10 font-13">
-                                                    <p class="clr-blck-opcty087 font-13">Zena Roberson <span class="link-click">C4576  </span></p>
-                                                    <p class="clr-00-Opcty4 font-13">Coach</p>
-                                                    <p class="clr-00-Opcty4 font-13">1 day ago</p>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-4">
-                                                <div class="dis-table-cell vAlign-top pull-right">
-                                                    <p class="brdr-rds-11 brdr-primary-btn pad-1-15 font-13">Pending</p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-md-12 pad10 primaryBg clr-fff font-13">
-                                                Total (10)
-                                                <span class="pull-right">View more</span>
+                                            <div class="dis-table-cell pull-right">
+                                                <p class="clr-00-Opcty4 font-13 mtb0">{{list.cDate}} </p>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-md-6">
-                                <div class="row bg-header-detail brdr-black-1 ml0 brdr-bottom-0">
-                                    <div class="col-md-8 pad15">
-                                        <p class="mtb0 clr-000 font-16">Users Pending Approval</p>
+                                <div class="row mlr0 brdr-rds-10 brdr-black-1 bg-fff">
+                                    <div class="col-md-12 primaryBg brdr-rds-top-10 ptb10 font-16 clr-fff">
+                                        User Pending Approval
+                                        <span class="pull-right font-13 cursorPt">View more</span>
                                     </div>
-                                    <div class="col-md-4 pad8">
-                                        <div class="form-group mtb0 pull-right mr15">
-                                            <span class="dis-inline Show label-datepicker font-13">Show</span>
-                                            <select class="form-control-duplicate dis-inline">
-                                                <option>All</option>
-                                                <option>Coach</option>
-                                                <option>Athlete</option>
-                                            </select>
-                                        </div>
+                                    <div class="col-md-12 brdr-btm-black-1">
+                                        <ul class="li-inline ptb15 plr0 mtb0">
+                                            <li>
+                                                <span class="label-datepicker pr15 dis-inline font-13">Show</span>
+                                                <select class="form-control-duplicate dis-inline">
+                                                    <option>All</option>
+                                                </select>
+                                            </li>
+                                        </ul>
                                     </div>
-                                </div>
-                                <div class="row ml0">
-                                    <div class="col-md-12 brdr-black-1 brdr-top-0">
-                                        <div class="row brdr-btm-black-1 pad10">
-                                            <div class="col-md-8 ">
-                                                <div class="dis-table-cell vAlign-top">
-                                                    <img class="userImg" src="../../assets/cheerTribeImages/progImg3.png">
-                                                </div>
-                                                <div class="dis-table-cell vAlign-top pl10 font-13">
-                                                    <p class="clr-blck-opcty087 font-13">Lindsey Lohan <span class="link-click">C1556164  </span></p>
-                                                    <p class="clr-00-Opcty4 font-13">Coach</p>
-                                                    <p class="clr-00-Opcty4 font-13">1 day ago</p>
-                                                </div>
+                                    <div class="col-md-12 pad10 brdr-btm-black-1 brdr-0-lastChild" *ngFor="let list of data_dashboard.pendingApproval">
+                                        <div class="dis-table width100">
+                                            <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center " *ngIf="list.mediakey">
+                                                <img class="userImg" [src]="list.mediakey" >
                                             </div>
-                                            <div class="col-md-4">
-                                                <div class="dis-table-cell vAlign-top pull-right">
-                                                    <p class="brdr-rds-11 brdr-primary-btn pad-1-15 font-13">Pending</p>
-                                                </div>
+                                            <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg" *ngIf="!list.mediakey">
+                                                <span class="lineH-4 text-trans-upper clr-fff">{{list.name | substringText : 0 : 1}} {{list.lname | substringText : 0 : 1}}</span>
                                             </div>
-                                        </div>
-                                        <div class="row brdr-btm-black-1 pad10">
-                                            <div class="col-md-8 ">
-                                                <div class="dis-table-cell vAlign-top">
-                                                    <img class="userImg" src="../../assets/cheerTribeImages/noImgIcon.png">
-                                                </div>
-                                                <div class="dis-table-cell vAlign-top pl10 font-13">
-                                                    <p class="clr-blck-opcty087 font-13">Jonathan S   <span class="link-click">C299564  </span></p>
-                                                    <p class="clr-00-Opcty4 font-13">Coach</p>
-                                                    <p class="clr-00-Opcty4 font-13">1 day ago</p>
-                                                </div>
+                                            <div class="dis-table-cell vAlign-middle pl10 font-13">
+                                                <p class="clr-blck-opcty087 font-13 mtb0"><span class="blue-link pr5">{{list.id}}  </span>  {{list.name}} {{list.lname}} </p>
+                                                <p class="clr-00-Opcty4 font-13 mtb0">{{list.role}} {{list.time}}   </p>
                                             </div>
-                                            <div class="col-md-4">
-                                                <div class="dis-table-cell vAlign-top pull-right">
-                                                    <p class="brdr-rds-11 brdr-primary-btn pad-1-15 font-13">Pending</p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="row brdr-btm-black-1 pad10">
-                                            <div class="col-md-8 ">
-                                                <div class="dis-table-cell vAlign-top">
-                                                    <img class="userImg" src="../../assets/cheerTribeImages/noImgIcon.png">
-                                                </div>
-                                                <div class="dis-table-cell vAlign-top pl10 font-13">
-                                                    <p class="clr-blck-opcty087 font-13">Kevyn Davenport   <span class="link-click">C299564  </span></p>
-                                                    <p class="clr-00-Opcty4 font-13">Coach</p>
-                                                    <p class="clr-00-Opcty4 font-13">1 day ago</p>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-4">
-                                                <div class="dis-table-cell vAlign-top pull-right">
-                                                    <p class="brdr-rds-11 brdr-primary-btn pad-1-15 font-13">Pending</p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-md-12 pad10 primaryBg clr-fff font-13">
-                                                Total (10)
-                                                <span class="pull-right">View more</span>
+                                            <div class="dis-table-cell pull-right">
+                                                <p class="clr-00-Opcty4 font-13 mtb0">{{list.cDate}}</p>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <!-- 4th-->
-                        <div class="row mlr0 mtb15">
+                        <!--3rd row -->
+                        <div class="row mtb15">
                             <div class="col-md-6">
-                                <div class="row bg-header-detail brdr-black-1 brdr-bottom-0 mr0">
-                                    <div class="col-md-12 pad15">
-                                        <p class="mtb0 clr-000 font-16">Upcoming Events </p>
+                                <div class="row mlr0 brdr-rds-10 brdr-black-1 bg-fff">
+                                    <div class="col-md-12 primaryBg brdr-rds-top-10 ptb10 font-16 clr-fff">
+                                        Upcoming Events
                                     </div>
-                                </div>
-                                <div class="row mr0">
                                     <div class="col-md-12 brdr-black-1 brdr-top-0">
                                         <div class="row brdr-btm-black-1 pt10">
                                             <div class="col-md-12 ">
-                                                <div class="dis-table-cell vAlign-top">
+                                                <div class="dis-table-cell pos-rel top-10 width50px">
                                                     <img class="eventIcon" src="../../assets/cheerTribeImages/eventIcon.png">
                                                 </div>
-                                                <div class="dis-table-cell vAlign-top pl10 font-13">
-                                                    <p class="clr-blck-opcty087 font-13">The 22nd Aussie got Talent Show  <span class="link-click">E456764  </span></p>
-                                                    <p class="clr-00-Opcty4 font-13">Victoria Stadium, Melbourne</p>
+                                                <div class="dis-table-cell vAlign-top font-13">
+                                                    <p class="clr-blck-opcty087 font-13 mtb0"> <span class="blue-link pr5">E456764  </span> The 22nd Aussie got Talent Show </p>
+                                                    <p class="clr-00-Opcty4 font-13 mtb0">Victoria Stadium, Melbourne</p>
                                                     <p class="clr-00-Opcty4 font-13">21 Feb - 22 Feb</p>
                                                     <p class="tags">
-                                                         <span class="tagText"> Melbourne rockers </span>
-                                                         <span class="tagText"> Cheer Sydney </span>
+                                                        <span class="tagText"> Melbourne rockers </span>
+                                                        <span class="tagText"> Cheer Sydney </span>
                                                     </p>
                                                 </div>
                                             </div>
@@ -497,39 +369,34 @@
                                 </div>
                             </div>
                             <div class="col-md-6">
-                                <div class="row bg-header-detail brdr-black-1 ml0 brdr-bottom-0">
-                                    <div class="col-md-8 pad15">
-                                        <p class="mtb0 clr-000 font-16">Deactivation Request</p>
+                                <div class="row mlr0 brdr-rds-10 brdr-black-1 bg-fff">
+                                    <div class="col-md-12 primaryBg brdr-rds-top-10 ptb10 font-16 clr-fff">
+                                        Deactivation Request
                                     </div>
-                                    <div class="col-md-4 pad8">
-                                        <div class="form-group mtb0 pull-right mr15">
-                                            <span class="dis-inline Show label-datepicker font-13">Show</span>
-                                            <select class="form-control-duplicate dis-inline">
-                                                <option>All</option>
-                                                <option>Coach</option>
-                                                <option>Athlete</option>
-                                            </select>
-                                        </div>
+                                    <div class="col-md-12 brdr-btm-black-1">
+                                        <ul class="li-inline ptb15 plr0 mtb0">
+                                            <li>
+                                                <span class="label-datepicker pr15 dis-inline font-13">Show</span>
+                                                <select class="form-control-duplicate dis-inline">
+                                                    <option>All</option>
+                                                </select>
+                                            </li>
+                                        </ul>
                                     </div>
-                                </div>
-                                <div class="row ml0">
-                                    <div class="col-md-12 brdr-black-1 brdr-top-0">
-                                        <div class="row brdr-btm-black-1 pad10">
-                                            <div class="col-md-12 ">
-                                                <div class="dis-table-cell vAlign-top">
-                                                    <img class="userImg" src="../../assets/cheerTribeImages/noImgIcon.png" src-fallback="../../assets/cheerTribeImages/noImgIcon.png">
-                                                </div>
-                                                <div class="dis-table-cell vAlign-top pl10 font-13">
-                                                    <p class="clr-blck-opcty087 font-13">Jordan Smith <span class="link-click">C4565  </span></p>
-                                                    <p class="clr-00-Opcty4 font-13">Coach</p>
-                                                    <p class="clr-00-Opcty4 font-13">1 day ago</p>
-                                                </div>
+                                    <div class="col-md-12 pad10 brdr-btm-black-1 brdr-0-lastChild" *ngFor="let list of data_dashboard.deactiveReq">
+                                        <div class="dis-table width100">
+                                            <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center " *ngIf="list.mediakey">
+                                                <img class="userImg" [src]="list.mediakey" >
                                             </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-md-12 pad10 primaryBg clr-fff font-13">
-                                                Total (10)
-                                                <span class="pull-right">View more</span>
+                                            <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg" *ngIf="!list.mediakey">
+                                                <span class="lineH-4 text-trans-upper clr-fff">{{list.name | substringText : 0 : 1}} {{list.lname | substringText : 0 : 1}}</span>
+                                            </div>
+                                            <div class="dis-table-cell vAlign-middle pl10 font-13">
+                                                <p class="clr-blck-opcty087 font-13 mtb0"><span class="blue-link pr5">{{list.id}}  </span>  {{list.name}} {{list.lname}} </p>
+                                                <p class="clr-00-Opcty4 font-13 mtb0">{{list.role}}   </p>
+                                            </div>
+                                            <div class="dis-table-cell pull-right">
+                                                <p class="clr-00-Opcty4 font-13 mtb0">{{list.cDate}}</p>
                                             </div>
                                         </div>
                                     </div>

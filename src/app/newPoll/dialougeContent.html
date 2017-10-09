@@ -2,7 +2,7 @@
     <div class="row mlr0 dialouge-header">
         <div class="col-md-12 ptb10">
             <span class="dialouge-title font-w-500 lineH-2p5">
-           Create New Poll</span>
+            New Poll</span>
             <ul class="pull-right li-inline pr15 mb0">
                 <li>
                     <button class="btn-myCheer-cancel ptb5 plr25 pull-right mr15" (click)="closeModel()">Cancel</button>
@@ -45,7 +45,7 @@
                     <div class="row mtb15">
                         <div class="col-md-12">
                             <div class="form-group">
-                                <label>Post Description</label>
+                                <label>Poll Description</label>
                                 <textarea class="form-control" [(ngModel)]="polldata.question"></textarea>
                                 <span class="text-danger" *ngIf="errorMap.get('question')!=null">{{errorMap.get('question')}}</span>
                             </div>
@@ -130,7 +130,7 @@
                                 <select class="form-control width30-pcnt" [(ngModel)]="polldata.pollOn" (change)="onChnageFeedOn()">
                                     <option value="team">Teams</option>
                                     <option value="coach">Staff</option>
-                                    <option value="club">Clubs</option>
+                                    <option value="club">Club</option>
                                 </select>
                             </div>
                         </div>

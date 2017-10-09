@@ -2,16 +2,20 @@ import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CalenderViewRoutes } from './calenderView.routin';
 import { CalenderView } from './calenderView';
-import {CalendarComponent} from "angular2-fullcalendar/src/calendar/calendar";
-//import {CoreModule} from "../core.module";
+import {CoreModule} from "../core.module";
+import {CalendarModule} from "ap-angular2-fullcalendar";
+import { CommonModule } from '@angular/common';
+import {  MdIconModule, MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule, MdMenuModule ,MdSelectModule , MdDialogModule , MdChipsModule,
+    MdInputModule, MdRadioModule , MdTooltipModule , MdTabsModule , MdCheckboxModule , MdAutocompleteModule, MdDialog, MdDialogRef, MdDialogConfig, MD_DIALOG_DATA } from '@angular/material';
 
 
 @NgModule({
     imports : [
-        RouterModule.forChild(CalenderViewRoutes),
-        CalendarComponent
+        RouterModule.forChild(CalenderViewRoutes) , CoreModule , CalendarModule, CommonModule,MdIconModule,
+        MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule, MdMenuModule ,MdSelectModule , MdDialogModule , MdChipsModule,
+
     ],
-    declarations: [ CalenderView ]
+    declarations: [ CalenderView]
 })
 
 export class CalenderViewModule {}

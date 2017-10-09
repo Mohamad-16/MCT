@@ -18,9 +18,10 @@ import { SharedModule } from './shared/shared.module';
 import {TopNav} from './topNav/topNav';
 
 
+import { CalendarModule, CalendarDateFormatter } from 'angular-calendar';
+
 // services.
 import {AuthServiceCheck} from './services/authService';
-
 
 export function createTranslateLoader(http: Http) {
   return new TranslateStaticLoader(http, './assets/i18n', '.json');
@@ -49,7 +50,8 @@ export function createTranslateLoader(http: Http) {
     MdSelectModule,
     FlexLayoutModule,
     MdRadioModule,
-      CoreModule.forRoot()
+      CoreModule.forRoot(),
+      CalendarModule.forRoot(),
   ],
   providers: [AuthServiceCheck],
   entryComponents: [ ],

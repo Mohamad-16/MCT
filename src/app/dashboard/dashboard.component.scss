@@ -1,7 +1,7 @@
 .greetin-row {
-  color: rgb(0, 0, 0);
+  color: #ffffff;
   font-size: 20px;
-  font-weight: 300;
+  font-family: Montserrat-semiBold;
 }
 
 .chart-label-green {
@@ -18,6 +18,9 @@
 }
 .chart-yellow {
   color: #f9da49
+}
+.chart-orange {
+  color: #f9ab57;
 }
 .chart-label-violet2 {
   color: #a793f1
@@ -68,15 +71,28 @@
 }
 .qckAcss-bg-meroun {
   background-color: #ff9187;
+  color: #904740;
+}
+.qckAcss-bg-blue {
+  background-color: #5fc8e6;
+  color: #427180;
+}
+.qckAcss-bg-orange {
+  background-color: #f9ab57;
+  color: #8c5e2e;
 }
 .qckAcss-bg-pink {
   background-color: #d2adec;
 }
 .qckAcss-bg-green {
-  background-color: #1ccfc0;
+  background-color: #5fc093;
+  color: #236a49;
 }
 .pad-07rem-1rem {
   padding: .7rem 1rem !important;
+}
+.pad-1rem {
+  padding: 1rem !important;
 }
 
 .box-shadow-1 {
@@ -97,4 +113,14 @@
 
 .bg-f9f9fe {
   background-color: #f9f9fe;
+}
+
+.tab-container{
+  background-color: #f0ecef;
+  border-radius: 10px 10px 0 0;
+}
+
+.setBar-bfore:before {
+  content: "|";
+  color: rgba(0,0,0,.3);
 }
