@@ -27,12 +27,14 @@ body{
   }
 }
 
-.myChreesTribContainer{
+body{
   background: url("../../assets/cheerTribeImages/bgImgBody.png"), no-repeat;
   -webkit-background-size: cover;
   background-size: cover;
-  width: 100%;
-  height: 100%;
+}
+
+.mat-sidenav-container {
+ background-color: transparent;
 }
 
 .comin-soon {
@@ -163,6 +165,9 @@ i.fa {
 }
 .mb22{
   margin-bottom: 22px;
+}
+.mb30{
+  margin-bottom: 30px;
 }
 .mb100{
   margin-bottom: 105px !important;
@@ -470,6 +475,10 @@ i.fa {
 .ptb10{
   padding-top: 10px !important;
   padding-bottom: 10px !important;
+}
+.ptb12{
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
 }
 .ptb15{
   padding-top: 15px !important;
@@ -992,6 +1001,9 @@ a.noHover:hover {
 .brdr-rds-top-10 {
   border-radius: 10px 10px 0 0 !important;
 }
+.brdr-rds-btm-10 {
+  border-radius: 0px 0px 10px 10px !important;
+}
 .brdr-rds-t-l-4 {
   border-top-left-radius: 4px !important;
 }
@@ -1054,6 +1066,9 @@ a.noHover:hover {
 }
 .bg-fff {
   background-color: #fff !important;
+}
+.bg-fff-6 {
+  background-color: rgba(255,255,255,.6) !important;
 }
 .bg-000 {
   background-color: rgba(0, 0, 0,.1);
@@ -1256,6 +1271,7 @@ label {
 
 .ngx-datatable.material {
   margin: 0px !important;
+  background-color: rgba(255,255,255,.6) !important;
   .datatable-header {
     .datatable-header-cell {
       .datatable-header-cell-label , .sort-btn {

@@ -71,17 +71,17 @@ export class DashboardComponent {
             {id : "C4568" , name : "Olivia", lname : "Hughes" , cDate : "4 day ago" , time : "28 Aug 2017 - 31 Aug 2017 ( 2 Classes )",  mediakey : ""   }
             ],
         pendingApproval : [
-            {id : "A4574" , name : "Kenny", lname : "Sebastian",  cDate : "50 mins ago" , time : "28 Aug 2017 - 31 Aug 2017" , role : "Athlete" },
-            {id : "A4577" , name : "Nash", lname : "Bradshaw" ,cDate : "2 day ago" , time : "28 Aug 2017 - 31 Aug 2017" , role : "Athlete" },
-            {id : "C4578" , name : "Carly",lname : "Fisher",  cDate : "4 day ago" , time : "28 Aug 2017 - 31 Aug 2017" , role : "Coach" },
-            {id : "A4579" , name : "Kirsten", lname : "Hudson", cDate : "4 day ago" , time : "28 Aug 2017 - 31 Aug 2017" , role : "Athlete" },
+            {id : "A4574" , name : "Kenny", lname : "Sebastian",  cDate : "50 mins ago" , time : "28 Aug 2017 - 31 Aug 2017" , role : "Athlete" , mediakey : "../../assets/cheerTribeImages/progImg4.png" },
+            {id : "A4577" , name : "Nash", lname : "Bradshaw" ,cDate : "2 day ago" , time : "28 Aug 2017 - 31 Aug 2017" , role : "Athlete", mediakey : "../../assets/cheerTribeImages/progImg5.png" },
+            {id : "C4578" , name : "Carly",lname : "Fisher",  cDate : "4 day ago" , time : "28 Aug 2017 - 31 Aug 2017" , role : "Coach", mediakey : "../../assets/cheerTribeImages/progImg6.png" },
+            {id : "A4579" , name : "Kirsten", lname : "Hudson", cDate : "4 day ago" , time : "28 Aug 2017 - 31 Aug 2017" , role : "Athlete" , mediakey : "../../assets/cheerTribeImages/progImg7.png" },
         ],
         events : [
             { id : "E4545" ,lname : "" ,  name : "The 22nd Aussie got Talent Show" , location:"Victoria Stadium, Melbourne" , time : "21 Feb 2017 - 22 Feb 2017" , teams : ["Melbourne rockers", "Cheer Sydney"] }
         ],
         deactiveReq : [
-            {id : "A4578" ,lname : "Sebastian",  name : "Kenny", cDate : "50 mins ago" , role : "Athlete"  },
-            {id : "A4589" , lname : "Bradshaw",  name : "Nash", cDate : "1 day ago" , role : "Athlete"  },
+            {id : "A4578" ,lname : "Sebastian",  name : "Kenny", cDate : "50 mins ago" , role : "Athlete" , mediakey : "../../assets/cheerTribeImages/progImg4.png"  },
+            {id : "A4589" , lname : "Bradshaw",  name : "Nash", cDate : "1 day ago" , role : "Athlete" , mediakey : "../../assets/cheerTribeImages/progImg5.png"  },
         ]
     }
 
@@ -219,8 +219,15 @@ export class DashboardComponent {
         this.pollListDate[res.updateIndex] = res;
     }
 
+    setChartHeight(){
+        $('.chart-location').css('height' , $('.chart-overallstatic').height())
+    }
+
 
     ngAfterViewInit(){
       $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
-  }
+        setTimeout(()=>{
+            this.setChartHeight()
+        },10)
+    }
 }
