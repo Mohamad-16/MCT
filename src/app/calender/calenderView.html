@@ -1,8 +1,42 @@
 <div class="myChreesTribContainer">
     <div class="row mlr0 mtb15">
-        <div class="col-md-4">
+        <div class="col-md-12">
+            <div class="dis-inline ml30 font-20 clr-fff font-fam-monst-sb">
+                <span class="arrowprevNxt font-15" (click)="nextPrevfunc('prev')"> <i class="fa fa-chevron-left" aria-hidden="true"></i> </span>
+                <span class="plr10"> {{calenderTitle}}</span>
+                <span class="arrowprevNxt font-15" (click)="nextPrevfunc('next')"> <i class="fa fa-chevron-right" aria-hidden="true"></i></span>
+            </div>
+            <div class="dis-inline pull-right font-fam-monst-m font-13">
+                <div class="dis-inline clr-fff pr15">
+                    <span class="pr10">Event Status</span>
+                    <span class="btn-group calender-filters">
+                <button class="btn ptb5 brdr-black-1 brdr-rds-t-l-8 brdr-rds-b-l-8 font-13"  (click)="changeFilter('all')" [ngClass]="calenderFilterView == 'all' ? 'activeView' : ''">All</button>
+                <button class="btn ptb5 brdr-black-1 font-13"  (click)="changeFilter('live')" [ngClass]="calenderFilterView == 'live' ? 'activeView' : ''">Live</button>
+                <button class="btn ptb5 brdr-black-1 brdr-rds-t-r-8 brdr-rds-b-r-8 font-13"  (click)="changeFilter('draft')" [ngClass]="calenderFilterView == 'draft' ? 'activeView' : ''">Draft</button>
+                </span>
+                </div>
+                <div class="dis-inline clr-fff font-13 pr15">
+                    <span class="width120px pr10">Categories</span>
+                    <select  class="form-control dis-inline width120px">
+                        <option *ngFor="let list of categoryList" [value]="list.id">
+                            {{list.label}}
+                        </option>
+                    </select>
+                </div>
+                <div class="dis-inline clr-fff font-13">
+                <span class="btn-group calender-btns">
+                 <button class="btn ptb5 brdr-black-1 brdr-rds-t-l-8 brdr-rds-b-l-8 font-13"  (click)="changeCalendarView('month')" [ngClass]="calenderActiveView == 'month' ? 'activeView' : ''">Month</button>
+                <button class="btn ptb5 brdr-black-1 font-13"  (click)="changeCalendarView('basicWeek')" [ngClass]="calenderActiveView == 'basicWeek' ? 'activeView' : ''">Week</button>
+                <button class="btn ptb5 brdr-black-1 font-13"  (click)="changeCalendarView('agendaDay')" [ngClass]="calenderActiveView == 'agendaDay' ? 'activeView' : ''">Day</button>
+                <button class="btn ptb5 brdr-black-1 font-13"  (click)="changeCalendarView('listMonth')" [ngClass]="calenderActiveView == 'listMonth' ? 'activeView' : ''">List</button>
+                <button class="btn ptb5 brdr-black-1 brdr-rds-t-r-8 brdr-rds-b-r-8 font-13"  (click)="nextPrevfunc('today')" [ngClass]="calenderActiveView == 'today' ? 'activeView' : ''">Today</button>
+                </span>
+                </div>
+            </div>
+        </div>
+        <!--<div class="col-md-4">
            <br>
-            <button  (click)="newEvent()" class="font-13 btn-primaryClr btn-basic ptb5  plr25" >+ New Event</button>
+            &lt;!&ndash;<button  (click)="newEvent()" class="font-13 btn-primaryClr btn-basic ptb5  plr25" >+ New Event</button>&ndash;&gt;
             <div class="dis-inline ml30 font-24 clr-fff font-fam-monst-sb">
                 <span class="arrowprevNxt font-18" (click)="nextPrevfunc('prev')"> <i class="fa fa-chevron-left" aria-hidden="true"></i> </span>
                 <span class="plr10"> {{calenderTitle}}</span>
@@ -36,7 +70,7 @@
                 <button class="btn brdr-388FF2-1"  (click)="changeCalendarView('listMonth')" [ngClass]="calenderActiveView == 'listMonth' ? 'activeView' : ''">List</button>
                 <button class="btn brdr-388FF2-1"  (click)="nextPrevfunc('today')" [ngClass]="calenderActiveView == 'today' ? 'activeView' : ''">Today</button>
             </div>
-        </div>
+        </div>-->
     </div>
     <div class="row mlr0 mb15">
         <div class="col-md-12">

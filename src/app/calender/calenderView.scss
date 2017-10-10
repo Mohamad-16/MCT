@@ -1,21 +1,11 @@
-.calender-btns {
-  button {
-    background-color: #F7F6F6;
-    color: #00b0ff;
-    &.activeView {
-      background-color: #00b0ff !important;
-      color: #F7F6F6;
-    }
-  }
 
-}
-.calender-filters {
+.calender-filters, .calender-btns  {
   button {
-    background-color: #F7F6F6;
-    color: #00b0ff;
+    background-color: rgba(255,255,255,0.9);
+    color: rgba(0,0,0,.87);
     &.activeView {
-      color: #F7F6F6;
-      background-color: #00b0ff !important;
+      color: #ffffff;
+      background-color: #9999ff;
     }
   }
 

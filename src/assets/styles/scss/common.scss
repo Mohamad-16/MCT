@@ -935,6 +935,9 @@ a.noHover:hover {
 .font-fam-monst-sb {
   font-family: Montserrat-semiBold !important;
 }
+.font-fam-monst-lit {
+  font-family: Montserrat-light !important;
+}
 .opacity-5{
   opacity: 0.5 !important;
 }
@@ -1009,6 +1012,17 @@ a.noHover:hover {
 }
 .brdr-rds-b-l-4 {
   border-bottom-left-radius: 4px !important;
+}
+.brdr-rds-t-l-8 {
+  border-top-left-radius: 8px !important;
+}
+.brdr-rds-b-l-8 {
+  border-bottom-left-radius: 8px !important;
+}.brdr-rds-t-r-8 {
+  border-top-right-radius: 8px !important;
+}
+.brdr-rds-b-r-8 {
+  border-bottom-right-radius: 8px !important;
 }
 .brdr-primary-btn {
   border: 1px solid #e1e1e1;
@@ -1873,4 +1887,21 @@ select{
 /*calender*/
 .fc-view {
   background: #ffffff;
+}
+.fc-head {
+    border-radius: 10px 10px 0 0;
+    background-color: #a3a3ff;
+  color: #ffffff;
+  /* font-family: Montserrat; */
+  font-size: 13px;
+  font-weight: 300;
+  thead {
+    tr {
+      height: 52px;
+      th {
+        vertical-align: bottom;
+        font-family: Montserrat-light;
+      }
+    }
+  }
 }
