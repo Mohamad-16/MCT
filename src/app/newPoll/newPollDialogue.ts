@@ -94,7 +94,7 @@ export class NewPollComponent {
     ngOnInit(){
         this.errorMap = new MapService();
         this.polldata  = {
-            question : '',
+            question : 'What is your Question?',
             options : [],
             pollOn : 'team',
             responseType : 1,
@@ -121,7 +121,7 @@ export class NewPollComponent {
         this.urlArr = {
             team : "assets/data/teamLists/teamLists.json",
             coach : "assets/data/staff/active.json",
-            club : ""
+            club : "assets/data/club/clubList.json"
         }
         if(this.isEdit){
             this.polldata = this.editObj;
@@ -298,7 +298,7 @@ export class NewPollComponent {
 
     onChnageFeedOn(){
         // this.polldata.pollOn = this.pollOn;
-        if(this.polldata.pollOn == 'team'){
+        if(this.polldata.pollOn != 'coach'){
             this.getListArr();
         }
 

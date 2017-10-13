@@ -1,0 +1,52 @@
+[
+  {
+    "id": "C001",
+    "clubName" : "All Green Club",
+    "cDate" : "12 Jan 2017"
+  },
+  {
+    "id": "C002",
+    "clubName" : "start Club",
+    "cDate" : "02 Dec 2016"
+  },
+  {
+    "id": "C003",
+    "clubName" : "Moon Club" ,
+    "cDate" : "11 May 2017"
+  },
+  {
+    "id": "C004",
+    "clubName" : "MI club",
+    "cDate" : "09 Jun 2017"
+  },
+  {
+    "id": "C005",
+    "clubName" : "Glilly",
+    "cDate" : "02 Aug 2017"
+  },
+  {
+    "id": "C006",
+    "clubName" : "Dream Club",
+    "cDate" : "22 Jan 2017"
+  },
+  {
+    "id": "C007",
+    "clubName" : "S1 Club" ,
+    "cDate" : "10 Dec 2016"
+  },
+  {
+    "id": "C008",
+    "clubName" : "Danceyy",
+    "cDate" : "23 Mar 2017"
+  },
+  {
+    "id": "C009",
+    "clubName" : "All-Club",
+    "cDate" : "10 Dec 2016"
+  },
+  {
+    "id": "C0010",
+    "clubName" : "Mathews Club" ,
+    "cDate" : "01 Mar 2017"
+  }
+]

@@ -65,6 +65,8 @@ export class NewFeedComponent {
     @Output() finalLocationChange = new EventEmitter()
     @Output() emitParent = new EventEmitter()
 
+    model : string = 'Write your description here.'
+
     feedOn : string = 'team';
     listArr : any = [];
     alreadySelectedItems : any;
@@ -81,7 +83,7 @@ export class NewFeedComponent {
         sharedTo : []
     };
     errorMap : any;
-    feedDesc :string = '';
+    feedDesc :string = 'Write your description here.';
     feedLink : string = '';
 
     constructor(public dialogRef: MdDialogRef <NewFeedComponent> ) {
@@ -94,7 +96,7 @@ export class NewFeedComponent {
         this.urlArr = {
             team : "assets/data/teamLists/teamLists.json",
             coach : "assets/data/staff/active.json",
-            club : ""
+            club : "assets/data/club/clubList.json"
         }
         this.getListArr();
     }
@@ -102,7 +104,7 @@ export class NewFeedComponent {
     onChnageFeedOn(){
         console.log('onChnageFeedOn' ,this.feedOn);
         this.newFeedData.feedOn = this.feedOn;
-        if(this.feedOn == 'team'){
+        if(this.feedOn != 'coach'){
             this.getListArr();
         }
     }
@@ -178,13 +180,13 @@ export class NewFeedComponent {
             if(!this.feedDesc || this.feedDesc == ''){
                 this.errorMap.put("feeddesc",MESSAGES.msg["ERR18"]);
             }
-            if(this.feedLink){
-                console.log('this.feedLink', this.feedLink);
-                if(!regexp_url.test(this.feedLink)){
-                    this.errorMap.put("validUrl",MESSAGES.msg["ERR19"]);
-                }
-                else {
-                    this.newFeedData.links.push(this.feedLink);
+            if(this.newFeedData.links.length > 0){
+                var li = 0;
+                for(var lList of this.newFeedData.links){
+                    if(!regexp_url.test(lList.linkUrl)){
+                        this.errorMap.put("validUrl"+li,MESSAGES.msg["ERR19"]);
+                    }
+                    li++;
                 }
             }
         }
@@ -208,6 +210,12 @@ export class NewFeedComponent {
         req.send();
 
     };
+
+    addLink(){
+        console.log('inside addLink');
+        this.newFeedData.links.push({linkUrl : "URL here"});
+        console.log('this.newFeedData.links' , this.newFeedData.links);
+    }
 
     fileUpload1(event: any,res){
         console.log('res',res);

@@ -30,6 +30,7 @@ import {AddCoachModel , AddCoachModelDialoueComponet} from './shared/addCoach/ad
 import {fileUpload1} from './shared/fileUpload/fileUplod';
 import {NewFeedModel , NewFeedComponent} from './newFeed/newFeedDialogue'
 import {NewPollModel , NewPollComponent} from './newPoll/newPollDialogue';
+import {ContenteditableModel} from './shared/contentEditor/contentEditor';
 //pipes
 import {TimeFormatterPipe} from "./pipes/dateFormette.pipe";
 import {TimeAgoPipe} from "./pipes/timeAgo";
@@ -62,13 +63,13 @@ import {SubstringPipe} from "./pipes/substring.pipe";
         GenerateDialoueComponet , GenerateModel , NewFamilyModel , NewFamilyModelDialoueComponet, NewTeamModel, NewTeamModelDialoueComponet,
         NewClassModel, NewClassModelDialoueComponet , NewFamily2Model , NewFamily2ModelDialoueComponet , AbsenceReqModel , ApprovRejComponent,
         NewlocationModel, NewlocationComponent , AddAthleteModel , AddAthleteModelDialoueComponet, AddCoachModel , AddCoachModelDialoueComponet,
-        fileUpload1, TimeFormatterPipe , TimeAgoPipe , NewFeedModel, NewFeedComponent, NewPollModel , NewPollComponent, SubstringPipe ],
+        fileUpload1, TimeFormatterPipe , TimeAgoPipe , NewFeedModel, NewFeedComponent, NewPollModel , NewPollComponent, SubstringPipe, ContenteditableModel ],
 
     declarations: [ ExportFile , JazzDialogComponent , ExportinjuryComp , ExportFileInjury, ConfirmDeleteModel, ConfirmDeleteComponent,
         GenerateDialoueComponet , GenerateModel , NewFamilyModel , NewFamilyModelDialoueComponet ,NewTeamModel, NewTeamModelDialoueComponet,
         NewClassModel, NewClassModelDialoueComponet , NewFamily2Model , NewFamily2ModelDialoueComponet , AbsenceReqModel , ApprovRejComponent ,
         NewlocationModel, NewlocationComponent, AddAthleteModel , AddAthleteModelDialoueComponet, AddCoachModel , AddCoachModelDialoueComponet,
-        fileUpload1, TimeFormatterPipe , TimeAgoPipe, NewFeedModel, NewFeedComponent, NewPollModel , NewPollComponent ,SubstringPipe ],
+        fileUpload1, TimeFormatterPipe , TimeAgoPipe, NewFeedModel, NewFeedComponent, NewPollModel , NewPollComponent ,SubstringPipe, ContenteditableModel ],
 
 
     entryComponents: [JazzDialogComponent , ExportinjuryComp , ConfirmDeleteComponent , GenerateDialoueComponet,

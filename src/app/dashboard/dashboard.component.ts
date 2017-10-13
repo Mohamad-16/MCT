@@ -18,8 +18,8 @@ export class DashboardComponent {
 
   rows = [];
     errorMap : any;
-  feedListDate : any;
-  pollListDate : any;
+  feedListDate : any = [];
+  pollListDate : any = [];
   selectedTabIndx : number = 0;
   currentUrl : string = ''
   currentSession : string = '';
@@ -112,7 +112,10 @@ export class DashboardComponent {
 
 
     onChangeTab(){
-        $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
+        setTimeout(()=>{
+            $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
+            this.setChartHeight();
+        }, 10)
     if(this.selectedTabIndx == 0) {
 
     } else if(this.selectedTabIndx == 1){
@@ -221,6 +224,14 @@ export class DashboardComponent {
 
     setChartHeight(){
         $('.chart-location').css('height' , $('.chart-overallstatic').height())
+    }
+
+    deletePoll(res){
+        this.pollListDate.splice(res,1);
+    }
+
+    deleteFeed(res){
+        this.feedListDate.splice(res,1);
     }
 
 

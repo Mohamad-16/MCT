@@ -1,7 +1,8 @@
 
 <div class="app" #root="$implicit" dir="ltr" [ngClass]="{'app-dark': dark, 'boxed': boxed, 'collapsed-sidebar': collapseSidebar, 'compact-sidebar': compactSidebar}">
   <md-toolbar class="main-header">
-    <button (click)="sidemenu.toggle()" md-icon-button>
+    <!-- (click)="sidemenu.toggle()" -->
+    <button md-icon-button>
       <!--<md-icon>menu</md-icon>-->
       <img class="width30px" src="../../../assets/cheerTribeImages/meniIcon_outlaws.png">
     </button>
@@ -49,7 +50,7 @@
   </md-toolbar>
 
   <md-sidenav-container class="app-inner">
-    <md-sidenav #sidemenu class="sidebar-panel customeSideMenu" id="sidebar-panel" [mode]="'over'" [opened]="!isOver()" (mouseover)="menuMouseOver()" (mouseout)="menuMouseOut()">
+    <md-sidenav #sidemenu class="sidebar-panel customeSideMenu" id="sidebar-panel" [mode]="'over'">
       <md-nav-list appAccordion class="navigation">
         <md-list-item appAccordionLink *ngFor="let menuitem of menuItems.getAll()" group="{{menuitem.state}}" [ngClass]="menuitem.state+'_state'">
           <a appAccordionToggle class="relative" md-ripple [routerLink]="['/', menuitem.state]" *ngIf="menuitem.type === 'link'" (click)="sidemenu.toggle()">

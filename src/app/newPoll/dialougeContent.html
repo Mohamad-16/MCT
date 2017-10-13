@@ -41,24 +41,23 @@
         <!-- stepper 1 -->
         <div class="col-md-12" *ngIf="activeStepper == 1">
             <div class="row mlr0">
-                <div class="col-md-12 brdr-black-1">
-                    <div class="row mtb15">
-                        <div class="col-md-12">
-                            <div class="form-group">
-                                <label>Poll Description</label>
-                                <textarea class="form-control" [(ngModel)]="polldata.question"></textarea>
+                <div class="col-md-12 brdr-black-1 brdr-rds-10">
+                    <div class="row brdr-btm-black-1 height50px pl15 ptb15">
+                                <div class="font-13 clr-00-Opcty54" contenteditable="true" [textContent]="polldata.question" (input)="polldata.question=$event.target.textContent"></div>
                                 <span class="text-danger" *ngIf="errorMap.get('question')!=null">{{errorMap.get('question')}}</span>
-                            </div>
-                        </div>
                     </div>
                     <div class="row mb15 height200px over-y custom_scrol">
-                        <div class="col-md-6" *ngFor="let opList of optionsArr;let i = index">
-                            <div class="form-group">
-                                <label class="width100">Answer Choice {{i+1}}
-                                    <span class="pull-right pr15 cursorPt"  (click)="removeOption(i)" *ngIf="opList.removable"> X </span>
-                                </label>
-                                <input type="text" class="form-control" [(ngModel)]="opList.name">
-                                <!--<span class="text-danger" *ngIf="errorMap.get('er_optons'+i)!=null">{{errorMap.get('er_optons'+i)}}</span>-->
+                        <div class="col-md-12 pt15">
+                            <div class="row" *ngFor="let opList of optionsArr;let i = index">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label class="width100">Answer Choice {{i+1}}
+                                            <span class="pull-right pr15 cursorPt"  (click)="removeOption(i)" *ngIf="opList.removable"> X </span>
+                                        </label>
+                                        <input type="text" class="form-control" [(ngModel)]="opList.name">
+                                        <!--<span class="text-danger" *ngIf="errorMap.get('er_optons'+i)!=null">{{errorMap.get('er_optons'+i)}}</span>-->
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <div class="col-md-12" *ngIf="errorMap.get('optionsMandatory')!=null">
@@ -70,6 +69,19 @@
                             <div class="brdr-top-ccc-1 write-new plr0 bg-e8e4ff">
                                 <p class="font-13 clr-blck-opcty6 mtb0 plr5 dis-inline-blk bg-f1efff ptb10 cursorPt" (click)="addMoreOption()">+ New Answer Choice</p>
                             </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 mt15">
+                            <p class="">Response Type</p>
+                            <md-radio-group  name="more_options" class="example-radio-group" [(ngModel)]="polldata.responseType"  fxLayout="row">
+                                <md-radio-button class="example-radio-button dis-inline-blk" name="more_options" value="1">
+                                    Single Response
+                                </md-radio-button>
+                                <md-radio-button class="example-radio-button dis-inline-blk" name="more_options" value="2">
+                                    Multiple Response
+                                </md-radio-button>
+                            </md-radio-group>
                         </div>
                     </div>
                 </div>
@@ -140,30 +152,17 @@
                         <div class="col-md-12">
                             <p class="mtb15" *ngIf="polldata.pollOn == 'team'">Select teams</p>
                            <!-- <p class="mtb15" *ngIf="pollOn == 'coach'">Select coaches</p>
-                            <p class="mtb15" *ngIf="pollOn == 'club'">Select clubs</p>-->
                             <!-- -->
+                            <p class="mtb15" *ngIf="pollOn == 'club'">Select clubs</p>
                         </div>
 
                     </div>
-                    <div class="row height272px over-y custom_scrol brdr-btm-black-1 mb15" *ngIf="polldata.pollOn == 'team'">
+                    <div class="row height272px over-y custom_scrol brdr-btm-black-1 mb15" *ngIf="polldata.pollOn != 'coach'">
                         <!-- {{locationListArr|json}}-->
                         <div class="col-md-4 mb5" *ngFor="let list of listArr" mdTooltip="{{list.name}}" [mdTooltipPosition]="'above'">
                             <md-checkbox mdRipple="false" [(ngModel)]="list.status" [disableRipple]="true" >{{list.name}}</md-checkbox>
                         </div>
                         <div class="text-center" *ngIf="listArr.length == 0">No records found.</div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-12">
-                            <p class="">Response Type</p>
-                            <md-radio-group name="more_options" class="example-radio-group" [(ngModel)]="polldata.responseType"  fxLayout="column">
-                                <md-radio-button class="example-radio-button dis-inline-blk" name="more_options" value="1">
-                                    Single Response
-                                </md-radio-button>
-                                <md-radio-button class="example-radio-button dis-inline-blk" name="more_options" value="2">
-                                    Multiple Response
-                                </md-radio-button>
-                            </md-radio-group>
-                        </div>
                     </div>
                 </div>
             </div>

@@ -487,7 +487,7 @@
                                     <div class="row">
                                         <new_feed class="cursorPt" (emitfun)="upadateFeed($event ,res)">
                                             <div class="col-md-12">
-                                                <div class="brdr-black-1 pad15 brdr-bottom-0">
+                                                <div class="brdr-black-1 pad15 brdr-bottom-0 bg-fff">
                                                     <p class="font-13 clr-00-Opcty54">Write your description here</p>
                                                 </div>
                                                 <div class="brdr-black-1 write-new plr0">
@@ -504,7 +504,7 @@
                                         </new_feed>
                                     </div>
                                     <!-- feed list-->
-                                    <div class="row mtb15 mlr0 brdr-black-1" *ngFor="let list of feedListDate; let feedIndex = index">
+                                    <div class="row mtb15 mlr0 brdr-black-1 bg-fff" *ngFor="let list of feedListDate; let feedIndex = index">
                                         <!-- feed creater -->
                                         <div class="col-md-12 bg-header-detail ptb10 ">
                                             <div class="dis-table-cell vAlign-top">
@@ -514,8 +514,16 @@
                                                 <p class="clr-blck-opcty087 mb5 text text-trans-capatlize">{{list.createrName}} <span class="clr-blck-opcty6 font-w-300"> posted on {{list.feedOn}} feeds</span></p>
                                                 <p class="clr-00-Opcty4 mb5">{{list.cDate | timeForamter : 'dateTime'}} </p>
                                             </div>
-                                            <div class="dis-table-cell font-13 pos-absolute rit-15px top-10" *ngIf="list.feedOn == 'team'">
-                                                <button class="btn-myCheer-cancel ptb3 plr15 bg-fff" mdTooltip="{{list.toTooltip}}" [mdTooltipPosition]="'right'">Teams</button>
+                                            <div class="dis-table-cell font-13 pos-absolute rit-15px top-10">
+                                                <button class="btn-myCheer-cancel ptb3 plr15 bg-fff" mdTooltip="{{list.toTooltip}}" [mdTooltipPosition]="'right'" *ngIf="list.feedOn == 'team'">Teams</button>
+                                                <button md-icon-button [mdMenuTriggerFor]="menu">
+                                                    <img src="../../assets/cheerTribeImages/more_horizontalDots.png">
+                                                </button>
+                                                <md-menu #menu="mdMenu">
+                                                    <confirmDelete (emitFun)="deleteFeed($event, res)" [arrIndex]="feedIndex">
+                                                        <p class="pad10 mtb0 cursorPt">Remove</p>
+                                                    </confirmDelete>
+                                                </md-menu>
                                             </div>
                                         </div>
                                         <!-- feed content-->
@@ -523,7 +531,7 @@
                                             <p class="text-trans-capatlize">{{list.content}}
                                             </p>
                                             <p class="linkUrl">
-                                            <a *ngFor="let link of list.links" [href]="link" class="link-click" target="_blank"> {{link}}</a>
+                                            <a *ngFor="let link of list.links" [href]="link.linkUrl" class="link-click" target="_blank"> {{link.linkUrl}}</a>
                                             </p>
                                             <p *ngFor="let image of list.images">
                                                 <img class="max-width522 max-height-232px obj-fit-cover" [src]="image" src-fallback="">
@@ -566,6 +574,11 @@
 
                                         </div>
                                     </div>
+                                    <div class="row mtb15 mlr0 brdr-black-1 bg-fff clr-00-Opcty54 pad30 text-center" *ngIf="feedListDate.length == 0">
+                                        <div class="col-md-12">
+                                            No Feeds found.
+                                        </div>
+                                    </div>
                                 </div>
                         </div>
                     </div>
@@ -601,19 +614,19 @@
                             <div class="col-md-8 col-md-offset-2">
                                 <div class="row">
                                     <new_poll (emitfun)="callbackNewPoll($event,res)" [isEdit]="false" class="cursorPt">
-                                        <div class="col-md-12 brdr-black-1 pad15">
+                                        <div class="col-md-12 brdr-black-1 pad15 bg-fff">
                                             <p class="font-13 clr-00-Opcty54 mtb0">  Creat a New Poll </p>
                                         </div>
                                     </new_poll>
                                 </div>
-                                <div class="row mtb15 brdr-black-1" *ngFor="let list of pollListDate; let listI = index">
+                                <div class="row mtb15 brdr-black-1 bg-fff" *ngFor="let list of pollListDate; let listI = index">
                                     <!-- poll header -->
                                     <div class="col-md-12 bg-header-detail ptb10 ">
                                         <div class="dis-table-cell vAlign-top">
-                                            <img class="userImg-47-47" src="../../assets/cheerTribeImages/noImgIcon.png">
+                                            <img class="userImg-47-47" [src]="list.mediakey" src-fallback="../../assets/cheerTribeImages/noImgIcon.png">
                                         </div>
                                         <div class="dis-table-cell font-13 pl10">
-                                            <p class="clr-blck-opcty087 mb5 text text-trans-capatlize"> You
+                                            <p class="clr-blck-opcty087 mb5 text text-trans-capatlize"> {{list.creater}}
                                                 <span class="clr-blck-opcty6 font-w-300"> posted this poll in Morington, Bayswater teams
                                                 </span>
                                             </p>
@@ -631,8 +644,11 @@
                                                     <md-menu #menu="mdMenu">
                                                        <p class="pad10 brdr-btm-black-1 cursorPt" (click)="pollMarkClose(list)">Mark as Close</p>
                                                         <new_poll (emitfun)="callbackUpdatePoll($event,res)" [editObj]="list" [isEdit]="true" [editIndex]="listI">
-                                                            <p class="pad10 mtb0 cursorPt">Edit</p>
+                                                            <p class="pad10 mtb0 cursorPt brdr-btm-black-1">Edit</p>
                                                         </new_poll>
+                                                        <confirmDelete (emitFun)="deletePoll($event, res)" [arrIndex]="listI">
+                                                            <p class="pad10 mtb0 cursorPt">Remove</p>
+                                                        </confirmDelete>
                                                     </md-menu>
                                                 </li>
                                             </ul>
@@ -675,6 +691,9 @@
                                     </div>
 
                         </div>
+                                <div class="row mtb15 brdr-black-1 bg-fff clr-00-Opcty54 pad30 text-center" *ngIf="pollListDate.length == 0">
+                                    No Polls found.
+                                </div>
                     </div>
                 </div>
             </div>

@@ -105,6 +105,12 @@ export class TeamComponent {
         });
     }
 
+    exportTeams(){
+        this.snackBar.open(MESSAGES.msg["export_teams"],'', {
+            duration: 3000
+        });
+    }
+
 
     onSelect({ selected }) {
         console.log('Select Event', selected, this.selected);
