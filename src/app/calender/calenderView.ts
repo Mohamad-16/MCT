@@ -70,7 +70,7 @@ export class CalenderView {events: any;
            this.getTile();
        }
        nextPrevfunc(view){
-           if(view == 'today'){
+           if(view != 'today'){
                this.calenderActiveView = view;
            }
 
