@@ -1,10 +1,10 @@
 @font-face {
   font-family: 'icomoon';
-  src:  url('fonts/icomoon.eot?xkdar9');
-  src:  url('fonts/icomoon.eot?xkdar9#iefix') format('embedded-opentype'),
-    url('fonts/icomoon.ttf?xkdar9') format('truetype'),
-    url('fonts/icomoon.woff?xkdar9') format('woff'),
-    url('fonts/icomoon.svg?xkdar9#icomoon') format('svg');
+  src:  url('fonts/icomoon.eot?p9k3xu');
+  src:  url('fonts/icomoon.eot?p9k3xu#iefix') format('embedded-opentype'),
+    url('fonts/icomoon.ttf?p9k3xu') format('truetype'),
+    url('fonts/icomoon.woff?p9k3xu') format('woff'),
+    url('fonts/icomoon.svg?p9k3xu#icomoon') format('svg');
   font-weight: normal;
   font-style: normal;
 }
@@ -24,6 +24,10 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+.miconstaricon1:before {
+  content: "\e911";
+  color: #7f7f7f;
+}
 .miconlinkIcon:before {
   content: "\e90f";
 }

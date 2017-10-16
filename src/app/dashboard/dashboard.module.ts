@@ -11,6 +11,7 @@ import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { FormsModule } from '@angular/forms';
 import { DashboardComponent } from './dashboard.component';
 import { DashboardRoutes } from './dashboard.routing';
+import { MomentModule } from 'angular2-moment';
 
 @NgModule({
   imports: [
@@ -27,7 +28,8 @@ import { DashboardRoutes } from './dashboard.routing';
     FlexLayoutModule,
     CoreModule,
     DatepickerModule,
-    FormsModule
+    FormsModule,
+      MomentModule
   ],
   declarations: [ DashboardComponent ]
 })

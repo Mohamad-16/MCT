@@ -36,7 +36,6 @@ body{
 .mat-sidenav-container {
  background-color: transparent;
 }
-
 .comin-soon {
   position: relative;
   top: 50%;
@@ -612,6 +611,9 @@ i.fa {
 .width8px {
   width: 8px !important;
 }
+.width11px {
+  width: 11px !important;
+}
 .width66px {
   width: 66px !important;
 }
@@ -644,6 +646,9 @@ i.fa {
 }
 .height8px {
   height: 8px !important;
+}
+.height11px {
+  height: 11px !important;
 }
 .height16px {
   height: 16px !important;
@@ -758,11 +763,21 @@ i.fa {
 .pos-rel {
   position : relative !important;
 }
+
+.top-min-15 {
+  top: -15px !important;
+}
+.top0 {
+  top: 0px !important;
+}
 .top2 {
   top: 2px !important;
 }
 .top5 {
   top: 5px !important;
+}
+.top7 {
+  top: 7px !important;
 }
 .top-10 {
   top: 10px !important;
@@ -794,6 +809,12 @@ i.fa {
 .btm-20 {
   bottom: 20px !important;
 }
+.rit-0px {
+  right: 0px !important;
+}
+.rit-10px {
+  right: 10px !important;
+}
 .rit-15px {
   right: 15px !important;
 }
@@ -814,6 +835,9 @@ i.fa {
 }
 .left-5 {
   left: 5px !important;
+}
+.left-25 {
+  left: 25px !important;
 }
 
 .left-100 {
@@ -1252,6 +1276,13 @@ label {
 
 /*header abd side  nav ends..*/
 
+/*header search box ends..*/
+md-toolbar.main-header .search-bar .search-form {
+  float: right !important;
+  width: 483px !important;
+}
+/*header search box ends..*/
+
 .myChreesTribContainer {
   padding-left: 56px !important;
 }
@@ -1292,7 +1323,7 @@ label {
 
 .ngx-datatable.material {
   margin: 0px !important;
-  background-color: rgba(255,255,255,.6) !important;
+  background-color: rgba(255,255,255,.8) !important;
   .datatable-header {
     .datatable-header-cell {
       .datatable-header-cell-label , .sort-btn {
@@ -1912,3 +1943,11 @@ select{
     }
   }
 }
+
+/*Greeting text..*/
+.greetin-row {
+  color: #ffffff;
+  font-size: 20px;
+  font-family: Montserrat-semiBold;
+}
+/*Greeting text..*/

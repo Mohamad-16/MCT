@@ -51,6 +51,12 @@ export class LoginComponent {
             if(this.login.emailId == 'test@gmail.com' && this.login.pwd == '1234'){
                 localStorage.setItem('mct_auth', 'as584ndfrfm7esqxie013');
                 localStorage.setItem('mct_userName', 'test');
+                let userprofile = {
+                    name : "Kirsten",
+                    lname : "Hudson",
+                    mediakey : "../../assets/cheerTribeImages/progImg3.png"
+                };
+                localStorage.setItem('myprofile', JSON.stringify(userprofile));
                 this.router.navigate(['/home']);
             }
             else {

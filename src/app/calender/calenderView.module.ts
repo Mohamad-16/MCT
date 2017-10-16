@@ -13,7 +13,7 @@ import {  MdIconModule, MdCardModule, MdButtonModule, MdListModule, MdProgressBa
     imports : [
         RouterModule.forChild(CalenderViewRoutes) , CoreModule , CalendarModule, CommonModule,MdIconModule,
         MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule, MdMenuModule ,MdSelectModule , MdDialogModule , MdChipsModule,
-
+        MdTooltipModule
     ],
     declarations: [ CalenderView]
 })

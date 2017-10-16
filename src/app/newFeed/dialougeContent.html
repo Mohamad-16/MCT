@@ -19,24 +19,26 @@
                 <div class="col-md-12 ptb15">
                     <div class="row">
                             <div class="col-md-12">
-                                <div class="brdr-black-1 pad15 brdr-bottom-0"  >
-                                    <div class="font-13 clr-00-Opcty54" contenteditable="true" [textContent]="feedDesc" (input)="feedDesc=$event.target.textContent"></div>
+                                <div class="brdr-black-1 pad15 brdr-bottom-0 brdr-rds-top-10"  >
+                                    <div class="font-13 clr-00-Opcty54 " contenteditable="true" [textContent]="feedDesc" (input)="feedDesc=$event.target.textContent"></div>
                                     <div class="mtb15 pos-rel width100" *ngIf="newFeedData.images.length > 0">
-                                        <div class="dis-inline-blk pr15" *ngFor="let img of newFeedData.images">
-                                            <img [src]="img" class="height76px width76px brdr-rds-2 obj-fit-cover">
+                                        <div class="dis-inline-blk pr15 pos-rel " *ngFor="let img of newFeedData.images;  let i = index"  [ngClass]="i > 0 ? 'pl15' : ''">
+                                            <span class="pos-absolute rit-0px cursorPt miconcloseX" (click)="removeImg(i)"></span>
+                                            <img [src]="img" class="height76px width76px brdr-rds-5 obj-fit-cover">
                                         </div>
                                         <div class="dis-inline-blk pr15" *ngFor="let img of newFeedData.links">
 
                                         </div>
                                     </div>
                                     <div class="mtb15 pos-rel width100" *ngIf="newFeedData.links.length > 0">
-                                        <div class="dis-block mtb10" *ngFor="let link of newFeedData.links; let i = index">
+                                        <div class="dis-block mtb10 pos-rel" *ngFor="let link of newFeedData.links; let i = index">
+                                            <span class="pos-absolute rit-10px top7 cursorPt" (click)="removeUrl(i)">X</span>
                                             <input type="text" class="form-control" [(ngModel)]="link['linkUrl']">
                                             <span class="text-danger" *ngIf="errorMap.get('validUrl'+i)!=null">{{errorMap.get('validUrl'+i)}}</span>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="brdr-black-1 write-new plr0">
+                                <div class="brdr-black-1 write-new plr0 brdr-rds-btm-10">
                                     <ul class="li-inline font-13 clr-blck-opcty6 mtb0 plr0 dis-inline-blk bg-f1efff">
                                         <li class="brdr-right-black-1 ptb5 plr15 cursorPt" (click)="addLink()">
                                             <span class="miconlinkIcon pr5"></span>

@@ -83,7 +83,9 @@ export class DashboardComponent {
             {id : "A4578" ,lname : "Sebastian",  name : "Kenny", cDate : "50 mins ago" , role : "Athlete" , mediakey : "../../assets/cheerTribeImages/progImg4.png"  },
             {id : "A4589" , lname : "Bradshaw",  name : "Nash", cDate : "1 day ago" , role : "Athlete" , mediakey : "../../assets/cheerTribeImages/progImg5.png"  },
         ]
-    }
+    };
+
+    loginUser : any;
 
 
   constructor() {
@@ -92,6 +94,8 @@ export class DashboardComponent {
   }
 
   ngOnInit(){
+      this.loginUser = JSON.parse(localStorage.getItem('myprofile'));
+      console.log('this.loginUser' , this.loginUser);
       this.findTime();
       this.onChangeTab();
   }
@@ -178,6 +182,9 @@ export class DashboardComponent {
         else {
             let cmtObj = {
                 commenterName : localStorage.getItem('mct_userName'),
+                name : this.loginUser.name,
+                lname : this.loginUser.lname,
+                mediakey : this.loginUser.mediakey,
                 content : this.userComment[indx],
                 cDate : new Date(),
                 commentId : obj.feedId + obj.comments.length

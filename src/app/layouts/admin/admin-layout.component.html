@@ -53,10 +53,10 @@
     <md-sidenav #sidemenu class="sidebar-panel customeSideMenu" id="sidebar-panel" [mode]="'over'">
       <md-nav-list appAccordion class="navigation">
         <md-list-item appAccordionLink *ngFor="let menuitem of menuItems.getAll()" group="{{menuitem.state}}" [ngClass]="menuitem.state+'_state'">
-          <a appAccordionToggle class="relative" md-ripple [routerLink]="['/', menuitem.state]" *ngIf="menuitem.type === 'link'" (click)="sidemenu.toggle()">
+          <a appAccordionToggle class="relative" md-ripple [routerLink]="['/', menuitem.state]" *ngIf="menuitem.type === 'link'">
             <!--<md-icon>{{ menuitem.icon }}</md-icon>-->
             <span class="{{ menuitem.icon }}"> </span>
-            <span class="menuTile">{{ menuitem.name | translate }}</span>
+            <!--<span class="menuTile">{{ menuitem.name | translate }}</span>-->
             <span fxFlex></span>
             <span class="menu-badge mat-{{ badge.type }}" *ngFor="let badge of menuitem.badge">{{ badge.value }}</span>
           </a>

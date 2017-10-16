@@ -72,16 +72,8 @@ export class NewFeedComponent {
     alreadySelectedItems : any;
     urlArr : any;
     uploadFileType : ["jpg","gif","bmp","png","jpeg"];
-    newFeedData :any = {
-        createrName : localStorage.getItem('mct_userName'),
-        feedOn : this.feedOn,
-        cDate  : new Date(),
-        content : '',
-        comments : [],
-        links : [],
-        images : [],
-        sharedTo : []
-    };
+    loginUser :any = JSON.parse(localStorage.getItem('myprofile'));
+    newFeedData :any = {};
     errorMap : any;
     feedDesc :string = 'Write your description here.';
     feedLink : string = '';
@@ -92,6 +84,19 @@ export class NewFeedComponent {
 
     ngOnInit(){
         this.errorMap = new MapService();
+        this.newFeedData = {
+            createrName : localStorage.getItem('mct_userName'),
+            name : this.loginUser.name,
+            lname : this.loginUser.lname,
+            mediakey : this.loginUser.mediakey,
+            feedOn : this.feedOn,
+            cDate  : new Date(),
+            content : '',
+            comments : [],
+            links : [],
+            images : [],
+            sharedTo : []
+        }
 
         this.urlArr = {
             team : "assets/data/teamLists/teamLists.json",
@@ -224,6 +229,14 @@ export class NewFeedComponent {
             this.newFeedData.images.push(e.target.result);
         };
         reader.readAsDataURL(event.target.files[0]);
+    }
+
+    removeUrl(idx){
+        this.newFeedData.links.splice(idx,1);
+    }
+
+    removeImg(idx){
+        this.newFeedData.images.splice(idx,1);
     }
 
 }
