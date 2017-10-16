@@ -6,7 +6,7 @@
                 {{currentSession}}, Kenny! <!--{{currentDateTime | timeForamter : 'dashboard'}}-->
                 <span class="pull-right font-14">Last Login : Thu 5 Oct, 08:50pm </span>
             </div>
-            <div class="col-md-12 tab-container plr0 mb30 brdr-rds-10">
+            <div class="col-md-12 tab-container setTopBrdrRadius plr0 mb30 brdr-rds-10">
                 <md-tab-group (selectChange)="onChangeTab()" [(selectedIndex)]="selectedTabIndx">
                     <md-tab>
                         <ng-template md-tab-label>
@@ -28,7 +28,7 @@
                     <!-- Quick Access starts -->
                     <div class="col-md-12">
                         <div class="row ptb15 font-fam-monst-m">
-                            <div class="col-md-2">
+                            <div class="col-md-2 pr0">
                                     <div class="qckAcss-bg-green pad-1rem brdr-rds-10">
                                        <!-- <div class="pos-absolute rit-30px font-35 clr-fff-9">
                                             &lt;!&ndash; <i class="fa fa-plus" aria-hidden="true"></i>&ndash;&gt;
@@ -47,18 +47,18 @@
                                         </div>
                                     </div>
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-md-2 pr0">
                                 <div class="qckAcss-bg-meroun pad-1rem brdr-rds-10">
                                     <div class="dis-table width100">
                                         <div class="dis-table-cell clr-fff-8 font-20">23</div>
-                                        <div class="dis-table-cell font-16">Coaches</div>
+                                        <div class="dis-table-cell font-16">Staff</div>
                                         <div class="dis-table-cell clr-fff-9 font-20">
                                             <i class="fa fa-plus" aria-hidden="true"></i>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-md-2 pr0">
                                 <div class="qckAcss-bg-blue pad-1rem brdr-rds-10">
                                     <div class="dis-table width100">
                                         <div class="dis-table-cell clr-fff-8 font-20">23</div>
@@ -69,7 +69,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-md-2 pr0">
                                 <div class="qckAcss-bg-orange pad-1rem brdr-rds-10">
                                     <div class="dis-table width100">
                                         <div class="dis-table-cell clr-fff-8 font-20">23</div>
@@ -82,7 +82,7 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-md-6">
+                            <div class="col-md-6 pr0">
                                 <div class="row mlr0 brdr-rds-10 bg-fff">
                                     <div class="col-md-12 primaryBg brdr-rds-top-10 ptb12 font-16 clr-fff">Overall Statistics</div>
                                     <div class="col-md-12 brdr-rds-btm-10 brdr-black-1">
@@ -203,7 +203,7 @@
                                                         </div>
                                                         <div class="dis-flex align-center pb10">
                                                             <div class="height11px width11px chart-bg-pink pull-left brdr-rds-50"></div>
-                                                            <span class="font-13 font-w-300 pl10" >Coaches</span>
+                                                            <span class="font-13 font-w-300 pl10" >Staff</span>
                                                         </div>
                                                         <div class="dis-flex align-center pb10">
                                                             <div class="dis-inline height11px width11px chart-bg-violet pull-left brdr-rds-50"></div>
@@ -270,7 +270,7 @@
                                            </span> 120 Athletes Enrolled
                                                     <span class="font-24 plr10 setBar-bfore" ></span>
                                                     <i class="micondash_coach font-20 clr-00-Opcty5 plr5"></i>
-                                                    30 Coaches Registered
+                                                    30 Staff Registered
                                                 </p>
                                             </div>
                                         </div>
@@ -304,7 +304,7 @@
                                         </div>
                                         <div class="row chart-location">
                                             <div class="col-md-12 text-center pt15">
-                                                <p class="clr-00-8 font-13">Capacity of class vs Opening left</p>
+                                                <p class="clr-00-8 font-13">Enrolled vs Seats left</p>
                                             </div>
                                             <div class="col-md-8 col-md-offset-2">
                                                 <div class="col-md-6">
@@ -320,7 +320,7 @@
                                                 <div class="col-md-6 mt30">
                                                     <div class="dis-flex align-center pb10">
                                                         <div class=" height11px width11px chart-bg-green2 pull-left brdr-rds-50"></div>
-                                                        <span class="font-13 font-w-300 pl10 " >Athletes Enrolled</span>
+                                                        <span class="font-13 font-w-300 pl10 " >Enrolled</span>
                                                     </div>
                                                     <div class="dis-flex align-center pb10">
                                                         <div class=" height11px width11px chart-bg-violet pull-left brdr-rds-50"></div>
@@ -374,10 +374,10 @@
                             </div>
                         </div>
                         <div class="row mtb15">
-                            <div class="col-md-6">
+                            <div class="col-md-6 pr0">
                                 <div class="row mlr0 brdr-rds-10 bg-fff">
                                     <div class="col-md-12 primaryBg brdr-rds-top-10 ptb12 font-16 clr-fff">
-                                        Coach Leave Request
+                                        Staff Leave Request
                                         <span class="pull-right font-13 cursorPt">View more</span>
                                     </div>
                                     <div class="col-md-12 brdr-rds-btm-10 brdr-black-1">
@@ -417,6 +417,8 @@
                                                         <span class="label-datepicker pr15 dis-inline font-13">Show</span>
                                                         <select class="form-control-duplicate dis-inline">
                                                             <option>All</option>
+                                                            <option>Athlete</option>
+                                                            <option>Staff</option>
                                                         </select>
                                                     </li>
                                                 </ul>
@@ -431,7 +433,7 @@
                                                     </div>
                                                     <div class="dis-table-cell vAlign-middle pl10 font-13">
                                                         <p class="clr-blck-opcty087 font-13 mtb0"><span class="blue-link pr5">{{list.id}}  </span>  {{list.name}} {{list.lname}} </p>
-                                                        <p class="clr-00-Opcty4 font-13 mtb0">{{list.role}} {{list.time}}   </p>
+                                                        <p class="clr-00-Opcty4 font-13 mtb0">{{list.role}}   </p>
                                                     </div>
                                                     <div class="dis-table-cell pull-right">
                                                         <p class="clr-00-Opcty4 font-13 mtb0">{{list.cDate}}</p>
@@ -445,7 +447,7 @@
                         </div>
                         <!--3rd row -->
                         <div class="row mtb15">
-                            <div class="col-md-6">
+                            <div class="col-md-6 pr0">
                                 <div class="row mlr0 brdr-rds-10 bg-fff">
                                     <div class="col-md-12 primaryBg brdr-rds-top-10 ptb12 font-16 clr-fff">
                                         Upcoming Events
@@ -522,9 +524,10 @@
                                <li class="pl15">
                                        <span class="dis-inline Show label-datepicker font-13 pr10">Show</span>
                                        <select class="form-control-duplicate dis-inline">
+                                           <option>All Feeds</option>
                                            <option>Club Feeds</option>
                                            <option>Team Feeds</option>
-                                           <option>Coach Feeds</option>
+                                           <option>Staff Feeds</option>
                                        </select>
                                </li>
                                <li class="pl15">
@@ -669,9 +672,10 @@
                                 <li class="pl15">
                                     <span class="dis-inline Show label-datepicker font-13 pr10">Show</span>
                                     <select class="form-control-duplicate dis-inline">
+                                        <option>All Feeds</option>
                                         <option>Club Feeds</option>
                                         <option>Team Feeds</option>
-                                        <option>Coach Feeds</option>
+                                        <option>Staff Feeds</option>
                                     </select>
                                 </li>
                                 <li class="pl15">

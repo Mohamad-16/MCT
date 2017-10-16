@@ -24,7 +24,7 @@
     "emergencyContact" : "+40 4654654654",
     "status" : "ntavail",
     "activeInactive" : "Inactive",
-    "type" : "Coach",
+    "type" : "Staff",
     "formStatus" : "Inactive"
   },
   {
@@ -67,7 +67,7 @@
     "emergencyContact" : "+40 4654654654",
     "status" : "ntavail",
     "activeInactive" : "Inactive",
-    "type" : "Coach",
+    "type" : "Staff",
     "formStatus" : "Inactive"
   },{
   "name": " Belle M.",
@@ -81,7 +81,7 @@
   "location" : "South Australia",
   "status" : "ntavail",
   "activeInactive" : "Inactive",
-  "type" : "Coach",
+  "type" : "Staff",
   "formStatus" : "Inactive"
 },{
   "name": "Everett",
@@ -95,7 +95,7 @@
   "location" : "New South Wales",
   "status" : "ntavail",
   "activeInactive" : "Inactive",
-  "type" : "Coach",
+  "type" : "Staff",
   "formStatus" : "Inactive"
 },{
   "name": "Malone",
@@ -109,7 +109,7 @@
   "location" : "Queensland",
   "status" : "ntavail",
   "activeInactive" : "Inactive",
-  "type" : "Coach",
+  "type" : "Staff",
   "formStatus" : "Inactive"
 },{
   "name": "Kareem Z.",
@@ -138,7 +138,7 @@
   "location" : "New South Wales",
   "status" : "ntavail",
   "activeInactive" : "Inactive",
-  "type" : "Coach",
+  "type" : "Staff",
   "formStatus" : "Inactive"
 }
 ,{
@@ -153,7 +153,7 @@
   "location" : "New South Wales",
   "status" : "ntavail",
   "activeInactive" : "Inactive",
-  "type" : "Coach",
+  "type" : "Staff",
   "formStatus" : "Inactive"
 }
 ,{
@@ -168,7 +168,7 @@
   "location" : "New South Wales",
   "status" : "ntavail",
   "activeInactive" : "Inactive",
-  "type" : "Coach",
+  "type" : "Staff",
   "formStatus" : "Inactive"
 }
 ,{
@@ -183,7 +183,7 @@
   "location" : "New South Wales",
   "status" : "ntavail",
   "activeInactive" : "Inactive",
-  "type" : "Coach",
+  "type" : "Staff",
   "formStatus" : "Inactive"
 }
 ,{
@@ -198,37 +198,7 @@
   "location" : "New South Wales",
   "status" : "ntavail",
   "activeInactive" : "Inactive",
-  "type" : "Coach",
-  "formStatus" : "Inactive"
-}
-,{
-  "name": "Kareem Z.",
-  "gender": "female",
-  "id" : "C0019",
-  "contact" : "+61 8032 4453",
-  "primaryParent" : "Olivia Hughes",
-  "pContact" : "+61 7848 8111",
-  "emergencyContactName" : "Wood, Hadley Y.",
-  "emergencyContact" : "+40 4654654654",
-  "location" : "New South Wales",
-  "status" : "ntavail",
-  "activeInactive" : "Inactive",
-  "type" : "Receptionist",
-  "formStatus" : "Inactive"
-}
-,{
-  "name": "Kareem Z.",
-  "gender": "female",
-  "id" : "C0019",
-  "contact" : "+61 8032 4453",
-  "primaryParent" : "Olivia Hughes",
-  "pContact" : "+61 7848 8111",
-  "emergencyContactName" : "Wood, Hadley Y.",
-  "emergencyContact" : "+40 4654654654",
-  "location" : "New South Wales",
-  "status" : "ntavail",
-  "activeInactive" : "Inactive",
-  "type" : "Coach",
+  "type" : "Staff",
   "formStatus" : "Inactive"
 }
 ,{
@@ -258,7 +228,7 @@
   "location" : "New South Wales",
   "status" : "ntavail",
   "activeInactive" : "Inactive",
-  "type" : "Coach",
+  "type" : "Staff",
   "formStatus" : "Inactive"
 }
 ,{
@@ -288,7 +258,37 @@
   "location" : "New South Wales",
   "status" : "ntavail",
   "activeInactive" : "Inactive",
-  "type" : "Coach",
+  "type" : "Staff",
+  "formStatus" : "Inactive"
+}
+,{
+  "name": "Kareem Z.",
+  "gender": "female",
+  "id" : "C0019",
+  "contact" : "+61 8032 4453",
+  "primaryParent" : "Olivia Hughes",
+  "pContact" : "+61 7848 8111",
+  "emergencyContactName" : "Wood, Hadley Y.",
+  "emergencyContact" : "+40 4654654654",
+  "location" : "New South Wales",
+  "status" : "ntavail",
+  "activeInactive" : "Inactive",
+  "type" : "Receptionist",
+  "formStatus" : "Inactive"
+}
+,{
+  "name": "Kareem Z.",
+  "gender": "female",
+  "id" : "C0019",
+  "contact" : "+61 8032 4453",
+  "primaryParent" : "Olivia Hughes",
+  "pContact" : "+61 7848 8111",
+  "emergencyContactName" : "Wood, Hadley Y.",
+  "emergencyContact" : "+40 4654654654",
+  "location" : "New South Wales",
+  "status" : "ntavail",
+  "activeInactive" : "Inactive",
+  "type" : "Staff",
   "formStatus" : "Inactive"
 }
 

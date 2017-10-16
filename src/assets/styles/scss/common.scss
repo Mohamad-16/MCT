@@ -337,9 +337,7 @@ i.fa {
 .pr30px{
   padding-right: 30px !important;
 }
-.pr0{
-  padding-right: 0px !important;
-}
+
 
 .pt0{
   padding-top: 0!important;
@@ -1112,6 +1110,9 @@ a.noHover:hover {
 .bg-fff {
   background-color: #fff !important;
 }
+.bg-fff-8 {
+  background-color: rgba(255,255,255,.8) !important;
+}
 .bg-fff-6 {
   background-color: rgba(255,255,255,.6) !important;
 }
@@ -1584,7 +1585,6 @@ input.datepicker__input {
       background-color: rgba(153, 153, 255, .23);
       .mat-tab-label-container .mat-tab-list .mat-tab-labels {
         background-color: #a3a3ff;
-        border-radius: 10px 10px 0 0;
         .mat-tab-label {
           font-family: Montserrat-medium;
           font-size: 16px;
@@ -1603,6 +1603,14 @@ input.datepicker__input {
       background-color: #ffffff;
     }
   }
+
+.tab-container.setTopBrdrRadius {
+  md-tab-group md-tab-header {
+    .mat-tab-label-container .mat-tab-list .mat-tab-labels {
+      border-radius: 10px 10px 0 0;
+    }
+  }
+}
 
 .cdk-overlay-backdrop.cdk-overlay-backdrop-showing {
   opacity: 6.48 !important;
@@ -1951,3 +1959,13 @@ select{
   font-family: Montserrat-semiBold;
 }
 /*Greeting text..*/
+
+.mat-list, .mat-nav-list {
+  padding-top: 0px !important;
+}
+
+/*md dialogue*/
+.mat-dialog-container {
+  border-radius: 10px !important;
+}
+/**/

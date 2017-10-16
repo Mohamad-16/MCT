@@ -59,7 +59,7 @@ export class StaffComponent {
                 key:'name'
             },
             {
-                label: 'Coach / Receptionist',
+                label: 'Staff / Receptionist',
                 key:'type'
             },
             {

@@ -35,12 +35,12 @@ export class DashboardComponent {
     appUsersChartColors: any[] = [{
         backgroundColor: ['#7ee4d6', '#fcbbc1', '#a7adff']
     }];
-    appUsersChartLabels: string[] = ['Athletes', 'Coaches', 'Receptionist'];
+    appUsersChartLabels: string[] = ['Athletes', 'Staff', 'Receptionist'];
     activNInactivChartLabels: string[] = ['Age 2-7', 'Age 8-12 ' , 'Age 13-17 ' , 'Age 18+'];
     activNInactivChartColors: any[] = [{
         backgroundColor: ['#a7adff', '#66d2f1', '#f9da49', '#f9ab57']
     }];
-    locationWiseChartLabels: string[] = ['ATHLETES ENROLLED', 'SEATS LEFT '];
+    locationWiseChartLabels: string[] = ['ENROLLED', 'SEATS LEFT '];
     locationWiseChartColors: any[] = [{
         backgroundColor: ['#7ed367', '#a793f1']
     }];
@@ -73,7 +73,7 @@ export class DashboardComponent {
         pendingApproval : [
             {id : "A4574" , name : "Kenny", lname : "Sebastian",  cDate : "50 mins ago" , time : "28 Aug 2017 - 31 Aug 2017" , role : "Athlete" , mediakey : "../../assets/cheerTribeImages/progImg4.png" },
             {id : "A4577" , name : "Nash", lname : "Bradshaw" ,cDate : "2 day ago" , time : "28 Aug 2017 - 31 Aug 2017" , role : "Athlete", mediakey : "../../assets/cheerTribeImages/progImg5.png" },
-            {id : "C4578" , name : "Carly",lname : "Fisher",  cDate : "4 day ago" , time : "28 Aug 2017 - 31 Aug 2017" , role : "Coach", mediakey : "../../assets/cheerTribeImages/progImg6.png" },
+            {id : "C4578" , name : "Carly",lname : "Fisher",  cDate : "4 day ago" , time : "28 Aug 2017 - 31 Aug 2017" , role : "Staff", mediakey : "../../assets/cheerTribeImages/progImg6.png" },
             {id : "A4579" , name : "Kirsten", lname : "Hudson", cDate : "4 day ago" , time : "28 Aug 2017 - 31 Aug 2017" , role : "Athlete" , mediakey : "../../assets/cheerTribeImages/progImg7.png" },
         ],
         events : [

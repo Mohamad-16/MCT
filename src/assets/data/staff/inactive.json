@@ -15,7 +15,7 @@
   "status" : "available",
   "activeInactive" : "Inactive",
   "formStatus" : "Inactive",
-  "type" : "Coach"
+  "type" : "Staff"
 }
 ,{
   "name": "Amaya Snyder",
@@ -49,7 +49,7 @@
     "status" : "available",
     "activeInactive" : "Inactive",
     "formStatus" : "Inactive",
-    "type" : "Coach"
+    "type" : "Staff"
   },
   {
     "name": "Malone",
@@ -82,7 +82,7 @@
   "status" : "ntavail",
   "activeInactive" : "Inactive",
   "formStatus" : "Inactive",
-  "type" : "Coach"
+  "type" : "Staff"
 },
   {
     "name": "Glenn, Belle M.",
@@ -116,7 +116,7 @@
     "status" : "available",
     "activeInactive" : "Inactive",
     "formStatus" : "Inactive",
-    "type" : "Coach"
+    "type" : "Staff"
   }, {
   "name": "Joelle Booker",
   "gender": "female",

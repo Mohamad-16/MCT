@@ -4,13 +4,13 @@
             <div class="col-md-12 greetin-row mlr0 ptb15">
                 Teams
             </div>
-        <div class="tab-container">
-            <div class=" col-md-8 search-container">
+        <div class="tab-container setTopBrdrRadius">
+            <div class=" col-md-7 search-container">
                 <div class="row">
                     <div class="col-xs-3 mt15">
                             <button class="exportBtn" [routerLink]="['/newTeam']">+ New Team</button>
                     </div>
-                    <div class="col-xs-3 mt15">
+                    <div class="col-xs-3 mt15" *ngIf="selected.length > 0">
                             <button class="exportBtn" (click)="copyEmailId()">Copy Team Emails</button>
                     </div>
                     <div class="col-xs-2 mt15">
@@ -24,7 +24,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-8 plr0">
+            <div class="col-md-7 plr0">
                 <ngx-datatable
                         class="material"
                         [rows]="rows"
