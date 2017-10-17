@@ -10,10 +10,20 @@ import * as $ from "jquery";
 import * as moment from 'moment';
 import {MdSnackBar} from '@angular/material';
 
+
 @Component({
     selector: 'setting',
     templateUrl: './settings.html',
     styleUrls: ['./settings.scss'],
+    animations: [
+        trigger('visibilityChanged',
+            [
+                state('visible', style({ right: '0' })),
+                state('hidden', style({ right: '-400px' })),
+                state('void', style({ right: '-400px' })),
+                transition('visible <=> hidden', animate(300))
+            ])
+    ]
   /*  animations: [
         trigger('doAnimation', [
             state('slideIn', style({
@@ -63,6 +73,9 @@ export class SettingComponent {
     clubInfo : any;
     selected = [];
 
+    status_rigthNav : boolean = false;
+    visibility:string = 'hidden';
+
     public editor;
     public editor_privacyPolicy = `<h3>I am Example content</h3>`;
     public editor_absenceP = `<h3>I am Example content</h3>`;
@@ -82,6 +95,8 @@ export class SettingComponent {
             ]
         }
     };
+
+    @ViewChild('sidemenus') sidemenus;
 
     constructor(private router: Router , private cd: ChangeDetectorRef, public snackBar: MdSnackBar) {
       //  this.fetch((data) => { this.rows = data; });
@@ -303,6 +318,7 @@ export class SettingComponent {
 
     onChangeTab(){
         this.openRightContainer = false;
+        this.visibility = 'hidden';
         this.currentPage = 0;
         this.cIndex = '';
         this.rowList_musicDoc = [];
@@ -351,13 +367,7 @@ export class SettingComponent {
     }
 
     delete_musicDoc(res){
-        var afterDelete =  JSON.parse(JSON.stringify(this.rowList_musicDoc));
-        afterDelete.splice(res-1,1);
-        this.rowList_musicDoc = [];
-        for(let i=0; i < afterDelete.length; i++ ){
-            afterDelete[i]['setindex'] = i+1;
-            this.rowList_musicDoc.push( afterDelete[i]);
-        }
+        this.rowList_musicDoc.splice(res,1);
     }
 
     setDynamicClass(prm){
@@ -394,6 +404,7 @@ export class SettingComponent {
     toShowRightContainer(obj, index?:any){
         console.log(obj , index);
         this.openRightContainer = true;
+        this.visibility = 'visible';
         this.isNewDoc = obj == 'new' ? true : false;
         this.cIndex = index ? index-1 : '';
 
@@ -643,5 +654,9 @@ export class SettingComponent {
        // e.css({'background': 'red'});
         $(".datatable-row-center.datatable-row-group").removeClass('highlightRow-custom');
         $(".link-click."+ids).parent().parent().parent().parent().addClass('highlightRow-custom');
+    }
+
+    closeRightNav(){
+        this.visibility = this.visibility == 'hidden' ? 'visible' : 'hidden';
     }
 }

@@ -49,7 +49,7 @@
     </md-menu>
   </md-toolbar>
 
-  <md-sidenav-container class="app-inner">
+  <md-sidenav-container class="app-inner app-leftmenu">
     <md-sidenav #sidemenu class="sidebar-panel customeSideMenu" id="sidebar-panel" [mode]="'over'">
       <md-nav-list appAccordion class="navigation">
         <md-list-item appAccordionLink *ngFor="let menuitem of menuItems.getAll()" group="{{menuitem.state}}" [ngClass]="menuitem.state+'_state'" mdTooltip="{{menuitem.name | translate}}" [mdTooltipPosition]="'right'">
