@@ -74,6 +74,11 @@ export const AppRoutes: Routes = [{
           path: 'newTeam',
           loadChildren: './newTeam/newTeam.module#NewTeamModule',
           canActivate: [AuthServiceCheck]
+      },
+      {
+          path: 'newEvent',
+          loadChildren: './event_new/event_new.module#Event_newsModule',
+          canActivate: [AuthServiceCheck]
       }
   ]
 }, {

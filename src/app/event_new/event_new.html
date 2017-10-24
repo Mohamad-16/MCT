@@ -1,0 +1,153 @@
+<div class="myChreesTribContainer">
+        <div class="row mlr0">
+            <div class="col-md-12 greetin-row mlr0 ptb15">
+                New Event
+            </div>
+            <div class="col-md-12">
+                <div class="row mlr0">
+                    <div class="col-md-12 clr-fff font-fam-monst-m primaryBg brdr-rds-top-10 ptb10">
+                        <span class="font-16">United Event</span>
+                        <ul class="li-inline nomargin pull-right">
+                            <li class="plr15">
+                                <!--<button class="btn ptb5 brdr-rds-8 font-13 bg-fff-9">SAVE AS DRAFT</button>-->
+                                <span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9">SAVE AS DRAFT</span>
+                            </li>
+                            <li>
+                                <!--<button class="btn ptb5 brdr-rds-8 font-13 clr-fff">PUBLISH</button>-->
+                                <span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt">PUBLISH</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="row mlr0 bg-fff-9">
+                    <div class="col-md-8 brdr-right-black-1">
+                        <div class="row">
+                            <div class="col-md-12 text-center ptb80 brdr-btm-black-1">
+                                <p class="primaryBg brdr-rds-15 dis-inline-blk pad10">
+                                    <img src="../../assets/cheerTribeImages/plusIcon.png">
+                                </p>
+                                <p>
+                                    New Cover Image
+                                </p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 ptb15">
+                                <p>Basic Info </p>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="cus-label">Type</label>
+                                    <select class="form-control">
+                                        <option>Class</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="cus-label">Sub Type</label>
+                                    <select class="form-control">
+                                        <option>Team Training</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label>Class Capacity</label>
+                                    <input type="text" class="form-control dark_input width50" />
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="form-group">
+                                    <label>Title</label>
+                                    <input type="text" class="form-control" />
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <hr>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 ptb15">
+                                <p>Date Info</p>
+                                <div class="dis-table">
+                                    <div class="dis-table-row">
+                                        <div class="dis-table-cell">
+                                            <p class="font-13 clr-00-Opcty54">Day</p>
+                                            <ul class="li-inline font-13 font-w-300 plr0 daysLi">
+                                                <li class="cursorPt" [ngClass]="{'active' : list.active}" *ngFor="let list of list_day" (click)="list.active = !list.active">{{list.day}}</li>
+
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="dis-table-row">
+                                        <p class="font-13 clr-00-Opcty54">Date</p>
+                                        <div class="dis-table">
+                                            <div class="dis-table-row" *ngFor="let dlist of eventData.dateInfo.dates; let i = index">
+                                                <div class="dis-table-cell ptb10">
+                                                    <material-datepicker  [placeholder] = "''"></material-datepicker>
+                                                </div>
+                                                <div class="dis-table-cell plr10 ptb10">
+                                                    to
+                                                </div>
+                                                <div class="dis-table-cell ptb10">
+                                                    <material-datepicker  [placeholder] = "''"></material-datepicker>
+                                                </div>
+                                                <div class="dis-table-cell ptb10 plr10" *ngIf="dlist.optional">
+                                                    <span class="cursorPt" (click)="removeCustomDate(i)">X</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <p class="font-14 clr-primary cursorPt pt15" (click)="newCustomDate()">+ New Custom Dates</p>
+                                    </div>
+                                </div>
+                                <hr>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 pt15">
+                                <p>Location & Descriptions</p>
+                                <p class="font-13 clr-00-Opcty54">Location</p>
+                                <div class="locationList">
+                                    <span class="chips">Brisbane</span>
+                                    <span class="chips">Melbourne</span>
+                                    <span class="chips">Sydney</span>
+                                </div>
+                            </div>
+                            <div class="col-md-10 pt15">
+                                    <label class="font-13 clr-00-Opcty54">Description</label>
+                                    <textarea class="form-control height-90"></textarea>
+                            </div>
+                            <div class="col-md-10 pt15">
+                                <label class="font-13 clr-00-Opcty54">What to wear?</label>
+                                <textarea class="form-control height-90"></textarea>
+                            </div>
+                        </div>
+                        <div class="row mt15">
+                            <div class="col-md-12 newDoc_header ptb10">
+                                <span class="pull-left ptb3 clr-fff">Attach Document</span>
+                                <fileUpload1 (emitfun)="uploadDoc($event ,res)" [filetypes]="docTypes">
+                                    <span class="pull-right plr15 ptb3 brdr-rds-15 brdr-fff clr-fff cursorPt">NEW DOCUMENT</span>
+                                </fileUpload1>
+
+                            </div>
+                            <div class="col-md-12">
+                                <div class="row brdr-btm-ccc-1 ptb10" *ngFor="let list of eventData.documents; let i = index">
+                                    <div class="col-md-10">
+                                        <span class="pr15">i</span>
+                                        {{list.fileName}}
+                                    </div>
+                                    <div class="col-md-2 text-right">
+                                        <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt" (click)="removeDoc(i)"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

@@ -501,6 +501,10 @@ i.fa {
   padding-top: 35px !important;
   padding-bottom: 35px !important;
 }
+.ptb80 {
+  padding-top: 80px !important;
+  padding-bottom: 80px !important;
+}
 .ptb5{
   padding-top: 5px !important;
   padding-bottom: 5px !important;
@@ -645,6 +649,9 @@ i.fa {
 .height8px {
   height: 8px !important;
 }
+.height9px {
+  height: 9px !important;
+}
 .height11px {
   height: 11px !important;
 }
@@ -680,6 +687,9 @@ i.fa {
 }
 .height100 {
   height : 100% !important;
+}
+.width09 {
+  width : 09px !important;
 }
 .width100 {
   width : 100% !important;
@@ -865,6 +875,9 @@ i.fa {
 .dis-table {
   display: table;
 }
+.dis-table-row {
+  display:table-row;
+}
 .dis-table-cell {
   display: table-cell;
 }
@@ -927,6 +940,9 @@ a.noHover:hover {
 }
 .font-35 {
   font-size: 35px !important;
+}
+.font-10 {
+  font-size: 10px !important;
 }
 .font-11 {
   font-size: 11px !important;
@@ -1009,11 +1025,17 @@ a.noHover:hover {
 .brdr-black-1 {
   border: 1px solid rgba(0,0,0,.1);
 }
+.brdr-fff {
+  border: 1px solid rgba(255,255,255,1);
+}
 .brdr-top-ccc-1 {
   border-top: 1px solid #ccc;
 }
 .brdr-rds-11 {
   border-radius: 11px;
+}
+.brdr-rds-14 {
+  border-radius: 14px;
 }
 .brdr-rds-15 {
   border-radius: 15px;
@@ -1115,6 +1137,9 @@ a.noHover:hover {
 }
 .bg-fff-8 {
   background-color: rgba(255,255,255,.8) !important;
+}
+.bg-fff-9 {
+  background-color: rgba(255,255,255,.9) !important;
 }
 .bg-fff-6 {
   background-color: rgba(255,255,255,.6) !important;
