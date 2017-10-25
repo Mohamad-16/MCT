@@ -40,7 +40,7 @@ export class AddAthleteModel  {
 
     constructor(public dialog: MdDialog){}
 
-    openExportModel(data,index ?: any){
+    openExportModel(data ? : any ,index ?: any){
         this.dialogRef = this.dialog.open(AddAthleteModelDialoueComponet, this.config);
         if(this.myindex == 'new'){
             this.data = {

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import * as $ from "jquery";
 import * as moment from "moment";
 import _date = moment.unitOfTime._date;
@@ -6,7 +6,10 @@ import {REGEX} from "../services/regx.service";
 import {MESSAGES} from "../services/messages/messages.services";
 import {MapService} from '../services/errMapServices/errMapService';
 import * as _ from 'underscore';
-
+import {NewTeamModel} from '../shared/newTeam/newTeamDialouge';
+import {AddAthleteModel} from '../shared/addAthlete/addAthleteDialouge';
+import {AddCoachModel} from '../shared/addCoach/addCoachDialouge';
+import {FileReaderEvent} from "../interface/fileReader.interface";
 
 
 @Component({
@@ -19,15 +22,22 @@ export class Event_newComponent {
   eventData : any;
     list_day : any;
     docTypes : any = ['pdf' , 'PDF'];
+    coverImgTypes :any = ["jpg","gif","bmp","png","jpeg"];
+    myaccord_status :any;
+    coverImg : any;
+    @ViewChild(NewTeamModel) newTeamModel: NewTeamModel;
+    @ViewChild(AddAthleteModel) newAthleteModel: AddAthleteModel;
+    @ViewChild(AddCoachModel) newCoachModel: AddCoachModel;
 
   ngOnInit(){
       this.list_day = [
           {day : 'Sun' , active : true} , {day : 'Mon' , active : true}, {day : 'Tue' , active : true} ,
           {day : 'Wed' , active : true}, {day : 'Thu' , active : true} , {day : 'Fri' , active : true} ,
           {day : 'Sat' , active : true}
-      ]
+      ];
+      this.coverImg = '';
     this.eventData = {
-      title : '',
+        title : '',
         type : '',
         subType : '',
         capacity : '',
@@ -46,10 +56,89 @@ export class Event_newComponent {
             { fileName : "event info.pdf"},
             { fileName : "Practicewearrules.pdf"},
         ],
-        teams : [],
-        staffs : [],
-        athletes : []
+        teams : [
+            {
+                "name": "Bandits",
+                "id" : "A0033",
+                "location" : "QLD"
+            },
+            {
+                "name": "Blaze",
+                "id" : "A0034",
+                "location" : "NSW"
+            },
+            {
+                "name": "Bombshells",
+                "id" : "A0035",
+                "location" : "New South Wales"
+            },
+        ],
+        staffs : [
+            {
+                "name": "Belle Lindsay",
+                "gender": "Male",
+                "id" : "C0012",
+                "contact" : "+61 9241 4100",
+                "primaryParent" : "Linda John",
+                "pContact" : "+61 8686 2518",
+                "emergencyContactName" : "Chase, Micah M.",
+                "emergencyContact" : "+40 4654654654",
+                "location" : "Melbourne",
+                "status" : "available",
+                "activeInactive" : "Active",
+                "type" : "Staff",
+                "formStatus" : "Downloaded"
+            },
+            {
+                "name": "Mckenzie, Melvin S.",
+                "gender": "female",
+                "id" : "C0013",
+                "contact" : "+61 0406 0170",
+                "primaryParent" : "Belle Lindsay",
+                "pContact" : "+61 0263 8829",
+                "emergencyContactName" : "Oneil, Erasmus X.",
+                "emergencyContact" : "+40 4654654654",
+                "status" : "available",
+                "activeInactive" : "Active",
+                "type" : "Staff",
+                "formStatus" : "Downloaded"
+            },
+        ],
+        athletes : [
+            {
+                "name": "Belle Lindsay",
+                "gender": "Male",
+                "company": "aaaa",
+                "age": 22,
+                "id" : "A0011",
+                "contact" : "+61 9241 4100",
+                "primaryParent" : "Linda John",
+                "pContact" : "+61 8686 2518",
+                "emergencyContactName" : "Chase, Micah M.",
+                "emergencyContact" : "+40 4654654654",
+                "location" : "Melbourne",
+                "status" : "available",
+                "activeInactive" : "Active",
+                "value": "Belle Lindsay"
+            },
+            {
+                "name": "Mckenzie, Melvin S.",
+                "gender": "female",
+                "company": "aaaa",
+                "age": 22,
+                "id" : "A0012",
+                "contact" : "+61 0406 0170",
+                "primaryParent" : "Belle Lindsay",
+                "pContact" : "+61 0263 8829",
+                "emergencyContactName" : "Oneil, Erasmus",
+                "emergencyContact" : "+40 4654654654",
+                "location" : "Queensland",
+                "status" : "available",
+                "activeInactive" : "Active"
+            },
+        ]
     }
+    this.myaccord_status = [false , false , false];
   }
 
     newCustomDate(){
@@ -74,5 +163,53 @@ export class Event_newComponent {
             fileName : res.target.files[0].name
         })
     }
+    upload_coverImg(event: any,res){
+        console.log('res',res);
+        var reader = new FileReader();
+        reader.onload = (e: FileReaderEvent)=> {
+            this.coverImg = e.target.result;
+        };
+        reader.readAsDataURL(event.target.files[0]);
+    }
+
+
+    accord_openClose(i){
+        this.myaccord_status[i] = !this.myaccord_status[i];
+    }
+
+    accord_addTeam(e){
+        e.stopPropagation();
+        this.newTeamModel.openExportModel();
+    }
+    accord_addAthlete(e){
+        e.stopPropagation();
+        this.newAthleteModel.openExportModel()
+    }
+    accord_addStaff(e){
+        e.stopPropagation();
+        this.newCoachModel.openExportModel()
+    }
+
+    addNewTeam(res){
+        this.eventData.teams =  res;
+    }
+    addNewAthlete(res){
+        this.eventData.athletes = res;
+    }
+    addNewCoach(res){
+        this.eventData.staffs = res;
+    }
+
+    accordd_remoTeam(indx){
+        this.eventData.teams.splice(indx,1);
+    }
+    accordd_remoAthlete(indx){
+        this.eventData.athletes.splice(indx,1);
+    }
+    accordd_remoStaff(indx){
+        this.eventData.staffs.splice(indx,1);
+    }
+
+
 
 }

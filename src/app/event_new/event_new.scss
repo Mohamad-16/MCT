@@ -36,3 +36,37 @@
 .newDoc_header {
   background-color: #9999ff;
 }
+
+.userImg-32-32{
+  object-fit: cover;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.myAccordian-container {
+  .myAccordian-pannel {
+    padding: 0px !important;
+    .accord_header {
+      font-size: 16px;
+      border-bottom: 1px solid rgba(0,0,0,.1);
+      padding: 15px 10px;
+      &.noborder {
+        border-bottom: 0px solid;
+      }
+    }
+    .accord_body {
+      display: none;
+      &.active {
+        display: block;
+      }
+    }
+  }
+
+}
+
+.coachlist {
+  .dis-table-row:last-child .dis-table-cell {
+    border-bottom: 0px !important;
+  }
+}

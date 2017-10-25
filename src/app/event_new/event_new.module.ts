@@ -12,6 +12,7 @@ import { FormsModule } from '@angular/forms';
 import { Event_newComponent } from './event_new';
 import { Event_newRoutes } from './event_new.routing';
 import { MomentModule } from 'angular2-moment';
+import { ExpansionPanelsModule } from 'ng2-expansion-panels';
 
 @NgModule({
   imports: [
@@ -29,7 +30,8 @@ import { MomentModule } from 'angular2-moment';
     CoreModule,
     DatepickerModule,
     FormsModule,
-      MomentModule
+      MomentModule,
+      ExpansionPanelsModule
   ],
   declarations: [ Event_newComponent ]
 })

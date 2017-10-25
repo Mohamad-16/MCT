@@ -39,7 +39,7 @@ export class AddCoachModel  {
 
     constructor(public dialog: MdDialog){}
 
-    openExportModel(data,index ?: any){
+    openExportModel(data ?: any,index ?: any){
         this.dialogRef = this.dialog.open(AddCoachModelDialoueComponet, this.config);
         if(this.myindex == 'new'){
             this.data = {

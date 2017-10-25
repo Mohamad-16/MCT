@@ -461,6 +461,10 @@ i.fa {
   padding-bottom:35px !important;
 
 }
+.ptb2{
+  padding-top: 2px !important;
+  padding-bottom: 2px !important;
+}
 .ptb3{
   padding-top: 3px !important;
   padding-bottom: 3px !important;
@@ -607,6 +611,9 @@ i.fa {
 .pull-left {
   float: left;
 }
+.width1px {
+  width: 1px !important;
+}
 .width6px {
   width: 6px !important;
 }
@@ -621,6 +628,9 @@ i.fa {
 }
 .width30px {
   width: 30px !important;
+}
+.width35px {
+  width: 35px !important;
 }
 .width20px {
   width: 20px !important;
@@ -1159,6 +1169,10 @@ a.noHover:hover {
 .bg-bebeff {
   background-color: #bebeff !important;
 }
+.bg-9999ff {
+  background-color: #9999ff;
+}
+
 /*******************buttons css ends****************************/
 
 /*******************overflow css ****************************/
@@ -1292,6 +1306,12 @@ a.noHover:hover {
 }
 .btn-approve{
   background-color: rgb(96, 195, 110);
+}
+
+.bar-before:before {
+  content: ' | ';
+  color: rgba(0,0,0,.1);
+  padding: 0px 10px;
 }
 
 /*text colors and bgs*/

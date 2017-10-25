@@ -1,9 +1,9 @@
 <div class="myChreesTribContainer">
         <div class="row mlr0">
-            <div class="col-md-12 greetin-row mlr0 ptb15">
+            <div class="col-md-12 greetin-row mlr0 pt15">
                 New Event
             </div>
-            <div class="col-md-12">
+            <div class="col-md-12 mtb15">
                 <div class="row mlr0">
                     <div class="col-md-12 clr-fff font-fam-monst-m primaryBg brdr-rds-top-10 ptb10">
                         <span class="font-16">United Event</span>
@@ -22,13 +22,21 @@
                 <div class="row mlr0 bg-fff-9">
                     <div class="col-md-8 brdr-right-black-1">
                         <div class="row">
-                            <div class="col-md-12 text-center ptb80 brdr-btm-black-1">
-                                <p class="primaryBg brdr-rds-15 dis-inline-blk pad10">
-                                    <img src="../../assets/cheerTribeImages/plusIcon.png">
-                                </p>
-                                <p>
-                                    New Cover Image
-                                </p>
+                            <div class="col-md-12 text-center height200px brdr-btm-black-1 dis-table plr0">
+                                <div class="width100 vAlign-middle dis-table-cell" *ngIf="!coverImg">
+                                    <fileUpload1 (emitfun)="upload_coverImg($event ,res)" [filetypes]="coverImgTypes">
+                                        <p class="primaryBg brdr-rds-15 dis-inline-blk pad10">
+                                            <img src="../../assets/cheerTribeImages/plusIcon.png">
+                                        </p>
+                                        <p>
+                                            New Cover Image
+                                        </p>
+                                    </fileUpload1>
+
+                                </div>
+                                <div class="width100" *ngIf="coverImg">
+                                    <img class="obj-fit-cover width100 height200px"  [src]="coverImg">
+                                </div>
                             </div>
                         </div>
                         <div class="row">
@@ -77,6 +85,16 @@
                                             <ul class="li-inline font-13 font-w-300 plr0 daysLi">
                                                 <li class="cursorPt" [ngClass]="{'active' : list.active}" *ngFor="let list of list_day" (click)="list.active = !list.active">{{list.day}}</li>
 
+                                            </ul>
+                                        </div>
+                                        <div class="dis-table-cell bg-000 width1px height-100p">
+
+                                        </div>
+                                        <div class="dis-table-cell">
+                                            <p class="font-13 clr-00-Opcty54">Time</p>
+                                            <ul class="li-inline font-13 font-w-300 plr0">
+                                                <li><input type="number" class="form-control" min="0" max="23" ></li>
+                                                <li><input type="number" class="form-control" min="0" max="59" ></li>
                                             </ul>
                                         </div>
                                     </div>
@@ -134,7 +152,7 @@
                             <div class="col-md-12">
                                 <div class="row brdr-btm-ccc-1 ptb10" *ngFor="let list of eventData.documents; let i = index">
                                     <div class="col-md-10">
-                                        <span class="pr15">i</span>
+                                        <span class="pr15"><img src="../../assets/cheerTribeImages/pdfImg.png"></span>
                                         {{list.fileName}}
                                     </div>
                                     <div class="col-md-2 text-right">
@@ -145,9 +163,102 @@
                         </div>
                     </div>
                     <div class="col-md-4">
+                        <div class="row myAccordian-container plr15">
+                            <div class="col-md-12">
+                                <div class="row brdr-black-1 mtb15 brdr-rds-10">
+                                    <div class="col-md-12 ptb15 bg-9999ff clr-fff font-16 brdr-rds-top-10">
+                                        Mapping
+                                    </div>
+                                    <div class="col-md-12 myAccordian-pannel">
+                                        <div class="width100 accord_header" (click)="accord_openClose(0)">
+                                   <span>
+                                       <i class="fa " aria-hidden="true" [ngClass]="myaccord_status[0] ? 'fa-chevron-down' : 'fa-chevron-right'"></i>
+                                   </span> Team
+                                            <span class="pull-right plr15 ptb2 brdr-rds-15 brdr-fff clr-fff cursorPt text-trans-upper bg-9999ff " (click)="accord_addTeam($event)" >Add Team</span>
+                                        </div>
+                                        <div class="width100 accord_body" [ngClass]="{'active' : myaccord_status[0]}">
+                                            <div class="dis-table width100">
+                                                <div class="dis-table-row width100" *ngFor="let list of eventData.teams; let i = index">
+                                                    <div class="dis-table-cell vAlign-top width50px brdr-btm-black-1 ptb10 text-center">
+                                                        <img class="userImg-32-32" src="../../assets/cheerTribeImages/progImg5.png">
+                                                    </div>
+                                                    <div class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">
+                                                        {{list.name}}
+                                                    </div>
+                                                    <div class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb10 text-center">
+                                                        <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt" (click)="accordd_remoTeam(i)" ></i>
+                                                    </div>
+                                                </div>
+                                                <div class="dis-table-cell width100 brdr-btm-black-1 text-center ptb15" *ngIf="eventData.teams.length == 0">
+                                                    No Team added.
+                                                </div>
 
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 myAccordian-pannel">
+                                        <div class="width100 accord_header" (click)="accord_openClose(1)">
+                                    <span>
+                                       <i class="fa " aria-hidden="true" [ngClass]="myaccord_status[1] ? 'fa-chevron-down' : 'fa-chevron-right'"></i>
+                                   </span>
+                                            Athlete
+                                            <span class="pull-right plr15 ptb2 brdr-rds-15 brdr-fff clr-fff cursorPt text-trans-upper bg-9999ff" (click)="accord_addAthlete($event)" >Add Athlete</span>
+                                        </div>
+                                        <div class="width100 accord_body" [ngClass]="{'active' : myaccord_status[1]}">
+                                            <div class="dis-table width100">
+                                                <div class="dis-table-row width100" *ngFor="let list of eventData.athletes; let i = index">
+                                                    <div class="dis-table-cell vAlign-top width50px brdr-btm-black-1 ptb10 text-center">
+                                                        <img class="userImg-32-32" src="../../assets/cheerTribeImages/progImg5.png">
+                                                    </div>
+                                                    <div class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">
+                                                        {{list.name}}
+                                                    </div>
+                                                    <div class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb10 text-center">
+                                                        <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt" (click)="accordd_remoAthlete(i)" ></i>
+                                                    </div>
+                                                </div>
+                                                <div class="dis-table-cell width100 brdr-btm-black-1 text-center ptb15" *ngIf="eventData.athletes.length == 0">
+                                                    No Athlete added.
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 myAccordian-pannel">
+                                        <div class="width100 accord_header" (click)="accord_openClose(2)" [ngClass]="{'noborder' : !myaccord_status[2]}">
+                                    <span>
+                                       <i class="fa " aria-hidden="true" [ngClass]="myaccord_status[2] ? 'fa-chevron-down' : 'fa-chevron-right'"></i>
+                                   </span>
+                                            Coach
+                                            <span class="pull-right plr15 ptb2 brdr-rds-15 brdr-fff clr-fff cursorPt text-trans-upper bg-9999ff" (click)="accord_addStaff($event)" >Add Saff</span>
+                                        </div>
+                                        <div class="width100 accord_body" [ngClass]="{'active' : myaccord_status[2]}">
+                                            <div class="dis-table width100 coachlist">
+                                                <div class="dis-table-row width100" *ngFor="let list of eventData.staffs; let i = index">
+                                                    <div class="dis-table-cell vAlign-top width50px brdr-btm-black-1 ptb10 text-center">
+                                                        <img class="userImg-32-32" src="../../assets/cheerTribeImages/progImg5.png">
+                                                    </div>
+                                                    <div class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">
+                                                        {{list.name}}
+                                                    </div>
+                                                    <div class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb10 text-center">
+                                                        <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt" (click)="accordd_remoStaff(i)" ></i>
+                                                    </div>
+                                                </div>
+                                                <div class="dis-table-cell width100 brdr-btm-black-1 text-center ptb15" *ngIf="eventData.staffs.length == 0">
+                                                    No Staff added.
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
+    <newTeam  [alreadySelectedTeam]="eventData.teams" (emitfun)="addNewTeam($event, res)"> </newTeam>
+    <addAthlete (emitfun)="addNewAthlete($event,res)"></addAthlete>
+    <addCoach (emitfun)="addNewCoach($event,res)"></addCoach>
     </div>
