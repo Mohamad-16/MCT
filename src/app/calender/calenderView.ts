@@ -45,19 +45,24 @@ export class CalenderView {events: any;
             editable: false,
             eventLimit: false, // allow "more" link when too many events
             header: false,
-            events: []
+            events: [],
+            eventClick : ((eve)=>{
+                this.calenderEventClick(eve);
+        })
         };
         this.calendarOptions['events'] = [
             {
                 title: 'Class 1',
                 start: moment().format('YYYY-MM-DD'),
-                end: moment(moment().add(2,'day')).format('YYYY-MM-DD')
+                end: moment(moment().add(2,'day')).format('YYYY-MM-DD'),
+                id : 'E001'
             }
 
 
         ];
         this.tog = true;
         this.calenderTitle = moment(new Date()).format('MMMM YY');
+
     }
     ngAfterViewInit(){
 
@@ -89,6 +94,11 @@ export class CalenderView {events: any;
 
     newEvent(){
 
+    }
+
+    calenderEventClick(data){
+        console.log('data' , data);
+        this.router.navigate(['eventDetail/'+data.id]);
     }
 
     onCalendarInit(initialized: boolean) {

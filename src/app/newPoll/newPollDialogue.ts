@@ -94,7 +94,7 @@ export class NewPollComponent {
     ngOnInit(){
         this.errorMap = new MapService();
         this.polldata  = {
-            question : 'What is your Question?',
+            question : '',
             options : [],
             pollOn : 'team',
             responseType : 1,
@@ -116,7 +116,12 @@ export class NewPollComponent {
             {
                 name : '',
                 count : 0
+            },
+            {
+                name : '',
+                count : 0
             }
+
         ];
         this.urlArr = {
             team : "assets/data/teamLists/teamLists.json",

@@ -79,6 +79,11 @@ export const AppRoutes: Routes = [{
           path: 'newEvent',
           loadChildren: './event_new/event_new.module#Event_newsModule',
           canActivate: [AuthServiceCheck]
+      },
+      {
+          path: 'eventDetail/:id',
+          loadChildren: './event_new/event_new.module#Event_newsModule',
+          canActivate: [AuthServiceCheck]
       }
   ]
 }, {

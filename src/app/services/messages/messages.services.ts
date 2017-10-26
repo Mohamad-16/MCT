@@ -31,6 +31,8 @@ export const MESSAGES = {
         "sele_coach" : "Please select a coach.",
         "authFailed" : "Error in authorization, login again...",
         "save_success" : "Successfully saved.",
-        "delete_success" : "Successfully Deleted."
+        "delete_success" : "Successfully Deleted.",
+        "event_daft" : "Event saved in draft.",
+        "event_publish" : "Event Published successfully"
     }
 }

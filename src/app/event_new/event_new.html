@@ -1,20 +1,23 @@
 <div class="myChreesTribContainer">
         <div class="row mlr0">
-            <div class="col-md-12 greetin-row mlr0 pt15">
+            <div class="col-md-12 greetin-row mlr0 pt15" *ngIf="!param.id">
                 New Event
+            </div>
+            <div class="col-md-12 greetin-row mlr0 pt15" *ngIf="param.id">
+                Event Detail
             </div>
             <div class="col-md-12 mtb15">
                 <div class="row mlr0">
                     <div class="col-md-12 clr-fff font-fam-monst-m primaryBg brdr-rds-top-10 ptb10">
-                        <span class="font-16">United Event</span>
+                        <span class="font-16">{{eventData.title}}</span>
                         <ul class="li-inline nomargin pull-right">
                             <li class="plr15">
                                 <!--<button class="btn ptb5 brdr-rds-8 font-13 bg-fff-9">SAVE AS DRAFT</button>-->
-                                <span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9">SAVE AS DRAFT</span>
+                                <span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9" (click)="eventDraft()">SAVE AS DRAFT</span>
                             </li>
                             <li>
                                 <!--<button class="btn ptb5 brdr-rds-8 font-13 clr-fff">PUBLISH</button>-->
-                                <span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt">PUBLISH</span>
+                                <span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt" (click)="eventPublisg()">PUBLISH</span>
                             </li>
                         </ul>
                     </div>
@@ -68,7 +71,7 @@
                             <div class="col-md-8">
                                 <div class="form-group">
                                     <label>Title</label>
-                                    <input type="text" class="form-control" />
+                                    <input type="text" class="form-control" [(ngModel)]="eventData.title" />
                                 </div>
                             </div>
                             <div class="col-md-12">
@@ -87,9 +90,9 @@
 
                                             </ul>
                                         </div>
-                                        <div class="dis-table-cell bg-000 width1px height-100p">
+                                       <!-- <div class="dis-table-cell bg-000 width1px height-100p">
 
-                                        </div>
+                                        </div>-->
                                         <div class="dis-table-cell">
                                             <p class="font-13 clr-00-Opcty54">Time</p>
                                             <ul class="li-inline font-13 font-w-300 plr0">
@@ -112,7 +115,9 @@
                                                     <material-datepicker  [placeholder] = "''"></material-datepicker>
                                                 </div>
                                                 <div class="dis-table-cell ptb10 plr10" *ngIf="dlist.optional">
-                                                    <span class="cursorPt" (click)="removeCustomDate(i)">X</span>
+                                                    <span class="cursorPt" (click)="removeCustomDate(i)">
+                                                        <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"></i>
+                                                    </span>
                                                 </div>
                                             </div>
                                         </div>

@@ -42,7 +42,7 @@
             <div class=" col-md-12 search-container">
                 <form class="" novalidate>
                     <div class="row">
-                        <div class="col-xs-2 mt15" *ngIf="selectedTabIndx == 5">
+                        <div class="col-xs-2 mt15" *ngIf="selectedTabIndx == 5 ">
                             <div class="row mlr0" >
                                 <button class="exportBtn" [routerLink]="['/newInjuryReport', 'staff']">+ New Injuiry Report</button>
                             </div>
@@ -81,7 +81,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-xs-3 mt15 text-right" *ngIf="selectedTabIndx != 5">
+                        <div class="col-xs-3 mt15 text-right" *ngIf="selectedTabIndx != 5 && (selectedTabIndx == 1 || selectedTabIndx == 2)">
                             <exportBtn>
                                 <button class="exportBtn">Export</button>
                             </exportBtn>

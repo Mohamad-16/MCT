@@ -6,28 +6,31 @@
                 <md-card>
                     <md-card-content>
                         <form (ngSubmit)="loginFn()" class="mt75" novalidate  *ngIf="showLogin && !pass_resetDone">
-                            <div class="text-xs-center pb-1">
-                                <img src="../../assets/cheerTribeImages/cheerTribeLogo.png">
-                              <!--  <p class="logintext">Sign in with your app id to continue.</p>-->
+                            <div class="text-xs-center">
+                                <img src="../../assets/cheerTribeImages/cheerTribeLogo2.png">
+                                <p class="logintext mtb15">Sign in with your app id to continue.</p>
                             </div>
                             <div class="row">
                                 <div class="col-xs-12">
                                     <div class="form-group">
-                                        <input type="text" [(ngModel)]="login.emailId"  name="loginEmail" (blur)="validateLogin(1)"    class="form-control dark_input" placeholder="Email"  />
+                                        <input type="text" [(ngModel)]="login.emailId"  name="loginEmail" (blur)="validateLogin(1)"    class="form-control dark_input height45px" placeholder="Email"  />
                                         <span class="text-danger" *ngIf="errorMap.get('emailId')!=null">{{errorMap.get('emailId')}}</span>
                                     </div>
                                 </div>
                                 <div class="col-xs-12">
                                     <div class="form-group">
-                                        <input type="password" [(ngModel)]="login.pwd" (blur)="validateLogin(2)"  name="loginPassword"  class="form-control dark_input" placeholder="Password"/>
+                                        <input type="password" [(ngModel)]="login.pwd" (blur)="validateLogin(2)"  name="loginPassword"  class="form-control dark_input height45px" placeholder="Password"/>
                                         <span class="text-danger" *ngIf="errorMap.get('pwd')!=null">{{errorMap.get('pwd')}}</span>
                                     </div>
+                                </div>
+                                <div class="col-xs-12">
+                                    <md-checkbox  [(ngModel)]="login.rememberLogin" name="rememberLogins" >Stay logged in</md-checkbox>
                                 </div>
                             </div>
 
                             <div class="row">
                                 <div class="col-xs-12 mt25">
-                                    <input type="submit" value="Login" class="btn btn-block btn-accent btnLoginOut"/>
+                                    <input type="submit" value="Login" class="btn btn-block btn-accent btnLoginOut ptb10"/>
                                     <p class="text-danger text-center mt20 mb0" *ngIf="errorMap.get('invalidCred')!=null">{{errorMap.get('invalidCred')}}</p>
                                 </div>
                             </div>
@@ -40,14 +43,14 @@
                         </form>
                         <form (ngSubmit)="forgotFn()" class="mt75" novalidate *ngIf="!showLogin && !pass_resetDone">
                             <div class="text-xs-center pb-1">
-                                <img src="../../assets/cheerTribeImages/cheerTribeLogo.png">
-                                <p class="logintext">Enter your email and we'll send you
+                                <img src="../../assets/cheerTribeImages/cheerTribeLogo2.png">
+                                <p class="logintext mtb15">Enter your email and we'll send you
                                     instructions on how to reset your password.</p>
                             </div>
                             <div class="row">
                                 <div class="col-xs-12">
                                     <div class="form-group">
-                                        <input type="text" [(ngModel)]="forgot.emailId"  name="loginEmail" (blur)="validateForgot(1)"    class="form-control dark_input" placeholder="Email"  />
+                                        <input type="text" [(ngModel)]="forgot.emailId"  name="loginEmail" (blur)="validateForgot(1)"    class="form-control dark_input height45px" placeholder="Email"  />
                                         <span class="text-danger" *ngIf="errorMap.get('forgotEmail')!=null">{{errorMap.get('forgotEmail')}}</span>
                                     </div>
                                 </div>
@@ -55,7 +58,7 @@
 
                             <div class="row">
                                 <div class="col-xs-12 mt25">
-                                    <input type="submit" value="SUBMIT" class="btn btn-block btn-accent btnLoginOut"/>
+                                    <input type="submit" value="SUBMIT" class="btn btn-block btn-accent btnLoginOut ptb10"/>
                                 </div>
                             </div>
                             <div class="row plr0 mt15">
@@ -66,14 +69,14 @@
                         </form>
                         <form (ngSubmit)="forgotFn()" class="mt75" novalidate *ngIf="pass_resetDone">
                             <div class="text-xs-center pb-1">
-                                <img src="../../assets/cheerTribeImages/cheerTribeLogo.png">
-                                <p class="logintext">Your Password has been
+                                <img src="../../assets/cheerTribeImages/cheerTribeLogo2.png">
+                                <p class="logintext mtb15">Your Password has been
                                     successfully sent to your Email ID.</p>
                             </div>
 
                             <div class="row">
                                 <div class="col-xs-12 mt25">
-                                    <input type="submit" value="Login" class="btn btn-block btn-accent btnLoginOut" (click)="donePassReset()"/>
+                                    <input type="submit" value="Login" class="btn btn-block btn-accent btnLoginOut ptb10" (click)="donePassReset()"/>
                                 </div>
                             </div>
                         </form>

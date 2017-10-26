@@ -20,6 +20,10 @@ export class LoginComponent {
     errorMap : any;
     pass_resetDone : boolean = false;
     public form: FormGroup;
+    rememberLogin = false ;
+    list :any = {
+        status : false
+    }
 
     constructor( private fb: FormBuilder, private router: Router){
         this.errorMap = new MapService();
@@ -28,7 +32,8 @@ export class LoginComponent {
     ngOnInit(){
         this.login = {
             emailId : '',
-            pwd : ''
+            pwd : '',
+            rememberLogin : false
         };
 
         this.forgot = {
@@ -39,9 +44,25 @@ export class LoginComponent {
             uname: [null , Validators.compose ( [ Validators.required ] )] , password: [null , Validators.compose ( [ Validators.required ] )]
         } );
 
+        this.rememberLoginFunc();
+
         /* this.form = this.fb.group ( {
              uname: [null , Validators.compose ( [ Validators.required ] )] , password: [null , Validators.compose ( [ Validators.required ] )]
          } );*/
+    }
+
+    rememberLoginFunc(){
+        console.log('rememberLoginFunc');
+        var userObj = JSON.parse(localStorage.getItem('myprofile'));
+        console.log('userObj' , userObj);
+        if(userObj && userObj.rememberLogin == 'yes'){
+            this.login = {
+                emailId : 'test@gmail.com',
+                pwd : '1234',
+                rememberLogin : true
+            };
+            this.loginFn();
+        }
     }
 
     loginFn(){
@@ -54,8 +75,10 @@ export class LoginComponent {
                 let userprofile = {
                     name : "Kirsten",
                     lname : "Hudson",
-                    mediakey : "../../assets/cheerTribeImages/progImg3.png"
+                    mediakey : "../../assets/cheerTribeImages/progImg3.png",
+                    rememberLogin : this.login.rememberLogin ? "yes" : "no"
                 };
+
                 localStorage.setItem('myprofile', JSON.stringify(userprofile));
                 this.router.navigate(['/home']);
             }

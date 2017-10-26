@@ -1,4 +1,6 @@
 import { Component, ViewChild } from '@angular/core';
+import { Router , ActivatedRoute } from '@angular/router';
+import {MdSnackBar} from '@angular/material';
 import * as $ from "jquery";
 import * as moment from "moment";
 import _date = moment.unitOfTime._date;
@@ -25,11 +27,18 @@ export class Event_newComponent {
     coverImgTypes :any = ["jpg","gif","bmp","png","jpeg"];
     myaccord_status :any;
     coverImg : any;
+    param : any;
+    errorMap : any;
     @ViewChild(NewTeamModel) newTeamModel: NewTeamModel;
     @ViewChild(AddAthleteModel) newAthleteModel: AddAthleteModel;
     @ViewChild(AddCoachModel) newCoachModel: AddCoachModel;
 
+    constructor(private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar){
+
+    }
+
   ngOnInit(){
+      this.errorMap = new MapService();
       this.list_day = [
           {day : 'Sun' , active : true} , {day : 'Mon' , active : true}, {day : 'Tue' , active : true} ,
           {day : 'Wed' , active : true}, {day : 'Thu' , active : true} , {day : 'Fri' , active : true} ,
@@ -37,7 +46,7 @@ export class Event_newComponent {
       ];
       this.coverImg = '';
     this.eventData = {
-        title : '',
+        title : 'United Event',
         type : '',
         subType : '',
         capacity : '',
@@ -138,6 +147,12 @@ export class Event_newComponent {
             },
         ]
     }
+      this.route.params.subscribe( params =>
+          this.param = params);
+      console.log('this.param' , this.param);
+      if(this.param.id){
+          this.eventData.title = 'Class 1';
+      }
     this.myaccord_status = [false , false , false];
   }
 
@@ -146,7 +161,11 @@ export class Event_newComponent {
             from  : new Date(),
             to : new Date(),
             optional : true
-        })
+        });
+
+        setTimeout(()=>{
+            this.setDatePickerIcon();
+        },10);
     }
 
     removeCustomDate(indx){
@@ -208,6 +227,41 @@ export class Event_newComponent {
     }
     accordd_remoStaff(indx){
         this.eventData.staffs.splice(indx,1);
+    }
+
+    ngAfterViewInit(){
+        this.setDatePickerIcon();
+    }
+
+    setDatePickerIcon(){
+        setTimeout(()=>{
+            $('material-datepicker .datepicker .dtePicIconClr').remove();
+            $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
+        }, 10)
+    }
+
+    eventDraft(){
+        this.snackBar.open(MESSAGES.msg["event_daft"],'', {
+            duration: 1500
+        });
+    }
+
+    eventPublisg(){
+        this.snackBar.open(MESSAGES.msg["event_publish"],'', {
+            duration: 1500
+        });
+    }
+
+    validationOnSave(vCode){
+        if(vCode == 0){
+
+        }
+
+        if(this.errorMap.isEmpty()){
+            return true;
+        }else{
+            return false;
+        }
     }
 
 
