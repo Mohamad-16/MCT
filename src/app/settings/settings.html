@@ -151,7 +151,7 @@
                                     </confirmDelete>
                                 </li>
                                 <li>
-                                    <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25" (click)="cancelfun()">Cancel</button>
+                                    <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25" (click)="cancelfun(); closeRightNav()">Cancel</button>
                                 </li>
                                 <li>
                                     <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15" (click)="savefun()">Save</button>
@@ -265,7 +265,7 @@
                                     </confirmDelete>
                                 </li>
                                 <li>
-                                    <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25" (click)="cancelfun()">Cancel</button>
+                                    <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25" (click)="cancelfun(); closeRightNav()">Cancel</button>
                                 </li>
                                 <li>
                                     <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15" (click)="savefun()">Save</button>
@@ -276,6 +276,7 @@
                 </div >
             </div>
         </div>
+
         <div class="row mlr0">
             <div class="col-md-6 col-md-offset-3 greetin-row ptb15">
                 Settings

@@ -25,7 +25,7 @@
                 <div class="row mlr0 bg-fff-9">
                     <div class="col-md-8 brdr-right-black-1">
                         <div class="row">
-                            <div class="col-md-12 text-center height200px brdr-btm-black-1 dis-table plr0">
+                            <div class="col-md-12 text-center height200px brdr-btm-black-1 dis-table plr0 bg-ededed">
                                 <div class="width100 vAlign-middle dis-table-cell" *ngIf="!coverImg">
                                     <fileUpload1 (emitfun)="upload_coverImg($event ,res)" [filetypes]="coverImgTypes">
                                         <p class="primaryBg brdr-rds-15 dis-inline-blk pad10">
@@ -44,7 +44,7 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12 ptb15">
-                                <p>Basic Info </p>
+                                <p class="bar-before000">Basic Info </p>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
@@ -80,7 +80,7 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12 ptb15">
-                                <p>Date Info</p>
+                                <p class="bar-before000">Date Info</p>
                                 <div class="dis-table">
                                     <div class="dis-table-row">
                                         <div class="dis-table-cell">
@@ -129,7 +129,7 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12 pt15">
-                                <p>Location & Descriptions</p>
+                                <p class="bar-before000">Location & Descriptions</p>
                                 <p class="font-13 clr-00-Opcty54">Location</p>
                                 <div class="locationList">
                                     <span class="chips">Brisbane</span>
@@ -190,7 +190,7 @@
                                                     <div class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">
                                                         {{list.name}}
                                                     </div>
-                                                    <div class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb10 text-center">
+                                                    <div class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb10 text-center width50px">
                                                         <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt" (click)="accordd_remoTeam(i)" ></i>
                                                     </div>
                                                 </div>
@@ -218,7 +218,7 @@
                                                     <div class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">
                                                         {{list.name}}
                                                     </div>
-                                                    <div class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb10 text-center">
+                                                    <div class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb10 text-center width50px">
                                                         <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt" (click)="accordd_remoAthlete(i)" ></i>
                                                     </div>
                                                 </div>
@@ -235,7 +235,7 @@
                                        <i class="fa " aria-hidden="true" [ngClass]="myaccord_status[2] ? 'fa-chevron-down' : 'fa-chevron-right'"></i>
                                    </span>
                                             Coach
-                                            <span class="pull-right plr15 ptb2 brdr-rds-15 brdr-fff clr-fff cursorPt text-trans-upper bg-9999ff" (click)="accord_addStaff($event)" >Add Saff</span>
+                                            <span class="pull-right plr15 ptb2 brdr-rds-15 brdr-fff clr-fff cursorPt text-trans-upper bg-9999ff" (click)="accord_addStaff($event)" >Add Staff</span>
                                         </div>
                                         <div class="width100 accord_body" [ngClass]="{'active' : myaccord_status[2]}">
                                             <div class="dis-table width100 coachlist">
@@ -246,7 +246,7 @@
                                                     <div class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">
                                                         {{list.name}}
                                                     </div>
-                                                    <div class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb10 text-center">
+                                                    <div class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb10 text-center width50px">
                                                         <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt" (click)="accordd_remoStaff(i)" ></i>
                                                     </div>
                                                 </div>

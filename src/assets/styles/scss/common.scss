@@ -1319,6 +1319,10 @@ a.noHover:hover {
   color: rgba(0,0,0,.1);
   padding: 0px 10px;
 }
+.bar-before000:before {
+  content: ' | ';
+  color: rgb(0,0,0);
+}
 
 /*text colors and bgs*/
 
