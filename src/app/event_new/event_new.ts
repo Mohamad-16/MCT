@@ -1,6 +1,7 @@
 import { Component, ViewChild } from '@angular/core';
 import { Router , ActivatedRoute } from '@angular/router';
 import {MdSnackBar} from '@angular/material';
+import { Location } from '@angular/common';
 import * as $ from "jquery";
 import * as moment from "moment";
 import _date = moment.unitOfTime._date;
@@ -23,6 +24,9 @@ export class Event_newComponent {
 
   eventData : any;
     list_day : any;
+    // modified
+    list_location: any;
+    //
     docTypes : any = ['pdf' , 'PDF'];
     coverImgTypes :any = ["jpg","gif","bmp","png","jpeg"];
     myaccord_status :any;
@@ -33,7 +37,7 @@ export class Event_newComponent {
     @ViewChild(AddAthleteModel) newAthleteModel: AddAthleteModel;
     @ViewChild(AddCoachModel) newCoachModel: AddCoachModel;
 
-    constructor(private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar){
+    constructor(private location: Location, private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar){
 
     }
 
@@ -44,6 +48,10 @@ export class Event_newComponent {
           {day : 'Wed' , active : true}, {day : 'Thu' , active : true} , {day : 'Fri' , active : true} ,
           {day : 'Sat' , active : true}
       ];
+      //modified
+      this.list_location=[
+          {name: 'Brisbane',active:true}, {name:'Melbourne', active:true},{name:'Sydney',active:true}
+      ]
       this.coverImg = '';
     this.eventData = {
         title : 'United Event',
@@ -96,7 +104,8 @@ export class Event_newComponent {
                 "status" : "available",
                 "activeInactive" : "Active",
                 "type" : "Staff",
-                "formStatus" : "Downloaded"
+                "formStatus" : "Downloaded",
+                "imageUrl":"../../assets/cheerTribeImages/progImg3.png"
             },
             {
                 "name": "Mckenzie, Melvin S.",
@@ -110,7 +119,8 @@ export class Event_newComponent {
                 "status" : "available",
                 "activeInactive" : "Active",
                 "type" : "Staff",
-                "formStatus" : "Downloaded"
+                "formStatus" : "Downloaded",
+                "imageUrl":"../../assets/cheerTribeImages/progImg4.png"
             },
         ],
         athletes : [
@@ -128,7 +138,8 @@ export class Event_newComponent {
                 "location" : "Melbourne",
                 "status" : "available",
                 "activeInactive" : "Active",
-                "value": "Belle Lindsay"
+                "value": "Belle Lindsay",
+                "imageUrl":"../../assets/cheerTribeImages/progImg7.png"
             },
             {
                 "name": "Mckenzie, Melvin S.",
@@ -143,7 +154,8 @@ export class Event_newComponent {
                 "emergencyContact" : "+40 4654654654",
                 "location" : "Queensland",
                 "status" : "available",
-                "activeInactive" : "Active"
+                "activeInactive" : "Active",
+                "imageUrl":"../../assets/cheerTribeImages/progImg6.png"
             },
         ]
     }
@@ -183,6 +195,7 @@ export class Event_newComponent {
         })
     }
     upload_coverImg(event: any,res){
+
         console.log('res',res);
         var reader = new FileReader();
         reader.onload = (e: FileReaderEvent)=> {
@@ -238,6 +251,9 @@ export class Event_newComponent {
             $('material-datepicker .datepicker .dtePicIconClr').remove();
             $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
         }, 10)
+    }
+    eventCancel(){
+        this.location.back();
     }
 
     eventDraft(){

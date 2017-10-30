@@ -13,6 +13,10 @@
                         <ul class="li-inline nomargin pull-right">
                             <li class="plr15">
                                 <!--<button class="btn ptb5 brdr-rds-8 font-13 bg-fff-9">SAVE AS DRAFT</button>-->
+                                <span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9" (click)="eventCancel()">CANCEL</span>
+                            </li>
+                            <li class="plr15">
+                                <!--<button class="btn ptb5 brdr-rds-8 font-13 bg-fff-9">SAVE AS DRAFT</button>-->
                                 <span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9" (click)="eventDraft()">SAVE AS DRAFT</span>
                             </li>
                             <li>
@@ -39,6 +43,14 @@
                                 </div>
                                 <div class="width100" *ngIf="coverImg">
                                     <img class="obj-fit-cover width100 height200px"  [src]="coverImg">
+                                    <fileUpload1 (emitfun)="upload_coverImg($event ,res)" [filetypes]="coverImgTypes">
+                                        <p class="primaryBg brdr-rds-15 dis-inline-blk pad10">
+                                            <img src="../../assets/cheerTribeImages/plusIcon.png">
+                                        </p>
+                                        <p>
+                                            Replace Cover Image
+                                        </p>
+                                    </fileUpload1>
                                 </div>
                             </div>
                         </div>
@@ -51,6 +63,7 @@
                                     <label class="cus-label">Type</label>
                                     <select class="form-control">
                                         <option>Class</option>
+                                        <option>Competetition</option>
                                     </select>
                                 </div>
                             </div>
@@ -86,7 +99,7 @@
                                         <div class="dis-table-cell">
                                             <p class="font-13 clr-00-Opcty54">Day</p>
                                             <ul class="li-inline font-13 font-w-300 plr0 daysLi">
-                                                <li class="cursorPt" [ngClass]="{'active' : list.active}" *ngFor="let list of list_day" (click)="list.active = !list.active">{{list.day}}</li>
+                                                <li class="cursorPt" [ngClass]="list.active ? 'active' : 'inActive'" *ngFor="let list of list_day" (click)="list.active = !list.active">{{list.day}}</li>
 
                                             </ul>
                                         </div>
@@ -97,6 +110,7 @@
                                             <p class="font-13 clr-00-Opcty54">Time</p>
                                             <ul class="li-inline font-13 font-w-300 plr0">
                                                 <li><input type="number" class="form-control" min="0" max="23" ></li>
+                                                &nbsp;to&nbsp;
                                                 <li><input type="number" class="form-control" min="0" max="59" ></li>
                                             </ul>
                                         </div>
@@ -129,12 +143,14 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12 pt15">
-                                <p class="bar-before000">Location & Descriptions</p>
+                               <!-- <p class="bar-before000">Location & Descriptions</p> -->
                                 <p class="font-13 clr-00-Opcty54">Location</p>
                                 <div class="locationList">
+                                    <!--Modified
                                     <span class="chips">Brisbane</span>
                                     <span class="chips">Melbourne</span>
-                                    <span class="chips">Sydney</span>
+                                    <span class="chips">Sydney</span> -->
+                                    <span class="chips" [ngClass]="list.active ? 'active' : 'inActive'" *ngFor="let list of list_location" (click)="list.active= !list.active">{{list.name}}</span>
                                 </div>
                             </div>
                             <div class="col-md-10 pt15">
@@ -213,7 +229,8 @@
                                             <div class="dis-table width100">
                                                 <div class="dis-table-row width100" *ngFor="let list of eventData.athletes; let i = index">
                                                     <div class="dis-table-cell vAlign-top width50px brdr-btm-black-1 ptb10 text-center">
-                                                        <img class="userImg-32-32" src="../../assets/cheerTribeImages/progImg5.png">
+                                                        <!--<img class="userImg-32-32" src="../../assets/cheerTribeImages/progImg5.png"> -->
+                                                        <img class="userImg-32-32" [src]="list.imageUrl">
                                                     </div>
                                                     <div class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">
                                                         {{list.name}}
@@ -234,14 +251,15 @@
                                     <span>
                                        <i class="fa " aria-hidden="true" [ngClass]="myaccord_status[2] ? 'fa-chevron-down' : 'fa-chevron-right'"></i>
                                    </span>
-                                            Coach
+                                            <!--Coach --> Staff
                                             <span class="pull-right plr15 ptb2 brdr-rds-15 brdr-fff clr-fff cursorPt text-trans-upper bg-9999ff" (click)="accord_addStaff($event)" >Add Staff</span>
                                         </div>
                                         <div class="width100 accord_body" [ngClass]="{'active' : myaccord_status[2]}">
                                             <div class="dis-table width100 coachlist">
                                                 <div class="dis-table-row width100" *ngFor="let list of eventData.staffs; let i = index">
                                                     <div class="dis-table-cell vAlign-top width50px brdr-btm-black-1 ptb10 text-center">
-                                                        <img class="userImg-32-32" src="../../assets/cheerTribeImages/progImg5.png">
+                                                        <!--<img class="userImg-32-32" src="../../assets/cheerTribeImages/progImg5.png">-->
+                                                        <img class="userImg-32-32" [src]="list.imageUrl">
                                                     </div>
                                                     <div class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">
                                                         {{list.name}}

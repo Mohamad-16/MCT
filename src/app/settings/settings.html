@@ -389,10 +389,10 @@
                                         <img class="logoImg mr15" [src]="clubLogo" >
                                     </span>
                                         <img class="logoImg mr15" *ngIf="!clubLogo" src="../../assets/cheerTribeImages/mycheerTribeLogo_new.png">
-                                    <fileUpload1 (emitfun)="fileUpload_clubLogo($event ,res)"  [filetypes]="fileType_logo">
+                                    <div><fileUpload1 (emitfun)="fileUpload_clubLogo($event ,res)"  [filetypes]="fileType_logo">
                                         <span class="pos-absolute btm-0 link-click">Change</span>
                                     </fileUpload1>
-
+                                    </div>
                                 </div>
                             </div>
                         </div>
