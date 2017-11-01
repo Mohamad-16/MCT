@@ -381,16 +381,17 @@
                     </div>
                     <div class="col-md-12 mtb15 ptb15">
                         <div class="row">
-                            <div class="col-md-6">
+                            <div class="col-md-6 imgAlign" >
                                 <div class="form-group pos-rel">
-                                    <label class="dis-block">Logo</label>
+                                    <!--<label class="dis-block">Logo</label> -->
                                     <span *ngIf="clubLogo">
                                         <!--<a href="javascript:void(0);"><i class="fa fa-times-circle"></i></a>-->
                                         <img class="logoImg mr15" [src]="clubLogo" >
                                     </span>
                                         <img class="logoImg mr15" *ngIf="!clubLogo" src="../../assets/cheerTribeImages/mycheerTribeLogo_new.png">
-                                    <div><fileUpload1 (emitfun)="fileUpload_clubLogo($event ,res)"  [filetypes]="fileType_logo">
-                                        <span class="pos-absolute btm-0 link-click">Change</span>
+                                    <div class="fileUploadAlign">
+                                        <fileUpload1 (emitfun)="fileUpload_clubLogo($event ,res)"  [filetypes]="fileType_logo"><br />
+                                        <span class="pos-absolute btm-0 link-click" style="float: center">Change</span>
                                     </fileUpload1>
                                     </div>
                                 </div>

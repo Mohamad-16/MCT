@@ -13,8 +13,8 @@
 
 .btn-floating{
   position: fixed;
-  bottom: 30px;
-  right: 30px;
+  bottom: 40px;
+  right: 45px;
   z-index: 999 !important;
   width: 60px;
   height: 60px;
@@ -30,7 +30,6 @@
   }
 }
 
-
 /***********************************/
 @import "../../assets/styles/scss/components/calendar";
 :host {
@@ -42,4 +41,5 @@
 md-card {
   margin: 8px;
 }
+
 /***********************************/

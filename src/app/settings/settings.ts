@@ -152,7 +152,7 @@ export class SettingComponent {
             'assets/data/setup/music.json',
             'assets/data/setup/club.json'
         ];
-
+        console.log(this.metaJsonfile);
         this.filterQuery= {
             "index": 0,
             "limit": 10,
