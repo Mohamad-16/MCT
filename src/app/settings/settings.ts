@@ -80,14 +80,21 @@ export class SettingComponent {
     public editor_privacyPolicy = `<h3>I am Example content</h3>`;
     public editor_absenceP = `<h3>I am Example content</h3>`;
     public editor_aboutUs = `<h3>I am Example content</h3>`;
+    /*
+       Options for editor
+     */
     public editorOptions = {
         placeholder: "insert content...",
         modules: {
             toolbar: [
                 ['bold', 'italic', 'underline', 'strike'],
                 [{ 'list': 'ordered'}, { 'list': 'bullet' }],
-                [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
+               // [{ 'direction': 'rtl' }],
+              //  [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
                 [{ 'color': [] }, { 'background': [] }],
+                [{ 'script': 'sub'}, { 'script': 'super' }],
+             //   [{'indent': -1}, {'indent': +1}],
+             //   ['blockquote', 'code-block'],
                 [{ 'font': [] }],
                 [{ 'align': [] }],
                 ['link', 'image'],
@@ -315,8 +322,13 @@ export class SettingComponent {
         };
         req.send();
     }
-
+    /*
+     Select the tab in location(in:0), Documents(in:1), Music(in:2), ClubInfo(in:3) in table view
+     in column list and data (respective to set the data)
+     Fired function : getInitialData
+     */
     onChangeTab(){
+        //console.log(this.selectedTabIndx);
         this.openRightContainer = false;
         this.visibility = 'hidden';
         this.currentPage = 0;
@@ -341,11 +353,27 @@ export class SettingComponent {
 
 
         console.log('this.rows', this.rows);
+        /*
+            In setTimeout function 1.datePicker and 3 class(quill-editor)(properties-backgroundColor,
+            border-radius
+         */
         setTimeout(()=>{
             var myDom = $('material-datepicker .datepicker');
             if(!myDom.hasClass( "dtePicIconClr" )){
                 myDom.append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-5"></span>');
             }
+            $('.ql-snow').css({
+                "background-color": "#ffffff",
+               // "border-radius": "4px"
+            });
+            $('.ql-snow:first-child').css({
+                "background-color": "#ffffff",
+                "border-radius": "4px 4px 0px 0px"
+            });
+            $('.ql-snow:last-child').css({
+                "background-color": "#ffffff",
+                "border-radius": "0px 0px 4px 4px"
+            });
         }, 100)
        // $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
     }
@@ -353,7 +381,6 @@ export class SettingComponent {
     viewDetail(){
 
     }
-
 
     deleteAction(res){
         var afterDelete =  JSON.parse(JSON.stringify(this.rows));
@@ -377,7 +404,9 @@ export class SettingComponent {
     ngAfterViewInit(){
         this.appendDatePickerIcon();
     }
+    /*
 
+     */
     fileUpload1(res){
         console.log('res',res);
         var obj = {

@@ -117,9 +117,9 @@
 }
 
 .bg-fff-6{
-  background-color: #ffffff !important;
-  opacity: 0.9 !important;
-  // background-color: rgb(255, 255, 255, 0.6) !important;
+  //background-color: #ffffff !important;
+  //opacity: 0.9 !important;
+  background-color: rgba(255, 255, 255, 0.9) !important;
 }
 
 
@@ -128,4 +128,10 @@
 }
 .imgAlign{
   padding-left: 43%;
+}
+.form-control{
+  width: 95%;
+}
+.mat-tab-label:first-child{
+  border-radius: 4px 0px 0px 0px;
 }
