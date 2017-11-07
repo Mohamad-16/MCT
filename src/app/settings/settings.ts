@@ -61,6 +61,7 @@ export class SettingComponent {
     location_datas :any;
     document_datas :any;
     music_datas :any;
+    link_datas : any;
     openRightContainer : boolean = false;
     isNewDoc : boolean = true;
     cIndex : any;
@@ -157,9 +158,11 @@ export class SettingComponent {
             'assets/data/location/locationList.json',
             'assets/data/setup/document.json',
             'assets/data/setup/music.json',
-            'assets/data/setup/club.json'
+            'assets/data/setup/club.json',
+            /* Modified */
+            'assets/data/setup/link.json'
         ];
-        console.log(this.metaJsonfile);
+       // console.log(this.metaJsonfile);
         this.filterQuery= {
             "index": 0,
             "limit": 10,
@@ -170,6 +173,11 @@ export class SettingComponent {
             {
                 list : [
                     {
+                        key:"checkbox",
+                        width : 30,
+                        dynamicClass : 'width60px'
+                    },
+                    {
                         label: '#',
                         key:'setindex',
                         width : 30,
@@ -178,21 +186,26 @@ export class SettingComponent {
                     {
                         label: 'ID',
                         key:'id',
-                        width : 40
+                        width : 50
                     },
                     {
                         label: 'Name',
-                        key:'name'
+                        key:'name',
+                        // Modified
+                        width : 250
                     },
                     {
                         label: 'Created On',
-                        key:'cDate'
+                        key:'cDate',
+                        // Modified
+                        width : 200
                     },
-                   /* {
+                    {
                         label: 'Action',
                         key:'deleteAction',
-                        dynamicClass : 'width60px'
-                    }*/
+                        // width: 60
+                        dynamicClass : 'width76px'
+                    }
                 ],
             },
             {
@@ -258,6 +271,39 @@ export class SettingComponent {
                         dynamicClass : 'width60px'
                     }*/
                 ]
+            },{
+
+            },{
+                list : [
+                    {
+                        key:"checkbox",
+                        width : 30,
+                        dynamicClass : 'width60px'
+                    },
+                    {
+                        label: '#',
+                        key:'setindex',
+                       // width : 40
+                        dynamicClass : 'width60px'
+                    },
+                    {
+                        label: 'Title',
+                        key:'title',
+                        width : 200
+                    },
+                    {
+                        label: 'Your Link',
+                        key:'yourLink',
+                        width: 350
+                    },
+                    {
+                        label: 'Action',
+                        key:'deleteAction',
+                        //width:
+                        dynamicClass : 'width76px'
+                    }
+
+                ],
             }
         ];
 
@@ -307,6 +353,13 @@ export class SettingComponent {
             cDate : new Date(),
             isShared : false
         }
+        this.link_datas = {
+            title: '',
+            cDate: new Date(),
+            yourLink: '',
+            id: '',
+            setindex:''
+        }
 
       this.onChangeTab();
 
@@ -336,6 +389,7 @@ export class SettingComponent {
         this.rowList_musicDoc = [];
         if(this.selectedTabIndx != 3){
             this.columnList = this.globalColumnList[this.selectedTabIndx]['list'];
+            console.log(this.columnList);
             this.getInitialData((data) => {
                 console.log('data' , data)
                 var i = 1;
@@ -352,7 +406,7 @@ export class SettingComponent {
         }
 
 
-        console.log('this.rows', this.rows);
+       // console.log('this.rows', this.rows);
         /*
             In setTimeout function 1.datePicker and 3 class(quill-editor)(properties-backgroundColor,
             border-radius
@@ -382,7 +436,13 @@ export class SettingComponent {
 
     }
 
+    /*
+        This function single record delete function
+        In record in delete symbol ([arrIndex]= dynamically row index)
+     */
+
     deleteAction(res){
+        //console.log(res);
         var afterDelete =  JSON.parse(JSON.stringify(this.rows));
         afterDelete.splice(res-1,1);
         this.rows = [];
@@ -390,13 +450,39 @@ export class SettingComponent {
             afterDelete[i]['setindex'] = i+1;
             this.rows.push( afterDelete[i]);
         }
-        this.toShowRightContainer('new');
+        //this.toShowRightContainer('new');
     }
 
     delete_musicDoc(res){
         this.rowList_musicDoc.splice(res,1);
     }
+    /*
+        delete seleted multiple records deleted function
+        Button - DELETE ALL ([arrIndex]="0+0")
+     */
+    deleteAll(res){
+        //console.log("DeleteAll");
+        var deleteAllAfterRows = JSON.parse(JSON.stringify(this.rows));
+        //console.log(this.selected.length);
+        for (var i=(this.selected.length -1); i >= 0; i--) {
+            for(var j = (deleteAllAfterRows.length-1); j >= 0; j--) {
+               if(this.selected[i].id == deleteAllAfterRows[j].id && this.selected[i].title == deleteAllAfterRows[j].title && this.selected[i].setindex == deleteAllAfterRows[j].setindex) {
+                   console.log(deleteAllAfterRows[j]);
+                   deleteAllAfterRows.splice(j,1);
+               }
+            }
+        }
+        this.rows = [];
+        for(let i=0; i < deleteAllAfterRows.length; i++ ){
+            deleteAllAfterRows[i]['setindex'] = i+1;
+            this.rows.push( deleteAllAfterRows[i]);
+        }
+        this.selected = [];
+    }
 
+    search(){
+        console.log()
+    }
     setDynamicClass(prm){
         return prm;
     }
@@ -494,6 +580,26 @@ export class SettingComponent {
                     setindex : obj.setindex
                 }
             }
+        }else if(this.selectedTabIndx == 4){
+            if(obj == 'new'){
+                this.link_datas = {
+                    title: '',
+                    cDate: new Date(),
+                    yourLink: '',
+                    id: '',
+                    setindex:''
+                }
+            }
+            else {
+                this.link_datas = {
+                    title: obj.title,
+                    cDate: new Date(),
+                    yourLink: obj.yourLink,
+                    id: obj.id,
+                    setindex:obj.setindex
+                }
+            }
+
         }
         else {
 
@@ -501,7 +607,9 @@ export class SettingComponent {
         this.appendDatePickerIcon();
         console.log(this.music_datas , this.document_datas, this.location_datas);
     }
-
+    /*
+        Create new
+     */
     savefun() {
         console.log('savefunc In');
         if (this.selectedTabIndx == 0) {
@@ -521,6 +629,13 @@ export class SettingComponent {
                 this.saveMusic();
             }
         }
+        else if(this.selectedTabIndx == 4){
+            console.log('savefunc sent validation' + this.selectedTabIndx);
+            if (this.validations(4)){
+                console.log('savefunc success validation');
+                this.saveLink();
+            }
+        }
     }
 
     saveLoaction(){
@@ -536,6 +651,7 @@ export class SettingComponent {
         else {
             console.log('this.location_datas' , this.location_datas);
             this.rows[this.cIndex] = this.location_datas;
+            console.log(this.rows);
             this.updateMainTable();
         }
 
@@ -597,9 +713,44 @@ export class SettingComponent {
             cDate : new Date(),
             isShared : false
         };
-
     }
 
+    /*
+        New Created function
+        In This function agian called updateMainTable() because refresh the in table
+     */
+    saveLink() {
+        // console.log('SaveLink In');
+        // console.log(this.rows);
+        // console.log(this.cIndex);
+        console.log('this.cIndex', this.cIndex, typeof this.cIndex);
+        if(typeof this.cIndex == 'string') {
+            this.link_datas['setindex'] = this.rows.length + 1;
+            this.link_datas['id'] = 'L00' + (this.rows.length + 1);
+            this.link_datas['cDate'] = moment().format('DD MMM YYYY');
+            this.rows.push(this.link_datas);
+            //console.log('added as new reccc', this.rows)
+            this.updateMainTable();
+        }
+        else {
+            //console.log('this.link_datas' , this.link_datas);
+            //console.log(this.link_datas);
+            this.rows[this.cIndex] = this.link_datas;
+            console.log(this.rows);
+            this.updateMainTable();
+        }
+        this.link_datas = {
+            title: '',
+            cDate: new Date(),
+            yourLink: '',
+            id: '',
+            setindex:''
+        }
+    }
+    /*
+        updateMainTable function fired at Curd operation time it is rised and refresh the data in
+        table
+     */
     updateMainTable(){
         // just to refresh table data, if we using api we can remove it.
         var copyRow = JSON.parse(JSON.stringify(this.rows));
@@ -608,12 +759,17 @@ export class SettingComponent {
         this.cIndex = '';
         this.rowList_musicDoc = [];
     }
-
+    /*
+     Click the cancel button then this function is fired
+     */
     cancelfun(){
         this.openRightContainer = false;
     }
 
-
+    /*
+        This function is validate the entering new value and editing value in table
+        user Services - MapService, MESSAGES
+     */
     validations(vCode){
         this.errorMap = new MapService();
         console.log('this.isNewDoc' , this.isNewDoc);
@@ -636,6 +792,15 @@ export class SettingComponent {
             console.log('errrr...')
             if(this.rowList_musicDoc.length == 0){
                 this.errorMap.put("emptyArr",MESSAGES.msg["ERR10"]);
+            }
+        }
+        else if(this.selectedTabIndx  == 4){
+            console.log('errr...');
+            if (!this.link_datas['title'] && this.link_datas['title'] == ''){
+                this.errorMap.put('linkTitle',MESSAGES.msg['ERR26']);
+            }
+            if(!this.link_datas['yourLink'] && this.link_datas['yourLink'] == ''){
+                this.errorMap.put('yourLink',MESSAGES.msg['ERR27']);
             }
         }
 
@@ -666,9 +831,9 @@ export class SettingComponent {
 
     onSelect({ selected }) {
         console.log('Select Event', selected, this.selected);
-
         this.selected.splice(0, this.selected.length);
         this.selected.push(...selected);
+
     }
 
     onActivate(event) {
@@ -679,13 +844,17 @@ export class SettingComponent {
     }
 
     trysetActive(e, ids){
+        console.log(ids);
         console.log('trysetActive',e);
        // e.css({'background': 'red'});
         $(".datatable-row-center.datatable-row-group").removeClass('highlightRow-custom');
         $(".link-click."+ids).parent().parent().parent().parent().addClass('highlightRow-custom');
     }
-
+    /*
+        click the cancel button then this function is fired close side modal
+     */
     closeRightNav(){
         this.visibility = this.visibility == 'hidden' ? 'visible' : 'hidden';
     }
+
 }

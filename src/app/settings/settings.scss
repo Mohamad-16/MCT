@@ -123,15 +123,27 @@
 }
 
 
-.fileUploadAlign{
+.file-upload-align{
   text-align: center;
 }
-.imgAlign{
+.img-align{
   padding-left: 43%;
 }
-.form-control{
+.controll-width{
   width: 95%;
 }
-.mat-tab-label:first-child{
-  border-radius: 4px 0px 0px 0px;
+.search-width{
+  width: 67% !important;
 }
+.width60px{
+  text-align: center !important;
+}
+//.icon-delete{
+//  color: red;
+//}
+//.checkbox-primary input[type="checkbox"]:checked::before {
+//  background-color: #428bca;
+//  border-color: #428bca;
+//}
+//.checkbox-primary input[type="checkbox"]:checked::after {
+//  color: #fff; }

@@ -25,6 +25,8 @@ export const MESSAGES = {
         "ERR23" : "Start date must be later than or equal to current date.",
         "ERR24" : "End date and time must be greater than start date and time.",
         "ERR25" : "Start time and end time must not be same.",
+        "ERR26" : "Title Mandatory",
+        "ERR27" : "Link Mandatory",
         "copyMailIds" : "Email ids are copied.",
         "export_teams" : "All the team details will be exported soon.",
         "sele_athlete" : "Please select a athlete.",

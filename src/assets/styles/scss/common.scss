@@ -1347,23 +1347,24 @@ md-toolbar.main-header .search-bar .search-form {
 
 .myChreesTribContainer {
   padding-left: 56px !important;
+  //padding-left: 0 !important;
 }
 
 
 /*dataTable css*/
 
-.athleteTable .pager li > a, .pager li > span {
-    border: 0px !important;
-}
-
-.athleteTable .ngx-datatable.material .datatable-footer .datatable-pager li.active a {
-  border-radius: 50%;
-  background: #9999ff;
-}
-
-.datatable-checkbox input[type='checkbox']:checked:before {
-  border-color: #9999ff;
-}
+//.athleteTable .pager li > a, .pager li > span {
+//    border: 0px !important;
+//}
+//
+//.athleteTable .ngx-datatable.material .datatable-footer .datatable-pager li.active a {
+//  border-radius: 50%;
+//  background: #9999ff;
+//}
+//
+//.datatable-checkbox input[type='checkbox']:checked:before {
+//  border-color: #9999ff;
+//}
 
 /*.datatable-footer-inner .page-count span{
   display: none;

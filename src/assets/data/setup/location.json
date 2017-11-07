@@ -1,43 +1,38 @@
 [
   {
-    "id" : "L001",
+    "id" : "S001",
     "name" : "South Australia"
   },
   {
-    "id" : "L002",
+    "id" : "S002",
     "name" : "VIC"
   },
   {
-    "id" : "L003",
+    "id" : "S003",
     "name" : "New South Wales"
   },
   {
-    "id" : "L004",
+    "id" : "S004",
     "name" : "QLD"
   },
   {
-    "id" : "L005",
+    "id" : "S005",
     "name" : "Queensland"
   },
   {
-    "id" : "L006",
+    "id" : "S006",
     "name" : "NSW"
   },
   {
-    "id" : "L007",
+    "id" : "S007",
     "name" : "Victoria"
   },
   {
-    "id" : "L008",
+    "id" : "S008",
     "name" : "WA"
   },
   {
-    "id" : "L009",
+    "id" : "S009",
     "name" : "Western Australia"
   }
-
-
-
-
-
 ]
