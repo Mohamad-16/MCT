@@ -428,6 +428,12 @@ export class SettingComponent {
                 "background-color": "#ffffff",
                 "border-radius": "0px 0px 4px 4px"
             });
+            $(".datatable-header-inner").css({
+                "background-color" : "#ffffff"
+            });
+            $(".datatable-footer-inner").css({
+                "background-color" : "#ffffff"
+            });
         }, 100)
        // $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
     }
