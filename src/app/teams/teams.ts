@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { Router , ActivatedRoute } from '@angular/router';
 import {MapService} from '../services/errMapServices/errMapService';
 import {MESSAGES} from "../services/messages/messages.services";
+import {SharedDataService} from "../services/sharedDataService";
 import {MdSnackBar} from '@angular/material';
 
 
@@ -23,11 +24,14 @@ export class TeamComponent {
     timeout: any;
     selected = [];
 
-    constructor(private router: Router , private route: ActivatedRoute,public snackBar: MdSnackBar) {
+    constructor(private router: Router , private route: ActivatedRoute,private sharedDataService: SharedDataService,public snackBar: MdSnackBar) {
         //this.fetch((data) => { this.rows = data; });
+        this.newTeam();
     }
 
     ngOnInit(){
+        $('.mat-list-item').removeClass('open');  // remoce active class
+        $('.Teams_state').addClass('open'); // add active class
         this.filterQuery= {
             "index": 0,
             "limit": 10,
@@ -126,5 +130,13 @@ export class TeamComponent {
     setDynamicClass(prm){
         return prm;
     }
-
+    newTeam(){
+        //console.log('Fired');
+        //setTimeout(()=>{
+            if (this.sharedDataService.get() == 1){
+                this.router.navigate(['newTeam']);
+            }
+            this.sharedDataService.set(0);
+       // },0);
+    }
 }

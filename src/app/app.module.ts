@@ -22,6 +22,7 @@ import { CalendarModule, CalendarDateFormatter } from 'angular-calendar';
 
 // services.
 import {AuthServiceCheck} from './services/authService';
+import {SharedDataService} from './services/sharedDataService';
 
 export function createTranslateLoader(http: Http) {
   return new TranslateStaticLoader(http, './assets/i18n', '.json');
@@ -54,7 +55,10 @@ export function createTranslateLoader(http: Http) {
       CoreModule.forRoot(),
       CalendarModule.forRoot(),
   ],
-  providers: [AuthServiceCheck],
+  providers: [
+      AuthServiceCheck,
+      SharedDataService
+  ],
   entryComponents: [ ],
   bootstrap: [AppComponent]
 })

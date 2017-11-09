@@ -751,6 +751,12 @@ i.fa {
 .height-21 {
   height: 21px !important;
 }
+.height-75 {
+  height: 75px !important;
+}
+.height-80 {
+  height: 80px !important;
+}
 .height-90 {
   height: 90px !important;
 }
@@ -1615,7 +1621,10 @@ input.datepicker__input {
   box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075);
   transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s
 }
-
+.input-model-size{
+  width:145px;
+  height:25px;
+}
 .athletedetailContainerr , .exportDialougeContainer , .custom-frm-control {
   input.datepicker__input {
     display: block;
@@ -2030,5 +2039,9 @@ select{
 .mat-dialog-container {
   border-radius: 10px !important;
 }
-/**/
+/*md dialogue custome height*/
+//.cdk-overlay-pane{
+//  height: 514px !important;
+//}
+
 

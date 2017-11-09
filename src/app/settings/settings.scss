@@ -39,14 +39,16 @@
     text-transform: uppercase;
   }
   .exportBtn {
+    margin-left: 15px;
     border-radius: 15px;
     border: 1px solid #e1e1e1;
     background-color: #9999ff;
     color: #ffffff;
     font-family: Roboto;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 400;
-    padding: 7px 35px;
+    //padding: 7px 35px;
+    padding: 7px 10px;
   }
 
 }
@@ -140,6 +142,12 @@
 }
 .datatable-header-inner{
   background-color: #ffffff;
+}
+.btn-myCheer-cancel{
+  border-radius: 15px;
+}
+.btn-button-margin{
+  margin-left : -39px;
 }
 //.icon-delete{
 //  color: red;

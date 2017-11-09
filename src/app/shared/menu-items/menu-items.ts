@@ -16,16 +16,18 @@ export interface Menu {
   name: string;
   type: string;
   icon: string;
+    activeClass: boolean;
   badge?: BadgeItem[];
   children?: ChildrenItems[];
 }
-
-const MENUITEMS = [
+let MENUITEMS = [
+// const MENUITEMS = [
   {
     state: 'home',
     name: 'Dashboard',
     type: 'link',
-    icon: 'micondashboard'
+    icon: 'micondashboard',
+      activeClass: true
   },
  /* {
     state: 'apps',
@@ -53,32 +55,37 @@ const MENUITEMS = [
     state: 'Calendar',
     name: 'Calendar',
     type: 'link',
-    icon: 'miconcalender1'
+    icon: 'miconcalender1',
+      activeClass: false
   },
   {
     state: 'athelete',
     name: 'Athlete',
     type: 'link',
-    icon: 'miconathlete'
+    icon: 'miconathlete',
+      activeClass: false
   },
 
   {
     state: 'Staff',
     name: 'Staff',
     type: 'link',
-    icon: 'miconStaff'
+    icon: 'miconStaff',
+      activeClass: false
   },
   {
     state: 'Teams',
     name: 'Teams',
     type: 'link',
-    icon: 'miconTeams'
+    icon: 'miconTeams',
+      activeClass: false
   },
   {
     state: 'Settings',
     name: 'Settings',
     type: 'link',
     icon: 'miconsettings',
+      activeClass: false,
       children: [
           {state: 'editor', name: 'EDITOR'}
       ]

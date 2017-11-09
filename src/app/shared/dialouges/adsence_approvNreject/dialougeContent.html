@@ -1,4 +1,4 @@
-<div class="exportDialougeContainer ">
+<div class="exportDialougeContainer cdk-overlay-pane-custom-height">
     <div class="row mlr0 dialouge-header">
         <div class="col-md-12 ptb10">
             <span class="dialouge-title font-w-500">
@@ -6,14 +6,22 @@
             <span class="pull-right miconcloseX closeX pos-rel top5 cursorPt" (click)="cancel()"></span>
         </div>
     </div>
+
     <div class="row mlr0 dialouge-body mtb15">
         <div class="col-md-12">
             <div class="row">
                 <div class="col-md-6">
+                    <div class="row" *ngIf="name">
+                        <div class="form-group">
+                            <label class="control-label col-sm-2">Name:</label>
+                            <label class="control-label col-sm-8">{{name}}</label>
+                        </div>
+                    </div>
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group  datepicker-component-levReq">
-                                <span class="label-datepicker pull-left">From</span>
+                                <!--<span class="label-datepicker pull-left">From</span>-->
+                                <label class="">From</label>
                                 <div class="dtePickAndIcon pointerNone">
                                     <material-datepicker [(date)]="fDte" (onSelect)="dateFilter('frmDte')" [placeholder] = "''" [disabled]="disabled" ></material-datepicker>
                                     <!-- <input type="text"   class="form-control dark_input"  />-->
@@ -23,7 +31,8 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group datepicker-component-levReq">
-                                <span class="label-datepicker pull-left">To</span>
+                                <!--<span class="label-datepicker pull-left">To</span>-->
+                                <label class="">To</label>
                                 <div class="dtePickAndIcon pointerNone">
                                     <material-datepicker [(date)]="toDte" (onSelect)="dateFilter('toDte')" [placeholder] = "''"></material-datepicker>
                                     <span class="miconcalender1 datePickerIcon"></span>
@@ -31,7 +40,16 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row">
+
+                    <div class="row" *ngIf="name">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="">No. of Classes</label>
+                                <input class="form-control input-model-size" [(ngModel)]="classes"  disabled>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" *ngIf="!name">
                         <div class="col-md-12">
                             <div class="form-group">
                                 <label class="">Notes</label>
@@ -41,11 +59,30 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row" *ngIf="name">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="">Notes</label>
+                                <textarea class="form-control height-75" [(ngModel)]="dataObj.notes" disabled>
+                                </textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" *ngIf="!name">
                         <div class="col-md-12">
                             <div class="form-group">
                                 <label class="">Remarks</label>
                                 <textarea class="form-control height-90"[(ngModel)]="dataObj.coachRemark" >
+
+                                </textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" *ngIf="name">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="">Remarks</label>
+                                <textarea class="form-control height-75"[(ngModel)]="dataObj.coachRemark" >
 
                                 </textarea>
                             </div>
@@ -66,11 +103,10 @@
             </div>
         </div>
     </div>
-    <div class="row mlr0 model-footer-custom">
+    <div class="row mlr0 model-footer-custom" style="margin-top: -50px">
         <div class="col-md-12 brdr-top-ccc-1 pad15 mlr0">
             <button class="btn-myCheer-save ptb5 plr25 pull-right" (click)="approveFun()" [ngClass]="dataObj.status !='pending' ? 'cursorNotAllowed' : ''"  [disabled]="datas.status !='pending'">Approve</button>
             <button class="btn-myCheer-cancel ptb5 plr25 pull-right mr15" (click)="RejectFun()" [ngClass]="dataObj.status !='pending' ? 'cursorNotAllowed' : ''" [disabled]="datas.status !='pending'">Reject</button>
-
         </div>
     </div>
 

@@ -30,6 +30,7 @@ export class AbsenceReqModel  {
     constructor(public dialog: MdDialog){}
 
     openExportModel(obj){
+        console.log(obj);
         this.dialogRef = this.dialog.open(ApprovRejComponent, this.config);
         console.log('this.data', obj);
         this.dialogRef.componentInstance.datas = obj;
@@ -51,6 +52,8 @@ export class ApprovRejComponent {
     datas : any;
     fDte : any;
     toDte : any;
+    name: string;
+    classes: number;
     silderOpt : string;
     @Output() dataObjChange = new EventEmitter()
 
@@ -70,6 +73,10 @@ export class ApprovRejComponent {
         console.log('ngOnInit',this.datas );
         this.fDte = new Date(this.datas.fDte);
         this.toDte = new Date(this.datas.toDte);
+        if(this.datas.name) {
+            this.name = this.datas.name;
+            this.classes = this.datas.classes;
+        }
     }
 
     approveFun(){

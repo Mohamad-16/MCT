@@ -6,6 +6,10 @@ import {REGEX} from "../services/regx.service";
 import {JazzDialogComponent} from "../shared/export/exportDialogue";
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import * as $ from "jquery";
+//import {AbsenceReqModel , ApprovRejComponent} from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
+//import {NewFamilyModel , NewFamilyModelDialoueComponet} from "../shared/newFamily/newFamilyDialouge";
+import { AbsenceReqModel, ApprovRejComponent} from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
+import { NewFamilyModel, NewFamilyModelDialoueComponet } from "../shared/newFamily/newFamilyDialouge";
 
 @Component({
     selector: 'staff',
@@ -26,21 +30,29 @@ export class StaffComponent {
     drawAgain : boolean  = true;
     loading: boolean = false;
     currentPage : number = 0;
-    @ViewChild(NgxDatatableModule) datatable;
+    setValueDialogue: object;
 
+
+    @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
+    @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
+    @ViewChild(NgxDatatableModule) datatable;
     constructor(private router: Router , private cd: ChangeDetectorRef) {
        // this.fetch((data) => { this.rows = data; });
         this.errorMap = new MapService();
+
     }
 
     ngOnInit(){
+        $('.mat-list-item').removeClass('open');  // remoce active class
+        $('.Staff_state').addClass('open'); // add Active class
         this.metaJsonfile = [
             'assets/data/staff/pending.json',
             'assets/data/staff/active.json',
             'assets/data/staff/inactive.json',
             'assets/data/staff/rejected.json',
             'assets/data/staff/deactivationReq.json',
-            'assets/data/staff/injuryReport.json'
+            'assets/data/staff/injuryReport.json',
+            'assets/data/staff/leaveRequest.json'
         ]
         this.globalColumnList=[
             {
@@ -171,13 +183,71 @@ export class StaffComponent {
                 }
             ];
         }
+        else if(this.selectedTabIndx == 6){
+            console.log(this.selectedTabIndx);
+            this.columnList = [
+                {
+                    label: '#',
+                    key:'setindex',
+                    width : 30,
+                    dynamicClass : 'width60px'
+                },
+                {
+                    label: 'ID',
+                    key: 'id',
+                    width : 40
+                },
+                {
+                    label: 'Name',
+                    key: 'name',
+                    width: 250
+                },
+                {
+                    label: 'From Date',
+                    key: 'fDte',
+                    width: 150
+                },
+                {
+                    label: 'To Date',
+                    key: 'toDte',
+                    width: 150
+                },
+                {
+                    label: 'No of Classes',
+                    key: 'classes',
+                    width: 50
+                },
+                {
+                    label: 'Applied',
+                    key: 'appliedDate',
+                    width: 150
+                }
+                ,
+                {
+                    label: '',
+                    key: 'action'
+                }
+            ];
+
+        }
         else {
             this.columnList = this.globalColumnList
         }
         this.getMoreRecords(init);
         this.drawAgain = true;
     }
-
+    // getCellClass({ row, column, value }) {
+    //     console.log(row, column, value);
+    //     // return {
+    //     //     'is-female': value === 'female'
+    //     // };
+    // }
+    // getRowClass(row) {
+    //     console.log(row);
+    //     // return {
+    //     //     'age-is-ten': (row.age % 10) === 0
+    //     // };
+    // }
     doFilter(){
         var init = {
             offset : 0
@@ -246,5 +316,16 @@ export class StaffComponent {
 
     ngAfterViewInit(){
         $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
+    }
+
+    /*
+        click view More button
+     */
+    viewMore(obj: object) {
+        //console.log(obj);
+        this.setValueDialogue = {};
+        this.setValueDialogue = obj;
+        console.log(this.absenceReqModel);
+        this.absenceReqModel.openExportModel(this.setValueDialogue);
     }
 }

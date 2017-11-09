@@ -5,6 +5,7 @@ import _date = moment.unitOfTime._date;
 import {REGEX} from "../services/regx.service";
 import {MESSAGES} from "../services/messages/messages.services";
 import {MapService} from '../services/errMapServices/errMapService';
+import {SharedDataService} from '../services/sharedDataService';
 import * as _ from 'underscore';
 
 
@@ -88,16 +89,23 @@ export class DashboardComponent {
     loginUser : any;
 
 
-  constructor() {
+  constructor(private sharedDataService: SharedDataService) {
       this.errorMap = new MapService();
     this.fetch((data) => { this.rows = data; });
   }
 
   ngOnInit(){
+      setTimeout(()=>{
+          $('.mat-list-item').removeClass('open');  // remoce active class
+          $('.home_state').addClass('open');// add open class
+      },100)
+
+      //console.log($('.mat-list-item'));
       this.loginUser = JSON.parse(localStorage.getItem('myprofile'));
       console.log('this.loginUser' , this.loginUser);
       this.findTime();
       this.onChangeTab();
+       // add Active class
   }
 
   findTime(){
@@ -247,5 +255,23 @@ export class DashboardComponent {
         setTimeout(()=>{
             this.setChartHeight()
         },10)
+    }
+    navigatePage(name: String) {
+         console.log(name);
+        // console.log($('md-list-item'));
+        // console.log();
+        // console.log($('md-list-item')[1]);
+        // console.log($('md-list-item')[2]);
+        // console.log($('md-list-item')[3]);
+        // console.log($('md-list-item')[4]);
+        // console.log();
+        // if(name == "Location") {
+        //     $('md-list-item:nth-child(1)').removeClass('open');
+        //     $('md-list-item:nth-child(6)').addClass('open');
+        // }else if(name == "Teams") {
+        //     $('md-list-item:nth-child(1)').removeClass('open');
+        //     $('md-list-item:nth-child(5)').addClass('open');
+        // }
+        this.sharedDataService.set(1);
     }
 }

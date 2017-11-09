@@ -29,6 +29,10 @@ export class CalenderView {events: any;
     }
 
     ngOnInit(){
+        setTimeout(()=>{
+            $('.mat-list-item').removeClass('open');  // remoce active class
+            $('.Calendar_state').addClass('open');// add open class
+        },100)
         this.categoryList = [
             { label : 'All' , id : ''},
             { label : 'class' , id : 'basicWeek'},

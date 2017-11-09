@@ -2,6 +2,8 @@ import { Component, OnInit, OnDestroy, ViewChild, HostListener } from '@angular/
 import { Router, NavigationEnd } from '@angular/router';
 import { MenuItems } from '../../shared/menu-items/menu-items';
 import { Subscription } from 'rxjs/Subscription';
+import { Location} from '@angular/common';
+import * as $ from "jquery";
 
 import { TranslateService } from 'ng2-translate/ng2-translate';
 import * as Ps from 'perfect-scrollbar';
@@ -23,15 +25,28 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   compactSidebar: boolean;
   currentLang = 'en';
   root = 'ltr';
+  sideMenuItems: any;
+  tempMenuArr:any;
 
   @ViewChild('sidemenu') sidemenu;
 
-  constructor(private router: Router, public menuItems: MenuItems, public translate: TranslateService ) {
+  constructor(private router: Router, public menuItems: MenuItems, public location: Location, public translate: TranslateService ) {
+
     const browserLang: string = translate.getBrowserLang();
-    translate.use(browserLang.match(/en|fr/) ? browserLang : 'en');
+       this.tempMenuArr = [];
+       this.tempMenuArr = this.menuItems.getAll();
+      translate.use(browserLang.match(/en|fr/) ? browserLang : 'en');
+      router.events.subscribe((val) => {
+          //this.tempMenuArr = [];
+          //this.tempMenuArr = this.menuItems.getAll();
+          //console.log(val);
+
+      });
+
   }
 
   ngOnInit(): void {
+
     const elemSidebar = <HTMLElement>document.querySelector('.app-inner > .sidebar-panel');
     const elemContent = <HTMLElement>document.querySelector('.app-inner > .mat-sidenav-content');
 
@@ -42,6 +57,24 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
 
     this._router = this.router.events.filter(event => event instanceof NavigationEnd).subscribe((event: NavigationEnd) => {
       this.url = event.url;
+        // if(this.url == 'newTeam'){
+        //     this.tempMenuArr[0].activeClass = false;
+        //     this.tempMenuArr[1].activeClass = false;
+        //     this.tempMenuArr[2].activeClass = false;
+        //     this.tempMenuArr[3].activeClass = false;
+        //     this.tempMenuArr[4].activeClass = true;
+        //     this.tempMenuArr[5].activeClass = false;
+        // }else{
+        // console.log(this.url);
+        // for(let i = 0; i < this.tempMenuArr.length; i++) {
+        //     if(this.url == this.tempMenuArr[i].state){
+        //         this.tempMenuArr[i].activeClass = true;
+        //     }else{
+        //         this.tempMenuArr[i].activeClass = false;
+        //     }
+        // }
+        //  }
+
       if (this.isOver()) {
         this.sidemenu.close();
       }
@@ -100,5 +133,63 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     this.router.navigate(['']);
   }
 
-
+    deactiveClass(name: string) {
+      //console.log(this.url);
+      //console.log(this.menuItems.getAll());
+      // for(let i = 0; i < this.menuItems.getAll().length; i++ ) {
+      //     if(this.url.slice(1,0) == this.menuItems.getAll()[i].state) {
+      //         //this.menuItems.getAll()[i].addClass = true ;
+      //     }
+      // }
+      //console.log(this.url);
+   //   console.log(name);
+   //    if (name == "Dashboard") {
+   //        $('md-list-item:nth-child(1)').addClass('open');
+   //        $('md-list-item:nth-child(2)').removeClass('open');
+   //        $('md-list-item:nth-child(3)').removeClass('open');
+   //        $('md-list-item:nth-child(4)').removeClass('open');
+   //        $('md-list-item:nth-child(5)').removeClass('open');
+   //        $('md-list-item:nth-child(6)').removeClass('open');
+   //    }
+      // else if (name == "Calendar") {
+      //     $('md-list-item:nth-child(1)').removeClass('open');
+      //     $('md-list-item:nth-child(2)').addClass('open');
+      //     $('md-list-item:nth-child(3)').removeClass('open');
+      //     $('md-list-item:nth-child(4)').removeClass('open');
+      //     $('md-list-item:nth-child(5)').removeClass('open');
+      //     $('md-list-item:nth-child(6)').removeClass('open');
+      // }
+      // else if (name == 'Athlete') {
+      //     $('md-list-item:nth-child(1)').removeClass('open');
+      //     $('md-list-item:nth-child(2)').removeClass('open');
+      //     $('md-list-item:nth-child(3)').addClass('open');
+      //     $('md-list-item:nth-child(4)').removeClass('open');
+      //     $('md-list-item:nth-child(5)').removeClass('open');
+      //     $('md-list-item:nth-child(6)').removeClass('open');
+      // }
+      // else if (name == 'Staff') {
+      //     $('md-list-item:nth-child(1)').removeClass('open');
+      //     $('md-list-item:nth-child(2)').removeClass('open');
+      //     $('md-list-item:nth-child(3)').removeClass('open');
+      //     $('md-list-item:nth-child(4)').addClass('open');
+      //     $('md-list-item:nth-child(5)').removeClass('open');
+      //     $('md-list-item:nth-child(6)').removeClass('open');
+      // }
+      // else if (name == 'Teams'){
+      //     $('md-list-item:nth-child(1)').removeClass('open');
+      //     $('md-list-item:nth-child(2)').removeClass('open');
+      //     $('md-list-item:nth-child(3)').removeClass('open');
+      //     $('md-list-item:nth-child(4)').removeClass('open');
+      //     $('md-list-item:nth-child(5)').addClass('open');
+      //     $('md-list-item:nth-child(6)').removeClass('open');
+      // }
+      // else if(name == 'Settings'){
+      //     $('md-list-item:nth-child(1)').removeClass('open');
+      //     $('md-list-item:nth-child(2)').removeClass('open');
+      //     $('md-list-item:nth-child(3)').removeClass('open');
+      //     $('md-list-item:nth-child(4)').removeClass('open');
+      //     $('md-list-item:nth-child(5)').removeClass('open');
+      //     $('md-list-item:nth-child(6)').addClass('open');
+      // }
+  }
 }

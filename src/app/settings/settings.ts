@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import {MapService} from '../services/errMapServices/errMapService';
 import {MESSAGES} from "../services/messages/messages.services";
 import {REGEX} from "../services/regx.service";
+import {SharedDataService} from '../services/sharedDataService';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { trigger,state,style,transition,animate,keyframes } from '@angular/animations';
 import {FileReaderEvent} from "../interface/fileReader.interface";
@@ -106,7 +107,7 @@ export class SettingComponent {
 
     @ViewChild('sidemenus') sidemenus;
 
-    constructor(private router: Router , private cd: ChangeDetectorRef, public snackBar: MdSnackBar) {
+    constructor(private router: Router , private cd: ChangeDetectorRef, private sharedDataService:SharedDataService,public snackBar: MdSnackBar) {
       //  this.fetch((data) => { this.rows = data; });
         this.errorMap = new MapService();
         this.content = `<p>My HTML</p>`;
@@ -135,6 +136,8 @@ export class SettingComponent {
     }
 
     ngOnInit(){
+       $('.mat-list-item').removeClass('open');  // remoce active class
+       $('.Settings_state').addClass('open'); // add Active class
 
         setTimeout(() => {
             this.editor_privacyPolicy = '<p>We collect information to provide better services to all of our users – from figuring out basic stuff like which language you speak, to more complex things like which ads you’ll find most useful,' +
@@ -144,7 +147,20 @@ export class SettingComponent {
                 ' coaches, and families from all over the world.</p>';
 
             // this.editor.disable();
+
         }, 2800)
+        /*
+         This function is fired to new location click in dashboard
+         services - sharedDataService
+         callback - toShowRightContainer('new')
+         */
+        setTimeout(()=>{
+            if (this.sharedDataService.get() == 1){
+                this.selectedTabIndx = 0;
+                this.toShowRightContainer('new');
+            }
+        },100)
+
 
         this.clubInfo = {
             clubname : 'Outlaws Edge',
@@ -172,11 +188,11 @@ export class SettingComponent {
         this.globalColumnList = [
             {
                 list : [
-                    {
-                        key:"checkbox",
-                        width : 30,
-                        dynamicClass : 'width60px'
-                    },
+                    // {
+                    //     key:"checkbox",
+                    //     width : 30,
+                    //     dynamicClass : 'width60px'
+                    // },
                     {
                         label: '#',
                         key:'setindex',
@@ -199,17 +215,23 @@ export class SettingComponent {
                         key:'cDate',
                         // Modified
                         width : 200
-                    },
-                    {
-                        label: 'Action',
-                        key:'deleteAction',
-                        // width: 60
-                        dynamicClass : 'width76px'
                     }
+                    // ,
+                    // {
+                    //     label: 'Action',
+                    //     key:'deleteAction',
+                    //     // width: 60
+                    //     dynamicClass : 'width76px'
+                    // }
                 ],
             },
             {
                 list : [
+                    // {
+                    //     key:"checkbox",
+                    //     width : 30,
+                    //     dynamicClass : 'width60px'
+                    // },
                     {
                         label: '#',
                         key:'setindex',
@@ -236,12 +258,17 @@ export class SettingComponent {
                    /* {
                         label: 'Action',
                         key:'deleteAction',
-                        dynamicClass : 'width60px'
+                        dynamicClass : 'width76px'
                     }*/
                 ]
             },
             {
                 list : [
+                    // {
+                    //     key:"checkbox",
+                    //     width : 30,
+                    //     dynamicClass : 'width60px'
+                    // },
                     {
                         label: '#',
                         key:'setindex',
@@ -268,7 +295,7 @@ export class SettingComponent {
                   /*  {
                         label: 'Action',
                         key:'deleteAction',
-                        dynamicClass : 'width60px'
+                        dynamicClass : 'width76px'
                     }*/
                 ]
             },{
@@ -289,12 +316,12 @@ export class SettingComponent {
                     {
                         label: 'Title',
                         key:'title',
-                        width : 200
+                        width : 250
                     },
                     {
                         label: 'Your Link',
                         key:'yourLink',
-                        width: 350
+                        width: 450
                     },
                     {
                         label: 'Action',
@@ -524,6 +551,7 @@ export class SettingComponent {
 
     toShowRightContainer(obj, index?:any){
         console.log(obj , index);
+        this.sharedDataService.set(0);
         this.openRightContainer = true;
         this.visibility = 'visible';
         this.isNewDoc = obj == 'new' ? true : false;

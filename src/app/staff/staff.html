@@ -37,6 +37,11 @@
                         Injury Report
                     </ng-template>
                 </md-tab>
+                <md-tab>
+                    <ng-template md-tab-label>
+                        Absence Request
+                    </ng-template>
+                </md-tab>
             </md-tab-group>
 
             <div class=" col-md-12 search-container">
@@ -108,6 +113,7 @@
                     [count]="totalCount"
                     [limit]="filterQuery.limit"
                     [loadingIndicator]="loading"
+                    [rowClass]="getRowClass"
                     (page)='getMoreRecords($event)'
                     [offset]="currentPage">
 
@@ -118,7 +124,23 @@
                             <img src="../../assets/cheerTribeImages/statusActive.png" *ngIf="row?.status == 'available'">
                             <img src="../../assets/cheerTribeImages/inactive1.png" *ngIf="row?.status != 'available'">
                         </div>
+
                     </ng-template>
+                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'classes'">
+                        <!--[ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'"-->
+                        <div class="activInactivStatus">
+                            {{row[list.key]}}
+                        </div>
+                    </ng-template>
+
+                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'action'">
+                        <!--[ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'"-->
+                        <div class="activInactivStatus">
+                            <!--class="link-click-view"-->
+                            <button  (click)="viewMore(row)" class="view_more_btn">View more</button>
+                        </div>
+                    </ng-template>
+
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'activeInactive'">
                         <ul class="statusclm plr0 mtb0">
                             <li [ngClass]="row?.activeInactive == 'Active' ? 'userActive' : 'userInactive'"></li>
@@ -142,4 +164,7 @@
             </ngx-datatable>
         </div>
     </div>
+
+    <!-- After clicking viewMore button this modal is open -->
+    <approveReject_absenceReq_c></approveReject_absenceReq_c>
 </div>
