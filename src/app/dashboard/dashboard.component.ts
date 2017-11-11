@@ -99,7 +99,6 @@ export class DashboardComponent {
           $('.mat-list-item').removeClass('open');  // remoce active class
           $('.home_state').addClass('open');// add open class
       },100)
-
       //console.log($('.mat-list-item'));
       this.loginUser = JSON.parse(localStorage.getItem('myprofile'));
       console.log('this.loginUser' , this.loginUser);

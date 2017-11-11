@@ -188,11 +188,11 @@ export class SettingComponent {
         this.globalColumnList = [
             {
                 list : [
-                    // {
-                    //     key:"checkbox",
-                    //     width : 30,
-                    //     dynamicClass : 'width60px'
-                    // },
+                    {
+                         key:"checkbox",
+                         width : 30,
+                         dynamicClass : 'width60px'
+                    },
                     {
                         label: '#',
                         key:'setindex',
@@ -202,36 +202,36 @@ export class SettingComponent {
                     {
                         label: 'ID',
                         key:'id',
-                        width : 50
+                        width : 60,
+                        //dynamicClass : 'width60px'
                     },
                     {
                         label: 'Name',
                         key:'name',
                         // Modified
-                        width : 250
+                        width : 200
                     },
                     {
                         label: 'Created On',
                         key:'cDate',
                         // Modified
                         width : 200
+                    },
+                    {
+                        label: 'Action',
+                        key:'deleteAction',
+                        // width: 60
+                        dynamicClass : 'width76px'
                     }
-                    // ,
-                    // {
-                    //     label: 'Action',
-                    //     key:'deleteAction',
-                    //     // width: 60
-                    //     dynamicClass : 'width76px'
-                    // }
                 ],
             },
             {
                 list : [
-                    // {
-                    //     key:"checkbox",
-                    //     width : 30,
-                    //     dynamicClass : 'width60px'
-                    // },
+                    {
+                        key:"checkbox",
+                        width : 30,
+                        dynamicClass : 'width60px'
+                    },
                     {
                         label: '#',
                         key:'setindex',
@@ -241,11 +241,12 @@ export class SettingComponent {
                     {
                         label: 'ID',
                         key:'id',
-                        width : 40
+                        width : 60
                     },
                     {
                         label: 'File Name',
-                        key:'fileName'
+                        key:'fileName',
+                        width: 150
                     },
                     {
                         label: 'Club share status',
@@ -255,20 +256,20 @@ export class SettingComponent {
                         label: 'Uploaded On',
                         key:'cDate'
                     },
-                   /* {
+                    {
                         label: 'Action',
                         key:'deleteAction',
                         dynamicClass : 'width76px'
-                    }*/
+                    }
                 ]
             },
             {
                 list : [
-                    // {
-                    //     key:"checkbox",
-                    //     width : 30,
-                    //     dynamicClass : 'width60px'
-                    // },
+                    {
+                        key:"checkbox",
+                        width : 30,
+                        dynamicClass : 'width60px'
+                    },
                     {
                         label: '#',
                         key:'setindex',
@@ -278,11 +279,12 @@ export class SettingComponent {
                     {
                         label: 'ID',
                         key:'id',
-                        width : 40
+                        width : 60
                     },
                     {
                         label: 'File Name',
-                        key:'fileName'
+                        key:'fileName',
+                        width: 150
                     },
                     {
                         label: 'Club share status',
@@ -290,13 +292,14 @@ export class SettingComponent {
                     },
                     {
                         label: 'Uploaded On',
-                        key:'cDate'
+                        key:'cDate',
+                        width: 100
                     },
-                  /*  {
+                   {
                         label: 'Action',
                         key:'deleteAction',
                         dynamicClass : 'width76px'
-                    }*/
+                    }
                 ]
             },{
 
@@ -321,7 +324,8 @@ export class SettingComponent {
                     {
                         label: 'Your Link',
                         key:'yourLink',
-                        width: 450
+                         width: 380
+                        // width: 450
                     },
                     {
                         label: 'Action',
@@ -409,6 +413,7 @@ export class SettingComponent {
      */
     onChangeTab(){
         //console.log(this.selectedTabIndx);
+        this.selected = [];
         this.openRightContainer = false;
         this.visibility = 'hidden';
         this.currentPage = 0;
