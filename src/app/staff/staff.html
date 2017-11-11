@@ -148,9 +148,14 @@
                         </ul>
                     </ng-template>
 
-                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'formStatus'">
+                    <!--<ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'formStatus'">
                         <p class="mtb0 formStatus" [ngClass]="row?.formStatus">
                             {{row[list.key]}}
+                        </p>
+                    </ng-template> -->
+                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'formStatus'">
+                        <p class="mtb0 formStatus Downloaded">
+                            Downloaded
                         </p>
                     </ng-template>
 

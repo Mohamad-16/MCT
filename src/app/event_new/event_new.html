@@ -106,12 +106,15 @@
                                        <!-- <div class="dis-table-cell bg-000 width1px height-100p">
 
                                         </div>-->
-                                        <div class="dis-table-cell">
+                                        <div class="dis-table-cell pad-left" >
                                             <p class="font-13 clr-00-Opcty54">Time</p>
                                             <ul class="li-inline font-13 font-w-300 plr0">
-                                                <li><input type="number" class="form-control" min="0" max="23" ></li>
+                                             <!--   <li><input type="number" class="form-control" min="0" max="23" ></li>
                                                 &nbsp;to&nbsp;
-                                                <li><input type="number" class="form-control" min="0" max="59" ></li>
+                                                <li><input type="number" class="form-control" min="0" max="59" ></li> -->
+                                                <li>
+                                                    <timepicker [(ngModel)]="mytime" [showSpinners]="false" ></timepicker>
+                                                </li>
                                             </ul>
                                         </div>
                                     </div>

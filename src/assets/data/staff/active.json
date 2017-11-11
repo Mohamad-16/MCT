@@ -82,7 +82,7 @@
   "status" : "available",
   "activeInactive" : "Active",
   "type" : "Staff",
-  "formStatus" : "Inactive"
+  "formStatus" : "Downloaded"
 },{
   "name": "Guinevere Abbott",
   "gender": "female",
@@ -95,7 +95,7 @@
   "status" : "available",
   "activeInactive" : "Active",
   "type" : "Receptionist",
-  "formStatus" : "Inactive"
+  "formStatus" : "Downloaded1"
 },{
   "name": "Justina Lang",
   "gender": "female",

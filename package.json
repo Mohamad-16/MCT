@@ -50,6 +50,7 @@
     "ng2-file-upload": "1.2.0",
     "ng2-translate": "5.0.0",
     "ng2-validation": "3.9.1",
+    "ngx-bootstrap": "^2.0.0-beta.8",
     "ngx-quill-editor": "^2.2.1",
     "perfect-scrollbar": "^0.6.16",
     "rxjs": "5.2.0",

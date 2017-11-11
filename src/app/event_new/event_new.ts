@@ -33,6 +33,8 @@ export class Event_newComponent {
     coverImg : any;
     param : any;
     errorMap : any;
+    mytime: Date = new Date();
+    arrowkeys: boolean = false;
     @ViewChild(NewTeamModel) newTeamModel: NewTeamModel;
     @ViewChild(AddAthleteModel) newAthleteModel: AddAthleteModel;
     @ViewChild(AddCoachModel) newCoachModel: AddCoachModel;
@@ -42,6 +44,10 @@ export class Event_newComponent {
     }
 
   ngOnInit(){
+      setTimeout(()=>{
+          $('.mat-list-item').removeClass('open');  // remoce active class
+          $('.Calendar_state').addClass('open');// add open class
+      },100)
       this.errorMap = new MapService();
       this.list_day = [
           {day : 'Sun' , active : true} , {day : 'Mon' , active : true}, {day : 'Tue' , active : true} ,

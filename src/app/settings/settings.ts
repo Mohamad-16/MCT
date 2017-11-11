@@ -196,20 +196,20 @@ export class SettingComponent {
                     {
                         label: '#',
                         key:'setindex',
-                        width : 30,
+                        //width : 30,
                         dynamicClass : 'width60px'
                     },
                     {
                         label: 'ID',
                         key:'id',
-                        width : 60,
+                        //width : 60,
                         //dynamicClass : 'width60px'
                     },
                     {
                         label: 'Name',
                         key:'name',
                         // Modified
-                        width : 200
+                        width : 300
                     },
                     {
                         label: 'Created On',
@@ -229,24 +229,24 @@ export class SettingComponent {
                 list : [
                     {
                         key:"checkbox",
-                        width : 30,
+                        //width : 30,
                         dynamicClass : 'width60px'
                     },
                     {
                         label: '#',
                         key:'setindex',
-                        width : 30,
+                        //width : 30,
                         dynamicClass : 'width60px'
                     },
                     {
                         label: 'ID',
                         key:'id',
-                        width : 60
+                     //   width : 60
                     },
                     {
                         label: 'File Name',
                         key:'fileName',
-                        width: 150
+                        width: 200
                     },
                     {
                         label: 'Club share status',
@@ -267,24 +267,24 @@ export class SettingComponent {
                 list : [
                     {
                         key:"checkbox",
-                        width : 30,
+                       // width : 30,
                         dynamicClass : 'width60px'
                     },
                     {
                         label: '#',
                         key:'setindex',
-                        width : 30,
+                       // width : 30,
                         dynamicClass : 'width60px'
                     },
                     {
                         label: 'ID',
                         key:'id',
-                        width : 60
+                        //width : 60
                     },
                     {
                         label: 'File Name',
                         key:'fileName',
-                        width: 150
+                        width: 200
                     },
                     {
                         label: 'Club share status',
@@ -293,7 +293,7 @@ export class SettingComponent {
                     {
                         label: 'Uploaded On',
                         key:'cDate',
-                        width: 100
+                        //width: 100
                     },
                    {
                         label: 'Action',
@@ -307,7 +307,7 @@ export class SettingComponent {
                 list : [
                     {
                         key:"checkbox",
-                        width : 30,
+                       // width : 30,
                         dynamicClass : 'width60px'
                     },
                     {
