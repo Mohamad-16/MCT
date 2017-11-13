@@ -290,11 +290,14 @@
                                                 <ul class="li-inline  mtb0 ptb10">
                                                     <li class="pr15">
                                                         <span class="label-datepicker pr15 dis-inline font-13">Location</span>
-                                                        <select class="form-control-duplicate dis-inline">
-                                                            <option>All</option>
-                                                            <option>Melbourne</option>
-                                                            <option>Sydney</option>
-                                                        </select>
+                                                        <!--<select class="form-control-duplicate dis-inline">-->
+                                                            <!--<option>All</option>-->
+                                                            <!--<option>Melbourne</option>-->
+                                                            <!--<option>Sydney</option>-->
+                                                        <!--</select>-->
+                                                        <dropdown-multiselect
+                                                                [(ngModel)]="locations" [dropdownConfig]="options">
+                                                        </dropdown-multiselect>
                                                     </li>
                                                     <li>
                                                         <span class="label-datepicker pr15 dis-inline font-13">Class Name / ID</span>

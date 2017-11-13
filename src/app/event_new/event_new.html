@@ -1,10 +1,13 @@
 <div class="myChreesTribContainer">
         <div class="row mlr0">
-            <div class="col-md-12 greetin-row mlr0 pt15" *ngIf="!param.id">
-                New Event
-            </div>
-            <div class="col-md-12 greetin-row mlr0 pt15" *ngIf="param.id">
-                Event Detail
+            <!--<div class="col-md-12 greetin-row mlr0 pt15" *ngIf="!param.id">-->
+                <!--New Event-->
+            <!--</div>-->
+            <!--<div class="col-md-12 greetin-row mlr0 pt15" *ngIf="param.id">-->
+                <!--Event Detail-->
+            <!--</div>-->
+            <div class="row mlr15 mt15">
+                <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3" (click)="eventCancel()">Back</button>
             </div>
             <div class="col-md-12 mtb15">
                 <div class="row mlr0">
@@ -21,7 +24,8 @@
                             </li>
                             <li>
                                 <!--<button class="btn ptb5 brdr-rds-8 font-13 clr-fff">PUBLISH</button>-->
-                                <span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt" (click)="eventPublisg()">PUBLISH</span>
+                                <confirmDelete (emitFun)="eventPublisg()"><span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt">PUBLISH</span></confirmDelete>
+                                <!--<span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt" (click)="eventPublisg()">PUBLISH</span> -->
                             </li>
                         </ul>
                     </div>
@@ -62,7 +66,9 @@
                                 <div class="form-group">
                                     <label class="cus-label">Type</label>
                                     <select class="form-control">
+                                        <option>Team</option>
                                         <option>Class</option>
+                                        <option>Social Event</option>
                                         <option>Competetition</option>
                                     </select>
                                 </div>
@@ -70,9 +76,10 @@
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label class="cus-label">Sub Type</label>
-                                    <select class="form-control">
-                                        <option>Team Training</option>
-                                    </select>
+                                    <!--<select class="form-control">-->
+                                        <!--<option>Team Training</option>-->
+                                    <!--</select>-->
+                                    <input type="text" class="form-control dark_input" />
                                 </div>
                             </div>
                             <div class="col-md-4">

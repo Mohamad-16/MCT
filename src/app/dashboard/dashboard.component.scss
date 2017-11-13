@@ -148,3 +148,16 @@
 .remainingTime {
   color: #00a651;
 }
+:host /deep/ dropdown-multiselect > div > button{
+  color: rgba(0,0,0,0.5);
+  font-size: 13px !important;
+  &:focus{
+    color: rgba(0,0,0,0.5) !important;
+    background-color: #FFFFFF !important;
+  }
+  &:active{
+    color: rgba(0,0,0,0.5) !important;
+    background-color: #FFFFFF !important;
+    display: inline !important;
+  }
+}

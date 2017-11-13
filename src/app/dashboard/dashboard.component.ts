@@ -7,7 +7,7 @@ import {MESSAGES} from "../services/messages/messages.services";
 import {MapService} from '../services/errMapServices/errMapService';
 import {SharedDataService} from '../services/sharedDataService';
 import * as _ from 'underscore';
-
+import { IDropdownItem, IMultiselectConfig } from 'ng2-dropdown-multiselect';
 
 
 @Component({
@@ -87,11 +87,46 @@ export class DashboardComponent {
     };
 
     loginUser : any;
-
-
+    charactersWithDisabled: any = [
+        {value: '0', label: 'Aech'},
+        {value: '1', label: 'Art3mis', disabled: true},
+        {value: '2', label: 'Daito'},
+        {value: '3', label: 'Parzival'},
+        {value: '4', label: 'Shoto', disabled: true}
+    ];
+    public locations: IDropdownItem[];
+    public options : any;
   constructor(private sharedDataService: SharedDataService) {
       this.errorMap = new MapService();
     this.fetch((data) => { this.rows = data; });
+
+          this.locations = [
+              {
+                  id: "MB",
+                  label: 'Melbournce',
+                  selected: false
+                  // , // optional
+                  // color: '#336699' // optional
+              },
+              {
+                  id: "SD",
+                  label: 'Sydney',
+                  selected: false
+                  // , // optional
+                  // color: '#336699' // optional
+              }
+
+
+      ];
+
+      this.options = {
+          allSelected: false,
+          showCheckAll: true,
+          showUncheckAll: true,
+          checkClasses: ['fa', 'fa-fw', 'fa-check'],
+          uncheckClasses: ['fa', 'fa-fw', 'fa-times'],
+          scrollingHeight: 200
+      };
   }
 
   ngOnInit(){
@@ -105,7 +140,20 @@ export class DashboardComponent {
       this.findTime();
       this.onChangeTab();
        // add Active class
+
+      //console.log($('.multiselect-container').addClass('multiselect-container-open'));
+
   }
+
+    // clickSelect():void {
+    //   console.log($('.multiselect-container').hasClass('open'))
+    //     if(!$('.multiselect-container').hasClass('open')){ // .hasClass() returns BOOLEAN true/false
+    //         $('.multiselect-container').addClass('open');
+    //     }
+    //     else{
+    //         $('.multiselect-container').removeClass('open');
+    //     }
+    // }
 
   findTime(){
       this.currentDateTime = new Date();

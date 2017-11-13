@@ -35,9 +35,11 @@ export class CalenderView {events: any;
         },100)
         this.categoryList = [
             { label : 'All' , id : ''},
+            { label : 'Teams', id: 'Teams'},
             { label : 'class' , id : 'basicWeek'},
             { label : 'competition' , id : 'competition'},
             { label : 'social' , id : 'competition'}
+
         ];
         this.localFilterArr = [];
         this.categoryfilter = '';
