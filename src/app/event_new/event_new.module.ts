@@ -14,6 +14,7 @@ import { Event_newRoutes } from './event_new.routing';
 import { MomentModule } from 'angular2-moment';
 import { ExpansionPanelsModule } from 'ng2-expansion-panels';
 import { TimepickerModule } from 'ngx-bootstrap/timepicker';
+import { DatetimePopupModule } from 'ngx-bootstrap-datetime-popup';
 
 @NgModule({
   imports: [
@@ -33,7 +34,9 @@ import { TimepickerModule } from 'ngx-bootstrap/timepicker';
     FormsModule,
       MomentModule,
       ExpansionPanelsModule,
-      TimepickerModule.forRoot()
+      TimepickerModule.forRoot(),
+      DatetimePopupModule.forRoot()
+
 
   ],
   declarations: [ Event_newComponent ]

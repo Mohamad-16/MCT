@@ -71,7 +71,7 @@ export class NewFeedComponent {
     listArr : any = [];
     alreadySelectedItems : any;
     urlArr : any;
-    uploadFileType : ["jpg","gif","bmp","png","jpeg"];
+    uploadFileType : ["jpg","gif","bmp","png","jpeg","mp4","avi"];
     loginUser :any = JSON.parse(localStorage.getItem('myprofile'));
     newFeedData :any = {};
     errorMap : any;
@@ -226,6 +226,7 @@ export class NewFeedComponent {
         console.log('res',res);
         var reader = new FileReader();
         reader.onload = (e: FileReaderEvent)=> {
+            console.log(e);
             this.newFeedData.images.push(e.target.result);
         };
         reader.readAsDataURL(event.target.files[0]);

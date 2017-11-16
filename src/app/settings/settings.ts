@@ -480,7 +480,7 @@ export class SettingComponent {
      */
 
     deleteAction(res){
-        //console.log(res);
+        console.log(res);
         var afterDelete =  JSON.parse(JSON.stringify(this.rows));
         afterDelete.splice(res-1,1);
         this.rows = [];

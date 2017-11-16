@@ -7,7 +7,8 @@
                 <!--Event Detail-->
             <!--</div>-->
             <div class="row mlr15 mt15">
-                <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3" (click)="eventCancel()">Back</button>
+                <confirmBack (emitFun)="eventBack($event, res)" [arrIndex]="-1" *ngIf="publish"><button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3">Back</button></confirmBack>
+                <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3" (click)="eventBack()" *ngIf="!publish">Back</button>
             </div>
             <div class="col-md-12 mtb15">
                 <div class="row mlr0">
@@ -24,8 +25,8 @@
                             </li>
                             <li>
                                 <!--<button class="btn ptb5 brdr-rds-8 font-13 clr-fff">PUBLISH</button>-->
-                                <confirmDelete (emitFun)="eventPublisg()"><span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt">PUBLISH</span></confirmDelete>
-                                <!--<span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt" (click)="eventPublisg()">PUBLISH</span> -->
+                                <!--<confirmDelete (emitFun)="eventPublisg()"><span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt">PUBLISH</span></confirmDelete> -->
+                                <span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt" (click)="eventPublisg()">PUBLISH</span>
                             </li>
                         </ul>
                     </div>
@@ -120,7 +121,15 @@
                                                 &nbsp;to&nbsp;
                                                 <li><input type="number" class="form-control" min="0" max="59" ></li> -->
                                                 <li>
-                                                    <timepicker [(ngModel)]="mytime" [showSpinners]="false" ></timepicker>
+                                                    <!--<timepicker [(ngModel)]="mytime" [showSpinners]="false" ></timepicker> -->
+                                                    <input class="form-control" [(ngModel)]="myDate" (click)="onTogglePicker()" class="date-pick"/>
+
+                                                    <datetime-popup [value]="myDate" (valueChange)="onValueChange($event)"
+                                                                    [(showPopup)]="showPicker"
+                                                                    [showDate]="showDate"
+                                                                    [showTime]="showTime"
+                                                                    [closeButton]="closeButton"
+                                                    ></datetime-popup>
                                                 </li>
                                             </ul>
                                         </div>

@@ -24,7 +24,12 @@
                                     <div class="mtb15 pos-rel width100" *ngIf="newFeedData.images.length > 0">
                                         <div class="dis-inline-blk pr15 pos-rel " *ngFor="let img of newFeedData.images;  let i = index"  [ngClass]="i > 0 ? 'pl15' : ''">
                                             <span class="pos-absolute rit-0px cursorPt miconcloseX" (click)="removeImg(i)"></span>
-                                            <img [src]="img" class="height76px width76px brdr-rds-5 obj-fit-cover">
+                                            <img [src]="img" class="height76px width76px brdr-rds-5 obj-fit-cover" *ngIf="img.slice(5,10) == 'image'">
+                                            <!--<img [src]="img" class="height76px width76px brdr-rds-5 obj-fit-cover">-->
+                                            <video controls *ngIf="img.slice(5,10) == 'video'">
+                                                <source [src]="img" type="video/mp4">
+                                                <source [src]="img" type="video/ogg">
+                                            </video>
                                         </div>
                                         <div class="dis-inline-blk pr15" *ngFor="let img of newFeedData.links">
 
@@ -46,15 +51,15 @@
                                         <li class="plr15 brdr-right-black-1 ptb5 cursorPt">
                                             <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="uploadFileType">
                                                 <span class="miconuploadImg pr5"></span>
-                                                Upload Image
+                                                <!--Upload Image-->Photo/Video
                                             </fileUpload1>
                                         </li>
-                                        <li class="plr15 brdr-right-black-1 ptb5 cursorPt">
+                                       <!-- <li class="plr15 brdr-right-black-1 ptb5 cursorPt">
                                             <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="uploadFileType">
                                                 <span class="miconuploadImg pr5"></span>
                                                 Upload Image
                                             </fileUpload1>
-                                        </li>
+                                        </li> -->
                                     </ul>
                                 </div>
                             </div>

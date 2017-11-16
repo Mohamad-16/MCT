@@ -94,12 +94,15 @@ export class DashboardComponent {
         {value: '3', label: 'Parzival'},
         {value: '4', label: 'Shoto', disabled: true}
     ];
+
     public locations: IDropdownItem[];
     public options : any;
+    public dropdownConfiguration: IMultiselectConfig;
   constructor(private sharedDataService: SharedDataService) {
       this.errorMap = new MapService();
     this.fetch((data) => { this.rows = data; });
 
+      /* modified Hareesh */
           this.locations = [
               {
                   id: "MB",
@@ -118,7 +121,7 @@ export class DashboardComponent {
 
 
       ];
-
+/* modified Hareesh */
       this.options = {
           allSelected: false,
           showCheckAll: true,
@@ -127,6 +130,8 @@ export class DashboardComponent {
           uncheckClasses: ['fa', 'fa-fw', 'fa-times'],
           scrollingHeight: 200
       };
+
+
   }
 
   ngOnInit(){
@@ -141,19 +146,10 @@ export class DashboardComponent {
       this.onChangeTab();
        // add Active class
 
-      //console.log($('.multiselect-container').addClass('multiselect-container-open'));
 
   }
 
-    // clickSelect():void {
-    //   console.log($('.multiselect-container').hasClass('open'))
-    //     if(!$('.multiselect-container').hasClass('open')){ // .hasClass() returns BOOLEAN true/false
-    //         $('.multiselect-container').addClass('open');
-    //     }
-    //     else{
-    //         $('.multiselect-container').removeClass('open');
-    //     }
-    // }
+
 
   findTime(){
       this.currentDateTime = new Date();

@@ -18,6 +18,7 @@ import {ExportFile} from './shared/export/exportDialogue';
 import {JazzDialogComponent} from "./shared/export/exportDialogue";
 import {ExportinjuryComp , ExportFileInjury} from "./shared/export_injuryReport/exportDialogue";
 import {ConfirmDeleteModel, ConfirmDeleteComponent} from "./shared/dialouges/deleteConfirm/deleteConfirmDialogue";
+import {ConfirmBackModel, ConfirmBackComponent} from "./shared/dialouges/newEventConfirmBack/confirmBackDialogue";
 import {GenerateDialoueComponet , GenerateModel} from './shared/generate/generateDialouge';
 import {NewFamilyModel , NewFamilyModelDialoueComponet} from "./shared/newFamily/newFamilyDialouge";
 import {NewTeamModel, NewTeamModelDialoueComponet} from "./shared/newTeam/newTeamDialouge";
@@ -59,20 +60,20 @@ import {SubstringPipe} from "./pipes/substring.pipe";
         Ng2AutoCompleteModule,
         NgxDatatableModule
     ],
-    exports : [ExportFile , JazzDialogComponent , ExportinjuryComp , ExportFileInjury , ConfirmDeleteModel, ConfirmDeleteComponent,
+    exports : [ExportFile , JazzDialogComponent , ExportinjuryComp , ExportFileInjury , ConfirmDeleteModel, ConfirmDeleteComponent,ConfirmBackModel,ConfirmBackComponent,
         GenerateDialoueComponet , GenerateModel , NewFamilyModel , NewFamilyModelDialoueComponet, NewTeamModel, NewTeamModelDialoueComponet,
         NewClassModel, NewClassModelDialoueComponet , NewFamily2Model , NewFamily2ModelDialoueComponet , AbsenceReqModel , ApprovRejComponent,
         NewlocationModel, NewlocationComponent , AddAthleteModel , AddAthleteModelDialoueComponet, AddCoachModel , AddCoachModelDialoueComponet,
         fileUpload1, TimeFormatterPipe , TimeAgoPipe , NewFeedModel, NewFeedComponent, NewPollModel , NewPollComponent, SubstringPipe, ContenteditableModel ],
 
-    declarations: [ ExportFile , JazzDialogComponent , ExportinjuryComp , ExportFileInjury, ConfirmDeleteModel, ConfirmDeleteComponent,
+    declarations: [ ExportFile , JazzDialogComponent , ExportinjuryComp , ExportFileInjury, ConfirmDeleteModel, ConfirmDeleteComponent,ConfirmBackModel,ConfirmBackComponent,
         GenerateDialoueComponet , GenerateModel , NewFamilyModel , NewFamilyModelDialoueComponet ,NewTeamModel, NewTeamModelDialoueComponet,
         NewClassModel, NewClassModelDialoueComponet , NewFamily2Model , NewFamily2ModelDialoueComponet , AbsenceReqModel , ApprovRejComponent ,
         NewlocationModel, NewlocationComponent, AddAthleteModel , AddAthleteModelDialoueComponet, AddCoachModel , AddCoachModelDialoueComponet,
         fileUpload1, TimeFormatterPipe , TimeAgoPipe, NewFeedModel, NewFeedComponent, NewPollModel , NewPollComponent ,SubstringPipe, ContenteditableModel ],
 
 
-    entryComponents: [JazzDialogComponent , ExportinjuryComp , ConfirmDeleteComponent , GenerateDialoueComponet,
+    entryComponents: [JazzDialogComponent , ExportinjuryComp , ConfirmDeleteComponent , ConfirmBackComponent, GenerateDialoueComponet,
         NewFamilyModelDialoueComponet ,NewTeamModelDialoueComponet , NewClassModelDialoueComponet ,NewFamily2ModelDialoueComponet,
         ApprovRejComponent , NewlocationComponent , AddAthleteModelDialoueComponet , AddCoachModelDialoueComponet, fileUpload1, NewFeedModel, NewFeedComponent,
         NewPollComponent]

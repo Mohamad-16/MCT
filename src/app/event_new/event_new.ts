@@ -34,20 +34,24 @@ export class Event_newComponent {
     param : any;
     errorMap : any;
     mytime: Date = new Date();
+    myDate = moment(new Date()).format('LT');
+
     arrowkeys: boolean = false;
+    publish: boolean = true;
     @ViewChild(NewTeamModel) newTeamModel: NewTeamModel;
     @ViewChild(AddAthleteModel) newAthleteModel: AddAthleteModel;
     @ViewChild(AddCoachModel) newCoachModel: AddCoachModel;
-
     constructor(private location: Location, private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar){
-
+        console.log(moment().format('LT') );
+        console.log(this.myDate);
     }
 
   ngOnInit(){
       setTimeout(()=>{
           $('.mat-list-item').removeClass('open');  // remoce active class
           $('.Calendar_state').addClass('open');// add open class
-      },100)
+
+      },1000)
       this.errorMap = new MapService();
       this.list_day = [
           {day : 'Sun' , active : true} , {day : 'Mon' , active : true}, {day : 'Tue' , active : true} ,
@@ -173,6 +177,40 @@ export class Event_newComponent {
       }
     this.myaccord_status = [false , false , false];
   }
+/*  modified Hareesh */
+    showPicker = false;
+    // myDate = moment(new Date()).format('LT');
+    showDate = false;
+    showTime = true;
+    showClear = false;
+    showNow = false;
+    closeButton: any = { show: false, label: 'Close Me!', cssClass: 'btn btn-sm btn-primary' };
+
+    onTogglePicker() {
+        if (this.showPicker === false) {
+            this.showPicker = true;
+        }
+    }
+
+    onValueChange(val:any) {
+
+        if(moment(val).format('LT') == "Invalid date"){
+            this.myDate = "00:00 AM"
+        }else{
+            this.myDate = moment(val).format('LT');
+        }
+
+    }
+
+    // isValid(): boolean {
+    //     // this function is only here to stop the datepipe from erroring if someone types in value
+    //     return this.myDate && (typeof this.myDate !== 'string') && !isNaN(this.myDate);
+    // }
+
+
+
+
+
 
     newCustomDate(){
         this.eventData.dateInfo.dates.push({
@@ -259,9 +297,13 @@ export class Event_newComponent {
         }, 10)
     }
     eventCancel(){
+        console.log("RES");
         this.location.back();
     }
-
+    eventBack(res){
+        console.log(res);
+            this.location.back();
+    }
     eventDraft(){
         this.snackBar.open(MESSAGES.msg["event_daft"],'', {
             duration: 1500
@@ -269,6 +311,7 @@ export class Event_newComponent {
     }
 
     eventPublisg(){
+        this.publish = false;
         this.snackBar.open(MESSAGES.msg["event_publish"],'', {
             duration: 1500
         });

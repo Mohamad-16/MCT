@@ -36,7 +36,6 @@
         "../node_modules/moment/min/moment.min.js",
         "../node_modules/hammerjs/hammer.min.js",
         "../node_modules/chart.js/dist/Chart.bundle.min.js"
-
       ],
       "environmentSource": "environments/environment.ts",
       "environments": {
