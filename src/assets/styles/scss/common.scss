@@ -1731,12 +1731,26 @@ input.datepicker__input {
   color: rgb(108, 108, 108);
   font-size: 12px;
 }
+.btn-myCheer-reject {
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0,.12);
+  background-color: rgba(251, 57, 72, 0.5);
+  color: rgb(255, 255, 255);
+  font-size: 12px;
+}
 
 .btn-myCheer-save {
   border-radius: 12px;
   background-color: rgb(153, 153, 255);
   border: 0px solid rgba(0, 0, 0,.12);
   color: rgb(255, 255, 255);
+  font-size: 12px;
+}
+.btn-myCheer-undo {
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0,.12);
+  background-color: rgba(245, 245, 245, .12);
+  color: rgb(108, 108, 108);
   font-size: 12px;
 }
 

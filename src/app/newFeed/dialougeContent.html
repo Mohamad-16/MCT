@@ -26,7 +26,7 @@
                                             <span class="pos-absolute rit-0px cursorPt miconcloseX" (click)="removeImg(i)"></span>
                                             <img [src]="img" class="height76px width76px brdr-rds-5 obj-fit-cover" *ngIf="img.slice(5,10) == 'image'">
                                             <!--<img [src]="img" class="height76px width76px brdr-rds-5 obj-fit-cover">-->
-                                            <video controls *ngIf="img.slice(5,10) == 'video'">
+                                            <video controls *ngIf="img.slice(5,10) == 'video'" width="350" height="200">
                                                 <source [src]="img" type="video/mp4">
                                                 <source [src]="img" type="video/ogg">
                                             </video>
@@ -49,7 +49,7 @@
                                             <span class="miconlinkIcon pr5"></span>
                                             Link</li>
                                         <li class="plr15 brdr-right-black-1 ptb5 cursorPt">
-                                            <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="uploadFileType">
+                                            <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="uploadFileType" [fileSizes]="fileSizes">
                                                 <span class="miconuploadImg pr5"></span>
                                                 <!--Upload Image-->Photo/Video
                                             </fileUpload1>

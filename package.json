@@ -27,6 +27,7 @@
     "@types/underscore": "^1.8.1",
     "angular-calendar": "0.13.0",
     "angular-tree-component": "3.2.4",
+    "angular2-autosize": "^1.0.2",
     "angular2-fullcalendar": "^1.0.19",
     "angular2-google-maps": "0.17.0",
     "angular2-material-datepicker": "^0.5.0",

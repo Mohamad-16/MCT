@@ -71,7 +71,8 @@ export class NewFeedComponent {
     listArr : any = [];
     alreadySelectedItems : any;
     urlArr : any;
-    uploadFileType : ["jpg","gif","bmp","png","jpeg","mp4","avi"];
+    uploadFileType: any =  ["jpg","gif","bmp","png","jpeg","mp4","avi"];
+    fileSizes: any = [5, 30];
     loginUser :any = JSON.parse(localStorage.getItem('myprofile'));
     newFeedData :any = {};
     errorMap : any;

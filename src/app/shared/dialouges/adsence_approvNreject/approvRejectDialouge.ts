@@ -81,12 +81,21 @@ export class ApprovRejComponent {
 
     approveFun(){
         console.log('updateStatus' , this.dataObj);
+
         this.dataObj.status = 'approved';
         this.dialogRef.close();
     }
 
     RejectFun(){
+        console.log('updateStatus' , this.dataObj);
+
         this.dataObj.status = 'rejected';
+        this.dialogRef.close();
+    }
+    undoFun(){
+
+        this.dataObj.coachRemark = "";
+        this.dataObj.status = 'pending';
         this.dialogRef.close();
     }
     cancel(){

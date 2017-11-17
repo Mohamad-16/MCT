@@ -27,6 +27,7 @@ export const MESSAGES = {
         "ERR25" : "Start time and end time must not be same.",
         "ERR26" : "Title Mandatory",
         "ERR27" : "Link Mandatory",
+        "ERR28" : "File size shouldn't greater than 30MB",
         "copyMailIds" : "Email ids are copied.",
         "export_teams" : "All the team details will be exported soon.",
         "sele_athlete" : "Please select a athlete.",
