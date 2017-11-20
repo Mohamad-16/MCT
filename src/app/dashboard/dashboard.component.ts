@@ -32,7 +32,8 @@ export class DashboardComponent {
             position: 'bottom'
         }
     };
-
+    filetypes: any = ["jpg","gif","bmp","png","jpeg"];
+    filesize: any = [5, 20];
     appUsersChartColors: any[] = [{
         backgroundColor: ['#7ee4d6', '#fcbbc1', '#a7adff']
     }];
@@ -222,27 +223,35 @@ export class DashboardComponent {
 
   }
 
-    addMyComment(obj , indx){
+    addMyComment(ref: any){
+        var obj = ref.list1;
+        var indx = ref.feedIndex1;
+        var comment = ref.comment1;
+        console.log(ref);
         this.errorMap = new MapService();
-        var regexp_empty = new RegExp(REGEX.replaceEmpty);
-        this.userComment[indx] = this.userComment[indx] ? this.userComment[indx] : '';
-        this.userComment[indx] = this.userComment[indx].replace(regexp_empty , '');
-        if(!this.userComment[indx] || this.userComment[indx] == '' ) {
-            this.errorMap.put("commentBox"+indx,MESSAGES.msg["ERR17"]);
-        }
-        else {
+        //var regexp_empty = new RegExp(REGEX.replaceEmpty);
+        //this.userComment[indx] = this.userComment[indx] ? this.userComment[indx] : '';
+        //this.userComment[indx] = this.userComment[indx].replace(regexp_empty , '');
+
+        // if(!this.userComment[indx] || this.userComment[indx] == '' ) {
+        //     this.errorMap.put("commentBox"+indx,MESSAGES.msg["ERR17"]);
+        //     console.log("Fired");
+        // }
+        // else {
             let cmtObj = {
                 commenterName : localStorage.getItem('mct_userName'),
                 name : this.loginUser.name,
                 lname : this.loginUser.lname,
                 mediakey : this.loginUser.mediakey,
-                content : this.userComment[indx],
+                //content : this.userComment[indx],
+                content : comment,
                 cDate : new Date(),
                 commentId : obj.feedId + obj.comments.length
             }
+            console.log(cmtObj);
             obj.comments.unshift(cmtObj);
             this.userComment[indx] = '';
-        }
+        //}
     }
 
     upadateFeed(res){
