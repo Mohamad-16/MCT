@@ -5,7 +5,7 @@ import {FileReaderEvent} from "../interface/fileReader.interface";
 import {MapService} from '../services/errMapServices/errMapService';
 import {MESSAGES} from "../services/messages/messages.services";
 import {REGEX} from "../services/regx.service";
-
+//import { NewFeedComponent} from "./newFeed.Component";
 
 @Component({
     selector : "new_feed",
@@ -16,6 +16,7 @@ export class NewFeedModel  {
 
     dialogRef: MdDialogRef<NewFeedComponent>;
     lastCloseResult: string;
+    component: string;
     config: MdDialogConfig = {
         disableClose: false,
         height: '600px',
@@ -30,8 +31,6 @@ export class NewFeedModel  {
 
     @Input() selectedLocation?: any;
     @Output() emitfun = new EventEmitter()
-
-
     ngOnInit(){
 
     }
@@ -78,6 +77,7 @@ export class NewFeedComponent {
     errorMap : any;
     feedDesc :string = 'Write your description here.';
     feedLink : string = '';
+    component: string;
 
     constructor(public dialogRef: MdDialogRef <NewFeedComponent> ) {
 
@@ -105,6 +105,7 @@ export class NewFeedComponent {
             club : "assets/data/club/clubList.json"
         }
         this.getListArr();
+        //debugger;
     }
 
     onChnageFeedOn(){
@@ -222,8 +223,8 @@ export class NewFeedComponent {
         this.newFeedData.links.push({linkUrl : "URL here"});
         console.log('this.newFeedData.links' , this.newFeedData.links);
     }
-
     fileUpload1(event: any,res){
+        console.log("Vide0/iamge");
         console.log('res',res);
         var reader = new FileReader();
         reader.onload = (e: FileReaderEvent)=> {

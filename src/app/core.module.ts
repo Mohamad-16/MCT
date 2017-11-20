@@ -30,6 +30,7 @@ import {NewlocationModel, NewlocationComponent} from "./shared/dialouges/new_loc
 import {AddAthleteModel , AddAthleteModelDialoueComponet} from './shared/addAthlete/addAthleteDialouge';
 import {AddCoachModel , AddCoachModelDialoueComponet} from './shared/addCoach/addCoachDialouge';
 import {fileUpload1} from './shared/fileUpload/fileUplod';
+import {fileUpload2} from './shared/fileUpload/fileUplod2';
 import {NewFeedModel , NewFeedComponent} from './newFeed/newFeedDialogue'
 import {NewPollModel , NewPollComponent} from './newPoll/newPollDialogue';
 import {ContenteditableModel} from './shared/contentEditor/contentEditor';
@@ -66,19 +67,19 @@ import {SubstringPipe} from "./pipes/substring.pipe";
         GenerateDialoueComponet , GenerateModel , NewFamilyModel , NewFamilyModelDialoueComponet, NewTeamModel, NewTeamModelDialoueComponet,
         NewClassModel, NewClassModelDialoueComponet , NewFamily2Model , NewFamily2ModelDialoueComponet , AbsenceReqModel , ApprovRejComponent,
         NewlocationModel, NewlocationComponent , AddAthleteModel , AddAthleteModelDialoueComponet, AddCoachModel , AddCoachModelDialoueComponet,
-        fileUpload1, TimeFormatterPipe , TimeAgoPipe , NewFeedModel, NewFeedComponent, NewPollModel , NewPollComponent, SubstringPipe, ContenteditableModel, TextareaComponent],
+        fileUpload1, fileUpload2, TimeFormatterPipe , TimeAgoPipe , NewFeedModel, NewFeedComponent, NewPollModel , NewPollComponent, SubstringPipe, ContenteditableModel, TextareaComponent],
 
     declarations: [ ExportFile , JazzDialogComponent , ExportinjuryComp , ExportFileInjury, ConfirmDeleteModel, ConfirmDeleteComponent,ConfirmBackModel,ConfirmBackComponent,
         GenerateDialoueComponet , GenerateModel , NewFamilyModel , NewFamilyModelDialoueComponet ,NewTeamModel, NewTeamModelDialoueComponet,
         NewClassModel, NewClassModelDialoueComponet , NewFamily2Model , NewFamily2ModelDialoueComponet , AbsenceReqModel , ApprovRejComponent ,
         NewlocationModel, NewlocationComponent, AddAthleteModel , AddAthleteModelDialoueComponet, AddCoachModel , AddCoachModelDialoueComponet,
-        fileUpload1, TimeFormatterPipe , TimeAgoPipe, NewFeedModel, NewFeedComponent, NewPollModel , NewPollComponent ,SubstringPipe, ContenteditableModel,
+        fileUpload1, fileUpload2, TimeFormatterPipe , TimeAgoPipe, NewFeedModel, NewFeedComponent, NewPollModel , NewPollComponent ,SubstringPipe, ContenteditableModel,
         Autosize, TextareaComponent ],
 
 
     entryComponents: [JazzDialogComponent , ExportinjuryComp , ConfirmDeleteComponent , ConfirmBackComponent, GenerateDialoueComponet,
         NewFamilyModelDialoueComponet ,NewTeamModelDialoueComponet , NewClassModelDialoueComponet ,NewFamily2ModelDialoueComponet,
-        ApprovRejComponent , NewlocationComponent , AddAthleteModelDialoueComponet , AddCoachModelDialoueComponet, fileUpload1, NewFeedModel, NewFeedComponent,
+        ApprovRejComponent , NewlocationComponent , AddAthleteModelDialoueComponet , AddCoachModelDialoueComponet, fileUpload1, fileUpload2, NewFeedModel, NewFeedComponent,
         NewPollComponent]
 })
 

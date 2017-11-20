@@ -1,34 +1,11 @@
-<div class="comment-input"
-     style="
-     border: 1px solid black;
-     background-color: #ffffff;
-     width: 100%;
-     padding-top: 10px;
-     padding-bottom: 10px;
-     border-radius: 10px;
-     display: inline-block;
-     ">
-
-    <!--<input type="text" [(ngModel)]="userComment[feedIndex]" style="outline: none; border:none; margin-left: 9px; width:100vh; display: inline;" placeholder="Write a comment" (keyup.enter)="addMyComment(list, feedIndex)">-->
-    <textarea class="my-textarea" autosize [(ngModel)]="userComment[feedIndex]"
-              style="
-              outline: none;
-              border:none;
-              padding-left: 10px;
-              display: inline;
-              resize: none;"
-              rows="1"
-              (keyup.enter)="addMyComment1($event)"
-              placeholder="Write a comment......">
+<div class="comment-input textarea-view">
+    <textarea class="my-textarea textarea-format" autosize [(ngModel)]="userComment[feedIndex]" rows="1" (keyup.enter)="addMyComment1($event)"  placeholder="Write a comment......">
     </textarea>
-    <!--<textarea [(ngModel)]="userComment[feedIndex]" style="outline: none; border:none; margin-left: 9px; width:700px; display: inline;"></textarea>-->
-    <fileUpload1 class="my-p" (emitfun)="uploadImage1($event ,res)"
-                 style="padding-bottom: 5px;
-                 align-content: center;" [filetypes]="FileType" [fileSizes]="FileSize">
-        <span class="glyphicon glyphicon-camera btn-lg "
-              style="
-              display: inline;
-              color:rgba(0, 0, 0, 0.5);" >
+    <fileUpload2 class="my-p file-view" (emitfunc)="uploadImage1($event ,res)" [filetypes2]="FileType" [fileSizes2]="FileSize">
+        <span class="glyphicon glyphicon-camera btn-lg text-icon">
         </span>
-    </fileUpload1>
+    </fileUpload2>
 </div>
+<!--<div class="image-view">-->
+    <!--<img [src]="imageName[feedIndex]" width="200" height="100">-->
+<!--</div>-->

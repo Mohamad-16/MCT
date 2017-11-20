@@ -353,6 +353,9 @@ i.fa {
 .pad5{
   padding:5px !important;
 }
+.pad6{
+  padding:6px !important;
+}
 .pad7{
   padding:7px !important;
 }
@@ -364,6 +367,9 @@ i.fa {
 }
 .pad12{
   padding:12px !important;
+}
+.pad18{
+  padding: 18px !important;
 }
 .pad15{
   padding:15px !important;
@@ -1137,6 +1143,11 @@ a.noHover:hover {
 .btn-go {
   padding: 5px 20px;
 }
+.btn-feed{
+  background-color: #f7f8f9;
+  border-radius: 18px;
+  padding: 6px 15px;
+}
 .btn-primaryClr {
   border: 1px solid $primary-text-pink;
   background-color: $primary-text-pink;
@@ -1186,6 +1197,9 @@ a.noHover:hover {
 }
 .bg-9999ff {
   background-color: #9999ff;
+}
+.bg-f7f8f9{
+  background-color: #f7f8f9;
 }
 
 /*******************buttons css ends****************************/
@@ -2059,3 +2073,9 @@ select{
 //}
 
 
+/*
+ icons color
+ */
+.bgc-bt{
+  color: #9999ff;
+}

@@ -32,8 +32,7 @@ export class DashboardComponent {
             position: 'bottom'
         }
     };
-    filetypes: any = ["jpg","gif","bmp","png","jpeg"];
-    filesize: any = [5, 20];
+
     appUsersChartColors: any[] = [{
         backgroundColor: ['#7ee4d6', '#fcbbc1', '#a7adff']
     }];

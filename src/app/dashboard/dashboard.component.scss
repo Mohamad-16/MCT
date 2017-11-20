@@ -156,7 +156,8 @@
 .feedsTab {
   .write-new {
     border: 1px solid rgb(225, 225, 225);
-    background-color: rgb(231, 231, 255);
+    //background-color: rgb(231, 231, 255);
+    background-color: #ffffff !important;
   }
   .bg-f1efff{
     background-color: #f1efff;
@@ -196,4 +197,14 @@
     background-color: #FFFFFF !important;
     display: inline !important;
   }
+}
+//.bgc-bt{
+//  color: #9999ff;
+//}
+:host /deep/ .fn-size{
+  font-size: 16px;
+}
+.bg-header-detail
+{
+  background-color: #ffffff !important;
 }
