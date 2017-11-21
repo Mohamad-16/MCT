@@ -1,0 +1,149 @@
+.chart-label-green {
+  color: #7ee4d6; }
+
+.chart-label-meroun {
+  color: #fcbbc1; }
+
+.chart-label-violet {
+  color: #a7adff; }
+
+.chart-lightGreen {
+  color: #66d2f1; }
+
+.chart-yellow {
+  color: #f9da49; }
+
+.chart-orange {
+  color: #f9ab57; }
+
+.chart-label-violet2 {
+  color: #a793f1; }
+
+.chart-label-green2 {
+  color: #7ed367; }
+
+.chart-bg-blue {
+  background-color: #7ee4d6; }
+
+.chart-bg-pink {
+  background-color: #fcbbc1; }
+
+.chart-bg-violet {
+  background-color: #a7adff; }
+
+.chart-bg-orange {
+  background-color: #f9ab57; }
+
+.chart-bg-yelow {
+  background-color: #f9da49; }
+
+.chart-bg-green2 {
+  background-color: #7ed367; }
+
+.border-00-1 {
+  border: 1px solid rgba(0, 0, 0, 0.1); }
+
+.userImg {
+  object-fit: cover;
+  width: 49px;
+  height: 50px;
+  border-radius: 50%; }
+
+.userImg-47-47 {
+  object-fit: cover;
+  width: 47px;
+  height: 47px;
+  border-radius: 50%; }
+
+.eventIcon {
+  width: 35px;
+  height: 33px;
+  object-fit: cover; }
+
+.tagText {
+  font-size: 13px;
+  border: 1px solid #ccc;
+  padding: 5px 10px;
+  margin-right: 10px;
+  border-radius: 4px;
+  text-transform: capitalize;
+  display: inline-block;
+  margin: 5px;
+  min-width: 100px;
+  text-align: center;
+  opacity: 0.87;
+  color: #000000; }
+
+.qckAcss-bg-violet1 {
+  background-color: #8ea1ff; }
+
+.qckAcss-bg-meroun {
+  background-color: #ff9187;
+  color: #904740; }
+
+.qckAcss-bg-blue {
+  background-color: #5fc8e6;
+  color: #427180; }
+
+.qckAcss-bg-orange {
+  background-color: #f9ab57;
+  color: #8c5e2e; }
+
+.qckAcss-bg-pink {
+  background-color: #d2adec; }
+
+.qckAcss-bg-green {
+  background-color: #5fc093;
+  color: #236a49; }
+
+.pad-07rem-1rem {
+  padding: .7rem 1rem !important; }
+
+.pad-1rem {
+  padding: 1rem !important; }
+
+.box-shadow-1 {
+  box-shadow: 0 2px 1px -2px rgba(0, 0, 0, 0.2), 0 2px 2px 0 transparent, 0 1px 5px 0 rgba(0, 0, 0, 0.12); }
+
+.feedsTab .write-new {
+  border: 1px solid #e1e1e1;
+  background-color: #ffffff !important; }
+.feedsTab .bg-f1efff {
+  background-color: #f1efff; }
+
+.bg-f9f9fe {
+  background-color: #f9f9fe; }
+
+.tab-container {
+  background-color: rgba(255, 255, 255, 0.6);
+  border-radius: 10px 10px 0 0; }
+
+.setBar-bfore:before {
+  content: "|";
+  color: rgba(0, 0, 0, 0.3); }
+
+.endTime:before, .pipeBefore:before {
+  content: " | ";
+  color: rgba(0, 0, 0, 0.3); }
+
+.remainingTime {
+  color: #00a651; }
+
+:host /deep/ dropdown-multiselect > div > button {
+  color: rgba(0, 0, 0, 0.5);
+  font-size: 13px !important; }
+  :host /deep/ dropdown-multiselect > div > button:focus {
+    color: rgba(0, 0, 0, 0.5) !important;
+    background-color: #FFFFFF !important; }
+  :host /deep/ dropdown-multiselect > div > button:active {
+    color: rgba(0, 0, 0, 0.5) !important;
+    background-color: #FFFFFF !important;
+    display: inline !important; }
+
+:host /deep/ .fn-size {
+  font-size: 16px; }
+
+.bg-header-detail {
+  background-color: #ffffff !important; }
+
+/*# sourceMappingURL=dashboard.component.css.map */

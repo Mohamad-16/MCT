@@ -60,15 +60,14 @@ export class TextareaComponent implements OnInit{
 
 
     }
-    uploadImage1(event: any, res: any): void {
-        console.log(this.list);
-        console.log(this.feedIndex);
-        console.log('res',res);
-        console.log(this.feedIndex);
+
+    uploadImage1( res: any): void {
+        console.log(res);
+
         this.errorMap = new MapService();
-        var regexp_empty = new RegExp(REGEX.replaceEmpty);
-        this.imageName[this.feedIndex] = this.imageName[this.feedIndex] ? this.imageName[this.feedIndex] : '';
-        this.imageName[this.feedIndex] = this.imageName[this.feedIndex].replace(regexp_empty , '');
+        // var regexp_empty = new RegExp(REGEX.replaceEmpty);
+        // this.imageName[this.feedIndex] = this.imageName[this.feedIndex] ? this.imageName[this.feedIndex] : '';
+        // this.imageName[this.feedIndex] = this.imageName[this.feedIndex].replace(regexp_empty , '');
         var reader = new FileReader();
         reader.onload = (e: FileReaderEvent)=> {
             this.imageDetails = e;

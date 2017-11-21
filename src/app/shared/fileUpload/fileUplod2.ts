@@ -2,6 +2,7 @@ import { Component , EventEmitter , Output , Input } from '@angular/core';
 import {MESSAGES} from "../../services/messages/messages.services";
 import {MdSnackBar} from '@angular/material';
 import * as $ from 'jquery';
+import * as _ from 'underscore';
 
 @Component({
     selector : "fileUpload2",
@@ -18,16 +19,26 @@ export class fileUpload2  {
     @Output() emitfunc = new EventEmitter();
     @Input() filetypes2 ?: any
     @Input() fileSizes2 ?: any
+    @Input() indexValue ?: any
+    indexOf: any;
+    aryvalues: any = [];
     constructor(public snackBar: MdSnackBar){
     }
-
     liestenclick(){
         $('#file2Input').click();
+
+        localStorage.setItem("keyValue",this.indexValue);
     }
 
     changeListner(event){
         //  console.log('event changeee...', event);
+        // console.log(index);
+        // console.log(this.aryvalues);
+        // console.log(this.indexValue);
+        // console.log(this.indexOf);
+        var index = localStorage.getItem("keyValue");
         if(typeof this.filetypes2 != 'undefined' && this.filetypes2.length > 0) {
+
             var ext = this.getExtension(event.target.files[0].name);
             var fileType = event.target.files[0].type;
             var fileSize = event.target.files[0].size / 1048576;
@@ -51,12 +62,14 @@ export class fileUpload2  {
                     });
                 }
                 else {
-                    this.emitfunc.emit(event);
+                    this.emitfunc.emit({event,index});
+                    localStorage.removeItem("keyValue");
                 }
             }
         }
         else {
-            this.emitfunc.emit(event);
+            this.emitfunc.emit({event,index});
+            localStorage.removeItem("keyValue");
         }
 
     }
