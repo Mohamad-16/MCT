@@ -18,7 +18,9 @@
       "commenterName" : "Lindsey Lohan",
       "content" : "Have a great day you guys, I will be there to support you when you come to my town.",
       "cDate" : "2013-10-21T13:28:06.419Z",
-      "commentId" : 1
+      "commentId" : 1,
+      "tempImage": "",
+      "Image": ""
     },
     {
       "mediakey" : "../../assets/cheerTribeImages/progImg6.png",
@@ -27,7 +29,9 @@
       "lname" : "Black",
       "content" : "Really Useful. Thanks Mr. Lohan Have a great day you guys, I will be there to support you when you come to my town.",
       "cDate" : "2013-10-21T13:28:06.419Z",
-      "commentId" : 2
+      "commentId" : 2,
+      "tempImage": "",
+      "Image": ""
     }
   ]
 },
@@ -50,7 +54,9 @@
         "mediakey" : "../../assets/cheerTribeImages/progImg5.png",
         "content" : "Have a great day you guys, I will be there to support you when you come to my town.",
         "cDate" : "2013-10-21T13:28:06.419Z",
-        "commentId" : 1
+        "commentId" : 1,
+        "tempImage": "",
+        "Image": ""
       },
       {
         "commenterName" : "Sirius Black",
@@ -59,7 +65,9 @@
         "mediakey" : "../../assets/cheerTribeImages/progImg6.png",
         "content" : "Really Useful. Thanks Mr. Lohan Have a great day you guys, I will be there to support you when you come to my town.",
         "cDate" : "2013-10-21T13:28:06.419Z",
-        "commentId" : 2
+        "commentId" : 2,
+        "tempImage": "",
+        "Image": ""
       }
     ]
   }

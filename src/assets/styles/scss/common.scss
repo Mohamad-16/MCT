@@ -826,6 +826,9 @@ i.fa {
 .top-50 {
   top: 50px !important;
 }
+.top-65{
+  top: 65px !important;
+}
 .top-50p {
   top: 50% !important;
 }
@@ -852,6 +855,9 @@ i.fa {
 }
 .rit-0px {
   right: 0px !important;
+}
+.rit-0px{
+  right:5px !important;
 }
 .rit-10px {
   right: 10px !important;
@@ -1890,6 +1896,16 @@ input.datepicker__input {
   }
 }
 
+.dia-bg-color{
+  background-color: #a3a3ff;
+}
+.btn-dia-cancel{
+  background-color: #ffffff !important;
+}
+.btn-dia-save{
+  color: #ffffff !important;
+  border: 1px solid #ffffff !important;
+}
 /*check boxx---*/
 .mat-checkbox-inner-container{
   height: 15px !important;

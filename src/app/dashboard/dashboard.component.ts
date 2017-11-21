@@ -226,6 +226,12 @@ export class DashboardComponent {
         var obj = ref.list1;
         var indx = ref.feedIndex1;
         var comment = ref.comment1;
+        if(ref.image1){
+            var image = ref.image1;
+        }else{
+            image = "";
+        }
+
         console.log(ref);
         this.errorMap = new MapService();
         //var regexp_empty = new RegExp(REGEX.replaceEmpty);
@@ -244,6 +250,7 @@ export class DashboardComponent {
                 mediakey : this.loginUser.mediakey,
                 //content : this.userComment[indx],
                 content : comment,
+                image: image,
                 cDate : new Date(),
                 commentId : obj.feedId + obj.comments.length
             }
@@ -324,5 +331,12 @@ export class DashboardComponent {
         //     $('md-list-item:nth-child(5)').addClass('open');
         // }
         this.sharedDataService.set(1);
+    }
+    playPause(event): void {
+        if(event.paused){
+            event.play();
+        }else{
+            event.pause();
+        }
     }
 }

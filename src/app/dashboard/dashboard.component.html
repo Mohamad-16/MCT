@@ -576,6 +576,12 @@
                                                                 Upload Image
                                                             </button>
                                                             </li>
+                                                        <li>
+                                                            <button class="btn-feed">
+                                                                <span class="miconuploadImg pr5 bgc-bt fn-size" ></span>
+                                                                Upload Video
+                                                            </button>
+                                                        </li>
                                                     </ul>
                                                 </div>
                                             </div>
@@ -617,14 +623,16 @@
                                             <p class="linkUrl">
                                             <a *ngFor="let link of list.links" [href]="link.linkUrl" class="link-click" target="_blank"> {{link.linkUrl}}</a>
                                             </p>
-                                            <p *ngFor="let image of list.images">
+                                            <div *ngFor="let image of list.images">
                                                 <img class="max-width522 max-height-232px obj-fit-cover" [src]="image" src-fallback="" *ngIf="image.slice(5,10) == 'image'"  width="350" height="200">
                                                 <!--class="max-width522 max-height-232px obj-fit-cover"-->
-                                                <video  controls *ngIf="image.slice(5,10) == 'video'" width="350" height="200">
+
+                                                <video  #video controls *ngIf="image.slice(5,10) == 'video'" width="350" height="200" class="video" style="position: relative;" (click)="playPause(video)">
                                                     <source [src]="image" type="video/mp4">
                                                     <source [src]="image" type="video/ogg">
                                                 </video>
-                                            </p>
+                                                <button style="position: absolute; right: 85%; left:15%; top: 50%; bottom:50%;" *ngIf="image.slice(5,10) == 'video'" (click)="playPause(video)">Play</button>
+                                            </div>
                                         </div>
                                         <!-- comment starts-->
                                         <div class="col-md-12 feedComments brdr-top-black-1 bg-f9f9fe brdr-rds-btm-10" >
@@ -653,7 +661,7 @@
                                                                     <!--<span class="glyphicon glyphicon-camera btn-lg " style="display: inline; color:rgba(0, 0, 0, 0.5);" ></span>-->
                                                             <!--</fileUpload1>-->
                                                         <!--</div>-->
-                                                        <text-area [feedIndex]="feedIndex" [list]="list" (eventEmitText)="addMyComment($event, res)"></text-area>
+                                                        <text-area [feedIndex]="feedIndex" [list]="list" [listOfFeeds]="feedListDate" (eventEmitText)="addMyComment($event, res)"></text-area>
                                                         <!--<textarea class="form-control" [(ngModel)]="userComment[feedIndex]"></textarea>-->
                                                         <!--<span class="text-danger" *ngIf="errorMap.get('commentBox'+feedIndex)!=null">{{errorMap.get('commentBox'+feedIndex)}}</span>-->
                                                     </div>
@@ -674,7 +682,8 @@
                                                     </div>
                                                     <div class="dis-table-cell font-13 pl10 clr-blck-opcty087">
                                                         <p class=" mb5 opacity-87 clr-primary text-trans-capatlize">{{clist.name}} {{clist.lname}} </p>
-                                                        <p class="mb5">{{clist.content}} </p>
+                                                        <p class="mb5" *ngIf="clist.content">{{clist.content}} </p>
+                                                        <img [src]="clist.image" *ngIf="clist.image">
                                                         <p class="clr-00-Opcty4 mb5">{{clist.cDate | timeForamter : 'dateTime'}} </p>
                                                     </div>
                                                 </div>

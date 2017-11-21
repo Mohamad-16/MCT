@@ -1,14 +1,14 @@
 <div class="exportDialougeContainer">
-    <div class="row mlr0 dialouge-header">
+    <div class="row mlr0 dialouge-header dia-bg-color">
         <div class="col-md-12 ptb10">
             <span class="dialouge-title font-w-500 lineH-2p5">
             Post Feed</span>
             <ul class="pull-right li-inline pr15 mb0">
                 <li>
-                    <button class="btn-myCheer-cancel ptb5 plr25 pull-right mr15" (click)="closeModel()">Cancel</button>
+                    <button class="btn-myCheer-cancel ptb5 plr25 pull-right mr15 btn-dia-cancel" (click)="closeModel()">Cancel</button>
                 </li>
                 <li>
-                    <button class="btn-myCheer-save ptb5 plr25 pull-right" (click)="saveFeed()">Post feed</button>
+                    <button class="btn-myCheer-save ptb5 plr25 pull-right btn-dia-save" (click)="saveFeed()">Post feed</button>
                 </li>
             </ul>
         </div>
@@ -19,14 +19,21 @@
                 <div class="col-md-12 ptb15">
                     <div class="row">
                             <div class="col-md-12">
-                                <div class="brdr-black-1 pad18 brdr-bottom-0 brdr-rds-top-10"  >
+                                <div class="brdr-black-1 pad18 brdr-bottom-0 brdr-rds-top-10 "  >
                                     <div class="font-13 clr-00-Opcty54 " contenteditable="true" [textContent]="feedDesc" (input)="feedDesc=$event.target.textContent"></div>
+                                    <div class="mtb15 pos-rel width100" *ngIf="newFeedData.links.length > 0">
+                                        <div class="dis-block mtb10 pos-rel" *ngFor="let link of newFeedData.links; let i = index">
+                                            <span class="pos-absolute rit-10px top7 cursorPt" (click)="removeUrl(i)">X</span>
+                                            <input type="text" class="form-control" [(ngModel)]="link['linkUrl']">
+                                            <span class="text-danger" *ngIf="errorMap.get('validUrl'+i)!=null">{{errorMap.get('validUrl'+i)}}</span>
+                                        </div>
+                                    </div>
                                     <div class="mtb15 pos-rel width100" *ngIf="newFeedData.images.length > 0">
                                         <div class="dis-inline-blk pr15 pos-rel " *ngFor="let img of newFeedData.images;  let i = index"  [ngClass]="i > 0 ? 'pl15' : ''">
                                             <span class="pos-absolute rit-0px cursorPt miconcloseX" (click)="removeImg(i)"></span>
-                                            <img [src]="img" class="height76px width76px brdr-rds-5 obj-fit-cover" *ngIf="img.slice(5,10) == 'image'">
+                                            <img [src]="img" class="brdr-rds-5 obj-fit-cover vrt-align" *ngIf="img.slice(5,10) == 'image'" height="100" width="100">
                                             <!--<img [src]="img" class="height76px width76px brdr-rds-5 obj-fit-cover">-->
-                                            <video controls *ngIf="img.slice(5,10) == 'video'" width="350" height="200">
+                                            <video class="brdr-rds-5 obj-fit-cover"controls *ngIf="img.slice(5,10) == 'video'" width="100" height="100">
                                                 <source [src]="img" type="video/mp4">
                                                 <source [src]="img" type="video/ogg">
                                             </video>
@@ -35,13 +42,8 @@
 
                                         </div>
                                     </div>
-                                    <div class="mtb15 pos-rel width100" *ngIf="newFeedData.links.length > 0">
-                                        <div class="dis-block mtb10 pos-rel" *ngFor="let link of newFeedData.links; let i = index">
-                                            <span class="pos-absolute rit-10px top7 cursorPt" (click)="removeUrl(i)">X</span>
-                                            <input type="text" class="form-control" [(ngModel)]="link['linkUrl']">
-                                            <span class="text-danger" *ngIf="errorMap.get('validUrl'+i)!=null">{{errorMap.get('validUrl'+i)}}</span>
-                                        </div>
-                                    </div>
+
+
                                 </div>
                                 <div class="brdr-black-1 write-new plr0 brdr-rds-btm-10 pad5">
                                     <ul class="li-inline font-13 clr-blck-opcty6 mtb0 plr5 dis-inline-blk">
@@ -54,7 +56,7 @@
                                                 <!--&lt;!&ndash;Upload Image&ndash;&gt;Photo/Video-->
                                             <!--</fileUpload1>-->
                                         <!--</li>-->
-                                        <li classs="cursorPt">
+                                        <li classs="cursorPt" (click)="addLink()">
                                             <button class="btn-feed"><span class="miconlinkIcon pr5 bgc-bt fn-size"></span>
                                                 Link</button>
                                         </li>
@@ -62,8 +64,16 @@
                                             <fileUpload1  (emitfun)="fileUpload1($event ,res)" [filetypes]="uploadFileType" [fileSizes]="fileSizes">
                                             <button class="btn-feed">
                                                 <span class="miconuploadImg pr5 bgc-bt fn-size" ></span>
-                                                Video/Photo
+                                                Upload Photo
                                             </button>
+                                            </fileUpload1>
+                                        </li>
+                                        <li class="cursorPt">
+                                            <fileUpload1  (emitfun)="fileUpload1($event ,res)" [filetypes]="uploadFileType" [fileSizes]="fileSizes">
+                                                <button class="btn-feed">
+                                                    <span class="miconuploadImg pr5 bgc-bt fn-size" ></span>
+                                                    Upload Video
+                                                </button>
                                             </fileUpload1>
                                         </li>
 

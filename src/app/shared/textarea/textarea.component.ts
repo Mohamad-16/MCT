@@ -3,6 +3,8 @@ import { FileReaderEvent } from '../../interface/fileReader.interface';
 import {MapService} from '../../services/errMapServices/errMapService';
 import {REGEX} from '../../services/regx.service';
 import {MESSAGES} from '../../services/messages/messages.services';
+import * as $ from 'jquery';
+import * as _ from 'underscore';
 @Component({
     selector: 'text-area',
     templateUrl:'textarea.component.html',
@@ -14,11 +16,12 @@ export class TextareaComponent implements OnInit{
     @Input() list: any;
     @Input() feedIndex: any;
     @Input() listIndex: any;
+    @Input() listOfFeeds: any;
     FileType: any = ["jpg","gif","bmp","png","jpeg"];
     FileSize: any = [5, 20];
     comment: any;
     userComment: any = [];
-    imageName : any = [];
+    uploadImages: any = [];
     imageDetails:any;
     errorMap: any;
 
@@ -38,18 +41,19 @@ export class TextareaComponent implements OnInit{
         var list1 = this.list;
         var feedIndex1 = this.feedIndex;
         var comment1 = this.userComment[this.feedIndex];
-        var image1 = this.imageDetails;
+        var image1 = this.listOfFeeds[this.feedIndex].preview;
         this.errorMap = new MapService();
         var regexp_empty = new RegExp(REGEX.replaceEmpty);
         this.userComment[this.feedIndex] = this.userComment[this.feedIndex] ? this.userComment[this.feedIndex] : '';
         this.userComment[this.feedIndex] = this.userComment[this.feedIndex].replace(regexp_empty , '');
-        if(!this.userComment[this.feedIndex] || this.userComment[this.feedIndex] == '' ) {
+        if(!this.userComment[this.feedIndex] && this.userComment[this.feedIndex] == '' &&  !image1 ) {
             this.errorMap.put("commentBox"+this.feedIndex,MESSAGES.msg["ERR17"]);
+            alert("Error");
         }
         else {
             if(image1){
                 this.eventEmitText.emit({list1, feedIndex1,comment1,image1});
-                this.imageDetails[this.feedIndex] = '';
+                this.listOfFeeds[this.feedIndex].preview = "";
             }else{
                 this.eventEmitText.emit({list1, feedIndex1,comment1});
             }
@@ -57,23 +61,24 @@ export class TextareaComponent implements OnInit{
            // this.imageDetails[this.feedIndex]
             this.userComment[this.feedIndex] = '';
         }
-
-
     }
 
     uploadImage1( res: any): void {
-        console.log(res);
-
+        var event = res.event;
+        var index = res.index;
         this.errorMap = new MapService();
-        // var regexp_empty = new RegExp(REGEX.replaceEmpty);
-        // this.imageName[this.feedIndex] = this.imageName[this.feedIndex] ? this.imageName[this.feedIndex] : '';
-        // this.imageName[this.feedIndex] = this.imageName[this.feedIndex].replace(regexp_empty , '');
         var reader = new FileReader();
         reader.onload = (e: FileReaderEvent)=> {
             this.imageDetails = e;
-            console.log(e);
-           this.imageName[this.feedIndex] = e.target.result;
+            this.listOfFeeds[index].preview = e.target.result;
+
         };
         reader.readAsDataURL(event.target.files[0]);
+    }
+    /*
+     Remove the image
+     */
+    removeImage(): void{
+        this.listOfFeeds[this.feedIndex].preview = "";
     }
 }

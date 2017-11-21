@@ -22,12 +22,13 @@ export class fileUpload2  {
     @Input() indexValue ?: any
     indexOf: any;
     aryvalues: any = [];
+    localStore: any = localStorage;
     constructor(public snackBar: MdSnackBar){
     }
     liestenclick(){
         $('#file2Input').click();
 
-        localStorage.setItem("keyValue",this.indexValue);
+        this.localStore.setItem("keyValue",this.indexValue);
     }
 
     changeListner(event){
@@ -36,7 +37,7 @@ export class fileUpload2  {
         // console.log(this.aryvalues);
         // console.log(this.indexValue);
         // console.log(this.indexOf);
-        var index = localStorage.getItem("keyValue");
+        var index = this.localStore.getItem("keyValue");
         if(typeof this.filetypes2 != 'undefined' && this.filetypes2.length > 0) {
 
             var ext = this.getExtension(event.target.files[0].name);
@@ -63,13 +64,13 @@ export class fileUpload2  {
                 }
                 else {
                     this.emitfunc.emit({event,index});
-                    localStorage.removeItem("keyValue");
+                    this.localStore.removeItem("keyValue");
                 }
             }
         }
         else {
             this.emitfunc.emit({event,index});
-            localStorage.removeItem("keyValue");
+            this.localStore.removeItem("keyValue");
         }
 
     }

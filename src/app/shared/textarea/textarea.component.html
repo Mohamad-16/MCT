@@ -6,6 +6,6 @@
         </span>
     </fileUpload2>
 </div>
-<div class="image-view" *ngIf="imageName[feedIndex]">
-    <img [src]="imageName[feedIndex]" width="200" height="100">
+<div class="image-view" *ngIf="this.listOfFeeds[feedIndex].preview">
+    <img [src]="this.listOfFeeds[feedIndex].preview" height="100"><span class="pos-absolute rit-25px top-65 cursorPt miconcloseX" (click)="removeImage()"></span>
 </div>
