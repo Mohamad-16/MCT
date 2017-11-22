@@ -37,12 +37,17 @@ export class fileUpload2  {
         // console.log(this.aryvalues);
         // console.log(this.indexValue);
         // console.log(this.indexOf);
+
         var index = this.localStore.getItem("keyValue");
+        console.log(this.filetypes2, this.filetypes2.length);
         if(typeof this.filetypes2 != 'undefined' && this.filetypes2.length > 0) {
 
             var ext = this.getExtension(event.target.files[0].name);
             var fileType = event.target.files[0].type;
             var fileSize = event.target.files[0].size / 1048576;
+            console.log(ext);
+            console.log(fileType);
+            console.log("fileSize",fileSize)
             // console.log(ext);
             // console.log(fileSize);
             // console.log(fileType);

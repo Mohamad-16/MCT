@@ -296,12 +296,13 @@
                                                             <option>Sydney</option>
                                                         </select> -->
 
-                                                        <!--<dropdown-multiselect-->
-                                                                <!--[(ngModel)]="locations" [dropdownConfig]="options">-->
-                                                            <!--<option>All</option>-->
-                                                        <!--</dropdown-multiselect>-->
+                                                        <dropdown-multiselect
+                                                                [(ngModel)]="locations" [dropdownConfig]="options">
+                                                            <option>All</option>
+                                                        </dropdown-multiselect>
 
-                                                        <p-multiSelect [options]="locations" [(ngModel)]="selectedCities1"></p-multiSelect>
+                                                        <!--<select2 class="dis-inline"[options]="locations" [(ngModel)]="optionSelected" (onSelect)="onSelect($event)" multiple></select2>-->
+                                                        <!--<p-multiSelect [options]="locations" [(ngModel)]="selectedCities1"></p-multiSelect>-->
                                                     </li>
                                                     <li>
                                                         <span class="label-datepicker pr15 dis-inline font-13">Class Name / ID</span>
@@ -626,15 +627,67 @@
                                             <p class="linkUrl">
                                             <a *ngFor="let link of list.links" [href]="link.linkUrl" class="link-click" target="_blank"> {{link.linkUrl}}</a>
                                             </p>
-                                            <div *ngFor="let image of list.images">
+                                            <div *ngFor="let image of list.images;" style="width:350px;">
                                                 <img class="max-width522 max-height-232px obj-fit-cover" [src]="image" src-fallback="" *ngIf="image.slice(5,10) == 'image'"  width="350" height="200">
                                                 <!--class="max-width522 max-height-232px obj-fit-cover"-->
-                                                <div style="    width:350px;" *ngIf="image.slice(5,10) == 'video'">
-                                                <video  #video controls *ngIf="image.slice(5,10) == 'video'" width="350" height="200" class="video" style="position: relative;" (click)="playPause(video)">
-                                                    <source [src]="image" type="video/mp4">
-                                                    <source [src]="image" type="video/ogg">
-                                                </video>
-                                                    <div> <button style="position: absolute;  top: 50%; bottom:50%;" class="icon-pos" *ngIf="image.slice(5,10) == 'video'" (click)="playPause(video)">Play</button></div>
+                                                <div *ngIf="image.slice(5,10) == 'video'">
+                                                <!--<video  #video-->
+                                                        <!--*ngIf="image.slice(5,10) == 'video'"-->
+                                                        <!--id="myvideo"-->
+                                                        <!--width="350"-->
+                                                        <!--height="200"-->
+                                                        <!--style="position: relative;"-->
+                                                        <!--(click)="playPause(video)"-->
+                                                        <!--(mouseenter)="hover(video, 'enter')"-->
+                                                        <!--(mouseleave)="hover(video, 'leave')" >-->
+                                                    <!--<source [src]="image" type="video/mp4">-->
+                                                    <!--&lt;!&ndash;<source [src]="image" type="video/ogg">&ndash;&gt;-->
+                                                <!--</video>-->
+                                                    <!--<div class="icon-pos icon-color" style="position: absolute;left:50%; right:50%;top: 50%; bottom:50%; color: red">-->
+                                                    <!--<span class="glyphicon glyphicon-play-circle "  ></span>-->
+                                                    <!--</div>-->
+                                                    {{index}}
+                                                    <div class="video-thumbnail video-thumnail-hidden video-thumbnail-{{feedIndex}}">
+                                                        <video #video alt="Video thumbnail" width="376" id="myvideo-{{feedIndex}}" (click)="playPause(video,feedIndex)" (mouseenter)="hover(video, 'enter',feedIndex)" (mouseleave)="hover(video, 'leave',feedIndex)">
+                                                            <source [src]="image" type="video/mp4">
+                                                        </video>
+                                                    </div>
+
+                                                    <!--<vg-player style="width:400px;">-->
+                                                        <!--<vg-overlay-play></vg-overlay-play>-->
+                                                        <!--<vg-buffering></vg-buffering>-->
+
+                                                        <!--<vg-scrub-bar>-->
+                                                            <!--<vg-scrub-bar-current-time></vg-scrub-bar-current-time>-->
+                                                            <!--<vg-scrub-bar-buffering-time></vg-scrub-bar-buffering-time>-->
+                                                        <!--</vg-scrub-bar>-->
+
+                                                        <!--<vg-controls>-->
+                                                            <!--<vg-play-pause></vg-play-pause>-->
+                                                            <!--<vg-playback-button></vg-playback-button>-->
+
+                                                            <!--<vg-time-display vgProperty="current" vgFormat="mm:ss"></vg-time-display>-->
+
+                                                            <!--<vg-scrub-bar style="pointer-events: none;"></vg-scrub-bar>-->
+
+                                                            <!--<vg-time-display vgProperty="left" vgFormat="mm:ss"></vg-time-display>-->
+                                                            <!--<vg-time-display vgProperty="total" vgFormat="mm:ss"></vg-time-display>-->
+
+                                                            <!--<vg-track-selector></vg-track-selector>-->
+                                                            <!--<vg-mute></vg-mute>-->
+                                                            <!--<vg-volume></vg-volume>-->
+
+                                                            <!--<vg-fullscreen></vg-fullscreen>-->
+                                                        <!--</vg-controls>-->
+                                                        <!--<video [vgMedia]="media" #media id="singleVideo" preload="auto" crossorigin>-->
+                                                            <!--<source src="http://static.videogular.com/assets/videos/videogular.mp4" type="video/mp4">-->
+                                                            <!--<source src="http://static.videogular.com/assets/videos/videogular.ogg" type="video/ogg">-->
+                                                            <!--<source src="http://static.videogular.com/assets/videos/videogular.webm" type="video/webm">-->
+
+                                                            <!--<track kind="subtitles" label="English" src="http://static.videogular.com/assets/subs/pale-blue-dot.vtt" srclang="en" default>-->
+                                                            <!--<track kind="subtitles" label="Español" src="http://static.videogular.com/assets/subs/pale-blue-dot-es.vtt" srclang="es">-->
+                                                        <!--</video>-->
+                                                    <!--</vg-player>-->
                                                 </div>
                                             </div>
                                         </div>

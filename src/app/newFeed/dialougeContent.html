@@ -31,13 +31,13 @@
                                     <div class="mtb15 pos-rel width100" *ngIf="newFeedData.images.length > 0">
                                         <div class="dis-inline-blk pr15 pos-rel " *ngFor="let img of newFeedData.images;  let i = index"  [ngClass]="i > 0 ? 'pl15' : ''">
                                             <span class="pos-absolute rit-0px cursorPt miconcloseX" (click)="removeImg(i)"></span>
-                                            <img [src]="img" class="brdr-rds-5 obj-fit-cover vrt-align" *ngIf="img.slice(5,10) == 'image'" height="100" width="100">
-                                            <!--<img [src]="img" class="height76px width76px brdr-rds-5 obj-fit-cover">-->
-                                            <video class="brdr-rds-5 obj-fit-cover" style="position:relative;" *ngIf="img.slice(5,10) == 'video'" width="100" height="100">
-                                                <source [src]="img" type="video/mp4">
-                                                <source [src]="img" type="video/ogg">
-                                            </video>
-                                            <span class="glyphicon glyphicon-play-circle" *ngIf="img.slice(5,10) == 'video'" style="top:50%;bottom: 50%; right: 50%;left: 50%"></span>
+                                            <img [src]="img" class="brdr-rds-5 obj-fit-cover " *ngIf="img.slice(5,10) == 'image'" height="100" width="100">
+                                            <!--<img [src]="img" class="height76px width76px brdr-rds-5 obj-fit-cover brdr-rds-5 obj-fit-cover  (click)="playPause(video)" (mouseenter)="hover(video, 'enter')" (mouseleave)="hover(video, 'leave')"">-->
+                                            <div class="video-thumbnail video-thumnail-hidden" *ngIf="img.slice(5,10) == 'video'">
+                                                <video class="brdr-rds-5 obj-fit-cover "#video alt="Video thumbnail" width="100" height="100" id="myvideo"  (click)="playPause(video)" (mouseenter)="hover(video, 'enter')" (mouseleave)="hover(video, 'leave')">
+                                                    <source [src]="img" type="video/mp4">
+                                                </video>
+                                            </div>
                                         </div>
                                         <div class="dis-inline-blk pr15" *ngFor="let img of newFeedData.links">
 

@@ -56,6 +56,7 @@ export class NewFeedModel  {
 @Component({
     selector: 'dialog-overview-example-dialog',
     templateUrl: 'dialougeContent.html',
+    styleUrls: ["newFeedDialogue.scss"]
 })
 
 export class NewFeedComponent {
@@ -70,7 +71,7 @@ export class NewFeedComponent {
     listArr : any = [];
     alreadySelectedItems : any;
     urlArr : any;
-    uploadFileTypeimg: any =  ["jpg","gif","bmp","png","jpeg","mp4", "avi"];
+    uploadFileType: any =  ["jpg","gif","bmp","png","jpeg","mp4", "avi"];
     //uploadFileTypevideo:any = ["mp4", "avi"]
     fileSizes: any = [5, 30];
     loginUser :any = JSON.parse(localStorage.getItem('myprofile'));
@@ -242,5 +243,23 @@ export class NewFeedComponent {
     removeImg(idx){
         this.newFeedData.images.splice(idx,1);
     }
+    playPause(event): void {
+        if(event.paused){
+            event.play();
+            $('.video-thumbnail').removeClass('video-thumnail-hidden');
+        }else{
+            event.pause();
+            $('.video-thumbnail').addClass('video-thumnail-hidden');
+        }
+    }
+    hover(event,value): void{
+        event.addEventListener('ended', myHandler, false);
+        function myHandler(e){
+            if($('#myvideo').hasClass('video-thumnail-hidden')){
 
+            }else{
+                $('#myvideo').addClass('video-thumnail-hidden');
+            }
+        }
+    }
 }

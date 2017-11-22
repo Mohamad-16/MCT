@@ -1,33 +1,101 @@
-@media (min-width: 555px) {
-  .icon-pos{
-    right:90%;
-    left:10%;
+
+////@media (min-width: 555px) {
+////  .icon-pos{
+////    position: absolute;
+////    top: 50%;
+////    bottom:50%;
+////    right:54%;
+////    left:46%;
+////  }
+////}
+//
+//@media (min-width: 576px) {
+//  .icon-pos{
+//    position: absolute;
+//    top: 50%;
+//    bottom:50%;
+//    right:53%;
+//    left:47%;
+//  }
+//
+//}
+//// Medium devices (tablets, 768px and up)
+//@media (min-width: 768px) {
+//  .icon-pos{
+//    position: absolute;
+//    top: 50%;
+//    bottom:50%;
+//    right:62%;
+//    left:38%;
+//  }
+//}
+//// Large devices (desktops, 992px and up)
+//@media (min-width: 992px) {
+//  .icon-pos{
+//    position: absolute;
+//    top: 50%;
+//    bottom:50%;
+//    right:90%;
+//    left:33%;
+//  }
+//}
+//// Extra large devices (large desktops, 1200px and up)
+//@media (min-width: 1200px) {
+//  .icon-pos{
+//    position: absolute;
+//    top: 50%;
+//    bottom:50%;
+//    right:72%;
+//    left:28%;
+//  }
+//}
+//.icon-color{
+//  color: #ffffff;
+//}
+.video-thumbnail {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  //margin: 30px;
+
+
+  &:hover:before {
+    color: #eee;
   }
 }
-@media (min-width: 536px) {
-
-
+.video-thumnail-hidden{
+  &:before {
+    position:absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    -webkit-transform: translate(-50%, -50%);
+    content: "\f01d";
+    font-family: FontAwesome;
+    font-size: 50px;
+    color: #fff;
+    opacity: .8;
+    text-shadow: 0px 0px 30px rgba(0, 0, 0, 0.5);
+  }
 }
-@media (min-width: 576px) {
-
-
-}
-// Medium devices (tablets, 768px and up)
-@media (min-width: 768px) {
-
-}
-// Large devices (desktops, 992px and up)
-@media (min-width: 992px) {
-
-}
-// Extra large devices (large desktops, 1200px and up)
-@media (min-width: 1200px) {
-
-}
-@media (min-width: 1600px) {
-
-}
-
+//@media (min-width: 1600px) {
+//  .icon-pos{
+//    position: absolute;
+//    top: 50%;
+//    bottom:50%;
+//    right:81%;
+//    left:19%;
+//  }
+//}
+//@media(min-width: 1900px){
+//  .icon-pos{
+//    position: absolute;
+//    top: 50%;
+//    bottom:50%;
+//    right:84%;
+//    left:16%;
+//  }
+//}
 .chart-label-green {
   color: #7ee4d6
 }

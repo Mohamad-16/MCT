@@ -13,8 +13,12 @@ import { DashboardComponent } from './dashboard.component';
 import { DashboardRoutes } from './dashboard.routing';
 import { MomentModule } from 'angular2-moment';
 import { DropdownMultiselectModule } from 'ng2-dropdown-multiselect';
+import {VgCoreModule} from 'videogular2/core';
+import {VgControlsModule} from 'videogular2/controls';
+import {VgOverlayPlayModule} from 'videogular2/overlay-play';
+import {VgBufferingModule} from 'videogular2/buffering';
+import {Select2Component} from 'angular-select2-component';
 //import { Autosize } from 'angular2-autosize';
-import {MultiSelectModule} from 'primeng/primeng';
 
 @NgModule({
   imports: [
@@ -33,9 +37,14 @@ import {MultiSelectModule} from 'primeng/primeng';
       DropdownMultiselectModule,
     DatepickerModule,
     FormsModule,
-      MomentModule, MultiSelectModule
+      MomentModule,
+      VgCoreModule,
+      VgControlsModule,
+      VgOverlayPlayModule,
+      VgBufferingModule
   ],
   declarations: [ DashboardComponent,
+      Select2Component
 //      Autosize
 ]
 })

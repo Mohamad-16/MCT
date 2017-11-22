@@ -8,7 +8,6 @@ import {MapService} from '../services/errMapServices/errMapService';
 import {SharedDataService} from '../services/sharedDataService';
 import * as _ from 'underscore';
 import { IDropdownItem, IMultiselectConfig } from 'ng2-dropdown-multiselect';
-import {SelectItem} from 'primeng/primeng';
 interface city{
 
     name: string,
@@ -22,7 +21,7 @@ interface city{
 export class DashboardComponent {
 
   rows = [];
-    errorMap : any;
+  errorMap : any;
   feedListDate : any = [];
   pollListDate : any = [];
   selectedTabIndx : number = 0;
@@ -107,31 +106,27 @@ export class DashboardComponent {
     this.fetch((data) => { this.rows = data; });
 
       /* modified Hareesh */
-      this.locations = [
-          {label:'New York', value:{id:1, name: 'New York', code: 'NY'}},
-          {label:'Rome', value:{id:2, name: 'Rome', code: 'RM'}},
-          {label:'London', value:{id:3, name: 'London', code: 'LDN'}},
-          {label:'Istanbul', value:{id:4, name: 'Istanbul', code: 'IST'}},
-          {label:'Paris', value:{id:5, name: 'Paris', code: 'PRS'}}
+
+          this.locations = [
+              {
+                  id: "MB",
+                  label: 'Melbournce',
+                  selected: false,
+                  text: "Melbournce"
+                  // , // optional
+                  // color: '#336699' // optional
+              },
+              {
+                  id: "SD",
+                  label: 'Sydney',
+                  selected: false,
+                  text: "Sydney"
+                  // , // optional
+                  // color: '#336699' // optional
+              }
+
+
       ];
-      //     this.locations = [
-      //         {
-      //             id: "MB",
-      //             label: 'Melbournce',
-      //             selected: false
-      //             // , // optional
-      //             // color: '#336699' // optional
-      //         },
-      //         {
-      //             id: "SD",
-      //             label: 'Sydney',
-      //             selected: false
-      //             // , // optional
-      //             // color: '#336699' // optional
-      //         }
-      //
-      //
-      // ];
 /* modified Hareesh */
       this.options = {
           allSelected: false,
@@ -343,11 +338,60 @@ export class DashboardComponent {
         // }
         this.sharedDataService.set(1);
     }
-    playPause(event): void {
+    /*
+         event properties modification below two function
+         It's handles the all feed in play and pause
+     */
+    playPause(event,feedInd): void {
+        var eventClass = ".video-thumbnail-"+feedInd;
+        console.log($(eventClass))
         if(event.paused){
             event.play();
+            $(eventClass).removeClass('video-thumnail-hidden');
         }else{
             event.pause();
+            $(eventClass).addClass('video-thumnail-hidden');
         }
     }
+
+    hover(event,value,feedInd): void{
+        var eventClass = ".video-thumbnail-"+feedInd;
+        var eventId ="#myvideo-"+feedInd;
+        if(event.paused){
+            $(eventClass).addClass('video-thumnail-hidden');
+        }else{
+            $(eventClass).removeClass('video-thumnail-hidden');
+        }
+         if(value == 'enter') {
+             $(eventId).prop("controls", true);
+        }else{
+             $(eventId).prop("controls", false);
+         }
+         event.addEventListener('ended', myHandler, false);
+         function myHandler(e){
+             if($(eventClass).hasClass('video-thumnail-hidden')){
+
+             }else{
+                 $(eventClass).addClass('video-thumnail-hidden');
+             }
+         }
+         // event.addEventListener('paused',pauseHanlder,false);
+         // function pauseHanlder(e){
+         //     //console.log("Paused");
+         //     if(event.paused){
+         //
+         //     }else{
+         //         $(eventClass).addClass('video-thumnail-hidden');
+         //     }
+         // }
+    }
+    optionSelected: any;
+    select2Options = {
+        'multiple': true
+    }
+    onSelect(event): void {
+        console.log(event);
+        console.log(this.optionSelected);
+    }
+
 }

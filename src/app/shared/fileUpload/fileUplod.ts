@@ -24,10 +24,14 @@ export class fileUpload1  {
 
     changeListner(event){
       //  console.log('event changeee...', event);
+        console.log(this.filetypes);
         if(typeof this.filetypes != 'undefined' && this.filetypes.length > 0) {
             var ext = this.getExtension(event.target.files[0].name);
             var fileType = event.target.files[0].type;
             var fileSize = event.target.files[0].size / 1048576;
+            console.log(ext);
+            console.log(fileType);
+            console.log("fileSize",fileSize);
             // console.log(ext);
             // console.log(fileSize);
             // console.log(fileType);
