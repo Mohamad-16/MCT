@@ -14,6 +14,7 @@ import { DashboardRoutes } from './dashboard.routing';
 import { MomentModule } from 'angular2-moment';
 import { DropdownMultiselectModule } from 'ng2-dropdown-multiselect';
 //import { Autosize } from 'angular2-autosize';
+import {MultiSelectModule} from 'primeng/primeng';
 
 @NgModule({
   imports: [
@@ -32,7 +33,7 @@ import { DropdownMultiselectModule } from 'ng2-dropdown-multiselect';
       DropdownMultiselectModule,
     DatepickerModule,
     FormsModule,
-      MomentModule
+      MomentModule, MultiSelectModule
   ],
   declarations: [ DashboardComponent,
 //      Autosize

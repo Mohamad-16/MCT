@@ -33,10 +33,11 @@
                                             <span class="pos-absolute rit-0px cursorPt miconcloseX" (click)="removeImg(i)"></span>
                                             <img [src]="img" class="brdr-rds-5 obj-fit-cover vrt-align" *ngIf="img.slice(5,10) == 'image'" height="100" width="100">
                                             <!--<img [src]="img" class="height76px width76px brdr-rds-5 obj-fit-cover">-->
-                                            <video class="brdr-rds-5 obj-fit-cover"controls *ngIf="img.slice(5,10) == 'video'" width="100" height="100">
+                                            <video class="brdr-rds-5 obj-fit-cover" style="position:relative;" *ngIf="img.slice(5,10) == 'video'" width="100" height="100">
                                                 <source [src]="img" type="video/mp4">
                                                 <source [src]="img" type="video/ogg">
                                             </video>
+                                            <span class="glyphicon glyphicon-play-circle" *ngIf="img.slice(5,10) == 'video'" style="top:50%;bottom: 50%; right: 50%;left: 50%"></span>
                                         </div>
                                         <div class="dis-inline-blk pr15" *ngFor="let img of newFeedData.links">
 

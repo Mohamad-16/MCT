@@ -1,3 +1,7 @@
+@media (min-width: 555px) {
+  .icon-pos {
+    right: 90%;
+    left: 10%; } }
 .chart-label-green {
   color: #7ee4d6; }
 
@@ -145,5 +149,8 @@
 
 .bg-header-detail {
   background-color: #ffffff !important; }
+
+:host /deep/ .vrt-align {
+  vertical-align: 0px !important; }
 
 /*# sourceMappingURL=dashboard.component.css.map */

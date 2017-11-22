@@ -295,10 +295,13 @@
                                                             <option>Melbourne</option>
                                                             <option>Sydney</option>
                                                         </select> -->
-                                                        <dropdown-multiselect
-                                                                [(ngModel)]="locations" [dropdownConfig]="options">
-                                                            <option>All</option>
-                                                        </dropdown-multiselect>
+
+                                                        <!--<dropdown-multiselect-->
+                                                                <!--[(ngModel)]="locations" [dropdownConfig]="options">-->
+                                                            <!--<option>All</option>-->
+                                                        <!--</dropdown-multiselect>-->
+
+                                                        <p-multiSelect [options]="locations" [(ngModel)]="selectedCities1"></p-multiSelect>
                                                     </li>
                                                     <li>
                                                         <span class="label-datepicker pr15 dis-inline font-13">Class Name / ID</span>
@@ -626,12 +629,13 @@
                                             <div *ngFor="let image of list.images">
                                                 <img class="max-width522 max-height-232px obj-fit-cover" [src]="image" src-fallback="" *ngIf="image.slice(5,10) == 'image'"  width="350" height="200">
                                                 <!--class="max-width522 max-height-232px obj-fit-cover"-->
-
+                                                <div style="    width:350px;" *ngIf="image.slice(5,10) == 'video'">
                                                 <video  #video controls *ngIf="image.slice(5,10) == 'video'" width="350" height="200" class="video" style="position: relative;" (click)="playPause(video)">
                                                     <source [src]="image" type="video/mp4">
                                                     <source [src]="image" type="video/ogg">
                                                 </video>
-                                                <button style="position: absolute; right: 85%; left:15%; top: 50%; bottom:50%;" *ngIf="image.slice(5,10) == 'video'" (click)="playPause(video)">Play</button>
+                                                    <div> <button style="position: absolute;  top: 50%; bottom:50%;" class="icon-pos" *ngIf="image.slice(5,10) == 'video'" (click)="playPause(video)">Play</button></div>
+                                                </div>
                                             </div>
                                         </div>
                                         <!-- comment starts-->

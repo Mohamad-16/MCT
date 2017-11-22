@@ -8,8 +8,12 @@ import {MapService} from '../services/errMapServices/errMapService';
 import {SharedDataService} from '../services/sharedDataService';
 import * as _ from 'underscore';
 import { IDropdownItem, IMultiselectConfig } from 'ng2-dropdown-multiselect';
+import {SelectItem} from 'primeng/primeng';
+interface city{
 
-
+    name: string,
+    city: string
+}
 @Component({
   selector: 'app-dashboard',
   templateUrl: './dashboard.component.html',
@@ -103,24 +107,31 @@ export class DashboardComponent {
     this.fetch((data) => { this.rows = data; });
 
       /* modified Hareesh */
-          this.locations = [
-              {
-                  id: "MB",
-                  label: 'Melbournce',
-                  selected: false
-                  // , // optional
-                  // color: '#336699' // optional
-              },
-              {
-                  id: "SD",
-                  label: 'Sydney',
-                  selected: false
-                  // , // optional
-                  // color: '#336699' // optional
-              }
-
-
+      this.locations = [
+          {label:'New York', value:{id:1, name: 'New York', code: 'NY'}},
+          {label:'Rome', value:{id:2, name: 'Rome', code: 'RM'}},
+          {label:'London', value:{id:3, name: 'London', code: 'LDN'}},
+          {label:'Istanbul', value:{id:4, name: 'Istanbul', code: 'IST'}},
+          {label:'Paris', value:{id:5, name: 'Paris', code: 'PRS'}}
       ];
+      //     this.locations = [
+      //         {
+      //             id: "MB",
+      //             label: 'Melbournce',
+      //             selected: false
+      //             // , // optional
+      //             // color: '#336699' // optional
+      //         },
+      //         {
+      //             id: "SD",
+      //             label: 'Sydney',
+      //             selected: false
+      //             // , // optional
+      //             // color: '#336699' // optional
+      //         }
+      //
+      //
+      // ];
 /* modified Hareesh */
       this.options = {
           allSelected: false,

@@ -1,40 +1,32 @@
-//@media (min-width: 576px) {
-//  .my-textarea{
-//    width: 83%;
-//  }
-//  .my-p{
-//    width: 17%;
-//  }
-//
-//}
-//// Medium devices (tablets, 768px and up)
-//@media (min-width: 768px) {
-//  .my-textarea{
-//    width: 88%;
-//  }
-//  .my-p{
-//    width: 12%;
-//  }
-//}
-//// Large devices (desktops, 992px and up)
-//@media (min-width: 992px) {
-//  .my-textarea{
-//    width: 88%;
-//  }
-//  .my-p{
-//    width: 12%;
-//  }
-//
-//}
-//// Extra large devices (large desktops, 1200px and up)
-//@media (min-width: 1200px) {
-//  .my-textarea{
-//    width: 90%;
-//  }
-//  .my-p{
-//    width: 10%;
-//  }
-//}
+@media (min-width: 555px) {
+  .icon-pos{
+    right:90%;
+    left:10%;
+  }
+}
+@media (min-width: 536px) {
+
+
+}
+@media (min-width: 576px) {
+
+
+}
+// Medium devices (tablets, 768px and up)
+@media (min-width: 768px) {
+
+}
+// Large devices (desktops, 992px and up)
+@media (min-width: 992px) {
+
+}
+// Extra large devices (large desktops, 1200px and up)
+@media (min-width: 1200px) {
+
+}
+@media (min-width: 1600px) {
+
+}
 
 .chart-label-green {
   color: #7ee4d6
