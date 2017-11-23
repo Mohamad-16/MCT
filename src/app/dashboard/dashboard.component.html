@@ -740,7 +740,7 @@
                                                     <div class="dis-table-cell font-13 pl10 clr-blck-opcty087">
                                                         <p class=" mb5 opacity-87 clr-primary text-trans-capatlize">{{clist.name}} {{clist.lname}} </p>
                                                         <p class="mb5" *ngIf="clist.content">{{clist.content}} </p>
-                                                        <img [src]="clist.image" *ngIf="clist.image">
+                                                        <img [src]="clist.image" *ngIf="clist.image" class="max-min-prop-img">
                                                         <p class="clr-00-Opcty4 mb5">{{clist.cDate | timeForamter : 'dateTime'}} </p>
                                                     </div>
                                                 </div>
