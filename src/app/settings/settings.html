@@ -380,7 +380,7 @@
                                 <!-- || selectedTabIndx == 0 -->
                                <!-- <md-icon role="img" class="material-icons mat-icon" aria-label="search">search</md-icon>
                                 <input type="text"   class="form-control dark_input" placeholder="Search" /> -->
-                                <input type="text" class="form-control search-width" placeholder="Type Link" >
+                                <input type="text" class="form-control search-width" [placeholder]="placeholder[selectedTabIndx]" >
                                 <button class="exportBtn">SEARCH</button>
                             </div>
                         </div>
@@ -449,7 +449,7 @@
                             (page)="onChange($event)"
 
                     >
-                        <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList"  [resizeable]="false" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)">
+                        <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 200" [ngClass]="list.deleteAction? float-right : false" *ngFor="let list of columnList"  [resizeable]="false" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)">
                             <!-- Modified -->
                             <ng-template ngx-datatable-header-template let-value="value" let-allRowsSelected="allRowsSelected" let-selectFn="selectFn" *ngIf=" list?.key == 'checkbox'">
                                 <!--list?.key != 'deleteAction' && list?.key != 'sharedStatus' && list?.key != 'cDate' && -->

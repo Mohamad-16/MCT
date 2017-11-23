@@ -628,7 +628,7 @@
                                             <a *ngFor="let link of list.links" [href]="link.linkUrl" class="link-click" target="_blank"> {{link.linkUrl}}</a>
                                             </p>
                                             <div *ngFor="let image of list.images;" style="width:350px;">
-                                                <img class="max-width522 max-height-232px obj-fit-cover" [src]="image" src-fallback="" *ngIf="image.slice(5,10) == 'image'"  width="350" height="200">
+                                                <img class="max-width522 max-height-232px obj-fit-cover" [src]="image" src-fallback="" *ngIf="image.slice(5,10) == 'image'"  width="376" height="200">
                                                 <!--class="max-width522 max-height-232px obj-fit-cover"-->
                                                 <div *ngIf="image.slice(5,10) == 'video'">
                                                 <!--<video  #video-->
@@ -648,7 +648,7 @@
                                                     <!--</div>-->
                                                     {{index}}
                                                     <div class="video-thumbnail video-thumnail-hidden video-thumbnail-{{feedIndex}}">
-                                                        <video #video alt="Video thumbnail" width="376" id="myvideo-{{feedIndex}}" (click)="playPause(video,feedIndex)" (mouseenter)="hover(video, 'enter',feedIndex)" (mouseleave)="hover(video, 'leave',feedIndex)">
+                                                        <video #video alt="Video thumbnail" width="376" height="200" id="myvideo-{{feedIndex}}" (click)="playPause(video,feedIndex)" (mouseenter)="hover(video, 'enter',feedIndex)" (mouseleave)="hover(video, 'leave',feedIndex)">
                                                             <source [src]="image" type="video/mp4">
                                                         </video>
                                                     </div>

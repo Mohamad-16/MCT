@@ -104,6 +104,13 @@ export class SettingComponent {
             ]
         }
     };
+    placeholder: any = [
+        "Type Location",
+        "Type Documenent",
+        "Type Music",
+        "",
+        "Type Link"
+    ]
 
     @ViewChild('sidemenus') sidemenus;
 
@@ -215,7 +222,7 @@ export class SettingComponent {
                         label: 'Created On',
                         key:'cDate',
                         // Modified
-                        width : 200
+                        width : 300
                     },
                     {
                         label: 'Action',
@@ -246,7 +253,7 @@ export class SettingComponent {
                     {
                         label: 'File Name',
                         key:'fileName',
-                        width: 200
+                        width: 250
                     },
                     {
                         label: 'Club share status',
@@ -284,7 +291,7 @@ export class SettingComponent {
                     {
                         label: 'File Name',
                         key:'fileName',
-                        width: 200
+                        width: 250
                     },
                     {
                         label: 'Club share status',
@@ -319,12 +326,12 @@ export class SettingComponent {
                     {
                         label: 'Title',
                         key:'title',
-                        width : 250
+                        width : 350
                     },
                     {
                         label: 'Your Link',
                         key:'yourLink',
-                         width: 380
+                         width: 400
                         // width: 450
                     },
                     {

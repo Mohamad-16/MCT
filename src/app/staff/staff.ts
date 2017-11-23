@@ -31,6 +31,7 @@ export class StaffComponent {
     loading: boolean = false;
     currentPage : number = 0;
     setValueDialogue: object;
+    dowloaded: string = "To be downloaded"
 
 
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;

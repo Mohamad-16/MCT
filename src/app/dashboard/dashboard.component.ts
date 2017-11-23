@@ -346,6 +346,12 @@ export class DashboardComponent {
         var eventClass = ".video-thumbnail-"+feedInd;
         console.log($(eventClass))
         if(event.paused){
+            $('video').each(function () {
+                console.log(this);
+                this.pause();
+                this.currentTime = 0;
+            });
+
             event.play();
             $(eventClass).removeClass('video-thumnail-hidden');
         }else{
@@ -368,22 +374,13 @@ export class DashboardComponent {
              $(eventId).prop("controls", false);
          }
          event.addEventListener('ended', myHandler, false);
-         function myHandler(e){
-             if($(eventClass).hasClass('video-thumnail-hidden')){
+         function myHandler(e) {
+             if ($(eventClass).hasClass('video-thumnail-hidden')) {
 
-             }else{
+             } else {
                  $(eventClass).addClass('video-thumnail-hidden');
              }
          }
-         // event.addEventListener('paused',pauseHanlder,false);
-         // function pauseHanlder(e){
-         //     //console.log("Paused");
-         //     if(event.paused){
-         //
-         //     }else{
-         //         $(eventClass).addClass('video-thumnail-hidden');
-         //     }
-         // }
     }
     optionSelected: any;
     select2Options = {
