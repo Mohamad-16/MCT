@@ -6,8 +6,6 @@ import {REGEX} from "../services/regx.service";
 import {JazzDialogComponent} from "../shared/export/exportDialogue";
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import * as $ from "jquery";
-//import {AbsenceReqModel , ApprovRejComponent} from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
-//import {NewFamilyModel , NewFamilyModelDialoueComponet} from "../shared/newFamily/newFamilyDialouge";
 import { AbsenceReqModel, ApprovRejComponent} from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
 import { NewFamilyModel, NewFamilyModelDialoueComponet } from "../shared/newFamily/newFamilyDialouge";
 
@@ -31,7 +29,7 @@ export class StaffComponent {
     loading: boolean = false;
     currentPage : number = 0;
     setValueDialogue: object;
-    dowloaded: string = "To be downloaded"
+    dowloaded: string = "To b"
 
 
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
@@ -322,8 +320,9 @@ export class StaffComponent {
     /*
         click view More button
      */
-    viewMore(obj: object) {
-        //console.log(obj);
+    viewMore(obj) {
+
+        console.log(obj);
         this.setValueDialogue = {};
         this.setValueDialogue = obj;
         console.log(this.absenceReqModel);

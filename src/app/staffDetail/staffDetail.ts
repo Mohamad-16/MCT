@@ -510,5 +510,8 @@ export class StaffDetailComponent {
     ngAfterViewInit(){
         $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-5"></span>');
     }
+    dateFilter(datePosition:string): void {
+        console.log(datePosition);
+    }
 }
 

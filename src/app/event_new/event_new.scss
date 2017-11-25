@@ -33,7 +33,6 @@
   }
 }
 
-
 //.locationList
 //{
 //  .chips {
@@ -92,6 +91,9 @@
     border-bottom: 0px !important;
   }
 }
+.bg-col-9999ff{
+  background-color: rgba(153,153,255, 0.1);
+}
 
 .miconcloseX:before {
   opacity: 0.7;
@@ -111,4 +113,28 @@
   font-family: Helvetica;
   font-size: 0.875rem;
   font-weight: 400;
+}
+.brdr-rgt-black{
+  border-right: 1px solid rgba(0,0,0,.1);
+}
+
+.text-color-9999ff{
+  color: #9999ff;
+}
+.btn-st-view{
+  width: 69px;
+  font-size: 12px;
+  border-radius: 5px;
+  background-color: rgba(255, 255, 255, 0.4);
+  padding-bottom: 6px;
+  padding-top: 6px;
+  float : right;
+}
+
+.line-to-time{
+  border-left: 1px solid #1b1919;
+  height: 28px;
+}
+.bottom-radius-15px{
+  border-bottom-left-radius: 15px; border-bottom-right-radius: 15px;
 }

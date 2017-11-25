@@ -309,7 +309,12 @@ i.fa {
 .ml15{
   margin-left: 15px !important;
 }
-
+.mrb15px{
+  margin-bottom: 15px  !important;
+}
+.mar0px{
+  margin: 0px !important;
+}
 /*******************Padding Styles****************************/
 .padlr0{
   padding-right: 0px !important;
@@ -501,6 +506,9 @@ i.fa {
   padding-top: 20px !important;
   padding-bottom: 20px !important;
 }
+.padb20{
+  padding-top: 20px !important;
+}
 .ptb25{
   padding-top: 25px !important;
   padding-bottom: 25px !important;
@@ -600,7 +608,13 @@ i.fa {
 .pad-1-15 {
   padding: 1px 15px !important;
 }
-
+.pad2{
+  padding: 2px !important;
+}
+.ptb15-21px{
+  padding-top: 15px !important;
+  padding-bottom: 21px !important;
+}
 .txtCenter {
   text-align: center;
 }
@@ -655,11 +669,26 @@ i.fa {
 .width76px {
   width: 76px !important;
 }
+.width76p{
+  width: 76%;
+}
 .width120px {
   width: 120px !important;
 }
+.width160px{
+  width: 160px !important;
+}
 .width200px {
   width: 200px !important;
+}
+.width82P{
+  width: 82% !important;
+}
+.width90P{
+  width: 90% !important;
+}
+.width100P{
+  width: 100% !important;
 }
 .height6px {
   height: 6px !important;
@@ -672,6 +701,9 @@ i.fa {
 }
 .height11px {
   height: 11px !important;
+}
+.height15px {
+  height: 15px !important;
 }
 .height16px {
   height: 16px !important;
@@ -690,6 +722,9 @@ i.fa {
 }
 .height66px {
   height: 66px !important;
+}
+.height70px{
+  height: 70px !important;
 }
 .height76px {
   height: 76px !important;
@@ -1722,6 +1757,9 @@ input.datepicker__input {
 
 .blue-link {
   color: #40b9ff !important;
+  &:hover{
+    text-decoration: underline;
+  }
 }
 
 .link-click , .link-click:hover {
@@ -1897,7 +1935,7 @@ input.datepicker__input {
 }
 
 .dia-bg-color{
-  background-color: #a3a3ff;
+  background-color: #a3a3ff !important;
 }
 .btn-dia-cancel{
   background-color: #ffffff !important;
@@ -2095,3 +2133,18 @@ select{
 .bgc-bt{
   color: #9999ff;
 }
+
+/*
+  content hidden
+ */
+.hidden-content-letter{
+  width: 33px !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+material-datepicker.date-pick-pos .datepicker__calendar{
+  left: auto !important;
+  right: 0px;
+}
+

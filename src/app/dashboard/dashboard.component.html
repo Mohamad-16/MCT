@@ -393,7 +393,7 @@
                                     </div>
                                     <div class="col-md-12 brdr-rds-btm-10 brdr-black-1">
                                         <div class="row">
-                                            <div class="col-md-12 pad10 brdr-btm-black-1 brdr-0-lastChild" *ngFor="let list of data_dashboard.leaveReq">
+                                            <div class="col-md-12 pad10 brdr-btm-black-1 brdr-0-lastChild" *ngFor="let list of data_dashboard.leaveReq; let setindex = index">
                                                 <div class="dis-table width100">
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center " *ngIf="list.mediakey">
                                                         <img class="userImg" [src]="list.mediakey" >
@@ -402,7 +402,7 @@
                                                         <span class="lineH-4 text-trans-upper clr-fff">{{list.name | substringText : 0 : 1}} {{list.lname | substringText : 0 : 1}}</span>
                                                     </div>
                                                     <div class="dis-table-cell vAlign-middle pl10 font-13">
-                                                        <p class="clr-blck-opcty087 font-13 mtb0"><span class="blue-link pr5">{{list.id}}  </span> {{list.name}} {{list.lname}} </p>
+                                                        <p class="clr-blck-opcty087 font-13 mtb0"><a class="blue-link pr5" (click)="staffLeaveRequest(list, setindex)">{{list.id}}  </a> {{list.name}} {{list.lname}} </p>
                                                         <p class="clr-00-Opcty4 font-13 mtb0">{{list.time}}   </p>
                                                     </div>
                                                     <div class="dis-table-cell pull-right">
@@ -423,7 +423,7 @@
                                     <div class="col-md-12 brdr-rds-btm-10 brdr-black-1">
                                         <div class="row">
                                             <div class="col-md-12 brdr-btm-black-1">
-                                                <ul class="li-inline ptb15 plr0 mtb0">
+                                                <ul class="li-inline ptb15-21px plr0 mtb0">
                                                     <li>
                                                         <span class="label-datepicker pr15 dis-inline font-13">Show</span>
                                                         <select class="form-control-duplicate dis-inline">
@@ -442,8 +442,9 @@
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg" *ngIf="!list.mediakey">
                                                         <span class="lineH-4 text-trans-upper clr-fff">{{list.name | substringText : 0 : 1}} {{list.lname | substringText : 0 : 1}}</span>
                                                     </div>
+
                                                     <div class="dis-table-cell vAlign-middle pl10 font-13">
-                                                        <p class="clr-blck-opcty087 font-13 mtb0"><span class="blue-link pr5">{{list.id}}  </span>  {{list.name}} {{list.lname}} </p>
+                                                        <p class="clr-blck-opcty087 font-13 mtb0"><a class="blue-link pr5" (click)="userPendingRequest(list)">{{list.id}}  </a>  {{list.name}} {{list.lname}} </p>
                                                         <p class="clr-00-Opcty4 font-13 mtb0">{{list.role}}   </p>
                                                     </div>
                                                     <div class="dis-table-cell pull-right">
@@ -470,7 +471,7 @@
                                                     <img class="eventIcon" src="../../assets/cheerTribeImages/eventIcon.png">
                                                 </div>
                                                 <div class="dis-table-cell vAlign-top font-13">
-                                                    <p class="clr-blck-opcty087 font-13 mtb0"> <span class="blue-link pr5">E456764  </span> The 22nd Aussie got Talent Show </p>
+                                                    <p class="clr-blck-opcty087 font-13 mtb0"> <a class="blue-link pr5" (click)="upComingEvent()">E018  </a> The 22nd Aussie got Talent Show </p>
                                                     <p class="clr-00-Opcty4 font-13 mtb0">Victoria Stadium, Melbourne</p>
                                                     <p class="clr-00-Opcty4 font-13">21 Feb - 22 Feb</p>
                                                     <p class="tags">
@@ -509,7 +510,7 @@
                                                         <span class="lineH-4 text-trans-upper clr-fff">{{list.name | substringText : 0 : 1}} {{list.lname | substringText : 0 : 1}}</span>
                                                     </div>
                                                     <div class="dis-table-cell vAlign-middle pl10 font-13">
-                                                        <p class="clr-blck-opcty087 font-13 mtb0"><span class="blue-link pr5">{{list.id}}  </span>  {{list.name}} {{list.lname}} </p>
+                                                        <p class="clr-blck-opcty087 font-13 mtb0"><a class="blue-link pr5" (click)="deactivationRequest(list)">{{list.id}}  </a>  {{list.name}} {{list.lname}} </p>
                                                         <p class="clr-00-Opcty4 font-13 mtb0">{{list.role}}   </p>
                                                     </div>
                                                     <div class="dis-table-cell pull-right">
@@ -885,4 +886,5 @@
             </div>
         </div>
     </div>
+            <approveReject_absenceReq_c></approveReject_absenceReq_c>
 </div>

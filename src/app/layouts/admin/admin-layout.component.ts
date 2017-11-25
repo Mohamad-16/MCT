@@ -27,6 +27,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   root = 'ltr';
   sideMenuItems: any;
   tempMenuArr:any;
+  locationName: string = "All Club";
 
   @ViewChild('sidemenu') sidemenu;
 
@@ -42,11 +43,16 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
           //console.log(val);
 
       });
-
+      if(!localStorage.getItem('locationName')) {
+          localStorage.setItem('locationName', this.locationName);
+      }
   }
 
   ngOnInit(): void {
-
+    if(localStorage.getItem('locationName')){
+      this.locationName = localStorage.getItem('locationName');
+    }
+    console.log(this.locationName);
     const elemSidebar = <HTMLElement>document.querySelector('.app-inner > .sidebar-panel');
     const elemContent = <HTMLElement>document.querySelector('.app-inner > .mat-sidenav-content');
 
@@ -132,7 +138,10 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     localStorage.clear();
     this.router.navigate(['']);
   }
-
+  changeLocation(changedLocactionName: any){
+    this.locationName = changedLocactionName;
+    localStorage.setItem('locationName',this.locationName);
+  }
     deactiveClass(name: string) {
       //console.log(this.url);
       //console.log(this.menuItems.getAll());

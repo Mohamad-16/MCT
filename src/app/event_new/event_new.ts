@@ -29,27 +29,47 @@ export class Event_newComponent {
     //
     docTypes : any = ['pdf' , 'PDF'];
     coverImgTypes :any = ["jpg","gif","bmp","png","jpeg"];
+    fileSizes : any = [5, 20]
     myaccord_status :any;
     coverImg : any;
     param : any;
     errorMap : any;
     mytime: Date = new Date();
     myDate = moment(new Date()).format('LT');
-
+    myDateTo = moment(new Date()).add(1000000, 'milliseconds').format('LT');
+    staffAddandance: any;
+    athletAttandance: any;
     arrowkeys: boolean = false;
-    publish: boolean = true;
+    publish: boolean = false;
+    staffAddanceView: any = [];
+    athletAttandanceView: any = [];
     @ViewChild(NewTeamModel) newTeamModel: NewTeamModel;
     @ViewChild(AddAthleteModel) newAthleteModel: AddAthleteModel;
     @ViewChild(AddCoachModel) newCoachModel: AddCoachModel;
     constructor(private location: Location, private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar){
         console.log(moment().format('LT') );
-        console.log(this.myDate);
+        $('.brdr-rgt-black-l2').removeClass('text-color-9999ff');
+        $('.brdr-rgt-black-r5').addClass('text-color-9999ff');
+        //this.staffAddanceView = this.staffAddandance.absent;
+        $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');
+        $('.brdr-rgt-black-r2').addClass('text-color-9999ff');
+        //this.athletAttandanceView = this.athletAttandance.absent;
     }
 
   ngOnInit(){
       setTimeout(()=>{
           $('.mat-list-item').removeClass('open');  // remoce active class
           $('.Calendar_state').addClass('open');// add open class
+          $('.brdr-rgt-black-l2').removeClass('text-color-9999ff');
+          $('.brdr-rgt-black-r5').addClass('text-color-9999ff');
+          $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');
+          $('.brdr-rgt-black-r2').addClass('text-color-9999ff');
+          $('.brdr-rgt-black-l2').removeClass('text-color-9999ff');
+          $('.brdr-rgt-black-r5').addClass('text-color-9999ff');
+          this.staffAddanceView = this.staffAddandance.absent;
+          $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');
+          $('.brdr-rgt-black-r2').addClass('text-color-9999ff');
+          this.athletAttandanceView = this.athletAttandance.absent;
 
       },1000)
       this.errorMap = new MapService();
@@ -87,17 +107,20 @@ export class Event_newComponent {
             {
                 "name": "Bandits",
                 "id" : "A0033",
-                "location" : "QLD"
+                "location" : "QLD",
+                "statusView": "Present"
             },
             {
                 "name": "Blaze",
                 "id" : "A0034",
-                "location" : "NSW"
+                "location" : "NSW",
+                "statusView": "Absent"
             },
             {
                 "name": "Bombshells",
                 "id" : "A0035",
-                "location" : "New South Wales"
+                "location" : "New South Wales",
+                "statusView": "Maybe"
             },
         ],
         staffs : [
@@ -115,7 +138,8 @@ export class Event_newComponent {
                 "activeInactive" : "Active",
                 "type" : "Staff",
                 "formStatus" : "Downloaded",
-                "imageUrl":"../../assets/cheerTribeImages/progImg3.png"
+                "imageUrl":"../../assets/cheerTribeImages/progImg3.png",
+                "statusView": "Maybe"
             },
             {
                 "name": "Mckenzie, Melvin S.",
@@ -130,7 +154,8 @@ export class Event_newComponent {
                 "activeInactive" : "Active",
                 "type" : "Staff",
                 "formStatus" : "Downloaded",
-                "imageUrl":"../../assets/cheerTribeImages/progImg4.png"
+                "imageUrl":"../../assets/cheerTribeImages/progImg4.png",
+                "statusView": "Present"
             },
         ],
         athletes : [
@@ -149,7 +174,8 @@ export class Event_newComponent {
                 "status" : "available",
                 "activeInactive" : "Active",
                 "value": "Belle Lindsay",
-                "imageUrl":"../../assets/cheerTribeImages/progImg7.png"
+                "imageUrl":"../../assets/cheerTribeImages/progImg7.png",
+                "statusView": "Absent"
             },
             {
                 "name": "Mckenzie, Melvin S.",
@@ -165,7 +191,88 @@ export class Event_newComponent {
                 "location" : "Queensland",
                 "status" : "available",
                 "activeInactive" : "Active",
-                "imageUrl":"../../assets/cheerTribeImages/progImg6.png"
+                "imageUrl":"../../assets/cheerTribeImages/progImg6.png",
+                "statusView":"Maybe"
+            },
+        ]
+    }
+    this.staffAddandance= {
+        present : [
+            {
+                "name": "Mckenzie, Melvin S.",
+                "gender": "female",
+                "id" : "C0013",
+                "contact" : "+61 0406 0170",
+                "primaryParent" : "Belle Lindsay",
+                "pContact" : "+61 0263 8829",
+                "emergencyContactName" : "Oneil, Erasmus X.",
+                "emergencyContact" : "+40 4654654654",
+                "status" : "available",
+                "activeInactive" : "Active",
+                "type" : "Staff",
+                "formStatus" : "Downloaded",
+                "imageUrl":"../../assets/cheerTribeImages/progImg4.png",
+                "statusView": "Present"
+            }
+        ],
+        absent : [
+            {
+                "name": "Belle Lindsay",
+                "gender": "Male",
+                "id" : "C0012",
+                "contact" : "+61 9241 4100",
+                "primaryParent" : "Linda John",
+                "pContact" : "+61 8686 2518",
+                "emergencyContactName" : "Chase, Micah M.",
+                "emergencyContact" : "+40 4654654654",
+                "location" : "Melbourne",
+                "status" : "available",
+                "activeInactive" : "Active",
+                "type" : "Staff",
+                "formStatus" : "Downloaded",
+                "imageUrl":"../../assets/cheerTribeImages/progImg3.png",
+                "statusView": "Maybe"
+            }
+        ],
+        maybe : []
+    }
+    this.athletAttandance ={
+        present : [],
+        absent : [{
+            "name": "Belle Lindsay",
+            "gender": "Male",
+            "company": "aaaa",
+            "age": 22,
+            "id" : "A0011",
+            "contact" : "+61 9241 4100",
+            "primaryParent" : "Linda John",
+            "pContact" : "+61 8686 2518",
+            "emergencyContactName" : "Chase, Micah M.",
+            "emergencyContact" : "+40 4654654654",
+            "location" : "Melbourne",
+            "status" : "available",
+            "activeInactive" : "Active",
+            "value": "Belle Lindsay",
+            "imageUrl":"../../assets/cheerTribeImages/progImg7.png",
+            "statusView": "Absent"
+        }],
+        maybe : [
+            {
+                "name": "Mckenzie, Melvin S.",
+                "gender": "female",
+                "company": "aaaa",
+                "age": 22,
+                "id" : "A0012",
+                "contact" : "+61 0406 0170",
+                "primaryParent" : "Belle Lindsay",
+                "pContact" : "+61 0263 8829",
+                "emergencyContactName" : "Oneil, Erasmus",
+                "emergencyContact" : "+40 4654654654",
+                "location" : "Queensland",
+                "status" : "available",
+                "activeInactive" : "Active",
+                "imageUrl":"../../assets/cheerTribeImages/progImg6.png",
+                "statusView":"Maybe"
             },
         ]
     }
@@ -179,9 +286,12 @@ export class Event_newComponent {
   }
 /*  modified Hareesh */
     showPicker = false;
+    showPickerTo = false
     // myDate = moment(new Date()).format('LT');
     showDate = false;
+    showDateTo = false
     showTime = true;
+    showTimeTo = true;
     showClear = false;
     showNow = false;
     closeButton: any = { show: false, label: 'Close Me!', cssClass: 'btn btn-sm btn-primary' };
@@ -192,14 +302,42 @@ export class Event_newComponent {
         }
     }
 
-    onValueChange(val:any) {
 
+    onValueChange(val:any) {
+        console.log(val);
+      //  this.onChangeValue();
         if(moment(val).format('LT') == "Invalid date"){
             this.myDate = "00:00 AM"
         }else{
             this.myDate = moment(val).format('LT');
         }
+    }
+    /*
+      To time
+     */
+    onTogglePickerTo() {
+        if (this.showPickerTo === false) {
+            this.showPickerTo = true;
+        }
+    }
 
+    onValueChangeTo(val:any) {
+       // this.onChangeValue();
+        if(moment(val).format('LT') == "Invalid date"){
+            this.myDateTo = "00:00 AM"
+        }else{
+            // this.myDateTo = moment(val).format('LT');
+            // if(this.myDateTo == this.myDate){
+            //     this.snackBar.open(MESSAGES.msg["ERR29"], '', {
+            //         duration: 3000
+            //     });
+            //     this.myDateTo = moment(val).add(1,'h').format('LT');
+            // }else{
+            //     this.myDateTo = moment(val).format('LT');
+            // }
+            this.myDateTo = moment(val).format('LT');
+
+        }
     }
 
     // isValid(): boolean {
@@ -226,17 +364,20 @@ export class Event_newComponent {
 
     removeCustomDate(indx){
         this.eventData.dateInfo.dates.splice(indx,1);
+        this.onChangeValue();
     }
 
     removeDoc(indx){
         this.eventData.documents.splice(indx,1);
+        this.onChangeValue();
     }
 
     uploadDoc(res){
         console.log('res',res);
         this.eventData.documents.push({
             fileName : res.target.files[0].name
-        })
+        });
+        this.onChangeValue();
     }
     upload_coverImg(event: any,res){
 
@@ -244,6 +385,7 @@ export class Event_newComponent {
         var reader = new FileReader();
         reader.onload = (e: FileReaderEvent)=> {
             this.coverImg = e.target.result;
+            this.onChangeValue();
         };
         reader.readAsDataURL(event.target.files[0]);
     }
@@ -268,22 +410,28 @@ export class Event_newComponent {
 
     addNewTeam(res){
         this.eventData.teams =  res;
+        this.onChangeValue();
     }
     addNewAthlete(res){
         this.eventData.athletes = res;
+        this.onChangeValue();
     }
     addNewCoach(res){
         this.eventData.staffs = res;
+        this.onChangeValue();
     }
 
     accordd_remoTeam(indx){
         this.eventData.teams.splice(indx,1);
+        this.onChangeValue();
     }
     accordd_remoAthlete(indx){
         this.eventData.athletes.splice(indx,1);
+        this.onChangeValue();
     }
     accordd_remoStaff(indx){
         this.eventData.staffs.splice(indx,1);
+        this.onChangeValue();
     }
 
     ngAfterViewInit(){
@@ -294,6 +442,7 @@ export class Event_newComponent {
         setTimeout(()=>{
             $('material-datepicker .datepicker .dtePicIconClr').remove();
             $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
+            $('.date-pick-pos').css("right",0);
         }, 10)
     }
     eventCancel(){
@@ -318,6 +467,7 @@ export class Event_newComponent {
     }
 
     validationOnSave(vCode){
+        this.publish = false;
         if(vCode == 0){
 
         }
@@ -328,7 +478,42 @@ export class Event_newComponent {
             return false;
         }
     }
+    absentListAthlet(value: string): void {
+        if (value == "present") {
+            $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');
+            $('.brdr-rgt-black-r1').addClass('text-color-9999ff');
+            this.athletAttandanceView = this.athletAttandance.present;
+        } else if (value == "absent") {
+            $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');
+            $('.brdr-rgt-black-r2').addClass('text-color-9999ff');
+            this.athletAttandanceView = this.athletAttandance.absent;
+        } else {
+            $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');
+            $('.brdr-rgt-black-r3').addClass('text-color-9999ff');
+            this.athletAttandanceView = this.athletAttandance.maybe;
 
+        }
+    }
+    absentListStaff(value: string): void{
+       if(value == "present"){
+           $('.brdr-rgt-black-l2').removeClass('text-color-9999ff');
+           $('.brdr-rgt-black-r4').addClass('text-color-9999ff');
 
+           this.staffAddanceView = this.staffAddandance.present;
+       }else if(value == "absent"){
+           $('.brdr-rgt-black-l2').removeClass('text-color-9999ff');
+           $('.brdr-rgt-black-r5').addClass('text-color-9999ff');
 
+           this.staffAddanceView = this.staffAddandance.absent;
+
+       }else{
+           $('.brdr-rgt-black-l2').removeClass('text-color-9999ff');
+           $('.brdr-rgt-black-r6').addClass('text-color-9999ff');
+           this.staffAddanceView = this.staffAddandance.maybe;
+       }
+    }
+    onChangeValue(): void {
+        console.log("Hi");
+        this.publish = true;
+    }
 }

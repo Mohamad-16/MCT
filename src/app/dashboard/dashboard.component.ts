@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef, ViewChild } from '@angular/core';
 import * as $ from "jquery";
 import * as moment from "moment";
+import { Router } from '@angular/router';
 import _date = moment.unitOfTime._date;
 import {REGEX} from "../services/regx.service";
 import {MESSAGES} from "../services/messages/messages.services";
@@ -8,8 +9,12 @@ import {MapService} from '../services/errMapServices/errMapService';
 import {SharedDataService} from '../services/sharedDataService';
 import * as _ from 'underscore';
 import { IDropdownItem, IMultiselectConfig } from 'ng2-dropdown-multiselect';
-interface city{
 
+import { AbsenceReqModel, ApprovRejComponent} from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
+import { NewFamilyModel, NewFamilyModelDialoueComponet } from "../shared/newFamily/newFamilyDialouge";
+import {setValueOnPath} from "@angular/platform-browser/src/browser/browser_adapter";
+import index from "@angular/cli/lib/cli";
+interface city{
     name: string,
     city: string
 }
@@ -20,14 +25,14 @@ interface city{
 })
 export class DashboardComponent {
 
-  rows = [];
-  errorMap : any;
-  feedListDate : any = [];
-  pollListDate : any = [];
-  selectedTabIndx : number = 0;
-  currentUrl : string = ''
-  currentSession : string = '';
-  currentDateTime : any;
+    rows = [];
+    errorMap: any;
+    feedListDate: any = [];
+    pollListDate: any = [];
+    selectedTabIndx: number = 0;
+    currentUrl: string = ''
+    currentSession: string = '';
+    currentDateTime: any;
     globalChartOptions: any = {
         responsive: true,
         legend: {
@@ -40,7 +45,7 @@ export class DashboardComponent {
         backgroundColor: ['#7ee4d6', '#fcbbc1', '#a7adff']
     }];
     appUsersChartLabels: string[] = ['Athletes', 'Staff', 'Receptionist'];
-    activNInactivChartLabels: string[] = ['Age 2-7', 'Age 8-12 ' , 'Age 13-17 ' , 'Age 18+'];
+    activNInactivChartLabels: string[] = ['Age 2-7', 'Age 8-12 ', 'Age 13-17 ', 'Age 18+'];
     activNInactivChartColors: any[] = [{
         backgroundColor: ['#a7adff', '#66d2f1', '#f9da49', '#f9ab57']
     }];
@@ -49,7 +54,7 @@ export class DashboardComponent {
         backgroundColor: ['#7ed367', '#a793f1']
     }];
     appUsersChartData: number[] = [120, 23, 2];
-    activNInactivChartData: number[] = [7, 23 , 71, 19];
+    activNInactivChartData: number[] = [7, 23, 71, 19];
     locationWiseChartData: number[] = [88, 40];
     doughnutChartType = 'doughnut';
     doughnutOptions: any = Object.assign({
@@ -61,35 +66,123 @@ export class DashboardComponent {
     }, this.globalChartOptions);
 
     // feed starts
-    userComment : any = [];
+    userComment: any = [];
     // feed ends
 
     //dashboard
-    data_dashboard : any = {
-        userName : '',
-        leaveReq : [
-            {id : "C4564" , name : "Kenny",lname : "Sebastian", cDate : "10 mins ago" , time : "28 Aug 2017 - 31 Aug 2017 ( 2 Classes )" , mediakey : "../../assets/cheerTribeImages/progImg4.png"  },
-            {id : "C4565" , name : "Nash", lname : "Bradshaw", cDate : "50 mins ago" , time : "28 Aug 2017 - 31 Aug 2017 ( 2 Classes )" ,  mediakey : "../../assets/cheerTribeImages/progImg5.png"  },
-            {id : "C4566" , name : "Carly", lname : "Fisher", cDate : "2 day ago" , time : "28 Aug 2017 - 31 Aug 2017 ( 2 Classes )" ,  mediakey : "../../assets/cheerTribeImages/progImg6.png"  },
-            {id : "C4567" , name : "Kirsten", lname : "Hudson",cDate : "2 day ago" , time : "28 Aug 2017 - 31 Aug 2017 ( 2 Classes )",  mediakey : "../../assets/cheerTribeImages/progImg7.png"   },
-            {id : "C4568" , name : "Olivia", lname : "Hughes" , cDate : "4 day ago" , time : "28 Aug 2017 - 31 Aug 2017 ( 2 Classes )",  mediakey : ""   }
-            ],
-        pendingApproval : [
-            {id : "A4574" , name : "Kenny", lname : "Sebastian",  cDate : "50 mins ago" , time : "28 Aug 2017 - 31 Aug 2017" , role : "Athlete" , mediakey : "../../assets/cheerTribeImages/progImg4.png" },
-            {id : "A4577" , name : "Nash", lname : "Bradshaw" ,cDate : "2 day ago" , time : "28 Aug 2017 - 31 Aug 2017" , role : "Athlete", mediakey : "../../assets/cheerTribeImages/progImg5.png" },
-            {id : "C4578" , name : "Carly",lname : "Fisher",  cDate : "4 day ago" , time : "28 Aug 2017 - 31 Aug 2017" , role : "Staff", mediakey : "../../assets/cheerTribeImages/progImg6.png" },
-            {id : "A4579" , name : "Kirsten", lname : "Hudson", cDate : "4 day ago" , time : "28 Aug 2017 - 31 Aug 2017" , role : "Athlete" , mediakey : "../../assets/cheerTribeImages/progImg7.png" },
+    data_dashboard: any = {
+        userName: '',
+        leaveReq: [
+            {
+                id: "C4564",
+                name: "Kenny",
+                lname: "Sebastian",
+                cDate: "10 mins ago",
+                time: "28 Aug 2017 - 31 Aug 2017 ( 2 Classes )",
+                mediakey: "../../assets/cheerTribeImages/progImg4.png"
+            },
+            {
+                id: "C4565",
+                name: "Nash",
+                lname: "Bradshaw",
+                cDate: "50 mins ago",
+                time: "28 Aug 2017 - 31 Aug 2017 ( 2 Classes )",
+                mediakey: "../../assets/cheerTribeImages/progImg5.png"
+            },
+            {
+                id: "C4566",
+                name: "Carly",
+                lname: "Fisher",
+                cDate: "2 day ago",
+                time: "28 Aug 2017 - 31 Aug 2017 ( 2 Classes )",
+                mediakey: "../../assets/cheerTribeImages/progImg6.png"
+            },
+            {
+                id: "C4567",
+                name: "Kirsten",
+                lname: "Hudson",
+                cDate: "2 day ago",
+                time: "28 Aug 2017 - 31 Aug 2017 ( 2 Classes )",
+                mediakey: "../../assets/cheerTribeImages/progImg7.png"
+            },
+            {
+                id: "C4568",
+                name: "Olivia",
+                lname: "Hughes",
+                cDate: "4 day ago",
+                time: "28 Aug 2017 - 31 Aug 2017 ( 2 Classes )",
+                mediakey: ""
+            }
         ],
-        events : [
-            { id : "E4545" ,lname : "" ,  name : "The 22nd Aussie got Talent Show" , location:"Victoria Stadium, Melbourne" , time : "21 Feb 2017 - 22 Feb 2017" , teams : ["Melbourne rockers", "Cheer Sydney"] }
+        pendingApproval: [
+            {
+                id: "A4574",
+                name: "Kenny",
+                lname: "Sebastian",
+                cDate: "50 mins ago",
+                time: "28 Aug 2017 - 31 Aug 2017",
+                role: "Athlete",
+                mediakey: "../../assets/cheerTribeImages/progImg4.png"
+            },
+            {
+                id: "A4577",
+                name: "Nash",
+                lname: "Bradshaw",
+                cDate: "2 day ago",
+                time: "28 Aug 2017 - 31 Aug 2017",
+                role: "Athlete",
+                mediakey: "../../assets/cheerTribeImages/progImg5.png"
+            },
+            {
+                id: "C4578",
+                name: "Carly",
+                lname: "Fisher",
+                cDate: "4 day ago",
+                time: "28 Aug 2017 - 31 Aug 2017",
+                role: "Staff",
+                mediakey: "../../assets/cheerTribeImages/progImg6.png"
+            },
+            {
+                id: "A4579",
+                name: "Kirsten",
+                lname: "Hudson",
+                cDate: "4 day ago",
+                time: "28 Aug 2017 - 31 Aug 2017",
+                role: "Athlete",
+                mediakey: "../../assets/cheerTribeImages/progImg7.png"
+            },
         ],
-        deactiveReq : [
-            {id : "A4578" ,lname : "Sebastian",  name : "Kenny", cDate : "50 mins ago" , role : "Athlete" , mediakey : "../../assets/cheerTribeImages/progImg4.png"  },
-            {id : "A4589" , lname : "Bradshaw",  name : "Nash", cDate : "1 day ago" , role : "Athlete" , mediakey : "../../assets/cheerTribeImages/progImg5.png"  },
+        events: [
+            {
+                id: "E4545",
+                lname: "",
+                name: "The 22nd Aussie got Talent Show",
+                location: "Victoria Stadium, Melbourne",
+                time: "21 Feb 2017 - 22 Feb 2017",
+                teams: ["Melbourne rockers", "Cheer Sydney"]
+            }
+        ],
+        deactiveReq: [
+            {
+                id: "A4578",
+                lname: "Sebastian",
+                name: "Kenny",
+                cDate: "50 mins ago",
+                role: "Athlete",
+                mediakey: "../../assets/cheerTribeImages/progImg4.png"
+            },
+            {
+                id: "A4589",
+                lname: "Bradshaw",
+                name: "Nash",
+                cDate: "1 day ago",
+                role: "Athlete",
+                mediakey: "../../assets/cheerTribeImages/progImg5.png"
+            },
         ]
     };
 
-    loginUser : any;
+    loginUser: any;
     charactersWithDisabled: any = [
         {value: '0', label: 'Aech'},
         {value: '1', label: 'Art3mis', disabled: true},
@@ -99,142 +192,148 @@ export class DashboardComponent {
     ];
 
     public locations: IDropdownItem[];
-    public options : any;
+    public options: any;
     public dropdownConfiguration: IMultiselectConfig;
-  constructor(private sharedDataService: SharedDataService) {
-      this.errorMap = new MapService();
-    this.fetch((data) => { this.rows = data; });
+    setValueDialogue: any;
 
-      /* modified Hareesh */
+    @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
+    @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
 
-          this.locations = [
-              {
-                  id: "MB",
-                  label: 'Melbournce',
-                  selected: false,
-                  text: "Melbournce"
-                  // , // optional
-                  // color: '#336699' // optional
-              },
-              {
-                  id: "SD",
-                  label: 'Sydney',
-                  selected: false,
-                  text: "Sydney"
-                  // , // optional
-                  // color: '#336699' // optional
-              }
+    constructor(private sharedDataService: SharedDataService, private router : Router, private cd: ChangeDetectorRef) {
+        this.errorMap = new MapService();
+        this.fetch((data) => {
+            this.rows = data;
+        });
 
+        /* modified Hareesh */
 
-      ];
-/* modified Hareesh */
-      this.options = {
-          allSelected: false,
-          showCheckAll: true,
-          showUncheckAll: true,
-          checkClasses: ['fa', 'fa-fw', 'fa-check'],
-          uncheckClasses: ['fa', 'fa-fw', 'fa-times'],
-          scrollingHeight: 200
-      };
+        this.locations = [
+            {
+                id: "MB",
+                label: 'Melbournce',
+                selected: false,
+                text: "Melbournce"
+                // , // optional
+                // color: '#336699' // optional
+            },
+            {
+                id: "SD",
+                label: 'Sydney',
+                selected: false,
+                text: "Sydney"
+                // , // optional
+                // color: '#336699' // optional
+            }
 
 
-  }
-
-  ngOnInit(){
-      setTimeout(()=>{
-          $('.mat-list-item').removeClass('open');  // remoce active class
-          $('.home_state').addClass('open');// add open class
-      },100)
-      //console.log($('.mat-list-item'));
-      this.loginUser = JSON.parse(localStorage.getItem('myprofile'));
-      console.log('this.loginUser' , this.loginUser);
-      this.findTime();
-      this.onChangeTab();
-       // add Active class
+        ];
+        /* modified Hareesh */
+        this.options = {
+            allSelected: false,
+            showCheckAll: true,
+            showUncheckAll: true,
+            checkClasses: ['fa', 'fa-fw', 'fa-check'],
+            uncheckClasses: ['fa', 'fa-fw', 'fa-times'],
+            scrollingHeight: 200
+        };
 
 
-  }
+    }
+
+    ngOnInit() {
+        setTimeout(() => {
+            $('.mat-list-item').removeClass('open');  // remoce active class
+            $('.home_state').addClass('open');// add open class
+        }, 100)
+        //console.log($('.mat-list-item'));
+        this.loginUser = JSON.parse(localStorage.getItem('myprofile'));
+        console.log('this.loginUser', this.loginUser);
+        this.findTime();
+        this.onChangeTab();
+        // add Active class
 
 
-
-  findTime(){
-      this.currentDateTime = new Date();
-      var today = new Date()
-      var curHr = today.getHours();
-        console.log('curHr' , curHr);
-      if (curHr < 12) {
-          this.currentSession = 'Good Morning'
-      } else if (curHr < 18) {
-          this.currentSession = 'Good Afternoon';
-      } else {
-          this.currentSession = 'Good Evening';
-      }
-  }
+    }
 
 
-    onChangeTab(){
-        setTimeout(()=>{
+    findTime() {
+        this.currentDateTime = new Date();
+        var today = new Date()
+        var curHr = today.getHours();
+        console.log('curHr', curHr);
+        if (curHr < 12) {
+            this.currentSession = 'Good Morning'
+        } else if (curHr < 18) {
+            this.currentSession = 'Good Afternoon';
+        } else {
+            this.currentSession = 'Good Evening';
+        }
+    }
+
+
+    onChangeTab() {
+        setTimeout(() => {
             $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
             this.setChartHeight();
         }, 10)
-    if(this.selectedTabIndx == 0) {
+        if (this.selectedTabIndx == 0) {
 
-    } else if(this.selectedTabIndx == 1){
-        this.currentUrl = "assets/data/dashboard/feedlist.json";
-        this.fetch((data) => {
-            for(var list of data){
-                if(list.sharedTo.length > 0){
-                    list['toTooltip'] =  _.pluck(list.sharedTo, 'name').toString();
+        } else if (this.selectedTabIndx == 1) {
+            this.currentUrl = "assets/data/dashboard/feedlist.json";
+            this.fetch((data) => {
+                for (var list of data) {
+                    if (list.sharedTo.length > 0) {
+                        list['toTooltip'] = _.pluck(list.sharedTo, 'name').toString();
+                    }
                 }
-            }
-            setTimeout(()=>{
-                this.feedListDate = data;
-            }, 100)
-            console.log('feedListDate' , this.feedListDate);
-        });
+                setTimeout(() => {
+                    this.feedListDate = data;
+                }, 100)
+                console.log('feedListDate', this.feedListDate);
+            });
 
-    }
-    else if(this.selectedTabIndx == 2){
-        this.currentUrl = "assets/data/dashboard/polllist.json";
-        this.fetch((data) => {
+        }
+        else if (this.selectedTabIndx == 2) {
+            this.currentUrl = "assets/data/dashboard/polllist.json";
+            this.fetch((data) => {
 
-            for(let obj of data){
-               // obj.responceAudience = obj.responceAudience ? obj.responceAudience : 0;
-                for(var opt of obj.options){
-                    //opt.count = opt.count ? opt.count  : 0;
-                    opt['percentage_calc'] = Math.round((opt.count/obj.responceAudience)*100)+'%'
+                for (let obj of data) {
+                    // obj.responceAudience = obj.responceAudience ? obj.responceAudience : 0;
+                    for (var opt of obj.options) {
+                        //opt.count = opt.count ? opt.count  : 0;
+                        opt['percentage_calc'] = Math.round((opt.count / obj.responceAudience) * 100) + '%'
+                    }
                 }
-            }
 
-            setTimeout(()=>{
-                this.pollListDate = data;
-            }, 100)
-            console.log('pollListDate' , this.pollListDate);
-        });
-    }
-  }
-
-  // project table
-  fetch(cb) {
-    const req = new XMLHttpRequest();
-    req.open('GET', this.currentUrl);
-    req.onload = () => {
-      cb(JSON.parse(req.response));
-    };
-
-    if(this.currentUrl) {
-        req.send();
+                setTimeout(() => {
+                    this.pollListDate = data;
+                }, 100)
+                console.log('pollListDate', this.pollListDate);
+            });
+        }
     }
 
-  }
+    // project table
+    fetch(cb) {
+        const req = new XMLHttpRequest();
+        req.open('GET', this.currentUrl);
+        req.onload = () => {
+            cb(JSON.parse(req.response));
+        };
 
-    addMyComment(ref: any){
+        if (this.currentUrl) {
+            req.send();
+        }
+
+    }
+
+    addMyComment(ref: any) {
         var obj = ref.list1;
         var indx = ref.feedIndex1;
         var comment = ref.comment1;
-        if(ref.image1){
+        if (ref.image1) {
             var image = ref.image1;
-        }else{
+        } else {
             image = "";
         }
 
@@ -249,79 +348,81 @@ export class DashboardComponent {
         //     console.log("Fired");
         // }
         // else {
-            let cmtObj = {
-                commenterName : localStorage.getItem('mct_userName'),
-                name : this.loginUser.name,
-                lname : this.loginUser.lname,
-                mediakey : this.loginUser.mediakey,
-                //content : this.userComment[indx],
-                content : comment,
-                image: image,
-                cDate : new Date(),
-                commentId : obj.feedId + obj.comments.length
-            }
-            console.log(cmtObj);
-            obj.comments.unshift(cmtObj);
-            this.userComment[indx] = '';
+        let cmtObj = {
+            commenterName: localStorage.getItem('mct_userName'),
+            name: this.loginUser.name,
+            lname: this.loginUser.lname,
+            mediakey: this.loginUser.mediakey,
+            //content : this.userComment[indx],
+            content: comment,
+            image: image,
+            cDate: new Date(),
+            commentId: obj.feedId + obj.comments.length
+        }
+        console.log(cmtObj);
+        obj.comments.unshift(cmtObj);
+        this.userComment[indx] = '';
         //}
     }
 
-    upadateFeed(res){
-        console.log('upadateFeed' , res);
+    upadateFeed(res) {
+        console.log('upadateFeed', res);
         // settingup the tooltip.
-        if(res.sharedTo.length > 0){
-            res['toTooltip'] =  _.pluck(res.sharedTo, 'name').toString();
+        if (res.sharedTo.length > 0) {
+            res['toTooltip'] = _.pluck(res.sharedTo, 'name').toString();
         }
         this.feedListDate.unshift(res);
     }
 
-    isPollEnds(dte){
-        if(moment(new Date()).isBefore(dte)){  // live pole
-                return false
+    isPollEnds(dte) {
+        if (moment(new Date()).isBefore(dte)) {  // live pole
+            return false
         }
         else {
             return true  // closed pole.
         }
     }
 
-    pollMarkClose(obj){
-        console.log('pollMarkRead' , obj);
+    pollMarkClose(obj) {
+        console.log('pollMarkRead', obj);
         obj['pollEnds'] = moment();
     }
 
-    pollEdit(obj){
-        console.log('pollEdit' , obj);
+    pollEdit(obj) {
+        console.log('pollEdit', obj);
     }
 
-    callbackNewPoll(res){
+    callbackNewPoll(res) {
         console.log('callbackNewPoll', res);
         this.pollListDate.unshift(res);
     }
-    callbackUpdatePoll(res){
+
+    callbackUpdatePoll(res) {
         this.pollListDate[res.updateIndex] = res;
     }
 
-    setChartHeight(){
-        $('.chart-location').css('height' , $('.chart-overallstatic').height())
+    setChartHeight() {
+        $('.chart-location').css('height', $('.chart-overallstatic').height())
     }
 
-    deletePoll(res){
-        this.pollListDate.splice(res,1);
+    deletePoll(res) {
+        this.pollListDate.splice(res, 1);
     }
 
-    deleteFeed(res){
-        this.feedListDate.splice(res,1);
+    deleteFeed(res) {
+        this.feedListDate.splice(res, 1);
     }
 
 
-    ngAfterViewInit(){
-      $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
-        setTimeout(()=>{
+    ngAfterViewInit() {
+        $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
+        setTimeout(() => {
             this.setChartHeight()
-        },10)
+        }, 10)
     }
+
     navigatePage(name: String) {
-         console.log(name);
+        console.log(name);
         // console.log($('md-list-item'));
         // console.log();
         // console.log($('md-list-item')[1]);
@@ -338,14 +439,15 @@ export class DashboardComponent {
         // }
         this.sharedDataService.set(1);
     }
+
     /*
          event properties modification below two function
          It's handles the all feed in play and pause
      */
-    playPause(event,feedInd): void {
-        var eventClass = ".video-thumbnail-"+feedInd;
+    playPause(event, feedInd): void {
+        var eventClass = ".video-thumbnail-" + feedInd;
         console.log($(eventClass))
-        if(event.paused){
+        if (event.paused) {
             $('video').each(function () {
                 console.log(this);
                 this.pause();
@@ -354,41 +456,91 @@ export class DashboardComponent {
 
             event.play();
             $(eventClass).removeClass('video-thumnail-hidden');
-        }else{
+        } else {
             event.pause();
             $(eventClass).addClass('video-thumnail-hidden');
         }
     }
 
-    hover(event,value,feedInd): void{
-        var eventClass = ".video-thumbnail-"+feedInd;
-        var eventId ="#myvideo-"+feedInd;
-        if(event.paused){
+    hover(event, value, feedInd): void {
+        var eventClass = ".video-thumbnail-" + feedInd;
+        var eventId = "#myvideo-" + feedInd;
+        if (event.paused) {
             $(eventClass).addClass('video-thumnail-hidden');
-        }else{
+        } else {
             $(eventClass).removeClass('video-thumnail-hidden');
         }
-         if(value == 'enter') {
-             $(eventId).prop("controls", true);
-        }else{
-             $(eventId).prop("controls", false);
-         }
-         event.addEventListener('ended', myHandler, false);
-         function myHandler(e) {
-             if ($(eventClass).hasClass('video-thumnail-hidden')) {
+        if (value == 'enter') {
+            $(eventId).prop("controls", true);
+        } else {
+            $(eventId).prop("controls", false);
+        }
+        event.addEventListener('ended', myHandler, false);
 
-             } else {
-                 $(eventClass).addClass('video-thumnail-hidden');
-             }
-         }
+        function myHandler(e) {
+            if ($(eventClass).hasClass('video-thumnail-hidden')) {
+
+            } else {
+                $(eventClass).addClass('video-thumnail-hidden');
+            }
+        }
     }
+
     optionSelected: any;
-    select2Options = {
-        'multiple': true
-    }
+
     onSelect(event): void {
         console.log(event);
         console.log(this.optionSelected);
     }
 
+    staffLeaveRequest(objValue, setindex): void {
+        console.log(objValue);
+        this.setValueDialogue = objValue;
+        this.setValueDialogue = {
+            "id": objValue.id.toString(),
+            "name": objValue.name.toString(),
+            "fDte": objValue.time.slice(0,12).toString(),
+            "toDte": objValue.time.slice(13,25).toString(),
+            "classes": Number(objValue.time.slice(27, 29)),
+            "appliedDate": objValue.time.slice(0,12).toString(),
+            "notes": "",
+            "coachRemark":"",
+            "status" : "pending"
+        }
+        if(setindex == 1){
+            this.setValueDialogue.status = "approved";
+        }
+        if(setindex == 2){
+            this.setValueDialogue.status = "rejected";
+        }
+        this.absenceReqModel.openExportModel(this.setValueDialogue);
+
+    }
+
+    userPendingRequest(objValue): void {
+        console.log(objValue.lname);
+         var url = '/atheleteDetail/'+objValue.id
+        if(objValue.status == 'available'){
+            //  url = '/atheleteDetail/'+obj.id+'/approved';
+            url += '/approved';
+        }else {
+            //url = '/atheleteDetail/'+obj.id+'/unapproved';
+            url += '/unapproved';
+        }
+        this.router.navigate(([url]));
+    }
+
+
+
+    deactivationRequest(objValue): void{
+        console.log(objValue);
+        var url = '/atheleteDetail/'+objValue.id+'/deReq';
+        this.router.navigate(([url]));
+
+    }
+    upComingEvent(objValue: object): void {
+        console.log(objValue);
+        this.router.navigate((['eventDetail/'+ 'E018']))
+        //this.router.navigate(['eventDetail/'+objValue.id]);
+    }
 }

@@ -35,7 +35,7 @@ export class CalenderView {events: any;
         },100)
         this.categoryList = [
             { label : 'All' , id : ''},
-            { label : 'Teams', id: 'Teams'},
+            { label : 'teams', id: 'teams'},
             { label : 'class' , id : 'basicWeek'},
             { label : 'competition' , id : 'competition'},
             { label : 'social' , id : 'competition'}
@@ -226,6 +226,7 @@ export class CalenderView {events: any;
     ngAfterViewInit(){
         this.setScroll();
     }
+
     /*
         This function used for set scroll for calender view
         It's in set .fc-view-container to set css properties
@@ -238,6 +239,7 @@ export class CalenderView {events: any;
             })
         },100);
     }
+
         /* click function - buttons(Day, Week, Month, Agenda)
         it calls setScroll() function
         and it set the view of the calender based on selecting button

@@ -46,9 +46,11 @@ export class AthleteDetailComponent {
     athleteDetail : any;
     toEnableEditLink : any = [0 , 4, 5, 6];
     expanded: any = {};
+    back: boolean = false;
     @ViewChild('myTable') table: any;
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
+
     constructor( private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar,private _location: Location){
         this.errorMap = new MapService();
 
@@ -480,6 +482,7 @@ export class AthleteDetailComponent {
     removeLocation(indx , locationId){
         console.log('indx , locationId' , indx , locationId);
         this.athleteDetail.mappedLocation.splice(indx , 1);
+        this.onChangeValue();
     }
 
     letOpenPopup(obj){
@@ -497,6 +500,7 @@ export class AthleteDetailComponent {
 
 
         }
+        this.onChangeValue();
 
     }
 
@@ -507,6 +511,7 @@ export class AthleteDetailComponent {
     }
 
     updateContact(res){
+
         console.log('testtttt', res);
         if(res.uIndx == 'new'){
             this.athleteDetail.contacts.push(res);
@@ -515,6 +520,7 @@ export class AthleteDetailComponent {
             console.log('elseee')
             this.athleteDetail.contacts[res.uIndx] = res;
         }
+        this.onChangeValue();
        // this.athleteDetail.mappedLocation = res;
 
     }
@@ -576,5 +582,12 @@ export class AthleteDetailComponent {
         console.log('Detail Toggled', event);
     }
 
+    dateFilter(datePosition:string): void {
+        console.log(datePosition);
+    }
+    onChangeValue(): void {
+        console.log("Fired");
+        this.back = true;
+    }
 }
 

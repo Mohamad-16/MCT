@@ -1,6 +1,7 @@
 import { NgModule , Component , ViewChild , Output , ElementRef , Input , EventEmitter} from '@angular/core';
 import {CoreModule} from "../../../core.module";
 import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
+import {debug} from "util";
 
 
 @Component({
@@ -35,6 +36,7 @@ export class AbsenceReqModel  {
         console.log('this.data', obj);
         this.dialogRef.componentInstance.datas = obj;
         this.dialogRef.afterClosed().subscribe(result => {
+            console.log(result);
             this.lastCloseResult = result;
             this.dialogRef = null;
         });
@@ -70,6 +72,7 @@ export class ApprovRejComponent {
     }
 
     ngOnInit(){
+
         console.log('ngOnInit',this.datas );
         this.fDte = new Date(this.datas.fDte);
         this.toDte = new Date(this.datas.toDte);
