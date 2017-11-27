@@ -36,7 +36,9 @@ export class Event_newComponent {
     errorMap : any;
     mytime: Date = new Date();
     myDate = moment(new Date()).format('LT');
+    myDate1: any;
     myDateTo = moment(new Date()).add(1000000, 'milliseconds').format('LT');
+    myDateTo1 : any;
     staffAddandance: any;
     athletAttandance: any;
     arrowkeys: boolean = false;
@@ -47,7 +49,10 @@ export class Event_newComponent {
     @ViewChild(AddAthleteModel) newAthleteModel: AddAthleteModel;
     @ViewChild(AddCoachModel) newCoachModel: AddCoachModel;
     constructor(private location: Location, private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar){
-        console.log(moment().format('LT') );
+        //console.log(moment().format('LT') );
+        $("html, body").animate({
+            scrollTop: 0
+        }, 600);
         $('.brdr-rgt-black-l2').removeClass('text-color-9999ff');
         $('.brdr-rgt-black-r5').addClass('text-color-9999ff');
         //this.staffAddanceView = this.staffAddandance.absent;
@@ -310,6 +315,11 @@ export class Event_newComponent {
             this.myDate = "00:00 AM"
         }else{
             this.myDate = moment(val).format('LT');
+            if(this.myDate1){
+                this.onChangeValue();
+            }else{
+                this.myDate1 = this.myDate;
+            }
         }
     }
     /*
@@ -336,8 +346,13 @@ export class Event_newComponent {
             //     this.myDateTo = moment(val).format('LT');
             // }
             this.myDateTo = moment(val).format('LT');
-
+            if(this.myDateTo1){
+                this.onChangeValue();
+            }else{
+                this.myDateTo1 = this.myDateTo;
+            }
         }
+
     }
 
     // isValid(): boolean {
@@ -454,6 +469,7 @@ export class Event_newComponent {
             this.location.back();
     }
     eventDraft(){
+        this.publish = false;
         this.snackBar.open(MESSAGES.msg["event_daft"],'', {
             duration: 1500
         });
@@ -467,7 +483,7 @@ export class Event_newComponent {
     }
 
     validationOnSave(vCode){
-        this.publish = false;
+       // this.publish = false;
         if(vCode == 0){
 
         }

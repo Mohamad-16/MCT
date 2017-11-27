@@ -87,7 +87,7 @@
                                     <div class="form-group">
                                         <p class="cus-label">Active / Inactive</p>
                                         <md-radio-group name="active_inactive" [(ngModel)]="athleteDetail.userStatus"  fxLayout="column">
-                                            <md-radio-button *ngFor="let season of radioBtn_1" name="active_inactive" [value]="season.value" class="radio-activInact">
+                                            <md-radio-button *ngFor="let season of radioBtn_1" name="active_inactive" (change)="onChangeValue()" [value]="season.value" class="radio-activInact">
                                                 {{season.label}}
                                             </md-radio-button>
                                         </md-radio-group>
@@ -192,13 +192,13 @@
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label>Any illness</label>
-                                <textarea class="form-control height-90">Food allergy, Asthma</textarea>
+                                <textarea class="form-control height-90" (change)="onChangeValue()">Food allergy, Asthma</textarea>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label>Any injuries</label>
-                                <textarea class="form-control height-90"></textarea>
+                                <textarea class="form-control height-90" (change)="onChangeValue()"></textarea>
                             </div>
                         </div>
                         <div class="col-md-4 deactivation" *ngIf="athleteDetail.isDeactivaeReq">

@@ -124,7 +124,7 @@
                                                     <!--<timepicker [(ngModel)]="mytime" [showSpinners]="false" ></timepicker> -->
                                                     <div class="row line-to-time">
                                                         <div class="col-md-5">
-                                                    <input class="form-control" [(ngModel)]="myDate" (click)="onTogglePicker()" (onSelect)="onChangeValue()" class="date-pick pad2"/>
+                                                    <input class="form-control" [(ngModel)]="myDate" (click)="onTogglePicker()" class="date-pick pad2"/>
 
                                                     <datetime-popup [value]="myDate" (valueChange)="onValueChange($event)"
                                                                     [(showPopup)]="showPicker"
@@ -135,7 +135,7 @@
                                                     </div>
                                                         <div class="col-lg-1 plr10 ptb10"> to </div>
                                                     <div class="col-md-5">
-                                                    <input class="form-control" [(ngModel)]="myDateTo" (click)="onTogglePickerTo()" (onSelect)="onChangeValue()"  class="date-pick pad2"/>
+                                                    <input class="form-control" [(ngModel)]="myDateTo" (click)="onTogglePickerTo()" class="date-pick pad2"/>
 
                                                     <datetime-popup [value]="myDateTo" (valueChange)="onValueChangeTo($event)"
                                                                     [(showPopup)]="showPickerTo"

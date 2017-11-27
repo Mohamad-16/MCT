@@ -52,6 +52,10 @@ export class AthleteDetailComponent {
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
 
     constructor( private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar,private _location: Location){
+         //window.scrollTo(0,0);
+        $("html, body").animate({
+            scrollTop: 0
+        }, 600);
         this.errorMap = new MapService();
 
     }
@@ -473,9 +477,11 @@ export class AthleteDetailComponent {
 
         if (ageMonth < 0 || (ageMonth == 0 && ageDay < 0)) {
             age = age - 1;
+            this.onChangeValue();
         }
         console.log('calculateAge', age)
         this.athleteDetail.age = age;
+
     }
 
 
@@ -519,8 +525,9 @@ export class AthleteDetailComponent {
         else {
             console.log('elseee')
             this.athleteDetail.contacts[res.uIndx] = res;
+
         }
-        this.onChangeValue();
+        //this.onChangeValue();
        // this.athleteDetail.mappedLocation = res;
 
     }

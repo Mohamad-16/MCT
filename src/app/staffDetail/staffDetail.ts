@@ -349,6 +349,7 @@ export class StaffDetailComponent {
             "filters":[]
         };
         this.getAthleteList();
+        //this.onChangeValue();
     }
 
     getAthleteList(){
@@ -405,12 +406,14 @@ export class StaffDetailComponent {
         }
         console.log('calculateAge', age)
         this.athleteDetail.age = age;
+        //this.onChangeValue();
     }
 
 
     removeLocation(indx , locationId){
         console.log('indx , locationId' , indx , locationId);
         this.athleteDetail.mappedLocation.splice(indx , 1);
+        //this.onChangeValue();
     }
 
     letOpenPopup(obj){
@@ -439,12 +442,13 @@ export class StaffDetailComponent {
     updateLocation(res){
         console.log('arr', res);
         this.athleteDetail.mappedLocation = res;
-
+        //this.onChangeValue();
     }
 
     fileUpload1(res){
-        console.log('res',res);
+        console.log('res 1 ',res);
         this.contractFiles.push(res.target.files[0].name);
+        //this.onChangeValue();
     }
 
     deleteContarctfile(i, file){
@@ -460,6 +464,7 @@ export class StaffDetailComponent {
             console.log('elseee')
             this.athleteDetail.contacts[res.uIndx] = res;
         }
+        //this.onChangeValue();
         // this.athleteDetail.mappedLocation = res;
 
     }
@@ -512,6 +517,9 @@ export class StaffDetailComponent {
     }
     dateFilter(datePosition:string): void {
         console.log(datePosition);
+    }
+    onChangeValue(): void {
+        console.log("Fired");
     }
 }
 
