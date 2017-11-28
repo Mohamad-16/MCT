@@ -9,6 +9,7 @@
             <div class="row mlr15 mt15">
                 <confirmBack (emitFun)="eventBack($event, res)" [arrIndex]="-1" *ngIf="publish"><button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3">Back</button></confirmBack>
                 <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3" (click)="eventBack()" *ngIf="!publish">Back</button>
+                <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3 pull-right" (click)="gotoAttendanceView()">View Attendance</button>
             </div>
             <div class="col-md-12 mtb15">
                 <div class="row mlr0">

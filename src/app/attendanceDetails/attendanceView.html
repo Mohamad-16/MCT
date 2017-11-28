@@ -1,0 +1,62 @@
+<div class="myChreesTribContainer">
+    <div class="row mlr0">
+        <!--<div class="row col-md-8 col-md-offset-2 mt15">-->
+        <div class="col-md-8 col-md-offset-2 greetin-row ptb15">
+            <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3">Back</button>
+        </div>
+        <div class="row col-md-8 col-md-offset-2 tab-container setTopBrdrRadius plr0 brdr-rds-10 brdr-black-1 mt15">
+            <md-tab-group (selectChange)="onChangeTab()" [(selectedIndex)]="selectedTabIndx">
+                <md-tab>
+                    <ng-template md-tab-label>
+                        Athlete
+                    </ng-template>
+                </md-tab>
+                <md-tab>
+                    <ng-template md-tab-label>
+                        Coach
+                    </ng-template>
+                </md-tab>
+            </md-tab-group>
+            <div class="col-md-12 attendance-view-date-container">
+                <div class="row col-md-4 col-md-offset-4" style="padding: 15px 0px; font-size: 14px;">
+                   <button class="glyphicon glyphicon-chevron-left" style="color:#a3a3ff; border: none; background: none;" (click)="viewData(-7)" [disabled]="true"></button ><span>&nbsp;&nbsp;04/11/2017 - 12/11/2017&nbsp;&nbsp;</span><span class="glyphicon glyphicon-chevron-right" (click)="viewData(7)" style="color:#a3a3ff"></span>
+                </div>
+            </div>
+            <div class="col-md-12 plr0">
+                <ngx-datatable
+                        class="material"
+                        [rows]="rows"
+                        [columnMode]="'force'"
+                        [headerHeight]="50"
+                        [footerHeight]="50"
+                        [rowHeight]="'auto'"
+                        [limit]="10"
+                        [selected]="selected"
+                        [selectionType]="'checkbox'"
+                        [offset]="currentPage"
+                        (select)='onSelect($event)'
+                        (activate)="onActivate($event)"
+                        (page)="onChange($event)"
+                >
+                    <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width :80" [ngClass]="list.deleteAction? float-right : false" *ngFor="let list of columnList"  [resizeable]="false" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)">
+                        <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key == 'setindex' || list.key == 'name' || list.key == 'id'">
+                            <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'" >
+                                <span *ngIf="list.key != 'id'">{{row[list.key]}}</span>
+                                <span *ngIf="list.key == 'id'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>
+                            </div>
+                        </ng-template>
+                        <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key != 'setindex' || list.key != 'name' || list.key != 'id'" >
+                            <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'" >
+                                <span *ngIf="list.key != 'id'">
+                                    <img src="../../assets/cheerTribeImages/statusActive.png" *ngIf="row[list.key]== 'avialable'">
+                                    <img src="../../assets/cheerTribeImages/inactive1.png" *ngIf="row[list.key] == 'notAviable'">
+                                    <img src="../../assets/cheerTribeImages/statusMaybe.png" *ngIf="row[list.key] == 'maybe'">
+                                </span>
+                            </div>
+                        </ng-template>
+                    </ngx-datatable-column>
+                </ngx-datatable>
+            </div>
+        </div>
+    </div>
+</div>

@@ -405,6 +405,8 @@ export class SettingComponent {
     };
 
 
+
+
     getInitialData(cb) {
         const req = new XMLHttpRequest();
         req.open('GET', this.metaJsonfile[this.selectedTabIndx]);

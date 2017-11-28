@@ -481,7 +481,9 @@ export class Event_newComponent {
             duration: 1500
         });
     }
-
+    gotoAttendanceView(): void{
+        this.router.navigate(['/attendanceView/'+'E0001/'+'281117081217'])
+    }
     validationOnSave(vCode){
        // this.publish = false;
         if(vCode == 0){
