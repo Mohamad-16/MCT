@@ -29,7 +29,10 @@ export class StaffComponent {
     loading: boolean = false;
     currentPage : number = 0;
     setValueDialogue: object;
-    dowloaded: string = "To b"
+    rowsNumber : any = 0;
+    intialEvent: any = {
+        page: 1
+    }
 
 
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
@@ -111,8 +114,9 @@ export class StaffComponent {
 
     getMoreRecords(event) {
         console.log(event);
-        event.offset = event.offset+1;
-        this.filterQuery.index =(event.offset-1)*this.filterQuery.limit;
+        var offsetValue = event.offset
+        offsetValue = offsetValue + 1
+        this.filterQuery.index =(offsetValue - 1)*this.filterQuery.limit;
         this.fetch((data) => {
             const start = this.filterQuery.index
             const end = start + this.filterQuery.limit;
@@ -137,6 +141,7 @@ export class StaffComponent {
         console.log(this.selectedTabIndx);
         this.drawAgain = false;
         this.currentPage = 0;
+        this.currentPage = JSON.parse(JSON.stringify(this.currentPage));
         var init = {
             offset : 0
         };
@@ -233,7 +238,9 @@ export class StaffComponent {
             this.columnList = this.globalColumnList
         }
         this.getMoreRecords(init);
+        this.onActivate(this.intialEvent);
         this.drawAgain = true;
+
     }
     // getCellClass({ row, column, value }) {
     //     console.log(row, column, value);
@@ -272,6 +279,11 @@ export class StaffComponent {
 
         req.onload = () => {
             cb(JSON.parse(req.response));
+            if(JSON.parse(req.response).length > 10){
+                this.rowsNumber = 10;
+            }else{
+                this.rowsNumber = JSON.parse(req.response).length;
+            }
         };
 
         req.send();
@@ -327,5 +339,26 @@ export class StaffComponent {
         this.setValueDialogue = obj;
         console.log(this.absenceReqModel);
         this.absenceReqModel.openExportModel(this.setValueDialogue);
+    }
+    onActivate(event) {
+        console.log('Activate Event', event);
+        console.log(event);
+        console.log(this.totalCount);
+        this.rowsNumber = 0;
+        if(event.page == 1 && this.totalCount >= 10){
+            this.rowsNumber = 10;
+        }else if(event.page == 1 && this.totalCount < 10){
+            this.rowsNumber = this.totalCount;
+        }else{
+            console.log((this.totalCount-((event.page-1)*10)));
+            if((this.totalCount-((event.page-1)*10)) >= 10 || (this.totalCount-(event.page*10)) >= 0){
+                this.rowsNumber =  10*(Number(event.page))
+            }else{
+                this.rowsNumber = (10*(Number(event.page) - 1))+ this.totalCount%10;
+            }
+
+            console.log(this.rowsNumber);
+        }
+
     }
 }

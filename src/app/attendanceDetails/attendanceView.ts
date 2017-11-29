@@ -1,5 +1,6 @@
 import { Component,OnInit, ViewChild} from "@angular/core";
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
+import { Location } from '@angular/common';
 import * as $ from "jquery";
 import * as moment from 'moment';
 
@@ -16,16 +17,29 @@ export class AttendanceView implements OnInit{
     visibility: string;
     currentPage: number;
     cIndex: string;
-    rowList_musicDoc: any;
+    totalCount: number = 0;
     metaJsonfile: any = [];
     columnList: any;
     globalColumnList: any;
     viewValue: number = 0;
+    leftIcon: boolean = true;
+    rightIcon: boolean = false;
+    firstDate: any;
+    lastDate: any;
+    rowsNumber: any = 0;
+    initialEvent: any = {
+        page : 1
+    }
     @ViewChild(NgxDatatableModule) datatable;
-    constructor() {
+    constructor(private location: Location) {
 
     }
     ngOnInit(){
+        setTimeout(()=>{
+            $('.mat-list-item').removeClass('open');  // remoce active class
+            $('.Calendar_state').addClass('open');// add open class
+
+        },1000)
         this.metaJsonfile = [
             'assets/data/attendance/attendanceAthlete.json',
             'assets/data/attendance/attendanceCoach.json'
@@ -41,14 +55,14 @@ export class AttendanceView implements OnInit{
                 {
                     label: 'ID',
                     key:'id',
-                    //width : 60,
+                    width : 150,
                     //dynamicClass : 'width60px'
                 },
                 {
                     label: 'Name',
                     key:'name',
                     // Modified
-                    width : 250
+                    width : 350
                 },
                {
                    key:'key1'
@@ -74,17 +88,18 @@ export class AttendanceView implements OnInit{
                }
                ]
 
-
     }
-
-
-
     getInitialData(cb) {
         const req = new XMLHttpRequest();
         req.open('GET', this.metaJsonfile[this.selectedTabIndx]);
         req.onload = () => {
             console.log(JSON.parse(req.response));
             cb(JSON.parse(req.response));
+            if(JSON.parse(req.response).length > 10){
+                this.rowsNumber = 10;
+            }else{
+                this.rowsNumber = JSON.parse(req.response).length;
+            }
         };
         req.send();
     }
@@ -105,6 +120,8 @@ export class AttendanceView implements OnInit{
                 i++;
             }
             this.viewData(0);
+            this.totalCount = this.rows.length;
+
         });
 
         setTimeout(()=>{
@@ -116,6 +133,7 @@ export class AttendanceView implements OnInit{
             });
         }, 100)
 
+        this.onActivate(this.initialEvent);
     }
 
     setDynamicClass(prm){
@@ -127,14 +145,44 @@ export class AttendanceView implements OnInit{
     viewDetail(row): void {
         console.log(row);
     }
+    eventBack(res){
+        console.log(res);
+        this.location.back();
+    }
     onActivate(event) {
         console.log('Activate Event', event);
+        console.log(this.rows.length);
+        if(event.page == 1 && this.rows.length >= 10){
+            this.rowsNumber = 10;
+        }else if(event.page == 1 && this.rows.length < 10){
+            this.rowsNumber = this.rows.length;
+        }else if(event.page == 1){
+
+        }
+        else{
+            console.log(this.rows.length-((event.page-1)*10))
+            if((this.rows.length-((event.page-1)*10)) >= 10  || (this.rows.length-(event.page*10)) == 0){
+                this.rowsNumber =  10*(Number(event.page))
+            }else{
+                this.rowsNumber = (10*(Number(event.page) - 1))+ this.rows.length%10;
+            }
+        }
+
     }
 
     viewData(viewNumber: number): void {
         this.viewValue = this.viewValue + viewNumber;
+        if(this.viewValue  == 0){
+            this.leftIcon = true;
+        }else{
+            this.leftIcon = false;
+        }
+        if((this.viewValue + 7) < this.rows[0].aryAttendanceList.length){
+            this.rightIcon = false;
+        }else{
+            this.rightIcon = true;
+        }
         var globalRows = [];
-        console.log(this.viewValue);
          for(let j = 0 ; j < this.rows.length ; j++) {
              if(this.rows[j].aryAttendanceList[this.viewValue + 0]){
                  this.rows[j].key1 = this.rows[j].aryAttendanceList[this.viewValue + 0].status;
@@ -175,13 +223,12 @@ export class AttendanceView implements OnInit{
          }
         this.rows = globalRows;
         var date = this.rows[0].aryAttendanceList[this.viewValue + 0].date.slice(3,6) + this.rows[0].aryAttendanceList[this.viewValue + 0].date.slice(0,3)+this.rows[0].aryAttendanceList[this.viewValue + 0].date.slice(6);
-
+        this.firstDate = moment(new Date(date)).format('DD/MM/YYYY');
+        this.lastDate = moment(new Date(date)).add(6,'days').format('DD/MM/YYYY');
         for(let i = 0; i < 7; i++){
-            console.log(date);
             var dateColumn = moment(new Date(date));
             this.globalColumnList[3+i].label = dateColumn.add(i,'days').format('DD/MM');
         }
         this.columnList = JSON.parse(JSON.stringify(this.globalColumnList));
-        console.log(this.columnList);
     }
 }

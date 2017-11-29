@@ -1,3 +1,39 @@
 .attendance-view-date-container{
-  background-color: #f5f5f5;
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+
+:host/deep/ .ngx-datatable.fixed-header .datatable-header .datatable-header-inner .datatable-header-cell:nth-child(4),
+:host/deep/ .ngx-datatable.fixed-header .datatable-header .datatable-header-inner .datatable-header-cell:nth-child(5),
+:host/deep/ .ngx-datatable.fixed-header .datatable-header .datatable-header-inner .datatable-header-cell:nth-child(6),
+:host/deep/ .ngx-datatable.fixed-header .datatable-header .datatable-header-inner .datatable-header-cell:nth-child(7),
+:host/deep/ .ngx-datatable.fixed-header .datatable-header .datatable-header-inner .datatable-header-cell:nth-child(8),
+:host/deep/ .ngx-datatable.fixed-header .datatable-header .datatable-header-inner .datatable-header-cell:nth-child(9),
+:host/deep/ .ngx-datatable.fixed-header .datatable-header .datatable-header-inner .datatable-header-cell:nth-child(10)
+{
+   border-left: 1px solid rgba(0, 0, 0, 0.1);
+   text-align: center;
+ }
+:host/deep/ .ngx-datatable.material .datatable-body .datatable-body-row .datatable-body-cell:nth-child(4),
+:host/deep/ .ngx-datatable.material .datatable-body .datatable-body-row .datatable-body-cell:nth-child(5),
+:host/deep/ .ngx-datatable.material .datatable-body .datatable-body-row .datatable-body-cell:nth-child(6),
+:host/deep/ .ngx-datatable.material .datatable-body .datatable-body-row .datatable-body-cell:nth-child(7),
+:host/deep/ .ngx-datatable.material .datatable-body .datatable-body-row .datatable-body-cell:nth-child(8),
+:host/deep/ .ngx-datatable.material .datatable-body .datatable-body-row .datatable-body-cell:nth-child(9),
+:host/deep/ .ngx-datatable.material .datatable-body .datatable-body-row .datatable-body-cell:nth-child(10){
+  border-left: 1px solid rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+.btn-arrow{
+  color:#a3a3ff;
+  border: none;
+  background: none;
+}
+:host/deep/ .btn-pro{
+  padding: 15px 0px;
+  font-size: 14px;
+  text-align: center;
+}
+.mar-7{
+  margin-left: -13px;
 }

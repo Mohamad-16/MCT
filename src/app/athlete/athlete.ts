@@ -28,7 +28,13 @@ export class AthleteComponent {
     metaJsonfile : any;
     drawAgain : boolean  = true;
     loading: boolean = false;
-    currentPage : number = 0;
+    currentPage : any = 0;
+    rowsNumber: number = 0;
+    // curPage : number = 0;
+    offset: number = 0;
+    intialEvent: any = {
+        page: 1
+    }
     @ViewChild(NgxDatatableModule) datatable;
 
     constructor( private router: Router , private cd: ChangeDetectorRef){
@@ -108,9 +114,11 @@ export class AthleteComponent {
 
     //pagination Event
     getMoreRecords(event) {
-        console.log(event);
-        event.offset = event.offset+1;
-        this.filterQuery.index =(event.offset-1)*this.filterQuery.limit;
+        // console.log(event);
+        // event.offset = event.offset+1;
+        var offsetValue = event.offset
+         offsetValue = offsetValue + 1
+        this.filterQuery.index =(offsetValue - 1)*this.filterQuery.limit;
         this.fetch((data) => {
             const start = this.filterQuery.index
             const end = start + this.filterQuery.limit;
@@ -122,20 +130,26 @@ export class AthleteComponent {
             }
             this.rows = [];
             var updateRow = data.splice(start, end);
+            console.log(updateRow);
             if(this.drawAgain){
                 for(let obj of updateRow){
                     this.rows.push(obj);
                 }
             }
             console.log('rowData',  this.rows);
+
         });
+
+
     }
 
     onChangeTab(){
         console.log(this.selectedTabIndx);
+        console.log(this.offset);
         this.drawAgain = false;
         this.currentPage = 0;
-        var init = {
+        this.offset = 0;
+        let init = {
             offset : 0
         };
         this.filterQuery= {
@@ -184,6 +198,7 @@ export class AthleteComponent {
         else {
             this.columnList = this.globalColumnList
         }
+        this.onActivate(this.intialEvent);
         this.getMoreRecords(init);
         this.drawAgain = true;
     }
@@ -213,6 +228,11 @@ export class AthleteComponent {
 
         req.onload = () => {
             cb(JSON.parse(req.response));
+            if(JSON.parse(req.response).length > 10){
+                this.rowsNumber = 10;
+            }else{
+                this.rowsNumber = JSON.parse(req.response).length;
+            }
         };
 
         req.send();
@@ -254,8 +274,25 @@ export class AthleteComponent {
         }
         this.router.navigate([url]);
     }
+    onActivate(event) {
+        console.log('Activate Event', event);
+        this.rowsNumber = 0;
+        if(event.page == 1 && this.totalCount >= 10){
+            this.rowsNumber = 10;
+        }else if(event.page == 1 && this.totalCount < 10){
+            this.rowsNumber = this.totalCount;
+        }else{
+            console.log((this.totalCount-((event.page-1)*10)));
+            if((this.totalCount-((event.page-1)*10)) >= 10 || (this.totalCount-(event.page*10)) >= 0){
+                this.rowsNumber =  10*(Number(event.page))
+            }else{
+                this.rowsNumber = (10*(Number(event.page) - 1))+ this.totalCount%10;
+            }
 
+            console.log(this.rowsNumber);
+        }
 
+    }
     setDynamicClass(prm){
         return prm;
     }
