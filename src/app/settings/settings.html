@@ -5,7 +5,8 @@
         <div class="pos-fixed height-100p top0 bg-fff brdr-black-1 rightNavSlider" [@visibilityChanged]="visibility">
             <div class="col-md-12">
                 <!-- selectedTabIndex == 0 means tab1(Location) -->
-                <div class="row brdr-ccc-1 custom-height" *ngIf="selectedTabIndx == 0">
+                <!--brdr-ccc-1-->
+                <div class="row  custom-height bg-fff" *ngIf="selectedTabIndx == 0">
                     <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
                         <span class="lineH-2">Location <span *ngIf="location_datas.id"> : # {{location_datas.id}}</span></span>
                     </div>
@@ -48,7 +49,7 @@
                     </div>
                 </div>
                 <!-- selectedTabIndex == 1 means tab2(Documents) -->
-                <div class="row brdr-ccc-1 custom-height" *ngIf="selectedTabIndx == 1">
+                <div class="row brdr-ccc-1 custom-height bg-fff" *ngIf="selectedTabIndx == 1">
                     <div class="col-md-12" *ngIf="!isNewDoc">
                         <div class="row">
                             <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
@@ -163,7 +164,7 @@
                     </div>
                 </div>
                 <!-- selectedTabIndex == 2 means tab3(Music) -->
-                <div class="row brdr-ccc-1 custom-height" *ngIf="selectedTabIndx == 2">
+                <div class="row brdr-ccc-1 custom-height bg-fff" *ngIf="selectedTabIndx == 2">
                     <div class="col-md-12" *ngIf="!isNewDoc">
                         <div class="row">
                             <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
@@ -278,7 +279,7 @@
                     </div>
                 </div >
                 <!-- selectedTabIndex == 4 means tab3(Music) -->
-                <div class="row brdr-ccc-1 custom-height" *ngIf="selectedTabIndx == 4">
+                <div class="row brdr-ccc-1 custom-height bg-fff" *ngIf="selectedTabIndx == 4">
                     <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
                         <span class="lineH-2">Add New Link <span *ngIf="link_datas.id"> : # {{link_datas.id}}</span></span>
                     </div>
@@ -316,6 +317,7 @@
                         </div> -->
                     </div>
                     <div class="col-md-12 ">
+                        <!--ptb15 brdr-btm-black-1 brdr-top-black-1-->
                         <!-- brdr-btm-black-1 = dividing above line ** ptb15 -->
                         <ul class="li-inline pull-left mb0">
                             <!--<li>
@@ -433,7 +435,7 @@
                     </div>
                 </div>
                 <div class="col-md-12 plr0" *ngIf="selectedTabIndx != 3">
-                    <ngx-datatable
+                    <ngx-datatable #myTable
                             class="material"
                             [rows]="rows"
                             [columnMode]="'force'"
@@ -504,6 +506,46 @@
                                 </div>
                             </ng-template>
                         </ngx-datatable-column>
+
+                        <ngx-datatable-footer>
+                            <ng-template ngx-datatable-footer-template
+                                         let-rowCount="rowCount"
+                                         let-pageSize="pageSize"
+                                         let-selectedCount="selectedCount"
+                                         let-curPage="curPage"
+                                         let-offset="offset"
+                            >
+                                <div style="padding-left: 10px;" flex space_between>
+                                    <div flex>
+                                        <div class="lh-30">
+                                            <div *ngIf="selected.length == 0">
+                                                Showing {{rowsNumber}} of {{rowCount}}
+                                            </div>
+                                            <div *ngIf="selected.length != 0">
+                                                {{selected.length}} Selected/ {{rowCount}} Total
+                                            </div>
+                                            <div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <datatable-pager class="pr10px"
+                                                 [pagerLeftArrowIcon]="'fa fa-angle-left'"
+                                                 [pagerRightArrowIcon]="'fa fa-angle-right'"
+                                                 [pagerPreviousIcon]="'fa fa-step-backward'"
+                                                 [pagerNextIcon]="'fa fa-step-forward'"
+                                                 [page]="curPage"
+                                                 [size]="pageSize"
+                                                 [count]="rowCount"
+                                                 [hidden]="false"
+                                                 (change)="myTable.onFooterPage($event);onActivate($event)"
+                                                 (page)="onChange($event)"
+                                                 (activate)="onActivate($event)"
+                               *ngIf="totalCount > 10">
+                                </datatable-pager>
+                            </ng-template>
+                        </ngx-datatable-footer>
+
                     </ngx-datatable>
                 </div>
                 <div class="col-md-12 plr0 custom-frm-control bg-fff-6" *ngIf="selectedTabIndx == 3">
@@ -525,7 +567,7 @@
                                     </span>
                                         <img class="logoImg mr15" *ngIf="!clubLogo" src="../../assets/cheerTribeImages/mycheerTribeLogo_new.png">
                                     <div class="file-upload-align">
-                                        <fileUpload1 (emitfun)="fileUpload_clubLogo($event ,res)"  [filetypes]="fileType_logo"><br />
+                                        <fileUpload1 (emitfun)="fileUpload_clubLogo($event ,res)"  [filetypes]="fileType_logo" [fileSizes]="fileSizes"><br />
                                         <span class="pos-absolute btm-0 link-click">Change</span>
                                     </fileUpload1>
                                     </div>

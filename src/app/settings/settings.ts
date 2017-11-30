@@ -72,9 +72,11 @@ export class SettingComponent {
     fileTypes_music : any = ['mp3'];
     fileTypes_doc : any = ['pdf', 'doc'];
     fileType_logo : any = ["jpg","gif","bmp","png","jpeg"];
+    fileSizes: any = [5,30];
     clubInfo : any;
+    rowsNumber: number = 0;
     selected = [];
-
+    offsetValue: any = 1;
     status_rigthNav : boolean = false;
     visibility:string = 'hidden';
 
@@ -111,6 +113,9 @@ export class SettingComponent {
         "",
         "Type Link"
     ]
+    eventDetails: any = {
+        page : 0
+    }
 
     @ViewChild('sidemenus') sidemenus;
 
@@ -412,6 +417,13 @@ export class SettingComponent {
         req.open('GET', this.metaJsonfile[this.selectedTabIndx]);
         req.onload = () => {
             cb(JSON.parse(req.response));
+            if(this.selectedTabIndx != 3) {
+                if (JSON.parse(req.response).length > 10) {
+                    this.rowsNumber = 10;
+                } else {
+                    this.rowsNumber = JSON.parse(req.response).length;
+                }
+            }
         };
         req.send();
     }
@@ -440,6 +452,7 @@ export class SettingComponent {
                     this.rows.push(obj);
                     i++;
                 }
+                this.totalCount= this.rows.length;
             });
         }
         else {
@@ -469,14 +482,11 @@ export class SettingComponent {
                 "background-color": "#ffffff",
                 "border-radius": "0px 0px 4px 4px"
             });
-            $(".datatable-header-inner").css({
-                "background-color" : "#ffffff"
-            });
-            $(".datatable-footer-inner").css({
-                "background-color" : "#ffffff"
-            });
         }, 100)
        // $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
+        if(this.selectedTabIndx != 3){
+            this.onActivate(this.eventDetails);
+        }
     }
 
     viewDetail(){
@@ -498,6 +508,7 @@ export class SettingComponent {
             this.rows.push( afterDelete[i]);
         }
         //this.toShowRightContainer('new');
+        this.totalCount= this.rows.length;
     }
 
     delete_musicDoc(res){
@@ -525,6 +536,7 @@ export class SettingComponent {
             this.rows.push( deleteAllAfterRows[i]);
         }
         this.selected = [];
+        this.totalCount= this.rows.length;
     }
 
     search(){
@@ -710,6 +722,11 @@ export class SettingComponent {
             id : "",
             setindex : ""
         }
+        /* Edited Hareesh
+
+         */
+        this.totalCount= this.rows.length;
+        this.onActivate({page:this.offsetValue});
     }
 
     saveDocument(){
@@ -736,6 +753,11 @@ export class SettingComponent {
             cDate : new Date(),
             id : ""
         }
+        /* Edited Hareesh
+
+         */
+        this.totalCount= this.rows.length;
+        this.onActivate({page:this.offsetValue});
     }
 
     saveMusic(){
@@ -761,6 +783,11 @@ export class SettingComponent {
             cDate : new Date(),
             isShared : false
         };
+        /* Edited Hareesh
+
+         */
+        this.totalCount= this.rows.length;
+        this.onActivate({page:this.offsetValue});
     }
 
     /*
@@ -794,6 +821,11 @@ export class SettingComponent {
             id: '',
             setindex:''
         }
+        /* Edited Hareesh
+
+         */
+        this.totalCount= this.rows.length;
+        this.onActivate({page:this.offsetValue});
     }
     /*
         updateMainTable function fired at Curd operation time it is rised and refresh the data in
@@ -881,12 +913,49 @@ export class SettingComponent {
         console.log('Select Event', selected, this.selected);
         this.selected.splice(0, this.selected.length);
         this.selected.push(...selected);
-
     }
 
     onActivate(event) {
         console.log('Activate Event', event);
+            console.log('Activate Event', event);
+            this.totalCount= this.rows.length;
+            if(event.page){
+                this.rowsNumber = 0;
+                this.offsetValue = event.page;
+                console.log(event.page);
+                if(event.page == 1 && this.totalCount >= 10){
+                    this.rowsNumber = 10;
+                }else if(event.page == 1 && this.totalCount < 10){
+                    this.rowsNumber = this.totalCount;
+                }else{
+                    console.log((this.totalCount-((event.page-1)*10)));
+                    if((this.totalCount-((event.page-1)*10)) >= 10 || (this.totalCount-(event.page*10)) >= 0){
+                        this.rowsNumber =  10*(Number(event.page))
+                    }else{
+                        this.rowsNumber = (10*(Number(event.page) - 1))+ this.totalCount%10;
+                    }
+
+                    console.log(this.rowsNumber);
+                }
+            }else {
+                console.log(this.offsetValue);
+                // if (event.page == 1 && this.totalCount >= 10) {
+                //     this.rowsNumber = 10;
+                // } else if (event.page == 1 && this.totalCount < 10) {
+                //     this.rowsNumber = this.totalCount;
+                // } else {
+                //     console.log((this.totalCount - ((event.page - 1) * 10)));
+                //     if ((this.totalCount - ((event.page - 1) * 10)) >= 10 || (this.totalCount - (event.page * 10)) >= 0) {
+                //         this.rowsNumber = 10 * (Number(event.page))
+                //     } else {
+                //         this.rowsNumber = (10 * (Number(event.page) - 1)) + this.totalCount % 10;
+                //     }
+                //
+                // }
+            }
+
     }
+
     onChange(event: any): void {
         this.currentPage = event.offset;
     }

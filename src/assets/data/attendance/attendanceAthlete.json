@@ -17,9 +17,9 @@
     "label7":"",
     "Key7":"",
     "aryAttendanceList": [
-      {"date": "24/11/2017","status": "avialable"},{"date": "25/11/2017","status": "avialable"},{"date": "26/11/2017","status": "avialable"},{"date": "27/11/2017","status": "avialable"},
-      {"date": "28/11/2017","status": "avialable"},{"date": "29/11/2017","status": "avialable"},{"date": "30/11/2017","status": "avialable"},{"date": "01/12/2017","status": "avialable"},
-      {"date": "02/12/2017","status": "avialable"},{"date": "03/12/2017","status": "avialable"},{"date": "04/12/2017","status": "avialable"},{"date": "05/12/2017","status": "avialable"}
+      {"date": "24/11/2017","status": "available"},{"date": "25/11/2017","status": "available"},{"date": "26/11/2017","status": "available"},{"date": "27/11/2017","status": "available"},
+      {"date": "28/11/2017","status": "available"},{"date": "29/11/2017","status": "available"},{"date": "30/11/2017","status": "available"},{"date": "01/12/2017","status": "available"},
+      {"date": "02/12/2017","status": "available"},{"date": "03/12/2017","status": "available"},{"date": "04/12/2017","status": "available"},{"date": "05/12/2017","status": "available"}
     ]
   },
   {
@@ -40,9 +40,9 @@
     "label7":"",
     "Key7":"",
     "aryAttendanceList": [
-      {"date": "24/11/2017","status": "avialable"},{"date": "25/11/2017","status": "avialable"},{"date": "26/11/2017","status": "notAviable"},{"date": "27/11/2017","status": "avialable"},
-      {"date": "28/11/2017","status": "avialable"},{"date": "29/11/2017","status": "maybe"},{"date": "30/11/2017","status": "avialable"},{"date": "01/12/2017","status": "avialable"},
-      {"date": "02/12/2017","status": "maybe"},{"date": "03/12/2017","status": "avialable"},{"date": "04/12/2017","status": "avialable"},{"date": "05/12/2017","status": "avialable"}
+      {"date": "24/11/2017","status": "available"},{"date": "25/11/2017","status": "available"},{"date": "26/11/2017","status": "not available"},{"date": "27/11/2017","status": "available"},
+      {"date": "28/11/2017","status": "available"},{"date": "29/11/2017","status": "maybe"},{"date": "30/11/2017","status": "available"},{"date": "01/12/2017","status": "available"},
+      {"date": "02/12/2017","status": "maybe"},{"date": "03/12/2017","status": "available"},{"date": "04/12/2017","status": "available"},{"date": "05/12/2017","status": "available"}
     ]
   },
   {
@@ -63,9 +63,9 @@
     "label7":"",
     "Key7":"",
     "aryAttendanceList": [
-      {"date": "24/11/2017","status": "notAviable"},{"date": "25/11/2017","status": "notAviable"},{"date": "26/11/2017","status": "avialable"},{"date": "27/11/2017","status": "avialable"},
-      {"date": "28/11/2017","status": "notAviable"},{"date": "29/11/2017","status": "maybe"},{"date": "30/11/2017","status": "notAviable"},{"date": "01/12/2017","status": "avialable"},
-      {"date": "02/12/2017","status": "notAviable"},{"date": "03/12/2017","status": "avialable"},{"date": "04/12/2017","status": "notAviable"},{"date": "05/12/2017","status": "avialable"}
+      {"date": "24/11/2017","status": "not available"},{"date": "25/11/2017","status": "not available"},{"date": "26/11/2017","status": "available"},{"date": "27/11/2017","status": "available"},
+      {"date": "28/11/2017","status": "not available"},{"date": "29/11/2017","status": "maybe"},{"date": "30/11/2017","status": "not available"},{"date": "01/12/2017","status": "available"},
+      {"date": "02/12/2017","status": "not available"},{"date": "03/12/2017","status": "available"},{"date": "04/12/2017","status": "not available"},{"date": "05/12/2017","status": "available"}
     ]
   },
   {
@@ -86,9 +86,9 @@
     "label7":"",
     "Key7":"",
     "aryAttendanceList": [
-      {"date": "24/11/2017","status": "avialable"},{"date": "25/11/2017","status": "avialable"},{"date": "26/11/2017","status": "avialable"},{"date": "27/11/2017","status": "avialable"},
-      {"date": "28/11/2017","status": "notAviable"},{"date": "29/11/2017","status": "maybe"},{"date": "30/11/2017","status": "notAviable"},{"date": "01/12/2017","status": "avialable"},
-      {"date": "02/12/2017","status": "avialable"},{"date": "03/12/2017","status": "avialable"},{"date": "04/12/2017","status": "avialable"},{"date": "05/12/2017","status": "avialable"}
+      {"date": "24/11/2017","status": "available"},{"date": "25/11/2017","status": "available"},{"date": "26/11/2017","status": "available"},{"date": "27/11/2017","status": "available"},
+      {"date": "28/11/2017","status": "not available"},{"date": "29/11/2017","status": "maybe"},{"date": "30/11/2017","status": "not available"},{"date": "01/12/2017","status": "available"},
+      {"date": "02/12/2017","status": "available"},{"date": "03/12/2017","status": "available"},{"date": "04/12/2017","status": "available"},{"date": "05/12/2017","status": "available"}
     ]
   },
   {
@@ -109,9 +109,9 @@
     "label7":"",
     "Key7":"",
     "aryAttendanceList": [
-      {"date": "24/11/2017","status": "avialable"},{"date": "25/11/2017","status": "avialable"},{"date": "26/11/2017","status": "avialable"},{"date": "27/11/2017","status": "avialable"},
-      {"date": "28/11/2017","status": "notAviable"},{"date": "29/11/2017","status": "avialable"},{"date": "30/11/2017","status": "avialable"},{"date": "01/12/2017","status": "avialable"},
-      {"date": "02/12/2017","status": "avialable"},{"date": "03/12/2017","status": "maybe"},{"date": "04/12/2017","status": "avialable"},{"date": "05/12/2017","status": "avialable"}
+      {"date": "24/11/2017","status": "available"},{"date": "25/11/2017","status": "available"},{"date": "26/11/2017","status": "available"},{"date": "27/11/2017","status": "available"},
+      {"date": "28/11/2017","status": "not available"},{"date": "29/11/2017","status": "available"},{"date": "30/11/2017","status": "available"},{"date": "01/12/2017","status": "available"},
+      {"date": "02/12/2017","status": "available"},{"date": "03/12/2017","status": "maybe"},{"date": "04/12/2017","status": "available"},{"date": "05/12/2017","status": "available"}
     ]
   },
   {
@@ -132,9 +132,9 @@
     "label7":"",
     "Key7":"",
     "aryAttendanceList": [
-      {"date": "24/11/2017","status": "avialable"},{"date": "25/11/2017","status": "avialable"},{"date": "26/11/2017","status": "avialable"},{"date": "27/11/2017","status": "avialable"},
-      {"date": "28/11/2017","status": "notAviable"},{"date": "29/11/2017","status": "maybe"},{"date": "30/11/2017","status": "notAviable"},{"date": "01/12/2017","status": "avialable"},
-      {"date": "02/12/2017","status": "avialable"},{"date": "03/12/2017","status": "avialable"},{"date": "04/12/2017","status": "avialable"},{"date": "05/12/2017","status": "avialable"}
+      {"date": "24/11/2017","status": "available"},{"date": "25/11/2017","status": "available"},{"date": "26/11/2017","status": "available"},{"date": "27/11/2017","status": "available"},
+      {"date": "28/11/2017","status": "not available"},{"date": "29/11/2017","status": "maybe"},{"date": "30/11/2017","status": "not available"},{"date": "01/12/2017","status": "available"},
+      {"date": "02/12/2017","status": "available"},{"date": "03/12/2017","status": "available"},{"date": "04/12/2017","status": "available"},{"date": "05/12/2017","status": "available"}
     ]
   },
   {
@@ -155,9 +155,9 @@
     "label7":"",
     "Key7":"",
     "aryAttendanceList": [
-      {"date": "24/11/2017","status": "avialable"},{"date": "25/11/2017","status": "avialable"},{"date": "26/11/2017","status": "avialable"},{"date": "27/11/2017","status": "avialable"},
-      {"date": "28/11/2017","status": "avialable"},{"date": "29/11/2017","status": "avialable"},{"date": "30/11/2017","status": "maybe"},{"date": "01/12/2017","status": "avialable"},
-      {"date": "02/12/2017","status": "avialable"},{"date": "03/12/2017","status": "avialable"},{"date": "04/12/2017","status": "avialable"},{"date": "05/12/2017","status": "avialable"}
+      {"date": "24/11/2017","status": "available"},{"date": "25/11/2017","status": "available"},{"date": "26/11/2017","status": "available"},{"date": "27/11/2017","status": "available"},
+      {"date": "28/11/2017","status": "available"},{"date": "29/11/2017","status": "available"},{"date": "30/11/2017","status": "maybe"},{"date": "01/12/2017","status": "available"},
+      {"date": "02/12/2017","status": "available"},{"date": "03/12/2017","status": "available"},{"date": "04/12/2017","status": "available"},{"date": "05/12/2017","status": "available"}
     ]
   },
   {
@@ -178,9 +178,9 @@
     "label7":"",
     "Key7":"",
     "aryAttendanceList": [
-      {"date": "24/11/2017","status": "avialable"},{"date": "25/11/2017","status": "avialable"},{"date": "26/11/2017","status": "avialable"},{"date": "27/11/2017","status": "avialable"},
-      {"date": "28/11/2017","status": "avialable"},{"date": "29/11/2017","status": "avialable"},{"date": "30/11/2017","status": "maybe"},{"date": "01/12/2017","status": "avialable"},
-      {"date": "02/12/2017","status": "avialable"},{"date": "03/12/2017","status": "avialable"},{"date": "04/12/2017","status": "avialable"},{"date": "05/12/2017","status": "avialable"}
+      {"date": "24/11/2017","status": "available"},{"date": "25/11/2017","status": "available"},{"date": "26/11/2017","status": "available"},{"date": "27/11/2017","status": "available"},
+      {"date": "28/11/2017","status": "available"},{"date": "29/11/2017","status": "available"},{"date": "30/11/2017","status": "maybe"},{"date": "01/12/2017","status": "available"},
+      {"date": "02/12/2017","status": "available"},{"date": "03/12/2017","status": "available"},{"date": "04/12/2017","status": "available"},{"date": "05/12/2017","status": "available"}
     ]
   },
   {
@@ -201,9 +201,9 @@
     "label7":"",
     "Key7":"",
     "aryAttendanceList": [
-      {"date": "24/11/2017","status": "avialable"},{"date": "25/11/2017","status": "notAviable"},{"date": "26/11/2017","status": "avialable"},{"date": "27/11/2017","status": "avialable"},
-      {"date": "28/11/2017","status": "notAviable"},{"date": "29/11/2017","status": "avialable"},{"date": "30/11/2017","status": "notAviable"},{"date": "01/12/2017","status": "avialable"},
-      {"date": "02/12/2017","status": "maybe"},{"date": "03/12/2017","status": "avialable"},{"date": "04/12/2017","status": "avialable"},{"date": "05/12/2017","status": "avialable"}
+      {"date": "24/11/2017","status": "available"},{"date": "25/11/2017","status": "not available"},{"date": "26/11/2017","status": "available"},{"date": "27/11/2017","status": "available"},
+      {"date": "28/11/2017","status": "not available"},{"date": "29/11/2017","status": "available"},{"date": "30/11/2017","status": "not available"},{"date": "01/12/2017","status": "available"},
+      {"date": "02/12/2017","status": "maybe"},{"date": "03/12/2017","status": "available"},{"date": "04/12/2017","status": "available"},{"date": "05/12/2017","status": "available"}
     ]
   },
   {
@@ -224,9 +224,9 @@
     "label7":"",
     "Key7":"",
     "aryAttendanceList": [
-      {"date": "24/11/2017","status": "avialable"},{"date": "25/11/2017","status": "avialable"},{"date": "26/11/2017","status": "notAviable"},{"date": "27/11/2017","status": "avialable"},
-      {"date": "28/11/2017","status": "notAviable"},{"date": "29/11/2017","status": "avialable"},{"date": "30/11/2017","status": "notAviable"},{"date": "01/12/2017","status": "avialable"},
-      {"date": "02/12/2017","status": "notAviable"},{"date": "03/12/2017","status": "avialable"},{"date": "04/12/2017","status": "avialable"},{"date": "05/12/2017","status": "avialable"}
+      {"date": "24/11/2017","status": "available"},{"date": "25/11/2017","status": "available"},{"date": "26/11/2017","status": "not available"},{"date": "27/11/2017","status": "available"},
+      {"date": "28/11/2017","status": "not available"},{"date": "29/11/2017","status": "available"},{"date": "30/11/2017","status": "not available"},{"date": "01/12/2017","status": "available"},
+      {"date": "02/12/2017","status": "not available"},{"date": "03/12/2017","status": "available"},{"date": "04/12/2017","status": "available"},{"date": "05/12/2017","status": "available"}
     ]
   },
   {
@@ -247,9 +247,9 @@
     "label7":"",
     "Key7":"",
     "aryAttendanceList": [
-      {"date": "24/11/2017","status": "notAviable"},{"date": "25/11/2017","status": "avialable"},{"date": "26/11/2017","status": "avialable"},{"date": "27/11/2017","status": "avialable"},
-      {"date": "28/11/2017","status": "avialable"},{"date": "29/11/2017","status": "notAviable"},{"date": "30/11/2017","status": "avialable"},{"date": "01/12/2017","status": "avialable"},
-      {"date": "02/12/2017","status": "notAviable"},{"date": "03/12/2017","status": "avialable"},{"date": "04/12/2017","status": "notAviable"},{"date": "05/12/2017","status": "avialable"}
+      {"date": "24/11/2017","status": "not available"},{"date": "25/11/2017","status": "available"},{"date": "26/11/2017","status": "available"},{"date": "27/11/2017","status": "available"},
+      {"date": "28/11/2017","status": "available"},{"date": "29/11/2017","status": "not available"},{"date": "30/11/2017","status": "available"},{"date": "01/12/2017","status": "available"},
+      {"date": "02/12/2017","status": "not available"},{"date": "03/12/2017","status": "available"},{"date": "04/12/2017","status": "not available"},{"date": "05/12/2017","status": "available"}
     ]
   },
   {
@@ -270,9 +270,9 @@
     "label7":"",
     "Key7":"",
     "aryAttendanceList": [
-      {"date": "24/11/2017","status": "notAviable"},{"date": "25/11/2017","status": "avialable"},{"date": "26/11/2017","status": "avialable"},{"date": "27/11/2017","status": "notAviable"},
-      {"date": "28/11/2017","status": "avialable"},{"date": "29/11/2017","status": "notAviable"},{"date": "30/11/2017","status": "avialable"},{"date": "01/12/2017","status": "avialable"},
-      {"date": "02/12/2017","status": "avialable"},{"date": "03/12/2017","status": "avialable"},{"date": "04/12/2017","status": "notAviable"},{"date": "05/12/2017","status": "notAviable"}
+      {"date": "24/11/2017","status": "not available"},{"date": "25/11/2017","status": "available"},{"date": "26/11/2017","status": "available"},{"date": "27/11/2017","status": "not available"},
+      {"date": "28/11/2017","status": "available"},{"date": "29/11/2017","status": "not available"},{"date": "30/11/2017","status": "available"},{"date": "01/12/2017","status": "available"},
+      {"date": "02/12/2017","status": "available"},{"date": "03/12/2017","status": "available"},{"date": "04/12/2017","status": "not available"},{"date": "05/12/2017","status": "not available"}
     ]
   },
   {
@@ -293,9 +293,9 @@
     "label7":"",
     "Key7":"",
     "aryAttendanceList": [
-      {"date": "24/11/2017","status": "avialable"},{"date": "25/11/2017","status": "avialable"},{"date": "26/11/2017","status": "notAviable"},{"date": "27/11/2017","status": "avialable"},
-      {"date": "28/11/2017","status": "notAviable"},{"date": "29/11/2017","status": "avialable"},{"date": "30/11/2017","status": "avialable"},{"date": "01/12/2017","status": "avialable"},
-      {"date": "02/12/2017","status": "avialable"},{"date": "03/12/2017","status": "notAviable"},{"date": "04/12/2017","status": "avialable"},{"date": "05/12/2017","status": "avialable"}
+      {"date": "24/11/2017","status": "available"},{"date": "25/11/2017","status": "available"},{"date": "26/11/2017","status": "not available"},{"date": "27/11/2017","status": "available"},
+      {"date": "28/11/2017","status": "not available"},{"date": "29/11/2017","status": "available"},{"date": "30/11/2017","status": "available"},{"date": "01/12/2017","status": "available"},
+      {"date": "02/12/2017","status": "available"},{"date": "03/12/2017","status": "not available"},{"date": "04/12/2017","status": "available"},{"date": "05/12/2017","status": "available"}
     ]
   }
 ]

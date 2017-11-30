@@ -59,4 +59,9 @@
   text-align: center;
 }
 
-
+:host/deep/ .datatable-header-inner {
+  background-color : #ffffff
+}
+:host/deep/ .datatable-footer-inner{
+  background-color : #ffffff
+}

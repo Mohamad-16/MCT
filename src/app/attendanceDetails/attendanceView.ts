@@ -31,8 +31,9 @@ export class AttendanceView implements OnInit{
         page : 1
     }
     @ViewChild(NgxDatatableModule) datatable;
-    constructor(private location: Location) {
 
+    constructor(private location: Location) {
+        console.log()
     }
     ngOnInit(){
         setTimeout(()=>{
@@ -40,6 +41,9 @@ export class AttendanceView implements OnInit{
             $('.Calendar_state').addClass('open');// add open class
 
         },1000)
+        /*
+         This array of string are url of the Json files
+         */
         this.metaJsonfile = [
             'assets/data/attendance/attendanceAthlete.json',
             'assets/data/attendance/attendanceCoach.json'
@@ -50,7 +54,7 @@ export class AttendanceView implements OnInit{
                     label: '#',
                     key:'setindex',
                     //width : 30,
-                    dynamicClass : 'width60px'
+                    //dynamicClass : 'width60px'
                 },
                 {
                     label: 'ID',
@@ -62,7 +66,7 @@ export class AttendanceView implements OnInit{
                     label: 'Name',
                     key:'name',
                     // Modified
-                    width : 330
+                    width : 300
                 },
                {
                    key:'key1'
@@ -89,12 +93,16 @@ export class AttendanceView implements OnInit{
                ]
 
     }
+    /*
+      This function get data form Json files
+      and set the footer page last number(show) of the in data
+     */
     getInitialData(cb) {
         const req = new XMLHttpRequest();
         req.open('GET', this.metaJsonfile[this.selectedTabIndx]);
         req.onload = () => {
-            console.log(JSON.parse(req.response));
             cb(JSON.parse(req.response));
+            /* Edited by Hareesh */
             if(JSON.parse(req.response).length > 10){
                 this.rowsNumber = 10;
             }else{
@@ -228,6 +236,7 @@ export class AttendanceView implements OnInit{
         for(let i = 0; i < 7; i++){
             var dateColumn = moment(new Date(date));
             this.globalColumnList[3+i].label = dateColumn.add(i,'days').format('DD/MM');
+            //this.globalColumnList[3+i].width = 100;
         }
         this.columnList = JSON.parse(JSON.stringify(this.globalColumnList));
     }

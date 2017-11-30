@@ -37,19 +37,22 @@
                         [offset]="currentPage"
                         (activate)="onActivate($event)" (page)="onChange($event)"
                 >
-                    <!-- (activate)="onActivate($event)"   (page)="onChange($event)"  (activate)="onActivate($event)"-->
-                    <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width :100" [ngClass]="list.deleteAction? float-right : false" *ngFor="let list of columnList"  [resizeable]="false" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)">
+                    <!-- (activate)="onActivate($event)"   (page)="onChange($event)"  (activate)="onActivate($event)"    -->
+
+                    <ngx-datatable-column name="{{list.label}}"   [width]="list.width ? list.width :150" [ngClass]="list.deleteAction? float-right : false" *ngFor="let list of columnList"  [resizeable]="true" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)" [flexGrow]="3">
+
                         <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key == 'setindex' || list.key == 'name' || list.key == 'id'">
                             <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'" >
-                                <span *ngIf="list.key != 'id'">{{row[list.key]}}</span>
-                                <span *ngIf="list.key == 'id'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>
+                                <span *ngIf="list.key != 'id'">{{row[list.key]}}{{row[list.width]}}</span>
+                                <span *ngIf="list.key == 'id'" class="link-view" (click)="viewDetail(row)">{{row[list.key]}}</span>
+                                <!--<span *ngIf="list.key == 'id'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>-->
                             </div>
                         </ng-template>
                         <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key != 'setindex' || list.key != 'name' || list.key != 'id'" >
                             <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'" >
                                 <span *ngIf="list.key != 'id'">
-                                    <img src="../../assets/cheerTribeImages/statusActive.png" *ngIf="row[list.key]== 'avialable'">
-                                    <img src="../../assets/cheerTribeImages/inactive1.png" *ngIf="row[list.key] == 'notAviable'">
+                                    <img src="../../assets/cheerTribeImages/statusActive.png" *ngIf="row[list.key]== 'available'">
+                                    <img src="../../assets/cheerTribeImages/inactive1.png" *ngIf="row[list.key] == 'not available'">
                                     <img src="../../assets/cheerTribeImages/statusMaybe.png" *ngIf="row[list.key] == 'maybe'">
                                 </span>
                             </div>
@@ -74,6 +77,7 @@
                                     </div>
                                 </div>
                             </div>
+                            <!--class="pr10px"-->
                             <datatable-pager class="pr10px"
                                         [pagerLeftArrowIcon]="'fa fa-angle-left'"
                                         [pagerRightArrowIcon]="'fa fa-angle-right'"

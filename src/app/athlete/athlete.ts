@@ -36,12 +36,15 @@ export class AthleteComponent {
         page: 1
     }
     @ViewChild(NgxDatatableModule) datatable;
+    @ViewChild('myTable') myTable;
 
     constructor( private router: Router , private cd: ChangeDetectorRef){
         this.errorMap = new MapService();
     }
 
     ngOnInit(){
+
+        console.log('table',this.myTable)
         this.metaJsonfile = [
             'assets/data/athlete/pending.json',
             'assets/data/athlete/active.json',
@@ -107,7 +110,7 @@ export class AthleteComponent {
     }
 
     getInitialData(){
-      this.onChangeTab();
+        this.onChangeTab();
     }
 
 
@@ -117,7 +120,7 @@ export class AthleteComponent {
         // console.log(event);
         // event.offset = event.offset+1;
         var offsetValue = event.offset
-         offsetValue = offsetValue + 1
+        offsetValue = offsetValue + 1
         this.filterQuery.index =(offsetValue - 1)*this.filterQuery.limit;
         this.fetch((data) => {
             const start = this.filterQuery.index
@@ -142,10 +145,13 @@ export class AthleteComponent {
 
 
     }
-
+ /*
+   When ever the tab click this function in fired
+   that call server respective data is getted
+  */
     onChangeTab(){
-        console.log(this.selectedTabIndx);
-        console.log(this.offset);
+        // console.log(this.selectedTabIndx);
+        // console.log(this.offset);
         this.drawAgain = false;
         this.currentPage = 0;
         this.offset = 0;
@@ -201,6 +207,7 @@ export class AthleteComponent {
         this.onActivate(this.intialEvent);
         this.getMoreRecords(init);
         this.drawAgain = true;
+        this.myTable.onFooterPage({page:1})
     }
 
     doFilter(){
@@ -212,7 +219,7 @@ export class AthleteComponent {
             "limit": 10,
             "filters":[]
         };
-      //  this.currentPage = 0;
+        //  this.currentPage = 0;
 
         this.getMoreRecords(init);
         this.getAthleteList();
@@ -259,7 +266,7 @@ export class AthleteComponent {
         console.log('obj', obj);
         var url = '/atheleteDetail/'+obj.id;
         if(obj.status == 'available'){
-          //  url = '/atheleteDetail/'+obj.id+'/approved';
+            //  url = '/atheleteDetail/'+obj.id+'/approved';
             url += '/approved';
         }else {
             //url = '/atheleteDetail/'+obj.id+'/unapproved';
@@ -267,7 +274,7 @@ export class AthleteComponent {
         }
         if(this.selectedTabIndx == 4){
             url = '/atheleteDetail/'+obj.id+'/deReq';
-           // url += '/deReq';
+            // url += '/deReq';
         }
         if(this.selectedTabIndx == 5){
             url = '/injuryReport/athlete/'+obj.id;
@@ -288,10 +295,7 @@ export class AthleteComponent {
             }else{
                 this.rowsNumber = (10*(Number(event.page) - 1))+ this.totalCount%10;
             }
-
-            console.log(this.rowsNumber);
         }
-
     }
     setDynamicClass(prm){
         return prm;

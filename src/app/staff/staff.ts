@@ -38,6 +38,7 @@ export class StaffComponent {
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
     @ViewChild(NgxDatatableModule) datatable;
+    @ViewChild('myTable') myTable;
     constructor(private router: Router , private cd: ChangeDetectorRef) {
        // this.fetch((data) => { this.rows = data; });
         this.errorMap = new MapService();
@@ -240,7 +241,7 @@ export class StaffComponent {
         this.getMoreRecords(init);
         this.onActivate(this.intialEvent);
         this.drawAgain = true;
-
+        this.myTable.onFooterPage({page:1})
     }
     // getCellClass({ row, column, value }) {
     //     console.log(row, column, value);
@@ -341,15 +342,18 @@ export class StaffComponent {
         this.absenceReqModel.openExportModel(this.setValueDialogue);
     }
     onActivate(event) {
+        this.rowsNumber = 0;
         console.log('Activate Event', event);
         console.log(event);
-        console.log(this.totalCount);
-        this.rowsNumber = 0;
+        console.log(1,this.totalCount);
         if(event.page == 1 && this.totalCount >= 10){
             this.rowsNumber = 10;
+            console.log(2);
         }else if(event.page == 1 && this.totalCount < 10){
+            console.log(3)
             this.rowsNumber = this.totalCount;
         }else{
+            console.log(4);
             console.log((this.totalCount-((event.page-1)*10)));
             if((this.totalCount-((event.page-1)*10)) >= 10 || (this.totalCount-(event.page*10)) >= 0){
                 this.rowsNumber =  10*(Number(event.page))
