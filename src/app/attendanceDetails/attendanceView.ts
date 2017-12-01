@@ -66,7 +66,7 @@ export class AttendanceView implements OnInit{
                     label: 'Name',
                     key:'name',
                     // Modified
-                    width : 300
+                    width : 250
                 },
                {
                    key:'key1'

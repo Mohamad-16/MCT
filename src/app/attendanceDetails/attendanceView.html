@@ -37,9 +37,9 @@
                         [offset]="currentPage"
                         (activate)="onActivate($event)" (page)="onChange($event)"
                 >
-                    <!-- (activate)="onActivate($event)"   (page)="onChange($event)"  (activate)="onActivate($event)"    -->
+                    <!-- (activate)="onActivate($event)"   (page)="onChange($event)"  (activate)="onActivate($event)"     -->
 
-                    <ngx-datatable-column name="{{list.label}}"   [width]="list.width ? list.width :150" [ngClass]="list.deleteAction? float-right : false" *ngFor="let list of columnList"  [resizeable]="true" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)" [flexGrow]="3">
+                    <ngx-datatable-column name="{{list.label}}"   [width]="list.width ? list.width : 150 " [ngClass]="list.deleteAction? float-right : false" *ngFor="let list of columnList"  [resizeable]="true" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)" [flexGrow]="3">
 
                         <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key == 'setindex' || list.key == 'name' || list.key == 'id'">
                             <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'" >
