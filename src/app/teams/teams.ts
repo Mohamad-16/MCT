@@ -23,7 +23,8 @@ export class TeamComponent {
     currentPage : number = 0;
     timeout: any;
     selected = [];
-
+    rowsNumber: number = 0;
+    offsetValue: number = 1;
     constructor(private router: Router , private route: ActivatedRoute,private sharedDataService: SharedDataService,public snackBar: MdSnackBar) {
         //this.fetch((data) => { this.rows = data; });
         this.newTeam();
@@ -94,6 +95,11 @@ export class TeamComponent {
         req.open('GET', 'assets/data/teamLists/teamLists.json');
         req.onload = () => {
             cb(JSON.parse(req.response));
+            if (JSON.parse(req.response).length > 10) {
+                this.rowsNumber = 10;
+            } else {
+                this.rowsNumber = JSON.parse(req.response).length;
+            }
         };
         req.send();
     }
@@ -125,6 +131,34 @@ export class TeamComponent {
 
     onActivate(event) {
         console.log('Activate Event', event);
+
+            console.log('Activate Event', event);
+            console.log('Activate Event', event);
+            this.totalCount= this.rows.length;
+            if(event.page){
+                this.rowsNumber = 0;
+                this.offsetValue = event.page;
+                console.log(event.page);
+                if(event.page == 1 && this.totalCount >= 10){
+                    this.rowsNumber = 10;
+                }else if(event.page == 1 && this.totalCount < 10){
+                    this.rowsNumber = this.totalCount;
+                }else{
+                    console.log((this.totalCount-((event.page-1)*10)));
+                    if((this.totalCount-((event.page-1)*10)) >= 10 || (this.totalCount-(event.page*10)) >= 0){
+                        this.rowsNumber =  10*(Number(event.page))
+                    }else{
+                        this.rowsNumber = (10*(Number(event.page) - 1))+ this.totalCount%10;
+                    }
+
+                    console.log(this.rowsNumber);
+                }
+            }else {
+                console.log(this.offsetValue);
+            }
+
+
+
     }
 
     setDynamicClass(prm){

@@ -43,8 +43,6 @@ export class AthleteComponent {
     }
 
     ngOnInit(){
-
-        console.log('table',this.myTable)
         this.metaJsonfile = [
             'assets/data/athlete/pending.json',
             'assets/data/athlete/active.json',

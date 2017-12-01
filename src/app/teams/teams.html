@@ -26,7 +26,7 @@
                 </div>
             </div>
             <div class="col-md-7 plr0">
-                <ngx-datatable
+                <ngx-datatable #myTable
                         class="material"
                         [rows]="rows"
                         [columnMode]="'force'"
@@ -53,6 +53,44 @@
                             </div>
                         </ng-template>
                     </ngx-datatable-column>
+                    <ngx-datatable-footer>
+                        <ng-template ngx-datatable-footer-template
+                                     let-rowCount="rowCount"
+                                     let-pageSize="pageSize"
+                                     let-selectedCount="selectedCount"
+                                     let-curPage="curPage"
+                                     let-offset="offset"
+                        >
+                            <div style="padding-left: 10px;" flex space_between>
+                                <div flex>
+                                    <div class="lh-30">
+                                        <div *ngIf="selected.length == 0">
+                                            Showing {{rowsNumber}} of {{rowCount}}
+                                        </div>
+                                        <div *ngIf="selected.length != 0">
+                                            {{selected.length}} Selected/ {{rowCount}} Total
+                                        </div>
+                                        <div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <datatable-pager class="pr10px"
+                                             [pagerLeftArrowIcon]="'fa fa-angle-left'"
+                                             [pagerRightArrowIcon]="'fa fa-angle-right'"
+                                             [pagerPreviousIcon]="'fa fa-step-backward'"
+                                             [pagerNextIcon]="'fa fa-step-forward'"
+                                             [page]="curPage"
+                                             [size]="pageSize"
+                                             [count]="rowCount"
+                                             [hidden]="false"
+                                             (change)="myTable.onFooterPage($event);onActivate($event)"
+                                             (page)="onChange($event)"
+                                             (activate)="onActivate($event)"
+                                             *ngIf="rowCount > 10">
+                            </datatable-pager>
+                        </ng-template>
+                    </ngx-datatable-footer>
                 </ngx-datatable>
             </div>
         </div>

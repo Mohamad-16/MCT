@@ -77,6 +77,7 @@ export class SettingComponent {
     rowsNumber: number = 0;
     selected = [];
     offsetValue: any = 1;
+    offset : number = 1;
     status_rigthNav : boolean = false;
     visibility:string = 'hidden';
 
@@ -118,7 +119,7 @@ export class SettingComponent {
     }
 
     @ViewChild('sidemenus') sidemenus;
-
+    @ViewChild('myTable') myTable;
     constructor(private router: Router , private cd: ChangeDetectorRef, private sharedDataService:SharedDataService,public snackBar: MdSnackBar) {
       //  this.fetch((data) => { this.rows = data; });
         this.errorMap = new MapService();
@@ -508,11 +509,17 @@ export class SettingComponent {
             this.rows.push( afterDelete[i]);
         }
         //this.toShowRightContainer('new');
+        this.selected = [];
         this.totalCount= this.rows.length;
+        console.log(this.rows);
+        this.deleteTimePagination();
     }
 
     delete_musicDoc(res){
         this.rowList_musicDoc.splice(res,1);
+        this.selected = [];
+        // this.totalCount= this.rows.length;
+        // this.onActivate({page:this.offsetValue});
     }
     /*
         delete seleted multiple records deleted function
@@ -536,9 +543,17 @@ export class SettingComponent {
             this.rows.push( deleteAllAfterRows[i]);
         }
         this.selected = [];
+        this.deleteTimePagination();
         this.totalCount= this.rows.length;
     }
-
+    deleteTimePagination(){
+        if(this.totalCount%10 == 0){
+            this.myTable.onFooterPage({page:this.offsetValue-1})
+            this.onActivate({page:this.offsetValue-1});
+        }else{
+            this.onActivate({page:this.offsetValue});
+        }
+    }
     search(){
         console.log()
     }
@@ -939,19 +954,6 @@ export class SettingComponent {
                 }
             }else {
                 console.log(this.offsetValue);
-                // if (event.page == 1 && this.totalCount >= 10) {
-                //     this.rowsNumber = 10;
-                // } else if (event.page == 1 && this.totalCount < 10) {
-                //     this.rowsNumber = this.totalCount;
-                // } else {
-                //     console.log((this.totalCount - ((event.page - 1) * 10)));
-                //     if ((this.totalCount - ((event.page - 1) * 10)) >= 10 || (this.totalCount - (event.page * 10)) >= 0) {
-                //         this.rowsNumber = 10 * (Number(event.page))
-                //     } else {
-                //         this.rowsNumber = (10 * (Number(event.page) - 1)) + this.totalCount % 10;
-                //     }
-                //
-                // }
             }
 
     }
