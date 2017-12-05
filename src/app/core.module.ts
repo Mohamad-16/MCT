@@ -14,6 +14,8 @@ import { Autosize } from 'angular2-autosize';
 //import { QuillEditorModule } from 'ngx-quill-editor';
 //import { CKEditorModule } from 'ng2-ckeditor';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+//services
+
 // compnents.
 import {ExportFile} from './shared/export/exportDialogue';
 import {JazzDialogComponent} from "./shared/export/exportDialogue";
@@ -39,6 +41,7 @@ import {TextareaComponent} from './shared/textarea/textarea.component';
 import {TimeFormatterPipe} from "./pipes/dateFormette.pipe";
 import {TimeAgoPipe} from "./pipes/timeAgo";
 import {SubstringPipe} from "./pipes/substring.pipe";
+
 
 
 @NgModule({

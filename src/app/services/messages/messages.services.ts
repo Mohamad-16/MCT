@@ -37,6 +37,15 @@ export const MESSAGES = {
         "save_success" : "Successfully saved.",
         "delete_success" : "Successfully Deleted.",
         "event_daft" : "Event saved in draft.",
-        "event_publish" : "Event Published successfully"
+        "event_publish" : "Event Published successfully",
+
+        "document_added": "New Document is added successfully",
+        "document_updated" : "Document is updated successfully",
+        "music_added" : "New Music is added successfully",
+        "music_updated": "Music is updated successfully",
+        "link_added" : "New Link is added successfully",
+        "link_updated": "Link is updated successfully",
+        "location_added": "New Location is added successfully",
+        "location_updated": "Location is updated successfully"
     }
 }

@@ -64,7 +64,7 @@
                                         </div>
                                     </div>
                                     <div class="col-md-12">
-                                        <md-checkbox mdRipple="false" [(ngModel)]="document_datas.sharedStatus">Share it to Club</md-checkbox>
+                                        <md-checkbox mdRipple="false" [(ngModel)]="document_datas.sharedStatus">Share to All Clubs</md-checkbox>
                                     </div>
                                 </div>
                                 <!--<div class="row">
@@ -98,7 +98,7 @@
                                 <div class="row" *ngFor="let mList of rowList_musicDoc; let i = index">
                                     <div class="col-md-11">
                                         <p>{{mList.fileName}}</p>
-                                        <p> <md-checkbox class="example-margin" [(ngModel)]="mList['sharedStatus']"> Share to Club </md-checkbox> </p>
+                                        <p> <md-checkbox class="example-margin" [(ngModel)]="mList['sharedStatus']"> Share to All Club </md-checkbox> </p>
                                     </div>
                                     <div class="col-md-1">
                                         <confirmDelete (emitFun)="delete_musicDoc($event, res)" [arrIndex]="i">
@@ -179,7 +179,7 @@
                                         </div>
                                     </div>
                                     <div class="col-md-12">
-                                        <md-checkbox mdRipple="false" [(ngModel)]="music_datas.sharedStatus">Share it to Club</md-checkbox>
+                                        <md-checkbox mdRipple="false" [(ngModel)]="music_datas.sharedStatus">Share to All Club</md-checkbox>
                                     </div>
                                 </div>
                                 <!--<div class="row">
@@ -213,7 +213,7 @@
                                 <div class="row" *ngFor="let mList of rowList_musicDoc; let i = index">
                                     <div class="col-md-11">
                                         <p>{{mList.fileName}}</p>
-                                        <p> <md-checkbox class="example-margin" [(ngModel)]="mList['sharedStatus']"> Share to Club </md-checkbox> </p>
+                                        <p> <md-checkbox class="example-margin" [(ngModel)]="mList['sharedStatus']"> Share to All Club </md-checkbox> </p>
                                     </div>
                                     <div class="col-md-1">
                                         <confirmDelete (emitFun)="delete_musicDoc($event, res)" [arrIndex]="i">
@@ -316,10 +316,10 @@
                             </div>
                         </div> -->
                     </div>
-                    <div class="col-md-12 ">
+                    <div class="col-md-12  brdr-btm-black-1 brdr-top-black-1">
                         <!--ptb15 brdr-btm-black-1 brdr-top-black-1-->
                         <!-- brdr-btm-black-1 = dividing above line ** ptb15 -->
-                        <ul class="li-inline pull-left mb0">
+                        <ul class="li-inline pull-right mb0">
                             <!--<li>
                                 <confirmDelete (emitFun)="deleteAction($event, res)" [arrIndex]="cIndex+1" *ngIf="!isNewDoc">
                                     <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Delete</button>

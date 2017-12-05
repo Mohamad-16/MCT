@@ -44,3 +44,8 @@ md-card {
 }
 
 /***********************************/
+
+
+:host/deep/ .fc-unthemed td.fc-today {
+  background-color: rgba(211, 211, 211, 0.2) !important;
+}

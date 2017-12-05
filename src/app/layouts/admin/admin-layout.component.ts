@@ -7,6 +7,7 @@ import * as $ from "jquery";
 
 import { TranslateService } from 'ng2-translate/ng2-translate';
 import * as Ps from 'perfect-scrollbar';
+import { LocationService } from "../../services/locationService";
 
 @Component({
   selector: 'app-layout',
@@ -27,11 +28,12 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   root = 'ltr';
   sideMenuItems: any;
   tempMenuArr:any;
+  locations: any = [];
   locationName: string = "All Club";
-
+  subscription: Subscription;
   @ViewChild('sidemenu') sidemenu;
 
-  constructor(private router: Router, public menuItems: MenuItems, public location: Location, public translate: TranslateService ) {
+  constructor(private router: Router, public menuItems: MenuItems, public location: Location, public translate: TranslateService, public locationService : LocationService) {
 
     const browserLang: string = translate.getBrowserLang();
        this.tempMenuArr = [];
@@ -46,6 +48,9 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
       if(!localStorage.getItem('locationName')) {
           localStorage.setItem('locationName', this.locationName);
       }
+      this.subscription = this.locationService.getResult().subscribe(message=>{
+          this.locationsModification(message)
+      })
   }
 
   ngOnInit(): void {
@@ -89,6 +94,18 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
         Ps.update(elemContent);
       }
     });
+    this.locations = [
+        {
+            "id" : "L001",
+            "name" : "Mornington Club",
+            "cDate" : "12 Jan 2017"
+        },
+        {
+            "id" : "L002",
+            "name" : "Bayswater Club",
+            "cDate" : "23 Feb 2017"
+        }
+    ]
   }
 
   @HostListener('click', ['$event'])
@@ -103,6 +120,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this._router.unsubscribe();
+    this.subscription.unsubscribe();
   }
 
   isOver(): boolean {
@@ -139,8 +157,30 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     this.router.navigate(['']);
   }
   changeLocation(changedLocactionName: any){
+    //location.reload();
     this.locationName = changedLocactionName;
     localStorage.setItem('locationName',this.locationName);
+  }
+  locationsModification(message): void {
+      if(message.action == "Save"){
+          this.locations.push(message);
+      }else if(message.action == "Edit"){
+        for(var i = 0; i< this.locations.length; i++){
+          if(message.id == this.locations[i].id){
+              this.locations[i].name =  message.name;
+              break;
+          }
+        }
+      }else if(message.action == "Delete"){
+        for(var j=0; j<this.locations.length; j++){
+            if(message[0].id == this.locations[j].id){
+                console.log(this.locations[j], message);
+                this.locations.splice(j,1);
+            }
+        }
+      }else if(message.action == "DeleteAll"){
+          console.log(message);
+      }
   }
     deactiveClass(name: string) {
       //console.log(this.url);

@@ -53,11 +53,11 @@ export class Event_newComponent {
         $("html, body").animate({
             scrollTop: 0
         }, 600);
-        $('.brdr-rgt-black-l2').removeClass('text-color-9999ff');
-        $('.brdr-rgt-black-r5').addClass('text-color-9999ff');
-        //this.staffAddanceView = this.staffAddandance.absent;
-        $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');
-        $('.brdr-rgt-black-r2').addClass('text-color-9999ff');
+        // $('.brdr-rgt-black-l2').removeClass('text-color-9999ff');
+        // $('.brdr-rgt-black-r5').addClass('text-color-9999ff');
+        // //this.staffAddanceView = this.staffAddandance.absent;
+        // $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');
+        // $('.brdr-rgt-black-r2').addClass('text-color-9999ff');
         //this.athletAttandanceView = this.athletAttandance.absent;
     }
 
@@ -65,16 +65,16 @@ export class Event_newComponent {
       setTimeout(()=>{
           $('.mat-list-item').removeClass('open');  // remoce active class
           $('.Calendar_state').addClass('open');// add open class
-          $('.brdr-rgt-black-l2').removeClass('text-color-9999ff');
-          $('.brdr-rgt-black-r5').addClass('text-color-9999ff');
-          $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');
-          $('.brdr-rgt-black-r2').addClass('text-color-9999ff');
-          $('.brdr-rgt-black-l2').removeClass('text-color-9999ff');
-          $('.brdr-rgt-black-r5').addClass('text-color-9999ff');
-          this.staffAddanceView = this.staffAddandance.absent;
-          $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');
-          $('.brdr-rgt-black-r2').addClass('text-color-9999ff');
-          this.athletAttandanceView = this.athletAttandance.absent;
+          // $('.brdr-rgt-black-l2').removeClass('text-color-9999ff');
+          // $('.brdr-rgt-black-r5').addClass('text-color-9999ff');
+          // $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');
+          // $('.brdr-rgt-black-r2').addClass('text-color-9999ff');
+          // $('.brdr-rgt-black-l2').removeClass('text-color-9999ff');
+          // $('.brdr-rgt-black-r5').addClass('text-color-9999ff');
+          // this.staffAddanceView = this.staffAddandance.absent;
+          // $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');
+          // $('.brdr-rgt-black-r2').addClass('text-color-9999ff');
+          // this.athletAttandanceView = this.athletAttandance.absent;
 
       },1000)
       this.errorMap = new MapService();
@@ -201,86 +201,86 @@ export class Event_newComponent {
             },
         ]
     }
-    this.staffAddandance= {
-        present : [
-            {
-                "name": "Mckenzie, Melvin S.",
-                "gender": "female",
-                "id" : "C0013",
-                "contact" : "+61 0406 0170",
-                "primaryParent" : "Belle Lindsay",
-                "pContact" : "+61 0263 8829",
-                "emergencyContactName" : "Oneil, Erasmus X.",
-                "emergencyContact" : "+40 4654654654",
-                "status" : "available",
-                "activeInactive" : "Active",
-                "type" : "Staff",
-                "formStatus" : "Downloaded",
-                "imageUrl":"../../assets/cheerTribeImages/progImg4.png",
-                "statusView": "Present"
-            }
-        ],
-        absent : [
-            {
-                "name": "Belle Lindsay",
-                "gender": "Male",
-                "id" : "C0012",
-                "contact" : "+61 9241 4100",
-                "primaryParent" : "Linda John",
-                "pContact" : "+61 8686 2518",
-                "emergencyContactName" : "Chase, Micah M.",
-                "emergencyContact" : "+40 4654654654",
-                "location" : "Melbourne",
-                "status" : "available",
-                "activeInactive" : "Active",
-                "type" : "Staff",
-                "formStatus" : "Downloaded",
-                "imageUrl":"../../assets/cheerTribeImages/progImg3.png",
-                "statusView": "Maybe"
-            }
-        ],
-        maybe : []
-    }
-    this.athletAttandance ={
-        present : [],
-        absent : [{
-            "name": "Belle Lindsay",
-            "gender": "Male",
-            "company": "aaaa",
-            "age": 22,
-            "id" : "A0011",
-            "contact" : "+61 9241 4100",
-            "primaryParent" : "Linda John",
-            "pContact" : "+61 8686 2518",
-            "emergencyContactName" : "Chase, Micah M.",
-            "emergencyContact" : "+40 4654654654",
-            "location" : "Melbourne",
-            "status" : "available",
-            "activeInactive" : "Active",
-            "value": "Belle Lindsay",
-            "imageUrl":"../../assets/cheerTribeImages/progImg7.png",
-            "statusView": "Absent"
-        }],
-        maybe : [
-            {
-                "name": "Mckenzie, Melvin S.",
-                "gender": "female",
-                "company": "aaaa",
-                "age": 22,
-                "id" : "A0012",
-                "contact" : "+61 0406 0170",
-                "primaryParent" : "Belle Lindsay",
-                "pContact" : "+61 0263 8829",
-                "emergencyContactName" : "Oneil, Erasmus",
-                "emergencyContact" : "+40 4654654654",
-                "location" : "Queensland",
-                "status" : "available",
-                "activeInactive" : "Active",
-                "imageUrl":"../../assets/cheerTribeImages/progImg6.png",
-                "statusView":"Maybe"
-            },
-        ]
-    }
+    // this.staffAddandance= {
+    //     present : [
+    //         {
+    //             "name": "Mckenzie, Melvin S.",
+    //             "gender": "female",
+    //             "id" : "C0013",
+    //             "contact" : "+61 0406 0170",
+    //             "primaryParent" : "Belle Lindsay",
+    //             "pContact" : "+61 0263 8829",
+    //             "emergencyContactName" : "Oneil, Erasmus X.",
+    //             "emergencyContact" : "+40 4654654654",
+    //             "status" : "available",
+    //             "activeInactive" : "Active",
+    //             "type" : "Staff",
+    //             "formStatus" : "Downloaded",
+    //             "imageUrl":"../../assets/cheerTribeImages/progImg4.png",
+    //             "statusView": "Present"
+    //         }
+    //     ],
+    //     absent : [
+    //         {
+    //             "name": "Belle Lindsay",
+    //             "gender": "Male",
+    //             "id" : "C0012",
+    //             "contact" : "+61 9241 4100",
+    //             "primaryParent" : "Linda John",
+    //             "pContact" : "+61 8686 2518",
+    //             "emergencyContactName" : "Chase, Micah M.",
+    //             "emergencyContact" : "+40 4654654654",
+    //             "location" : "Melbourne",
+    //             "status" : "available",
+    //             "activeInactive" : "Active",
+    //             "type" : "Staff",
+    //             "formStatus" : "Downloaded",
+    //             "imageUrl":"../../assets/cheerTribeImages/progImg3.png",
+    //             "statusView": "Maybe"
+    //         }
+    //     ],
+    //     maybe : []
+    // }
+    // this.athletAttandance ={
+    //     present : [],
+    //     absent : [{
+    //         "name": "Belle Lindsay",
+    //         "gender": "Male",
+    //         "company": "aaaa",
+    //         "age": 22,
+    //         "id" : "A0011",
+    //         "contact" : "+61 9241 4100",
+    //         "primaryParent" : "Linda John",
+    //         "pContact" : "+61 8686 2518",
+    //         "emergencyContactName" : "Chase, Micah M.",
+    //         "emergencyContact" : "+40 4654654654",
+    //         "location" : "Melbourne",
+    //         "status" : "available",
+    //         "activeInactive" : "Active",
+    //         "value": "Belle Lindsay",
+    //         "imageUrl":"../../assets/cheerTribeImages/progImg7.png",
+    //         "statusView": "Absent"
+    //     }],
+    //     maybe : [
+    //         {
+    //             "name": "Mckenzie, Melvin S.",
+    //             "gender": "female",
+    //             "company": "aaaa",
+    //             "age": 22,
+    //             "id" : "A0012",
+    //             "contact" : "+61 0406 0170",
+    //             "primaryParent" : "Belle Lindsay",
+    //             "pContact" : "+61 0263 8829",
+    //             "emergencyContactName" : "Oneil, Erasmus",
+    //             "emergencyContact" : "+40 4654654654",
+    //             "location" : "Queensland",
+    //             "status" : "available",
+    //             "activeInactive" : "Active",
+    //             "imageUrl":"../../assets/cheerTribeImages/progImg6.png",
+    //             "statusView":"Maybe"
+    //         },
+    //     ]
+    // }
       this.route.params.subscribe( params =>
           this.param = params);
       console.log('this.param' , this.param);

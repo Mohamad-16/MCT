@@ -4,6 +4,7 @@ import {MapService} from '../services/errMapServices/errMapService';
 import {MESSAGES} from "../services/messages/messages.services";
 import {REGEX} from "../services/regx.service";
 import {SharedDataService} from '../services/sharedDataService';
+import { LocationService } from "../services/locationService";
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { trigger,state,style,transition,animate,keyframes } from '@angular/animations';
 import {FileReaderEvent} from "../interface/fileReader.interface";
@@ -120,7 +121,7 @@ export class SettingComponent {
 
     @ViewChild('sidemenus') sidemenus;
     @ViewChild('myTable') myTable;
-    constructor(private router: Router , private cd: ChangeDetectorRef, private sharedDataService:SharedDataService,public snackBar: MdSnackBar) {
+    constructor(private router: Router , private cd: ChangeDetectorRef, private sharedDataService:SharedDataService,public snackBar: MdSnackBar, public locationService: LocationService) {
       //  this.fetch((data) => { this.rows = data; });
         this.errorMap = new MapService();
         this.content = `<p>My HTML</p>`;
@@ -184,7 +185,7 @@ export class SettingComponent {
         }
 
         this.metaJsonfile = [
-            'assets/data/location/locationList.json',
+            'assets/data/location/locationList1.json',
             'assets/data/setup/document.json',
             'assets/data/setup/music.json',
             'assets/data/setup/club.json',
@@ -502,7 +503,7 @@ export class SettingComponent {
     deleteAction(res){
         console.log(res);
         var afterDelete =  JSON.parse(JSON.stringify(this.rows));
-        afterDelete.splice(res-1,1);
+        var deleteRecord = afterDelete.splice(res-1,1);
         this.rows = [];
         for(let i=0; i < afterDelete.length; i++ ){
             afterDelete[i]['setindex'] = i+1;
@@ -511,8 +512,11 @@ export class SettingComponent {
         //this.toShowRightContainer('new');
         this.selected = [];
         this.totalCount= this.rows.length;
-        console.log(this.rows);
         this.deleteTimePagination();
+        //this.closeRightNav();
+        if(this.selectedTabIndx == 0){
+            this.locationService.locationDelete(deleteRecord);
+        }
     }
 
     delete_musicDoc(res){
@@ -533,15 +537,22 @@ export class SettingComponent {
             for(var j = (deleteAllAfterRows.length-1); j >= 0; j--) {
                if(this.selected[i].id == deleteAllAfterRows[j].id && this.selected[i].title == deleteAllAfterRows[j].title && this.selected[i].setindex == deleteAllAfterRows[j].setindex) {
                    console.log(deleteAllAfterRows[j]);
-                   deleteAllAfterRows.splice(j,1);
+                   let deleteRecord = deleteAllAfterRows.splice(j,1);
+                   if(this.selectedTabIndx == 0){
+                       this.locationService.locationDelete(deleteRecord);
+                   }
                }
             }
         }
+
         this.rows = [];
         for(let i=0; i < deleteAllAfterRows.length; i++ ){
             deleteAllAfterRows[i]['setindex'] = i+1;
             this.rows.push( deleteAllAfterRows[i]);
         }
+        // if(this.selectedTabIndx == 0){
+        //     this.locationService.locationDeleteAll(this.selected);
+        // }
         this.selected = [];
         this.deleteTimePagination();
         this.totalCount= this.rows.length;
@@ -670,6 +681,7 @@ export class SettingComponent {
                     title: obj.title,
                     cDate: new Date(),
                     yourLink: obj.yourLink,
+                    sharedStatus : obj.sharedStatus,
                     id: obj.id,
                     setindex:obj.setindex
                 }
@@ -680,7 +692,7 @@ export class SettingComponent {
 
         }
         this.appendDatePickerIcon();
-        console.log(this.music_datas , this.document_datas, this.location_datas);
+        //console.log(this.music_datas , this.document_datas, this.location_datas);
     }
     /*
         Create new
@@ -714,7 +726,7 @@ export class SettingComponent {
     }
 
     saveLoaction(){
-        console.log('this.cIndex', this.cIndex, typeof this.cIndex);
+        //console.log('this.cIndex', this.cIndex, typeof this.cIndex);
         if(typeof this.cIndex == 'string' ){
             this.location_datas['setindex'] = this.rows.length + 1;
             this.location_datas['id'] = 'L00' + (this.rows.length + 1);
@@ -722,12 +734,22 @@ export class SettingComponent {
             this.rows.push(this.location_datas);
             console.log('added as new reccc', this.rows)
             this.updateMainTable();
+            this.snackBar.open(MESSAGES.msg["location_added"],'', {
+                duration: 1500
+            });
+            this.closeRightNav();
+            this.locationService.locationSave(this.location_datas);
         }
         else {
             console.log('this.location_datas' , this.location_datas);
             this.rows[this.cIndex] = this.location_datas;
             console.log(this.rows);
             this.updateMainTable();
+            this.snackBar.open(MESSAGES.msg["location_updated"],'', {
+                duration: 1500
+            });
+            this.closeRightNav();
+            this.locationService.locationEdit(this.location_datas);
         }
 
 
@@ -745,6 +767,9 @@ export class SettingComponent {
     }
 
     saveDocument(){
+        // this.snackBar.open(MESSAGES.msg["ERR15"],'', {
+        //     duration: 1500
+        // });
         if(typeof this.cIndex == 'string' ){
             console.log('!this.cIndex', this.cIndex , this.rowList_musicDoc);
             for(let list of this.rowList_musicDoc){
@@ -753,13 +778,22 @@ export class SettingComponent {
                 list['cDate'] = moment().format('DD MMM YYYY');
                 this.rows.push(list);
                 this.updateMainTable();
+
             }
+            this.snackBar.open(MESSAGES.msg["document_added"],'', {
+                duration: 1500
+            });
+            this.closeRightNav();
         }
         else {
 
             console.log('this.cIndex - > true..', this.document_datas , this.cIndex);
             this.rows[this.cIndex] = this.document_datas;
             this.updateMainTable();
+            this.snackBar.open(MESSAGES.msg["document_updated"],'', {
+                duration: 1500
+            });
+            this.closeRightNav();
         }
 
 
@@ -786,11 +820,19 @@ export class SettingComponent {
                 this.rows.push(list);
                 this.updateMainTable();
             }
+            this.snackBar.open(MESSAGES.msg["music_added"],'', {
+                duration: 1500
+            });
+            this.closeRightNav();
         }
         else {
             console.log('musiccc else', this.music_datas , this.cIndex);
             this.rows[this.cIndex] = this.music_datas;
             this.updateMainTable();
+            this.snackBar.open(MESSAGES.msg["music_updated"],'', {
+                duration: 1500
+            });
+            this.closeRightNav();
         }
 
         this.music_datas = {
@@ -821,6 +863,10 @@ export class SettingComponent {
             this.rows.push(this.link_datas);
             //console.log('added as new reccc', this.rows)
             this.updateMainTable();
+            this.snackBar.open(MESSAGES.msg["link_added"],'', {
+                duration: 1500
+            });
+            this.closeRightNav();
         }
         else {
             //console.log('this.link_datas' , this.link_datas);
@@ -828,6 +874,10 @@ export class SettingComponent {
             this.rows[this.cIndex] = this.link_datas;
             console.log(this.rows);
             this.updateMainTable();
+            this.snackBar.open(MESSAGES.msg["link_updated"],'', {
+                duration: 1500
+            });
+            this.closeRightNav();
         }
         this.link_datas = {
             title: '',
@@ -858,6 +908,7 @@ export class SettingComponent {
      Click the cancel button then this function is fired
      */
     cancelfun(){
+        // console.log("Cancel");
         this.openRightContainer = false;
     }
 
@@ -973,7 +1024,14 @@ export class SettingComponent {
         click the cancel button then this function is fired close side modal
      */
     closeRightNav(){
+        console.log("Close");
         this.visibility = this.visibility == 'hidden' ? 'visible' : 'hidden';
     }
+    // closeRightNavDelete(){
+    //     if(this.visibility == 'hidden'){
+    //         this.visibility = 'visible';
+    //     }
+    //
+    // }
 
 }

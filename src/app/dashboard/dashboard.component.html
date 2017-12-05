@@ -24,6 +24,7 @@
                         </ng-template>
                     </md-tab>
                 </md-tab-group>
+                <!-- Dashboard section -->
                 <div class="row mlr0" *ngIf="selectedTabIndx == 0">
                     <!-- Quick Access starts -->
                     <div class="col-md-12">
@@ -75,9 +76,10 @@
                                 <div class="qckAcss-bg-orange pad-1rem brdr-rds-10">
                                     <div class="dis-table width100">
                                         <div class="dis-table-cell clr-fff-8 font-20">23</div>
-                                        <div class="dis-table-cell font-16">Classes</div>
+                                        <!--<div class="dis-table-cell font-16">Classes</div>-->
+                                        <div class="dis-table-cell font-16">Event/Class</div>
                                         <div class="dis-table-cell clr-fff-9 font-20">
-                                            <i class="fa fa-plus" aria-hidden="true"></i>
+                                            <i class="fa fa-plus" aria-hidden="true" routerLink="/newEvent" click="navigatePage('newEvent')"></i>
                                         </div>
                                     </div>
                                 </div>
@@ -525,7 +527,7 @@
                         </div>
                     </div>
                 </div>
-
+<!-- feed section -->
                 <div class="row mlr0" *ngIf="selectedTabIndx == 1">
                     <div class="col-md-12 brdr-black-1 feedsTab">
                         <div class="row bg-header-detail pad15 clr-000 font-16 text-center">
@@ -763,7 +765,7 @@
                         </div>
                     </div>
                 </div>
-
+<!--Poll section -->
                 <div class="row mlr0" *ngIf="selectedTabIndx == 2">
                     <div class="col-md-12 brdr-black-1 feedsTab">
                         <div class="row bg-header-detail pad15 clr-000 font-16 text-center">
@@ -775,10 +777,10 @@
                                 <li class="pl15">
                                     <span class="dis-inline Show label-datepicker font-13 pr10">Show</span>
                                     <select class="form-control-duplicate dis-inline">
-                                        <option>All Feeds</option>
-                                        <option>Club Feeds</option>
-                                        <option>Team Feeds</option>
-                                        <option>Staff Feeds</option>
+                                        <option>All Polls</option>
+                                        <option>Club Polls</option>
+                                        <option>Team Polls</option>
+                                        <!--<option>Staff Feeds</option>-->
                                     </select>
                                 </li>
                                 <li class="pl15">
