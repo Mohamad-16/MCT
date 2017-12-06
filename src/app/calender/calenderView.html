@@ -45,7 +45,7 @@
     </div>
     <div class="row mlr0 mb15">
 
-        <div class="col-md-12">
+        <div class="col-md-12 calendet-scroll" (mouseover)="scrollFunction('enter')" (mouseleave)="scrollFunction('leave')">
             <angular2-fullcalendar [options]="calendarOptions" (initialized)="onCalendarInit($event)"></angular2-fullcalendar>
         </div>
     </div>

@@ -45,6 +45,10 @@ export class Event_newComponent {
     publish: boolean = false;
     staffAddanceView: any = [];
     athletAttandanceView: any = [];
+    attendanceViewAvialable: boolean = false;
+    typeValue: any = "Team";
+    subTypes : any ;
+    subTypesValue : any ;
     @ViewChild(NewTeamModel) newTeamModel: NewTeamModel;
     @ViewChild(AddAthleteModel) newAthleteModel: AddAthleteModel;
     @ViewChild(AddCoachModel) newCoachModel: AddCoachModel;
@@ -85,7 +89,8 @@ export class Event_newComponent {
       ];
       //modified
       this.list_location=[
-          {name: 'Brisbane',active:true}, {name:'Melbourne', active:true},{name:'Sydney',active:true}
+          {name: 'Mornington Club',active:true}, {name:'Bayswater Club', active:true}
+          // ,{name:'Sydney',active:true}
       ]
       this.coverImg = '';
     this.eventData = {
@@ -201,6 +206,7 @@ export class Event_newComponent {
             },
         ]
     }
+
     // this.staffAddandance= {
     //     present : [
     //         {
@@ -284,10 +290,71 @@ export class Event_newComponent {
       this.route.params.subscribe( params =>
           this.param = params);
       console.log('this.param' , this.param);
+
       if(this.param.id){
-          this.eventData.title = 'Class 1';
+          var lastDate = this.param.id.slice(this.param.id.length-8);
+          lastDate = lastDate.slice(0,4)+ "-"+lastDate.slice(4,6)+"-"+lastDate.slice(6);
+          lastDate =moment(new Date(lastDate));
+          var date = moment(new Date());
+          var diffDays = date.diff(lastDate, 'minutes');
+          this.eventData.title = 'Walt Disney Dance Event';
+           if(diffDays > 0){
+               this.attendanceViewAvialable = true;
+           }
+      }else{
+          this.eventData.documents = [];
+          this.eventData.teams = [];
+          this.eventData.athletes = [];
+          this.eventData.staffs = [];
       }
     this.myaccord_status = [false , false , false];
+      this.subTypes = {
+          "class":[
+              {
+                  name : "Class1"
+              },
+              {
+                  name : "Class2"
+              },
+              {
+                  name : "Class3"
+              }
+          ],
+          "team": [
+              {
+                  name: "Team1"
+              },
+              {
+                  name: "Team2"
+              },
+              {
+                  name: "Team3"
+              }
+          ],
+          "social event": [
+              {
+                  name: "Social event1"
+              },
+              {
+                  name: "Social event2"
+              },
+              {
+                  name: "Social event3"
+              }
+          ],
+          "competetition":[
+              {
+                  name: "Competetition1"
+              },
+              {
+                  name: "Competetition2"
+               },
+              {
+                  name: "Competetition3"
+              }
+         ]
+      }
+      this.subTypesValue = this.subTypes['team']
   }
 /*  modified Hareesh */
     showPicker = false;
@@ -306,7 +373,6 @@ export class Event_newComponent {
             this.showPicker = true;
         }
     }
-
 
     onValueChange(val:any) {
         console.log(val);
@@ -496,42 +562,58 @@ export class Event_newComponent {
             return false;
         }
     }
-    absentListAthlet(value: string): void {
-        if (value == "present") {
-            $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');
-            $('.brdr-rgt-black-r1').addClass('text-color-9999ff');
-            this.athletAttandanceView = this.athletAttandance.present;
-        } else if (value == "absent") {
-            $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');
-            $('.brdr-rgt-black-r2').addClass('text-color-9999ff');
-            this.athletAttandanceView = this.athletAttandance.absent;
-        } else {
-            $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');
-            $('.brdr-rgt-black-r3').addClass('text-color-9999ff');
-            this.athletAttandanceView = this.athletAttandance.maybe;
-
-        }
-    }
-    absentListStaff(value: string): void{
-       if(value == "present"){
-           $('.brdr-rgt-black-l2').removeClass('text-color-9999ff');
-           $('.brdr-rgt-black-r4').addClass('text-color-9999ff');
-
-           this.staffAddanceView = this.staffAddandance.present;
-       }else if(value == "absent"){
-           $('.brdr-rgt-black-l2').removeClass('text-color-9999ff');
-           $('.brdr-rgt-black-r5').addClass('text-color-9999ff');
-
-           this.staffAddanceView = this.staffAddandance.absent;
-
-       }else{
-           $('.brdr-rgt-black-l2').removeClass('text-color-9999ff');
-           $('.brdr-rgt-black-r6').addClass('text-color-9999ff');
-           this.staffAddanceView = this.staffAddandance.maybe;
-       }
+    // absentListAthlet(value: string): void {
+    //     if (value == "present") {
+    //         $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');
+    //         $('.brdr-rgt-black-r1').addClass('text-color-9999ff');
+    //         this.athletAttandanceView = this.athletAttandance.present;
+    //     } else if (value == "absent") {
+    //         $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');
+    //         $('.brdr-rgt-black-r2').addClass('text-color-9999ff');
+    //         this.athletAttandanceView = this.athletAttandance.absent;
+    //     } else {
+    //         $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');
+    //         $('.brdr-rgt-black-r3').addClass('text-color-9999ff');
+    //         this.athletAttandanceView = this.athletAttandance.maybe;
+    //
+    //     }
+    // }
+    // absentListStaff(value: string): void{
+    //    if(value == "present"){
+    //        $('.brdr-rgt-black-l2').removeClass('text-color-9999ff');
+    //        $('.brdr-rgt-black-r4').addClass('text-color-9999ff');
+    //
+    //        this.staffAddanceView = this.staffAddandance.present;
+    //    }else if(value == "absent"){
+    //        $('.brdr-rgt-black-l2').removeClass('text-color-9999ff');
+    //        $('.brdr-rgt-black-r5').addClass('text-color-9999ff');
+    //
+    //        this.staffAddanceView = this.staffAddandance.absent;
+    //
+    //    }else{
+    //        $('.brdr-rgt-black-l2').removeClass('text-color-9999ff');
+    //        $('.brdr-rgt-black-r6').addClass('text-color-9999ff');
+    //        this.staffAddanceView = this.staffAddandance.maybe;
+    //    }
+    // }
+    onTypeValue(value): void {
+        console.log(value);
+        this.subTypesValue = [];
+        var values = value.toLowerCase();
+        this.subTypesValue = this.subTypes[values];
     }
     onChangeValue(): void {
         console.log("Hi");
         this.publish = true;
+    }
+
+    coverImg1(img): void {
+        // console.log(img)
+        if(img == "img"){
+             this.coverImgTypes = ["jpg","gif","bmp","png","jpeg"];
+         }else{
+            this.coverImgTypes = ["pdf", "PDF"];
+        }
+
     }
 }

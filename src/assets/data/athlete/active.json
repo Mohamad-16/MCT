@@ -13,7 +13,8 @@
     "location" : "Melbourne",
     "status" : "available",
     "activeInactive" : "Active",
-    "value": "Belle Lindsay"
+    "value": "Belle Lindsay",
+    "statusView":"Present"
   },
   {
     "name": "Mckenzie, Melvin S.",
@@ -28,7 +29,8 @@
     "emergencyContact" : "+40 4654654654",
     "location" : "Queensland",
     "status" : "available",
-    "activeInactive" : "Active"
+    "activeInactive" : "Active",
+    "statusView":"Maybe"
   },
   {
     "name": "Marquez, Herman T.",
@@ -43,7 +45,8 @@
     "emergencyContact" : "+61 9543 9522",
     "location" : "New South Wales",
     "status" : "available",
-    "activeInactive" : "Active"
+    "activeInactive" : "Active",
+    "statusView":"Present"
   },
   {
     "name": "Grimes, Quyn F.",
@@ -58,7 +61,8 @@
     "emergencyContact" : "+40 4654654654",
     "location" : "New South Wales",
     "status" : "available",
-    "activeInactive" : "Active"
+    "activeInactive" : "Active",
+    "statusView":"Present"
   },
   {
     "name": "Jada Sloan",
@@ -73,7 +77,8 @@
     "emergencyContact" : "+40 4654654654",
     "location" : "VIC",
     "status" : "available",
-    "activeInactive" : "Active"
+    "activeInactive" : "Active",
+    "statusView":"Present"
   },{
   "name": "Cathleen Boyer",
   "gender": "female",
@@ -87,7 +92,8 @@
   "emergencyContact" : "+40 4654654654",
   "location" : "South Australia",
   "status" : "available",
-  "activeInactive" : "Active"
+  "activeInactive" : "Active",
+  "statusView":"Present"
 },{
   "name": "Guinevere Abbott",
   "gender": "female",
@@ -101,7 +107,8 @@
   "emergencyContact" : "+40 4654654654",
   "location" : "New South Wales",
   "status" : "available",
-  "activeInactive" : "Active"
+  "activeInactive" : "Active",
+  "statusView":"Present"
 },{
   "name": "Justina Lang",
   "gender": "female",
@@ -115,7 +122,8 @@
   "emergencyContact" : "+40 4654654654",
   "location" : "Queensland",
   "status" : "available",
-  "activeInactive" : "Active"
+  "activeInactive" : "Active",
+  "statusView":"Present"
 },{
   "name": "Melanie Salinas",
   "gender": "female",
@@ -129,7 +137,8 @@
   "emergencyContact" : "+40 4654654654",
   "location" : "New South Wales",
   "status" : "available",
-  "activeInactive" : "Active"
+  "activeInactive" : "Active",
+  "statusView":"Present"
 },{
   "name": "Alexis York",
   "gender": "female",
@@ -143,7 +152,8 @@
   "emergencyContact" : "+40 4654654654",
   "location" : "SA",
   "status" : "available",
-  "activeInactive" : "Active"
+  "activeInactive" : "Active",
+  "statusView":"Absent"
 }
 
 

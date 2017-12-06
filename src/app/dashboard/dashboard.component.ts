@@ -2,9 +2,11 @@ import { Component, ChangeDetectorRef, ViewChild } from '@angular/core';
 import * as $ from "jquery";
 import * as moment from "moment";
 import { Router } from '@angular/router';
+import { Subscription } from 'rxjs/Subscription';
 import _date = moment.unitOfTime._date;
 import {REGEX} from "../services/regx.service";
 import {MESSAGES} from "../services/messages/messages.services";
+import { LocationRefreshService} from "../services/locationRefreshService";
 import {MapService} from '../services/errMapServices/errMapService';
 import {SharedDataService} from '../services/sharedDataService';
 import * as _ from 'underscore';
@@ -40,7 +42,7 @@ export class DashboardComponent {
             position: 'bottom'
         }
     };
-
+    subscription: Subscription;
     appUsersChartColors: any[] = [{
         backgroundColor: ['#7ee4d6', '#fcbbc1', '#a7adff']
     }];
@@ -199,7 +201,7 @@ export class DashboardComponent {
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
 
-    constructor(private sharedDataService: SharedDataService, private router : Router, private cd: ChangeDetectorRef) {
+    constructor(private sharedDataService: SharedDataService, private router : Router, private cd: ChangeDetectorRef, public locationRefreshService: LocationRefreshService) {
         this.errorMap = new MapService();
         this.fetch((data) => {
             this.rows = data;
@@ -237,7 +239,9 @@ export class DashboardComponent {
             scrollingHeight: 200
         };
 
-
+        this.subscription = this.locationRefreshService.getRefresh().subscribe(message=>{
+            console.log("Refresh")
+        })
     }
 
     ngOnInit() {

@@ -39,14 +39,18 @@ export class fileUpload1  {
             // console.log(event.target.files[0]);
             if(ext){
                 if(this.filetypes.indexOf(ext.toLowerCase())==-1) {
+                    console.log(this.filetypes);
+                    console.log(1);
                     this.snackBar.open(MESSAGES.msg["ERR14"], '', {
                         duration: 3000
                     });
                 }else if(fileType.slice(0,5) == "image" && fileSize > this.fileSizes[0]){
+                    console.log(2);
                     this.snackBar.open(MESSAGES.msg["ERR16"],'', {
                         duration: 3000
                     });
                 }else if(fileType.slice(0,5) == "video" && fileSize > this.fileSizes[1]){
+                    console.log(3);
                     this.snackBar.open(MESSAGES.msg["ERR28"],'', {
                         duration: 3000
                     });

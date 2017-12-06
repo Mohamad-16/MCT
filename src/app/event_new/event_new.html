@@ -9,7 +9,7 @@
             <div class="row mlr15 mt15">
                 <confirmBack (emitFun)="eventBack($event, res)" [arrIndex]="-1" *ngIf="publish"><button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3">Back</button></confirmBack>
                 <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3" (click)="eventBack()" *ngIf="!publish">Back</button>
-                <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3 pull-right" (click)="gotoAttendanceView()">View Attendance</button>
+                <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3 pull-right" (click)="gotoAttendanceView()" *ngIf="attendanceViewAvialable">View Attendance</button>
             </div>
             <div class="col-md-12 mtb15">
                 <div class="row mlr0">
@@ -33,10 +33,10 @@
                     </div>
                 </div>
                 <div class="row mlr0 bg-fff-9 bottom-radius-15px">
-                    <div class="col-md-8 brdr-right-black-1">
+                    <div class="col-md-8 brdr-right-black-1" >
                         <div class="row">
                             <div class="col-md-12 text-center height200px brdr-btm-black-1 dis-table plr0 bg-ededed">
-                                <div class="width100 vAlign-middle dis-table-cell" *ngIf="!coverImg">
+                                <div class="width100 vAlign-middle dis-table-cell" *ngIf="!coverImg" (mouseover)="coverImg1('img')">
                                     <fileUpload1 (emitfun)="upload_coverImg($event ,res)" [filetypes]="coverImgTypes" [fileSizes]="fileSizes">
                                         <p class="primaryBg brdr-rds-15 dis-inline-blk pad10">
                                             <img src="../../assets/cheerTribeImages/plusIcon.png">
@@ -67,7 +67,7 @@
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label class="cus-label">Type</label>
-                                    <select class="form-control" (change)="onChangeValue()">
+                                    <select class="form-control" [(ngModel)]="typeValue" (change)="onChangeValue();onTypeValue($event.target.value)">
                                         <option>Team</option>
                                         <option>Class</option>
                                         <option>Social Event</option>
@@ -78,10 +78,10 @@
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label class="cus-label">Sub Type</label>
-                                    <!--<select class="form-control">-->
-                                        <!--<option>Team Training</option>-->
-                                    <!--</select>-->
-                                    <input type="text" class="form-control dark_input" (change)="onChangeValue()"/>
+                                    <select class="form-control">
+                                        <option *ngFor="let subType of subTypesValue; let i = index;">{{subType.name}}</option>
+                                    </select>
+                                    <!--<input type="text" class="form-control dark_input" (change)="onChangeValue()"/>-->
                                 </div>
                             </div>
                             <div class="col-md-4">
@@ -199,7 +199,7 @@
                             </div>
                         </div>
                         <div class="row mt15 mrb15px">
-                            <div class="col-md-12 newDoc_header ptb10">
+                            <div class="col-md-12 newDoc_header ptb10" (mouseover)="coverImg1('pdf')">
                                 <span class="pull-left ptb3 clr-fff">Attach Document</span>
                                 <fileUpload1 (emitfun)="uploadDoc($event ,res)" [filetypes]="docTypes">
                                     <span class="pull-right plr15 ptb3 brdr-rds-15 brdr-fff clr-fff cursorPt">NEW DOCUMENT</span>
@@ -238,9 +238,17 @@
                                             <div class="dis-table width100">
                                                 <div class="dis-table-row width100" *ngFor="let list of eventData.teams; let i = index">
                                                     <div class="dis-table-cell vAlign-top width50px brdr-btm-black-1 ptb10 text-center">
-                                                        <img class="userImg-32-32" src="../../assets/cheerTribeImages/progImg5.png">
+                                                        <img class="userImg-40-40" src="../../assets/cheerTribeImages/progImg5.png">
                                                     </div>
-                                                    <div class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">
+                                                    <!--<div  class="brdr-btm-black-1" style="padding: 10px !important;" >-->
+                                                        <!--<div class="vAlign-top brdr-rds-50 font-12 text-center no-userImg" style="width: 40px !important;-->
+    <!--height: 40px !important;-->
+    <!--padding: 10px !important;"   *ngIf="!list.mediakey">-->
+                                                            <!--<span class="text-trans-upper clr-fff">{{list.name | substringText : 0 : 1}} {{list.lname | substringText : 0 : 1}}</span>-->
+                                                         <!--</div>-->
+                                                    <!--</div>-->
+
+                                                    <div class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10" style="width: 50%">
                                                         {{list.name}}
                                                     </div>
                                                     <div class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">
@@ -268,10 +276,14 @@
                                         <div class="width100 accord_body" [ngClass]="{'active' : myaccord_status[1]}">
                                             <div class="dis-table width100">
                                                 <div class="dis-table-row width100" *ngFor="let list of eventData.athletes; let i = index">
-                                                    <div class="dis-table-cell vAlign-top width50px brdr-btm-black-1 ptb10 text-center">
+                                                    <div class="dis-table-cell vAlign-top width50px brdr-btm-black-1 ptb10 text-center" >
                                                         <!--<img class="userImg-32-32" src="../../assets/cheerTribeImages/progImg5.png"> -->
-                                                        <img class="userImg-32-32" [src]="list.imageUrl">
+                                                        <img class="userImg-40-40" [src]="list.imageUrl" *ngIf="list.imageUrl">
+                                                        <img class="userImg-40-40" src="../../assets/cheerTribeImages/cheerTribeLogo2.png" *ngIf="!list.imageUrl">
                                                     </div>
+                                                    <!--<div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg" *ngIf="!list.imageUrl">-->
+                                                        <!--<span class="lineH-4 text-trans-upper clr-fff">{{list.name | substringText : 0 : 1}} {{list.lname | substringText : 0 : 1}}</span>-->
+                                                    <!--</div>-->
                                                     <div class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">
                                                         {{list.name}}
                                                     </div>
@@ -300,10 +312,14 @@
                                         <div class="width100 accord_body" [ngClass]="{'active' : myaccord_status[2]}">
                                             <div class="dis-table width100 coachlist">
                                                 <div class="dis-table-row width100" *ngFor="let list of eventData.staffs; let i = index">
-                                                    <div class="dis-table-cell vAlign-top width50px brdr-btm-black-1 ptb10 text-center">
+                                                    <div class="dis-table-cell vAlign-top width50px brdr-btm-black-1 ptb10 text-center" >
                                                         <!--<img class="userImg-32-32" src="../../assets/cheerTribeImages/progImg5.png">-->
-                                                        <img class="userImg-32-32" [src]="list.imageUrl">
+                                                        <img class="userImg-40-40" [src]="list.imageUrl" *ngIf="list.imageUrl">
+                                                        <img class="userImg-40-40" src="../../assets/cheerTribeImages/cheerTribeLogo2.png" *ngIf="!list.imageUrl">
                                                     </div>
+                                                    <!--<div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg" *ngIf="!list.imageUrl">-->
+                                                        <!--<span class="lineH-4 text-trans-upper clr-fff">{{list.name | substringText : 0 : 1}} {{list.lname | substringText : 0 : 1}}</span>-->
+                                                    <!--</div>-->
                                                     <div class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">
                                                         {{list.name}}
                                                     </div>

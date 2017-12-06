@@ -14,7 +14,8 @@
     "status" : "available",
     "activeInactive" : "Active",
     "type" : "Coach",
-    "formStatus" : "Downloaded"
+    "formStatus" : "Downloaded",
+    "statusView": "Present"
   },{
   "name": "Cathleen Boyer",
   "gender": "female",
@@ -27,7 +28,8 @@
   "status" : "available",
   "activeInactive" : "Active",
   "type" : "Coach",
-  "formStatus" : "Inactive"
+  "formStatus" : "Inactive",
+  "statusView": "Absent"
 },{
   "name": "Guinevere Abbott",
   "gender": "female",
@@ -40,7 +42,8 @@
   "status" : "available",
   "activeInactive" : "Active",
   "type" : "Receptionist",
-  "formStatus" : "Inactive"
+  "formStatus" : "Inactive",
+  "statusView": "Maybe"
 }
 
 

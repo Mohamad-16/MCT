@@ -54,7 +54,7 @@ export class StaffComponent {
             'assets/data/staff/inactive.json',
             'assets/data/staff/rejected.json',
             'assets/data/staff/deactivationReq.json',
-            'assets/data/staff/injuryReport.json',
+           // 'assets/data/staff/injuryReport.json',
             'assets/data/staff/leaveRequest.json'
         ]
         this.globalColumnList=[
@@ -152,43 +152,44 @@ export class StaffComponent {
             "filters":[]
         };
         console.log('init' , init);
-        if(this.selectedTabIndx == 5){
-            this.columnList = [];
-            this.columnList=[
-                {
-                    label: '#',
-                    key:'setindex',
-                    width : 30,
-                    dynamicClass : 'width60px'
-                },
-                {
-                    label: 'ID',
-                    key:'id',
-                    width : 40
-                },
-                {
-                    label: 'Name',
-                    key:'name'
-                },
-                {
-                    label: 'Date of Injuiry',
-                    key:'doi'
-                },
-                {
-                    label: 'DOB',
-                    key:'dob'
-                },
-                {
-                    label: 'Age',
-                    key:'age'
-                },
-                {
-                    label: 'Submitted By',
-                    key:'submittedBy'
-                }
-            ];
-        }
-        else if(this.selectedTabIndx == 6){
+        // if(this.selectedTabIndx == 5){
+        //     this.columnList = [];
+        //     this.columnList=[
+        //         {
+        //             label: '#',
+        //             key:'setindex',
+        //             width : 30,
+        //             dynamicClass : 'width60px'
+        //         },
+        //         {
+        //             label: 'ID',
+        //             key:'id',
+        //             width : 40
+        //         },
+        //         {
+        //             label: 'Name',
+        //             key:'name'
+        //         },
+        //         {
+        //             label: 'Date of Injuiry',
+        //             key:'doi'
+        //         },
+        //         {
+        //             label: 'DOB',
+        //             key:'dob'
+        //         },
+        //         {
+        //             label: 'Age',
+        //             key:'age'
+        //         },
+        //         {
+        //             label: 'Submitted By',
+        //             key:'submittedBy'
+        //         }
+        //     ];
+        // }
+        // else
+            if(this.selectedTabIndx == 5){
             console.log(this.selectedTabIndx);
             this.columnList = [
                 {
@@ -315,9 +316,9 @@ export class StaffComponent {
             //  url = '/atheleteDetail/'+obj.id+'/deReq';
             url = '/staffDetail/'+obj.id+'/deReq/'+obj.type;
         }
-        if(this.selectedTabIndx == 5){
-            url = '/injuryReport/staff/'+obj.id;
-        }
+        // if(this.selectedTabIndx == 5){
+        //     url = '/injuryReport/staff/'+obj.id;
+        // }
         console.log('url', url);
         this.router.navigate([url]);
     }

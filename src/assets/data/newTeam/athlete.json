@@ -13,7 +13,8 @@
     "emergencyContact" : "+61 9543 9522",
     "location" : "New South Wales",
     "status" : "available",
-    "activeInactive" : "Active"
+    "activeInactive" : "Active",
+    "statusView": "Present"
   },
   {
     "name": "Grimes, Quyn F.",
@@ -28,7 +29,8 @@
     "emergencyContact" : "+40 4654654654",
     "location" : "New South Wales",
     "status" : "available",
-    "activeInactive" : "Active"
+    "activeInactive" : "Active",
+    "statusView": "Present"
   },
  {
   "name": "Justina Lang",
@@ -43,7 +45,8 @@
   "emergencyContact" : "+40 4654654654",
   "location" : "Queensland",
   "status" : "available",
-  "activeInactive" : "Active"
+  "activeInactive" : "Active",
+   "statusView": "Present"
 }
 
 

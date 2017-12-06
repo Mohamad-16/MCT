@@ -2,121 +2,144 @@
   {
     "name": "Baby Bandits",
     "id" : "A0032",
-    "location" : "New South Wales"
+    "location" : "New South Wales",
+    "statusView": "Present"
   },
   {
     "name": "Bandits",
     "id" : "A0033",
-    "location" : "QLD"
+    "location" : "QLD",
+    "statusView": "Absent"
   },
   {
     "name": "Blaze",
     "id" : "A0034",
-    "location" : "NSW"
+    "location" : "NSW",
+    "statusView": "Maybe"
   },
   {
     "name": "Bombshells",
     "id" : "A0035",
-    "location" : "New South Wales"
+    "location" : "New South Wales",
+    "statusView": "Present"
   },
   {
     "name": "Bullets",
     "id" : "A0036",
-    "location" : "Victoria"
+    "location" : "Victoria",
+    "statusView": "Present"
   },
   {
     "name": "C4",
     "id" : "A0037",
-    "location" : "New South Wales"
+    "location" : "New South Wales",
+    "statusView": "Present"
   },
   {
     "name": "Deputies",
     "id" : "A0038",
-    "location" : "VIC"
+    "location" : "VIC",
+    "statusView": "Present"
   },
   {
     "name": "Fugitives",
     "id" : "A0039",
-    "location" : "South Australia"
+    "location" : "South Australia",
+    "statusView": "Present"
   },
   {
     "name": "Golden Girls",
     "id" : "A 0040",
-    "location" : "SA"
+    "location" : "SA",
+    "statusView": "Present"
   },
   {
     "name": "Hot Shots",
     "id" : "A0041",
-    "location" : "Victoria"
+    "location" : "Victoria",
+    "statusView": "Present"
   },
 
 
   {
     "name": "Kelly Girls",
     "id" : "A0042",
-    "location" : "NSW"
+    "location" : "NSW",
+    "statusView": "Present"
   },
   {
     "name": "Legends",
     "id" : "A0043",
-    "location" : "New South Wales"
+    "location" : "New South Wales",
+    "statusView": "Present"
   },
   {
     "name": "Notorious",
     "id" : "A0044",
-    "location" : "South Australia"
+    "location" : "South Australia",
+    "statusView": "Present"
   },
   {
     "name": "Rebels",
     "id" : "A0045",
-    "location" : "WA"
+    "location" : "WA",
+    "statusView": "Present"
   },
   {
     "name": "Ricochets",
     "id" : "A0046",
-    "location" : "New South Wales"
+    "location" : "New South Wales",
+    "statusView": "Present"
   },
   {
     "name": "Rogues",
     "id" : "A0047",
-    "location" : "Queensland"
+    "location" : "Queensland",
+    "statusView": "Present"
   },
   {
     "name": "Sharpshooters",
     "id" : "A0048",
-    "location" : "New South Wales"
+    "location" : "New South Wales",
+    "statusView": "Absent"
   },
   {
     "name": "Sheriffs",
     "id" : "A0049",
-    "location" : "Australian Capital Territory"
+    "location" : "Australian Capital Territory",
+    "statusView": "Present"
   },
   {
     "name": "Shooters",
     "id" : "A0050",
-    "location" : "NSW"
+    "location" : "NSW",
+    "statusView": "Absent"
   },
   {
     "name": "Smoke",
     "id" : "A0051",
-    "location" : "New South Wales"
+    "location" : "New South Wales",
+    "statusView": "Present"
   },
 
 
   {
     "name": "Triggers",
     "id" : "A0052",
-    "location" : "NSW"
+    "location" : "NSW",
+    "statusView": "Present"
   },
   {
     "name": "NINJA Class",
     "id" : "A0053",
-    "location" : "New South Wales"
+    "location" : "New South Wales",
+    "statusView": "Absent"
   },
   {
     "name": "NA (dance/tumble/flyers student only)",
     "id" : "A0054",
-    "location" : "QLD"
+    "location" : "QLD",
+    "statusView": "Present"
   }
 
 ]

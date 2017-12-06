@@ -8,6 +8,7 @@ import * as $ from "jquery";
 import { TranslateService } from 'ng2-translate/ng2-translate';
 import * as Ps from 'perfect-scrollbar';
 import { LocationService } from "../../services/locationService";
+import { LocationRefreshService } from "../../services/locationRefreshService";
 
 @Component({
   selector: 'app-layout',
@@ -33,7 +34,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   subscription: Subscription;
   @ViewChild('sidemenu') sidemenu;
 
-  constructor(private router: Router, public menuItems: MenuItems, public location: Location, public translate: TranslateService, public locationService : LocationService) {
+  constructor(private router: Router, public menuItems: MenuItems, public location: Location, public translate: TranslateService, public locationService : LocationService, public locationRefreshService: LocationRefreshService) {
 
     const browserLang: string = translate.getBrowserLang();
        this.tempMenuArr = [];
@@ -158,6 +159,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   }
   changeLocation(changedLocactionName: any){
     //location.reload();
+      this.locationRefreshService.sendMessage({text:"Refresh"});
     this.locationName = changedLocactionName;
     localStorage.setItem('locationName',this.locationName);
   }

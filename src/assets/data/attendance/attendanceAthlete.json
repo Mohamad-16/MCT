@@ -202,7 +202,7 @@
     "Key7":"",
     "aryAttendanceList": [
       {"date": "24/11/2017","status": "available"},{"date": "25/11/2017","status": "not available"},{"date": "26/11/2017","status": "available"},{"date": "27/11/2017","status": "available"},
-      {"date": "28/11/2017","status": "not available"},{"date": "29/11/2017","status": "available"},{"date": "30/11/2017","status": "not available"},{"date": "01/12/2017","status": "available"},
+      {"date": "28/11/2017","status": "not available"},{"date": "29/11/2017","status": "not approved"},{"date": "30/11/2017","status": "not available"},{"date": "01/12/2017","status": "available"},
       {"date": "02/12/2017","status": "maybe"},{"date": "03/12/2017","status": "available"},{"date": "04/12/2017","status": "available"},{"date": "05/12/2017","status": "available"}
     ]
   },
@@ -225,7 +225,7 @@
     "Key7":"",
     "aryAttendanceList": [
       {"date": "24/11/2017","status": "available"},{"date": "25/11/2017","status": "available"},{"date": "26/11/2017","status": "not available"},{"date": "27/11/2017","status": "available"},
-      {"date": "28/11/2017","status": "not available"},{"date": "29/11/2017","status": "available"},{"date": "30/11/2017","status": "not available"},{"date": "01/12/2017","status": "available"},
+      {"date": "28/11/2017","status": "not available"},{"date": "29/11/2017","status": "not approved"},{"date": "30/11/2017","status": "not available"},{"date": "01/12/2017","status": "available"},
       {"date": "02/12/2017","status": "not available"},{"date": "03/12/2017","status": "available"},{"date": "04/12/2017","status": "available"},{"date": "05/12/2017","status": "available"}
     ]
   },

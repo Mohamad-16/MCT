@@ -284,11 +284,23 @@ export class CalenderView {events: any;
     setScroll(){
         setTimeout(()=>{
             $('.fc-view-container').css({
-                'overflow-y': 'auto',
+                'overflow-y': 'hidden',
                 'height': 'calc(100vh - 200px)',
                 'border-radius': '10px'
             })
         },100);
+    }
+    scrollFunction(value): void {
+        if(value == 'enter'){
+            $('.fc-view-container').css({
+                'overflow-y': 'auto'
+            })
+        }else{
+            $('.fc-view-container').css({
+                'overflow-y': 'hidden'
+            })
+        }
+
     }
 
         /* click function - buttons(Day, Week, Month, Agenda)
@@ -335,7 +347,9 @@ export class CalenderView {events: any;
      */
     calenderEventClick(data){
         console.log('data' , data);
-        this.router.navigate(['eventDetail/'+data.id]);
+        var strDate = data.start._i.toString().replace(/-/g,'');
+        var endDate = data.end._i.toString().replace(/-/g,'')
+        this.router.navigate(['eventDetail/'+data.id+strDate+endDate]);
     }
 
     onCalendarInit(initialized: boolean) {

@@ -348,8 +348,10 @@ export class AthleteDetailComponent {
                     "contactType" : "Emergency"
                 } ],
             "isDeactivaeReq" : false,
+            "quickReason": "Cost",
             "deactivateReason" : "I would like to take a break"
         };
+        this.athleteDetail.deactivateReason = this.athleteDetail.quickReason + " - " + this.athleteDetail.deactivateReason;
         console.log(this.param)
         if( this.param.status == 'unapproved'){
             this.athleteDetail.isVerified = false;

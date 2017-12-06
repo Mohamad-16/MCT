@@ -49,3 +49,10 @@ md-card {
 :host/deep/ .fc-unthemed td.fc-today {
   background-color: rgba(211, 211, 211, 0.2) !important;
 }
+:host/deep/ .fc-time-grid .fc-slats td, :host/deep/ tbody > tr > td.fc-axis.fc-widget-content, :host/deep/ .fc-agenda-view .fc-day-grid .fc-row{
+  background-color: white;
+}
+:host/deep/ ::-webkit-scrollbar-track {
+  //-webkit-border-radius: 10px;
+  border-radius: 10px;
+}
