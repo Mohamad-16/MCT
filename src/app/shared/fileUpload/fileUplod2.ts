@@ -32,14 +32,15 @@ export class fileUpload2  {
     }
 
     changeListner(event){
-        //  console.log('event changeee...', event);
+          console.log('event changeee...', event);
         // console.log(index);
         // console.log(this.aryvalues);
         // console.log(this.indexValue);
         // console.log(this.indexOf);
 
         var index = this.localStore.getItem("keyValue");
-        console.log(this.filetypes2, this.filetypes2.length);
+        // var fileName = event.target.files[0].name;
+        // console.log(fileName);
         if(typeof this.filetypes2 != 'undefined' && this.filetypes2.length > 0) {
 
             var ext = this.getExtension(event.target.files[0].name);
@@ -54,21 +55,26 @@ export class fileUpload2  {
             // console.log(this.fileSizes2);
             // console.log(event.target.files[0]);
             if(ext){
+                console.log(ext);
                 if(this.filetypes2.indexOf(ext.toLowerCase())==-1) {
+                    console.log(1)
                     this.snackBar.open(MESSAGES.msg["ERR14"], '', {
                         duration: 3000
                     });
                 }else if(fileType.slice(0,5) == "image" && fileSize > this.fileSizes2[0]){
+                    console.log(2)
                     this.snackBar.open(MESSAGES.msg["ERR16"],'', {
                         duration: 3000
                     });
                 }else if(fileType.slice(0,5) == "video" && fileSize > this.fileSizes2[1]){
+                    console.log(3)
                     this.snackBar.open(MESSAGES.msg["ERR28"],'', {
                         duration: 3000
                     });
                 }
                 else {
-                    this.emitfunc.emit({event,index});
+                    console.log(4)
+                    this.emitfunc.emit({event,index,});
                     this.localStore.removeItem("keyValue");
                 }
             }

@@ -8,7 +8,7 @@
     "appliedDate": "9 Aug 2017",
     "notes": "",
     "coachRemark":"",
-    "status" : ""
+    "status" : "approved"
   },
   {
     "id": "C002",
@@ -21,7 +21,6 @@
     "coachRemark":"",
     "status" : "pending"
   },
-
   {
     "id": "C003",
     "name": "Cruz Donaldson",
@@ -31,7 +30,7 @@
     "appliedDate": "20 Aug 2017",
     "notes": "",
     "coachRemark":"",
-    "status" : "pending"
+    "status" : "rejected"
   },
   {
     "id": "C004",
@@ -64,7 +63,7 @@
     "appliedDate": "9 Aug 2017",
     "notes": "",
     "coachRemark":"",
-    "status" : "pending"
+    "status" : "approved"
   },
   {
     "id": "C007",
@@ -75,7 +74,7 @@
     "appliedDate": "9 Aug 2017",
     "notes": "",
     "coachRemark":"",
-    "status" : "pending"
+    "status" : "rejected"
   },
   {
     "id": "C008",
@@ -97,11 +96,121 @@
     "appliedDate": "19 Sep 2017",
     "notes": "",
     "coachRemark":"",
-    "status" : "pending"
+    "status" : "approved"
   },
   {
     "id": "C0010",
     "name": "Gemma Powell",
+    "fDte": "20 Sep 2017",
+    "toDte": "20 Sep 2017",
+    "classes": 1,
+    "appliedDate": "19 Sep 2017",
+    "notes": "",
+    "coachRemark":"",
+    "status" : "pending"
+  },
+  {
+    "id": "C011",
+    "name": " Kennery",
+    "fDte": "10 Aug 2017",
+    "toDte": "12 Aug 2017",
+    "classes": 2,
+    "appliedDate": "9 Aug 2017",
+    "notes": "",
+    "coachRemark":"",
+    "status" : "approved"
+  },
+  {
+    "id": "C012",
+    "name": "Sarah",
+    "fDte": "20 Aug 2017",
+    "toDte": "20 Aug 2017",
+    "classes": 1,
+    "appliedDate": "9 Aug 2017",
+    "notes": "",
+    "coachRemark":"",
+    "status" : "pending"
+  },
+  {
+    "id": "C013",
+    "name": "Cruz Donaldson",
+    "fDte": "25 Aug 2017",
+    "toDte": "27 Aug 2017",
+    "classes": 3,
+    "appliedDate": "20 Aug 2017",
+    "notes": "",
+    "coachRemark":"",
+    "status" : "rejected"
+  },
+  {
+    "id": "C014",
+    "name": "Georgia",
+    "fDte": "20 Aug 2017",
+    "toDte": "20 Aug 2017",
+    "classes": 1,
+    "appliedDate": "9 Aug 2017",
+    "notes": "",
+    "coachRemark":"",
+    "status" : "pending"
+  },
+  {
+    "id": "C015",
+    "name": "Elijah",
+    "fDte": "20 Aug 2017",
+    "toDte": "20 Aug 2017",
+    "classes": 1,
+    "appliedDate": "9 Aug 2017",
+    "notes": "",
+    "coachRemark":"",
+    "status" : "pending"
+  },
+  {
+    "id": "C016",
+    "name": "Hudson",
+    "fDte": "20 Aug 2017",
+    "toDte": "20 Aug 2017",
+    "classes": 1,
+    "appliedDate": "9 Aug 2017",
+    "notes": "",
+    "coachRemark":"",
+    "status" : "approved"
+  },
+  {
+    "id": "C017",
+    "name": "Riley",
+    "fDte": "20 Aug 2017",
+    "toDte": "20 Aug 2017",
+    "classes": 1,
+    "appliedDate": "9 Aug 2017",
+    "notes": "",
+    "coachRemark":"",
+    "status" : "rejected"
+  },
+  {
+    "id": "C018",
+    "name": "Patrick",
+    "fDte": "20 Aug 2017",
+    "toDte": "20 Aug 2017",
+    "classes": 1,
+    "appliedDate": "9 Aug 2017",
+    "notes": "",
+    "coachRemark":"",
+    "status" : "pending"
+  },
+  {
+    "id": "C019",
+    "name": "Finn",
+    "fDte": "20 Oct 2017",
+    "toDte": "20 Oct 2017",
+    "classes": 1,
+    "appliedDate": "19 Sep 2017",
+    "notes": "",
+    "coachRemark":"",
+    "status" : "approved"
+  },
+  {
+    "id": "C0020",
+    "name": "Jake",
     "fDte": "20 Sep 2017",
     "toDte": "20 Sep 2017",
     "classes": 1,

@@ -36,7 +36,7 @@
                     <div class="col-md-8 brdr-right-black-1" >
                         <div class="row">
                             <div class="col-md-12 text-center height200px brdr-btm-black-1 dis-table plr0 bg-ededed">
-                                <div class="width100 vAlign-middle dis-table-cell" *ngIf="!coverImg" (mouseover)="coverImg1('img')">
+                                <div class="width100 vAlign-middle dis-table-cell" *ngIf="!coverImg">
                                     <fileUpload1 (emitfun)="upload_coverImg($event ,res)" [filetypes]="coverImgTypes" [fileSizes]="fileSizes">
                                         <p class="primaryBg brdr-rds-15 dis-inline-blk pad10">
                                             <img src="../../assets/cheerTribeImages/plusIcon.png">
@@ -199,12 +199,14 @@
                             </div>
                         </div>
                         <div class="row mt15 mrb15px">
-                            <div class="col-md-12 newDoc_header ptb10" (mouseover)="coverImg1('pdf')">
+                            <div class="col-md-12 newDoc_header ptb10">
                                 <span class="pull-left ptb3 clr-fff">Attach Document</span>
-                                <fileUpload1 (emitfun)="uploadDoc($event ,res)" [filetypes]="docTypes">
+                                <!--<fileUpload1 (emitfun)="uploadDoc($event ,res)" [filetypes]="docTypes">-->
+                                    <!---->
+                                <!--</fileUpload1>-->
+                                <fileUpload2 (emitfunc)="uploadDoc($event, res)" [filetypes2]="docTypes" [indexValue]="0">
                                     <span class="pull-right plr15 ptb3 brdr-rds-15 brdr-fff clr-fff cursorPt">NEW DOCUMENT</span>
-                                </fileUpload1>
-
+                                </fileUpload2>
                             </div>
                             <div class="col-md-12">
                                 <div class="row brdr-btm-ccc-1 ptb10" *ngFor="let list of eventData.documents; let i = index">

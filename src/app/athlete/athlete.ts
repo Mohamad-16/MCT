@@ -5,7 +5,8 @@ import {MESSAGES} from "../services/messages/messages.services";
 import {REGEX} from "../services/regx.service";
 import {JazzDialogComponent} from "../shared/export/exportDialogue";
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
-
+import { AbsenceReqModel, ApprovRejComponent} from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
+import { NewFamilyModel, NewFamilyModelDialoueComponet } from "../shared/newFamily/newFamilyDialouge";
 
 import * as $ from "jquery";
 
@@ -34,10 +35,14 @@ export class AthleteComponent {
     // curPage : number = 0;
     offset: number = 0;
     selected: any = [];
+    setValueDialogue: any;
+    filterData: any;
     intialEvent: any = {
         page: 1
     }
     @ViewChild(NgxDatatableModule) datatable;
+    @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
+    @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
     @ViewChild('myTable') myTable;
 
     constructor( private router: Router , private cd: ChangeDetectorRef){
@@ -265,6 +270,55 @@ export class AthleteComponent {
                     key:'activeInactive'
                 }
             ];
+        }else if(this.selectedTabIndx == 6){
+            this.columnList = [
+
+                {
+                    label: '#',
+                    key:'setindex',
+                    width : 30,
+                    dynamicClass : 'width60px'
+                },
+                {
+                    label: 'ID',
+                    key: 'id',
+                    width : 40
+                },
+                {
+                    label: 'Name',
+                    key: 'name',
+                    width: 250
+                },
+                {
+                    label: 'From Date',
+                    key: 'fDte',
+                    width: 150
+                },
+                {
+                    label: 'To Date',
+                    key: 'toDte',
+                    width: 150
+                },
+                {
+                    label: 'No of Classes',
+                    key: 'classes',
+                    width: 50
+                },
+                {
+                    label: 'Applied',
+                    key: 'appliedDate',
+                    width: 150
+                },
+                // {
+                //     label: 'Status',
+                //     key: 'status',
+                //     width: 150
+                // },
+                {
+                    label: '',
+                    key: 'action'
+                }
+            ];
         }
         else {
             this.columnList = this.globalColumnList
@@ -305,6 +359,9 @@ export class AthleteComponent {
             }else{
                 this.rowsNumber = JSON.parse(req.response).length;
             }
+            // if(this.selectedTabIndx == 6){
+            //     this.filterDataValue(JSON.parse(req.response));
+            // }
         };
 
         req.send();
@@ -370,6 +427,54 @@ export class AthleteComponent {
         return prm;
     }
 
+    viewMore(obj) {
+        console.log(obj);
+        this.setValueDialogue = {};
+        this.setValueDialogue = obj;
+        console.log(this.absenceReqModel);
+        this.absenceReqModel.openExportModel(this.setValueDialogue);
+    }
+    // filter(value: any): void {
+    //     this.rows = [];
+    //     if(value == 'All'){
+    //         this.onChangeTab();
+    //     }else if(value == 'Approved'){
+    //         this.rows = this.approvedAbsentArray;
+    //         this.totalCount = this.rows.length;
+    //     }else if(value == 'Pending'){
+    //         console.log(value);
+    //         this.rows = this.pendingAbsentArray;
+    //         this.totalCount = this.rows.length;
+    //     }else if(value == 'Rejected'){
+    //         this.rows = this.rejectedAbsentArray;
+    //         this.totalCount = this.rows.length;
+    //     }
+    // }
+    // approvedAbsentArray: any = [];
+    // rejectedAbsentArray: any = [];
+    // pendingAbsentArray: any = [];
+    //
+    // filterDataValue(data) : void{
+    //     this.approvedAbsentArray = [];
+    //     this.rejectedAbsentArray = [];
+    //     this.pendingAbsentArray = [];
+    //     var k = 1 , l = 1, m = 1;
+    //     for(let i = 0; i< this.totalCount; i++){
+    //         if(data[i].status == "approved"){
+    //             data[i].setindex = k;
+    //             this.approvedAbsentArray.push(data[i]);
+    //             k++;
+    //         }else if(data[i].status == "rejected"){
+    //             data[i].setindex = l;
+    //             this.rejectedAbsentArray.push(data[i]);
+    //             l++
+    //         }else{
+    //             data[i].setindex = m;
+    //             this.pendingAbsentArray.push(data[i]);
+    //             m++;
+    //         }
+    //     }
+    // }
     ngAfterViewInit(){
         $('.mat-list-item').removeClass('open');  // remoce active class
         $('.athelete_state').addClass('open');  // set active route class

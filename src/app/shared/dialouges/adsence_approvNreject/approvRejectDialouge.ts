@@ -3,6 +3,8 @@ import {CoreModule} from "../../../core.module";
 import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
 import {debug} from "util";
 
+//import { Accordion, AccordionGroup} from ''
+
 
 @Component({
     selector : "approveReject_absenceReq_c",
@@ -28,7 +30,9 @@ export class AbsenceReqModel  {
 
 
 
-    constructor(public dialog: MdDialog){}
+    constructor(public dialog: MdDialog){
+
+    }
 
     openExportModel(obj){
         console.log(obj);
@@ -59,7 +63,15 @@ export class ApprovRejComponent {
     silderOpt : string;
     @Output() dataObjChange = new EventEmitter()
 
-    @Input()
+
+
+    ToggleSlide(id): void {
+        console.log(id);
+    }
+
+
+
+
     get dataObj() {
         return this.datas;
     }
@@ -67,7 +79,7 @@ export class ApprovRejComponent {
         this.silderOpt=val;
         this.dataObjChange.emit(val)
     }
-    constructor(public dialogRef: MdDialogRef <ApprovRejComponent> ) {
+    constructor(public dialogRef: MdDialogRef <ApprovRejComponent>) {
 
     }
 

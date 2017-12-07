@@ -453,12 +453,16 @@ export class Event_newComponent {
         this.onChangeValue();
     }
 
-    uploadDoc(res){
-        console.log('res',res);
+    uploadDoc(event: any, res){
+        var reader = new FileReader();
+        reader.onload= (e: FileReaderEvent)=>{
+            console.log(e);
+        }
+        reader.readAsDataURL(event.event.target.files[0]);
         this.eventData.documents.push({
-            fileName : res.target.files[0].name
+            fileName : event.event.target.files[0].name
         });
-        this.onChangeValue();
+         this.onChangeValue();
     }
     upload_coverImg(event: any,res){
 

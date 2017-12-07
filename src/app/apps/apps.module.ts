@@ -13,14 +13,14 @@ import {
   MdSidenavModule,
   MdProgressBarModule,
   MdTabsModule,
-  MdDialogModule } from '@angular/material';
+  MdDialogModule} from '@angular/material';
 import { FlexLayoutModule } from '@angular/flex-layout';
-
 import { CalendarModule, CalendarDateFormatter } from 'angular-calendar';
 import { ChartsModule } from 'ng2-charts/ng2-charts';
 
 import { AppsRoutes } from './apps.routing';
 import { SharedModule } from '../shared/shared.module';
+import { AccordionModule } from "ngx-accordion";
 
 @NgModule({
   imports: [
@@ -42,7 +42,8 @@ import { SharedModule } from '../shared/shared.module';
     MdDialogModule,
     CalendarModule.forRoot(),
     FlexLayoutModule,
-    ChartsModule
+    ChartsModule,
+      AccordionModule
   ],
   declarations: [
   ]

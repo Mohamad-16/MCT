@@ -90,14 +90,26 @@
                     </div>
                 </div>
                 <div class="col-md-6">
-                    <span *ngIf="dataObj.status=='approved'">
-                         <p>Approved by</p>
-                    <p>Linda Rose</p>
-                    </span>
-                    <span *ngIf="dataObj.status=='rejected'">
-                         <p>Rejected by</p>
-                            <p>Linda Rose</p>
-                    </span>
+                    <!--<span *ngIf="dataObj.status=='approved'">-->
+                         <!--<p>Approved by</p>-->
+                    <!--<p>Linda Rose</p>-->
+                    <!--</span>-->
+                    <!--<span *ngIf="dataObj.status=='rejected'">-->
+                         <!--<p>Rejected by</p>-->
+                            <!--<p>Linda Rose</p>-->
+                    <!--</span>-->
+                    <!--<div>-->
+                        <!--<div  #event style="border: 1px solid black; border-radius: 3px;font-size: 12px;" class="acc1" click="ToggleSlide($event)">-->
+                            <!--<span style="vertical-align: middle; border-left: 1px solid black">Stretch Class</span> <span style="vertical-align: middle; border-left: 1px solid black">12/12 04:30AM to 06:30PM</span> <span style="vertical-align: middle; border-left: 1px solid black">Approved</span>-->
+                        <!--</div>-->
+                        <!--<div  style="border: 1px solid black; border-radius: 3px;" class="accr1">-->
+                                <!--<div class="pt5 pb5 pl10 " style="border-top:1px solid black;">-->
+                                    <!--<button class="btn-myCheer-save ptb5 " (click)="approveFun()" [ngClass]="dataObj.status !='pending' ? 'cursorNotAllowed' : ''"  [disabled]="datas.status !='pending'">Approve</button>-->
+                                    <!--<button class="btn-myCheer-reject ptb5  " (click)="RejectFun()" [ngClass]="dataObj.status !='pending' ? 'cursorNotAllowed' : ''" [disabled]="datas.status !='pending'">Reject</button>-->
+                                    <!--<button class="btn-myCheer-undo ptb5" (click)="undoFun()" [ngClass]="dataObj.status =='pending' ? 'cursorNotAllowed' : ''"  [disabled]="datas.status =='pending'">Undo</button>-->
+                                <!--</div>-->
+                        <!--</div>-->
+                    <!--</div>-->
 
                 </div>
             </div>

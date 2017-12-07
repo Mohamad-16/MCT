@@ -58,7 +58,17 @@
 .miconstatusActive ,  .miconstatusInactive{
   text-align: center;
 }
-
+.view_more_btn{
+  //padding-top: 7px;
+  //padding-bottom: 7px;
+  border-radius: 15px;
+  background-color: #9999ff;
+  border: 1px solid #9999ff;
+  color: #ffffff;
+  font-family: Roboto;
+  font-size: 13px;
+  text-transform: uppercase;
+}
 //:host/deep/ .datatable-header-inner {
 //  background-color : #ffffff
 //}
@@ -70,4 +80,13 @@
 }
 :host/deep/ .datatable-footer-inner{
   background-color : #ffffff
+}
+.approved{
+  color : #39b54a;
+}
+.rejected{
+  color: #fb3948;
+}
+.pending{
+  color: #ff9c00;
 }
