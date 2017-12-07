@@ -30,6 +30,7 @@ export class StaffComponent {
     currentPage : number = 0;
     setValueDialogue: object;
     rowsNumber : any = 0;
+    selected : any = [];
     intialEvent: any = {
         page: 1
     }
@@ -142,6 +143,7 @@ export class StaffComponent {
         console.log(this.selectedTabIndx);
         this.drawAgain = false;
         this.currentPage = 0;
+        this.selected = [];
         this.currentPage = JSON.parse(JSON.stringify(this.currentPage));
         var init = {
             offset : 0
@@ -192,6 +194,7 @@ export class StaffComponent {
             if(this.selectedTabIndx == 5){
             console.log(this.selectedTabIndx);
             this.columnList = [
+
                 {
                     label: '#',
                     key:'setindex',
@@ -235,7 +238,62 @@ export class StaffComponent {
                 }
             ];
 
-        }
+        }else if (this.selectedTabIndx == 1 || this.selectedTabIndx == 2){
+                this.columnList = [];
+                this.columnList = [
+                    {
+                        key:"checkbox",
+                        width : 30,
+                        dynamicClass : 'width60px'
+                    },
+                    {
+                        label: '#',
+                        key:'setindex',
+                        width : 30,
+                        dynamicClass : 'width60px'
+                    },
+                    {
+                        label: 'ID',
+                        key:'id',
+                        width : 40
+                    },
+                    {
+                        label: 'Name',
+                        key:'name'
+                    },
+                    {
+                        label: 'Staff / Receptionist',
+                        key:'type'
+                    },
+                    {
+                        label: 'Contact',
+                        key:'contact'
+                    },
+                    {
+                        label: 'Emg Contact Name',
+                        key:'emergencyContactName'
+                    },
+
+                    {
+                        label: 'Emg Contact',
+                        key:'emergencyContact'
+                    },
+                    {
+                        label: 'Status',
+                        key:'status',
+                        width : 30,
+                        dynamicClass : 'text-center'
+                    },
+                    {
+                        label: 'Active/Inactive',
+                        key:'activeInactive'
+                    },
+                    {
+                        label : 'Form status',
+                        key:'formStatus'
+                    }
+                ]
+            }
         else {
             this.columnList = this.globalColumnList
         }
@@ -243,6 +301,11 @@ export class StaffComponent {
         this.onActivate(this.intialEvent);
         this.drawAgain = true;
         this.myTable.onFooterPage({page:1})
+    }
+    onSelect({ selected }) {
+        console.log('Select Event', selected, this.selected);
+        this.selected.splice(0, this.selected.length);
+        this.selected.push(...selected);
     }
     // getCellClass({ row, column, value }) {
     //     console.log(row, column, value);
@@ -335,7 +398,6 @@ export class StaffComponent {
         click view More button
      */
     viewMore(obj) {
-
         console.log(obj);
         this.setValueDialogue = {};
         this.setValueDialogue = obj;

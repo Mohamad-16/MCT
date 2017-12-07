@@ -13,7 +13,7 @@ import {MdSnackBar} from '@angular/material';
 })
 
 export class ExportFile  {
-
+    @Input() selectedRecords: any;
     dialogRef: MdDialogRef<JazzDialogComponent>;
     lastCloseResult: string;
     config: MdDialogConfig = {
@@ -36,6 +36,7 @@ export class ExportFile  {
     constructor(public dialog: MdDialog){}
 
     openExportModel(){
+        console.log(this.selectedRecords);
         this.dialogRef = this.dialog.open(JazzDialogComponent, this.config);
         this.dialogRef.componentInstance.selectedTabIndx = this.selectedTabIndx;
         this.dialogRef.afterClosed().subscribe(result => {

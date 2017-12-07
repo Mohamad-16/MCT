@@ -6,6 +6,7 @@ import {REGEX} from "../services/regx.service";
 import {JazzDialogComponent} from "../shared/export/exportDialogue";
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 
+
 import * as $ from "jquery";
 
 
@@ -32,6 +33,7 @@ export class AthleteComponent {
     rowsNumber: number = 0;
     // curPage : number = 0;
     offset: number = 0;
+    selected: any = [];
     intialEvent: any = {
         page: 1
     }
@@ -49,7 +51,8 @@ export class AthleteComponent {
             'assets/data/athlete/inactive.json',
             'assets/data/athlete/rejected.json',
             'assets/data/athlete/deactivationReq.json',
-            'assets/data/athlete/injuryReport.json'
+            'assets/data/athlete/injuryReport.json',
+            'assets/data/staff/leaveRequest.json'
         ]
         this.globalColumnList=[
             {
@@ -138,11 +141,9 @@ export class AthleteComponent {
                 }
             }
             console.log('rowData',  this.rows);
-
         });
-
-
     }
+
  /*
    When ever the tab click this function in fired
    that call server respective data is getted
@@ -153,6 +154,7 @@ export class AthleteComponent {
         this.drawAgain = false;
         this.currentPage = 0;
         this.offset = 0;
+        this.selected = [];
         let init = {
             offset : 0
         };
@@ -165,6 +167,11 @@ export class AthleteComponent {
         if(this.selectedTabIndx == 5){
             this.columnList = [];
             this.columnList=[
+                {
+                    key:"checkbox",
+                    width : 30,
+                    dynamicClass : 'width60px'
+                },
                 {
                     label: '#',
                     key:'setindex',
@@ -196,6 +203,66 @@ export class AthleteComponent {
                 {
                     label: 'Submitted By',
                     key:'submittedBy'
+                }
+            ];
+        }
+        else if(this.selectedTabIndx == 1 || this.selectedTabIndx == 2){
+            this.columnList = [];
+            this.columnList=[
+                {
+                    key:"checkbox",
+                    width : 30,
+                    dynamicClass : 'width60px'
+                },
+                {
+                    label: '#',
+                    key:'setindex',
+                    width : 30,
+                    dynamicClass : 'width60px'
+                },
+                {
+                    label: 'ID',
+                    key:'id',
+                    width : 40
+                },
+                {
+                    label: 'Name',
+                    key:'name'
+                },
+                {
+                    label: 'Contact',
+                    key:'contact'
+                },
+                {
+                    label: 'Primary Parent',
+                    key:'primaryParent'
+                },
+                {
+                    label: 'Contact',
+                    key:'pContact'
+                },
+                {
+                    label: 'Emg Contact Name',
+                    key:'emergencyContactName'
+                },
+
+                {
+                    label: 'Emg Contact',
+                    key:'emergencyContact'
+                },
+                {
+                    label: 'Location',
+                    key:'location'
+                },
+                {
+                    label: 'Status',
+                    key:'status',
+                    width : 30,
+                    dynamicClass : 'text-center'
+                },
+                {
+                    label: 'Active/Inactive',
+                    key:'activeInactive'
                 }
             ];
         }
@@ -259,7 +326,11 @@ export class AthleteComponent {
     exportFun(){
 
     }
-
+    onSelect({ selected }) {
+        console.log('Select Event', selected, this.selected);
+        this.selected.splice(0, this.selected.length);
+        this.selected.push(...selected);
+    }
     viewDetail(obj){
         console.log('obj', obj);
         var url = '/atheleteDetail/'+obj.id;

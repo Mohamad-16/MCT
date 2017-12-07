@@ -15,6 +15,7 @@ import {MdSnackBar} from '@angular/material';
 export class ExportFileInjury  {
 
     dialogRef: MdDialogRef<ExportinjuryComp>;
+    @Input() selectedRecords: any;
     lastCloseResult: string;
     config: MdDialogConfig = {
         disableClose: false,
@@ -36,6 +37,7 @@ export class ExportFileInjury  {
     constructor(public dialog: MdDialog){}
 
     openExportModel(){
+        console.log(this.selectedRecords);
         this.dialogRef = this.dialog.open(ExportinjuryComp, this.config);
         this.dialogRef.componentInstance.selectedTabIndx = this.selectedTabIndx;
         this.dialogRef.afterClosed().subscribe(result => {
@@ -54,6 +56,7 @@ export class ExportFileInjury  {
 export class ExportinjuryComp {
     jazzMessage = 'Jazzy jazz jazz';
     @Input() selectedTabIndx : number;
+
     selectedForm : string;
     selectedForm1 : string;
     downloadOption : any = [
@@ -84,7 +87,8 @@ export class ExportinjuryComp {
     constructor(public dialogRef: MdDialogRef <ExportinjuryComp> ,  public snackBar: MdSnackBar ) {}
 
     onExprtTabChange(){
-        console.log(this.selectedTabIndx)
+        console.log(this.selectedTabIndx);
+        console.log()
     }
 
     ngOnInit(){ }

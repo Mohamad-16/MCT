@@ -38,6 +38,11 @@
                         Injury Report
                     </ng-template>
                 </md-tab>
+                <!--<md-tab>-->
+                    <!--<ng-template md-tab-label>-->
+                        <!--Absence Request-->
+                    <!--</ng-template>-->
+                <!--</md-tab>-->
             </md-tab-group>
 
             <div class=" col-md-12 search-container">
@@ -81,12 +86,12 @@
                             </div>
                         </div>
                         <div class="col-xs-3 mt15 text-right" *ngIf="selectedTabIndx != 5 && (selectedTabIndx == 1 || selectedTabIndx == 2)">
-                            <exportBtn>
+                            <exportBtn [selectedRecords]="selected">
                                 <button class="exportBtn">Export</button>
                             </exportBtn>
                         </div>
                         <div class="col-xs-2 col-xs-offset-4 mt15 text-right" *ngIf="selectedTabIndx == 5">
-                            <exportBtn_injury >
+                            <exportBtn_injury [selectedRecords]="selected">
                                 <button class="exportBtn">Export</button>
                             </exportBtn_injury>
 
@@ -109,10 +114,25 @@
                            [count]="totalCount"
                            [limit]="filterQuery.limit"
                            [loadingIndicator]="loading"
+                           [selected]="selected"
+                           [selectionType]="'checkbox'"
+                           (select)='onSelect($event)'
                            (page)='getMoreRecords($event)'
             >
 
                 <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList"  [resizeable]="false" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)" >
+                    <!-- Modified -->
+                    <ng-template ngx-datatable-header-template let-value="value" let-allRowsSelected="allRowsSelected" let-selectFn="selectFn" *ngIf=" list?.key == 'checkbox'">
+                        <!--list?.key != 'deleteAction' && list?.key != 'sharedStatus' && list?.key != 'cDate' && -->
+                        <md-checkbox class="example-margin" [checked]="allRowsSelected" (change)="selectFn(!allRowsSelected)"></md-checkbox>
+                        <!--<input type="checkbox" [checked]="allRowsSelected" (change)="selectFn(!allRowsSelected)"/>-->
+                    </ng-template>
+                    <ng-template ngx-datatable-cell-template let-value="value" let-isSelected="isSelected" let-onCheckboxChangeFn="onCheckboxChangeFn" *ngIf=" list?.key == 'checkbox'">
+                        <!--list?.key != 'deleteAction' && list?.key != 'sharedStatus' && list?.key != 'cDate' && -->
+                        <md-checkbox class="example-margin" [checked]="isSelected" (change)="onCheckboxChangeFn($event)"></md-checkbox>
+                        <!--<input type="checkbox" [checked]="isSelected" (change)="onCheckboxChangeFn($event)"/>-->
+                    </ng-template>
+
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'status'">
                         <!--[ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'"-->
                         <div class="activInactivStatus" [mdTooltipPosition]="'above'" [mdTooltip]="row?.status == 'available' ? 'Verified' : 'Unverified'">
@@ -142,11 +162,26 @@
                                  let-curPage="curPage"
                                  let-offset="offset"
                     >
-                        <div style="padding-left: 10px;" flex space_between>
+                        <!--<div style="padding-left: 10px;" flex space_between>-->
+                            <!--<div flex>-->
+                                <!--<div class="lh-30">-->
+                                    <!--<div>-->
+                                        <!--Showing {{rowsNumber}} of {{totalCount}}-->
+                                    <!--</div>-->
+                                    <!--<div>-->
+                                    <!--</div>-->
+                                <!--</div>-->
+                            <!--</div>-->
+                        <!--</div>-->
+                        <div class="pl10" flex space_between>
+                            <!--style="padding-left: 10px;"-->
                             <div flex>
                                 <div class="lh-30">
-                                    <div>
-                                        Showing {{rowsNumber}} of {{totalCount}}
+                                    <div *ngIf="selected.length == 0">
+                                        Showing {{rowsNumber}} of {{rowCount}}
+                                    </div>
+                                    <div *ngIf="selected.length != 0">
+                                        {{selected.length}} Selected/ {{rowCount}} Total
                                     </div>
                                     <div>
                                     </div>
