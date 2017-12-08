@@ -7,7 +7,8 @@ import {Component, Input, OnDestroy} from '@angular/core';
           `,
     host: {
         'class': 'panel-group'
-    }
+    },
+    styleUrls: ['./expansion.scss']
 })
 export class AccordionIm {
     groups: Array<AccordionGroupIm> = [];
@@ -38,7 +39,10 @@ export class AccordionIm {
                 <div class="panel panel-default" [ngClass]="{'panel-open': isOpen}">
                   <div class="panel-heading" (click)="toggleOpen($event)">
                     <h4 class="panel-title">
-                      <a href tabindex="0"><span>{{heading}}</span></a>
+                        <a href tabindex="0"><span class="hide-content fn-size-13px"><span class="glyphicon glyphicon-chevron-right" *ngIf="!isOpen"></span><span class="glyphicon glyphicon-chevron-down" *ngIf="isOpen"></span>&nbsp;{{heading}}</span>
+                            <span *ngIf="status == 'rejected'"><img src="../../../assets/cheerTribeImages/inactive1.png" class="pull-right"></span>
+                            <span *ngIf="status == 'approved'"><img src="../../../assets/cheerTribeImages/statusActive.png" class="pull-right"></span>
+                            <span *ngIf="status == 'pending'"><img src="../../../assets/cheerTribeImages/statusMaybe.png" class="pull-right"></span></a>
                     </h4>
                   </div>
                   <div class="panel-collapse" [hidden]="!isOpen">
@@ -48,12 +52,14 @@ export class AccordionIm {
                   </div>
                 </div>
           `,
-
+   styleUrls: ['./expansion.scss']
 })
 export class AccordionGroupIm implements OnDestroy {
     private _isOpen:boolean = false;
 
     @Input() heading: string;
+    @Input() team: string;
+    @Input() status: string;
 
     @Input()
     set isOpen(value: boolean) {

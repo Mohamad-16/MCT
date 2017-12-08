@@ -7,40 +7,45 @@
             </div>
         </div>
         <div class="row mlr0 tab-container setTopBrdrRadius ">
-            <md-tab-group (selectChange)="onChangeTab()" [(selectedIndex)]="selectedTabIndx">
+            <md-tab-group (selectChange)="onChangeTab()" [(selectedIndex)]="selectedTabIndx" >
                 <md-tab>
-                    <ng-template md-tab-label>
+                    <ng-template md-tab-label class="my-font-size">
                         Pending Request
                     </ng-template>
                 </md-tab>
                 <md-tab>
-                    <ng-template md-tab-label>
+                    <ng-template md-tab-label class="my-font-size">
                         Active
                     </ng-template>
                 </md-tab>
                 <md-tab>
-                    <ng-template md-tab-label>
+                    <ng-template md-tab-label class="my-font-size">
                         Inactive
                     </ng-template>
                 </md-tab>
                 <md-tab>
-                    <ng-template md-tab-label>
+                    <ng-template md-tab-label class="my-font-size">
                         Rejected
                     </ng-template>
                 </md-tab>
                 <md-tab>
-                    <ng-template md-tab-label>
+                    <ng-template md-tab-label class="my-font-size">
                         Deactivation Requests
                     </ng-template>
                 </md-tab>
                 <md-tab>
-                    <ng-template md-tab-label>
+                    <ng-template md-tab-label class="my-font-size">
                         Injury Report
                     </ng-template>
                 </md-tab>
                 <md-tab>
-                    <ng-template md-tab-label>
+                    <ng-template md-tab-label class="my-font-size">
                         Absence Request
+                    </ng-template>
+                </md-tab>
+                <md-tab>
+                    <ng-template md-tab-label class="my-font-size">
+                        Allergies
                     </ng-template>
                 </md-tab>
             </md-tab-group>
@@ -107,7 +112,9 @@
                             <exportBtn_injury [selectedRecords]="selected">
                                 <button class="exportBtn">Export</button>
                             </exportBtn_injury>
-
+                        </div>
+                        <div class="col-xs-2  col-xs-offset-1 mt15 text-right" *ngIf="selectedTabIndx == 7">
+                                <button class="exportBtn" (click)="exportTeams()">Export</button>
                         </div>
                     </div>
                 </form>

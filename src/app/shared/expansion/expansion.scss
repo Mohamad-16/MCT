@@ -1,0 +1,13 @@
+:host/deep/ .panel-body{
+  padding: 0px;
+}
+.hide-content{
+  display:inline-block;
+  width:150px;
+  white-space: nowrap;
+  overflow:hidden !important;
+  text-overflow: ellipsis;
+}
+.fn-size-13px{
+  font-size: 13px !important;
+}

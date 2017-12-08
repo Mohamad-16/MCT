@@ -7,7 +7,7 @@ import {JazzDialogComponent} from "../shared/export/exportDialogue";
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { AbsenceReqModel, ApprovRejComponent} from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
 import { NewFamilyModel, NewFamilyModelDialoueComponet } from "../shared/newFamily/newFamilyDialouge";
-
+import {MdSnackBar} from '@angular/material';
 import * as $ from "jquery";
 
 
@@ -45,7 +45,7 @@ export class AthleteComponent {
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
     @ViewChild('myTable') myTable;
 
-    constructor( private router: Router , private cd: ChangeDetectorRef){
+    constructor( private router: Router , private cd: ChangeDetectorRef, public snackBar: MdSnackBar){
         this.errorMap = new MapService();
     }
 
@@ -57,7 +57,8 @@ export class AthleteComponent {
             'assets/data/athlete/rejected.json',
             'assets/data/athlete/deactivationReq.json',
             'assets/data/athlete/injuryReport.json',
-            'assets/data/staff/leaveRequest.json'
+            'assets/data/staff/leaveRequest.json',
+            'assets/data/athlete/allergy.json'
         ]
         this.globalColumnList=[
             {
@@ -319,6 +320,36 @@ export class AthleteComponent {
                     key: 'action'
                 }
             ];
+        }else if(this.selectedTabIndx == 7){
+            this.columnList = [];
+            this.columnList = [
+
+                {
+                    key:"checkbox",
+                    width : 30,
+                    dynamicClass : 'width60px'
+                },
+                {
+                    label: '#',
+                    key:'setindex',
+                    width : 30,
+                    dynamicClass : 'width60px'
+                },
+                {
+                    label: 'ID',
+                    key:'id',
+                    width : 40
+                },
+                {
+                    label: 'Name',
+                    key:'name'
+                },
+                {
+                    label: 'Allergy',
+                    key: 'allergy'
+                }
+
+            ];
         }
         else {
             this.columnList = this.globalColumnList
@@ -480,6 +511,10 @@ export class AthleteComponent {
         $('.athelete_state').addClass('open');  // set active route class
         $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
     }
-
+    exportTeams(){
+        this.snackBar.open(MESSAGES.msg["export_teams"],'', {
+            duration: 3000
+        });
+    }
 }
 

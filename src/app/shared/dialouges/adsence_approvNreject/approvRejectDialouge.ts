@@ -9,6 +9,7 @@ import { AccordionIm, AccordionGroupIm} from "../../expansion/expansion";
 @Component({
     selector : "approveReject_absenceReq_c",
     templateUrl : "approvRejectDialouge.html",
+    styleUrls: ['approvRejectDialogue.scss']
 })
 
 export class AbsenceReqModel  {
@@ -54,6 +55,7 @@ export class AbsenceReqModel  {
 @Component({
     selector: 'dialog-overview-example-dialog',
     templateUrl: 'dialougeContent.html',
+    styleUrls: ['approvRejectDialogue.scss']
 })
 
 export class ApprovRejComponent {
@@ -64,7 +66,6 @@ export class ApprovRejComponent {
     name: string;
     classes: number;
     silderOpt : string;
-
     isGroupOpen = false;
     oneAtATime: boolean = true;
     @ViewChild(AccordionIm) AccordionIm : AccordionIm;
@@ -75,28 +76,82 @@ export class ApprovRejComponent {
 
     groups: Array<any> = [
         {
-            heading: 'Angular2Accordion Dynamic Content A',
-            content: ' I’m a dynamic content to show in angular 2 accordion : )'
+            eventName : 'Stretch Class',
+            time : "10:00AM to 12:00PM",
+            date : "03 Aug 2017",
+            team : "Bullets",
+            approvedBy :"",
+            status : "pending"
         },
         {
-            heading: 'Angular2Accordion Dynamic Content B',
-            content: 'I’m a dynamic content to show in angular 2 accordion : )'
+            eventName: 'National Cheer leaders Event',
+            time : "02:00AM to 04:00PM",
+            date : "03 Aug 2017",
+            team : "Sparks",
+            approvedBy :"",
+            status : "approved"
         },
         {
-            heading: 'Angular2Accordion HTML Content C',
-            content: 'I’m a dynamic content to show in angular 2 accordion : ) '
+            eventName: 'GLCC Event @Kl,Malaysia',
+            time : "10:00AM to 12:00PM",
+            date: "04 Aug 2017",
+            team : "Jewells",
+            approvedBy: "",
+            status: "rejected"
+        },
+        {
+            eventName: 'Natinal Dance Alliance event',
+            time : "10:00AM to 12:00PM",
+            date: "04 Aug 2017",
+            approvedBy: "Bullets",
+            status: "pending"
+        },
+        {
+            eventName : 'One Up Championship',
+            time : "10:00AM to 12:00PM",
+            date : "03 Aug 2017",
+            team : "Sparks",
+            approvedBy :"",
+            status : "pending"
+        },
+        {
+            eventName: 'Cheer class',
+            time : "02:00AM to 04:00PM",
+            date : "03 Aug 2017",
+            team : "Jewells",
+            approvedBy :"",
+            status : "pending"
         }
     ];
 
-    removeAngular2AccordionGroup() {
-        this.groups.splice(1,1);
+    // removeAngular2AccordionGroup() {
+    //     this.groups.splice(1,1);
+    // }
+
+
+    // addAngular2AccordionGroup() {
+    //     let accordionGroupContent = {heading:'Hi New Content !', content:'Content angular 2 accordion '};
+    //     this.groups.splice(1,0,accordionGroupContent);
+    // }
+    approveFun1(index : any) : void {
+        console.log(index);
+        this.groups[index].status = 'approved';
+        this.groups[index].statusDate = new Date();
+    }
+    RejectFun1(index :any) : void {
+        console.log(index);
+        this.groups[index].status = 'rejected';
+        this.groups[index].statusDate = new Date();
+        //this.groups[index].approvedBy = '';
+    }
+    undoFun1(index :any ): void {
+        console.log(index);
+        this.groups[index].status = 'pending';
+        this.groups[index].statusDate = new Date();
+        this.groups[index].approvedBy = '';
     }
 
 
-    addAngular2AccordionGroup() {
-        let accordionGroupContent = {heading:'Hi New Content !', content:'Content angular 2 accordion '};
-        this.groups.splice(1,0,accordionGroupContent);
-    }
 
     ToggleSlide(id): void {
         console.log(id);
@@ -130,24 +185,30 @@ export class ApprovRejComponent {
 
     approveFun(){
         console.log('updateStatus' , this.dataObj);
-
+        this.statusFun('approved')
         this.dataObj.status = 'approved';
-        this.dialogRef.close();
+        //this.dialogRef.close();
     }
 
     RejectFun(){
         console.log('updateStatus' , this.dataObj);
-
+        this.statusFun('rejected')
         this.dataObj.status = 'rejected';
-        this.dialogRef.close();
+        //this.dialogRef.close();
     }
     undoFun(){
 
         this.dataObj.coachRemark = "";
+        this.statusFun('pending');
         this.dataObj.status = 'pending';
-        this.dialogRef.close();
+        //this.dialogRef.close();
     }
     cancel(){
         this.dialogRef.close();
+    }
+    statusFun(value){
+        for(var i =0; i < this.groups.length; i++){
+            this.groups[i].status = value;
+        }
     }
 }

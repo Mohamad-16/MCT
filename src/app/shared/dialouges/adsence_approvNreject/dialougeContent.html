@@ -109,18 +109,71 @@
                                 <!--</div>-->
                         <!--</div>-->
                     <!--</div>-->
-                    <!--<accordion>-->
+                    <accordion>
                         <!--<accordion-group heading="First Group Header " isGroupOpen="true">-->
                             <!--Introduction-->
                         <!--</accordion-group>-->
-                        <!--<accordion-group [heading]="group.heading" *ngFor="let group of groups">-->
-                            <!--{{group.content}}-->
-                        <!--</accordion-group>-->
-                        <!--&lt;!&ndash;[isGroupOpen]="isGroupOpen"&ndash;&gt;-->
+
+                        <div class="accrodion-a">
+                            <label class="">Classes:</label>
+                        <div class="accrodion-b">
+                        <accordion-group [heading]="group.eventName" [team]="group.team" [status]="group.status" *ngFor="let group of groups;let i = index;">
+                            <div>
+                                <form class="form-horizontal font-size-12px">
+                                    <div class="form-group">
+                                        <label class="control-label col-sm-5 " >Event Name:</label>
+                                        <div class="col-sm-6 pt7">
+                                           {{group.eventName}}
+                                        </div>
+                                    </div>
+                                </form>
+                                <form class="form-horizontal font-size-12px">
+                                    <div class="form-group">
+                                        <label class="control-label col-sm-5 " >Team:</label>
+                                        <div class="col-sm-6 pt7">
+                                            {{group.team}}
+                                        </div>
+                                    </div>
+                                </form>
+                                <form class="form-horizontal font-size-12px">
+                                    <div class="form-group">
+                                        <label class="control-label col-sm-5 " >Time:</label>
+                                        <div class="col-sm-6 pt7">
+                                            {{group.time}}
+                                        </div>
+                                    </div>
+                                </form>
+                                <form class="form-horizontal font-size-12px">
+                                    <div class="form-group">
+                                        <label class="control-label col-sm-5 " >Date:</label>
+                                        <div class="col-sm-6 pt7">
+                                            {{group.date}}
+                                        </div>
+                                    </div>
+                                </form>
+                                <form class="form-horizontal font-size-12px">
+                                    <div class="form-group">
+                                        <label class="control-label col-sm-5 " *ngIf="group.status == 'approved' || group.status == 'rejected'"><span *ngIf="group.status == 'approved'">Approved</span><span *ngIf="group.status == 'rejected'">Rejected</span> By:</label>
+                                        <div class="col-sm-6 pt7" *ngIf="group.status == 'approved' || group.status == 'rejected'">
+                                            <!--{{group.eventName}}-->Linda Rose
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <div class="btns-gr">
+                                    <button class="btn-myCheer-save ptb5 plr20 pull-right mr10 mb5" (click)="approveFun1(i)" [ngClass]="group.status !='pending' ? 'cursorNotAllowed' : ''"  [disabled]="group.status !='pending'">Approve</button>
+                                    <button class="btn-myCheer-reject ptb5 plr20 pull-right mr10 mb5" (click)="RejectFun1(i)" [ngClass]="group.status !='pending' ? 'cursorNotAllowed' : ''" [disabled]="group.status !='pending'">Reject</button>
+                                    <button class="btn-myCheer-undo ptb5 plr20 pull-right mr10 mb5" (click)="undoFun1(i)" [ngClass]="group.status =='pending' ? 'cursorNotAllowed' : ''"  [disabled]="group.status =='pending'">Undo</button>
+                            </div>
+                        </accordion-group>
+                        <!--[isGroupOpen]="isGroupOpen"-->
                         <!--<accordion-group heading="Last Group Header" >-->
                             <!--Additional Information-->
                         <!--</accordion-group>-->
-                    <!--</accordion>-->
+                        </div>
+                        </div>
+                    </accordion>
 
                     <!--<accordion [closeOthers]="oneAtATime">-->
                         <!--<accordion-group heading="Header">-->
