@@ -20,7 +20,7 @@ import { ChartsModule } from 'ng2-charts/ng2-charts';
 
 import { AppsRoutes } from './apps.routing';
 import { SharedModule } from '../shared/shared.module';
-import { AccordionModule } from "ngx-accordion";
+//import { AccordionModule } from "ngx-accordion";
 
 @NgModule({
   imports: [
@@ -42,8 +42,7 @@ import { AccordionModule } from "ngx-accordion";
     MdDialogModule,
     CalendarModule.forRoot(),
     FlexLayoutModule,
-    ChartsModule,
-      AccordionModule
+    ChartsModule
   ],
   declarations: [
   ]
