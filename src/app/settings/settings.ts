@@ -615,7 +615,10 @@ export class SettingComponent {
                     name : "",
                     cDate : new Date(),
                     id : '',
-                    setindex : ''
+                    setindex : '',
+                    floors: [{
+                        "floorName":""
+                    }]
                 }
             }
             else {
@@ -623,7 +626,8 @@ export class SettingComponent {
                     name : obj.name,
                     cDate : new Date(obj.cDate),
                     id : obj.id,
-                    setindex : obj.setindex
+                    setindex : obj.setindex,
+                    floors: obj.floors
                 }
             }
         }
@@ -724,9 +728,16 @@ export class SettingComponent {
             }
         }
     }
-
+    /*
+     location dropdown it set the data
+     */
+     onChaneFloor(floor): void{
+         console.log(floor);
+         this.location_datas.floors = floor;
+     }
     saveLoaction(){
         //console.log('this.cIndex', this.cIndex, typeof this.cIndex);
+        console.log("Save fro");
         if(typeof this.cIndex == 'string' ){
             this.location_datas['setindex'] = this.rows.length + 1;
             this.location_datas['id'] = 'L00' + (this.rows.length + 1);
@@ -742,6 +753,7 @@ export class SettingComponent {
         }
         else {
             console.log('this.location_datas' , this.location_datas);
+            console.log(this.location_datas);
             this.rows[this.cIndex] = this.location_datas;
             console.log(this.rows);
             this.updateMainTable();
@@ -757,7 +769,8 @@ export class SettingComponent {
             name : "",
             cDate : new Date(),
             id : "",
-            setindex : ""
+            setindex : "",
+            floors : []
         }
         /* Edited Hareesh
 
@@ -1019,6 +1032,18 @@ export class SettingComponent {
        // e.css({'background': 'red'});
         $(".datatable-row-center.datatable-row-group").removeClass('highlightRow-custom');
         $(".link-click."+ids).parent().parent().parent().parent().addClass('highlightRow-custom');
+    }
+    /*
+     add and remove floors
+     */
+    newFloor(){
+        this.location_datas.floors.push({
+            floorName : [],
+            optional : true
+        })
+    }
+    removeFloor(indx){
+        this.location_datas.floors.splice(indx,1);
     }
     /*
         click the cancel button then this function is fired close side modal

@@ -2,11 +2,13 @@
   {
     "id" : "L001",
     "name" : "Mornington Club",
-    "cDate" : "12 Jan 2017"
+    "cDate" : "12 Jan 2017",
+    "floors" : [{"floorName":"Floor 1"}]
   },
   {
     "id" : "L002",
     "name" : "Bayswater Club",
-    "cDate" : "23 Feb 2017"
+    "cDate" : "23 Feb 2017",
+    "floors" : [{"floorName":"Floor 2"}]
   }
   ]

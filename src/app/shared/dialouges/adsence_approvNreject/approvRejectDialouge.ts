@@ -4,11 +4,11 @@ import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
 import {debug} from "util";
 
 //import { Accordion, AccordionGroup} from ''
-
+import { AccordionIm, AccordionGroupIm} from "../../expansion/expansion";
 
 @Component({
     selector : "approveReject_absenceReq_c",
-    templateUrl : "approvRejectDialouge.html"
+    templateUrl : "approvRejectDialouge.html",
 })
 
 export class AbsenceReqModel  {
@@ -26,10 +26,13 @@ export class AbsenceReqModel  {
             right: ''
         }
     };
+    isGroupOpen = false;
+    oneAtATime: boolean = true;
    // @Input() data: any;
 
 
-
+    @ViewChild(AccordionIm) AccordionIm : AccordionIm;
+    @ViewChild(AccordionGroupIm) AccordionGroupIm: AccordionGroupIm;
     constructor(public dialog: MdDialog){
 
     }
@@ -61,9 +64,39 @@ export class ApprovRejComponent {
     name: string;
     classes: number;
     silderOpt : string;
+
+    isGroupOpen = false;
+    oneAtATime: boolean = true;
+    @ViewChild(AccordionIm) AccordionIm : AccordionIm;
+    @ViewChild(AccordionGroupIm) AccordionGroupIm: AccordionGroupIm;
+
     @Output() dataObjChange = new EventEmitter()
 
 
+    groups: Array<any> = [
+        {
+            heading: 'Angular2Accordion Dynamic Content A',
+            content: ' I’m a dynamic content to show in angular 2 accordion : )'
+        },
+        {
+            heading: 'Angular2Accordion Dynamic Content B',
+            content: 'I’m a dynamic content to show in angular 2 accordion : )'
+        },
+        {
+            heading: 'Angular2Accordion HTML Content C',
+            content: 'I’m a dynamic content to show in angular 2 accordion : ) '
+        }
+    ];
+
+    removeAngular2AccordionGroup() {
+        this.groups.splice(1,1);
+    }
+
+
+    addAngular2AccordionGroup() {
+        let accordionGroupContent = {heading:'Hi New Content !', content:'Content angular 2 accordion '};
+        this.groups.splice(1,0,accordionGroupContent);
+    }
 
     ToggleSlide(id): void {
         console.log(id);
@@ -92,6 +125,7 @@ export class ApprovRejComponent {
             this.name = this.datas.name;
             this.classes = this.datas.classes;
         }
+        this.isGroupOpen = false;
     }
 
     approveFun(){

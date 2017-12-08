@@ -26,6 +26,7 @@ export class Event_newComponent {
     list_day : any;
     // modified
     list_location: any;
+    list_floor: any;
     //
     docTypes : any = ['pdf' , 'PDF'];
     coverImgTypes :any = ["jpg","gif","bmp","png","jpeg"];
@@ -91,6 +92,9 @@ export class Event_newComponent {
       this.list_location=[
           {name: 'Mornington Club',active:true}, {name:'Bayswater Club', active:true}
           // ,{name:'Sydney',active:true}
+      ]
+      this.list_floor=[
+          {name: 'Floor 1',active:true}, {name:'Floor 2', active:true},{name: 'Floor 3',active:true}, {name:'Floor 4', active:true}
       ]
       this.coverImg = '';
     this.eventData = {

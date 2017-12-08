@@ -27,6 +27,7 @@ import {NewFamilyModel , NewFamilyModelDialoueComponet} from "./shared/newFamily
 import {NewTeamModel, NewTeamModelDialoueComponet} from "./shared/newTeam/newTeamDialouge";
 import {NewClassModel, NewClassModelDialoueComponet} from "./shared/newClass/newClassDialouge";
 import {NewFamily2Model , NewFamily2ModelDialoueComponet} from "./shared/newFamily2/newFamilyDialouge";
+import {AccordionIm, AccordionGroupIm} from "./shared/expansion/expansion";
 import {AbsenceReqModel , ApprovRejComponent} from "./shared/dialouges/adsence_approvNreject/approvRejectDialouge";
 import {NewlocationModel, NewlocationComponent} from "./shared/dialouges/new_location/newLocationDialogue";
 import {AddAthleteModel , AddAthleteModelDialoueComponet} from './shared/addAthlete/addAthleteDialouge';
@@ -68,13 +69,13 @@ import {SubstringPipe} from "./pipes/substring.pipe";
     ],
     exports : [ExportFile , JazzDialogComponent , ExportinjuryComp , ExportFileInjury , ConfirmDeleteModel, ConfirmDeleteComponent,ConfirmBackModel,ConfirmBackComponent,
         GenerateDialoueComponet , GenerateModel , NewFamilyModel , NewFamilyModelDialoueComponet, NewTeamModel, NewTeamModelDialoueComponet,
-        NewClassModel, NewClassModelDialoueComponet , NewFamily2Model , NewFamily2ModelDialoueComponet , AbsenceReqModel , ApprovRejComponent,
+        NewClassModel, NewClassModelDialoueComponet , NewFamily2Model , NewFamily2ModelDialoueComponet ,AccordionIm, AccordionGroupIm ,AbsenceReqModel , ApprovRejComponent,
         NewlocationModel, NewlocationComponent , AddAthleteModel , AddAthleteModelDialoueComponet, AddCoachModel , AddCoachModelDialoueComponet,
         fileUpload1, fileUpload2, TimeFormatterPipe , TimeAgoPipe , NewFeedModel, NewFeedComponent, NewPollModel , NewPollComponent, SubstringPipe, ContenteditableModel, TextareaComponent],
 
     declarations: [ ExportFile , JazzDialogComponent , ExportinjuryComp , ExportFileInjury, ConfirmDeleteModel, ConfirmDeleteComponent,ConfirmBackModel,ConfirmBackComponent,
         GenerateDialoueComponet , GenerateModel , NewFamilyModel , NewFamilyModelDialoueComponet ,NewTeamModel, NewTeamModelDialoueComponet,
-        NewClassModel, NewClassModelDialoueComponet , NewFamily2Model , NewFamily2ModelDialoueComponet , AbsenceReqModel , ApprovRejComponent ,
+        NewClassModel, NewClassModelDialoueComponet , NewFamily2Model , NewFamily2ModelDialoueComponet , AccordionIm, AccordionGroupIm, AbsenceReqModel , ApprovRejComponent ,
         NewlocationModel, NewlocationComponent, AddAthleteModel , AddAthleteModelDialoueComponet, AddCoachModel , AddCoachModelDialoueComponet,
         fileUpload1, fileUpload2, TimeFormatterPipe , TimeAgoPipe, NewFeedModel, NewFeedComponent, NewPollModel , NewPollComponent ,SubstringPipe, ContenteditableModel,
         Autosize, TextareaComponent ],

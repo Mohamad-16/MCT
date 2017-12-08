@@ -189,6 +189,13 @@
                                     <span class="chips" [ngClass]="list.active ? 'active' : 'inActive'" *ngFor="let list of list_location" (click)="list.active= !list.active; onChangeValue();">{{list.name}}</span>
                                 </div>
                             </div>
+                            <div class="col-md-12 pt15">
+
+                                <p class="font-13 clr-00-Opcty54">Floor</p>
+                                <div class="locationList">
+                                    <span class="chips" [ngClass]="list.active ? 'active' : 'inActive'" *ngFor="let list of list_floor" (click)="list.active= !list.active; onChangeValue();">{{list.name}}</span>
+                                </div>
+                            </div>
                             <div class="col-md-10 pt15">
                                     <label class="font-13 clr-00-Opcty54">Description</label>
                                     <textarea class="form-control height-90" (change)="onChangeValue()"></textarea>

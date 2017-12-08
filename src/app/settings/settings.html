@@ -11,8 +11,8 @@
                         <span class="lineH-2">Location <span *ngIf="location_datas.id"> : # {{location_datas.id}}</span></span>
                     </div>
                     <div class="col-md-12 ptb15 brdr-btm-black-1">
-                        <div class="row">
-                            <div class="col-md-12">
+                        <div class="row ">
+                            <div class="col-md-12 ">
                                 <div class="form-group">
                                     <label>Name</label>
                                     <input type="text" class="form-control" [(ngModel)]="location_datas.name">
@@ -20,8 +20,37 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row" *ngIf="!isNewDoc">
-                            <div class="col-md-6">
+                        <div class="row" >
+                            <div class="col-md-12">
+                                <div class="form-group datepicker-component-levReq">
+                                    <span class="label-datepicker pull-left">Floor</span>
+                                    <br>
+                                    <div class="row pb5" *ngFor="let floor of location_datas.floors; let i = index;">
+                                        <div class="col-md-11">
+                                            <input type="text" [(ngModel)]="floor.floorName"class="form-control">
+                                        </div>
+                                        <div class="col-md-1 pt5 mar-left-22px" *ngIf="floor.optional">
+                                            <span class="cursorPt" (click)="removeFloor(i)">
+                                                <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <!--<select [(ngModel)]="location_datas.floors"class="form-control-duplicate dis-inline width100P" (change)="onChaneFloor($event.target.value)">-->
+                                        <!--<option>Floor 1</option>-->
+                                        <!--<option>Floor 2</option>-->
+                                        <!--<option>Floor 3</option>-->
+                                    <!--</select>-->
+                                </div>
+                                <p class="font-14 clr-primary cursorPt" (click)="newFloor()">+ New Floor</p>
+                            </div>
+                            <!--<div class="dis-table-cell pt27 plr10">-->
+                                <!--<span class="cursorPt" (click)="removeCustomDate(i)">-->
+                                    <!--<i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"></i>-->
+                                <!--</span>-->
+                            <!--</div>-->
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6" *ngIf="!isNewDoc">
                                 <div class="form-group datepicker-component-levReq">
                                     <span class="label-datepicker pull-left">Created On</span>
                                     <br>

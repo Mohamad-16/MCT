@@ -83,7 +83,6 @@
                             <div class="form-group">
                                 <label class="">Remarks</label>
                                 <textarea class="form-control height-75"[(ngModel)]="dataObj.coachRemark" >
-
                                 </textarea>
                             </div>
                         </div>
@@ -110,6 +109,30 @@
                                 <!--</div>-->
                         <!--</div>-->
                     <!--</div>-->
+                    <!--<accordion>-->
+                        <!--<accordion-group heading="First Group Header " isGroupOpen="true">-->
+                            <!--Introduction-->
+                        <!--</accordion-group>-->
+                        <!--<accordion-group [heading]="group.heading" *ngFor="let group of groups">-->
+                            <!--{{group.content}}-->
+                        <!--</accordion-group>-->
+                        <!--&lt;!&ndash;[isGroupOpen]="isGroupOpen"&ndash;&gt;-->
+                        <!--<accordion-group heading="Last Group Header" >-->
+                            <!--Additional Information-->
+                        <!--</accordion-group>-->
+                    <!--</accordion>-->
+
+                    <!--<accordion [closeOthers]="oneAtATime">-->
+                        <!--<accordion-group heading="Header">-->
+                            <!--This content is straight in the template.-->
+                        <!--</accordion-group>-->
+                        <!--<accordion-group heading="Content 1">-->
+                            <!--<p>Content 1</p>-->
+                        <!--</accordion-group>-->
+                        <!--<accordion-group heading="Content 2">-->
+                            <!--<p>Content 2</p>-->
+                        <!--</accordion-group>-->
+                    <!--</accordion>-->
 
                 </div>
             </div>
