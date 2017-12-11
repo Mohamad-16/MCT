@@ -7,7 +7,7 @@
                 <!--Event Detail-->
             <!--</div>-->
             <div class="row mlr15 mt15">
-                <confirmBack (emitFun)="eventBack($event, res)" [arrIndex]="-1" *ngIf="publish"><button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3">Back</button></confirmBack>
+                <confirmBack (emitFun)="eventBack($event, res)" [valueShowData]="'0'" [arrIndex]="-1" *ngIf="publish"><button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3">Back</button></confirmBack>
                 <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3" (click)="eventBack()" *ngIf="!publish">Back</button>
                 <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3 pull-right" (click)="gotoAttendanceView()" *ngIf="attendanceViewAvialable">View Attendance</button>
             </div>
@@ -22,12 +22,14 @@
                             </li>
                             <li class="plr15">
                                 <!--<button class="btn ptb5 brdr-rds-8 font-13 bg-fff-9">SAVE AS DRAFT</button>-->
-                                <span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9" (click)="eventDraft()">SAVE AS DRAFT</span>
+                                <confirmBack (emitFun)="eventDraft()" [valueShowData]="'1'">
+                                <span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9">SAVE AS DRAFT</span>
+                                </confirmBack>
                             </li>
                             <li>
                                 <!--<button class="btn ptb5 brdr-rds-8 font-13 clr-fff">PUBLISH</button>-->
-                                <!--<confirmDelete (emitFun)="eventPublisg()"><span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt">PUBLISH</span></confirmDelete> -->
-                                <span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt" (click)="eventPublisg()">PUBLISH</span>
+                                <confirmBack (emitFun)="eventPublisg()" [valueShowData]="'2'"><span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt">PUBLISH</span></confirmBack>
+                                <!--<span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt" (click)="eventPublisg()">PUBLISH</span>-->
                             </li>
                         </ul>
                     </div>

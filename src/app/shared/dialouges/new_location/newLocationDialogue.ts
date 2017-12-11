@@ -64,6 +64,7 @@ export class NewlocationComponent {
     @Output() emitParent = new EventEmitter()
     silderOpt : any;
     get finalLocation() {
+        console.log()
         return this.deafultLocation;
     }
     set finalLocation(val){

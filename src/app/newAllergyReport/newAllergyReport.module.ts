@@ -1,0 +1,23 @@
+import { NgModule } from '@angular/core';
+import { RouterModule } from '@angular/router';
+import { NewAllergyReport} from "./newAllergyReport";
+import { NewAllergyReportRouter} from "./newAllergyReport.router";
+import { FormsModule } from '@angular/forms';
+import {MdInputModule , MdIconModule, MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule, MdMenuModule
+    ,MdSelectModule , MdTabsModule , MdDialogModule , MdRadioModule , MdTooltipModule , MdCheckboxModule , MdSnackBarModule} from '@angular/material';
+import { CommonModule } from '@angular/common';
+import { NgxDatatableModule } from '@swimlane/ngx-datatable';
+import { DatepickerModule } from 'angular2-material-datepicker';
+@NgModule({
+    imports : [
+        RouterModule.forChild(NewAllergyReportRouter),
+        FormsModule,
+        MdInputModule , MdIconModule, MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule, MdMenuModule ,MdSelectModule , MdTabsModule
+        ,CommonModule , NgxDatatableModule , DatepickerModule , MdDialogModule , MdRadioModule , MdTooltipModule , MdCheckboxModule, MdSnackBarModule
+    ],
+    declarations:  [NewAllergyReport],
+    entryComponents : []
+})
+
+
+export class NewAllergyReportModule {}

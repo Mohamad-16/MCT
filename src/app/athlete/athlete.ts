@@ -436,6 +436,9 @@ export class AthleteComponent {
         if(this.selectedTabIndx == 5){
             url = '/injuryReport/athlete/'+obj.id;
         }
+        if(this.selectedTabIndx == 7){
+            url = '/allergyReport/athlete/'+obj.id
+        }
         this.router.navigate([url]);
     }
     onActivate(event) {

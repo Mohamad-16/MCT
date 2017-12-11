@@ -82,8 +82,8 @@
                 <addCoach *ngIf="selectedTabIndx == 1" (emitfun)="addNewCoach($event,res)">
                     <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15">Add Coach</button>
                 </addCoach>
-                <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15" *ngIf="selectedTabIndx == 2">New Event</button>
-                <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15" *ngIf="selectedTabIndx == 2">Add To Existing Event</button>
+                <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15" [routerLink]="['/newEvent']" *ngIf="selectedTabIndx == 2">New Event</button>
+                <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15" (click)="existingEvent()" *ngIf="selectedTabIndx == 2">Add To Existing Event</button>
                 <div class="form-group pos-rel widtht-15p plr15" *ngIf="selectedTabIndx == 2">
                     <span class="pr10">Event Type</span>
                     <select class="form-control">

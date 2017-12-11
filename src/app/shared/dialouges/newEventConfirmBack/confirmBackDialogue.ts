@@ -22,9 +22,11 @@ export class ConfirmBackModel {
     };
     @Output() emitFun = new EventEmitter();
     @Input() arrIndex : any;
+    @Input() valueShowData : any;
     constructor(public dialog: MdDialog){}
     openExportModel(){
-        this.dialogRef = this.dialog.open(ConfirmBackComponent, this.config);;
+        this.dialogRef = this.dialog.open(ConfirmBackComponent, this.config);
+        this.dialogRef.componentInstance.valueShowData = this.valueShowData;
         //this.dialogRef.componentInstance.emitParent = this.emitFun;
         this.dialogRef.afterClosed().subscribe(result => {
             this.lastCloseResult = result;
@@ -43,10 +45,21 @@ export class ConfirmBackModel {
 })
 export class ConfirmBackComponent {
     @Output() emitParent = new EventEmitter();
-    constructor(public dialogRef: MdDialogRef <ConfirmBackComponent> ) {
-
+    @Input() valueShowData :any;
+    get finalLocation() {
+        return this.valueShowData;
     }
+    constructor(public dialogRef: MdDialogRef <ConfirmBackComponent> ) {
+        // console.log(this.finalLocation);
+        //console.log(this.emitParent);
 
+        //this.valueShowData = this.dialogRef.componentInstance.valueShowData;
+        //console.log(this.valueShowData);
+    }
+    ngOnInit(){
+        //console.log(this.dialogRef.componentInstance.valueShowData);
+        this.valueShowData = this.dialogRef.componentInstance.valueShowData;
+    }
     confirmdelete(){
         this.emitParent.emit();
         this.dialogRef.close();
@@ -55,4 +68,5 @@ export class ConfirmBackComponent {
     cancelFunc(){
         this.dialogRef.close();
     }
+
 }

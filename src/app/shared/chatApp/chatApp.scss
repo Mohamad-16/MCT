@@ -1,0 +1,50 @@
+:host/deep/ .chat-main{
+  //width: 250px;
+  background: #ffffff;
+  padding : 0px;
+}
+.chat-hedding{
+  //height: 30px;
+  background-color: #a3a3ff;
+  color : #ffffff;
+}
+.chat-body{
+  height : 300px !important;
+  background-color: #f7f8f9;
+  overflow: auto;
+}
+.chat-context{
+  background-color: #ffffff;
+  max-width: 180px;
+  padding: 2px;
+  border: 1px solid black;
+}
+.chat-footer{
+  padding: 1px;
+  border-top: 1px solid #f9fafc;
+}
+.btn-de{
+  background-color: #a3a3ff;
+  color : #ffffff;
+}
+.right-float{
+  float: right; width: 100%;
+  clear: both;
+}
+.left-float{
+  float: left; width: 100%;
+  clear: both;
+}
+
+.font-6{
+  font-size: 6px;
+}
+.font-7{
+  font-size: 7px;
+}
+.font-8{
+  font-size: 8px;
+}
+.font-9{
+  font-size: 9px;
+}

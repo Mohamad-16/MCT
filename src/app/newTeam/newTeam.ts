@@ -353,6 +353,12 @@ export class NewTeamComponent {
         console.log('Activate Event', event);
     }
 
-
+    existingEvent(){
+       // this.router.navigate([])
+        this.router.navigate(['/eventDetail/'+'E0092017112420171127']);
+    }
+    // addExistingEvent(){
+    //      this.router.navigate(['/newEvent']]);
+    // }
 
 }

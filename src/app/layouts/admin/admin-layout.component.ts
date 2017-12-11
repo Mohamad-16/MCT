@@ -12,7 +12,8 @@ import { LocationRefreshService } from "../../services/locationRefreshService";
 
 @Component({
   selector: 'app-layout',
-  templateUrl: './admin-layout.component.html'
+  templateUrl: './admin-layout.component.html',
+    styleUrls:["./admin-layout.component.scss"]
 })
 export class AdminLayoutComponent implements OnInit, OnDestroy {
 
@@ -32,6 +33,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   locations: any = [];
   locationName: string = "All Club";
   subscription: Subscription;
+  chatList : any;
   @ViewChild('sidemenu') sidemenu;
 
   constructor(private router: Router, public menuItems: MenuItems, public location: Location, public translate: TranslateService, public locationService : LocationService, public locationRefreshService: LocationRefreshService) {
@@ -107,6 +109,33 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
             "cDate" : "23 Feb 2017"
         }
     ]
+      this.chatList = [
+          {
+              name : "Belley Lindsay",
+              id: "A001",
+              imgUrl : "../assets/cheerTribeImages/img.png"
+          },
+          {
+              name : "Crosby",
+              id: "A001",
+              imgUrl : '../assets/cheerTribeImages/profImg2.png'
+          },
+          {
+              name : "Malone",
+              id: "A001",
+              imgUrl: "../assets/cheerTribeImages/progImg3.png"
+          },
+          {
+              name : "Kareem Z",
+              id: "A001",
+              imgUrl: "../assets/cheerTribeImages/progImg4.png"
+          },
+          {
+              name : "Joelle Booker",
+              id: "A001",
+              imgUrl: "../assets/cheerTribeImages/progImg5.png"
+          }
+      ]
   }
 
   @HostListener('click', ['$event'])
@@ -185,62 +214,6 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
       }
   }
     deactiveClass(name: string) {
-      //console.log(this.url);
-      //console.log(this.menuItems.getAll());
-      // for(let i = 0; i < this.menuItems.getAll().length; i++ ) {
-      //     if(this.url.slice(1,0) == this.menuItems.getAll()[i].state) {
-      //         //this.menuItems.getAll()[i].addClass = true ;
-      //     }
-      // }
-      //console.log(this.url);
-   //   console.log(name);
-   //    if (name == "Dashboard") {
-   //        $('md-list-item:nth-child(1)').addClass('open');
-   //        $('md-list-item:nth-child(2)').removeClass('open');
-   //        $('md-list-item:nth-child(3)').removeClass('open');
-   //        $('md-list-item:nth-child(4)').removeClass('open');
-   //        $('md-list-item:nth-child(5)').removeClass('open');
-   //        $('md-list-item:nth-child(6)').removeClass('open');
-   //    }
-      // else if (name == "Calendar") {
-      //     $('md-list-item:nth-child(1)').removeClass('open');
-      //     $('md-list-item:nth-child(2)').addClass('open');
-      //     $('md-list-item:nth-child(3)').removeClass('open');
-      //     $('md-list-item:nth-child(4)').removeClass('open');
-      //     $('md-list-item:nth-child(5)').removeClass('open');
-      //     $('md-list-item:nth-child(6)').removeClass('open');
-      // }
-      // else if (name == 'Athlete') {
-      //     $('md-list-item:nth-child(1)').removeClass('open');
-      //     $('md-list-item:nth-child(2)').removeClass('open');
-      //     $('md-list-item:nth-child(3)').addClass('open');
-      //     $('md-list-item:nth-child(4)').removeClass('open');
-      //     $('md-list-item:nth-child(5)').removeClass('open');
-      //     $('md-list-item:nth-child(6)').removeClass('open');
-      // }
-      // else if (name == 'Staff') {
-      //     $('md-list-item:nth-child(1)').removeClass('open');
-      //     $('md-list-item:nth-child(2)').removeClass('open');
-      //     $('md-list-item:nth-child(3)').removeClass('open');
-      //     $('md-list-item:nth-child(4)').addClass('open');
-      //     $('md-list-item:nth-child(5)').removeClass('open');
-      //     $('md-list-item:nth-child(6)').removeClass('open');
-      // }
-      // else if (name == 'Teams'){
-      //     $('md-list-item:nth-child(1)').removeClass('open');
-      //     $('md-list-item:nth-child(2)').removeClass('open');
-      //     $('md-list-item:nth-child(3)').removeClass('open');
-      //     $('md-list-item:nth-child(4)').removeClass('open');
-      //     $('md-list-item:nth-child(5)').addClass('open');
-      //     $('md-list-item:nth-child(6)').removeClass('open');
-      // }
-      // else if(name == 'Settings'){
-      //     $('md-list-item:nth-child(1)').removeClass('open');
-      //     $('md-list-item:nth-child(2)').removeClass('open');
-      //     $('md-list-item:nth-child(3)').removeClass('open');
-      //     $('md-list-item:nth-child(4)').removeClass('open');
-      //     $('md-list-item:nth-child(5)').removeClass('open');
-      //     $('md-list-item:nth-child(6)').addClass('open');
-      // }
+
   }
 }

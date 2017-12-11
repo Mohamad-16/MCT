@@ -1,0 +1,48 @@
+label  , .cus-label {
+  color: rgba(0, 0, 0 , 0.54);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.form-control {
+  height: 25px;
+  padding: 1px 12px;
+  color: rgba(0, 0, 0, 0.87);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.my-chips {
+  border-radius: 15px;
+  border: 1px solid rgba(225, 225, 225 , 0.7);
+  background-color: rgb(255, 255, 255);
+  color: rgba(0, 0, 0 , 0.87);
+  font-size: 13px;
+  min-width: 100px !important;
+  display: inline-block;
+  text-align: center;
+  padding: 4px 15px;
+  text-transform: capitalize;
+  margin-left: 15px;
+  margin-top: 15px;
+  &:nth-child(2){
+    margin-left: 0px !important;
+  }
+}
+
+input , textarea , select , material-datepicker {
+  pointer-events: none;
+}
+
+.bg-header-detail{
+  background-color: rgba(163,163,255, 0.9) !important;
+}
+.font-color-ffffff{
+  color: #ffffff;
+}
+.border-ffffff{
+  border: 1px solid #ffffff;
+}
+.bg-btn-ffffff{
+  background-color: #ffffff;
+}

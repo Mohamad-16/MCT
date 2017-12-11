@@ -1,0 +1,27 @@
+<div #chat>
+    <div class="chat-main">
+        <div class="chat-hedding">
+            <div class="row" style="padding:10px;">
+            <div class="col-md-8">Hareesh</div>
+                <div class="col-md-4 text-right">
+                <i class="glyphicon glyphicon-minus pad4"></i>
+                <i class="glyphicon glyphicon-remove pad4" (click)="closeWindow(chat)"></i>
+                </div>
+            </div>
+        </div>
+        <div class="chat-body" #scrollMe>
+            <div class="chat-context" style="margin-top: 5px; border-radius: 4px; " [ngClass]="chat.person== 'me' ? 'right-float': 'left-float'" *ngFor="let chat of exampleDate; let i = index;">
+                {{chat.text}}<br/>
+                <p class="font-8">{{chat.time}}</p>
+            </div>
+        </div>
+        <div class="chat-footer" style="clear: both;">
+            <form class="form-inline">
+                <div class="form-group">
+                    <input type="text" class="form-control" [(ngModel)]="valuePush" (keyup.enter)="newValueChat();" name="valuePush">
+                    <button class="btn btn-de" (click)="newValueChat()">Send</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

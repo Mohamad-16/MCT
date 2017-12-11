@@ -542,18 +542,20 @@ export class Event_newComponent {
         console.log(res);
             this.location.back();
     }
-    eventDraft(){
+    eventDraft(res){
         this.publish = false;
         this.snackBar.open(MESSAGES.msg["event_daft"],'', {
             duration: 1500
         });
+        this.eventBack(res);
     }
 
-    eventPublisg(){
+    eventPublisg(res){
         this.publish = false;
         this.snackBar.open(MESSAGES.msg["event_publish"],'', {
             duration: 1500
         });
+        this.eventBack(res);
     }
     gotoAttendanceView(): void{
         this.router.navigate(['/attendanceView/'+'E0001/'+'281117081217'])

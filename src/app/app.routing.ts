@@ -50,6 +50,16 @@ export const AppRoutes: Routes = [{
       loadChildren: './newInjuryReport/newInjuryReport.module#NewInjuryReportModule',
         canActivate: [AuthServiceCheck]
     },
+      {
+          path: 'allergyReport/:purl/:id',
+          loadChildren: './allergyReport/allergyReport.module#AllergyReportModule',
+          canActivate: [AuthServiceCheck]
+      },
+      {
+          path: 'newAllergyReport/:param',
+          loadChildren: './newAllergyReport/newAllergyReport.module#NewAllergyReportModule',
+          canActivate: [AuthServiceCheck]
+      },
     {
       path: 'Settings',
       loadChildren: './settings/settings.module#SettingModule',

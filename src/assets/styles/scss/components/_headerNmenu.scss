@@ -30,14 +30,18 @@ md-toolbar.main-header {
 
 md-list-item.open.mat-list-item {
   color : #9999FF !important;
+  background-color:#9999FF;
   pointer-events: none;
   a {
     span {
       &[class^="micon"], [class*=" micon"] {
-        color: #9999FF;
+        //color: #9999FF;
+        color: #FFFFFF;
+       // background-color: #9999FF;
       }
       &.menuTile {
         color: #9999FF;
+        //background-color: #9999FF;
       }
     }
   }

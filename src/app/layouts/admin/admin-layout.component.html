@@ -104,28 +104,27 @@
       </md-nav-list>
     </md-sidenav>
 
-    <md-sidenav #end align="end" class="chat-panel" mode="over" opened="false">
-      <md-tab-group [selectedIndex]="1" md-stretch-tabs>
-        <md-tab>
-          <ng-template md-tab-label>Notifications</ng-template>
-          <div class="scroll text-center pos-rel top-50">
-              coming soon...
-          </div>
-        </md-tab>
-      </md-tab-group>
-    </md-sidenav>
-
-    <!--<md-sidenav #chat align="chat" class="chat-panel" mode="over" opened="false">-->
+    <!--<md-sidenav #end align="end" class="chat-panel" mode="over" opened="false">-->
       <!--<md-tab-group [selectedIndex]="1" md-stretch-tabs>-->
         <!--<md-tab>-->
-          <!--<ng-template md-tab-label>Chat</ng-template>-->
+          <!--<ng-template md-tab-label>Notifications</ng-template>-->
           <!--<div class="scroll text-center pos-rel top-50">-->
-            <!--coming soon...-->
+              <!--coming soon...-->
           <!--</div>-->
         <!--</md-tab>-->
       <!--</md-tab-group>-->
     <!--</md-sidenav>-->
 
+    <md-sidenav #chat align="end" class="chat-panel" mode="over" opened="false">
+      <md-tab-group [selectedIndex]="1" md-stretch-tabs>
+        <md-tab>
+          <ng-template md-tab-label>Chat</ng-template>
+          <div class="scroll pos-rel">
+            <!--coming soon...-->
+            <div class="chat-list-width" *ngFor="let chat of chatList; let i = index"><img [src]="chat.imgUrl" width="34" height="34"><span style="padding: 5px">{{chat.name}}</span></div>          </div>
+        </md-tab>
+      </md-tab-group>
+    </md-sidenav>
     <router-outlet></router-outlet>
   </md-sidenav-container>
 
@@ -134,6 +133,6 @@
     <span class="micon-calender1"></span>
   </div>
 
-
+<!--<chat-app style="position: fixed; bottom: 0px; right: 20px;"></chat-app>-->
 </div>
 
