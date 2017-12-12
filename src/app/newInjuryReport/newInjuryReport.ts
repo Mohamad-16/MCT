@@ -33,37 +33,7 @@ export class NewInjuryReportComponent {
     createDOM : boolean = false;
     param : any;
     selectedUser : any;
-    arrayOfStrings = [  {
-        "id": 'A9714',
-        "value": "Olivia Hughes",
-        "email" : "Dorsey@hm.com",
-        "number" : "+61 0278 5603"
-    },
-        {
-            "id": 'A8035',
-            "value": "Sara Hernandez",
-            "email" : "GonzaleJaden@hm.com",
-            "contactNumb" : "++61 2279 8301"
-        },
-        {
-            "id": 'A9347',
-            "value": "Shay Shaw",
-            "email" : "WillaKnox@gm.com",
-            "contactNumb" : "+61 3180 6772"
-        },
-        {
-            "id": 'A5485',
-            "value": "Ella Fleming",
-            "email" : "Deirdrerichmond@gm.com",
-            "contactNumb" : "+61 5281 3542"
-        },
-        {
-            "id": 'A6166',
-            "value": "Morgan Richard",
-            "email" : "Yardley@gm.com",
-            "contactNumb" : "+61 3180 6772"
-        }
-    ];
+    arrayOfStrings = [];
 
     constructor(private router: Router , private route: ActivatedRoute, private _location: Location){
 
@@ -87,6 +57,37 @@ export class NewInjuryReportComponent {
               this.reportObj = data;
               this.createDOM = true
         });
+        this.arrayOfStrings =  [ {
+            "id": 'A9714',
+            "value": "Olivia Hughes",
+            "email" : "Dorsey@hm.com",
+            "number" : "+61 0278 5603"
+        },
+            {
+                "id": 'A8035',
+                "value": "Sara Hernandez",
+                "email" : "GonzaleJaden@hm.com",
+                "contactNumb" : "++61 2279 8301"
+            },
+            {
+                "id": 'A9347',
+                "value": "Shay Shaw",
+                "email" : "WillaKnox@gm.com",
+                "contactNumb" : "+61 3180 6772"
+            },
+            {
+                "id": 'A5485',
+                "value": "Ella Fleming",
+                "email" : "Deirdrerichmond@gm.com",
+                "contactNumb" : "+61 5281 3542"
+            },
+            {
+                "id": 'A6166',
+                "value": "Morgan Richard",
+                "email" : "Yardley@gm.com",
+                "contactNumb" : "+61 3180 6772"
+            }
+        ];
     }
 
 

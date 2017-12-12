@@ -4,6 +4,8 @@ import {MapService} from '../services/errMapServices/errMapService';
 import {MESSAGES} from "../services/messages/messages.services";
 import {REGEX} from "../services/regx.service";
 import {Location} from '@angular/common';
+import { Ng2AutoCompleteModule } from 'ng2-auto-complete';
+
 
 @Component({
     selector : 'newAllergyReport',
@@ -30,20 +32,42 @@ export class NewAllergyReport{
     createDOM : boolean = false;
     param : any;
     selectedUser : any;
-    arrayOfStrings: any ;
+    arrayOfStrings : any;
+
 
 
     constructor(private router: Router , private route: ActivatedRoute, private _location: Location){
 
+
     }
 
     ngOnInit(){
-        this.arrayOfStrings = [  {
-            "id": 'A9714',
-            "value": "Olivia Hughes",
-            "email" : "Dorsey@hm.com",
-            "number" : "+61 0278 5603"
-        },
+
+
+        this.route.params.subscribe( params =>
+            this.param = params);
+
+        $('.mat-list-item').removeClass('open');  // remoce active class
+
+        if(this.param.param == 'athelete'){
+            $('.athelete_state').addClass('open');
+        }else {
+            $('.Staff_state').addClass('open');  // set active route class
+        }
+
+        this.fetch((data) => {
+            console.log('data' , data);
+            this.reportObj = data;
+            this.createDOM = true
+        });
+
+        this.arrayOfStrings = [
+            {
+                "id": 'A9714',
+                "value": "Olivia Hughes",
+                "email" : "Dorsey@hm.com",
+                "number" : "+61 0278 5603"
+            },
             {
                 "id": 'A8035',
                 "value": "Sara Hernandez",
@@ -70,22 +94,6 @@ export class NewAllergyReport{
             }
         ];
 
-        this.route.params.subscribe( params =>
-            this.param = params);
-
-        $('.mat-list-item').removeClass('open');  // remoce active class
-
-        if(this.param.param == 'athelete'){
-            $('.athelete_state').addClass('open');
-        }else {
-            $('.Staff_state').addClass('open');  // set active route class
-        }
-
-        this.fetch((data) => {
-            console.log('data' , data);
-            this.reportObj = data;
-            this.createDOM = true
-        });
     }
 
 
@@ -141,7 +149,7 @@ export class NewAllergyReport{
         this._location.back();
     }
 
-    autoCompleteChanged(){
+    autoCompleteChanged(event){
 
     }
 }
