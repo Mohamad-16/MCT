@@ -240,7 +240,7 @@ export class DashboardComponent {
         };
 
         this.subscription = this.locationRefreshService.getRefresh().subscribe(message=>{
-            console.log("Refresh")
+            console.log("Refresh");
         })
     }
 

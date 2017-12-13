@@ -169,3 +169,77 @@
 .mar-left-22px{
   margin-left: -22px !important;
 }
+
+ :host/deep/    ngx-datatable > div > datatable-body > datatable-selection > datatable-scroller > datatable-row-wrapper > div{
+   background-color: (0, 0,  0, 0.9);
+   padding: 0px !important;
+ }
+//:host/deep/ .subtitle-value{
+//  overflow-y: hidden;
+//  height: 45px;
+//  width: 100%;
+//  background-color: rgba(230,228,230, 0.9);
+//  border: 1px solid rgba(163,163,163, 0.3);
+//  &:hover {
+//    background-color: rgba(230,228,230, 0.6);
+//  }
+//}
+.pad-15-36{
+  padding:15px 36px !important;;
+}
+
+
+.table-curved {
+  border-collapse: separate;
+  border: solid #ddd 1px;
+  border-radius: 6px;
+  border-left: 0px;
+  border-top: 0px;
+}
+.table-curved > thead:first-child > tr:first-child > th {
+  border-bottom: 0px;
+  border-top: solid #ddd 1px;
+}
+:host/deep/ .tabel-head td{
+  padding: 5px;
+}
+.table-curved td, .table-curved th {
+  //border-left: 1px solid #ddd;
+  border-top: 1px solid #ddd;
+}
+.table-curved td:first-child, .table-curved th:first-child {
+  border-left: 1px solid #ddd;
+  //border-top: 1px solid #ddd;
+}
+.table-curved > :first-child > :first-child > :first-child {
+  border-top-left-radius: 6px;
+}
+.table-curved > :first-child > :first-child > :last-child {
+  border-top-right-radius: 6px;
+}
+.table-curved > :last-child > :last-child > :first-child {
+  border-bottom-left-radius: 6px;
+}
+.table-curved > :last-child > :last-child > :last-child {
+  border-bottom-right-radius: 6px;
+}
+.width-75p{
+  width: 75% !important;
+}
+.width-25p{
+  width: 25% !important;
+}
+.width-95p{
+  width: 95% !important;
+}
+.table-head{
+  background-color: #9999ff !important;
+  color: #ffffff !important;
+  height: 15px;
+}
+.contact-table{
+  margin-bottom: 11px !important;
+}
+.ml7p{
+  margin-left : 7%;
+}

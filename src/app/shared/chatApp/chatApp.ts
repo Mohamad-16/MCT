@@ -1,6 +1,9 @@
 import {Component, OnInit, EventEmitter, Input, Output, ViewChild, ElementRef} from "@angular/core";
+import { Subscription } from 'rxjs/Subscription';
 import * as moment from 'moment';
 import * as $ from 'jquery';
+import { ChatRefreshService } from "../../services/chatRefreshService";
+
 @Component({
     selector : "chat-app",
     templateUrl : "./chatApp.html",
@@ -8,14 +11,59 @@ import * as $ from 'jquery';
 })
 export class ChatApp implements OnInit{
     exampleDate: any;
-    hide: boolean;
+    removeChat: boolean;
     valuePush: string = "";
+    showIcon: boolean = true;
+    headerPerson: string = "";
+    subscription: Subscription;
+    showChat : boolean = false;
+    objValue : any;
     @Input() value;
+    img: string;
+    online: boolean = false;
     @ViewChild('scrollMe') private myScrollContainer: ElementRef;
-constructor(){
+constructor(public chatRefreshService: ChatRefreshService){
+    //this.objValue = this.value;
+    this.subscription = this.chatRefreshService.getRefresh().subscribe(message=>{
+        console.log(message);
+        this.headerPerson = message.name;
+        this.setChatObject(message);
+        this.showChat = true;
+        this.exampleDate = [
+            {
+                text: "Hi",
+                person: "me",
+                time: "Nov 13th, 2017",
+                status: "online"
+            },
+            {
+                text: "Hi",
+                person: "you",
+                time: "Nov 13th, 2017",
+                status: "offline"
+            },
+            {
+                text: "Yes tell me",
+                person: "me",
+                time: "Nov 13th, 2017",
+                status: "offline"
+            },
+            {
+                text: "Where are you",
+                person: "you",
+                time: "Nov 13th, 2017",
+                status: "online"
+            }
+        ]
+        if(message.status == 'online'){
+            this.online = true;
+        }else{
+            this.online = false;
+        }
+    })
 }
-ngOnInit(){
 
+ngOnInit(){
     this.exampleDate = [
         {
             text: "Hi",
@@ -40,23 +88,35 @@ ngOnInit(){
     ]
     this.valuePush = "";
     this.scrollToBottom();
+
+}
+setChatObject(mes){
+        console.log(mes);
+        this.headerPerson = mes.name;
+        this.img=mes.imgUrl;
 }
   closeWindow($event){
-        console.log("Event : " , $event);
-        //$event.hide();
-      this.hide = true;
+        //console.log("Event : " , $event);
+      //this.removeChat = true;
+      this.showChat = false;
    }
    minimizeWindow(){
-   // console.log(this.valuePush);
+        $('.chat-body').removeClass('chat-body-height-300');
+        $('.chat-body').addClass('chat-body-height-0');
+       this.showIcon = false;
    }
+    maximizeWindow(){
+        $('.chat-body').removeClass('chat-body-height-0');
+        $('.chat-body').addClass('chat-body-height-300');
+        this.showIcon = true;
+
+    }
    newValueChat(){
-       console.log(this.valuePush);
        if(this.valuePush.length != 0){
-           console.log(moment().month());
            this.exampleDate.push({
                text : this.valuePush,
                person: "me",
-               time: moment()
+               time: moment().toString().slice(0,15)
            })
        }
        this.valuePush = "";

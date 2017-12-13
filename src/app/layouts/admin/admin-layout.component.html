@@ -24,11 +24,11 @@
         <input type="text" placeholder="Search for athletes, coaches, events" autofocus="true" />
       </form>
     </div>
-    <button (click)="end.toggle()" md-icon-button class="ml-xs overflow-visible">
+    <button (click)="openNotifi(endTab)" md-icon-button class="ml-xs overflow-visible">
       <md-icon>notifications</md-icon>
      <!-- <span class="notification-label">5</span>-->
     </button>
-    <button md-icon-button (click)="chat.toggle()" class="ml-xs overflow-visible">
+    <button md-icon-button (click)="openChat(endTab)" class="ml-xs overflow-visible">
     <!--  <md-icon>notifications</md-i
     con>-->
       <i class="fa fa-weixin font-24" aria-hidden="true"></i>
@@ -115,15 +115,32 @@
       <!--</md-tab-group>-->
     <!--</md-sidenav>-->
 
-    <md-sidenav #chat align="end" class="chat-panel" mode="over" opened="false">
-      <md-tab-group [selectedIndex]="1" md-stretch-tabs>
-        <md-tab>
-          <ng-template md-tab-label>Chat</ng-template>
-          <div class="scroll pos-rel">
-            <!--coming soon...-->
-            <div class="chat-list-width" *ngFor="let chat of chatList; let i = index"><img [src]="chat.imgUrl" width="34" height="34"><span style="padding: 5px">{{chat.name}}</span></div>          </div>
-        </md-tab>
-      </md-tab-group>
+    <md-sidenav #endTab align="end" class="chat-panel" mode="over" opened="false">
+      <div *ngIf="tabMode == 'notifi'">
+        <md-tab-group [selectedIndex]="1" md-stretch-tabs>
+          <md-tab>
+            <ng-template md-tab-label>Notifications</ng-template>
+            <div class="scroll text-center pos-rel top-50">
+              coming soon...
+            </div>
+          </md-tab>
+        </md-tab-group>
+      </div>
+      <div *ngIf="tabMode=='chat'">
+        <md-tab-group [selectedIndex]="1" md-stretch-tabs>
+          <md-tab>
+            <ng-template md-tab-label>Chat</ng-template>
+            <div class="scroll pos-rel">
+              <!--coming soon...-->
+              <div class="chat-list-width" *ngFor="let chat of chatList; let i = index" (click)="chatPerson(chat)">
+                <img [src]="chat.imgUrl" width="34" height="34">
+                <span class="pad5">{{chat.name}}</span>
+                <span class="pad5" [ngClass]="chat.status == 'online' ? 'online-view': 'offline-view'">{{chat.status}}</span>
+              </div>
+            </div>
+          </md-tab>
+        </md-tab-group>
+      </div>
     </md-sidenav>
     <router-outlet></router-outlet>
   </md-sidenav-container>
@@ -132,7 +149,6 @@
     <span class="micon-athlete"> </span>
     <span class="micon-calender1"></span>
   </div>
-
-<!--<chat-app style="position: fixed; bottom: 0px; right: 20px;"></chat-app>-->
+  <chat-app class="chat-pos-321"></chat-app>
 </div>
 

@@ -1,21 +1,48 @@
-<div #chat>
+<div #chat *ngIf="showChat">
     <div class="chat-main">
         <div class="chat-hedding">
-            <div class="row" style="padding:10px;">
-            <div class="col-md-8">Hareesh</div>
+            <div class="row pad10">
+            <div class="col-md-8"><img [src]="img"   height="30" width="30"> {{headerPerson}} <i class="fa fa-circle font-color-42f47d font-12" *ngIf="online"></i> <i class="fa fa-circle font-color-FFFF00 font-12" *ngIf="!online"></i></div>
                 <div class="col-md-4 text-right">
-                <i class="glyphicon glyphicon-minus pad4"></i>
-                <i class="glyphicon glyphicon-remove pad4" (click)="closeWindow(chat)"></i>
+                <i class="glyphicon glyphicon-minus pad4 cursorPt" (click)="minimizeWindow()" *ngIf="showIcon"></i>
+                <i class="glyphicon glyphicon-plus pad4 cursorPt" (click)="maximizeWindow()" *ngIf="!showIcon"></i>
+                <i class="glyphicon glyphicon-remove pad4 cursorPt" (click)="closeWindow(chat)"></i>
                 </div>
             </div>
         </div>
-        <div class="chat-body" #scrollMe>
-            <div class="chat-context" style="margin-top: 5px; border-radius: 4px; " [ngClass]="chat.person== 'me' ? 'right-float': 'left-float'" *ngFor="let chat of exampleDate; let i = index;">
-                {{chat.text}}<br/>
-                <p class="font-8">{{chat.time}}</p>
+        <div class="chat-body chat-body-height-300" #scrollMe>
+            <!--<div *ngFor="let chat of exampleDate; let i = index;" [ngClass]="chat.person== 'me' ? 'right-float': 'left-float'">-->
+                <!--<div style="display:block;">-->
+                <!--<div style="display: inline">-->
+                    <!--<img [src]="img" *ngIf="chat.person != 'me'"   height="30" width="30">-->
+                <!--</div>-->
+                <!--<div class="chat-context font-11" style="margin-top: 5px; border-radius: 6px;  display: inline"  >-->
+
+                    <!--{{chat.text}}<br/>-->
+                    <!--<span class="font-8" style="margin-bottom: 0px;">{{chat.time}}</span>-->
+                <!--</div>-->
+                <!--</div>-->
+        <!--</div>-->
+
+            <div *ngFor="let chat of exampleDate; let i = index;" class="row mar0px pad-5px-10px">
+                <div class="left-side-view  context-left pad10" *ngIf="chat.person != 'me'" >
+                 <!--<div  class="">-->
+                        <span class="font-12">{{chat.text}}</span><br/>
+                        <span class="font-8 mb0">{{chat.time}}</span>
+                 <!--</div>-->
+             </div>
+
+            <div class="right-side-view context-right pad10"  *ngIf="chat.person == 'me'">
+                <!--<div class="">-->
+                        <span class="font-12">{{chat.text}}</span><br/>
+                        <span class="font-8 mb0" >{{chat.time}}</span>
+                <!--</div>-->
+            </div>
             </div>
         </div>
-        <div class="chat-footer" style="clear: both;">
+
+
+        <div class="chat-footer" style="clear: both;" (click)="maximizeWindow()">
             <form class="form-inline">
                 <div class="form-group">
                     <input type="text" class="form-control" [(ngModel)]="valuePush" (keyup.enter)="newValueChat();" name="valuePush">

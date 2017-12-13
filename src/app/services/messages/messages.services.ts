@@ -46,6 +46,8 @@ export const MESSAGES = {
         "link_added" : "New Link is added successfully",
         "link_updated": "Link is updated successfully",
         "location_added": "New Location is added successfully",
-        "location_updated": "Location is updated successfully"
+        "location_updated": "Location is updated successfully",
+        "class_added": "New Class is added successfully",
+        "class_updated": "Class is updated successfully"
     }
 }

@@ -35,12 +35,7 @@
                                             </span>
                                         </div>
                                     </div>
-                                    <!--<select [(ngModel)]="location_datas.floors"class="form-control-duplicate dis-inline width100P" (change)="onChaneFloor($event.target.value)">-->
-                                        <!--<option>Floor 1</option>-->
-                                        <!--<option>Floor 2</option>-->
-                                        <!--<option>Floor 3</option>-->
-                                    <!--</select>-->
-                                    <!--</select>-->
+
                                 </div>
                                 <p class="font-14 clr-primary cursorPt" (click)="newFloor()">+ New Floor</p>
                             </div>
@@ -364,6 +359,77 @@
                         </ul>
                     </div>
                 </div>
+                <div class="row  custom-height bg-fff" *ngIf="selectedTabIndx == 5">
+                    <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
+                        <span class="lineH-2">Location <span *ngIf="category_datas.id"> : # {{category_datas.id}}</span></span>
+                    </div>
+                    <div class="col-md-12 ptb15 brdr-btm-black-1">
+                        <div class="row ">
+                            <div class="col-md-12 ">
+                                <div class="form-group">
+                                    <label>Name</label>
+                                    <input type="text" class="form-control" [(ngModel)]="category_datas.name">
+                                    <span class="text-danger" *ngIf="errorMap.get('locationName')!=null">{{errorMap.get('locationName')}}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" >
+                            <div class="col-md-12">
+                                <span class="label-datepicker pull-left">SubCategory</span>
+                            </div>
+                            <div class="col-md-12" style="max-height: 170px; overflow: auto;">
+                                <div class="form-group datepicker-component-levReq">
+
+                                    <!--<br>-->
+                                    <div class="row pb5" *ngFor="let subClasses of category_datas.subClasses; let i = index;">
+                                        <div class="col-md-11">
+                                            <input type="text" [(ngModel)]="subClasses.name"class="form-control">
+                                        </div>
+                                        <div class="col-md-1 pt5 mar-left-22px" *ngIf="subClasses.optional">
+                                            <span class="cursorPt" (click)="removeSubCategory(i)">
+                                                <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <p class="font-14 clr-primary cursorPt" (click)="newSubCategory()">+ New SubCategory</p>
+                            </div>
+                            <!--<div class="dis-table-cell pt27 plr10">-->
+                            <!--<span class="cursorPt" (click)="removeCustomDate(i)">-->
+                            <!--<i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"></i>-->
+                            <!--</span>-->
+                            <!--</div>-->
+                        </div>
+                        <!--<div class="row">-->
+                            <!--<div class="col-md-6" *ngIf="!isNewDoc">-->
+                                <!--<div class="form-group datepicker-component-levReq">-->
+                                    <!--<span class="label-datepicker pull-left">Created On</span>-->
+                                    <!--<br>-->
+                                    <!--<div class="dtePickAndIcon">-->
+                                        <!--<material-datepicker [(date)]="location_datas.cDate"  [placeholder] = "''"></material-datepicker>-->
+                                    <!--</div>-->
+                                <!--</div>-->
+                            <!--</div>-->
+                        <!--</div>-->
+                    </div>
+                    <div class="col-md-12 ptb15 brdr-btm-black-1">
+                        <ul class="li-inline pull-right mb0">
+                            <li>
+                                <confirmDelete (emitFun)="deleteAction($event, res)" [arrIndex]="cIndex+1" *ngIf="!isNewDoc">
+                                    <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Delete</button>
+                                </confirmDelete>
+                            </li>
+                            <li>
+                                <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25 " (click)="cancelfun(); closeRightNav()">Cancel</button>
+                            </li>
+                            <li>
+                                <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15" (click)="savefun()">Save</button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -396,6 +462,11 @@
                     <md-tab>
                         <ng-template md-tab-label>
                             Links
+                        </ng-template>
+                    </md-tab>
+                    <md-tab>
+                        <ng-template md-tab-label>
+                            Calender&nbsp;Settings
                         </ng-template>
                     </md-tab>
                 </md-tab-group>
@@ -436,7 +507,7 @@
                         <div class="col-xs-5 mt15">
                             <div class="row mlr0" align="right">
                                 <confirmDelete (emitFun)="deleteAll($event, res)" [arrIndex]="0+0">
-                                    <button class="exportBtn" >Delete All</button>
+                                    <button class="exportBtn" *ngIf="selectedTabIndx != 5">Delete All</button>
                                     <!--|| selectedTabIndx == 0 -->
                                 </confirmDelete>
                                 <!--<button class="exportBtn" *ngIf="selectedTabIndx == 4">DELETE ALL</button> &lt;!&ndash;(click)="toShowRightContainer('new')"&ndash;&gt;-->
@@ -444,6 +515,7 @@
                                 <button class="exportBtn" *ngIf="selectedTabIndx == 1" (click)="toShowRightContainer('new')">New Document</button>
                                 <button class="exportBtn" *ngIf="selectedTabIndx == 2" (click)="toShowRightContainer('new')">New Music</button>
                                 <button class="exportBtn" *ngIf="selectedTabIndx == 4" (click)="toShowRightContainer('new')">New Link</button>
+                                <button class="exportBtn" *ngIf="selectedTabIndx == 5" (click)="toShowRightContainer('new')">New Category</button>
                             </div>
                         </div>
                         <!-- Modified show the tab in 3 (location, Music, Documents)-->
@@ -481,6 +553,64 @@
                             (page)="onChange($event)"
 
                     >
+                        <ngx-datatable-row-detail [rowHeight]="'auto'" #myDetailRow (toggle)="onDetailToggle($event)">
+                            <ng-template let-row="row" let-expanded="expanded" ngx-datatable-row-detail-template>
+                                <!--<div class="subtitle-value" *ngFor="let subCat of row.subClasses; let i = index">-->
+                                    <!--<div class="col-md-3 col-md-offset-2 pad-15-36 font-12">-->
+                                       <!--{{subCat.name}}-->
+                                    <!--</div>-->
+                                    <!--<div class="col-md-1 col-md-offset-4 pt15">-->
+                                        <!--&lt;!&ndash;(emitFun)="deleteAction($event, res)" [arrIndex]="row['setindex']"&ndash;&gt;-->
+                                        <!--<confirmDelete (emitFun)="deleteSubCategory($event, res, row, subCat, i)" [arrIndex]="row['setindex']">-->
+                                            <!--<span class="glyphicon glyphicon-trash" aria-hidden="true"></span>-->
+                                        <!--</confirmDelete>-->
+                                    <!--</div>-->
+                                <!--</div>-->
+                                <!-- max-width: 81%;width: 72%;-->
+                                <!--<div style="border-radius: 8px; background-color: #9999ff">-->
+                                    <!--<table class="table" style="border: 1px solid #efe7e7;  border-radius: 5px;">-->
+                                    <!--<thead style="border-color: #9999ff;height: 15px; color: #ffffff; background-color: #9999ff; border-radius: 5px;">-->
+                                    <!--<tr>-->
+                                        <!--<th>Sub Category</th>-->
+                                        <!--<th>Action</th>-->
+                                    <!--</tr>-->
+                                    <!--</thead>-->
+                                    <!--<tbody>-->
+                                    <!--<tr *ngFor="let subCat of row.subClasses; let i = index">-->
+                                        <!--<td>{{subCat.name}}</td>-->
+                                        <!--<td class="align-center">-->
+                                            <!--<confirmDelete (emitFun)="deleteSubCategory($event, res, row, subCat, i)" [arrIndex]="row['setindex']">-->
+                                                <!--<span class="glyphicon glyphicon-trash" aria-hidden="true"></span>-->
+                                            <!--</confirmDelete>-->
+                                        <!--</td>-->
+                                    <!--</tr>-->
+                                    <!--</tbody>-->
+                                <!--</table>-->
+                                <!--</div>-->
+
+                                <div class="width-75p ml7p">
+                                    <div class="container width-95p mt10">
+                                        <table class="contact-table table table-curved table-striped">
+                                            <tr  class="table-head">
+                                                <td class="width-75p text-left">Sub Category</td>
+                                                <td class="width-25p text-center">Action</td>
+                                            </tr>
+                                            <tr *ngFor="let subCat of row.subClasses; let i = index">
+                                                <td class="width-75p text-left">{{subCat.name}}</td>
+                                                <td class="width-25p text-center">
+                                                <confirmDelete (emitFun)="deleteSubCategory($event, res, row, subCat, i)" [arrIndex]="row['setindex']">
+                                                    <span class="glyphicon glyphicon-trash" aria-hidden="true"></span>
+                                                </confirmDelete>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+
+
+                            </ng-template>
+                        </ngx-datatable-row-detail>
+
                         <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 200" [ngClass]="list.deleteAction? float-right : false" *ngFor="let list of columnList"  [resizeable]="false" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)">
                             <!-- Modified -->
                             <ng-template ngx-datatable-header-template let-value="value" let-allRowsSelected="allRowsSelected" let-selectFn="selectFn" *ngIf=" list?.key == 'checkbox'">
@@ -492,6 +622,30 @@
                                 <!--list?.key != 'deleteAction' && list?.key != 'sharedStatus' && list?.key != 'cDate' && -->
                                 <md-checkbox class="example-margin" [checked]="isSelected" (change)="onCheckboxChangeFn($event)"></md-checkbox>
                                 <!--<input type="checkbox" [checked]="isSelected" (change)="onCheckboxChangeFn($event)"/>-->
+                            </ng-template>
+
+
+
+                            <ng-template let-row="row" ngx-datatable-cell-template let-value="value" let-isSelected="isSelected" let-onCheckboxChangeFn="onCheckboxChangeFn" *ngIf=" list?.key == 'color'">
+                                <!---->
+                                <md-checkbox class="example-margin {{check.code}}" [checked]="check.checked" (change)="selectColor(row, check)" *ngFor="let check of row[list.key]; let i = index;"></md-checkbox>
+                            </ng-template>
+                            <ng-template let-row="row" ngx-datatable-cell-template let-value="value" let-isSelected="isSelected" let-onCheckboxChangeFn="onCheckboxChangeFn" *ngIf=" list?.key == 'selectedColor'">
+                                <!--list?.key != 'deleteAction' && list?.key != 'sharedStatus' && list?.key != 'cDate' && -->
+                                <md-checkbox class="example-margin {{row[list.key]}}" disabled="true" checked="true"></md-checkbox>
+                                <!--<input type="checkbox" [checked]="isSelected" (change)="onCheckboxChangeFn($event)"/>-->
+                            </ng-template>
+
+
+
+
+                            <ng-template let-row="row" let-expanded="expanded" ngx-datatable-cell-template *ngIf="list?.key == 'expandRow'">
+                                <div
+                                        title="Expand/Collapse Row"
+                                        (click)="toggleExpandRow(row)">
+                                    <i class="fa fa-caret-right" aria-hidden="true" *ngIf="!row.expanded"></i>
+                                    <i class="fa fa-caret-down" aria-hidden="true" *ngIf="row.expanded"></i>
+                                </div>
                             </ng-template>
 
                             <ng-template let-row="row" let-i="index" let-value="value" ngx-datatable-cell-template *ngIf="list?.key != 'deleteAction' && list?.key != 'sharedStatus' && list?.key != 'cDate'">
@@ -536,7 +690,6 @@
                                 </div>
                             </ng-template>
                         </ngx-datatable-column>
-
                         <ngx-datatable-footer>
                             <ng-template ngx-datatable-footer-template
                                          let-rowCount="rowCount"

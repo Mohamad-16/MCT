@@ -42,7 +42,6 @@ import {MdSnackBar} from '@angular/material';
 export class SettingComponent {
 
     state: string = 'slideOut';
-
     errorMap : any;
     selectedTabIndx : number = 0;
     count = 0;
@@ -57,13 +56,14 @@ export class SettingComponent {
     currentPage : number = 0;
     columnList_musicDoc : any;
     rowList_musicDoc : any;
-    @ViewChild(NgxDatatableModule) datatable;
+
 
 
     location_datas :any;
     document_datas :any;
     music_datas :any;
     link_datas : any;
+    category_datas : any;
     openRightContainer : boolean = false;
     isNewDoc : boolean = true;
     cIndex : any;
@@ -113,14 +113,16 @@ export class SettingComponent {
         "Type Documenent",
         "Type Music",
         "",
-        "Type Link"
+        "Type Link",
+        "Type Class"
     ]
     eventDetails: any = {
         page : 0
     }
-
+    @ViewChild(NgxDatatableModule) datatable;
     @ViewChild('sidemenus') sidemenus;
     @ViewChild('myTable') myTable;
+   // @ViewChild('myTable') table: any;
     constructor(private router: Router , private cd: ChangeDetectorRef, private sharedDataService:SharedDataService,public snackBar: MdSnackBar, public locationService: LocationService) {
       //  this.fetch((data) => { this.rows = data; });
         this.errorMap = new MapService();
@@ -190,7 +192,8 @@ export class SettingComponent {
             'assets/data/setup/music.json',
             'assets/data/setup/club.json',
             /* Modified */
-            'assets/data/setup/link.json'
+            'assets/data/setup/link.json',
+            'assets/data/settings/classTypes.json'
         ];
        // console.log(this.metaJsonfile);
         this.filterQuery= {
@@ -349,6 +352,51 @@ export class SettingComponent {
                     }
 
                 ],
+            },
+            {
+                list : [
+                    {
+                        label: '',
+                        key:'expandRow',
+                        width : 4,
+                        dynamicClass : 'width60px'
+                    },
+                    {
+                        label: '#',
+                        key:'setindex',
+                        // width : 40
+                        dynamicClass : 'width60px'
+                    },
+                    {
+                        label: 'ID',
+                        key:'id',
+                        //width : 1
+                        dynamicClass : 'width60px'
+                    },
+                    {
+                        label: 'Name',
+                        key:'name',
+                        // Modified
+                        //
+                         width : 400
+                    },
+                    {
+                        label: 'Set Color',
+                        key:'color',
+                        width: 480
+                    },
+                    // {
+                    //     label: 'Color',
+                    //     key : 'selectedColor',
+                    //     width: 300
+                    // },
+                    {
+                        label: 'Action',
+                        key:'deleteAction',
+                        //width:
+                        dynamicClass : 'width76px'
+                    }
+                ]
             }
         ];
 
@@ -404,6 +452,64 @@ export class SettingComponent {
             yourLink: '',
             id: '',
             setindex:''
+        }
+        this.category_datas = {
+            name: '',
+            //cDate : new Date(),
+            id : '',
+            setindex : '',
+            selectedColor: "",
+            subClasses: [{"name":""}],
+            color : [
+                {
+                    "name" : "Air Force Blue",
+                    "code" :"bgColor-Air-Force-Blue",
+                    "checked": true
+                },
+                {
+                    "name" : "Absolute Zero",
+                    "code" : "bgColor-Absolute-Zero",
+                    "checked": false
+                },
+                {
+                    "name" : "Ball Blue",
+                    "code" : "bgColor-Ball-Blue",
+                    "checked": false
+                },
+                {
+                    "name" : "Battery Charged Blue",
+                    "code" : "bgColor-Battery-Charged-Blue",
+                    "checked": false
+                },
+                {
+                    "name" : "Bright Green",
+                    "code" : "bgColor-Bright-Green",
+                    "checked": false
+                }, {
+                    "name" : "Bright Yellow",
+                    "code" :"bgColor-Bright-Yellow",
+                    "checked": false
+                },
+                {
+                    "name" : "Cedar Chest",
+                    "code" : "bgColor-Cedar-Chest",
+                    "checked": false
+                },
+                {
+                    "name" : "Carnelian",
+                    "code" : "bgColor-Carnelian",
+                    "checked": false
+                },
+                {
+                    "name" : "Carmine Red",
+                    "code" : "bgColor-Carmine-Red",
+                    "checked": false
+                },
+                {
+                    "name" : "Dim Gray",
+                    "code" : "bgColor-Dim-Gray",
+                    "checked": false
+                }]
         }
 
       this.onChangeTab();
@@ -518,6 +624,22 @@ export class SettingComponent {
             this.locationService.locationDelete(deleteRecord);
         }
     }
+    deleteSubCategory(event, res, row, value, indx){
+         // console.log(event);
+         // console.log(res);
+         console.log(row);
+         console.log(value);
+        // for(var i = 0; i<row.subClasses.length; i++){
+        //     if(value.name == row.subClasses[i].name){
+        //
+        //     }
+        // }
+        row.subClasses.splice(indx, 1);
+         this.rows[event - 1] = row;
+        // this.updateMainTable();
+        // var afterDelete =  JSON.parse(JSON.stringify(this.rows));
+        // var deleteSubCategory = afterDelete.splice()
+    }
 
     delete_musicDoc(res){
         this.rowList_musicDoc.splice(res,1);
@@ -608,7 +730,7 @@ export class SettingComponent {
         this.visibility = 'visible';
         this.isNewDoc = obj == 'new' ? true : false;
         this.cIndex = index ? index-1 : '';
-
+        console.log(this.cIndex);
         if(this.selectedTabIndx == 0){
             if(obj == 'new'){
                 this.location_datas = {
@@ -691,6 +813,77 @@ export class SettingComponent {
                 }
             }
 
+        }else if(this.selectedTabIndx == 5){
+            if(obj == 'new'){
+                this.category_datas = {
+                    name: '',
+                    cDate : new Date(),
+                    id : '',
+                    setindex : '',
+                    selectedColor: "",
+                    subClasses: [{"name":""}],
+                    color : [
+                        {
+                            "name" : "Air Force Blue",
+                            "code" :"bgColor-Air-Force-Blue",
+                            "checked": true
+                        },
+                        {
+                            "name" : "Absolute Zero",
+                            "code" : "bgColor-Absolute-Zero",
+                            "checked": false
+                        },
+                        {
+                            "name" : "Ball Blue",
+                            "code" : "bgColor-Ball-Blue",
+                            "checked": false
+                        },
+                        {
+                            "name" : "Battery Charged Blue",
+                            "code" : "bgColor-Battery-Charged-Blue",
+                            "checked": false
+                        },
+                        {
+                            "name" : "Bright Green",
+                            "code" : "bgColor-Bright-Green",
+                            "checked": false
+                        }, {
+                            "name" : "Bright Yellow",
+                            "code" :"bgColor-Bright-Yellow",
+                            "checked": false
+                        },
+                        {
+                            "name" : "Cedar Chest",
+                            "code" : "bgColor-Cedar-Chest",
+                            "checked": false
+                        },
+                        {
+                            "name" : "Carnelian",
+                            "code" : "bgColor-Carnelian",
+                            "checked": false
+                        },
+                        {
+                            "name" : "Carmine Red",
+                            "code" : "bgColor-Carmine-Red",
+                            "checked": false
+                        },
+                        {
+                            "name" : "Dim Gray",
+                            "code" : "bgColor-Dim-Gray",
+                            "checked": false
+                        }]
+                }
+            }else{
+                this.category_datas = {
+                    name: obj.name,
+                    cDate : new Date(),
+                    id : obj.id,
+                    setindex : obj.setindex,
+                    selectedColor: obj.selectedColor,
+                    subClasses: obj.subClasses,
+                    color : obj.color
+                }
+            }
         }
         else {
 
@@ -721,10 +914,15 @@ export class SettingComponent {
             }
         }
         else if(this.selectedTabIndx == 4){
-            console.log('savefunc sent validation' + this.selectedTabIndx);
+            //console.log('savefunc sent validation' + this.selectedTabIndx);
             if (this.validations(4)){
                 console.log('savefunc success validation');
                 this.saveLink();
+            }
+        }else if(this.selectedTabIndx == 5){
+            if (this.validations(5)){
+                console.log('savefunc success validation');
+                this.saveCategory();
             }
         }
     }
@@ -860,6 +1058,94 @@ export class SettingComponent {
         this.onActivate({page:this.offsetValue});
     }
 
+    saveCategory(){
+
+        console.log("Save fro");
+        if(typeof this.cIndex == 'string' ){
+            this.category_datas['setindex'] = this.rows.length + 1;
+            this.category_datas['id'] = 'L00' + (this.rows.length + 1);
+            this.category_datas['cDate'] = moment().format('DD MMM YYYY');
+            this.rows.push(this.category_datas);
+            console.log('added as new reccc', this.rows)
+            this.updateMainTable();
+            this.snackBar.open(MESSAGES.msg["class_added"],'', {
+                duration: 1500
+            });
+            this.closeRightNav();
+        }
+        else {
+            console.log('this.category_datas' , this.category_datas);
+            console.log(this.category_datas);
+            this.rows[this.cIndex] = this.category_datas;
+            console.log(this.rows);
+            this.updateMainTable();
+            this.snackBar.open(MESSAGES.msg["class_updated"],'', {
+                duration: 1500
+            });
+            this.closeRightNav();
+        }
+
+        this.category_datas = {
+            name: '',
+            cDate : new Date(),
+            id : '',
+            setindex : '',
+            selectedColor: "",
+            subClasses: [{"name":""}],
+            color : [
+                {
+                    "name" : "Air Force Blue",
+                    "code" :"bgColor-Air-Force-Blue",
+                    "checked": true
+                },
+                {
+                    "name" : "Absolute Zero",
+                    "code" : "bgColor-Absolute-Zero",
+                    "checked": false
+                },
+                {
+                    "name" : "Ball Blue",
+                    "code" : "bgColor-Ball-Blue",
+                    "checked": false
+                },
+                {
+                    "name" : "Battery Charged Blue",
+                    "code" : "bgColor-Battery-Charged-Blue",
+                    "checked": false
+                },
+                {
+                    "name" : "Bright Green",
+                    "code" : "bgColor-Bright-Green",
+                    "checked": false
+                }, {
+                    "name" : "Bright Yellow",
+                    "code" :"bgColor-Bright-Yellow",
+                    "checked": false
+                },
+                {
+                    "name" : "Cedar Chest",
+                    "code" : "bgColor-Cedar-Chest",
+                    "checked": false
+                },
+                {
+                    "name" : "Carnelian",
+                    "code" : "bgColor-Carnelian",
+                    "checked": false
+                },
+                {
+                    "name" : "Carmine Red",
+                    "code" : "bgColor-Carmine-Red",
+                    "checked": false
+                },
+                {
+                    "name" : "Dim Gray",
+                    "code" : "bgColor-Dim-Gray",
+                    "checked": false
+                }]
+        }
+        this.totalCount= this.rows.length;
+        this.onActivate({page:this.offsetValue});
+    }
     /*
         New Created function
         In This function agian called updateMainTable() because refresh the in table
@@ -961,6 +1247,12 @@ export class SettingComponent {
             if(!this.link_datas['yourLink'] && this.link_datas['yourLink'] == ''){
                 this.errorMap.put('yourLink',MESSAGES.msg['ERR27']);
             }
+        }else if(this.selectedTabIndx  == 5){
+            this.category_datas.name = this.category_datas.name.replace(regexp_empty , '');
+
+            if(!this.category_datas['name'] || this.category_datas['name'] == ''){
+                this.errorMap.put("locationName",MESSAGES.msg["ERR5"]);
+            }
         }
 
         console.log('this.errorMap', this.errorMap);
@@ -977,7 +1269,7 @@ export class SettingComponent {
             if(!myDom.hasClass( "dtePicIconClr" )){
                 myDom.append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-5"></span>');
             }
-            var leftpanHeight = $('.tab-container').height();
+            var leftpanHeight = $('.tab-container').height()+ 25  ;
             $('.custom-height').css({height:leftpanHeight+"px"})
         }, 100)
     }
@@ -987,11 +1279,30 @@ export class SettingComponent {
             duration: 1500
         });
     }
-
+    selectColor(row, rowChild): void {
+        for(var i = 0; i < row.color.length;i++){
+            if(row.color[i].name == rowChild.name){
+                row.color[i].checked = true;
+                row.selectedColor = row.color[i].code;
+            }else{
+                row.color[i].checked = false;
+            }
+        }
+        this.rows[row.setindex -1 ] = row;
+        this.updateMainTable();
+    }
     onSelect({ selected }) {
         console.log('Select Event', selected, this.selected);
         this.selected.splice(0, this.selected.length);
         this.selected.push(...selected);
+    }
+    toggleExpandRow(row) {
+        console.log('Toggled Expand Row!', row);
+        row.expanded = !row.expanded;
+        this.myTable.rowDetail.toggleExpandRow(row);
+    }
+    onDetailToggle(event) {
+        console.log('Detail Toggled', event);
     }
 
     onActivate(event) {
@@ -1038,12 +1349,26 @@ export class SettingComponent {
      */
     newFloor(){
         this.location_datas.floors.push({
-            floorName : [],
+            floorName : "",
             optional : true
         })
     }
     removeFloor(indx){
         this.location_datas.floors.splice(indx,1);
+    }
+    /*
+       add and remove subcategories
+     */
+    newSubCategory(){
+        this.category_datas.subClasses.push(
+            {
+                name : "",
+                optional : true
+            }
+        )
+    }
+    removeSubCategory(indx){
+        this.category_datas.subClasses.splice(indx,1);
     }
     /*
         click the cancel button then this function is fired close side modal

@@ -6,5 +6,16 @@
   background-color:  #f7f9fc;
   &:hover{
     background-color: #d6d8db;
+    cursor: pointer;
   }
+}
+.online-view{
+  color: red;
+  float: right;
+  padding-right: 10px;
+}
+.offline-view{
+  color: black;
+  float: right;
+  padding-right: 10px;
 }

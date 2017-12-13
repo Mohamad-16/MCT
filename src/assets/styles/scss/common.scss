@@ -1869,7 +1869,6 @@ input.datepicker__input {
   background-color: #9999ff;
 }
 
-
 .radio-activInact {
   padding-right: 15px !important;
   .mat-radio-label {
@@ -2157,3 +2156,113 @@ material-datepicker.date-pick-pos .datepicker__calendar{
   right: 0px;
 }
 
+.chat-pos-321{
+  position: fixed; bottom: 0px; right: 321px;
+}
+
+
+
+.bgColor-Air-Force-Blue.mat-checkbox.mat-checkbox-checked.mat-accent .mat-checkbox-background {
+  background-color: red;
+}
+//.bgColor-Air-Force-Blue.md-checkbox-anim-checked-unchecked .md-checkbox-background{
+//  background-color: blue !important;
+
+//.example-margin.mat-accent.mat-checkbox.mat-checkbox-layout.mat-checkbox-inner-container{
+//  background-color: red;
+//}
+
+//datatable-body-cell:nth-child(6) > div > md-checkbox > label > div{
+//   //background-color: red;
+//}
+datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Air-Force-Blue.mat-checkbox > label > div{
+  background-color: #00308F;
+}
+datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Air-Force-Blue.mat-checkbox.mat-checkbox-checked > label > div{
+  background-color: #00308F;
+}
+datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Absolute-Zero.mat-checkbox > label > div{
+  background-color: #0048BA;
+}
+datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Absolute-Zero.mat-checkbox.mat-checkbox-checked > label > div{
+  background-color: #0048BA;
+}
+datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Ball-Blue.mat-checkbox > label > div{
+  background-color:#21ABCD;
+}
+datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Ball-Blue.mat-checkbox.mat-checkbox-checked > label > div{
+  background-color:#21ABCD;
+}
+datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Battery-Charged-Blue.mat-checkbox > label > div{
+  background-color:#1DACD6;
+}
+datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Battery-Charged-Blue.mat-checkbox.mat-checkbox-checked > label > div{
+  background-color:#1DACD6;
+}
+datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Bright-Green.mat-checkbox > label > div{
+  background-color:#66FF00;
+}
+datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Bright-Green.mat-checkbox.mat-checkbox-checked > label > div{
+  background-color:#66FF00;
+}
+datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Bright-Yellow.mat-checkbox > label > div{
+  background-color:#FFAA1D;
+}
+datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Bright-Yellow.mat-checkbox.mat-checkbox-checked > label > div{
+  background-color:#FFAA1D;
+}
+datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Cedar-Chest.mat-checkbox > label > div{
+  background-color:#ED9121;
+}
+datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Cedar-Chest.mat-checkbox.mat-checkbox-checked > label > div{
+  background-color:#ED9121;
+}
+datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Carnelian.mat-checkbox > label > div{
+  background-color:#B31B1B;
+}
+datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Carnelian.mat-checkbox.mat-checkbox-checked > label > div{
+  background-color:#B31B1B;
+}
+datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Carmine-Red.mat-checkbox > label > div{
+  background-color:#FF0038;
+}
+datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Carmine-Red.mat-checkbox.mat-checkbox-checked > label > div{
+  background-color:#FF0038;
+}
+datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Dim-Gray.mat-checkbox > label > div{
+  background-color:#696969;
+  border-color: #696969;
+}
+datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Dim-Gray.mat-checkbox.mat-checkbox-checked > label > div{
+  background-color:#696969;
+}
+.bgColor-Air-Force-Blue.mat-checkbox-disabled.mat-checkbox-checked .mat-checkbox-background, .mat-checkbox-disabled.mat-checkbox-indeterminate .mat-checkbox-background{
+  background-color: #00308F;
+}
+.bgColor-Absolute-Zero.mat-checkbox-disabled.mat-checkbox-checked .mat-checkbox-background, .mat-checkbox-disabled.mat-checkbox-indeterminate .mat-checkbox-background{
+  background-color: #0048BA;
+}
+.bgColor-Ball-Blue.mat-checkbox-disabled.mat-checkbox-checked .mat-checkbox-background, .mat-checkbox-disabled.mat-checkbox-indeterminate .mat-checkbox-background{
+  background-color: #21ABCD;
+}
+.bgColor-Battery-Charged-Blue.mat-checkbox-disabled.mat-checkbox-checked .mat-checkbox-background, .mat-checkbox-disabled.mat-checkbox-indeterminate .mat-checkbox-background{
+  background-color: #1DACD6;
+}
+.bgColor-Bright-Green.mat-checkbox-disabled.mat-checkbox-checked .mat-checkbox-background, .mat-checkbox-disabled.mat-checkbox-indeterminate .mat-checkbox-background{
+  background-color: #66FF00;
+}
+.bgColor-Bright-Yellow.mat-checkbox-disabled.mat-checkbox-checked .mat-checkbox-background, .mat-checkbox-disabled.mat-checkbox-indeterminate .mat-checkbox-background{
+  background-color: #FFAA1D;
+}
+.bgColor-Cedar-Chest.mat-checkbox-disabled.mat-checkbox-checked .mat-checkbox-background, .mat-checkbox-disabled.mat-checkbox-indeterminate .mat-checkbox-background{
+  background-color: #ED9121;
+}
+.bgColor-Carnelian.mat-checkbox-disabled.mat-checkbox-checked .mat-checkbox-background, .mat-checkbox-disabled.mat-checkbox-indeterminate .mat-checkbox-background{
+  background-color: #B31B1B;
+}
+.bgColor-Carmine-Red.mat-checkbox-disabled.mat-checkbox-checked .mat-checkbox-background, .mat-checkbox-disabled.mat-checkbox-indeterminate .mat-checkbox-background{
+  background-color: #FF0038;
+}
+.bgColor-Dim-Gray.mat-checkbox-disabled.mat-checkbox-checked .mat-checkbox-background, .mat-checkbox-disabled.mat-checkbox-indeterminate .mat-checkbox-background{
+  background-color: #696969;
+}

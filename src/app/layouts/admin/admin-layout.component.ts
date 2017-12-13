@@ -9,6 +9,7 @@ import { TranslateService } from 'ng2-translate/ng2-translate';
 import * as Ps from 'perfect-scrollbar';
 import { LocationService } from "../../services/locationService";
 import { LocationRefreshService } from "../../services/locationRefreshService";
+import { ChatRefreshService } from "../../services/chatRefreshService";
 
 @Component({
   selector: 'app-layout',
@@ -34,9 +35,12 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   locationName: string = "All Club";
   subscription: Subscription;
   chatList : any;
+  chatPersonValue: any;
+  chatBoolean:boolean = false;
   @ViewChild('sidemenu') sidemenu;
-
-  constructor(private router: Router, public menuItems: MenuItems, public location: Location, public translate: TranslateService, public locationService : LocationService, public locationRefreshService: LocationRefreshService) {
+  tabMode:string = 'chat';
+  constructor(private router: Router, public menuItems: MenuItems, public location: Location, public translate: TranslateService,
+              public locationService : LocationService, public locationRefreshService: LocationRefreshService, public chatRefreshService: ChatRefreshService) {
 
     const browserLang: string = translate.getBrowserLang();
        this.tempMenuArr = [];
@@ -113,31 +117,41 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
           {
               name : "Belley Lindsay",
               id: "A001",
-              imgUrl : "../assets/cheerTribeImages/img.png"
+              imgUrl : "../assets/cheerTribeImages/img.png",
+              status : "online"
           },
           {
               name : "Crosby",
               id: "A001",
-              imgUrl : '../assets/cheerTribeImages/profImg2.png'
+              imgUrl : '../assets/cheerTribeImages/profImg2.png',
+              status : "online"
           },
           {
               name : "Malone",
               id: "A001",
-              imgUrl: "../assets/cheerTribeImages/progImg3.png"
+              imgUrl: "../assets/cheerTribeImages/progImg3.png",
+              status : "offline"
           },
           {
               name : "Kareem Z",
               id: "A001",
-              imgUrl: "../assets/cheerTribeImages/progImg4.png"
+              imgUrl: "../assets/cheerTribeImages/progImg4.png",
+              status : "offline"
           },
           {
               name : "Joelle Booker",
               id: "A001",
-              imgUrl: "../assets/cheerTribeImages/progImg5.png"
+              imgUrl: "../assets/cheerTribeImages/progImg5.png",
+              status : "online"
           }
       ]
   }
-
+chatPerson(chat){
+   // console.log(chat);
+    this.chatPersonValue = chat;
+    this.chatBoolean = true;
+    this.chatRefreshService.sendMessage(chat);
+}
   @HostListener('click', ['$event'])
   onClick(e: any) {
     const elemSidebar = <HTMLElement>document.querySelector('.app-inner > .sidebar-panel');
@@ -216,4 +230,37 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     deactiveClass(name: string) {
 
   }
+
+    openNotifi(el){
+      console.log("el",el);
+      if(el._opened==true){
+          if(this.tabMode == 'chat'){
+              el.close();
+
+              setTimeout(()=>{
+                  this.tabMode = 'notifi';
+                  el.open();
+              },500);
+          }
+      }else{
+          this.tabMode = 'notifi';
+          el.open();
+      }
+    }
+
+    openChat(el){
+        if(el._opened==true){
+            if(this.tabMode == 'notifi'){
+                el.close();
+
+                setTimeout(()=>{
+                    this.tabMode = 'chat';
+                    el.open();
+                },500);
+            }
+        }else{
+            this.tabMode = 'chat';
+            el.open();
+        }
+    }
 }
