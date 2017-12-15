@@ -105,6 +105,7 @@ export class NewFeedComponent {
             team : "assets/data/teamLists/teamLists.json",
             coach : "assets/data/staff/active.json",
             club : "assets/data/club/clubList.json"
+        //club:"assets/data/location/locationList1.json"
         }
         this.getListArr();
         //debugger;
@@ -128,6 +129,7 @@ export class NewFeedComponent {
             this.fetch((data) =>{
                 console.log('getListArr' , data);
                 this.listArr = data;
+                console.log(this.listArr);
                 this.setUpData();
             });
         }

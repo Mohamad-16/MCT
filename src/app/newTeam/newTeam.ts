@@ -29,6 +29,8 @@ export class NewTeamComponent {
     selectedTabIndx : number = 0;
     columnList : any;
     locationListArr : any;
+    floorListArr: any;
+    floorBol: boolean= false;
     teamdata : any;
     editOrNew : string = 'new';
     errorMap : any;
@@ -36,6 +38,7 @@ export class NewTeamComponent {
     coachListArr : any;
     allArrList : any;
     selected = [];
+    locations : any = [];
 
     constructor(private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar){
 
@@ -59,6 +62,7 @@ export class NewTeamComponent {
             this.editOrNew = 'edit';
             this.teamdata.name = 'Bullets';
             this.teamdata.location = 'L006';
+            this.teamdata.floor = "";
         }
 
         this.filterQuery= {
@@ -242,7 +246,7 @@ export class NewTeamComponent {
 
     locationList(){
         const req = new XMLHttpRequest();
-        req.open('GET', 'assets/data/location/locationList.json');
+        req.open('GET', 'assets/data/location/locationList1.json');
 
         req.onload = () => {
             console.log('req.response',(JSON.parse(req.response)));
@@ -250,6 +254,19 @@ export class NewTeamComponent {
         };
 
         req.send();
+    }
+    floorList(selectedLocation): void {
+        // console.log(this.locationListArr);
+        // console.log(selectedLocation);
+        for(var i = 0; i < this.locationListArr.length; i++){
+            if(this.locationListArr[i].id == selectedLocation && this.locationListArr[i].floors[0].floorName.length != 0){
+                //console.log(this.locationListArr[i]);
+                this.floorBol = true;
+                this.floorListArr = this.locationListArr[i].floors;
+            }else{
+                this.floorBol = false;
+            }
+        }
     }
 
     copyEmailId(){

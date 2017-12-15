@@ -10,12 +10,25 @@
   }
 }
 .online-view{
-  color: red;
+  color: rgb(34, 140, 11);
   float: right;
   padding-right: 10px;
 }
 .offline-view{
-  color: black;
+  color: red;
   float: right;
   padding-right: 10px;
+}
+
+.notification-de{
+  background-color:  #f7f9fc; padding: 10px;
+  border-bottom: 1px solid rgb(205, 205, 205);
+  &:hover{
+    background-color: #d6d8db;
+    cursor: pointer;
+  }
+}
+.date-notifi{
+  color: #9999ff;
+  padding-left: 202px;
 }

@@ -25,6 +25,7 @@ export class TeamComponent {
     selected = [];
     rowsNumber: number = 0;
     offsetValue: number = 1;
+    locations: any = [];
     constructor(private router: Router , private route: ActivatedRoute,private sharedDataService: SharedDataService,public snackBar: MdSnackBar) {
         //this.fetch((data) => { this.rows = data; });
         this.newTeam();

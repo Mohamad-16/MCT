@@ -28,20 +28,6 @@
     "formStatus" : "Downloaded"
   },
   {
-    "name": "Joelle Booker",
-    "gender": "female",
-    "id" : "C0013",
-    "contact" : "+61 0263 8829",
-    "primaryParent" : "Linda John",
-    "pContact" : "+40 4654654654",
-    "emergencyContactName" : "Davenport, Thane G.",
-    "emergencyContact" : "+61 9543 9522",
-    "status" : "available",
-    "activeInactive" : "Active",
-    "type" : "Receptionist",
-    "formStatus" : "Inactive"
-  },
-  {
     "name": "Sean Buckner",
     "gender": "female",
     "id" : "C0014",
@@ -93,7 +79,7 @@
   "status" : "available",
   "activeInactive" : "Active",
   "type" : "Receptionist",
-  "formStatus" : "Inactive"
+  "formStatus" : "Downloaded"
 },{
   "name": "Sexton, Barrett V.",
   "gender": "female",

@@ -48,11 +48,22 @@
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label>Location</label>
-                                <select class="form-control" [(ngModel)]="teamdata.location">
+                                <select class="form-control" [(ngModel)]="teamdata.location" (change)="floorList($event.target.value)">
+
                                     <option value="''" selected>Select a location</option>
-                                    <option *ngFor="let lList of locationListArr" [value]="lList.id">{{lList.name}}</option>
+                                    <option *ngFor="let lList of locationListArr" [value]="lList.id" >{{lList.name}}</option>
                                 </select>
                                 <span class="text-danger" *ngIf="errorMap.get('teamLocation')!=null">{{errorMap.get('teamLocation')}}</span>
+                            </div>
+                        </div>
+                        <div class="col-md-4" *ngIf="floorBol">
+                            <div class="form-group">
+                                <label>Floor</label>
+                                <select class="form-control" [(ngModel)]="teamdata.floor">
+                                    <!--<option value="''" selected>Select a floor</option>-->
+                                    <option *ngFor="let lFloor of floorListArr" [value]="lFloor.id">{{lFloor.floorName}}</option>
+                                </select>
+                                <!--<span class="text-danger" *ngIf="errorMap.get('teamLocation')!=null">{{errorMap.get('teamLocation')}}</span>-->
                             </div>
                         </div>
 

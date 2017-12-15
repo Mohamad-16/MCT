@@ -191,6 +191,16 @@
                             <li class="pl7">{{row[list.key]}}</li>
                         </ul>
                     </ng-template>
+                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'formStatus'">
+                        <p class="mtb0 formStatus hidden-content" [ngClass]="row?.formStatus">
+                            {{row[list.key]== "Downloaded"? "Downloaded": "To be downloaded"}}
+                        </p>
+                    </ng-template>
+                    <!--<ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'formStatus'">-->
+                    <!--<p class="mtb0 formStatus Downloaded">-->
+                    <!--Downloaded-->
+                    <!--</p>-->
+                    <!--</ng-template>-->
 
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key != 'activeInactive' &&  list.key != 'status'" >
                         <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
@@ -199,6 +209,12 @@
                         </div>
                     </ng-template>
 
+                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key != 'activeInactive' &&  list.key != 'status' &&  list.key != 'formStatus'" >
+                        <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
+                            <span *ngIf="list.key != 'id'">{{row[list.key]}}</span>
+                            <span *ngIf="list.key == 'id'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>
+                        </div>
+                    </ng-template>
 
                 </ngx-datatable-column>
                 <ngx-datatable-footer>

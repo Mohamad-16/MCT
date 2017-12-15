@@ -102,7 +102,7 @@
   "status" : "available",
   "activeInactive" : "Active",
   "type" : "Receptionist",
-  "formStatus" : "Downloaded1",
+  "formStatus" : "Downloaded",
   "statusView":"Absent"
 },{
   "name": "Justina Lang",

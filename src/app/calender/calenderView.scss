@@ -56,3 +56,9 @@ md-card {
   //-webkit-border-radius: 10px;
   border-radius: 10px;
 }
+
+:host/deep/ .fc-ltr .fc-list-heading-alt{
+  padding-left: 3px;
+  float: left;
+}
+//, .fc-rtl .fc-list-heading-main

@@ -10,7 +10,7 @@
         <md-tab-group (selectChange)="onExprtTabChange()" [(selectedIndex)]="selectedTabIndx">
             <md-tab>
                 <ng-template md-tab-label>
-                    Athlete Details
+                    Staff Details
                 </ng-template>
                 <div class="row pl48 pt75">
                     <div class="col-md-3  downloadOptions" (click)="selectedOption = 1" [ngClass]="selectedOption == 1 ? 'active' : ''">
@@ -46,6 +46,7 @@
                             <md-radio-button class="example-radio-button" *ngFor="let season of downloadOption" name="more_options" [value]="season.value">
                                 {{season.label}}
                             </md-radio-button>
+
                         </md-radio-group>
                     </div>
                 </div>

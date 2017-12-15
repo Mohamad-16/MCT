@@ -188,13 +188,16 @@
                                     <span class="chips">Brisbane</span>
                                     <span class="chips">Melbourne</span>
                                     <span class="chips">Sydney</span> -->
-                                    <span class="chips" [ngClass]="list.active ? 'active' : 'inActive'" *ngFor="let list of list_location" (click)="list.active= !list.active; onChangeValue();">{{list.name}}</span>
+                                    <!---->
+
+                                    <span class="chips" [ngClass]="list.active ? 'active' : 'inActive'" *ngFor="let list of list_location; let i = index;" (click)=" list.active= !list.active;onChangeValue(); selectLocation(list, i);">{{list.name}}</span>
                                 </div>
                             </div>
-                            <div class="col-md-12 pt15">
+                            <div class="col-md-12 pt15" *ngIf="list_floor.length > 0">
 
                                 <p class="font-13 clr-00-Opcty54">Floor</p>
                                 <div class="locationList">
+                                    <!--list.active= !list.active;-->
                                     <span class="chips" [ngClass]="list.active ? 'active' : 'inActive'" *ngFor="let list of list_floor" (click)="list.active= !list.active; onChangeValue();">{{list.name}}</span>
                                 </div>
                             </div>

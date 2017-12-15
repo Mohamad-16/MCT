@@ -13,7 +13,8 @@
   "emergencyContact" : "+40 4654654654",
   "location" : "New South Wales",
   "status" : "ntavail",
-  "activeInactive" : "Inactive"
+  "activeInactive" : "Inactive",
+  "formStatus" : "Inactive"
 }
 ,{
   "name": "Amaya Snyder",
@@ -28,6 +29,7 @@
   "emergencyContact" : "+61 3039 1452",
   "location" : "New South Wales",
   "status" : "ntavail",
+  "formStatus" : "Inactive",
   "activeInactive" : "Inactive"
 },
   {
@@ -43,6 +45,7 @@
     "emergencyContact" : "+40 4654654654",
     "location" : "New South Wales",
     "status" : "ntavail",
+    "formStatus" : "Inactive",
     "activeInactive" : "Inactive"
   },
   {
@@ -58,6 +61,7 @@
     "emergencyContact" : "+40 4654654654",
     "location" : "Queensland",
     "status" : "ntavail",
+    "formStatus" : "Inactive",
     "activeInactive" : "Inactive"
   },{
   "name": "Kareem Z.",
@@ -72,6 +76,7 @@
   "emergencyContact" : "+40 4654654654",
   "location" : "New South Wales",
   "status" : "ntavail",
+  "formStatus" : "Inactive",
   "activeInactive" : "Inactive"
 },
   {
@@ -87,6 +92,7 @@
     "emergencyContact" : "+61 9543 9522",
     "location" : "New South Wales",
     "status" : "ntavail",
+    "formStatus" : "Inactive",
     "activeInactive" : "Inactive"
   },
   {
@@ -102,6 +108,7 @@
     "emergencyContact" : "+40 4654654654",
     "location" : "New South Wales",
     "status" : "ntavail",
+    "formStatus" : "Inactive",
     "activeInactive" : "Inactive"
   }, {
   "name": "Joelle Booker",
@@ -116,6 +123,7 @@
   "emergencyContact" : "+40 4654654654",
   "location" : "VIC",
   "status" : "ntavail",
+  "formStatus" : "Inactive",
   "activeInactive" : "Inactive"
 }
 

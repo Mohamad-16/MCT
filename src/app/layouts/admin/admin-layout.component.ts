@@ -39,6 +39,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   chatBoolean:boolean = false;
   @ViewChild('sidemenu') sidemenu;
   tabMode:string = 'chat';
+  notificationList: any = [];
   constructor(private router: Router, public menuItems: MenuItems, public location: Location, public translate: TranslateService,
               public locationService : LocationService, public locationRefreshService: LocationRefreshService, public chatRefreshService: ChatRefreshService) {
 
@@ -143,6 +144,44 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
               id: "A001",
               imgUrl: "../assets/cheerTribeImages/progImg5.png",
               status : "online"
+          }
+      ]
+      this.notificationList = [
+          {
+              "notification": "Dizzle Michle applied an abscence request on 14 JAN 2018",
+              "createdDate": "07 DEC 2017"
+          },
+          {
+              "notification": "Kathrina Paul injury report has been added",
+              "createdDate": "04 DEC 2017"
+          },
+          {
+              "notification": "Charlotte Mathew applied an absence request",
+              "createdDate": "03 DEC 2017"
+          },
+          {
+              "notification": "New Event - Spirit Festival - Connecticut’s 2-Day cheer & dance Nationals",
+              "createdDate": "29 NOV 2017"
+          },
+          {
+              "notification": "Hi there, we have an mega event at Malaysia. Hope we can make it. Check the below link...",
+              "createdDate": "28 NOV 2017"
+          },
+          {
+              "notification": "Who is the best coach of 2017?.. To Respond to the Poll. Click here...",
+              "createdDate": "27 NOV 2017"
+          },
+          {
+              "notification": "Beat It music has been uploaded",
+              "createdDate": "24 NOV 2017"
+          },
+          {
+              "notification":  "Outlaw's Edge terms and condition document has beed uploaded.",
+              "createdDate": "27 NOV 2017"
+          },
+          {
+              "notification": "Link Shared - Outlaws All Stars (Australia) - Kelly Girls [2016 International Open All Girl 5 Finals]",
+              "createdDate": "27 NOV 2017"
           }
       ]
   }

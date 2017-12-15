@@ -14,6 +14,7 @@
     "status" : "available",
     "activeInactive" : "Active",
     "value": "Belle Lindsay",
+    "formStatus" : "Downloaded",
     "statusView":"Present"
   },
   {
@@ -30,6 +31,7 @@
     "location" : "Queensland",
     "status" : "available",
     "activeInactive" : "Active",
+    "formStatus" : "Downloaded",
     "statusView":"Maybe"
   },
   {
@@ -46,6 +48,7 @@
     "location" : "New South Wales",
     "status" : "available",
     "activeInactive" : "Active",
+    "formStatus" : "Downloaded",
     "statusView":"Present"
   },
   {
@@ -62,6 +65,7 @@
     "location" : "New South Wales",
     "status" : "available",
     "activeInactive" : "Active",
+    "formStatus" : "Downloaded",
     "statusView":"Present"
   },
   {
@@ -78,6 +82,7 @@
     "location" : "VIC",
     "status" : "available",
     "activeInactive" : "Active",
+    "formStatus" : "Downloaded",
     "statusView":"Present"
   },{
   "name": "Cathleen Boyer",
@@ -93,6 +98,7 @@
   "location" : "South Australia",
   "status" : "available",
   "activeInactive" : "Active",
+  "formStatus" : "Downloaded",
   "statusView":"Present"
 },{
   "name": "Guinevere Abbott",
@@ -108,6 +114,7 @@
   "location" : "New South Wales",
   "status" : "available",
   "activeInactive" : "Active",
+  "formStatus" : "Downloaded",
   "statusView":"Present"
 },{
   "name": "Justina Lang",
@@ -123,6 +130,7 @@
   "location" : "Queensland",
   "status" : "available",
   "activeInactive" : "Active",
+  "formStatus" : "Downloaded",
   "statusView":"Present"
 },{
   "name": "Melanie Salinas",
@@ -138,6 +146,7 @@
   "location" : "New South Wales",
   "status" : "available",
   "activeInactive" : "Active",
+  "formStatus" : "Downloaded",
   "statusView":"Present"
 },{
   "name": "Alexis York",
@@ -153,6 +162,7 @@
   "location" : "SA",
   "status" : "available",
   "activeInactive" : "Active",
+  "formStatus" : "Downloaded",
   "statusView":"Absent"
 }
 

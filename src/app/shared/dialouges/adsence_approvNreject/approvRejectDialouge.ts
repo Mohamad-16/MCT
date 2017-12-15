@@ -203,6 +203,10 @@ export class ApprovRejComponent {
         this.dataObj.status = 'pending';
         //this.dialogRef.close();
     }
+    confirm(){
+        console.log(this.groups);
+        this.dialogRef.close();
+    }
     cancel(){
         this.dialogRef.close();
     }

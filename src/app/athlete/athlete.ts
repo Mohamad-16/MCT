@@ -88,15 +88,15 @@ export class AthleteComponent {
                 label: 'Contact',
                 key:'pContact'
             },
-            {
-                label: 'Emg Contact Name',
-                key:'emergencyContactName'
-            },
-
-            {
-                label: 'Emg Contact',
-                key:'emergencyContact'
-            },
+            // {
+            //     label: 'Emg Contact Name',
+            //     key:'emergencyContactName'
+            // },
+            //
+            // {
+            //     label: 'Emg Contact',
+            //     key:'emergencyContact'
+            // },
             {
                 label: 'Location',
                 key:'location'
@@ -110,6 +110,10 @@ export class AthleteComponent {
             {
                 label: 'Active/Inactive',
                 key:'activeInactive'
+            },
+            {
+                label : 'Form status',
+                key:'formStatus'
             }
         ];
         this.columnList = this.globalColumnList
@@ -247,15 +251,15 @@ export class AthleteComponent {
                     label: 'Contact',
                     key:'pContact'
                 },
-                {
-                    label: 'Emg Contact Name',
-                    key:'emergencyContactName'
-                },
-
-                {
-                    label: 'Emg Contact',
-                    key:'emergencyContact'
-                },
+                // {
+                //     label: 'Emg Contact Name',
+                //     key:'emergencyContactName'
+                // },
+                //
+                // {
+                //     label: 'Emg Contact',
+                //     key:'emergencyContact'
+                // },
                 {
                     label: 'Location',
                     key:'location'
@@ -269,6 +273,10 @@ export class AthleteComponent {
                 {
                     label: 'Active/Inactive',
                     key:'activeInactive'
+                },
+                {
+                    label : 'Form status',
+                    key:'formStatus'
                 }
             ];
         }else if(this.selectedTabIndx == 6){

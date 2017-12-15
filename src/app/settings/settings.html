@@ -21,7 +21,7 @@
                             </div>
                         </div>
                         <div class="row" >
-                            <div class="col-md-12">
+                            <div class="col-md-12 height-subcatageries custom_scrol">
                                 <div class="form-group datepicker-component-levReq">
                                     <span class="label-datepicker pull-left">Floor</span>
                                     <br>
@@ -37,6 +37,9 @@
                                     </div>
 
                                 </div>
+
+                            </div>
+                            <div class="col-md-12">
                                 <p class="font-14 clr-primary cursorPt" (click)="newFloor()">+ New Floor</p>
                             </div>
                             <!--<div class="dis-table-cell pt27 plr10">-->
@@ -327,6 +330,9 @@
                                     <span class="text-danger" *ngIf="errorMap.get('yourLink')!=null">{{errorMap.get('yourLink')}}</span>
                                 </div>
                             </div>
+                            <div class="col-md-12">
+                                <md-checkbox mdRipple="false" [(ngModel)]="link_datas.sharedStatus">Share to All Clubs</md-checkbox>
+                            </div>
                         </div>
 
                         <!--<div class="row" *ngIf="!isNewDoc">
@@ -359,9 +365,10 @@
                         </ul>
                     </div>
                 </div>
+
                 <div class="row  custom-height bg-fff" *ngIf="selectedTabIndx == 5">
                     <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
-                        <span class="lineH-2">Location <span *ngIf="category_datas.id"> : # {{category_datas.id}}</span></span>
+                        <span class="lineH-2"><span *ngIf="isNewDoc">New</span> Catogory<span *ngIf="category_datas.id"> : # {{category_datas.id}}</span></span>
                     </div>
                     <div class="col-md-12 ptb15 brdr-btm-black-1">
                         <div class="row ">
@@ -377,7 +384,7 @@
                             <div class="col-md-12">
                                 <span class="label-datepicker pull-left">SubCategory</span>
                             </div>
-                            <div class="col-md-12" style="max-height: 170px; overflow: auto;">
+                            <div class="col-md-12 height-subcatageries custom_scrol" >
                                 <div class="form-group datepicker-component-levReq">
 
                                     <!--<br>-->

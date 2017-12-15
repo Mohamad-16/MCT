@@ -197,7 +197,10 @@ export class DashboardComponent {
     public options: any;
     public dropdownConfiguration: IMultiselectConfig;
     setValueDialogue: any;
-
+    teamList : any;
+    clubList : any;
+    teamFeedshow: boolean = false;
+    clubFeedShow: boolean = false;
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
 
@@ -255,11 +258,53 @@ export class DashboardComponent {
         this.findTime();
         this.onChangeTab();
         // add Active class
-
+        this.teamsList();
 
     }
 
-
+    teamsList(){
+        const req = new XMLHttpRequest();
+        req.open('GET', 'assets/data/teamLists/teamLists.json');
+        req.onload = () => {
+            // cb(JSON.parse(req.response));
+            // if (JSON.parse(req.response).length > 10) {
+            //     this.rowsNumber = 10;
+            // } else {
+            //     this.rowsNumber = JSON.parse(req.response).length;
+            // }
+            console.log(JSON.parse(req.response));
+            this.teamList = JSON.parse(req.response)
+        };
+        req.send();
+    }
+    clubListFun(){
+        const req = new XMLHttpRequest();
+        req.open('GET', 'assets/data/teamLists/teamLists.json');
+        req.onload = () => {
+            // cb(JSON.parse(req.response));
+            // if (JSON.parse(req.response).length > 10) {
+            //     this.rowsNumber = 10;
+            // } else {
+            //     this.rowsNumber = JSON.parse(req.response).length;
+            // }
+            console.log(JSON.parse(req.response));
+            this.clubList = JSON.parse(req.response)
+        };
+        req.send();
+    }
+    selectFilter(value): void{
+        //console.log(value);
+        if(value == "Team Feeds"){
+            this.teamFeedshow = true;
+            this.clubFeedShow = false;
+        }else if (value == 'Club Feeds'){
+            this.teamFeedshow = false;
+            this.clubFeedShow = true;
+        }else{
+            this.teamFeedshow = false;
+            this.clubFeedShow = false;
+        }
+    }
     findTime() {
         this.currentDateTime = new Date();
         var today = new Date()

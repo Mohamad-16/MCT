@@ -116,11 +116,12 @@ export class NewPollComponent {
             {
                 name : '',
                 count : 0
-            },
-            {
-                name : '',
-                count : 0
             }
+            // ,
+            // {
+            //     name : '',
+            //     count : 0
+            // }
 
         ];
         this.urlArr = {

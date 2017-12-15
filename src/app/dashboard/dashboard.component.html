@@ -538,14 +538,35 @@
                                </li>
                                <li class="pl15">
                                        <span class="dis-inline Show label-datepicker font-13 pr10">Show</span>
-                                       <select class="form-control-duplicate dis-inline">
+                                       <select class="form-control-duplicate dis-inline" (change)="selectFilter($event.target.value)">
                                            <option>All Feeds</option>
                                            <option>Club Feeds</option>
                                            <option>Team Feeds</option>
                                            <option>Staff Feeds</option>
                                        </select>
                                </li>
-                               <li class="pl15">
+                               <li class="pl15" *ngIf="clubFeedShow">
+                                   <span class="dis-inline Show label-datepicker font-13 pr10" >Clubs</span>
+                                   <select class="form-control-duplicate dis-inline max-width-120px">
+                                       <!--<option>All Feeds</option>-->
+                                       <!--<option>Club Feeds</option>-->
+                                       <!--<option>Team Feeds</option>-->
+                                       <!--<option>Staff Feeds</option>-->
+                                       <option>All</option>
+                                       <option>Mornington Club</option>
+                                       <option>Bayswater Club</option>
+                                       <!--<option *ngFor="let team of teamList; let i = index;">{{team.name}}</option>-->
+                                   </select>
+                               </li>
+                               <li class="pl15" *ngIf="teamFeedshow">
+                                   <span class="dis-inline Show label-datepicker font-13 pr10" >Team</span>
+                                   <select class="form-control-duplicate dis-inline max-width-120px">
+                                       <option>All</option>
+                                       <option *ngFor="let team of teamList; let i = index;">{{team.name}}</option>
+                                   </select>
+                               </li>
+
+                               <li class="pl15 mr40px">
                                    <span class="dis-inline Show label-datepicker font-13 pr10">Sort by</span>
                                    <select class="form-control-duplicate dis-inline">
                                        <option>Latest First</option>

@@ -120,8 +120,11 @@
         <md-tab-group [selectedIndex]="1" md-stretch-tabs>
           <md-tab>
             <ng-template md-tab-label>Notifications</ng-template>
-            <div class="scroll text-center pos-rel top-50">
-              coming soon...
+            <div class="scroll pos-rel">
+              <div *ngFor="let notification of notificationList; let i = index" class="notification-de">
+                <div >{{notification.notification}}</div>
+                <div class="date-notifi">{{notification.createdDate}}</div>
+              </div>
             </div>
           </md-tab>
         </md-tab-group>

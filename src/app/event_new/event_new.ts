@@ -26,7 +26,7 @@ export class Event_newComponent {
     list_day : any;
     // modified
     list_location: any;
-    list_floor: any;
+    list_floor: any = [];
     //
     docTypes : any = ['pdf' , 'PDF'];
     coverImgTypes :any = ["jpg","gif","bmp","png","jpeg"];
@@ -90,12 +90,11 @@ export class Event_newComponent {
       ];
       //modified
       this.list_location=[
-          {name: 'Mornington Club',active:true}, {name:'Bayswater Club', active:true}
-          // ,{name:'Sydney',active:true}
+          {name: 'Mornington Club',active:true,floors: []}, {name:'Bayswater Club', active:true, floors:[
+              {name: 'Floor 1',active:true}, {name:'Floor 2', active:true},{name: 'Floor 3',active:true}
+          ]}
       ]
-      this.list_floor=[
-          {name: 'Floor 1',active:true}, {name:'Floor 2', active:true},{name: 'Floor 3',active:true}, {name:'Floor 4', active:true}
-      ]
+      //this.list_floor=[]
       this.coverImg = '';
     this.eventData = {
         title : 'United Event',
@@ -391,6 +390,24 @@ export class Event_newComponent {
                 this.myDate1 = this.myDate;
             }
         }
+    }
+
+    /*
+     select the location
+     */
+    selectLocation(list,index){
+        console.log(list);
+        console.log(index);
+        for(let i =0; i<this.list_location.length; i++){
+            console.log(this.list_location[i]);
+            if(index == i){
+                this.list_location[i].active = false;
+            }else{
+                this.list_location[i].active = true;
+            }
+        }
+        this.list_floor = this.list_location[index].floors;
+       // this.list_location = this.list_location;
     }
     /*
       To time
