@@ -313,48 +313,26 @@ export class Event_newComponent {
     this.myaccord_status = [false , false , false];
       this.subTypes = {
           "class":[
-              {
-                  name : "Class1"
-              },
-              {
-                  name : "Class2"
-              },
-              {
-                  name : "Class3"
-              }
+              {"name":"Tumbling"},
+              {"name": "Flyer","optional" : true},
+              {"name": "Stunt Class","optional" : true}
           ],
           "team": [
-              {
-                  name: "Team1"
-              },
-              {
-                  name: "Team2"
-              },
-              {
-                  name: "Team3"
-              }
+              {"name": "Award Nights"},
+              {"name": "Dancing","optional" : true},
+              {"name": "Stunt Class","optional" : true}
           ],
           "social event": [
-              {
-                  name: "Social event1"
-              },
-              {
-                  name: "Social event2"
-              },
-              {
-                  name: "Social event3"
-              }
+              {"name":"Tumbling"},
+              {"name": "Flyer","optional" : true},
+              {"name": "Team Training","optional" : true},
+              {"name": "Award Nights","optional" : true},
+              {"name": "Dancing","optional" : true}
           ],
           "competetition":[
-              {
-                  name: "Competetition1"
-              },
-              {
-                  name: "Competetition2"
-               },
-              {
-                  name: "Competetition3"
-              }
+              {"name":"Tumbling"},
+              {"name": "Flyer","optional" : true},
+              {"name": "Team Training","optional" : true}
          ]
       }
       this.subTypesValue = this.subTypes['team']

@@ -103,6 +103,7 @@ export class AttendanceView implements OnInit{
         req.onload = () => {
             cb(JSON.parse(req.response));
             /* Edited by Hareesh */
+            console.log(JSON.parse(req.response))
             if(JSON.parse(req.response).length > 10){
                 this.rowsNumber = 10;
             }else{
@@ -191,18 +192,19 @@ export class AttendanceView implements OnInit{
             this.rightIcon = true;
         }
         var globalRows = [];
+        console.log(this.rows);
          for(let j = 0 ; j < this.rows.length ; j++) {
-             if(this.rows[j].aryAttendanceList[this.viewValue + 0]){
+             if(this.rows[j].aryAttendanceList[this.viewValue + 0] && (this.rows[j].aryAttendanceList[this.viewValue + 0].date == '24/11/2017' || this.rows[j].aryAttendanceList[this.viewValue + 0].date == '01/12/2017')){
                  this.rows[j].key1 = this.rows[j].aryAttendanceList[this.viewValue + 0].status;
              }else{
                  this.rows[j].key1 = "";
              }
-             if( this.rows[j].aryAttendanceList[this.viewValue + 1]){
+             if( this.rows[j].aryAttendanceList[this.viewValue + 1] && (this.rows[j].aryAttendanceList[this.viewValue + 1].date == '25/11/2017' || this.rows[j].aryAttendanceList[this.viewValue + 1].date == '02/12/2017')){
                  this.rows[j].key2 = this.rows[j].aryAttendanceList[this.viewValue + 1].status;
              }else{
                  this.rows[j].key2 = "";
              }
-             if(this.rows[j].aryAttendanceList[this.viewValue + 2]){
+             if(this.rows[j].aryAttendanceList[this.viewValue + 2] && (this.rows[j].aryAttendanceList[this.viewValue + 2].date == '26/11/2017' || this.rows[j].aryAttendanceList[this.viewValue + 2].date == '03/12/2017')){
                  this.rows[j].key3 = this.rows[j].aryAttendanceList[this.viewValue + 2].status;
              }else{
                  this.rows[j].key3 = "";

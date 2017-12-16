@@ -116,35 +116,36 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     ]
       this.chatList = [
           {
-              name : "Belley Lindsay",
+              name : "Bullets",
               id: "A001",
               imgUrl : "../assets/cheerTribeImages/img.png",
               status : "online"
           },
           {
-              name : "Crosby",
+              name : "Sparks",
               id: "A001",
               imgUrl : '../assets/cheerTribeImages/profImg2.png',
               status : "online"
           },
           {
-              name : "Malone",
+              name : "Jewells",
               id: "A001",
               imgUrl: "../assets/cheerTribeImages/progImg3.png",
-              status : "offline"
-          },
-          {
-              name : "Kareem Z",
-              id: "A001",
-              imgUrl: "../assets/cheerTribeImages/progImg4.png",
-              status : "offline"
-          },
-          {
-              name : "Joelle Booker",
-              id: "A001",
-              imgUrl: "../assets/cheerTribeImages/progImg5.png",
               status : "online"
           }
+          // ,
+          // {
+          //     name : "Kareem Z",
+          //     id: "A001",
+          //     imgUrl: "../assets/cheerTribeImages/progImg4.png",
+          //     status : "offline"
+          // },
+          // {
+          //     name : "Joelle Booker",
+          //     id: "A001",
+          //     imgUrl: "../assets/cheerTribeImages/progImg5.png",
+          //     status : "online"
+          // }
       ]
       this.notificationList = [
           {

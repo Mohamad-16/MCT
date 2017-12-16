@@ -14,6 +14,7 @@ import {MdSnackBar} from '@angular/material';
 
 export class ExportFile  {
     @Input() selectedRecords: any;
+    @Input() menu : any;
     dialogRef: MdDialogRef<JazzDialogComponent>;
     lastCloseResult: string;
     config: MdDialogConfig = {
@@ -39,6 +40,7 @@ export class ExportFile  {
         console.log(this.selectedRecords);
         this.dialogRef = this.dialog.open(JazzDialogComponent, this.config);
         this.dialogRef.componentInstance.selectedTabIndx = this.selectedTabIndx;
+        this.dialogRef.componentInstance.menu = this.menu;
         this.dialogRef.afterClosed().subscribe(result => {
             this.lastCloseResult = result;
             this.dialogRef = null;
@@ -55,22 +57,11 @@ export class ExportFile  {
 export class JazzDialogComponent {
     jazzMessage = 'Jazzy jazz jazz';
     @Input() selectedTabIndx : number;
+    @Input() menu: any;
     selectedForm : string;
     selectedForm1 : string;
-    downloadOption : any = [
-    //     {
-    //     label : 'AASCF Waiver / Medical Release & Appearance Form',
-    //     value : 'appearanceForm'
-    // },
-    //     {
-    //         label : 'AASCF Membership Registration Form',
-    //         value : 'registrationForm'
-    //     }
-        {
-             label : 'Contracts',
-             value : 'appearanceForm'
-         },
-    ];
+    downloadOption : any;
+
     formOption : any = [
         {
             label : 'PDF',
@@ -99,7 +90,41 @@ export class JazzDialogComponent {
         }
     }
 
-    ngOnInit(){ }
+    ngOnInit(){
+        console.log(this.menu);
+        if(this.menu == 'staff'){
+            this.downloadOption  = [
+                //     {
+                //     label : 'AASCF Waiver / Medical Release & Appearance Form',
+                //     value : 'appearanceForm'
+                // },
+                //     {
+                //         label : 'AASCF Membership Registration Form',
+                //         value : 'registrationForm'
+                //     }
+                {
+                    label : 'Contracts',
+                    value : 'appearanceForm'
+                },
+            ];
+        }else if(this.menu == 'athlet'){
+            this.downloadOption  = [
+                {
+                label : 'AASCF Waiver / Medical Release & Appearance Form',
+                value : 'appearanceForm'
+            },
+                {
+                    label : 'AASCF Membership Registration Form',
+                    value : 'registrationForm'
+                }
+            // {
+            //     label : 'Contracts',
+            //     value : 'appearanceForm'
+            // },
+        ];
+        }
+
+    }
 
     downloadFun(){
         this.snackBar.open('File will download soon','', {

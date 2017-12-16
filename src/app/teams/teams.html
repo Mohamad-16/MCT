@@ -15,7 +15,10 @@
                             <button class="exportBtn" (click)="copyEmailId()">Copy Team Emails</button>
                     </div>
                     <div class="col-xs-2 mt15">
-                        <button class="exportBtn" (click)="exportTeams()">Export</button>
+                        <!--<button class="exportBtn" (click)="exportTeams()">Export</button>-->
+                        <exportBtn  [selectedRecords]="selected" [menu]="'team'">
+                            <button class="exportBtn">Export</button>
+                        </exportBtn>
                     </div>
                     <div class="col-xs-4 mt15 srchText">
                         <div class="form-group">

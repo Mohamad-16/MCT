@@ -4,8 +4,7 @@ import {MapService} from '../services/errMapServices/errMapService';
 import {MESSAGES} from "../services/messages/messages.services";
 import {SharedDataService} from "../services/sharedDataService";
 import {MdSnackBar} from '@angular/material';
-
-
+import {JazzDialogComponent} from "../shared/export/exportDialogue";
 @Component({
     selector: 'team',
     templateUrl: './teams.html',

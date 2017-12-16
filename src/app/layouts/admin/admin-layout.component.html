@@ -115,14 +115,16 @@
       <!--</md-tab-group>-->
     <!--</md-sidenav>-->
 
-    <md-sidenav #endTab align="end" class="chat-panel" mode="over" opened="false">
+    <md-sidenav #endTab align="end" class="chat-panel right-side-nav-br-radius" mode="over" opened="false">
       <div *ngIf="tabMode == 'notifi'">
         <md-tab-group [selectedIndex]="1" md-stretch-tabs>
           <md-tab>
             <ng-template md-tab-label>Notifications</ng-template>
             <div class="scroll pos-rel">
-              <div *ngFor="let notification of notificationList; let i = index" class="notification-de">
-                <div >{{notification.notification}}</div>
+              <div *ngFor="let notification of notificationList; let i = index" class="notification-de" style="    border-radius: 10px;
+    padding: 2px;
+    border: 1px solid #d4cece; margin: 2px">
+                <div style="padding: 5px;">{{notification.notification}}</div>
                 <div class="date-notifi">{{notification.createdDate}}</div>
               </div>
             </div>
@@ -137,8 +139,8 @@
               <!--coming soon...-->
               <div class="chat-list-width" *ngFor="let chat of chatList; let i = index" (click)="chatPerson(chat)">
                 <img [src]="chat.imgUrl" width="34" height="34">
-                <span class="pad5">{{chat.name}}</span>
-                <span class="pad5" [ngClass]="chat.status == 'online' ? 'online-view': 'offline-view'">{{chat.status}}</span>
+                <span class="pad10">{{chat.name}}</span>
+                <!--<span class="pad5" [ngClass]="chat.status == 'online' ? 'online-view': 'offline-view'">{{chat.status}}</span>-->
               </div>
             </div>
           </md-tab>

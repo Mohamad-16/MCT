@@ -7,10 +7,13 @@
         </div>
     </div>
     <div class="row mlr0 tab-container ">
-        <md-tab-group (selectChange)="onExprtTabChange()" [(selectedIndex)]="selectedTabIndx">
+        <md-tab-group (selectChange)="onExprtTabChange()" [(selectedIndex)]="selectedTabIndx" *ngIf="menu != 'team'">
             <md-tab>
-                <ng-template md-tab-label>
+                <ng-template md-tab-label *ngIf="menu == 'staff'">
                     Staff Details
+                </ng-template>
+                <ng-template md-tab-label *ngIf="menu == 'athlet'">
+                    Athlete Details
                 </ng-template>
                 <div class="row pl48 pt75">
                     <div class="col-md-3  downloadOptions" (click)="selectedOption = 1" [ngClass]="selectedOption == 1 ? 'active' : ''">
@@ -52,6 +55,35 @@
                 </div>
             </md-tab>
         </md-tab-group>
+        <div class="row mlr0 model-footer-custom" *ngIf="menu != 'team'">
+            <div class="col-md-12 brdr-top-ccc-1 pad15 mlr0">
+                <button class="btn-myCheer-save ptb5 plr25 pull-right" (click)="downloadFun()">{{buttonText}}</button>
+                <button class="btn-myCheer-cancel ptb5 plr25 pull-right mr15" (click)="closeModel()">Cancel</button>
+            </div>
+        </div>
+        <div class="row pl40 pt75" *ngIf="menu == 'team'">
+            <div class="col-md-3  downloadOptions" (click)="selectedOption = 1" [ngClass]="selectedOption == 1 ? 'active' : ''">
+                        <span>
+                            <i class="fa fa-file-pdf-o font-35" aria-hidden="true"></i>
+                        </span>
+                <span class="font-15 mt20">  PDF</span>
+            </div>
+            <div class="col-md-3 col-md-offset-1 downloadOptions" (click)="selectedOption = 2" [ngClass]="selectedOption == 2 ? 'active' : ''">
+                        <span>
+                            <i class="fa fa-file-excel-o font-35" aria-hidden="true"></i>
+                        </span>
+                <span class="font-15 mt20"> Ms Excel</span>
+
+            </div>
+            <div class="col-md-3 col-md-offset-1 downloadOptions " (click)="selectedOption = 3" [ngClass]="selectedOption == 3 ? 'active' : ''">
+                        <span>
+                            <i class="fa fa-line-chart font-35" aria-hidden="true"></i>
+                        </span>
+                <span class="font-15 mt20">
+                            Numbers
+                        </span>
+            </div>
+        </div>
         <div class="row mlr0 model-footer-custom">
             <div class="col-md-12 brdr-top-ccc-1 pad15 mlr0">
                 <button class="btn-myCheer-save ptb5 plr25 pull-right" (click)="downloadFun()">{{buttonText}}</button>

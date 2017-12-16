@@ -60,7 +60,7 @@
                         </div>
                         <div class="col-xs-2 mt15" *ngIf="selectedTabIndx == 7">
                             <div class="row mlr0" >
-                                <button class="exportBtn" [routerLink]="['/newAllergyReport', 'athelete']">+ New Allergy Report</button>
+                                <button class="exportBtn" [routerLink]="['/newAllergyReport', 'athelete']">+  Allergy</button>
                             </div>
                         </div>
                         <div class="col-xs-3 mt15 srchText">
@@ -109,12 +109,12 @@
                             <!--</div>-->
                         <!--</div>-->
                         <div class="col-xs-3 mt15 text-right" *ngIf="selectedTabIndx != 5 && (selectedTabIndx == 1 || selectedTabIndx == 2)">
-                            <!--<exportBtn [selectedRecords]="selected">-->
-                                <!--<button class="exportBtn">Export</button>-->
-                            <!--</exportBtn>-->
-                            <exportBtn_injury [selectedRecords]="selected">
+                            <exportBtn [selectedRecords]="selected" [menu]="'athlet'">
                                 <button class="exportBtn">Export</button>
-                            </exportBtn_injury>
+                            </exportBtn>
+                            <!--<exportBtn_injury [selectedRecords]="selected">-->
+                                <!--<button class="exportBtn">Export</button>-->
+                            <!--</exportBtn_injury>-->
                         </div>
                         <div class="col-xs-2 col-xs-offset-4 mt15 text-right" *ngIf="selectedTabIndx == 5">
                             <exportBtn_injury [selectedRecords]="selected">

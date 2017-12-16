@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import {CoreModule} from '../core.module';
 import { MdIconModule, MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule, MdMenuModule , MdTooltipModule } from '@angular/material';
 import { FlexLayoutModule } from '@angular/flex-layout';
 
@@ -13,6 +14,7 @@ import { TeamRoutes } from './teams.routing';
 @NgModule({
     imports: [
         CommonModule,
+        CoreModule,
         RouterModule.forChild(TeamRoutes),
         MdIconModule,
         MdCardModule,

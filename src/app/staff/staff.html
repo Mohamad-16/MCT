@@ -89,7 +89,7 @@
                             </div>
                         </div>
                         <div class="col-xs-3 mt15 text-right" *ngIf="selectedTabIndx != 5 && (selectedTabIndx == 1 || selectedTabIndx == 2)">
-                            <exportBtn [selectedRecords]="selected">
+                            <exportBtn [selectedRecords]="selected" [menu]="'staff'">
                                 <button class="exportBtn">Export</button>
                             </exportBtn>
                         </div>
