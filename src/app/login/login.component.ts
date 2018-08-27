@@ -22,6 +22,7 @@ export class LoginComponent {
     pass_resetDone: boolean = false;
     public form: FormGroup;
     rememberLogin = false;
+    showLoader = false;
     list: any = {
         status: false
     }
@@ -83,7 +84,7 @@ export class LoginComponent {
                 }
             }
             this.toastr.success('login Successfully');
-            this.router.navigate(['/home']);
+            this.router.navigate(['/changePassword']);
             // this.loginService.checkLogin(obj).subscribe(
             //     data => {
             //         if (data.statusCode == '200') {

@@ -48,6 +48,9 @@ export const MESSAGES = {
         "location_added": "New Location is added successfully",
         "location_updated": "Location is updated successfully",
         "class_added": "New Class is added successfully",
-        "class_updated": "Class is updated successfully"
+        "class_updated": "Class is updated successfully",
+        "NEW_PWD":"New Password is Mandatory",
+        "CONFIRM_PWD":"Confirm Password is Mandatory",
+        "MISMATCH_PWD":"Password din't match"
     }
 }
