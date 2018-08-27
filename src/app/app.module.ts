@@ -8,6 +8,8 @@ import {CoreModule} from 'app/core.module';
 import { TranslateModule, TranslateLoader, TranslateStaticLoader } from 'ng2-translate/ng2-translate';
 import { MaterialModule , MdSelectModule, MdRadioModule, MdCheckboxModule} from '@angular/material';
 import { FlexLayoutModule } from '@angular/flex-layout';
+import{ ToastModule} from 'ng2-toastr/ng2-toastr';
+import {ToastOptions} from 'ng2-toastr';
 
 
 import { AppRoutes } from './app.routing';
@@ -27,11 +29,17 @@ import { LocationService} from "./services/locationService";
 import { LocationRefreshService} from './services/locationRefreshService';
 // import { ChatRefreshService } from "./services/chatRefreshService";
 import {ChatRefreshService} from "./services/chatRefreshService";
-
+import { loginService } from "./services/login.service";
+import { ErrorshowService } from './services/error_show.service';
 export function createTranslateLoader(http: Http) {
   return new TranslateStaticLoader(http, './assets/i18n', '.json');
 }
 
+export class CustomOption extends ToastOptions {
+  animate = 'flyRight'; // you can override any options available
+  newestOnTop = false;
+  showCloseButton = true;
+}
 @NgModule({
   declarations: [
     AppComponent,
@@ -58,13 +66,18 @@ export function createTranslateLoader(http: Http) {
       MdCheckboxModule,
       CoreModule.forRoot(),
       CalendarModule.forRoot(),
+      ToastModule.forRoot()
   ],
   providers: [
       AuthServiceCheck,
       SharedDataService,
       LocationService,
       LocationRefreshService,
-      ChatRefreshService
+      ChatRefreshService,
+      loginService,
+      ErrorshowService,
+      {provide: ToastOptions, useClass: CustomOption},
+
   ],
   entryComponents: [ ],
   bootstrap: [AppComponent]

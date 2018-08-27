@@ -39,6 +39,7 @@ import {NewPollModel , NewPollComponent} from './newPoll/newPollDialogue';
 import {ContenteditableModel} from './shared/contentEditor/contentEditor';
 // import {ChatComponent} from "./shared/chat/chat.componet";
 import {TextareaComponent} from './shared/textarea/textarea.component';
+
 import { ChatApp} from "./shared/chatApp/chatApp";
 //pipes
 import {TimeFormatterPipe} from "./pipes/dateFormette.pipe";

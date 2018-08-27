@@ -30,13 +30,16 @@
         "../node_modules/fullcalendar/dist/fullcalendar.min.css",
         "assets/mycheerTribeIcons/style.css",
         "../node_modules/font-awesome/css/font-awesome.css",
-        "../node_modules/videogular2/fonts/videogular.css"
+        "../node_modules/videogular2/fonts/videogular.css",
+        "../node_modules/ng2-toastr/bundles/ng2-toastr.min.css"
       ],
       "scripts": [
         "../node_modules/jquery/dist/jquery.min.js",
         "../node_modules/moment/min/moment.min.js",
         "../node_modules/hammerjs/hammer.min.js",
-        "../node_modules/chart.js/dist/Chart.bundle.min.js"
+        "../node_modules/chart.js/dist/Chart.bundle.min.js",
+        "../node_modules/ng2-toastr/bundles/ng2-toastr.min.js"
+
       ],
       "environmentSource": "environments/environment.ts",
       "environments": {

@@ -1,16 +1,17 @@
 import { Headers } from '@angular/http';
 
 export  class CommonService {
-    static rootUrl:string = "";
+    static rootUrl:string = "http://192.168.1.28:3000/";
     static cdnUrl:string = "";
 
 
     static noAuthReq(url:string) {
         var headers = new Headers();
         headers.append('Content-Type', 'application/json');
+        headers.append('authorization', 'Basic bWN0YmFzaWMxMjM0OjEyMzQ1QG1jdA==');
         return {
             url: this.rootUrl + url,
-            headers: headers,
+            headers: headers
         }
     }
 

@@ -5,13 +5,17 @@ import {CommonService} from './commonService'
 
 @Injectable()
 
-export class AccountService {
-
+export class loginService {
     constructor(private http:Http) { }
-
-    loginService(data) {
-        var respData = CommonService.noAuthReq('account/login');
+    checkLogin(data) {
+        var respData = CommonService.noAuthReq('web/api/admin/login');
         return this.http.post(respData.url, data, {headers: respData.headers}).map(res => res.json())
+
+    }
+    logoutService() {
+        // var respData = CommonService.noAuthReq('web/api/admin/login');
+        // return this.http.post(respData.url, data, {headers: respData.headers}).map(res => res.json())
+        // return ({'statusCode:200' , 'message':'LogoutSuccessfully'});
 
     }
 }
