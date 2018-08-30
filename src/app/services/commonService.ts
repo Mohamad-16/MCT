@@ -1,7 +1,7 @@
 import { Headers } from '@angular/http';
 
 export  class CommonService {
-    static rootUrl:string = "https://api.qa.mycheertribe.com.au/";
+    static rootUrl:string = "http://106.51.3.44:3000/";
     static cdnUrl:string = "";
 
 

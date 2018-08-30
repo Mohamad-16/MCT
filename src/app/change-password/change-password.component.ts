@@ -35,10 +35,28 @@ export class ChangePasswordComponent implements OnInit {
     });
   }
   changePwordFn() {
-    if (this.validateLogin(0)) {
+    if (this.validateLogout(0)) {
+      let obj = {
+        "password": this.changePassword.newPword
+      }
+      this.loginService.changePasswod(obj).subscribe(
+        data => {
+          if (data.statusCode == '200') {
+            localStorage.clear();
+            this.toastr.success(data.result);
+            this.router.navigate(['/login']);
+          }
+        },
+        err => {
+          let showerror = JSON.parse(err._body);
+          this.ErrorshowService.Showerror(showerror);
+        },
+      );
     }
   }
-  validateLogin(validateCode: number) {
+  validateLogout(validateCode: number) {
+    var strongRegex = new RegExp("^(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#\$%\^&\*])(?=.{7,})");
+
     if (validateCode == 0) {
       this.errorMap = new MapService();
     }
@@ -46,30 +64,30 @@ export class ChangePasswordComponent implements OnInit {
       if (this.changePassword.newPword == undefined
         || this.changePassword.newPword == null
         || this.changePassword.newPword == "") {
-        this.errorMap.put("newPword", MESSAGES.msg["NEW_PWD"]);
+        this.errorMap.put("pwd", MESSAGES.msg["NEW_PWD"]);
       } else {
-        this.errorMap.remove('newPword');
+        var regexp = new RegExp(REGEX.password);
+        if (!regexp.test(this.changePassword.newPword)) {
+          this.errorMap.put("pwd", MESSAGES.msg["InvalidPwd"]);
+        } else {
+          this.errorMap.remove("pwd");
+        }
       }
     }
+
     if (validateCode == 0 || validateCode == 2) {
       if (this.changePassword.confirmPword == undefined
         || this.changePassword.confirmPword == null
         || this.changePassword.confirmPword == "") {
-        this.errorMap.remove("notmatchpwd");
-        this.errorMap.put("confirmpwd", MESSAGES.msg["CONFIRM_PWD"]);
+        this.errorMap.put("rpwd", MESSAGES.msg["CONFIRM_PWD"]);
+      } else if (this.changePassword.newPword != this.changePassword.confirmPword) {
+        this.errorMap.put("rpwd", MESSAGES.msg["MISMATCH_PWD"]);
       } else {
-        this.errorMap.remove("confirmpwd");
-      }
-    }
-    if (validateCode == 0 || validateCode == 2) {
-      if (this.changePassword.confirmPword !== undefined
-        || this.changePassword.confirmPword !== null
-        || this.changePassword.confirmPword !== "") {
-        if (this.changePassword.newPword !== this.changePassword.confirmPword) {
-          this.errorMap.remove("confirmpwd");
-          this.errorMap.put("notmatchpwd", MESSAGES.msg["MISMATCH_PWD"]);
+        var regexp = new RegExp(REGEX.password);
+        if (!regexp.test(this.changePassword.confirmPword)) {
+          this.errorMap.put("rpwd", MESSAGES.msg["InvalidPwd"]);
         } else {
-          this.errorMap.remove("notmatchpwd");
+          this.errorMap.remove("rpwd");
         }
       }
     }

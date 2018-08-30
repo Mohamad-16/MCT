@@ -51,6 +51,7 @@ export const MESSAGES = {
         "class_updated": "Class is updated successfully",
         "NEW_PWD":"New Password is Mandatory",
         "CONFIRM_PWD":"Confirm Password is Mandatory",
-        "MISMATCH_PWD":"Password din't match"
+        "MISMATCH_PWD":"Password din't match",
+        "InvalidPwd":"Password not match our requirement"
     }
 }
