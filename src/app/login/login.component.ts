@@ -92,8 +92,6 @@ export class LoginComponent {
                         } else {
                             this.router.navigate(['/home']);
                         }
-                        
-
                     }
                 },
                 err => {

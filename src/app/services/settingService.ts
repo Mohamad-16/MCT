@@ -1,40 +1,44 @@
-import {Injectable} from '@angular/core';
-import {Http, Response} from '@angular/http';
-import {Observable} from 'rxjs/Rx';
-import {CommonService} from './commonService'
+import { Injectable } from '@angular/core';
+import { Http, Response } from '@angular/http';
+import { Observable } from 'rxjs/Rx';
+import { CommonService } from './commonService'
 
 @Injectable()
 
 export class SettingService {
 
-    constructor(private http:Http) { }
+    constructor(private http: Http) { }
 
-    getLocation(data) {
-        var respData = CommonService.noAuthReq('account/login');
-        return this.http.post(respData.url, data, {headers: respData.headers}).map(res => res.json())
+    getLocationList() {
+        var respData = CommonService.authReq('web/api/settings/locations');
+        return this.http.get(respData.url, { headers: respData.headers }).map(res => res.json())
     }
-    getDocument(data) {
-        var respData = CommonService.noAuthReq('account/login');
-        return this.http.post(respData.url, data, {headers: respData.headers}).map(res => res.json())
+    locationCreate(data) {
+        var respData = CommonService.authReq('web/api/settings/locations');
+        return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
+    }
+    updateLocation(data) {
+        var respData = CommonService.authReq('web/api/settings/locations');
+        return this.http.put(respData.url, data, { headers: respData.headers }).map(res => res.json())
     }
     getMusic(data) {
         var respData = CommonService.noAuthReq('account/login');
-        return this.http.post(respData.url, data, {headers: respData.headers}).map(res => res.json())
+        return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
     }
     getClubInfo(data) {
         var respData = CommonService.noAuthReq('account/login');
-        return this.http.post(respData.url, data, {headers: respData.headers}).map(res => res.json())
+        return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
     }
-    UpdateClubInfo (data) {
+    UpdateClubInfo(data) {
         var respData = CommonService.noAuthReq('account/login');
-        return this.http.put(respData.url, data, {headers: respData.headers}).map(res => res.json())
+        return this.http.put(respData.url, data, { headers: respData.headers }).map(res => res.json())
     }
     getLinks(data) {
         var respData = CommonService.noAuthReq('account/login');
-        return this.http.post(respData.url, data, {headers: respData.headers}).map(res => res.json())
+        return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
     }
     getCalenderSetting(data) {
         var respData = CommonService.noAuthReq('account/login');
-        return this.http.post(respData.url, data, {headers: respData.headers}).map(res => res.json())
+        return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
     }
 }

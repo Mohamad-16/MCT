@@ -15,7 +15,7 @@
                             <div class="col-md-12 ">
                                 <div class="form-group">
                                     <label>Name</label>
-                                    <input type="text" class="form-control" [(ngModel)]="location_datas.name">
+                                    <input type="text" class="form-control" [(ngModel)]="location_datas.name" (blur)="checklength($event,location_datas)">
                                     <span class="text-danger" *ngIf="errorMap.get('locationName')!=null">{{errorMap.get('locationName')}}</span>
                                 </div>
                             </div>
@@ -27,14 +27,17 @@
                                     <br>
                                     <div class="row pb5" *ngFor="let floor of location_datas.floors; let i = index;">
                                         <div class="col-md-11">
-                                            <input type="text" [(ngModel)]="floor.floorName"class="form-control">
+                                            <input type="text" [(ngModel)]="floor.name"class="form-control" (blur)="checklength($event,floor)">
                                         </div>
-                                        <div class="col-md-1 pt5 mar-left-22px" *ngIf="floor.optional">
-                                            <span class="cursorPt" (click)="removeFloor(i)">
+                                        <div class="col-md-1 pt5 mar-left-22px" >
+                                            <span class="cursorPt" (click)="removeFloor(floor,i)">
                                                 <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"></i>
                                             </span>
                                         </div>
+                                        <span class="text-danger" *ngIf="floor.error">{{floor.error}}</span>
+
                                     </div>
+                                    <span class="text-danger" *ngIf="errorMap.get('floorName')!=null">{{errorMap.get('floorName')}}</span>
 
                                 </div>
 
@@ -48,7 +51,7 @@
                                 <!--</span>-->
                             <!--</div>-->
                         </div>
-                        <div class="row">
+                        <!-- <div class="row">
                             <div class="col-md-6" *ngIf="!isNewDoc">
                                 <div class="form-group datepicker-component-levReq">
                                     <span class="label-datepicker pull-left">Created On</span>
@@ -58,7 +61,7 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </div> -->
                     </div>
                     <div class="col-md-12 ptb15 brdr-btm-black-1">
                         <ul class="li-inline pull-right mb0">
@@ -71,7 +74,7 @@
                                 <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25 " (click)="cancelfun(); closeRightNav()">Cancel</button>
                             </li>
                             <li>
-                                <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15" (click)="savefun()">Save</button>
+                                <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15" (click)="savefun()">{{!location_datas.id?'Save':'Update'}}</button>
                             </li>
                         </ul>
                     </div>
@@ -486,31 +489,15 @@
                                 <!--<input type="text"   class="form-control dark_input" placeholder="Search" />-->
                             <!--</div>-->
                             <!--Modified  Inputbox and add search button-->
-                            <div class="form-inline form-group" *ngIf="selectedTabIndx != 3">
-                                <!-- || selectedTabIndx == 0 -->
-                               <!-- <md-icon role="img" class="material-icons mat-icon" aria-label="search">search</md-icon>
-                                <input type="text"   class="form-control dark_input" placeholder="Search" /> -->
+                            <div class="form-inline form-group" *ngIf="selectedTabIndx != 0">
                                 <input type="text" class="form-control search-width" [placeholder]="placeholder[selectedTabIndx]" >
                                 <button class="exportBtn">Search</button>
                             </div>
+                            <div class="form-inline form-group" *ngIf="selectedTabIndx == 0">
+                                <input type="text" class="form-control search-width" (keyup)="updateFilter($event)" [placeholder]="placeholder[selectedTabIndx]" >
+                                <button class="exportBtn">Search</button>
+                            </div>
                         </div>
-                        <!-- Modified show the tab in 3 (location, Music, Documents)-->
-                        <!--<div class="col-xs-6 mt15 srchText" *ngIf="selectedTabIndx != 4 ">-->
-                            <!--<div class="form-group" *ngIf="selectedTabIndx != 4 ">-->
-                                <!--&lt;!&ndash; && selectedTabIndx != 0 &ndash;&gt;-->
-                                <!--<md-icon role="img" class="material-icons mat-icon" aria-label="search">search</md-icon>-->
-                                <!--<input type="text"   class="form-control dark_input" placeholder="Search" />-->
-                            <!--</div>-->
-                            <!--&lt;!&ndash;Modified  Inputbox and add search button&ndash;&gt;-->
-                            <!--<div class="form-inline form-group" *ngIf="selectedTabIndx == 4">-->
-                                <!--&lt;!&ndash; || selectedTabIndx == 0 &ndash;&gt;-->
-                                <!--&lt;!&ndash; <md-icon role="img" class="material-icons mat-icon" aria-label="search">search</md-icon>-->
-                                 <!--<input type="text"   class="form-control dark_input" placeholder="Search" /> &ndash;&gt;-->
-                                <!--<input type="text" class="form-control search-width" placeholder="Type Link" >-->
-                                <!--<button class="exportBtn">SEARCH</button>-->
-                            <!--</div>-->
-                        <!--</div>-->
-
                         <div class="col-xs-5 mt15">
                             <div class="row mlr0" align="right">
                                 <confirmDelete (emitFun)="deleteAll($event, res)" [arrIndex]="0+0">
@@ -525,22 +512,6 @@
                                 <button class="exportBtn" *ngIf="selectedTabIndx == 5" (click)="toShowRightContainer('new')">New Category</button>
                             </div>
                         </div>
-                        <!-- Modified show the tab in 3 (location, Music, Documents)-->
-                        <!--<div class="col-xs-6 mt15" *ngIf="selectedTabIndx != 4 ">-->
-                            <!--<div class="row mlr0" align="right">-->
-
-                                <!--<button class="exportBtn" *ngIf="selectedTabIndx == 1" (click)="toShowRightContainer('new')">+ New Document</button>-->
-                                <!--<button class="exportBtn" *ngIf="selectedTabIndx == 2" (click)="toShowRightContainer('new')">+ New Music</button>-->
-                                <!--<confirmDelete (emitFun)="deleteAll($event, res)" [arrIndex]="0+0">-->
-                                    <!--<button class="exportBtn" *ngIf="selectedTabIndx == 4 ">DELETE ALL</button>-->
-                                    <!--&lt;!&ndash;|| selectedTabIndx == 0 &ndash;&gt;-->
-                                <!--</confirmDelete>-->
-                                <!--&lt;!&ndash;<button class="exportBtn" *ngIf="selectedTabIndx == 4">DELETE ALL</button> &lt;!&ndash;(click)="toShowRightContainer('new')"&ndash;&gt;&ndash;&gt;-->
-                                <!--<button class="exportBtn" *ngIf="selectedTabIndx == 0" (click)="toShowRightContainer('new')">+NEW LOCATION</button>-->
-                                <!--<button class="exportBtn" *ngIf="selectedTabIndx == 4" (click)="toShowRightContainer('new')">NEW LINK</button>-->
-                            <!--</div>-->
-                        <!--</div>-->
-
                     </div>
                 </div>
                 <div class="col-md-12 plr0" *ngIf="selectedTabIndx != 3">
@@ -558,43 +529,9 @@
                             (select)='onSelect($event)'
                             (activate)="onActivate($event)"
                             (page)="onChange($event)"
-
                     >
                         <ngx-datatable-row-detail [rowHeight]="'auto'" #myDetailRow (toggle)="onDetailToggle($event)">
                             <ng-template let-row="row" let-expanded="expanded" ngx-datatable-row-detail-template>
-                                <!--<div class="subtitle-value" *ngFor="let subCat of row.subClasses; let i = index">-->
-                                    <!--<div class="col-md-3 col-md-offset-2 pad-15-36 font-12">-->
-                                       <!--{{subCat.name}}-->
-                                    <!--</div>-->
-                                    <!--<div class="col-md-1 col-md-offset-4 pt15">-->
-                                        <!--&lt;!&ndash;(emitFun)="deleteAction($event, res)" [arrIndex]="row['setindex']"&ndash;&gt;-->
-                                        <!--<confirmDelete (emitFun)="deleteSubCategory($event, res, row, subCat, i)" [arrIndex]="row['setindex']">-->
-                                            <!--<span class="glyphicon glyphicon-trash" aria-hidden="true"></span>-->
-                                        <!--</confirmDelete>-->
-                                    <!--</div>-->
-                                <!--</div>-->
-                                <!-- max-width: 81%;width: 72%;-->
-                                <!--<div style="border-radius: 8px; background-color: #9999ff">-->
-                                    <!--<table class="table" style="border: 1px solid #efe7e7;  border-radius: 5px;">-->
-                                    <!--<thead style="border-color: #9999ff;height: 15px; color: #ffffff; background-color: #9999ff; border-radius: 5px;">-->
-                                    <!--<tr>-->
-                                        <!--<th>Sub Category</th>-->
-                                        <!--<th>Action</th>-->
-                                    <!--</tr>-->
-                                    <!--</thead>-->
-                                    <!--<tbody>-->
-                                    <!--<tr *ngFor="let subCat of row.subClasses; let i = index">-->
-                                        <!--<td>{{subCat.name}}</td>-->
-                                        <!--<td class="align-center">-->
-                                            <!--<confirmDelete (emitFun)="deleteSubCategory($event, res, row, subCat, i)" [arrIndex]="row['setindex']">-->
-                                                <!--<span class="glyphicon glyphicon-trash" aria-hidden="true"></span>-->
-                                            <!--</confirmDelete>-->
-                                        <!--</td>-->
-                                    <!--</tr>-->
-                                    <!--</tbody>-->
-                                <!--</table>-->
-                                <!--</div>-->
-
                                 <div class="width-75p ml7p">
                                     <div class="container width-95p mt10">
                                         <table class="contact-table table table-curved table-striped">
@@ -613,11 +550,8 @@
                                         </table>
                                     </div>
                                 </div>
-
-
                             </ng-template>
                         </ngx-datatable-row-detail>
-
                         <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 200" [ngClass]="list.deleteAction? float-right : false" *ngFor="let list of columnList"  [resizeable]="false" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)">
                             <!-- Modified -->
                             <ng-template ngx-datatable-header-template let-value="value" let-allRowsSelected="allRowsSelected" let-selectFn="selectFn" *ngIf=" list?.key == 'checkbox'">
@@ -736,7 +670,6 @@
                                 </datatable-pager>
                             </ng-template>
                         </ngx-datatable-footer>
-
                     </ngx-datatable>
                 </div>
                 <div class="col-md-12 plr0 custom-frm-control bg-fff-6" *ngIf="selectedTabIndx == 3">
@@ -847,230 +780,7 @@
                     </div>
                 </div>
             </div>
-           <!-- <div class="col-md-6 pr0 custom-frm-control">
-                <div class="row mlr0 brdr-ccc-1 custom-height" *ngIf="selectedTabIndx == 0 && openRightContainer">
-                   &lt;!&ndash; [@doAnimation]='state'&ndash;&gt;
-                    <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
-                        <span class="lineH-2">Location <span *ngIf="location_datas.id"> : # {{location_datas.id}}</span></span>
-                        <span class="pull-right">
-                             <confirmDelete (emitFun)="deleteAction($event, res)" [arrIndex]="cIndex+1" *ngIf="!isNewDoc">
-                                <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Delete</button>
-                            </confirmDelete>
-                             <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25 " (click)="cancelfun()">Cancel</button>
-                            <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15" (click)="savefun()">Save</button>
-                        </span>
-                    </div>
-                    <div class="col-md-12 ptb35">
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label>Name</label>
-                                    <input type="text" class="form-control" [(ngModel)]="location_datas.name">
-                                    <span class="text-danger" *ngIf="errorMap.get('locationName')!=null">{{errorMap.get('locationName')}}</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row" *ngIf="!isNewDoc">
-                            <div class="col-md-6">
-                                <div class="form-group datepicker-component-levReq">
-                                    <span class="label-datepicker pull-left">Created On</span>
-                                    <br>
-                                    <div class="dtePickAndIcon">
-                                        <material-datepicker [(date)]="location_datas.cDate"  [placeholder] = "''"></material-datepicker>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div >
-                <div class="row mlr0 brdr-ccc-1 custom-height" *ngIf="selectedTabIndx == 1 && openRightContainer">
-                   &lt;!&ndash; [@doAnimation]='state'&ndash;&gt;
-                    <span *ngIf="!isNewDoc">
-                    <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
-                        <span class="lineH-2">Details <span *ngIf="document_datas.id"> : # {{document_datas.id}}</span></span>
-                        <span class="pull-right">
-                            <confirmDelete (emitFun)="deleteAction($event, res)" [arrIndex]="cIndex+1">
-                                <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Delete</button>
-                            </confirmDelete>
-                            <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25" (click)="cancelfun()">Cancel</button>
-                            <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15" (click)="savefun()">Save</button>
-                        </span>
-                    </div>
-                    <div class="col-md-12 ptb35">
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label>Name</label>
-                                    <input type="text" class="form-control" [(ngModel)]="document_datas.fileName">
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <md-checkbox mdRipple="false" [(ngModel)]="document_datas.sharedStatus">Share it to Club</md-checkbox>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group datepicker-component-levReq">
-                                    <span class="label-datepicker pull-left">Uploaded On</span>
-                                    <br>
-                                    <div class="dtePickAndIcon">
-                                        <material-datepicker [(date)]="document_datas.cDate" (onSelect)="dateFilter('toDte')" [placeholder] = "''"></material-datepicker>
-                                        &lt;!&ndash; <span class="miconcalender1 datePickerIcon"></span>&ndash;&gt;
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                        </span>
-                    <span *ngIf="isNewDoc">
-                    <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
-                        <span class="lineH-2">New Document</span>
-                        <span class="pull-right">
-                             <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25" (click)="cancelfun()">Cancel</button>
-                            <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15" (click)="savefun()">Save</button>
-                        </span>
-                    </div>
-                    <div class="col-md-12">
-                        <div class="row">
-                            <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="fileTypes_doc">
-                                <button class="font-13 btn-primaryClr btn-basic mtb13 ptb5  plr25 mlr15">+ Upload Files</button>
-                            </fileUpload1>
-                            <span class="clr-00-Opcty5 font-13">Please Upload your documents only in the format of PDF, DOC.</span>
-                            <span class="text-danger dis-block pl15 pt10" *ngIf="errorMap.get('emptyArr')!=null">{{errorMap.get('emptyArr')}}</span>
-                        </div>
-                        <div class="row">
-                            <ngx-datatable
-                                    class="material"
-                                    [rows]="rowList_musicDoc"
-                                    [columnMode]="'force'"
-                                    [headerHeight]="50"
-                                    [footerHeight]="50"
-                                    [rowHeight]="'auto'"
-                                    [limit]="5"
-                                    [offset]="currentPage"
-                                    (select)='onSelect($event)'
-                            >
-                                <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList_musicDoc, let rowIndex = index"  [resizeable]="false" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)">
-
-                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key != 'deleteAction' && list?.key != 'sharedStatus'">
-                                        <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
-                                            <span *ngIf="list.key != 'id'">{{row[list.key]}}</span>
-                                            <span *ngIf="list.key == 'id'" class="link-click" (click)="toShowRightContainer(row , row['setindex'])">{{row[list.key]}}</span>
-                                        </div>
-                                    </ng-template>
-                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'deleteAction'">
-                                        <div class="dlteIcon txtCenter" aria-hidden="true">
-                                            <confirmDelete (emitFun)="delete_musicDoc($event, res)" [arrIndex]="row['setindex']">
-                                                <span class="micondelete"></span>
-                                            </confirmDelete>
-                                        </div>
-                                    </ng-template>
-
-                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'sharedStatus'">
-                                        <md-checkbox class="example-margin" [(ngModel)]="row['sharedStatus']"></md-checkbox>
-                                    </ng-template>
-
-                                </ngx-datatable-column>
-                            </ngx-datatable>
-                        </div>
-                    </div>
-                        </span>
-                </div>
-                <div class="row mlr0 brdr-ccc-1 custom-height" *ngIf="selectedTabIndx == 2 && openRightContainer">
-                    &lt;!&ndash; [@doAnimation]='state'&ndash;&gt;
-                    <span *ngIf="!isNewDoc">
-                        <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
-                            <span class="lineH-2">Details  <span *ngIf="music_datas.id"> : # {{music_datas.id}}</span></span>
-                        <span class="pull-right">
-                            <confirmDelete (emitFun)="deleteAction($event, res)" [arrIndex]="cIndex+1">
-                                <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Delete</button>
-                            </confirmDelete>
-                             <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25" (click)="cancelfun()">Cancel</button>
-                            <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15" (click)="savefun()">Save</button>
-                        </span>
-                        </div>
-                        <div class="col-md-12 ptb35">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Name</label>
-                                        <input type="text" class="form-control" [(ngModel)]="music_datas.fileName">
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <md-checkbox mdRipple="false" [(ngModel)]="music_datas.sharedStatus">Share it to Club</md-checkbox>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group datepicker-component-levReq">
-                                        <span class="label-datepicker pull-left">Uploaded On</span>
-                                        <br>
-                                        <div class="dtePickAndIcon">
-                                            <material-datepicker [(date)]="music_datas.cDate" (onSelect)="dateFilter('toDte')" [placeholder] = "''"></material-datepicker>
-                                            &lt;!&ndash; <span class="miconcalender1 datePickerIcon"></span>&ndash;&gt;
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </span>
-                    <span *ngIf="isNewDoc">
-                        <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
-                        <span class="lineH-2">New Document</span>
-                        <span class="pull-right">
-                             <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25" (click)="cancelfun()">Cancel</button>
-                            <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15" (click)="savefun()">Save</button>
-                        </span>
-                    </div>
-                    <div class="col-md-12">
-                        <div class="row">
-                            <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="fileTypes_music">
-                                <button class="font-13 btn-primaryClr btn-basic mtb13 ptb5  plr25 mlr15">+ Upload Files</button>
-                            </fileUpload1>
-                            <span class="clr-00-Opcty5 font-13">Please Upload your music only in the format of mp3.</span>
-                            <span class="text-danger dis-block pl15 pt10" *ngIf="errorMap.get('emptyArr')!=null">{{errorMap.get('emptyArr')}}</span>
-                        </div>
-                        <div class="row">
-                            <ngx-datatable
-                                    class="material"
-                                    [rows]="rowList_musicDoc"
-                                    [columnMode]="'force'"
-                                    [headerHeight]="50"
-                                    [footerHeight]="50"
-                                    [rowHeight]="'auto'"
-                                    [limit]="5"
-                            >
-                                <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList_musicDoc; let rowIndex = index"  [resizeable]="false" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)">
-
-                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key != 'deleteAction' && list?.key != 'sharedStatus'">
-                                        <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
-                                            <span *ngIf="list.key != 'id'">{{row[list.key]}}</span>
-                                            <span *ngIf="list.key == 'id'" class="link-click" (click)="toShowRightContainer(row , row['setindex'])">{{row[list.key]}}</span>
-                                        </div>
-                                    </ng-template>
-                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'deleteAction'">
-                                        <div class="dlteIcon txtCenter" aria-hidden="true">
-                                            <confirmDelete (emitFun)="delete_musicDoc($event, res)" [arrIndex]="row['setindex']">
-                                                <span class="micondelete"></span>
-                                            </confirmDelete>
-                                        </div>
-                                    </ng-template>
-
-                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'sharedStatus'">
-                                        <md-radio-group class="example-radio-group">
-                                            <md-radio-button class="example-radio-button">ss
-                                            </md-radio-button>
-                                        </md-radio-group>
-                                    </ng-template>
-
-                                </ngx-datatable-column>
-                            </ngx-datatable>
-                        </div>
-                    </div>
-                    </span>
-                </div >
-            </div>-->
+        
         </div>
 
     </div>

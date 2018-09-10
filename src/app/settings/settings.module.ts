@@ -12,6 +12,7 @@ import { SettingRoutes } from './seeting.routing';
 //window['CKEDITOR_BASEPATH'] = '//cdn.ckeditor.com/4.6.0/full/'
 //import { CKEditorModule } from 'ng2-ckeditor';
 import { QuillEditorModule } from 'ngx-quill-editor';
+import { FilterPipe} from '../pipes/search-filter.pipe'
 
 @NgModule({
     imports: [
@@ -32,7 +33,7 @@ import { QuillEditorModule } from 'ngx-quill-editor';
         MdCheckboxModule,
         QuillEditorModule
     ],
-    declarations: [ SettingComponent ]
+    declarations: [ SettingComponent,FilterPipe ]
 })
 
 export class SettingModule {}

@@ -52,6 +52,7 @@ export const MESSAGES = {
         "NEW_PWD":"New Password is Mandatory",
         "CONFIRM_PWD":"Confirm Password is Mandatory",
         "MISMATCH_PWD":"Password din't match",
-        "InvalidPwd":"Password not match our requirement"
+        "InvalidPwd":"Password not match our requirement",
+        "Floor_required":"Atlease one floor should be add"
     }
 }

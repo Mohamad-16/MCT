@@ -48,7 +48,7 @@ export class ErrorshowService {
             // );
         } else {
             // localStorage.clear();
-            this.toastr.error(errorObj.error.message, '');
+            this.toastr.error(errorObj.error, '');
         }
 
 
