@@ -24,7 +24,7 @@ pipeline {
 
             steps {
                 script {
-                    app = docker.build("mct/webapp")
+                    app = docker.build("mct/webapp","-f Dockerfile-qa ./dockerfiles")
                 }
             }
         }
@@ -58,7 +58,7 @@ pipeline {
             steps {
                 script {
                     sh 'ssh appzuser@api.qa.mycheertribe.com.au bash /home/appzuser/apps/webapp/deploy.sh'
-                    sh 'echo "done deployed in dev remote"'
+                    sh 'echo "done deployed in qa remote"'
                 }
             }
         }
