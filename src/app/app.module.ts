@@ -26,6 +26,7 @@ import { LocationRefreshService} from './services/locationRefreshService';
 import {ChatRefreshService} from "./services/chatRefreshService";
 import { loginService } from "./services/login.service";
 import { SettingService } from './services/settingService';
+import { TeamService } from './services/team.service';
 import { ErrorshowService } from './services/error_show.service';
 export function createTranslateLoader(http: Http) {
   return new TranslateStaticLoader(http, './assets/i18n', '.json');
@@ -74,6 +75,7 @@ export class CustomOption extends ToastOptions {
       loginService,
       ErrorshowService,
       SettingService,
+      TeamService,
       {provide: ToastOptions, useClass: CustomOption},
   ],
   entryComponents: [ ],

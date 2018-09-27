@@ -15,7 +15,8 @@
                             </confirmDelete>
                         </li>
                         <li class="dis-inline-blk pr15"><button class="btn-gen font-13 plr40 ptb5 btn-basic brdr-rds-15 btn-noclr" (click)="cancelFun()">Cancel</button></li>
-                        <li class="dis-inline-blk"><button class=" font-13 btn-primaryClr btn-basic plr40 ptb5" (click)="saveTeam()">save</button></li>
+                    <li class="dis-inline-blk"><button class=" font-13 btn-primaryClr btn-basic plr40 ptb5" (click)="saveTeam()" *ngIf="!param.teamlId" >save</button></li>
+                        <li class="dis-inline-blk"><button class=" font-13 btn-primaryClr btn-basic plr40 ptb5" (click)="updateTeam()" *ngIf="param.teamlId">Update</button></li>
                     </ul>
                 </div>
             </div>
@@ -56,12 +57,12 @@
                                 <span class="text-danger" *ngIf="errorMap.get('teamLocation')!=null">{{errorMap.get('teamLocation')}}</span>
                             </div>
                         </div>
-                        <div class="col-md-4" *ngIf="floorBol">
+                        <div class="col-md-4" *ngIf="floorListArr.length>0">
                             <div class="form-group">
                                 <label>Floor</label>
                                 <select class="form-control" [(ngModel)]="teamdata.floor">
                                     <!--<option value="''" selected>Select a floor</option>-->
-                                    <option *ngFor="let lFloor of floorListArr" [value]="lFloor.id">{{lFloor.floorName}}</option>
+                                    <option *ngFor="let lFloor of floorListArr" [value]="lFloor.id">{{lFloor.name}}</option>
                                 </select>
                                 <!--<span class="text-danger" *ngIf="errorMap.get('teamLocation')!=null">{{errorMap.get('teamLocation')}}</span>-->
                             </div>

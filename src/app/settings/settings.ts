@@ -1288,7 +1288,8 @@ export class SettingComponent {
         This function is validate the entering new value and editing value in table
         user Services - MapService, MESSAGES
      */
-    validations(vCode) {
+    
+     validations(vCode) {
         this.errorMap = new MapService();
         console.log('this.isNewDoc', this.isNewDoc);
         var regexp_empty = new RegExp(REGEX.replaceEmpty);

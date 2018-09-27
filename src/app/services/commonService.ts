@@ -1,7 +1,8 @@
 import { Headers } from '@angular/http';
+import {environment} from '../../environments/environment'
 
 export  class CommonService {
-    static rootUrl:string = "https://api.qa.mycheertribe.com.au/";
+    static rootUrl:string = environment.apiHost;
     static cdnUrl:string = "";
 
 

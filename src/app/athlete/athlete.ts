@@ -450,6 +450,7 @@ export class AthleteComponent {
         this.router.navigate([url]);
     }
     onActivate(event) {
+        
         console.log('Activate Event', event);
         this.rowsNumber = 0;
         if(event.page == 1 && this.totalCount >= 10){
