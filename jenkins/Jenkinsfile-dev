@@ -24,7 +24,7 @@ pipeline {
 
             steps {
                 script {
-                    app = docker.build("mct/webapp","-f dockerfiles/Dockerfile-qa")
+                    app = docker.build("mct/webapp","-f dockerfiles/Dockerfile-qa .")
                 }
             }
         }
