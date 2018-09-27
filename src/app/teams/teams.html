@@ -4,55 +4,57 @@
             <div class="col-md-12 greetin-row mlr0 ptb15">
                 Teams
             </div>
-        <div class="tab-container setTopBrdrRadius">
-            <div class=" col-md-7 search-container">
-                <div class="row">
-                    <div class="col-xs-3 mt15">
-                        <!--(click)="newTeam()"-->
-                            <button class="exportBtn" [routerLink]="['/newTeam']" >+ New Team</button>
-                    </div>
-                    <div class="col-xs-3 mt15" *ngIf="selected.length > 0">
+            <div class="tab-container setTopBrdrRadius">
+                <div class=" col-md-7 search-container">
+                    <div class="row">
+                        <div class="col-xs-3 mt15">
+                            <!--(click)="newTeam()"-->
+                            <button class="exportBtn" [routerLink]="['/newTeam']">+ New Team</button>
+                        </div>
+                        <div class="col-xs-3 mt15" *ngIf="selected.length > 0">
                             <button class="exportBtn" (click)="copyEmailId()">Copy Team Emails</button>
-                    </div>
-                    <div class="col-xs-2 mt15">
-                        <!--<button class="exportBtn" (click)="exportTeams()">Export</button>-->
-                        <exportBtn  [selectedRecords]="selected" [menu]="'team'">
-                            <button class="exportBtn">Export</button>
-                        </exportBtn>
-                    </div>
-                    <div class="col-xs-4 mt15 srchText">
-                        <div class="form-group">
-                            <md-icon role="img" class="material-icons mat-icon" aria-label="search">search</md-icon>
-                            <input type="text"   class="form-control dark_input" placeholder="Search" />
+                        </div>
+                        <div class="col-xs-2 mt15">
+                            <!--<button class="exportBtn" (click)="exportTeams()">Export</button>-->
+                            <exportBtn [selectedRecords]="selected" [menu]="'team'">
+                                <button class="exportBtn">Export</button>
+                            </exportBtn>
+                        </div>
+                        <div class="col-xs-4 mt15 srchText">
+                            <div class="form-group">
+                                <md-icon role="img" class="material-icons mat-icon" aria-label="search">search</md-icon>
+                                <input type="text" #searchText name="searchText" class="form-control dark_input"
+                                    placeholder="Search" />
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="col-md-7 plr0">
-                <ngx-datatable #myTable
+
+                <div class="col-md-7 plr0">
+                    <!-- <ngx-datatable #myTable
                         class="material"
                         [rows]="rows"
                         [columnMode]="'force'"
                         [headerHeight]="50"
                         [footerHeight]="50"
                         [rowHeight]="'auto'"
-                        [limit]="10"
+                        [limit]="filterQuery.pagination.limit"
                         [selected]="selected"
                         [selectionType]="'checkbox'"
                         (activate)="onActivate($event)"
                         (select)='onSelect($event)'
                 >
-
+                
                     <ngx-datatable-column [resizeable]="false" [headerCheckboxable]="true" [checkboxable]="true" cellClass="width40px" headerClass="width40px">
 
                     </ngx-datatable-column>
 
-                    <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList"  [resizeable]="false" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)">
-
+                    <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList, let i = index"  [resizeable]="false" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)">
                         <ng-template let-row="row" let-value="value" ngx-datatable-cell-template>
                             <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
-                                <span *ngIf="list.key != 'id'">{{row[list.key]}}</span>
-                                <span *ngIf="list.key == 'id'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>
+                                <span *ngIf="list.key != '_id' && list.key != 'location'">{{row[list.key]}}</span>
+                                <span *ngIf="list.key != '_id' && list.key == 'location'">{{row[list.key][0].name}}</span>
+                                <span *ngIf="list.key == '_id'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>
                             </div>
                         </ng-template>
                     </ngx-datatable-column>
@@ -62,13 +64,13 @@
                                      let-pageSize="pageSize"
                                      let-selectedCount="selectedCount"
                                      let-curPage="curPage"
-                                     let-offset="offset"
+                                     let-offset="offsetValue"
                         >
                             <div style="padding-left: 10px;" flex space_between>
                                 <div flex>
                                     <div class="lh-30">
                                         <div *ngIf="selected.length == 0">
-                                            Showing {{rowsNumber}} of {{rowCount}}
+                                            Showing {{rowCount}} of {{rowsNumber}}
                                         </div>
                                         <div *ngIf="selected.length != 0">
                                             {{selected.length}} Selected/ {{rowCount}} Total
@@ -85,18 +87,33 @@
                                              [pagerNextIcon]="'fa fa-step-forward'"
                                              [page]="curPage"
                                              [size]="pageSize"
-                                             [count]="rowCount"
+                                             [count]="rowsNumber"
                                              [hidden]="false"
-                                             (change)="myTable.onFooterPage($event);onActivate($event)"
+                                             (change)="myTable.onFooterPage($event);onpageChange($event)"
                                              (page)="onChange($event)"
                                              (activate)="onActivate($event)"
-                                             *ngIf="rowCount > 10">
+                                             >
                             </datatable-pager>
                         </ng-template>
                     </ngx-datatable-footer>
-                </ngx-datatable>
+                </ngx-datatable> -->
+                    <ngx-datatable class="material" [rows]="rows"
+                        [columnMode]="'force'" [headerHeight]="50" [footerHeight]="50" [rowHeight]="'auto'"
+                        [externalPaging]="true" [count]="page.totalElements" [offset]="page.pageNumber" [limit]="page.size"
+                        (page)='setPage($event)'>
+                        <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList, let i = index"  [resizeable]="false" >
+                            <ng-template let-row="row" let-value="value" ngx-datatable-cell-template>
+                                <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
+                                    <span *ngIf="list.key != '_id' && list.key != 'location'">{{row[list.key]}}</span>
+                                    <span *ngIf="list.key != '_id' && list.key == 'location'">{{row[list.key][0].name}}</span>
+                                    <span *ngIf="list.key == '_id'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>
+                                </div>
+                            </ng-template>
+                        </ngx-datatable-column>
+                    </ngx-datatable>
+                    <!-- {{rows|json}} -->
+                </div>
             </div>
         </div>
     </div>
-</div>
 </div>

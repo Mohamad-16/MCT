@@ -1,16 +1,20 @@
-import { Component,ChangeDetectorRef , ViewChild } from '@angular/core';
+import { Component, ChangeDetectorRef, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import {MapService} from '../services/errMapServices/errMapService';
-import {MESSAGES} from "../services/messages/messages.services";
-import {REGEX} from "../services/regx.service";
-import {SharedDataService} from '../services/sharedDataService';
+import { MapService } from '../services/errMapServices/errMapService';
+import { MESSAGES } from "../services/messages/messages.services";
+import { REGEX } from "../services/regx.service";
+import { SharedDataService } from '../services/sharedDataService';
 import { LocationService } from "../services/locationService";
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
-import { trigger,state,style,transition,animate,keyframes } from '@angular/animations';
-import {FileReaderEvent} from "../interface/fileReader.interface";
+import { trigger, state, style, transition, animate, keyframes } from '@angular/animations';
+import { FileReaderEvent } from "../interface/fileReader.interface";
 import * as $ from "jquery";
 import * as moment from 'moment';
-import {MdSnackBar} from '@angular/material';
+import * as _ from 'underscore';
+import { MdSnackBar } from '@angular/material';
+import { SettingService } from '../services/settingService';
+import { ErrorshowService } from '../services/error_show.service';
+import { ToastsManager } from 'ng2-toastr/ng2-toastr';
 
 
 @Component({
@@ -26,62 +30,60 @@ import {MdSnackBar} from '@angular/material';
                 transition('visible <=> hidden', animate(300))
             ])
     ]
-  /*  animations: [
-        trigger('doAnimation', [
-            state('slideIn', style({
-                transform: 'scale(1)',
-            })),
-            state('slideOut', style({
-                transform: 'scale(1.2)',
-            })),
-            transition('slideIn <=> slideOut', animate('300ms ease-in', style({
-                transform: 'translateY(40px)'})))
-        ]),
-    ]*/
+    /*  animations: [
+          trigger('doAnimation', [
+              state('slideIn', style({
+                  transform: 'scale(1)',
+              })),
+              state('slideOut', style({
+                  transform: 'scale(1.2)',
+              })),
+              transition('slideIn <=> slideOut', animate('300ms ease-in', style({
+                  transform: 'translateY(40px)'})))
+          ]),
+      ]*/
 })
 export class SettingComponent {
-
+    searchLocation :any;
     state: string = 'slideOut';
-    errorMap : any;
-    selectedTabIndx : number = 0;
+    errorMap: any;
+    selectedTabIndx: number = 0;
     count = 0;
     rows = [];
-    globalColumnList : any;
-    columnList : any;
-    totalCount:number = 0;
-    filterQuery:any;
-    metaJsonfile : any;
-    drawAgain : boolean  = true;
+    globalColumnList: any;
+    columnList: any;
+    totalCount: number = 0;
+    filterQuery: any;
+    metaJsonfile: any;
+    drawAgain: boolean = true;
     loading: boolean = false;
-    currentPage : number = 0;
-    columnList_musicDoc : any;
-    rowList_musicDoc : any;
-
-
-
-    location_datas :any;
-    document_datas :any;
-    music_datas :any;
-    link_datas : any;
-    category_datas : any;
-    openRightContainer : boolean = false;
-    isNewDoc : boolean = true;
-    cIndex : any;
-    clubLogo : any;
-    content : any;
-
-    fileTypes_music : any = ['mp3'];
-    fileTypes_doc : any = ['pdf', 'doc'];
-    fileType_logo : any = ["jpg","gif","bmp","png","jpeg"];
-    fileSizes: any = [5,30];
-    clubInfo : any;
+    currentPage: number = 0;
+    columnList_musicDoc: any;
+    rowList_musicDoc: any;
+    temp = [];
+    location_datas: any;
+    document_datas: any;
+    music_datas: any;
+    link_datas: any;
+    category_datas: any;
+    openRightContainer: boolean = false;
+    isNewDoc: boolean = true;
+    cIndex: any;
+    clubLogo: any;
+    content: any;
+    fileTypes_music: any = ['mp3'];
+    fileTypes_doc: any = ['pdf', 'doc'];
+    fileType_logo: any = ["jpg", "gif", "bmp", "png", "jpeg"];
+    fileSizes: any = [5, 30];
+    clubInfo: any;
     rowsNumber: number = 0;
     selected = [];
     offsetValue: any = 1;
-    offset : number = 1;
-    status_rigthNav : boolean = false;
-    visibility:string = 'hidden';
-
+    offset: number = 1;
+    status_rigthNav: boolean = false;
+    visibility: string = 'hidden';
+    deleteIds= [];
+    newIds= [];
     public editor;
     public editor_privacyPolicy = `<h3>I am Example content</h3>`;
     public editor_absenceP = `<h3>I am Example content</h3>`;
@@ -94,13 +96,13 @@ export class SettingComponent {
         modules: {
             toolbar: [
                 ['bold', 'italic', 'underline', 'strike'],
-                [{ 'list': 'ordered'}, { 'list': 'bullet' }],
-               // [{ 'direction': 'rtl' }],
-              //  [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
+                [{ 'list': 'ordered' }, { 'list': 'bullet' }],
+                // [{ 'direction': 'rtl' }],
+                //  [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
                 [{ 'color': [] }, { 'background': [] }],
-                [{ 'script': 'sub'}, { 'script': 'super' }],
-             //   [{'indent': -1}, {'indent': +1}],
-             //   ['blockquote', 'code-block'],
+                [{ 'script': 'sub' }, { 'script': 'super' }],
+                //   [{'indent': -1}, {'indent': +1}],
+                //   ['blockquote', 'code-block'],
                 [{ 'font': [] }],
                 [{ 'align': [] }],
                 ['link', 'image'],
@@ -117,14 +119,14 @@ export class SettingComponent {
         "Type Class"
     ]
     eventDetails: any = {
-        page : 0
+        page: 0
     }
     @ViewChild(NgxDatatableModule) datatable;
     @ViewChild('sidemenus') sidemenus;
     @ViewChild('myTable') myTable;
-   // @ViewChild('myTable') table: any;
-    constructor(private router: Router , private cd: ChangeDetectorRef, private sharedDataService:SharedDataService,public snackBar: MdSnackBar, public locationService: LocationService) {
-      //  this.fetch((data) => { this.rows = data; });
+    // @ViewChild('myTable') table: any;
+    constructor(public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private cd: ChangeDetectorRef, private sharedDataService: SharedDataService, public snackBar: MdSnackBar, public locationService: LocationService) {
+        //  this.fetch((data) => { this.rows = data; });
         this.errorMap = new MapService();
         this.content = `<p>My HTML</p>`;
     }
@@ -151,9 +153,9 @@ export class SettingComponent {
         console.log('quill content is changed!', quill, html, text);
     }
 
-    ngOnInit(){
-       $('.mat-list-item').removeClass('open');  // remoce active class
-       $('.Settings_state').addClass('open'); // add Active class
+    ngOnInit() {
+        $('.mat-list-item').removeClass('open');  // remoce active class
+        $('.Settings_state').addClass('open'); // add Active class
 
         setTimeout(() => {
             this.editor_privacyPolicy = '<p>We collect information to provide better services to all of our users – from figuring out basic stuff like which language you speak, to more complex things like which ads you’ll find most useful,' +
@@ -170,24 +172,24 @@ export class SettingComponent {
          services - sharedDataService
          callback - toShowRightContainer('new')
          */
-        setTimeout(()=>{
-            if (this.sharedDataService.get() == 1){
+        setTimeout(() => {
+            if (this.sharedDataService.get() == 1) {
                 this.selectedTabIndx = 0;
                 this.toShowRightContainer('new');
             }
-        },100)
+        }, 100)
 
 
         this.clubInfo = {
-            clubname : 'Outlaws Edge',
-            abn : '99 106 378 741 ',
-            contact : '03 9729 4539',
-            web : 'http://www.outlawsedge.com',
-            address : '11 Ricdanic Drive,Bayswater,VIC 3153'
+            clubname: 'Outlaws Edge',
+            abn: '99 106 378 741 ',
+            contact: '03 9729 4539',
+            web: 'http://www.outlawsedge.com',
+            address: '11 Ricdanic Drive,Bayswater,VIC 3153'
         }
 
         this.metaJsonfile = [
-            'assets/data/location/locationList1.json',
+            'getLocationList',
             'assets/data/setup/document.json',
             'assets/data/setup/music.json',
             'assets/data/setup/club.json',
@@ -195,194 +197,193 @@ export class SettingComponent {
             'assets/data/setup/link.json',
             'assets/data/settings/classTypes.json'
         ];
-       // console.log(this.metaJsonfile);
-        this.filterQuery= {
+        // console.log(this.metaJsonfile);
+        this.filterQuery = {
             "index": 0,
             "limit": 10,
-            "filters":[]
+            "filters": []
         };
 
         this.globalColumnList = [
             {
-                list : [
+                list: [
                     {
-                         key:"checkbox",
-                         width : 30,
-                         dynamicClass : 'width60px'
+                        key: "checkbox",
+                        width: 30,
+                        dynamicClass: 'width60px'
                     },
                     {
                         label: '#',
-                        key:'setindex',
+                        key: 'setindex',
                         //width : 30,
-                        dynamicClass : 'width60px'
+                        dynamicClass: 'width60px'
                     },
                     {
                         label: 'ID',
-                        key:'id',
+                        key: 'id',
                         //width : 60,
                         //dynamicClass : 'width60px'
                     },
                     {
                         label: 'Name',
-                        key:'name',
+                        key: 'name',
                         // Modified
-                        width : 300
+                        width: 300
                     },
                     {
                         label: 'Created On',
-                        key:'cDate',
+                        key: 'cDate',
                         // Modified
-                        width : 300
+                        width: 300
                     },
                     {
                         label: 'Action',
-                        key:'deleteAction',
+                        key: 'deleteAction',
                         // width: 60
-                        dynamicClass : 'width76px'
+                        dynamicClass: 'width76px'
                     }
                 ],
             },
             {
-                list : [
+                list: [
                     {
-                        key:"checkbox",
+                        key: "checkbox",
                         //width : 30,
-                        dynamicClass : 'width60px'
+                        dynamicClass: 'width60px'
                     },
                     {
                         label: '#',
-                        key:'setindex',
+                        key: 'setindex',
                         //width : 30,
-                        dynamicClass : 'width60px'
+                        dynamicClass: 'width60px'
                     },
                     {
                         label: 'ID',
-                        key:'id',
-                     //   width : 60
+                        key: 'id',
+                        //   width : 60
                     },
                     {
                         label: 'File Name',
-                        key:'fileName',
+                        key: 'fileName',
                         width: 250
                     },
                     {
                         label: 'Club share status',
-                        key:'sharedStatus'
+                        key: 'sharedStatus'
                     },
                     {
                         label: 'Uploaded On',
-                        key:'cDate'
+                        key: 'cDate'
                     },
                     {
                         label: 'Action',
-                        key:'deleteAction',
-                        dynamicClass : 'width76px'
+                        key: 'deleteAction',
+                        dynamicClass: 'width76px'
                     }
                 ]
             },
             {
-                list : [
+                list: [
                     {
-                        key:"checkbox",
-                       // width : 30,
-                        dynamicClass : 'width60px'
+                        key: "checkbox",
+                        // width : 30,
+                        dynamicClass: 'width60px'
                     },
                     {
                         label: '#',
-                        key:'setindex',
-                       // width : 30,
-                        dynamicClass : 'width60px'
+                        key: 'setindex',
+                        // width : 30,
+                        dynamicClass: 'width60px'
                     },
                     {
                         label: 'ID',
-                        key:'id',
+                        key: 'id',
                         //width : 60
                     },
                     {
                         label: 'File Name',
-                        key:'fileName',
+                        key: 'fileName',
                         width: 250
                     },
                     {
                         label: 'Club share status',
-                        key:'sharedStatus'
+                        key: 'sharedStatus'
                     },
                     {
                         label: 'Uploaded On',
-                        key:'cDate',
+                        key: 'cDate',
                         //width: 100
                     },
-                   {
+                    {
                         label: 'Action',
-                        key:'deleteAction',
-                        dynamicClass : 'width76px'
+                        key: 'deleteAction',
+                        dynamicClass: 'width76px'
                     }
                 ]
-            },{
-
-            },{
-                list : [
+            }, {
+            }, {
+                list: [
                     {
-                        key:"checkbox",
-                       // width : 30,
-                        dynamicClass : 'width60px'
+                        key: "checkbox",
+                        // width : 30,
+                        dynamicClass: 'width60px'
                     },
                     {
                         label: '#',
-                        key:'setindex',
-                       // width : 40
-                        dynamicClass : 'width60px'
+                        key: 'setindex',
+                        // width : 40
+                        dynamicClass: 'width60px'
                     },
                     {
                         label: 'Title',
-                        key:'title',
-                        width : 350
+                        key: 'title',
+                        width: 350
                     },
                     {
                         label: 'Your Link',
-                        key:'yourLink',
-                         width: 400
+                        key: 'yourLink',
+                        width: 400
                         // width: 450
                     },
                     {
                         label: 'Action',
-                        key:'deleteAction',
+                        key: 'deleteAction',
                         //width:
-                        dynamicClass : 'width76px'
+                        dynamicClass: 'width76px'
                     }
 
                 ],
             },
             {
-                list : [
+                list: [
                     {
                         label: '',
-                        key:'expandRow',
-                        width : 4,
-                        dynamicClass : 'width60px'
+                        key: 'expandRow',
+                        width: 4,
+                        dynamicClass: 'width60px'
                     },
                     {
                         label: '#',
-                        key:'setindex',
+                        key: 'setindex',
                         // width : 40
-                        dynamicClass : 'width60px'
+                        dynamicClass: 'width60px'
                     },
                     {
                         label: 'ID',
-                        key:'id',
+                        key: 'id',
                         //width : 1
-                        dynamicClass : 'width60px'
+                        dynamicClass: 'width60px'
                     },
                     {
                         label: 'Name',
-                        key:'name',
+                        key: 'name',
                         // Modified
                         //
-                         width : 400
+                        width: 400
                     },
                     {
                         label: 'Set Color',
-                        key:'color',
+                        key: 'color',
                         width: 480
                     },
                     // {
@@ -392,9 +393,9 @@ export class SettingComponent {
                     // },
                     {
                         label: 'Action',
-                        key:'deleteAction',
+                        key: 'deleteAction',
                         //width:
-                        dynamicClass : 'width76px'
+                        dynamicClass: 'width76px'
                     }
                 ]
             }
@@ -403,116 +404,116 @@ export class SettingComponent {
         this.columnList_musicDoc = [
             {
                 label: '#',
-                key:'setindex',
-                width : 30,
-                dynamicClass : 'width60px'
+                key: 'setindex',
+                width: 30,
+                dynamicClass: 'width60px'
             },
             {
                 label: 'File Name',
-                key:'fileName'
+                key: 'fileName'
             },
             {
                 label: 'Share it to club',
-                key:'sharedStatus'
+                key: 'sharedStatus'
             },
             {
                 label: 'Action',
-                key:'deleteAction',
-                dynamicClass : 'width60px'
+                key: 'deleteAction',
+                dynamicClass: 'width60px'
             }
         ];
 
         this.rowList_musicDoc = [
-           /* {
-                setindex : 1,
-                fileName : "static file",
-                sharedStatus : true
-            }*/
+            /* {
+                 setindex : 1,
+                 fileName : "static file",
+                 sharedStatus : true
+             }*/
         ];
 
         this.location_datas = {
-            name : "",
-            cDate :new Date(),
-            id : '',
-            setindex : ''
+            name: "",
+            cDate: new Date(),
+            id: '',
+            setindex: ''
         };
         this.music_datas = {
-            fileName : '',
-            cDate : new Date(),
-            isShared : false
+            fileName: '',
+            cDate: new Date(),
+            isShared: false
         };
         this.document_datas = {
-            fileName : '',
-            cDate : new Date(),
-            isShared : false
+            fileName: '',
+            cDate: new Date(),
+            isShared: false
         }
         this.link_datas = {
             title: '',
             cDate: new Date(),
             yourLink: '',
             id: '',
-            setindex:''
+            setindex: ''
         }
         this.category_datas = {
             name: '',
             //cDate : new Date(),
-            id : '',
-            setindex : '',
+            id: '',
+            setindex: '',
             selectedColor: "",
-            subClasses: [{"name":""}],
-            color : [
+            subClasses: [{ "name": "" }],
+            color: [
                 {
-                    "name" : "Air Force Blue",
-                    "code" :"bgColor-Air-Force-Blue",
+                    "name": "Air Force Blue",
+                    "code": "bgColor-Air-Force-Blue",
                     "checked": true
                 },
                 {
-                    "name" : "Absolute Zero",
-                    "code" : "bgColor-Absolute-Zero",
+                    "name": "Absolute Zero",
+                    "code": "bgColor-Absolute-Zero",
                     "checked": false
                 },
                 {
-                    "name" : "Ball Blue",
-                    "code" : "bgColor-Ball-Blue",
+                    "name": "Ball Blue",
+                    "code": "bgColor-Ball-Blue",
                     "checked": false
                 },
                 {
-                    "name" : "Battery Charged Blue",
-                    "code" : "bgColor-Battery-Charged-Blue",
+                    "name": "Battery Charged Blue",
+                    "code": "bgColor-Battery-Charged-Blue",
                     "checked": false
                 },
                 {
-                    "name" : "Bright Green",
-                    "code" : "bgColor-Bright-Green",
+                    "name": "Bright Green",
+                    "code": "bgColor-Bright-Green",
                     "checked": false
                 }, {
-                    "name" : "Bright Yellow",
-                    "code" :"bgColor-Bright-Yellow",
+                    "name": "Bright Yellow",
+                    "code": "bgColor-Bright-Yellow",
                     "checked": false
                 },
                 {
-                    "name" : "Cedar Chest",
-                    "code" : "bgColor-Cedar-Chest",
+                    "name": "Cedar Chest",
+                    "code": "bgColor-Cedar-Chest",
                     "checked": false
                 },
                 {
-                    "name" : "Carnelian",
-                    "code" : "bgColor-Carnelian",
+                    "name": "Carnelian",
+                    "code": "bgColor-Carnelian",
                     "checked": false
                 },
                 {
-                    "name" : "Carmine Red",
-                    "code" : "bgColor-Carmine-Red",
+                    "name": "Carmine Red",
+                    "code": "bgColor-Carmine-Red",
                     "checked": false
                 },
                 {
-                    "name" : "Dim Gray",
-                    "code" : "bgColor-Dim-Gray",
+                    "name": "Dim Gray",
+                    "code": "bgColor-Dim-Gray",
                     "checked": false
                 }]
         }
 
-      this.onChangeTab();
+        this.onChangeTab();
 
 
     };
@@ -520,27 +521,42 @@ export class SettingComponent {
 
 
 
+    
     getInitialData(cb) {
-        const req = new XMLHttpRequest();
-        req.open('GET', this.metaJsonfile[this.selectedTabIndx]);
-        req.onload = () => {
-            cb(JSON.parse(req.response));
-            if(this.selectedTabIndx != 3) {
-                if (JSON.parse(req.response).length > 10) {
-                    this.rowsNumber = 10;
-                } else {
-                    this.rowsNumber = JSON.parse(req.response).length;
+        if (this.selectedTabIndx != 0) {
+            const req = new XMLHttpRequest();
+            req.open('GET', this.metaJsonfile[this.selectedTabIndx]);
+            req.onload = () => {
+                cb(JSON.parse(req.response));
+                if (this.selectedTabIndx != 3) {
+                    if (JSON.parse(req.response).length > 10) {
+                        this.rowsNumber = 10;
+                    } else {
+                        this.rowsNumber = JSON.parse(req.response).length;
+                    }
                 }
-            }
-        };
-        req.send();
+            };
+            req.send();
+        } else {
+            this.SettingService[this.metaJsonfile[this.selectedTabIndx]]().subscribe(
+                data => {
+                    if (data.result.length > 10) {
+                        this.rowsNumber = 10;
+                    } else {
+                        this.rowsNumber = data.result.length;
+                    }
+                    cb(data.result);
+                },
+                err => { }
+            )
+        }
     }
     /*
      Select the tab in location(in:0), Documents(in:1), Music(in:2), ClubInfo(in:3) in table view
      in column list and data (respective to set the data)
      Fired function : getInitialData
      */
-    onChangeTab(){
+    onChangeTab() {
         //console.log(this.selectedTabIndx);
         this.selected = [];
         this.openRightContainer = false;
@@ -548,19 +564,21 @@ export class SettingComponent {
         this.currentPage = 0;
         this.cIndex = '';
         this.rowList_musicDoc = [];
-        if(this.selectedTabIndx != 3){
+        if (this.selectedTabIndx != 3) {
             this.columnList = this.globalColumnList[this.selectedTabIndx]['list'];
             console.log(this.columnList);
             this.getInitialData((data) => {
-                console.log('data' , data)
+                console.log('data', data)
                 var i = 1;
                 this.rows = [];
-                for(let obj of data){
+                this.temp = [];
+                for (let obj of data) {
                     obj['setindex'] = i;
                     this.rows.push(obj);
+                    this.temp.push(obj);
                     i++;
                 }
-                this.totalCount= this.rows.length;
+                this.totalCount = this.rows.length;
             });
         }
         else {
@@ -568,19 +586,19 @@ export class SettingComponent {
         }
 
 
-       // console.log('this.rows', this.rows);
+        // console.log('this.rows', this.rows);
         /*
             In setTimeout function 1.datePicker and 3 class(quill-editor)(properties-backgroundColor,
             border-radius
          */
-        setTimeout(()=>{
+        setTimeout(() => {
             var myDom = $('material-datepicker .datepicker');
-            if(!myDom.hasClass( "dtePicIconClr" )){
+            if (!myDom.hasClass("dtePicIconClr")) {
                 myDom.append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-5"></span>');
             }
             $('.ql-snow').css({
                 "background-color": "#ffffff",
-               // "border-radius": "4px"
+                // "border-radius": "4px"
             });
             $('.ql-snow:first-child').css({
                 "background-color": "#ffffff",
@@ -591,13 +609,13 @@ export class SettingComponent {
                 "border-radius": "0px 0px 4px 4px"
             });
         }, 100)
-       // $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
-        if(this.selectedTabIndx != 3){
+        // $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
+        if (this.selectedTabIndx != 3) {
             this.onActivate(this.eventDetails);
         }
     }
 
-    viewDetail(){
+    viewDetail() {
 
     }
 
@@ -606,43 +624,43 @@ export class SettingComponent {
         In record in delete symbol ([arrIndex]= dynamically row index)
      */
 
-    deleteAction(res){
+    deleteAction(res) {
         console.log(res);
-        var afterDelete =  JSON.parse(JSON.stringify(this.rows));
-        var deleteRecord = afterDelete.splice(res-1,1);
+        var afterDelete = JSON.parse(JSON.stringify(this.rows));
+        var deleteRecord = afterDelete.splice(res - 1, 1);
         this.rows = [];
-        for(let i=0; i < afterDelete.length; i++ ){
-            afterDelete[i]['setindex'] = i+1;
-            this.rows.push( afterDelete[i]);
+        for (let i = 0; i < afterDelete.length; i++) {
+            afterDelete[i]['setindex'] = i + 1;
+            this.rows.push(afterDelete[i]);
         }
         //this.toShowRightContainer('new');
         this.selected = [];
-        this.totalCount= this.rows.length;
+        this.totalCount = this.rows.length;
         this.deleteTimePagination();
         //this.closeRightNav();
-        if(this.selectedTabIndx == 0){
+        if (this.selectedTabIndx == 0) {
             this.locationService.locationDelete(deleteRecord);
         }
     }
-    deleteSubCategory(event, res, row, value, indx){
-         // console.log(event);
-         // console.log(res);
-         console.log(row);
-         console.log(value);
+    deleteSubCategory(event, res, row, value, indx) {
+        // console.log(event);
+        // console.log(res);
+        console.log(row);
+        console.log(value);
         // for(var i = 0; i<row.subClasses.length; i++){
         //     if(value.name == row.subClasses[i].name){
         //
         //     }
         // }
         row.subClasses.splice(indx, 1);
-         this.rows[event - 1] = row;
+        this.rows[event - 1] = row;
         // this.updateMainTable();
         // var afterDelete =  JSON.parse(JSON.stringify(this.rows));
         // var deleteSubCategory = afterDelete.splice()
     }
 
-    delete_musicDoc(res){
-        this.rowList_musicDoc.splice(res,1);
+    delete_musicDoc(res) {
+        this.rowList_musicDoc.splice(res, 1);
         this.selected = [];
         // this.totalCount= this.rows.length;
         // this.onActivate({page:this.offsetValue});
@@ -651,155 +669,169 @@ export class SettingComponent {
         delete seleted multiple records deleted function
         Button - DELETE ALL ([arrIndex]="0+0")
      */
-    deleteAll(res){
+    deleteAll(res) {
         //console.log("DeleteAll");
         var deleteAllAfterRows = JSON.parse(JSON.stringify(this.rows));
         //console.log(this.selected.length);
-        for (var i=(this.selected.length -1); i >= 0; i--) {
-            for(var j = (deleteAllAfterRows.length-1); j >= 0; j--) {
-               if(this.selected[i].id == deleteAllAfterRows[j].id && this.selected[i].title == deleteAllAfterRows[j].title && this.selected[i].setindex == deleteAllAfterRows[j].setindex) {
-                   console.log(deleteAllAfterRows[j]);
-                   let deleteRecord = deleteAllAfterRows.splice(j,1);
-                   if(this.selectedTabIndx == 0){
-                       this.locationService.locationDelete(deleteRecord);
-                   }
-               }
+        for (var i = (this.selected.length - 1); i >= 0; i--) {
+            for (var j = (deleteAllAfterRows.length - 1); j >= 0; j--) {
+                if (this.selected[i].id == deleteAllAfterRows[j].id && this.selected[i].title == deleteAllAfterRows[j].title && this.selected[i].setindex == deleteAllAfterRows[j].setindex) {
+                    console.log(deleteAllAfterRows[j]);
+                    let deleteRecord = deleteAllAfterRows.splice(j, 1);
+                    if (this.selectedTabIndx == 0) {
+                        this.locationService.locationDelete(deleteRecord);
+                    }
+                }
             }
         }
 
         this.rows = [];
-        for(let i=0; i < deleteAllAfterRows.length; i++ ){
-            deleteAllAfterRows[i]['setindex'] = i+1;
-            this.rows.push( deleteAllAfterRows[i]);
+        for (let i = 0; i < deleteAllAfterRows.length; i++) {
+            deleteAllAfterRows[i]['setindex'] = i + 1;
+            this.rows.push(deleteAllAfterRows[i]);
         }
         // if(this.selectedTabIndx == 0){
         //     this.locationService.locationDeleteAll(this.selected);
         // }
         this.selected = [];
         this.deleteTimePagination();
-        this.totalCount= this.rows.length;
+        this.totalCount = this.rows.length;
     }
-    deleteTimePagination(){
-        if(this.totalCount%10 == 0){
-            this.myTable.onFooterPage({page:this.offsetValue-1})
-            this.onActivate({page:this.offsetValue-1});
-        }else{
-            this.onActivate({page:this.offsetValue});
+    deleteTimePagination() {
+        if (this.totalCount % 10 == 0) {
+            this.myTable.onFooterPage({ page: this.offsetValue - 1 })
+            this.onActivate({ page: this.offsetValue - 1 });
+        } else {
+            this.onActivate({ page: this.offsetValue });
         }
     }
-    search(){
+    search() {
         console.log()
     }
-    setDynamicClass(prm){
+    setDynamicClass(prm) {
         return prm;
     }
 
-    ngAfterViewInit(){
+    ngAfterViewInit() {
         this.appendDatePickerIcon();
     }
     /*
 
      */
-    fileUpload1(res){
-        console.log('res',res);
+    fileUpload1(res) {
+        console.log('res', res);
         var obj = {
-            fileName : res.target.files[0].name,
-            cDate : new Date(),
-            setindex : this.rowList_musicDoc.length + 1
+            fileName: res.target.files[0].name,
+            cDate: new Date(),
+            setindex: this.rowList_musicDoc.length + 1
 
         }
         this.rowList_musicDoc.push(obj)
         //rowList_musicDoc
         //this.contractFiles.push(res.target.files[0].name);
     }
+    updateFilter(event) {
+        console.log('event triggered',event.target.value.toLowerCase());
+        const val = event.target.value.toLowerCase();
+    
+        // filter our data
+        const temp = this.temp.filter(function(d) {
+          return d.name.toLowerCase().indexOf(val) !== -1 || !val;
+        });
+    
+        // update the rows
+        this.rows = temp;
+        // Whenever the filter changes, always go back to the first page
+        // this.table.offset = 0;
+      }
 
-    fileUpload_clubLogo(event: any,res){
-        console.log('res',res);
+    fileUpload_clubLogo(event: any, res) {
+        console.log('res', res);
         var reader = new FileReader();
-        reader.onload = (e: FileReaderEvent)=> {
+        reader.onload = (e: FileReaderEvent) => {
             this.clubLogo = e.target.result;
         };
         reader.readAsDataURL(event.target.files[0]);
 
     }
 
-    toShowRightContainer(obj, index?:any){
-        console.log(obj , index);
+    toShowRightContainer(obj, index?: any) {
+        console.log(obj, index);
         this.sharedDataService.set(0);
         this.openRightContainer = true;
         this.visibility = 'visible';
         this.isNewDoc = obj == 'new' ? true : false;
-        this.cIndex = index ? index-1 : '';
+        this.cIndex = index ? index - 1 : '';
         console.log(this.cIndex);
-        if(this.selectedTabIndx == 0){
-            if(obj == 'new'){
+        if (this.selectedTabIndx == 0) {
+            if (obj == 'new') {
                 this.location_datas = {
-                    name : "",
-                    cDate : new Date(),
-                    id : '',
-                    setindex : '',
+                    name: "",
+                    cDate: new Date(),
+                    id: '',
+                    setindex: '',
                     floors: [{
-                        "floorName":""
+                        "name": ""
                     }]
                 }
             }
             else {
                 this.location_datas = {
-                    name : obj.name,
-                    cDate : new Date(obj.cDate),
-                    id : obj.id,
-                    setindex : obj.setindex,
+                    name: obj.name,
+                    cDate: new Date(obj.cDate),
+                    id: obj.id,
+                    setindex: obj.setindex,
                     floors: obj.floors
                 }
             }
         }
-        else if(this.selectedTabIndx == 1) {
-            if(obj == 'new'){
+        else if (this.selectedTabIndx == 1) {
+            if (obj == 'new') {
                 this.document_datas = {
-                    fileName : '',
-                    cDate : new Date(),
-                    sharedStatus : false,
-                    id : obj.id,
-                    setindex : obj.setindex
+                    fileName: '',
+                    cDate: new Date(),
+                    sharedStatus: false,
+                    id: obj.id,
+                    setindex: obj.setindex
                 }
             }
             else {
                 this.document_datas = {
-                    fileName : obj.fileName,
-                    cDate : new Date(obj.cDate),
-                    sharedStatus : obj.sharedStatus,
-                    id : obj.id,
-                    setindex : obj.setindex
+                    fileName: obj.fileName,
+                    cDate: new Date(obj.cDate),
+                    sharedStatus: obj.sharedStatus,
+                    id: obj.id,
+                    setindex: obj.setindex
                 }
             }
         }
-        else if(this.selectedTabIndx == 2){
-            if(obj == 'new'){
+        else if (this.selectedTabIndx == 2) {
+            if (obj == 'new') {
                 this.music_datas = {
-                    fileName : '',
-                    cDate : new Date(),
-                    sharedStatus : false,
-                    id : obj.id,
-                    setindex : obj.setindex
+                    fileName: '',
+                    cDate: new Date(),
+                    sharedStatus: false,
+                    id: obj.id,
+                    setindex: obj.setindex
                 }
             }
             else {
                 this.music_datas = {
-                    fileName : obj.fileName,
-                    cDate : new Date(obj.cDate),
-                    sharedStatus : obj.sharedStatus,
-                    id : obj.id,
-                    setindex : obj.setindex
+                    fileName: obj.fileName,
+                    cDate: new Date(obj.cDate),
+                    sharedStatus: obj.sharedStatus,
+                    id: obj.id,
+                    setindex: obj.setindex
                 }
             }
-        }else if(this.selectedTabIndx == 4){
-            if(obj == 'new'){
+        } else if (this.selectedTabIndx == 4) {
+            if (obj == 'new') {
                 this.link_datas = {
                     title: '',
                     cDate: new Date(),
                     yourLink: '',
                     id: '',
-                    setindex:''
+                    setindex: ''
                 }
             }
             else {
@@ -807,81 +839,81 @@ export class SettingComponent {
                     title: obj.title,
                     cDate: new Date(),
                     yourLink: obj.yourLink,
-                    sharedStatus : obj.sharedStatus,
+                    sharedStatus: obj.sharedStatus,
                     id: obj.id,
-                    setindex:obj.setindex
+                    setindex: obj.setindex
                 }
             }
 
-        }else if(this.selectedTabIndx == 5){
-            if(obj == 'new'){
+        } else if (this.selectedTabIndx == 5) {
+            if (obj == 'new') {
                 this.category_datas = {
                     name: '',
-                    cDate : new Date(),
-                    id : '',
-                    setindex : '',
+                    cDate: new Date(),
+                    id: '',
+                    setindex: '',
                     selectedColor: "",
-                    subClasses: [{"name":""}],
-                    color : [
+                    subClasses: [{ "name": "" }],
+                    color: [
                         {
-                            "name" : "Air Force Blue",
-                            "code" :"bgColor-Air-Force-Blue",
+                            "name": "Air Force Blue",
+                            "code": "bgColor-Air-Force-Blue",
                             "checked": true
                         },
                         {
-                            "name" : "Absolute Zero",
-                            "code" : "bgColor-Absolute-Zero",
+                            "name": "Absolute Zero",
+                            "code": "bgColor-Absolute-Zero",
                             "checked": false
                         },
                         {
-                            "name" : "Ball Blue",
-                            "code" : "bgColor-Ball-Blue",
+                            "name": "Ball Blue",
+                            "code": "bgColor-Ball-Blue",
                             "checked": false
                         },
                         {
-                            "name" : "Battery Charged Blue",
-                            "code" : "bgColor-Battery-Charged-Blue",
+                            "name": "Battery Charged Blue",
+                            "code": "bgColor-Battery-Charged-Blue",
                             "checked": false
                         },
                         {
-                            "name" : "Bright Green",
-                            "code" : "bgColor-Bright-Green",
+                            "name": "Bright Green",
+                            "code": "bgColor-Bright-Green",
                             "checked": false
                         }, {
-                            "name" : "Bright Yellow",
-                            "code" :"bgColor-Bright-Yellow",
+                            "name": "Bright Yellow",
+                            "code": "bgColor-Bright-Yellow",
                             "checked": false
                         },
                         {
-                            "name" : "Cedar Chest",
-                            "code" : "bgColor-Cedar-Chest",
+                            "name": "Cedar Chest",
+                            "code": "bgColor-Cedar-Chest",
                             "checked": false
                         },
                         {
-                            "name" : "Carnelian",
-                            "code" : "bgColor-Carnelian",
+                            "name": "Carnelian",
+                            "code": "bgColor-Carnelian",
                             "checked": false
                         },
                         {
-                            "name" : "Carmine Red",
-                            "code" : "bgColor-Carmine-Red",
+                            "name": "Carmine Red",
+                            "code": "bgColor-Carmine-Red",
                             "checked": false
                         },
                         {
-                            "name" : "Dim Gray",
-                            "code" : "bgColor-Dim-Gray",
+                            "name": "Dim Gray",
+                            "code": "bgColor-Dim-Gray",
                             "checked": false
                         }]
                 }
-            }else{
+            } else {
                 this.category_datas = {
                     name: obj.name,
-                    cDate : new Date(),
-                    id : obj.id,
-                    setindex : obj.setindex,
+                    cDate: new Date(),
+                    id: obj.id,
+                    setindex: obj.setindex,
                     selectedColor: obj.selectedColor,
                     subClasses: obj.subClasses,
-                    color : obj.color
+                    color: obj.color
                 }
             }
         }
@@ -901,26 +933,26 @@ export class SettingComponent {
                 this.saveLoaction();
             }
         }
-        else if(this.selectedTabIndx == 1){
+        else if (this.selectedTabIndx == 1) {
             if (this.validations(1)) {
                 this.saveDocument();
             }
         }
-        else if(this.selectedTabIndx == 2){
+        else if (this.selectedTabIndx == 2) {
             console.log('savefunc sent valdidation');
             if (this.validations(2)) {
                 console.log('savefunc succ valdidation');
                 this.saveMusic();
             }
         }
-        else if(this.selectedTabIndx == 4){
+        else if (this.selectedTabIndx == 4) {
             //console.log('savefunc sent validation' + this.selectedTabIndx);
-            if (this.validations(4)){
+            if (this.validations(4)) {
                 console.log('savefunc success validation');
                 this.saveLink();
             }
-        }else if(this.selectedTabIndx == 5){
-            if (this.validations(5)){
+        } else if (this.selectedTabIndx == 5) {
+            if (this.validations(5)) {
                 console.log('savefunc success validation');
                 this.saveCategory();
             }
@@ -929,33 +961,64 @@ export class SettingComponent {
     /*
      location dropdown it set the data
      */
-     onChaneFloor(floor): void{
-         console.log(floor);
-         this.location_datas.floors = floor;
-     }
-    saveLoaction(){
+    onChaneFloor(floor): void {
+        console.log(floor);
+        this.location_datas.floors = floor;
+    }
+    saveLoaction() {
         //console.log('this.cIndex', this.cIndex, typeof this.cIndex);
-        console.log("Save fro");
-        if(typeof this.cIndex == 'string' ){
-            this.location_datas['setindex'] = this.rows.length + 1;
-            this.location_datas['id'] = 'L00' + (this.rows.length + 1);
-            this.location_datas['cDate'] = moment().format('DD MMM YYYY');
-            this.rows.push(this.location_datas);
-            console.log('added as new reccc', this.rows)
+     
+        if (typeof this.cIndex == 'string') {
+            console.log("Save fro");
+            let floorList = _.pluck(this.location_datas.floors, 'name');
+            delete this.location_datas.floors;
+            this.location_datas['floors'] = floorList;
+            this.SettingService.locationCreate(this.location_datas).subscribe(
+                data => {
+                    if (data.statusCode == 201) {
+                        this.onChangeTab();
+                        this.toastr.success(data.statusMessage);
+                    }
+                    if (data.statusCode == 207) {
+                        this.onChangeTab();
+                        this.toastr.warning(data.error.message);
+                    }
+                },
+                err => {
+                    let showerror = JSON.parse(err._body);
+                    // console.log('error recieved',showerror);
+                    this.ErrorshowService.Showerror(showerror);
+                }
+            )
             this.updateMainTable();
-            this.snackBar.open(MESSAGES.msg["location_added"],'', {
-                duration: 1500
-            });
             this.closeRightNav();
             this.locationService.locationSave(this.location_datas);
         }
         else {
-            console.log('this.location_datas' , this.location_datas);
-            console.log(this.location_datas);
+            if(this.deleteIds.length >0) {
+                this.location_datas['deletingdFloors'] = this.deleteIds;         
+            }
+            this.SettingService.updateLocation(this.location_datas).subscribe(
+                data => {
+                    if (data.statusCode == 200) {
+                        this.onChangeTab();
+                        this.toastr.success(data.statusMessage);
+                    }
+                    if (data.statusCode == 207) {
+                        this.onChangeTab();
+                        this.toastr.warning(data.error.message);
+                    }
+                },
+                err => {
+                    let showerror = JSON.parse(err._body);
+                    // console.log('error recieved',showerror);
+                    this.ErrorshowService.Showerror(showerror);
+                }
+            )
             this.rows[this.cIndex] = this.location_datas;
             console.log(this.rows);
             this.updateMainTable();
-            this.snackBar.open(MESSAGES.msg["location_updated"],'', {
+            this.snackBar.open(MESSAGES.msg["location_updated"], '', {
                 duration: 1500
             });
             this.closeRightNav();
@@ -964,26 +1027,36 @@ export class SettingComponent {
 
 
         this.location_datas = {
-            name : "",
-            cDate : new Date(),
-            id : "",
-            setindex : "",
-            floors : []
+            name: "",
+            cDate: new Date(),
+            id: "",
+            setindex: "",
+            floors: []
         }
         /* Edited Hareesh
 
          */
-        this.totalCount= this.rows.length;
-        this.onActivate({page:this.offsetValue});
+        this.totalCount = this.rows.length;
+        this.onActivate({ page: this.offsetValue });
+    }
+    checklength(event,obj) {
+        const val = event.target.value.toLowerCase();
+        if(val.length <3) {
+            obj['error'] = 'Floor name should be minimum 3 letter';
+        } else if(val.length > 20) {
+            obj['error'] = 'Floor name should be maximum 20 letter'
+        } else {
+            delete obj.error;
+        }
     }
 
-    saveDocument(){
+    saveDocument() {
         // this.snackBar.open(MESSAGES.msg["ERR15"],'', {
         //     duration: 1500
         // });
-        if(typeof this.cIndex == 'string' ){
-            console.log('!this.cIndex', this.cIndex , this.rowList_musicDoc);
-            for(let list of this.rowList_musicDoc){
+        if (typeof this.cIndex == 'string') {
+            console.log('!this.cIndex', this.cIndex, this.rowList_musicDoc);
+            for (let list of this.rowList_musicDoc) {
                 list['setindex'] = this.rows.length + 1;
                 list['id'] = 'D00' + (this.rows.length + 1);
                 list['cDate'] = moment().format('DD MMM YYYY');
@@ -991,17 +1064,17 @@ export class SettingComponent {
                 this.updateMainTable();
 
             }
-            this.snackBar.open(MESSAGES.msg["document_added"],'', {
+            this.snackBar.open(MESSAGES.msg["document_added"], '', {
                 duration: 1500
             });
             this.closeRightNav();
         }
         else {
 
-            console.log('this.cIndex - > true..', this.document_datas , this.cIndex);
+            console.log('this.cIndex - > true..', this.document_datas, this.cIndex);
             this.rows[this.cIndex] = this.document_datas;
             this.updateMainTable();
-            this.snackBar.open(MESSAGES.msg["document_updated"],'', {
+            this.snackBar.open(MESSAGES.msg["document_updated"], '', {
                 duration: 1500
             });
             this.closeRightNav();
@@ -1009,77 +1082,77 @@ export class SettingComponent {
 
 
         this.document_datas = {
-            name : "",
-            cDate : new Date(),
-            id : ""
+            name: "",
+            cDate: new Date(),
+            id: ""
         }
         /* Edited Hareesh
 
          */
-        this.totalCount= this.rows.length;
-        this.onActivate({page:this.offsetValue});
+        this.totalCount = this.rows.length;
+        this.onActivate({ page: this.offsetValue });
     }
 
-    saveMusic(){
+    saveMusic() {
         console.log('saveMusic In');
-        if(typeof this.cIndex == 'string' ){
+        if (typeof this.cIndex == 'string') {
             console.log('musiccc', this.cIndex);
-            for(let list of this.rowList_musicDoc){
+            for (let list of this.rowList_musicDoc) {
                 list['setindex'] = this.rows.length + 1;
                 list['id'] = 'D00' + (this.rows.length + 1);
                 list['cDate'] = moment().format('DD MMM YYYY');
                 this.rows.push(list);
                 this.updateMainTable();
             }
-            this.snackBar.open(MESSAGES.msg["music_added"],'', {
+            this.snackBar.open(MESSAGES.msg["music_added"], '', {
                 duration: 1500
             });
             this.closeRightNav();
         }
         else {
-            console.log('musiccc else', this.music_datas , this.cIndex);
+            console.log('musiccc else', this.music_datas, this.cIndex);
             this.rows[this.cIndex] = this.music_datas;
             this.updateMainTable();
-            this.snackBar.open(MESSAGES.msg["music_updated"],'', {
+            this.snackBar.open(MESSAGES.msg["music_updated"], '', {
                 duration: 1500
             });
             this.closeRightNav();
         }
 
         this.music_datas = {
-            fileName : '',
-            cDate : new Date(),
-            isShared : false
+            fileName: '',
+            cDate: new Date(),
+            isShared: false
         };
         /* Edited Hareesh
 
          */
-        this.totalCount= this.rows.length;
-        this.onActivate({page:this.offsetValue});
+        this.totalCount = this.rows.length;
+        this.onActivate({ page: this.offsetValue });
     }
 
-    saveCategory(){
+    saveCategory() {
 
         console.log("Save fro");
-        if(typeof this.cIndex == 'string' ){
+        if (typeof this.cIndex == 'string') {
             this.category_datas['setindex'] = this.rows.length + 1;
             this.category_datas['id'] = 'L00' + (this.rows.length + 1);
             this.category_datas['cDate'] = moment().format('DD MMM YYYY');
             this.rows.push(this.category_datas);
             console.log('added as new reccc', this.rows)
             this.updateMainTable();
-            this.snackBar.open(MESSAGES.msg["class_added"],'', {
+            this.snackBar.open(MESSAGES.msg["class_added"], '', {
                 duration: 1500
             });
             this.closeRightNav();
         }
         else {
-            console.log('this.category_datas' , this.category_datas);
+            console.log('this.category_datas', this.category_datas);
             console.log(this.category_datas);
             this.rows[this.cIndex] = this.category_datas;
             console.log(this.rows);
             this.updateMainTable();
-            this.snackBar.open(MESSAGES.msg["class_updated"],'', {
+            this.snackBar.open(MESSAGES.msg["class_updated"], '', {
                 duration: 1500
             });
             this.closeRightNav();
@@ -1087,64 +1160,64 @@ export class SettingComponent {
 
         this.category_datas = {
             name: '',
-            cDate : new Date(),
-            id : '',
-            setindex : '',
+            cDate: new Date(),
+            id: '',
+            setindex: '',
             selectedColor: "",
-            subClasses: [{"name":""}],
-            color : [
+            subClasses: [{ "name": "" }],
+            color: [
                 {
-                    "name" : "Air Force Blue",
-                    "code" :"bgColor-Air-Force-Blue",
+                    "name": "Air Force Blue",
+                    "code": "bgColor-Air-Force-Blue",
                     "checked": true
                 },
                 {
-                    "name" : "Absolute Zero",
-                    "code" : "bgColor-Absolute-Zero",
+                    "name": "Absolute Zero",
+                    "code": "bgColor-Absolute-Zero",
                     "checked": false
                 },
                 {
-                    "name" : "Ball Blue",
-                    "code" : "bgColor-Ball-Blue",
+                    "name": "Ball Blue",
+                    "code": "bgColor-Ball-Blue",
                     "checked": false
                 },
                 {
-                    "name" : "Battery Charged Blue",
-                    "code" : "bgColor-Battery-Charged-Blue",
+                    "name": "Battery Charged Blue",
+                    "code": "bgColor-Battery-Charged-Blue",
                     "checked": false
                 },
                 {
-                    "name" : "Bright Green",
-                    "code" : "bgColor-Bright-Green",
+                    "name": "Bright Green",
+                    "code": "bgColor-Bright-Green",
                     "checked": false
                 }, {
-                    "name" : "Bright Yellow",
-                    "code" :"bgColor-Bright-Yellow",
+                    "name": "Bright Yellow",
+                    "code": "bgColor-Bright-Yellow",
                     "checked": false
                 },
                 {
-                    "name" : "Cedar Chest",
-                    "code" : "bgColor-Cedar-Chest",
+                    "name": "Cedar Chest",
+                    "code": "bgColor-Cedar-Chest",
                     "checked": false
                 },
                 {
-                    "name" : "Carnelian",
-                    "code" : "bgColor-Carnelian",
+                    "name": "Carnelian",
+                    "code": "bgColor-Carnelian",
                     "checked": false
                 },
                 {
-                    "name" : "Carmine Red",
-                    "code" : "bgColor-Carmine-Red",
+                    "name": "Carmine Red",
+                    "code": "bgColor-Carmine-Red",
                     "checked": false
                 },
                 {
-                    "name" : "Dim Gray",
-                    "code" : "bgColor-Dim-Gray",
+                    "name": "Dim Gray",
+                    "code": "bgColor-Dim-Gray",
                     "checked": false
                 }]
         }
-        this.totalCount= this.rows.length;
-        this.onActivate({page:this.offsetValue});
+        this.totalCount = this.rows.length;
+        this.onActivate({ page: this.offsetValue });
     }
     /*
         New Created function
@@ -1155,14 +1228,14 @@ export class SettingComponent {
         // console.log(this.rows);
         // console.log(this.cIndex);
         console.log('this.cIndex', this.cIndex, typeof this.cIndex);
-        if(typeof this.cIndex == 'string') {
+        if (typeof this.cIndex == 'string') {
             this.link_datas['setindex'] = this.rows.length + 1;
             this.link_datas['id'] = 'L00' + (this.rows.length + 1);
             this.link_datas['cDate'] = moment().format('DD MMM YYYY');
             this.rows.push(this.link_datas);
             //console.log('added as new reccc', this.rows)
             this.updateMainTable();
-            this.snackBar.open(MESSAGES.msg["link_added"],'', {
+            this.snackBar.open(MESSAGES.msg["link_added"], '', {
                 duration: 1500
             });
             this.closeRightNav();
@@ -1173,7 +1246,7 @@ export class SettingComponent {
             this.rows[this.cIndex] = this.link_datas;
             console.log(this.rows);
             this.updateMainTable();
-            this.snackBar.open(MESSAGES.msg["link_updated"],'', {
+            this.snackBar.open(MESSAGES.msg["link_updated"], '', {
                 duration: 1500
             });
             this.closeRightNav();
@@ -1183,19 +1256,19 @@ export class SettingComponent {
             cDate: new Date(),
             yourLink: '',
             id: '',
-            setindex:''
+            setindex: ''
         }
         /* Edited Hareesh
 
          */
-        this.totalCount= this.rows.length;
-        this.onActivate({page:this.offsetValue});
+        this.totalCount = this.rows.length;
+        this.onActivate({ page: this.offsetValue });
     }
     /*
         updateMainTable function fired at Curd operation time it is rised and refresh the data in
         table
      */
-    updateMainTable(){
+    updateMainTable() {
         // just to refresh table data, if we using api we can remove it.
         var copyRow = JSON.parse(JSON.stringify(this.rows));
         this.rows = [];
@@ -1206,7 +1279,7 @@ export class SettingComponent {
     /*
      Click the cancel button then this function is fired
      */
-    cancelfun(){
+    cancelfun() {
         // console.log("Cancel");
         this.openRightContainer = false;
     }
@@ -1215,80 +1288,87 @@ export class SettingComponent {
         This function is validate the entering new value and editing value in table
         user Services - MapService, MESSAGES
      */
-    validations(vCode){
+    
+     validations(vCode) {
         this.errorMap = new MapService();
-        console.log('this.isNewDoc' , this.isNewDoc);
+        console.log('this.isNewDoc', this.isNewDoc);
         var regexp_empty = new RegExp(REGEX.replaceEmpty);
-        if(this.selectedTabIndx == 0){
+        if (this.selectedTabIndx == 0) {
 
-            this.location_datas.name = this.location_datas.name.replace(regexp_empty , '');
+            this.location_datas.name = this.location_datas.name.replace(regexp_empty, '');
 
-            if(!this.location_datas['name'] || this.location_datas['name'] == ''){
-                this.errorMap.put("locationName",MESSAGES.msg["ERR5"]);
+            if (!this.location_datas['name'] || this.location_datas['name'] == '') {
+                this.errorMap.put("locationName", MESSAGES.msg["ERR5"]);
             }
         }
-        else if(this.selectedTabIndx == 1 && this.isNewDoc){
-            if(this.rowList_musicDoc.length == 0){
+        // if (this.selectedTabIndx== 0) {
+        //     alert(this.location_datas.floors.length);
+        //     if (this.location_datas.floors.length == 0) {
+        //         this.errorMap.put("floorName", MESSAGES.msg["Floor_required"]);
+        //     }
+        // } 
+        else if (this.selectedTabIndx == 1 && this.isNewDoc) {
+            if (this.rowList_musicDoc.length == 0) {
                 console.log('errrr found...')
-                this.errorMap.put("emptyArr",MESSAGES.msg["ERR10"]);
+                this.errorMap.put("emptyArr", MESSAGES.msg["ERR10"]);
             }
         }
-        else if(this.selectedTabIndx == 2 && this.isNewDoc){
+        else if (this.selectedTabIndx == 2 && this.isNewDoc) {
             console.log('errrr...')
-            if(this.rowList_musicDoc.length == 0){
-                this.errorMap.put("emptyArr",MESSAGES.msg["ERR10"]);
+            if (this.rowList_musicDoc.length == 0) {
+                this.errorMap.put("emptyArr", MESSAGES.msg["ERR10"]);
             }
         }
-        else if(this.selectedTabIndx  == 4){
+        else if (this.selectedTabIndx == 4) {
             console.log('errr...');
-            if (!this.link_datas['title'] && this.link_datas['title'] == ''){
-                this.errorMap.put('linkTitle',MESSAGES.msg['ERR26']);
+            if (!this.link_datas['title'] && this.link_datas['title'] == '') {
+                this.errorMap.put('linkTitle', MESSAGES.msg['ERR26']);
             }
-            if(!this.link_datas['yourLink'] && this.link_datas['yourLink'] == ''){
-                this.errorMap.put('yourLink',MESSAGES.msg['ERR27']);
+            if (!this.link_datas['yourLink'] && this.link_datas['yourLink'] == '') {
+                this.errorMap.put('yourLink', MESSAGES.msg['ERR27']);
             }
-        }else if(this.selectedTabIndx  == 5){
-            this.category_datas.name = this.category_datas.name.replace(regexp_empty , '');
+        } else if (this.selectedTabIndx == 5) {
+            this.category_datas.name = this.category_datas.name.replace(regexp_empty, '');
 
-            if(!this.category_datas['name'] || this.category_datas['name'] == ''){
-                this.errorMap.put("locationName",MESSAGES.msg["ERR5"]);
+            if (!this.category_datas['name'] || this.category_datas['name'] == '') {
+                this.errorMap.put("locationName", MESSAGES.msg["ERR5"]);
             }
         }
 
         console.log('this.errorMap', this.errorMap);
-        if(this.errorMap.isEmpty()){
+        if (this.errorMap.isEmpty()) {
             return true;
-        }else{
+        } else {
             return false;
         }
     }
 
-    appendDatePickerIcon(){
-        setTimeout(()=>{
+    appendDatePickerIcon() {
+        setTimeout(() => {
             var myDom = $('material-datepicker .datepicker');
-            if(!myDom.hasClass( "dtePicIconClr" )){
+            if (!myDom.hasClass("dtePicIconClr")) {
                 myDom.append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-5"></span>');
             }
-            var leftpanHeight = $('.tab-container').height()+ 25  ;
-            $('.custom-height').css({height:leftpanHeight+"px"})
+            var leftpanHeight = $('.tab-container').height() + 25;
+            $('.custom-height').css({ height: leftpanHeight + "px" })
         }, 100)
     }
 
-    updateClubInfo(){
-        this.snackBar.open(MESSAGES.msg["ERR15"],'', {
+    updateClubInfo() {
+        this.snackBar.open(MESSAGES.msg["ERR15"], '', {
             duration: 1500
         });
     }
     selectColor(row, rowChild): void {
-        for(var i = 0; i < row.color.length;i++){
-            if(row.color[i].name == rowChild.name){
+        for (var i = 0; i < row.color.length; i++) {
+            if (row.color[i].name == rowChild.name) {
                 row.color[i].checked = true;
                 row.selectedColor = row.color[i].code;
-            }else{
+            } else {
                 row.color[i].checked = false;
             }
         }
-        this.rows[row.setindex -1 ] = row;
+        this.rows[row.setindex - 1] = row;
         this.updateMainTable();
     }
     onSelect({ selected }) {
@@ -1307,29 +1387,29 @@ export class SettingComponent {
 
     onActivate(event) {
         console.log('Activate Event', event);
-            console.log('Activate Event', event);
-            this.totalCount= this.rows.length;
-            if(event.page){
-                this.rowsNumber = 0;
-                this.offsetValue = event.page;
-                console.log(event.page);
-                if(event.page == 1 && this.totalCount >= 10){
-                    this.rowsNumber = 10;
-                }else if(event.page == 1 && this.totalCount < 10){
-                    this.rowsNumber = this.totalCount;
-                }else{
-                    console.log((this.totalCount-((event.page-1)*10)));
-                    if((this.totalCount-((event.page-1)*10)) >= 10 || (this.totalCount-(event.page*10)) >= 0){
-                        this.rowsNumber =  10*(Number(event.page))
-                    }else{
-                        this.rowsNumber = (10*(Number(event.page) - 1))+ this.totalCount%10;
-                    }
-
-                    console.log(this.rowsNumber);
+        console.log('Activate Event', event);
+        this.totalCount = this.rows.length;
+        if (event.page) {
+            this.rowsNumber = 0;
+            this.offsetValue = event.page;
+            console.log(event.page);
+            if (event.page == 1 && this.totalCount >= 10) {
+                this.rowsNumber = 10;
+            } else if (event.page == 1 && this.totalCount < 10) {
+                this.rowsNumber = this.totalCount;
+            } else {
+                console.log((this.totalCount - ((event.page - 1) * 10)));
+                if ((this.totalCount - ((event.page - 1) * 10)) >= 10 || (this.totalCount - (event.page * 10)) >= 0) {
+                    this.rowsNumber = 10 * (Number(event.page))
+                } else {
+                    this.rowsNumber = (10 * (Number(event.page) - 1)) + this.totalCount % 10;
                 }
-            }else {
-                console.log(this.offsetValue);
+
+                console.log(this.rowsNumber);
             }
+        } else {
+            console.log(this.offsetValue);
+        }
 
     }
 
@@ -1337,43 +1417,47 @@ export class SettingComponent {
         this.currentPage = event.offset;
     }
 
-    trysetActive(e, ids){
+    trysetActive(e, ids) {
         console.log(ids);
-        console.log('trysetActive',e);
-       // e.css({'background': 'red'});
+        console.log('trysetActive', e);
+        // e.css({'background': 'red'});
         $(".datatable-row-center.datatable-row-group").removeClass('highlightRow-custom');
-        $(".link-click."+ids).parent().parent().parent().parent().addClass('highlightRow-custom');
+        $(".link-click." + ids).parent().parent().parent().parent().addClass('highlightRow-custom');
     }
     /*
      add and remove floors
      */
-    newFloor(){
+    newFloor() {
         this.location_datas.floors.push({
-            floorName : "",
-            optional : true
+            name: "",
+            optional: true
         })
     }
-    removeFloor(indx){
-        this.location_datas.floors.splice(indx,1);
+    removeFloor(floors, indx) {
+        if(floors.id) {
+            this.deleteIds.push(floors.id);
+        }
+        let getId = this.location_datas.floors[indx];
+        this.location_datas.floors.splice(indx, 1);
     }
     /*
        add and remove subcategories
      */
-    newSubCategory(){
+    newSubCategory() {
         this.category_datas.subClasses.push(
             {
-                name : "",
-                optional : true
+                name: "",
+                optional: true
             }
         )
     }
-    removeSubCategory(indx){
-        this.category_datas.subClasses.splice(indx,1);
+    removeSubCategory(indx) {
+        this.category_datas.subClasses.splice(indx, 1);
     }
     /*
         click the cancel button then this function is fired close side modal
      */
-    closeRightNav(){
+    closeRightNav() {
         console.log("Close");
         this.visibility = this.visibility == 'hidden' ? 'visible' : 'hidden';
     }

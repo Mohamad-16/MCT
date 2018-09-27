@@ -6,6 +6,9 @@
     "ng": "ng",
     "start": "ng serve --port 4205",
     "build": "ng build",
+    "build:qa" : "ng build --prod --env=qa",
+    "build:stage" : "ng build --prod --env=stage",
+    "build:prod" : "ng build --prod --env=prod",
     "test": "ng test",
     "lint": "ng lint",
     "e2e": "ng e2e"

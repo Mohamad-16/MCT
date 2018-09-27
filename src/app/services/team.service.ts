@@ -1,0 +1,29 @@
+import { Injectable } from '@angular/core';
+import { Http, Response } from '@angular/http';
+import { Observable } from 'rxjs/Rx';
+import { CommonService } from './commonService'
+
+@Injectable()
+
+export class TeamService {
+
+    constructor(private http: Http) { }
+
+    getTeamList(dataObj) {
+        var respData = CommonService.authReq('web/api/teams/list');
+        return this.http.post(respData.url, dataObj, { headers: respData.headers }).map(res => res.json())
+    }
+    SaveTeam(dataObj) {
+        var respData = CommonService.authReq('web/api/teams');
+        return this.http.post(respData.url, dataObj, { headers: respData.headers }).map(res => res.json())
+    }
+    getTeamDetail(id) {
+        var respData = CommonService.authReq('web/api/teams/'+id);
+        return this.http.get(respData.url, { headers: respData.headers }).map(res => res.json())
+    }
+    updateDetail(obj) {
+        var respData = CommonService.authReq('web/api/teams');
+        return this.http.put(respData.url,obj, { headers: respData.headers }).map(res => res.json())
+    }
+
+}

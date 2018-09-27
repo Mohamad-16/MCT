@@ -22,6 +22,7 @@ export class LoginComponent {
     pass_resetDone: boolean = false;
     public form: FormGroup;
     rememberLogin = false;
+    showLoader = false;
     list: any = {
         status: false
     }
@@ -69,7 +70,6 @@ export class LoginComponent {
 
     loginFn() {
         if (this.validateLogin(0)) {
-            console.log('login succrss');
             let obj = {
                 "email": this.login.emailId,
                 "password": this.login.pwd,
@@ -82,24 +82,25 @@ export class LoginComponent {
                     "deviceName": 'unknown'
                 }
             }
-            this.toastr.success('login Successfully');
-            this.router.navigate(['/home']);
-            // this.loginService.checkLogin(obj).subscribe(
-            //     data => {
-            //         if (data.statusCode == '200') {
-            //             localStorage.setItem('authorization',data.result.jwtToken);
-            //             this.toastr.success(data.message);
-            //             this.router.navigate(['/home']);
-
-            //         }
-            //     },
-            //     err => {
-            //         let showerror=JSON.parse(err._body);
-            //         console.log('error recieved',showerror);
-            //         this.toastr.error('error');
-            //         this.ErrorshowService.Showerror(showerror);
-            //     },
-            // );
+            this.loginService.checkLogin(obj).subscribe(
+                data => {
+                    if (data.statusCode == '200') {
+                        localStorage.setItem('authorization',data.result.jwtToken);
+                        this.toastr.success(data.statusMessage);
+                        if(data.result.needToChangePassword) {
+                            this.router.navigate(['/changePassword']);
+                        } else {
+                            this.router.navigate(['/home']);
+                        }
+                    }
+                },
+                err => {
+                     console.log('error',err._body);
+                    let showerror=JSON.parse(err._body);
+                    // console.log('error recieved',showerror);
+                    this.ErrorshowService.Showerror(showerror);
+                },
+            );
         }
     }
 
@@ -107,6 +108,20 @@ export class LoginComponent {
         console.log('pppp', this.validateForgot(0));
         if (this.validateForgot(0)) {
             this.pass_resetDone = true;
+            let obj = {
+                "email": this.forgot.emailId
+              }
+              this.loginService.forgotPassword(obj).subscribe(
+                data => {
+                  if (data.statusCode == '200') {
+                    this.toastr.success(data.result);
+                  }
+                },
+                err => {
+                  let showerror = JSON.parse(err._body);
+                  this.ErrorshowService.Showerror(showerror);
+                },
+              );
         }
     }
 
@@ -164,7 +179,6 @@ export class LoginComponent {
                 }
             }
         }
-
         if (this.errorMap.isEmpty()) {
             return true;
         } else {

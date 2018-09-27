@@ -107,8 +107,14 @@ export const AppRoutes: Routes = [{
   children: [{
     path: 'login',
    // loadChildren: './session/session.module#SessionModule'
-    loadChildren: './login/login.module#LogindModule'
-  }]
+    loadChildren: './login/login.module#LogindModule',
+  },{
+    path: 'changePassword',
+  // loadChildren: './session/session.module#SessionModule'
+   loadChildren: './change-password/change-password.module#ChangePasswordModule',
+   canActivate: [AuthServiceCheck]
+   }
+]
 }, {
   path: '**',
   redirectTo: 'session/404'

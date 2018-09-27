@@ -15,9 +15,9 @@ export class ErrorshowService {
     Showerror(errorObj) {
         console.log('error mesage here',errorObj);
         if (errorObj.statusCode == '400') {
-            this.toastr.error(errorObj.message, '');
+            this.toastr.error(errorObj.error.message, '');
         } else if (errorObj.statusCode == '401') {
-            this.toastr.error(errorObj.message, '');
+            this.toastr.error(errorObj.error.message, '');
             this.router.navigate((['login']));
             // this.loginService.logoutService().subscribe({
             //         // data => { localStorage.clear(); setTimeout(()=>{this.state.go('appHome.home');},500);},
@@ -32,8 +32,8 @@ export class ErrorshowService {
             //     }
             //);
 
-        } else if (errorObj.statusCode == '421') {
-            this.toastr.error(errorObj.message, '');
+        } else if (errorObj.statusCode == '400') {
+            this.toastr.error(errorObj.error.message, '');
             this.router.navigate((['login']));
             // this.loginService.logoutService().subscribe(
             //         data => { localStorage.clear(); setTimeout(()=>{ this.state.go('appHome.home');},500);},
@@ -48,7 +48,7 @@ export class ErrorshowService {
             // );
         } else {
             // localStorage.clear();
-            this.toastr.error(errorObj.message, '');
+            this.toastr.error(errorObj.error, '');
         }
 
 
