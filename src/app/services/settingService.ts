@@ -26,12 +26,12 @@ export class SettingService {
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
     }
     getClubInformation() {
-        var respData = CommonService.authReq('/web/api/settings/club_info');
+        var respData = CommonService.authReq('web/api/settings/club_info');
         return this.http.get(respData.url, { headers: respData.headers }).map(res => res.json())
     }
     UpdateClubInfo(data) {
-        var respData = CommonService.authReq('account/login');
-        return this.http.put(respData.url, data, { headers: respData.headers }).map(res => res.json())
+        var respData = CommonService.authReq('web/api/settings/club_info');
+        return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
     }
     getLinks(data) {
         var respData = CommonService.noAuthReq('account/login');
@@ -51,4 +51,10 @@ export class SettingService {
         return this.http.put(respData.url, data, { headers: respData.headers }).map(res => res.json())
 
     }
+    saveFile(fileDatas:File) {
+        var respData = CommonService.uploadReq('file');
+        var formData: any = new FormData();
+        formData.append("file", fileDatas, fileDatas['name']);
+        return this.http.post(respData.url, formData, { headers: respData.headers }).map(res => res.json())
+    }   
 }

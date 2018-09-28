@@ -44,10 +44,10 @@ import { ToastsManager } from 'ng2-toastr/ng2-toastr';
       ]*/
 })
 export class SettingComponent {
-    removeCategoaryList=[];
-    toggleSubList:any;
-    colorList:any;
-    searchLocation :any;
+    removeCategoaryList = [];
+    toggleSubList: any;
+    colorList: any;
+    searchLocation: any;
     state: string = 'slideOut';
     errorMap: any;
     selectedTabIndx: number = 0;
@@ -73,6 +73,7 @@ export class SettingComponent {
     isNewDoc: boolean = true;
     cIndex: any;
     clubLogo: any;
+    clubUploadImg = false;
     content: any;
     fileTypes_music: any = ['mp3'];
     fileTypes_doc: any = ['pdf', 'doc'];
@@ -85,9 +86,9 @@ export class SettingComponent {
     offset: number = 1;
     status_rigthNav: boolean = false;
     visibility: string = 'hidden';
-    deleteIds= [];
-    newIds= [];
-   
+    deleteIds = [];
+    newIds = [];
+
     public editor;
     public editor_privacyPolicy = `<h3>I am Example content</h3>`;
     public editor_absenceP = `<h3>I am Example content</h3>`;
@@ -162,11 +163,9 @@ export class SettingComponent {
         $('.Settings_state').addClass('open'); // add Active class
 
         setTimeout(() => {
-            this.editor_privacyPolicy = '<p>We collect information to provide better services to all of our users – from figuring out basic stuff like which language you speak, to more complex things like which ads you’ll find most useful,' +
-                ' the people who matter most to you online, or which YouTube videos you might like.</p>';
-            this.editor_absenceP = '<p>Excused absences are those designated by outlaws-edge law, State Board of Education policy, and Forsyth County School Board policy</p>';
-            this.editor_aboutUs = '<p>The story of Outlaws All Stars actually starts at Dancers Edge… Born from a dance school, but destined to become a home to many students,' +
-                ' coaches, and families from all over the world.</p>';
+            this.editor_privacyPolicy = '';
+            this.editor_absenceP = '';
+            this.editor_aboutUs = '';
 
             // this.editor.disable();
 
@@ -185,11 +184,11 @@ export class SettingComponent {
 
 
         this.clubInfo = {
-            clubname: 'Outlaws Edge',
-            abn: '99 106 378 741 ',
-            contact: '03 9729 4539',
-            web: 'http://www.outlawsedge.com',
-            address: '11 Ricdanic Drive,Bayswater,VIC 3153'
+            clubname: '',
+            abn: '',
+            contact: '',
+            web: '',
+            address: ''
         }
 
         this.metaJsonfile = [
@@ -525,10 +524,10 @@ export class SettingComponent {
 
 
 
-    
+
     getInitialData(cb) {
-        console.log('ineex',this.metaJsonfile[this.selectedTabIndx]);
-        if (this.selectedTabIndx != 0 && this.selectedTabIndx !=5 && this.selectedTabIndx !=3) {
+        console.log('ineex', this.metaJsonfile[this.selectedTabIndx]);
+        if (this.selectedTabIndx != 0 && this.selectedTabIndx != 5 && this.selectedTabIndx != 3) {
             const req = new XMLHttpRequest();
             req.open('GET', this.metaJsonfile[this.selectedTabIndx]);
             req.onload = () => {
@@ -542,7 +541,7 @@ export class SettingComponent {
                 }
             };
             req.send();
-        } else if(this.selectedTabIndx == 0 ) {
+        } else if (this.selectedTabIndx == 0) {
             this.SettingService[this.metaJsonfile[this.selectedTabIndx]]().subscribe(
                 data => {
                     if (data.result.length > 10) {
@@ -552,9 +551,9 @@ export class SettingComponent {
                     }
                     cb(data.result);
                 },
-                err => { this.errFunc(err);}
+                err => { this.errFunc(err); }
             )
-        } else if(this.selectedTabIndx == 5) {
+        } else if (this.selectedTabIndx == 5) {
             this.colorList = [
                 {
                     "name": "Air Force Blue",
@@ -612,24 +611,24 @@ export class SettingComponent {
                     } else {
                         this.rowsNumber = data.result.length;
                     }
-                    let resultObj=[];
-                    console.log('color clist',this.colorList);
+                    let resultObj = [];
+                    console.log('color clist', this.colorList);
                     data.result.forEach(element => {
                         element['color'] = this.colorList;
                     });
-                    setTimeout(()=>{
+                    setTimeout(() => {
                         data.result.push(this)
                         cb(data.result);
-                    },1500);
-                  
+                    }, 1500);
+
                 },
                 err => { this.errFunc(err); }
             )
-        } else if(this.selectedTabIndx == 3) {
+        } else if (this.selectedTabIndx == 3) {
             alert('hi');
             this.SettingService[this.metaJsonfile[this.selectedTabIndx]]().subscribe(
                 data => {
-                    console.log('data response',data);
+                    console.log('data response', data);
                     // if (data.result.length > 10) {
                     //     this.rowsNumber = 10;
                     // } else {
@@ -644,14 +643,14 @@ export class SettingComponent {
                     //     data.result.push(this)
                     //     cb(data.result);
                     // },1500);
-                  
+
                 },
                 err => { this.errFunc(err); }
             )
         }
     }
     errFunc(err) {
-        let showerror=JSON.parse(err._body);
+        let showerror = JSON.parse(err._body);
         this.ErrorshowService.Showerror(showerror);
     }
     /*
@@ -687,7 +686,7 @@ export class SettingComponent {
         else {
             this.SettingService[this.metaJsonfile[this.selectedTabIndx]]().subscribe(
                 data => {
-                    console.log('data response',data);
+                    console.log('data response', data);
                     // if (data.result.length > 10) {
                     //     this.rowsNumber = 10;
                     // } else {
@@ -702,7 +701,7 @@ export class SettingComponent {
                     //     data.result.push(this)
                     //     cb(data.result);
                     // },1500);
-                  
+
                 },
                 err => { this.errFunc(err); }
             )
@@ -771,9 +770,9 @@ export class SettingComponent {
         console.log(row);
         console.log(value);
         let reqObj = {
-            "catId":row.id,
-            "name":row.name,
-            "subCategoriesIdsToDelete":[]
+            "catId": row.id,
+            "name": row.name,
+            "subCategoriesIdsToDelete": []
         }
         reqObj.subCategoriesIdsToDelete.push(value.id);
         // for(var i = 0; i<row.subClasses.length; i++){
@@ -799,7 +798,7 @@ export class SettingComponent {
                 this.ErrorshowService.Showerror(showerror);
             }
         )
-       
+
         // this.updateMainTable();
         // var afterDelete =  JSON.parse(JSON.stringify(this.rows));
         // var deleteSubCategory = afterDelete.splice()
@@ -877,23 +876,24 @@ export class SettingComponent {
         //this.contractFiles.push(res.target.files[0].name);
     }
     updateFilter(event) {
-        console.log('event triggered',event.target.value.toLowerCase());
+        console.log('event triggered', event.target.value.toLowerCase());
         const val = event.target.value.toLowerCase();
-    
+
         // filter our data
-        const temp = this.temp.filter(function(d) {
-          return d.name.toLowerCase().indexOf(val) !== -1 || !val;
+        const temp = this.temp.filter(function (d) {
+            return d.name.toLowerCase().indexOf(val) !== -1 || !val;
         });
-    
+
         // update the rows
         this.rows = temp;
         // Whenever the filter changes, always go back to the first page
         // this.table.offset = 0;
-      }
+    }
 
     fileUpload_clubLogo(event: any, res) {
         console.log('res', res);
         var reader = new FileReader();
+        this.clubUploadImg = true;
         reader.onload = (e: FileReaderEvent) => {
             this.clubLogo = e.target.result;
         };
@@ -1105,7 +1105,7 @@ export class SettingComponent {
     }
     saveLoaction() {
         //console.log('this.cIndex', this.cIndex, typeof this.cIndex);
-     
+
         if (typeof this.cIndex == 'string') {
             console.log("Save fro");
             let floorList = _.pluck(this.location_datas.floors, 'name');
@@ -1133,8 +1133,8 @@ export class SettingComponent {
             this.locationService.locationSave(this.location_datas);
         }
         else {
-            if(this.deleteIds.length >0) {
-                this.location_datas['deletingdFloors'] = this.deleteIds;         
+            if (this.deleteIds.length > 0) {
+                this.location_datas['deletingdFloors'] = this.deleteIds;
             }
             this.SettingService.updateLocation(this.location_datas).subscribe(
                 data => {
@@ -1177,11 +1177,11 @@ export class SettingComponent {
         this.totalCount = this.rows.length;
         this.onActivate({ page: this.offsetValue });
     }
-    checklength(event,obj) {
+    checklength(event, obj) {
         const val = event.target.value.toLowerCase();
-        if(val.length <3) {
+        if (val.length < 3) {
             obj['error'] = 'Floor name should be minimum 3 letter';
-        } else if(val.length > 20) {
+        } else if (val.length > 20) {
             obj['error'] = 'Floor name should be maximum 20 letter'
         } else {
             delete obj.error;
@@ -1277,14 +1277,14 @@ export class SettingComponent {
             this.category_datas['id'] = 'L00' + (this.rows.length + 1);
             this.category_datas['cDate'] = moment().format('DD MMM YYYY');
             let subClasses = [];
-            for(let i=0;i<this.category_datas.subCategories.length;i++) {
+            for (let i = 0; i < this.category_datas.subCategories.length; i++) {
                 subClasses.push(this.category_datas.subCategories[i]['name']);
             }
             let reqObj = {
-                name:this.category_datas.name,
-                subCategories:subClasses
+                name: this.category_datas.name,
+                subCategories: subClasses
             }
-            console.log('reqob',reqObj);
+            console.log('reqob', reqObj);
             this.SettingService.calenderCreationSetting(reqObj).subscribe(
                 data => {
                     if (data.statusCode == 201) {
@@ -1316,10 +1316,10 @@ export class SettingComponent {
             console.log(this.rows);
             this.updateMainTable();
             let reqObj = {
-                "catId":this.category_datas.id,
-                "name":this.category_datas.name,
-                "subCategoriesIdsToDelete":this.removeCategoaryList,
-                "subCategoriesAddOrEdit":this.category_datas.subClasses
+                "catId": this.category_datas.id,
+                "name": this.category_datas.name,
+                "subCategoriesIdsToDelete": this.removeCategoaryList,
+                "subCategoriesAddOrEdit": this.category_datas.subClasses
             };
             this.SettingService.updateCalenderSetting(reqObj).subscribe(
                 data => {
@@ -1341,7 +1341,7 @@ export class SettingComponent {
                     this.ErrorshowService.Showerror(showerror);
                 }
             )
-           
+
         }
 
         this.category_datas = {
@@ -1474,8 +1474,8 @@ export class SettingComponent {
         This function is validate the entering new value and editing value in table
         user Services - MapService, MESSAGES
      */
-    
-     validations(vCode) {
+
+    validations(vCode) {
         this.errorMap = new MapService();
         console.log('this.isNewDoc', this.isNewDoc);
         var regexp_empty = new RegExp(REGEX.replaceEmpty);
@@ -1541,13 +1541,79 @@ export class SettingComponent {
     }
 
     updateClubInfo() {
-        this.snackBar.open(MESSAGES.msg["ERR15"], '', {
-            duration: 1500
-        });
+        if (this.clubUploadImg) {
+            this.SettingService.saveFile(this.clubLogo).subscribe(
+                data => {
+                    if (data.statusCode == 200) {
+                        let reqObj = {
+                            "nameOfInsuerdOrg": this.clubInfo.clubname,
+                            "ABN": this.clubInfo.abn,
+                            "clubContact": this.clubInfo.contact,
+                            "webSite": this.clubInfo.web,
+                            "clubAddress": this.clubInfo.address,
+                            "privacyPolicy": this.editor_privacyPolicy,
+                            "absencePolicy": this.editor_absenceP,
+                            "imageId": data.fileKey
+                        }
+                        this.SettingService.UpdateClubInfo(reqObj).subscribe(
+                            data => {
+                                if (data.statusCode == 200) {
+                                    this.closeRightNav();
+                                    this.toastr.success(data.statusMessage);
+                                }
+                                if (data.statusCode == 207) {
+                                    this.onChangeTab();
+                                    this.toastr.warning(data.error.message);
+                                }
+                            },
+                            err => {
+                                let showerror = JSON.parse(err._body);
+                                // console.log('error recieved',showerror);
+                                this.ErrorshowService.Showerror(showerror);
+                            }
+                        )
+                    }
+                },
+                err => {
+                    let showerror = JSON.parse(err._body);
+                    // console.log('error recieved',showerror);
+                    this.ErrorshowService.Showerror(showerror);
+                }
+            );
+        } else {
+            let reqObj = {
+                "nameOfInsuerdOrg": this.clubInfo.clubname,
+                "ABN": this.clubInfo.abn,
+                "clubContact": this.clubInfo.contact,
+                "webSite": this.clubInfo.web,
+                "clubAddress": this.clubInfo.address,
+                "privacyPolicy": this.editor_privacyPolicy,
+                "absencePolicy": this.editor_absenceP
+            }
+            this.SettingService.UpdateClubInfo(reqObj).subscribe(
+                data => {
+                    if (data.statusCode == 200) {
+                        this.closeRightNav();
+                        this.toastr.success(data.statusMessage);
+                    }
+                    if (data.statusCode == 207) {
+                        this.onChangeTab();
+                        this.toastr.warning(data.error.message);
+                    }
+                },
+                err => {
+                    let showerror = JSON.parse(err._body);
+                    // console.log('error recieved',showerror);
+                    this.ErrorshowService.Showerror(showerror);
+                }
+            )
+
+        }
+
     }
     selectColor(row, rowChild): void {
-        console.log('row',row);
-        console.log('child',rowChild);
+        console.log('row', row);
+        console.log('child', rowChild);
         // rowChild.checked = !rowChild.checked;
         for (var i = 0; i < row.color.length; i++) {
             if (row.color[i].name == rowChild.name) {
@@ -1624,7 +1690,7 @@ export class SettingComponent {
         })
     }
     removeFloor(floors, indx) {
-        if(floors.id) {
+        if (floors.id) {
             this.deleteIds.push(floors.id);
         }
         let getId = this.location_datas.floors[indx];
@@ -1642,7 +1708,7 @@ export class SettingComponent {
             }
         )
     }
-    removeSubCategory(indx,obj) {
+    removeSubCategory(indx, obj) {
         this.category_datas.subCategories.splice(indx, 1);
         this.removeCategoaryList.push(obj.id);
     }

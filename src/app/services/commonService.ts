@@ -34,5 +34,16 @@ export  class CommonService {
             headers: headers
         }
     }
+    static uploadReq(url:string) {
+        var headers = new Headers();
+        //headers.append('Content-Type', 'multipart/form-data');
+        headers.append('authorization', localStorage.getItem('authorization'));
+        headers.append('Accept', 'application/json');
+        return {
+            url:  this.rootUrl + url,
+            headers: headers
+        }
+    }
+  
 
 }
