@@ -44,6 +44,9 @@ import { ToastsManager } from 'ng2-toastr/ng2-toastr';
       ]*/
 })
 export class SettingComponent {
+    removeCategoaryList=[];
+    toggleSubList:any;
+    colorList:any;
     searchLocation :any;
     state: string = 'slideOut';
     errorMap: any;
@@ -84,6 +87,7 @@ export class SettingComponent {
     visibility: string = 'hidden';
     deleteIds= [];
     newIds= [];
+   
     public editor;
     public editor_privacyPolicy = `<h3>I am Example content</h3>`;
     public editor_absenceP = `<h3>I am Example content</h3>`;
@@ -192,10 +196,10 @@ export class SettingComponent {
             'getLocationList',
             'assets/data/setup/document.json',
             'assets/data/setup/music.json',
-            'assets/data/setup/club.json',
+            'getClubInformation',
             /* Modified */
             'assets/data/setup/link.json',
-            'assets/data/settings/classTypes.json'
+            'getCalenderSetting'
         ];
         // console.log(this.metaJsonfile);
         this.filterQuery = {
@@ -460,7 +464,7 @@ export class SettingComponent {
             id: '',
             setindex: '',
             selectedColor: "",
-            subClasses: [{ "name": "" }],
+            subCategories: [{ "name": "" }],
             color: [
                 {
                     "name": "Air Force Blue",
@@ -523,7 +527,8 @@ export class SettingComponent {
 
     
     getInitialData(cb) {
-        if (this.selectedTabIndx != 0) {
+        console.log('ineex',this.metaJsonfile[this.selectedTabIndx]);
+        if (this.selectedTabIndx != 0 && this.selectedTabIndx !=5 && this.selectedTabIndx !=3) {
             const req = new XMLHttpRequest();
             req.open('GET', this.metaJsonfile[this.selectedTabIndx]);
             req.onload = () => {
@@ -537,7 +542,7 @@ export class SettingComponent {
                 }
             };
             req.send();
-        } else {
+        } else if(this.selectedTabIndx == 0 ) {
             this.SettingService[this.metaJsonfile[this.selectedTabIndx]]().subscribe(
                 data => {
                     if (data.result.length > 10) {
@@ -547,9 +552,107 @@ export class SettingComponent {
                     }
                     cb(data.result);
                 },
-                err => { }
+                err => { this.errFunc(err);}
+            )
+        } else if(this.selectedTabIndx == 5) {
+            this.colorList = [
+                {
+                    "name": "Air Force Blue",
+                    "code": "bgColor-Air-Force-Blue",
+                    "checked": false
+                },
+                {
+                    "name": "Absolute Zero",
+                    "code": "bgColor-Absolute-Zero",
+                    "checked": false
+                },
+                {
+                    "name": "Ball Blue",
+                    "code": "bgColor-Ball-Blue",
+                    "checked": false
+                },
+                {
+                    "name": "Battery Charged Blue",
+                    "code": "bgColor-Battery-Charged-Blue",
+                    "checked": false
+                },
+                {
+                    "name": "Bright Green",
+                    "code": "bgColor-Bright-Green",
+                    "checked": false
+                }, {
+                    "name": "Bright Yellow",
+                    "code": "bgColor-Bright-Yellow",
+                    "checked": false
+                },
+                {
+                    "name": "Cedar Chest",
+                    "code": "bgColor-Cedar-Chest",
+                    "checked": false
+                },
+                {
+                    "name": "Carnelian",
+                    "code": "bgColor-Carnelian",
+                    "checked": false
+                },
+                {
+                    "name": "Carmine Red",
+                    "code": "bgColor-Carmine-Red",
+                    "checked": false
+                },
+                {
+                    "name": "Dim Gray",
+                    "code": "bgColor-Dim-Gray",
+                    "checked": false
+                }]
+            this.SettingService[this.metaJsonfile[this.selectedTabIndx]]().subscribe(
+                data => {
+                    if (data.result.length > 10) {
+                        this.rowsNumber = 10;
+                    } else {
+                        this.rowsNumber = data.result.length;
+                    }
+                    let resultObj=[];
+                    console.log('color clist',this.colorList);
+                    data.result.forEach(element => {
+                        element['color'] = this.colorList;
+                    });
+                    setTimeout(()=>{
+                        data.result.push(this)
+                        cb(data.result);
+                    },1500);
+                  
+                },
+                err => { this.errFunc(err); }
+            )
+        } else if(this.selectedTabIndx == 3) {
+            alert('hi');
+            this.SettingService[this.metaJsonfile[this.selectedTabIndx]]().subscribe(
+                data => {
+                    console.log('data response',data);
+                    // if (data.result.length > 10) {
+                    //     this.rowsNumber = 10;
+                    // } else {
+                    //     this.rowsNumber = data.result.length;
+                    // }
+                    // let resultObj=[];
+                    // console.log('color clist',this.colorList);
+                    // data.result.forEach(element => {
+                    //     element['color'] = this.colorList;
+                    // });
+                    // setTimeout(()=>{
+                    //     data.result.push(this)
+                    //     cb(data.result);
+                    // },1500);
+                  
+                },
+                err => { this.errFunc(err); }
             )
         }
+    }
+    errFunc(err) {
+        let showerror=JSON.parse(err._body);
+        this.ErrorshowService.Showerror(showerror);
     }
     /*
      Select the tab in location(in:0), Documents(in:1), Music(in:2), ClubInfo(in:3) in table view
@@ -582,7 +685,27 @@ export class SettingComponent {
             });
         }
         else {
-
+            this.SettingService[this.metaJsonfile[this.selectedTabIndx]]().subscribe(
+                data => {
+                    console.log('data response',data);
+                    // if (data.result.length > 10) {
+                    //     this.rowsNumber = 10;
+                    // } else {
+                    //     this.rowsNumber = data.result.length;
+                    // }
+                    // let resultObj=[];
+                    // console.log('color clist',this.colorList);
+                    // data.result.forEach(element => {
+                    //     element['color'] = this.colorList;
+                    // });
+                    // setTimeout(()=>{
+                    //     data.result.push(this)
+                    //     cb(data.result);
+                    // },1500);
+                  
+                },
+                err => { this.errFunc(err); }
+            )
         }
 
 
@@ -647,13 +770,36 @@ export class SettingComponent {
         // console.log(res);
         console.log(row);
         console.log(value);
+        let reqObj = {
+            "catId":row.id,
+            "name":row.name,
+            "subCategoriesIdsToDelete":[]
+        }
+        reqObj.subCategoriesIdsToDelete.push(value.id);
         // for(var i = 0; i<row.subClasses.length; i++){
         //     if(value.name == row.subClasses[i].name){
         //
         //     }
         // }
-        row.subClasses.splice(indx, 1);
-        this.rows[event - 1] = row;
+        this.SettingService.updateCalenderSetting(reqObj).subscribe(
+            data => {
+                if (data.statusCode == 200) {
+                    row.subCategories.splice(indx, 1);
+                    this.rows[event - 1] = row;
+                    this.toastr.success(data.statusMessage);
+                }
+                if (data.statusCode == 207) {
+                    this.onChangeTab();
+                    this.toastr.warning(data.error.message);
+                }
+            },
+            err => {
+                let showerror = JSON.parse(err._body);
+                // console.log('error recieved',showerror);
+                this.ErrorshowService.Showerror(showerror);
+            }
+        )
+       
         // this.updateMainTable();
         // var afterDelete =  JSON.parse(JSON.stringify(this.rows));
         // var deleteSubCategory = afterDelete.splice()
@@ -853,7 +999,7 @@ export class SettingComponent {
                     id: '',
                     setindex: '',
                     selectedColor: "",
-                    subClasses: [{ "name": "" }],
+                    subCategories: [{ "name": "" }],
                     color: [
                         {
                             "name": "Air Force Blue",
@@ -906,15 +1052,7 @@ export class SettingComponent {
                         }]
                 }
             } else {
-                this.category_datas = {
-                    name: obj.name,
-                    cDate: new Date(),
-                    id: obj.id,
-                    setindex: obj.setindex,
-                    selectedColor: obj.selectedColor,
-                    subClasses: obj.subClasses,
-                    color: obj.color
-                }
+                this.category_datas = obj;
             }
         }
         else {
@@ -1138,8 +1276,33 @@ export class SettingComponent {
             this.category_datas['setindex'] = this.rows.length + 1;
             this.category_datas['id'] = 'L00' + (this.rows.length + 1);
             this.category_datas['cDate'] = moment().format('DD MMM YYYY');
-            this.rows.push(this.category_datas);
-            console.log('added as new reccc', this.rows)
+            let subClasses = [];
+            for(let i=0;i<this.category_datas.subCategories.length;i++) {
+                subClasses.push(this.category_datas.subCategories[i]['name']);
+            }
+            let reqObj = {
+                name:this.category_datas.name,
+                subCategories:subClasses
+            }
+            console.log('reqob',reqObj);
+            this.SettingService.calenderCreationSetting(reqObj).subscribe(
+                data => {
+                    if (data.statusCode == 201) {
+                        this.onChangeTab();
+                        this.rows.push(this.category_datas);
+                        this.toastr.success(data.statusMessage);
+                    }
+                    if (data.statusCode == 207) {
+                        this.onChangeTab();
+                        this.toastr.warning(data.error.message);
+                    }
+                },
+                err => {
+                    let showerror = JSON.parse(err._body);
+                    // console.log('error recieved',showerror);
+                    this.ErrorshowService.Showerror(showerror);
+                }
+            )
             this.updateMainTable();
             this.snackBar.open(MESSAGES.msg["class_added"], '', {
                 duration: 1500
@@ -1152,10 +1315,33 @@ export class SettingComponent {
             this.rows[this.cIndex] = this.category_datas;
             console.log(this.rows);
             this.updateMainTable();
-            this.snackBar.open(MESSAGES.msg["class_updated"], '', {
-                duration: 1500
-            });
-            this.closeRightNav();
+            let reqObj = {
+                "catId":this.category_datas.id,
+                "name":this.category_datas.name,
+                "subCategoriesIdsToDelete":this.removeCategoaryList,
+                "subCategoriesAddOrEdit":this.category_datas.subClasses
+            };
+            this.SettingService.updateCalenderSetting(reqObj).subscribe(
+                data => {
+                    if (data.statusCode == 200) {
+                        this.snackBar.open(MESSAGES.msg["class_updated"], '', {
+                            duration: 1500
+                        });
+                        this.closeRightNav();
+                        this.toastr.success(data.statusMessage);
+                    }
+                    if (data.statusCode == 207) {
+                        this.onChangeTab();
+                        this.toastr.warning(data.error.message);
+                    }
+                },
+                err => {
+                    let showerror = JSON.parse(err._body);
+                    // console.log('error recieved',showerror);
+                    this.ErrorshowService.Showerror(showerror);
+                }
+            )
+           
         }
 
         this.category_datas = {
@@ -1164,7 +1350,7 @@ export class SettingComponent {
             id: '',
             setindex: '',
             selectedColor: "",
-            subClasses: [{ "name": "" }],
+            subCategories: [{ "name": "" }],
             color: [
                 {
                     "name": "Air Force Blue",
@@ -1270,7 +1456,7 @@ export class SettingComponent {
      */
     updateMainTable() {
         // just to refresh table data, if we using api we can remove it.
-        var copyRow = JSON.parse(JSON.stringify(this.rows));
+        var copyRow = this.rows;
         this.rows = [];
         this.rows = copyRow;
         this.cIndex = '';
@@ -1360,6 +1546,9 @@ export class SettingComponent {
         });
     }
     selectColor(row, rowChild): void {
+        console.log('row',row);
+        console.log('child',rowChild);
+        // rowChild.checked = !rowChild.checked;
         for (var i = 0; i < row.color.length; i++) {
             if (row.color[i].name == rowChild.name) {
                 row.color[i].checked = true;
@@ -1379,6 +1568,7 @@ export class SettingComponent {
     toggleExpandRow(row) {
         console.log('Toggled Expand Row!', row);
         row.expanded = !row.expanded;
+        // this.toggleExpandRow = row;
         this.myTable.rowDetail.toggleExpandRow(row);
     }
     onDetailToggle(event) {
@@ -1444,15 +1634,17 @@ export class SettingComponent {
        add and remove subcategories
      */
     newSubCategory() {
-        this.category_datas.subClasses.push(
+        console.log('sub categories', this.category_datas.subCategories);
+        this.category_datas.subCategories.push(
             {
                 name: "",
                 optional: true
             }
         )
     }
-    removeSubCategory(indx) {
-        this.category_datas.subClasses.splice(indx, 1);
+    removeSubCategory(indx,obj) {
+        this.category_datas.subCategories.splice(indx, 1);
+        this.removeCategoaryList.push(obj.id);
     }
     /*
         click the cancel button then this function is fired close side modal

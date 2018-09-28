@@ -25,20 +25,30 @@ export class SettingService {
         var respData = CommonService.noAuthReq('account/login');
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
     }
-    getClubInfo(data) {
-        var respData = CommonService.noAuthReq('account/login');
-        return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
+    getClubInformation() {
+        var respData = CommonService.authReq('/web/api/settings/club_info');
+        return this.http.get(respData.url, { headers: respData.headers }).map(res => res.json())
     }
     UpdateClubInfo(data) {
-        var respData = CommonService.noAuthReq('account/login');
+        var respData = CommonService.authReq('account/login');
         return this.http.put(respData.url, data, { headers: respData.headers }).map(res => res.json())
     }
     getLinks(data) {
         var respData = CommonService.noAuthReq('account/login');
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
     }
-    getCalenderSetting(data) {
-        var respData = CommonService.noAuthReq('account/login');
+    getCalenderSetting() {
+        var respData = CommonService.authReq('web/api/settings/calender');
+        return this.http.get(respData.url, { headers: respData.headers }).map(res => res.json())
+    }
+    calenderCreationSetting(data) {
+        var respData = CommonService.authReq('web/api/settings/calender');
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
+
+    }
+    updateCalenderSetting(data) {
+        var respData = CommonService.authReq('web/api/settings/calender');
+        return this.http.put(respData.url, data, { headers: respData.headers }).map(res => res.json())
+
     }
 }
