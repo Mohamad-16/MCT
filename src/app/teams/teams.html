@@ -31,77 +31,17 @@
                 </div>
 
                 <div class="col-md-7 plr0">
-                    <!-- <ngx-datatable #myTable
-                        class="material"
-                        [rows]="rows"
-                        [columnMode]="'force'"
-                        [headerHeight]="50"
-                        [footerHeight]="50"
-                        [rowHeight]="'auto'"
-                        [limit]="filterQuery.pagination.limit"
-                        [selected]="selected"
-                        [selectionType]="'checkbox'"
-                        (activate)="onActivate($event)"
-                        (select)='onSelect($event)'
-                >
-                
-                    <ngx-datatable-column [resizeable]="false" [headerCheckboxable]="true" [checkboxable]="true" cellClass="width40px" headerClass="width40px">
+                    <ngx-datatable #myTable class="material" [rows]="rows" [columnMode]="'force'" [headerHeight]="50"
+                        [footerHeight]="50" [rowHeight]="'auto'" [limit]="filterQuery.pagination.limit" [selected]="selected"
+                        [selectionType]="'checkbox'" (activate)="onActivate($event)" (select)='onSelect($event)'>
 
-                    </ngx-datatable-column>
+                        <ngx-datatable-column [resizeable]="false" [headerCheckboxable]="true" [checkboxable]="true"
+                            cellClass="width40px" headerClass="width40px">
 
-                    <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList, let i = index"  [resizeable]="false" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)">
-                        <ng-template let-row="row" let-value="value" ngx-datatable-cell-template>
-                            <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
-                                <span *ngIf="list.key != '_id' && list.key != 'location'">{{row[list.key]}}</span>
-                                <span *ngIf="list.key != '_id' && list.key == 'location'">{{row[list.key][0].name}}</span>
-                                <span *ngIf="list.key == '_id'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>
-                            </div>
-                        </ng-template>
-                    </ngx-datatable-column>
-                    <ngx-datatable-footer>
-                        <ng-template ngx-datatable-footer-template
-                                     let-rowCount="rowCount"
-                                     let-pageSize="pageSize"
-                                     let-selectedCount="selectedCount"
-                                     let-curPage="curPage"
-                                     let-offset="offsetValue"
-                        >
-                            <div style="padding-left: 10px;" flex space_between>
-                                <div flex>
-                                    <div class="lh-30">
-                                        <div *ngIf="selected.length == 0">
-                                            Showing {{rowCount}} of {{rowsNumber}}
-                                        </div>
-                                        <div *ngIf="selected.length != 0">
-                                            {{selected.length}} Selected/ {{rowCount}} Total
-                                        </div>
-                                        <div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <datatable-pager class="pr10px"
-                                             [pagerLeftArrowIcon]="'fa fa-angle-left'"
-                                             [pagerRightArrowIcon]="'fa fa-angle-right'"
-                                             [pagerPreviousIcon]="'fa fa-step-backward'"
-                                             [pagerNextIcon]="'fa fa-step-forward'"
-                                             [page]="curPage"
-                                             [size]="pageSize"
-                                             [count]="rowsNumber"
-                                             [hidden]="false"
-                                             (change)="myTable.onFooterPage($event);onpageChange($event)"
-                                             (page)="onChange($event)"
-                                             (activate)="onActivate($event)"
-                                             >
-                            </datatable-pager>
-                        </ng-template>
-                    </ngx-datatable-footer>
-                </ngx-datatable> -->
-                    <ngx-datatable class="material" [rows]="rows"
-                        [columnMode]="'force'" [headerHeight]="50" [footerHeight]="50" [rowHeight]="'auto'"
-                        [externalPaging]="true" [count]="page.totalElements" [offset]="page.pageNumber" [limit]="page.size"
-                        (page)='setPage($event)'>
-                        <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList, let i = index"  [resizeable]="false" >
+                        </ngx-datatable-column>
+
+                        <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList, let i = index"
+                            [resizeable]="false" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)">
                             <ng-template let-row="row" let-value="value" ngx-datatable-cell-template>
                                 <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
                                     <span *ngIf="list.key != '_id' && list.key != 'location'">{{row[list.key]}}</span>
@@ -110,7 +50,34 @@
                                 </div>
                             </ng-template>
                         </ngx-datatable-column>
+                        <ngx-datatable-footer>
+                            <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize"
+                                let-selectedCount="selectedCount" let-curPage="curPage" let-offset="offsetValue">
+                                <div style="padding-left: 10px;" flex space_between>
+                                    <div flex>
+                                        <div class="lh-30">
+                                            <div *ngIf="selected.length == 0">
+                                                Showing {{rowsNumber}} of {{totalCount}}
+                                            </div>
+                                            <div *ngIf="selected.length != 0">
+                                                {{selected.length}} Selected/ {{rowCount}} Total
+                                            </div>
+                                            <div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <datatable-pager class="pr10px" [pagerLeftArrowIcon]="'fa fa-angle-left'"
+                                    [pagerRightArrowIcon]="'fa fa-angle-right'" [pagerPreviousIcon]="'fa fa-step-backward'"
+                                    [pagerNextIcon]="'fa fa-step-forward'" [page]="curPage" [size]="pageSize" [count]="totalCount"
+                                    [hidden]="false" (change)="myTable.onFooterPage($event);onpageChange($event)" (page)="onChange($event)"
+                                    (activate)="onActivate($event)" *ngIf="totalCount > 10">
+                                </datatable-pager>
+                            </ng-template>
+                        </ngx-datatable-footer>
                     </ngx-datatable>
+
+
                     <!-- {{rows|json}} -->
                 </div>
             </div>

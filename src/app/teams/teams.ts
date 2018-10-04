@@ -23,7 +23,7 @@ export class TeamComponent {
     count = 0;
     drawAgain: boolean = false;
     param: any;
-    totalCount: number = 10;
+    totalCount: number = 0;
     filterQuery: any;
     currentPage: number = 0;
     timeout: any;
@@ -32,6 +32,7 @@ export class TeamComponent {
     offsetValue: number = 1;
     locations: any = [];
     offset = 0;
+    curPage: number = 1;
     intialEvent: any = {
         page: 1
     }
@@ -113,23 +114,25 @@ export class TeamComponent {
     getInitialData(filters) {
         this.TeamService.getTeamList(filters).subscribe(
             data => {
-                if (data.result.pageInfo[0].count < 10) {
+                this.totalCount = data.result.pageInfo[0].count;
+
+                if(data.result.pageInfo[0].count > 10){
                     this.rowsNumber = 10;
-                } else {
+                }else{
                     this.rowsNumber = data.result.pageInfo[0].count;
                 }
                 var i = 1;
                 this.rows = [];
-                // this.rows = data.result.data;
-
-               // this.rows = data.result.data;
                 for (let obj of data.result.data) {
                     obj['setindex'] = i;
                     this.rows.push(obj);
                     i++;
                 }
-               this.drawAgain = true;
-               this.onActivate(data.result.pageInfo[0]);
+                setTimeout(()=>{
+                    this.drawAgain = true;
+                    this.onActivate(data.result.pageInfo[0]);
+                },2000);
+
             },
             err => {
                 let showerror = JSON.parse(err._body);
@@ -163,31 +166,35 @@ export class TeamComponent {
         this.selected.push(...selected);
     }
     onActivate(event) {
-        this.totalCount = event.count;
-        // alert(this.totalCount);
-        if (event.page) {
-            this.rowsNumber = 0;
-            this.offsetValue = event.page;
-            console.log(event.page);
-            if (event.page == 1 && this.totalCount >= 10) {
-                this.rowsNumber = this.totalCount;
-            } else if (event.page == 1 && this.totalCount < 10) {
-                this.rowsNumber = 10;
-            } else {
-                if ((this.totalCount - ((event.page - 1) * 10)) >= 10 || (this.totalCount - (event.page * 10)) >= 0) {
-                    this.rowsNumber = 10 * (Number(event.page))
-                } else {
-                    this.rowsNumber = (10 * (Number(event.page) - 1)) + this.totalCount % 10;
-                }
-
+        this.rowsNumber = 0;
+        console.log('Activate Event', event);
+        console.log(event);
+        event.page =  event.page +1;
+        this.curPage = event.page;
+        console.log(1,this.totalCount);
+        if(event.page == 1 && this.totalCount >= 10){
+            this.rowsNumber = 10;
+            console.log(2);
+        }else if(event.page == 1 && this.totalCount < 10){
+            console.log(3)
+            this.rowsNumber = this.totalCount;
+        }else{
+            console.log(4);
+            console.log((this.totalCount-((event.page-1)*10)));
+            if((this.totalCount-((event.page-1)*10)) >= 10 || (this.totalCount-(event.page*10)) >= 0){
+                this.rowsNumber =  10*(Number(event.page))
+            }else{
+                this.rowsNumber = (10*(Number(event.page) - 1))+ this.totalCount%10;
             }
-        } else {
-            console.log(this.offsetValue);
 
+            console.log(this.rowsNumber);
         }
+
     }
+
     onpageChange(event) {
         console.log('event', event);
+        this.curPage = event.page;
         let page = event.page - 1;
         this.filterQuery = {
             "searchKey": "",
