@@ -115,7 +115,6 @@ export class TeamComponent {
         this.TeamService.getTeamList(filters).subscribe(
             data => {
                 this.totalCount = data.result.pageInfo[0].count;
-
                 if(data.result.pageInfo[0].count > 10){
                     this.rowsNumber = 10;
                 }else{
@@ -131,7 +130,8 @@ export class TeamComponent {
                 setTimeout(()=>{
                     this.drawAgain = true;
                     this.onActivate(data.result.pageInfo[0]);
-                },2000);
+                    this.myTable.onFooterPage({page:1})
+                },5000);
 
             },
             err => {
