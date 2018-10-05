@@ -57,7 +57,7 @@
                                     <div flex>
                                         <div class="lh-30">
                                             <div *ngIf="selected.length == 0">
-                                                Showing {{rowsNumber}} of {{totalCount}}
+                                                Showing {{rowsNumber * curPage}} of {{totalCount}}
                                             </div>
                                             <div *ngIf="selected.length != 0">
                                                 {{selected.length}} Selected/ {{rowCount}} Total
@@ -69,7 +69,7 @@
                                 </div>
                                 <datatable-pager class="pr10px" [pagerLeftArrowIcon]="'fa fa-angle-left'"
                                     [pagerRightArrowIcon]="'fa fa-angle-right'" [pagerPreviousIcon]="'fa fa-step-backward'"
-                                    [pagerNextIcon]="'fa fa-step-forward'" [page]="curPage" [size]="pageSize" [count]="totalCount"
+                                    [pagerNextIcon]="'fa fa-step-forward'"  [size]="pageSize" [count]="totalCount"
                                     [hidden]="false" (change)="myTable.onFooterPage($event);onpageChange($event)" (page)="onChange($event)"
                                     (activate)="onActivate($event)" *ngIf="totalCount > 10">
                                 </datatable-pager>

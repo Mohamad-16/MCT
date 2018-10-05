@@ -87,7 +87,8 @@ export class SettingComponent {
     status_rigthNav: boolean = false;
     visibility: string = 'hidden';
     deleteIds = [];
-    newIds = [];
+    newIds = [];   
+    clubEvent:any;
 
     public editor;
     public editor_privacyPolicy = `<h3>I am Example content</h3>`;
@@ -895,10 +896,11 @@ export class SettingComponent {
         var reader = new FileReader();
         this.clubUploadImg = true;
         reader.onload = (e: FileReaderEvent) => {
+            console.log(e.target)
             this.clubLogo = e.target.result;
         };
         reader.readAsDataURL(event.target.files[0]);
-
+        this.clubEvent = event.target.files[0];
     }
 
     toShowRightContainer(obj, index?: any) {
@@ -1542,7 +1544,7 @@ export class SettingComponent {
 
     updateClubInfo() {
         if (this.clubUploadImg) {
-            this.SettingService.saveFile(this.clubLogo).subscribe(
+            this.SettingService.saveFile(this.clubEvent).subscribe(
                 data => {
                     if (data.statusCode == 200) {
                         let reqObj = {

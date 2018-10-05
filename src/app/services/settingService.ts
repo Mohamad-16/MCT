@@ -51,7 +51,8 @@ export class SettingService {
         return this.http.put(respData.url, data, { headers: respData.headers }).map(res => res.json())
 
     }
-    saveFile(fileDatas:File) {
+    saveFile(fileDatas:File[]) {
+        console.log('file datas',fileDatas);
         var respData = CommonService.uploadReq('file');
         var formData: any = new FormData();
         formData.append("file", fileDatas, fileDatas['name']);

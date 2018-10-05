@@ -32,7 +32,7 @@ export class TeamComponent {
     offsetValue: number = 1;
     locations: any = [];
     offset = 0;
-    curPage: number = 1;
+    curPage:number = 1;
     intialEvent: any = {
         page: 1
     }
@@ -114,24 +114,32 @@ export class TeamComponent {
     getInitialData(filters) {
         this.TeamService.getTeamList(filters).subscribe(
             data => {
+
                 this.totalCount = data.result.pageInfo[0].count;
                 if(data.result.pageInfo[0].count > 10){
                     this.rowsNumber = 10;
                 }else{
                     this.rowsNumber = data.result.pageInfo[0].count;
                 }
-                var i = 1;
+                if(data.result.pageInfo[0].page == 0) {
+                    var i = 1;    
+                } else {
+                    var i = data.result.pageInfo[0].page * 10;
+                    i = i+1; 
+                }
+                
                 this.rows = [];
                 for (let obj of data.result.data) {
                     obj['setindex'] = i;
                     this.rows.push(obj);
                     i++;
                 }
+                this.myTable.onFooterPage({page:1})
                 setTimeout(()=>{
                     this.drawAgain = true;
                     this.onActivate(data.result.pageInfo[0]);
                     this.myTable.onFooterPage({page:1})
-                },5000);
+                },2000);
 
             },
             err => {
@@ -170,7 +178,6 @@ export class TeamComponent {
         console.log('Activate Event', event);
         console.log(event);
         event.page =  event.page +1;
-        this.curPage = event.page;
         console.log(1,this.totalCount);
         if(event.page == 1 && this.totalCount >= 10){
             this.rowsNumber = 10;
@@ -195,6 +202,7 @@ export class TeamComponent {
     onpageChange(event) {
         console.log('event', event);
         this.curPage = event.page;
+        alert(this.curPage);
         let page = event.page - 1;
         this.filterQuery = {
             "searchKey": "",
