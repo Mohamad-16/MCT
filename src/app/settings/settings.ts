@@ -15,7 +15,7 @@ import { MdSnackBar } from '@angular/material';
 import { SettingService } from '../services/settingService';
 import { ErrorshowService } from '../services/error_show.service';
 import { ToastsManager } from 'ng2-toastr/ng2-toastr';
-import {environment} from '../../environments/environment';
+import { environment } from '../../environments/environment';
 
 
 @Component({
@@ -88,8 +88,8 @@ export class SettingComponent {
     status_rigthNav: boolean = false;
     visibility: string = 'hidden';
     deleteIds = [];
-    newIds = [];   
-    clubEvent:any;
+    newIds = [];
+    clubEvent: any;
 
     public editor;
     public editor_privacyPolicy = `<h3>I am Example content</h3>`;
@@ -1543,9 +1543,8 @@ export class SettingComponent {
         }, 100)
     }
     getImage(code) {
-        return environment.apiHost + code + "?authorization=" + localStorage.getItem("authorization");
-      }
-
+        return environment.apiHost+ '/file/' + code + "?authorization=" + localStorage.getItem("authorization");
+    }
     updateClubInfo() {
         if (this.clubUploadImg) {
             this.SettingService.saveFile(this.clubEvent).subscribe(
