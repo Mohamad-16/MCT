@@ -15,6 +15,7 @@ import { MdSnackBar } from '@angular/material';
 import { SettingService } from '../services/settingService';
 import { ErrorshowService } from '../services/error_show.service';
 import { ToastsManager } from 'ng2-toastr/ng2-toastr';
+import {environment} from '../../environments/environment';
 
 
 @Component({
@@ -1541,6 +1542,9 @@ export class SettingComponent {
             $('.custom-height').css({ height: leftpanHeight + "px" })
         }, 100)
     }
+    getImage(code) {
+        return environment.apiHost + code + "?authorization=" + localStorage.getItem("authorization");
+      }
 
     updateClubInfo() {
         if (this.clubUploadImg) {

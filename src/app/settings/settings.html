@@ -690,7 +690,7 @@
                                         <!--<a href="javascript:void(0);"><i class="fa fa-times-circle"></i></a>-->
                                         <img class="logoImg mr15" [src]="clubLogo" >
                                     </span>
-                                        <img class="logoImg mr15" *ngIf="!clubLogo" src="../../assets/cheerTribeImages/mycheerTribeLogo_new.png">
+                                        <img class="logoImg mr15" *ngIf="!clubLogo" [src]="getImage(clubInfo.imageId)">
                                     <div class="file-upload-align">
                                         <fileUpload1 (emitfun)="fileUpload_clubLogo($event ,res)"  [filetypes]="fileType_logo" [fileSizes]="fileSizes"><br />
                                         <span class="pos-absolute btm-0 link-click">Change</span>
