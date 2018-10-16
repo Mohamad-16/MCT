@@ -254,14 +254,6 @@
                                                     <div class="dis-table-cell vAlign-top width50px brdr-btm-black-1 ptb10 text-center">
                                                         <img class="userImg-40-40" src="../../assets/cheerTribeImages/progImg5.png">
                                                     </div>
-                                                    <!--<div  class="brdr-btm-black-1" style="padding: 10px !important;" >-->
-                                                        <!--<div class="vAlign-top brdr-rds-50 font-12 text-center no-userImg" style="width: 40px !important;-->
-    <!--height: 40px !important;-->
-    <!--padding: 10px !important;"   *ngIf="!list.mediakey">-->
-                                                            <!--<span class="text-trans-upper clr-fff">{{list.name | substringText : 0 : 1}} {{list.lname | substringText : 0 : 1}}</span>-->
-                                                         <!--</div>-->
-                                                    <!--</div>-->
-
                                                     <div class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10" style="width: 50%">
                                                         {{list.name}}
                                                     </div>
@@ -353,91 +345,6 @@
                                 </div>
                             </div>
                         </div>
-                        <!--<div class="row myAccordian-container plr15">-->
-                            <!--<div class="col-md-12">-->
-                                <!--<div class="row brdr-black-1 mtb15 brdr-rds-10">-->
-                                    <!--<div class="col-md-12 ptb15 bg-9999ff clr-fff font-16 brdr-rds-top-10">-->
-                                        <!--Attendance Details-->
-                                    <!--</div>-->
-                                    <!--<div class="col-md-12 myAccordian-pannel">-->
-                                        <!--<div class="width100 row accord_header" style="margin: 0!important;padding: 5px 0px;">-->
-                                    <!--<div (click)="accord_openClose(4)" class="col-md-6" style="padding: 5px 10px;">-->
-                                       <!--<i class="fa " aria-hidden="true" [ngClass]="myaccord_status[4] ? 'fa-chevron-down' : 'fa-chevron-right'"></i>Athlete-->
-                                   <!--</div>-->
-                                            <!--<div class="text-right col-md-6 ptb2 cursorPt marbt" style="padding: 0px 10px;">-->
-                                                <!--<material-datepicker  class="date-pick-pos" [placeholder] = "''"></material-datepicker>-->
-                                            <!--</div>-->
-                                        <!--</div>-->
-                                        <!--<div class="width100 accord_body" [ngClass]="{'active' : myaccord_status[4]}">-->
-                                            <!--<div class="dis-table width100">-->
-                                                <!--<div class="width100 accord_body" [ngClass]="{'active' : myaccord_status[4]}">-->
-                                                    <!--<div class="row  vAlign-top text-center brdr-btm-black-1 ptb10 bg-col-9999ff mar0px">-->
-                                                        <!--<div class="col-md-4 brdr-rgt-black brdr-rgt-black-l1 brdr-rgt-black-r1" (click)="absentListAthlet('present')">Present</div>-->
-                                                        <!--<div class="col-md-4 brdr-rgt-black brdr-rgt-black-l1 brdr-rgt-black-r2" (click)="absentListAthlet('absent')">Absent</div>-->
-                                                        <!--<div class="col-md-4 brdr-rgt-black brdr-rgt-black-l1 brdr-rgt-black-r3" (click)="absentListAthlet('maybe')">Maybe</div>-->
-                                                    <!--</div>-->
-                                                <!--<div class="dis-table-row width100 " *ngFor="let list of athletAttandanceView; let i = index">-->
-                                                    <!--<div class="dis-table-cell vAlign-top width50px brdr-btm-black-1 ptb10 text-center">-->
-                                                        <!--&lt;!&ndash;<img class="userImg-32-32" src="../../assets/cheerTribeImages/progImg5.png"> &ndash;&gt;-->
-                                                        <!--<img class="userImg-32-32" [src]="list.imageUrl">-->
-                                                    <!--</div>-->
-                                                    <!--<div class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10 width82P">-->
-                                                        <!--{{list.name}}-->
-                                                    <!--</div>-->
-                                                    <!--<div class="dis-table-cell font-13 vAlign-middle width50px brdr-btm-black-1 ptb10 text-center ">&nbsp;-->
-                                                    <!--</div>-->
-                                                    <!--&lt;!&ndash;<div class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb10 text-center width50px">&nbsp;&ndash;&gt;-->
-                                                        <!--&lt;!&ndash;&lt;!&ndash;<i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt" (click)="accordd_remoAthlete(i)" ></i>&ndash;&gt;&ndash;&gt;-->
-                                                    <!--&lt;!&ndash;</div>&ndash;&gt;-->
-                                                <!--</div>-->
-                                                <!--<div class="width100P brdr-btm-black-1 text-center ptb15" *ngIf="athletAttandanceView.length == 0">-->
-                                                    <!--No Records.-->
-                                                <!--</div>-->
-
-                                            <!--</div>-->
-                                        <!--</div>-->
-                                    <!--</div>-->
-                                    <!--<div class="col-md-12 myAccordian-pannel">-->
-                                        <!--<div class="width100 row accord_header"  [ngClass]="{'noborder' : !myaccord_status[5]}" style="margin: 0!important;padding: 5px 0px;">-->
-                                            <!--<div (click)="accord_openClose(5)" class="col-md-6" style="padding: 5px 10px;">-->
-                                               <!--<i class="fa " aria-hidden="true" [ngClass]="myaccord_status[5] ? 'fa-chevron-down' : 'fa-chevron-right'"></i>Staff-->
-                                           <!--</div>-->
-                                            <!--&lt;!&ndash;Coach &ndash;&gt;-->
-                                            <!--<div class="text-right ptb2 cursorPt marbt col-md-6" style="padding: 0px 10px;">-->
-                                                <!--<material-datepicker class="date-pick-pos"  [placeholder] = "''"></material-datepicker>-->
-                                            <!--</div>-->
-                                        <!--</div>-->
-                                        <!--<div class="width100 accord_body" [ngClass]="{'active' : myaccord_status[5]}">-->
-                                            <!--<div class="row  vAlign-top text-center brdr-btm-black-1 ptb10 bg-col-9999ff mar0px">-->
-                                            <!--<div class="col-md-4 brdr-rgt-black brdr-rgt-black-l2 brdr-rgt-black-r4 mar0px" (click)="absentListStaff('present')">Present</div>-->
-                                            <!--<div class="col-md-4 brdr-rgt-black brdr-rgt-black-l2 brdr-rgt-black-r5 mar0px" (click)="absentListStaff('absent')">Absent</div>-->
-                                            <!--<div class="col-md-4 brdr-rgt-black brdr-rgt-black-l2 brdr-rgt-black-r6 mar0px" (click)="absentListStaff('maybe')">Maybe</div>-->
-                                        <!--</div>-->
-                                            <!--<div class="dis-table width100 coachlist">-->
-
-                                                <!--<div class="dis-table-row width100" *ngFor="let list of staffAddanceView; let i = index">-->
-                                                    <!--<div class="dis-table-cell vAlign-top width50px brdr-btm-black-1 ptb10 text-center">-->
-                                                        <!--&lt;!&ndash;<img class="userImg-32-32" src="../../assets/cheerTribeImages/progImg5.png">&ndash;&gt;-->
-                                                        <!--<img class="userImg-32-32" [src]="list.imageUrl">-->
-                                                    <!--</div>-->
-                                                    <!--<div class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">-->
-                                                        <!--{{list.name}}-->
-                                                    <!--</div>-->
-                                                    <!--<div class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb10 text-center width50px">&nbsp;-->
-                                                    <!--</div>-->
-                                                <!--</div>-->
-                                                <!--<div class="dis-table-cell width100 brdr-btm-black-1 text-center ptb15" *ngIf="staffAddanceView.length == 0">-->
-                                                    <!--No Records.-->
-                                                <!--</div>-->
-                                            <!--</div>-->
-                                        <!--</div>-->
-                                    <!--</div>-->
-                                <!--</div>-->
-                            <!--</div>-->
-                        <!--</div>-->
-
-                    <!--</div>-->
-
                 </div>
             </div>
         </div>

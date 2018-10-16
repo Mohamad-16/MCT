@@ -630,7 +630,9 @@ export class SettingComponent {
             alert('hi');
             this.SettingService[this.metaJsonfile[this.selectedTabIndx]]().subscribe(
                 data => {
-                    console.log('data response', data);
+                    console.log('data response clubinfo', data);
+                    
+                   
                     // if (data.result.length > 10) {
                     //     this.rowsNumber = 10;
                     // } else {
@@ -689,6 +691,14 @@ export class SettingComponent {
             this.SettingService[this.metaJsonfile[this.selectedTabIndx]]().subscribe(
                 data => {
                     console.log('data response', data);
+                    this.clubInfo.clubname= data.result.nameOfInsuerdOrg;
+                    this.clubInfo.abn= data.result.ABN;
+                    this.clubInfo.contact= data.result.clubContact;
+                    this.clubInfo.web= data.result.webSite;
+                    this.clubInfo.address= data.result.clubAddress;
+                    this.editor_privacyPolicy = data.result.editor_privacyPolicy;
+                    this.editor.absencePolicy = data.result.editor_absenceP;
+                    this.editor.editor_aboutUs = data.result.aboutUs
                     // if (data.result.length > 10) {
                     //     this.rowsNumber = 10;
                     // } else {
