@@ -1,45 +1,54 @@
 import { Component, ViewChild } from '@angular/core';
-import { Router , ActivatedRoute } from '@angular/router';
-import {MdSnackBar} from '@angular/material';
+import { Router, ActivatedRoute } from '@angular/router';
+import { MdSnackBar } from '@angular/material';
 import { Location } from '@angular/common';
 import * as $ from "jquery";
 import * as moment from "moment";
 import _date = moment.unitOfTime._date;
-import {REGEX} from "../services/regx.service";
-import {MESSAGES} from "../services/messages/messages.services";
-import {MapService} from '../services/errMapServices/errMapService';
+import { REGEX } from "../services/regx.service";
+import { MESSAGES } from "../services/messages/messages.services";
+import { MapService } from '../services/errMapServices/errMapService';
 import * as _ from 'underscore';
-import {NewTeamModel} from '../shared/newTeam/newTeamDialouge';
-import {AddAthleteModel} from '../shared/addAthlete/addAthleteDialouge';
-import {AddCoachModel} from '../shared/addCoach/addCoachDialouge';
-import {FileReaderEvent} from "../interface/fileReader.interface";
-
-
+import { NewTeamModel } from '../shared/newTeam/newTeamDialouge';
+import { AddAthleteModel } from '../shared/addAthlete/addAthleteDialouge';
+import { AddCoachModel } from '../shared/addCoach/addCoachDialouge';
+import { FileReaderEvent } from "../interface/fileReader.interface";
+import { SettingService } from '../services/settingService'
+import { CalenderService } from '../services/calenderService';
+import { ErrorshowService } from '../services/error_show.service';
+import { ToastsManager } from 'ng2-toastr/ng2-toastr';
+import { error } from 'util';
 @Component({
-  selector: 'app-dashboard',
-  templateUrl: './event_new.html',
-  styleUrls: ['./event_new.scss']
+    selector: 'app-dashboard',
+    templateUrl: './event_new.html',
+    styleUrls: ['./event_new.scss']
 })
 export class Event_newComponent {
-
-  eventData : any;
-    list_day : any;
+    daysWeek: any = [];
+    eventData: any;
+    list_day: any;
     // modified
     list_location: any;
     list_floor: any = [];
     //
-    docTypes : any = ['pdf' , 'PDF'];
-    coverImgTypes :any = ["jpg","gif","bmp","png","jpeg"];
-    fileSizes : any = [5, 20]
-    myaccord_status :any;
-    coverImg : any;
-    param : any;
-    errorMap : any;
+    locationIds: any = [];
+    floorIds: any = [];
+    setCoverImage = false;
+    setDocument = false;
+    docFile: any;
+    coverImage: any;
+    docTypes: any = ['pdf', 'PDF'];
+    coverImgTypes: any = ["jpg", "gif", "bmp", "png", "jpeg"];
+    fileSizes: any = [5, 20]
+    myaccord_status: any;
+    coverImg: any;
+    param: any;
+    errorMap: any;
     mytime: Date = new Date();
     myDate = moment(new Date()).format('LT');
     myDate1: any;
     myDateTo = moment(new Date()).add(1000000, 'milliseconds').format('LT');
-    myDateTo1 : any;
+    myDateTo1: any;
     staffAddandance: any;
     athletAttandance: any;
     arrowkeys: boolean = false;
@@ -48,13 +57,63 @@ export class Event_newComponent {
     athletAttandanceView: any = [];
     attendanceViewAvialable: boolean = false;
     typeValue: any = "Team";
-    subTypes : any ;
-    subTypesValue : any ;
+    subTypes: any=[];
+    subTypesValue: any;
+    subValue: any;
     @ViewChild(NewTeamModel) newTeamModel: NewTeamModel;
     @ViewChild(AddAthleteModel) newAthleteModel: AddAthleteModel;
     @ViewChild(AddCoachModel) newCoachModel: AddCoachModel;
-    constructor(private location: Location, private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar){
+    constructor(public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private CalenderService: CalenderService, private SettingService: SettingService, private location: Location, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar) {
         //console.log(moment().format('LT') );
+        this.SettingService.getCalenderSetting().subscribe(
+            data => {
+                console.log('calender list category', data.result);
+                this.subTypes = data.result;
+            },
+            err => {
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror);
+            }
+        )
+        this.route.params.subscribe(params =>
+            this.param = params.id);
+        if (this.param) {
+            console.log('this param check here', this.param);
+            // this.CalenderService.
+        } else {
+            console.log('not param check');
+        }
+        // if(this.param.id){
+        //     var lastDate = this.param.id.slice(this.param.id.length-8);
+        //     lastDate = lastDate.slice(0,4)+ "-"+lastDate.slice(4,6)+"-"+lastDate.slice(6);
+        //     lastDate =moment(new Date(lastDate));
+        //     var date = moment(new Date());
+        //     var diffDays = date.diff(lastDate, 'minutes');
+        //     this.eventData.title = 'Walt Disney Dance Event';
+        //      if(diffDays > 0){
+        //          this.attendanceViewAvialable = true;
+        //      }
+        // }else{
+        //     this.eventData.documents = [];
+        //     this.eventData.teams = [];
+        //     this.eventData.athletes = [];
+        //     this.eventData.staffs = [];
+        // }
+        this.SettingService.getLocationList().subscribe(
+            data => {
+                this.list_location = data.result;
+            },
+            error => {
+                let showerror = JSON.parse(error._body);
+                this.ErrorshowService.Showerror(showerror);
+            }
+
+        )
+
+        
+
+        this.errorMap = new MapService();
+
         $("html, body").animate({
             scrollTop: 0
         }, 600);
@@ -66,278 +125,87 @@ export class Event_newComponent {
         //this.athletAttandanceView = this.athletAttandance.absent;
     }
 
-  ngOnInit(){
-      setTimeout(()=>{
-          $('.mat-list-item').removeClass('open');  // remoce active class
-          $('.Calendar_state').addClass('open');// add open class
-          // $('.brdr-rgt-black-l2').removeClass('text-color-9999ff');
-          // $('.brdr-rgt-black-r5').addClass('text-color-9999ff');
-          // $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');
-          // $('.brdr-rgt-black-r2').addClass('text-color-9999ff');
-          // $('.brdr-rgt-black-l2').removeClass('text-color-9999ff');
-          // $('.brdr-rgt-black-r5').addClass('text-color-9999ff');
-          // this.staffAddanceView = this.staffAddandance.absent;
-          // $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');
-          // $('.brdr-rgt-black-r2').addClass('text-color-9999ff');
-          // this.athletAttandanceView = this.athletAttandance.absent;
+    ngOnInit() {
+        setTimeout(() => {
+            $('.mat-list-item').removeClass('open');  // remoce active class
+            $('.Calendar_state').addClass('open');// add open class
+            // $('.brdr-rgt-black-l2').removeClass('text-color-9999ff');
+            // $('.brdr-rgt-black-r5').addClass('text-color-9999ff');
+            // $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');
+            // $('.brdr-rgt-black-r2').addClass('text-color-9999ff');
+            // $('.brdr-rgt-black-l2').removeClass('text-color-9999ff');
+            // $('.brdr-rgt-black-r5').addClass('text-color-9999ff');
+            // this.staffAddanceView = this.staffAddandance.absent;
+            // $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');
+            // $('.brdr-rgt-black-r2').addClass('text-color-9999ff');
+            // this.athletAttandanceView = this.athletAttandance.absent;
 
-      },1000)
-      this.errorMap = new MapService();
-      this.list_day = [
-          {day : 'Sun' , active : true} , {day : 'Mon' , active : true}, {day : 'Tue' , active : true} ,
-          {day : 'Wed' , active : true}, {day : 'Thu' , active : true} , {day : 'Fri' , active : true} ,
-          {day : 'Sat' , active : true}
-      ];
-      //modified
-      this.list_location=[
-          {name: 'Mornington Club',active:true,floors: []}, {name:'Bayswater Club', active:true, floors:[
-              {name: 'Floor 1',active:true}, {name:'Floor 2', active:true},{name: 'Floor 3',active:true}
-          ]}
-      ]
-      //this.list_floor=[]
-      this.coverImg = '';
-    this.eventData = {
-        title : 'United Event',
-        type : '',
-        subType : '',
-        capacity : '',
-        dateInfo : {
-          dates : [{
-            from  : new Date(),
-              to : new Date(),
-          }],
-            days : []
-        },
-        location : [],
-        description : '',
-        toWear : '',
-        documents : [
-            { fileName : "Practicewearrules.pdf"},
-            { fileName : "event info.pdf"},
-            { fileName : "Practicewearrules.pdf"},
-        ],
-        teams : [
-            {
-                "name": "Bandits",
-                "id" : "A0033",
-                "location" : "QLD",
-                "statusView": "Present"
+        }, 1000)
+        this.errorMap = new MapService();
+
+        this.list_day = [
+            { day: 'Sun', value: 'SUN', active: true }, { day: 'Mon', value: 'MON', active: true }, { day: 'Tue', value: 'TUE', active: true },
+            { day: 'Wed', value: 'WED', active: true }, { day: 'Thu', value: 'THU', active: true }, { day: 'Fri', value: 'FRI', active: true },
+            { day: 'Sat', value: 'SAT', active: true }
+        ];
+        //modified
+        //   this.list_location=[
+        //       {name: 'Mornington Club',active:true,floors: []}, {name:'Bayswater Club', active:true, floors:[
+        //           {name: 'Floor 1',active:true}, {name:'Floor 2', active:true},{name: 'Floor 3',active:true}
+        //       ]}
+        //   ]
+        //this.list_floor=[]
+        this.coverImg = '';
+        this.eventData = {
+            title: 'United Event',
+            type: '',
+            subType: '',
+            capacity: '',
+            dateInfo: {
+                dates: [{
+                    from: new Date(),
+                    to: new Date(),
+                }],
+                days: []
             },
-            {
-                "name": "Blaze",
-                "id" : "A0034",
-                "location" : "NSW",
-                "statusView": "Absent"
-            },
-            {
-                "name": "Bombshells",
-                "id" : "A0035",
-                "location" : "New South Wales",
-                "statusView": "Maybe"
-            },
-        ],
-        staffs : [
-            {
-                "name": "Belle Lindsay",
-                "gender": "Male",
-                "id" : "C0012",
-                "contact" : "+61 9241 4100",
-                "primaryParent" : "Linda John",
-                "pContact" : "+61 8686 2518",
-                "emergencyContactName" : "Chase, Micah M.",
-                "emergencyContact" : "+40 4654654654",
-                "location" : "Melbourne",
-                "status" : "available",
-                "activeInactive" : "Active",
-                "type" : "Staff",
-                "formStatus" : "Downloaded",
-                "imageUrl":"../../assets/cheerTribeImages/progImg3.png",
-                "statusView": "Maybe"
-            },
-            {
-                "name": "Mckenzie, Melvin S.",
-                "gender": "female",
-                "id" : "C0013",
-                "contact" : "+61 0406 0170",
-                "primaryParent" : "Belle Lindsay",
-                "pContact" : "+61 0263 8829",
-                "emergencyContactName" : "Oneil, Erasmus X.",
-                "emergencyContact" : "+40 4654654654",
-                "status" : "available",
-                "activeInactive" : "Active",
-                "type" : "Staff",
-                "formStatus" : "Downloaded",
-                "imageUrl":"../../assets/cheerTribeImages/progImg4.png",
-                "statusView": "Present"
-            },
-        ],
-        athletes : [
-            {
-                "name": "Belle Lindsay",
-                "gender": "Male",
-                "company": "aaaa",
-                "age": 22,
-                "id" : "A0011",
-                "contact" : "+61 9241 4100",
-                "primaryParent" : "Linda John",
-                "pContact" : "+61 8686 2518",
-                "emergencyContactName" : "Chase, Micah M.",
-                "emergencyContact" : "+40 4654654654",
-                "location" : "Melbourne",
-                "status" : "available",
-                "activeInactive" : "Active",
-                "value": "Belle Lindsay",
-                "imageUrl":"../../assets/cheerTribeImages/progImg7.png",
-                "statusView": "Absent"
-            },
-            {
-                "name": "Mckenzie, Melvin S.",
-                "gender": "female",
-                "company": "aaaa",
-                "age": 22,
-                "id" : "A0012",
-                "contact" : "+61 0406 0170",
-                "primaryParent" : "Belle Lindsay",
-                "pContact" : "+61 0263 8829",
-                "emergencyContactName" : "Oneil, Erasmus",
-                "emergencyContact" : "+40 4654654654",
-                "location" : "Queensland",
-                "status" : "available",
-                "activeInactive" : "Active",
-                "imageUrl":"../../assets/cheerTribeImages/progImg6.png",
-                "statusView":"Maybe"
-            },
-        ]
+            daysOfWeek: [],
+            location: [],
+            description: '',
+            toWear: '',
+            documents: [],
+            teams: [],
+            staffs: [],
+            athletes: []
+        }
+
+        this.myaccord_status = [false, false, false];
+        // this.subTypes = {
+        //     "class": [
+        //         { "name": "Tumbling" },
+        //         { "name": "Flyer", "optional": true },
+        //         { "name": "Stunt Class", "optional": true }
+        //     ],
+        //     "team": [
+        //         { "name": "Award Nights" },
+        //         { "name": "Dancing", "optional": true },
+        //         { "name": "Stunt Class", "optional": true }
+        //     ],
+        //     "social event": [
+        //         { "name": "Tumbling" },
+        //         { "name": "Flyer", "optional": true },
+        //         { "name": "Team Training", "optional": true },
+        //         { "name": "Award Nights", "optional": true },
+        //         { "name": "Dancing", "optional": true }
+        //     ],
+        //     "competetition": [
+        //         { "name": "Tumbling" },
+        //         { "name": "Flyer", "optional": true },
+        //         { "name": "Team Training", "optional": true }
+        //     ]
+        // }
+        // this.subTypesValue = this.subTypes['team']
     }
-
-    // this.staffAddandance= {
-    //     present : [
-    //         {
-    //             "name": "Mckenzie, Melvin S.",
-    //             "gender": "female",
-    //             "id" : "C0013",
-    //             "contact" : "+61 0406 0170",
-    //             "primaryParent" : "Belle Lindsay",
-    //             "pContact" : "+61 0263 8829",
-    //             "emergencyContactName" : "Oneil, Erasmus X.",
-    //             "emergencyContact" : "+40 4654654654",
-    //             "status" : "available",
-    //             "activeInactive" : "Active",
-    //             "type" : "Staff",
-    //             "formStatus" : "Downloaded",
-    //             "imageUrl":"../../assets/cheerTribeImages/progImg4.png",
-    //             "statusView": "Present"
-    //         }
-    //     ],
-    //     absent : [
-    //         {
-    //             "name": "Belle Lindsay",
-    //             "gender": "Male",
-    //             "id" : "C0012",
-    //             "contact" : "+61 9241 4100",
-    //             "primaryParent" : "Linda John",
-    //             "pContact" : "+61 8686 2518",
-    //             "emergencyContactName" : "Chase, Micah M.",
-    //             "emergencyContact" : "+40 4654654654",
-    //             "location" : "Melbourne",
-    //             "status" : "available",
-    //             "activeInactive" : "Active",
-    //             "type" : "Staff",
-    //             "formStatus" : "Downloaded",
-    //             "imageUrl":"../../assets/cheerTribeImages/progImg3.png",
-    //             "statusView": "Maybe"
-    //         }
-    //     ],
-    //     maybe : []
-    // }
-    // this.athletAttandance ={
-    //     present : [],
-    //     absent : [{
-    //         "name": "Belle Lindsay",
-    //         "gender": "Male",
-    //         "company": "aaaa",
-    //         "age": 22,
-    //         "id" : "A0011",
-    //         "contact" : "+61 9241 4100",
-    //         "primaryParent" : "Linda John",
-    //         "pContact" : "+61 8686 2518",
-    //         "emergencyContactName" : "Chase, Micah M.",
-    //         "emergencyContact" : "+40 4654654654",
-    //         "location" : "Melbourne",
-    //         "status" : "available",
-    //         "activeInactive" : "Active",
-    //         "value": "Belle Lindsay",
-    //         "imageUrl":"../../assets/cheerTribeImages/progImg7.png",
-    //         "statusView": "Absent"
-    //     }],
-    //     maybe : [
-    //         {
-    //             "name": "Mckenzie, Melvin S.",
-    //             "gender": "female",
-    //             "company": "aaaa",
-    //             "age": 22,
-    //             "id" : "A0012",
-    //             "contact" : "+61 0406 0170",
-    //             "primaryParent" : "Belle Lindsay",
-    //             "pContact" : "+61 0263 8829",
-    //             "emergencyContactName" : "Oneil, Erasmus",
-    //             "emergencyContact" : "+40 4654654654",
-    //             "location" : "Queensland",
-    //             "status" : "available",
-    //             "activeInactive" : "Active",
-    //             "imageUrl":"../../assets/cheerTribeImages/progImg6.png",
-    //             "statusView":"Maybe"
-    //         },
-    //     ]
-    // }
-      this.route.params.subscribe( params =>
-          this.param = params);
-      console.log('this.param' , this.param);
-
-      if(this.param.id){
-          var lastDate = this.param.id.slice(this.param.id.length-8);
-          lastDate = lastDate.slice(0,4)+ "-"+lastDate.slice(4,6)+"-"+lastDate.slice(6);
-          lastDate =moment(new Date(lastDate));
-          var date = moment(new Date());
-          var diffDays = date.diff(lastDate, 'minutes');
-          this.eventData.title = 'Walt Disney Dance Event';
-           if(diffDays > 0){
-               this.attendanceViewAvialable = true;
-           }
-      }else{
-          this.eventData.documents = [];
-          this.eventData.teams = [];
-          this.eventData.athletes = [];
-          this.eventData.staffs = [];
-      }
-    this.myaccord_status = [false , false , false];
-      this.subTypes = {
-          "class":[
-              {"name":"Tumbling"},
-              {"name": "Flyer","optional" : true},
-              {"name": "Stunt Class","optional" : true}
-          ],
-          "team": [
-              {"name": "Award Nights"},
-              {"name": "Dancing","optional" : true},
-              {"name": "Stunt Class","optional" : true}
-          ],
-          "social event": [
-              {"name":"Tumbling"},
-              {"name": "Flyer","optional" : true},
-              {"name": "Team Training","optional" : true},
-              {"name": "Award Nights","optional" : true},
-              {"name": "Dancing","optional" : true}
-          ],
-          "competetition":[
-              {"name":"Tumbling"},
-              {"name": "Flyer","optional" : true},
-              {"name": "Team Training","optional" : true}
-         ]
-      }
-      this.subTypesValue = this.subTypes['team']
-  }
-/*  modified Hareesh */
+    /*  modified Hareesh */
     showPicker = false;
     showPickerTo = false
     // myDate = moment(new Date()).format('LT');
@@ -354,17 +222,33 @@ export class Event_newComponent {
             this.showPicker = true;
         }
     }
-
-    onValueChange(val:any) {
+    addDays(val) {
+        // let indx = this.eventData['daysOfWeek'].findIndex(val);
+        let indx = _.indexOf(this.daysWeek, val.toString());
+        if (indx != -1) {
+            this.daysWeek.splice(indx, 1);
+        } else {
+            this.daysWeek.push(val);
+        }
+    }
+    checkDays(val) {
+        let indx = _.indexOf(this.daysWeek, val);
+        if (indx != -1) {
+            return false;
+        } else {
+            return true;
+        }
+    }
+    onValueChange(val: any) {
         console.log(val);
-      //  this.onChangeValue();
-        if(moment(val).format('LT') == "Invalid date"){
+        //  this.onChangeValue();
+        if (moment(val).format('LT') == "Invalid date") {
             this.myDate = "00:00 AM"
-        }else{
+        } else {
             this.myDate = moment(val).format('LT');
-            if(this.myDate1){
+            if (this.myDate1) {
                 this.onChangeValue();
-            }else{
+            } else {
                 this.myDate1 = this.myDate;
             }
         }
@@ -373,19 +257,57 @@ export class Event_newComponent {
     /*
      select the location
      */
-    selectLocation(list,index){
+    selectLocation(list, index) {
         console.log(list);
         console.log(index);
-        for(let i =0; i<this.list_location.length; i++){
+        for (let i = 0; i < this.list_location.length; i++) {
             console.log(this.list_location[i]);
-            if(index == i){
+            if (index == i) {
                 this.list_location[i].active = false;
-            }else{
+            } else {
                 this.list_location[i].active = true;
             }
         }
         this.list_floor = this.list_location[index].floors;
-       // this.list_location = this.list_location;
+        console.log
+        // this.list_location = this.list_location;
+    }
+    addLocation(list, index) {
+        console.log('location list', list);
+        let indx = _.indexOf(this.locationIds, list.id);
+        console.log('loaction ids indx', indx);
+        if (indx != -1) {
+            this.locationIds.splice(indx, 1);
+        } else {
+            this.locationIds.push(list.id);
+        }
+        this.list_floor = this.list_location[index].floors;
+    }
+    addFloor(list) {
+        console.log('floor list', list);
+        let indx = _.indexOf(this.floorIds, list.id);
+        console.log('floor ids indx', indx);
+        if (indx != -1) {
+            this.floorIds.splice(indx, 1);
+        } else {
+            this.floorIds.push(list.id);
+        }
+    }
+    checkLocation(list) {
+        let indx = _.indexOf(this.locationIds, list.id);
+        if (indx != -1) {
+            return false;
+        } else {
+            return true;
+        }
+    }
+    checkFloor(list) {
+        let indx = _.indexOf(this.floorIds, list.id);
+        if (indx != -1) {
+            return false;
+        } else {
+            return true;
+        }
     }
     /*
       To time
@@ -396,11 +318,11 @@ export class Event_newComponent {
         }
     }
 
-    onValueChangeTo(val:any) {
-       // this.onChangeValue();
-        if(moment(val).format('LT') == "Invalid date"){
+    onValueChangeTo(val: any) {
+        // this.onChangeValue();
+        if (moment(val).format('LT') == "Invalid date") {
             this.myDateTo = "00:00 AM"
-        }else{
+        } else {
             // this.myDateTo = moment(val).format('LT');
             // if(this.myDateTo == this.myDate){
             //     this.snackBar.open(MESSAGES.msg["ERR29"], '', {
@@ -411,9 +333,9 @@ export class Event_newComponent {
             //     this.myDateTo = moment(val).format('LT');
             // }
             this.myDateTo = moment(val).format('LT');
-            if(this.myDateTo1){
+            if (this.myDateTo1) {
                 this.onChangeValue();
-            }else{
+            } else {
                 this.myDateTo1 = this.myDateTo;
             }
         }
@@ -430,140 +352,295 @@ export class Event_newComponent {
 
 
 
-    newCustomDate(){
+    newCustomDate() {
         this.eventData.dateInfo.dates.push({
-            from  : new Date(),
-            to : new Date(),
-            optional : true
+            from: new Date(),
+            to: new Date(),
+            optional: true
         });
 
-        setTimeout(()=>{
+        setTimeout(() => {
             this.setDatePickerIcon();
-        },10);
+        }, 10);
     }
 
-    removeCustomDate(indx){
-        this.eventData.dateInfo.dates.splice(indx,1);
+    removeCustomDate(indx) {
+        this.eventData.dateInfo.dates.splice(indx, 1);
         this.onChangeValue();
     }
 
-    removeDoc(indx){
-        this.eventData.documents.splice(indx,1);
+    removeDoc(indx) {
+        this.eventData.documents.splice(indx, 1);
         this.onChangeValue();
     }
 
-    uploadDoc(event: any, res){
+    uploadDoc(event: any, res) {
         var reader = new FileReader();
-        reader.onload= (e: FileReaderEvent)=>{
+        reader.onload = (e: FileReaderEvent) => {
+            this.setDocument = true;
             console.log(e);
         }
         reader.readAsDataURL(event.event.target.files[0]);
         this.eventData.documents.push({
-            fileName : event.event.target.files[0].name
+            fileName: event.event.target.files[0].name,
+            docFile: event.event.target.files[0]
         });
-         this.onChangeValue();
+        // this.docFile = event.target.files[0];
+        this.onChangeValue();
     }
-    upload_coverImg(event: any,res){
-
-        console.log('res',res);
+    upload_coverImg(event: any, res) {
+        console.log('res', res);
         var reader = new FileReader();
-        reader.onload = (e: FileReaderEvent)=> {
+        reader.onload = (e: FileReaderEvent) => {
+            this.setCoverImage = true;
             this.coverImg = e.target.result;
             this.onChangeValue();
         };
         reader.readAsDataURL(event.target.files[0]);
+        this.coverImage = event.target.files[0];
     }
 
 
-    accord_openClose(i){
+    accord_openClose(i) {
         this.myaccord_status[i] = !this.myaccord_status[i];
     }
 
-    accord_addTeam(e){
+    accord_addTeam(e) {
         e.stopPropagation();
         this.newTeamModel.openExportModel();
     }
-    accord_addAthlete(e){
+    accord_addAthlete(e) {
         e.stopPropagation();
         this.newAthleteModel.openExportModel()
     }
-    accord_addStaff(e){
+    accord_addStaff(e) {
         e.stopPropagation();
         this.newCoachModel.openExportModel()
     }
 
-    addNewTeam(res){
-        this.eventData.teams =  res;
+    addNewTeam(res) {
+        console.log('response teames', res);
+        this.eventData.teams = res;
         this.onChangeValue();
     }
-    addNewAthlete(res){
+    addNewAthlete(res) {
         this.eventData.athletes = res;
         this.onChangeValue();
     }
-    addNewCoach(res){
+    addNewCoach(res) {
         this.eventData.staffs = res;
         this.onChangeValue();
     }
 
-    accordd_remoTeam(indx){
-        this.eventData.teams.splice(indx,1);
+    accordd_remoTeam(indx) {
+        this.eventData.teams.splice(indx, 1);
         this.onChangeValue();
     }
-    accordd_remoAthlete(indx){
-        this.eventData.athletes.splice(indx,1);
+    accordd_remoAthlete(indx) {
+        this.eventData.athletes.splice(indx, 1);
         this.onChangeValue();
     }
-    accordd_remoStaff(indx){
-        this.eventData.staffs.splice(indx,1);
+    accordd_remoStaff(indx) {
+        this.eventData.staffs.splice(indx, 1);
         this.onChangeValue();
     }
 
-    ngAfterViewInit(){
+    ngAfterViewInit() {
         this.setDatePickerIcon();
     }
 
-    setDatePickerIcon(){
-        setTimeout(()=>{
+    setDatePickerIcon() {
+        setTimeout(() => {
             $('material-datepicker .datepicker .dtePicIconClr').remove();
             $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
-            $('.date-pick-pos').css("right",0);
+            $('.date-pick-pos').css("right", 0);
         }, 10)
     }
-    eventCancel(){
+    eventCancel() {
         console.log("RES");
         this.location.back();
     }
-    eventBack(res){
+    eventBack(res) {
         console.log(res);
-            this.location.back();
-    }
-    eventDraft(res){
-        this.publish = false;
-        this.snackBar.open(MESSAGES.msg["event_daft"],'', {
-            duration: 1500
-        });
-        this.eventBack(res);
+        this.location.back();
     }
 
-    eventPublisg(res){
+    eventDraft(res) {
         this.publish = false;
-        this.snackBar.open(MESSAGES.msg["event_publish"],'', {
-            duration: 1500
-        });
-        this.eventBack(res);
+        // this.snackBar.open(MESSAGES.msg["event_daft"],'', {
+        //     duration: 1500
+        // });
+        // this.eventBack(res);
+        this.finalSave();
     }
-    gotoAttendanceView(): void{
-        this.router.navigate(['/attendanceView/'+'E0001/'+'281117081217'])
+
+    eventPublisg(res) {
+        this.publish = true;
+        // this.snackBar.open(MESSAGES.msg["event_publish"],'', {
+        //     duration: 1500
+        // });
+        // this.eventBack(res);
+        this.finalSave();
     }
-    validationOnSave(vCode){
-       // this.publish = false;
-        if(vCode == 0){
+    finalSave() {
+        var reqObj = {
+            "coverImageId": "string",
+            "publishFlag": this.publish,
+            "basicInfo": {
+                "type": this.eventData.type,
+                "subType": this.eventData.subType,
+                "classCapacity": this.eventData.capacity,
+                "tittle": this.eventData.title
+            },
+            "daysOfWeek": this.daysWeek,
+            "timeFrom": this.myDate,
+            "timeTo": this.myDateTo,
+            "dates": this.eventData.dateInfo.dates,
+            "locationIds": this.locationIds,
+            "floorIds": this.floorIds,
+            "description": "string",
+            "whatToWear": "string",
+            "documentAttachedIds": [
+                "string"
+            ],
+            "teamIds": [
+                "string"
+            ],
+            "athletsIds": [
+                "string"
+            ],
+            "staffIds": [
+                "string"
+            ]
+        }
+        if (this.setCoverImage && this.setDocument) {
+            this.SettingService.saveFile(this.coverImage).subscribe(
+                dataimg => {
+                    if (dataimg.statusCode == 200) {
+                        reqObj['coverImageId'] = dataimg.fileKey;
+                        var incr = 0;
+                        this.eventData.documents.forEach((docObj, item, Array) => {
+                            incr++;
+                            this.SettingService.saveFile(docObj.docFile).subscribe(
+                                data => {
+                                    reqObj['documentAttachedIds'].push(data.fileKey);
+                                },
+                                err => {
+                                    let showerror = JSON.parse(err._body);
+                                    this.ErrorshowService.Showerror(showerror);
+                                },
+                            )
+                            if (Array.length == incr) {
+                                setTimeout(() => {
+                                    this.CalenderService.createCalenderEvent(reqObj).subscribe(
+                                        data => {
+                                            if (data.statusCode == 201) {
+                                                this.toastr.success(data.statusMessage);
+                                                this.eventBack(data);
+                                            }
+                                        },
+                                        error => {
+                                            let showerror = JSON.parse(error._body);
+                                            this.ErrorshowService.Showerror(showerror);
+                                        }
+                                    );
+                                }, 1500);
+                            }
+                        });
+                    }
+                },
+                err => {
+                    let showerror = JSON.parse(err._body);
+                    this.ErrorshowService.Showerror(showerror);
+                }
+            );
+        } else if (this.setCoverImage && !this.setDocument) {
+            this.SettingService.saveFile(this.coverImage).subscribe(
+                data => {
+                    if (data.statusCode == 200) {
+                        reqObj['coverImageId'] = data.fileKey
+                        setTimeout(() => {
+                            this.CalenderService.createCalenderEvent(reqObj).subscribe(
+                                data => {
+                                    if (data.statusCode == 201) {
+                                        this.toastr.success(data.statusMessage);
+                                        this.eventBack(data);
+                                    }
+                                },
+                                error => {
+                                    let showerror = JSON.parse(error._body);
+                                    this.ErrorshowService.Showerror(showerror);
+                                }
+                            );
+                        }, 1500);
+                    }
+                },
+                err => {
+                    let showerror = JSON.parse(err._body);
+                    this.ErrorshowService.Showerror(showerror);
+                }
+            )
+        } else if (!this.setCoverImage && this.setDocument) {
+            var incr = 0;
+            this.eventData.documents.forEach((docObj, item, Array) => {
+                incr++;
+                this.SettingService.saveFile(docObj.docFile).subscribe(
+                    data => {
+                        reqObj['documentAttachedIds'].push(data.fileKey);
+                    },
+                    err => {
+                        let showerror = JSON.parse(err._body);
+                        this.ErrorshowService.Showerror(showerror);
+                    },
+                )
+                if (Array.length == incr) {
+                    setTimeout(() => {
+                        this.CalenderService.createCalenderEvent(reqObj).subscribe(
+                            data => {
+                                if (data.statusCode == 201) {
+                                    this.toastr.success(data.statusMessage);
+                                    this.eventBack(data);
+                                }
+                            },
+                            error => {
+                                let showerror = JSON.parse(error._body);
+                                this.ErrorshowService.Showerror(showerror);
+                            }
+                        );
+                    }, 1500);
+                }
+            });
+        } else {
+            delete reqObj['coverImageId'];
+            delete reqObj['documentAttachedIds'];
+            setTimeout(() => {
+                this.CalenderService.createCalenderEvent(reqObj).subscribe(
+                    data => {
+                        if (data.statusCode == 201) {
+                            this.toastr.success(data.statusMessage);
+                            this.eventBack(data);
+                        }
+                    },
+                    error => {
+                        let showerror = JSON.parse(error._body);
+                        this.ErrorshowService.Showerror(showerror);
+                    }
+                );
+            }, 1500);
+        }
+    }
+    gotoAttendanceView(): void {
+        this.router.navigate(['/attendanceView/' + 'E0001/' + '281117081217'])
+    }
+    validationOnSave(vCode) {
+        // this.publish = false;
+        if (vCode == 0) {
 
         }
 
-        if(this.errorMap.isEmpty()){
+        if (this.errorMap.isEmpty()) {
             return true;
-        }else{
+        } else {
             return false;
         }
     }
@@ -605,7 +682,9 @@ export class Event_newComponent {
         console.log(value);
         this.subTypesValue = [];
         var values = value.toLowerCase();
-        this.subTypesValue = this.subTypes[values];
+        console.log('subtype values',this.subTypes[values]);
+        let object = _.findWhere(this.subTypes,{id:value});
+        this.subTypesValue = object['subCategories'];
     }
     onChangeValue(): void {
         console.log("Hi");
@@ -614,9 +693,9 @@ export class Event_newComponent {
 
     coverImg1(img): void {
         // console.log(img)
-        if(img == "img"){
-             this.coverImgTypes = ["jpg","gif","bmp","png","jpeg"];
-         }else{
+        if (img == "img") {
+            this.coverImgTypes = ["jpg", "gif", "bmp", "png", "jpeg"];
+        } else {
             this.coverImgTypes = ["pdf", "PDF"];
         }
 

@@ -136,44 +136,7 @@
                                             <span class="micondelete cursorPt"></span>
                                         </confirmDelete>
                                     </div>
-                                </div>
-
-                                <!--<div class="row">
-                                    <ngx-datatable
-                                            class="material"
-                                            [rows]="rowList_musicDoc"
-                                            [columnMode]="'force'"
-                                            [headerHeight]="50"
-                                            [footerHeight]="50"
-                                            [rowHeight]="'auto'"
-                                            [limit]="5"
-                                            [offset]="currentPage"
-                                            (select)='onSelect($event)'
-                                    >
-                                        <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList_musicDoc, let rowIndex = index"  [resizeable]="false" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)">
-
-                                            <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key != 'deleteAction' && list?.key != 'sharedStatus'">
-                                                <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
-                                                    <span *ngIf="list.key != 'id'">{{row[list.key]}}</span>
-                                                    <span *ngIf="list.key == 'id'" class="link-click" (click)="toShowRightContainer(row , row['setindex'])">{{row[list.key]}}</span>
-                                                </div>
-                                            </ng-template>
-                                            <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'deleteAction'">
-                                                <div class="dlteIcon txtCenter" aria-hidden="true">
-                                                    <confirmDelete (emitFun)="delete_musicDoc($event, res)" [arrIndex]="row['setindex']">
-                                                        <span class="micondelete"></span>
-                                                    </confirmDelete>
-                                                </div>
-                                            </ng-template>
-
-                                            <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'sharedStatus'">
-                                                <md-checkbox class="example-margin" [(ngModel)]="row['sharedStatus']"></md-checkbox>
-                                            </ng-template>
-
-                                        </ngx-datatable-column>
-                                    </ngx-datatable>
-                                </div>-->
-                            </div>
+                                </div>                            </div>
                         </div>
                     </div>
                     <div class="col-md-12">
@@ -244,7 +207,7 @@
                                 <div class="row" *ngFor="let mList of rowList_musicDoc; let i = index">
                                     <div class="col-md-11">
                                         <p>{{mList.fileName}}</p>
-                                        <p> <md-checkbox class="example-margin" [(ngModel)]="mList['sharedStatus']"> Share to All Club </md-checkbox> </p>
+                                        <p> <md-checkbox class="example-margin" [(ngModel)]="mList['sharedStatus']" (change)="checkSharedStatus($event,i)"> Share to All Club </md-checkbox> </p>
                                     </div>
                                     <div class="col-md-1">
                                         <confirmDelete (emitFun)="delete_musicDoc($event, res)" [arrIndex]="i">
@@ -252,43 +215,7 @@
                                         </confirmDelete>
                                     </div>
                                 </div>
-                                <!--<div class="row">
-                                    <ngx-datatable
-                                            class="material"
-                                            [rows]="rowList_musicDoc"
-                                            [columnMode]="'force'"
-                                            [headerHeight]="50"
-                                            [footerHeight]="50"
-                                            [rowHeight]="'auto'"
-                                            [limit]="5"
-                                    >
-                                        <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList_musicDoc; let rowIndex = index"  [resizeable]="false" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)">
-
-                                            <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key != 'deleteAction' && list?.key != 'sharedStatus'">
-                                                <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
-                                                    <span *ngIf="list.key != 'id'">{{row[list.key]}}</span>
-                                                    <span *ngIf="list.key == 'id'" class="link-click" (click)="toShowRightContainer(row , row['setindex'])">{{row[list.key]}}</span>
-                                                </div>
-                                            </ng-template>
-                                            <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'deleteAction'">
-                                                <div class="dlteIcon txtCenter" aria-hidden="true">
-                                                    <confirmDelete (emitFun)="delete_musicDoc($event, res)" [arrIndex]="row['setindex']">
-                                                        <span class="micondelete"></span>
-                                                    </confirmDelete>
-                                                </div>
-                                            </ng-template>
-
-                                            <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'sharedStatus'">
-                                                <md-radio-group class="example-radio-group">
-                                                    <md-radio-button class="example-radio-button">ss
-                                                    </md-radio-button>
-                                                </md-radio-group>
-                                            </ng-template>
-
-                                        </ngx-datatable-column>
-                                    </ngx-datatable>
-                                </div>-->
-                            </div>
+                                                         </div>
                         </div>
                     </div>
                     <div class="col-md-12">

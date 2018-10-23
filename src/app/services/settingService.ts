@@ -13,6 +13,14 @@ export class SettingService {
         var respData = CommonService.authReq('web/api/settings/locations');
         return this.http.get(respData.url, { headers: respData.headers }).map(res => res.json())
     }
+    getDocumentList(){
+        var respData = CommonService.authReq('web/api/settings/locations');
+        return this.http.get(respData.url, { headers: respData.headers }).map(res => res.json())
+    }
+    createDocument(data) {
+        var respData = CommonService.authReq('web/api/settings/documents');
+        return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
+    }
     locationCreate(data) {
         var respData = CommonService.authReq('web/api/settings/locations');
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())

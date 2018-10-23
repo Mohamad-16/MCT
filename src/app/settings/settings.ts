@@ -190,7 +190,8 @@ export class SettingComponent {
             abn: '',
             contact: '',
             web: '',
-            address: ''
+            address: '',
+            imageId:''
         }
 
         this.metaJsonfile = [
@@ -429,11 +430,9 @@ export class SettingComponent {
         ];
 
         this.rowList_musicDoc = [
-            /* {
-                 setindex : 1,
-                 fileName : "static file",
-                 sharedStatus : true
-             }*/
+            {
+                 sharedStatus : false
+             }
         ];
 
         this.location_datas = {
@@ -627,7 +626,6 @@ export class SettingComponent {
                 err => { this.errFunc(err); }
             )
         } else if (this.selectedTabIndx == 3) {
-            alert('hi');
             this.SettingService[this.metaJsonfile[this.selectedTabIndx]]().subscribe(
                 data => {
                     console.log('data response clubinfo', data);
@@ -696,9 +694,10 @@ export class SettingComponent {
                     this.clubInfo.contact= data.result.clubContact;
                     this.clubInfo.web= data.result.webSite;
                     this.clubInfo.address= data.result.clubAddress;
-                    this.editor_privacyPolicy = data.result.editor_privacyPolicy;
-                    this.editor.absencePolicy = data.result.editor_absenceP;
-                    this.editor.editor_aboutUs = data.result.aboutUs
+                    this.clubInfo.imageId = data.result.imageId
+                    this.editor_privacyPolicy = data.result.privacyPolicy;
+                    this.editor_absenceP = data.result.absencePolicy;
+                    this.editor_aboutUs = data.result.aboutUs;
                     // if (data.result.length > 10) {
                     //     this.rowsNumber = 10;
                     // } else {
@@ -879,13 +878,18 @@ export class SettingComponent {
         console.log('res', res);
         var obj = {
             fileName: res.target.files[0].name,
+            fileEvent:res.target.files[0],
             cDate: new Date(),
-            setindex: this.rowList_musicDoc.length + 1
-
+            setindex: this.rowList_musicDoc.length + 1,
+            sharedStatus:false
         }
         this.rowList_musicDoc.push(obj)
         //rowList_musicDoc
         //this.contractFiles.push(res.target.files[0].name);
+    }
+    checkSharedStatus(event,i) {
+        console.log('event',event);
+
     }
     updateFilter(event) {
         console.log('event triggered', event.target.value.toLowerCase());
@@ -1202,46 +1206,86 @@ export class SettingComponent {
     }
 
     saveDocument() {
+        var reqDoc=[];
+        let incr= 0;
+        console.log('thisrowlistdocmusic',this.rowList_musicDoc);
+        this.rowList_musicDoc.forEach((fileobj,item,Array) => {
+            incr++;
+            this.SettingService.saveFile(fileobj.fileEvent).subscribe(
+                data=>{
+
+                    reqDoc.push({
+                        "fileName": fileobj.fileName,
+                        "s3DocumentId": data.fileKey,
+                        "isShared": fileobj.sharedStatus
+                      });
+                },
+                err=>{
+                    let showerror = JSON.parse(err._body);
+                    // console.log('error recieved',showerror);
+                    this.ErrorshowService.Showerror(showerror);
+                }
+            )
+            if(Array.length==incr) {
+                setTimeout(()=>{
+                    let req={
+                        entries:reqDoc
+                    }
+                    this.SettingService.createDocument(req).subscribe(
+                        data=>{
+                            this.toastr.success(data.statusMessage);
+                            this.closeRightNav();
+                            // this.updateMainTable();
+                        },
+                        err=>{
+                            let showerror = JSON.parse(err._body);
+                            // console.log('error recieved',showerror);
+                            this.ErrorshowService.Showerror(showerror);
+                        }
+                    )
+                },1500);
+            }
+        });
+        
         // this.snackBar.open(MESSAGES.msg["ERR15"],'', {
         //     duration: 1500
         // });
-        if (typeof this.cIndex == 'string') {
-            console.log('!this.cIndex', this.cIndex, this.rowList_musicDoc);
-            for (let list of this.rowList_musicDoc) {
-                list['setindex'] = this.rows.length + 1;
-                list['id'] = 'D00' + (this.rows.length + 1);
-                list['cDate'] = moment().format('DD MMM YYYY');
-                this.rows.push(list);
-                this.updateMainTable();
+        // alert('document');
+        // if (typeof this.cIndex == 'string') {
+        //     console.log('!this.cIndex', this.cIndex, this.rowList_musicDoc);
+        //     for (let list of this.rowList_musicDoc) {
+        //         list['setindex'] = this.rows.length + 1;
+        //         list['id'] = 'D00' + (this.rows.length + 1);
+        //         list['cDate'] = moment().format('DD MMM YYYY');
+        //         this.rows.push(list);
+        //         this.updateMainTable();
 
-            }
-            this.snackBar.open(MESSAGES.msg["document_added"], '', {
-                duration: 1500
-            });
-            this.closeRightNav();
-        }
-        else {
+        //     }
+        //     this.snackBar.open(MESSAGES.msg["document_added"], '', {
+        //         duration: 1500
+        //     });
+        //     this.closeRightNav();
+        // }
+        // else {
 
-            console.log('this.cIndex - > true..', this.document_datas, this.cIndex);
-            this.rows[this.cIndex] = this.document_datas;
-            this.updateMainTable();
-            this.snackBar.open(MESSAGES.msg["document_updated"], '', {
-                duration: 1500
-            });
-            this.closeRightNav();
-        }
+        //     console.log('this.cIndex - > true..', this.document_datas, this.cIndex);
+        //     this.rows[this.cIndex] = this.document_datas;
+        //     this.updateMainTable();
+        //     this.snackBar.open(MESSAGES.msg["document_updated"], '', {
+        //         duration: 1500
+        //     });
+        //     this.closeRightNav();
+        // }
+        // this.document_datas = {
+        //     name: "",
+        //     cDate: new Date(),
+        //     id: ""
+        // }
+        // /* Edited Hareesh
 
-
-        this.document_datas = {
-            name: "",
-            cDate: new Date(),
-            id: ""
-        }
-        /* Edited Hareesh
-
-         */
-        this.totalCount = this.rows.length;
-        this.onActivate({ page: this.offsetValue });
+        //  */
+        // this.totalCount = this.rows.length;
+        // this.onActivate({ page: this.offsetValue });
     }
 
     saveMusic() {
@@ -1553,7 +1597,7 @@ export class SettingComponent {
         }, 100)
     }
     getImage(code) {
-        return environment.apiHost+ '/file/' + code + "?authorization=" + localStorage.getItem("authorization");
+        return environment.apiHost+ 'file/' + code + "?authorization=" + localStorage.getItem("authorization");
     }
     updateClubInfo() {
         if (this.clubUploadImg) {

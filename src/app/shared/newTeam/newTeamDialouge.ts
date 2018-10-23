@@ -1,6 +1,7 @@
 import { NgModule , Component , ViewChild , Output , ElementRef , EventEmitter , Input} from '@angular/core';
 import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
 import * as _ from 'underscore';
+import { TeamService } from '../../services/team.service';
 
 @Component({
     selector : "newTeam",
@@ -30,7 +31,7 @@ export class NewTeamModel  {
 
     }
 
-    constructor(public dialog: MdDialog){}
+    constructor(public dialog: MdDialog,private TeamService:TeamService){}
 
     openExportModel(){
         this.dialogRef = this.dialog.open(NewTeamModelDialoueComponet, this.config);

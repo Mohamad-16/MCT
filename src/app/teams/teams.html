@@ -32,7 +32,7 @@
 
                 <div class="col-md-7 plr0">
                     <ngx-datatable #myTable class="material" [rows]="rows" [columnMode]="'force'" [headerHeight]="50"
-                        [footerHeight]="50" [rowHeight]="'auto'" [limit]="filterQuery.pagination.limit" [selected]="selected"
+                        [footerHeight]="50" [rowHeight]="'auto'" [limit]="10" [selected]="selected"
                         [selectionType]="'checkbox'" (activate)="onActivate($event)" (select)='onSelect($event)'>
 
                         <ngx-datatable-column [resizeable]="false" [headerCheckboxable]="true" [checkboxable]="true"
@@ -70,7 +70,8 @@
                                 <datatable-pager class="pr10px" [pagerLeftArrowIcon]="'fa fa-angle-left'"
                                     [pagerRightArrowIcon]="'fa fa-angle-right'" [pagerPreviousIcon]="'fa fa-step-backward'"
                                     [pagerNextIcon]="'fa fa-step-forward'"  [size]="pageSize" [count]="totalCount"
-                                    [hidden]="false" (change)="myTable.onFooterPage($event);onpageChange($event)" (page)="onChange($event)"
+                                    [page]="curPage"
+                                    [hidden]="false" (change)="myTable.onFooterPage($event);onActivate($event)" (page)="onChange($event)"
                                     (activate)="onActivate($event)" *ngIf="totalCount > 10">
                                 </datatable-pager>
                             </ng-template>
