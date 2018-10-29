@@ -66,7 +66,7 @@
                     <div class="col-md-12 ptb15 brdr-btm-black-1">
                         <ul class="li-inline pull-right mb0">
                             <li>
-                                <confirmDelete (emitFun)="deleteAction($event, res)" [arrIndex]="cIndex+1" *ngIf="!isNewDoc">
+                                <confirmDelete (emitFun)="deleteAction($event, list)" [arrIndex]="cIndex+1" *ngIf="!isNewDoc">
                                     <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Delete</button>
                                 </confirmDelete>
                             </li>
@@ -143,7 +143,7 @@
                         <div class="row ptb15 brdr-btm-black-1 brdr-top-black-1">
                             <ul class="li-inline pull-right mb0">
                                 <li *ngIf="!isNewDoc">
-                                    <confirmDelete (emitFun)="deleteAction($event, res)" [arrIndex]="cIndex+1">
+                                    <confirmDelete (emitFun)="deleteAction($event, list)" [arrIndex]="cIndex+1">
                                         <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Delete</button>
                                     </confirmDelete>
                                 </li>
@@ -222,7 +222,7 @@
                         <div class="row ptb15 brdr-btm-black-1 brdr-top-black-1">
                             <ul class="li-inline pull-right mb0">
                                 <li *ngIf="!isNewDoc">
-                                    <confirmDelete (emitFun)="deleteAction($event, res)" [arrIndex]="cIndex+1">
+                                    <confirmDelete (emitFun)="deleteAction($event, list)" [arrIndex]="cIndex+1">
                                         <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Delete</button>
                                     </confirmDelete>
                                 </li>
@@ -354,7 +354,7 @@
                     <div class="col-md-12 ptb15 brdr-btm-black-1">
                         <ul class="li-inline pull-right mb0">
                             <li>
-                                <confirmDelete (emitFun)="deleteAction($event, res)" [arrIndex]="cIndex+1" *ngIf="!isNewDoc">
+                                <confirmDelete (emitFun)="deleteAction($event, list)" [arrIndex]="cIndex+1" *ngIf="!isNewDoc">
                                     <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Delete</button>
                                 </confirmDelete>
                             </li>
@@ -427,7 +427,7 @@
                         </div>
                         <div class="col-xs-5 mt15">
                             <div class="row mlr0" align="right">
-                                <confirmDelete (emitFun)="deleteAll($event, res)" [arrIndex]="0+0">
+                                <confirmDelete (emitFun)="deleteAll($event, row)" [arrIndex]="0+0">
                                     <button class="exportBtn" *ngIf="selectedTabIndx != 5">Delete All</button>
                                     <!--|| selectedTabIndx == 0 -->
                                 </confirmDelete>
@@ -516,13 +516,13 @@
                                     <i class="fa fa-caret-down" aria-hidden="true" *ngIf="row.expanded"></i>
                                 </div>
                             </ng-template>
-
                             <ng-template let-row="row" let-i="index" let-value="value" ngx-datatable-cell-template *ngIf="list?.key != 'deleteAction' && list?.key != 'sharedStatus' && list?.key != 'cDate'">
                                 <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
-                                    <span *ngIf="list.key != 'id' && selectedTabIndx != '4'">{{row[list.key]}}</span>
-                                    <span *ngIf="list.key != 'yourLink' && selectedTabIndx == '4'">{{row[list.key]}}</span>
-                                    <span *ngIf="list.key == 'id' && selectedTabIndx != '4'" class="link-click {{row[list.key]}}" (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row[list.key])">{{row[list.key]}}</span>
-                                    <span *ngIf="list.key == 'yourLink' && selectedTabIndx == '4'" class="link-click {{row[list.key]}}" (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row['id'])">{{row[list.key]}}</span>
+                                    <span *ngIf="list.key != 'id' &&  list.key !='_id'">{{row[list.key]}}</span>
+                                    <!-- <span *ngIf="list.key != 'yourLink' && selectedTabIndx == '4'">{{row[list.key]}}</span> -->
+                                    <span *ngIf="list.key == 'id' || list.key =='_id'" class="link-click {{row[list.key]}}" (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row[list.key])">{{row[list.key]}}</span>
+                                    <!-- <span *ngIf="list.key == 'yourLink' && selectedTabIndx == '4'" class="link-click {{row[list.key]}}" (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row['id'])">{{row[list.key]}}</span> -->
+
                                 </div>
                             </ng-template>
 
@@ -552,7 +552,7 @@
                             </ng-template>
                             <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'deleteAction'" style="float: right">
                                 <div class="dlteIcon txtCenter" aria-hidden="true">
-                                    <confirmDelete (emitFun)="deleteAction($event, res)" [arrIndex]="row['setindex']">
+                                    <confirmDelete (emitFun)="deleteAction($event, row)" [arrIndex]="row['setindex']">
                                         <span class="glyphicon glyphicon-trash" aria-hidden="true"></span>
                                         <!--<span class="micondelete"></span>-->
                                     </confirmDelete>
