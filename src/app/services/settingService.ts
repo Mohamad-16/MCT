@@ -13,6 +13,32 @@ export class SettingService {
         var respData = CommonService.authReq('web/api/settings/locations');
         return this.http.get(respData.url, { headers: respData.headers }).map(res => res.json())
     }
+    getDocumentList(){
+        let obj ={
+            "sort":[
+                "+fileName"
+            ]
+        } 
+        var respData = CommonService.authReq('web/api/settings/documents/list');
+        return this.http.post(respData.url,obj, { headers: respData.headers }).map(res => res.json())
+    }
+    getLinksList(){
+        let obj ={
+            "sort":[
+                "+fileName"
+            ]
+        } 
+        var respData = CommonService.authReq('web/api/settings/links/list');
+        return this.http.post(respData.url,obj, { headers: respData.headers }).map(res => res.json())
+    }
+    createDocument(data) {
+        var respData = CommonService.authReq('web/api/settings/documents');
+        return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
+    }
+    createMp3(data) {
+        var respData = CommonService.authReq('web/api/settings/music_file');
+        return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
+    }
     locationCreate(data) {
         var respData = CommonService.authReq('web/api/settings/locations');
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
@@ -21,9 +47,14 @@ export class SettingService {
         var respData = CommonService.authReq('web/api/settings/locations');
         return this.http.put(respData.url, data, { headers: respData.headers }).map(res => res.json())
     }
-    getMusic(data) {
-        var respData = CommonService.noAuthReq('account/login');
-        return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
+    getMusicList() {
+        let obj ={
+            "sort":[
+                "+fileName"
+            ]
+        }      
+        var respData = CommonService.authReq('web/api/settings/music_file/list');
+        return this.http.post(respData.url, obj, { headers: respData.headers }).map(res => res.json())
     }
     getClubInformation() {
         var respData = CommonService.authReq('web/api/settings/club_info');
@@ -58,4 +89,8 @@ export class SettingService {
         formData.append("file", fileDatas, fileDatas['name']);
         return this.http.post(respData.url, formData, { headers: respData.headers }).map(res => res.json())
     }   
+    deleteSettings(reqObj,url) {
+        var respData = CommonService.authReq(url);
+        return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());
+    }
 }

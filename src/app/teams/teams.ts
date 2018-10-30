@@ -6,10 +6,11 @@ import { SharedDataService } from "../services/sharedDataService";
 import { MdSnackBar } from '@angular/material';
 import { JazzDialogComponent } from "../shared/export/exportDialogue";
 import { TeamService } from '../services/team.service';
+import { SettingService } from '../services/settingService';
 import { Observable } from 'rxjs';
 import { Http } from '@angular/http';
 import { ErrorshowService } from '../services/error_show.service';
-import { ToastsManager } from 'ng2-toastr/ng2-toastr';
+import { ToastsManager } from 'ng2-toastr';
 import 'rxjs/Rx';
 @Component({
     selector: 'team',
@@ -44,7 +45,7 @@ export class TeamComponent {
     }
     @ViewChild('searchText') searchText: ElementRef;
     @ViewChild('myTable') myTable;
-    constructor(public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private TeamService: TeamService, private router: Router, private route: ActivatedRoute, private sharedDataService: SharedDataService, public snackBar: MdSnackBar) {
+    constructor(private SettingService:SettingService,public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private TeamService: TeamService, private router: Router, private route: ActivatedRoute, private sharedDataService: SharedDataService, public snackBar: MdSnackBar) {
         //this.fetch((data) => { this.rows = data; });
         this.page.pageNumber = 0;
         this.page.size = 10;
@@ -53,7 +54,7 @@ export class TeamComponent {
         this.newTeam();
 
     }
-
+  
     ngOnInit() {
         Observable.fromEvent(this.searchText.nativeElement, 'keyup')
             // get value
@@ -70,14 +71,9 @@ export class TeamComponent {
         $('.mat-list-item').removeClass('open');  // remoce active class
         $('.Teams_state').addClass('open'); // add active class
         this.filterQuery = {
-            "searchKey": "",
             "sort": [
-                ""
-            ],
-            "pagination": {
-                "page": 0,
-                "limit": 10
-            }
+                "+name"
+            ]
         };
         this.columnList = [
 

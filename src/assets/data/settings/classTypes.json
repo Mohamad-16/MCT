@@ -1,247 +1,247 @@
-[
-  {
-    "id" : "SE001",
-    "name" : "Competition",
-    "selectedColor": "bgColor-Air-Force-Blue",
-    "color" : [
-      {
-        "name" : "Air Force Blue",
-        "code" :"bgColor-Air-Force-Blue",
-        "checked": true
-      },
-      {
-        "name" : "Absolute Zero",
-        "code" : "bgColor-Absolute-Zero",
-        "checked": false
-      },
-      {
-        "name" : "Ball Blue",
-        "code" : "bgColor-Ball-Blue",
-        "checked": false
-      },
-      {
-        "name" : "Battery Charged Blue",
-        "code" : "bgColor-Battery-Charged-Blue",
-        "checked": false
-      },
-      {
-        "name" : "Bright Green",
-        "code" : "bgColor-Bright-Green",
-        "checked": false
-      }, {
-        "name" : "Bright Yellow",
-        "code" :"bgColor-Bright-Yellow",
-        "checked": false
-      },
-      {
-        "name" : "Cedar Chest",
-        "code" : "bgColor-Cedar-Chest",
-        "checked": false
-      },
-      {
-        "name" : "Carnelian",
-        "code" : "bgColor-Carnelian",
-        "checked": false
-      },
-      {
-        "name" : "Carmine Red",
-        "code" : "bgColor-Carmine-Red",
-        "checked": false
-      },
-      {
-        "name" : "Dim Gray",
-        "code" : "bgColor-Dim-Gray",
-        "checked": false
-      }],
-    "subClasses": [
-      {"name":"Tumbling"},
-      {"name": "Flyer","optional" : true},
-      {"name": "Team Training","optional" : true}
-    ]
-  },
-  {
-    "id" : "SE002",
-    "name" : "Social Events",
-    "color" : [
-      {
-        "name" : "Air Force Blue",
-        "code" :"bgColor-Air-Force-Blue",
-        "checked": true
-      },
-      {
-        "name" : "Absolute Zero",
-        "code" : "bgColor-Absolute-Zero",
-        "checked": false
-      },
-      {
-        "name" : "Ball Blue",
-        "code" : "bgColor-Ball-Blue",
-        "checked": false
-      },
-      {
-        "name" : "Battery Charged Blue",
-        "code" : "bgColor-Battery-Charged-Blue",
-        "checked": false
-      },
-      {
-        "name" : "Bright Green",
-        "code" : "bgColor-Bright-Green",
-        "checked": false
-      }, {
-        "name" : "Bright Yellow",
-        "code" :"bgColor-Bright-Yellow",
-        "checked": false
-      },
-      {
-        "name" : "Cedar Chest",
-        "code" : "bgColor-Cedar-Chest",
-        "checked": false
-      },
-      {
-        "name" : "Carnelian",
-        "code" : "bgColor-Carnelian",
-        "checked": false
-      },
-      {
-        "name" : "Carmine Red",
-        "code" : "bgColor-Carmine-Red",
-        "checked": false
-      },
-      {
-        "name" : "Dim Gray",
-        "code" : "bgColor-Dim-Gray",
-        "checked": false
-      }
-    ],
-    "selectedColor": "bgColor-Air-Force-Blue",
-    "subClasses": [
-      {"name":"Tumbling"},
-      {"name": "Flyer","optional" : true},
-      {"name": "Team Training","optional" : true},
-      {"name": "Award Nights","optional" : true},
-      {"name": "Dancing","optional" : true}
-    ]
-  },
-  {
-    "id" : "SE003",
-    "name" : "Class",
-    "selectedColor": "bgColor-Air-Force-Blue",
-    "color" :  [
-    {
-    "name" : "Air Force Blue",
-    "code" :"bgColor-Air-Force-Blue",
-    "checked": true
-    },
-    {
-    "name" : "Absolute Zero",
-    "code" : "bgColor-Absolute-Zero",
-    "checked": false
-    },
-    {
-    "name" : "Ball Blue",
-    "code" : "bgColor-Ball-Blue",
-    "checked": false
-    },
-    {
-    "name" : "Battery Charged Blue",
-    "code" : "bgColor-Battery-Charged-Blue",
-    "checked": false
-    },
-    {
-    "name" : "Bright Green",
-    "code" : "bgColor-Bright-Green",
-    "checked": false
-    }, {
-    "name" : "Bright Yellow",
-    "code" :"bgColor-Bright-Yellow",
-    "checked": false
-    },
-    {
-    "name" : "Cedar Chest",
-    "code" : "bgColor-Cedar-Chest",
-    "checked": false
-    },
-    {
-    "name" : "Carnelian",
-    "code" : "bgColor-Carnelian",
-    "checked": false
-    },
-    {
-    "name" : "Carmine Red",
-    "code" : "bgColor-Carmine-Red",
-    "checked": false
-    },
-    {
-    "name" : "Dim Gray",
-    "code" : "bgColor-Dim-Gray",
-    "checked": false
-    }
-    ],
-    "subClasses": [
-      {"name":"Tumbling"},
-      {"name": "Flyer","optional" : true},
-      {"name": "Stunt Class","optional" : true}
-    ]
-  },
-  {
-    "id" : "SE004",
-    "name" : "Team",
-    "selectedColor": "bgColor-Air-Force-Blue",
-    "color" : [
-    {
-    "name" : "Air Force Blue",
-    "code" :"bgColor-Air-Force-Blue",
-    "checked": true
-    },
-    {
-    "name" : "Absolute Zero",
-    "code" : "bgColor-Absolute-Zero",
-    "checked": false
-    },
-    {
-    "name" : "Ball Blue",
-    "code" : "bgColor-Ball-Blue",
-    "checked": false
-    },
-    {
-    "name" : "Battery Charged Blue",
-    "code" : "bgColor-Battery-Charged-Blue",
-    "checked": false
-    },
-    {
-    "name" : "Bright Green",
-    "code" : "bgColor-Bright-Green",
-    "checked": false
-    }, {
-    "name" : "Bright Yellow",
-    "code" :"bgColor-Bright-Yellow",
-    "checked": false
-    },
-    {
-    "name" : "Cedar Chest",
-    "code" : "bgColor-Cedar-Chest",
-    "checked": false
-    },
-    {
-    "name" : "Carnelian",
-    "code" : "bgColor-Carnelian",
-    "checked": false
-    },
-    {
-    "name" : "Carmine Red",
-    "code" : "bgColor-Carmine-Red",
-    "checked": false
-    },
-    {
-    "name" : "Dim Gray",
-    "code" : "bgColor-Dim-Gray",
-    "checked": false
-    }
-    ],
-    "subClasses": [
-      {"name": "Award Nights"},
-      {"name": "Dancing","optional" : true},
-      {"name": "Stunt Class","optional" : true}
-    ]
-  }
-]
+// [
+//   {
+//     "id" : "SE001",
+//     "name" : "Competition",
+//     "selectedColor": "bgColor-Air-Force-Blue",
+//     "color" : [
+//       {
+//         "name" : "Air Force Blue",
+//         "code" :"bgColor-Air-Force-Blue",
+//         "checked": true
+//       },
+//       {
+//         "name" : "Absolute Zero",
+//         "code" : "bgColor-Absolute-Zero",
+//         "checked": false
+//       },
+//       {
+//         "name" : "Ball Blue",
+//         "code" : "bgColor-Ball-Blue",
+//         "checked": false
+//       },
+//       {
+//         "name" : "Battery Charged Blue",
+//         "code" : "bgColor-Battery-Charged-Blue",
+//         "checked": false
+//       },
+//       {
+//         "name" : "Bright Green",
+//         "code" : "bgColor-Bright-Green",
+//         "checked": false
+//       }, {
+//         "name" : "Bright Yellow",
+//         "code" :"bgColor-Bright-Yellow",
+//         "checked": false
+//       },
+//       {
+//         "name" : "Cedar Chest",
+//         "code" : "bgColor-Cedar-Chest",
+//         "checked": false
+//       },
+//       {
+//         "name" : "Carnelian",
+//         "code" : "bgColor-Carnelian",
+//         "checked": false
+//       },
+//       {
+//         "name" : "Carmine Red",
+//         "code" : "bgColor-Carmine-Red",
+//         "checked": false
+//       },
+//       {
+//         "name" : "Dim Gray",
+//         "code" : "bgColor-Dim-Gray",
+//         "checked": false
+//       }],
+//     "subClasses": [
+//       {"name":"Tumbling"},
+//       {"name": "Flyer","optional" : true},
+//       {"name": "Team Training","optional" : true}
+//     ]
+//   },
+//   {
+//     "id" : "SE002",
+//     "name" : "Social Events",
+//     "color" : [
+//       {
+//         "name" : "Air Force Blue",
+//         "code" :"bgColor-Air-Force-Blue",
+//         "checked": true
+//       },
+//       {
+//         "name" : "Absolute Zero",
+//         "code" : "bgColor-Absolute-Zero",
+//         "checked": false
+//       },
+//       {
+//         "name" : "Ball Blue",
+//         "code" : "bgColor-Ball-Blue",
+//         "checked": false
+//       },
+//       {
+//         "name" : "Battery Charged Blue",
+//         "code" : "bgColor-Battery-Charged-Blue",
+//         "checked": false
+//       },
+//       {
+//         "name" : "Bright Green",
+//         "code" : "bgColor-Bright-Green",
+//         "checked": false
+//       }, {
+//         "name" : "Bright Yellow",
+//         "code" :"bgColor-Bright-Yellow",
+//         "checked": false
+//       },
+//       {
+//         "name" : "Cedar Chest",
+//         "code" : "bgColor-Cedar-Chest",
+//         "checked": false
+//       },
+//       {
+//         "name" : "Carnelian",
+//         "code" : "bgColor-Carnelian",
+//         "checked": false
+//       },
+//       {
+//         "name" : "Carmine Red",
+//         "code" : "bgColor-Carmine-Red",
+//         "checked": false
+//       },
+//       {
+//         "name" : "Dim Gray",
+//         "code" : "bgColor-Dim-Gray",
+//         "checked": false
+//       }
+//     ],
+//     "selectedColor": "bgColor-Air-Force-Blue",
+//     "subClasses": [
+//       {"name":"Tumbling"},
+//       {"name": "Flyer","optional" : true},
+//       {"name": "Team Training","optional" : true},
+//       {"name": "Award Nights","optional" : true},
+//       {"name": "Dancing","optional" : true}
+//     ]
+//   },
+//   {
+//     "id" : "SE003",
+//     "name" : "Class",
+//     "selectedColor": "bgColor-Air-Force-Blue",
+//     "color" :  [
+//     {
+//     "name" : "Air Force Blue",
+//     "code" :"bgColor-Air-Force-Blue",
+//     "checked": true
+//     },
+//     {
+//     "name" : "Absolute Zero",
+//     "code" : "bgColor-Absolute-Zero",
+//     "checked": false
+//     },
+//     {
+//     "name" : "Ball Blue",
+//     "code" : "bgColor-Ball-Blue",
+//     "checked": false
+//     },
+//     {
+//     "name" : "Battery Charged Blue",
+//     "code" : "bgColor-Battery-Charged-Blue",
+//     "checked": false
+//     },
+//     {
+//     "name" : "Bright Green",
+//     "code" : "bgColor-Bright-Green",
+//     "checked": false
+//     }, {
+//     "name" : "Bright Yellow",
+//     "code" :"bgColor-Bright-Yellow",
+//     "checked": false
+//     },
+//     {
+//     "name" : "Cedar Chest",
+//     "code" : "bgColor-Cedar-Chest",
+//     "checked": false
+//     },
+//     {
+//     "name" : "Carnelian",
+//     "code" : "bgColor-Carnelian",
+//     "checked": false
+//     },
+//     {
+//     "name" : "Carmine Red",
+//     "code" : "bgColor-Carmine-Red",
+//     "checked": false
+//     },
+//     {
+//     "name" : "Dim Gray",
+//     "code" : "bgColor-Dim-Gray",
+//     "checked": false
+//     }
+//     ],
+//     "subClasses": [
+//       {"name":"Tumbling"},
+//       {"name": "Flyer","optional" : true},
+//       {"name": "Stunt Class","optional" : true}
+//     ]
+//   },
+//   {
+//     "id" : "SE004",
+//     "name" : "Team",
+//     "selectedColor": "bgColor-Air-Force-Blue",
+//     "color" : [
+//     {
+//     "name" : "Air Force Blue",
+//     "code" :"bgColor-Air-Force-Blue",
+//     "checked": true
+//     },
+//     {
+//     "name" : "Absolute Zero",
+//     "code" : "bgColor-Absolute-Zero",
+//     "checked": false
+//     },
+//     {
+//     "name" : "Ball Blue",
+//     "code" : "bgColor-Ball-Blue",
+//     "checked": false
+//     },
+//     {
+//     "name" : "Battery Charged Blue",
+//     "code" : "bgColor-Battery-Charged-Blue",
+//     "checked": false
+//     },
+//     {
+//     "name" : "Bright Green",
+//     "code" : "bgColor-Bright-Green",
+//     "checked": false
+//     }, {
+//     "name" : "Bright Yellow",
+//     "code" :"bgColor-Bright-Yellow",
+//     "checked": false
+//     },
+//     {
+//     "name" : "Cedar Chest",
+//     "code" : "bgColor-Cedar-Chest",
+//     "checked": false
+//     },
+//     {
+//     "name" : "Carnelian",
+//     "code" : "bgColor-Carnelian",
+//     "checked": false
+//     },
+//     {
+//     "name" : "Carmine Red",
+//     "code" : "bgColor-Carmine-Red",
+//     "checked": false
+//     },
+//     {
+//     "name" : "Dim Gray",
+//     "code" : "bgColor-Dim-Gray",
+//     "checked": false
+//     }
+//     ],
+//     "subClasses": [
+//       {"name": "Award Nights"},
+//       {"name": "Dancing","optional" : true},
+//       {"name": "Stunt Class","optional" : true}
+//     ]
+//   }
+// ]
