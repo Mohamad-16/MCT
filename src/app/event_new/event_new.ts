@@ -65,10 +65,32 @@ export class Event_newComponent {
     @ViewChild(AddCoachModel) newCoachModel: AddCoachModel;
     constructor(public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private CalenderService: CalenderService, private SettingService: SettingService, private location: Location, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar) {
         //console.log(moment().format('LT') );
+        this.eventData = {
+            title: 'United Event',
+            type: '',
+            subType: '',
+            capacity: '',
+            dateInfo: {
+                dates: [{
+                    from: new Date(),
+                    to: new Date(),
+                }],
+                days: []
+            },
+            daysOfWeek: [],
+            location: [],
+            description: '',
+            toWear: '',
+            documents: [],
+            teams: [],
+            staffs: [],
+            athletes: []
+        }
         this.SettingService.getCalenderSetting().subscribe(
             data => {
                 console.log('calender list category', data.result);
                 this.subTypes = data.result;
+
             },
             err => {
                 let showerror = JSON.parse(err._body);
@@ -77,8 +99,30 @@ export class Event_newComponent {
         )
         this.route.params.subscribe(params =>
             this.param = params.id);
-        if (this.param) {
-            console.log('this param check here', this.param);
+        if (this.param) {            // console.log('json parse',));
+            let income_data = JSON.parse(localStorage.getItem('currentData'));
+            // this.eventData =  JSON.parse(data);
+            this.eventData = {
+                title: income_data.title,
+                type: income_data.type,
+                subType: '',
+                capacity: '',
+                dateInfo: {
+                    dates: [{
+                        from:income_data.start._i,
+                        to: income_data.start._i,
+                    }],
+                    days: []
+                },
+                daysOfWeek: [],
+                location: [],
+                description: '',
+                toWear: '',
+                documents: [],
+                teams: [],
+                staffs: [],
+                athletes: []
+            }
             // this.CalenderService.
         } else {
             console.log('not param check');
@@ -156,27 +200,7 @@ export class Event_newComponent {
         //   ]
         //this.list_floor=[]
         this.coverImg = '';
-        this.eventData = {
-            title: 'United Event',
-            type: '',
-            subType: '',
-            capacity: '',
-            dateInfo: {
-                dates: [{
-                    from: new Date(),
-                    to: new Date(),
-                }],
-                days: []
-            },
-            daysOfWeek: [],
-            location: [],
-            description: '',
-            toWear: '',
-            documents: [],
-            teams: [],
-            staffs: [],
-            athletes: []
-        }
+      
 
         this.myaccord_status = [false, false, false];
         // this.subTypes = {
