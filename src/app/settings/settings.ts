@@ -1145,11 +1145,12 @@ export class SettingComponent {
                 this.music_datas = {
                     fileName: obj.fileName,
                     cDate: new Date(obj.cDate),
-                    sharedStatus: obj.sharedStatus,
-                    id: obj.id,
+                    isShared: obj.isShared,
+                    id: obj._id,
                     setindex: obj.setindex
                 }
             }
+            
         } else if (this.selectedTabIndx == 4) {
             if (obj == 'new') {
                 this.link_datas = {
@@ -1453,7 +1454,8 @@ export class SettingComponent {
     }
 
     saveMusic() {
-        var reqDoc=[];
+        if (typeof this.cIndex == 'string') {
+            var reqDoc=[];
         var incr= 0;
         console.log('thisrowlistdocmusic',this.rowList_musicDoc);
         incr++;
@@ -1476,7 +1478,7 @@ export class SettingComponent {
                     }
                     this.SettingService.createMp3(req).subscribe(
                         data=>{
-                            this.toastr.success(data.statusMessage);
+                            this.toastr.success(data.result);
                             this.closeRightNav();
                             // this.updateMainTable();
                             this.rowList_musicDoc.forEach(element => {
@@ -1492,6 +1494,27 @@ export class SettingComponent {
                 },5000);
             }
         });
+        } else {
+            console.log('else');
+            console.log('musiccc else',this.rowList_musicDoc, this.music_datas, this.cIndex);
+            this.rows[this.cIndex] = this.music_datas;
+            this.SettingService.updateMusicData(this.music_datas).subscribe(
+                data=>{
+                    this.updateMainTable();
+                    this.toastr.success(data.result);
+                    this.onChangeTab();
+                    this.closeRightNav();   
+                },
+                err=>{
+                    let showerror = JSON.parse(err._body);
+                    // console.log('error recieved',showerror);
+                    this.ErrorshowService.Showerror(showerror);
+
+                }
+            )
+           
+        }
+        
         // if (typeof this.cIndex == 'string') {
         //     console.log('musiccc', this.cIndex);
         //     for (let list of this.rowList_musicDoc) {

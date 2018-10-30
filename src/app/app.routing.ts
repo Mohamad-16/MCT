@@ -20,6 +20,18 @@ export const AppRoutes: Routes = [{
     loadChildren: './apps/apps.module#AppsModule'
   },
     {
+      path: 'Calendarlive/:param',
+      //loadChildren: './calender1/calender.module#CalenderNewdModule',
+      loadChildren: './calender/calenderView.module#CalenderViewModule',
+        canActivate: [AuthServiceCheck]
+    },
+    {
+      path: 'Calendardraft/:param',
+      //loadChildren: './calender1/calender.module#CalenderNewdModule',
+      loadChildren: './calender/calenderView.module#CalenderViewModule',
+        canActivate: [AuthServiceCheck]
+    },
+    {
       path: 'Calendar',
       //loadChildren: './calender1/calender.module#CalenderNewdModule',
       loadChildren: './calender/calenderView.module#CalenderViewModule',

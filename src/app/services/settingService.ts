@@ -47,6 +47,10 @@ export class SettingService {
         var respData = CommonService.authReq('web/api/settings/locations');
         return this.http.put(respData.url, data, { headers: respData.headers }).map(res => res.json())
     }
+    updateMusicData(data) {
+        var respData = CommonService.authReq('web/api/settings/music_file');
+        return this.http.put(respData.url, data, { headers: respData.headers }).map(res => res.json())
+    }
     getMusicList() {
         let obj ={
             "sort":[
