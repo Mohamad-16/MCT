@@ -10,7 +10,7 @@ import { SettingService } from '../services/settingService';
 import { Observable } from 'rxjs';
 import { Http } from '@angular/http';
 import { ErrorshowService } from '../services/error_show.service';
-import { ToastsManager } from 'ng2-toastr/ng2-toastr';
+import { ToastsManager } from 'ng2-toastr';
 import 'rxjs/Rx';
 @Component({
     selector: 'team',

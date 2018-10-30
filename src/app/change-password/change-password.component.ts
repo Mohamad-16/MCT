@@ -5,7 +5,7 @@ import { MapService } from '../services/errMapServices/errMapService';
 import { loginService } from '../services/login.service';
 import { MESSAGES } from "../services/messages/messages.services";
 import { REGEX } from "../services/regx.service";
-import { ToastsManager } from 'ng2-toastr/ng2-toastr';
+import { ToastsManager } from 'ng2-toastr';
 import { ErrorshowService } from '../services/error_show.service';
 
 @Component({

@@ -16,7 +16,7 @@ import { FileReaderEvent } from "../interface/fileReader.interface";
 import { SettingService } from '../services/settingService'
 import { CalenderService } from '../services/calenderService';
 import { ErrorshowService } from '../services/error_show.service';
-import { ToastsManager } from 'ng2-toastr/ng2-toastr';
+import { ToastsManager } from 'ng2-toastr';
 import { error } from 'util';
 @Component({
     selector: 'app-dashboard',
