@@ -65,8 +65,8 @@
                         </div>
                         <div class="col-xs-3 mt15 srchText">
                             <div class="form-group">
-                                <md-icon role="img" class="material-icons mat-icon" aria-label="search">search</md-icon>
-                                <input type="text"   class="form-control dark_input" placeholder="Search" />
+                                <md-icon role="img"  class="material-icons mat-icon" aria-label="search">search</md-icon>
+                                <input type="text" (keyup)="searchKey($event)"  class="form-control dark_input" placeholder="Search" />
                             </div>
                         </div>
                         <div class="col-xs-6 mt15" *ngIf="(selectedTabIndx == 1) || (selectedTabIndx == 2) ||(selectedTabIndx == 0) || (selectedTabIndx == 3) || (selectedTabIndx == 4) || (selectedTabIndx == 6)">
@@ -75,7 +75,7 @@
                                     <div class="form-group  datepicker-component">
                                         <span class="label-datepicker pr15">From</span>
                                         <div class="dtePickAndIcon dis-inline">
-                                            <material-datepicker (onSelect)="dateFilter('frmDte')" [placeholder] = "''"></material-datepicker>
+                                            <material-datepicker (onSelect)="dateFilterfrom($event,'from')" [placeholder] = "''"></material-datepicker>
                                             <!-- <input type="text"   class="form-control dark_input"  />-->
                                             <!--<span class="miconcalender1 datePickerIcon btm-25 rit-40"></span>-->
                                         </div>
@@ -85,7 +85,7 @@
                                     <div class="form-group datepicker-component">
                                         <span class="label-datepicker pr15">To</span>
                                         <div class="dtePickAndIcon dis-inline">
-                                            <material-datepicker (onSelect)="dateFilter('toDte')" [placeholder] = "''"></material-datepicker>
+                                            <material-datepicker  (onSelect)="dateFilterto($event,'to')" [placeholder] = "''"></material-datepicker>
                                             <!--<span class="miconcalender1 datePickerIcon btm-25 rit-50"></span>-->
                                         </div>
                                     </div>
@@ -204,15 +204,16 @@
 
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key != 'activeInactive' &&  list.key != 'status'" >
                         <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
-                            <span *ngIf="list.key != 'id'">{{row[list.key]}}</span>
-                            <span *ngIf="list.key == 'id'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>
+                            <span *ngIf="list.key != '_id' && list.key != 'location'">{{row[list.key]}}</span>
+                            <span *ngIf="list.key == '_id' && list.key != 'location'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>
+                            <span *ngIf="list.key == 'location'">{{row.prefLocationId[0].name}}</span>
                         </div>
                     </ng-template>
 
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key != 'activeInactive' &&  list.key != 'status' &&  list.key != 'formStatus'" >
                         <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
-                            <span *ngIf="list.key != 'id'">{{row[list.key]}}</span>
-                            <span *ngIf="list.key == 'id'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>
+                            <span *ngIf="list.key != '_id'">{{row[list.key]}}</span>
+                            <span *ngIf="list.key == '_id'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>
                         </div>
                     </ng-template>
 

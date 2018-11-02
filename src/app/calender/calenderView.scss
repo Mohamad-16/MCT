@@ -21,7 +21,7 @@ body{
 
 .btn-floating{
   position: fixed;
-  bottom: 40px;
+  bottom: 10px;
   right: 45px;
   z-index: 999 !important;
   width: 60px;
@@ -73,5 +73,5 @@ md-card {
 .calendet-scroll{
   height: 100vh !important;
   overflow-x: scroll !important;
-  padding-bottom: 200px !important; 
+  padding-bottom: 50px !important; 
 }

@@ -9,8 +9,12 @@ import { AbsenceReqModel, ApprovRejComponent} from "../shared/dialouges/adsence_
 import { NewFamilyModel, NewFamilyModelDialoueComponet } from "../shared/newFamily/newFamilyDialouge";
 import {MdSnackBar} from '@angular/material';
 import * as $ from "jquery";
-
-
+import { SettingService } from '../services/settingService';
+import { ErrorshowService } from '../services/error_show.service';
+import { ToastsManager } from 'ng2-toastr';
+import { environment } from '../../environments/environment';
+import * as moment from "moment";
+import _date = moment.unitOfTime._date;
 @Component({
     selector : 'athelete',
     templateUrl : './athlete.html',
@@ -37,6 +41,9 @@ export class AthleteComponent {
     selected: any = [];
     setValueDialogue: any;
     filterData: any;
+    frmdte =  moment(new Date()).format('LT');
+    todte = moment(new Date()).add(1000000, 'milliseconds').format('LT');
+
     intialEvent: any = {
         page: 1
     }
@@ -45,20 +52,35 @@ export class AthleteComponent {
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
     @ViewChild('myTable') myTable;
 
-    constructor( private router: Router , private cd: ChangeDetectorRef, public snackBar: MdSnackBar){
+    constructor( public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService,private router: Router , private cd: ChangeDetectorRef, public snackBar: MdSnackBar){
         this.errorMap = new MapService();
     }
 
     ngOnInit(){
+        setTimeout(() => {
+            $('.mat-list-item').removeClass('open');  // remoce active class
+            $('.Calendar_state').addClass('open');// add open class
+            // $('.brdr-rgt-black-l2').removeClass('text-color-9999ff');
+            // $('.brdr-rgt-black-r5').addClass('text-color-9999ff');
+            // $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');
+            // $('.brdr-rgt-black-r2').addClass('text-color-9999ff');
+            // $('.brdr-rgt-black-l2').removeClass('text-color-9999ff');
+            // $('.brdr-rgt-black-r5').addClass('text-color-9999ff');
+            // this.staffAddanceView = this.staffAddandance.absent;
+            // $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');
+            // $('.brdr-rgt-black-r2').addClass('text-color-9999ff');
+            // this.athletAttandanceView = this.athletAttandance.absent;
+
+        }, 1000)
         this.metaJsonfile = [
-            'assets/data/athlete/pending.json',
-            'assets/data/athlete/active.json',
-            'assets/data/athlete/inactive.json',
-            'assets/data/athlete/rejected.json',
-            'assets/data/athlete/deactivationReq.json',
-            'assets/data/athlete/injuryReport.json',
-            'assets/data/staff/leaveRequest.json',
-            'assets/data/athlete/allergy.json'
+            'getAtheletList',
+            'getAtheletList',
+            'getAtheletList',
+            'getAtheletList',
+            'getAtheletList',
+            'getAtheletList',
+            'getAtheletList',
+            'getAtheletList'
         ]
         this.globalColumnList=[
             {
@@ -69,24 +91,24 @@ export class AthleteComponent {
             },
             {
                 label: 'ID',
-                key:'id',
+                key:'_id',
                 width : 40
             },
             {
                 label: 'Name',
-                key:'name'
+                key:'firstName'
             },
+            {
+                label: 'Contact',
+                key:'addressLine1'
+            },
+            // {
+            //     label: 'Primary Parent',
+            //     key:'primaryParent'
+            // },
             {
                 label: 'Contact',
                 key:'contact'
-            },
-            {
-                label: 'Primary Parent',
-                key:'primaryParent'
-            },
-            {
-                label: 'Contact',
-                key:'pContact'
             },
             // {
             //     label: 'Emg Contact Name',
@@ -107,41 +129,65 @@ export class AthleteComponent {
                 width : 30,
                 dynamicClass : 'text-center'
             },
-            {
-                label: 'Active/Inactive',
-                key:'activeInactive'
-            },
-            {
-                label : 'Form status',
-                key:'formStatus'
-            }
+            // {
+            //     label: 'Active/Inactive',
+            //     key:'activeInactive'
+            // },
+            // {
+            //     label : 'Form status',
+            //     key:'formStatus'
+            // }
         ];
+        
         this.columnList = this.globalColumnList
         this.getInitialData();
     }
+/*  modified Hareesh */
+showPicker = false;
+showPickerTo = false
+// myDate = moment(new Date()).format('LT');
+showDate = false;
+showDateTo = false
+showTime = true;
+showTimeTo = true;
+showClear = false;
+showNow = false;
+closeButton: any = { show: false, label: 'Close Me!', cssClass: 'btn btn-sm btn-primary' };
 
+onTogglePicker() {
+    if (this.showPicker === false) {
+        this.showPicker = true;
+    }
+}
     getInitialData(){
         this.onChangeTab();
     }
 
 
-
+    searchKey(event) {
+        console.log('event',event.target.value);
+    }
     //pagination Event
     getMoreRecords(event) {
         // console.log(event);
         // event.offset = event.offset+1;
         var offsetValue = event.offset
         offsetValue = offsetValue + 1
-        this.filterQuery.index =(offsetValue - 1)*this.filterQuery.limit;
+        this.filterQuery.pagination.index =(offsetValue - 1)*this.filterQuery.pagination.limit;
         this.fetch((data) => {
-            const start = this.filterQuery.index
-            const end = start + this.filterQuery.limit;
+            const start = this.filterQuery.pagination.index;
+            const end = start + this.filterQuery.pagination.limit;
             this.totalCount = data.length;
             for (let i = start; i < end; i++) {
                 if(data[i]){
                     data[i]['setindex'] = i+1;
+                    if(this.selectedTabIndx == 1) {
+                        data[i]['status'] = 'Pending';
+                    }
                 }
             }
+            console.log('before data',data);
+            console.log('start end',start,end);
             this.rows = [];
             var updateRow = data.splice(start, end);
             console.log(updateRow);
@@ -169,9 +215,22 @@ export class AthleteComponent {
             offset : 0
         };
         this.filterQuery= {
-            "index": 0,
-            "limit": 10,
-            "filters":[]
+            
+                "sort" : ["+firstName"],
+                "pagination": {
+                "page": 0,
+                "limit": 10
+                },
+                "filters": {
+                "type": "VALUE",
+                "valueFilters": [
+                {
+                    "key": "scopes",
+                    "value": "COACH"
+                    }   
+                ]
+                }
+                
         };
         console.log('init' , init);
         if(this.selectedTabIndx == 5){
@@ -232,24 +291,24 @@ export class AthleteComponent {
                 },
                 {
                     label: 'ID',
-                    key:'id',
+                    key:'_id',
                     width : 40
                 },
                 {
                     label: 'Name',
-                    key:'name'
+                    key:'firstName'
                 },
+                {
+                    label: 'Contact',
+                    key:'addressLine1'
+                },
+                // {
+                //     label: 'Primary Parent',
+                //     key:'primaryParent'
+                // },
                 {
                     label: 'Contact',
                     key:'contact'
-                },
-                {
-                    label: 'Primary Parent',
-                    key:'primaryParent'
-                },
-                {
-                    label: 'Contact',
-                    key:'pContact'
                 },
                 // {
                 //     label: 'Emg Contact Name',
@@ -262,22 +321,22 @@ export class AthleteComponent {
                 // },
                 {
                     label: 'Location',
-                    key:'location'
+                    key:'prefLocationId.name'
                 },
                 {
                     label: 'Status',
-                    key:'status',
+                    key:'Pending',
                     width : 30,
                     dynamicClass : 'text-center'
                 },
-                {
-                    label: 'Active/Inactive',
-                    key:'activeInactive'
-                },
-                {
-                    label : 'Form status',
-                    key:'formStatus'
-                }
+                // {
+                //     label: 'Active/Inactive',
+                //     key:'activeInactive'
+                // },
+                // {
+                //     label : 'Form status',
+                //     key:'formStatus'
+                // }
             ];
         }else if(this.selectedTabIndx == 6){
             this.columnList = [
@@ -388,37 +447,70 @@ export class AthleteComponent {
     }
 
     fetch(cb) {
-        const req = new XMLHttpRequest();
-        req.open('GET', this.metaJsonfile[this.selectedTabIndx]);
+        // const req = new XMLHttpRequest();
+        // req.open('GET', this.metaJsonfile[this.selectedTabIndx]);
 
-        req.onload = () => {
-            cb(JSON.parse(req.response));
-            if(JSON.parse(req.response).length > 10){
-                this.rowsNumber = 10;
-            }else{
-                this.rowsNumber = JSON.parse(req.response).length;
+        // req.onload = () => {
+        //     cb(JSON.parse(req.response));
+        //     if(JSON.parse(req.response).length > 10){
+        //         this.rowsNumber = 10;
+        //     }else{
+        //         this.rowsNumber = JSON.parse(req.response).length;
+        //     }
+        //     // if(this.selectedTabIndx == 6){
+        //     //     this.filterDataValue(JSON.parse(req.response));
+        //     // }
+        // };
+
+        // req.send();
+        this.SettingService[this.metaJsonfile[this.selectedTabIndx]](this.filterQuery).subscribe(
+            data => {
+                if (data.result.length > 10) {
+                    this.rowsNumber = 10;
+                } else {
+                    this.rowsNumber = data.result.length;
+                }
+                cb(data.result.data);
+            },
+            err => { 
+                // let showerror = JSON.parse(err._body);
+                // this.ErrorshowService.Showerror(showerror); 
             }
-            // if(this.selectedTabIndx == 6){
-            //     this.filterDataValue(JSON.parse(req.response));
-            // }
-        };
-
-        req.send();
+        )
 
     };
 
 
 
-    dateFilter(prms){
-        if(prms == 'frmDte'){
-
-        }
-        else {
-
-        }
-        console.log('date chanfefd');
+    dateFilterfrom(event,period){
+         
+            this.filterQuery['filters'] =    {
+                "rangeFilter": [
+                    {
+                      "key": "createdAt",
+                      "value": {
+                        "from": event,
+                        
+                      }
+                    }
+                  ]
+            }       
+    
+        console.log('date chanfefd',this.filterQuery);
     }
-
+    dateFilterto() {
+        this.filterQuery['filters'] =    {
+            "rangeFilter": [
+                {
+                  "key": "createdAt",
+                  "value": {
+                    "to": event
+                  }
+                }
+              ]
+        }
+        console.log('date chanfefd',this.filterQuery)
+    }
     exportFun(){
 
     }
@@ -429,7 +521,7 @@ export class AthleteComponent {
     }
     viewDetail(obj){
         console.log('obj', obj);
-        var url = '/atheleteDetail/'+obj.id;
+        var url = '/atheleteDetail/'+obj._id;
         if(obj.status == 'available'){
             //  url = '/atheleteDetail/'+obj.id+'/approved';
             url += '/approved';
