@@ -97,4 +97,12 @@ export class SettingService {
         var respData = CommonService.authReq(url);
         return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());
     }
+    getAtheletList(reqObj) {
+        var respData = CommonService.authReq('web/api/user/list');
+        return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());
+    }
+    approveorreject(reqObj) {
+        var respData = CommonService.authReq('web/api/user/approve_or_reject');
+        return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());
+    }
 }

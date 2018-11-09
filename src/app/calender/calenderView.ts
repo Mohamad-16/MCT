@@ -125,7 +125,9 @@ export class CalenderView {
                 });
 
             },
-            err=>{}
+            err=>{
+                this.showCalenderPage = true;
+            }
         );
     }
 
