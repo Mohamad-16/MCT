@@ -1,4 +1,6 @@
-
+<div class="myChreesTribContainer" *ngIf="!showCalenderPage">
+        <div class="loading-data">Loading&#8230;</div>
+    </div>
 <div class="myChreesTribContainer" *ngIf="showCalenderPage">
     <div class="row mlr0 mtb15">
         <div class="col-md-12">
@@ -40,6 +42,7 @@
     </div>
     <div class="row mlr0 mb15">
 <!-- {{calendarOptions|json}} -->
+
         <div class="col-md-12 calendet-scroll" (mouseover)="scrollFunction('enter')" (mouseleave)="scrollFunction('leave')">
             <angular2-fullcalendar [options]="calendarOptions" (initialized)="onCalendarInit($event)"></angular2-fullcalendar>
         </div>

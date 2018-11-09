@@ -33,12 +33,12 @@
                                 Reset Password
                             </li>
                             <li *ngIf="!athleteDetail.isVerified">
-                                    <confirmDelete (emitFun)="changeStatus($event, list)" [arrIndex]="cIndex+1" *ngIf="!isNewDoc">
-                                            <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Delete</button>
-                                        </confirmDelete>
+                                <confirmDelete (emitFun)="changeStatusFalse($event, list)" [arrIndex]="cIndex+1" *ngIf="!isNewDoc">
+                                    <button  class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Reject</button>
+                                </confirmDelete>
                             </li>
                             <li *ngIf="!athleteDetail.isVerified">
-                                <confirmDelete (emitFun)="changeStatus($event, list)" [arrIndex]="cIndex+1" *ngIf="!isNewDoc">
+                                <confirmDelete (emitFun)="changeStatusTrue($event, list)" [arrIndex]="cIndex+1" *ngIf="!isNewDoc">
                                     <button class="btn-approve font-13" >Approve</button>
                                 </confirmDelete>
 

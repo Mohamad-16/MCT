@@ -1,36 +1,42 @@
-import { Component ,ChangeDetectorRef , ViewChild } from '@angular/core';
+import { Component, ChangeDetectorRef, ViewChild, ElementRef } from '@angular/core';
 import { Router } from '@angular/router';
-import {MapService} from '../services/errMapServices/errMapService';
-import {MESSAGES} from "../services/messages/messages.services";
-import {REGEX} from "../services/regx.service";
-import {JazzDialogComponent} from "../shared/export/exportDialogue";
+import { MapService } from '../services/errMapServices/errMapService';
+import { MESSAGES } from "../services/messages/messages.services";
+import { REGEX } from "../services/regx.service";
+import { JazzDialogComponent } from "../shared/export/exportDialogue";
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import * as $ from "jquery";
-import { AbsenceReqModel, ApprovRejComponent} from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
+import { AbsenceReqModel, ApprovRejComponent } from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
 import { NewFamilyModel, NewFamilyModelDialoueComponet } from "../shared/newFamily/newFamilyDialouge";
-
+import { SettingService } from '../services/settingService';
+import { ErrorshowService } from '../services/error_show.service';
+import { ToastsManager } from 'ng2-toastr';
+import { environment } from '../../environments/environment';
+import * as moment from "moment";
+import 'rxjs/Rx';
+import { Observable } from 'rxjs';
 @Component({
     selector: 'staff',
     templateUrl: './staff.html',
     styleUrls: ['./staff.scss']
 })
 export class StaffComponent {
-
-    errorMap : any;
-    selectedTabIndx : number = 0;
+    listLoader=false;
+    errorMap: any;
+    selectedTabIndx: number = 0;
     count = 0;
     rows = [];
-    globalColumnList : any;
-    columnList : any;
-    totalCount:number = 0;
-    filterQuery:any;
-    metaJsonfile : any;
-    drawAgain : boolean  = true;
+    globalColumnList: any;
+    columnList: any;
+    totalCount: number = 0;
+    filterQuery: any;
+    metaJsonfile: any;
+    drawAgain: boolean = true;
     loading: boolean = false;
-    currentPage : number = 0;
+    currentPage: number = 0;
     setValueDialogue: object;
-    rowsNumber : any = 0;
-    selected : any = [];
+    rowsNumber: any = 0;
+    selected: any = [];
     intialEvent: any = {
         page: 1
     }
@@ -40,120 +46,162 @@ export class StaffComponent {
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
     @ViewChild(NgxDatatableModule) datatable;
     @ViewChild('myTable') myTable;
-    constructor(private router: Router , private cd: ChangeDetectorRef) {
-       // this.fetch((data) => { this.rows = data; });
+    @ViewChild('searchText') searchText: ElementRef;
+
+    constructor(public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private cd: ChangeDetectorRef) {
+        // this.fetch((data) => { this.rows = data; });
         this.errorMap = new MapService();
 
     }
 
-    ngOnInit(){
+    ngOnInit() {
+        Observable.fromEvent(this.searchText.nativeElement, 'keyup')
+            // get value
+            .map((evt: any) => evt.target.value)
+            // text length must be > 2 chars
+            //.filter(res => res.length > 2)
+            // emit after 1s of silence
+            .debounceTime(500)
+            // emit only if data changes since the last emit       
+            .distinctUntilChanged()
+            // subscription
+            .subscribe((text: string) => this.callSearchFunc(text));
         $('.mat-list-item').removeClass('open');  // remoce active class
         $('.Staff_state').addClass('open'); // add Active class
         this.metaJsonfile = [
-            'assets/data/staff/pending.json',
-            'assets/data/staff/active.json',
-            'assets/data/staff/inactive.json',
-            'assets/data/staff/rejected.json',
-            'assets/data/staff/deactivationReq.json',
-           // 'assets/data/staff/injuryReport.json',
-            'assets/data/staff/leaveRequest.json'
+            'getAtheletList',
+            'getAtheletList',
+            'getAtheletList',
+            'getAtheletList',
+            'getAtheletList'
         ]
-        this.globalColumnList=[
+        this.globalColumnList = [
             {
                 label: '#',
-                key:'setindex',
-                width : 30,
-                dynamicClass : 'width60px'
+                key: 'setindex',
+                width: 30,
+                dynamicClass: 'width60px'
             },
             {
                 label: 'ID',
-                key:'id',
-                width : 40
+                key: '_id',
+                width: 40
             },
             {
                 label: 'Name',
-                key:'name'
+                key: 'firstName'
             },
-            {
-                label: 'Staff / Receptionist',
-                key:'type'
-            },
+            // {
+            //     label: 'Staff / Receptionist',
+            //     key:'type'
+            // },
             {
                 label: 'Contact',
-                key:'contact'
+                key: 'addressLine1'
             },
-            {
-                label: 'Emg Contact Name',
-                key:'emergencyContactName'
-            },
+            // {
+            //     label: 'Emg Contact Name',
+            //     key:'emergencyContactName'
+            // },
 
             {
                 label: 'Emg Contact',
-                key:'emergencyContact'
+                key: 'contact'
             },
             {
                 label: 'Status',
-                key:'status',
-                width : 30,
-                dynamicClass : 'text-center'
+                key: 'status',
+                width: 30,
+                dynamicClass: 'text-center'
             },
-            {
-                label: 'Active/Inactive',
-                key:'activeInactive'
-            },
-            {
-                label : 'Form status',
-                key:'formStatus'
-            }
+            // {
+            //     label: 'Active/Inactive',
+            //     key:'activeInactive'
+            // },
+            // {
+            //     label : 'Form status',
+            //     key:'formStatus'
+            // }
         ];
         this.columnList = this.globalColumnList;
         this.getInitialData();
     }
 
-    getInitialData(){
+    getInitialData() {
         this.onChangeTab();
     }
+    callSearchFunc(text) {
+        this.filterQuery.searchKey = text;
+        // this.getInitialData(this.filterQuery);
+        let init = {
+            offset: 0
+        };
+        this.getMoreRecords(init);
 
+    }
     getMoreRecords(event) {
-        console.log(event);
+        // console.log(event);
+        // event.offset = event.offset+1;
         var offsetValue = event.offset
         offsetValue = offsetValue + 1
-        this.filterQuery.index =(offsetValue - 1)*this.filterQuery.limit;
+        this.filterQuery.pagination.index = (offsetValue - 1) * this.filterQuery.pagination.limit;
         this.fetch((data) => {
-            const start = this.filterQuery.index
-            const end = start + this.filterQuery.limit;
+            const start = this.filterQuery.pagination.index;
+            const end = start + this.filterQuery.pagination.limit;
             this.totalCount = data.length;
             for (let i = start; i < end; i++) {
-                if(data[i]){
-                    data[i]['setindex'] = i+1;
+                if (data[i]) {
+                    data[i]['setindex'] = i + 1;
+                    if (this.selectedTabIndx == 1) {
+                        data[i]['status'] = 'Pending';
+                    }
                 }
             }
+            console.log('before data', data);
+            console.log('start end', start, end);
             this.rows = [];
             var updateRow = data.splice(start, end);
-            if(this.drawAgain){
-                for(let obj of updateRow){
+            console.log(updateRow);
+            if (this.drawAgain) {
+                for (let obj of updateRow) {
                     this.rows.push(obj);
                 }
             }
-            console.log('rowData',  this.rows);
+            this.listLoader = false;
+            console.log('rowData', this.rows);
         });
     }
 
-    onChangeTab(){
+    onChangeTab() {
+        this.listLoader = true;
         console.log(this.selectedTabIndx);
         this.drawAgain = false;
         this.currentPage = 0;
         this.selected = [];
         this.currentPage = JSON.parse(JSON.stringify(this.currentPage));
         var init = {
-            offset : 0
+            offset: 0
         };
-        this.filterQuery= {
-            "index": 0,
-            "limit": 10,
-            "filters":[]
+        this.filterQuery = {};
+        this.filterQuery = {
+
+            "sort": ["+firstName"],
+            "pagination": {
+                "page": 0,
+                "limit": 10
+            },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": [
+                    {
+                        "key": "scopes",
+                        "value": "COACH"
+                    }
+                ]
+            }
+
         };
-        console.log('init' , init);
+        console.log('init', init);
         // if(this.selectedTabIndx == 5){
         //     this.columnList = [];
         //     this.columnList=[
@@ -191,20 +239,20 @@ export class StaffComponent {
         //     ];
         // }
         // else
-            if(this.selectedTabIndx == 5){
+        if (this.selectedTabIndx == 5) {
             console.log(this.selectedTabIndx);
             this.columnList = [
 
                 {
                     label: '#',
-                    key:'setindex',
-                    width : 30,
-                    dynamicClass : 'width60px'
+                    key: 'setindex',
+                    width: 30,
+                    dynamicClass: 'width60px'
                 },
                 {
                     label: 'ID',
                     key: 'id',
-                    width : 40
+                    width: 40
                 },
                 {
                     label: 'Name',
@@ -238,69 +286,69 @@ export class StaffComponent {
                 }
             ];
 
-        }else if (this.selectedTabIndx == 1 || this.selectedTabIndx == 2){
-                this.columnList = [];
-                this.columnList = [
-                    {
-                        key:"checkbox",
-                        width : 30,
-                        dynamicClass : 'width60px'
-                    },
-                    {
-                        label: '#',
-                        key:'setindex',
-                        width : 30,
-                        dynamicClass : 'width60px'
-                    },
-                    {
-                        label: 'ID',
-                        key:'id',
-                        width : 40
-                    },
-                    {
-                        label: 'Name',
-                        key:'name'
-                    },
-                    {
-                        label: 'Staff / Receptionist',
-                        key:'type'
-                    },
-                    {
-                        label: 'Contact',
-                        key:'contact'
-                    },
-                    {
-                        label: 'Emg Contact Name',
-                        key:'emergencyContactName'
-                    },
+        } else if (this.selectedTabIndx == 1 || this.selectedTabIndx == 2) {
+            this.columnList = [];
+            this.columnList = [
+                {
+                    key: "checkbox",
+                    width: 30,
+                    dynamicClass: 'width60px'
+                },
+                {
+                    label: '#',
+                    key: 'setindex',
+                    width: 30,
+                    dynamicClass: 'width60px'
+                },
+                {
+                    label: 'ID',
+                    key: '_id',
+                    width: 40
+                },
+                {
+                    label: 'Name',
+                    key: 'firstName'
+                },
+                // {
+                //     label: 'Staff / Receptionist',
+                //     key:'type'
+                // },
+                {
+                    label: 'Contact',
+                    key: 'addressLine1'
+                },
+                // {
+                //     label: 'Emg Contact Name',
+                //     key:'emergencyContactName'
+                // },
 
-                    {
-                        label: 'Emg Contact',
-                        key:'emergencyContact'
-                    },
-                    {
-                        label: 'Status',
-                        key:'status',
-                        width : 30,
-                        dynamicClass : 'text-center'
-                    },
-                    {
-                        label: 'Active/Inactive',
-                        key:'activeInactive'
-                    },
-                    {
-                        label : 'Form status',
-                        key:'formStatus'
-                    }
-                ]
-            }
+                {
+                    label: 'Emg Contact',
+                    key: 'contact'
+                },
+                {
+                    label: 'Status',
+                    key: 'status',
+                    width: 30,
+                    dynamicClass: 'text-center'
+                },
+                // {
+                //     label: 'Active/Inactive',
+                //     key:'activeInactive'
+                // },
+                // {
+                //     label : 'Form status',
+                //     key:'formStatus'
+                // }
+            ]
+        }
         else {
             this.columnList = this.globalColumnList
         }
         this.getMoreRecords(init);
         this.onActivate(this.intialEvent);
         this.drawAgain = true;
-        this.myTable.onFooterPage({page:1})
+        this.myTable.onFooterPage({ page: 1 })
     }
     onSelect({ selected }) {
         console.log('Select Event', selected, this.selected);
@@ -319,14 +367,14 @@ export class StaffComponent {
     //     //     'age-is-ten': (row.age % 10) === 0
     //     // };
     // }
-    doFilter(){
+    doFilter() {
         var init = {
-            offset : 0
+            offset: 0
         };
-        this.filterQuery= {
+        this.filterQuery = {
             "index": 0,
             "limit": 10,
-            "filters":[]
+            "filters": []
         };
         //  this.currentPage = 0;
 
@@ -334,29 +382,85 @@ export class StaffComponent {
         this.getAthleteList();
     }
 
-    getAthleteList(){
+    getAthleteList() {
         console.log('responce..')
     }
 
     fetch(cb) {
-        const req = new XMLHttpRequest();
-        req.open('GET', this.metaJsonfile[this.selectedTabIndx]);
-
-        req.onload = () => {
-            cb(JSON.parse(req.response));
-            if(JSON.parse(req.response).length > 10){
-                this.rowsNumber = 10;
-            }else{
-                this.rowsNumber = JSON.parse(req.response).length;
+        if (this.selectedTabIndx == 0) {
+            let obj = {
+                "key": "isRegisterd",
+                "value": false
             }
-        };
+            this.filterQuery.filters['valueFilters'].push(obj);
+        } else if (this.selectedTabIndx == 1) {
+            let obj = {
+                "key": "isRegisterd",
+                "value": true
+            }
+            let obj1 = {
+                "key": "isDeleted",
+                "value": false
+            }
+            this.filterQuery.filters['valueFilters'].push(obj);
+            this.filterQuery.filters['valueFilters'].push(obj1);
+        } else if (this.selectedTabIndx == 2) {
+            let obj = {
+                "key": "isDeleted",
+                "value": true
+            }
+            let obj1 = {
+                "key": "isRegisterd",
+                "value": true
+            }
+            this.filterQuery.filters['valueFilters'].push(obj);
+            this.filterQuery.filters['valueFilters'].push(obj1);
+        } else if (this.selectedTabIndx == 3) {
+            let obj = {
+                "key": "isRejected",
+                "value": true
+            }
+            this.filterQuery.filters['valueFilters'].push(obj);
+        } else if (this.selectedTabIndx == 4) {
+            let obj = {
+                "key": "isDeactivetRequested",
+                "value": true
+            }
+            this.filterQuery.filters['valueFilters'].push(obj);
+        }
+        this.SettingService[this.metaJsonfile[this.selectedTabIndx]](this.filterQuery).subscribe(
+            data => {
+                if (data.result.length > 10) {
+                    this.rowsNumber = 10;
+                } else {
+                    this.rowsNumber = data.result.length;
+                }
+                cb(data.result.data);
+            },
+            err => {
+                this.rows = [];
+                // let showerror = JSON.parse(err._body);
+                // this.ErrorshowService.Showerror(showerror); 
+            }
+        )
+        // const req = new XMLHttpRequest();
+        // req.open('GET', this.metaJsonfile[this.selectedTabIndx]);
 
-        req.send();
+        // req.onload = () => {
+        //     cb(JSON.parse(req.response));
+        //     if(JSON.parse(req.response).length > 10){
+        //         this.rowsNumber = 10;
+        //     }else{
+        //         this.rowsNumber = JSON.parse(req.response).length;
+        //     }
+        // };
+
+        // req.send();
 
     };
 
-    dateFilter(prms){
-        if(prms == 'frmDte'){
+    dateFilter(prms) {
+        if (prms == 'frmDte') {
 
         }
         else {
@@ -365,19 +469,19 @@ export class StaffComponent {
         console.log('date chanfefd');
     }
 
-    viewDetail(obj){
+    viewDetail(obj) {
         console.log('obj', obj);
-        var url = '/staffDetail/'+obj.id;
-        if(obj.status == 'available'){
+        var url = '/staffDetail/' + obj.id;
+        if (obj.status == 'available') {
             //  url = '/atheleteDetail/'+obj.id+'/approved';
-            url += '/approved/'+obj.type;
-        }else {
+            url += '/approved/' + obj.type;
+        } else {
             //url = '/atheleteDetail/'+obj.id+'/unapproved';
-            url += '/unapproved/'+obj.type;
+            url += '/unapproved/' + obj.type;
         }
-        if(this.selectedTabIndx == 4){
+        if (this.selectedTabIndx == 4) {
             //  url = '/atheleteDetail/'+obj.id+'/deReq';
-            url = '/staffDetail/'+obj.id+'/deReq/'+obj.type;
+            url = '/staffDetail/' + obj.id + '/deReq/' + obj.type;
         }
         // if(this.selectedTabIndx == 5){
         //     url = '/injuryReport/staff/'+obj.id;
@@ -386,11 +490,11 @@ export class StaffComponent {
         this.router.navigate([url]);
     }
 
-    setDynamicClass(prm){
+    setDynamicClass(prm) {
         return prm;
     }
 
-    ngAfterViewInit(){
+    ngAfterViewInit() {
         $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
     }
 
@@ -408,20 +512,20 @@ export class StaffComponent {
         this.rowsNumber = 0;
         console.log('Activate Event', event);
         console.log(event);
-        console.log(1,this.totalCount);
-        if(event.page == 1 && this.totalCount >= 10){
+        console.log(1, this.totalCount);
+        if (event.page == 1 && this.totalCount >= 10) {
             this.rowsNumber = 10;
             console.log(2);
-        }else if(event.page == 1 && this.totalCount < 10){
+        } else if (event.page == 1 && this.totalCount < 10) {
             console.log(3)
             this.rowsNumber = this.totalCount;
-        }else{
+        } else {
             console.log(4);
-            console.log((this.totalCount-((event.page-1)*10)));
-            if((this.totalCount-((event.page-1)*10)) >= 10 || (this.totalCount-(event.page*10)) >= 0){
-                this.rowsNumber =  10*(Number(event.page))
-            }else{
-                this.rowsNumber = (10*(Number(event.page) - 1))+ this.totalCount%10;
+            console.log((this.totalCount - ((event.page - 1) * 10)));
+            if ((this.totalCount - ((event.page - 1) * 10)) >= 10 || (this.totalCount - (event.page * 10)) >= 0) {
+                this.rowsNumber = 10 * (Number(event.page))
+            } else {
+                this.rowsNumber = (10 * (Number(event.page) - 1)) + this.totalCount % 10;
             }
 
             console.log(this.rowsNumber);

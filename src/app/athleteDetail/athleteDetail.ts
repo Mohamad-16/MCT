@@ -12,6 +12,7 @@ import { SettingService } from '../services/settingService';
 import { ErrorshowService } from '../services/error_show.service';
 import { ToastsManager } from 'ng2-toastr';
 import { environment } from '../../environments/environment';
+import { TranslateModule } from 'ng2-translate';
 
 @Component({
     selector : 'atheleteDetail',
@@ -450,34 +451,60 @@ export class AthleteDetailComponent {
         req.send();
 
     };
-    changeStatus(){
-        alert('hi');
-        // let req= {
-        //     "userId": this.param.athleteId,
-        //     "isApprove": this.param.status
-        //   }
-        //   this.SettingService.approveorreject(req).subscribe(
-        //       data=>{
-        //           this.toastr.success(data.messages);
-        //       },
-        //       err=>{
+    changeStatusTrue(event,list){
+        console.log('event',event,list);
+         let req= {
+            "userId": this.param.athleteId,
+            "isApprove": TranslateModule
+          }
+          this.SettingService.approveorreject(req).subscribe(
+              data=>{
+                  this.toastr.success(data.messages);
+              },
+              err=>{
 
-        //       });
+              });
+    }
+    changeStatusFalse(event,list){
+        console.log('event',event,list);
+         let req= {
+            "userId": this.param.athleteId,
+            "isApprove": false
+          }
+          this.SettingService.approveorreject(req).subscribe(
+              data=>{
+                  this.toastr.success(data.messages);
+              },
+              err=>{
+
+              });
     }
 
     deleteAction(res){
-        console.log('delete confirm...' , res);
-        var afterDelete =  JSON.parse(JSON.stringify(this.rows));
-        console.log('afterDelete' , afterDelete);
-        afterDelete.splice(res-1,1);
-        this.totalCount = afterDelete.length;
-        this.rows = [];
-        for(let i=0; i < afterDelete.length; i++ ){
-            afterDelete[i]['setindex'] = i+1;
-            this.rows.push( afterDelete[i]);
-        }
+        // console.log('delete confirm...' , res);
+        // var afterDelete =  JSON.parse(JSON.stringify(this.rows));
+        // console.log('afterDelete' , afterDelete);
+        // afterDelete.splice(res-1,1);
+        // this.totalCount = afterDelete.length;
+        // this.rows = [];
+        // for(let i=0; i < afterDelete.length; i++ ){
+        //     afterDelete[i]['setindex'] = i+1;
+        //     this.rows.push( afterDelete[i]);
+        // }
 
-        console.log('  this.rows' ,   this.rows)
+        // console.log('  this.rows' ,   this.rows)
+        console.log('event-->',res);
+         let req= {
+            "userId": this.param.athleteId,
+            "isApprove": this.param.status
+          }
+          this.SettingService.approveorreject(req).subscribe(
+              data=>{
+                  this.toastr.success(data.messages);
+              },
+              err=>{
+
+              });
     }
 
     calculateAge(){
