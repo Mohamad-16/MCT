@@ -75,7 +75,7 @@ export class AthleteComponent {
             .subscribe((text: string) => this.callSearchFunc(text));
         setTimeout(() => {
             $('.mat-list-item').removeClass('open');  // remoce active class
-            $('.Calendar_state').addClass('open');// add open class
+            $('.athelete_state').addClass('open');// add open class
             // $('.brdr-rgt-black-l2').removeClass('text-color-9999ff');
             // $('.brdr-rgt-black-r5').addClass('text-color-9999ff');
             // $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');
@@ -94,9 +94,8 @@ export class AthleteComponent {
             'getAtheletList',
             'getAtheletList',
             'getAtheletList',
-            'getAtheletList',
-            'getAtheletList',
-            'getAtheletList'
+            'getInjuryReport',
+            'getAthletList',
         ]
         this.globalColumnList = [
             {

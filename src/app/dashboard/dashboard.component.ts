@@ -16,6 +16,12 @@ import { AbsenceReqModel, ApprovRejComponent} from "../shared/dialouges/adsence_
 import { NewFamilyModel, NewFamilyModelDialoueComponet } from "../shared/newFamily/newFamilyDialouge";
 import {setValueOnPath} from "@angular/platform-browser/src/browser/browser_adapter";
 import index from "@angular/cli/lib/cli";
+import { SettingService } from '../services/settingService';
+import { ErrorshowService } from '../services/error_show.service';
+import { ToastsManager } from 'ng2-toastr';
+import { environment } from '../../environments/environment';
+import { TeamService } from '../services/team.service';
+import { CalenderService} from '../services/calenderService';
 interface city{
     name: string,
     city: string
@@ -75,112 +81,112 @@ export class DashboardComponent {
     data_dashboard: any = {
         userName: '',
         leaveReq: [
-            {
-                id: "C4564",
-                name: "Kenny",
-                lname: "Sebastian",
-                cDate: "10 mins ago",
-                time: "28 Aug 2017 - 31 Aug 2017 ( 2 Classes )",
-                mediakey: "../../assets/cheerTribeImages/progImg4.png"
-            },
-            {
-                id: "C4565",
-                name: "Nash",
-                lname: "Bradshaw",
-                cDate: "50 mins ago",
-                time: "28 Aug 2017 - 31 Aug 2017 ( 2 Classes )",
-                mediakey: "../../assets/cheerTribeImages/progImg5.png"
-            },
-            {
-                id: "C4566",
-                name: "Carly",
-                lname: "Fisher",
-                cDate: "2 day ago",
-                time: "28 Aug 2017 - 31 Aug 2017 ( 2 Classes )",
-                mediakey: "../../assets/cheerTribeImages/progImg6.png"
-            },
-            {
-                id: "C4567",
-                name: "Kirsten",
-                lname: "Hudson",
-                cDate: "2 day ago",
-                time: "28 Aug 2017 - 31 Aug 2017 ( 2 Classes )",
-                mediakey: "../../assets/cheerTribeImages/progImg7.png"
-            },
-            {
-                id: "C4568",
-                name: "Olivia",
-                lname: "Hughes",
-                cDate: "4 day ago",
-                time: "28 Aug 2017 - 31 Aug 2017 ( 2 Classes )",
-                mediakey: ""
-            }
+            // {
+            //     id: "C4564",
+            //     name: "Kenny",
+            //     lname: "Sebastian",
+            //     cDate: "10 mins ago",
+            //     time: "28 Aug 2017 - 31 Aug 2017 ( 2 Classes )",
+            //     mediakey: "../../assets/cheerTribeImages/progImg4.png"
+            // },
+            // {
+            //     id: "C4565",
+            //     name: "Nash",
+            //     lname: "Bradshaw",
+            //     cDate: "50 mins ago",
+            //     time: "28 Aug 2017 - 31 Aug 2017 ( 2 Classes )",
+            //     mediakey: "../../assets/cheerTribeImages/progImg5.png"
+            // },
+            // {
+            //     id: "C4566",
+            //     name: "Carly",
+            //     lname: "Fisher",
+            //     cDate: "2 day ago",
+            //     time: "28 Aug 2017 - 31 Aug 2017 ( 2 Classes )",
+            //     mediakey: "../../assets/cheerTribeImages/progImg6.png"
+            // },
+            // {
+            //     id: "C4567",
+            //     name: "Kirsten",
+            //     lname: "Hudson",
+            //     cDate: "2 day ago",
+            //     time: "28 Aug 2017 - 31 Aug 2017 ( 2 Classes )",
+            //     mediakey: "../../assets/cheerTribeImages/progImg7.png"
+            // },
+            // {
+            //     id: "C4568",
+            //     name: "Olivia",
+            //     lname: "Hughes",
+            //     cDate: "4 day ago",
+            //     time: "28 Aug 2017 - 31 Aug 2017 ( 2 Classes )",
+            //     mediakey: ""
+            // }
         ],
         pendingApproval: [
-            {
-                id: "A4574",
-                name: "Kenny",
-                lname: "Sebastian",
-                cDate: "50 mins ago",
-                time: "28 Aug 2017 - 31 Aug 2017",
-                role: "Athlete",
-                mediakey: "../../assets/cheerTribeImages/progImg4.png"
-            },
-            {
-                id: "A4577",
-                name: "Nash",
-                lname: "Bradshaw",
-                cDate: "2 day ago",
-                time: "28 Aug 2017 - 31 Aug 2017",
-                role: "Athlete",
-                mediakey: "../../assets/cheerTribeImages/progImg5.png"
-            },
-            {
-                id: "C4578",
-                name: "Carly",
-                lname: "Fisher",
-                cDate: "4 day ago",
-                time: "28 Aug 2017 - 31 Aug 2017",
-                role: "Staff",
-                mediakey: "../../assets/cheerTribeImages/progImg6.png"
-            },
-            {
-                id: "A4579",
-                name: "Kirsten",
-                lname: "Hudson",
-                cDate: "4 day ago",
-                time: "28 Aug 2017 - 31 Aug 2017",
-                role: "Athlete",
-                mediakey: "../../assets/cheerTribeImages/progImg7.png"
-            },
+            // {
+            //     id: "A4574",
+            //     name: "Kenny",
+            //     lname: "Sebastian",
+            //     cDate: "50 mins ago",
+            //     time: "28 Aug 2017 - 31 Aug 2017",
+            //     role: "Athlete",
+            //     mediakey: "../../assets/cheerTribeImages/progImg4.png"
+            // },
+            // {
+            //     id: "A4577",
+            //     name: "Nash",
+            //     lname: "Bradshaw",
+            //     cDate: "2 day ago",
+            //     time: "28 Aug 2017 - 31 Aug 2017",
+            //     role: "Athlete",
+            //     mediakey: "../../assets/cheerTribeImages/progImg5.png"
+            // },
+            // {
+            //     id: "C4578",
+            //     name: "Carly",
+            //     lname: "Fisher",
+            //     cDate: "4 day ago",
+            //     time: "28 Aug 2017 - 31 Aug 2017",
+            //     role: "Staff",
+            //     mediakey: "../../assets/cheerTribeImages/progImg6.png"
+            // },
+            // {
+            //     id: "A4579",
+            //     name: "Kirsten",
+            //     lname: "Hudson",
+            //     cDate: "4 day ago",
+            //     time: "28 Aug 2017 - 31 Aug 2017",
+            //     role: "Athlete",
+            //     mediakey: "../../assets/cheerTribeImages/progImg7.png"
+            // },
         ],
         events: [
-            {
-                id: "E4545",
-                lname: "",
-                name: "The 22nd Aussie got Talent Show",
-                location: "Victoria Stadium, Melbourne",
-                time: "21 Feb 2017 - 22 Feb 2017",
-                teams: ["Melbourne rockers", "Cheer Sydney"]
-            }
+            // {
+            //     id: "E4545",
+            //     lname: "",
+            //     name: "The 22nd Aussie got Talent Show",
+            //     location: "Victoria Stadium, Melbourne",
+            //     time: "21 Feb 2017 - 22 Feb 2017",
+            //     teams: ["Melbourne rockers", "Cheer Sydney"]
+            // }
         ],
         deactiveReq: [
-            {
-                id: "A4578",
-                lname: "Sebastian",
-                name: "Kenny",
-                cDate: "50 mins ago",
-                role: "Athlete",
-                mediakey: "../../assets/cheerTribeImages/progImg4.png"
-            },
-            {
-                id: "A4589",
-                lname: "Bradshaw",
-                name: "Nash",
-                cDate: "1 day ago",
-                role: "Athlete",
-                mediakey: "../../assets/cheerTribeImages/progImg5.png"
-            },
+            // {
+            //     id: "A4578",
+            //     lname: "Sebastian",
+            //     name: "Kenny",
+            //     cDate: "50 mins ago",
+            //     role: "Athlete",
+            //     mediakey: "../../assets/cheerTribeImages/progImg4.png"
+            // },
+            // {
+            //     id: "A4589",
+            //     lname: "Bradshaw",
+            //     name: "Nash",
+            //     cDate: "1 day ago",
+            //     role: "Athlete",
+            //     mediakey: "../../assets/cheerTribeImages/progImg5.png"
+            // },
         ]
     };
 
@@ -192,7 +198,10 @@ export class DashboardComponent {
         {value: '3', label: 'Parzival'},
         {value: '4', label: 'Shoto', disabled: true}
     ];
-
+    locationCount='';
+    staffCount=[];
+    eventCount=[];
+    teamCount=[];
     public locations: IDropdownItem[];
     public options: any;
     public dropdownConfiguration: IMultiselectConfig;
@@ -204,12 +213,12 @@ export class DashboardComponent {
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
 
-    constructor(private sharedDataService: SharedDataService, private router : Router, private cd: ChangeDetectorRef, public locationRefreshService: LocationRefreshService) {
+    constructor(public CalenderService:CalenderService,public TeamService:TeamService,public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService,private sharedDataService: SharedDataService, private router : Router, private cd: ChangeDetectorRef, public locationRefreshService: LocationRefreshService) {
         this.errorMap = new MapService();
         this.fetch((data) => {
             this.rows = data;
         });
-
+        this.getInitialData();
         /* modified Hareesh */
 
         this.locations = [
@@ -246,7 +255,119 @@ export class DashboardComponent {
             console.log("Refresh");
         })
     }
+    getInitialData(){
+        let reqObj ={
+            "sort": [
+              "+firstName"
+            ],
+            "pagination": {
+              "page": 0,
+              "limit": 100,
+              "index": 0
+            },
+            "filters": {
+              "type": "VALUE",
+              "valueFilters": [
+                {
+                  "key": "scopes",
+                  "value": "COACH"
+                }
+              ]
+            }
+          }
+        this.SettingService.getLocationList().subscribe(
+            data=>{
+                this.locationCount = data.result.length;
+            },
+            err=>{
+                 let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror); 
+            }
+        )
 
+        this.SettingService.getAtheletList(reqObj).subscribe(
+            data=>{
+                this.staffCount = data.result.pageInfo[0].count;
+            },
+            err=>{
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror); 
+            }
+        )
+        let pendinReq ={
+            "sort": [
+              "+firstName"
+            ],
+            "pagination": {
+              "page": 0,
+              "limit": 5,
+              "index": 0
+            },
+            "filters": {
+              "type": "VALUE",
+              "valueFilters": [
+                {
+                  "key": "scopes",
+                  "value": "COACH"
+                },
+                {
+                    "key": "isRegisterd",
+                    "value": false
+                }
+              ]
+            }
+          }
+             this.SettingService.getAtheletList(pendinReq).subscribe(
+            data=>{
+                this.data_dashboard.pendingApproval = data.result.data;
+            },
+            err=>{
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror); 
+            }
+        )
+        let data= {
+            "searchKey": "",
+            "sort": [
+                ""
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 10
+            }
+        }
+        this.TeamService.getTeamList(data).subscribe(
+            data => {
+
+                this.teamCount = data.result.pageInfo[0].count;
+            },
+            err =>{
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror); 
+            }
+        )
+        this.CalenderService.getCalenderList(reqObj).subscribe(
+            data=>{
+                data['result'].forEach((element,item,array) => {
+                     let obj=  {
+                            id: element._id,
+                            lname: element.tittle,
+                            name: element.tittle,
+                            location: element.locations[0].name,
+                            time: "21 Feb 2017 - 22 Feb 2017",
+                            teams: element.locations[0].teams
+                        }
+                    this.data_dashboard.events.push(obj);
+                 });
+                this.eventCount = data.result.length;
+            },
+            err=>{
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror); 
+            }
+        )
+    }
+    
     ngOnInit() {
         setTimeout(() => {
             $('.mat-list-item').removeClass('open');  // remoce active class
