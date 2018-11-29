@@ -40,7 +40,7 @@
                                             <p class="font-13 clr-blck-opcty7">3 Locations</p>
                                         </div>-->
                                         <div class="dis-table width100">
-                                            <div class="dis-table-cell clr-fff-8 font-20">02</div>
+                                            <div class="dis-table-cell clr-fff-8 font-20">{{locationCount}}</div>
                                             <div class="dis-table-cell font-16">Location</div>
                                             <div class="dis-table-cell clr-fff-9 font-20">
                                                 <i class="fa fa-plus" aria-hidden="true" routerLink="/Settings" (click)="navigatePage('Location')"></i>
@@ -53,7 +53,7 @@
                             <div class="col-md-2 pr0">
                                 <div class="qckAcss-bg-meroun pad-1rem brdr-rds-10">
                                     <div class="dis-table width100">
-                                        <div class="dis-table-cell clr-fff-8 font-20">23</div>
+                                        <div class="dis-table-cell clr-fff-8 font-20">{{staffCount}}</div>
                                         <div class="dis-table-cell font-16">Staff</div>
                                         <div class="dis-table-cell clr-fff-9 font-20">
                                           <!--  <i class="fa fa-plus" aria-hidden="true"></i> -->
@@ -64,7 +64,7 @@
                             <div class="col-md-2 pr0">
                                 <div class="qckAcss-bg-blue pad-1rem brdr-rds-10">
                                     <div class="dis-table width100">
-                                        <div class="dis-table-cell clr-fff-8 font-20">23</div>
+                                        <div class="dis-table-cell clr-fff-8 font-20">{{teamCount}}</div>
                                         <div class="dis-table-cell font-16">Teams</div>
                                         <div class="dis-table-cell clr-fff-9 font-20">
                                             <i class="fa fa-plus" aria-hidden="true" routerLink="/Teams" (click)="navigatePage('Teams')"></i>
@@ -75,7 +75,7 @@
                             <div class="col-md-2 pr0">
                                 <div class="qckAcss-bg-orange pad-1rem brdr-rds-10">
                                     <div class="dis-table width100">
-                                        <div class="dis-table-cell clr-fff-8 font-20">23</div>
+                                        <div class="dis-table-cell clr-fff-8 font-20">{{eventCount}}</div>
                                         <!--<div class="dis-table-cell font-16">Classes</div>-->
                                         <div class="dis-table-cell font-16">Event/Class</div>
                                         <div class="dis-table-cell clr-fff-9 font-20">
@@ -442,15 +442,15 @@
                                                         <img class="userImg" [src]="list.mediakey" >
                                                     </div>
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg" *ngIf="!list.mediakey">
-                                                        <span class="lineH-4 text-trans-upper clr-fff">{{list.name | substringText : 0 : 1}} {{list.lname | substringText : 0 : 1}}</span>
+                                                        <span class="lineH-4 text-trans-upper clr-fff">{{list.firstName | substringText : 0 : 1}} {{list.lastName | substringText : 0 : 1}}</span>
                                                     </div>
 
-                                                    <div class="dis-table-cell vAlign-middle pl10 font-13">
-                                                        <p class="clr-blck-opcty087 font-13 mtb0"><a class="blue-link pr5" (click)="userPendingRequest(list)">{{list.id}}  </a>  {{list.name}} {{list.lname}} </p>
+                                                    <!-- <div class="dis-table-cell vAlign-middle pl10 font-13">
+                                                        <p class="clr-blck-opcty087 font-13 mtb0"><a class="blue-link pr5" (click)="userPendingRequest(list)">{{list._id}}  </a>  {{list.name}} {{list.lname}} </p>
                                                         <p class="clr-00-Opcty4 font-13 mtb0">{{list.role}}   </p>
-                                                    </div>
+                                                    </div> -->
                                                     <div class="dis-table-cell pull-right">
-                                                        <p class="clr-00-Opcty4 font-13 mtb0">{{list.cDate}}</p>
+                                                        <p class="clr-00-Opcty4 font-13 mtb0">{{list.updatedAt}}</p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -472,13 +472,11 @@
                                                 <div class="dis-table-cell pos-rel top-10 width50px">
                                                     <img class="eventIcon" src="../../assets/cheerTribeImages/eventIcon.png">
                                                 </div>
-                                                <div class="dis-table-cell vAlign-top font-13">
-                                                    <p class="clr-blck-opcty087 font-13 mtb0"> <a class="blue-link pr5" (click)="upComingEvent()">E018  </a> The 22nd Aussie got Talent Show </p>
-                                                    <p class="clr-00-Opcty4 font-13 mtb0">Victoria Stadium, Melbourne</p>
+                                                <div class="dis-table-cell vAlign-top font-13" *ngFor="let item of data_dashboard.events">
+                                                    <p class="clr-blck-opcty087 font-13 mtb0"> <a class="blue-link pr5" (click)="upComingEvent()">{{item.id}} </a> {{item.title}} </p>
                                                     <p class="clr-00-Opcty4 font-13">21 Feb - 22 Feb</p>
-                                                    <p class="tags">
-                                                        <span class="tagText"> Melbourne rockers </span>
-                                                        <span class="tagText"> Cheer Sydney </span>
+                                                    <p class="tags" *ngFor="let obj of item.teams">
+                                                        <span class="tagText"> {{obj.name}}</span>
                                                     </p>
                                                 </div>
                                             </div>

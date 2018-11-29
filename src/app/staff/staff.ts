@@ -73,7 +73,8 @@ export class StaffComponent {
             'getAtheletList',
             'getAtheletList',
             'getAtheletList',
-            'getAtheletList'
+            'getAtheletList',
+            'getCoachList'
         ]
         this.globalColumnList = [
             {
@@ -439,6 +440,7 @@ export class StaffComponent {
             },
             err => {
                 this.rows = [];
+                this.listLoader = false;
                 // let showerror = JSON.parse(err._body);
                 // this.ErrorshowService.Showerror(showerror); 
             }
