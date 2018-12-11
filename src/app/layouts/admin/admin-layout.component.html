@@ -39,11 +39,11 @@
       <span class="headerProfileImg"><img src="../../assets/cheerTribeImages/progImg3.png"></span>
     </button>
     <md-menu #user="mdMenu" x-position="before">
-      <button md-menu-item>
+      <button md-menu-item (click)="openModal(template)">
         <md-icon>account_box</md-icon>
         Profile
       </button>
-      <button md-menu-item>
+      <button md-menu-item  (click)="navigateComponent()" >
         <md-icon>settings</md-icon>
         Change Password
       </button>
@@ -155,5 +155,25 @@
     <span class="micon-calender1"></span>
   </div>
   <chat-app class="chat-pos-321"></chat-app>
+  <ng-template #template>
+    <div class="modal-header">
+      <h4 class="modal-title pull-left">Profile</h4>
+      <button type="button" class="close pull-right" aria-label="Close" (click)="modalRef.hide()">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <div class="modal-body" style="text-align:center">
+        <img *ngIf="!editProfilePhoto" src="http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png" style="width:120px;border-radius: 50%;">
+        <img *ngIf="editProfilePhoto" [src]="profileUrl" style="width:120px;border-radius: 50%;">
+        <br>
+        <fileUpload1 (emitfun)="upload_Profile($event ,res)" [filetypes]="coverImgTypes" [fileSizes]="fileSizes">
+            <p class=" brdr-rds-15 dis-inline-blk pad10">
+                <i class="fa fa-edit"></i>
+            </p>
+        </fileUpload1>
+        <h3>Name</h3>
+        <h3>Role</h3>
+    </div>
+  </ng-template>
 </div>
 

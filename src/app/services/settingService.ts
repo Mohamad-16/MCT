@@ -13,6 +13,20 @@ export class SettingService {
         var respData = CommonService.authReq('web/api/settings/locations');
         return this.http.get(respData.url, { headers: respData.headers }).map(res => res.json())
     }
+    getAppUserChart(data) {
+        var respData = CommonService.authReq('web/api/dashboard/appuser_chart');
+        return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
+    }
+    getAthletAgeChart(data){
+        var respData = CommonService.authReq('web/api/dashboard/athlete_age_wise_chart');
+        return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
+
+    }
+    getLocationWiseChart(data) {
+        var respData = CommonService.authReq('web/api/dashboard/enrolled_seat_left_chart');
+        return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
+
+    }
     getDocumentList(){
         let obj ={
             "sort":[
@@ -120,5 +134,10 @@ export class SettingService {
     approveorreject(reqObj) {
         var respData = CommonService.authReq('web/api/user/approve_or_reject');
         return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());
+    }
+    getDashCountList(reqObj) {
+        var respData = CommonService.authReq('web/api/dashboard/counts');
+        return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());
+
     }
 }

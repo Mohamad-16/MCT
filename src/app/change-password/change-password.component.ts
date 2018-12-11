@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewContainerRef } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router,ActivatedRoute } from '@angular/router';
 import { FormBuilder, FormGroup, Validators, FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MapService } from '../services/errMapServices/errMapService';
 import { loginService } from '../services/login.service';
@@ -18,10 +18,11 @@ export class ChangePasswordComponent implements OnInit {
   public form: FormGroup;
   errorMap: any;
   showLoader = false;
-
-  constructor(public ErrorshowService: ErrorshowService, public toastr: ToastsManager, vcr: ViewContainerRef, private fb: FormBuilder, private router: Router, public loginService: loginService) {
+  typePassword='';
+  constructor(public ErrorshowService: ErrorshowService, public toastr: ToastsManager, vcr: ViewContainerRef, private fb: FormBuilder, private router: Router,private route: ActivatedRoute, public loginService: loginService) {
     this.errorMap = new MapService();
     this.toastr.setRootViewContainerRef(vcr);
+    this.route.params.subscribe(params => { this.typePassword = params['type']; });
   }
 
   ngOnInit() {
@@ -42,9 +43,15 @@ export class ChangePasswordComponent implements OnInit {
       this.loginService.changePasswod(obj).subscribe(
         data => {
           if (data.statusCode == '200') {
-            localStorage.clear();
-            this.toastr.success(data.result);
-            this.router.navigate(['/login']);
+            if(this.typePassword && this.typePassword == 'changePassword') {
+              this.toastr.success(data.result);
+              this.router.navigate(['/home']);
+            } else {
+              localStorage.clear();
+              this.toastr.success(data.result);
+              this.router.navigate(['/login']);
+            }
+           
           }
         },
         err => {

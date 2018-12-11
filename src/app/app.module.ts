@@ -5,6 +5,7 @@ import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpModule, Http } from '@angular/http';
 import {CoreModule} from 'app/core.module';
+import { ModalModule } from 'ngx-bootstrap/modal';
 import { TranslateModule, TranslateLoader, TranslateStaticLoader } from 'ng2-translate/ng2-translate';
 import { MaterialModule , MdSelectModule, MdRadioModule, MdCheckboxModule} from '@angular/material';
 import { FlexLayoutModule } from '@angular/flex-layout';
@@ -53,6 +54,7 @@ export class CustomOption extends ToastOptions {
     RouterModule.forRoot(AppRoutes),
     FormsModule,
     HttpModule,
+    ModalModule.forRoot(),
     TranslateModule.forRoot({
       provide: TranslateLoader,
       useFactory: (createTranslateLoader),

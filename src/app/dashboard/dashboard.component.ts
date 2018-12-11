@@ -11,6 +11,7 @@ import {MapService} from '../services/errMapServices/errMapService';
 import {SharedDataService} from '../services/sharedDataService';
 import * as _ from 'underscore';
 import { IDropdownItem, IMultiselectConfig } from 'ng2-dropdown-multiselect';
+import {FormControl} from '@angular/forms';
 
 import { AbsenceReqModel, ApprovRejComponent} from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
 import { NewFamilyModel, NewFamilyModelDialoueComponet } from "../shared/newFamily/newFamilyDialouge";
@@ -32,8 +33,8 @@ interface city{
   styleUrls: ['./dashboard.component.scss']
 })
 export class DashboardComponent {
-
-    rows = [];
+    classList = [];
+    rows = [];  
     errorMap: any;
     feedListDate: any = [];
     pollListDate: any = [];
@@ -48,12 +49,14 @@ export class DashboardComponent {
             position: 'bottom'
         }
     };
+    frmdate:any;
+    todate:any;
     subscription: Subscription;
     appUsersChartColors: any[] = [{
         backgroundColor: ['#7ee4d6', '#fcbbc1', '#a7adff']
     }];
-    appUsersChartLabels: string[] = ['Athletes', 'Staff', 'Receptionist'];
-    activNInactivChartLabels: string[] = ['Age 2-7', 'Age 8-12 ', 'Age 13-17 ', 'Age 18+'];
+    appUsersChartLabels: string[] = [];
+    activNInactivChartLabels: string[] = [];
     activNInactivChartColors: any[] = [{
         backgroundColor: ['#a7adff', '#66d2f1', '#f9da49', '#f9ab57']
     }];
@@ -61,9 +64,9 @@ export class DashboardComponent {
     locationWiseChartColors: any[] = [{
         backgroundColor: ['#7ed367', '#a793f1']
     }];
-    appUsersChartData: number[] = [120, 23, 2];
-    activNInactivChartData: number[] = [7, 23, 71, 19];
-    locationWiseChartData: number[] = [88, 40];
+    appUsersChartData: number[] = [];
+    activNInactivChartData: number[] = [];
+    locationWiseChartData: number[] = [];
     doughnutChartType = 'doughnut';
     doughnutOptions: any = Object.assign({
         elements: {
@@ -199,9 +202,9 @@ export class DashboardComponent {
         {value: '4', label: 'Shoto', disabled: true}
     ];
     locationCount='';
-    staffCount=[];
-    eventCount=[];
-    teamCount=[];
+    staffCount='';
+    eventCount='';
+    teamCount='';
     public locations: IDropdownItem[];
     public options: any;
     public dropdownConfiguration: IMultiselectConfig;
@@ -215,32 +218,40 @@ export class DashboardComponent {
 
     constructor(public CalenderService:CalenderService,public TeamService:TeamService,public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService,private sharedDataService: SharedDataService, private router : Router, private cd: ChangeDetectorRef, public locationRefreshService: LocationRefreshService) {
         this.errorMap = new MapService();
+        this.frmdate = new Date();
+        this.todate =  new Date();
+        this.locations = [];
+        let appChartreq = {
+            "isAllLocation": true,
+            "location": "string",
+            "fromDate": moment(this.frmdate).format('YYYY-MM-DD'),
+            "toDate": moment(this.frmdate).add(1,'M').format('YYYY-MM-DD')
+        }
+        this.getAppUserChartData(appChartreq);
+        this.SettingService.getLocationList().subscribe(
+            data=>{
+                data.result.forEach(locationObj => {
+                    let obj = {
+                        id: locationObj.id,
+                        label: locationObj.name,
+                        selected: false,
+                        text:locationObj.name
+                    }
+                    this.locations.push(obj);
+                });
+                console.log('location list',this.locations);
+            },
+            err=>{
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror); 
+            }
+        )
         this.fetch((data) => {
             this.rows = data;
         });
         this.getInitialData();
         /* modified Hareesh */
 
-        this.locations = [
-            {
-                id: "MB",
-                label: 'Melbournce',
-                selected: false,
-                text: "Melbournce"
-                // , // optional
-                // color: '#336699' // optional
-            },
-            {
-                id: "SD",
-                label: 'Sydney',
-                selected: false,
-                text: "Sydney"
-                // , // optional
-                // color: '#336699' // optional
-            }
-
-
-        ];
         /* modified Hareesh */
         this.options = {
             allSelected: false,
@@ -255,7 +266,107 @@ export class DashboardComponent {
             console.log("Refresh");
         })
     }
+    onChange($event) {
+        console.log('event check',$event);
+        let calReq={
+            "filters": {
+              "type": "VALUE",
+              "valueFilters": [
+                {
+                  "key": "type.name",
+                  "value":"Class"
+                }
+              ]
+            }
+          }
+          $event.forEach(obj => {
+              if(obj.selected) {
+                  let changeObj=
+                    {
+                        "key": "locations._id",
+                        "value": obj.id
+                    }
+                    calReq.filters.valueFilters.push(changeObj);
+              }
+          });
+        this.CalenderService.getCalenderList(calReq).subscribe(data=>{
+            this.classList=[];
+            data.result.forEach(element => {
+                let Obj = {
+                    "_id":element._id,
+                    "tittle":element.tittle
+                }
+                this.classList.push(Obj);
+            });
+            // this.changeClass()
+        },err=>{
+            let showerror = JSON.parse(err._body);
+            this.ErrorshowService.Showerror(showerror); 
+        })
+    }
+    changeClass(event) {
+        console.log('event value',event);
+        let reqobj = {
+            "classId": event.target.value.toString()
+          }
+        this.SettingService.getLocationWiseChart(reqobj).subscribe(data=>{
+            // this.locationWiseChartData.push(data.result.enrolled);
+            // this.locationWiseChartData.push(data.result.seatLeft);
+            let dataVal = [];
+            dataVal.push(data.result.enrolled);
+            dataVal.push(data.result.seatLeft);
+            this.locationWiseChartData=dataVal;
+        },err=>{
+            let showerror = JSON.parse(err._body);
+            this.ErrorshowService.Showerror(showerror);
+        })
+    }
+    getAppUserDataFilter() {
+        let appChartreq = {
+            "isAllLocation": true,
+            "location": "string",
+            "fromDate": moment(this.frmdate).format('YYYY-MM-DD'),
+            "toDate": moment(this.frmdate).format('YYYY-MM-DD')
+        }
+        this.getAppUserChartData(appChartreq);
+    }
+    getAppUserChartData(req) {
+        this.SettingService.getAppUserChart(req).subscribe(
+            data=>{
+                this.appUsersChartLabels = data.result.fields;
+                this.appUsersChartData = data.result.counts;
+            },
+            err=>{
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror); 
+            }
+    )
+        this.SettingService.getAthletAgeChart(req).subscribe(
+            data=>{
+                this.activNInactivChartLabels = data.result.fields;
+                this.activNInactivChartData = data.result.counts;
+            },
+            err=>{
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror); 
+            }
+        )
+    }
     getInitialData(){
+      
+        let req ={
+            "isAllLocation": true,
+            "location": "string"
+          };
+        this.SettingService.getDashCountList(req).subscribe(data=>{
+            this.locationCount=data.result.locationCount;
+            this.staffCount=data.result.staffCount;
+            this.eventCount=data.result.eventCount;
+            this.teamCount=data.result.teamCount;
+        },err=>{
+            let showerror = JSON.parse(err._body);
+            this.ErrorshowService.Showerror(showerror); 
+        });
         let reqObj ={
             "sort": [
               "+firstName"
@@ -275,25 +386,6 @@ export class DashboardComponent {
               ]
             }
           }
-        this.SettingService.getLocationList().subscribe(
-            data=>{
-                this.locationCount = data.result.length;
-            },
-            err=>{
-                 let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror); 
-            }
-        )
-
-        this.SettingService.getAtheletList(reqObj).subscribe(
-            data=>{
-                this.staffCount = data.result.pageInfo[0].count;
-            },
-            err=>{
-                let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror); 
-            }
-        )
         let pendinReq ={
             "sort": [
               "+firstName"
@@ -322,26 +414,6 @@ export class DashboardComponent {
                 this.data_dashboard.pendingApproval = data.result.data;
             },
             err=>{
-                let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror); 
-            }
-        )
-        let data= {
-            "searchKey": "",
-            "sort": [
-                ""
-            ],
-            "pagination": {
-                "page": 0,
-                "limit": 10
-            }
-        }
-        this.TeamService.getTeamList(data).subscribe(
-            data => {
-
-                this.teamCount = data.result.pageInfo[0].count;
-            },
-            err =>{
                 let showerror = JSON.parse(err._body);
                 this.ErrorshowService.Showerror(showerror); 
             }
