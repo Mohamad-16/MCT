@@ -56,7 +56,7 @@
                                         <div class="dis-table-cell clr-fff-8 font-20">{{staffCount}}</div>
                                         <div class="dis-table-cell font-16">Staff</div>
                                         <div class="dis-table-cell clr-fff-9 font-20">
-                                          <!--  <i class="fa fa-plus" aria-hidden="true"></i> -->
+                                           <i class="fa fa-plus" aria-hidden="true" routerLink="/Staff" (click)="navigatePage('Teams')"></i>
                                         </div>
                                     </div>
                                 </div>
@@ -79,7 +79,7 @@
                                         <!--<div class="dis-table-cell font-16">Classes</div>-->
                                         <div class="dis-table-cell font-16">Event/Class</div>
                                         <div class="dis-table-cell clr-fff-9 font-20">
-                                            <i class="fa fa-plus" aria-hidden="true" routerLink="/newEvent" click="navigatePage('newEvent')"></i>
+                                            <i class="fa fa-plus" aria-hidden="true" routerLink="/newEvent" (click)="navigatePage('newEvent')"></i>
                                         </div>
                                     </div>
                                 </div>
@@ -97,7 +97,7 @@
                                                         <div class=" datepicker-component">
                                                             <span class="label-datepicker pr15 font-13">From</span>
                                                             <div class="dtePickAndIcon dis-inline">
-                                                                <material-datepicker  [placeholder] = "''"></material-datepicker>
+                                                                <material-datepicker   [placeholder] = "''" [(date)]="frmdate" ></material-datepicker>
                                                             </div>
                                                         </div>
                                                     </li>
@@ -105,12 +105,12 @@
                                                         <div class=" datepicker-component">
                                                             <span class="label-datepicker pr15 font-13">To</span>
                                                             <div class="dtePickAndIcon dis-inline">
-                                                                <material-datepicker [placeholder] = "''"></material-datepicker>
+                                                                <material-datepicker [placeholder] = "''" [(date)]="todate"></material-datepicker>
                                                             </div>
                                                         </div>
                                                     </li>
                                                     <li>
-                                                        <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15 go">Go</button>
+                                                        <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15 go" (click)="getAppUserDataFilter()">Go</button>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -274,7 +274,7 @@
                                            </span> 120 Athletes Enrolled
                                                     <span class="font-24 plr10 setBar-bfore" ></span>
                                                     <i class="micondash_coach font-20 clr-00-Opcty5 plr5"></i>
-                                                    30 Staff Registered
+                                         {{staffCount}} Staff Registered
                                                 </p>
                                             </div>
                                         </div>
@@ -299,7 +299,7 @@
                                                         </select> -->
 
                                                         <dropdown-multiselect
-                                                                [(ngModel)]="locations" [dropdownConfig]="options">
+                                                                [(ngModel)]="locations" [dropdownConfig]="options" (ngModelChange)="onChange($event)">
                                                             <option>All</option>
                                                         </dropdown-multiselect>
 
@@ -308,8 +308,8 @@
                                                     </li>
                                                     <li>
                                                         <span class="label-datepicker pr15 dis-inline font-13">Class Name / ID</span>
-                                                        <select class="form-control-duplicate dis-inline">
-                                                            <option>Cheer Class</option>
+                                                        <select class="form-control-duplicate dis-inline" (change)="changeClass($event)">
+                                                            <option *ngFor="let classObj of classList" [value]="classObj._id">{{classObj.tittle}}</option>
                                                         </select>
                                                     </li>
                                                 </ul>

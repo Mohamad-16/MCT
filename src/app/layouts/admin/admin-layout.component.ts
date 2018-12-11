@@ -1,9 +1,12 @@
-import { Component, OnInit, OnDestroy, ViewChild, HostListener } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild, HostListener,TemplateRef } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
 import { MenuItems } from '../../shared/menu-items/menu-items';
 import { Subscription } from 'rxjs/Subscription';
+import { BsModalService } from 'ngx-bootstrap';
+import { BsModalRef } from 'ngx-bootstrap/modal/bs-modal-ref.service';
 import { Location} from '@angular/common';
 import * as $ from "jquery";
+import { FileReaderEvent } from "../../interface/fileReader.interface";
 
 import { TranslateService } from 'ng2-translate/ng2-translate';
 import * as Ps from 'perfect-scrollbar';
@@ -19,7 +22,9 @@ import { ChatRefreshService } from "../../services/chatRefreshService";
 export class AdminLayoutComponent implements OnInit, OnDestroy {
 
   private _router: Subscription;
-
+  editProfilePhoto=false;
+  profileUrl='';
+  modalRef: BsModalRef;
   today: number = Date.now();
   url: string;
   showSettings = false;
@@ -40,7 +45,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   @ViewChild('sidemenu') sidemenu;
   tabMode:string = 'chat';
   notificationList: any = [];
-  constructor(private router: Router, public menuItems: MenuItems, public location: Location, public translate: TranslateService,
+  constructor(private modalService: BsModalService,private router: Router, public menuItems: MenuItems, public location: Location, public translate: TranslateService,
               public locationService : LocationService, public locationRefreshService: LocationRefreshService, public chatRefreshService: ChatRefreshService) {
 
     const browserLang: string = translate.getBrowserLang();
@@ -60,7 +65,13 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
           this.locationsModification(message)
       })
   }
+  navigateComponent() {
+    this.router.navigate(['./changePassword/', { type: 'changePassword' }]);
 
+  }
+  openModal(template: TemplateRef<any>) {
+    this.modalRef = this.modalService.show(template);
+  }
   ngOnInit(): void {
     if(localStorage.getItem('locationName')){
       this.locationName = localStorage.getItem('locationName');
@@ -211,10 +222,20 @@ chatPerson(chat){
   /*  if (this.url === '/apps/messages' || this.url === '/apps/calendar' || this.url === '/apps/media' || this.url === '/maps/leaflet') {
       return true;
     } else {
-      return window.matchMedia(`(max-width: 960px)`).matches;
+      return window.matchMedia(`(max-width: 960px)`).matches;   
     }*/
   return true;
   }
+  upload_Profile(event: any, res) {
+    console.log('res', res);
+    var reader = new FileReader();
+    reader.onload = (e: FileReaderEvent) => {
+        this.editProfilePhoto = true;
+        this.profileUrl = e.target.result;
+    };
+    reader.readAsDataURL(event.target.files[0]);
+    // this.coverImage = event.target.files[0];
+}
 
   isMac(): boolean {
     let bool = false;

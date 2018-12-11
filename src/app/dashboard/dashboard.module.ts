@@ -8,7 +8,7 @@ import {CoreModule} from 'app/core.module';
 import { ChartsModule } from 'ng2-charts/ng2-charts';
 import { DatepickerModule } from 'angular2-material-datepicker';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
-import { FormsModule } from '@angular/forms';
+import { FormsModule,ReactiveFormsModule } from '@angular/forms';
 import { DashboardComponent } from './dashboard.component';
 import { DashboardRoutes } from './dashboard.routing';
 import { MomentModule } from 'angular2-moment';
@@ -38,6 +38,7 @@ import {Select2Component} from 'angular-select2-component';
       DropdownMultiselectModule,
     DatepickerModule,
     FormsModule,
+    ReactiveFormsModule,
       MomentModule,
       VgCoreModule,
       VgControlsModule,

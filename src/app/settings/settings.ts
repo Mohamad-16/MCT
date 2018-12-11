@@ -45,7 +45,7 @@ import { environment } from '../../environments/environment';
       ]*/
 })
 export class SettingComponent {
-    showLoader = false;
+    showLoader:boolean = false;
     removeCategoaryList = [];
     toggleSubList: any;
     colorList: any;
