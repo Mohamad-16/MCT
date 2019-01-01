@@ -61,6 +61,18 @@ export class SettingService {
         var respData = CommonService.authReq('web/api/settings/locations');
         return this.http.put(respData.url, data, { headers: respData.headers }).map(res => res.json())
     }
+    pollClose(data) {
+        var respData = CommonService.authReq('api/polls/close/'+data);
+        return this.http.put(respData.url,{}, { headers: respData.headers }).map(res => res.json())
+    }
+    createPoll(data){
+        var respData = CommonService.authReq('api/polls');
+        return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
+    }
+    pollDelete(data) {
+        var respData = CommonService.authReq('api/polls/'+data);
+        return this.http.delete(respData.url, { headers: respData.headers }).map(res => res.json())
+    }
     updateMusicData(data) {
         var respData = CommonService.authReq('web/api/settings/music_file');
         return this.http.put(respData.url, data, { headers: respData.headers }).map(res => res.json())
@@ -127,6 +139,10 @@ export class SettingService {
         var respData = CommonService.authReq('mobile/api/user/athlet/absent_request/list');
         return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());
     }
+    getAllergiesList(reqObj){
+        var respData = CommonService.authReq('api/user/allergy/list');
+        return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());
+    }
     getCoachList(reqObj){
         var respData = CommonService.authReq('mobile/api/user/athlet/absent_request/list');
         return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());
@@ -137,6 +153,27 @@ export class SettingService {
     }
     getDashCountList(reqObj) {
         var respData = CommonService.authReq('web/api/dashboard/counts');
+        return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());
+
+    }
+    getFeedList(reqObj) {
+        var respData = CommonService.authReq('api/feed/list');
+        return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());
+    }
+    getPollList(reqObj) {
+        var respData = CommonService.authReq('api/polls/list');
+        return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());
+    }
+    getCommentList(id) {
+        var respData = CommonService.authReq('api/feed/comment/'+id);
+        return this.http.get(respData.url, { headers: respData.headers }).map(res => res.json())
+    }   
+    addComment(reqObj) {
+        var respData = CommonService.authReq('api/feed/comment');
+        return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());
+    }
+    saveFeed(reqObj) {
+        var respData = CommonService.authReq('api/feed');
         return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());
 
     }

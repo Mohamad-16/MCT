@@ -86,6 +86,7 @@ export class LoginComponent {
                 data => {
                     if (data.statusCode == '200') {
                         localStorage.setItem('authorization',data.result.jwtToken);
+                        localStorage.setItem('profile',JSON.stringify(data.result));
                         this.toastr.success(data.statusMessage);
                         if(data.result.needToChangePassword) {
                             this.router.navigate(['/changePassword']);

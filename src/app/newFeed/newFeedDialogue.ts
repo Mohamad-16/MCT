@@ -6,14 +6,14 @@ import {MapService} from '../services/errMapServices/errMapService';
 import {MESSAGES} from "../services/messages/messages.services";
 import {REGEX} from "../services/regx.service";
 //import { NewFeedComponent} from "./newFeed.Component";
-
+import { SettingService } from '../services/settingService';
+import { TeamService } from '../services/team.service';
 @Component({
     selector : "new_feed",
     templateUrl : "newFeedDialouge.html"
 })
 
 export class NewFeedModel  {
-
     dialogRef: MdDialogRef<NewFeedComponent>;
     lastCloseResult: string;
     component: string;
@@ -28,6 +28,7 @@ export class NewFeedModel  {
             right: ''
         }
     };
+    apiLoader: any;
 
     @Input() selectedLocation?: any;
     @Output() emitfun = new EventEmitter()
@@ -66,7 +67,7 @@ export class NewFeedComponent {
     @Output() emitParent = new EventEmitter()
 
     model : string = 'Write your description here.'
-
+    apiLoader = false;
     feedOn : string = 'team';
     listArr : any = [];
     alreadySelectedItems : any;
@@ -81,7 +82,7 @@ export class NewFeedComponent {
     feedLink : string = '';
     component: string;
 
-    constructor(public dialogRef: MdDialogRef <NewFeedComponent> ) {
+    constructor(private SettingService: SettingService,public TeamService: TeamService,public dialogRef: MdDialogRef <NewFeedComponent> ) {
 
     }
 
@@ -89,22 +90,23 @@ export class NewFeedComponent {
         this.errorMap = new MapService();
         this.newFeedData = {
             createrName : localStorage.getItem('mct_userName'),
-            name : this.loginUser.name,
-            lname : this.loginUser.lname,
-            mediakey : this.loginUser.mediakey,
-            feedOn : this.feedOn,
+            // name : this.loginUser.name,
+            // lname : this.loginUser.lname,
+            // mediakey : this.loginUser.mediakey,
+            // feedOn : this.feedOn,
             cDate  : new Date(),
             content : '',
             comments : [],
             links : [],
             images : [],
+            imagesEvent:[],
             sharedTo : []
         }
 
         this.urlArr = {
-            team : "assets/data/teamLists/teamLists.json",
-            coach : "assets/data/staff/active.json",
-            club : "assets/data/club/clubList.json"
+            team : "getTeamList",
+            coach : "",
+            club : "getLocationList"
         //club:"assets/data/location/locationList1.json"
         }
         this.getListArr();
@@ -124,18 +126,46 @@ export class NewFeedComponent {
     }
 
     getListArr(){
+        this.apiLoader = true;
         this.listArr = [];
-        if(this.urlArr[this.feedOn]){
-            this.fetch((data) =>{
-                console.log('getListArr' , data);
-                this.listArr = data;
-                console.log(this.listArr);
-                this.setUpData();
-            });
+        if(this.newFeedData.feedOn == 'teams'){
+            // this.fetchListArr((data) =>{
+            //     console.log('getListArr' , data);
+            //     this.listArr = data;
+            //     this.setUpData();
+            // });
+            let filter = {
+                "sort": [
+                    "+name"
+                ]
+            };
+            this.TeamService.getTeamList(filter).subscribe(
+                data => {
+                    this.listArr = data.result.data;
+                    this.apiLoader = false;
+                },
+                err => {
+                    this.apiLoader = false;
+                    // let showerror = JSON.parse(err._body);
+                    // this.ErrorshowService.Showerror(showerror);
+                }
+            )
+        } else if(this.newFeedData.feedOn == 'clubs') {
+            this.SettingService.getLocationList().subscribe(
+                data => {
+                    this.listArr = data.result;
+                    this.apiLoader = false;
+                },
+                err =>{
+                    this.apiLoader = false;
+                }
+            )
         }
         else {
+            this.apiLoader = false;
             console.log('error, cant find the URL to get list.');
         }
+
     }
 
     setUpData(){
@@ -235,6 +265,7 @@ export class NewFeedComponent {
             console.log(e);
             this.newFeedData.images.push(e.target.result);
         };
+        this.newFeedData.imagesEvent.push(event.target.files[0]);
         reader.readAsDataURL(event.target.files[0]);
     }
 

@@ -154,3 +154,6 @@
   vertical-align: 0px !important; }
 
 /*# sourceMappingURL=dashboard.component.css.map */
+.transition-style{
+  transition: 250px 0.25s ease-in;
+}
