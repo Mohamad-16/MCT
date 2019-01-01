@@ -7,6 +7,8 @@ import {MESSAGES} from "../services/messages/messages.services";
 import {REGEX} from "../services/regx.service";
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import * as moment from "moment";
+import { SettingService } from '../services/settingService';
+import { TeamService } from '../services/team.service';
 
 @Component({
     selector : "new_poll",
@@ -62,6 +64,8 @@ export class NewPollModel  {
 @Component({
     selector: 'dialog-overview-example-dialog',
     templateUrl: 'dialougeContent.html',
+    styleUrls: ["newstyle.scss"]
+
 })
 
 export class NewPollComponent {
@@ -69,7 +73,8 @@ export class NewPollComponent {
     @Input() isEdit : any;
     @Input() editObj : any;
     @Input() editIndex : any;
-    @Output() emitParent = new EventEmitter()
+    @Output() emitParent = new EventEmitter();
+    apiLoader = false;
     errorMap : any;
     optionsArr : any;
     polldata : any;
@@ -87,7 +92,7 @@ export class NewPollComponent {
     pollEndMin : any = 0;
 
 
-    constructor(public dialogRef: MdDialogRef <NewPollComponent> , private _formBuilder: FormBuilder) {
+    constructor(private SettingService: SettingService,public TeamService: TeamService,public dialogRef: MdDialogRef <NewPollComponent> , private _formBuilder: FormBuilder) {
 
     }
 
@@ -125,11 +130,12 @@ export class NewPollComponent {
 
         ];
         this.urlArr = {
-            team : "assets/data/teamLists/teamLists.json",
-            coach : "assets/data/staff/active.json",
-            club : "assets/data/club/clubList.json"
+            team : "getTeamList",
+            coach : "",
+            club : "getLocationList"
         }
         if(this.isEdit){
+            console.log('isEdit ')
             this.polldata = this.editObj;
             this.pollStartDate = new Date(this.polldata['pollStarts']);
             this.pollEndDate = new Date(this.polldata['pollEnds']);
@@ -274,15 +280,44 @@ export class NewPollComponent {
 
 
     getListArr(){
+        // alert(this.polldata.pollOn);
+        this.apiLoader = true;
         this.listArr = [];
-        if(this.urlArr[this.polldata.pollOn]){
-            this.fetchListArr((data) =>{
-                console.log('getListArr' , data);
-                this.listArr = data;
-                this.setUpData();
-            });
+        if(this.polldata.pollOn == 'teams'){
+            // this.fetchListArr((data) =>{
+            //     console.log('getListArr' , data);
+            //     this.listArr = data;
+            //     this.setUpData();
+            // });
+            let filter = {
+                "sort": [
+                    "+name"
+                ]
+            };
+            this.TeamService.getTeamList(filter).subscribe(
+                data => {
+                    this.listArr = data.result.data;
+                    this.apiLoader = false;
+                },
+                err => {
+                    this.apiLoader = false;
+                    // let showerror = JSON.parse(err._body);
+                    // this.ErrorshowService.Showerror(showerror);
+                }
+            )
+        } else if(this.polldata.pollOn == 'clubs') {
+            this.SettingService.getLocationList().subscribe(
+                data => {
+                    this.listArr = data.result;
+                    this.apiLoader = false;
+                },
+                err =>{
+                    this.apiLoader = false;
+                }
+            )
         }
         else {
+            this.apiLoader = false;
             console.log('error, cant find the URL to get list.');
         }
     }

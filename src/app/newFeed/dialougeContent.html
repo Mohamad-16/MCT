@@ -125,9 +125,9 @@
                             <div class="form-group custom-form-style">
                                 <label>Post it to</label>
                                 <select class="form-control width30-pcnt" [(ngModel)]="feedOn" (change)="onChnageFeedOn()">
-                                    <option value="team">Teams</option>
-                                    <option value="coach">Staff</option>
-                                    <option value="club">Club</option>
+                                    <option value="teams">Teams</option>
+                                    <option value="staff">Staff</option>
+                                    <option value="clubs">Club</option>
                                 </select>
                             </div>
                         </div>
@@ -140,10 +140,20 @@
                     <p class="mtb15" *ngIf="feedOn == 'club'">Select clubs</p>
                     <div class="row height180px over-y custom_scrol" *ngIf="feedOn != 'coach'">
                         <!-- {{locationListArr|json}}-->
-                        <div class="col-md-4 mb5" *ngFor="let list of listArr">
-                            <md-checkbox mdRipple="false" [(ngModel)]="list.status" [disableRipple]="true" >{{list.name}}</md-checkbox>
+                        <div *ngIf="!apiLoader">
+                                <div class="col-md-4 mb5" *ngFor="let list of listArr">
+                                        <md-checkbox mdRipple="false" [(ngModel)]="list.status" [disableRipple]="true" >{{list.name}}</md-checkbox>
+                                    </div>
+                        </div>   
+                        <div class="text-center" *ngIf="listArr.length == 0 && !apiLoader">No records found.</div>
+                        <div class="text-center" *ngIf="apiLoader">
+                                <p class="circle">
+                                        <span class="ouro ouro3">
+                                                <span class="left"><span class="anim"></span></span>
+                                                <span class="right"><span class="anim"></span></span>
+                                              </span>
+                                  </p>
                         </div>
-                        <div class="text-center" *ngIf="listArr.length == 0">No records found.</div>
                     </div>
                 </div>
             </div>

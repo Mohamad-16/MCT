@@ -24,4 +24,11 @@ export class CalenderService {
         formData.append("file", fileDatas, fileDatas['name']);
         return this.http.post(respData.url, formData, { headers: respData.headers }).map(res => res.json())
     }   
+    saveFileUser(fileDatas:File[]) {
+        console.log('file datas',fileDatas);
+        var respData = CommonService.uploadReq('file');
+        var formData: any = new FormData();
+        formData.append("file", fileDatas, fileDatas['name']);
+        return this.http.post(respData.url+'?docType=USER', formData, { headers: respData.headers }).map(res => res.json())
+    }   
 }

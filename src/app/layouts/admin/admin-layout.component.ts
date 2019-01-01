@@ -13,6 +13,7 @@ import * as Ps from 'perfect-scrollbar';
 import { LocationService } from "../../services/locationService";
 import { LocationRefreshService } from "../../services/locationRefreshService";
 import { ChatRefreshService } from "../../services/chatRefreshService";
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-layout',
@@ -20,6 +21,7 @@ import { ChatRefreshService } from "../../services/chatRefreshService";
     styleUrls:["./admin-layout.component.scss"]
 })
 export class AdminLayoutComponent implements OnInit, OnDestroy {
+    rootUrl: string = environment.apiHost;
 
   private _router: Subscription;
   editProfilePhoto=false;
@@ -45,8 +47,10 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   @ViewChild('sidemenu') sidemenu;
   tabMode:string = 'chat';
   notificationList: any = [];
+  loginUser :any;
   constructor(private modalService: BsModalService,private router: Router, public menuItems: MenuItems, public location: Location, public translate: TranslateService,
               public locationService : LocationService, public locationRefreshService: LocationRefreshService, public chatRefreshService: ChatRefreshService) {
+                this.loginUser = JSON.parse(localStorage.getItem('profile'));
 
     const browserLang: string = translate.getBrowserLang();
        this.tempMenuArr = [];
@@ -69,6 +73,9 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     this.router.navigate(['./changePassword/', { type: 'changePassword' }]);
 
   }
+  getImageUrl(id) {
+    return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
+}
   openModal(template: TemplateRef<any>) {
     this.modalRef = this.modalService.show(template);
   }
