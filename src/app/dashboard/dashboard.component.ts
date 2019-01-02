@@ -711,9 +711,6 @@ export class DashboardComponent {
             this.getPollList(this.pollFilter);
         }
     }
-    scrollHandler() {
-        alert('hie');
-    }
     getFeedList(feedFilter) {
         this.SettingService.getFeedList(feedFilter).subscribe(
             data => {
