@@ -36,7 +36,9 @@
     </button>
     <button [md-menu-trigger-for]="user" md-icon-button class="ml-xs">
      <!-- <md-icon>person</md-icon>-->
-      <span class="headerProfileImg"><img src="../../assets/cheerTribeImages/progImg3.png"></span>
+      <span class="headerProfileImg">
+        <img  [src]="getImageUrl(loginUser.profileImage)"  onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'">
+      </span>
     </button>
     <md-menu #user="mdMenu" x-position="before">
       <button md-menu-item (click)="openModal(template)">
