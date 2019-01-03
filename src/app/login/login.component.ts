@@ -56,7 +56,7 @@ export class LoginComponent {
 
     rememberLoginFunc() {
         console.log('rememberLoginFunc');
-        var userObj = JSON.parse(localStorage.getItem('myprofile'));
+        var userObj = JSON.parse(localStorage.getItem('profile'));
         console.log('userObj', userObj);
         if (userObj && userObj.rememberLogin == 'yes') {
             this.login = {

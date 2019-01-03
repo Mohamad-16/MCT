@@ -10,6 +10,8 @@ export class TeamService {
     constructor(private http: Http) { }
 
     getTeamList(dataObj) {
+        let proObj =  JSON.parse(localStorage.getItem('profile'))
+        dataObj['tId'] = proObj.tId;
         var respData = CommonService.authReq('web/api/teams/list');
         return this.http.post(respData.url, dataObj, { headers: respData.headers }).map(res => res.json())
     }

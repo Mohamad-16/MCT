@@ -10,7 +10,8 @@ export class SettingService {
     constructor(private http: Http) { }
 
     getLocationList() {
-        var respData = CommonService.authReq('web/api/settings/locations');
+        let proObj =  JSON.parse(localStorage.getItem('profile'))
+        var respData = CommonService.authReq('web/api/settings/locations/'+proObj.tId);
         return this.http.get(respData.url, { headers: respData.headers }).map(res => res.json())
     }
     getAppUserChart(data) {
