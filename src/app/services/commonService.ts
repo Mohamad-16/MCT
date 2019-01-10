@@ -42,6 +42,14 @@ export  class CommonService {
             headers: headers
         }
     }
+    static uploadReqbasic(url:string) {
+        var headers = new Headers();
+        headers.append('authorization', 'Basic bWN0YmFzaWMxMjM0OjEyMzQ1QG1jdA==');
+        return {
+            url:  this.rootUrl + url,
+            headers: headers
+        }
+    }
   
 
 }

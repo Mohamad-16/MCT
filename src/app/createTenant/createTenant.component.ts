@@ -1,0 +1,243 @@
+import { Component, OnInit, ViewContainerRef } from '@angular/core';
+import { Router,ActivatedRoute } from '@angular/router';
+import { FormBuilder, FormGroup, Validators, FormControl, ReactiveFormsModule } from '@angular/forms';
+import { MapService } from '../services/errMapServices/errMapService';
+import { loginService } from '../services/login.service';
+import { MESSAGES } from "../services/messages/messages.services";
+import { REGEX } from "../services/regx.service";
+import { ToastsManager } from 'ng2-toastr';
+import { ErrorshowService } from '../services/error_show.service';
+import { FileReaderEvent } from "../interface/fileReader.interface";
+import { SettingService} from '../services/settingService';
+@Component({
+  selector: 'create-new-tenant',
+  templateUrl: './createTenant.component.html',
+  styleUrls: ['./createTenant.component.scss']
+})
+export class CreateTenantComponent implements OnInit {
+  createTenant: any;
+  public form: FormGroup;
+  errorMap: any;
+  showLoader = false;
+  typePassword='';
+  fileType_logo: any = ["jpg", "gif", "bmp", "png", "jpeg"];
+  clubLogo:any;
+  clubEvent:any;
+  constructor(private SettingService:SettingService,public ErrorshowService: ErrorshowService, public toastr: ToastsManager, vcr: ViewContainerRef, private fb: FormBuilder, private router: Router,private route: ActivatedRoute, public loginService: loginService) {
+    this.errorMap = new MapService();
+    this.toastr.setRootViewContainerRef(vcr);
+    this.route.params.subscribe(params => { this.typePassword = params['type']; });
+  }
+
+  ngOnInit() {
+    this.createTenant = {
+      businessName: '',
+      ABN: '',
+      businessOwnerName: '',
+      adminContact: '',
+      clubName: '',
+      clubAddress: '',
+      clubContact:'',
+      adminEmail:'',
+      pword:'',
+      Cpword:''
+    };
+
+    this.form = this.fb.group({
+      businessName:[null,Validators.compose([Validators.required])],
+      ABN:[null,Validators.compose([Validators.required])],
+      businessOwnerName:[null,Validators.compose([Validators.required])],
+      adminContact:[null,Validators.compose([Validators.required])],
+      clubName:[null,Validators.compose([Validators.required])],
+      clubAddress:[null,Validators.compose([Validators.required])],
+      clubContact:[null,Validators.compose([Validators.required])],
+      adminEmail:[null,Validators.compose([Validators.required])],
+      pword: [null, Validators.compose([Validators.required])], Cpword: [null, Validators.compose([Validators.required])]
+    });
+  }
+  createNewTenant() {
+    if (this.validateLogout(0)) {
+    
+      this.SettingService.saveFilebasic(this.clubEvent).subscribe(
+        data=>{
+          if(data.statusCode=='200') {
+            this.createTenant['clubLogoS3Id'] = data.fileKey;
+            delete this.createTenant. pword;
+            delete this.createTenant.Cpword;
+            this.loginService.createTenant(this.createTenant).subscribe(
+              data => {
+                if (data.statusCode == '200' || data.statusCode=='201') {
+                    localStorage.clear();
+                    this.toastr.success(data.statusMessage);
+                    this.router.navigate(['/home']);
+                  }
+              },
+              err => {
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror);
+              },
+            );
+          }
+        },err=>{
+          let showerror = JSON.parse(err._body);
+          this.ErrorshowService.Showerror(showerror);
+        }
+      );
+
+  
+    }
+  }
+  validateLogout(validateCode: number) {
+    var strongRegex = new RegExp("^(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#\$%\^&\*])(?=.{7,})");
+
+    if (validateCode == 0) {
+      this.errorMap = new MapService();
+    }
+    if(validateCode == 0)  {
+      if (this.createTenant.businessName == undefined
+        || this.createTenant.businessName == null
+        || this.createTenant.businessName == "") {
+          this.errorMap.put("businessName", 'Business Name is Required');
+        }  else {
+          this.errorMap.remove("businessName");
+        }
+    }
+    if(validateCode == 0)  {
+      if (this.createTenant.adminEmail == undefined
+        || this.createTenant.adminEmail == null
+        || this.createTenant.adminEmail == "") {
+          this.errorMap.put("adminEmail", 'adminEmail is Required');
+        }  else {
+          var regexp = new RegExp(REGEX.email);
+          if (!regexp.test(this.createTenant.adminEmail)) {
+              this.errorMap.put("adminEmail", MESSAGES.msg["ERR2"]);
+          } else {
+              this.errorMap.remove("adminEmail");
+          }
+        }
+    }
+    if(validateCode == 0)  {
+      if (this.createTenant.clubContact == undefined
+        || this.createTenant.clubContact == null
+        || this.createTenant.clubContact == "") {
+          this.errorMap.put("clubContact", 'clubContact is Required');
+        }  else {
+          this.errorMap.remove("clubContact");
+        }
+    }
+    if(validateCode == 0)  {
+      if (this.createTenant.clubAddress == undefined
+        || this.createTenant.clubAddress == null
+        || this.createTenant.clubAddress == "") {
+          this.errorMap.put("clubAddress", 'clubAddress is Required');
+        }  else {
+          this.errorMap.remove("clubAddress");
+        }
+    }
+    if(validateCode == 0)  {
+      if (this.clubLogo == undefined
+        || this.clubLogo == null
+        || this.clubLogo == "") {
+          this.errorMap.put("clubLogo", 'Logo  is Required');
+        }  else {
+          this.errorMap.remove("clubLogo");
+        }
+    }
+    if(validateCode == 0)  {
+      if (this.createTenant.clubName == undefined
+        || this.createTenant.clubName == null
+        || this.createTenant.clubName == "") {
+          this.errorMap.put("clubName", 'clubName is Required');
+        }  else {
+          this.errorMap.remove("clubName");
+        }
+    }
+    if(validateCode == 0)  {
+      if (this.createTenant.adminContact == undefined
+        || this.createTenant.adminContact == null
+        || this.createTenant.adminContact == "") {
+          this.errorMap.put("adminContact", 'adminContact is Required');
+        }  else {
+          this.errorMap.remove("adminContact");
+        }
+    }
+    if(validateCode == 0)  {
+      if (this.createTenant.businessOwnerName == undefined
+        || this.createTenant.businessOwnerName == null
+        || this.createTenant.businessOwnerName == "") {
+          this.errorMap.put("businessOwnerName", 'businessOwnerName is Required');
+        }  else {
+          this.errorMap.remove("businessOwnerName");
+        }
+    }
+    if(validateCode == 0)  {
+      if (this.createTenant.ABN == undefined
+        || this.createTenant.ABN == null
+        || this.createTenant.ABN == "") {
+          this.errorMap.put("ABN", 'ABN is Required');
+        }  else {
+          this.errorMap.remove("ABN");
+        }
+    }
+    // if (validateCode == 0 || validateCode == 1) {
+    //   if (this.createTenant.pword == undefined
+    //     || this.createTenant.pword == null
+    //     || this.createTenant.pword == "") {
+    //     this.errorMap.put("pwd", MESSAGES.msg["NEW_PWD"]);
+    //   } else {
+    //     var regexp = new RegExp(REGEX.password);
+    //     if (!regexp.test(this.createTenant.pword)) {
+    //       this.errorMap.put("pwd", MESSAGES.msg["InvalidPwd"]);
+    //     } else {
+    //       this.errorMap.remove("pwd");
+    //     }
+    //   }
+    // }
+
+    // if (validateCode == 0 || validateCode == 2) {
+    //   if (this.createTenant.Cpword == undefined
+    //     || this.createTenant.Cpword == null
+    //     || this.createTenant.Cpword == "") {
+    //     this.errorMap.put("rpwd", MESSAGES.msg["CONFIRM_PWD"]);
+    //   } else if (this.createTenant.pword != this.createTenant.Cpword) {
+    //     this.errorMap.put("rpwd", MESSAGES.msg["MISMATCH_PWD"]);
+    //   } else {
+    //     var regexp = new RegExp(REGEX.password);
+    //     if (!regexp.test(this.createTenant.Cpword)) {
+    //       this.errorMap.put("rpwd", MESSAGES.msg["InvalidPwd"]);
+    //     } else {
+    //       this.errorMap.remove("rpwd");
+    //     }
+    //   }
+    // }
+
+    if (this.errorMap.isEmpty()) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+  changeListner(event){
+    // alert('func');
+    if(typeof this.fileType_logo != 'undefined' && this.fileType_logo.length > 0) {
+      var ext = this.getExtension(event.target.files[0].name);
+      // alert(ext);
+      var fileType = event.target.files[0].type;
+      var fileSize = event.target.files[0].size / 1048576;
+      if(this.fileType_logo.indexOf(ext.toLowerCase())!=-1) {
+        // alert('ins')
+        var reader = new FileReader();
+        reader.onload = (e: FileReaderEvent) => {
+            console.log(e.target)
+            this.clubLogo = e.target.result;
+        };
+        reader.readAsDataURL(event.target.files[0]);
+        this.clubEvent = event.target.files[0];
+      }
+    }
+  }
+  getExtension(filename) {
+    var parts = filename.split('.');
+    return parts[parts.length - 1];
+}
+}

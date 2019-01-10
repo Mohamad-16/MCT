@@ -116,11 +116,13 @@ export class NewPollComponent {
         this.optionsArr = [
             {
                 name : '',
-                count : 0
+                count : 0,
+                choice:'---'
             },
             {
                 name : '',
-                count : 0
+                count : 0,
+                choice:'---'
             }
             // ,
             // {
@@ -150,7 +152,8 @@ export class NewPollComponent {
         var obj = {
             name : '',
             removable : true,
-            count : 0
+            count : 0,
+            choice:'---'
         };
         this.optionsArr.push(obj)
     };
@@ -256,10 +259,12 @@ export class NewPollComponent {
     }
 
     mergeDateTime(){
-        var startDate = moment(this.pollStartDate).format('YYYY-MM-DD')+'T' + this.singleToDouble(this.pollStartHour) + ':'+this.singleToDouble(this.pollStartMin);
-        var endDate = moment(this.pollEndDate).format('YYYY-MM-DD')+'T' + this.singleToDouble(this.pollEndHour) + ':'+ this.singleToDouble(this.pollEndMin);
+        var startDate = moment(this.pollStartDate).format('YYYY-MM-DD')+'T' + this.singleToDouble(this.pollStartHour) + ':'+this.singleToDouble(this.pollStartMin)+':00:000Z';
+        var endDate = moment(this.pollEndDate).format('YYYY-MM-DD')+'T' + this.singleToDouble(this.pollEndHour) + ':'+ this.singleToDouble(this.pollEndMin)+':00:000Z';
         this.polldata.pollStarts = moment(startDate).format();
         this.polldata.pollEnds = moment(endDate).format();
+        // console.log('startDAte',startDate);
+        // console.log('endDate',endDate);
         return true;
     }
 

@@ -990,8 +990,8 @@ export class DashboardComponent {
             "isAllTeam": false,
             "locations": [],
             "teamIds": [],
-            "fromDate": moment(res.pollStarts).format('YYYY-MM-DD'),
-            "toDate": moment(res.pollEnds).format('YYYY-MM-DD')
+            "fromDate": res.pollStarts,
+            "toDate":res.pollEnds
           }
           res.options.forEach(element => {
              reqObj.choices.push(element.name);
@@ -1006,7 +1006,21 @@ export class DashboardComponent {
         // this.pollListDate.unshift(res);
         console.log('final request',reqObj);
         this.SettingService.createPoll(reqObj).subscribe(
-            data=>{
+            data => {
+                reqObj.choices=[];
+                console.log('success response here');
+                reqObj['createdBy'] = [];
+                let obj = {
+                    "_id": this.loginUser.id,
+                    "firstName": this.loginUser.name.firstName,
+                    "profilePicId": this.loginUser.profileImage,
+                    "lastName": this.loginUser.name.lastName
+                }
+                res.options.forEach(element => {
+                    reqObj.choices.push(element);
+                 });
+                reqObj['createdBy'].push(obj)
+                this.pollListDate.unshift(reqObj);
                 this.toastr.success('poll created');
             },
             err=>{

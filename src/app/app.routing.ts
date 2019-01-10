@@ -125,6 +125,12 @@ export const AppRoutes: Routes = [{
   // loadChildren: './session/session.module#SessionModule'
    loadChildren: './change-password/change-password.module#ChangePasswordModule',
    canActivate: [AuthServiceCheck]
+   },
+   {
+    path: 'createTenant',
+  // loadChildren: './session/session.module#SessionModule'
+   loadChildren: './createTenant/createTenant.module#CreateTenantModule',
+  //  canActivate: [AuthServiceCheck]
    }
 ]
 }, {

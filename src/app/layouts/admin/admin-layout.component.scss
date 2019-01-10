@@ -1,9 +1,11 @@
 .chat-list-width{
   padding-left: 5px;
   padding-top: 3px;
-  height: 40px !important;
+  height: 45px !important;
   vertical-align: text-top;
   background-color:  #f7f9fc;
+  display: flex;
+  align-items: center;
   &:hover{
     background-color: #d6d8db;
     cursor: pointer;
@@ -40,4 +42,15 @@ modal-container{
   .modal-dialog{
     width: 450px !important;
   }
+}
+.text-profile {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #512DA8;
+  font-size: 20px;
+  color: #fff;
+  text-align: center;
+  /* line-height: 150px; */
+  /* margin: 7px 0; */
 }

@@ -120,6 +120,13 @@ export class SettingService {
         formData.append("file", fileDatas, fileDatas['name']);
         return this.http.post(respData.url, formData, { headers: respData.headers }).map(res => res.json())
     }   
+    saveFilebasic(fileDatas:File[]) {
+        console.log('file datas',fileDatas);
+        var respData = CommonService.uploadReqbasic('file');
+        var formData: any = new FormData();
+        formData.append("file", fileDatas, fileDatas['name']);
+        return this.http.post(respData.url, formData, { headers: respData.headers }).map(res => res.json())
+    }   
     deleteSettings(reqObj,url) {
         var respData = CommonService.authReq(url);
         return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());

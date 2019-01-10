@@ -14,5 +14,8 @@ export class TopNav {
         localStorage.clear();
         this.router.navigate(['']);
     }
+    redictTo(){
+        this.router.navigate(['/createTenant']);
+    }
 }
 

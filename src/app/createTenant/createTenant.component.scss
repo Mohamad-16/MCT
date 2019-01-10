@@ -1,0 +1,40 @@
+.blink {
+    animation: blink 2s steps(5, start) infinite;
+    -webkit-animation: blink 1s steps(5, start) infinite;
+  }
+  @keyframes blink {
+    to {
+      visibility: hidden;
+    }
+  }
+  @-webkit-keyframes blink {
+    to {
+      visibility: hidden;
+    }
+  }
+  .inputfile {
+    width: 0.1px;
+    height: 0.1px;
+    opacity: 0;
+    overflow: hidden;
+    position: absolute;
+    z-index: -1;
+  }
+  .inputfile + label {
+    font-size: 1.25em;
+    font-weight: 700;
+    color: white;
+    background-color: #dddddd;
+    display: inline-block;
+}
+
+// .inputfile:focus + label,
+// .inputfile + label:hover {
+//     background-color: red;
+// }
+.inputfile +label {
+  text-align: center;
+    padding: 9px;
+    width: 100%;
+    margin-bottom: 10px;
+}

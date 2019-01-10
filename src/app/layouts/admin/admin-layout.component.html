@@ -45,7 +45,7 @@
         <md-icon>account_box</md-icon>
         Profile
       </button>
-      <button md-menu-item  (click)="navigateComponent()" >
+      <button md-menu-item  (click)="navigateComponent('password')" >
         <md-icon>settings</md-icon>
         Change Password
       </button>
@@ -53,6 +53,10 @@
         <md-icon>notifications_off</md-icon>
         Disable notifications
       </button>-->
+      <!-- <button md-menu-item (click)="navigateComponent('create')">
+          <md-icon>account_box</md-icon>
+          Create Tenant
+        </button> -->
       <button md-menu-item (click)="signOut()">
         <md-icon>exit_to_app</md-icon>
         Sign Out
@@ -140,7 +144,8 @@
             <div class="scroll pos-rel">
               <!--coming soon...-->
               <div class="chat-list-width" *ngFor="let chat of chatList; let i = index" (click)="chatPerson(chat)">
-                <img [src]="chat.imgUrl" width="34" height="34">
+                <!-- <img [src]="chat.imgUrl" width="34" height="34"> -->
+                <div class="text-profile">{{chat.Fletter | uppercase}}</div>
                 <span class="pad10">{{chat.name}}</span>
                 <!--<span class="pad5" [ngClass]="chat.status == 'online' ? 'online-view': 'offline-view'">{{chat.status}}</span>-->
               </div>

@@ -14,7 +14,7 @@ import { LocationService } from "../../services/locationService";
 import { LocationRefreshService } from "../../services/locationRefreshService";
 import { ChatRefreshService } from "../../services/chatRefreshService";
 import { environment } from '../../../environments/environment';
-
+import { TeamService } from '../../services/team.service';
 @Component({
   selector: 'app-layout',
   templateUrl: './admin-layout.component.html',
@@ -48,10 +48,20 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   tabMode:string = 'chat';
   notificationList: any = [];
   loginUser :any;
-  constructor(private modalService: BsModalService,private router: Router, public menuItems: MenuItems, public location: Location, public translate: TranslateService,
+  filterQuery = {
+    "searchKey": "",
+    "sort": [
+        ""
+    ],
+    "pagination": {
+        "page": 0,
+        "limit": 0
+    }
+};
+  constructor(private TeamService:TeamService,private modalService: BsModalService,private router: Router, public menuItems: MenuItems, public location: Location, public translate: TranslateService,
               public locationService : LocationService, public locationRefreshService: LocationRefreshService, public chatRefreshService: ChatRefreshService) {
                 this.loginUser = JSON.parse(localStorage.getItem('profile'));
-
+    this.getTeamList();
     const browserLang: string = translate.getBrowserLang();
        this.tempMenuArr = [];
        this.tempMenuArr = this.menuItems.getAll();
@@ -69,8 +79,14 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
           this.locationsModification(message)
       })
   }
-  navigateComponent() {
-    this.router.navigate(['./changePassword/', { type: 'changePassword' }]);
+  navigateComponent(type) {
+      if(type == 'password') {
+        this.router.navigate(['./changePassword/', { type: 'changePassword' }]);
+
+      } else {
+        this.router.navigate(['./createTenant']);
+
+      }
 
   }
   getImageUrl(id) {
@@ -79,6 +95,20 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   openModal(template: TemplateRef<any>) {
     this.modalRef = this.modalService.show(template);
   }
+  getTeamList() {
+    this.TeamService.getTeamList(this.filterQuery).subscribe(
+        data => {
+            this.chatList = data.result.data;
+            this.chatList.forEach(element => {
+                    element['Fletter'] = element['name'].charAt(0);
+            });
+        },
+        err => {
+            
+        }
+    )
+  }
+
   ngOnInit(): void {
     if(localStorage.getItem('locationName')){
       this.locationName = localStorage.getItem('locationName');
@@ -132,39 +162,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
             "cDate" : "23 Feb 2017"
         }
     ]
-      this.chatList = [
-          {
-              name : "Bullets",
-              id: "A001",
-              imgUrl : "../assets/cheerTribeImages/img.png",
-              status : "online"
-          },
-          {
-              name : "Sparks",
-              id: "A001",
-              imgUrl : '../assets/cheerTribeImages/profImg2.png',
-              status : "online"
-          },
-          {
-              name : "Jewells",
-              id: "A001",
-              imgUrl: "../assets/cheerTribeImages/progImg3.png",
-              status : "online"
-          }
-          // ,
-          // {
-          //     name : "Kareem Z",
-          //     id: "A001",
-          //     imgUrl: "../assets/cheerTribeImages/progImg4.png",
-          //     status : "offline"
-          // },
-          // {
-          //     name : "Joelle Booker",
-          //     id: "A001",
-          //     imgUrl: "../assets/cheerTribeImages/progImg5.png",
-          //     status : "online"
-          // }
-      ]
+  
       this.notificationList = [
           {
               "notification": "Dizzle Michle applied an abscence request on 14 JAN 2018",

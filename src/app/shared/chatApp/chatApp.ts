@@ -17,6 +17,7 @@ export class ChatApp implements OnInit{
     headerPerson: string = "";
     subscription: Subscription;
     showChat : boolean = false;
+    initial = '';
     objValue : any;
     @Input() value;
     img: string;
@@ -93,6 +94,7 @@ ngOnInit(){
 setChatObject(mes){
         console.log(mes);
         this.headerPerson = mes.name;
+        this.initial = mes.Fletter;
         this.img=mes.imgUrl;
 }
   closeWindow($event){

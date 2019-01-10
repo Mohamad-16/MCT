@@ -2,7 +2,10 @@
     <div class="chat-main">
         <div class="chat-hedding">
             <div class="row pad10">
-            <div class="col-md-8"><img [src]="img"   height="30" width="30"> {{headerPerson}} <i class="fa fa-circle font-color-42f47d font-12" *ngIf="online"></i> <i class="fa fa-circle font-color-FFFF00 font-12" *ngIf="!online"></i></div>
+            <div class="col-md-8">
+                <!-- <img [src]="img"   height="30" width="30"> -->
+                <div class="text-profile">{{chat.initial | uppercase}}</div>
+                 {{headerPerson}} <i class="fa fa-circle font-color-42f47d font-12" *ngIf="online"></i> <i class="fa fa-circle font-color-FFFF00 font-12" *ngIf="!online"></i></div>
                 <div class="col-md-4 text-right">
                 <i class="glyphicon glyphicon-minus pad4 cursorPt" (click)="minimizeWindow()" *ngIf="showIcon"></i>
                 <i class="glyphicon glyphicon-plus pad4 cursorPt" (click)="maximizeWindow()" *ngIf="!showIcon"></i>

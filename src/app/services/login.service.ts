@@ -17,6 +17,10 @@ export class loginService {
         return this.http.post(respData.url, data, {headers: respData.headers}).map(res => res.json())
 
     }
+    createTenant(data) {
+        var respData = CommonService.noAuthReq('web/api/admin/signup');
+        return this.http.post(respData.url, data, {headers: respData.headers}).map(res => res.json())
+    }
     forgotPassword(data) {
         var respData = CommonService.noAuthReq('api/user/forgot_password');
         return this.http.post(respData.url, data, {headers: respData.headers}).map(res => res.json())

@@ -2,12 +2,12 @@
     <div class="branding1">
 
     </div>
-    <div class="search-bar" fxFlex>
+    <!-- <div class="search-bar" fxFlex>
       <form class="search-form" fxShow="false" fxShow.gt-xs>
         <md-icon>search</md-icon>
         <input type="text" placeholder="Search for athletes, coaches, events" autofocus="true" />
       </form>
-    </div>
+    </div> -->
 
     <button (click)="end.toggle()" md-icon-button class="ml-xs overflow-visible">
       <md-icon>notifications</md-icon>
@@ -26,6 +26,10 @@
       <button md-menu-item>
         <md-icon>account_box</md-icon>
         Profile
+      </button>
+      <button md-menu-item (click)="redictTo('create')">
+        <md-icon>account_box</md-icon>
+        Create Tenant
       </button>
       <button md-menu-item>
         <md-icon>notifications_off</md-icon>
