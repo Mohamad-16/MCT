@@ -455,7 +455,7 @@ export class AthleteDetailComponent {
         console.log('event',event,list);
          let req= {
             "userId": this.param.athleteId,
-            "isApprove": TranslateModule
+            "isApprove": true
           }
           this.SettingService.approveorreject(req).subscribe(
               data=>{

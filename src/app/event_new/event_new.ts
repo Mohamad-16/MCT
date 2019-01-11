@@ -537,6 +537,9 @@ export class Event_newComponent {
                 "string"
             ]
         }
+        if(reqObj.basicInfo.subType =='' ||reqObj.basicInfo.subType==undefined || reqObj.basicInfo.subType==null){
+            delete reqObj.basicInfo.subType;
+        } 
         if (this.setCoverImage && this.setDocument) {
             this.SettingService.saveFile(this.coverImage).subscribe(
                 dataimg => {
