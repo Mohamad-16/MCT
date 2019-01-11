@@ -106,7 +106,7 @@ export class CreateTenantComponent implements OnInit {
       if (this.createTenant.adminEmail == undefined
         || this.createTenant.adminEmail == null
         || this.createTenant.adminEmail == "") {
-          this.errorMap.put("adminEmail", 'adminEmail is Required');
+          this.errorMap.put("adminEmail", 'Admin Email is Required');
         }  else {
           var regexp = new RegExp(REGEX.email);
           if (!regexp.test(this.createTenant.adminEmail)) {
@@ -120,7 +120,7 @@ export class CreateTenantComponent implements OnInit {
       if (this.createTenant.clubContact == undefined
         || this.createTenant.clubContact == null
         || this.createTenant.clubContact == "") {
-          this.errorMap.put("clubContact", 'clubContact is Required');
+          this.errorMap.put("clubContact", 'Club Contact is Required');
         }  else {
           this.errorMap.remove("clubContact");
         }
@@ -129,7 +129,7 @@ export class CreateTenantComponent implements OnInit {
       if (this.createTenant.clubAddress == undefined
         || this.createTenant.clubAddress == null
         || this.createTenant.clubAddress == "") {
-          this.errorMap.put("clubAddress", 'clubAddress is Required');
+          this.errorMap.put("clubAddress", 'Club Address is Required');
         }  else {
           this.errorMap.remove("clubAddress");
         }
@@ -147,7 +147,7 @@ export class CreateTenantComponent implements OnInit {
       if (this.createTenant.clubName == undefined
         || this.createTenant.clubName == null
         || this.createTenant.clubName == "") {
-          this.errorMap.put("clubName", 'clubName is Required');
+          this.errorMap.put("clubName", 'Club Name is Required');
         }  else {
           this.errorMap.remove("clubName");
         }
@@ -156,7 +156,7 @@ export class CreateTenantComponent implements OnInit {
       if (this.createTenant.adminContact == undefined
         || this.createTenant.adminContact == null
         || this.createTenant.adminContact == "") {
-          this.errorMap.put("adminContact", 'adminContact is Required');
+          this.errorMap.put("adminContact", 'Admin Contact is Required');
         }  else {
           this.errorMap.remove("adminContact");
         }
@@ -165,7 +165,7 @@ export class CreateTenantComponent implements OnInit {
       if (this.createTenant.businessOwnerName == undefined
         || this.createTenant.businessOwnerName == null
         || this.createTenant.businessOwnerName == "") {
-          this.errorMap.put("businessOwnerName", 'businessOwnerName is Required');
+          this.errorMap.put("businessOwnerName", 'Business Owner Name is Required');
         }  else {
           this.errorMap.remove("businessOwnerName");
         }

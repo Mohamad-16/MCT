@@ -4,32 +4,33 @@ import { RouterModule } from '@angular/router';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpModule, Http } from '@angular/http';
-import {CoreModule} from 'app/core.module';
+import { CoreModule } from 'app/core.module';
 import { ModalModule } from 'ngx-bootstrap/modal';
 import { TranslateModule, TranslateLoader, TranslateStaticLoader } from 'ng2-translate/ng2-translate';
-import { MaterialModule , MdSelectModule, MdRadioModule, MdCheckboxModule} from '@angular/material';
+import { MaterialModule, MdSelectModule, MdRadioModule, MdCheckboxModule } from '@angular/material';
 import { FlexLayoutModule } from '@angular/flex-layout';
-import{ ToastModule} from 'ng2-toastr/ng2-toastr';
-import {ToastOptions} from 'ng2-toastr';
+import { ToastModule } from 'ng2-toastr/ng2-toastr';
+import { ToastOptions } from 'ng2-toastr';
 import { AppRoutes } from './app.routing';
 import { AppComponent } from './app.component';
 import { AdminLayoutComponent } from './layouts/admin/admin-layout.component';
 import { AuthLayoutComponent } from './layouts/auth/auth-layout.component';
 import { SharedModule } from './shared/shared.module';
-import {TopNav} from './topNav/topNav';
+import { TopNav } from './topNav/topNav';
 import { CalendarModule, CalendarDateFormatter } from 'angular-calendar';
 // services.
-import {AuthServiceCheck} from './services/authService';
-import {SharedDataService} from './services/sharedDataService';
-import { LocationService} from "./services/locationService";
-import { LocationRefreshService} from './services/locationRefreshService';
+import { AuthServiceCheck } from './services/authService';
+import { SharedDataService } from './services/sharedDataService';
+import { LocationService } from "./services/locationService";
+import { LocationRefreshService } from './services/locationRefreshService';
 // import { ChatRefreshService } from "./services/chatRefreshService";
-import {ChatRefreshService} from "./services/chatRefreshService";
+import { ChatRefreshService } from "./services/chatRefreshService";
 import { loginService } from "./services/login.service";
 import { SettingService } from './services/settingService';
 import { CalenderService } from './services/calenderService';
 import { TeamService } from './services/team.service';
 import { ErrorshowService } from './services/error_show.service';
+import { VerificationService } from './services/verification.service';
 export function createTranslateLoader(http: Http) {
   return new TranslateStaticLoader(http, './assets/i18n', '.json');
 }
@@ -64,25 +65,26 @@ export class CustomOption extends ToastOptions {
     MdSelectModule,
     FlexLayoutModule,
     MdRadioModule,
-      MdCheckboxModule,
-      CoreModule.forRoot(),
-      CalendarModule.forRoot(),
-      ToastModule.forRoot()
+    MdCheckboxModule,
+    CoreModule.forRoot(),
+    CalendarModule.forRoot(),
+    ToastModule.forRoot()
   ],
   providers: [
-      AuthServiceCheck,
-      SharedDataService,
-      LocationService,
-      LocationRefreshService,
-      ChatRefreshService,
-      loginService,
-      ErrorshowService,
-      SettingService,
-      CalenderService,
-      TeamService,
-      {provide: ToastOptions, useClass: CustomOption},
+    AuthServiceCheck,
+    SharedDataService,
+    LocationService,
+    LocationRefreshService,
+    ChatRefreshService,
+    loginService,
+    ErrorshowService,
+    SettingService,
+    CalenderService,
+    TeamService,
+    VerificationService,
+    { provide: ToastOptions, useClass: CustomOption },
   ],
-  entryComponents: [ ],
+  entryComponents: [],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
