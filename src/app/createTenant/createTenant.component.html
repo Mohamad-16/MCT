@@ -8,7 +8,7 @@
                         <form (ngSubmit)="createNewTenant()" class="mt75" novalidate>
                             <div class="text-xs-center">
                                 <img src="../../assets/cheerTribeImages/cheerTribeLogo2.png">
-                                <p class="logintext mtb15">Create New Tenant.
+                                <p class="logintext mtb15">Create Business Account
                                     <!-- <span mdTooltip="The password must be in the following combination.  Minimum Seven characters with 1 number, 1 uppercase, 1 special character."
                                         [mdTooltipPosition]="'above'">
                                         <i class="fa fa-info-circle blink"></i>
@@ -21,7 +21,7 @@
                                 </div>
                                             <div class="col-xs-12 pb-5">
                                                     <input type="file" name="file" id="file" class="inputfile" (change)="changeListner($event)" />
-                                                    <label for="file">Choose a file</label>
+                                                    <label for="file">Upload Logo</label>
                                                     <span class="text-danger" *ngIf="errorMap.get('clubLogo')!=null">{{errorMap.get('clubLogo')}}</span>
 
                                             </div>
@@ -108,7 +108,7 @@
                             </div>
                             <div class="row">
                                 <div class="col-xs-12 mt25">
-                                    <input type="submit" value="Create Tenant" class="btn btn-block btn-accent btnLoginOut ptb10" />
+                                    <input type="submit" value="Sign Up" class="btn btn-block btn-accent btnLoginOut ptb10" />
                                 </div>
                             </div>
                         </form>
