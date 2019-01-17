@@ -16,13 +16,18 @@ import { SettingService} from '../services/settingService';
 })
 export class CreateTenantComponent implements OnInit {
   createTenant: any;
-  public form: FormGroup;
+  public createTenenetForm: FormGroup;
+  public verificationForm: FormGroup;
   errorMap: any;
   showLoader = false;
   typePassword='';
   fileType_logo: any = ["jpg", "gif", "bmp", "png", "jpeg"];
   clubLogo:any;
   clubEvent:any;
+  isTenentCreated: boolean = false;
+  adminContact: number= 234;
+  verfification: any;
+  sendOtpProcessing: boolean=false;
   constructor(private SettingService:SettingService,public ErrorshowService: ErrorshowService, public toastr: ToastsManager, vcr: ViewContainerRef, private fb: FormBuilder, private router: Router,private route: ActivatedRoute, public loginService: loginService) {
     this.errorMap = new MapService();
     this.toastr.setRootViewContainerRef(vcr);
@@ -43,7 +48,11 @@ export class CreateTenantComponent implements OnInit {
       Cpword:''
     };
 
-    this.form = this.fb.group({
+    this.verfification = {
+      verificationCode: ''
+    };
+
+    this.createTenenetForm = this.fb.group({
       businessName:[null,Validators.compose([Validators.required])],
       ABN:[null,Validators.compose([Validators.required])],
       businessOwnerName:[null,Validators.compose([Validators.required])],
@@ -54,6 +63,10 @@ export class CreateTenantComponent implements OnInit {
       adminEmail:[null,Validators.compose([Validators.required])],
       pword: [null, Validators.compose([Validators.required])], Cpword: [null, Validators.compose([Validators.required])]
     });
+
+    this.verificationForm = this.fb.group({
+      verricationCode:[null,Validators.compose([Validators.required])],
+    })
   }
   createNewTenant() {
     if (this.validateLogout(0)) {
@@ -69,7 +82,9 @@ export class CreateTenantComponent implements OnInit {
                 if (data.statusCode == '200' || data.statusCode=='201') {
                     localStorage.clear();
                     this.toastr.success(data.statusMessage);
-                    this.router.navigate(['/home']);
+                    this.isTenentCreated=true;
+                    this.adminContact = this.createTenant.adminContact = 234;
+                    //this.router.navigate(['/home']);
                   }
               },
               err => {
@@ -87,6 +102,46 @@ export class CreateTenantComponent implements OnInit {
   
     }
   }
+
+  skipOtp(): void {
+    this.router.navigate(['/login']);
+  }
+  //verify mobile verification code
+  verifyOtp(verificationCode): void {
+    if (this.validateLogout(1)) {
+      let reqObj = {
+        "type": "mobileno",
+        "email": this.createTenant.adminEmail,
+        "verificationCode": verificationCode
+      };
+      
+      this.loginService.verfifyOtp(reqObj).subscribe(data => {
+        this.toastr.success(data.result);
+      }, err => {
+        let showerror = JSON.parse(err._body);
+        this.ErrorshowService.Showerror(showerror);
+      })
+    }
+  }
+  //resend or send OTP
+  sendOtp(): void {
+    this.sendOtpProcessing=true;
+    let reqObj = {
+      "type": "mobileno",
+      "email": this.createTenant.adminEmail
+    };
+
+    this.loginService.resendVerification(reqObj).subscribe(data => {
+      this.toastr.success(data.result);
+    }, err => {
+      let showerror = JSON.parse(err._body);
+      this.ErrorshowService.Showerror(showerror);
+    })
+    setTimeout(() => {
+      this.sendOtpProcessing=false;
+    }, 5000);
+  }
+
   validateLogout(validateCode: number) {
     var strongRegex = new RegExp("^(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#\$%\^&\*])(?=.{7,})");
 
@@ -210,6 +265,16 @@ export class CreateTenantComponent implements OnInit {
     //     }
     //   }
     // }
+
+    if (validateCode==1) {
+      if (this.verfification.verificationCode == undefined
+        || this.verfification.verificationCode == null
+        || this.verfification.verificationCode == "") {
+          this.errorMap.put("verificationCode", 'Verification code is Required');
+        }  else {
+          this.errorMap.remove("verificationCode");
+        }
+    }
 
     if (this.errorMap.isEmpty()) {
       return true;

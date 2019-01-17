@@ -25,6 +25,14 @@ export class loginService {
         var respData = CommonService.noAuthReq('api/user/forgot_password');
         return this.http.post(respData.url, data, {headers: respData.headers}).map(res => res.json())
     }
+    verfifyOtp(data) {
+        var respData = CommonService.noAuthReq('web/api/verify_admin_details');        
+        return this.http.post(respData.url, data, {headers: respData.headers}).map(res => res.json())
+    }
+    resendVerification(data) {
+        var respData = CommonService.noAuthReq('web/api/resend_verfication');        
+        return this.http.post(respData.url, data, {headers: respData.headers}).map(res => res.json())
+    }
     logoutService() {
         // var respData = CommonService.noAuthReq('web/api/admin/login');
         // return this.http.post(respData.url, data, {headers: respData.headers}).map(res => res.json())
