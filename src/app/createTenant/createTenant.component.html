@@ -5,7 +5,7 @@
                 <!-- <loader [loaderStatus]="false"></loader> -->
                 <md-card>
                     <md-card-content>
-                        <form (ngSubmit)="createNewTenant()" class="mt75" novalidate>
+                        <form (ngSubmit)="createNewTenant()" class="mt75" novalidate *ngIf="!isTenentCreated">
                             <div class="text-xs-center">
                                 <img src="../../assets/cheerTribeImages/cheerTribeLogo2.png">
                                 <p class="logintext mtb15">Create Business Account
@@ -110,6 +110,28 @@
                                 <div class="col-xs-12 mt25">
                                     <input type="submit" value="Sign Up" class="btn btn-block btn-accent btnLoginOut ptb10" />
                                 </div>
+                            </div>
+                        </form>
+                        <form (ngSubmit)="verifyOtp(verfification.verificationCode)" class="mt75" *ngIf="isTenentCreated" novalidate>
+                            <div class="text-xs-center">
+                                <img src="../../assets/cheerTribeImages/cheerTribeLogo2.png">
+                                <p class="logintext mtb15">Verify Your Mobile Number</p>
+                            </div>
+                            <div class="col-xs-12">
+                                <div class="form-group">
+                                    <input type="text" [(ngModel)]="verfification.verificationCode"  name="verificationCode" class="form-control dark_input height45px"
+                                        placeholder="Enter OTP" required/>
+                                        <span class="text-danger" *ngIf="errorMap.get('verificationCode')!=null">{{errorMap.get('verificationCode')}}</span>
+                                </div>
+                            </div>
+                            <div class="row"  style="text-align: center">
+                                <div class="col-xs-12">
+                                    <button type="button" (click)="skipOtp()" class="exportBtn">Skip</button>
+                                    <button type="submit" class="exportBtn">Verify OTP</button>
+                                </div>
+                            </div>
+                            <div class="row"  style="margin: 10px">
+                                <p class="text-xs-center">Not received OTP? <a [ngClass]="sendOtpProcessing? 'disable-otp': 'send-otp'" (click)="!sendOtpProcessing && sendOtp()"disabled="true">Resend</a></p>
                             </div>
                         </form>
                     </md-card-content>
