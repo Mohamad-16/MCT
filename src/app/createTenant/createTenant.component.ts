@@ -117,6 +117,7 @@ export class CreateTenantComponent implements OnInit {
       
       this.loginService.verfifyOtp(reqObj).subscribe(data => {
         this.toastr.success(data.result);
+        this.router.navigate(['/login']);
       }, err => {
         let showerror = JSON.parse(err._body);
         this.ErrorshowService.Showerror(showerror);
