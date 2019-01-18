@@ -25,7 +25,7 @@ export class CreateTenantComponent implements OnInit {
   clubLogo:any;
   clubEvent:any;
   isTenentCreated: boolean = false;
-  adminContact: number= 234;
+  adminContact: number;
   verfification: any;
   sendOtpProcessing: boolean=false;
   constructor(private SettingService:SettingService,public ErrorshowService: ErrorshowService, public toastr: ToastsManager, vcr: ViewContainerRef, private fb: FormBuilder, private router: Router,private route: ActivatedRoute, public loginService: loginService) {
@@ -83,7 +83,7 @@ export class CreateTenantComponent implements OnInit {
                     localStorage.clear();
                     this.toastr.success(data.statusMessage);
                     this.isTenentCreated=true;
-                    this.adminContact = this.createTenant.adminContact = 234;
+                    this.adminContact = this.createTenant.adminContact;
                     //this.router.navigate(['/home']);
                   }
               },
@@ -173,11 +173,14 @@ export class CreateTenantComponent implements OnInit {
         }
     }
     if(validateCode == 0)  {
+      let contactRegex = /^\({0,1}((0|\+61)(2|4|3|7|8)){0,1}\){0,1}(\ |-){0,1}[0-9]{2}(\ |-){0,1}[0-9]{2}(\ |-){0,1}[0-9]{1}(\ |-){0,1}[0-9]{3}$/;
       if (this.createTenant.clubContact == undefined
         || this.createTenant.clubContact == null
         || this.createTenant.clubContact == "") {
           this.errorMap.put("clubContact", 'Club Contact is Required');
-        }  else {
+        } else if(!contactRegex.test(this.createTenant.clubContact)) {
+          this.errorMap.put("clubContact", 'Contact number format +61 *** *** ***/0 *** *** ***');
+        } else {
           this.errorMap.remove("clubContact");
         }
     }
@@ -209,11 +212,14 @@ export class CreateTenantComponent implements OnInit {
         }
     }
     if(validateCode == 0)  {
+      let contactRegex = /^\({0,1}((0|\+61)(4)){0,1}\){0,1}(\ |-){0,1}[0-9]{2}(\ |-){0,1}[0-9]{2}(\ |-){0,1}[0-9]{1}(\ |-){0,1}[0-9]{3}$/;
       if (this.createTenant.adminContact == undefined
         || this.createTenant.adminContact == null
         || this.createTenant.adminContact == "") {
           this.errorMap.put("adminContact", 'Admin Contact is Required');
-        }  else {
+        } else if(!contactRegex.test(this.createTenant.adminContact)) {
+          this.errorMap.put("adminContact", 'Mobile number format should be +61 4** *** ***/0 4** *** ***');
+        } else {
           this.errorMap.remove("adminContact");
         }
     }
