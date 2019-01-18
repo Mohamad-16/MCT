@@ -28,12 +28,15 @@ export class CreateTenantComponent implements OnInit {
   adminContact: number;
   verfification: any;
   sendOtpProcessing: boolean=false;
+  messages: any = {
+    tenentCreationMsg: `Thank you for signing your club up to my Cheer Tribe. Your account will be approved within 48 hours. 
+    Once it has been approved, you will receive an email to let you know your account is ready to go, so keep an eye out!`
+  };
   constructor(private SettingService:SettingService,public ErrorshowService: ErrorshowService, public toastr: ToastsManager, vcr: ViewContainerRef, private fb: FormBuilder, private router: Router,private route: ActivatedRoute, public loginService: loginService) {
     this.errorMap = new MapService();
     this.toastr.setRootViewContainerRef(vcr);
     this.route.params.subscribe(params => { this.typePassword = params['type']; });
   }
-
   ngOnInit() {
     this.createTenant = {
       businessName: '',
@@ -68,6 +71,8 @@ export class CreateTenantComponent implements OnInit {
       verricationCode:[null,Validators.compose([Validators.required])],
     })
   }
+  
+  
   createNewTenant() {
     if (this.validateLogout(0)) {
     

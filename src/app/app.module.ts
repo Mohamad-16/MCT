@@ -35,10 +35,10 @@ export function createTranslateLoader(http: Http) {
   return new TranslateStaticLoader(http, './assets/i18n', '.json');
 }
 export class CustomOption extends ToastOptions {
-  animate = 'flyRight'; // you can override any options available
+  //animate = 'flyRight'; // you can override any options available
   newestOnTop = false;
   showCloseButton = true;
-  positionClass = 'toast-bottom-right';
+  positionClass = 'toast-top-center';
   toastLife = 3000;
 }
 @NgModule({

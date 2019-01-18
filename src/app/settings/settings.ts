@@ -1373,7 +1373,7 @@ export class SettingComponent {
     saveDocument() {
         var reqDoc=[];
         let incr= 0;
-        console.log('thisrowlistdocmusic',this.rowList_musicDoc);
+        console.log('save doc',this.rowList_musicDoc);
         this.rowList_musicDoc.forEach((fileobj,item,Array) => {
             incr++;
             this.SettingService.saveFile(fileobj.fileEvent).subscribe(
@@ -1592,21 +1592,21 @@ export class SettingComponent {
             this.closeRightNav();
         }
         else {
-            console.log('this.category_datas', this.category_datas);
-            console.log(this.category_datas);
+            //console.log('this.category_datas', this.category_datas);
+            //console.log(this.category_datas.subCategories);
             this.rows[this.cIndex] = this.category_datas;
-            console.log(this.rows);
+            //console.log(this.rows);
             this.updateMainTable();
             let reqObj = {
                 "catId": this.category_datas.id,
                 "name": this.category_datas.name,
                 "subCategoriesIdsToDelete": this.removeCategoaryList,
-                "subCategoriesAddOrEdit": this.category_datas.subClasses
+                "subCategoriesAddOrEdit": this.category_datas.subCategories
             };
             this.SettingService.updateCalenderSetting(reqObj).subscribe(
                 data => {
                     if (data.statusCode == 200) {
-                        this.snackBar.open(MESSAGES.msg["class_updated"], '', {
+                        this.snackBar.open(MESSAGES.msg["class_upda ted"], '', {
                             duration: 1500
                         });
                         this.closeRightNav();
