@@ -1016,10 +1016,10 @@ export class SettingComponent {
      */
     fileUpload1(res) {
         console.log('res', res.target.files[0].size);
-        console.log('res', res.target.files[0].size<=5242880);
+        console.log('res', res.target.files[0].size<=2e+7);
         var obj;
         if(this.selectedTabIndx == 2) {
-            if(res.target.files[0].size<=5242880) {
+            if(res.target.files[0].size<=2e+7) {
                 console.log('check file size',res.target.files[0].size)
                 obj = {
                     fileName: res.target.files[0].name,
@@ -1031,20 +1031,28 @@ export class SettingComponent {
                 this.rowList_musicDoc.push(obj)
 
             } else {
-                this.snackBar.open('File size not allowed to morethan 5 MB', '', {
+                this.ErrorshowService.Showerror({error: 'Please upload file size below 20Mb'});
+                this.snackBar.open('File size exceeds the limit', '', {
                     duration: 1500
                 });
             }
             
         } else {
-            obj = {
-                fileName: res.target.files[0].name,
-                fileEvent:res.target.files[0],
-                cDate: new Date(),
-                setindex: this.rowList_musicDoc.length + 1,
-                sharedStatus:false
+            if(res.target.files[0].size<=2e+7) {
+                obj = {
+                    fileName: res.target.files[0].name,
+                    fileEvent:res.target.files[0],
+                    cDate: new Date(),
+                    setindex: this.rowList_musicDoc.length + 1,
+                    sharedStatus:false
+                }
+                this.rowList_musicDoc.push(obj)
+            } else {
+                this.ErrorshowService.Showerror({error: 'Please upload file size below 20Mb'});
+                this.snackBar.open('File size exceeds the limit', '', {
+                    duration: 1500
+                });
             }
-            this.rowList_musicDoc.push(obj)
         }
        
         //rowList_musicDoc
@@ -1285,6 +1293,23 @@ export class SettingComponent {
         console.log(floor);
         this.location_datas.floors = floor;
     }
+
+    formEditLocation() {
+        this.location_datas.updatingFloors = [];
+        this.location_datas.newFloors = [];
+
+        _.each(this.location_datas.floors, (floor) => {
+            if (floor && floor['id']) {
+                this.location_datas.updatingFloors.push(
+                    {
+                        id: floor['id'],
+                        name: floor['name']
+                });
+            } else {
+                this.location_datas.newFloors.push(floor['name'])
+            }
+        })        
+    }
     saveLoaction() {
         //console.log('this.cIndex', this.cIndex, typeof this.cIndex);
 
@@ -1318,6 +1343,7 @@ export class SettingComponent {
             if (this.deleteIds.length > 0) {
                 this.location_datas['deletingdFloors'] = this.deleteIds;
             }
+            this.formEditLocation();
             this.SettingService.updateLocation(this.location_datas).subscribe(
                 data => {
                     if (data.statusCode == 200) {
@@ -1778,6 +1804,9 @@ export class SettingComponent {
             if (!this.location_datas['name'] || this.location_datas['name'] == '') {
                 this.errorMap.put("locationName", MESSAGES.msg["ERR5"]);
             }
+            if (!this.location_datas || this.location_datas.floors) {
+                this.errorMap.put("locationName", MESSAGES.msg["Floor_required"]);
+            }
         }
         // if (this.selectedTabIndx== 0) {
         //     alert(this.location_datas.floors.length);
@@ -1997,7 +2026,8 @@ export class SettingComponent {
     newFloor() {
         this.location_datas.floors.push({
             name: "",
-            optional: true
+            optional: true,
+            isCreating: true
         })
     }
     removeFloor(floors, indx) {

@@ -123,7 +123,7 @@
                                     <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="fileTypes_doc">
                                         <button class="font-13 btn-primaryClr btn-basic mtb13 ptb5  plr25 mlr15">+ Upload Files</button>
                                     </fileUpload1>
-                                    <p class="clr-00-Opcty5 font-13 pl15">Only in the format of PDF, DOC and less than 5mb.</p>
+                                    <p class="clr-00-Opcty5 font-13 pl15">Only in the format of PDF, DOC and less than 20mb.</p>
                                     <p class="text-danger dis-block pl15 pt10" *ngIf="errorMap.get('emptyArr')!=null">{{errorMap.get('emptyArr')}}</p>
                                 </div>
                                 <div class="row" *ngFor="let mList of rowList_musicDoc; let i = index">
@@ -674,7 +674,7 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12 brdr-top-ccc-1 mtb15">
-                                <p class="mtb15">Privacy Policy</p>
+                                <p class="mtb15"> Code of Conduct</p>
                                 <quill-editor [(ngModel)]="editor_privacyPolicy"
                                               [options]="editorOptions"
                                               (blur)="onEditorBlured($event)"
