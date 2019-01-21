@@ -8,7 +8,7 @@
     "build": "ng build",
     "build:qa": "ng build --env=qa",
     "build:stage": "ng build --env=stage",
-    "build:prod": "ng build --prod --env=prod",
+    "build:prod": "ng build --env=prod",
     "test": "ng test",
     "lint": "ng lint",
     "e2e": "ng e2e"

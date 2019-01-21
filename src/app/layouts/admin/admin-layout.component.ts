@@ -16,6 +16,7 @@ import { LocationRefreshService } from "../../services/locationRefreshService";
 import { ChatRefreshService } from "../../services/chatRefreshService";
 import { environment } from '../../../environments/environment';
 import { TeamService } from '../../services/team.service';
+
 @Component({
   selector: 'app-layout',
   templateUrl: './admin-layout.component.html',
@@ -60,8 +61,9 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
         "limit": 0
     }
 };
-  constructor(private SettingService:SettingService,private TeamService:TeamService,private modalService: BsModalService,private router: Router, public menuItems: MenuItems, public location: Location, public translate: TranslateService,
-              public locationService : LocationService, public locationRefreshService: LocationRefreshService, public chatRefreshService: ChatRefreshService) {
+
+  constructor(private TeamService:TeamService,private modalService: BsModalService,private router: Router, public menuItems: MenuItems, public location: Location, public translate: TranslateService,
+              public locationService : LocationService, public locationRefreshService: LocationRefreshService, public chatRefreshService: ChatRefreshService, private SettingService: SettingService) {
                 this.loginUser = JSON.parse(localStorage.getItem('profile'));
     this.getTeamList();
     const browserLang: string = translate.getBrowserLang();
@@ -76,8 +78,8 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
       });
       if(!localStorage.getItem('locationName')) {
           localStorage.setItem('locationName', this.locationName);
-      }
-      this.subscription = this.locationService.getResult().subscribe(message=>{
+      }                                                                                                                                                                                                                     
+      this.subscription = this.locationService.getResult().subscribe(message=>{  
           this.locationsModification(message)
       })
   }
@@ -162,7 +164,19 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
         Ps.update(elemContent);
       }
     });
-    // this.locations = []
+
+    /*this.locations = [
+        {
+            "id" : "L001",
+            "name" : "Mornington Club",
+            "cDate" : "12 Jan 2017"
+        },
+        {
+            "id" : "L002",
+            "name" : "Bayswater Club",
+            "cDate" : "23 Feb 2017"
+        }
+    ]*/
   
       this.notificationList = [
           {
@@ -202,6 +216,8 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
               "createdDate": "27 NOV 2017"
           }
       ]
+
+      this.getLocationList()
   }
 chatPerson(chat){
    // console.log(chat);
@@ -267,6 +283,15 @@ chatPerson(chat){
     localStorage.clear();
     this.router.navigate(['']);
   }
+
+  getLocationList(): void {
+    this.SettingService.getLocationList().subscribe(data => {
+        this.locations = data.result;
+    }, err => {
+        //handle error
+    })
+  }
+
   changeLocation(changedLocactionName: any){
     //location.reload();
       this.locationRefreshService.sendMessage({text:"Refresh"});
