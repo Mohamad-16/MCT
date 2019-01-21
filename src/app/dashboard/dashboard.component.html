@@ -114,72 +114,13 @@
                                                     </li>
                                                 </ul>
                                             </div>
-                                            <!--<div class="col-md-4 text-center ptb15">
-                                                <p class="clr-00-8 font-13">App users</p>
-                                                <canvas height="200" baseChart class="chart"
-                                                        [data]="appUsersChartData"
-                                                        [labels]="appUsersChartLabels"
-                                                        [options]="doughnutOptions"
-                                                        [colors]="appUsersChartColors"
-                                                        [chartType]="doughnutChartType">
-
-                                                </canvas>
-                                            </div>
-                                            <div class="col-md-4 col-md-offset-2 text-center ptb15">
-                                                <p class="clr-00-8 font-13 ">Athlete Age </p>
-                                                <canvas height="200" baseChart class="chart"
-                                                        [data]="activNInactivChartData"
-                                                        [labels]="activNInactivChartLabels"
-                                                        [options]="doughnutOptions"
-                                                        [colors]="activNInactivChartColors"
-                                                        [chartType]="doughnutChartType">
-
-                                                </canvas>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="dis-table text-center pb15">
-                                                    <div class="dis-table-cell plr10">
-                                                        <span class="clr-blck-opcty087 font-13 font-w-300 text-trans-upper">Athletes</span>
-                                                        <span class="dis-block chart-label-green font-20 font-w-500" >120</span>
-                                                    </div>
-                                                    <div class="dis-table-cell plr10">
-                                                        <span class="clr-blck-opcty087 font-13 font-w-300 text-trans-upper">Coaches</span>
-                                                        <span class="dis-block chart-label-meroun font-20 font-w-500">23</span>
-                                                    </div>
-                                                    <div class="dis-table-cell plr10">
-                                                        <span class="clr-blck-opcty087 font-13 font-w-300 text-trans-upper">Receptionist</span>
-                                                        <span class="dis-block chart-label-violet font-20 font-w-500">02</span>
-                                                    </div>
-                                                </div>
-
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="dis-table text-center pb15">
-                                                    <div class="dis-table-cell plr10">
-                                                        <span class="clr-blck-opcty087 font-13 font-w-300 text-trans-upper">Age 2-7</span>
-                                                        <span class="dis-block chart-label-violet font-20 font-w-500" >7</span>
-                                                    </div>
-                                                    <div class="dis-table-cell plr10">
-                                                        <span class="clr-blck-opcty087 font-13 font-w-300 text-trans-upper">Age 8-12 </span>
-                                                        <span class="dis-block chart-lightGreen font-20 font-w-500">23</span>
-                                                    </div>
-                                                    <div class="dis-table-cell plr10">
-                                                        <span class="clr-blck-opcty087 font-13 font-w-300 text-trans-upper">Age 13-17 </span>
-                                                        <span class="dis-block font-20 font-w-500 chart-yellow">71</span>
-                                                    </div>
-                                                    <div class="dis-table-cell plr10">
-                                                        <span class="clr-blck-opcty087 font-13 font-w-300 text-trans-upper">Age 18+ </span>
-                                                        <span class="dis-block font-20 font-w-500 chart-orange">19</span>
-                                                    </div>
-                                                </div>
-                                            </div>-->
                                         </div>
                                         <div class="row chart-overallstatic">
                                             <div class="col-md-6 ptb15">
                                                 <div class="row">
                                                     <div class="col-md-7 text-center">
-                                                        <p class="clr-00-8 font-13">App users</p>
-                                                        <canvas height="200" baseChart class="chart"
+                                                        <p class="clr-00-8 font-13">App users </p>
+                                                        <canvas *ngIf="!appChartisEmpty" height="200" baseChart class="chart"
                                                                 [data]="appUsersChartData"
                                                                 [labels]="appUsersChartLabels"
                                                                 [options]="doughnutOptions"
@@ -187,31 +128,14 @@
                                                                 [chartType]="doughnutChartType">
 
                                                         </canvas>
+                                                        <div *ngIf="appChartisEmpty">
+                                                            <p>No Data Available</p>
+                                                        </div>
                                                     </div>
-                                                    <div class="col-md-5 mt30">
-                                                       <!-- <p class="">
-                                                            <span class="clr-blck-opcty087 font-13 font-w-300 text-trans-upper">Athletes</span>
-                                                            <span class="dis-block chart-label-green font-20 font-w-500" >120</span>
-                                                        </p>
-                                                        <p class="">
-                                                            <span class="clr-blck-opcty087 font-13 font-w-300 text-trans-upper">Coaches</span>
-                                                            <span class="dis-block chart-label-meroun font-20 font-w-500">23</span>
-                                                        </p>
-                                                        <p class="">
-                                                            <span class="clr-blck-opcty087 font-13 font-w-300 text-trans-upper">Receptionist</span>
-                                                            <span class="dis-block chart-label-violet font-20 font-w-500">02</span>
-                                                        </p>-->
-                                                        <div class="dis-flex align-center pb10">
-                                                            <div class=" height11px width11px chart-bg-blue pull-left brdr-rds-50"></div>
-                                                            <span class="font-13 font-w-300 pl10 " >Athletes</span>
-                                                        </div>
-                                                        <div class="dis-flex align-center pb10">
-                                                            <div class="height11px width11px chart-bg-pink pull-left brdr-rds-50"></div>
-                                                            <span class="font-13 font-w-300 pl10" >Staff</span>
-                                                        </div>
-                                                        <div class="dis-flex align-center pb10">
-                                                            <div class="dis-inline height11px width11px chart-bg-violet pull-left brdr-rds-50"></div>
-                                                            <span class="font-13 font-w-300 pl10" >Receptionist</span>
+                                                    <div class="col-md-5 mt30"> 
+                                                        <div class="dis-flex align-center pb10" *ngFor="let obj of appUsersChartLabels; let ind = index">
+                                                            <div class=" height11px width11px  pull-left brdr-rds-50" [ngStyle]="{'background-color': appUsersChartColors[0].backgroundColor[ind]}"></div>
+                                                            <span class="font-13 font-w-300 pl10 " >{{obj}}</span>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -220,7 +144,7 @@
                                                 <div class="row">
                                                     <div class="col-md-7 text-center">
                                                         <p class="clr-00-8 font-13 ">Athlete Age </p>
-                                                        <canvas height="200" baseChart class="chart"
+                                                        <canvas *ngIf="!ageChartisEmpty" height="200" baseChart class="chart"
                                                                 [data]="activNInactivChartData"
                                                                 [labels]="activNInactivChartLabels"
                                                                 [options]="doughnutOptions"
@@ -228,39 +152,14 @@
                                                                 [chartType]="doughnutChartType">
 
                                                         </canvas>
+                                                        <div *ngIf="ageChartisEmpty">
+                                                                <p>No Data Available</p>
+                                                            </div>
                                                     </div>
                                                     <div class="col-md-5 mt30">
-                                                       <!-- <p class="">
-                                                            <span class="clr-blck-opcty087 font-13 font-w-300 text-trans-upper">Age 2-7</span>
-                                                            <span class="dis-block chart-label-green font-20 font-w-500" >7</span>
-                                                        </p>
-                                                        <p class="">
-                                                            <span class="clr-blck-opcty087 font-13 font-w-300 text-trans-upper">Age 8-12</span>
-                                                            <span class="dis-block chart-label-meroun font-20 font-w-500">23</span>
-                                                        </p>
-                                                        <p class="">
-                                                            <span class="clr-blck-opcty087 font-13 font-w-300 text-trans-upper">Age 13-17</span>
-                                                            <span class="dis-block chart-label-violet font-20 font-w-500">71</span>
-                                                        </p>
-                                                        <p class="">
-                                                            <span class="clr-blck-opcty087 font-13 font-w-300 text-trans-upper">Age 18+</span>
-                                                            <span class="dis-block chart-label-violet font-20 font-w-500">19</span>
-                                                        </p>-->
-                                                        <div class="dis-flex align-center pb10">
-                                                            <div class=" height11px width11px chart-bg-orange pull-left brdr-rds-50"></div>
-                                                            <span class="font-13 font-w-300 pl10 " >Age 2-7</span>
-                                                        </div>
-                                                        <div class="dis-flex align-center pb10">
-                                                            <div class=" height11px width11px chart-bg-blue pull-left brdr-rds-50"></div>
-                                                            <span class="font-13 font-w-300 pl10 " >Age 8-12</span>
-                                                        </div>
-                                                        <div class="dis-flex align-center pb10">
-                                                            <div class=" height11px width11px chart-bg-yelow pull-left brdr-rds-50"></div>
-                                                            <span class="font-13 font-w-300 pl10 " >Age 13-17</span>
-                                                        </div>
-                                                        <div class="dis-flex align-center pb10">
-                                                            <div class=" height11px width11px chart-bg-violet pull-left brdr-rds-50"></div>
-                                                            <span class="font-13 font-w-300 pl10 " >Age 18+</span>
+                                                        <div class="dis-flex align-center pb10" *ngFor="let obj of activNInactivChartLabels; let ind = index">
+                                                            <div class=" height11px width11px  pull-left brdr-rds-50" [ngStyle]="{'background-color': activNInactivChartColors[0].backgroundColor[ind]}"></div>
+                                                            <span class="font-13 font-w-300 pl10 ">{{obj}}</span>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -271,10 +170,10 @@
                                                 <p class="ptb10 mtb0">
                                            <span class="clr-00-Opcty5 font-24 plr5">
                                                <i class="micondash_athlete1 font-24"></i>
-                                           </span> 120 Athletes Enrolled
+                                           </span> {{appUsersChartData[0]}} Athletes Enrolled
                                                     <span class="font-24 plr10 setBar-bfore" ></span>
                                                     <i class="micondash_coach font-20 clr-00-Opcty5 plr5"></i>
-                                         {{staffCount}} Staff Registered
+                                                    {{appUsersChartData[1]}} Staff Registered
                                                 </p>
                                             </div>
                                         </div>

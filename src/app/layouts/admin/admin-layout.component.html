@@ -8,21 +8,22 @@
     </button>
     <div class="branding">
       <!--<div class="logo"></div>-->
-      MY CHEER TRIBE
+      MY CHEER TRIBE 
     </div>
     <div>
       <select [(ngModel)]="locationName" class="form-control-duplicate width160px" (change)="changeLocation($event.target.value)">
-        <option>All Club</option>
+        <option [selected]="locationId == 'All Club'">All Club</option>
         <!--<option>Mornington Club</option>-->
         <!--<option>Bayswater Club</option>-->
-        <option *ngFor="let location of locations">{{location.name}}</option>
+        
+        <option *ngFor="let location of locations" [value]="location.id">{{location.name}}</option>
       </select>
     </div>
     <div class="search-bar" fxFlex>
-      <form class="search-form" fxShow="false" fxShow.gt-xs>
+      <!-- <form class="search-form" fxShow="false" fxShow.gt-xs>
         <md-icon>search</md-icon>
         <input type="text" placeholder="Search for athletes, coaches, events" autofocus="true" />
-      </form>
+      </form> -->
     </div>
     <button (click)="openNotifi(endTab)" md-icon-button class="ml-xs overflow-visible">
       <md-icon>notifications</md-icon>

@@ -36,6 +36,8 @@ interface city {
     styleUrls: ['./dashboard.component.scss']
 })
 export class DashboardComponent {
+    appChartisEmpty = false;
+    ageChartisEmpty = false;
     rootUrl: string = environment.apiHost;
     classList = [];
     rows = [];
@@ -89,116 +91,11 @@ export class DashboardComponent {
     //dashboard
     data_dashboard: any = {
         userName: '',
-        leaveReq: [
-            // {
-            //     id: "C4564",
-            //     name: "Kenny",
-            //     lname: "Sebastian",
-            //     cDate: "10 mins ago",
-            //     time: "28 Aug 2017 - 31 Aug 2017 ( 2 Classes )",
-            //     mediakey: "../../assets/cheerTribeImages/progImg4.png"
-            // },
-            // {
-            //     id: "C4565",
-            //     name: "Nash",
-            //     lname: "Bradshaw",
-            //     cDate: "50 mins ago",
-            //     time: "28 Aug 2017 - 31 Aug 2017 ( 2 Classes )",
-            //     mediakey: "../../assets/cheerTribeImages/progImg5.png"
-            // },
-            // {
-            //     id: "C4566",
-            //     name: "Carly",
-            //     lname: "Fisher",
-            //     cDate: "2 day ago",
-            //     time: "28 Aug 2017 - 31 Aug 2017 ( 2 Classes )",
-            //     mediakey: "../../assets/cheerTribeImages/progImg6.png"
-            // },
-            // {
-            //     id: "C4567",
-            //     name: "Kirsten",
-            //     lname: "Hudson",
-            //     cDate: "2 day ago",
-            //     time: "28 Aug 2017 - 31 Aug 2017 ( 2 Classes )",
-            //     mediakey: "../../assets/cheerTribeImages/progImg7.png"
-            // },
-            // {
-            //     id: "C4568",
-            //     name: "Olivia",
-            //     lname: "Hughes",
-            //     cDate: "4 day ago",
-            //     time: "28 Aug 2017 - 31 Aug 2017 ( 2 Classes )",
-            //     mediakey: ""
-            // }
-        ],
-        pendingApproval: [
-            // {
-            //     id: "A4574",
-            //     name: "Kenny",
-            //     lname: "Sebastian",
-            //     cDate: "50 mins ago",
-            //     time: "28 Aug 2017 - 31 Aug 2017",
-            //     role: "Athlete",
-            //     mediakey: "../../assets/cheerTribeImages/progImg4.png"
-            // },
-            // {
-            //     id: "A4577",
-            //     name: "Nash",
-            //     lname: "Bradshaw",
-            //     cDate: "2 day ago",
-            //     time: "28 Aug 2017 - 31 Aug 2017",
-            //     role: "Athlete",
-            //     mediakey: "../../assets/cheerTribeImages/progImg5.png"
-            // },
-            // {
-            //     id: "C4578",
-            //     name: "Carly",
-            //     lname: "Fisher",
-            //     cDate: "4 day ago",
-            //     time: "28 Aug 2017 - 31 Aug 2017",
-            //     role: "Staff",
-            //     mediakey: "../../assets/cheerTribeImages/progImg6.png"
-            // },
-            // {
-            //     id: "A4579",
-            //     name: "Kirsten",
-            //     lname: "Hudson",
-            //     cDate: "4 day ago",
-            //     time: "28 Aug 2017 - 31 Aug 2017",
-            //     role: "Athlete",
-            //     mediakey: "../../assets/cheerTribeImages/progImg7.png"
-            // },
-        ],
-        events: [
-            // {
-            //     id: "E4545",
-            //     lname: "",
-            //     name: "The 22nd Aussie got Talent Show",
-            //     location: "Victoria Stadium, Melbourne",
-            //     time: "21 Feb 2017 - 22 Feb 2017",
-            //     teams: ["Melbourne rockers", "Cheer Sydney"]
-            // }
-        ],
-        deactiveReq: [
-            // {
-            //     id: "A4578",
-            //     lname: "Sebastian",
-            //     name: "Kenny",
-            //     cDate: "50 mins ago",
-            //     role: "Athlete",
-            //     mediakey: "../../assets/cheerTribeImages/progImg4.png"
-            // },
-            // {
-            //     id: "A4589",
-            //     lname: "Bradshaw",
-            //     name: "Nash",
-            //     cDate: "1 day ago",
-            //     role: "Athlete",
-            //     mediakey: "../../assets/cheerTribeImages/progImg5.png"
-            // },
-        ]
+        leaveReq: [],
+        pendingApproval: [],
+        events: [],
+        deactiveReq: []
     };
-
     loginUser: any;
     charactersWithDisabled: any = [
         { value: '0', label: 'Aech' },
@@ -360,7 +257,7 @@ export class DashboardComponent {
             "isAllLocation": true,
             "location": "string",
             "fromDate": moment(this.frmdate).format('YYYY-MM-DD'),
-            "toDate": moment(this.frmdate).format('YYYY-MM-DD')
+            "toDate": moment(this.todate).format('YYYY-MM-DD')
         }
         this.getAppUserChartData(appChartreq);
     }
@@ -369,6 +266,13 @@ export class DashboardComponent {
             data => {
                 this.appUsersChartLabels = data.result.fields;
                 this.appUsersChartData = data.result.counts;
+                console.log('appuse rcount',data.result.counts);
+                console.log('check count',data.result.counts[0]);
+                if(data.result.counts[0] == 0 && data.result.counts[1] == 0) {
+                    this.appChartisEmpty = true;
+                } else {
+                    this.appChartisEmpty = false
+                }
             },
             err => {
                 let showerror = JSON.parse(err._body);
@@ -379,6 +283,11 @@ export class DashboardComponent {
             data => {
                 this.activNInactivChartLabels = data.result.fields;
                 this.activNInactivChartData = data.result.counts;
+                if(data.result.counts[0] == 0 && data.result.counts[1] == 0 && data.result.counts[2] == 0 && data.result.counts[3] == 0) {
+                    this.ageChartisEmpty = true;
+                } else {
+                    this.ageChartisEmpty = false;
+                }
             },
             err => {
                 let showerror = JSON.parse(err._body);
@@ -420,14 +329,7 @@ export class DashboardComponent {
                 ]
             }
         }
-        this.SettingService.getCoachList(reqObj).subscribe(
-            data => {
-
-            }, err => {
-                let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror);
-            }
-        )
+    
         let pendinReq = {
             "sort": [
                 "+firstName"
@@ -472,7 +374,7 @@ export class DashboardComponent {
                         lname: element.tittle,
                         name: element.tittle,
                         location: element.locations[0].name,
-                        time: "21 Feb 2017 - 22 Feb 2017",
+                        time: "21 Feb 2017 - 22 Feb 2019",
                         teams: element.locations[0].teams
                     }
                     this.data_dashboard.events.push(obj);

@@ -11,6 +11,7 @@ import { FileReaderEvent } from "../../interface/fileReader.interface";
 import { TranslateService } from 'ng2-translate/ng2-translate';
 import * as Ps from 'perfect-scrollbar';
 import { LocationService } from "../../services/locationService";
+import { SettingService } from '../../services/settingService';
 import { LocationRefreshService } from "../../services/locationRefreshService";
 import { ChatRefreshService } from "../../services/chatRefreshService";
 import { environment } from '../../../environments/environment';
@@ -24,6 +25,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     rootUrl: string = environment.apiHost;
 
   private _router: Subscription;
+  locationId = 'All Club';
   editProfilePhoto=false;
   profileUrl='';
   modalRef: BsModalRef;
@@ -58,7 +60,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
         "limit": 0
     }
 };
-  constructor(private TeamService:TeamService,private modalService: BsModalService,private router: Router, public menuItems: MenuItems, public location: Location, public translate: TranslateService,
+  constructor(private SettingService:SettingService,private TeamService:TeamService,private modalService: BsModalService,private router: Router, public menuItems: MenuItems, public location: Location, public translate: TranslateService,
               public locationService : LocationService, public locationRefreshService: LocationRefreshService, public chatRefreshService: ChatRefreshService) {
                 this.loginUser = JSON.parse(localStorage.getItem('profile'));
     this.getTeamList();
@@ -107,6 +109,16 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
             
         }
     )
+    this.SettingService.getLocationList().subscribe(
+        data => {
+            console.log('data result',data.result)
+            this.locations = data.result;
+            console.log('locationsh',this.locations);
+        },
+        err =>{
+
+        }
+    )
   }
 
   ngOnInit(): void {
@@ -150,18 +162,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
         Ps.update(elemContent);
       }
     });
-    this.locations = [
-        {
-            "id" : "L001",
-            "name" : "Mornington Club",
-            "cDate" : "12 Jan 2017"
-        },
-        {
-            "id" : "L002",
-            "name" : "Bayswater Club",
-            "cDate" : "23 Feb 2017"
-        }
-    ]
+    // this.locations = []
   
       this.notificationList = [
           {
@@ -270,6 +271,7 @@ chatPerson(chat){
     //location.reload();
       this.locationRefreshService.sendMessage({text:"Refresh"});
     this.locationName = changedLocactionName;
+    this.locationId = this.locationName;
     localStorage.setItem('locationName',this.locationName);
   }
   locationsModification(message): void {
