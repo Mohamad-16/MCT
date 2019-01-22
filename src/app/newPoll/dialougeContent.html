@@ -149,7 +149,7 @@
                                 <label>Post it to</label>
                                 <select class="form-control width30-pcnt" [(ngModel)]="polldata.pollOn" (change)="onChnageFeedOn()">
                                     <option value="teams">Teams</option>
-                                    <option value="staff">Staff</option>
+                                    <!-- <option value="staff">Staff</option> -->
                                     <option value="clubs">Club</option>
                                 </select>
                             </div>
@@ -163,6 +163,7 @@
                             <!-- -->
                             <p class="mtb15" *ngIf="pollOn == 'club'">Select clubs</p>
                         </div>
+                        <div class="text-center" *ngIf="this.emptyCheck && !apiLoader" style="color:red">Please select atleast one.</div>
 
                     </div>
                     <div class="row height145px ok over-y custom_scrol brdr-btm-black-1 mb15" *ngIf="polldata.pollOn != 'coach'">

@@ -48,6 +48,7 @@ export class NewPollModel  {
         this.dialogRef.componentInstance.editObj = this.editObj;
         this.dialogRef.componentInstance.isEdit = this.isEdit;
         this.dialogRef.componentInstance.editIndex = this.editIndex;
+        
         this.dialogRef.afterClosed().subscribe(result => {
             console.log('result', result);
             this.lastCloseResult = result;
@@ -74,11 +75,12 @@ export class NewPollComponent {
     @Input() editObj : any;
     @Input() editIndex : any;
     @Output() emitParent = new EventEmitter();
+    emptyCheck=false;
     apiLoader = false;
     errorMap : any;
     optionsArr : any;
     polldata : any;
-    pollOn : string = 'team';
+    pollOn : string = '';
     listArr : any = [];
     alreadySelectedItems : any;
     urlArr : any;
@@ -101,7 +103,7 @@ export class NewPollComponent {
         this.polldata  = {
             question : '',
             options : [],
-            pollOn : 'team',
+            pollOn : '',
             responseType : 1,
             pollStarts : new Date(),
             pollEnds :  new Date(),
@@ -179,8 +181,14 @@ export class NewPollComponent {
             if(this.isEdit){
                 this.polldata['updateIndex']= this.editIndex;
             }
-            this.emitParent.emit(this.polldata);
-            this.closeModel();
+            if(this.polldata.pollTo.length > 0) {
+                this.emptyCheck = false;
+                this.emitParent.emit(this.polldata);
+                this.closeModel();
+            } else {
+                this.emptyCheck = true;
+            }
+            
         }
 
     }
@@ -259,12 +267,13 @@ export class NewPollComponent {
     }
 
     mergeDateTime(){
-        var startDate = moment(this.pollStartDate).format('YYYY-MM-DD')+'T' + this.singleToDouble(this.pollStartHour) + ':'+this.singleToDouble(this.pollStartMin)+':00:000Z';
-        var endDate = moment(this.pollEndDate).format('YYYY-MM-DD')+'T' + this.singleToDouble(this.pollEndHour) + ':'+ this.singleToDouble(this.pollEndMin)+':00:000Z';
-        this.polldata.pollStarts = moment(startDate).format();
-        this.polldata.pollEnds = moment(endDate).format();
-        // console.log('startDAte',startDate);
-        // console.log('endDate',endDate);
+        // var startDate = moment(this.pollStartDate).format('YYYY-MM-DD')+'T' + this.singleToDouble(this.pollStartHour) + ':'+this.singleToDouble(this.pollStartMin)+':00:000Z';
+        // var endDate = moment(this.pollEndDate).format('YYYY-MM-DD')+'T' + this.singleToDouble(this.pollEndHour) + ':'+ this.singleToDouble(this.pollEndMin)+':00:000Z';
+      
+        var startDate = moment(this.pollStartDate).format('YYYY-MM-DD');
+        var endDate = moment(this.pollEndDate).format('YYYY-MM-DD');
+        this.polldata.pollStarts = startDate;
+        this.polldata.pollEnds = endDate;
         return true;
     }
 
@@ -343,6 +352,8 @@ export class NewPollComponent {
     }
 
     onChnageFeedOn(){
+        this.emptyCheck = false;
+
         // this.polldata.pollOn = this.pollOn;
         if(this.polldata.pollOn != 'coach'){
             this.getListArr();

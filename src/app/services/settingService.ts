@@ -70,6 +70,11 @@ export class SettingService {
         var respData = CommonService.authReq('api/polls');
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
     }
+    getAvgcount(data){
+        var respData = CommonService.authReq('web/api/dashboard/avg_athlete_in_class');
+        return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
+
+    }
     pollDelete(data) {
         var respData = CommonService.authReq('api/polls/'+data);
         return this.http.delete(respData.url, { headers: respData.headers }).map(res => res.json())

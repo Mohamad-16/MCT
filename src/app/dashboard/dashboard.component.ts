@@ -38,6 +38,8 @@ interface city {
 export class DashboardComponent {
     appChartisEmpty = false;
     ageChartisEmpty = false;
+    feedEmpty = false;
+    pollEmpty = false;
     rootUrl: string = environment.apiHost;
     classList = [];
     rows = [];
@@ -76,6 +78,7 @@ export class DashboardComponent {
     activNInactivChartData: number[] = [];
     locationWiseChartData: number[] = [];
     doughnutChartType = 'doughnut';
+    location='';
     doughnutOptions: any = Object.assign({
         elements: {
             arc: {
@@ -114,6 +117,7 @@ export class DashboardComponent {
     setValueDialogue: any;
     teamList: any;
     clubList: any;
+    avgCountshow=0;
     teamFeedshow: boolean = false;
     clubFeedShow: boolean = false;
     teampollshow:boolean = false;
@@ -217,6 +221,7 @@ export class DashboardComponent {
                     "key": "locations._id",
                     "value": obj.id
                 }
+                this.location = obj.id;
                 calReq.filters.valueFilters.push(changeObj);
             }
         });
@@ -234,6 +239,17 @@ export class DashboardComponent {
             let showerror = JSON.parse(err._body);
             this.ErrorshowService.Showerror(showerror);
         })
+        let reqObjsend={
+            "isAllLocation": false,
+            "location": this.location
+          }
+     this.SettingService.getAvgcount(reqObjsend).subscribe(
+         data=>{
+            this.avgCountshow = data.result.avg;
+         },err=>{
+
+         }
+     )
     }
     changeClass(event) {
         console.log('event value', event);
@@ -294,6 +310,7 @@ export class DashboardComponent {
                 this.ErrorshowService.Showerror(showerror);
             }
         )
+
     }
     getInitialData() {
 
@@ -499,6 +516,11 @@ export class DashboardComponent {
             this.teamFeedshow = false;
             this.clubFeedShow = false;
         }
+        if(value == 'All Feeds') {
+            delete this.feedFilter.filters;
+        }
+        this.getFeedList(this.feedFilter);
+
     }
     selectFilterpoll(value): void {
         //console.log(value);
@@ -528,6 +550,9 @@ export class DashboardComponent {
                 "value": "staff"
             }
             this.pollFilter.filters.valueFilters.push(obj);
+            if(value == 'All polls') {
+                delete this.feedFilter.filters;
+            }
             this.teampollshow = false;
             this.clubpollshow = false;
         }
@@ -555,6 +580,9 @@ export class DashboardComponent {
             }
             this.feedFilter.filters.valueFilters.push(obj);
         }
+        if(this.feedFilter.filters.valueFilters[1].value == 'All') {
+            delete this.feedFilter.filters.valueFilters[1];
+        }
         this.getFeedList(this.feedFilter);
     }
     selectChangeFilterValuepoll(value) {
@@ -579,6 +607,9 @@ export class DashboardComponent {
                 "value": value
             }
             this.pollFilter.filters.valueFilters.push(obj);
+            if(this.pollFilter.filters.valueFilters[1].value == 'All') {
+                delete this.pollFilter.filters.valueFilters[1];
+            }
         }
         this.getPollList(this.pollFilter);
     }
@@ -614,9 +645,14 @@ export class DashboardComponent {
         }
     }
     getFeedList(feedFilter) {
+        this.feedLoader = true;
         this.SettingService.getFeedList(feedFilter).subscribe(
             data => {
                 this.feedListDate = data.result.data;
+                this.feedLoader = false;
+                if(this.feedListDate.length == 0) {
+                    this.feedEmpty = true;
+                }
                 this.feedListDate.forEach(dataObj => {
                     this.SettingService.getCommentList(dataObj._id).subscribe(
                         data => {
@@ -677,7 +713,7 @@ export class DashboardComponent {
         }
     }
     addMyComment(ref: any) {
-        alert('yes its come');
+        // alert('yes its come');
         console.log('rreeefffee', ref);
         // var obj = ref.list1;
         // var indx = ref.feedIndex1;
@@ -743,6 +779,7 @@ export class DashboardComponent {
                                     "commentText": ref.comment1
                                 }
                                 console.log('added request check', req);
+                                ref.list1.commentsCount++;
                                 ref.list1.comments.unshift(req);
                                 this.toastr.success('Comment Added');
                             }, err => {
@@ -778,6 +815,7 @@ export class DashboardComponent {
                         "createdAt": new Date(),
                         "commentText": ref.comment1
                     }
+                    ref.list1.commentsCount++;
                     ref.list1.comments.unshift(req);
                     this.toastr.success('Comment Added');
                 }, err => {
@@ -809,7 +847,7 @@ export class DashboardComponent {
             "links": [],
             "photoIds": [],
             "videoIds": [],
-            "postTo": "teams",
+            "postTo": res.feedOn,
             "isAllLocations": false,
             "isAllTeam": false,
             "locations": [],
@@ -896,6 +934,7 @@ export class DashboardComponent {
             "toDate":res.pollEnds
           }
           res.options.forEach(element => {
+              element['vote'] = 0;
              reqObj.choices.push(element.name);
           });
           res.pollTo.forEach(element => {
@@ -918,6 +957,7 @@ export class DashboardComponent {
                     "profilePicId": this.loginUser.profileImage,
                     "lastName": this.loginUser.name.lastName
                 }
+
                 res.options.forEach(element => {
                     reqObj.choices.push(element);
                  });

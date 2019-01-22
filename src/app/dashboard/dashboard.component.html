@@ -208,7 +208,7 @@
                                                     <li>
                                                         <span class="label-datepicker pr15 dis-inline font-13">Class Name / ID</span>
                                                         <select class="form-control-duplicate dis-inline" (change)="changeClass($event)">
-                                                            <option *ngFor="let classObj of classList" [value]="classObj._id">{{classObj.tittle}}</option>
+                                                            <option *ngFor="let classObj of classList, let indOb = inex" [value]="classObj._id">{{classObj.tittle}}</option>
                                                         </select>
                                                     </li>
                                                 </ul>
@@ -272,12 +272,12 @@
                                                 <p class="ptb10 mtb0">
                                            <span class="clr-00-Opcty5 font-24 plr5">
                                                <i class="micondash_athlete1 font-24"></i>
-                                           </span> 49 Average Athletes in each class
+                                           </span> {{avgCountshow}} Average Athletes in each class
                                                     <span class="font-24 setBar-bfore plr10" ></span>
                                                     <i class="micondash_athlete1 font-20 clr-00-Opcty5 plr5 pos-rel">
                                                         <i class="miconstaricon1 clr-00-Opcty5 pos-absolute font-13 left-25 top0"></i>
                                                     </i>
-                                                    81 Unique athletes in entire club
+                                                    0 Unique athletes in entire club
                                                 </p>
                                             </div>
                                         </div>
@@ -446,7 +446,8 @@
                                <li class="pl15" *ngIf="clubFeedShow">
                                    <span class="dis-inline Show label-datepicker font-13 pr10" >Clubs</span>
                                    <select class="form-control-duplicate dis-inline max-width-120px" (change)="selectChangeFilterValue($event.target.value)">
-                                       <option *ngFor="let item of locations"[value]="item.id">{{item.text}}</option>
+                                    <option>All</option>
+                                    <option *ngFor="let item of locations"[value]="item.id">{{item.text}}</option>
                                    </select>
                                </li>
                                <li class="pl15" *ngIf="teamFeedshow">
@@ -524,6 +525,7 @@
                                                         </div>
                                                         <div class="dis-table-cell font-13 pos-absolute rit-15px top-10">
                                                             <button class="btn-myCheer-cancel ptb3 plr15 bg-fff" mdTooltip="{{list.toTooltip}}" [mdTooltipPosition]="'right'" *ngIf="list.postTo == 'teams'">Teams</button>
+                                                            <button class="btn-myCheer-cancel ptb3 plr15 bg-fff" mdTooltip="{{list.toTooltip}}" [mdTooltipPosition]="'right'" *ngIf="list.postTo == 'clubs'">Locations</button>
                                                             <button md-icon-button [mdMenuTriggerFor]="menu">
                                                                 <img src="../../assets/cheerTribeImages/more_horizontalDots.png">
                                                             </button>
@@ -599,6 +601,7 @@
                                                                     <!--<div class="dis-table-cell vAlign-top">
                                                                         <img class="userImg-47-47" src="../../assets/cheerTribeImages/noImgIcon.png">
                                                                     </div>-->
+                                                                    
                                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center" >
                                                                         <img class="userImg" [src]="getImageUrl(list?.createdBy[0]?.profilePicId)" onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'"/>
                                                                     </div>
@@ -606,7 +609,7 @@
                                                                         <span class="lineH-4 text-trans-upper clr-fff">{{list.createdBy[0].firstName}}  {{list.createdBy[0].lastName}}</span>
                                                                     </div> -->
                                                                     <div class="dis-table-cell font-13 pl10 clr-blck-opcty087">
-                                                                        <p class=" mb5 opacity-87 clr-primary text-trans-capatlize">{{list.createdBy[0].firstName}}  {{list.createdBy[0].lastName}} </p>
+                                                                        <p class=" mb5 opacity-87 clr-primary text-trans-capatlize">{{clist.createdBy[0].firstName}}  {{clist.createdBy[0].lastName}} </p>
                                                                         <p class="mb5" *ngIf="clist.commentText">{{clist.commentText}} </p>
                                                                         <div *ngIf="clist.photoIds">
                                                                             <img [src]="getImageUrl(photoObj)" *ngFor="let photoObj of clist.photoIds"  class="max-min-prop-img">

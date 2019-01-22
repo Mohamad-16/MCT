@@ -20,8 +20,10 @@
                     <div class="row">
                             <div class="col-md-12">
                                 <div class="brdr-black-1 pad18 brdr-bottom-0 brdr-rds-top-10 "  >
-                                    <div class="font-13 clr-00-Opcty54 " contenteditable="true" [textContent]="feedDesc" (input)="feedDesc=$event.target.textContent"></div>
-                                    <div class="mtb15 pos-rel width100" *ngIf="newFeedData.links.length > 0">
+                                    <!-- <div class="font-13 clr-00-Opcty54 " contenteditable="true" [textContent]="" (input)="feedDesc=$event.target.textContent"></div> -->
+                                   <input type="text" placeholder="Write your description here" [(ngModel)]="feedDesc" style="width:100%">
+                                   <span class="text-danger" *ngIf="errorMap.get('feeddesc')!=null">{{errorMap.get('feeddesc')}}</span> 
+                                   <div class="mtb15 pos-rel width100" *ngIf="newFeedData.links.length > 0">
                                         <div class="dis-block mtb10 pos-rel" *ngFor="let link of newFeedData.links; let i = index">
                                             <span class="pos-absolute rit-10px top7 cursorPt" (click)="removeUrl(i)">X</span>
                                             <input type="text" class="form-control" [(ngModel)]="link['linkUrl']">
@@ -135,10 +137,12 @@
                             <hr>
                         </div>
                     </div>
-                    <p class="mtb15" *ngIf="feedOn == 'team'">Select teams</p>
+                    <p class="mtb15" *ngIf="feedOn == 'teams'">Select teams</p>
                     <!--<p class="mtb15" *ngIf="feedOn == 'coach'">Select coaches</p>-->
-                    <p class="mtb15" *ngIf="feedOn == 'club'">Select clubs</p>
-                    <div class="row height180px over-y custom_scrol" *ngIf="feedOn != 'coach'">
+                    <p class="mtb15" *ngIf="feedOn == 'clubs'">Select clubs</p>
+                    <div class="text-center" *ngIf="this.emptyCheck && !apiLoader" style="color:red">Please select atleast one.</div>
+
+                    <div class="row height180px over-y custom_scrol" *ngIf="feedOn != 'staff'">
                         <!-- {{locationListArr|json}}-->
                         <div *ngIf="!apiLoader">
                                 <div class="col-md-4 mb5" *ngFor="let list of listArr">

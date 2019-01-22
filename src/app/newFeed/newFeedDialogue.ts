@@ -78,10 +78,10 @@ export class NewFeedComponent {
     loginUser :any = JSON.parse(localStorage.getItem('myprofile'));
     newFeedData :any = {};
     errorMap : any;
-    feedDesc :string = 'Write your description here.';
+    feedDesc :string = '';
     feedLink : string = '';
     component: string;
-
+    emptyCheck = false;
     constructor(private SettingService: SettingService,public TeamService: TeamService,public dialogRef: MdDialogRef <NewFeedComponent> ) {
 
     }
@@ -102,7 +102,6 @@ export class NewFeedComponent {
             imagesEvent:[],
             sharedTo : []
         }
-
         this.urlArr = {
             team : "getTeamList",
             coach : "",
@@ -114,6 +113,7 @@ export class NewFeedComponent {
     }
 
     onChnageFeedOn(){
+        this.emptyCheck = false;
         console.log('onChnageFeedOn' ,this.feedOn);
         this.newFeedData.feedOn = this.feedOn;
         if(this.feedOn != 'coach'){
@@ -194,6 +194,7 @@ export class NewFeedComponent {
                links : '',
                images : []
            };*/
+           console.log('new feed data',this.newFeedData);
             var selectedChxbox = [];
             this.listArr.filter(list =>{
                 if(list.status == true){
@@ -205,8 +206,20 @@ export class NewFeedComponent {
                 this.newFeedData.sharedTo = selectedChxbox;
                 this.newFeedData.content = this.feedDesc;
                 this.newFeedData.cDate = new Date();
-                this.emitParent.emit(this.newFeedData);
-                this.closeModel();
+                if(this.newFeedData.feedOn != 'staff') {
+                    if(this.newFeedData.sharedTo.length > 0) {
+                        this.emptyCheck = false;
+                        this.emitParent.emit(this.newFeedData);
+                        this.closeModel();
+                    } else {
+                        this.emptyCheck = true;
+                    }
+                    
+                } else {
+                    this.emitParent.emit(this.newFeedData);
+                    this.closeModel();
+                }
+                
             },10)
         }
 
