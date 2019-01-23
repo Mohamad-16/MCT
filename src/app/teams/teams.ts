@@ -43,6 +43,11 @@ export class TeamComponent {
         totalPages: 0,
         pageNumber:  0
     }
+    addLocFilter: any = localStorage.getItem("locationName")? localStorage.getItem("locationName"): false;
+    locFilter: any = {
+        "key": "location.id",
+        "value": localStorage.getItem("locationName")
+    };
     @ViewChild('searchText') searchText: ElementRef;
     @ViewChild('myTable') myTable;
     constructor(private SettingService:SettingService,public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private TeamService: TeamService, private router: Router, private route: ActivatedRoute, private sharedDataService: SharedDataService, public snackBar: MdSnackBar) {
@@ -73,8 +78,15 @@ export class TeamComponent {
         this.filterQuery = {
             "sort": [
                 "+name"
-            ]
+            ],
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": []
+            }
         };
+        if (this.addLocFilter) {
+            this.filterQuery.filters.valueFilters.push(this.locFilter)
+        }
         this.columnList = [
 
             {
@@ -110,33 +122,33 @@ export class TeamComponent {
     getInitialData(filters) {
         this.TeamService.getTeamList(filters).subscribe(
             data => {
-
-                this.totalCount = data.result.pageInfo[0].count;
-                if(data.result.pageInfo[0].count > 10){
-                    this.rowsNumber = 10;
-                }else{
-                    this.rowsNumber = data.result.pageInfo[0].count;
-                }
-                if(data.result.pageInfo[0].page == 0) {
-                    var i = 1;    
-                } else {
-                    var i = data.result.pageInfo[0].page * 10;
-                    i = i+1; 
-                }
-                
-                this.rows = [];
-                for (let obj of data.result.data) {
-                    obj['setindex'] = i;
-                    this.rows.push(obj);
-                    i++;
-                }
-                this.myTable.onFooterPage({page:1})
-                setTimeout(()=>{
-                    this.drawAgain = true;
-                    this.onActivate(data.result.pageInfo[0]);
+                if (data.result.data && data.result.data.length>0) {
+                    this.totalCount = data.result.pageInfo[0].count;
+                    if(data.result.pageInfo[0].count > 10){
+                        this.rowsNumber = 10;
+                    }else{
+                        this.rowsNumber = data.result.pageInfo[0].count;
+                    }
+                    if(data.result.pageInfo[0].page == 0) {
+                        var i = 1;    
+                    } else {
+                        var i = data.result.pageInfo[0].page * 10;
+                        i = i+1; 
+                    }
+                    
+                    this.rows = [];
+                    for (let obj of data.result.data) {
+                        obj['setindex'] = i;
+                        this.rows.push(obj);
+                        i++;
+                    }
                     this.myTable.onFooterPage({page:1})
-                },2000);
-
+                    setTimeout(()=>{
+                        this.drawAgain = true;
+                        this.onActivate(data.result.pageInfo[0]);
+                        this.myTable.onFooterPage({page:1})
+                    },2000);
+                }
             },
             err => {
                 let showerror = JSON.parse(err._body);
@@ -205,11 +217,18 @@ export class TeamComponent {
             "sort": [
                 ""
             ],
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": []
+            },
             "pagination": {
                 "page": page,
                 "limit": 10
             }
         };
+        if (this.addLocFilter) {
+            this.filterQuery.filters.valueFilters.push(this.locFilter)
+        }
         this.getInitialData(this.filterQuery);
         console.log(this.rowsNumber);
     }

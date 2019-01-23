@@ -146,6 +146,7 @@ export class DashboardComponent {
     }
     selectedFilter: any;
     selectedFilterPoll:any;
+    selectedLocation: any = localStorage.getItem('locationName')? localStorage.getItem('locationName'): "All Club";
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
     @ViewChild('emailRef') emailRef: ElementRef;
@@ -157,8 +158,8 @@ export class DashboardComponent {
         this.todate = new Date();
         this.locations = [];
         let appChartreq = {
-            "isAllLocation": true,
-            "location": "string",
+            "isAllLocation": this.selectedLocation=="All Club"? true: false,
+            "location": this.selectedLocation,
             "fromDate": moment(this.frmdate).format('YYYY-MM-DD'),
             "toDate": moment(this.frmdate).add(1, 'M').format('YYYY-MM-DD')
         }
@@ -240,8 +241,8 @@ export class DashboardComponent {
             this.ErrorshowService.Showerror(showerror);
         })
         let reqObjsend={
-            "isAllLocation": false,
-            "location": this.location
+            "isAllLocation": this.selectedLocation=="All Club"? true: false,
+            "location": this.selectedLocation
           }
      this.SettingService.getAvgcount(reqObjsend).subscribe(
          data=>{
@@ -270,8 +271,8 @@ export class DashboardComponent {
     }
     getAppUserDataFilter() {
         let appChartreq = {
-            "isAllLocation": true,
-            "location": "string",
+            "isAllLocation": this.selectedLocation=="All Club"? true: false,
+            "location": this.selectedLocation,
             "fromDate": moment(this.frmdate).format('YYYY-MM-DD'),
             "toDate": moment(this.todate).format('YYYY-MM-DD')
         }
@@ -315,8 +316,8 @@ export class DashboardComponent {
     getInitialData() {
 
         let req = {
-            "isAllLocation": true,
-            "location": "string"
+            "isAllLocation": this.selectedLocation=="All Club"? true: false,
+            "location": this.selectedLocation
         };
         this.SettingService.getDashCountList(req).subscribe(data => {
             this.locationCount = data.result.locationCount;
@@ -848,7 +849,7 @@ export class DashboardComponent {
             "photoIds": [],
             "videoIds": [],
             "postTo": res.feedOn,
-            "isAllLocations": false,
+            "isAllLocations": this.selectedLocation=="All Club"? true: false,
             "isAllTeam": false,
             "locations": [],
             "teamIds": []
@@ -926,7 +927,7 @@ export class DashboardComponent {
             "choices": [],
             "isMultipleResponse": res.responseType ==2?'true':'false',
             "postTo": res.pollOn,
-            "isAllLocations": false,
+            "isAllLocations": this.selectedLocation=="All Club"? true: false,
             "isAllTeam": false,
             "locations": [],
             "teamIds": [],
