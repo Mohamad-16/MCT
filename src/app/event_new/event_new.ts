@@ -100,7 +100,7 @@ export class Event_newComponent {
         this.route.params.subscribe(params =>
             this.param = params.id);
         if (this.param) {            // console.log('json parse',));
-            let income_data = JSON.parse(localStorage.getItem('currentData'));
+            let income_data = JSON.parse(localStorage.getItem('currentEventData'));
             // this.eventData =  JSON.parse(data);
             this.eventData = {
                 title: income_data.title,

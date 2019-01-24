@@ -509,12 +509,19 @@ export class AthleteComponent {
         // };
 
         // req.send();
+        this.filterQuery.filters['valueFilters'] =[];
         if (this.selectedTabIndx == 0) {
-            let obj = {
+            let obj =   {
+                "key": "scopes",
+                "value": "ATHLET"
+            }
+            let obj1 = {
                 "key": "isRegisterd",
                 "value": false
             }
             this.filterQuery.filters['valueFilters'].push(obj);
+            this.filterQuery.filters['valueFilters'].push(obj1);
+
         } else if (this.selectedTabIndx == 1) {
             let obj = {
                 "key": "isRegisterd",

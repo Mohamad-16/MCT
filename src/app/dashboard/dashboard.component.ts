@@ -270,10 +270,19 @@ export class DashboardComponent {
     }
     getAppUserDataFilter() {
         let appChartreq = {
-            "isAllLocation": true,
-            "location": "string",
             "fromDate": moment(this.frmdate).format('YYYY-MM-DD'),
             "toDate": moment(this.todate).format('YYYY-MM-DD')
+        }
+        if(localStorage.getItem('locationName')) {
+            let location = localStorage.getItem('locationName');
+            if(location == 'All Club') {
+                    appChartreq['isAllLocation'] = true;
+            } else {
+                appChartreq['isAllLocation'] = false;
+                appChartreq['location'] = location;
+            }
+        } else {
+
         }
         this.getAppUserChartData(appChartreq);
     }
@@ -391,7 +400,7 @@ export class DashboardComponent {
                         lname: element.tittle,
                         name: element.tittle,
                         location: element.locations[0].name,
-                        time: "21 Feb 2017 - 22 Feb 2019",
+                        // time: "21 Feb 2017 - 22 Feb 2019",
                         teams: element.locations[0].teams
                     }
                     this.data_dashboard.events.push(obj);

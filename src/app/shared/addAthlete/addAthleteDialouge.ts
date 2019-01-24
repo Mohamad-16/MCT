@@ -8,6 +8,7 @@ import {MdSnackBar} from '@angular/material';
 import {FormControl} from '@angular/forms';
 import * as _ from 'underscore';
 import {Observable} from 'rxjs/Observable'
+import { SettingService } from '../../services/settingService';
 
 @Component({
     selector : "addAthlete",
@@ -72,6 +73,7 @@ export class AddAthleteModelDialoueComponet {
 
     data : any;
     filterQuery : any;
+    showLoader  =false;
     @Output() emitParent = new EventEmitter()
     errorMap : any;
     columnList :  any;
@@ -88,7 +90,7 @@ export class AddAthleteModelDialoueComponet {
     //******************************************
 
     constructor(public dialogRef: MdDialogRef <AddAthleteModelDialoueComponet> , private _sanitizer: DomSanitizer,
-                public snackBar: MdSnackBar) {
+                public snackBar: MdSnackBar,public SettingService:SettingService) {
 
         this.filteredOptions = this.myControl.valueChanges
             .startWith(null)
@@ -110,6 +112,7 @@ export class AddAthleteModelDialoueComponet {
 
 
     ngOnInit(){
+        this.showLoader = true;
         this.data = [];
         this.columnList = [
             {
@@ -228,24 +231,48 @@ export class AddAthleteModelDialoueComponet {
     }
 
     getAthleteList(){
-        this.fetchAthleteList((data) => {
-           this.athleteLists = data;
-        });
+        let obj ={
+            "sort": [
+              "+firstName"
+            ],
+            "pagination": {
+              "page": 0,
+              "limit": 0,
+              "index": 0
+            },
+            "filters": {
+              "type": "VALUE",
+              "valueFilters": [
+                {
+                  "key": "scopes",
+                  "value": "ATHLET"
+                },
+                {
+                  "key": "isRegisterd",
+                  "value": true
+                },
+                {
+                  "key": "isDeleted",
+                  "value": false
+                }
+              ]
+            }
+          }
+            this.SettingService.getAtheletList(obj).subscribe(
+            data=>{
+                this.athleteLists = data.result.data;
+                this.showLoader = false;
+            },err=>{
+                this.showLoader = false;
+            }
+        )
+        // this.fetchAthleteList((data) => {
+        //    this.athleteLists = data;
+        // });
 
     }
 
-    fetchAthleteList(cb) {
-        const req = new XMLHttpRequest();
 
-        req.open('GET', 'assets/data/athlete/active.json');
-
-        req.onload = () => {
-            cb(JSON.parse(req.response));
-        };
-
-        req.send();
-
-    };
 
     removeAutoCompleteSource(cId){
         let listIds = _.pluck(this.athleteLists, 'id');

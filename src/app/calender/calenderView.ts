@@ -1,6 +1,7 @@
 import {Component,  ViewChild} from '@angular/core';
 import { Router,ActivatedRoute } from '@angular/router';
 import * as moment from 'moment';
+import * as _ from 'underscore';
 import {CalendarComponent} from "ap-angular2-fullcalendar";
 import { CalenderService } from '../services/calenderService';
 import * as $ from 'jquery';
@@ -15,6 +16,7 @@ import * as $ from 'jquery';
 export class CalenderView {
     showCalenderPage = false;
     calenderEvents = [];
+    totalEvents = [];
     events: any;
     tog : boolean = false;
     calendarOptions : any;
@@ -119,6 +121,7 @@ export class CalenderView {
                     };
                     increaseCount++;
                     this.calenderEvents.push(reqObj);
+                    this.totalEvents.push(element);
                     if(array.length == increaseCount) {
                         this.showCalenderPage = true;   
                     }
@@ -275,13 +278,16 @@ export class CalenderView {
         in this pass the id this page to event details page
      */
     calenderEventClick(data){
-        console.log('data' , data);
+        console.log('data obj',data);
+        console.log('data' , this.totalEvents);
+        let selObj = _.findWhere(this.totalEvents,{_id:data.id});
+        console.log('select obj' , selObj);
+
         delete data.source;
     // console.log('cccc',check);
           var myObj = new Object();
         data.reference = myObj
-        localStorage.setItem('currentData',JSON.stringify(data));
-
+        localStorage.setItem('currentEventData',JSON.stringify(data));
         // var strDate = data.start._i.toString().replace(/-/g,'');
         // var endDate = data.start._i.toString().replace(/-/g,'')
         this.router.navigate(['eventDetail/'+data.id]);

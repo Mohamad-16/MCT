@@ -55,41 +55,61 @@ export class NewTeamModel  {
 })
 
 export class NewTeamModelDialoueComponet {
-
+    teamLoader=false;
     teamListArr : any;
     selectedTeams : any;
     @Input() deafultTeams : any;
     @Output() emitParent = new EventEmitter()
 
-    constructor(public dialogRef: MdDialogRef <NewTeamModelDialoueComponet> ) {}
+    constructor(public dialogRef: MdDialogRef <NewTeamModelDialoueComponet>, private TeamService:TeamService) {}
 
     closeModel(){
         this.dialogRef.close();
     }
 
     ngOnInit(){
-        this.fetch((data) =>{
-            console.log('data' , data);
-            this.teamListArr = data;
-            this.setUpData();
-        });
+        this.teamLoader = true;
+        let filter = {
+            "searchKey": "",
+            "sort": [
+                ""
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 0
+            }
+        };
+        this.TeamService.getTeamList(filter).subscribe(
+            data=>{
+                this.teamListArr = data.result.data;
+                // this.setUpData();
+                this.teamLoader = false;
+            },err=>{
+                this.teamLoader = false;
+            }
+        )
+        // this.fetch((data) =>{
+        //     console.log('data' , data);
+        //     this.teamListArr = data;
+        //     this.setUpData();
+        // });
 
     }
 
-    setUpData(){
-        var dfltIds = _.pluck(this.deafultTeams, 'id');
-        console.log('dfltIds' , dfltIds);
-        this.teamListArr.filter(list =>{
-            if(dfltIds.indexOf(list.id) == -1){
-                list['status'] = false;
-            }
-            else {
-                list['status'] = true;
-            }
-        });
+    // setUpData(){
+    //     var dfltIds = _.pluck(this.deafultTeams, 'id');
+    //     console.log('dfltIds' , dfltIds);
+    //     this.teamListArr.filter(list =>{
+    //         if(dfltIds.indexOf(list.id) == -1){
+    //             list['status'] = false;
+    //         }
+    //         else {
+    //             list['status'] = true;
+    //         }
+    //     });
 
-        console.log(this.teamListArr);
-    }
+    //     console.log(this.teamListArr);
+    // }
 
     fetch(cb) {
         const req = new XMLHttpRequest();

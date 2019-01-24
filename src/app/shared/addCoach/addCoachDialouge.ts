@@ -6,6 +6,7 @@ import {REGEX} from "../../services/regx.service";
 import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
 import {MdSnackBar} from '@angular/material';
 import {FormControl} from '@angular/forms';
+import { SettingService } from '../../services/settingService';
 import * as _ from 'underscore';
 
 @Component({
@@ -70,7 +71,7 @@ export class AddCoachModel  {
 })
 
 export class AddCoachModelDialoueComponet {
-
+    showLoader = false;
     data : any;
     filterQuery : any;
     @Output() emitParent = new EventEmitter()
@@ -89,7 +90,7 @@ export class AddCoachModelDialoueComponet {
     //******************************************
 
     constructor(public dialogRef: MdDialogRef <AddCoachModelDialoueComponet> , private _sanitizer: DomSanitizer,
-                public snackBar: MdSnackBar) {
+                public snackBar: MdSnackBar, public SettingService:SettingService) {
 
         this.filteredOptions = this.myControl.valueChanges
             .startWith(null)
@@ -110,6 +111,7 @@ export class AddCoachModelDialoueComponet {
     }
 
     ngOnInit(){
+        this.showLoader = true;
         this.data = [];
         this.columnList = [
             {
@@ -219,24 +221,48 @@ export class AddCoachModelDialoueComponet {
     }
 
     getCoachList(){
-        this.fetchCoachList((data) => {
-            console.log('data.....' , data)
-            this.coachLists = data;
-        });
+        let obj = {
+            "sort": [
+              "+firstName"
+            ],
+            "pagination": {
+              "page": 0,
+              "limit": 0,
+              "index": 0
+            },
+            "filters": {
+              "type": "VALUE",
+              "valueFilters": [
+                {
+                  "key": "scopes",
+                  "value": "COACH"
+                },
+                {
+                  "key": "isRegisterd",
+                  "value": true
+                },
+                {
+                  "key": "isDeleted",
+                  "value": false
+                }
+              ]
+            }
+          }
+        this.SettingService.getAtheletList(obj).subscribe(
+            data=>{
+                this.coachLists =data.result.data;
+                this.showLoader = false;
+            },err=>{
+                this.showLoader = false;
+            }
+        )
+        // this.fetchCoachList((data) => {
+        //     console.log('data.....' , data)
+        //     this.coachLists = data;
+        // });
     }
 
-    fetchCoachList(cb) {
-        const req = new XMLHttpRequest();
-
-        req.open('GET', 'assets/data/staff/active.json');
-
-        req.onload = () => {
-            cb(JSON.parse(req.response));
-        };
-
-        req.send();
-
-    };
+   
 
     removeAutoCompleteSource(cId){
         let listIds = _.pluck(this.coachLists, 'id');
