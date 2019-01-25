@@ -298,6 +298,7 @@ chatPerson(chat){
     this.locationName = changedLocactionName;
     this.locationId = this.locationName;
     localStorage.setItem('locationName',this.locationName);
+    this.router.navigateByUrl('/home');
   }
   locationsModification(message): void {
       if(message.action == "Save"){
