@@ -2,8 +2,12 @@
     <!--<span class="comin-soon">Coming Soon...</span>-->
     <div class="atheleteContainer">
         <div class="open_setupNavBg" (click)="closeRightNav()" *ngIf="visibility == 'visible'"></div>
+        
         <div class="pos-fixed height-100p top0 bg-fff brdr-black-1 rightNavSlider" [@visibilityChanged]="visibility">
             <div class="col-md-12">
+                <div class="row mlr0 table-container" *ngIf="showLoader">
+                    <div class="loading-data">Loading&#8230;</div>
+                </div>
                 <!-- selectedTabIndex == 0 means tab1(Location) -->
                 <!--brdr-ccc-1-->
                 <div class="row  custom-height bg-fff" *ngIf="selectedTabIndx == 0">
