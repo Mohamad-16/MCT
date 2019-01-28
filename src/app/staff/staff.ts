@@ -40,7 +40,11 @@ export class StaffComponent {
     intialEvent: any = {
         page: 1
     }
-
+    addLocFilter: any = localStorage.getItem("locationName")? localStorage.getItem("locationName"): false;
+    locFilter: any = {
+        "key": "location.id",
+        "value": localStorage.getItem("locationName")
+    };
 
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
@@ -202,6 +206,9 @@ export class StaffComponent {
             }
 
         };
+        if (this.addLocFilter) {
+            this.filterQuery.filters.valueFilters.push(this.locFilter)
+        }
         console.log('init', init);
         // if(this.selectedTabIndx == 5){
         //     this.columnList = [];

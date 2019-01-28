@@ -51,6 +51,11 @@ export class AthleteComponent {
     intialEvent: any = {
         page: 1
     }
+    addLocFilter: any = localStorage.getItem("locationName")? localStorage.getItem("locationName"): false;
+    locFilter: any = {
+        "key": "location.id",
+        "value": localStorage.getItem("locationName")
+    };
     @ViewChild(NgxDatatableModule) datatable;
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
@@ -172,6 +177,9 @@ export class AthleteComponent {
             }
 
         };
+        if (this.addLocFilter) {
+            this.filterQuery.filters.valueFilters.push(this.locFilter)
+        }
         this.columnList = this.globalColumnList
         this.getInitialData();
     }
@@ -556,6 +564,9 @@ export class AthleteComponent {
                 "value": true
             }
             this.filterQuery.filters['valueFilters'].push(obj);
+        }
+        if (this.addLocFilter) {
+            this.filterQuery.filters.valueFilters.push(this.locFilter)
         }
         this.SettingService[this.metaJsonfile[this.selectedTabIndx]](this.filterQuery).subscribe(
             data => {

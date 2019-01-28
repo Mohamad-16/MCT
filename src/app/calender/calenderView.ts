@@ -285,9 +285,9 @@ export class CalenderView {
 
         delete data.source;
     // console.log('cccc',check);
-          var myObj = new Object();
+          var myObj = new Object(); 
         data.reference = myObj
-        localStorage.setItem('currentEventData',JSON.stringify(data));
+        localStorage.setItem('currentEventData',JSON.stringify(selObj));
         // var strDate = data.start._i.toString().replace(/-/g,'');
         // var endDate = data.start._i.toString().replace(/-/g,'')
         this.router.navigate(['eventDetail/'+data.id]);

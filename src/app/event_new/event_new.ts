@@ -101,30 +101,31 @@ export class Event_newComponent {
             this.param = params.id);
         if (this.param) {            // console.log('json parse',));
             let income_data = JSON.parse(localStorage.getItem('currentEventData'));
+            console.log('------->',income_data);
             // this.eventData =  JSON.parse(data);
             this.eventData = {
-                title: income_data.title,
+                title: income_data.tittle,
                 type: income_data.type,
                 subType: '',
-                capacity: '',
+                capacity: income_data.classCapacity,   
                 dateInfo: {
                     dates: [{
-                        from:income_data.start._i,
-                        to: income_data.start._i,
+                        from:income_data.dates[0].from,
+                        to: income_data.dates[0].to,
                     }],
                     days: []
                 },
                 daysOfWeek: [],
                 location: [],
-                description: '',
-                toWear: '',
+                description: income_data.description,
+                toWear: income_data.whatToWear,
                 documents: [],
                 teams: [],
                 staffs: [],
                 athletes: []
             }
             // this.CalenderService.
-        } else {
+        } else {        
             console.log('not param check');
         }
         // if(this.param.id){
