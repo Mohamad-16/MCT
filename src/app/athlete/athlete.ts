@@ -53,7 +53,7 @@ export class AthleteComponent {
     }
     addLocFilter: any = localStorage.getItem("locationName")? localStorage.getItem("locationName"): false;
     locFilter: any = {
-        "key": "location.id",
+        "key": "prefLocationId._id",
         "value": localStorage.getItem("locationName")
     };
     @ViewChild(NgxDatatableModule) datatable;
@@ -476,7 +476,7 @@ export class AthleteComponent {
             this.columnList = this.globalColumnList
         }
         this.onActivate(this.intialEvent);
-        this.getMoreRecords(init);
+        //this.getMoreRecords(init);
         this.drawAgain = true;
         this.myTable.onFooterPage({ page: 1 })
     }

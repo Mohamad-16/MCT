@@ -45,7 +45,7 @@ export class TeamComponent {
     }
     addLocFilter: any = localStorage.getItem("locationName")? localStorage.getItem("locationName"): false;
     locFilter: any = {
-        "key": "location.id",
+        "key": "prefLocationId._id",
         "value": localStorage.getItem("locationName")
     };
     @ViewChild('searchText') searchText: ElementRef;

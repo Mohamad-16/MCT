@@ -60,27 +60,27 @@ export class Event_newComponent {
     subTypes: any=[];
     subTypesValue: any;
     subValue: any;
+    description: string;
+    whatToWear: string;
+    documentAttachedIds: any=[];
     @ViewChild(NewTeamModel) newTeamModel: NewTeamModel;
     @ViewChild(AddAthleteModel) newAthleteModel: AddAthleteModel;
     @ViewChild(AddCoachModel) newCoachModel: AddCoachModel;
     constructor(public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private CalenderService: CalenderService, private SettingService: SettingService, private location: Location, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar) {
         //console.log(moment().format('LT') );
         this.eventData = {
-            title: 'United Event',
+            title: '',
             type: '',
             subType: '',
             capacity: '',
             dateInfo: {
-                dates: [{
-                    from: new Date(),
-                    to: new Date(),
-                }],
+                dates: [{}],
                 days: []
             },
             daysOfWeek: [],
             location: [],
             description: '',
-            toWear: '',
+            whatToWear: '',
             documents: [],
             teams: [],
             staffs: [],
@@ -101,28 +101,39 @@ export class Event_newComponent {
             this.param = params.id);
         if (this.param) {            // console.log('json parse',));
             let income_data = JSON.parse(localStorage.getItem('currentData'));
+            console.log('income_data', income_data);
+            
             // this.eventData =  JSON.parse(data);
             this.eventData = {
-                title: income_data.title,
-                type: income_data.type,
-                subType: '',
-                capacity: '',
+                title: income_data.tittle,
+                type: _.isArray(income_data.type)? income_data.type[0]._id: '',
+                subType: _.isArray(income_data.subType)? income_data.subType[0]._id: '',
+                capacity: income_data.classCapacity,
                 dateInfo: {
-                    dates: [{
-                        from:income_data.start._i,
-                        to: income_data.start._i,
-                    }],
-                    days: []
+                    dates: income_data.dates.map((date) => {
+                        return {from: new Date(date.from), to: new Date(date.to)}
+                    })
                 },
-                daysOfWeek: [],
-                location: [],
-                description: '',
-                toWear: '',
-                documents: [],
-                teams: [],
-                staffs: [],
-                athletes: []
-            }
+                //daysWeek: income_data.daysOfWeek,
+                description: income_data.description,
+                whatToWear: income_data.whatToWear,
+                documents: income_data.documents,
+                teams: income_data.teams,
+                staffs: income_data.staffs,
+                athletes: income_data.athletes,
+                myDate: income_data.timeFrom,
+                myDateTo: income_data.timeTo,
+            };
+            this.coverImg = income_data.coverImageId;
+            setTimeout(() => {
+                this.onTypeValue(this.eventData.type);
+            }, 1500);
+            income_data.daysOfWeek.forEach(day => this.addDays(day));  
+            this.locationIds = _.pluck(income_data.locations, '_id');
+            
+            this.floorIds = _.pluck(income_data.floors,'_id');
+            console.log('eventData', this.eventData);
+                 
             // this.CalenderService.
         } else {
             console.log('not param check');
@@ -146,6 +157,11 @@ export class Event_newComponent {
         this.SettingService.getLocationList().subscribe(
             data => {
                 this.list_location = data.result;
+                if (this.param) {
+                    this.list_floor = this.list_location.reduce((floors, loc) => {                        
+                        return floors.concat(loc.floors)
+                    }, []);
+                }
             },
             error => {
                 let showerror = JSON.parse(error._body);
@@ -297,15 +313,13 @@ export class Event_newComponent {
         // this.list_location = this.list_location;
     }
     addLocation(list, index) {
-        console.log('location list', list);
         let indx = _.indexOf(this.locationIds, list.id);
-        console.log('loaction ids indx', indx);
         if (indx != -1) {
             this.locationIds.splice(indx, 1);
         } else {
             this.locationIds.push(list.id);
         }
-        this.list_floor = this.list_location[index].floors;
+        this.list_floor = this.list_floor.concat(this.list_location[index].floors);
     }
     addFloor(list) {
         console.log('floor list', list);
@@ -375,12 +389,13 @@ export class Event_newComponent {
 
 
 
-
-    newCustomDate() {
+    formDatesForUi() {
+        this.eventData.dateInfo.forEach(element => {
+            
+        });
+    }
+    newCustomDate() {        
         this.eventData.dateInfo.dates.push({
-            from: new Date(),
-            to: new Date(),
-            optional: true
         });
 
         setTimeout(() => {
@@ -508,7 +523,7 @@ export class Event_newComponent {
     }
     finalSave() {
         var reqObj = {
-            "coverImageId": "string",
+            "coverImageId": this.coverImg,
             "publishFlag": this.publish,
             "basicInfo": {
                 "type": this.eventData.type,
@@ -522,24 +537,22 @@ export class Event_newComponent {
             "dates": this.eventData.dateInfo.dates,
             "locationIds": this.locationIds,
             "floorIds": this.floorIds,
-            "description": "string",
-            "whatToWear": "string",
-            "documentAttachedIds": [
-                "string"
-            ],
-            "teamIds": [
-                "string"
-            ],
-            "athletsIds": [
-                "string"
-            ],
-            "staffIds": [
-                "string"
-            ]
+            "description": this.eventData.description,
+            "whatToWear": this.eventData.whatToWear,
+            "documentAttachedIds": this.documentAttachedIds,
+            "teamIds": _.pluck(this.eventData.teams, 'id'),
+            "athletsIds": _.pluck(this.eventData.athletes, 'id'),
+            "staffIds": _.pluck(this.eventData.staffs, 'id')
         }
+        console.log('reqObj',  reqObj);
+        
         if(reqObj.basicInfo.subType =='' ||reqObj.basicInfo.subType==undefined || reqObj.basicInfo.subType==null){
             delete reqObj.basicInfo.subType;
         } 
+        console.log(this.setCoverImage, this.setDocument);
+        console.log(this.setCoverImage, !this.setDocument);
+        console.log(!this.setCoverImage, this.setDocument);
+        
         if (this.setCoverImage && this.setDocument) {
             this.SettingService.saveFile(this.coverImage).subscribe(
                 dataimg => {
@@ -550,6 +563,8 @@ export class Event_newComponent {
                             incr++;
                             this.SettingService.saveFile(docObj.docFile).subscribe(
                                 data => {
+                                    console.log(reqObj['documentAttachedIds'], data.fileKey);
+                                    
                                     reqObj['documentAttachedIds'].push(data.fileKey);
                                 },
                                 err => {
@@ -558,6 +573,8 @@ export class Event_newComponent {
                                 },
                             )
                             if (Array.length == incr) {
+                                console.log('reqObj',  reqObj);
+                                
                                 setTimeout(() => {
                                     this.CalenderService.createCalenderEvent(reqObj).subscribe(
                                         data => {
@@ -640,20 +657,20 @@ export class Event_newComponent {
         } else {
             delete reqObj['coverImageId'];
             delete reqObj['documentAttachedIds'];
-            setTimeout(() => {
-                this.CalenderService.createCalenderEvent(reqObj).subscribe(
-                    data => {
-                        if (data.statusCode == 201) {
-                            this.toastr.success(data.statusMessage);
-                            this.eventBack(data);
-                        }
-                    },
-                    error => {
-                        let showerror = JSON.parse(error._body);
-                        this.ErrorshowService.Showerror(showerror);
-                    }
-                );
-            }, 1500);
+            // setTimeout(() => {
+            //     this.CalenderService.createCalenderEvent(reqObj).subscribe(
+            //         data => {
+            //             if (data.statusCode == 201) {
+            //                 this.toastr.success(data.statusMessage);
+            //                 this.eventBack(data);
+            //             }
+            //         },
+            //         error => {
+            //             let showerror = JSON.parse(error._body);
+            //             this.ErrorshowService.Showerror(showerror);
+            //         }
+            //     );
+            // }, 1500);
         }
     }
     gotoAttendanceView(): void {
@@ -709,12 +726,13 @@ export class Event_newComponent {
         console.log(value);
         this.subTypesValue = [];
         var values = value.toLowerCase();
-        console.log('subtype values',this.subTypes[values]);
+        console.log('subtype values',this.subTypes, this.subTypes[values]);
         let object = _.findWhere(this.subTypes,{id:value});
         this.subTypesValue = object['subCategories'];
     }
     onChangeValue(): void {
-        console.log("Hi");
+        
+        console.log("Hi", this.eventData.dateInfo);
         this.publish = true;
     }
 

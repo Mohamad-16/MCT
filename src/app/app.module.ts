@@ -2,7 +2,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { RouterModule } from '@angular/router';
 import { NgModule } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HttpModule, Http } from '@angular/http';
 import { CoreModule } from 'app/core.module';
 import { ModalModule } from 'ngx-bootstrap/modal';
@@ -68,7 +68,8 @@ export class CustomOption extends ToastOptions {
     MdCheckboxModule,
     CoreModule.forRoot(),
     CalendarModule.forRoot(),
-    ToastModule.forRoot()
+    ToastModule.forRoot(),
+    ReactiveFormsModule
   ],
   providers: [
     AuthServiceCheck,

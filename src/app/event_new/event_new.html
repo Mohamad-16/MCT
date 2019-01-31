@@ -154,13 +154,13 @@
                                         <div class="dis-table">
                                             <div class="dis-table-row" *ngFor="let dlist of eventData.dateInfo.dates; let i = index">
                                                 <div class="dis-table-cell ptb10">
-                                                    <material-datepicker  [placeholder] = "''" (onSelect)="onChangeValue()"></material-datepicker>
+                                                    <material-datepicker [(date)]="dlist.from" [placeholder] = "''" (onSelect)="onDateChange('from', i, $event)"></material-datepicker>
                                                 </div>
                                                 <div class="dis-table-cell plr10 ptb10">
                                                     to
                                                 </div>
                                                 <div class="dis-table-cell ptb10">
-                                                    <material-datepicker  [placeholder] = "''" (onSelect)="onChangeValue()"></material-datepicker>
+                                                    <material-datepicker [(date)]="dlist.to" [placeholder] = "''" (onSelect)="onDateChange('to', i, $event)"></material-datepicker>
                                                 </div>
                                                 <div class="dis-table-cell ptb10 plr10" *ngIf="dlist.optional">
                                                     <span class="cursorPt" (click)="removeCustomDate(i)">
@@ -202,7 +202,7 @@
                             </div>
                             <div class="col-md-10 pt15">
                                 <label class="font-13 clr-00-Opcty54">What to wear?</label>
-                                <textarea class="form-control height-90" [(ngModel)]="eventData.toWear" ></textarea>
+                                <textarea class="form-control height-90" [(ngModel)]="eventData.whatToWear" ></textarea>
                             </div>
                         </div>
                         <div class="row mt15 mrb15px">

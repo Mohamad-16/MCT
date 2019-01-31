@@ -42,7 +42,7 @@ export class StaffComponent {
     }
     addLocFilter: any = localStorage.getItem("locationName")? localStorage.getItem("locationName"): false;
     locFilter: any = {
-        "key": "location.id",
+        "key": "prefLocationId._id",
         "value": localStorage.getItem("locationName")
     };
 
@@ -353,7 +353,7 @@ export class StaffComponent {
         else {
             this.columnList = this.globalColumnList
         }
-        this.getMoreRecords(init);
+        //this.getMoreRecords(init);
         this.onActivate(this.intialEvent);
         this.drawAgain = true;
         this.myTable.onFooterPage({ page: 1 })

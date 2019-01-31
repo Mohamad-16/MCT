@@ -71,7 +71,13 @@ md-card {
 }
 //, .fc-rtl .fc-list-heading-main
 .calendet-scroll{
-  height: 100vh !important;
+  height: 100% !important;
   overflow-x: scroll !important;
   padding-bottom: 50px !important; 
+}
+
+// overflow issue fix
+:host /deep/ .app-inner {
+  
+  height: calc(100vh - 64px) !important;
 }
