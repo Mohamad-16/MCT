@@ -45,9 +45,9 @@ export class Event_newComponent {
     param: any;
     errorMap: any;
     mytime: Date = new Date();
-    myDate = moment(new Date()).format('LT');
+    myDate: any;
     myDate1: any;
-    myDateTo = moment(new Date()).add(1000000, 'milliseconds').format('LT');
+    myDateTo: any;
     myDateTo1: any;
     staffAddandance: any;
     athletAttandance: any;
@@ -63,6 +63,7 @@ export class Event_newComponent {
     description: string;
     whatToWear: string;
     documentAttachedIds: any=[];
+    imgKey: any = false;
     @ViewChild(NewTeamModel) newTeamModel: NewTeamModel;
     @ViewChild(AddAthleteModel) newAthleteModel: AddAthleteModel;
     @ViewChild(AddCoachModel) newCoachModel: AddCoachModel;
@@ -119,11 +120,13 @@ export class Event_newComponent {
                 documents: income_data.documents,
                 teams: income_data.teams,
                 staffs: income_data.staffs,
-                athletes: income_data.athletes,
-                myDate: income_data.timeFrom,
-                myDateTo: income_data.timeTo,
+                athletes: income_data.athletes
             };
-            this.coverImg = income_data.coverImageId;    
+            console.log('this.eventData.teams',  this.eventData.teams);
+            
+            this.convertTime(income_data.timeFrom, income_data.timeTo);
+            this.eventData.documents = income_data.documentAttachedIds? income_data.documentAttachedIds: [];
+            this.coverImg = this.imgKey= income_data.coverImageId;    
             console.log('this.coverImgthis.coverImg',  this.coverImg);
                     
             if (_.isArray(income_data.subType) && income_data.subType[0]) {
@@ -185,6 +188,26 @@ export class Event_newComponent {
         // $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');
         // $('.brdr-rgt-black-r2').addClass('text-color-9999ff');
         //this.athletAttandanceView = this.athletAttandance.absent;
+    }
+    //convert time fromdb to ui
+    convertTime(from, to) {
+        let fromHour = +from.split(':')[0];
+        let fromMin = +from.split(':')[1].split(' ')[0];
+        if (from.split(':')[1].split(' ')[1]=='PM') {
+            fromHour = fromHour+12
+        }
+        console.log(fromHour, fromMin);
+        
+        let toHour = +to.split(':')[0];
+        let toMin = +to.split(':')[1].split(' ')[0];
+        if (to.split(':')[1].split(' ')[1]=='PM') {
+            toHour = toHour+12
+        }
+        setTimeout(() => {
+            this.onValueChange(moment().set({hour: fromHour, minutes: fromMin}));
+            this.onValueChangeTo(moment().set({hour: toHour, minutes: toMin}));
+        }, 1000);
+        //console.log('this.myDate, this.myDateTo', this.myDate, this.myDateTo);
     }
 
     ngOnInit() {
@@ -281,20 +304,6 @@ export class Event_newComponent {
             return true;
         }
     }
-    onValueChange(val: any) {
-        console.log(val);
-        //  this.onChangeValue();
-        if (moment(val).format('LT') == "Invalid date") {
-            this.myDate = "00:00 AM"
-        } else {
-            this.myDate = moment(val).format('LT');
-            if (this.myDate1) {
-                this.onChangeValue();
-            } else {
-                this.myDate1 = this.myDate;
-            }
-        }
-    }
 
     /*
      select the location
@@ -315,13 +324,20 @@ export class Event_newComponent {
         // this.list_location = this.list_location;
     }
     addLocation(list, index) {
+        console.log('add loc');
+        
         let indx = _.indexOf(this.locationIds, list.id);
         if (indx != -1) {
             this.locationIds.splice(indx, 1);
+            console.log('this.list_location[index].floors',  this.list_location[index].floors);
+            
+            this.list_location[index].floors.forEach(floor => {
+                this.list_floor= _.filter(this.list_floor, flo => floor.id!=flo['id'])
+            })
         } else {
             this.locationIds.push(list.id);
+            this.list_floor = this.list_floor.concat(this.list_location[index].floors);
         }
-        this.list_floor = this.list_floor.concat(this.list_location[index].floors);
     }
     addFloor(list) {
         console.log('floor list', list);
@@ -357,21 +373,25 @@ export class Event_newComponent {
             this.showPickerTo = true;
         }
     }
+    onValueChange(val: any) {
+        console.log('valvalval', val);
+        //  this.onChangeValue();
+        if (moment(val).format('LT') == "Invalid date") {
+            this.myDate = "00:00 AM"
+        } else {
+            this.myDate = moment(val).format('LT');
+            if (this.myDate1) {
+                this.onChangeValue();
+            } else {
+                this.myDate1 = this.myDate;
+            }            
+        }
+    }
 
     onValueChangeTo(val: any) {
-        // this.onChangeValue();
         if (moment(val).format('LT') == "Invalid date") {
             this.myDateTo = "00:00 AM"
         } else {
-            // this.myDateTo = moment(val).format('LT');
-            // if(this.myDateTo == this.myDate){
-            //     this.snackBar.open(MESSAGES.msg["ERR29"], '', {
-            //         duration: 3000
-            //     });
-            //     this.myDateTo = moment(val).add(1,'h').format('LT');
-            // }else{
-            //     this.myDateTo = moment(val).format('LT');
-            // }
             this.myDateTo = moment(val).format('LT');
             if (this.myDateTo1) {
                 this.onChangeValue();
@@ -461,6 +481,8 @@ export class Event_newComponent {
 
     addNewTeam(res) {
         console.log('response teames', res);
+        console.log('this.eventData.teams',  this.eventData.teams);
+        
         this.eventData.teams = res;
         this.onChangeValue();
     }
@@ -525,7 +547,7 @@ export class Event_newComponent {
     }
     finalSave() {
         var reqObj = {
-            "coverImageId": this.coverImg,
+            "coverImageId": this.imgKey? this.imgKey:  this.coverImg,
             "publishFlag": this.publish,
             "basicInfo": {
                 "type": this.eventData.type,
@@ -546,7 +568,7 @@ export class Event_newComponent {
             "athletsIds": _.pluck(this.eventData.athletes, 'id'),
             "staffIds": _.pluck(this.eventData.staffs, 'id')
         }
-        console.log('reqObj',  reqObj);
+        console.log('reqObj',  reqObj,  this.documentAttachedIds);
         
         if(reqObj.basicInfo.subType =='' ||reqObj.basicInfo.subType==undefined || reqObj.basicInfo.subType==null){
             delete reqObj.basicInfo.subType;
@@ -565,7 +587,7 @@ export class Event_newComponent {
                             incr++;
                             this.CalenderService.saveFileUser(docObj.docFile).subscribe(
                                 data => {
-                                    console.log(reqObj['documentAttachedIds'], data.fileKey);
+                                    console.log(reqObj.documentAttachedIds, reqObj['documentAttachedIds'], data.fileKey);
                                     
                                     reqObj['documentAttachedIds'].push(data.fileKey);
                                 },
@@ -642,6 +664,8 @@ export class Event_newComponent {
                 this.CalenderService.saveFileUser(docObj.docFile).subscribe(
                     data => {
                         reqObj['documentAttachedIds'].push(data.fileKey);
+                        console.log(reqObj.documentAttachedIds, reqObj['documentAttachedIds'], data.fileKey);
+
                     },
                     err => {
                         let showerror = JSON.parse(err._body);
@@ -654,7 +678,7 @@ export class Event_newComponent {
                         if (this.param) {
                             reqObj["eventId"]= this.eventData.eventId
                         } 
-                        this.CalenderService.createCalenderEvent(reqObj).subscribe(
+                        this.CalenderService[method](reqObj).subscribe(
                             data => {
                                 if (data.statusCode == 201) {
                                     this.toastr.success(data.statusMessage);

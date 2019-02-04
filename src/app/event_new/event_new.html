@@ -154,13 +154,13 @@
                                         <div class="dis-table">
                                             <div class="dis-table-row" *ngFor="let dlist of eventData.dateInfo.dates; let i = index">
                                                 <div class="dis-table-cell ptb10">
-                                                    <material-datepicker [(date)]="dlist.from" [placeholder] = "''" (onSelect)="onDateChange('from', i, $event)"></material-datepicker>
+                                                    <material-datepicker [(date)]="dlist.from" [placeholder] = "''" (onSelect)="onValueChange('from', i, $event)"></material-datepicker>
                                                 </div>
                                                 <div class="dis-table-cell plr10 ptb10">
                                                     to
                                                 </div>
                                                 <div class="dis-table-cell ptb10">
-                                                    <material-datepicker [(date)]="dlist.to" [placeholder] = "''" (onSelect)="onDateChange('to', i, $event)"></material-datepicker>
+                                                    <material-datepicker [(date)]="dlist.to" [placeholder] = "''" (onSelect)="onValueChange('to', i, $event)"></material-datepicker>
                                                 </div>
                                                 <div class="dis-table-cell ptb10 plr10" *ngIf="dlist.optional">
                                                     <span class="cursorPt" (click)="removeCustomDate(i)">
