@@ -41,7 +41,7 @@ export class Event_newComponent {
     coverImgTypes: any = ["jpg", "gif", "bmp", "png", "jpeg"];
     fileSizes: any = [5, 20]
     myaccord_status: any;
-    coverImg: any;
+    coverImg: any ='';
     param: any;
     errorMap: any;
     mytime: Date = new Date();
@@ -90,7 +90,9 @@ export class Event_newComponent {
             data => {
                 console.log('calender list category', data.result);
                 this.subTypes = data.result;
-
+                if (this.param) {
+                    this.onTypeValue(this.eventData.type);
+                }
             },
             err => {
                 let showerror = JSON.parse(err._body);
@@ -102,19 +104,16 @@ export class Event_newComponent {
         if (this.param) {            // console.log('json parse',));
             let income_data = JSON.parse(localStorage.getItem('currentData'));
             console.log('income_data', income_data);
-            
-            // this.eventData =  JSON.parse(data);
             this.eventData = {
+                eventId: income_data._id,
                 title: income_data.tittle,
                 type: _.isArray(income_data.type)? income_data.type[0]._id: '',
-                subType: _.isArray(income_data.subType)? income_data.subType[0]._id: '',
                 capacity: income_data.classCapacity,
                 dateInfo: {
                     dates: income_data.dates.map((date) => {
                         return {from: new Date(date.from), to: new Date(date.to)}
                     })
                 },
-                //daysWeek: income_data.daysOfWeek,
                 description: income_data.description,
                 whatToWear: income_data.whatToWear,
                 documents: income_data.documents,
@@ -124,16 +123,19 @@ export class Event_newComponent {
                 myDate: income_data.timeFrom,
                 myDateTo: income_data.timeTo,
             };
-            this.coverImg = income_data.coverImageId;
-            setTimeout(() => {
-                this.onTypeValue(this.eventData.type);
-            }, 1500);
+            this.coverImg = income_data.coverImageId;    
+            console.log('this.coverImgthis.coverImg',  this.coverImg);
+                    
+            if (_.isArray(income_data.subType) && income_data.subType[0]) {
+                this.eventData.subType = income_data.subType[0]._id
+            }
             income_data.daysOfWeek.forEach(day => this.addDays(day));  
             this.locationIds = _.pluck(income_data.locations, '_id');
             
             this.floorIds = _.pluck(income_data.floors,'_id');
             console.log('eventData', this.eventData);
-                 
+            
+            this.coverImg = this.CalenderService.getFile(this.coverImg);
             // this.CalenderService.
         } else {
             console.log('not param check');
@@ -215,7 +217,7 @@ export class Event_newComponent {
         //       ]}
         //   ]
         //this.list_floor=[]
-        this.coverImg = '';
+        //this.coverImg = '';
       
 
         this.myaccord_status = [false, false, false];
@@ -554,14 +556,14 @@ export class Event_newComponent {
         console.log(!this.setCoverImage, this.setDocument);
         
         if (this.setCoverImage && this.setDocument) {
-            this.SettingService.saveFile(this.coverImage).subscribe(
+            this.CalenderService.saveFileUser(this.coverImage).subscribe(
                 dataimg => {
                     if (dataimg.statusCode == 200) {
                         reqObj['coverImageId'] = dataimg.fileKey;
                         var incr = 0;
                         this.eventData.documents.forEach((docObj, item, Array) => {
                             incr++;
-                            this.SettingService.saveFile(docObj.docFile).subscribe(
+                            this.CalenderService.saveFileUser(docObj.docFile).subscribe(
                                 data => {
                                     console.log(reqObj['documentAttachedIds'], data.fileKey);
                                     
@@ -574,9 +576,12 @@ export class Event_newComponent {
                             )
                             if (Array.length == incr) {
                                 console.log('reqObj',  reqObj);
-                                
+                                let method = this.param? 'updateCalenderEvent': 'createCalenderEvent';     
+                                if (this.param) {
+                                    reqObj["eventId"]= this.eventData.eventId
+                                }                           
                                 setTimeout(() => {
-                                    this.CalenderService.createCalenderEvent(reqObj).subscribe(
+                                    this.CalenderService[method](reqObj).subscribe(
                                         data => {
                                             if (data.statusCode == 201) {
                                                 this.toastr.success(data.statusMessage);
@@ -599,12 +604,18 @@ export class Event_newComponent {
                 }
             );
         } else if (this.setCoverImage && !this.setDocument) {
-            this.SettingService.saveFile(this.coverImage).subscribe(
+            this.CalenderService.saveFileUser(this.coverImage).subscribe(
                 data => {
                     if (data.statusCode == 200) {
                         reqObj['coverImageId'] = data.fileKey
-                        setTimeout(() => {
-                            this.CalenderService.createCalenderEvent(reqObj).subscribe(
+                        let method = this.param? 'updateCalenderEvent': 'createCalenderEvent';                                
+                            setTimeout(() => {
+                                if (this.param) {
+                                    reqObj["eventId"]= this.eventData.eventId
+                                }
+                                console.log('reqObj', reqObj);
+                                
+                                this.CalenderService[method](reqObj).subscribe(
                                 data => {
                                     if (data.statusCode == 201) {
                                         this.toastr.success(data.statusMessage);
@@ -628,7 +639,7 @@ export class Event_newComponent {
             var incr = 0;
             this.eventData.documents.forEach((docObj, item, Array) => {
                 incr++;
-                this.SettingService.saveFile(docObj.docFile).subscribe(
+                this.CalenderService.saveFileUser(docObj.docFile).subscribe(
                     data => {
                         reqObj['documentAttachedIds'].push(data.fileKey);
                     },
@@ -638,7 +649,11 @@ export class Event_newComponent {
                     },
                 )
                 if (Array.length == incr) {
+                    let method = this.param? 'updateCalenderEvent': 'createCalenderEvent';                                
                     setTimeout(() => {
+                        if (this.param) {
+                            reqObj["eventId"]= this.eventData.eventId
+                        } 
                         this.CalenderService.createCalenderEvent(reqObj).subscribe(
                             data => {
                                 if (data.statusCode == 201) {
