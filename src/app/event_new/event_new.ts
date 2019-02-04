@@ -64,6 +64,7 @@ export class Event_newComponent {
     whatToWear: string;
     documentAttachedIds: any=[];
     imgKey: any = false;
+    publishFlag: boolean = false;
     @ViewChild(NewTeamModel) newTeamModel: NewTeamModel;
     @ViewChild(AddAthleteModel) newAthleteModel: AddAthleteModel;
     @ViewChild(AddCoachModel) newCoachModel: AddCoachModel;
@@ -123,7 +124,7 @@ export class Event_newComponent {
                 athletes: income_data.athletes
             };
             console.log('this.eventData.teams',  this.eventData.teams);
-            
+            this.publishFlag = income_data.publishFlag;
             this.convertTime(income_data.timeFrom, income_data.timeTo);
             this.eventData.documents = income_data.documentAttachedIds? income_data.documentAttachedIds: [];
             this.coverImg = this.imgKey= income_data.coverImageId;    
@@ -374,32 +375,35 @@ export class Event_newComponent {
         }
     }
     onValueChange(val: any) {
-        console.log('valvalval', val);
+        console.log('valvalval', val, typeof val);
         //  this.onChangeValue();
-        if (moment(val).format('LT') == "Invalid date") {
-            this.myDate = "00:00 AM"
-        } else {
-            this.myDate = moment(val).format('LT');
-            if (this.myDate1) {
-                this.onChangeValue();
+        if (val && typeof val!='string') {
+            if (moment(val).format('LT') == "Invalid date") {
+                this.myDate = "00:00 AM"
             } else {
-                this.myDate1 = this.myDate;
-            }            
+                this.myDate = moment(val).format('LT');
+                if (this.myDate1) {
+                    this.onChangeValue();
+                } else {
+                    this.myDate1 = this.myDate;
+                }            
+            }   
         }
     }
 
     onValueChangeTo(val: any) {
-        if (moment(val).format('LT') == "Invalid date") {
-            this.myDateTo = "00:00 AM"
-        } else {
-            this.myDateTo = moment(val).format('LT');
-            if (this.myDateTo1) {
-                this.onChangeValue();
+        if (val && typeof val!='string') {
+            if (moment(val).format('LT') == "Invalid date") {
+                this.myDateTo = "00:00 AM"
             } else {
-                this.myDateTo1 = this.myDateTo;
-            }
+                this.myDateTo = moment(val).format('LT');
+                if (this.myDateTo1) {
+                    this.onChangeValue();
+                } else {
+                    this.myDateTo1 = this.myDateTo;
+                }
+            }   
         }
-
     }
 
     // isValid(): boolean {
@@ -479,10 +483,7 @@ export class Event_newComponent {
         this.newCoachModel.openExportModel()
     }
 
-    addNewTeam(res) {
-        console.log('response teames', res);
-        console.log('this.eventData.teams',  this.eventData.teams);
-        
+    addNewTeam(res) {            
         this.eventData.teams = res;
         this.onChangeValue();
     }
@@ -564,9 +565,9 @@ export class Event_newComponent {
             "description": this.eventData.description,
             "whatToWear": this.eventData.whatToWear,
             "documentAttachedIds": this.documentAttachedIds,
-            "teamIds": _.pluck(this.eventData.teams, 'id'),
-            "athletsIds": _.pluck(this.eventData.athletes, 'id'),
-            "staffIds": _.pluck(this.eventData.staffs, 'id')
+            "teamIds": _.pluck(this.eventData.teams, '_id'),
+            "athletsIds": _.pluck(this.eventData.athletes, '_id'),
+            "staffIds": _.pluck(this.eventData.staffs, '_id')
         }
         console.log('reqObj',  reqObj,  this.documentAttachedIds);
         

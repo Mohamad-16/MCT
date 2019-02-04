@@ -61,26 +61,40 @@ export class NewTeamModelDialoueComponet {
     @Input() deafultTeams : any;
     @Output() emitParent = new EventEmitter()
 
-    constructor(public dialogRef: MdDialogRef <NewTeamModelDialoueComponet> ) {}
+    constructor(public dialogRef: MdDialogRef <NewTeamModelDialoueComponet>, private TeamService:TeamService ) {}
 
     closeModel(){
         this.dialogRef.close();
     }
 
     ngOnInit(){
-        this.fetch((data) =>{
-            console.log('data' , data);
-            this.teamListArr = data;
-            this.setUpData();
-        });
+        // this.fetch((data) =>{
+        //     console.log('data' , data);
+        //     this.teamListArr = data;
+        //     this.setUpData();
+        // });
+
+        this.getTeamList();
 
     }
 
+    getTeamList() {
+        let reqObj = {};
+        this.TeamService.getTeamList(reqObj).subscribe(data => {
+            this.teamListArr =  data.result.data;
+            this.setUpData();
+        },  err => {
+
+        });
+    };
+
     setUpData(){
-        var dfltIds = _.pluck(this.deafultTeams, 'id');
+        var dfltIds = _.pluck(this.deafultTeams, '_id');
         console.log('dfltIds' , dfltIds);
+        console.log('this.teamListArr', this.teamListArr);
+        
         this.teamListArr.filter(list =>{
-            if(dfltIds.indexOf(list.id) == -1){
+            if(dfltIds.indexOf(list._id) == -1){
                 list['status'] = false;
             }
             else {
@@ -91,17 +105,17 @@ export class NewTeamModelDialoueComponet {
         console.log(this.teamListArr);
     }
 
-    fetch(cb) {
-        const req = new XMLHttpRequest();
-        req.open('GET', 'assets/data/teamLists/teamLists.json');
+    // fetch(cb) {
+    //     const req = new XMLHttpRequest();
+    //     req.open('GET', 'assets/data/teamLists/teamLists.json');
 
-        req.onload = () => {
-            cb(JSON.parse(req.response));
-        };
+    //     req.onload = () => {
+    //         cb(JSON.parse(req.response));
+    //     };
 
-        req.send();
+    //     req.send();
 
-    };
+    // };
 
     saveFun(){
         this.selectedTeams = [];
@@ -112,7 +126,7 @@ export class NewTeamModelDialoueComponet {
             }
 
         });
-        console.log('selectedTeams',this.selectedTeams);
+        console.log('selectedTeams',this.selectedTeams,  reslt);
         this.emitParent.emit(reslt);
         this.dialogRef.close();
     }

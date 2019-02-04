@@ -66,7 +66,7 @@
     </div>
     <div class="row mlr0 dialouge-body mtb15">
         <div class="col-md-12">
-            <div class="row">
+            <div class="row" *ngIf="teamListArr && teamListArr.length>0">
                 <!-- {{locationListArr|json}}-->
                 <div class="col-md-4 mb5" *ngFor="let list of teamListArr">
                     <md-checkbox mdRipple="false" [(ngModel)]="list.status" [disableRipple]="true" >{{list.name}}</md-checkbox>

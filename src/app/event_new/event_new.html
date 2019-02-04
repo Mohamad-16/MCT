@@ -69,7 +69,7 @@
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label class="cus-label">Type</label> 
-                                    <select class="form-control" [(ngModel)]="eventData.type" (change)="onChangeValue();onTypeValue($event.target.value)">
+                                    <select class="form-control" [(ngModel)]="eventData.type" (change)="onChangeValue();onTypeValue($event.target.value)" [disabled]="publishFlag">
                                        <option *ngFor="let subObj of subTypes, let i = index" [value]="subObj.id"> {{subObj.name}}</option>
                                     </select>
                                 </div>
@@ -77,7 +77,7 @@
                             <div class="col-md-4" *ngIf="subTypesValue && subTypesValue.length>0">
                                 <div class="form-group">
                                     <label class="cus-label">Sub Type</label>
-                                    <select class="form-control" [(ngModel)]="eventData.subType">
+                                    <select class="form-control" [(ngModel)]="eventData.subType" [disabled]="publishFlag">
                                         <option *ngFor="let subTypeObj of subTypesValue; let i = index;" [value]="subTypeObj.id">{{subTypeObj.name}}</option>
                                     </select>
                                     <!--<input type="text" class="form-control dark_input" (change)="onChangeValue()"/>-->
@@ -86,7 +86,7 @@
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Class Capacity</label>
-                                    <input type="text" [(ngModel)]="eventData.capacity" class="form-control dark_input width50" (change)="onChangeValue()"/>
+                                    <input type="text" [(ngModel)]="eventData.capacity" class="form-control dark_input width50" (change)="onChangeValue()" [disabled]="publishFlag"/>
                                 </div>
                             </div>
                             <div class="col-md-8">
@@ -123,7 +123,7 @@
                                                     <!--<timepicker [(ngModel)]="mytime" [showSpinners]="false" ></timepicker> -->
                                                     <div class="row line-to-time">
                                                         <div class="col-md-5">
-                                                    <input class="form-control" [(ngModel)]="myDate" (click)="onTogglePicker()" class="date-pick pad2"/>
+                                                    <input class="form-control" [(ngModel)]="myDate" (click)="onTogglePicker()" class="date-pick pad2" [disabled]="publishFlag"/>
 
                                                     <datetime-popup [value]="myDate" (valueChange)="onValueChange($event)"
                                                                     [(showPopup)]="showPicker"
@@ -134,7 +134,7 @@
                                                     </div>
                                                         <div class="col-lg-1 plr10 ptb10"> to </div>
                                                     <div class="col-md-5">
-                                                    <input class="form-control" [(ngModel)]="myDateTo" (click)="onTogglePickerTo()" class="date-pick pad2"/>
+                                                    <input class="form-control" [(ngModel)]="myDateTo" (click)="onTogglePickerTo()" class="date-pick pad2" [disabled]="publishFlag"/>
 
                                                     <datetime-popup [value]="myDateTo" (valueChange)="onValueChangeTo($event)"
                                                                     [(showPopup)]="showPickerTo"
@@ -154,13 +154,13 @@
                                         <div class="dis-table">
                                             <div class="dis-table-row" *ngFor="let dlist of eventData.dateInfo.dates; let i = index">
                                                 <div class="dis-table-cell ptb10">
-                                                    <material-datepicker [(date)]="dlist.from" [placeholder] = "''" (onSelect)="onValueChange('from', i, $event)"></material-datepicker>
+                                                    <material-datepicker [(date)]="dlist.from" [placeholder] = "''" (onSelect)="onValueChange('from', i, $event)" [disabled]="publishFlag"></material-datepicker>
                                                 </div>
                                                 <div class="dis-table-cell plr10 ptb10">
                                                     to
                                                 </div>
                                                 <div class="dis-table-cell ptb10">
-                                                    <material-datepicker [(date)]="dlist.to" [placeholder] = "''" (onSelect)="onValueChange('to', i, $event)"></material-datepicker>
+                                                    <material-datepicker [(date)]="dlist.to" [placeholder] = "''" (onSelect)="onValueChange('to', i, $event)" [disabled]="publishFlag"></material-datepicker>
                                                 </div>
                                                 <div class="dis-table-cell ptb10 plr10" *ngIf="dlist.optional">
                                                     <span class="cursorPt" (click)="removeCustomDate(i)">
@@ -219,7 +219,7 @@
                                 <div class="row brdr-btm-ccc-1 ptb10" *ngFor="let list of eventData.documents; let i = index">
                                     <div class="col-md-10">
                                         <span class="pr15"><img src="../../assets/cheerTribeImages/pdfImg.png"></span>
-                                        {{list.fileName}}
+                                        {{list.fileName}} document {{index}}
                                     </div>
                                     <div class="col-md-2 text-right">
                                         <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt" (click)="removeDoc(i)"></i>
@@ -253,7 +253,8 @@
                                                         {{list.name}}
                                                     </div>
                                                     <div class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">
-                                                        <button class="btn-st-view">{{list.statusView}}</button>
+                                                        <button class="btn-st-view" *ngIf="list.status">Present</button>
+                                                        <button class="btn-st-view" *ngIf="!list.status">Absent</button>
                                                     </div>
                                                     <div class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb10 text-center width50px">
                                                         <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt" (click)="accordd_remoTeam(i)" ></i>
@@ -286,7 +287,7 @@
                                                         <!--<span class="lineH-4 text-trans-upper clr-fff">{{list.name | substringText : 0 : 1}} {{list.lname | substringText : 0 : 1}}</span>-->
                                                     <!--</div>-->
                                                     <div class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">
-                                                        {{list.name}}
+                                                        {{list.firstName}} {{list.firstName}}
                                                     </div>
                                                     <div class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">
                                                     <button class="btn-st-view">{{list.statusView}}</button>

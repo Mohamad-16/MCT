@@ -8,6 +8,7 @@ import {MdSnackBar} from '@angular/material';
 import {FormControl} from '@angular/forms';
 import * as _ from 'underscore';
 import {Observable} from 'rxjs/Observable'
+import { SettingService } from '../../services/settingService';
 
 @Component({
     selector : "addAthlete",
@@ -88,12 +89,12 @@ export class AddAthleteModelDialoueComponet {
     //******************************************
 
     constructor(public dialogRef: MdDialogRef <AddAthleteModelDialoueComponet> , private _sanitizer: DomSanitizer,
-                public snackBar: MdSnackBar) {
+                public snackBar: MdSnackBar,  private SettingService: SettingService) {
 
         this.filteredOptions = this.myControl.valueChanges
             .startWith(null)
-            .map(user => user && typeof user === 'object' ? user.name : user)
-            .map(name => name ? this.filter(name) : this.athleteLists.slice());
+            .map(user => user && typeof user === 'object' ? user.firstName : user)
+            .map(firstName => firstName ? this.filter(firstName) : this.athleteLists.slice());
     }
 
     filter(name: string){
@@ -101,7 +102,7 @@ export class AddAthleteModelDialoueComponet {
     }
 
     displayFn(user): string {
-        return user ? user.name : user;
+        return user ? user.firstName : user;
     }
 
     onSelectAutocomplete(obj){
@@ -119,12 +120,12 @@ export class AddAthleteModelDialoueComponet {
         },
             {
                 label: 'ID',
-                key:'id',
+                key:'_id',
                 width : 40
             },
             {
                 label: 'Name',
-                key:'name'
+                key:'firstName'
             },
             {
                 label: 'Action',
@@ -151,7 +152,7 @@ export class AddAthleteModelDialoueComponet {
         if(this.tempData ){
             console.log('this.tempData' , this.tempData);
             this.data.push(this.tempData);
-            this.removeAutoCompleteSource(this.tempData['id'].toString());
+            this.removeAutoCompleteSource(this.tempData['_id'].toString());
             this.tempData = '';
             this.autoCompSelectedval = '';
             this.getMoreRecords({offset : this.currentPage});
@@ -228,9 +229,38 @@ export class AddAthleteModelDialoueComponet {
     }
 
     getAthleteList(){
-        this.fetchAthleteList((data) => {
-           this.athleteLists = data;
-        });
+        // this.fetchAthleteList((data) => {
+        //    this.athleteLists = data;
+        // });
+
+        let reqObj = {
+            "sort": [
+              "+firstName"
+            ],
+            "pagination": {
+              "page": 0,
+              "limit": 10,
+              "index": 0
+            },
+            "filters": {
+              "type": "VALUE",
+              "valueFilters": [
+                {
+                  "key": "scopes",
+                  "value": "ATHLET"
+                },
+                {
+                  "key": "isRegisterd",
+                  "value": false
+                }
+              ]
+            }
+          };
+        this.SettingService.getAtheletList(reqObj).subscribe(data => {            
+            this.athleteLists = data.result.data;
+        }, err => {
+
+        })
 
     }
 
