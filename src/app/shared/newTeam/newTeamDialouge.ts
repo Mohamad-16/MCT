@@ -55,67 +55,73 @@ export class NewTeamModel  {
 })
 
 export class NewTeamModelDialoueComponet {
-
+    teamLoader=false;
     teamListArr : any;
     selectedTeams : any;
     @Input() deafultTeams : any;
     @Output() emitParent = new EventEmitter()
 
-    constructor(public dialogRef: MdDialogRef <NewTeamModelDialoueComponet>, private TeamService:TeamService ) {}
+    constructor(public dialogRef: MdDialogRef <NewTeamModelDialoueComponet>, private TeamService:TeamService) {}
 
     closeModel(){
         this.dialogRef.close();
     }
 
     ngOnInit(){
+        this.teamLoader = true;
+        let filter = {
+            "searchKey": "",
+            "sort": [
+                ""
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 0
+            }
+        };
+        this.TeamService.getTeamList(filter).subscribe(
+            data=>{
+                this.teamListArr = data.result.data;
+                // this.setUpData();
+                this.teamLoader = false;
+            },err=>{
+                this.teamLoader = false;
+            }
+        )
         // this.fetch((data) =>{
         //     console.log('data' , data);
         //     this.teamListArr = data;
         //     this.setUpData();
         // });
 
-        this.getTeamList();
-
     }
 
-    getTeamList() {
-        let reqObj = {};
-        this.TeamService.getTeamList(reqObj).subscribe(data => {
-            this.teamListArr =  data.result.data;
-            this.setUpData();
-        },  err => {
+    // setUpData(){
+    //     var dfltIds = _.pluck(this.deafultTeams, 'id');
+    //     console.log('dfltIds' , dfltIds);
+    //     this.teamListArr.filter(list =>{
+    //         if(dfltIds.indexOf(list.id) == -1){
+    //             list['status'] = false;
+    //         }
+    //         else {
+    //             list['status'] = true;
+    //         }
+    //     });
 
-        });
+    //     console.log(this.teamListArr);
+    // }
+
+    fetch(cb) {
+        const req = new XMLHttpRequest();
+        req.open('GET', 'assets/data/teamLists/teamLists.json');
+
+        req.onload = () => {
+            cb(JSON.parse(req.response));
+        };
+
+        req.send();
+
     };
-
-    setUpData(){
-        var dfltIds = _.pluck(this.deafultTeams, '_id');
-        console.log('dfltIds' , dfltIds);
-        console.log('this.teamListArr', this.teamListArr);
-        
-        this.teamListArr.filter(list =>{
-            if(dfltIds.indexOf(list._id) == -1){
-                list['status'] = false;
-            }
-            else {
-                list['status'] = true;
-            }
-        });
-
-        console.log(this.teamListArr);
-    }
-
-    // fetch(cb) {
-    //     const req = new XMLHttpRequest();
-    //     req.open('GET', 'assets/data/teamLists/teamLists.json');
-
-    //     req.onload = () => {
-    //         cb(JSON.parse(req.response));
-    //     };
-
-    //     req.send();
-
-    // };
 
     saveFun(){
         this.selectedTeams = [];
@@ -126,7 +132,7 @@ export class NewTeamModelDialoueComponet {
             }
 
         });
-        console.log('selectedTeams',this.selectedTeams,  reslt);
+        console.log('selectedTeams',this.selectedTeams);
         this.emitParent.emit(reslt);
         this.dialogRef.close();
     }

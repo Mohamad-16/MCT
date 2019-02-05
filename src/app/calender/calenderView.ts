@@ -1,6 +1,7 @@
 import {Component,  ViewChild} from '@angular/core';
 import { Router,ActivatedRoute } from '@angular/router';
 import * as moment from 'moment';
+import * as _ from 'underscore';
 import {CalendarComponent} from "ap-angular2-fullcalendar";
 import { CalenderService } from '../services/calenderService';
 import * as $ from 'jquery';
@@ -15,6 +16,7 @@ import * as $ from 'jquery';
 export class CalenderView {
     showCalenderPage = false;
     calenderEvents = [];
+    totalEvents = [];
     events: any;
     tog : boolean = false;
     calendarOptions : any;
@@ -28,7 +30,6 @@ export class CalenderView {
     categoryfilter : any;
     selectedValue: any;
     param:any;
-    eventList: any;
     @ViewChild(CalendarComponent) myCalendar: CalendarComponent;
     constructor(private route: ActivatedRoute,private CalenderService:CalenderService, private router: Router){
         var reqObj;
@@ -105,11 +106,11 @@ export class CalenderView {
         this.CalenderService.getCalenderList(reqObj).subscribe(
             data=>{
                 let increaseCount = 0;
+                console.log('final datas',data);
                 if(data['result'].length == 0) {
                     this.showCalenderPage = true;   
                 }
-                this.eventList =  data['result'];
-                data['result'].forEach((element,item,array) => {                    
+                data['result'].forEach((element,item,array) => {
                     let reqObj = {
                      title:element.tittle,
                      start: moment(new Date(element.dates[0].from)).format('YYYY-MM-DD'),
@@ -120,6 +121,7 @@ export class CalenderView {
                     };
                     increaseCount++;
                     this.calenderEvents.push(reqObj);
+                    this.totalEvents.push(element);
                     if(array.length == increaseCount) {
                         this.showCalenderPage = true;   
                     }
@@ -132,7 +134,7 @@ export class CalenderView {
         );
     }
 
-    ngAfterContentInit(){        
+    ngAfterContentInit(){
         setTimeout(()=>{
             $('.mat-list-item').removeClass('open');  // remoce active class
             $('.Calendar_state').addClass('open');// add open class
@@ -160,8 +162,8 @@ export class CalenderView {
                 header: true,
                 events: this.calenderEvents,
                 /* when ever click any call the calenderEventClick function */
-                eventClick : ((eve)=>{                    
-                    this.calenderEventClick(this.eventList.find(data => eve.id==data._id));
+                eventClick : ((eve)=>{
+                    this.calenderEventClick(eve);
             })
             };
             this.tog = true;
@@ -276,7 +278,18 @@ export class CalenderView {
         in this pass the id this page to event details page
      */
     calenderEventClick(data){
-        localStorage.setItem('currentData',JSON.stringify(data));
+        console.log('data obj',data);
+        console.log('data' , this.totalEvents);
+        let selObj = _.findWhere(this.totalEvents,{_id:data.id});
+        console.log('select obj' , selObj);
+
+        delete data.source;
+    // console.log('cccc',check);
+          var myObj = new Object(); 
+        data.reference = myObj
+        localStorage.setItem('currentEventData',JSON.stringify(selObj));
+        // var strDate = data.start._i.toString().replace(/-/g,'');
+        // var endDate = data.start._i.toString().replace(/-/g,'')
         this.router.navigate(['eventDetail/'+data.id]);
     }
     onCalendarInit(initialized: boolean) {

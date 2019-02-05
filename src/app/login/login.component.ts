@@ -18,6 +18,7 @@ export class LoginComponent {
     login: any;
     forgot: any;
     showLogin: boolean = true;
+    loginLoder = false;
     errorMap: any;
     pass_resetDone: boolean = false;
     public form: FormGroup;
@@ -69,6 +70,7 @@ export class LoginComponent {
     }
 
     loginFn() {
+        this.loginLoder = true;
         if (this.validateLogin(0)) {
             let obj = {
                 "email": this.login.emailId,
@@ -93,10 +95,12 @@ export class LoginComponent {
                         } else {
                             this.router.navigate(['/home']);
                         }
+                        this.loginLoder = false;
                     }
                 },
                 err => {
                      console.log('error',err._body);
+                     this.loginLoder = false;
                     let showerror=JSON.parse(err._body);
                     // console.log('error recieved',showerror);
                     this.ErrorshowService.Showerror(showerror);
