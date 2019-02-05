@@ -40,7 +40,7 @@ export class StaffComponent {
     intialEvent: any = {
         page: 1
     }
-    addLocFilter: any = localStorage.getItem("locationName")? localStorage.getItem("locationName"): false;
+    addLocFilter: any = localStorage.getItem("locationName")!=="All Club"? localStorage.getItem("locationName"): false;
     locFilter: any = {
         "key": "prefLocationId._id",
         "value": localStorage.getItem("locationName")
