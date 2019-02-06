@@ -163,8 +163,7 @@
                                                 to
                                             </div>
                                             <div class="dis-table-cell ptb10">
-                                                <input matInput [matDatepicker]="picker1" placeholder="Angular forms" [formControl]="date">
-                                                <material-datepicker  [placeholder] = "''" [formControl]="2019-02-20" (onSelect)="onChangeValue()"></material-datepicker>
+                                                <material-datepicker  [placeholder] = "''"  (onSelect)="onChangeValue()"></material-datepicker>
                                             </div>
                                             <div class="dis-table-cell ptb10 plr10" *ngIf="dlist.optional">
                                                 <span class="cursorPt" (click)="removeCustomDate(i)">
@@ -249,6 +248,7 @@
                                     </div>
                                     <div class="width100 accord_body" [ngClass]="{'active' : myaccord_status[0]}">
                                         <div class="dis-table width100">
+                                            
                                             <div class="dis-table-row width100" *ngFor="let list of eventData.teams; let i = index">
                                                 <!-- <div class="dis-table-cell vAlign-top width50px brdr-btm-black-1 ptb10 text-center">
                                                     <img class="userImg-40-40" src="../../assets/cheerTribeImages/progImg5.png">
@@ -263,6 +263,7 @@
                                                     <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt" (click)="accordd_remoTeam(i)" ></i>
                                                 </div>
                                             </div>
+                                            
                                             <div class="dis-table-cell width100 brdr-btm-black-1 text-center ptb15" *ngIf="eventData.teams.length == 0">
                                                 No Team added.
                                             </div>

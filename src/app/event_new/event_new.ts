@@ -109,11 +109,7 @@ export class Event_newComponent {
                     income_data.locations.forEach(element => {
                         this.locationIds.push(element._id);
                     });
-                    if(income_data.subType.length != 0) {
-                        this.eventData['subType'] = income_data.subType[0]._id;
-                    }  else {
-                        this.eventData['subType'] = '';
-                    }
+                   
                     this.eventData = {
                         title: income_data.tittle,
                         type: income_data.type[0]._id,
@@ -131,12 +127,17 @@ export class Event_newComponent {
                         description: income_data.description,
                         toWear: income_data.whatToWear,
                         documents: [],
-                        teams: [],
-                        staffs: [],
-                        athletes: [],
+                        teams: income_data.teams,
+                        staffs: income_data.staffs,
+                        athletes: income_data.athletes,
                         publishFlag: income_data.publishFlag
                     }
                     // this.CalenderService.
+                     if(income_data.subType.length != 0) {
+                        this.eventData['subType'] = income_data.subType[0]._id;
+                    }  else {
+                        this.eventData['subType'] = '';
+                    }
                     this.editLoader = false;
 
                 } else {        
@@ -602,6 +603,19 @@ export class Event_newComponent {
                             )
                             if (Array.length == incr) {
                                 setTimeout(() => {
+                                    if(this.param) {
+                                        
+                                        this.CalenderService.updateCalenderEvent(reqObj).subscribe(
+                                            data=>{
+                                                this.toastr.success(data.statusMessage);
+                                                this.eventBack(data);
+                                            },
+                                            error=>{
+                                                let showerror = JSON.parse(error._body);
+                                                this.ErrorshowService.Showerror(showerror);
+                                            }
+                                        )
+                                    }
                                     this.CalenderService.createCalenderEvent(reqObj).subscribe(
                                         data => {
                                             if (data.statusCode == 201) {
