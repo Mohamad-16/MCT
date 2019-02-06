@@ -21,6 +21,28 @@ export class CalenderService {
         var respData = CommonService.authReq('web/api/calendar/event');
         return this.http.put(respData.url,data, { headers: respData.headers }).map(res => res.json());
     }
+    updateTeam(data) {
+        var respData = CommonService.authReq('web/api/calendar/event/team');
+        return this.http.put(respData.url,data, { headers: respData.headers }).map(res => res.json());
+    }
+    updateCoach(data) {
+        var respData = CommonService.authReq('web/api/calendar/event/coachs');
+        return this.http.put(respData.url,data, { headers: respData.headers }).map(res => res.json());
+    }
+    updateAthlet(data) {
+        var respData = CommonService.authReq('web/api/calendar/event/athlete');
+        return this.http.put(respData.url,data, { headers: respData.headers }).map(res => res.json());
+    }
+    updateDate(data) {
+        var respData = CommonService.authReq('web/api/calendar/event/dates');
+        return this.http.put(respData.url,data, { headers: respData.headers }).map(res => res.json());
+    }
+    publishFile(data) {
+        var respData = CommonService.authReq('web/api/calendar/event/staus');
+        return this.http.put(respData.url,data, { headers: respData.headers }).map(res => res.json());
+    }
+    
+    
     getFile(fileId) {
         var respData = CommonService.authReq('file/'+fileId);
         return respData.url+'?docType=USER&authorization='+localStorage.getItem('authorization');

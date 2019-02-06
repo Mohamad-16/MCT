@@ -95,7 +95,7 @@
                         <div class="col-md-8">
                             <div class="form-group">
                                 <label>Title</label>
-                                <input type="text" class="form-control" placeholder="Untitled Event" [(ngModel)]="eventData.title" (change)="onChangeValue()"/>
+                                <input type="text" class="form-control" placeholder="Untitled Event" maxlength="30" [(ngModel)]="eventData.title" (change)="onChangeValue()"/>
                             </div>
                         </div>
                         <div class="col-md-12">
@@ -153,17 +153,18 @@
                                     </div>
                                 </div>
                                 <div class="dis-table-row">
-                                    <p class="font-13 clr-00-Opcty54">Date</p>
+                                    <p class="font-13 clr-00-Opcty54">Date  
+                                    </p>
                                     <div class="dis-table">
                                         <div class="dis-table-row" *ngFor="let dlist of eventData.dateInfo.dates; let i = index">
                                             <div class="dis-table-cell ptb10">
-                                                <material-datepicker  [placeholder] = "''" (onSelect)="onChangeValue()"></material-datepicker>
+                                                <material-datepicker [(date)]="dlist.from"  [placeholder] = "''" (onSelect)="onChangeValue()"></material-datepicker>
                                             </div>
                                             <div class="dis-table-cell plr10 ptb10">
-                                                to
+                                                to 
                                             </div>
                                             <div class="dis-table-cell ptb10">
-                                                <material-datepicker  [placeholder] = "''"  (onSelect)="onChangeValue()"></material-datepicker>
+                                                <material-datepicker [(date)]="dlist.to"  [placeholder] = "''"  (onSelect)="onChangeValue()"></material-datepicker>
                                             </div>
                                             <div class="dis-table-cell ptb10 plr10" *ngIf="dlist.optional">
                                                 <span class="cursorPt" (click)="removeCustomDate(i)">
