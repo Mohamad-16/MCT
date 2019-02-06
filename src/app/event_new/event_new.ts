@@ -548,13 +548,17 @@ export class Event_newComponent {
                 this.CalenderService.publishFile(pubObj).subscribe(
                     data=>{
                         this.editLoader = false;
-                        this.toastr.success(res.statusMessage);
+                        this.toastr.success(data.statusMessage);
                         this.location.back();
                     },err=>{
                         let showerror = JSON.parse(err._body);
                         this.ErrorshowService.Showerror(showerror);
                     }
                 )
+            } else {
+            this.editLoader = false;
+            this.toastr.success(res.statusMessage);
+            this.location.back();
             }
         } else {
             this.editLoader = false;
