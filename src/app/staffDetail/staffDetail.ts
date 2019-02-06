@@ -53,7 +53,7 @@ export class StaffDetailComponent {
     toEnableEditLink : any = [0 , 3];
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
-    contractFiles : any = ['empterms.pdf']
+    contractFiles : any = [];
     constructor( private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar,private _location: Location, private SettingService: SettingService, private toastr: ToastsManager){
         this.errorMap = new MapService();
 
@@ -258,6 +258,7 @@ export class StaffDetailComponent {
             "userStatus" : "active",
             "contact" : staffDet.contact,
             "dob" : staffDet.dob,
+            "age" : staffDet.age,
             "email" : staffDet.email,
             "addressLine1" : staffDet.addressLine1,
             "addressLine2" : staffDet.addressLine2,

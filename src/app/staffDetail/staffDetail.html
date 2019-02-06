@@ -119,7 +119,7 @@
                                 <div class="col-xs-2">
                                     <div class="form-group">
                                         <label>Contact</label>
-                                        <input type="text" [(ngModel)]="staffDetail.Contact"   class="form-control dark_input" (change)="onChangeValue()"/>
+                                        <input type="text" [(ngModel)]="staffDetail.contact"   class="form-control dark_input" (change)="onChangeValue()"/>
                                     </div>
                                 </div>
                                 <div class="col-xs-2">
@@ -127,7 +127,7 @@
                                         <label class=" pull-left">DOB</label>
                                         <br>
                                         <div class="dtePickAndIcon">
-                                            <material-datepicker [(date)]="dob" [dateFormat]="'MM-DD-YYYY'" (change)="calculateAge();" [placeholder] = "''" ></material-datepicker>
+                                            <material-datepicker [(date)]="dte_dob" [dateFormat]="'MM-DD-YYYY'" (change)="calculateAge();" [placeholder] = "''" ></material-datepicker>
                                            <!-- <span class="miconcalender1 datePickerIcon"></span>-->
                                         </div>
                                     </div>
@@ -240,7 +240,7 @@
                             <newfamily (emitfun)="updateContact($event , res)" [myindex]="ix" [data]="clist">
                                 <p class="width100 mb0 ptextColor">
                                     <span class="max-width90 ellipsis">
-                                        {{clist?.fname}} {{clist?.lname}}
+                                        {{clist?.name}} {{clist?.fname}} {{clist?.lname}}
                                     </span>
                                    <!-- <span class="pull-right" *ngIf="clist?.isPrimary">
                                     <i class="fa fa-star" aria-hidden="true"></i>
@@ -248,8 +248,8 @@
                                 </p>
                                 <p class="clr-00-Opcty5"></p>
                                 <ul class="plr0 mb0">
-                                    <li class="ellipsis">{{clist?.emailId}}</li>
-                                    <li>{{clist?.mNumber?.code}} {{clist.mNumber?.number}}</li>
+                                    <li class="ellipsis">{{clist?.email}}</li>
+                                    <li>{{clist?.phone}} {{clist?.mNumber?.code}} {{clist.mNumber?.number}}</li>
                                 </ul>
                             </newfamily>
 
