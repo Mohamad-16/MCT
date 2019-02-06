@@ -106,7 +106,7 @@ export class AthleteDetailComponent {
                 },
                 {
                     label: 'Contact',
-                    key:'contactNumb'
+                    key:'contact'
                 },
                 {
                     label: 'Email',
@@ -313,65 +313,70 @@ export class AthleteDetailComponent {
     }
 
     getAtheleteDetail(){
+        let athleteDatail = JSON.parse(localStorage.getItem('currentData'));
+        
         this.athleteDetail = {
-            "id" : "A00234",
-            "fname": "John",
-            "lname" : "Deo",
-            "sex" : "female",
-            "isVerified":true ,
+            "_id" : athleteDatail._id,
+            "firstName": athleteDatail.firstName,
+            "lastName" : athleteDatail.lastName,
+            "sex" : athleteDatail.gender,
+            "isRegisterd": athleteDatail.isRegisterd,
             "userStatus" : "active",
-            "contactNumb" : "04600001200",
-            "DOB" : "12/2/1996",
-            "age" : "20",
-            "billingMailId" : "john@gmail.com",
-            "address1" : "ALPURRURULAM",
-            "address2" : "NT",
-            "suburb" : "UARBRY, NSW",
-            "state" : "QLD",
-            "postCode" : "4825",
-            "mappedLocation" : [{"id" : 1, "name" : "sydney" , "status" : "true"} , {"id" : 2, "name" : "Melbourne", "status" : "true"}, {"id" : 3, "name" : "Brisbane", "status" : "true"}],
-            "illness" : "",
-            "injuries" : "",
-            "contacts" : [{
-                "fname" : "Clare",
-                "lname" : "Ashley",
-                "emailId" : "Ashley@gmail.com",
-                "mNumber" : { "code" : "+61" , "number" : "454545485"},
-                "isPrimary" : true,
-                "contactType" : "Parent"
-            }, {
-                "fname" : "Sybill",
-                "lname" : "Martinez",
-                "emailId" : "Martinez@gmail.com",
-                "mNumber" : { "code" : "+61" , "number" : "23941429"},
-                "isPrimary" : false,
-                "contactType" : "Parent"
-            },
-                {
-                    "fname" : "Cathleen",
-                    "lname" : "Boyer",
-                    "emailId" : "Boyer@gmail.com",
-                    "mNumber" : { "code" : "+61" , "number" : "43733139"},
-                    "isPrimary" : false,
-                    "contactType" : "Emergency"
-                } ],
+            "contact" : athleteDatail.contact,
+            "dob" : athleteDatail.dob,
+            "age" : athleteDatail.age,
+            "email" : athleteDatail.email,
+            "addressLine1" : athleteDatail.addressLine1,
+            "addressLine2" : athleteDatail.addressLine2,
+            "subUrbn" : athleteDatail.subUrbn,
+            "state" : athleteDatail.addressLine1,
+            "postalCode" : athleteDatail.postalCode,
+            "prefLocationId" : athleteDatail.prefLocationId,
+            "illness" : athleteDatail.illness,
+            "injuries" : athleteDatail.injuries,
+            "contacts" : athleteDatail.parentsContact.concat(athleteDatail.emergencyContact),
             "isDeactivaeReq" : false,
             "quickReason": "Cost",
             "deactivateReason" : "I would like to take a break"
         };
+
+
+    this.athleteDetail.data = [{
+        "firstName" : "Clare",
+        "lastName" : "Ashley",
+        "emailId" : "Ashley@gmail.com",
+        "mNumber" : { "code" : "+61" , "number" : "454545485"},
+        "isPrimary" : true,
+        "contactType" : "Parent"
+    }, {
+        "firstName" : "Sybill",
+        "lastName" : "Martinez",
+        "emailId" : "Martinez@gmail.com",
+        "mNumber" : { "code" : "+61" , "number" : "23941429"},
+        "isPrimary" : false,
+        "contactType" : "Parent"
+    },
+        {
+            "firstName" : "Cathleen",
+            "lastName" : "Boyer",
+            "emailId" : "Boyer@gmail.com",
+            "mNumber" : { "code" : "+61" , "number" : "43733139"},
+            "isPrimary" : false,
+            "contactType" : "Emergency"
+        } ]
+        console.log('this.athleteDetail.isRegisterd', this.athleteDetail.isRegisterd);
+        
         this.athleteDetail.deactivateReason = this.athleteDetail.quickReason + " - " + this.athleteDetail.deactivateReason;
         console.log(this.param)
-        if( this.param.status == 'unapproved'){
-            this.athleteDetail.isVerified = false;
-        }
-        else if(this.param.status == 'deReq'){
+        // if( this.param.status == 'unapproved'){
+        //     this.athleteDetail.isRegisterd = false;
+        // }
+        if(this.param.status == 'deReq'){
             this.athleteDetail.isDeactivaeReq = true;
         }
 
-        this.dte_dob = new Date(this.athleteDetail.DOB);
+        this.dte_dob = new Date(this.athleteDetail.dob);
     }
-
-
 
 
     athleteDetailTabChange(){
@@ -459,7 +464,7 @@ export class AthleteDetailComponent {
           }
           this.SettingService.approveorreject(req).subscribe(
               data=>{
-                  this.toastr.success(data.messages);
+                  this.toastr.success(data.result);
               },
               err=>{
 
@@ -473,7 +478,7 @@ export class AthleteDetailComponent {
           }
           this.SettingService.approveorreject(req).subscribe(
               data=>{
-                  this.toastr.success(data.messages);
+                  this.toastr.success(data.result);
               },
               err=>{
 
@@ -536,7 +541,7 @@ export class AthleteDetailComponent {
 
     removeLocation(indx , locationId){
         console.log('indx , locationId' , indx , locationId);
-        this.athleteDetail.mappedLocation.splice(indx , 1);
+        this.athleteDetail.prefLocationId.splice(indx , 1);
         this.onChangeValue();
     }
 
@@ -561,7 +566,7 @@ export class AthleteDetailComponent {
 
     updateLocation(res){
         console.log('arr', res);
-        this.athleteDetail.mappedLocation = res;
+        this.athleteDetail.prefLocationId = res;
 
     }
 
@@ -577,7 +582,7 @@ export class AthleteDetailComponent {
 
         }
         //this.onChangeValue();
-       // this.athleteDetail.mappedLocation = res;
+       // this.athleteDetail.prefLocationId = res;
 
     }
     addNewFamily2(res){

@@ -521,8 +521,19 @@ export class AthleteComponent {
             let obj = {
                 "key": "isRegisterd",
                 "value": false
+            };
+            let obj1 = {
+                "key": "isRejected",
+                "value": false
+            }
+            let obj2 = {
+                "key": "isDeleted",
+                "value": false
             }
             this.filterQuery.filters['valueFilters'].push(obj);
+            this.filterQuery.filters['valueFilters'].push(obj1);
+            this.filterQuery.filters['valueFilters'].push(obj2);
+
         } else if (this.selectedTabIndx == 1) {
             let obj = {
                 "key": "isRegisterd",
@@ -623,6 +634,7 @@ export class AthleteComponent {
     viewDetail(obj) {
         console.log('obj', obj);
         var url = '/atheleteDetail/' + obj._id;
+        localStorage.setItem('currentData', JSON.stringify(obj));
         if (obj.status == 'available') {
             //  url = '/atheleteDetail/'+obj.id+'/approved';
             url += '/approved';
