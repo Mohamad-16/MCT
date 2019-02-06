@@ -8,6 +8,9 @@ import {NewFamilyModel , NewFamilyModelDialoueComponet} from "../shared/newFamil
 import {MdSnackBar} from '@angular/material';
 import * as $ from 'jquery';
 import {Location} from '@angular/common';
+import { SettingService } from '../services/settingService';
+import {  ToastsManager } from 'ng2-toastr'
+import { from } from 'rxjs/observable/from';
 
 @Component({
     selector : 'staffDetail',
@@ -51,7 +54,7 @@ export class StaffDetailComponent {
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
     contractFiles : any = ['empterms.pdf']
-    constructor( private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar,private _location: Location){
+    constructor( private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar,private _location: Location, private SettingService: SettingService, private toastr: ToastsManager){
         this.errorMap = new MapService();
 
     }
@@ -245,14 +248,15 @@ export class StaffDetailComponent {
     }
 
     getAtheleteDetail(){
+        let athleteDet = JSON.parse(localStorage.getItem('currentData'));
         this.athleteDetail = {
             "id" : "A00234",
-            "fname": "John",
-            "lname" : "Deo",
-            "sex" : "female",
+            "fname": athleteDet.firstName,
+            "lname" : athleteDet.lastName,
+            "sex" : athleteDet.gender,
             "isVerified":true ,
             "userStatus" : "active",
-            "contactNumb" : "04600001200",
+            "contactNumb" : athleteDet.contact,
             "DOB" : "12/2/1996",
             "age" : "20",
             "billingMailId" : "john@gmail.com",
@@ -367,6 +371,35 @@ export class StaffDetailComponent {
         req.send();
 
     };
+
+    changeStatusTrue(event){
+        console.log('event',event);
+         let req= {
+            "userId": this.param.athleteId,
+            "isApprove": true
+          }
+          this.SettingService.approveorreject(req).subscribe(
+              data=>{
+                this.toastr.success(data.result);
+            },
+              err=>{
+
+              });
+    }
+    changeStatusFalse(event,list){
+        console.log('event',event,list);
+         let req= {
+            "userId": this.param.athleteId,
+            "isApprove": false
+          }
+          this.SettingService.approveorreject(req).subscribe(
+              data=>{
+                this.toastr.success(data.result);
+            },
+              err=>{
+
+              });
+    }
 
 
     deleteAction(res){
