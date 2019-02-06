@@ -6,6 +6,7 @@ import {REGEX} from "../../services/regx.service";
 import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
 import {MdSnackBar} from '@angular/material';
 import {FormControl} from '@angular/forms';
+import { SettingService } from '../../services/settingService';
 import * as _ from 'underscore';
 
 @Component({
@@ -70,7 +71,7 @@ export class AddCoachModel  {
 })
 
 export class AddCoachModelDialoueComponet {
-
+    showLoader = false;
     data : any;
     filterQuery : any;
     @Output() emitParent = new EventEmitter()
@@ -89,12 +90,12 @@ export class AddCoachModelDialoueComponet {
     //******************************************
 
     constructor(public dialogRef: MdDialogRef <AddCoachModelDialoueComponet> , private _sanitizer: DomSanitizer,
-                public snackBar: MdSnackBar) {
+                public snackBar: MdSnackBar, public SettingService:SettingService) {
 
         this.filteredOptions = this.myControl.valueChanges
             .startWith(null)
-            .map(user => user && typeof user === 'object' ? user.name : user)
-            .map(name => name ? this.filter(name) : this.coachLists.slice());
+            .map(user => user && typeof user === 'object' ? user.firstName : user)
+            .map(firstName => firstName ? this.filter(firstName) : this.coachLists.slice());
     }
 
     filter(name: string){
@@ -102,7 +103,7 @@ export class AddCoachModelDialoueComponet {
     }
 
     displayFn(user): string {
-        return user ? user.name : user;
+        return user ? user.firstName : user;
     }
 
     onSelectAutocomplete(obj){
@@ -110,6 +111,7 @@ export class AddCoachModelDialoueComponet {
     }
 
     ngOnInit(){
+        this.showLoader = true;
         this.data = [];
         this.columnList = [
             {
@@ -119,12 +121,12 @@ export class AddCoachModelDialoueComponet {
         },
             {
                 label: 'ID',
-                key:'id',
+                key:'_id',
                 width : 40
             },
             {
                 label: 'Name',
-                key:'name'
+                key:'firstName'
             },
             {
                 label: 'Action',
@@ -149,7 +151,7 @@ export class AddCoachModelDialoueComponet {
     addCoach(){
         if(this.tempData ){
             this.data.push(this.tempData);
-            this.removeAutoCompleteSource(this.tempData['id'].toString());
+            this.removeAutoCompleteSource(this.tempData['_id'].toString());
             this.tempData = '';
             this.autoCompSelectedval = '';
             this.getMoreRecords({offset : this.currentPage});
@@ -219,24 +221,48 @@ export class AddCoachModelDialoueComponet {
     }
 
     getCoachList(){
-        this.fetchCoachList((data) => {
-            console.log('data.....' , data)
-            this.coachLists = data;
-        });
+        let obj = {
+            "sort": [
+              "+firstName"
+            ],
+            "pagination": {
+              "page": 0,
+              "limit": 0,
+              "index": 0
+            },
+            "filters": {
+              "type": "VALUE",
+              "valueFilters": [
+                {
+                  "key": "scopes",
+                  "value": "COACH"
+                },
+                {
+                  "key": "isRegisterd",
+                  "value": true
+                },
+                {
+                  "key": "isDeleted",
+                  "value": false
+                }
+              ]
+            }
+          }
+        this.SettingService.getAtheletList(obj).subscribe(
+            data=>{
+                this.coachLists =data.result.data;
+                this.showLoader = false;
+            },err=>{
+                this.showLoader = false;
+            }
+        )
+        // this.fetchCoachList((data) => {
+        //     console.log('data.....' , data)
+        //     this.coachLists = data;
+        // });
     }
 
-    fetchCoachList(cb) {
-        const req = new XMLHttpRequest();
-
-        req.open('GET', 'assets/data/staff/active.json');
-
-        req.onload = () => {
-            cb(JSON.parse(req.response));
-        };
-
-        req.send();
-
-    };
+   
 
     removeAutoCompleteSource(cId){
         let listIds = _.pluck(this.coachLists, 'id');
