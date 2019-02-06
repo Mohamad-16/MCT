@@ -270,13 +270,14 @@ export class StaffDetailComponent {
             "injuries" : staffDet.injuries,
             "contacts" : staffDet.parentsContact.concat(staffDet.emergencyContact),
             "isDeactivaeReq" : false,
-            "deactivateReason" : "I would like to take a break"
+            "deactivateReason" : "I would like to take a break",
+            "isVerified": staffDet.isRegisterd
         };
         console.log(this.param)
-        if( this.param.status == 'unapproved'){
-            this.staffDetail.isRegisterd = false;
-        }
-        else if(this.param.status == 'deReq'){
+        // if( this.param.status == 'unapproved'){
+        //     this.staffDetail.isRegisterd = false;
+        // }
+        if(this.param.status == 'deReq'){
             this.staffDetail.isDeactivaeReq = true;
         }
 

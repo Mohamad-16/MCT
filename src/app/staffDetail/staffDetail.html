@@ -8,7 +8,7 @@
                 <div class="col-md-4 plr0 left-panel">
                     <ul class="li-inline plr0 mb0 pos-rel top5">
                         <li class="athlete-label font-w-500 font-15 clr-blck-opcty7 font-color-ffffff">{{headerLabel}} :  {{staffDetail?.id}}</li>
-                        <li class="danger-clr font-w-500 font-13 pl10" *ngIf="!staffDetail.isVerified">
+                        <li class="danger-clr font-w-500 font-13 pl10" *ngIf="!staffDetail.isRegisterd">
                             <!--<span class="miconstatusInactive"></span>-->
                             <span>
                                     <img class="vAlign-top" src="../../assets/cheerTribeImages/inactive1.png">
@@ -16,7 +16,7 @@
                             <!--pos-rel top2-->
                             <span class="font-w-500 font-color-ffffff">Unverified</span>
                         </li>
-                        <li class="active-clr font-w-500 font-13 pl10" *ngIf="staffDetail.isVerified">
+                        <li class="active-clr font-w-500 font-13 pl10" *ngIf="staffDetail.isRegisterd">
                             <!-- <span class="miconstatusActive "></span>-->
                             <span>
                                     <img class="vAlign-top bg-col-ffffff" src="../../assets/cheerTribeImages/statusActive.png">
@@ -33,26 +33,26 @@
                         <li class="resetPass cursorPt" (click)="resetPass()">
                             Reset Password
                         </li>
-                        <li *ngIf="!staffDetail.isVerified">
+                        <li *ngIf="!staffDetail.isRegisterd">
                             <confirmDelete>
                                 <button class="btn-reject font-13 " click="changeStatusFalse($event)">Reject</button>
                             </confirmDelete>
                         </li>
-                        <li *ngIf="!staffDetail.isVerified">
+                        <li *ngIf="!staffDetail.isRegisterd">
                             <confirmDelete>
                                 <button class="btn-approve font-13" (click)="changeStatusTrue($event)" >Approve</button>
                             </confirmDelete>
 
                         </li>
-                        <li *ngIf="staffDetail.isVerified">
+                        <li *ngIf="staffDetail.isRegisterd">
                             <generateBtn>
                                 <button class="btn-gen font-13">Generate</button>
                             </generateBtn>
                         </li>
-                        <li *ngIf="staffDetail.isVerified">
+                        <li *ngIf="staffDetail.isRegisterd">
                             <button class="btn-cancel font-13 clr-000" >Cancel</button>
                         </li>
-                        <li *ngIf="staffDetail.isVerified">
+                        <li *ngIf="staffDetail.isRegisterd">
                             <button class="btn-save font-13" >Save</button>
                         </li>
                     </ul>
