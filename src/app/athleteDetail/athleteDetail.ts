@@ -313,28 +313,28 @@ export class AthleteDetailComponent {
     }
 
     getAtheleteDetail(){
-        let athleteDatail = JSON.parse(localStorage.getItem('currentData'));
+        let athleteDetail = JSON.parse(localStorage.getItem('currentData'));
         
         this.athleteDetail = {
-            "_id" : athleteDatail._id,
-            "firstName": athleteDatail.firstName,
-            "lastName" : athleteDatail.lastName,
-            "sex" : athleteDatail.gender,
-            "isRegisterd": athleteDatail.isRegisterd,
+            "_id" : athleteDetail._id,
+            "firstName": athleteDetail.firstName,
+            "lastName" : athleteDetail.lastName,
+            "sex" : athleteDetail.gender,
+            "isRegisterd": athleteDetail.isRegisterd,
             "userStatus" : "active",
-            "contact" : athleteDatail.contact,
-            "dob" : athleteDatail.dob,
-            "age" : athleteDatail.age,
-            "email" : athleteDatail.email,
-            "addressLine1" : athleteDatail.addressLine1,
-            "addressLine2" : athleteDatail.addressLine2,
-            "subUrbn" : athleteDatail.subUrbn,
-            "state" : athleteDatail.addressLine1,
-            "postalCode" : athleteDatail.postalCode,
-            "prefLocationId" : athleteDatail.prefLocationId,
-            "illness" : athleteDatail.illness,
-            "injuries" : athleteDatail.injuries,
-            "contacts" : athleteDatail.parentsContact.concat(athleteDatail.emergencyContact),
+            "contact" : athleteDetail.contact,
+            "dob" : athleteDetail.dob,
+            "age" : athleteDetail.age,
+            "email" : athleteDetail.email,
+            "addressLine1" : athleteDetail.addressLine1,
+            "addressLine2" : athleteDetail.addressLine2,
+            "subUrbn" : athleteDetail.subUrbn,
+            "state" : athleteDetail.addressLine1,
+            "postalCode" : athleteDetail.postalCode,
+            "prefLocationId" : athleteDetail.prefLocationId,
+            "illness" : athleteDetail.illness,
+            "injuries" : athleteDetail.injuries,
+            "contacts" : athleteDetail.parentsContact.concat(athleteDetail.emergencyContact),
             "isDeactivaeReq" : false,
             "quickReason": "Cost",
             "deactivateReason" : "I would like to take a break"

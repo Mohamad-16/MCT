@@ -7,8 +7,8 @@
             <div class="row mlr0 athletedetailHeader pad15 brdr-rds-top-10">
                 <div class="col-md-4 plr0 left-panel">
                     <ul class="li-inline plr0 mb0 pos-rel top5">
-                        <li class="athlete-label font-w-500 font-15 clr-blck-opcty7 font-color-ffffff">{{headerLabel}} :  {{athleteDetail?.id}}</li>
-                        <li class="danger-clr font-w-500 font-13 pl10" *ngIf="!athleteDetail.isVerified">
+                        <li class="athlete-label font-w-500 font-15 clr-blck-opcty7 font-color-ffffff">{{headerLabel}} :  {{staffDetail?.id}}</li>
+                        <li class="danger-clr font-w-500 font-13 pl10" *ngIf="!staffDetail.isVerified">
                             <!--<span class="miconstatusInactive"></span>-->
                             <span>
                                     <img class="vAlign-top" src="../../assets/cheerTribeImages/inactive1.png">
@@ -16,7 +16,7 @@
                             <!--pos-rel top2-->
                             <span class="font-w-500 font-color-ffffff">Unverified</span>
                         </li>
-                        <li class="active-clr font-w-500 font-13 pl10" *ngIf="athleteDetail.isVerified">
+                        <li class="active-clr font-w-500 font-13 pl10" *ngIf="staffDetail.isVerified">
                             <!-- <span class="miconstatusActive "></span>-->
                             <span>
                                     <img class="vAlign-top bg-col-ffffff" src="../../assets/cheerTribeImages/statusActive.png">
@@ -27,32 +27,32 @@
                 </div>
                 <div class="col-md-8 plr0 right-panel">
                     <ul class="li-inline plr0 mb0 pull-right">
-                        <li *ngIf="athleteDetail.isDeactivaeReq">
+                        <li *ngIf="staffDetail.isDeactivaeReq">
                             <button class="btn-deActivation font-13 ">Deactivation Request</button>
                         </li>
                         <li class="resetPass cursorPt" (click)="resetPass()">
                             Reset Password
                         </li>
-                        <li *ngIf="!athleteDetail.isVerified">
+                        <li *ngIf="!staffDetail.isVerified">
                             <confirmDelete>
                                 <button class="btn-reject font-13 " click="changeStatusFalse($event)">Reject</button>
                             </confirmDelete>
                         </li>
-                        <li *ngIf="!athleteDetail.isVerified">
+                        <li *ngIf="!staffDetail.isVerified">
                             <confirmDelete>
                                 <button class="btn-approve font-13" (click)="changeStatusTrue($event)" >Approve</button>
                             </confirmDelete>
 
                         </li>
-                        <li *ngIf="athleteDetail.isVerified">
+                        <li *ngIf="staffDetail.isVerified">
                             <generateBtn>
                                 <button class="btn-gen font-13">Generate</button>
                             </generateBtn>
                         </li>
-                        <li *ngIf="athleteDetail.isVerified">
+                        <li *ngIf="staffDetail.isVerified">
                             <button class="btn-cancel font-13 clr-000" >Cancel</button>
                         </li>
-                        <li *ngIf="athleteDetail.isVerified">
+                        <li *ngIf="staffDetail.isVerified">
                             <button class="btn-save font-13" >Save</button>
                         </li>
                     </ul>
@@ -66,28 +66,28 @@
                                 <div class="col-xs-2">
                                     <div class="form-group">
                                         <label>First Name</label>
-                                        <input type="text" [(ngModel)]="athleteDetail.fname"  class="form-control dark_input" (change)="onChangeValue()"/>
+                                        <input type="text" [(ngModel)]="staffDetail.firstName"  class="form-control dark_input" (change)="onChangeValue()"/>
                                     </div>
                                 </div>
                                 <div class="col-xs-2">
                                     <div class="form-group">
                                         <label>Last Name</label>
-                                        <input type="text" [(ngModel)]="athleteDetail.lname"   class="form-control dark_input" (change)="onChangeValue()"/>
+                                        <input type="text" [(ngModel)]="staffDetail.lastName"   class="form-control dark_input" (change)="onChangeValue()"/>
                                     </div>
                                 </div>
                                 <div class="col-xs-2">
                                     <div class="form-group">
                                         <label>Sex</label>
-                                        <select class="form-control" [(ngModel)]="athleteDetail.sex" (change)="onChangeValue()">
-                                            <option value="male">Male</option>
-                                            <option value="female">Female</option>
+                                        <select class="form-control" [(ngModel)]="staffDetail.gender" (change)="onChangeValue()">
+                                            <option value="MALE">Male</option>
+                                            <option value="FEMALE">Female</option>
                                         </select>
                                     </div>
                                 </div>
                                 <!--<div class="col-xs-3">
                                     <div class="form-group">
                                         <p class="cus-label">Active / Inactive</p>
-                                        <md-radio-group name="active_inactive" [(ngModel)]="athleteDetail.userStatus"  fxLayout="column"ƒ>
+                                        <md-radio-group name="active_inactive" [(ngModel)]="staffDetail.userStatus"  fxLayout="column"ƒ>
                                             <md-radio-button *ngFor="let season of radioBtn_1" name="active_inactive" [value]="season.value" class="radio-activInact">
                                                 {{season.label}}
                                             </md-radio-button>
@@ -119,7 +119,7 @@
                                 <div class="col-xs-2">
                                     <div class="form-group">
                                         <label>Contact</label>
-                                        <input type="text" [(ngModel)]="athleteDetail.contactNumb"   class="form-control dark_input" (change)="onChangeValue()"/>
+                                        <input type="text" [(ngModel)]="staffDetail.Contact"   class="form-control dark_input" (change)="onChangeValue()"/>
                                     </div>
                                 </div>
                                 <div class="col-xs-2">
@@ -127,7 +127,7 @@
                                         <label class=" pull-left">DOB</label>
                                         <br>
                                         <div class="dtePickAndIcon">
-                                            <material-datepicker [(date)]="dte_dob" [dateFormat]="'MM-DD-YYYY'" (change)="calculateAge();" [placeholder] = "''" ></material-datepicker>
+                                            <material-datepicker [(date)]="dob" [dateFormat]="'MM-DD-YYYY'" (change)="calculateAge();" [placeholder] = "''" ></material-datepicker>
                                            <!-- <span class="miconcalender1 datePickerIcon"></span>-->
                                         </div>
                                     </div>
@@ -135,13 +135,13 @@
                                 <div class="col-xs-2">
                                     <div class="form-group">
                                         <label>Age</label>
-                                        <input type="text" [(ngModel)]="athleteDetail.age"   class="form-control dark_input" (change)="onChangeValue()"/>
+                                        <input type="text" [(ngModel)]="staffDetail.age"   class="form-control dark_input" (change)="onChangeValue()"/>
                                     </div>
                                 </div>
                                 <div class="col-xs-2">
                                     <div class="form-group">
                                         <label> Email ID</label>
-                                        <input type="text" [(ngModel)]="athleteDetail.billingMailId"   class="form-control dark_input" (change)="onChangeValue()"/>
+                                        <input type="text" [(ngModel)]="staffDetail.email"   class="form-control dark_input" (change)="onChangeValue()"/>
                                     </div>
                                 </div>
                             </div>
@@ -153,16 +153,16 @@
                                 <div class="col-xs-12 ">
                                     <p class="cus-label">Mapped Location</p>
                                     <div class="form-group mapedLocation">
-                                <span class="tagText" *ngFor="let lList of athleteDetail.mappedLocation; let i = index">
+                                <span class="tagText" *ngFor="let lList of staffDetail.prefLocationId; let i = index">
                                     {{lList.name}}
                                     <span class="close-icon cursorPt pl10" (click)="removeLocation(i,lList.id)">
                                         <i class="miconcloseX" aria-hidden="true"></i>
                                     </span>
                                 </span>
                                         <!--
-                                                                                <span class="tagText" *ngIf="athleteDetail.mappedLocation.length == 0">No location mapped.</span>
+                                                                                <span class="tagText" *ngIf="staffDetail.prefLocationId.length == 0">No location mapped.</span>
                                         -->
-                                        <new_location_c [selectedLocation]="athleteDetail.mappedLocation" (emitfun)="updateLocation($event ,res)">
+                                        <new_location_c [selectedLocation]="staffDetail.prefLocationId" (emitfun)="updateLocation($event ,res)">
                                                <span class=" pl10 clr-primary font-13 cursorPt newLocation">
                                    + New Location
                                </span>
@@ -216,19 +216,19 @@
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label>Any illness</label>
-                                <textarea class="form-control height-90" (change)="onChangeValue()">Food allergy, Asthma</textarea>
+                                <textarea class="form-control height-90" [(ngModel)]="staffDetail.illness" (change)="onChangeValue()">Food allergy, Asthma</textarea>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label>Any injuries</label>
-                                <textarea class="form-control height-90" (change)="onChangeValue()"></textarea>
+                                <textarea class="form-control height-90" [(ngModel)]="staffDetail.injuries" (change)="onChangeValue()"></textarea>
                             </div>
                         </div>
-                        <div class="col-md-4 deactivation" *ngIf="athleteDetail.isDeactivaeReq">
+                        <div class="col-md-4 deactivation" *ngIf="staffDetail.isDeactivaeReq">
                             <div class="form-group">
                                 <label class="danger-clr">Deactivation reason</label>
-                                <textarea class="form-control height-90 danger-clr" [(ngModel)]="athleteDetail.deactivateReason" (change)="onChangeValue()">
+                                <textarea class="form-control height-90 danger-clr" [(ngModel)]="staffDetail.deactivateReason" (change)="onChangeValue()">
 
                                 </textarea>
                             </div>
@@ -236,7 +236,7 @@
                     </div>
                     <div class="row mlr0 pt20 pb30 brdr-btm-ccc-1 address-container pl15">
                         <p class="clr-00-Opcty5 font-13 nomargin">Contacts</p>
-                        <div class="col-md-2 address-box pad15" *ngFor="let clist of athleteDetail.contacts; let ix = index">
+                        <div class="col-md-2 address-box pad15" *ngFor="let clist of staffDetail.contacts; let ix = index">
                             <newfamily (emitfun)="updateContact($event , res)" [myindex]="ix" [data]="clist">
                                 <p class="width100 mb0 ptextColor">
                                     <span class="max-width90 ellipsis">
@@ -269,7 +269,7 @@
                         </div>
                     </div>
                     <div class="row mlr0 brdr-btm-ccc-1 tab-container plr0">
-                        <md-tab-group (selectChange)="athleteDetailTabChange()" [(selectedIndex)]="selectedTabIndx">
+                        <md-tab-group (selectChange)="staffDetailTabChange()" [(selectedIndex)]="selectedTabIndx">
                             <md-tab *ngFor="let tabName of tabListArr">
                                 <ng-template md-tab-label>
                                     {{tabName}}
@@ -539,7 +539,7 @@
     <approveReject_absenceReq_c>
     </approveReject_absenceReq_c>
 
-    <!--<newfamily (emitfun)="updateContact($event , res)" [clist]="athleteDetail.contacts"></newfamily>-->
+    <!--<newfamily (emitfun)="updateContact($event , res)" [clist]="staffDetail.contacts"></newfamily>-->
 
 
 </div>

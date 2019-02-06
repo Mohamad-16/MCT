@@ -149,12 +149,12 @@
                                         <input type="text"   class="form-control dark_input" [(ngModel)]="athleteDetail.subUrbn" (change)="onChangeValue()"/>
                                     </div>
                                 </div>
-                                <div class="col-xs-6">
+                                <!-- <div class="col-xs-6">
                                     <div class="form-group">
                                         <label>State</label>
                                         <input type="text"   class="form-control dark_input" [(ngModel)]="athleteDetail.state" (change)="onChangeValue()"/>
                                     </div>
-                                </div>
+                                </div> -->
                                 <div class="col-xs-6">
                                     <div class="form-group">
                                         <label>Post Code</label>
@@ -192,13 +192,13 @@
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label>Any illness</label>
-                                <textarea class="form-control height-90" (change)="onChangeValue()" ([ngModel])="athleteDatail.illness"></textarea>
+                                <textarea class="form-control height-90" (change)="onChangeValue()" ([ngModel])="athleteDetail.illness"></textarea>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label>Any injuries</label>
-                                <textarea class="form-control height-90" (change)="onChangeValue()" ([ngModel])="athleteDatail.injuries"></textarea>
+                                <textarea class="form-control height-90" (change)="onChangeValue()" ([ngModel])="athleteDetail.injuries"></textarea>
                             </div>
                         </div>
                         <div class="col-md-4 deactivation" *ngIf="athleteDetail.isDeactivaeReq">
