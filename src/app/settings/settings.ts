@@ -615,7 +615,7 @@ export class SettingComponent {
                     console.log('color clist', this.colorList);
                     data.result.forEach(element => {
                         
-                        /*this.colorList = [
+                        this.colorList = [
                             {
                                 "name": "Air Force Blue",
                                 "code": "bgColor-Air-Force-Blue",
@@ -674,8 +674,8 @@ export class SettingComponent {
                                 "code": "bgColor-Dim-Gray",
                                 "colorCoede":"#696969",
                                 "checked": element.colorCoede == '#696969'
-                            }]*/
-                            this.colorList = [
+                            }]
+                            /*this.colorList = [
                                 {
                                     "name": "Light Blue",
                                     "colorCoede":"#ADD8E6",
@@ -687,7 +687,7 @@ export class SettingComponent {
                                     "colorCoede":"#00008B",
                                     "checked": element.colorCoede == '#00008B'
                                 }
-                            ];
+                            ];*/
                         element['color'] = this.colorList;
                     });
                     setTimeout(() => {
