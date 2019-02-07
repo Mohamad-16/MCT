@@ -158,13 +158,13 @@
                                     <div class="dis-table">
                                         <div class="dis-table-row" *ngFor="let dlist of eventData.dateInfo.dates; let i = index">
                                             <div class="dis-table-cell ptb10">
-                                                <material-datepicker [(date)]="dlist.from"  [placeholder] = "''" (onSelect)="onChangeValue()"></material-datepicker>
+                                                <material-datepicker [(date)]="dlist.from"  [placeholder] = "''" (onSelect)="selectDateFrom($event,i)"></material-datepicker>
                                             </div>
                                             <div class="dis-table-cell plr10 ptb10">
                                                 to 
                                             </div>
                                             <div class="dis-table-cell ptb10">
-                                                <material-datepicker [(date)]="dlist.to"  [placeholder] = "''"  (onSelect)="onChangeValue()"></material-datepicker>
+                                                <material-datepicker [(date)]="dlist.to"  [placeholder] = "''"  (onSelect)="selectDateTo($event,i)"></material-datepicker>
                                             </div>
                                             <div class="dis-table-cell ptb10 plr10" *ngIf="dlist.optional">
                                                 <span class="cursorPt" (click)="removeCustomDate(i)">
@@ -229,6 +229,20 @@
                                     <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt" (click)="removeDoc(i)"></i>
                                 </div>
                             </div>
+                            <div>
+
+                            </div>
+                            <div *ngIf="param">
+                                <div class="row brdr-btm-ccc-1 ptb10" *ngFor="let list of eventData.documentAttachedIds; let i = index">
+                                    <div class="col-md-10">
+                                        <span class="pr15"><img src="../../assets/cheerTribeImages/pdfImg.png"></span>
+                                        <span>Event Document {{i + 1}}</span>
+                                    </div>
+                                    <div class="col-md-2 text-right">
+                                        <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt" (click)="removeDocSave(i)"></i>
+                                    </div>
+                                </div>
+                            </div> 
                         </div>
                     </div>
                 </div>

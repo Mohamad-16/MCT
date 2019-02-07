@@ -157,6 +157,7 @@ export class AddAthleteModelDialoueComponet {
             this.removeAutoCompleteSource(this.tempData['_id'].toString());
             this.tempData = '';
             this.autoCompSelectedval = '';
+            
             this.getMoreRecords({offset : this.currentPage});
 
 

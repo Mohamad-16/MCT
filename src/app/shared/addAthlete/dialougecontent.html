@@ -1,4 +1,4 @@
-<span class="generate-dialouge">
+<span class="generate-dialouge" id="athlet-dialouge">
     <div class="row mlr0 dialouge-header">
     <div class="col-md-12 ptb10">
         <span class="dialouge-title font-w-500">Add Athlete</span>
@@ -36,9 +36,9 @@
                      <label>Athlete Name</label> 
                      <i class="fa fa-caret-down pos-absolute top-30px rit-30px pointerNone" aria-hidden="true"></i>
                        <md-input-container>
-   <input type="text" mdInput [formControl]="myControl" [mdAutocomplete]="auto" class="form-control">
-</md-input-container>
-               <md-autocomplete #auto="mdAutocomplete" [displayWith]="displayFn">
+    <input type="text" mdInput [formControl]="myControl" [mdAutocomplete]="auto" class="form-control" id="athletInput">
+            </md-input-container>
+               <md-autocomplete #auto="mdAutocomplete"  [displayWith]="displayFn">
    <md-option *ngFor="let option of filteredOptions | async" [value]="option" (onSelectionChange)="onSelectAutocomplete(option)">
       {{ option.firstName }} ( {{option._id}} )
    </md-option>
