@@ -34,13 +34,13 @@
                             Reset Password
                         </li>
                         <li *ngIf="!staffDetail.isRegisterd">
-                            <confirmDelete>
-                                <button class="btn-reject font-13 " click="changeStatusFalse($event)">Reject</button>
+                            <confirmDelete (emitFun)="changeStatusFalse($event)">
+                                <button class="btn-reject font-13 " >Reject</button>
                             </confirmDelete>
                         </li>
                         <li *ngIf="!staffDetail.isRegisterd">
-                            <confirmDelete>
-                                <button class="btn-approve font-13" (click)="changeStatusTrue($event)" >Approve</button>
+                            <confirmDelete (emitFun)="changeStatusTrue($event)">
+                                <button class="btn-approve font-13">Approve</button>
                             </confirmDelete>
 
                         </li>

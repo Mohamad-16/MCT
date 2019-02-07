@@ -370,7 +370,7 @@ export class StaffDetailComponent {
     changeStatusTrue(event){
         console.log('event',event);
          let req= {
-            "userId": this.param.athleteId,
+            "userId": this.staffDetail._id,
             "isApprove": true
           }
           this.SettingService.approveorreject(req).subscribe(
@@ -381,10 +381,10 @@ export class StaffDetailComponent {
 
               });
     }
-    changeStatusFalse(event,list){
-        console.log('event',event,list);
+    changeStatusFalse(event){
+        console.log('event',event);
          let req= {
-            "userId": this.param.athleteId,
+            "userId": this.staffDetail._id,
             "isApprove": false
           }
           this.SettingService.approveorreject(req).subscribe(
