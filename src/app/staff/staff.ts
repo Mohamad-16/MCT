@@ -42,7 +42,7 @@ export class StaffComponent {
     }
     addLocFilter: any = localStorage.getItem("locationName")!=="All Club"? localStorage.getItem("locationName"): false;
     locFilter: any = {
-        "key": "location._id",
+        "key": "prefLocationId._id",
         "value": localStorage.getItem("locationName")
     };
 
