@@ -481,6 +481,7 @@ export class StaffComponent {
     viewDetail(obj) {
         console.log('obj', obj);
         var url = '/staffDetail/' + obj.id;
+        localStorage.setItem('currentData', JSON.stringify(obj));
         if (obj.status == 'available') {
             //  url = '/atheleteDetail/'+obj.id+'/approved';
             url += '/approved/' + obj.type;
