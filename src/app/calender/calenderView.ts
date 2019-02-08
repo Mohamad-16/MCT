@@ -49,16 +49,16 @@ export class CalenderView {
                               "key": "publishFlag",
                               "value": true
                             }
-                          ],
-                          "rangeFilter": [
-                            {
-                              "key": "activeDates",
-                              "value": {
-                                "from": moment(2000-1-1).format('YYYY-MM-DD')+'T00:00:00.000Z',
-                                "to":  moment().format('YYYY-MM-DD')+'T00:00:00.000Z'
-                              }
-                            }
                           ]
+                        //   "rangeFilter": [
+                        //     {
+                        //       "key": "activeDates",
+                        //       "value": {
+                        //         "from": moment(2000-1-1).format('YYYY-MM-DD')+'T00:00:00.000Z',
+                        //         "to":  moment().format('YYYY-MM-DD')+'T00:00:00.000Z'
+                        //       }
+                        //     }
+                        //   ]
                         }
                 };
                 } else {
@@ -71,16 +71,17 @@ export class CalenderView {
                               "key": "publishFlag",
                               "value": false
                             }
-                          ],
-                          "rangeFilter": [
-                            {
-                              "key": "activeDates",
-                              "value": {
-                                "from": moment(2000-1-1).format('YYYY-MM-DD')+'T00:00:00.000Z',
-                                "to":  moment().format('YYYY-MM-DD')+'T00:00:00.000Z'
-                              }
-                            }
                           ]
+                        //   ,
+                        //   "rangeFilter": [
+                        //     {
+                        //       "key": "activeDates",
+                        //       "value": {
+                        //         "from": moment(2000-1-1).format('YYYY-MM-DD')+'T00:00:00.000Z',
+                        //         "to":  moment().format('YYYY-MM-DD')+'T00:00:00.000Z'
+                        //       }
+                        //     }
+                        //   ]
                         }
                 };  
                 }
@@ -95,8 +96,8 @@ export class CalenderView {
                     {
                       "key": "activeDates",
                       "value": {
-                        "from": moment(2000-1-1).format('YYYY-MM-DD')+'T00:00:00.000Z',
-                        "to":  moment().format('YYYY-MM-DD')+'T00:00:00.000Z'
+                        // "from": moment(2000-1-1).format('YYYY-MM-DD')+'T00:00:00.000Z',
+                        // "to":  moment().format('YYYY-MM-DD')+'T00:00:00.000Z'
                       }
                     }
                   ]
