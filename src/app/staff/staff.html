@@ -187,7 +187,7 @@
                                 <span *ngIf="list.key != '_id' && list.key != 'location'">{{row[list.key]}}</span>
                                 <span *ngIf="list.key == '_id' && list.key != 'location'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>
                                 <span *ngIf="list.key == 'location'">{{row.prefLocationId[0].name}}</span>
-    
+                                <span *ngIf="list.key == 'coach.firstName'">{{row[list.key]}}</span>
                         </div>
                     </ng-template>
                 </ngx-datatable-column>

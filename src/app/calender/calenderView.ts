@@ -220,7 +220,7 @@ export class CalenderView {
     scrollFunction(value): void {
         if(value == 'enter'){
             $('.fc-view-container').css({
-                'overflow-y': 'auto'
+                'overflow-y': 'hidden'
             })
         }else{
             $('.fc-view-container').css({

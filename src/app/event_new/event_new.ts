@@ -74,19 +74,7 @@ export class Event_newComponent {
     @ViewChild(AddCoachModel) newCoachModel: AddCoachModel;
     constructor(public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private CalenderService: CalenderService, private SettingService: SettingService, private location: Location, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar) {
         //console.log(moment().format('LT') );
-        this.SettingService.getLocationList().subscribe(
-            data => {
-                this.list_location = data.result;
-                let income_data = JSON.parse(localStorage.getItem('currentEventData'));
-                this.myDate = income_data.timeFrom;
-                this.myDateTo =income_data.timeTo;
-            },
-            error => {
-                let showerror = JSON.parse(error._body);
-                this.ErrorshowService.Showerror(showerror);
-            }
 
-        )
         this.editLoader = true;
         this.eventData = {
             title: '',
@@ -206,7 +194,19 @@ export class Event_newComponent {
      
 
         
+        this.SettingService.getLocationList().subscribe(
+            data => {
+                this.list_location = data.result;
+                let income_data = JSON.parse(localStorage.getItem('currentEventData'));
+                this.myDate = income_data.timeFrom;
+                this.myDateTo =income_data.timeTo;
+            },
+            error => {
+                let showerror = JSON.parse(error._body);
+                this.ErrorshowService.Showerror(showerror);
+            }
 
+        )
         this.errorMap = new MapService();
 
         $("html, body").animate({

@@ -395,6 +395,7 @@ export class AthleteComponent {
         } else if (this.selectedTabIndx == 6) {
             this.columnList = [
 
+              
                 {
                     label: '#',
                     key: 'setindex',
@@ -403,42 +404,28 @@ export class AthleteComponent {
                 },
                 {
                     label: 'ID',
-                    key: 'id',
+                    key: '_id',
                     width: 40
                 },
                 {
                     label: 'Name',
-                    key: 'name',
-                    width: 250
+                    key: 'athlete[0].firstName'
                 },
                 {
-                    label: 'From Date',
-                    key: 'fDte',
-                    width: 150
+                    label: 'Description',
+                    key: 'desc'
                 },
                 {
-                    label: 'To Date',
-                    key: 'toDte',
-                    width: 150
+                    label: 'Refering',
+                    key: 'refering'
                 },
                 {
-                    label: 'No of Classes',
-                    key: 'classes',
-                    width: 50
+                    label: 'From',
+                    key: 'from'
                 },
                 {
-                    label: 'Applied',
-                    key: 'appliedDate',
-                    width: 150
-                },
-                // {
-                //     label: 'Status',
-                //     key: 'status',
-                //     width: 150
-                // },
-                {
-                    label: '',
-                    key: 'action'
+                    label: 'To',
+                    key: 'to'
                 }
             ];
         } else if (this.selectedTabIndx == 7) {
@@ -568,6 +555,8 @@ export class AthleteComponent {
                 "value": true
             }
             this.filterQuery.filters['valueFilters'].push(obj);
+        } else if(this.selectedTabIndx == 6) {
+            delete this.filterQuery.filters;
         }
         if (this.addLocFilter) {
             this.filterQuery.filters.valueFilters.push(this.locFilter)

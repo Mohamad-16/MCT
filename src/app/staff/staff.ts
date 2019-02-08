@@ -82,53 +82,76 @@ export class StaffComponent {
         ]
         this.globalColumnList = [
             {
-                label: '#',
-                key: 'setindex',
-                width: 30,
-                dynamicClass: 'width60px'
+                list:[
+                    {
+                        label: '#',
+                        key: 'setindex',
+                        width: 30,
+                        dynamicClass: 'width60px'
+                    },
+                    {
+                        label: 'ID',
+                        key: '_id',
+                        width: 40
+                    },
+                    {
+                        label: 'Name',
+                        key: 'firstName'
+                    },
+                    {
+                        label: 'Contact',
+                        key: 'addressLine1'
+                    },
+                    {
+                        label: 'Emg Contact',
+                        key: 'contact'
+                    },
+                    {
+                        label: 'Status',
+                        key: 'status',
+                        width: 30,
+                        dynamicClass: 'text-center'
+                    }
+                ],
             },
             {
-                label: 'ID',
-                key: '_id',
-                width: 40
-            },
-            {
-                label: 'Name',
-                key: 'firstName'
-            },
-            // {
-            //     label: 'Staff / Receptionist',
-            //     key:'type'
-            // },
-            {
-                label: 'Contact',
-                key: 'addressLine1'
-            },
-            // {
-            //     label: 'Emg Contact Name',
-            //     key:'emergencyContactName'
-            // },
-
-            {
-                label: 'Emg Contact',
-                key: 'contact'
-            },
-            {
-                label: 'Status',
-                key: 'status',
-                width: 30,
-                dynamicClass: 'text-center'
-            },
-            // {
-            //     label: 'Active/Inactive',
-            //     key:'activeInactive'
-            // },
-            // {
-            //     label : 'Form status',
-            //     key:'formStatus'
-            // }
+                list:[
+                    {
+                        label: '#',
+                        key: 'setindex',
+                        width: 30,
+                        dynamicClass: 'width60px'
+                    },
+                    {
+                        label: 'ID',
+                        key: '_id',
+                        width: 40
+                    },
+                    {
+                        label: 'Name',
+                        key: 'firstName'
+                    },
+                    {
+                        label: 'Description',
+                        key: 'desc'
+                    },
+                    {
+                        label: 'Refering',
+                        key: 'refering'
+                    },
+                    {
+                        label: 'From',
+                        key: 'from'
+                    },
+                    {
+                        label: 'To',
+                        key: 'to'
+                    }
+                ],
+            }
+           
         ];
-        this.columnList = this.globalColumnList;
+       
         this.getInitialData();
     }
 
@@ -178,6 +201,12 @@ export class StaffComponent {
     }
 
     onChangeTab() {
+        if(this.selectedTabIndx != 5) {
+            this.columnList = this.globalColumnList[0]['list'];
+
+        } else {
+            this.columnList = this.globalColumnList[1]['list'];
+        }
         this.listLoader = true;
         console.log(this.selectedTabIndx);
         this.drawAgain = false;
@@ -259,38 +288,28 @@ export class StaffComponent {
                 },
                 {
                     label: 'ID',
-                    key: 'id',
+                    key: '_id',
                     width: 40
                 },
                 {
                     label: 'Name',
-                    key: 'name',
-                    width: 250
+                    key: 'coach[0].firstName'
                 },
                 {
-                    label: 'From Date',
-                    key: 'fDte',
-                    width: 150
+                    label: 'Description',
+                    key: 'desc'
                 },
                 {
-                    label: 'To Date',
-                    key: 'toDte',
-                    width: 150
+                    label: 'Refering',
+                    key: 'refering'
                 },
                 {
-                    label: 'No of Classes',
-                    key: 'classes',
-                    width: 50
+                    label: 'From',
+                    key: 'from'
                 },
                 {
-                    label: 'Applied',
-                    key: 'appliedDate',
-                    width: 150
-                }
-                ,
-                {
-                    label: '',
-                    key: 'action'
+                    label: 'To',
+                    key: 'to'
                 }
             ];
 
@@ -435,6 +454,8 @@ export class StaffComponent {
                 "value": true
             }
             this.filterQuery.filters['valueFilters'].push(obj);
+        } else if(this.selectedTabIndx == 5) {
+            delete this.filterQuery.filters;
         }
         this.SettingService[this.metaJsonfile[this.selectedTabIndx]](this.filterQuery).subscribe(
             data => {
