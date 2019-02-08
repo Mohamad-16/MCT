@@ -23,6 +23,11 @@ export class SettingService {
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
 
     }
+    getAthletAbsentList(data){
+        var respData = CommonService.authReq('mobile/api/user/athlet/absent_request/list');
+        return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
+
+    }
     getLocationWiseChart(data) {
         var respData = CommonService.authReq('web/api/dashboard/enrolled_seat_left_chart');
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
@@ -157,7 +162,7 @@ export class SettingService {
         return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());
     }
     getCoachList(reqObj){
-        var respData = CommonService.authReq('mobile/api/user/athlet/absent_request/list');
+        var respData = CommonService.authReq('mobile/api/user/coah/absent_request/list');
         return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());
     }
     approveorreject(reqObj) {

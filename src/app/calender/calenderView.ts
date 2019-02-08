@@ -43,7 +43,7 @@ export class CalenderView {
                     reqObj = 
                     {
                         "filters": {
-                          "type": "BOTH",
+                          "type": "VALUE",
                           "valueFilters": [
                             {
                               "key": "publishFlag",
@@ -65,7 +65,7 @@ export class CalenderView {
                     reqObj = 
                     {
                         "filters": {
-                          "type": "BOTH",
+                          "type": "VALUE",
                           "valueFilters": [
                             {
                               "key": "publishFlag",
@@ -112,22 +112,24 @@ export class CalenderView {
                     this.showCalenderPage = true;   
                 }
                 data['result'].forEach((element,item,array) => {
-                    let reqObj = {
-                     title:element.tittle,
-                     start: moment(new Date(element.dates[0].from)).format('YYYY-MM-DD'),
-                     end: moment(new Date(element.dates[0].to)).format('YYYY-MM-DD'),
-                     id:element._id,
-                     type: element.type[0].name,
-                     color: element.type[0].colorCoede
-                    };
-                    increaseCount++;
-                    this.calenderEvents.push(reqObj);
-                    this.totalEvents.push(element);
-                    if(array.length == increaseCount) {
-                        this.showCalenderPage = true;   
-                    }
+                    element.activeDates.forEach(dateEvent => {
+                        let reqObj = {
+                            title:element.tittle,
+                            start: moment(new Date(dateEvent)).format('YYYY-MM-DD'),
+                            end: moment(new Date(dateEvent)).format('YYYY-MM-DD'),
+                            id:element._id,
+                            type: element.type[0].name,
+                            color: element.type[0].colorCoede
+                           };
+                           increaseCount++;
+                           this.calenderEvents.push(reqObj);
+                           this.totalEvents.push(element);
+                           if(array.length == increaseCount) {
+                               this.showCalenderPage = true;   
+                           }
+                    });
+                  
                 });
-
             },
             err=>{
                 this.showCalenderPage = true;

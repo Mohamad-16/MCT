@@ -100,7 +100,7 @@ export class AthleteComponent {
             'getAtheletList',
             'getAtheletList',
             'getInjuryReport',
-            'getAllergiesList',
+            'getAthletAbsentList',
             'getAllergiesList'
         ]
         this.globalColumnList = [

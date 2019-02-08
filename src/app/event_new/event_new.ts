@@ -29,6 +29,8 @@ export class Event_newComponent {
     eventData: any;
     list_day: any;
     editLoader = false;
+    locationError = false;
+    floorError = false;
     // modified
     rootUrl: string = environment.apiHost;
     list_location: any;
@@ -610,10 +612,13 @@ export class Event_newComponent {
     // }
     finalSave() {
         if(this.locationIds.length  == 0) {
-            this.toastr.warning('Locations is not empty');
+            this.locationError = true;
         } else if(this.floorIds.length == 0) {
-            this.toastr.warning('Floor is not empty');
+            this.locationError = false;
+            this.floorError= true;
         } else {
+            this.locationError = false;
+            this.floorError = false;
         this.editLoader = true;
         let teamId = [];
         let athlet = [];
