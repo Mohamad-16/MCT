@@ -1506,6 +1506,26 @@ export class SettingComponent {
                 data=>{
                     fileobj['s3DocumentId']=data.fileKey;
                     fileobj['isShared'] =fileobj.sharedStatus
+                    if(Array.length==incr) {
+                            let req={
+                                entries:this.rowList_musicDoc
+                            }
+                            this.SettingService.createMp3(req).subscribe(
+                                data=>{
+                                    this.toastr.success(data.result);
+                                    this.closeRightNav();
+                                    // this.updateMainTable();
+                                    this.rowList_musicDoc.forEach(element => {
+                                        this.rows.push(element)
+                                    });
+                                },
+                                err=>{
+                                    let showerror = JSON.parse(err._body);
+                                    // console.log('error recieved',showerror);
+                                    this.ErrorshowService.Showerror(showerror);
+                                }
+                            )
+                    }
                 },
                 err=>{
                     let showerror = JSON.parse(err._body);
@@ -1513,28 +1533,6 @@ export class SettingComponent {
                     this.ErrorshowService.Showerror(showerror);
                 }
             )
-            if(Array.length==incr) {
-                setTimeout(()=>{
-                    let req={
-                        entries:this.rowList_musicDoc
-                    }
-                    this.SettingService.createMp3(req).subscribe(
-                        data=>{
-                            this.toastr.success(data.result);
-                            this.closeRightNav();
-                            // this.updateMainTable();
-                            this.rowList_musicDoc.forEach(element => {
-                                this.rows.push(element)
-                            });
-                        },
-                        err=>{
-                            let showerror = JSON.parse(err._body);
-                            // console.log('error recieved',showerror);
-                            this.ErrorshowService.Showerror(showerror);
-                        }
-                    )
-                },5000);
-            }
         });
         } else {
             console.log('else');
