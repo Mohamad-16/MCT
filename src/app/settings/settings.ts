@@ -619,61 +619,61 @@ export class SettingComponent {
                             {
                                 "name": "Air Force Blue",
                                 "code": "bgColor-Air-Force-Blue",
-                                "colorCoede":"#00308F",
-                                "checked": element.colorCoede == '#00308F'
+                                "colorCoede":"#ADD8E6",
+                                "checked": element.colorCoede == '#ADD8E6'
                             },
                             {
                                 "name": "Absolute Zero",
                                 "code": "bgColor-Absolute-Zero",
-                                "colorCoede":"#0048BA",
-                                "checked": element.colorCoede == '#0048BA'
+                                "colorCoede":"#00008B",
+                                "checked": element.colorCoede == '#00008B'
                             },
                             {
                                 "name": "Ball Blue",
                                 "code": "bgColor-Ball-Blue",
-                                "colorCoede":"#21ABCD",
-                                "checked": element.colorCoede == '#21ABCD'
+                                "colorCoede":"#39FF14",
+                                "checked": element.colorCoede == '#39FF14'
                             },
                             {
                                 "name": "Battery Charged Blue",
                                 "code": "bgColor-Battery-Charged-Blue",
-                                "colorCoede":"#1DACD6",
-                                "checked": element.colorCoede == '#1DACD6'
+                                "colorCoede":"#228B22",
+                                "checked": element.colorCoede == '#228B22'
                             },
                             {
                                 "name": "Bright Green",
                                 "code": "bgColor-Bright-Green",
-                                "colorCoede":"#66FF00",
-                                "checked": element.colorCoede == '#66FF00'
+                                "colorCoede":"#FFFF00",
+                                "checked": element.colorCoede == '#FFFF00'
                             }, {
                                 "name": "Bright Yellow",
                                 "code": "bgColor-Bright-Yellow",
-                                "colorCoede":"#FFAA1D",
-                                "checked": element.colorCoede == '#FFAA1D'
+                                "colorCoede":"#FFA500",
+                                "checked": element.colorCoede == '#FFA500'
                             },
                             {
                                 "name": "Cedar Chest",
                                 "code": "bgColor-Cedar-Chest",
-                                "colorCoede":"#ED9121",
-                                "checked": element.colorCoede == '#ED9121'
+                                "colorCoede":"#FF0000",
+                                "checked": element.colorCoede == '#FF0000'
                             },
                             {
                                 "name": "Carnelian",
                                 "code": "bgColor-Carnelian",
-                                "colorCoede":"#B31B1B",
-                                "checked": false
+                                "colorCoede":"#FF69B4",
+                                "checked": element.colorCoede == '#FF69B4',
                             },
                             {
                                 "name": "Carmine Red",
                                 "code": "bgColor-Carmine-Red",
-                                "colorCoede":"#FF0038",
-                                "checked": element.colorCoede == '#FF0038'
+                                "colorCoede":"#000000",
+                                "checked": element.colorCoede == '#000000'
                             },
                             {
                                 "name": "Dim Gray",
                                 "code": "bgColor-Dim-Gray",
-                                "colorCoede":"#696969",
-                                "checked": element.colorCoede == '#696969'
+                                "colorCoede":"#808080",
+                                "checked": element.colorCoede == '#808080'
                             }]
                             /*this.colorList = [
                                 {
@@ -1417,13 +1417,34 @@ export class SettingComponent {
         this.rowList_musicDoc.forEach((fileobj,item,Array) => {
             incr++;
             this.SettingService.saveFile(fileobj.fileEvent).subscribe(
+                
                 data=>{
+                    console.log('data',data);
 
                     reqDoc.push({
                         "fileName": fileobj.fileName,
                         "s3DocumentId": data.fileKey,
                         "isShared": fileobj.sharedStatus
                       });
+                      if(Array.length==incr) {
+                        setTimeout(()=>{
+                            let req={
+                                entries:reqDoc
+                            }
+                            this.SettingService.createDocument(req).subscribe(
+                                data=>{
+                                    this.toastr.success(data.statusMessage);
+                                    this.closeRightNav();
+                                    // this.updateMainTable();
+                                },
+                                err=>{
+                                    let showerror = JSON.parse(err._body);
+                                    // console.log('error recieved',showerror);
+                                    this.ErrorshowService.Showerror(showerror);
+                                }
+                            )
+                        },1500);
+                    }
                 },
                 err=>{
                     let showerror = JSON.parse(err._body);
@@ -1431,25 +1452,6 @@ export class SettingComponent {
                     this.ErrorshowService.Showerror(showerror);
                 }
             )
-            if(Array.length==incr) {
-                setTimeout(()=>{
-                    let req={
-                        entries:reqDoc
-                    }
-                    this.SettingService.createDocument(req).subscribe(
-                        data=>{
-                            this.toastr.success(data.statusMessage);
-                            this.closeRightNav();
-                            // this.updateMainTable();
-                        },
-                        err=>{
-                            let showerror = JSON.parse(err._body);
-                            // console.log('error recieved',showerror);
-                            this.ErrorshowService.Showerror(showerror);
-                        }
-                    )
-                },1500);
-            }
         });
         
         // this.snackBar.open(MESSAGES.msg["ERR15"],'', {
@@ -1677,60 +1679,60 @@ export class SettingComponent {
                 {
                     "name": "Air Force Blue",
                     "code": "bgColor-Air-Force-Blue",
-                    "colorCoede":"#00308F",
+                    "colorCoede":"#ADD8E6",
                     "checked": true
                 },
                 {
                     "name": "Absolute Zero",
                     "code": "bgColor-Absolute-Zero",
-                    "colorCoede":"#0048BA",
+                    "colorCoede":"#00008B",
                     "checked": false
                 },
                 {
                     "name": "Ball Blue",
                     "code": "bgColor-Ball-Blue",
-                    "colorCoede":"#21ABCD",
+                    "colorCoede":"#39FF14",
                     "checked": false
                 },
                 {
                     "name": "Battery Charged Blue",
                     "code": "bgColor-Battery-Charged-Blue",
-                    "colorCoede":"#1DACD6",
+                    "colorCoede":"#228B22",
                     "checked": false
                 },
                 {
                     "name": "Bright Green",
                     "code": "bgColor-Bright-Green",
-                    "colorCoede":"#66FF00",
+                    "colorCoede":"#FFFF00",
                     "checked": false
                 }, {
                     "name": "Bright Yellow",
                     "code": "bgColor-Bright-Yellow",
-                    "colorCoede":"#FFAA1D",
+                    "colorCoede":"#FFA500",
                     "checked": false
                 },
                 {
                     "name": "Cedar Chest",
                     "code": "bgColor-Cedar-Chest",
-                    "colorCoede":"#ED9121",
+                    "colorCoede":"#FF0000",
                     "checked": false
                 },
                 {
                     "name": "Carnelian",
                     "code": "bgColor-Carnelian",
-                    "colorCoede":"#B31B1B",
+                    "colorCoede":"#FF69B4",
                     "checked": false
                 },
                 {
                     "name": "Carmine Red",
                     "code": "bgColor-Carmine-Red",
-                    "colorCoede":"#FF0038",
+                    "colorCoede":"#000000",
                     "checked": false
                 },
                 {
                     "name": "Dim Gray",
                     "code": "bgColor-Dim-Gray",
-                    "colorCoede":"#696969",
+                    "colorCoede":"#808080",
                     "checked": false
                 }]
         }
