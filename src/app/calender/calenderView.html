@@ -39,23 +39,22 @@
                 </div>
             </div>
         </div>
-        <div class="btn-floating">
-            <button mdTooltip="New Event" [mdTooltipPosition]="'left'" [routerLink]="['/newEvent']">
-                <img src="../../assets/cheerTribeImages/plusIcon.png">
-            </button>
-            
-        </div>
     </div>
   
     <div class="row mlr0 mb15">
 <!-- {{calendarOptions|json}} -->
 
-        <div class="col-md-12 calendet-scroll" (mouseover)="scrollFunction('enter')" (mouseleave)="scrollFunction('leave')">
+        <div class="col-md-12 ">
          
             <angular2-fullcalendar [options]="calendarOptions" (initialized)="onCalendarInit($event)"></angular2-fullcalendar>
         </div>
     </div>
-   
+    <div class="btn-floating">
+        <button mdTooltip="New Event" [mdTooltipPosition]="'left'" [routerLink]="['/newEvent']">
+            <img src="../../assets/cheerTribeImages/plusIcon.png">
+        </button>
+        
+    </div>
 </div>
 
    
