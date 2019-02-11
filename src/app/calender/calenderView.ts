@@ -4,6 +4,7 @@ import * as moment from 'moment';
 import * as _ from 'underscore';
 import {CalendarComponent} from "ap-angular2-fullcalendar";
 import { CalenderService } from '../services/calenderService';
+import { SettingService } from '../services/settingService';
 import * as $ from 'jquery';
 
 
@@ -30,9 +31,11 @@ export class CalenderView {
     categoryfilter : any;
     selectedValue: any;
     param:any;
+    selectedCategory= '';
     @ViewChild(CalendarComponent) myCalendar: CalendarComponent;
-    constructor(private route: ActivatedRoute,private CalenderService:CalenderService, private router: Router){
+    constructor(private SettingService:SettingService,private route: ActivatedRoute,private CalenderService:CalenderService, private router: Router){
         var reqObj;
+        this.selectedCategory = localStorage.getItem('changeFilter');
         this.route.params.subscribe(params =>
             this.param = params.param);
             console.log('para income',this.param);
@@ -50,15 +53,6 @@ export class CalenderView {
                               "value": true
                             }
                           ]
-                        //   "rangeFilter": [
-                        //     {
-                        //       "key": "activeDates",
-                        //       "value": {
-                        //         "from": moment(2000-1-1).format('YYYY-MM-DD')+'T00:00:00.000Z',
-                        //         "to":  moment().format('YYYY-MM-DD')+'T00:00:00.000Z'
-                        //       }
-                        //     }
-                        //   ]
                         }
                 };
                 } else {
@@ -72,18 +66,16 @@ export class CalenderView {
                               "value": false
                             }
                           ]
-                        //   ,
-                        //   "rangeFilter": [
-                        //     {
-                        //       "key": "activeDates",
-                        //       "value": {
-                        //         "from": moment(2000-1-1).format('YYYY-MM-DD')+'T00:00:00.000Z',
-                        //         "to":  moment().format('YYYY-MM-DD')+'T00:00:00.000Z'
-                        //       }
-                        //     }
-                        //   ]
                         }
                 };  
+                }
+                if(localStorage.getItem('changeFilter')) {
+                    let obj =   {
+                        "key": "type._id",
+                        "value": localStorage.getItem('changeFilter')
+                    }
+                    console.log('value filtesr',reqObj.filters);
+                    reqObj.filters.valueFilters.push(obj);
                 }
         } else {
             this.calenderFilterView = 'all';
@@ -102,8 +94,55 @@ export class CalenderView {
                     }
                   ]
                 }
-        };         }
+        };       
+        if(localStorage.getItem('changeFilter')) {
+            let obj =   {
+                "key": "type._id",
+                "value": localStorage.getItem('changeFilter')
+            }
+            console.log('value filtesr',reqObj.filters);
+            reqObj.filters.type = "BOTH";
+            reqObj.filters['valueFilters'] = [];
+            reqObj.filters.valueFilters.push(obj);
+        }   
+    }
      
+        this.getCalenderList(reqObj);
+        this.SettingService.getCalenderSetting().subscribe(
+            data=>{
+                this.categoryList = [];
+                console.log('gettting response date',data.result);
+                data.result.forEach(element => {
+                    let obj ={
+                        label:element.name,
+                        id:element.id
+                    }
+                    this.categoryList.push(obj);
+
+                });
+             },err=>{
+
+           })
+    }
+    callCategoryFilter(event) {
+        console.log('event trigger heere',event);
+        if(event.target.value != 'All') {
+            localStorage.setItem('changeFilter',event.target.value);
+        } else {
+            localStorage.removeItem('changeFilter');
+        }
+        if( this.param == 'undefined' || this.param == undefined){
+            this.router.navigate(['Calendar']);
+           } else if(this.param =='live') {
+            this.router.navigate(['Calendarlive/'+this.param]);
+           } else {
+            this.router.navigate(['Calendardraft/'+this.param]);
+           } 
+           location.reload();
+    }
+    getCalenderList(reqObj) {
+        this.calenderEvents = [];
+        this.totalEvents = [];
         this.CalenderService.getCalenderList(reqObj).subscribe(
             data=>{
                 let increaseCount = 0;
@@ -136,20 +175,19 @@ export class CalenderView {
             }
         );
     }
-
     ngAfterContentInit(){
         setTimeout(()=>{
             $('.mat-list-item').removeClass('open');  // remoce active class
             $('.Calendar_state').addClass('open');// add open class
         },100)
-        this.categoryList = [
-            { label : 'All' , id : ''},
-            { label : 'Teams', id: 'teams'},
-            { label : 'Class' , id : 'class'},
-            { label : 'Competition' , id : 'competition'},
-            { label : 'Social' , id : 'social'}
+        // this.categoryList = [
+        //     { label : 'All' , id : ''},
+        //     { label : 'Teams', id: 'teams'},
+        //     { label : 'Class' , id : 'class'},
+        //     { label : 'Competition' , id : 'competition'},
+        //     { label : 'Social' , id : 'social'}
 
-        ];
+        // ];
         this.localFilterArr = [];
         this.categoryfilter = '';
       //  this.localFilterArr['category'] = '';

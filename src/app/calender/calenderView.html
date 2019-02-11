@@ -23,8 +23,10 @@
                 </div>
                 <div class="dis-inline clr-fff font-13 pr15">
                     <span class="width120px pr10">Categories</span>
-                    <select  class="form-control dis-inline width120px">
-                        <option *ngFor="let list of categoryList" [value]="list.id">
+                    <select [(ngModel)]="selectedCategory" name="selectedCategory" class="form-control dis-inline width120px" (change)="callCategoryFilter($event)">
+                       
+                        <option [selected]="selectedCategory == ''">All</option>
+                        <option *ngFor="let list of categoryList" [value]="list.id" >
                             {{list.label}}
                         </option>
                     </select>
