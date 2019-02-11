@@ -219,6 +219,8 @@ export class AthleteComponent {
     //pagination Event
 
     getMoreRecords(event) {
+        console.log('evnt',  event);
+        
         // console.log(event);
         // event.offset = event.offset+1;
         var offsetValue = event.offset
@@ -277,14 +279,8 @@ export class AthleteComponent {
             },
             "filters": {
                 "type": "VALUE",
-                "valueFilters": [
-                    {
-                        "key": "scopes",
-                        "value": "ATHLET"
-                    }
-                ]
+                "valueFilters": []
             }
-
         };
         console.log('init', init);
         if (this.selectedTabIndx == 5) {
@@ -303,20 +299,20 @@ export class AthleteComponent {
                 },
                 {
                     label: 'ID',
-                    key: 'id',
-                    width: 20
+                    key: '_id',
+                    width: 40
                 },
                 {
                     label: 'Name',
-                    key: 'name'
+                    key: 'athlete[0].firstName'
                 },
                 {
                     label: 'Date of Injury',
-                    key: 'doi'
+                    key: 'date'
                 },
                 {
                     label: 'DOB',
-                    key: 'dob'
+                    key: 'athlete[0].firstName'
                 },
                 {
                     label: 'Age',
@@ -327,7 +323,7 @@ export class AthleteComponent {
                     label: 'Submitted By',
                     key: 'submittedBy'
                 }
-            ];
+            ];            
         }
         else if (this.selectedTabIndx == 1 || this.selectedTabIndx == 2) {
             this.columnList = [];
@@ -504,6 +500,10 @@ export class AthleteComponent {
         // };
 
         // req.send();
+        let scopeFilter = {
+            "key": "scopes",
+            "value": "ATHLET"
+        };
         if (this.selectedTabIndx == 0) {
             let obj = {
                 "key": "isRegisterd",
@@ -520,6 +520,7 @@ export class AthleteComponent {
             this.filterQuery.filters['valueFilters'].push(obj);
             this.filterQuery.filters['valueFilters'].push(obj1);
             this.filterQuery.filters['valueFilters'].push(obj2);
+            this.filterQuery.filters['valueFilters'].push(scopeFilter);
 
         } else if (this.selectedTabIndx == 1) {
             let obj = {
@@ -532,6 +533,7 @@ export class AthleteComponent {
             }
             this.filterQuery.filters['valueFilters'].push(obj);
             this.filterQuery.filters['valueFilters'].push(obj1);
+            this.filterQuery.filters['valueFilters'].push(scopeFilter);
         } else if (this.selectedTabIndx == 2) {
             let obj = {
                 "key": "isDeleted",
@@ -543,18 +545,21 @@ export class AthleteComponent {
             }
             this.filterQuery.filters['valueFilters'].push(obj);
             this.filterQuery.filters['valueFilters'].push(obj1);
+            this.filterQuery.filters['valueFilters'].push(scopeFilter);
         } else if (this.selectedTabIndx == 3) {
             let obj = {
                 "key": "isRejected",
                 "value": true
             }
             this.filterQuery.filters['valueFilters'].push(obj);
+            this.filterQuery.filters['valueFilters'].push(scopeFilter);
         } else if (this.selectedTabIndx == 4) {
             let obj = {
                 "key": "isDeactivetRequested",
                 "value": true
             }
             this.filterQuery.filters['valueFilters'].push(obj);
+            this.filterQuery.filters['valueFilters'].push(scopeFilter);
         } else if(this.selectedTabIndx == 6) {
             delete this.filterQuery.filters;
         }

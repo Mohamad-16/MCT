@@ -187,7 +187,7 @@ export class SettingComponent {
 
 
         this.clubInfo = {
-            clubname: '',
+            clubName: '',
             abn: '',
             contact: '',
             web: '',
@@ -767,7 +767,7 @@ export class SettingComponent {
             this.SettingService[this.metaJsonfile[this.selectedTabIndx]]().subscribe(
                 data => {
                     console.log('data response', data);
-                    this.clubInfo.clubname= data.result.nameOfInsuerdOrg;
+                    this.clubInfo.clubName= data.result.clubName;
                     this.clubInfo.abn= data.result.ABN;
                     this.clubInfo.contact= data.result.clubContact;
                     this.clubInfo.web= data.result.webSite;
@@ -1884,7 +1884,7 @@ export class SettingComponent {
                 data => {
                     if (data.statusCode == 200) {
                         let reqObj = {
-                            "nameOfInsuerdOrg": this.clubInfo.clubname,
+                            "clubName": this.clubInfo.clubName,
                             "ABN": this.clubInfo.abn,
                             "clubContact": this.clubInfo.contact,
                             "webSite": this.clubInfo.web,
@@ -1919,7 +1919,7 @@ export class SettingComponent {
             );
         } else {
             let reqObj = {
-                "nameOfInsuerdOrg": this.clubInfo.clubname,
+                "clubName": this.clubInfo.clubName,
                 "ABN": this.clubInfo.abn,
                 "clubContact": this.clubInfo.contact,
                 "webSite": this.clubInfo.web,
