@@ -592,7 +592,7 @@ export class SettingComponent {
             )
         } else if (this.selectedTabIndx == 4) {
             this.SettingService[this.metaJsonfile[this.selectedTabIndx]]().subscribe(
-                data => {
+                data => {                    
                     if (data.result.length > 10) {
                         this.rowsNumber = 10;
                     } else {
@@ -1153,8 +1153,9 @@ export class SettingComponent {
                 }
             }
         }
-        else if (this.selectedTabIndx == 2) {
+        else if (this.selectedTabIndx == 2) {            
             if (obj == 'new') {
+                delete this.music_datas;
                 this.music_datas = {
                     fileName: '',
                     cDate: new Date(),
@@ -1172,6 +1173,7 @@ export class SettingComponent {
                     setindex: obj.setindex
                 }
             }
+            console.log('this.music_datas',this.music_datas);
             
         } else if (this.selectedTabIndx == 4) {
             if (obj == 'new') {
@@ -1187,10 +1189,11 @@ export class SettingComponent {
                 this.link_datas = {
                     title: obj.title,
                     cDate: new Date(),
-                    yourLink: obj.yourLink,
-                    sharedStatus: obj.sharedStatus,
+                    yourLink: obj.linkAddress,
+                    sharedStatus: obj.isShared,
                     id: obj._id,
-                    setindex: obj.setindex
+                    setindex: obj.setindex,
+                    isShared: obj.isShared
                 }
             }
 
@@ -1518,6 +1521,7 @@ export class SettingComponent {
                                     this.rowList_musicDoc.forEach(element => {
                                         this.rows.push(element)
                                     });
+                                    delete this.rowList_musicDoc;
                                 },
                                 err=>{
                                     let showerror = JSON.parse(err._body);
@@ -1742,21 +1746,22 @@ export class SettingComponent {
         In This function agian called updateMainTable() because refresh the in table
      */
     saveLink() {
-        // console.log('SaveLink In');
-        // console.log(this.rows);
-        // console.log(this.cIndex);
         console.log('this.cIndex', this.cIndex, typeof this.cIndex);
         if (typeof this.cIndex == 'string') {
-            this.link_datas['setindex'] = this.rows.length + 1;
-            this.link_datas['id'] = 'L00' + (this.rows.length + 1);
-            this.link_datas['cDate'] = moment().format('DD MMM YYYY');
-            this.rows.push(this.link_datas);
-            //console.log('added as new reccc', this.rows)
+            this.link_datas;
+            this.link_datas.isShared = this.link_datas.sharedStatus? this.link_datas.sharedStatus: false;
+            this.link_datas.linkAddress = this.link_datas.yourLink? this.link_datas.yourLink: ''; 
+            debugger
+            this.SettingService.createLink(this.link_datas).subscribe(data => {
+                this.closeRightNav();
+                this.onChangeTab();
+                this.toastr.success(MESSAGES.msg["link_added"]);
+            }, err => {                
+                if (err._body && JSON.parse(err._body).statusMessage) {
+                    this.toastr.warning(JSON.parse(err._body).statusMessage);    
+                }     
+            })
             this.updateMainTable();
-            this.snackBar.open(MESSAGES.msg["link_added"], '', {
-                duration: 1500
-            });
-            this.closeRightNav();
         }
         else {
             //console.log('this.link_datas' , this.link_datas);
@@ -1811,15 +1816,14 @@ export class SettingComponent {
         this.errorMap = new MapService();
         console.log('this.isNewDoc', this.isNewDoc);
         var regexp_empty = new RegExp(REGEX.replaceEmpty);
-        if (this.selectedTabIndx == 0) {
-
+        if (this.selectedTabIndx == 0) {            
             this.location_datas.name = this.location_datas.name.replace(regexp_empty, '');
 
             if (!this.location_datas['name'] || this.location_datas['name'] == '') {
                 this.errorMap.put("locationName", MESSAGES.msg["ERR5"]);
             }
-            if (!this.location_datas || this.location_datas.floors) {
-                this.errorMap.put("locationName", MESSAGES.msg["Floor_required"]);
+            if (!this.location_datas.floors || !this.location_datas.floors[0].name) {
+                this.errorMap.put("floorName", MESSAGES.msg["Floor_required"]);
             }
         }
         // if (this.selectedTabIndx== 0) {

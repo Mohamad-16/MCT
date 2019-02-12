@@ -51,6 +51,10 @@ export class SettingService {
         var respData = CommonService.authReq('web/api/settings/links/list');
         return this.http.post(respData.url,obj, { headers: respData.headers }).map(res => res.json())
     }
+    createLink(data) {
+        var respData = CommonService.authReq('web/api/settings/links');
+        return this.http.post(respData.url, data, {headers: respData.headers}).map(res => res.json);
+    }
     createDocument(data) {
         var respData = CommonService.authReq('web/api/settings/documents');
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
