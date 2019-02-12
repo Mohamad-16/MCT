@@ -5,6 +5,6 @@
 
 export const environment = {
   production: false,
-  apiHost : 'https://api.stage.mycheertribe.com.au/',
+  apiHost : 'https://api.mycheertribe.com.au/',
   cdnHost : '',
 };
