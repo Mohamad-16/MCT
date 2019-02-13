@@ -1130,6 +1130,7 @@ export class Event_newComponent {
         this.publish = true;
     }
     selectDateFrom(event,i) {
+        
         this.eventData.dateInfo.dates[i].from = event;
     }
     selectDateTo(event,i) {

@@ -277,7 +277,7 @@ export class CalenderView {
         and it set the view of the calender based on selecting button
          */
        changeCalendarView(view) {
-           this.setScroll();
+        //    this.setScroll();
            this.calenderActiveView = view;
            this.myCalendar.fullCalendar('changeView', view);
            this.getTile();
