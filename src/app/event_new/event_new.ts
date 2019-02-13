@@ -109,8 +109,9 @@ export class Event_newComponent {
                            // console.log('json parse',));
                     let income_data = JSON.parse(localStorage.getItem('currentEventData'));
                     console.log('locations list ffffff',this.list_location);
-                    let findObj =_.findWhere(this.list_location,{_id:income_data.locations[0]._id});     
-                    console.log('fffffffffffff',findObj);
+                    if(income_data.locations.length>0) {
+                        let findObj =_.findWhere(this.list_location,{_id:income_data.locations[0]._id});     
+                    }
                     // this.eventData =  JSON.parse(data);
                     this.coverImg =   this.rootUrl + 'file/' + income_data.coverImageId  + '?authorization=' + localStorage.getItem('authorization');
                     this.onTypeValue(income_data.type[0]._id);
@@ -529,6 +530,8 @@ export class Event_newComponent {
     }
     accordd_remoAthlete(indx) {
         let findObj =  this.eventData.athletes[indx];
+        console.log('find obb remove athlet',findObj);
+        console.log('event data athlets',this.eventData.athletes);
         this.tempRemoveAthl.push(findObj._id);
         this.eventData.athletes.splice(indx, 1);
         this.onChangeValue();
@@ -714,7 +717,7 @@ export class Event_newComponent {
                                                 let coachObj = {
                                                     "eventId": this.eventData.eventId,
                                                     "coachIdsToAdd": newAddcoach,
-                                                    "coachToRemove": this.tempRemoveAthl
+                                                    "coachToRemove": this.tempREmoveStaf
                                                   }
                                                 this.CalenderService.updateCoach(coachObj).subscribe(
                                                     data=>{
@@ -726,7 +729,7 @@ export class Event_newComponent {
                                                 let athletObj = {
                                                     "eventId": this.eventData.eventId,
                                                     "athleteIdsToAdd":newAddathlet,
-                                                      "athleteIdsToRemove": this.tempREmoveStaf
+                                                    "athleteIdsToRemove": this.tempRemoveAthl
                                                   }
                                                 this.CalenderService.updateAthlet(athletObj).subscribe(
                                                     data=>{
@@ -811,7 +814,7 @@ export class Event_newComponent {
                                         let coachObj = {
                                             "eventId": this.eventData.eventId,
                                             "coachIdsToAdd": newAddcoach,
-                                            "coachToRemove": this.tempRemoveAthl
+                                            "coachToRemove": this.tempREmoveStaf
                                           }
                                         this.CalenderService.updateCoach(coachObj).subscribe(
                                             data=>{
@@ -823,7 +826,7 @@ export class Event_newComponent {
                                         let athletObj = {
                                             "eventId": this.eventData.eventId,
                                             "athleteIdsToAdd":newAddathlet,
-                                              "athleteIdsToRemove": this.tempREmoveStaf
+                                              "athleteIdsToRemove": this.tempRemoveAthl
                                           }
                                         this.CalenderService.updateAthlet(athletObj).subscribe(
                                             data=>{
@@ -916,7 +919,7 @@ export class Event_newComponent {
                                     let coachObj = {
                                         "eventId": this.eventData.eventId,
                                         "coachIdsToAdd": newAddcoach,
-                                        "coachToRemove": this.tempRemoveAthl
+                                        "coachToRemove": this.tempREmoveStaf
                                       }
                                     this.CalenderService.updateCoach(coachObj).subscribe(
                                         data=>{
@@ -928,7 +931,7 @@ export class Event_newComponent {
                                     let athletObj = {
                                         "eventId": this.eventData.eventId,
                                         "athleteIdsToAdd":newAddathlet,
-                                          "athleteIdsToRemove": this.tempREmoveStaf
+                                          "athleteIdsToRemove": this.tempRemoveAthl
                                       }
                                     this.CalenderService.updateAthlet(athletObj).subscribe(
                                         data=>{
@@ -1004,7 +1007,7 @@ export class Event_newComponent {
                             let coachObj = {
                                 "eventId": this.eventData.eventId,
                                 "coachIdsToAdd": newAddcoach,
-                                "coachToRemove": this.tempRemoveAthl
+                                "coachToRemove": this.tempREmoveStaf
                               }
                             this.CalenderService.updateCoach(coachObj).subscribe(
                                 data=>{
@@ -1016,7 +1019,7 @@ export class Event_newComponent {
                             let athletObj = {
                                 "eventId": this.eventData.eventId,
                                 "athleteIdsToAdd":newAddathlet,
-                                  "athleteIdsToRemove": this.tempREmoveStaf
+                                  "athleteIdsToRemove": this.tempRemoveAthl
                               }
                             this.CalenderService.updateAthlet(athletObj).subscribe(
                                 data=>{
@@ -1127,6 +1130,7 @@ export class Event_newComponent {
         this.publish = true;
     }
     selectDateFrom(event,i) {
+        
         this.eventData.dateInfo.dates[i].from = event;
     }
     selectDateTo(event,i) {

@@ -53,16 +53,18 @@
 
                             </div>
                             <div class="width100" *ngIf="coverImg">
-                                <img class="obj-fit-cover width100 height200px"  [src]="coverImg">
-                                <fileUpload1 (emitfun)="upload_coverImg($event ,res)" [filetypes]="coverImgTypes" [fileSizes]="fileSizes">
-                                    <p class="primaryBg brdr-rds-15 dis-inline-blk pad10">
-                                        <img src="../../assets/cheerTribeImages/plusIcon.png">
-                                    </p>
-                                    <p>
-                                        Replace Cover Image
-                                    </p>
-                                </fileUpload1>
+                                <img class="obj-fit-cover width100 height250px"  [src]="coverImg">
                             </div>
+                        </div>
+                        <div class="replace-image" *ngIf="coverImg">
+                            <fileUpload1 (emitfun)="upload_coverImg($event ,res)" [filetypes]="coverImgTypes" [fileSizes]="fileSizes">
+                                <p class="primaryBg brdr-rds-15 dis-inline-blk pad10">
+                                    <img src="../../assets/cheerTribeImages/plusIcon.png">
+                                </p>
+                                <p>
+                                    Replace Cover Image
+                                </p>
+                            </fileUpload1>
                         </div>
                     </div>
                     <div class="row">

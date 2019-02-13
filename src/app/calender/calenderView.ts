@@ -151,9 +151,13 @@ export class CalenderView {
                     this.showCalenderPage = true;   
                 }
                 data['result'].forEach((element,item,array) => {
+                   
                     element.activeDates.forEach(dateEvent => {
+                        let f2 = element.timeFrom.slice(-2);
+                        let l2 = element.timeFrom.slice(0,-2);
+                        
                         let reqObj = {
-                            title:element.tittle,
+                            title:f2+` `+ l2+ ` ` +element.tittle,
                             start: moment(new Date(dateEvent)).format('YYYY-MM-DD'),
                             end: moment(new Date(dateEvent)).format('YYYY-MM-DD'),
                             id:element._id,
@@ -198,7 +202,7 @@ export class CalenderView {
                 fixedWeekCount : false,
                 defaultDate: moment().format('YYYY-MM-DD'),
                 editable: false,
-                eventLimit: false, // allow "more" link when too many events
+                eventLimit: 5, // allow "more" link when too many events
                 // header: false,
                 header: true,
                 events: this.calenderEvents,
@@ -273,7 +277,7 @@ export class CalenderView {
         and it set the view of the calender based on selecting button
          */
        changeCalendarView(view) {
-           this.setScroll();
+        //    this.setScroll();
            this.calenderActiveView = view;
            this.myCalendar.fullCalendar('changeView', view);
            this.getTile();
