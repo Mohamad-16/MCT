@@ -13,6 +13,7 @@ import { ErrorshowService } from '../services/error_show.service';
 import { ToastsManager } from 'ng2-toastr';
 import { environment } from '../../environments/environment';
 import { TranslateModule } from 'ng2-translate';
+import { AthleteService } from '../services/athleteService';
 
 @Component({
     selector : 'atheleteDetail',
@@ -56,7 +57,7 @@ export class AthleteDetailComponent {
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
 
-    constructor( public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService,private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar,private _location: Location){
+    constructor( public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService,private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar,private _location: Location,  private AthleteService: AthleteService){
          //window.scrollTo(0,0);
          this.route.params.subscribe(params =>
             this.param = params.id);
@@ -312,14 +313,14 @@ export class AthleteDetailComponent {
         this.athleteDetailTabChange();
     }
 
-    getAtheleteDetail(){
+    getAtheleteDetail(){        
         let athleteDetail = JSON.parse(localStorage.getItem('currentData'));
         
         this.athleteDetail = {
             "_id" : athleteDetail._id,
             "firstName": athleteDetail.firstName,
             "lastName" : athleteDetail.lastName,
-            "sex" : athleteDetail.gender,
+            "gender" : athleteDetail.gender,
             "isRegisterd": athleteDetail.isRegisterd,
             "userStatus" : "active",
             "contact" : athleteDetail.contact,
@@ -332,13 +333,16 @@ export class AthleteDetailComponent {
             "state" : athleteDetail.addressLine1,
             "postalCode" : athleteDetail.postalCode,
             "prefLocationId" : athleteDetail.prefLocationId,
-            "illness" : athleteDetail.illness,
-            "injuries" : athleteDetail.injuries,
             "contacts" : athleteDetail.parentsContact.concat(athleteDetail.emergencyContact),
             "isDeactivaeReq" : false,
             "quickReason": "Cost",
             "deactivateReason" : "I would like to take a break"
         };
+
+        setTimeout(() => {
+            this.onTextAreaChange('illness', athleteDetail.illness);
+            this.onTextAreaChange('injuries', athleteDetail.injuries);
+        }, 500);
 
 
     this.athleteDetail.data = [{
@@ -563,6 +567,40 @@ export class AthleteDetailComponent {
         this.onChangeValue();
 
     }
+
+    onTextAreaChange(key,value) {
+        this.athleteDetail[key] = value;
+        this.onChangeValue();
+    }
+ 
+    upadateBasicInfo(e, athlete) {
+        let basicData = {
+            userId: this.athleteDetail._id,
+            profilePicId: this.athleteDetail.profilePicId,
+            firstName: this.athleteDetail.firstName,
+            lastName: this.athleteDetail.lastName,
+            email: this.athleteDetail.email,
+            contact: this.athleteDetail.contact,
+            dob: this.athleteDetail.dob,
+            gender: this.athleteDetail.gender,
+            address: {
+                addressLine1: this.athleteDetail.addressLine1,
+                addressLine2: this.athleteDetail.addressLine2,
+                subUrbn: this.athleteDetail.subUrbn,
+                postalCode: this.athleteDetail.postalCode
+            },
+            illness: this.athleteDetail.illness,
+            injuries: this.athleteDetail.injuries
+        };        
+        this.AthleteService.upadateBasicInfo(basicData).subscribe(res => {
+            this.toastr.success(res.statusMessage);
+        }, err=> {
+            let showerror = JSON.parse(err._body).statusMessage;
+                console.log('showerror',  showerror);
+                
+                this.toastr.warning(showerror);
+            })      
+    };
 
     updateLocation(res){
         console.log('arr', res);
