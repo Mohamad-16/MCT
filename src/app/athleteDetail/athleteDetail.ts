@@ -14,6 +14,7 @@ import { ToastsManager } from 'ng2-toastr';
 import { environment } from '../../environments/environment';
 import { TranslateModule } from 'ng2-translate';
 import { AthleteService } from '../services/athleteService';
+import * as _ from 'underscore';
 
 @Component({
     selector : 'atheleteDetail',
@@ -53,6 +54,7 @@ export class AthleteDetailComponent {
     toEnableEditLink : any = [0 , 4, 5, 6];
     expanded: any = {};
     back: boolean = false;
+    formData: any;
     @ViewChild('myTable') table: any;
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
@@ -75,12 +77,20 @@ export class AthleteDetailComponent {
 
         this.metaJsonfile = [
             'assets/data/athleteDetail/familyUnit.json',
-            'assets/data/athleteDetail/teams.json',
+            'getTeamList',
             'assets/data/athleteDetail/classes.json',
             'assets/data/athleteDetail/attendance.json',
-            'assets/data/athleteDetail/upcomingEvents.json',
+            'getCalenderList',
             'assets/data/athleteDetail/absenceRequest.json',
             'assets/data/athleteDetail/injuryReport.json',
+        ];
+
+        this.formData = [
+            '',
+            'formTeamList',
+            '',
+            '',
+            'getCalenderList'
         ];
         this.athleteDetail = {};
         this.metaColumnList = [
@@ -130,7 +140,7 @@ export class AthleteDetailComponent {
                     },
                     {
                         label: 'ID',
-                        key:'id',
+                        key:'_id',
                         width : 30
                     }, {
                         label: 'Team Name',
@@ -182,11 +192,11 @@ export class AthleteDetailComponent {
                     },
                     {
                         label: 'ID',
-                        key:'id',
+                        key:'_id',
                         width : 50
                     }, {
                         label: 'Event Name',
-                        key:'eventName'
+                        key:'tittle'
                     },
                     {
                         label: 'Team Name',
@@ -226,19 +236,19 @@ export class AthleteDetailComponent {
                     },
                     {
                         label: 'Date',
-                        key:'dte'
+                        key:'dates[0].from'
                     },
                     {
                         label: 'Event Name',
-                        key:'eventName'
+                        key:'tittle'
                     },
                     {
                         label: 'Type',
-                        key:'type'
+                        key:'type[0].name'
                     },
                     {
                         label: 'Team Name',
-                        key:'teamName'
+                        key:'teams[0].name'
                     }
                 ]
             },
@@ -391,7 +401,10 @@ export class AthleteDetailComponent {
         this.filterQuery= {
             "index": 0,
             "limit": 10,
-            "filters":[]
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": []
+            }
         };
         this.getColumnList();
         this.getMoreRecords(init);
@@ -410,22 +423,27 @@ export class AthleteDetailComponent {
 
     //pagination Event
     getMoreRecords(event) {
-        console.log(event);
+        console.log('event', event);
         event.offset = event.offset+1;
         this.filterQuery.index =(event.offset-1)*this.filterQuery.limit;
-        console.log("count",this.filterQuery);
         this.drawAgain = false;
-        this.fetch((data) => {
+        this.fetch((data) => {            
             const start = this.filterQuery.index
             const end = start + this.filterQuery.limit;
             const rows = [];
-            this.totalCount = data.length;
+            this.totalCount = this.totalCount = data.length;;
+            console.log('end', end);
+            
             //  console.log('totalCount', this.totalCount);
-            for (let i = start; i < end; i++) {
-                if(data[i]){
-                    data[i]['setindex'] = i+1;
-                    rows[i] = data[i];
-                }
+            if (data && data.length>0) {
+                for (let i = start; i < end; i++) {
+                    if(data[i]){
+                        data[i]['setindex'] = i+1;                    
+                        rows[i] = data[i];
+                        console.log('rows',  rows);
+                        debugger
+                    }
+                }   
             }
             this.rows = rows;
             console.log('rows' , rows);
@@ -444,20 +462,62 @@ export class AthleteDetailComponent {
         };
         this.getAthleteList();
     }
+    
 
     getAthleteList(){
         console.log('responce..')
     }
-
     fetch(cb) {
-        const req = new XMLHttpRequest();
-        req.open('GET', this.metaJsonfile[this.selectedTabIndx]);
+        // const req = new XMLHttpRequest();
+        // req.open('GET', this.metaJsonfile[this.selectedTabIndx]);
 
-        req.onload = () => {
-            cb(JSON.parse(req.response));
-        };
+        // req.onload = () => {
+        //     cb(JSON.parse(req.response));
+        // };
 
-        req.send();
+        // req.send();
+        
+        // this.filterQuery = {
+        //     "index": 0,
+        //     "limit": 10,
+        //     "sort": [
+        //         "+name"
+        //     ],
+        //     "filters": {
+        //         "type": "VALUE",
+        //         "valueFilters": []
+        //     }
+        // };        
+        console.log('this.metaJsonfile[this.selectedTabIndx]', this.selectedTabIndx,  this.formData[this.selectedTabIndx]);
+
+        if (this.formData[this.selectedTabIndx] && this.formData[this.selectedTabIndx].length>0) {
+            if (this.selectedTabIndx==1) {
+                let filter = {
+                    key: "athlets._id",
+                    value: this.athleteDetail._id
+                }
+                this.filterQuery.filters.valueFilters.push(filter);
+            } else {
+                let filter = {
+                    key: "athletes._id",
+                    value: this.athleteDetail._id
+                }
+                this.filterQuery.filters.valueFilters.push(filter);
+            }
+            console.log('this.metaJsonfile[this.selectedTabIndx]', this.metaJsonfile[this.selectedTabIndx]);
+            
+            this.AthleteService[this.metaJsonfile[this.selectedTabIndx]](this.filterQuery).subscribe(res => {
+                console.log('err', res);
+                _.isArray(res.result)? cb(res.result): cb(res.result.data);
+            },  err => {
+                console.log('err', err);
+                
+            })
+        }
+        
+    };
+
+    formTeamList() {
 
     };
     changeStatusTrue(event,list){
