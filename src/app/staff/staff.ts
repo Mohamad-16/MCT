@@ -313,7 +313,7 @@ export class StaffComponent {
                 }
             ];
 
-        } else if (this.selectedTabIndx == 1 || this.selectedTabIndx == 2) {
+        } else if (this.selectedTabIndx == 0 || this.selectedTabIndx == 1 || this.selectedTabIndx == 2) {
             this.columnList = [];
             this.columnList = [
                 {
