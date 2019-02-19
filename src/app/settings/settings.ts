@@ -91,6 +91,7 @@ export class SettingComponent {
     deleteIds = [];
     newIds = [];
     clubEvent: any;
+    uploadingDoc: boolean = false
 
     public editor;
     public editor_privacyPolicy = `<h3>I am Example content</h3>`;
@@ -1416,6 +1417,7 @@ export class SettingComponent {
     saveDocument() {
         var reqDoc=[];
         let incr= 0;
+        this.uploadingDoc=true;
         console.log('save doc',this.rowList_musicDoc);
         this.rowList_musicDoc.forEach((fileobj,item,Array) => {
             incr++;
@@ -1436,11 +1438,13 @@ export class SettingComponent {
                             }
                             this.SettingService.createDocument(req).subscribe(
                                 data=>{
+                                    this.uploadingDoc=false;
                                     this.toastr.success(data.statusMessage);
                                     this.closeRightNav();
                                     // this.updateMainTable();
                                 },
                                 err=>{
+                                    this.uploadingDoc=false;
                                     let showerror = JSON.parse(err._body);
                                     // console.log('error recieved',showerror);
                                     this.ErrorshowService.Showerror(showerror);
@@ -1450,6 +1454,7 @@ export class SettingComponent {
                     }
                 },
                 err=>{
+                    this.uploadingDoc=false;
                     let showerror = JSON.parse(err._body);
                     // console.log('error recieved',showerror);
                     this.ErrorshowService.Showerror(showerror);
@@ -1499,6 +1504,7 @@ export class SettingComponent {
     }
 
     saveMusic() {
+        this.uploadingDoc=true;
         if (typeof this.cIndex == 'string') {
             var reqDoc=[];
         var incr= 0;
@@ -1515,6 +1521,7 @@ export class SettingComponent {
                             }
                             this.SettingService.createMp3(req).subscribe(
                                 data=>{
+                                    this.uploadingDoc=false;
                                     this.toastr.success(data.result);
                                     this.closeRightNav();
                                     // this.updateMainTable();
@@ -1524,6 +1531,7 @@ export class SettingComponent {
                                     delete this.rowList_musicDoc;
                                 },
                                 err=>{
+                                    this.uploadingDoc=false;
                                     let showerror = JSON.parse(err._body);
                                     // console.log('error recieved',showerror);
                                     this.ErrorshowService.Showerror(showerror);
@@ -1532,6 +1540,7 @@ export class SettingComponent {
                     }
                 },
                 err=>{
+                    this.uploadingDoc=false;
                     let showerror = JSON.parse(err._body);
                     // console.log('error recieved',showerror);
                     this.ErrorshowService.Showerror(showerror);
@@ -1544,12 +1553,14 @@ export class SettingComponent {
             this.rows[this.cIndex] = this.music_datas;
             this.SettingService.updateMusicData(this.music_datas).subscribe(
                 data=>{
+                    this.uploadingDoc=false;
                     this.updateMainTable();
                     this.toastr.success(data.result);
                     this.onChangeTab();
                     this.closeRightNav();   
                 },
                 err=>{
+                    this.uploadingDoc=false;
                     let showerror = JSON.parse(err._body);
                     // console.log('error recieved',showerror);
                     this.ErrorshowService.Showerror(showerror);

@@ -85,7 +85,11 @@
                 </div>
                 <!-- selectedTabIndex == 1 means tab2(Documents) -->
                 <div class="row brdr-ccc-1 custom-height bg-fff" *ngIf="selectedTabIndx == 1">
-                    <div class="col-md-12" *ngIf="!isNewDoc">
+                        <div *ngIf="uploadingDoc" class="rightloader-position">
+                            <span>Upoading...</span>
+                            <div class="rightloader"></div>
+                        </div>                    
+                        <div class="col-md-12" *ngIf="!isNewDoc && !uploadingDoc">
                         <div class="row">
                             <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
                                 <span class="lineH-2">Details <span *ngIf="document_datas.id"> : # {{document_datas.id}}</span></span>
@@ -117,7 +121,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-12" *ngIf="isNewDoc">
+                    <div class="col-md-12" *ngIf="isNewDoc && !uploadingDoc">
                         <div class="row">
                             <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
                                 <span class="lineH-2">New Document</span>
@@ -143,7 +147,7 @@
                                 </div>                            </div>
                         </div>
                     </div>
-                    <div class="col-md-12">
+                    <div class="col-md-12" *ngIf="!uploadingDoc">
                         <div class="row ptb15 brdr-btm-black-1 brdr-top-black-1">
                             <ul class="li-inline pull-right mb0">
                                 <li *ngIf="!isNewDoc">
@@ -163,7 +167,11 @@
                 </div>
                 <!-- selectedTabIndex == 2 means tab3(Music) -->
                 <div class="row brdr-ccc-1 custom-height bg-fff" *ngIf="selectedTabIndx == 2">
-                    <div class="col-md-12" *ngIf="!isNewDoc">
+                    <div *ngIf="uploadingDoc" class="rightloader-position">
+                        <span>Upoading...</span>
+                        <div class="rightloader"></div>
+                    </div>
+                    <div class="col-md-12" *ngIf="!isNewDoc && !uploadingDoc">
                         <div class="row">
                             <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
                                 <span class="lineH-2">Details  <span *ngIf="music_datas.id"> : # {{music_datas.id}}</span></span>
@@ -195,7 +203,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-12" *ngIf="isNewDoc">
+                    <div class="col-md-12" *ngIf="isNewDoc && !uploadingDoc">
                         <div class="row">
                             <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
                                 <span class="lineH-2">New Document</span>
@@ -222,10 +230,10 @@
                                                          </div>
                         </div>
                     </div>
-                    <div class="col-md-12">
+                    <div class="col-md-12" *ngIf="!uploadingDoc">
                         <div class="row ptb15 brdr-btm-black-1 brdr-top-black-1">
                             <ul class="li-inline pull-right mb0">
-                                <li *ngIf="!isNewDoc">
+                                <li *ngIf="!isNewDoc && !uploadingDoc">
                                     <confirmDelete (emitFun)="deleteAction($event, list)" [arrIndex]="cIndex+1">
                                         <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Delete</button>
                                     </confirmDelete>

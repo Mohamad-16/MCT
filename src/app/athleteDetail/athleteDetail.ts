@@ -15,6 +15,7 @@ import { environment } from '../../environments/environment';
 import { TranslateModule } from 'ng2-translate';
 import { AthleteService } from '../services/athleteService';
 import * as _ from 'underscore';
+import * as moment from 'moment';
 
 @Component({
     selector : 'atheleteDetail',
@@ -81,8 +82,8 @@ export class AthleteDetailComponent {
             'assets/data/athleteDetail/classes.json',
             'assets/data/athleteDetail/attendance.json',
             'getCalenderList',
-            'assets/data/athleteDetail/absenceRequest.json',
-            'assets/data/athleteDetail/injuryReport.json',
+            'getAthletList',
+            'getInjuryReport',
         ];
 
         this.formData = [
@@ -90,7 +91,9 @@ export class AthleteDetailComponent {
             'formTeamList',
             '',
             '',
-            'getCalenderList'
+            'getCalenderList',
+            'getAthletList',
+            'getInjuryReport'
         ];
         this.athleteDetail = {};
         this.metaColumnList = [
@@ -231,7 +234,7 @@ export class AthleteDetailComponent {
                     },
                     {
                         label: 'ID',
-                        key:'id',
+                        key:'_id',
                         width : 30
                     },
                     {
@@ -399,8 +402,11 @@ export class AthleteDetailComponent {
             offset : 0
         };
         this.filterQuery= {
-            "index": 0,
-            "limit": 10,
+            "pagination": {
+                "page": 0,
+                "limit": 10,
+                "index": 0
+              },
             "filters": {
                 "type": "VALUE",
                 "valueFilters": []
@@ -425,11 +431,11 @@ export class AthleteDetailComponent {
     getMoreRecords(event) {
         console.log('event', event);
         event.offset = event.offset+1;
-        this.filterQuery.index =(event.offset-1)*this.filterQuery.limit;
+        this.filterQuery.index =(event.offset-1)*this.filterQuery.pagination.limit;
         this.drawAgain = false;
         this.fetch((data) => {            
-            const start = this.filterQuery.index
-            const end = start + this.filterQuery.limit;
+            const start = this.filterQuery.pagination.index
+            const end = start + this.filterQuery.pagination.limit;
             const rows = [];
             this.totalCount = this.totalCount = data.length;;
             console.log('end', end);
@@ -456,8 +462,11 @@ export class AthleteDetailComponent {
             offset : 0
         };
         this.filterQuery= {
-            "index": 0,
-            "limit": 10,
+            "pagination": {
+                "page": 0,
+                "limit": 10,
+                "index": 0
+              },
             "filters":[]
         };
         this.getAthleteList();
@@ -503,6 +512,19 @@ export class AthleteDetailComponent {
                     value: this.athleteDetail._id
                 }
                 this.filterQuery.filters.valueFilters.push(filter);
+            }
+            if (this.selectedTabIndx==4) {
+                let today = new Date();
+                this.filterQuery.filters.rangeFilter = [
+                    {
+                        key: 'activeDates',
+                        value: {
+                            from: moment(),
+                            to: moment().add(7, 'days')
+                        }
+                    }
+                ];
+                this.filterQuery.filters.type="BOTH";
             }
             console.log('this.metaJsonfile[this.selectedTabIndx]', this.metaJsonfile[this.selectedTabIndx]);
             
