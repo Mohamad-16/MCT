@@ -17,6 +17,7 @@ import { SettingService } from '../services/settingService'
 import { CalenderService } from '../services/calenderService';
 import { ErrorshowService } from '../services/error_show.service';
 import { ToastsManager } from 'ng2-toastr';
+import { environment } from '../../environments/environment';
 import { error } from 'util';
 @Component({
     selector: 'app-dashboard',
@@ -28,6 +29,7 @@ export class Event_newComponent {
     eventData: any;
     list_day: any;
     // modified
+    rootUrl: string = environment.apiHost;
     list_location: any;
     list_floor: any = [];
     //
@@ -66,7 +68,7 @@ export class Event_newComponent {
     constructor(public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private CalenderService: CalenderService, private SettingService: SettingService, private location: Location, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar) {
         //console.log(moment().format('LT') );
         this.eventData = {
-            title: 'United Event',
+            title: '',
             type: '',
             subType: '',
             capacity: '',
@@ -90,44 +92,58 @@ export class Event_newComponent {
             data => {
                 console.log('calender list category', data.result);
                 this.subTypes = data.result;
+                this.route.params.subscribe(params =>
+                    this.param = params.id);
 
+                if(this.param) {            // console.log('json parse',));
+                    let income_data = JSON.parse(localStorage.getItem('currentEventData'));
+                    // this.eventData =  JSON.parse(data);
+                    this.coverImg =   this.rootUrl + 'file/' + income_data.coverImageId  + '?authorization=' + localStorage.getItem('authorization');
+
+                    this.myDate = 'Jan 28 2019 19:48:48 GMT+0530'
+                    this.onTypeValue(income_data.type[0]._id);
+                    
+                    income_data.daysOfWeek.forEach(element => {
+                        this.daysWeek.push(element);
+                    });
+                    if(income_data.type[0].length != 0) {
+                        this.eventData['subType'] = income_data.subType[0]._id;
+                    }  else {
+                        this.eventData['subType'] = '';
+                    }
+                    this.eventData = {
+                        title: income_data.tittle,
+                        type: income_data.type[0]._id,
+                        // subType:  income_data.subType[0]._id,
+                        capacity: income_data.classCapacity,   
+                        dateInfo: {
+                            dates: [{
+                                from:income_data.dates[0].from,
+                                to: income_data.dates[0].to,
+                            }],
+                            days: []
+                        },
+                        daysOfWeek: [],
+                        location: [],
+                        description: income_data.description,
+                        toWear: income_data.whatToWear,
+                        documents: [],
+                        teams: [],
+                        staffs: [],
+                        athletes: [],
+                        publishFlag: income_data.publishFlag
+                    }
+                    // this.CalenderService.
+                } else {        
+                    console.log('not param check');
+                }
             },
             err => {
                 let showerror = JSON.parse(err._body);
                 this.ErrorshowService.Showerror(showerror);
             }
         )
-        this.route.params.subscribe(params =>
-            this.param = params.id);
-        if (this.param) {            // console.log('json parse',));
-            let income_data = JSON.parse(localStorage.getItem('currentEventData'));
-            console.log('------->',income_data);
-            // this.eventData =  JSON.parse(data);
-            this.eventData = {
-                title: income_data.tittle,
-                type: income_data.type,
-                subType: '',
-                capacity: income_data.classCapacity,   
-                dateInfo: {
-                    dates: [{
-                        from:income_data.dates[0].from,
-                        to: income_data.dates[0].to,
-                    }],
-                    days: []
-                },
-                daysOfWeek: [],
-                location: [],
-                description: income_data.description,
-                toWear: income_data.whatToWear,
-                documents: [],
-                teams: [],
-                staffs: [],
-                athletes: []
-            }
-            // this.CalenderService.
-        } else {        
-            console.log('not param check');
-        }
+      
         // if(this.param.id){
         //     var lastDate = this.param.id.slice(this.param.id.length-8);
         //     lastDate = lastDate.slice(0,4)+ "-"+lastDate.slice(4,6)+"-"+lastDate.slice(6);
@@ -243,12 +259,14 @@ export class Event_newComponent {
     closeButton: any = { show: false, label: 'Close Me!', cssClass: 'btn btn-sm btn-primary' };
 
     onTogglePicker() {
+        console.log('myDate result',this.myDate);
         if (this.showPicker === false) {
             this.showPicker = true;
         }
     }
     addDays(val) {
         // let indx = this.eventData['daysOfWeek'].findIndex(val);
+        console.log('days of week check',val);
         let indx = _.indexOf(this.daysWeek, val.toString());
         if (indx != -1) {
             this.daysWeek.splice(indx, 1);
@@ -449,10 +467,12 @@ export class Event_newComponent {
         this.onChangeValue();
     }
     addNewAthlete(res) {
+        console.log('response athlet',res);
         this.eventData.athletes = res;
         this.onChangeValue();
     }
     addNewCoach(res) {
+        console.log('response coach',res);
         this.eventData.staffs = res;
         this.onChangeValue();
     }
@@ -508,8 +528,21 @@ export class Event_newComponent {
         this.finalSave();
     }
     finalSave() {
+        let teamId = [];
+        let athlet = [];
+        let coachId = [];
+        this.eventData.athletes.forEach(obj => {
+            athlet.push(obj._id);
+        });
+        this.eventData.teams.forEach(obj => {
+            teamId.push(obj._id);
+        });
+        this.eventData.staffs.forEach(obj => {
+            coachId.push(obj._id);
+        });
+        
         var reqObj = {
-            "coverImageId": "string",
+            "coverImageId": "",
             "publishFlag": this.publish,
             "basicInfo": {
                 "type": this.eventData.type,
@@ -523,20 +556,17 @@ export class Event_newComponent {
             "dates": this.eventData.dateInfo.dates,
             "locationIds": this.locationIds,
             "floorIds": this.floorIds,
-            "description": "string",
-            "whatToWear": "string",
-            "documentAttachedIds": [
-                "string"
-            ],
-            "teamIds": [
-                "string"
-            ],
-            "athletsIds": [
-                "string"
-            ],
-            "staffIds": [
-                "string"
-            ]
+            "description": this.eventData.toWear,
+            "whatToWear": this.eventData.description,
+            "documentAttachedIds": [],
+            "teamIds": 
+                teamId
+            ,
+            "athletsIds": 
+                athlet
+            ,
+            "staffIds": 
+                coachId
         }
         if(reqObj.basicInfo.subType =='' ||reqObj.basicInfo.subType==undefined || reqObj.basicInfo.subType==null){
             delete reqObj.basicInfo.subType;

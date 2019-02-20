@@ -94,8 +94,8 @@ export class AddCoachModelDialoueComponet {
 
         this.filteredOptions = this.myControl.valueChanges
             .startWith(null)
-            .map(user => user && typeof user === 'object' ? user.name : user)
-            .map(name => name ? this.filter(name) : this.coachLists.slice());
+            .map(user => user && typeof user === 'object' ? user.firstName : user)
+            .map(firstName => firstName ? this.filter(firstName) : this.coachLists.slice());
     }
 
     filter(name: string){
@@ -103,7 +103,7 @@ export class AddCoachModelDialoueComponet {
     }
 
     displayFn(user): string {
-        return user ? user.name : user;
+        return user ? user.firstName : user;
     }
 
     onSelectAutocomplete(obj){
@@ -121,12 +121,12 @@ export class AddCoachModelDialoueComponet {
         },
             {
                 label: 'ID',
-                key:'id',
+                key:'_id',
                 width : 40
             },
             {
                 label: 'Name',
-                key:'name'
+                key:'firstName'
             },
             {
                 label: 'Action',
@@ -151,7 +151,7 @@ export class AddCoachModelDialoueComponet {
     addCoach(){
         if(this.tempData ){
             this.data.push(this.tempData);
-            this.removeAutoCompleteSource(this.tempData['id'].toString());
+            this.removeAutoCompleteSource(this.tempData['_id'].toString());
             this.tempData = '';
             this.autoCompSelectedval = '';
             this.getMoreRecords({offset : this.currentPage});

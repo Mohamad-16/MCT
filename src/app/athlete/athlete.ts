@@ -64,6 +64,7 @@ export class AthleteComponent {
 
     constructor(public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private cd: ChangeDetectorRef, public snackBar: MdSnackBar) {
         this.errorMap = new MapService();
+        
     }
 
     ngOnInit() {
@@ -178,7 +179,9 @@ export class AthleteComponent {
 
         };
         if (this.addLocFilter) {
-            this.filterQuery.filters.valueFilters.push(this.locFilter)
+            if(this.locFilter.value != 'All Club') {
+                this.filterQuery.filters.valueFilters.push(this.locFilter)
+            }
         }
         this.columnList = this.globalColumnList
         this.getInitialData();
@@ -630,7 +633,7 @@ export class AthleteComponent {
     viewDetail(obj) {
         console.log('obj', obj);
         var url = '/atheleteDetail/' + obj._id;
-        if (obj.status == 'available') {
+        if (obj.isRegisterd == true || obj.isDeleted == false) {
             //  url = '/atheleteDetail/'+obj.id+'/approved';
             url += '/approved';
         } else {
