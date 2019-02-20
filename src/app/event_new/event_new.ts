@@ -105,6 +105,7 @@ export class Event_newComponent {
                 this.route.params.subscribe(params =>
                     this.param = params.id);
 
+
                 if(this.param) {
                            // console.log('json parse',));
                     let income_data = JSON.parse(localStorage.getItem('currentEventData'));
@@ -119,6 +120,7 @@ export class Event_newComponent {
                     income_data.daysOfWeek.forEach(element => {
                         this.daysWeek.push(element);
                     });
+
                     income_data.locations.forEach(element => {
                         this.locationIds.push(element._id);
                     });
@@ -165,7 +167,6 @@ export class Event_newComponent {
 
                 } else {        
                     this.editLoader = false;
-
                     console.log('not param check');
                 }
             },
@@ -509,6 +510,7 @@ export class Event_newComponent {
     }
     addNewAthlete(res) {
         console.log('response athlet',res);
+
         res.forEach(element => {
             this.eventData.athletes.push(element);
         });
@@ -516,6 +518,7 @@ export class Event_newComponent {
     }
     addNewCoach(res) {
         console.log('response coach',res);
+
         res.forEach(element => {
             this.eventData.staffs.push(element);
         });
@@ -614,6 +617,7 @@ export class Event_newComponent {
     //     console.log('remove teams',this.tempRemoveteam);
     // }
     finalSave() {
+
         if(this.locationIds.length  == 0) {
             this.locationError = true;
         } else if(this.floorIds.length == 0) {

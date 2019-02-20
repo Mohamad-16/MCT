@@ -85,8 +85,13 @@ export class TeamComponent {
             }
         };
         if (this.addLocFilter) {
-            this.filterQuery.filters.valueFilters.push(this.locFilter)
-        }
+            if (this.addLocFilter) {
+                if(this.locFilter.value != 'All Club') {
+                    alert('add clueb')
+                    this.filterQuery.filters.valueFilters.push(this.locFilter)
+                }
+            }       
+         }
         this.columnList = [
 
             {

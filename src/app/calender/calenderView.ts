@@ -151,6 +151,7 @@ export class CalenderView {
                     this.showCalenderPage = true;   
                 }
                 data['result'].forEach((element,item,array) => {
+
                    
                     element.activeDates.forEach(dateEvent => {
                         let f2 = element.timeFrom.slice(-2);

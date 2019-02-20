@@ -236,7 +236,11 @@ export class StaffComponent {
 
         };
         if (this.addLocFilter) {
-            this.filterQuery.filters.valueFilters.push(this.locFilter)
+            if (this.addLocFilter) {
+                if(this.locFilter.value != 'All Club') {
+                    this.filterQuery.filters.valueFilters.push(this.locFilter)
+                }
+            }        
         }
         console.log('init', init);
         // if(this.selectedTabIndx == 5){
@@ -501,6 +505,7 @@ export class StaffComponent {
 
     viewDetail(obj) {
         console.log('obj', obj);
+
         var url = '/staffDetail/' + obj.id;
         localStorage.setItem('currentData', JSON.stringify(obj));
         if (obj.status == 'available') {
