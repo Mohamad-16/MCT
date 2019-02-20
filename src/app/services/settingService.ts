@@ -23,6 +23,11 @@ export class SettingService {
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
 
     }
+    getAthletAbsentList(data){
+        var respData = CommonService.authReq('mobile/api/user/athlet/absent_request/list');
+        return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
+
+    }
     getLocationWiseChart(data) {
         var respData = CommonService.authReq('web/api/dashboard/enrolled_seat_left_chart');
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
@@ -45,6 +50,10 @@ export class SettingService {
         } 
         var respData = CommonService.authReq('web/api/settings/links/list');
         return this.http.post(respData.url,obj, { headers: respData.headers }).map(res => res.json())
+    }
+    createLink(data) {
+        var respData = CommonService.authReq('web/api/settings/links');
+        return this.http.post(respData.url, data, {headers: respData.headers}).map(res => res.json);
     }
     createDocument(data) {
         var respData = CommonService.authReq('web/api/settings/documents');
@@ -123,14 +132,14 @@ export class SettingService {
         var respData = CommonService.uploadReq('file');
         var formData: any = new FormData();
         formData.append("file", fileDatas, fileDatas['name']);
-        return this.http.post(respData.url, formData, { headers: respData.headers }).map(res => res.json())
+        return this.http.post(respData.url+'?docType=USER', formData, { headers: respData.headers }).map(res => res.json())
     }   
     saveFilebasic(fileDatas:File[]) {
         console.log('file datas',fileDatas);
         var respData = CommonService.uploadReqbasic('file');
         var formData: any = new FormData();
         formData.append("file", fileDatas, fileDatas['name']);
-        return this.http.post(respData.url, formData, { headers: respData.headers }).map(res => res.json())
+        return this.http.post(respData.url+'?docType=USER', formData, { headers: respData.headers }).map(res => res.json())
     }   
     deleteSettings(reqObj,url) {
         var respData = CommonService.authReq(url);
@@ -157,7 +166,7 @@ export class SettingService {
         return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());
     }
     getCoachList(reqObj){
-        var respData = CommonService.authReq('mobile/api/user/athlet/absent_request/list');
+        var respData = CommonService.authReq('mobile/api/user/coah/absent_request/list');
         return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());
     }
     approveorreject(reqObj) {

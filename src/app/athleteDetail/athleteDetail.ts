@@ -13,6 +13,9 @@ import { ErrorshowService } from '../services/error_show.service';
 import { ToastsManager } from 'ng2-toastr';
 import { environment } from '../../environments/environment';
 import { TranslateModule } from 'ng2-translate';
+import { AthleteService } from '../services/athleteService';
+import * as _ from 'underscore';
+import * as moment from 'moment';
 
 @Component({
     selector : 'atheleteDetail',
@@ -52,11 +55,12 @@ export class AthleteDetailComponent {
     toEnableEditLink : any = [0 , 4, 5, 6];
     expanded: any = {};
     back: boolean = false;
+    formData: any;
     @ViewChild('myTable') table: any;
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
 
-    constructor( public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService,private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar,private _location: Location){
+    constructor( public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService,private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar,private _location: Location,  private AthleteService: AthleteService){
          //window.scrollTo(0,0);
          this.route.params.subscribe(params =>
             this.param = params.id);
@@ -74,12 +78,22 @@ export class AthleteDetailComponent {
 
         this.metaJsonfile = [
             'assets/data/athleteDetail/familyUnit.json',
-            'assets/data/athleteDetail/teams.json',
+            'getTeamList',
             'assets/data/athleteDetail/classes.json',
             'assets/data/athleteDetail/attendance.json',
-            'assets/data/athleteDetail/upcomingEvents.json',
-            'assets/data/athleteDetail/absenceRequest.json',
-            'assets/data/athleteDetail/injuryReport.json',
+            'getCalenderList',
+            'getAthletList',
+            'getInjuryReport',
+        ];
+
+        this.formData = [
+            '',
+            'formTeamList',
+            '',
+            '',
+            'getCalenderList',
+            'getAthletList',
+            'getInjuryReport'
         ];
         this.athleteDetail = {};
         this.metaColumnList = [
@@ -106,7 +120,7 @@ export class AthleteDetailComponent {
                 },
                 {
                     label: 'Contact',
-                    key:'contactNumb'
+                    key:'contact'
                 },
                 {
                     label: 'Email',
@@ -129,7 +143,7 @@ export class AthleteDetailComponent {
                     },
                     {
                         label: 'ID',
-                        key:'id',
+                        key:'_id',
                         width : 30
                     }, {
                         label: 'Team Name',
@@ -181,11 +195,11 @@ export class AthleteDetailComponent {
                     },
                     {
                         label: 'ID',
-                        key:'id',
+                        key:'_id',
                         width : 50
                     }, {
                         label: 'Event Name',
-                        key:'eventName'
+                        key:'tittle'
                     },
                     {
                         label: 'Team Name',
@@ -220,24 +234,24 @@ export class AthleteDetailComponent {
                     },
                     {
                         label: 'ID',
-                        key:'id',
+                        key:'_id',
                         width : 30
                     },
                     {
                         label: 'Date',
-                        key:'dte'
+                        key:'dates[0].from'
                     },
                     {
                         label: 'Event Name',
-                        key:'eventName'
+                        key:'tittle'
                     },
                     {
                         label: 'Type',
-                        key:'type'
+                        key:'type[0].name'
                     },
                     {
                         label: 'Team Name',
-                        key:'teamName'
+                        key:'teams[0].name'
                     }
                 ]
             },
@@ -312,66 +326,74 @@ export class AthleteDetailComponent {
         this.athleteDetailTabChange();
     }
 
-    getAtheleteDetail(){
+    getAtheleteDetail(){        
+        let athleteDetail = JSON.parse(localStorage.getItem('currentData'));
+        
         this.athleteDetail = {
-            "id" : "A00234",
-            "fname": "John",
-            "lname" : "Deo",
-            "sex" : "female",
-            "isVerified":true ,
+            "_id" : athleteDetail._id,
+            "firstName": athleteDetail.firstName,
+            "lastName" : athleteDetail.lastName,
+            "gender" : athleteDetail.gender,
+            "isRegisterd": athleteDetail.isRegisterd,
             "userStatus" : "active",
-            "contactNumb" : "04600001200",
-            "DOB" : "12/2/1996",
-            "age" : "20",
-            "billingMailId" : "john@gmail.com",
-            "address1" : "ALPURRURULAM",
-            "address2" : "NT",
-            "suburb" : "UARBRY, NSW",
-            "state" : "QLD",
-            "postCode" : "4825",
-            "mappedLocation" : [{"id" : 1, "name" : "sydney" , "status" : "true"} , {"id" : 2, "name" : "Melbourne", "status" : "true"}, {"id" : 3, "name" : "Brisbane", "status" : "true"}],
-            "illness" : "",
-            "injuries" : "",
-            "contacts" : [{
-                "fname" : "Clare",
-                "lname" : "Ashley",
-                "emailId" : "Ashley@gmail.com",
-                "mNumber" : { "code" : "+61" , "number" : "454545485"},
-                "isPrimary" : true,
-                "contactType" : "Parent"
-            }, {
-                "fname" : "Sybill",
-                "lname" : "Martinez",
-                "emailId" : "Martinez@gmail.com",
-                "mNumber" : { "code" : "+61" , "number" : "23941429"},
-                "isPrimary" : false,
-                "contactType" : "Parent"
-            },
-                {
-                    "fname" : "Cathleen",
-                    "lname" : "Boyer",
-                    "emailId" : "Boyer@gmail.com",
-                    "mNumber" : { "code" : "+61" , "number" : "43733139"},
-                    "isPrimary" : false,
-                    "contactType" : "Emergency"
-                } ],
+            "contact" : athleteDetail.contact,
+            "dob" : athleteDetail.dob,
+            "age" : athleteDetail.age,
+            "email" : athleteDetail.email,
+            "addressLine1" : athleteDetail.addressLine1,
+            "addressLine2" : athleteDetail.addressLine2,
+            "subUrbn" : athleteDetail.subUrbn,
+            "state" : athleteDetail.addressLine1,
+            "postalCode" : athleteDetail.postalCode,
+            "prefLocationId" : athleteDetail.prefLocationId,
+            "contacts" : athleteDetail.parentsContact.concat(athleteDetail.emergencyContact),
             "isDeactivaeReq" : false,
             "quickReason": "Cost",
             "deactivateReason" : "I would like to take a break"
         };
+
+        setTimeout(() => {
+            this.onTextAreaChange('illness', athleteDetail.illness);
+            this.onTextAreaChange('injuries', athleteDetail.injuries);
+        }, 500);
+
+
+    this.athleteDetail.data = [{
+        "firstName" : "Clare",
+        "lastName" : "Ashley",
+        "emailId" : "Ashley@gmail.com",
+        "mNumber" : { "code" : "+61" , "number" : "454545485"},
+        "isPrimary" : true,
+        "contactType" : "Parent"
+    }, {
+        "firstName" : "Sybill",
+        "lastName" : "Martinez",
+        "emailId" : "Martinez@gmail.com",
+        "mNumber" : { "code" : "+61" , "number" : "23941429"},
+        "isPrimary" : false,
+        "contactType" : "Parent"
+    },
+        {
+            "firstName" : "Cathleen",
+            "lastName" : "Boyer",
+            "emailId" : "Boyer@gmail.com",
+            "mNumber" : { "code" : "+61" , "number" : "43733139"},
+            "isPrimary" : false,
+            "contactType" : "Emergency"
+        } ]
+        console.log('this.athleteDetail.isRegisterd', this.athleteDetail.isRegisterd);
+        
         this.athleteDetail.deactivateReason = this.athleteDetail.quickReason + " - " + this.athleteDetail.deactivateReason;
         console.log(this.param)
-        if( this.param.status == 'unapproved'){
-            this.athleteDetail.isVerified = false;
-        }
-        else if(this.param.status == 'deReq'){
+        // if( this.param.status == 'unapproved'){
+        //     this.athleteDetail.isRegisterd = false;
+        // }
+        if(this.param.status == 'deReq'){
             this.athleteDetail.isDeactivaeReq = true;
         }
 
-        this.dte_dob = new Date(this.athleteDetail.DOB);
+        this.dte_dob = new Date(this.athleteDetail.dob);
     }
-
-
 
 
     athleteDetailTabChange(){
@@ -380,9 +402,15 @@ export class AthleteDetailComponent {
             offset : 0
         };
         this.filterQuery= {
-            "index": 0,
-            "limit": 10,
-            "filters":[]
+            "pagination": {
+                "page": 0,
+                "limit": 10,
+                "index": 0
+              },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": []
+            }
         };
         this.getColumnList();
         this.getMoreRecords(init);
@@ -401,22 +429,27 @@ export class AthleteDetailComponent {
 
     //pagination Event
     getMoreRecords(event) {
-        console.log(event);
+        console.log('event', event);
         event.offset = event.offset+1;
-        this.filterQuery.index =(event.offset-1)*this.filterQuery.limit;
-        console.log("count",this.filterQuery);
+        this.filterQuery.index =(event.offset-1)*this.filterQuery.pagination.limit;
         this.drawAgain = false;
-        this.fetch((data) => {
-            const start = this.filterQuery.index
-            const end = start + this.filterQuery.limit;
+        this.fetch((data) => {            
+            const start = this.filterQuery.pagination.index
+            const end = start + this.filterQuery.pagination.limit;
             const rows = [];
-            this.totalCount = data.length;
+            this.totalCount = this.totalCount = data.length;;
+            console.log('end', end);
+            
             //  console.log('totalCount', this.totalCount);
-            for (let i = start; i < end; i++) {
-                if(data[i]){
-                    data[i]['setindex'] = i+1;
-                    rows[i] = data[i];
-                }
+            if (data && data.length>0) {
+                for (let i = start; i < end; i++) {
+                    if(data[i]){
+                        data[i]['setindex'] = i+1;                    
+                        rows[i] = data[i];
+                        console.log('rows',  rows);
+                        debugger
+                    }
+                }   
             }
             this.rows = rows;
             console.log('rows' , rows);
@@ -429,26 +462,84 @@ export class AthleteDetailComponent {
             offset : 0
         };
         this.filterQuery= {
-            "index": 0,
-            "limit": 10,
+            "pagination": {
+                "page": 0,
+                "limit": 10,
+                "index": 0
+              },
             "filters":[]
         };
         this.getAthleteList();
     }
+    
 
     getAthleteList(){
         console.log('responce..')
     }
-
     fetch(cb) {
-        const req = new XMLHttpRequest();
-        req.open('GET', this.metaJsonfile[this.selectedTabIndx]);
+        // const req = new XMLHttpRequest();
+        // req.open('GET', this.metaJsonfile[this.selectedTabIndx]);
 
-        req.onload = () => {
-            cb(JSON.parse(req.response));
-        };
+        // req.onload = () => {
+        //     cb(JSON.parse(req.response));
+        // };
 
-        req.send();
+        // req.send();
+        
+        // this.filterQuery = {
+        //     "index": 0,
+        //     "limit": 10,
+        //     "sort": [
+        //         "+name"
+        //     ],
+        //     "filters": {
+        //         "type": "VALUE",
+        //         "valueFilters": []
+        //     }
+        // };        
+        console.log('this.metaJsonfile[this.selectedTabIndx]', this.selectedTabIndx,  this.formData[this.selectedTabIndx]);
+
+        if (this.formData[this.selectedTabIndx] && this.formData[this.selectedTabIndx].length>0) {
+            if (this.selectedTabIndx==1) {
+                let filter = {
+                    key: "athlets._id",
+                    value: this.athleteDetail._id
+                }
+                this.filterQuery.filters.valueFilters.push(filter);
+            } else {
+                let filter = {
+                    key: "athletes._id",
+                    value: this.athleteDetail._id
+                }
+                this.filterQuery.filters.valueFilters.push(filter);
+            }
+            if (this.selectedTabIndx==4) {
+                let today = new Date();
+                this.filterQuery.filters.rangeFilter = [
+                    {
+                        key: 'activeDates',
+                        value: {
+                            from: moment(),
+                            to: moment().add(7, 'days')
+                        }
+                    }
+                ];
+                this.filterQuery.filters.type="BOTH";
+            }
+            console.log('this.metaJsonfile[this.selectedTabIndx]', this.metaJsonfile[this.selectedTabIndx]);
+            
+            this.AthleteService[this.metaJsonfile[this.selectedTabIndx]](this.filterQuery).subscribe(res => {
+                console.log('err', res);
+                _.isArray(res.result)? cb(res.result): cb(res.result.data);
+            },  err => {
+                console.log('err', err);
+                
+            })
+        }
+        
+    };
+
+    formTeamList() {
 
     };
     changeStatusTrue(event,list){
@@ -459,7 +550,7 @@ export class AthleteDetailComponent {
           }
           this.SettingService.approveorreject(req).subscribe(
               data=>{
-                  this.toastr.success(data.messages);
+                  this.toastr.success(data.result);
               },
               err=>{
 
@@ -473,7 +564,7 @@ export class AthleteDetailComponent {
           }
           this.SettingService.approveorreject(req).subscribe(
               data=>{
-                  this.toastr.success(data.messages);
+                  this.toastr.success(data.result);
               },
               err=>{
 
@@ -536,7 +627,7 @@ export class AthleteDetailComponent {
 
     removeLocation(indx , locationId){
         console.log('indx , locationId' , indx , locationId);
-        this.athleteDetail.mappedLocation.splice(indx , 1);
+        this.athleteDetail.prefLocationId.splice(indx , 1);
         this.onChangeValue();
     }
 
@@ -559,9 +650,43 @@ export class AthleteDetailComponent {
 
     }
 
+    onTextAreaChange(key,value) {
+        this.athleteDetail[key] = value;
+        this.onChangeValue();
+    }
+ 
+    upadateBasicInfo(e, athlete) {
+        let basicData = {
+            userId: this.athleteDetail._id,
+            profilePicId: this.athleteDetail.profilePicId,
+            firstName: this.athleteDetail.firstName,
+            lastName: this.athleteDetail.lastName,
+            email: this.athleteDetail.email,
+            contact: this.athleteDetail.contact,
+            dob: this.athleteDetail.dob,
+            gender: this.athleteDetail.gender,
+            address: {
+                addressLine1: this.athleteDetail.addressLine1,
+                addressLine2: this.athleteDetail.addressLine2,
+                subUrbn: this.athleteDetail.subUrbn,
+                postalCode: this.athleteDetail.postalCode
+            },
+            illness: this.athleteDetail.illness,
+            injuries: this.athleteDetail.injuries
+        };        
+        this.AthleteService.upadateBasicInfo(basicData).subscribe(res => {
+            this.toastr.success(res.statusMessage);
+        }, err=> {
+            let showerror = JSON.parse(err._body).statusMessage;
+                console.log('showerror',  showerror);
+                
+                this.toastr.warning(showerror);
+            })      
+    };
+
     updateLocation(res){
         console.log('arr', res);
-        this.athleteDetail.mappedLocation = res;
+        this.athleteDetail.prefLocationId = res;
 
     }
 
@@ -577,7 +702,7 @@ export class AthleteDetailComponent {
 
         }
         //this.onChangeValue();
-       // this.athleteDetail.mappedLocation = res;
+       // this.athleteDetail.prefLocationId = res;
 
     }
     addNewFamily2(res){

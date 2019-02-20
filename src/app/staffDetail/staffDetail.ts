@@ -8,6 +8,9 @@ import {NewFamilyModel , NewFamilyModelDialoueComponet} from "../shared/newFamil
 import {MdSnackBar} from '@angular/material';
 import * as $ from 'jquery';
 import {Location} from '@angular/common';
+import { SettingService } from '../services/settingService';
+import {  ToastsManager } from 'ng2-toastr'
+import { from } from 'rxjs/observable/from';
 
 @Component({
     selector : 'staffDetail',
@@ -44,14 +47,14 @@ export class StaffDetailComponent {
     ];
     coachOrRecp : string ='coach';
     tabListArr : any = [ 'Teams' , 'Classes' , 'Upcoming Events' , 'Absence Requests'];
-    athleteDetail : any;
+    staffDetail : any;
     coachLevel : string = 'coach';
     headerLabel : string = 'Coach ID';
     toEnableEditLink : any = [0 , 3];
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
-    contractFiles : any = ['empterms.pdf']
-    constructor( private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar,private _location: Location){
+    contractFiles : any = [];
+    constructor( private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar,private _location: Location, private SettingService: SettingService, private toastr: ToastsManager){
         this.errorMap = new MapService();
 
     }
@@ -60,7 +63,7 @@ export class StaffDetailComponent {
         $('.mat-list-item').removeClass('open');  // remoce active class
         $('.Staff_state').addClass('open');  // set active route class
 
-        this.athleteDetail = {};
+        this.staffDetail = {};
         this.route.params.subscribe( params =>
             this.param = params);
         console.log('this.param', this.param.type)
@@ -241,54 +244,50 @@ export class StaffDetailComponent {
 
     getInitialData(){
         this.getAtheleteDetail();
-        this.athleteDetailTabChange();
+        this.staffDetailTabChange();
     }
 
     getAtheleteDetail(){
-        this.athleteDetail = {
-            "id" : "A00234",
-            "fname": "John",
-            "lname" : "Deo",
-            "sex" : "female",
-            "isVerified":true ,
+        let staffDet = JSON.parse(localStorage.getItem('currentData'));
+        this.staffDetail = {
+            "_id" : staffDet._id,
+            "firstName": staffDet.firstName,
+            "lastName" : staffDet.lastName,
+            "gender" : staffDet.gender,
+            "isRegisterd":staffDet.isRegisterd ,
             "userStatus" : "active",
-            "contactNumb" : "04600001200",
-            "DOB" : "12/2/1996",
-            "age" : "20",
-            "billingMailId" : "john@gmail.com",
-            "address1" : "ALPURRURULAM",
-            "address2" : "NT",
-            "suburb" : "UARBRY, NSW",
-            "state" : "QLD",
-            "postCode" : "4825",
-            "mappedLocation" : [{"id" : 1, "name" : "sydney" , "status" : "true"} , {"id" : 2, "name" : "Melbourne", "status" : "true"}, {"id" : 3, "name" : "Brisbane", "status" : "true"}],
-            "illness" : "",
-            "injuries" : "",
-            "contacts" : [{
-                "fname" : "Clare",
-                "lname" : "Ashley",
-                "emailId" : "Ashley@gmail.com",
-                "mNumber" : { "code" : "+61" , "number" : "454545485"},
-                "isPrimary" : true
-            } ],
+            "contact" : staffDet.contact,
+            "dob" : staffDet.dob,
+            "age" : staffDet.age,
+            "email" : staffDet.email,
+            "addressLine1" : staffDet.addressLine1,
+            "addressLine2" : staffDet.addressLine2,
+            "subUrbn" : staffDet.subUrbn,
+            "state" : staffDet.addressLine1,
+            "postalCode" : staffDet.postalCode,
+            "prefLocationId" : staffDet.prefLocationId,
+            "illness" : staffDet.illness,
+            "injuries" : staffDet.injuries,
+            "contacts" : staffDet.parentsContact.concat(staffDet.emergencyContact),
             "isDeactivaeReq" : false,
-            "deactivateReason" : "I would like to take a break"
+            "deactivateReason" : "I would like to take a break",
+            "isVerified": staffDet.isRegisterd
         };
         console.log(this.param)
-        if( this.param.status == 'unapproved'){
-            this.athleteDetail.isVerified = false;
-        }
-        else if(this.param.status == 'deReq'){
-            this.athleteDetail.isDeactivaeReq = true;
+        // if( this.param.status == 'unapproved'){
+        //     this.staffDetail.isRegisterd = false;
+        // }
+        if(this.param.status == 'deReq'){
+            this.staffDetail.isDeactivaeReq = true;
         }
 
-        this.dte_dob = new Date(this.athleteDetail.DOB);
+        this.dte_dob = new Date(this.staffDetail.dob);
     }
 
 
 
 
-    athleteDetailTabChange(){
+    staffDetailTabChange(){
         console.log(this.selectedTabIndx);
         var init = {
             offset : 0
@@ -368,6 +367,35 @@ export class StaffDetailComponent {
 
     };
 
+    changeStatusTrue(event){
+        console.log('event',event);
+         let req= {
+            "userId": this.staffDetail._id,
+            "isApprove": true
+          }
+          this.SettingService.approveorreject(req).subscribe(
+              data=>{
+                this.toastr.success(data.result);
+            },
+              err=>{
+
+              });
+    }
+    changeStatusFalse(event){
+        console.log('event',event);
+         let req= {
+            "userId": this.staffDetail._id,
+            "isApprove": false
+          }
+          this.SettingService.approveorreject(req).subscribe(
+              data=>{
+                this.toastr.success(data.result);
+            },
+              err=>{
+
+              });
+    }
+
 
     deleteAction(res){
         console.log('delete confirm...' , res);
@@ -405,14 +433,14 @@ export class StaffDetailComponent {
             age = age - 1;
         }
         console.log('calculateAge', age)
-        this.athleteDetail.age = age;
+        this.staffDetail.age = age;
         //this.onChangeValue();
     }
 
 
     removeLocation(indx , locationId){
         console.log('indx , locationId' , indx , locationId);
-        this.athleteDetail.mappedLocation.splice(indx , 1);
+        this.staffDetail.mappedLocation.splice(indx , 1);
         //this.onChangeValue();
     }
 
@@ -441,7 +469,7 @@ export class StaffDetailComponent {
 
     updateLocation(res){
         console.log('arr', res);
-        this.athleteDetail.mappedLocation = res;
+        this.staffDetail.mappedLocation = res;
         //this.onChangeValue();
     }
 
@@ -458,14 +486,14 @@ export class StaffDetailComponent {
     updateContact(res){
         console.log('testtttt', res);
         if(res.uIndx == 'new'){
-            this.athleteDetail.contacts.push(res);
+            this.staffDetail.contacts.push(res);
         }
         else {
             console.log('elseee')
-            this.athleteDetail.contacts[res.uIndx] = res;
+            this.staffDetail.contacts[res.uIndx] = res;
         }
         //this.onChangeValue();
-        // this.athleteDetail.mappedLocation = res;
+        // this.staffDetail.mappedLocation = res;
 
     }
     addNewFamily2(res){

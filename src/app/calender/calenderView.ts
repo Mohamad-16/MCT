@@ -4,6 +4,7 @@ import * as moment from 'moment';
 import * as _ from 'underscore';
 import {CalendarComponent} from "ap-angular2-fullcalendar";
 import { CalenderService } from '../services/calenderService';
+import { SettingService } from '../services/settingService';
 import * as $ from 'jquery';
 
 
@@ -30,9 +31,11 @@ export class CalenderView {
     categoryfilter : any;
     selectedValue: any;
     param:any;
+    selectedCategory= '';
     @ViewChild(CalendarComponent) myCalendar: CalendarComponent;
-    constructor(private route: ActivatedRoute,private CalenderService:CalenderService, private router: Router){
+    constructor(private SettingService:SettingService,private route: ActivatedRoute,private CalenderService:CalenderService, private router: Router){
         var reqObj;
+        this.selectedCategory = localStorage.getItem('changeFilter');
         this.route.params.subscribe(params =>
             this.param = params.param);
             console.log('para income',this.param);
@@ -43,20 +46,11 @@ export class CalenderView {
                     reqObj = 
                     {
                         "filters": {
-                          "type": "BOTH",
+                          "type": "VALUE",
                           "valueFilters": [
                             {
                               "key": "publishFlag",
                               "value": true
-                            }
-                          ],
-                          "rangeFilter": [
-                            {
-                              "key": "activeDates",
-                              "value": {
-                                "from": moment(2000-1-1).format('YYYY-MM-DD')+'T00:00:00.000Z',
-                                "to":  moment().format('YYYY-MM-DD')+'T00:00:00.000Z'
-                              }
                             }
                           ]
                         }
@@ -65,24 +59,23 @@ export class CalenderView {
                     reqObj = 
                     {
                         "filters": {
-                          "type": "BOTH",
+                          "type": "VALUE",
                           "valueFilters": [
                             {
                               "key": "publishFlag",
                               "value": false
                             }
-                          ],
-                          "rangeFilter": [
-                            {
-                              "key": "activeDates",
-                              "value": {
-                                "from": moment(2000-1-1).format('YYYY-MM-DD')+'T00:00:00.000Z',
-                                "to":  moment().format('YYYY-MM-DD')+'T00:00:00.000Z'
-                              }
-                            }
                           ]
                         }
                 };  
+                }
+                if(localStorage.getItem('changeFilter')) {
+                    let obj =   {
+                        "key": "type._id",
+                        "value": localStorage.getItem('changeFilter')
+                    }
+                    console.log('value filtesr',reqObj.filters);
+                    reqObj.filters.valueFilters.push(obj);
                 }
         } else {
             this.calenderFilterView = 'all';
@@ -95,14 +88,61 @@ export class CalenderView {
                     {
                       "key": "activeDates",
                       "value": {
-                        "from": moment(2000-1-1).format('YYYY-MM-DD')+'T00:00:00.000Z',
-                        "to":  moment().format('YYYY-MM-DD')+'T00:00:00.000Z'
+                        // "from": moment(2000-1-1).format('YYYY-MM-DD')+'T00:00:00.000Z',
+                        // "to":  moment().format('YYYY-MM-DD')+'T00:00:00.000Z'
                       }
                     }
                   ]
                 }
-        };         }
+        };       
+        if(localStorage.getItem('changeFilter')) {
+            let obj =   {
+                "key": "type._id",
+                "value": localStorage.getItem('changeFilter')
+            }
+            console.log('value filtesr',reqObj.filters);
+            reqObj.filters.type = "BOTH";
+            reqObj.filters['valueFilters'] = [];
+            reqObj.filters.valueFilters.push(obj);
+        }   
+    }
      
+        this.getCalenderList(reqObj);
+        this.SettingService.getCalenderSetting().subscribe(
+            data=>{
+                this.categoryList = [];
+                console.log('gettting response date',data.result);
+                data.result.forEach(element => {
+                    let obj ={
+                        label:element.name,
+                        id:element.id
+                    }
+                    this.categoryList.push(obj);
+
+                });
+             },err=>{
+
+           })
+    }
+    callCategoryFilter(event) {
+        console.log('event trigger heere',event);
+        if(event.target.value != 'All') {
+            localStorage.setItem('changeFilter',event.target.value);
+        } else {
+            localStorage.removeItem('changeFilter');
+        }
+        if( this.param == 'undefined' || this.param == undefined){
+            this.router.navigate(['Calendar']);
+           } else if(this.param =='live') {
+            this.router.navigate(['Calendarlive/'+this.param]);
+           } else {
+            this.router.navigate(['Calendardraft/'+this.param]);
+           } 
+           location.reload();
+    }
+    getCalenderList(reqObj) {
+        this.calenderEvents = [];
+        this.totalEvents = [];
         this.CalenderService.getCalenderList(reqObj).subscribe(
             data=>{
                 let increaseCount = 0;
@@ -111,42 +151,48 @@ export class CalenderView {
                     this.showCalenderPage = true;   
                 }
                 data['result'].forEach((element,item,array) => {
-                    let reqObj = {
-                     title:element.tittle,
-                     start: moment(new Date(element.dates[0].from)).format('YYYY-MM-DD'),
-                     end: moment(new Date(element.dates[0].to)).format('YYYY-MM-DD'),
-                     id:element._id,
-                     type: element.type[0].name,
-                     color: element.type[0].colorCoede
-                    };
-                    increaseCount++;
-                    this.calenderEvents.push(reqObj);
-                    this.totalEvents.push(element);
-                    if(array.length == increaseCount) {
-                        this.showCalenderPage = true;   
-                    }
-                });
 
+                   
+                    element.activeDates.forEach(dateEvent => {
+                        let f2 = element.timeFrom.slice(-2);
+                        let l2 = element.timeFrom.slice(0,-2);
+                        
+                        let reqObj = {
+                            title:f2+` `+ l2+ ` ` +element.tittle,
+                            start: moment(new Date(dateEvent)).format('YYYY-MM-DD'),
+                            end: moment(new Date(dateEvent)).format('YYYY-MM-DD'),
+                            id:element._id,
+                            type: element.type[0].name,
+                            color: element.type[0].colorCoede
+                           };
+                           increaseCount++;
+                           this.calenderEvents.push(reqObj);
+                           this.totalEvents.push(element);
+                           if(array.length == increaseCount) {
+                               this.showCalenderPage = true;   
+                           }
+                    });
+                  
+                });
             },
             err=>{
                 this.showCalenderPage = true;
             }
         );
     }
-
     ngAfterContentInit(){
         setTimeout(()=>{
             $('.mat-list-item').removeClass('open');  // remoce active class
             $('.Calendar_state').addClass('open');// add open class
         },100)
-        this.categoryList = [
-            { label : 'All' , id : ''},
-            { label : 'Teams', id: 'teams'},
-            { label : 'Class' , id : 'class'},
-            { label : 'Competition' , id : 'competition'},
-            { label : 'Social' , id : 'social'}
+        // this.categoryList = [
+        //     { label : 'All' , id : ''},
+        //     { label : 'Teams', id: 'teams'},
+        //     { label : 'Class' , id : 'class'},
+        //     { label : 'Competition' , id : 'competition'},
+        //     { label : 'Social' , id : 'social'}
 
-        ];
+        // ];
         this.localFilterArr = [];
         this.categoryfilter = '';
       //  this.localFilterArr['category'] = '';
@@ -157,7 +203,7 @@ export class CalenderView {
                 fixedWeekCount : false,
                 defaultDate: moment().format('YYYY-MM-DD'),
                 editable: false,
-                eventLimit: false, // allow "more" link when too many events
+                eventLimit: 5, // allow "more" link when too many events
                 // header: false,
                 header: true,
                 events: this.calenderEvents,
@@ -217,7 +263,7 @@ export class CalenderView {
     scrollFunction(value): void {
         if(value == 'enter'){
             $('.fc-view-container').css({
-                'overflow-y': 'auto'
+                'overflow-y': 'hidden'
             })
         }else{
             $('.fc-view-container').css({
@@ -232,7 +278,7 @@ export class CalenderView {
         and it set the view of the calender based on selecting button
          */
        changeCalendarView(view) {
-           this.setScroll();
+        //    this.setScroll();
            this.calenderActiveView = view;
            this.myCalendar.fullCalendar('changeView', view);
            this.getTile();

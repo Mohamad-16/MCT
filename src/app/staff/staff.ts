@@ -40,9 +40,9 @@ export class StaffComponent {
     intialEvent: any = {
         page: 1
     }
-    addLocFilter: any = localStorage.getItem("locationName")? localStorage.getItem("locationName"): false;
+    addLocFilter: any = localStorage.getItem("locationName")!=="All Club"? localStorage.getItem("locationName"): false;
     locFilter: any = {
-        "key": "location.id",
+        "key": "prefLocationId._id",
         "value": localStorage.getItem("locationName")
     };
 
@@ -82,53 +82,76 @@ export class StaffComponent {
         ]
         this.globalColumnList = [
             {
-                label: '#',
-                key: 'setindex',
-                width: 30,
-                dynamicClass: 'width60px'
+                list:[
+                    {
+                        label: '#',
+                        key: 'setindex',
+                        width: 30,
+                        dynamicClass: 'width60px'
+                    },
+                    {
+                        label: 'ID',
+                        key: '_id',
+                        width: 40
+                    },
+                    {
+                        label: 'Name',
+                        key: 'firstName'
+                    },
+                    {
+                        label: 'Contact',
+                        key: 'addressLine1'
+                    },
+                    {
+                        label: 'Emg Contact',
+                        key: 'contact'
+                    },
+                    {
+                        label: 'Status',
+                        key: 'status',
+                        width: 30,
+                        dynamicClass: 'text-center'
+                    }
+                ],
             },
             {
-                label: 'ID',
-                key: '_id',
-                width: 40
-            },
-            {
-                label: 'Name',
-                key: 'firstName'
-            },
-            // {
-            //     label: 'Staff / Receptionist',
-            //     key:'type'
-            // },
-            {
-                label: 'Contact',
-                key: 'addressLine1'
-            },
-            // {
-            //     label: 'Emg Contact Name',
-            //     key:'emergencyContactName'
-            // },
-
-            {
-                label: 'Emg Contact',
-                key: 'contact'
-            },
-            {
-                label: 'Status',
-                key: 'status',
-                width: 30,
-                dynamicClass: 'text-center'
-            },
-            // {
-            //     label: 'Active/Inactive',
-            //     key:'activeInactive'
-            // },
-            // {
-            //     label : 'Form status',
-            //     key:'formStatus'
-            // }
+                list:[
+                    {
+                        label: '#',
+                        key: 'setindex',
+                        width: 30,
+                        dynamicClass: 'width60px'
+                    },
+                    {
+                        label: 'ID',
+                        key: '_id',
+                        width: 40
+                    },
+                    {
+                        label: 'Name',
+                        key: 'firstName'
+                    },
+                    {
+                        label: 'Description',
+                        key: 'desc'
+                    },
+                    {
+                        label: 'Refering',
+                        key: 'refering'
+                    },
+                    {
+                        label: 'From',
+                        key: 'from'
+                    },
+                    {
+                        label: 'To',
+                        key: 'to'
+                    }
+                ],
+            }
+           
         ];
-        this.columnList = this.globalColumnList;
+       
         this.getInitialData();
     }
 
@@ -178,6 +201,12 @@ export class StaffComponent {
     }
 
     onChangeTab() {
+        if(this.selectedTabIndx != 5) {
+            this.columnList = this.globalColumnList[0]['list'];
+
+        } else {
+            this.columnList = this.globalColumnList[1]['list'];
+        }
         this.listLoader = true;
         console.log(this.selectedTabIndx);
         this.drawAgain = false;
@@ -263,42 +292,32 @@ export class StaffComponent {
                 },
                 {
                     label: 'ID',
-                    key: 'id',
+                    key: '_id',
                     width: 40
                 },
                 {
                     label: 'Name',
-                    key: 'name',
-                    width: 250
+                    key: 'coach[0].firstName'
                 },
                 {
-                    label: 'From Date',
-                    key: 'fDte',
-                    width: 150
+                    label: 'Description',
+                    key: 'desc'
                 },
                 {
-                    label: 'To Date',
-                    key: 'toDte',
-                    width: 150
+                    label: 'Refering',
+                    key: 'refering'
                 },
                 {
-                    label: 'No of Classes',
-                    key: 'classes',
-                    width: 50
+                    label: 'From',
+                    key: 'from'
                 },
                 {
-                    label: 'Applied',
-                    key: 'appliedDate',
-                    width: 150
-                }
-                ,
-                {
-                    label: '',
-                    key: 'action'
+                    label: 'To',
+                    key: 'to'
                 }
             ];
 
-        } else if (this.selectedTabIndx == 1 || this.selectedTabIndx == 2) {
+        } else if (this.selectedTabIndx == 0 || this.selectedTabIndx == 1 || this.selectedTabIndx == 2) {
             this.columnList = [];
             this.columnList = [
                 {
@@ -357,7 +376,7 @@ export class StaffComponent {
         else {
             this.columnList = this.globalColumnList
         }
-        this.getMoreRecords(init);
+        //this.getMoreRecords(init);
         this.onActivate(this.intialEvent);
         this.drawAgain = true;
         this.myTable.onFooterPage({ page: 1 })
@@ -439,6 +458,8 @@ export class StaffComponent {
                 "value": true
             }
             this.filterQuery.filters['valueFilters'].push(obj);
+        } else if(this.selectedTabIndx == 5) {
+            delete this.filterQuery.filters;
         }
         this.SettingService[this.metaJsonfile[this.selectedTabIndx]](this.filterQuery).subscribe(
             data => {
@@ -484,7 +505,9 @@ export class StaffComponent {
 
     viewDetail(obj) {
         console.log('obj', obj);
-        var url = '/staffDetail/' + obj._id;
+
+        var url = '/staffDetail/' + obj.id;
+        localStorage.setItem('currentData', JSON.stringify(obj));
         if (obj.status == 'available') {
             //  url = '/atheleteDetail/'+obj.id+'/approved';
             url += '/approved/' + obj.type;

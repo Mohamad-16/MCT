@@ -51,9 +51,9 @@ export class AthleteComponent {
     intialEvent: any = {
         page: 1
     }
-    addLocFilter: any = localStorage.getItem("locationName")? localStorage.getItem("locationName"): false;
+    addLocFilter: any = localStorage.getItem("locationName")!=="All Club"? localStorage.getItem("locationName"): false;
     locFilter: any = {
-        "key": "location.id",
+        "key": "prefLocationId._id",
         "value": localStorage.getItem("locationName")
     };
     @ViewChild(NgxDatatableModule) datatable;
@@ -101,7 +101,7 @@ export class AthleteComponent {
             'getAtheletList',
             'getAtheletList',
             'getInjuryReport',
-            'getAllergiesList',
+            'getAthletAbsentList',
             'getAllergiesList'
         ]
         this.globalColumnList = [
@@ -222,6 +222,8 @@ export class AthleteComponent {
     //pagination Event
 
     getMoreRecords(event) {
+        console.log('evnt',  event);
+        
         // console.log(event);
         // event.offset = event.offset+1;
         var offsetValue = event.offset
@@ -280,14 +282,8 @@ export class AthleteComponent {
             },
             "filters": {
                 "type": "VALUE",
-                "valueFilters": [
-                    {
-                        "key": "scopes",
-                        "value": "ATHLET"
-                    }
-                ]
+                "valueFilters": []
             }
-
         };
         console.log('init', init);
         if (this.selectedTabIndx == 5) {
@@ -306,20 +302,20 @@ export class AthleteComponent {
                 },
                 {
                     label: 'ID',
-                    key: 'id',
-                    width: 20
+                    key: '_id',
+                    width: 40
                 },
                 {
                     label: 'Name',
-                    key: 'name'
+                    key: 'athlete[0].firstName'
                 },
                 {
                     label: 'Date of Injury',
-                    key: 'doi'
+                    key: 'date'
                 },
                 {
                     label: 'DOB',
-                    key: 'dob'
+                    key: 'athlete[0].firstName'
                 },
                 {
                     label: 'Age',
@@ -330,7 +326,7 @@ export class AthleteComponent {
                     label: 'Submitted By',
                     key: 'submittedBy'
                 }
-            ];
+            ];            
         }
         else if (this.selectedTabIndx == 1 || this.selectedTabIndx == 2) {
             this.columnList = [];
@@ -398,6 +394,7 @@ export class AthleteComponent {
         } else if (this.selectedTabIndx == 6) {
             this.columnList = [
 
+              
                 {
                     label: '#',
                     key: 'setindex',
@@ -406,42 +403,28 @@ export class AthleteComponent {
                 },
                 {
                     label: 'ID',
-                    key: 'id',
+                    key: '_id',
                     width: 40
                 },
                 {
                     label: 'Name',
-                    key: 'name',
-                    width: 250
+                    key: 'athlete[0].firstName'
                 },
                 {
-                    label: 'From Date',
-                    key: 'fDte',
-                    width: 150
+                    label: 'Description',
+                    key: 'desc'
                 },
                 {
-                    label: 'To Date',
-                    key: 'toDte',
-                    width: 150
+                    label: 'Refering',
+                    key: 'refering'
                 },
                 {
-                    label: 'No of Classes',
-                    key: 'classes',
-                    width: 50
+                    label: 'From',
+                    key: 'from'
                 },
                 {
-                    label: 'Applied',
-                    key: 'appliedDate',
-                    width: 150
-                },
-                // {
-                //     label: 'Status',
-                //     key: 'status',
-                //     width: 150
-                // },
-                {
-                    label: '',
-                    key: 'action'
+                    label: 'To',
+                    key: 'to'
                 }
             ];
         } else if (this.selectedTabIndx == 7) {
@@ -479,7 +462,7 @@ export class AthleteComponent {
             this.columnList = this.globalColumnList
         }
         this.onActivate(this.intialEvent);
-        this.getMoreRecords(init);
+        //this.getMoreRecords(init);
         this.drawAgain = true;
         this.myTable.onFooterPage({ page: 1 })
     }
@@ -520,7 +503,11 @@ export class AthleteComponent {
         // };
 
         // req.send();
-        this.filterQuery.filters['valueFilters'] =[];
+
+        let scopeFilter = {
+            "key": "scopes",
+            "value": "ATHLET"
+        };
         if (this.selectedTabIndx == 0) {
             let obj =   {
                 "key": "scopes",
@@ -529,9 +516,15 @@ export class AthleteComponent {
             let obj1 = {
                 "key": "isRegisterd",
                 "value": false
+            };
+            let obj2 = {
+                "key": "isDeleted",
+                "value": false
             }
             this.filterQuery.filters['valueFilters'].push(obj);
             this.filterQuery.filters['valueFilters'].push(obj1);
+            this.filterQuery.filters['valueFilters'].push(obj2);
+            this.filterQuery.filters['valueFilters'].push(scopeFilter);
 
         } else if (this.selectedTabIndx == 1) {
             let obj = {
@@ -544,6 +537,7 @@ export class AthleteComponent {
             }
             this.filterQuery.filters['valueFilters'].push(obj);
             this.filterQuery.filters['valueFilters'].push(obj1);
+            this.filterQuery.filters['valueFilters'].push(scopeFilter);
         } else if (this.selectedTabIndx == 2) {
             let obj = {
                 "key": "isDeleted",
@@ -555,18 +549,23 @@ export class AthleteComponent {
             }
             this.filterQuery.filters['valueFilters'].push(obj);
             this.filterQuery.filters['valueFilters'].push(obj1);
+            this.filterQuery.filters['valueFilters'].push(scopeFilter);
         } else if (this.selectedTabIndx == 3) {
             let obj = {
                 "key": "isRejected",
                 "value": true
             }
             this.filterQuery.filters['valueFilters'].push(obj);
+            this.filterQuery.filters['valueFilters'].push(scopeFilter);
         } else if (this.selectedTabIndx == 4) {
             let obj = {
                 "key": "isDeactivetRequested",
                 "value": true
             }
             this.filterQuery.filters['valueFilters'].push(obj);
+            this.filterQuery.filters['valueFilters'].push(scopeFilter);
+        } else if(this.selectedTabIndx == 6) {
+            delete this.filterQuery.filters;
         }
         if (this.addLocFilter) {
             this.filterQuery.filters.valueFilters.push(this.locFilter)
@@ -633,7 +632,8 @@ export class AthleteComponent {
     viewDetail(obj) {
         console.log('obj', obj);
         var url = '/atheleteDetail/' + obj._id;
-        if (obj.isRegisterd == true || obj.isDeleted == false) {
+        localStorage.setItem('currentData', JSON.stringify(obj));
+        if (obj.status == 'available') {
             //  url = '/atheleteDetail/'+obj.id+'/approved';
             url += '/approved';
         } else {

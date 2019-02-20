@@ -7,15 +7,15 @@
             <div class="row mlr0 athletedetailHeader pad15 brdr-rds-top-10">
                     <div class="col-md-4 plr0 left-panel">
                         <ul class="li-inline plr0 mb0 pos-rel top5">
-                            <li class="athlete-label font-w-500 font-15 clr-blck-opcty7 font-color-ffffff">Athlete ID :  {{athleteDetail?.id}}</li>
-                            <li class="danger-clr font-w-500 font-13 pl10" *ngIf="!athleteDetail.isVerified">
+                            <li class="athlete-label font-w-500 font-15 clr-blck-opcty7 font-color-ffffff">Athlete ID :  {{athleteDetail?._id}}</li>
+                            <li class="danger-clr font-w-500 font-13 pl10" *ngIf="!athleteDetail.isRegisterd">
                                <!--<span class="miconstatusInactive"></span>-->
                                 <span>
                                     <img class="vAlign-top" src="../../assets/cheerTribeImages/inactive1.png">
                                 </span>
                                 <span class="font-w-500 font-color-ffffff">Unverified</span>
                             </li>
-                            <li class="active-clr font-w-500 font-13 pl10" *ngIf="athleteDetail.isVerified">
+                            <li class="active-clr font-w-500 font-13 pl10" *ngIf="athleteDetail.isRegisterd">
                                <!-- <span class="miconstatusActive "></span>-->
                                 <span>
                                     <img class="vAlign-top bg-col-ffffff" src="../../assets/cheerTribeImages/statusActive.png">
@@ -32,27 +32,28 @@
                             <li class="resetPass cursorPt" (click)="resetPass()">
                                 Reset Password
                             </li>
-                            <li *ngIf="!athleteDetail.isVerified">
+                            <li *ngIf="!athleteDetail.isRegisterd">
                                 <confirmDelete (emitFun)="changeStatusFalse($event, list,false)" [arrIndex]="cIndex+1" *ngIf="!isNewDoc">
-                                    <button  class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Reject</button>
+                                    <button  class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15" [disabled]="athleteDetail.isRegisterd">Reject</button>
                                 </confirmDelete>
                             </li>
-                            <li *ngIf="!athleteDetail.isVerified">
+                            <li *ngIf="!athleteDetail.isRegisterd">
                                 <confirmDelete (emitFun)="changeStatusTrue($event, list,true)" [arrIndex]="cIndex+1" *ngIf="!isNewDoc">
-                                    <button class="btn-approve font-13" >Approve</button>
+                                    <button class="btn-approve font-13"  [disabled]="athleteDetail.isRegisterd">Approve</button>
                                 </confirmDelete>
-
                             </li>
-                            <li *ngIf="athleteDetail.isVerified">
+                            <li *ngIf="athleteDetail.isRegisterd">
                                 <generateBtn>
                                     <button class="btn-gen font-13">Generate</button>
                                 </generateBtn>
                             </li>
-                            <li *ngIf="athleteDetail.isVerified">
+                            <li *ngIf="athleteDetail.isRegisterd">
                                 <button class="btn-cancel font-13 clr-000" >Cancel</button>
                             </li>
-                            <li *ngIf="athleteDetail.isVerified">
-                                <button class="btn-save font-13" >Save</button>
+                            <li *ngIf="athleteDetail.isRegisterd">
+                                <confirmDelete (emitFun)="upadateBasicInfo($event, athleteDetail)" [arrIndex]="cIndex+1" *ngIf="!isNewDoc">
+                                    <button class="btn-approve font-13">Save</button>
+                                </confirmDelete>
                             </li>
                         </ul>
                     </div>
@@ -65,21 +66,21 @@
                                 <div class="col-xs-2">
                                     <div class="form-group">
                                         <label>First Name</label>
-                                        <input type="text" [(ngModel)]="athleteDetail.fname"  class="form-control dark_input" (change)="onChangeValue()"/>
+                                        <input type="text" [(ngModel)]="athleteDetail.firstName"  class="form-control dark_input" (change)="onChangeValue()"/>
                                     </div>
                                 </div>
                                 <div class="col-xs-2">
                                     <div class="form-group">
                                         <label>Last Name</label>
-                                        <input type="text" [(ngModel)]="athleteDetail.lname"   class="form-control dark_input" (change)="onChangeValue()"/>
+                                        <input type="text" [(ngModel)]="athleteDetail.lastName"   class="form-control dark_input" (change)="onChangeValue()"/>
                                     </div>
                                 </div>
                                 <div class="col-xs-2">
                                     <div class="form-group">
                                         <label>Sex</label>
-                                        <select class="form-control" [(ngModel)]="athleteDetail.sex">
-                                            <option value="male">Male</option>
-                                            <option value="female">Female</option>
+                                        <select class="form-control" [(ngModel)]="athleteDetail.gender">
+                                            <option value="MALE">Male</option>
+                                            <option value="FEMALE">Female</option>
                                         </select>
                                     </div>
                                 </div>
@@ -100,12 +101,12 @@
                                 <div class="col-xs-2">
                                     <div class="form-group">
                                         <label>Contact</label>
-                                        <input type="text" [(ngModel)]="athleteDetail.contactNumb"   class="form-control dark_input" (change)="onChangeValue()"/>
+                                        <input type="text" [(ngModel)]="athleteDetail.contact"   class="form-control dark_input" (change)="onChangeValue()"/>
                                     </div>
                                 </div>
                                 <div class="col-xs-2">
                                     <div class="form-group datepicker-component">
-                                        <label class="dis-blocklabel-datepicker pull-lef">DOB</label>
+                                        <label class="dis-blocklabel-datepicker pull-lef">dob</label>
                                         <br>
                                         <div class="dtePickAndIcon">
                                             <material-datepicker [(date)]="dte_dob" [dateFormat]="'MM-DD-YYYY'" (onSelect)="calculateAge()" [placeholder] = "''" ></material-datepicker>
@@ -122,7 +123,7 @@
                                 <div class="col-xs-2">
                                     <div class="form-group">
                                         <label>Billing Email ID</label>
-                                        <input type="text" [(ngModel)]="athleteDetail.billingMailId"   class="form-control dark_input"  (change)="onChangeValue()"/>
+                                        <input type="text" [(ngModel)]="athleteDetail.email"   class="form-control dark_input"  (change)="onChangeValue()"/>
                                     </div>
                                 </div>
                             </div>
@@ -134,31 +135,31 @@
                                 <div class="col-xs-6">
                                     <div class="form-group">
                                         <label>Address line 1</label>
-                                        <input type="text"   class="form-control dark_input"  [(ngModel)]="athleteDetail.address1" (change)="onChangeValue()"/>
+                                        <input type="text"   class="form-control dark_input"  [(ngModel)]="athleteDetail.addressLine1" (change)="onChangeValue()"/>
                                     </div>
                                 </div>
                                 <div class="col-xs-6">
                                     <div class="form-group">
                                         <label>Address line 2</label>
-                                        <input type="text"   class="form-control dark_input" [(ngModel)]="athleteDetail.address2" (change)="onChangeValue()"/>
+                                        <input type="text"   class="form-control dark_input" [(ngModel)]="athleteDetail.addressLine2" (change)="onChangeValue()"/>
                                     </div>
                                 </div>
                                 <div class="col-xs-6">
                                     <div class="form-group">
                                         <label>Suburb</label>
-                                        <input type="text"   class="form-control dark_input" [(ngModel)]="athleteDetail.suburb" (change)="onChangeValue()"/>
+                                        <input type="text"   class="form-control dark_input" [(ngModel)]="athleteDetail.subUrbn" (change)="onChangeValue()"/>
                                     </div>
                                 </div>
-                                <div class="col-xs-6">
+                                <!-- <div class="col-xs-6">
                                     <div class="form-group">
                                         <label>State</label>
                                         <input type="text"   class="form-control dark_input" [(ngModel)]="athleteDetail.state" (change)="onChangeValue()"/>
                                     </div>
-                                </div>
+                                </div> -->
                                 <div class="col-xs-6">
                                     <div class="form-group">
                                         <label>Post Code</label>
-                                        <input type="text"   class="form-control dark_input" [(ngModel)]="athleteDetail.postCode" (change)="onChangeValue()"/>
+                                        <input type="text"   class="form-control dark_input" [(ngModel)]="athleteDetail.postalCode" (change)="onChangeValue()"/>
                                     </div>
                                 </div>
                             </div>
@@ -168,16 +169,16 @@
                                 <div class="col-xs-12 ">
                                     <p class="cus-label">Mapped Location</p>
                                     <div class="form-group mapedLocation">
-                                <span class="tagText" *ngFor="let lList of athleteDetail.mappedLocation; let i = index">
+                                <span class="tagText" *ngFor="let lList of athleteDetail.prefLocationId; let i = index">
                                     {{lList.name}}
                                     <span class="close-icon cursorPt pl10" (click)="removeLocation(i,lList.id)">
                                         <i class="miconcloseX" aria-hidden="true"></i>
                                     </span>
                                 </span>
 <!--
-                                        <span class="tagText" *ngIf="athleteDetail.mappedLocation.length == 0">No location mapped.</span>
+                                        <span class="tagText" *ngIf="athleteDetail.prefLocationId.length == 0">No location mapped.</span>
 -->
-                                        <new_location_c [selectedLocation]="athleteDetail.mappedLocation" (emitfun)="updateLocation($event ,res)">
+                                        <new_location_c [selectedLocation]="athleteDetail.prefLocationId" (emitfun)="updateLocation($event ,res)">
                                                <span class=" pl10 clr-primary font-13 cursorPt newLocation">
                                    + New Location
                                </span>
@@ -192,13 +193,13 @@
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label>Any illness</label>
-                                <textarea class="form-control height-90" (change)="onChangeValue()">Food allergy, Asthma</textarea>
+                                <textarea class="form-control height-90" [value]="athleteDetail.illness" (change)= "onTextAreaChange('illness', $event.target.value)" name="illness" ([ngModel])="athleteDetail.illness"></textarea>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label>Any injuries</label>
-                                <textarea class="form-control height-90" (change)="onChangeValue()"></textarea>
+                                <textarea class="form-control height-90" [value]="athleteDetail.injuries" (change)= "onTextAreaChange('injuries', $event.target.value)" ([ngModel])="athleteDetail.injuries"></textarea>
                             </div>
                         </div>
                         <div class="col-md-4 deactivation" *ngIf="athleteDetail.isDeactivaeReq">
@@ -216,16 +217,16 @@
                             <newfamily (emitfun)="updateContact($event , res)" [myindex]="ix" [data]="clist">
                                 <p class="width100 mb0 ptextColor">
                                     <span class="max-width90 ellipsis">
-                                        {{clist?.fname}} {{clist?.lname}}
+                                        {{clist?.name}} {{clist?.lastName}}
                                     </span>
                                     <span class="pull-right" *ngIf="clist?.isPrimary">
                                     <i class="fa fa-star" aria-hidden="true"></i>
                                 </span>
                                 </p>
-                                <p class="clr-00-Opcty5">{{clist?.contactType}}</p>
+                                <p class="clr-00-Opcty5">{{clist?.typeOfContact}}</p>
                                 <ul class="plr0 mb0">
-                                    <li class="ellipsis">{{clist?.emailId}}</li>
-                                    <li>{{clist?.mNumber?.code}} {{clist.mNumber?.number}}</li>
+                                    <li class="ellipsis">{{clist?.email}}</li>
+                                    <li>{{clist?.phone}}{{clist?.mNumber?.code}} {{clist.mNumber?.number}}</li>
                                 </ul>
                             </newfamily>
 
