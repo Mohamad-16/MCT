@@ -11,7 +11,7 @@ export class loginService {
     constructor(private http:Http) { }
     checkLogin(data) {
         var respData = CommonService.noAuthReq('web/api/admin/login');
-        return this.http.post(respData.url, data, { headers: respData.headers }).pipe(map(res => res));
+        return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json());;
 
     }
     changePasswod(data) {
