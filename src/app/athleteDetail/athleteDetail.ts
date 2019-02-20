@@ -56,6 +56,7 @@ export class AthleteDetailComponent {
     expanded: any = {};
     back: boolean = false;
     formData: any;
+    loading: boolean = false;
     @ViewChild('myTable') table: any;
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
@@ -79,7 +80,7 @@ export class AthleteDetailComponent {
         this.metaJsonfile = [
             'assets/data/athleteDetail/familyUnit.json',
             'getTeamList',
-            'assets/data/athleteDetail/classes.json',
+            'getCalenderList',
             'assets/data/athleteDetail/attendance.json',
             'getCalenderList',
             'getAthletList',
@@ -89,7 +90,7 @@ export class AthleteDetailComponent {
         this.formData = [
             '',
             'formTeamList',
-            '',
+            'getCalenderList',
             '',
             'getCalenderList',
             'getAthletList',
@@ -166,11 +167,11 @@ export class AthleteDetailComponent {
                     },
                     {
                         label: 'ID',
-                        key:'id',
+                        key:'_id',
                         width : 30
                     }, {
                         label: 'Class Name',
-                        key:'name'
+                        key:'tittle'
                     },
                     {
                         label: 'Action',
@@ -239,7 +240,7 @@ export class AthleteDetailComponent {
                     },
                     {
                         label: 'Date',
-                        key:'dates[0].from'
+                        key:'date'
                     },
                     {
                         label: 'Event Name',
@@ -247,11 +248,11 @@ export class AthleteDetailComponent {
                     },
                     {
                         label: 'Type',
-                        key:'type[0].name'
+                        key:'type'
                     },
                     {
                         label: 'Team Name',
-                        key:'teams[0].name'
+                        key:'team'
                     }
                 ]
             },
@@ -266,30 +267,30 @@ export class AthleteDetailComponent {
                     },
                     {
                         label: 'ID',
-                        key:'id',
+                        key:'_id',
                         width : 30
                     },
                     {
                         label: 'From',
-                        key:'fDte'
+                        key:'from'
                     },
                     {
                         label: 'To',
-                        key:'toDte'
+                        key:'to'
                     },
-                    {
-                        label: 'Notes',
-                        key:'notes'
-                    },
-                    {
-                        label: 'Coach Remark',
-                        key:'coachRemark'
-                    },
-                    {
-                        label: 'Status',
-                        key:'status',
-                        width : 30
-                    },
+                    // {
+                    //     label: 'Notes',
+                    //     key:'notes'
+                    // },
+                    // {
+                    //     label: 'Coach Remark',
+                    //     key:'coachRemark'
+                    // },
+                    // {
+                    //     label: 'Status',
+                    //     key:'status',
+                    //     width : 30
+                    // },
                 ]
             },
             {
@@ -429,6 +430,7 @@ export class AthleteDetailComponent {
 
     //pagination Event
     getMoreRecords(event) {
+        this.loading=true;
         console.log('event', event);
         event.offset = event.offset+1;
         this.filterQuery.index =(event.offset-1)*this.filterQuery.pagination.limit;
@@ -444,16 +446,20 @@ export class AthleteDetailComponent {
             if (data && data.length>0) {
                 for (let i = start; i < end; i++) {
                     if(data[i]){
-                        data[i]['setindex'] = i+1;                    
+                        data[i]['setindex'] = i+1; 
+                        if (this.selectedTabIndx==4) {
+                            data[i].type = data[i].type[0]? data[i].type[0].name: '';
+                            data[i].date = data[i].dates[0]?data[i].dates[0].from: '';    
+                            data[i].team = data[i].teams[0]?data[i].teams[0].name: '';
+                        }                   
                         rows[i] = data[i];
-                        console.log('rows',  rows);
-                        debugger
                     }
                 }   
             }
             this.rows = rows;
             console.log('rows' , rows);
             this.drawAgain = true;
+            this.loading=false;
         });
     }
 
@@ -506,6 +512,12 @@ export class AthleteDetailComponent {
                     value: this.athleteDetail._id
                 }
                 this.filterQuery.filters.valueFilters.push(filter);
+            } else if(this.selectedTabIndx==5 || this.selectedTabIndx==6){
+                let filter = {
+                    key: "athlete._id",
+                    value: this.athleteDetail._id
+                }
+                this.filterQuery.filters.valueFilters.push(filter);
             } else {
                 let filter = {
                     key: "athletes._id",
@@ -526,6 +538,13 @@ export class AthleteDetailComponent {
                 ];
                 this.filterQuery.filters.type="BOTH";
             }
+            if (this.selectedTabIndx==2) {
+                let filter = {
+                    key: "type.name",
+                    value: "Class"
+                }
+                this.filterQuery.filters.valueFilters.push(filter);
+            }
             console.log('this.metaJsonfile[this.selectedTabIndx]', this.metaJsonfile[this.selectedTabIndx]);
             
             this.AthleteService[this.metaJsonfile[this.selectedTabIndx]](this.filterQuery).subscribe(res => {
@@ -535,6 +554,9 @@ export class AthleteDetailComponent {
                 console.log('err', err);
                 
             })
+        } else {
+            this.loading=false;
+            cb([])
         }
         
     };

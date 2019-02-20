@@ -838,8 +838,8 @@ export class SettingComponent {
      */
 
     deleteAction(event,res) {
-        console.log('delete event',event);
-        console.log('responseee',res);
+        console.log('delete event',event, event.$$index);
+        console.log('responseee',res,res.$$index);
         var url='';
         // var afterDelete =this.rows;
         // var deleteRecord = afterDelete.splice(res - 1, 1);
@@ -876,8 +876,8 @@ export class SettingComponent {
         }
         this.SettingService.deleteSettings(reqObj,url).subscribe(
             data=>{
-                this.toastr.success(data.statusMessage);
-                this.rows.splice(res._id,1);
+                this.toastr.success(data.result);
+                this.rows.splice(res.$$index,1);
             },
             err=>{
                 let showerror = JSON.parse(err._body);
@@ -927,6 +927,8 @@ export class SettingComponent {
     }
 
     delete_musicDoc(res) {
+        console.log('ressss', res);
+        
         this.rowList_musicDoc.splice(res, 1);
         this.selected = [];
         // this.totalCount= this.rows.length;
