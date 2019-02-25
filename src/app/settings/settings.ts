@@ -1902,6 +1902,7 @@ export class SettingComponent {
                     if (data.statusCode == 200) {
                         let reqObj = {
                             "clubName": this.clubInfo.clubName,
+                            "nameOfInsuerdOrg": this.clubInfo.clubName,
                             "ABN": this.clubInfo.abn,
                             "clubContact": this.clubInfo.contact,
                             "webSite": this.clubInfo.web,
@@ -1937,6 +1938,7 @@ export class SettingComponent {
         } else {
             let reqObj = {
                 "clubName": this.clubInfo.clubName,
+                "nameOfInsuerdOrg": this.clubInfo.clubName,
                 "ABN": this.clubInfo.abn,
                 "clubContact": this.clubInfo.contact,
                 "webSite": this.clubInfo.web,

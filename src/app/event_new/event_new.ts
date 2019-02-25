@@ -200,8 +200,10 @@ export class Event_newComponent {
             data => {
                 this.list_location = data.result;
                 let income_data = JSON.parse(localStorage.getItem('currentEventData'));
-                this.myDate = income_data.timeFrom;
-                this.myDateTo =income_data.timeTo;
+                if (income_data && income_data.timeFrom && income_data.timeTo) {
+                    this.myDate = income_data.timeFrom;
+                    this.myDateTo =income_data.timeTo;
+                }
             },
             error => {
                 let showerror = JSON.parse(error._body);
