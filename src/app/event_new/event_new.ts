@@ -697,6 +697,7 @@ export class Event_newComponent {
                                     reqObj['documentAttachedIds'].push(data.fileKey);
                                 },
                                 err => {
+                                    this.editLoader = false;
                                     let showerror = JSON.parse(err._body);
                                     this.ErrorshowService.Showerror(showerror);
                                 },
@@ -716,6 +717,7 @@ export class Event_newComponent {
                                                 this.CalenderService.updateTeam(teamObj).subscribe(
                                                     data=>{
                                                     },error=> {
+                                                        this.editLoader = false;
                                                         let showerror = JSON.parse(error._body);
                                                         this.ErrorshowService.Showerror(showerror);
                                                     }
@@ -728,6 +730,7 @@ export class Event_newComponent {
                                                 this.CalenderService.updateCoach(coachObj).subscribe(
                                                     data=>{
                                                     },error=> {
+                                                        this.editLoader = false;
                                                         let showerror = JSON.parse(error._body);
                                                         this.ErrorshowService.Showerror(showerror);
                                                     }
@@ -740,6 +743,7 @@ export class Event_newComponent {
                                                 this.CalenderService.updateAthlet(athletObj).subscribe(
                                                     data=>{
                                                     },error=> {
+                                                        this.editLoader = false;
                                                         let showerror = JSON.parse(error._body);
                                                         this.ErrorshowService.Showerror(showerror);
                                                     }
@@ -753,17 +757,21 @@ export class Event_newComponent {
                                                   }
                                                 this.CalenderService.updateDate(dateObj).subscribe(
                                                     data=>{
+                                                        this.editLoader = false;
                                                     },error=> {
+                                                        this.editLoader = false;
                                                         let showerror = JSON.parse(error._body);
                                                         this.ErrorshowService.Showerror(showerror);
                                                     }
                                                 )
                                                 setTimeout(()=>{
+                                                    this.editLoader = false;
                                                     this.eventBack(data);
 
                                                 },3000)
                                             },
                                             error=>{
+                                                this.editLoader = false;
                                                 let showerror = JSON.parse(error._body);
                                                 this.ErrorshowService.Showerror(showerror);
                                             }
@@ -772,11 +780,13 @@ export class Event_newComponent {
                                         this.CalenderService.createCalenderEvent(reqObj).subscribe(
                                             data => {
                                                 if (data.statusCode == 201) {
+                                                    this.editLoader = false;
                                                     this.toastr.success(data.statusMessage);
                                                     this.eventBack(data);
                                                 }
                                             },
                                             error => {
+                                                this.editLoader = false;
                                                 let showerror = JSON.parse(error._body);
                                                 this.ErrorshowService.Showerror(showerror);
                                             }
@@ -788,6 +798,7 @@ export class Event_newComponent {
                     }
                 },
                 err => {
+                    this.editLoader = false;
                     let showerror = JSON.parse(err._body);
                     this.ErrorshowService.Showerror(showerror);
                 }
@@ -813,6 +824,7 @@ export class Event_newComponent {
                                         this.CalenderService.updateTeam(teamObj).subscribe(
                                             data=>{
                                             },error=> {
+                                                this.editLoader = false;
                                                 let showerror = JSON.parse(error._body);
                                                 this.ErrorshowService.Showerror(showerror);
                                             }
@@ -825,6 +837,7 @@ export class Event_newComponent {
                                         this.CalenderService.updateCoach(coachObj).subscribe(
                                             data=>{
                                             },error=> {
+                                                this.editLoader = false;
                                                 let showerror = JSON.parse(error._body);
                                                 this.ErrorshowService.Showerror(showerror);
                                             }
@@ -837,6 +850,7 @@ export class Event_newComponent {
                                         this.CalenderService.updateAthlet(athletObj).subscribe(
                                             data=>{
                                             },error=> {
+                                                this.editLoader = false;
                                                 let showerror = JSON.parse(error._body);
                                                 this.ErrorshowService.Showerror(showerror);
                                             }
@@ -851,17 +865,20 @@ export class Event_newComponent {
                                         this.CalenderService.updateDate(dateObj).subscribe(
                                             data=>{
                                             },error=> {
+                                                this.editLoader = false;
                                                 let showerror = JSON.parse(error._body);
                                                 this.ErrorshowService.Showerror(showerror);
                                             }
                                         )
                                         setTimeout(()=>{
+                                            this.editLoader = false;
                                             this.eventBack(data);
 
                                         },3000)
 
                                     },
                                     error=>{
+                                        this.editLoader = false;
                                         let showerror = JSON.parse(error._body);
                                         this.ErrorshowService.Showerror(showerror);
                                     }
@@ -870,11 +887,13 @@ export class Event_newComponent {
                             this.CalenderService.createCalenderEvent(reqObj).subscribe(
                                 data => {
                                     if (data.statusCode == 201) {
+                                        this.editLoader = false;
                                         this.toastr.success(data.statusMessage);
                                         this.eventBack(data);
                                     }
                                 },
                                 error => {
+                                    this.editLoader = false;
                                     let showerror = JSON.parse(error._body);
                                     this.ErrorshowService.Showerror(showerror);
                                 }
@@ -884,6 +903,7 @@ export class Event_newComponent {
                     }
                 },
                 err => {
+                    this.editLoader = false;
                     let showerror = JSON.parse(err._body);
                     this.ErrorshowService.Showerror(showerror);
                 }
@@ -897,6 +917,7 @@ export class Event_newComponent {
                         reqObj['documentAttachedIds'].push(data.fileKey);
                     },
                     err => {
+                        this.editLoader = false;
                         let showerror = JSON.parse(err._body);
                         this.ErrorshowService.Showerror(showerror);
                     },
@@ -918,6 +939,7 @@ export class Event_newComponent {
                                     this.CalenderService.updateTeam(teamObj).subscribe(
                                         data=>{
                                         },error=> {
+                                            this.editLoader = false;
                                             let showerror = JSON.parse(error._body);
                                             this.ErrorshowService.Showerror(showerror);
                                         }
@@ -930,6 +952,7 @@ export class Event_newComponent {
                                     this.CalenderService.updateCoach(coachObj).subscribe(
                                         data=>{
                                         },error=> {
+                                            this.editLoader = false;
                                             let showerror = JSON.parse(error._body);
                                             this.ErrorshowService.Showerror(showerror);
                                         }
@@ -942,6 +965,7 @@ export class Event_newComponent {
                                     this.CalenderService.updateAthlet(athletObj).subscribe(
                                         data=>{
                                         },error=> {
+                                            this.editLoader = false
                                             let showerror = JSON.parse(error._body);
                                             this.ErrorshowService.Showerror(showerror);
                                         }
@@ -961,11 +985,13 @@ export class Event_newComponent {
                                         }
                                     )
                                     setTimeout(()=>{
+                                        this.editLoader = false;
                                         this.eventBack(data);
 
                                     },3000)
                                 },
                                 error=>{
+                                    this.editLoader = false;
                                     let showerror = JSON.parse(error._body);
                                     this.ErrorshowService.Showerror(showerror);
                                 }
@@ -974,11 +1000,13 @@ export class Event_newComponent {
                         this.CalenderService.createCalenderEvent(reqObj).subscribe(
                             data => {
                                 if (data.statusCode == 201) {
+                                    this.editLoader = false;
                                     this.toastr.success(data.statusMessage);
                                     this.eventBack(data);
                                 }
                             },
                             error => {
+                                this.editLoader = false;
                                 let showerror = JSON.parse(error._body);
                                 this.ErrorshowService.Showerror(showerror);
                             }
@@ -1006,6 +1034,7 @@ export class Event_newComponent {
                             this.CalenderService.updateTeam(teamObj).subscribe(
                                 data=>{
                                 },error=> {
+                                    this.editLoader = false;
                                     let showerror = JSON.parse(error._body);
                                     this.ErrorshowService.Showerror(showerror);
                                 }
@@ -1018,6 +1047,7 @@ export class Event_newComponent {
                             this.CalenderService.updateCoach(coachObj).subscribe(
                                 data=>{
                                 },error=> {
+                                    this.editLoader = false;
                                     let showerror = JSON.parse(error._body);
                                     this.ErrorshowService.Showerror(showerror);
                                 }
@@ -1030,6 +1060,7 @@ export class Event_newComponent {
                             this.CalenderService.updateAthlet(athletObj).subscribe(
                                 data=>{
                                 },error=> {
+                                    this.editLoader = false;
                                     let showerror = JSON.parse(error._body);
                                     this.ErrorshowService.Showerror(showerror);
                                 }
@@ -1044,15 +1075,18 @@ export class Event_newComponent {
                             this.CalenderService.updateDate(dateObj).subscribe(
                                 data=>{
                                 },error=> {
+                                    this.editLoader = false;
                                     let showerror = JSON.parse(error._body);
                                     this.ErrorshowService.Showerror(showerror);
                                 }
                             )
                             setTimeout(()=>{
+                                this.editLoader = false
                                 this.eventBack(data);
                             },3000)    
                         },
                         error=>{
+                            this.editLoader = false;
                             let showerror = JSON.parse(error._body);
                             this.ErrorshowService.Showerror(showerror);
                         }
@@ -1061,11 +1095,13 @@ export class Event_newComponent {
                 this.CalenderService.createCalenderEvent(reqObj).subscribe(
                     data => {
                         if (data.statusCode == 201) {
+                            this.editLoader = false;
                             this.toastr.success(data.statusMessage);
                             this.eventBack(data);    
                         }
                     },
                     error => {
+                        this.editLoader = false;
                         let showerror = JSON.parse(error._body);
                         this.ErrorshowService.Showerror(showerror);
                     }
