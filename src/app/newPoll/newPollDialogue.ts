@@ -9,6 +9,7 @@ import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import * as moment from "moment";
 import { SettingService } from '../services/settingService';
 import { TeamService } from '../services/team.service';
+import { AmazingTimePickerService } from 'amazing-time-picker';
 
 @Component({
     selector : "new_poll",
@@ -92,9 +93,10 @@ export class NewPollComponent {
     pollStartMin : any = 0;
     pollEndHour : any = 0;
     pollEndMin : any = 0;
+    // pollStartHour = '';
+    // pollEndHour = '';
 
-
-    constructor(private SettingService: SettingService,public TeamService: TeamService,public dialogRef: MdDialogRef <NewPollComponent> , private _formBuilder: FormBuilder) {
+    constructor(private atp: AmazingTimePickerService,private SettingService: SettingService,public TeamService: TeamService,public dialogRef: MdDialogRef <NewPollComponent> , private _formBuilder: FormBuilder) {
 
     }
 
@@ -149,7 +151,20 @@ export class NewPollComponent {
             this.seperateTime();
         }
     }
-
+    open() {
+        const amazingTimePicker = this.atp.open();
+        amazingTimePicker.afterClose().subscribe(time => {
+            // this.selectedTime = time;
+            this.pollStartHour = time;
+        });
+    }
+    openend() {
+        const amazingTimePicker = this.atp.open();
+        amazingTimePicker.afterClose().subscribe(time => {
+            // this.selectedTime = time;
+            this.pollEndHour = time;
+        });
+    }
     addMoreOption(){
         var obj = {
             name : '',
@@ -230,34 +245,77 @@ export class NewPollComponent {
             }
         }
         else if(vCode == 1) {
-            if(this.pollStartHour >= 24 || this.pollStartHour < 0 || this.pollStartMin < 0 || this.pollStartMin >= 60){
-                this.errorMap.put("pollStartDate",MESSAGES.msg["ERR20"]);
-            }
+            // if(this.pollStartHour >= 24 || this.pollStartHour < 0 ){
+            //     this.errorMap.put("pollStartDate",MESSAGES.msg["ERR20"]);
+            // }
 
-            if(this.pollEndHour >= 24 || this.pollEndHour < 0 || this.pollEndMin < 0 || this.pollEndMin >= 60){
-                this.errorMap.put("pollEndDate",MESSAGES.msg["ERR20"]);
+            // if(this.pollEndHour >= 24 || this.pollEndHour < 0 || this.pollEndMin < 0 || this.pollEndMin >= 60){
+            //     this.errorMap.put("pollEndDate",MESSAGES.msg["ERR20"]);
+            // }\
+            let startTime = 'T'+this.pollStartHour+':00.000Z';
+            let endTime ='T'+this.pollEndHour+':00.000Z';
+            let sDateF=moment(this.pollStartDate).format('YYYY-MM-DD');
+            let eDateF=moment(this.pollEndDate).format('YYYY-MM-DD');
+            let sDate = sDateF+startTime;
+            let eDate = eDateF+endTime;
+            var currentDate = new Date();
+            var currentHour = currentDate.getHours();
+            var currentMinute = currentDate.getMinutes();
+            if(this.errorMap.isEmpty()){
+                if(moment(this.pollStartDate).isSameOrAfter(moment(new Date()).format('YYYY-MM-DD'))){
+                    this.errorMap.remove("startDate");                    
+                    let startHr = this.pollStartHour.substring(0,2);
+                    if(startHr<currentHour) {
+                        this.errorMap.put("startTime", MESSAGES.msg["STARTTIME"]); 
+                    } else if(startHr == currentHour) {
+                        this.errorMap.remove("startTime");
+                        if(currentMinute<this.pollStartHour.substring(-2)) {
+                            this.errorMap.put("startmts", MESSAGES.msg["STARTMTS"]); 
+                        }
+                    } else {
+                        this.errorMap.remove("startmts");
+                    }
+                } else {
+                    this.errorMap.put("startDate", MESSAGES.msg["ERR23"]);
+                }
+                if(moment(this.pollEndDate).isSameOrAfter(moment(this.pollStartDate))) {
+                    this.errorMap.remove("endDate");
+                    if(moment(this.pollStartDate).isSame(moment(this.pollStartDate))) {
+                        let startHr = this.pollStartHour.substring(0,2);
+                        if(startHr>this.pollEndHour.substring(0,2)) {
+                            this.errorMap.put("endDate", MESSAGES.msg["ENTTIME"]); 
+                        } else if(this.pollStartHour == this.pollEndHour.substring(0,2)) {
+                            if(this.pollEndDate.substring(-2)<this.pollStartHour.substring(-2)) {
+                                this.errorMap.put("enddatatime", MESSAGES.msg["ENDTMS"]); 
+                        }
+                    }
+                } else {
+                    this.errorMap.put("endDate", MESSAGES.msg["ERR24"]);
+                }
             }
+                // else {
+                //     if(moment(new Date()).isSame(new Date(sDate)))
+                //     this.errorMap.remove("startDate");
+                    
+                //     let currentHour =currentDate.getHours();
+                //     console.log('check diff current house',currentHour,this.pollStartHour.substring(0,2));
+                //     // if(this.pollStartHour.substring(0,2)>currentHour)
+                //     if(this.pollStartHour.substring(0,2)>currentHour){
+                //         this.errorMap.put("endDate", MESSAGES.msg["ERR24"]);  //End date and time must be greater than start date and time
+                //     }
+                //     else if(moment(sDate).isSame(eDate)){
+                //         this.errorMap.put("sameTime", MESSAGES.msg["ERR25"]);  //Start time and end time must not be same.
+                //     }
+                //     else {
+                //         this.errorMap.remove("endDate");
+                //     }
+                // }
+            
 
-            if(this.errorMap.isEmpty() && this.mergeDateTime()){
-                if(moment(new Date()).isAfter(new Date(this.polldata.pollStarts))){
-                    this.errorMap.put("startDate", MESSAGES.msg["ERR23"]); //Start date must be later than or equal to current date
-                }
-                else {
-                    this.errorMap.remove("startDate");
-                    if(moment(this.polldata.pollStarts).isAfter(this.polldata.pollEnds)){
-                        this.errorMap.put("endDate", MESSAGES.msg["ERR24"]);  //End date and time must be greater than start date and time
-                    }
-                    else if(moment(this.polldata.pollStarts).isSame(this.polldata.pollEnds)){
-                        this.errorMap.put("sameTime", MESSAGES.msg["ERR25"]);  //Start time and end time must not be same.
-                    }
-                    else {
-                        this.errorMap.remove("endDate");
-                    }
-                }
-            }
-            // return false;
+         return false;
 
         }
+    }
         console.log('this.errorMap', this.errorMap);
         if(this.errorMap.isEmpty()){
             return true;
@@ -272,8 +330,8 @@ export class NewPollComponent {
       
         var startDate = moment(this.pollStartDate).format('YYYY-MM-DD');
         var endDate = moment(this.pollEndDate).format('YYYY-MM-DD');
-        this.polldata.pollStarts = startDate;
-        this.polldata.pollEnds = endDate;
+        this.polldata.pollStarts = startDate+'T'+this.pollStartHour+':00.000Z';
+        this.polldata.pollEnds = endDate+'T'+this.pollEndHour+':00.000Z';
         return true;
     }
 
@@ -281,11 +339,11 @@ export class NewPollComponent {
        /* this.pollStartDate = new Date(this.polldata['pollStarts']);
         this.pollEndDate = new Date(this.polldata['pollEnds']);*/
 
-        this.pollStartHour = moment(this.polldata['pollStarts']).format('HH');
-        this.pollStartMin = moment(this.polldata['pollStarts']).format('MM');
+        // this.pollStartHour = moment(this.polldata['pollStarts']).format('HH');
+        // this.pollStartMin = moment(this.polldata['pollStarts']).format('MM');
 
-        this.pollEndHour = moment(this.polldata['pollEnds']).format('HH');
-        this.pollEndMin = moment(this.polldata['pollEnds']).format('MM');
+        // this.pollEndHour = moment(this.polldata['pollEnds']).format('HH');
+        // this.pollEndMin = moment(this.polldata['pollEnds']).format('MM');
     }
 
     singleToDouble(srt){

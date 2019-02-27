@@ -23,13 +23,13 @@
                             <!--<button class="btn ptb5 brdr-rds-8 font-13 bg-fff-9">SAVE AS DRAFT</button>-->
                             <span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9" (click)="eventCancel()">CANCEL</span>
                         </li>
-                        <li class="plr15" *ngIf="!eventData.publishFlag">
+                        <li class="plr15" >
                             <!--<button class="btn ptb5 brdr-rds-8 font-13 bg-fff-9">SAVE AS DRAFT</button>-->
                             <confirmBack (emitFun)="eventDraft()" [valueShowData]="'1'">
                             <span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9">SAVE AS DRAFT</span>
                             </confirmBack>
                         </li>
-                        <li *ngIf="!eventData.publishFlag">
+                        <li >
                             <!--<button class="btn ptb5 brdr-rds-8 font-13 clr-fff">PUBLISH</button>-->
                             <confirmBack (emitFun)="eventPublisg()" [valueShowData]="'2'"><span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt">PUBLISH</span></confirmBack>
                             <!--<span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt" (click)="eventPublisg()">PUBLISH</span>-->
@@ -39,7 +39,7 @@
             </div>
             <div class="row mlr0 bg-fff-9 bottom-radius-15px">
                 <div class="col-md-8 brdr-right-black-1" >
-                    <div class="row">
+                    <!-- <div class="row">
                         <div class="col-md-12 text-center height200px brdr-btm-black-1 dis-table plr0 bg-ededed">
                             <div class="width100 vAlign-middle dis-table-cell" *ngIf="!coverImg">
                                 <fileUpload1 (emitfun)="upload_coverImg($event ,res)" [filetypes]="coverImgTypes" [fileSizes]="fileSizes">
@@ -57,6 +57,34 @@
                             </div>
                         </div>
                         <div class="replace-image" *ngIf="coverImg">
+                            <fileUpload1 (emitfun)="upload_coverImg($event ,res)" [filetypes]="coverImgTypes" [fileSizes]="fileSizes">
+                                <p class="primaryBg brdr-rds-15 dis-inline-blk pad10">
+                                    <img src="../../assets/cheerTribeImages/plusIcon.png">
+                                </p>
+                                <p>
+                                    Replace Cover Image
+                                </p>
+                            </fileUpload1>
+                        </div>
+                    </div> -->
+                    <div class="row">
+                        <div class="col-md-12 text-center height200px brdr-btm-black-1 dis-table plr0 bg-ededed">
+                            <div class="width100 vAlign-middle dis-table-cell height250px" *ngIf="!coverImg">
+                                <fileUpload1 (emitfun)="upload_coverImg($event ,res)" [filetypes]="coverImgTypes" [fileSizes]="fileSizes">
+                                    <p class="primaryBg brdr-rds-15 dis-inline-blk pad10">
+                                        <img src="../../assets/cheerTribeImages/plusIcon.png">
+                                    </p>
+                                    <p *ngIf="!coverImg">
+                                        New Cover Image
+                                    </p>
+                                </fileUpload1>
+
+                            </div>
+                            <div class="width100" *ngIf="coverImg">
+                                <img class="obj-fit-cover width100 height250px"  [src]="coverImg">
+                            </div>
+                        </div>
+                        <div class="col-md-8 replace-image height250px" *ngIf="coverImg" style="margin-top: 85px !important;">
                             <fileUpload1 (emitfun)="upload_coverImg($event ,res)" [filetypes]="coverImgTypes" [fileSizes]="fileSizes">
                                 <p class="primaryBg brdr-rds-15 dis-inline-blk pad10">
                                     <img src="../../assets/cheerTribeImages/plusIcon.png">
@@ -160,13 +188,13 @@
                                     <div class="dis-table">
                                         <div class="dis-table-row" *ngFor="let dlist of eventData.dateInfo.dates; let i = index">
                                             <div class="dis-table-cell ptb10">
-                                                <material-datepicker [(date)]="dlist.from"  [placeholder] = "''" (onSelect)="selectDateFrom($event,i)"></material-datepicker>
+                                                <material-datepicker [dateFormat]="dateFormat" [(date)]="dlist.from"  [placeholder] = "''" (onSelect)="selectDateFrom($event,i)"></material-datepicker>
                                             </div>
                                             <div class="dis-table-cell plr10 ptb10">
                                                 to 
                                             </div>
                                             <div class="dis-table-cell ptb10">
-                                                <material-datepicker [(date)]="dlist.to"  [placeholder] = "''"  (onSelect)="selectDateTo($event,i)"></material-datepicker>
+                                                <material-datepicker [dateFormat]="dateFormat" [(date)]="dlist.to"  [placeholder] = "''"  (onSelect)="selectDateTo($event,i)"></material-datepicker>
                                             </div>
                                             <div class="dis-table-cell ptb10 plr10" *ngIf="dlist.optional">
                                                 <span class="cursorPt" (click)="removeCustomDate(i)">
@@ -241,7 +269,7 @@
                                 <div class="row brdr-btm-ccc-1 ptb10" *ngFor="let list of eventData.documentAttachedIds; let i = index">
                                     <div class="col-md-10">
                                         <span class="pr15"><img src="../../assets/cheerTribeImages/pdfImg.png"></span>
-                                        <span>Event Document {{i + 1}}</span>
+                                        <span>Event Document/Image {{i + 1}}</span>
                                     </div>
                                     <div class="col-md-2 text-right">
                                         <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt" (click)="removeDocSave(i)"></i>

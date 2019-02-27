@@ -31,6 +31,7 @@ import { CalenderService } from './services/calenderService';
 import { TeamService } from './services/team.service';
 import { ErrorshowService } from './services/error_show.service';
 import { VerificationService } from './services/verification.service';
+import { AmazingTimePickerModule } from 'amazing-time-picker';
 export function createTranslateLoader(http: Http) {
   return new TranslateStaticLoader(http, './assets/i18n', '.json');
 }
@@ -55,6 +56,7 @@ export class CustomOption extends ToastOptions {
     RouterModule.forRoot(AppRoutes),
     FormsModule,
     HttpModule,
+    AmazingTimePickerModule,
     ModalModule.forRoot(),
     TranslateModule.forRoot({
       provide: TranslateLoader,

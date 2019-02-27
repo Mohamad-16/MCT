@@ -50,7 +50,7 @@
                             </div>
                             <!-- Modified -->
 
-                            <div class="col-md-2 pr0">
+                            <!-- <div class="col-md-2 pr0">
                                 <div class="qckAcss-bg-meroun pad-1rem brdr-rds-10">
                                     <div class="dis-table width100">
                                         <div class="dis-table-cell clr-fff-8 font-20">{{staffCount}}</div>
@@ -60,7 +60,7 @@
                                         </div>
                                     </div>
                                 </div>
-                            </div>
+                            </div> -->
                             <div class="col-md-2 pr0">
                                 <div class="qckAcss-bg-blue pad-1rem brdr-rds-10">
                                     <div class="dis-table width100">
@@ -525,7 +525,8 @@
                                                         </div>
                                                         <div class="dis-table-cell font-13 pos-absolute rit-15px top-10">
                                                             <button class="btn-myCheer-cancel ptb3 plr15 bg-fff" mdTooltip="{{list.toTooltip}}" [mdTooltipPosition]="'right'" *ngIf="list.postTo == 'teams'">Teams</button>
-                                                            <button class="btn-myCheer-cancel ptb3 plr15 bg-fff" mdTooltip="{{list.toTooltip}}" [mdTooltipPosition]="'right'" *ngIf="list.postTo == 'clubs'">Locations</button>
+                                                            <button class="btn-myCheer-cancel ptb3 plr15 bg-fff" mdTooltip="{{list.toTooltip}}" [mdTooltipPosition]="'right'" *ngIf="list.postTo == 'clubs'">Club</button>
+                                                            <button class="btn-myCheer-cancel ptb3 plr15 bg-fff" mdTooltip="{{list.toTooltip}}" [mdTooltipPosition]="'right'" *ngIf="list.postTo == 'staff'">Staff</button>
                                                             <button md-icon-button [mdMenuTriggerFor]="menu">
                                                                 <img src="../../assets/cheerTribeImages/more_horizontalDots.png">
                                                             </button>
