@@ -91,6 +91,7 @@ export class SettingComponent {
     deleteIds = [];
     newIds = [];
     clubEvent: any;
+    uploadingDoc: boolean = false
 
     public editor;
     public editor_privacyPolicy = `<h3>I am Example content</h3>`;
@@ -837,8 +838,8 @@ export class SettingComponent {
      */
 
     deleteAction(event,res) {
-        console.log('delete event',event);
-        console.log('responseee',res);
+        console.log('delete event',event, event.$$index);
+        console.log('responseee',res,res.$$index);
         var url='';
         // var afterDelete =this.rows;
         // var deleteRecord = afterDelete.splice(res - 1, 1);
@@ -875,8 +876,8 @@ export class SettingComponent {
         }
         this.SettingService.deleteSettings(reqObj,url).subscribe(
             data=>{
-                this.toastr.success(data.statusMessage);
-                this.rows.splice(res._id,1);
+                this.toastr.success(data.result);
+                this.rows.splice(res.$$index,1);
             },
             err=>{
                 let showerror = JSON.parse(err._body);
@@ -926,6 +927,8 @@ export class SettingComponent {
     }
 
     delete_musicDoc(res) {
+        console.log('ressss', res);
+        
         this.rowList_musicDoc.splice(res, 1);
         this.selected = [];
         // this.totalCount= this.rows.length;
@@ -1416,6 +1419,7 @@ export class SettingComponent {
     saveDocument() {
         var reqDoc=[];
         let incr= 0;
+        this.uploadingDoc=true;
         console.log('save doc',this.rowList_musicDoc);
         this.rowList_musicDoc.forEach((fileobj,item,Array) => {
             incr++;
@@ -1436,11 +1440,13 @@ export class SettingComponent {
                             }
                             this.SettingService.createDocument(req).subscribe(
                                 data=>{
+                                    this.uploadingDoc=false;
                                     this.toastr.success(data.statusMessage);
                                     this.closeRightNav();
                                     // this.updateMainTable();
                                 },
                                 err=>{
+                                    this.uploadingDoc=false;
                                     let showerror = JSON.parse(err._body);
                                     // console.log('error recieved',showerror);
                                     this.ErrorshowService.Showerror(showerror);
@@ -1450,6 +1456,7 @@ export class SettingComponent {
                     }
                 },
                 err=>{
+                    this.uploadingDoc=false;
                     let showerror = JSON.parse(err._body);
                     // console.log('error recieved',showerror);
                     this.ErrorshowService.Showerror(showerror);
@@ -1499,6 +1506,7 @@ export class SettingComponent {
     }
 
     saveMusic() {
+        this.uploadingDoc=true;
         if (typeof this.cIndex == 'string') {
             var reqDoc=[];
         var incr= 0;
@@ -1515,6 +1523,7 @@ export class SettingComponent {
                             }
                             this.SettingService.createMp3(req).subscribe(
                                 data=>{
+                                    this.uploadingDoc=false;
                                     this.toastr.success(data.result);
                                     this.closeRightNav();
                                     // this.updateMainTable();
@@ -1524,6 +1533,7 @@ export class SettingComponent {
                                     delete this.rowList_musicDoc;
                                 },
                                 err=>{
+                                    this.uploadingDoc=false;
                                     let showerror = JSON.parse(err._body);
                                     // console.log('error recieved',showerror);
                                     this.ErrorshowService.Showerror(showerror);
@@ -1532,6 +1542,7 @@ export class SettingComponent {
                     }
                 },
                 err=>{
+                    this.uploadingDoc=false;
                     let showerror = JSON.parse(err._body);
                     // console.log('error recieved',showerror);
                     this.ErrorshowService.Showerror(showerror);
@@ -1544,12 +1555,14 @@ export class SettingComponent {
             this.rows[this.cIndex] = this.music_datas;
             this.SettingService.updateMusicData(this.music_datas).subscribe(
                 data=>{
+                    this.uploadingDoc=false;
                     this.updateMainTable();
                     this.toastr.success(data.result);
                     this.onChangeTab();
                     this.closeRightNav();   
                 },
                 err=>{
+                    this.uploadingDoc=false;
                     let showerror = JSON.parse(err._body);
                     // console.log('error recieved',showerror);
                     this.ErrorshowService.Showerror(showerror);
@@ -1889,6 +1902,7 @@ export class SettingComponent {
                     if (data.statusCode == 200) {
                         let reqObj = {
                             "clubName": this.clubInfo.clubName,
+                            "nameOfInsuerdOrg": this.clubInfo.clubName,
                             "ABN": this.clubInfo.abn,
                             "clubContact": this.clubInfo.contact,
                             "webSite": this.clubInfo.web,
@@ -1924,6 +1938,7 @@ export class SettingComponent {
         } else {
             let reqObj = {
                 "clubName": this.clubInfo.clubName,
+                "nameOfInsuerdOrg": this.clubInfo.clubName,
                 "ABN": this.clubInfo.abn,
                 "clubContact": this.clubInfo.contact,
                 "webSite": this.clubInfo.web,

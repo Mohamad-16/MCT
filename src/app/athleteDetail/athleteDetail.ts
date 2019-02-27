@@ -13,6 +13,9 @@ import { ErrorshowService } from '../services/error_show.service';
 import { ToastsManager } from 'ng2-toastr';
 import { environment } from '../../environments/environment';
 import { TranslateModule } from 'ng2-translate';
+import { AthleteService } from '../services/athleteService';
+import * as _ from 'underscore';
+import * as moment from 'moment';
 
 @Component({
     selector : 'atheleteDetail',
@@ -52,11 +55,13 @@ export class AthleteDetailComponent {
     toEnableEditLink : any = [0 , 4, 5, 6];
     expanded: any = {};
     back: boolean = false;
+    formData: any;
+    loading: boolean = false;
     @ViewChild('myTable') table: any;
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
 
-    constructor( public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService,private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar,private _location: Location){
+    constructor( public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService,private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar,private _location: Location,  private AthleteService: AthleteService){
          //window.scrollTo(0,0);
          this.route.params.subscribe(params =>
             this.param = params.id);
@@ -74,12 +79,22 @@ export class AthleteDetailComponent {
 
         this.metaJsonfile = [
             'assets/data/athleteDetail/familyUnit.json',
-            'assets/data/athleteDetail/teams.json',
-            'assets/data/athleteDetail/classes.json',
+            'getTeamList',
+            'getCalenderList',
             'assets/data/athleteDetail/attendance.json',
-            'assets/data/athleteDetail/upcomingEvents.json',
-            'assets/data/athleteDetail/absenceRequest.json',
-            'assets/data/athleteDetail/injuryReport.json',
+            'getCalenderList',
+            'getAthletList',
+            'getInjuryReport',
+        ];
+
+        this.formData = [
+            '',
+            'formTeamList',
+            'getCalenderList',
+            '',
+            'getCalenderList',
+            'getAthletList',
+            'getInjuryReport'
         ];
         this.athleteDetail = {};
         this.metaColumnList = [
@@ -129,7 +144,7 @@ export class AthleteDetailComponent {
                     },
                     {
                         label: 'ID',
-                        key:'id',
+                        key:'_id',
                         width : 30
                     }, {
                         label: 'Team Name',
@@ -152,11 +167,11 @@ export class AthleteDetailComponent {
                     },
                     {
                         label: 'ID',
-                        key:'id',
+                        key:'_id',
                         width : 30
                     }, {
                         label: 'Class Name',
-                        key:'name'
+                        key:'tittle'
                     },
                     {
                         label: 'Action',
@@ -181,11 +196,11 @@ export class AthleteDetailComponent {
                     },
                     {
                         label: 'ID',
-                        key:'id',
+                        key:'_id',
                         width : 50
                     }, {
                         label: 'Event Name',
-                        key:'eventName'
+                        key:'tittle'
                     },
                     {
                         label: 'Team Name',
@@ -220,16 +235,16 @@ export class AthleteDetailComponent {
                     },
                     {
                         label: 'ID',
-                        key:'id',
+                        key:'_id',
                         width : 30
                     },
                     {
                         label: 'Date',
-                        key:'dte'
+                        key:'date'
                     },
                     {
                         label: 'Event Name',
-                        key:'eventName'
+                        key:'tittle'
                     },
                     {
                         label: 'Type',
@@ -237,7 +252,7 @@ export class AthleteDetailComponent {
                     },
                     {
                         label: 'Team Name',
-                        key:'teamName'
+                        key:'team'
                     }
                 ]
             },
@@ -252,30 +267,30 @@ export class AthleteDetailComponent {
                     },
                     {
                         label: 'ID',
-                        key:'id',
+                        key:'_id',
                         width : 30
                     },
                     {
                         label: 'From',
-                        key:'fDte'
+                        key:'from'
                     },
                     {
                         label: 'To',
-                        key:'toDte'
+                        key:'to'
                     },
-                    {
-                        label: 'Notes',
-                        key:'notes'
-                    },
-                    {
-                        label: 'Coach Remark',
-                        key:'coachRemark'
-                    },
-                    {
-                        label: 'Status',
-                        key:'status',
-                        width : 30
-                    },
+                    // {
+                    //     label: 'Notes',
+                    //     key:'notes'
+                    // },
+                    // {
+                    //     label: 'Coach Remark',
+                    //     key:'coachRemark'
+                    // },
+                    // {
+                    //     label: 'Status',
+                    //     key:'status',
+                    //     width : 30
+                    // },
                 ]
             },
             {
@@ -312,14 +327,14 @@ export class AthleteDetailComponent {
         this.athleteDetailTabChange();
     }
 
-    getAtheleteDetail(){
+    getAtheleteDetail(){        
         let athleteDetail = JSON.parse(localStorage.getItem('currentData'));
         
         this.athleteDetail = {
             "_id" : athleteDetail._id,
             "firstName": athleteDetail.firstName,
             "lastName" : athleteDetail.lastName,
-            "sex" : athleteDetail.gender,
+            "gender" : athleteDetail.gender,
             "isRegisterd": athleteDetail.isRegisterd,
             "userStatus" : "active",
             "contact" : athleteDetail.contact,
@@ -332,13 +347,16 @@ export class AthleteDetailComponent {
             "state" : athleteDetail.addressLine1,
             "postalCode" : athleteDetail.postalCode,
             "prefLocationId" : athleteDetail.prefLocationId,
-            "illness" : athleteDetail.illness,
-            "injuries" : athleteDetail.injuries,
             "contacts" : athleteDetail.parentsContact.concat(athleteDetail.emergencyContact),
             "isDeactivaeReq" : false,
             "quickReason": "Cost",
             "deactivateReason" : "I would like to take a break"
         };
+
+        setTimeout(() => {
+            this.onTextAreaChange('illness', athleteDetail.illness);
+            this.onTextAreaChange('injuries', athleteDetail.injuries);
+        }, 500);
 
 
     this.athleteDetail.data = [{
@@ -385,9 +403,15 @@ export class AthleteDetailComponent {
             offset : 0
         };
         this.filterQuery= {
-            "index": 0,
-            "limit": 10,
-            "filters":[]
+            "pagination": {
+                "page": 0,
+                "limit": 10,
+                "index": 0
+              },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": []
+            }
         };
         this.getColumnList();
         this.getMoreRecords(init);
@@ -406,26 +430,36 @@ export class AthleteDetailComponent {
 
     //pagination Event
     getMoreRecords(event) {
-        console.log(event);
+        this.loading=true;
+        console.log('event', event);
         event.offset = event.offset+1;
-        this.filterQuery.index =(event.offset-1)*this.filterQuery.limit;
-        console.log("count",this.filterQuery);
+        this.filterQuery.index =(event.offset-1)*this.filterQuery.pagination.limit;
         this.drawAgain = false;
-        this.fetch((data) => {
-            const start = this.filterQuery.index
-            const end = start + this.filterQuery.limit;
+        this.fetch((data) => {            
+            const start = this.filterQuery.pagination.index
+            const end = start + this.filterQuery.pagination.limit;
             const rows = [];
-            this.totalCount = data.length;
+            this.totalCount = this.totalCount = data.length;;
+            console.log('end', end);
+            
             //  console.log('totalCount', this.totalCount);
-            for (let i = start; i < end; i++) {
-                if(data[i]){
-                    data[i]['setindex'] = i+1;
-                    rows[i] = data[i];
-                }
+            if (data && data.length>0) {
+                for (let i = start; i < end; i++) {
+                    if(data[i]){
+                        data[i]['setindex'] = i+1; 
+                        if (this.selectedTabIndx==4) {
+                            data[i].type = data[i].type[0]? data[i].type[0].name: '';
+                            data[i].date = data[i].dates[0]?data[i].dates[0].from: '';    
+                            data[i].team = data[i].teams[0]?data[i].teams[0].name: '';
+                        }                   
+                        rows[i] = data[i];
+                    }
+                }   
             }
             this.rows = rows;
             console.log('rows' , rows);
             this.drawAgain = true;
+            this.loading=false;
         });
     }
 
@@ -434,26 +468,100 @@ export class AthleteDetailComponent {
             offset : 0
         };
         this.filterQuery= {
-            "index": 0,
-            "limit": 10,
+            "pagination": {
+                "page": 0,
+                "limit": 10,
+                "index": 0
+              },
             "filters":[]
         };
         this.getAthleteList();
     }
+    
 
     getAthleteList(){
         console.log('responce..')
     }
-
     fetch(cb) {
-        const req = new XMLHttpRequest();
-        req.open('GET', this.metaJsonfile[this.selectedTabIndx]);
+        // const req = new XMLHttpRequest();
+        // req.open('GET', this.metaJsonfile[this.selectedTabIndx]);
 
-        req.onload = () => {
-            cb(JSON.parse(req.response));
-        };
+        // req.onload = () => {
+        //     cb(JSON.parse(req.response));
+        // };
 
-        req.send();
+        // req.send();
+        
+        // this.filterQuery = {
+        //     "index": 0,
+        //     "limit": 10,
+        //     "sort": [
+        //         "+name"
+        //     ],
+        //     "filters": {
+        //         "type": "VALUE",
+        //         "valueFilters": []
+        //     }
+        // };        
+        console.log('this.metaJsonfile[this.selectedTabIndx]', this.selectedTabIndx,  this.formData[this.selectedTabIndx]);
+
+        if (this.formData[this.selectedTabIndx] && this.formData[this.selectedTabIndx].length>0) {
+            if (this.selectedTabIndx==1) {
+                let filter = {
+                    key: "athlets._id",
+                    value: this.athleteDetail._id
+                }
+                this.filterQuery.filters.valueFilters.push(filter);
+            } else if(this.selectedTabIndx==5 || this.selectedTabIndx==6){
+                let filter = {
+                    key: "athlete._id",
+                    value: this.athleteDetail._id
+                }
+                this.filterQuery.filters.valueFilters.push(filter);
+            } else {
+                let filter = {
+                    key: "athletes._id",
+                    value: this.athleteDetail._id
+                }
+                this.filterQuery.filters.valueFilters.push(filter);
+            }
+            if (this.selectedTabIndx==4) {
+                let today = new Date();
+                this.filterQuery.filters.rangeFilter = [
+                    {
+                        key: 'activeDates',
+                        value: {
+                            from: moment(),
+                            to: moment().add(7, 'days')
+                        }
+                    }
+                ];
+                this.filterQuery.filters.type="BOTH";
+            }
+            if (this.selectedTabIndx==2) {
+                let filter = {
+                    key: "type.name",
+                    value: "Class"
+                }
+                this.filterQuery.filters.valueFilters.push(filter);
+            }
+            console.log('this.metaJsonfile[this.selectedTabIndx]', this.metaJsonfile[this.selectedTabIndx]);
+            
+            this.AthleteService[this.metaJsonfile[this.selectedTabIndx]](this.filterQuery).subscribe(res => {
+                console.log('err', res);
+                _.isArray(res.result)? cb(res.result): cb(res.result.data);
+            },  err => {
+                console.log('err', err);
+                
+            })
+        } else {
+            this.loading=false;
+            cb([])
+        }
+        
+    };
+
+    formTeamList() {
 
     };
     changeStatusTrue(event,list){
@@ -563,6 +671,40 @@ export class AthleteDetailComponent {
         this.onChangeValue();
 
     }
+
+    onTextAreaChange(key,value) {
+        this.athleteDetail[key] = value;
+        this.onChangeValue();
+    }
+ 
+    upadateBasicInfo(e, athlete) {
+        let basicData = {
+            userId: this.athleteDetail._id,
+            profilePicId: this.athleteDetail.profilePicId,
+            firstName: this.athleteDetail.firstName,
+            lastName: this.athleteDetail.lastName,
+            email: this.athleteDetail.email,
+            contact: this.athleteDetail.contact,
+            dob: this.athleteDetail.dob,
+            gender: this.athleteDetail.gender,
+            address: {
+                addressLine1: this.athleteDetail.addressLine1,
+                addressLine2: this.athleteDetail.addressLine2,
+                subUrbn: this.athleteDetail.subUrbn,
+                postalCode: this.athleteDetail.postalCode
+            },
+            illness: this.athleteDetail.illness,
+            injuries: this.athleteDetail.injuries
+        };        
+        this.AthleteService.upadateBasicInfo(basicData).subscribe(res => {
+            this.toastr.success(res.statusMessage);
+        }, err=> {
+            let showerror = JSON.parse(err._body).statusMessage;
+                console.log('showerror',  showerror);
+                
+                this.toastr.warning(showerror);
+            })      
+    };
 
     updateLocation(res){
         console.log('arr', res);

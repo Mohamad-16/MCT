@@ -9,6 +9,9 @@ import { ToastsManager } from 'ng2-toastr/ng2-toastr';
 import { TeamService } from '../services/team.service';
 import { SettingService } from '../services/settingService';
 import * as $ from 'jquery';
+import * as _ from 'underscore';
+import { Location } from '@angular/common';
+import { from } from 'rxjs/observable/from';
 
 @Component({
     selector: 'newTeam',
@@ -39,13 +42,18 @@ export class NewTeamComponent {
     teamdata: any;
     editOrNew: string = 'new';
     errorMap: any;
-    athleteListArr: any;
-    coachListArr: any;
+    athleteListArr: any = [];
+    coachListArr: any = [];
     allArrList: any;
     selected = [];
     locations: any = [];
+    addLocFilter: any = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
+    locFilter: any = {
+        "key": "prefLocationId._id",
+        "value": localStorage.getItem("locationName")
+    };
 
-    constructor(public ErrorshowService: ErrorshowService, private SettingService: SettingService, private TeamService: TeamService, public toastr: ToastsManager, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar) {
+    constructor(public ErrorshowService: ErrorshowService, private SettingService: SettingService, private TeamService: TeamService, public toastr: ToastsManager, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar,  private location: Location) {
 
     }
     ngOnInit() {
@@ -58,7 +66,7 @@ export class NewTeamComponent {
         console.log('this.param', this.param);
         this.teamdata = {
             name: '',
-            location: '',
+            location: this.addLocFilter? localStorage.getItem("locationName"): '',
             maxAthelte: '',
             maxCoach: ''
         };
@@ -95,12 +103,12 @@ export class NewTeamComponent {
                     },
                     {
                         label: 'ID',
-                        key: 'id',
+                        key: '_id',
                         width: 40
                     },
                     {
                         label: 'Name',
-                        key: 'name'
+                        key: 'firstName'
                     },
                     {
                         label: 'Action',
@@ -119,11 +127,11 @@ export class NewTeamComponent {
                     },
                     {
                         label: 'ID',
-                        key: 'id',
+                        key: '_id',
                         width: 30
                     }, {
                         label: 'Name',
-                        key: 'name'
+                        key: 'firstName'
                     },
                     {
                         label: 'Action',
@@ -342,12 +350,18 @@ export class NewTeamComponent {
         if (res.length > 0) {
             for (let list of res) {
                 list['setindex'] = this.rows.length + 1;
-                this.rows.push(list);
+                // this.rows.push(list);       
+                console.log('check',  this[this.allArrList[this.selectedTabIndx]]);
+                        
+                this[this.allArrList[this.selectedTabIndx]].push(list)
             }
-            this[this.allArrList[this.selectedTabIndx]] = JSON.parse(JSON.stringify(this.rows));
-
+            console.log('this.rows', this.rows);
+            
+            //this[this.allArrList[this.selectedTabIndx]] = JSON.parse(JSON.stringify(this.rows));
+            console.log();
+            this.rows = this[this.allArrList[this.selectedTabIndx]];
             // this.totalCount = this.rows.length;
-            console.log('addAction..', this.rows)
+            console.log('addAction..', this[this.allArrList[this.selectedTabIndx]], this.athleteListArr)
         }
     }
 
@@ -357,20 +371,25 @@ export class NewTeamComponent {
                 "name": this.teamdata.name,
                 "locationId": this.teamdata.location,
                 "floorId": this.teamdata.floor,
-                "maxAthlet": this.teamdata.maxAthelte,
-                "maxCoach": this.teamdata.maxCoach
+                "maxAthlet": +this.teamdata.maxAthelte,
+                "maxCoach": +this.teamdata.maxCoach,
+                "athlets": _.pluck(this.athleteListArr, '_id'),
+                "coaches": _.pluck(this.coachListArr, '_id')
             }
             this.TeamService.SaveTeam(dataObj).subscribe(
                 data => {
                     console.log('data',data);
                     if (data.statusCode == 201) {
                         this.toastr.success(data.result, '');
+                        this.location.back();
                         this.teamdata = {
                             name: '',
                             location: '',
                             maxAthelte: '',
                             maxCoach: ''
                         };
+                        this.athleteListArr.length = 0
+                        this.coachListArr.length = 0;
                     }
                 },
                 err => {

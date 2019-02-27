@@ -1,4 +1,5 @@
 <div class="myChreesTribContainer">
+
         <div class="row mlr0"  *ngIf="editLoader">
                 <div class="loading-data">Loading&#8230;</div>
             </div>  
@@ -26,7 +27,7 @@
                         <li class="plr15" >
                             <!--<button class="btn ptb5 brdr-rds-8 font-13 bg-fff-9">SAVE AS DRAFT</button>-->
                             <confirmBack (emitFun)="eventDraft()" [valueShowData]="'1'">
-                            <span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9">SAVE AS DRAFT</span>
+                            <span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9">UPDATE</span>
                             </confirmBack>
                         </li>
                         <li >
@@ -294,6 +295,7 @@
                                </span> Team
                                         <span class="pull-right plr15 ptb2 brdr-rds-15 clr-fff cursorPt text-trans-upper bg-9999ff font-13" (click)="accord_addTeam($event)" >Add Team</span>
                                     </div>
+
                                     <div class="width100 accord_body" [ngClass]="{'active' : myaccord_status[0]}">
                                         <div class="dis-table width100">
                                             

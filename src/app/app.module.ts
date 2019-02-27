@@ -32,6 +32,8 @@ import { TeamService } from './services/team.service';
 import { ErrorshowService } from './services/error_show.service';
 import { VerificationService } from './services/verification.service';
 import { AmazingTimePickerModule } from 'amazing-time-picker';
+import { AthleteService } from './services/athleteService';
+import { from } from 'rxjs/observable/from';
 export function createTranslateLoader(http: Http) {
   return new TranslateStaticLoader(http, './assets/i18n', '.json');
 }
@@ -85,6 +87,7 @@ export class CustomOption extends ToastOptions {
     CalenderService,
     TeamService,
     VerificationService,
+    AthleteService,
     { provide: ToastOptions, useClass: CustomOption },
   ],
   entryComponents: [],

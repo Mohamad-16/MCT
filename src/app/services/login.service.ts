@@ -1,5 +1,7 @@
 import {Injectable} from '@angular/core';
 import {Http, Response} from '@angular/http';
+import 'rxjs/add/operator/map';
+
 import {Observable} from 'rxjs/Rx';
 import {CommonService} from './commonService'
 
@@ -9,7 +11,7 @@ export class loginService {
     constructor(private http:Http) { }
     checkLogin(data) {
         var respData = CommonService.noAuthReq('web/api/admin/login');
-        return this.http.post(respData.url, data, {headers: respData.headers}).map(res => res.json())
+        return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json());;
 
     }
     changePasswod(data) {
