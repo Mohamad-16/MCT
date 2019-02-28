@@ -45,7 +45,8 @@ export class Event_newComponent {
     coverImage: any;
     docTypes: any = ['pdf', 'PDF','jpg', 'gif', 'bmp', 'png', 'jpeg'];
     coverImgTypes: any = ["jpg", "gif", "bmp", "png", "jpeg"];
-    fileSizes: any = [10, 20]
+    fileSizes: any = [10, 20];
+    fileSizes2: any = [10, 20];
     myaccord_status: any;
     coverImg: any;
     param: any;
