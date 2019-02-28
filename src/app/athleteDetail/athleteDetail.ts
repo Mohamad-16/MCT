@@ -57,6 +57,7 @@ export class AthleteDetailComponent {
     back: boolean = false;
     formData: any;
     loading: boolean = false;
+    alreadySelectedTeam: any = [];
     @ViewChild('myTable') table: any;
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
@@ -446,7 +447,7 @@ export class AthleteDetailComponent {
             if (data && data.length>0) {
                 for (let i = start; i < end; i++) {
                     if(data[i]){
-                        data[i]['setindex'] = i+1; 
+                        data[i]['setindex'] = rows.length; 
                         if (this.selectedTabIndx==4) {
                             data[i].type = data[i].type[0]? data[i].type[0].name: '';
                             data[i].date = data[i].dates[0]?data[i].dates[0].from: '';    
@@ -458,6 +459,9 @@ export class AthleteDetailComponent {
             }
             this.rows = rows;
             console.log('rows' , rows);
+            if (this.selectedTabIndx==1) {
+                this.alreadySelectedTeam = this.rows;
+            }
             this.drawAgain = true;
             this.loading=false;
         });
@@ -593,7 +597,7 @@ export class AthleteDetailComponent {
               });
     }
 
-    deleteAction(res){
+    deleteAction(res,idx){
         // console.log('delete confirm...' , res);
         // var afterDelete =  JSON.parse(JSON.stringify(this.rows));
         // console.log('afterDelete' , afterDelete);
@@ -606,7 +610,7 @@ export class AthleteDetailComponent {
         // }
 
         // console.log('  this.rows' ,   this.rows)
-        console.log('event-->',res);
+        console.log('event-->',res, idx);
          let req= {
             "userId": this.param.athleteId,
             "isApprove": this.param.status
@@ -618,6 +622,12 @@ export class AthleteDetailComponent {
               err=>{
 
               });
+
+
+    }
+
+    deleteTeam(res) {
+        this.rows.splice(res, 1);
     }
 
     calculateAge(){
@@ -741,17 +751,63 @@ export class AthleteDetailComponent {
     }
 
     addNewTeam(res){
+        this.drawAgain = false;
+        this.loading = true;
         console.log('addNewTeam', res);
-        var afterDelete =  JSON.parse(JSON.stringify(this.rows));
-        console.log('afterDelete' , afterDelete);
-       // afterDelete.push(res);
-        this.totalCount = res.length;
+        let selectedTeams = res.selectedTeams;
+        let removedTeams  = res.removedTeams;
+        this.totalCount = res.selectedTeams.length;
         this.rows = [];
-        for(let i=0; i < res.length; i++ ){
-            res[i]['setindex'] = i+1;
-            this.rows.push( res[i]);
+        for(let i=0; i < selectedTeams.length; i++ ){            
+            selectedTeams[i]['setindex'] = this.rows.length;
+            this.rows.push(selectedTeams[i]);
         }
+        // this.addAthleteToTeam(selectedTeams);
+        // this.deleteAthleteFromTeam(false, removedTeams);
+        this.alreadySelectedTeam = selectedTeams;
+        this.drawAgain = true;
+        this.loading = false;
+        console.log('this.rows',  this.rows);
+        
     }
+
+    //add athlete to selected teams
+    addAthleteToTeam(selectedTeams) {
+        selectedTeams.forEach(team => {
+            let reqObj = {
+                "teamId": team._id,
+                "athletsIds": [
+                  this.athleteDetail._id
+                ]
+              }
+            this.AthleteService.addAthleteToTeam(reqObj).subscribe(res => {
+
+            },  err => {
+
+            })
+        });
+    }
+    //delete athlete from  selected teams
+    deleteAthleteFromTeam(e, removedTeams) {
+        console.log('removedTeams', e, removedTeams);
+        
+        // removedTeams.forEach(team => {
+        //     let reqObj = {
+        //         "teamId": team._id,
+        //         "athletsIds": [
+        //           this.athleteDetail._id
+        //         ]
+        //       }
+        //     this.AthleteService.deleteAthleteFromTeam(reqObj).subscribe(res => {
+                    // if (e) {
+                    //     this.rows.splice(e, 1);
+                    // }
+        //     },  err => {
+                
+        //     })
+        // })
+    }
+
 
    resetPass(){
         this.snackBar.open('Password has been successfully sent to registered Email ID','', {

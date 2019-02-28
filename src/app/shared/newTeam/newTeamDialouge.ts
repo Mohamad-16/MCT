@@ -24,7 +24,7 @@ export class NewTeamModel  {
         }
     };
 
-    @Input() alreadySelectedTeam: any;
+    @Input() alreadySelectedTeam: any = [];
     @Output() emitfun = new EventEmitter()
 
     ngOnInit(){
@@ -34,6 +34,9 @@ export class NewTeamModel  {
     constructor(public dialog: MdDialog,private TeamService:TeamService){}
 
     openExportModel(){
+        // this.config.data = {
+        //     alreadySelectedTeam: 
+        // };
         this.dialogRef = this.dialog.open(NewTeamModelDialoueComponet, this.config);
         console.log('alreadySelectedTeam' , this.alreadySelectedTeam);
         this.dialogRef.componentInstance.deafultTeams = this.alreadySelectedTeam;
@@ -62,12 +65,13 @@ export class NewTeamModelDialoueComponet {
     @Output() emitParent = new EventEmitter()
 
     constructor(public dialogRef: MdDialogRef <NewTeamModelDialoueComponet>, private TeamService:TeamService) {}
-
+    
     closeModel(){
         this.dialogRef.close();
     }
 
     ngOnInit(){
+        this.selectedTeams = this.dialogRef.componentInstance.deafultTeams
         this.teamLoader = true;
         let filter = {
             "searchKey": "",
@@ -82,34 +86,23 @@ export class NewTeamModelDialoueComponet {
         this.TeamService.getTeamList(filter).subscribe(
             data=>{
                 this.teamListArr = data.result.data;
-                // this.setUpData();
+                this.formUiData()
                 this.teamLoader = false;
             },err=>{
                 this.teamLoader = false;
             }
         )
-        // this.fetch((data) =>{
-        //     console.log('data' , data);
-        //     this.teamListArr = data;
-        //     this.setUpData();
-        // });
 
     }
 
-    // setUpData(){
-    //     var dfltIds = _.pluck(this.deafultTeams, 'id');
-    //     console.log('dfltIds' , dfltIds);
-    //     this.teamListArr.filter(list =>{
-    //         if(dfltIds.indexOf(list.id) == -1){
-    //             list['status'] = false;
-    //         }
-    //         else {
-    //             list['status'] = true;
-    //         }
-    //     });
-
-    //     console.log(this.teamListArr);
-    // }
+    //form  data for checkbox
+    formUiData() {
+        for (let i = 0; i < this.teamListArr.length; i++) {
+            if (this.selectedTeams.findIndex(t => t._id==this.teamListArr[i]._id)>-1) {
+                this.teamListArr[i].status=true;
+            }
+        }
+    };
 
     fetch(cb) {
         const req = new XMLHttpRequest();
@@ -125,15 +118,19 @@ export class NewTeamModelDialoueComponet {
 
     saveFun(){
         this.selectedTeams = [];
-        var reslt = [];
+        var finalTeam = {
+            selectedTeams: [],
+            removedTeams: []
+        };
         this.teamListArr.filter(list =>{
             if(list.status == true){
-                reslt.push(list);
+                finalTeam.selectedTeams.push(list);
+            } else if (list.status == false) {
+                finalTeam.removedTeams.push(list)
             }
 
         });
-        console.log('selectedTeams',this.selectedTeams);
-        this.emitParent.emit(reslt);
+        this.emitParent.emit(finalTeam);
         this.dialogRef.close();
     }
 }

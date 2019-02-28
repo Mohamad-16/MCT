@@ -505,7 +505,7 @@
                                     </ng-template>
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'deleteAction'">
                                         <div class="dlteIcon" aria-hidden="true">
-                                                <confirmDelete (emitFun)="deleteAction($event, res)" [arrIndex]="row['setindex']">
+                                                <confirmDelete (emitFun)="deleteAthleteFromTeam($event, [row])" [arrIndex]="row['setindex']">
                                                     <span class="micondelete"></span>
                                                 </confirmDelete>
                                         </div>
