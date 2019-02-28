@@ -792,7 +792,7 @@ export class Event_newComponent {
                                             }
                                         );
                                     }
-                                }, 1500);
+                                }, 5000);
                             }
                         });
                     }
