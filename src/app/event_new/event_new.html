@@ -399,7 +399,7 @@
         </div>
     </div>
 <newTeam  [alreadySelectedTeam]="eventData.teams" (emitfun)="addNewTeam($event, res)"> </newTeam>
-<addAthlete (emitfun)="addNewAthlete($event,res)"></addAthlete>
+<addAthlete [selectedAthletes]="eventData.athletes" [selectedLocation]="eventData.location" (emitfun)="addNewAthlete($event,res)"></addAthlete>
 <addCoach (emitfun)="addNewCoach($event,res)"></addCoach>
 <div class="row">&nbsp;</div>
 </div>
