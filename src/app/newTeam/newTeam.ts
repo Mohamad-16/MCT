@@ -52,7 +52,7 @@ export class NewTeamComponent {
         "key": "prefLocationId._id",
         "value": localStorage.getItem("locationName")
     };
-
+    selectedLocation: any = this.addLocFilter;
     constructor(public ErrorshowService: ErrorshowService, private SettingService: SettingService, private TeamService: TeamService, public toastr: ToastsManager, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar,  private location: Location) {
 
     }
@@ -322,6 +322,7 @@ export class NewTeamComponent {
                 this.floorListArr = this.locationListArr[i].floors;
                 console.log('floor list', this.floorListArr);
                 this.floorBol = true;
+                this.selectedLocation = selectedLocation;
 
             } else {
                 this.floorBol = false;
@@ -347,13 +348,17 @@ export class NewTeamComponent {
     }
 
     addAction(res) {
+        console.log('res', res);
         if (res.length > 0) {
+            this.rows.length=0;
             for (let list of res) {
-                list['setindex'] = this.rows.length + 1;
-                // this.rows.push(list);       
-                console.log('check',  this[this.allArrList[this.selectedTabIndx]]);
-                        
-                this[this.allArrList[this.selectedTabIndx]].push(list)
+                if (typeof list =="object") {
+                    list['setindex'] = this.rows.length + 1;
+                    // this.rows.push(list);       
+                    //console.log('check',  this[this.allArrList[this.selectedTabIndx]]);
+                            
+                    this[this.allArrList[this.selectedTabIndx]].push(list)
+                }
             }
             console.log('this.rows', this.rows);
             

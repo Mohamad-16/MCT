@@ -19,6 +19,11 @@ export class AddAthleteModel {
 
     dialogRef: MdDialogRef<AddAthleteModelDialoueComponet>;
     lastCloseResult: string;
+    @Output() emitfun = new EventEmitter()
+
+    @Input() myindex: any;
+    @Input() selectedAthletes: any;
+    @Input() selectedLocation: any;
     config: MdDialogConfig = {
         disableClose: false,
         height: '600px',
@@ -30,29 +35,33 @@ export class AddAthleteModel {
             right: ''
         }
     };
-    @Output() emitfun = new EventEmitter()
-
-    @Input() myindex: any;
-    @Input() data: any;
-
     ngOnInit() {
+        console.log('data',  this.selectedAthletes);
+        
+    }
+
+    constructor(public dialog: MdDialog) {
+        console.log('dtaa3', this.selectedAthletes, this.selectedLocation);        
 
     }
 
-    constructor(public dialog: MdDialog) { }
-
-    openExportModel(data?: any, index?: any) {
+    openExportModel(selectedAthletes?: any, index?: any,  selectedLocation?: any) {
+        console.log('dtaa1', this.selectedAthletes, this.selectedLocation);    
+        this.config.data = {
+            selectedAthletes: this.selectedAthletes,
+            selectedLocation: this.selectedLocation
+        }    
         this.dialogRef = this.dialog.open(AddAthleteModelDialoueComponet, this.config);
         if (this.myindex == 'new') {
-            this.data = {
-                contactType: '',
-                fname: '',
-                lname: '',
-                mNumber: { number: '' },
-                emailId: ''
-            };
+            // this.data = {
+            //     contactType: '',
+            //     fname: '',
+            //     lname: '',
+            //     mNumber: { number: '' },
+            //     emailId: ''
+            // };
         }
-        this.dialogRef.componentInstance.data = this.data;
+        this.dialogRef.componentInstance.data = this.selectedAthletes;
         this.dialogRef.afterClosed().subscribe(result => {
             this.lastCloseResult = result;
             this.dialogRef = null;
@@ -60,7 +69,7 @@ export class AddAthleteModel {
         this.dialogRef.componentInstance.emitParent.subscribe(res => {
             this.emitfun.emit(res);
         });
-        console.log('triggerd model...',  data)
+        console.log('dtaa2', this.selectedAthletes, this.selectedLocation);
     }
 }
 
@@ -71,7 +80,7 @@ export class AddAthleteModel {
 
 export class AddAthleteModelDialoueComponet {
 
-    data: any;
+    data: any = [];
     filterQuery: any;
     showLoader = false;
     @Output() emitParent = new EventEmitter()
@@ -80,7 +89,7 @@ export class AddAthleteModelDialoueComponet {
     totalCount: number = 0;
     athleteLists: any = [];
     currentPage: number = 0;
-    records: any;
+    records: any = [];
     tempData: any;
     autoCompSelectedval: any;
 
@@ -93,21 +102,26 @@ export class AddAthleteModelDialoueComponet {
         "key": "prefLocationId._id",
         "value": localStorage.getItem("locationName")
     };
+    selectedLocation: any;
+    selectedAthletes: any = [];
     //******************************************
 
     constructor(public dialogRef: MdDialogRef<AddAthleteModelDialoueComponet>, private _sanitizer: DomSanitizer,
         public snackBar: MdSnackBar, public SettingService: SettingService) {
+            let parentData = this.dialogRef._containerInstance.dialogConfig.data;
+            this.locFilter.value = parentData.selectedLocation;
+            this.selectedAthletes = _.isArray(parentData.selectedAthletes)? parentData.selectedAthletes: [];
+            console.log('this.selectedAthletes', this.selectedAthletes, this.data);
+            
         this.filteredOptions = this.myControl.valueChanges
             .startWith(null)
             .map(user => user && typeof user === 'object' ? user.firstName : user)
-            .map(firstName => firstName ? this.filter(firstName) : this.athleteLists.slice());
-    }
+            .map(firstName => firstName ? this.filter(firstName) : this.athleteLists.slice());            
+        }
     filter(name: string) {
         return this.athleteLists.filter((user: any) => (user.firstName + user.lastName).toLowerCase().indexOf(name.toLowerCase()) > -1);
     }
-
     displayFn(user): string {
-        console.log('display fn', user);
         if (user && !user.firstName) {
             return '';
         }
@@ -121,7 +135,7 @@ export class AddAthleteModelDialoueComponet {
 
     ngOnInit() {
         this.showLoader = true;
-        this.data = [];
+        //this.data = [];
         this.columnList = [
             {
                 label: '#',
@@ -151,7 +165,10 @@ export class AddAthleteModelDialoueComponet {
         this.getMoreRecords({ offset: this.currentPage });
         this.getAthleteList();
         this.errorMap = new MapService();
-
+        if (this.data.length==0) {
+            this.data = this.data.concat(this.selectedAthletes);
+        }
+        //this.records = this.records.concat(this.selectedAthletes);
     }
 
     cancel() {
@@ -161,15 +178,16 @@ export class AddAthleteModelDialoueComponet {
     addAthlete() {
         if (this.tempData) {
             console.log('this.tempData', this.tempData);
+            console.log('this.data', this.data);
             this.data.push(this.tempData);
             this.removeAutoCompleteSource(this.tempData['_id'].toString());
+            //this.selectedAthletes.push(this.tempData);
+            console.log('this.data', this.data);
+            
+            this.getMoreRecords({ offset: this.currentPage });
             this.tempData = '';
             this.autoCompSelectedval = '';
             this.test = '';
-            
-            this.getMoreRecords({ offset: this.currentPage });
-
-
         }
         else {
             console.log('Please select a athlete.');
@@ -182,8 +200,8 @@ export class AddAthleteModelDialoueComponet {
     }
 
     saveFun() {
-        if (this.doValidation(0)) {
-            this.emitParent.emit(this.data);
+        if (this.doValidation(0)) {            
+            this.emitParent.emit(this.records);
             this.dialogRef.close();
         }
         // this.dialogRef.close();
@@ -223,10 +241,9 @@ export class AddAthleteModelDialoueComponet {
                 }
             }
             this.records = [];
-            this.totalCount = this.data.length;
+            this.totalCount = this.data.length;            
             var rec = JSON.parse(JSON.stringify(this.data));
             this.records = rec.splice(start, end);
-            console.log(' this.records', this.records);
         }
         else {
             this.records = [];
@@ -274,7 +291,11 @@ export class AddAthleteModelDialoueComponet {
         this.SettingService.getAtheletList(obj).subscribe(
             data => {
                 this.athleteLists = data.result.data;
+                
                 this.showLoader = false;
+                this.selectedAthletes.forEach(selAth => {
+                    this.removeAutoCompleteSource(selAth._id)
+                });
             }, err => {
                 this.showLoader = false;
             }
@@ -288,17 +309,16 @@ export class AddAthleteModelDialoueComponet {
 
 
     removeAutoCompleteSource(cId) {
-        let listIds = _.pluck(this.athleteLists, 'id');
-        listIds = listIds.map(String);
-        let index = listIds.indexOf(cId);
-        if (index != -1) {
-            this.athleteLists.splice(index, 1);
-        }
+        let idx = this.athleteLists.findIndex(ath => cId==ath._id);
+        this.athleteLists.splice(idx,1);
     }
 
     deleteAction_list(myindx, obj) {
         console.log('myindx', myindx);
         this.data.splice(myindx - 1, 1);
+        console.log('this.filteredOptions', this.filteredOptions);
+        
+        this.athleteLists.push(obj);
         this.getMoreRecords({ offset: this.currentPage });
         this.addAutoCompleteSourcr(obj)
     }
