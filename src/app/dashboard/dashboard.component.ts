@@ -878,6 +878,7 @@ export class DashboardComponent {
               reqObj.links.push(res.links[j].linkUrl);
           }
           for(let k=0;k<res.sharedTo.length;k++) {
+              console.log('team idss',res.sharedTo);
               if(res.feedOn == 'teams') {
                 reqObj.teamIds.push(res.sharedTo[k]._id);
               } else if(res.feedOn=='clubs') {
@@ -961,10 +962,10 @@ export class DashboardComponent {
              reqObj.choices.push(element.name);
           });
           res.pollTo.forEach(element => {
-              if(res.postTo == 'teams') {
-             reqObj.teamIds.push(element.name);
-              } else if(res.posTo == 'clubs') {
-                reqObj.locations.push(element.name);
+              if(res.pollOn == 'teams') {
+             reqObj.teamIds.push(element._id);
+              } else if(res.pollOn == 'clubs') {
+                reqObj.locations.push(element._id);
               }
          });
         // this.pollListDate.unshift(res);

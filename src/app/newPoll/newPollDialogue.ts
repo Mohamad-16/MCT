@@ -89,9 +89,9 @@ export class NewPollComponent {
     //for pick time.
     pollStartDate : any = new Date();
     pollEndDate : any = new Date();
-    pollStartHour : any = 0;
+    pollStartHour : any = '12:00';
     pollStartMin : any = 0;
-    pollEndHour : any = 0;
+    pollEndHour : any = '12:00';
     pollEndMin : any = 0;
     // pollStartHour = '';
     // pollEndHour = '';
@@ -261,8 +261,8 @@ export class NewPollComponent {
             var currentDate = new Date();
             var currentHour = currentDate.getHours();
             var currentMinute = currentDate.getMinutes();
-            if(this.errorMap.isEmpty()){
-                if(moment(this.pollStartDate).isSameOrAfter(moment(new Date()).format('YYYY-MM-DD'))){
+            if(this.errorMap.isEmpty() && this.mergeDateTime()){
+                if(moment(sDateF).isSameOrAfter(moment(new Date()).format('YYYY-MM-DD'))){
                     this.errorMap.remove("startDate");                    
                     let startHr = this.pollStartHour.substring(0,2);
                     if(startHr<currentHour) {
@@ -278,9 +278,9 @@ export class NewPollComponent {
                 } else {
                     this.errorMap.put("startDate", MESSAGES.msg["ERR23"]);
                 }
-                if(moment(this.pollEndDate).isSameOrAfter(moment(this.pollStartDate))) {
+                if(moment(sDateF).isSameOrAfter(moment(eDateF))) {
                     this.errorMap.remove("endDate");
-                    if(moment(this.pollStartDate).isSame(moment(this.pollStartDate))) {
+                    if(moment(sDateF).isSame(moment(eDateF))) {
                         let startHr = this.pollStartHour.substring(0,2);
                         if(startHr>this.pollEndHour.substring(0,2)) {
                             this.errorMap.put("endDate", MESSAGES.msg["ENTTIME"]); 
