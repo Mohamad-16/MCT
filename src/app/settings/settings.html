@@ -102,9 +102,9 @@
                                             <input type="text" class="form-control" [(ngModel)]="document_datas.fileName">
                                         </div>
                                     </div>
-                                    <div class="col-md-12">
+                                    <!-- <div class="col-md-12">
                                         <md-checkbox mdRipple="false" [(ngModel)]="document_datas.sharedStatus">Share to All Clubs</md-checkbox>
-                                    </div>
+                                    </div> -->
                                 </div>
                                 <!--<div class="row">
                                     <div class="col-md-6">
@@ -137,7 +137,7 @@
                                 <div class="row" *ngFor="let mList of rowList_musicDoc; let i = index">
                                     <div class="col-md-11">
                                         <p>{{mList.fileName}}</p>
-                                        <p> <md-checkbox class="example-margin" [(ngModel)]="mList['sharedStatus']"> Share to All Club </md-checkbox> </p>
+                                        <!-- <p> <md-checkbox class="example-margin" [(ngModel)]="mList['sharedStatus']"> Share to All Club </md-checkbox> </p> -->
                                     </div>
                                     <div class="col-md-1">
                                         <confirmDelete (emitFun)="delete_musicDoc($event, res)" [arrIndex]="i">
@@ -159,7 +159,7 @@
                                     <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25" (click)="cancelfun(); closeRightNav()">Cancel</button>
                                 </li>
                                 <li>
-                                    <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15" (click)="savefun()">Save</button>
+                                    <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15" (click)="savefun()">Upload</button>
                                 </li>
                             </ul>
                         </div>
@@ -184,9 +184,9 @@
                                             <input type="text" class="form-control" [(ngModel)]="music_datas.fileName">
                                         </div>
                                     </div>
-                                    <div class="col-md-12">
+                                    <!-- <div class="col-md-12">
                                         <md-checkbox mdRipple="false" [(ngModel)]="music_datas.sharedStatus">Share to All Club</md-checkbox>
-                                    </div>
+                                    </div> -->
                                 </div>
                                 <!--<div class="row">
                                     <div class="col-md-6">
@@ -206,20 +206,21 @@
                     <div class="col-md-12" *ngIf="isNewDoc && !uploadingDoc">
                         <div class="row">
                             <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
-                                <span class="lineH-2">New Music</span>
+                                <span class="lineH-2">Add Track</span>
+
                             </div>
                             <div class="col-md-12">
                                 <div class="row">
                                     <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="fileTypes_music">
                                         <button class="font-13 btn-primaryClr btn-basic mtb13 ptb5  plr25 mlr15">+ Upload Files</button>
                                     </fileUpload1>
-                                    <p class="clr-00-Opcty5 font-13 pl15">Only in the format of mp3 and less than 20mb.</p>
+                                    <p class="clr-00-Opcty5 font-13 pl15">Only in the format of mp3,m4a and less than 20mb.</p>
                                     <p class="text-danger dis-block pl15 pt10" *ngIf="errorMap.get('emptyArr')!=null">{{errorMap.get('emptyArr')}}</p>
                                 </div>
                                 <div class="row" *ngFor="let mList of rowList_musicDoc; let i = index">
                                     <div class="col-md-11">
                                         <p>{{mList.fileName}}</p>
-                                        <p> <md-checkbox class="example-margin" [(ngModel)]="mList['sharedStatus']" (change)="checkSharedStatus($event,i)"> Share to All Club </md-checkbox> </p>
+                                        <!-- <p> <md-checkbox class="example-margin" [(ngModel)]="mList['sharedStatus']" (change)="checkSharedStatus($event,i)"> Share to All Club </md-checkbox> </p> -->
                                     </div>
                                     <div class="col-md-1">
                                         <confirmDelete (emitFun)="delete_musicDoc($event, res)" [arrIndex]="i">
@@ -242,7 +243,7 @@
                                     <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25" (click)="cancelfun(); closeRightNav()">Cancel</button>
                                 </li>
                                 <li>
-                                    <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15" (click)="savefun()">Save</button>
+                                    <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15" (click)="savefun()">Upload</button>
                                 </li>
                             </ul>
                         </div>
@@ -272,9 +273,9 @@
                                     <span class="text-danger" *ngIf="errorMap.get('yourLink')!=null">{{errorMap.get('yourLink')}}</span>
                                 </div>
                             </div>
-                            <div class="col-md-12">
+                            <!-- <div class="col-md-12">
                                 <md-checkbox mdRipple="false" [(ngModel)]="link_datas.sharedStatus">Share to All Clubs</md-checkbox>
-                            </div>
+                            </div> -->
                         </div>
 
                         <!--<div class="row" *ngIf="!isNewDoc">
@@ -310,7 +311,7 @@
 
                 <div class="row  custom-height bg-fff" *ngIf="selectedTabIndx == 5">
                     <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
-                        <span class="lineH-2"><span *ngIf="isNewDoc">New</span> Catogory<span *ngIf="category_datas.id"> : # {{category_datas.id}}</span></span>
+                        <span class="lineH-2"><span *ngIf="isNewDoc">New</span> category<span *ngIf="category_datas.id"> : # {{category_datas.id}}</span></span>
                     </div>
                     <div class="col-md-12 ptb15 brdr-btm-black-1">
                         <div class="row ">
@@ -446,7 +447,7 @@
                                 <!--<button class="exportBtn" *ngIf="selectedTabIndx == 4">DELETE ALL</button> &lt;!&ndash;(click)="toShowRightContainer('new')"&ndash;&gt;-->
                                 <button class="exportBtn" *ngIf="selectedTabIndx == 0" (click)="toShowRightContainer('new')">New Location</button>
                                 <button class="exportBtn" *ngIf="selectedTabIndx == 1" (click)="toShowRightContainer('new')">New Document</button>
-                                <button class="exportBtn" *ngIf="selectedTabIndx == 2" (click)="toShowRightContainer('new')">New Music</button>
+                                <button class="exportBtn" *ngIf="selectedTabIndx == 2" (click)="toShowRightContainer('new')">New Track</button>
                                 <button class="exportBtn" *ngIf="selectedTabIndx == 4" (click)="toShowRightContainer('new')">New Link</button>
                                 <button class="exportBtn" *ngIf="selectedTabIndx == 5" (click)="toShowRightContainer('new')">New Category</button>
                             </div>

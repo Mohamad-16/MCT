@@ -111,14 +111,17 @@
                                 </div>
                             </div>
                             <div class="dis-inline-blk custom-form-style pl15">
-                                <input type="number" class="form-control" min="0" max="23" [(ngModel)]="pollStartHour">
+                                <!-- <input type="number" class="form-control" min="0" max="23" [(ngModel)]="pollStartHour">
+                                <button >Time</button> -->
+                                <input (click)="open()" type="time" atp-time-picker value="{{pollStartHour}}"/>
+
                             </div>
-                            <div class="dis-inline-blk">
+                            <!-- <div class="dis-inline-blk">
                                 :
                             </div>
                             <div class="dis-inline-blk custom-form-style">
                                 <input type="number" class="form-control" min="0" max="59" [(ngModel)]="pollStartMin">
-                            </div>
+                            </div> -->
                         </div>
                         <div class="col-md-12 mtb5">
                             <div class=" datepicker-component dis-inline-blk">
@@ -128,19 +131,24 @@
                                 </div>
                             </div>
                             <div class="dis-inline-blk custom-form-style pl15">
-                                <input type="number" class="form-control" min="0" max="23" [(ngModel)]="pollEndHour">
+                                <!-- <input type="number" class="form-control" min="0" max="23" [(ngModel)]="pollEndHour"> -->
+                                <input (click)="openend()" type="time" atp-time-picker value="{{pollEndHour}}"/>
+
                             </div>
-                            <div class="dis-inline-blk">
+                            <!-- <div class="dis-inline-blk">
                                 :
                             </div>
                             <div class="dis-inline-blk custom-form-style">
                                 <input type="number" class="form-control" min="0" max="59" [(ngModel)]="pollEndMin">
-                            </div>
+                            </div> -->
                         </div>
                         <div class="col-md-12 mtb5">
                             <p class="text-danger" *ngIf="errorMap.get('startDate')!=null">*{{errorMap.get('startDate')}}</p>
                             <p class="text-danger" *ngIf="errorMap.get('endDate')!=null"> *{{errorMap.get('endDate')}}</p>
                             <p class="text-danger" *ngIf="errorMap.get('sameTime')!=null">*{{errorMap.get('sameTime')}}</p>
+                            <p class="text-danger" *ngIf="errorMap.get('startmts')!=null">*{{errorMap.get('startmts')}}</p>
+                            <p class="text-danger" *ngIf="errorMap.get('startTime')!=null">*{{errorMap.get('startTime')}}</p>
+                            <p class="text-danger" *ngIf="errorMap.get('enddatatime')!=null">*{{errorMap.get('enddatatime')}}</p>
                         </div>
                     </div>
                     <div class="row mb15">

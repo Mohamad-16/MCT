@@ -31,6 +31,7 @@ import { CalenderService } from './services/calenderService';
 import { TeamService } from './services/team.service';
 import { ErrorshowService } from './services/error_show.service';
 import { VerificationService } from './services/verification.service';
+import { AmazingTimePickerModule } from 'amazing-time-picker';
 import { AthleteService } from './services/athleteService';
 import { from } from 'rxjs/observable/from';
 export function createTranslateLoader(http: Http) {
@@ -57,6 +58,7 @@ export class CustomOption extends ToastOptions {
     RouterModule.forRoot(AppRoutes),
     FormsModule,
     HttpModule,
+    AmazingTimePickerModule,
     ModalModule.forRoot(),
     TranslateModule.forRoot({
       provide: TranslateLoader,

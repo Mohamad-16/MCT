@@ -77,7 +77,7 @@ export class SettingComponent {
     clubLogo: any;
     clubUploadImg = false;
     content: any;
-    fileTypes_music: any = ['mp3'];
+    fileTypes_music: any = ['mp3','m4a'];
     fileTypes_doc: any = ['pdf', 'doc'];
     fileType_logo: any = ["jpg", "gif", "bmp", "png", "jpeg"];
     fileSizes: any = [5, 30];
@@ -457,12 +457,12 @@ export class SettingComponent {
         this.music_datas = {
             fileName: '',
             cDate: new Date(),
-            isShared: false
+            isShared: true
         };
         this.document_datas = {
             fileName: '',
             cDate: new Date(),
-            isShared: false
+            isShared: true
         }
         this.link_datas = {
             title: '',
@@ -1043,7 +1043,7 @@ export class SettingComponent {
                     fileEvent:res.target.files[0],
                     cDate: new Date(),
                     setindex: this.rowList_musicDoc.length + 1,
-                    sharedStatus:false
+                    sharedStatus:true
                 }
                 this.rowList_musicDoc.push(obj)
 
@@ -1061,7 +1061,7 @@ export class SettingComponent {
                     fileEvent:res.target.files[0],
                     cDate: new Date(),
                     setindex: this.rowList_musicDoc.length + 1,
-                    sharedStatus:false
+                    sharedStatus:true
                 }
                 this.rowList_musicDoc.push(obj)
             } else {
@@ -1141,7 +1141,7 @@ export class SettingComponent {
                 this.document_datas = {
                     fileName: '',
                     cDate: new Date(),
-                    sharedStatus: false,
+                    sharedStatus: true,
                     id: obj.id,
                     setindex: obj.setindex
                 }
@@ -1162,7 +1162,7 @@ export class SettingComponent {
                 this.music_datas = {
                     fileName: '',
                     cDate: new Date(),
-                    sharedStatus: false,
+                    sharedStatus: true,
                     id: obj.id,
                     setindex: obj.setindex
                 }

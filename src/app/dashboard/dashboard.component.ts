@@ -4,6 +4,7 @@ import * as moment from "moment";
 import { Router } from '@angular/router';
 import { Subscription } from 'rxjs/Subscription';
 import _date = moment.unitOfTime._date;
+import { AmazingTimePickerService } from 'amazing-time-picker';
 import { REGEX } from "../services/regx.service";
 import { MESSAGES } from "../services/messages/messages.services";
 import { LocationRefreshService } from "../services/locationRefreshService";
@@ -151,7 +152,7 @@ export class DashboardComponent {
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
     @ViewChild('emailRef') emailRef: ElementRef;
 
-    constructor(public CalenderService: CalenderService, public TeamService: TeamService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private sharedDataService: SharedDataService, private router: Router, private cd: ChangeDetectorRef, public locationRefreshService: LocationRefreshService) {
+    constructor(private atp: AmazingTimePickerService,public CalenderService: CalenderService, public TeamService: TeamService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private sharedDataService: SharedDataService, private router: Router, private cd: ChangeDetectorRef, public locationRefreshService: LocationRefreshService) {
       
         this.errorMap = new MapService();
         this.frmdate = new Date();
@@ -202,6 +203,12 @@ export class DashboardComponent {
             console.log("Refresh");
         })
     }
+    open() {
+        const amazingTimePicker = this.atp.open();
+        amazingTimePicker.afterClose().subscribe(time => {
+          console.log(time);
+        });
+      }
     onChange($event) {
         console.log('event check', $event);
         let calReq = {
@@ -514,7 +521,7 @@ export class DashboardComponent {
             this.feedFilter.filters.valueFilters = [];
             let obj = {
                 "key": "postTo",
-                "value": "locations"
+                "value": "clubs"
             }
             this.feedFilter.filters.valueFilters.push(obj);
             this.teamFeedshow = false;

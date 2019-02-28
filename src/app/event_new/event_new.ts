@@ -36,15 +36,16 @@ export class Event_newComponent {
     list_location: any;
     list_floor: any = [];
     //
+    dateFormat = "DD-MM-YYYY";
     locationIds: any = [];
     floorIds: any = [];
     setCoverImage = false;
     setDocument = false;
     docFile: any;
     coverImage: any;
-    docTypes: any = ['pdf', 'PDF'];
+    docTypes: any = ['pdf', 'PDF','jpg', 'gif', 'bmp', 'png', 'jpeg'];
     coverImgTypes: any = ["jpg", "gif", "bmp", "png", "jpeg"];
-    fileSizes: any = [5, 20]
+    fileSizes: any = [10, 20]
     myaccord_status: any;
     coverImg: any;
     param: any;
@@ -589,9 +590,7 @@ export class Event_newComponent {
             this.editLoader = false;
             this.location.back();
         }
-      
-      
-    }
+      }
 
     eventDraft(res) {
         this.publish = false;
