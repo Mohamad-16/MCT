@@ -330,8 +330,8 @@ export class NewPollComponent {
       
         var startDate = moment(this.pollStartDate).format('YYYY-MM-DD');
         var endDate = moment(this.pollEndDate).format('YYYY-MM-DD');
-        this.polldata.pollStarts = startDate+'T'+this.pollStartHour+':00.000Z';
-        this.polldata.pollEnds = endDate+'T'+this.pollEndHour+':00.000Z';
+        this.polldata.pollStarts = startDate+'T'+this.pollStartHour+':00.000';
+        this.polldata.pollEnds = endDate+'T'+this.pollEndHour+':00.000';
         return true;
     }
 
