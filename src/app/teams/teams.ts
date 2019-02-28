@@ -34,6 +34,7 @@ export class TeamComponent {
     locations: any = [];
     offset = 0;
     curPage:number = 1;
+    loading: boolean = false;
     intialEvent: any = {
         page: 1
     }
@@ -87,7 +88,7 @@ export class TeamComponent {
         if (this.addLocFilter) {
             if (this.addLocFilter) {
                 if(this.locFilter.value != 'All Club') {
-                    alert('add clueb')
+                    //('add clueb')
                     this.filterQuery.filters.valueFilters.push(this.locFilter)
                 }
             }       
@@ -125,8 +126,10 @@ export class TeamComponent {
 
 
     getInitialData(filters) {
+        this.loading = true;
         this.TeamService.getTeamList(filters).subscribe(
             data => {
+                this.loading=false;
                 if (data.result.data && data.result.data.length>0) {
                     this.totalCount = data.result.pageInfo[0].count;
                     if(data.result.pageInfo[0].count > 10){
@@ -215,7 +218,7 @@ export class TeamComponent {
     onpageChange(event) {
         console.log('event', event);
         this.curPage = event.page;
-        alert(this.curPage);
+        //alert(this.curPage);
         let page = event.page - 1;
         this.filterQuery = {
             "searchKey": "",

@@ -32,7 +32,8 @@ export class AddCoachModel  {
     @Output() emitfun = new EventEmitter()
 
     @Input() myindex : any;
-    @Input() data : any;
+    @Input() selectedCoaches: any;
+    @Input() selectedLocation: any;
 
     ngOnInit(){
 
@@ -41,17 +42,21 @@ export class AddCoachModel  {
     constructor(public dialog: MdDialog){}
 
     openExportModel(data ?: any,index ?: any){
+        this.config.data = {
+            selectedCoaches: this.selectedCoaches,
+            selectedLocation: this.selectedLocation
+        } 
         this.dialogRef = this.dialog.open(AddCoachModelDialoueComponet, this.config);
         if(this.myindex == 'new'){
-            this.data = {
-                contactType : '',
-                fname : '',
-                lname : '',
-                mNumber : {number : ''},
-                emailId : ''
-            };
+            // this.data = {
+            //     contactType : '',
+            //     fname : '',
+            //     lname : '',
+            //     mNumber : {number : ''},
+            //     emailId : ''
+            // };
         }
-        this.dialogRef.componentInstance.data = this.data;
+        this.dialogRef.componentInstance.data = this.selectedCoaches;
         this.dialogRef.afterClosed().subscribe(result => {
             this.lastCloseResult = result;
             this.dialogRef = null;
@@ -82,16 +87,28 @@ export class AddCoachModelDialoueComponet {
     currentPage : number = 0;
     records : any;
     tempData : any;
+    test: string;
     autoCompSelectedval  : any;
 
     //******************************************
     myControl = new FormControl();
     filteredOptions: any;
+    addLocFilter: any = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
+    locFilter: any = {
+        "key": "prefLocationId._id",
+        "value": localStorage.getItem("locationName")
+    };
+    selectedLocation: any;
+    selectedCoaches: any = [];
     //******************************************
 
     constructor(public dialogRef: MdDialogRef <AddCoachModelDialoueComponet> , private _sanitizer: DomSanitizer,
                 public snackBar: MdSnackBar, public SettingService:SettingService) {
-
+        let parentData = this.dialogRef._containerInstance.dialogConfig.data;
+        console.log('parentData', parentData);
+        
+        this.locFilter.value = parentData.selectedLocation;
+        this.selectedCoaches = _.isArray(parentData.selectedCoaches)? parentData.selectedCoaches: [];
         this.filteredOptions = this.myControl.valueChanges
             .startWith(null)
             .map(user => user && typeof user === 'object' ? user.firstName : user)
@@ -99,7 +116,7 @@ export class AddCoachModelDialoueComponet {
     }
 
     filter(name: string){
-        return this.coachLists.filter(option => new RegExp(`^${name}`, 'gi').test(option.name));
+        return this.coachLists.filter((user: any) => (user.firstName + user.lastName).toLowerCase().indexOf(name.toLowerCase()) > -1);
     }
 
     displayFn(user): string {
@@ -141,6 +158,9 @@ export class AddCoachModelDialoueComponet {
         this.getMoreRecords({offset : this.currentPage});
         this.getCoachList();
         this.errorMap = new MapService();
+        if (this.data.length==0) {
+            this.data = this.data.concat(this.selectedCoaches);
+        }
 
     }
 
@@ -153,7 +173,9 @@ export class AddCoachModelDialoueComponet {
             this.data.push(this.tempData);
             this.removeAutoCompleteSource(this.tempData['_id'].toString());
             this.tempData = '';
+            this.test = ''
             this.autoCompSelectedval = '';
+            //this.selectedCoaches.push(this.tempData);
             this.getMoreRecords({offset : this.currentPage});
         }
         else {
@@ -165,7 +187,7 @@ export class AddCoachModelDialoueComponet {
 
     saveFun(){
         if(this.doValidation(0)){
-            this.emitParent.emit(this.data);
+            this.emitParent.emit(this.records);
             this.dialogRef.close();
         }
         // this.dialogRef.close();
@@ -248,9 +270,15 @@ export class AddCoachModelDialoueComponet {
               ]
             }
           }
+          if (this.addLocFilter) {
+            obj.filters.valueFilters.push(this.locFilter)
+        }
         this.SettingService.getAtheletList(obj).subscribe(
             data=>{
                 this.coachLists =data.result.data;
+                this.selectedCoaches.forEach(selAth => {
+                    this.removeAutoCompleteSource(selAth._id)
+                });
                 this.showLoader = false;
             },err=>{
                 this.showLoader = false;
@@ -262,15 +290,9 @@ export class AddCoachModelDialoueComponet {
         // });
     }
 
-   
-
-    removeAutoCompleteSource(cId){
-        let listIds = _.pluck(this.coachLists, 'id');
-        listIds = listIds.map(String);
-        let index =  listIds.indexOf(cId);
-        if(index !=  -1){
-            this.coachLists.splice(index, 1);
-        }
+    removeAutoCompleteSource(cId) {
+        let idx = this.coachLists.findIndex(ath => cId==ath._id);
+        this.coachLists.splice(idx,1);
     }
 
     addAutoCompleteSourcr(obj){
