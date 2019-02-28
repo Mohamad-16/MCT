@@ -1762,7 +1762,7 @@ export class SettingComponent {
         console.log('this.cIndex', this.cIndex, typeof this.cIndex);
         if (typeof this.cIndex == 'string') {
             this.link_datas;
-            this.link_datas.isShared = this.link_datas.sharedStatus? this.link_datas.sharedStatus: false;
+            this.link_datas.isShared = this.link_datas.sharedStatus? this.link_datas.sharedStatus: true;
             this.link_datas.linkAddress = this.link_datas.yourLink? this.link_datas.yourLink: ''; 
             debugger
             this.SettingService.createLink(this.link_datas).subscribe(data => {

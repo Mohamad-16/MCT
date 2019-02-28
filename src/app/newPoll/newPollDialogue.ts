@@ -312,7 +312,7 @@ export class NewPollComponent {
                 // }
             
 
-         return false;
+        //  return false;
 
         }
     }
@@ -381,6 +381,43 @@ export class NewPollComponent {
             this.SettingService.getLocationList().subscribe(
                 data => {
                     this.listArr = data.result;
+                    this.apiLoader = false;
+                },
+                err =>{
+                    this.apiLoader = false;
+                }
+            )
+        } else if (this.polldata.pollOn =='staff') {
+            let obj = {
+                "sort": [
+                    "+firstName"
+                ],
+                "pagination": {
+                    "page": 0,
+                    "limit":1000,
+                    "index": 0
+                  },
+                "filters": {
+                    "type": "VALUE",
+                    "valueFilters": [
+                        {
+                            "key": "scopes",
+                            "value": "COACH"
+                          },
+                          {
+                            "key": "isRegisterd",
+                            "value": true
+                          },
+                          {
+                            "key": "isDeleted",
+                            "value": false
+                          }
+                    ]
+                }
+            };
+            this.SettingService.getAtheletList(obj).subscribe(
+                data => {
+                    this.listArr = data.result.data;
                     this.apiLoader = false;
                 },
                 err =>{

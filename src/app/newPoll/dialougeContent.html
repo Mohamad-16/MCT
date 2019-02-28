@@ -157,7 +157,7 @@
                                 <label>Post it to</label>
                                 <select class="form-control width30-pcnt" [(ngModel)]="polldata.pollOn" (change)="onChnageFeedOn()">
                                     <option value="teams">Teams</option>
-                                    <!-- <option value="staff">Staff</option> -->
+                                    <option value="staff">Staff</option>
                                     <option value="clubs">Club</option>
                                 </select>
                             </div>
@@ -167,18 +167,22 @@
                         </div>
                         <div class="col-md-12">
                             <p class="mtb15" *ngIf="polldata.pollOn == 'team'">Select teams</p>
-                           <!-- <p class="mtb15" *ngIf="pollOn == 'coach'">Select coaches</p>
-                            <!-- -->
-                            <p class="mtb15" *ngIf="pollOn == 'club'">Select clubs</p>
+                            <p class="mtb15" *ngIf="polldata.pollOn == 'club'">Select clubs</p>
+                            <p class="mtb15" *ngIf="polldata.pollOn == 'staff'">Select staff</p>
                         </div>
                         <div class="text-center" *ngIf="this.emptyCheck && !apiLoader" style="color:red">Please select atleast one.</div>
 
                     </div>
                     <div class="row height145px ok over-y custom_scrol brdr-btm-black-1 mb15" *ngIf="polldata.pollOn != 'coach'">
                         <!-- {{listArr|json}} -->
-                        <div *ngIf="!apiLoader">
+                        <div *ngIf="!apiLoader && polldata.pollOn !='staff'">
                                 <div class="col-md-4 mb5" *ngFor="let list of listArr" mdTooltip="{{list.name}}" [mdTooltipPosition]="'above'">
                                         <md-checkbox mdRipple="false" [(ngModel)]="list.status" [disableRipple]="true" >{{list.name}}</md-checkbox>
+                                 </div>
+                        </div>
+                        <div *ngIf="!apiLoader && polldata.pollOn =='staff'">
+                                <div class="col-md-4 mb5" *ngFor="let list of listArr" mdTooltip="{{list.firstName}}" [mdTooltipPosition]="'above'">
+                                        <md-checkbox mdRipple="false" [(ngModel)]="list.status" [disableRipple]="true" >{{list.firstName}}</md-checkbox>
                                  </div>
                         </div>
 
