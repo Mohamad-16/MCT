@@ -476,8 +476,12 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-12 tab-content plr0" *ngIf="drawAgain">
-                            <ngx-datatable
+                        <div class="col-md-12 tab-content plr0">
+                            <div *ngIf="!drawAgain" class="rightloader-position">
+                                <span>Loading...</span>
+                                <div class="rightloader"></div>
+                            </div> 
+                            <ngx-datatable  *ngIf="drawAgain"
                                     class="material"
                                     [columnMode]="'force'"
                                     [headerHeight]="50"

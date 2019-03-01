@@ -36,12 +36,12 @@ export class AthleteService {
     }
 
     addAthleteToTeam(reqObj) {
-        var respData = CommonService.authReq('/web/api/teams/athlets');
+        var respData = CommonService.authReq('web/api/teams/athlets');
         return this.http.patch(respData.url, reqObj, { headers: respData.headers }).map(res => res.json())
     }
 
     deleteAthleteFromTeam(reqObj) {
-        var respData = CommonService.authReq('/web/api/teams/athlets');
+        var respData = CommonService.authReq('web/api/teams/athlets/delete');
         return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json())
     }
 

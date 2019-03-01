@@ -506,10 +506,7 @@ export class Event_newComponent {
     }
 
     addNewTeam(res) {
-        console.log('response teames', res);
-        res.forEach(element => {
-            this.eventData.teams.push(element);
-        });
+        this.eventData.teams = res.selectedTeams;
         this.onChangeValue();
     }
     addNewAthlete(res) {

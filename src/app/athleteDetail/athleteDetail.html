@@ -453,11 +453,11 @@
                             </div>
                         </div>
                         <div class="col-md-12 tab-content plr0">
-                            <div *ngIf="!drawAgain && loading" class="rightloader-position">
+                            <div *ngIf="!drawAgain" class="rightloader-position">
                                 <span>Loading...</span>
                                 <div class="rightloader"></div>
                             </div> 
-                            <ngx-datatable  *ngIf="drawAgain && !loading"
+                            <ngx-datatable  *ngIf="drawAgain"
                                     #myTable
                                     class="material expandable"
                                     [columnMode]="'force'"

@@ -753,26 +753,31 @@ export class AthleteDetailComponent {
     addNewTeam(res){
         this.drawAgain = false;
         this.loading = true;
-        console.log('addNewTeam', res);
-        let selectedTeams = res.selectedTeams;
-        let removedTeams  = res.removedTeams;
-        this.totalCount = res.selectedTeams.length;
+        
+        //previously selected teams should not be sent to server
+        let filteredTeams = res.selectedTeams.filter(sEachTeam => this.rows.findIndex(row => row._id==sEachTeam._id)==-1);
+        //console.log('this.rows', this.rows, filteredTeams);
         this.rows = [];
-        for(let i=0; i < selectedTeams.length; i++ ){            
-            selectedTeams[i]['setindex'] = this.rows.length;
-            this.rows.push(selectedTeams[i]);
+        for(let i=0; i < res.selectedTeams.length; i++ ){            
+            res.selectedTeams[i]['setindex'] = this.rows.length;
+            this.rows.push(res.selectedTeams[i]);
         }
-        // this.addAthleteToTeam(selectedTeams);
-        // this.deleteAthleteFromTeam(false, removedTeams);
-        this.alreadySelectedTeam = selectedTeams;
+
+        this.totalCount = this.rows.length;
+
+        this.alreadySelectedTeam = this.rows;
         this.drawAgain = true;
         this.loading = false;
-        console.log('this.rows',  this.rows);
-        
+        //add athlete to newly selected teams
+        this.addAthleteToTeam(filteredTeams);
+        //remove athlete from disselected teams
+        this.deleteAthleteFromTeam(false, res.removedTeams);        
     }
 
     //add athlete to selected teams
     addAthleteToTeam(selectedTeams) {
+        console.log('selectedTeams',  selectedTeams);
+        
         selectedTeams.forEach(team => {
             let reqObj = {
                 "teamId": team._id,
@@ -781,31 +786,40 @@ export class AthleteDetailComponent {
                 ]
               }
             this.AthleteService.addAthleteToTeam(reqObj).subscribe(res => {
-
+                console.log('add res', res);
             },  err => {
-
+                this.drawAgain = false;
+                this.rows.splice(this.rows.findIndex(row => row._id==team._id), 1);
+                this.totalCount = this.rows.length;
+                this.drawAgain = true;
             })
         });
     }
     //delete athlete from  selected teams
     deleteAthleteFromTeam(e, removedTeams) {
         console.log('removedTeams', e, removedTeams);
-        
-        // removedTeams.forEach(team => {
-        //     let reqObj = {
-        //         "teamId": team._id,
-        //         "athletsIds": [
-        //           this.athleteDetail._id
-        //         ]
-        //       }
-        //     this.AthleteService.deleteAthleteFromTeam(reqObj).subscribe(res => {
-                    // if (e) {
-                    //     this.rows.splice(e, 1);
-                    // }
-        //     },  err => {
-                
-        //     })
-        // })
+        if (e) {
+            this.drawAgain = false;
+        }
+        removedTeams.forEach(team => {
+            let reqObj = {
+                "teamId": team._id,
+                "athletsIds": [
+                  this.athleteDetail._id
+                ]
+              }
+            this.AthleteService.deleteAthleteFromTeam(reqObj).subscribe(res => {
+                console.log('remove res', res);
+                    if (e) {
+                        this.rows.splice(e, 1);
+                        this.totalCount = this.rows.length;
+                        this.drawAgain = true;
+                    }
+            },  err => {
+                this.drawAgain = true;
+                console.log('remove err', err);
+            })
+        })
     }
 
 

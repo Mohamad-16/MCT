@@ -375,14 +375,6 @@ export class StaffDetailComponent {
     }
 
     fetch(cb) {
-        // const req = new XMLHttpRequest();
-        // req.open('GET', this.metaJsonfile[this.selectedTabIndx]);
-
-        // req.onload = () => {
-        //     cb(JSON.parse(req.response));
-        // };
-
-        // req.send();
         console.log('this.selectedTabIndx', this.selectedTabIndx,  this.filterQuery);
         
         if (this.formData[this.selectedTabIndx] && this.formData[this.selectedTabIndx].length>0) {
@@ -585,32 +577,40 @@ export class StaffDetailComponent {
 
     addNewTeam(res){
         console.log('addNewTeam', res);
-        // afterDelete.push(res);
-        let selectedTeams = res.selectedTeams;
-        let removedTeams  = res.removedTeams;
-        this.totalCount = selectedTeams.length;
+        this.drawAgain = false;
+        //previously selected teams should not be sent to serve
+        let filteredTeams = res.selectedTeams.filter(sEachTeam => this.rows.findIndex(row => row._id==sEachTeam._id)==-1)
+        this.totalCount = res.selectedTeams.length;
 
         this.rows = [];
-        for(let i=0; i < selectedTeams.length; i++ ){
-            selectedTeams[i]['setindex'] = this.rows.length;
-            this.rows.push( selectedTeams[i]);
+
+        for(let i=0; i < res.selectedTeams.length; i++ ){
+            res.selectedTeams[i]['setindex'] = this.rows.length;
+            this.rows.push(res.selectedTeams[i]);
         }
-        // this.addStaffToTeam(selectedTeams);
-        // this.deleteStaffFromTeam(false, removedTeams);
+
+        this.alreadySelectedTeam = this.rows;
+        this.drawAgain = true;
+        //add athlete to newly selected teams
+        this.addStaffToTeam(filteredTeams);
+        //remove athlete from disselected teams
+        this.deleteStaffFromTeam(false, res.removedTeams);
     }
 
     //add staff to selected teams
     addStaffToTeam(selectedTeams) {
-        selectedTeams.forEach(team => {
+        selectedTeams.forEach((team,index) => {
             let reqObj = {
                 "teamId": team._id,
-                "athletsIds": [
+                "coachesIds": [
                   this.staffDetail._id
                 ]
               }
             this.staffService.addStaffToTeam(reqObj).subscribe(res => {
 
             },  err => {
+                this.rows.splice(this.rows.findIndex(row => row._id==team._id), 1);
+                console.log('rows',this.rows);
 
             })
         });
@@ -618,22 +618,26 @@ export class StaffDetailComponent {
     //delete athlete from  selected teams
     deleteStaffFromTeam(e, removedTeams) {
         console.log('removedTeams', e, removedTeams);
-        
-        // removedTeams.forEach(team => {
-        //     let reqObj = {
-        //         "teamId": team._id,
-        //         "athletsIds": [
-        //           this.athleteDetail._id
-        //         ]
-        //       }
-        //     this.staffService.deleteStaffFromTeam(reqObj).subscribe(res => {
-                    // if (e) {
-                    //     this.rows.splice(e, 1);
-                    // }
-        //     },  err => {
-                
-        //     })
-        // })
+        if (e) {
+            this.drawAgain=false;
+        }
+        removedTeams.forEach(team => {
+            let reqObj = {
+                "teamId": team._id,
+                "coachesIds": [
+                  this.staffDetail._id
+                ]
+              }
+            this.staffService.deleteStaffFromTeam(reqObj).subscribe(res => {
+                if (e) {
+                    this.rows.splice(e, 1);
+                    console.log('rows',this.rows);
+                    this.drawAgain = true;
+                }
+            },  err => {
+                this.drawAgain = true;
+            })
+        })
     }
 
     resetPass(){
