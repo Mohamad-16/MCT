@@ -476,8 +476,12 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-12 tab-content plr0" *ngIf="drawAgain">
-                            <ngx-datatable
+                        <div class="col-md-12 tab-content plr0">
+                            <div *ngIf="!drawAgain" class="rightloader-position">
+                                <span>Loading...</span>
+                                <div class="rightloader"></div>
+                            </div> 
+                            <ngx-datatable  *ngIf="drawAgain"
                                     class="material"
                                     [columnMode]="'force'"
                                     [headerHeight]="50"
@@ -493,7 +497,7 @@
                                 <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList" [resizeable]="false" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)" >
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'deleteAction'">
                                         <div class="dlteIcon" aria-hidden="true">
-                                            <confirmDelete (emitFun)="deleteAction($event, res)" [arrIndex]="row['setindex']">
+                                            <confirmDelete (emitFun)="deleteStaffFromTeam($event, [row])" [arrIndex]="row['setindex']">
                                                 <span class="micondelete"></span>
                                             </confirmDelete>
                                         </div>
