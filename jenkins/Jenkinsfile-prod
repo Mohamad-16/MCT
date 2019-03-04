@@ -79,7 +79,7 @@ pipeline {
                           <p>Check the build at "<a href="${env.BUILD_URL}">${env.JOB_NAME} [${
                         env.BUILD_NUMBER
                     }]</a>"</p>""",
-                    to: "karthick@hakunamatata.in,siranjeevi@hakunamatata.in,mohamed.a@hakunamatata.in,naveenraju@hakunamatata.in"
+                    to: "hariharan@hakunamatata.in","naveenraju@hakunamatata.in,karthick@hakunamatata.in,siranjeevi@hakunamatata.in,mohamed.a@hakunamatata.in"
             )
         }
     }
