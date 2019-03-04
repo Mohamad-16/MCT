@@ -609,8 +609,12 @@ export class StaffDetailComponent {
             this.staffService.addStaffToTeam(reqObj).subscribe(res => {
 
             },  err => {
+                console.log('add err', err);
+                
+                this.drawAgain = false;
                 this.rows.splice(this.rows.findIndex(row => row._id==team._id), 1);
-                console.log('rows',this.rows);
+                this.totalCount = this.rows.length;
+                this.drawAgain = true;
 
             })
         });
@@ -618,7 +622,7 @@ export class StaffDetailComponent {
     //delete athlete from  selected teams
     deleteStaffFromTeam(e, removedTeams) {
         console.log('removedTeams', e, removedTeams);
-        if (e) {
+        if (typeof e=="number") {
             this.drawAgain=false;
         }
         removedTeams.forEach(team => {
@@ -629,7 +633,7 @@ export class StaffDetailComponent {
                 ]
               }
             this.staffService.deleteStaffFromTeam(reqObj).subscribe(res => {
-                if (e) {
+                if (typeof e=="number") {
                     this.rows.splice(e, 1);
                     console.log('rows',this.rows);
                     this.drawAgain = true;
