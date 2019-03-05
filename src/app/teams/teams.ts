@@ -101,11 +101,12 @@ export class TeamComponent {
                 width: 10,
                 dynamicClass: 'width60px'
             },
-            {
-                label: 'ID',
-                key: '_id',
-                width: 30
-            }, {
+            // {
+            //     label: 'ID',
+            //     key: '_id',
+            //     width: 30
+            // },
+             {
                 label: 'Team Name',
                 key: 'name'
             },

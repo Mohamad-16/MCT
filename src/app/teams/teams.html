@@ -46,9 +46,9 @@
                             [resizeable]="false" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)">
                             <ng-template let-row="row" let-value="value" ngx-datatable-cell-template>
                                 <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
-                                    <span *ngIf="list.key != '_id' && list.key != 'location'">{{row[list.key]}}</span>
-                                    <span *ngIf="list.key != '_id' && list.key == 'location'">{{row[list.key][0].name}}</span>
-                                    <span *ngIf="list.key == '_id'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>
+                                    <span *ngIf="list.key != 'name' && list.key != 'location'">{{row[list.key]}}</span>
+                                    <span *ngIf="list.key != 'name' && list.key == 'location'">{{row[list.key][0].name}}</span>
+                                    <span *ngIf="list.key == 'name'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>
                                 </div>
                             </ng-template>
                         </ngx-datatable-column>

@@ -1,4 +1,5 @@
 
+
 <div class="myChreesTribContainer">
     <div class="atheleteContainer">
         <div class="row mlr0">
@@ -184,10 +185,10 @@
 
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key != 'activeInactive' &&  list.key != 'status' &&  list.key != 'formStatus'" >
                         <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
-                                <span *ngIf="list.key != '_id' && list.key != 'location'">{{row[list.key]}}</span>
-                                <span *ngIf="list.key == '_id' && list.key != 'location'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>
+                                <span *ngIf="list.key != 'firstName' && list.key != 'location'">{{row[list.key]}}</span>
+                                <span *ngIf="list.key == 'firstName' && list.key != 'location'" class="link-click" (click)="viewDetail(row)"><p *ngIf="selectedTabIndx =='5'"></p><p *ngIf="selectedTabIndx !='5'">{{row[list.key]}}</p></span>
                                 <span *ngIf="list.key == 'location'">{{row.prefLocationId[0].name}}</span>
-                                <span *ngIf="list.key == 'coach.firstName'">{{row[list.key]}}</span>
+                                <!-- <span *ngIf="list.key == 'firstName' && selectedIndex =='5'">{{row|json}}</span> -->
                         </div>
                     </ng-template>
                 </ngx-datatable-column>

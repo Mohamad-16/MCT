@@ -19,11 +19,12 @@
         <option *ngFor="let location of locations" [value]="location.id">{{location.name}}</option>
       </select>
     </div>
-    <div class="search-bar" fxFlex>
+    <div class="search-bar" fxFlex style="margin: 0 20%">
       <!-- <form class="search-form" fxShow="false" fxShow.gt-xs>
         <md-icon>search</md-icon>
         <input type="text" placeholder="Search for athletes, coaches, events" autofocus="true" />
       </form> -->
+      {{clubName}}
     </div>
     <button (click)="openNotifi(endTab)" md-icon-button class="ml-xs overflow-visible">
       <md-icon>notifications</md-icon>

@@ -493,7 +493,7 @@
                                     </ng-template>
                                 </ngx-datatable-row-detail>
 
-                                <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList" [resizeable]="false" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)" >
+                                <ngx-datatable-column name="{{list?.label}}" [width]="list?.width ? list?.width : 100" *ngFor="let list of columnList" [resizeable]="false" [cellClass]="setDynamicClass(list?.dynamicClass)" [headerClass]="setDynamicClass(list?.dynamicClass)" >
 
                                     <ng-template let-row="row" let-expanded="expanded" ngx-datatable-cell-template *ngIf="list?.key == 'expandRow'">
                                         <div
@@ -510,9 +510,9 @@
                                                 </confirmDelete>
                                         </div>
                                     </ng-template>
-                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key != 'deleteAction' &&  list.key != 'status'">
-                                        <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'" class="{{row[list.key]}}">
-                                            <span *ngIf="list.key == 'id'">
+                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key != 'deleteAction' &&  list?.key != 'status'">
+                                        <div mdTooltip="{{row[list?.key]}}" [mdTooltipPosition]="'above'" class="{{row[list?.key]}}">
+                                            <span *ngIf="list?.key == 'id'">
                                                   <span *ngIf="toEnableEditLink.indexOf(this.selectedTabIndx) == -1" >
                                                       {{row[list.key]}}
                                                   </span>
@@ -520,13 +520,13 @@
                                                 {{row[list.key]}}
                                             </span>
                                             </span>
-                                            <span *ngIf="list.key != 'id'">
+                                            <span *ngIf="list?.key != 'id'">
                                                     {{row[list.key]}}
                                             </span>
                                         </div>
                                     </ng-template>
-                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key == 'status'">
-                                        <div  class="status-clr {{row[list.key]}}">
+                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'status'">
+                                        <div  class="status-clr {{row[list?.key]}}">
                                             {{row[list.key]}}
                                         </div>
                                     </ng-template>

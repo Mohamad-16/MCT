@@ -51,6 +51,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   tabMode:string = 'chat';
   notificationList: any = [];
   loginUser :any;
+  clubName:any;
   filterQuery = {
     "searchKey": "",
     "sort": [
@@ -65,6 +66,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   constructor(private TeamService:TeamService,private modalService: BsModalService,private router: Router, public menuItems: MenuItems, public location: Location, public translate: TranslateService,
               public locationService : LocationService, public locationRefreshService: LocationRefreshService, public chatRefreshService: ChatRefreshService, private SettingService: SettingService) {
                 this.loginUser = JSON.parse(localStorage.getItem('profile'));
+                this.clubName = localStorage.getItem('clubName');
     this.getTeamList();
     const browserLang: string = translate.getBrowserLang();
        this.tempMenuArr = [];

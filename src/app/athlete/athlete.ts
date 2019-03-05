@@ -111,11 +111,11 @@ export class AthleteComponent {
                 width: 30,
                 dynamicClass: 'width60px'
             },
-            {
-                label: 'ID',
-                key: '_id',
-                width: 40
-            },
+            // {
+            //     label: 'ID',
+            //     key: '_id',
+            //     width: 40
+            // },
             {
                 label: 'Name',
                 key: 'firstName'
@@ -300,11 +300,11 @@ export class AthleteComponent {
                     width: 10,
                     dynamicClass: 'width60px'
                 },
-                {
-                    label: 'ID',
-                    key: '_id',
-                    width: 40
-                },
+                // {
+                //     label: 'ID',
+                //     key: '_id',
+                //     width: 40
+                // },
                 {
                     label: 'Name',
                     key: 'athlete[0].firstName'
@@ -342,11 +342,11 @@ export class AthleteComponent {
                     width: 30,
                     dynamicClass: 'width60px'
                 },
-                {
-                    label: 'ID',
-                    key: '_id',
-                    width: 40
-                },
+                // {
+                //     label: 'ID',
+                //     key: '_id',
+                //     width: 40
+                // },
                 {
                     label: 'Name',
                     key: 'firstName'
@@ -401,11 +401,11 @@ export class AthleteComponent {
                     width: 30,
                     dynamicClass: 'width60px'
                 },
-                {
-                    label: 'ID',
-                    key: '_id',
-                    width: 40
-                },
+                // {
+                //     label: 'ID',
+                //     key: '_id',
+                //     width: 40
+                // },
                 {
                     label: 'Name',
                     key: 'athlete[0].firstName'

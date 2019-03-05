@@ -198,12 +198,12 @@ export class SettingComponent {
 
         this.metaJsonfile = [
             'getLocationList',
-            'getDocumentList',
-            'getMusicList',
+            'getCalenderSetting',
             'getClubInformation',
-            /* Modified */
+            'getDocumentList',
             'getLinksList',
-            'getCalenderSetting'
+            'getMusicList',
+            /* Modified */
         ];
         // console.log(this.metaJsonfile);
         this.filterQuery = {

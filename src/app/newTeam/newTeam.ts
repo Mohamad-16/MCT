@@ -101,11 +101,11 @@ export class NewTeamComponent {
                         width: 10,
                         dynamicClass: 'width60px'
                     },
-                    {
-                        label: 'ID',
-                        key: '_id',
-                        width: 40
-                    },
+                    // {
+                    //     label: 'ID',
+                    //     key: '_id',
+                    //     width: 40
+                    // },
                     {
                         label: 'Name',
                         key: 'firstName'
@@ -125,11 +125,12 @@ export class NewTeamComponent {
                         width: 10,
                         dynamicClass: 'width60px'
                     },
-                    {
-                        label: 'ID',
-                        key: '_id',
-                        width: 30
-                    }, {
+                    // {
+                    //     label: 'ID',
+                    //     key: '_id',
+                    //     width: 30
+                    // },
+                     {
                         label: 'Name',
                         key: 'firstName'
                     },
@@ -148,11 +149,12 @@ export class NewTeamComponent {
                         width: 10,
                         dynamicClass: 'width60px'
                     },
+                    // {
+                    //     label: 'ID',
+                    //     key: 'id',
+                    //     width: 30
+                    // },
                     {
-                        label: 'ID',
-                        key: 'id',
-                        width: 30
-                    }, {
                         label: 'Date',
                         key: 'date'
                     },

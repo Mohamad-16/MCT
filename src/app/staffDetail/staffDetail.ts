@@ -80,11 +80,11 @@ export class StaffDetailComponent {
                             key:'setindex',
                             width : 5
                         },
-                        {
-                            label: 'ID',
-                            key:'id',
-                            width : 30
-                        },
+                        // {
+                        //     label: 'ID',
+                        //     key:'id',
+                        //     width : 30
+                        // },
                         {
                             label: 'From',
                             key:'fDte'
@@ -123,11 +123,12 @@ export class StaffDetailComponent {
                             width : 10,
                             dynamicClass : 'width60px'
                         },
+                        // {
+                        //     label: 'ID',
+                        //     key:'id',
+                        //     width : 30
+                        // }, 
                         {
-                            label: 'ID',
-                            key:'id',
-                            width : 30
-                        }, {
                             label: 'Team Name',
                             key:'name'
                         },
@@ -146,11 +147,12 @@ export class StaffDetailComponent {
                             width : 10,
                             dynamicClass : 'width60px'
                         },
-                        {
-                            label: 'ID',
-                            key:'id',
-                            width : 30
-                        }, {
+                        // {
+                        //     label: 'ID',
+                        //     key:'id',
+                        //     width : 30
+                        // },
+                         {
                             label: 'Class Name',
                             key:'name'
                         },
@@ -169,11 +171,11 @@ export class StaffDetailComponent {
                             width : 5,
                             dynamicClass : 'width60px'
                         },
-                        {
-                            label: 'ID',
-                            key:'id',
-                            width : 30
-                        },
+                        // {
+                        //     label: 'ID',
+                        //     key:'id',
+                        //     width : 30
+                        // },
                         {
                             label: 'Date',
                             key:'dte'
@@ -200,11 +202,11 @@ export class StaffDetailComponent {
                             width : 5,
                             dynamicClass : 'width60px'
                         },
-                        {
-                            label: 'ID',
-                            key:'id',
-                            width : 30
-                        },
+                        // {
+                        //     label: 'ID',
+                        //     key:'id',
+                        //     width : 30
+                        // },
                         {
                             label: 'From',
                             key:'fDte'

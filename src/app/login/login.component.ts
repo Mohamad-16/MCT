@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { FormBuilder, FormGroup, Validators, FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MapService } from '../services/errMapServices/errMapService';
 import { loginService } from '../services/login.service';
+import { SettingService } from '../services/settingService';
 import { MESSAGES } from "../services/messages/messages.services";
 import { REGEX } from "../services/regx.service";
 import { ToastsManager } from 'ng2-toastr';
@@ -28,7 +29,7 @@ export class LoginComponent {
         status: false
     }
 
-    constructor(public ErrorshowService : ErrorshowService ,public toastr: ToastsManager, vcr: ViewContainerRef, private fb: FormBuilder, private router: Router, public loginService: loginService) {
+    constructor(public SettingService:SettingService,public ErrorshowService : ErrorshowService ,public toastr: ToastsManager, vcr: ViewContainerRef, private fb: FormBuilder, private router: Router, public loginService: loginService) {
         this.errorMap = new MapService();
         this.toastr.setRootViewContainerRef(vcr);
     }
@@ -89,6 +90,15 @@ export class LoginComponent {
                     if (data.statusCode == '200') {
                         localStorage.setItem('authorization',data.result.jwtToken);
                         localStorage.setItem('profile',JSON.stringify(data.result));
+                        this.SettingService.getClubInformation().subscribe(
+                            datas=>{
+                               localStorage.setItem('clubName',datas.result.clubName);
+                            },
+                            err=>{
+
+                            }
+                        )
+                      
                         // this.toastr.success(data.statusMessage);
                         if(data.result.needToChangePassword) {
                             this.router.navigate(['/changePassword']);

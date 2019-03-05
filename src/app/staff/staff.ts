@@ -89,11 +89,11 @@ export class StaffComponent {
                         width: 30,
                         dynamicClass: 'width60px'
                     },
-                    {
-                        label: 'ID',
-                        key: '_id',
-                        width: 40
-                    },
+                    // {
+                    //     label: 'ID',
+                    //     key: '_id',
+                    //     width: 40
+                    // },
                     {
                         label: 'Name',
                         key: 'firstName'
@@ -122,11 +122,11 @@ export class StaffComponent {
                         width: 30,
                         dynamicClass: 'width60px'
                     },
-                    {
-                        label: 'ID',
-                        key: '_id',
-                        width: 40
-                    },
+                    // {
+                    //     label: 'ID',
+                    //     key: '_id',
+                    //     width: 40
+                    // },
                     {
                         label: 'Name',
                         key: 'firstName'
@@ -290,14 +290,14 @@ export class StaffComponent {
                     width: 30,
                     dynamicClass: 'width60px'
                 },
-                {
-                    label: 'ID',
-                    key: '_id',
-                    width: 40
-                },
+                // {
+                //     label: 'ID',
+                //     key: '_id',
+                //     width: 40
+                // },
                 {
                     label: 'Name',
-                    key: 'coach[0].firstName'
+                    key: 'firstName'
                 },
                 {
                     label: 'Description',
@@ -331,11 +331,11 @@ export class StaffComponent {
                     width: 30,
                     dynamicClass: 'width60px'
                 },
-                {
-                    label: 'ID',
-                    key: '_id',
-                    width: 40
-                },
+                // {
+                //     label: 'ID',
+                //     key: '_id',
+                //     width: 40
+                // },
                 {
                     label: 'Name',
                     key: 'firstName'
