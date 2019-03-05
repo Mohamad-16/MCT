@@ -197,8 +197,10 @@ export class NewTeamComponent {
                 this.teamdata.name = data.result.name;
                 this.teamdata.maxAthelte = data.result.maxAthlets;
                 this.teamdata.maxCoach = data.result.maxCoaches;
-                this.teamdata.location = data.result.location.id;
+                this.teamdata.location = data.result.location[0].id;
                 this.teamdata.floor = data.result.floor.id;
+                this.athleteListArr = data.result.athlets;
+                this.coachListArr = data.result.coaches;
             },
             err => {
                 let showerror = JSON.parse(err._body);

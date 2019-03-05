@@ -9,8 +9,10 @@ import {MdSnackBar} from '@angular/material';
 import * as $ from 'jquery';
 import {Location} from '@angular/common';
 import { SettingService } from '../services/settingService';
+import { StaffService } from '../services/staffService';
 import {  ToastsManager } from 'ng2-toastr'
 import { from } from 'rxjs/observable/from';
+import * as _ from 'underscore';
 
 @Component({
     selector : 'staffDetail',
@@ -51,10 +53,13 @@ export class StaffDetailComponent {
     coachLevel : string = 'coach';
     headerLabel : string = 'Coach ID';
     toEnableEditLink : any = [0 , 3];
+    alreadySelectedTeam: any = [];
+    formData: any = [];
+    loading: boolean = false;
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
     contractFiles : any = [];
-    constructor( private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar,private _location: Location, private SettingService: SettingService, private toastr: ToastsManager){
+    constructor( private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar,private _location: Location, private SettingService: SettingService, private toastr: ToastsManager, private staffService: StaffService){
         this.errorMap = new MapService();
 
     }
@@ -232,10 +237,19 @@ export class StaffDetailComponent {
                 }
             ];
             this.metaJsonfile = [
-                'assets/data/staffDetail/teams.json',
-                'assets/data/staffDetail/classes.json',
+                'getTeamList',
+                'getCalenderList',
                 'assets/data/staffDetail/upcomingEvents.json',
                 'assets/data/staffDetail/absenceRequest.json'
+            ];
+
+            this.formData = [
+                'getTeamList',
+                'getCalenderList',
+                '',
+                'getCalenderList',
+                'getAthletList',
+                'getInjuryReport'
             ];
         }
         this.getInitialData();
@@ -245,11 +259,11 @@ export class StaffDetailComponent {
     }
 
     getInitialData(){
-        this.getAtheleteDetail();
+        this.getStaffDetail();
         this.staffDetailTabChange();
     }
 
-    getAtheleteDetail(){
+    getStaffDetail(){
         let staffDet = JSON.parse(localStorage.getItem('currentData'));
         this.staffDetail = {
             "_id" : staffDet._id,
@@ -297,7 +311,10 @@ export class StaffDetailComponent {
         this.filterQuery= {
             "index": 0,
             "limit": 10,
-            "filters":[]
+            "filters": {
+                type: "VALUE",
+                valueFilters: []
+            }
         };
         this.getColumnList();
         this.getMoreRecords(init);
@@ -330,7 +347,7 @@ export class StaffDetailComponent {
             //  console.log('totalCount', this.totalCount);
             for (let i = start; i < end; i++) {
                 if(data[i]){
-                    data[i]['setindex'] = i+1;
+                    data[i]['setindex'] = rows.length;
                     rows[i] = data[i];
                 }
             }
@@ -347,7 +364,9 @@ export class StaffDetailComponent {
         this.filterQuery= {
             "index": 0,
             "limit": 10,
-            "filters":[]
+            "filters": {
+                valueFilters: []
+            }
         };
         this.getAthleteList();
         //this.onChangeValue();
@@ -358,14 +377,61 @@ export class StaffDetailComponent {
     }
 
     fetch(cb) {
-        const req = new XMLHttpRequest();
-        req.open('GET', this.metaJsonfile[this.selectedTabIndx]);
-
-        req.onload = () => {
-            cb(JSON.parse(req.response));
-        };
-
-        req.send();
+        console.log('this.selectedTabIndx', this.selectedTabIndx,  this.filterQuery);
+        
+        if (this.formData[this.selectedTabIndx] && this.formData[this.selectedTabIndx].length>0) {
+            if (this.selectedTabIndx==1) {
+                let filter = {
+                    key: "coaches._id",
+                    value: this.staffDetail._id
+                }
+                this.filterQuery.filters.valueFilters.push(filter);
+            } else if(this.selectedTabIndx==5 || this.selectedTabIndx==6){
+                let filter = {
+                    key: "coaches._id",
+                    value: this.staffDetail._id
+                }
+                this.filterQuery.filters.valueFilters.push(filter);
+            } else {
+                let filter = {
+                    key: "coaches._id",
+                    value: this.staffDetail._id
+                }
+                this.filterQuery.filters.valueFilters.push(filter);
+            }
+            // if (this.selectedTabIndx==4) {
+            //     let today = new Date();
+            //     this.filterQuery.filters.rangeFilter = [
+            //         {
+            //             key: 'activeDates',
+            //             value: {
+            //                 from: moment(),
+            //                 to: moment().add(7, 'days')
+            //             }
+            //         }
+            //     ];
+            //     this.filterQuery.filters.type="BOTH";
+            // }
+            if (this.selectedTabIndx==2) {
+                let filter = {
+                    key: "type.name",
+                    value: "Class"
+                }
+                this.filterQuery.filters.valueFilters.push(filter);
+            }
+            console.log('this.metaJsonfile[this.selectedTabIndx]', this.metaJsonfile[this.selectedTabIndx]);
+            
+            this.staffService[this.metaJsonfile[this.selectedTabIndx]](this.filterQuery).subscribe(res => {
+                console.log('err', res);
+                _.isArray(res.result)? cb(res.result): cb(res.result.data);
+            },  err => {
+                console.log('err', err);
+                
+            })
+        } else {
+            this.loading=false;
+            cb([])
+        }
 
     };
 
@@ -513,15 +579,71 @@ export class StaffDetailComponent {
 
     addNewTeam(res){
         console.log('addNewTeam', res);
-        var afterDelete =  JSON.parse(JSON.stringify(this.rows));
-        console.log('afterDelete' , afterDelete);
-        // afterDelete.push(res);
-        this.totalCount = res.length;
+        this.drawAgain = false;
+        //previously selected teams should not be sent to serve
+        let filteredTeams = res.selectedTeams.filter(sEachTeam => this.rows.findIndex(row => row._id==sEachTeam._id)==-1)
+        this.totalCount = res.selectedTeams.length;
+
         this.rows = [];
-        for(let i=0; i < res.length; i++ ){
-            res[i]['setindex'] = i+1;
-            this.rows.push( res[i]);
+
+        for(let i=0; i < res.selectedTeams.length; i++ ){
+            res.selectedTeams[i]['setindex'] = this.rows.length;
+            this.rows.push(res.selectedTeams[i]);
         }
+
+        this.alreadySelectedTeam = this.rows;
+        this.drawAgain = true;
+        //add athlete to newly selected teams
+        this.addStaffToTeam(filteredTeams);
+        //remove athlete from disselected teams
+        this.deleteStaffFromTeam(false, res.removedTeams);
+    }
+
+    //add staff to selected teams
+    addStaffToTeam(selectedTeams) {
+        selectedTeams.forEach((team,index) => {
+            let reqObj = {
+                "teamId": team._id,
+                "coachesIds": [
+                  this.staffDetail._id
+                ]
+              }
+            this.staffService.addStaffToTeam(reqObj).subscribe(res => {
+
+            },  err => {
+                console.log('add err', err);
+                
+                this.drawAgain = false;
+                this.rows.splice(this.rows.findIndex(row => row._id==team._id), 1);
+                this.totalCount = this.rows.length;
+                this.drawAgain = true;
+
+            })
+        });
+    }
+    //delete athlete from  selected teams
+    deleteStaffFromTeam(e, removedTeams) {
+        console.log('removedTeams', e, removedTeams);
+        if (typeof e=="number") {
+            this.drawAgain=false;
+        }
+        removedTeams.forEach(team => {
+            let reqObj = {
+                "teamId": team._id,
+                "coachesIds": [
+                  this.staffDetail._id
+                ]
+              }
+            this.staffService.deleteStaffFromTeam(reqObj).subscribe(res => {
+                if (typeof e=="number") {
+                    this.rows.splice(e, 1);
+                    console.log('rows',this.rows);
+                    this.drawAgain = true;
+                }
+            },  err => {
+                this.drawAgain = true;
+            })
+        })
     }
 
     resetPass(){

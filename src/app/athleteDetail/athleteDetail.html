@@ -453,11 +453,11 @@
                             </div>
                         </div>
                         <div class="col-md-12 tab-content plr0">
-                            <div *ngIf="!drawAgain && loading" class="rightloader-position">
+                            <div *ngIf="!drawAgain" class="rightloader-position">
                                 <span>Loading...</span>
                                 <div class="rightloader"></div>
                             </div> 
-                            <ngx-datatable  *ngIf="drawAgain && !loading"
+                            <ngx-datatable  *ngIf="drawAgain"
                                     #myTable
                                     class="material expandable"
                                     [columnMode]="'force'"
@@ -505,7 +505,7 @@
                                     </ng-template>
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'deleteAction'">
                                         <div class="dlteIcon" aria-hidden="true">
-                                                <confirmDelete (emitFun)="deleteAction($event, res)" [arrIndex]="row['setindex']">
+                                                <confirmDelete (emitFun)="deleteAthleteFromTeam($event, [row])" [arrIndex]="row['setindex']">
                                                     <span class="micondelete"></span>
                                                 </confirmDelete>
                                         </div>
