@@ -133,7 +133,7 @@ export class NewAllergyReport{
             age = age - 1;
         }
         console.log('calculateAge', age)
-        // this.athleteDetail.age = age;
+        // this.athleteDetail.age = Math.ceil(age);;
     }
 
 

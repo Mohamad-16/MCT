@@ -59,6 +59,7 @@ export class AthleteDetailComponent {
     loading: boolean = false;
     alreadySelectedTeam: any = [];
     @ViewChild('myTable') table: any;
+    listLoader: boolean = false;
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
 
@@ -345,7 +346,7 @@ export class AthleteDetailComponent {
             "userStatus" : "active",
             "contact" : athleteDetail.contact,
             "dob" : athleteDetail.dob,
-            "age" : athleteDetail.age,
+            "age" : Math.ceil(athleteDetail.age),
             "email" : athleteDetail.email,
             "addressLine1" : athleteDetail.addressLine1,
             "addressLine2" : athleteDetail.addressLine2,
@@ -574,6 +575,7 @@ export class AthleteDetailComponent {
 
     };
     changeStatusTrue(event,list){
+        this.listLoader = true;
         console.log('event',event,list);
          let req= {
             "userId": this.param.athleteId,
@@ -581,13 +583,17 @@ export class AthleteDetailComponent {
           }
           this.SettingService.approveorreject(req).subscribe(
               data=>{
-                  this.toastr.success(data.result);
+                this.listLoader = false;
+                this.ErrorshowService.showRespMesg(data);
+                this.backFun();
               },
               err=>{
-
+                this.listLoader = false;
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
               });
     }
     changeStatusFalse(event,list){
+        this.listLoader = true
         console.log('event',event,list);
          let req= {
             "userId": this.param.athleteId,
@@ -595,10 +601,13 @@ export class AthleteDetailComponent {
           }
           this.SettingService.approveorreject(req).subscribe(
               data=>{
-                  this.toastr.success(data.result);
+                this.listLoader = false;
+                this.ErrorshowService.showRespMesg(data);
+                this.backFun();
               },
               err=>{
-
+                this.listLoader = false;
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
               });
     }
 
@@ -622,10 +631,11 @@ export class AthleteDetailComponent {
           }
           this.SettingService.approveorreject(req).subscribe(
               data=>{
-                  this.toastr.success(data.messages);
+                this.ErrorshowService.showRespMesg(data);
+                
               },
               err=>{
-
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));  
               });
 
 
@@ -657,7 +667,7 @@ export class AthleteDetailComponent {
             this.onChangeValue();
         }
         console.log('calculateAge', age)
-        this.athleteDetail.age = age;
+        this.athleteDetail.age = Math.ceil(age);
 
     }
 

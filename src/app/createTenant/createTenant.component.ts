@@ -86,21 +86,19 @@ export class CreateTenantComponent implements OnInit {
               data => {
                 if (data.statusCode == '200' || data.statusCode=='201') {
                     localStorage.clear();
-                    this.toastr.success(data.statusMessage);
+                    this.ErrorshowService.showRespMesg(data);
                     this.isTenentCreated=true;
                     this.adminContact = this.createTenant.adminContact;
                     //this.router.navigate(['/home']);
                   }
               },
               err => {
-                let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror);
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
               },
             );
           }
         },err=>{
-          let showerror = JSON.parse(err._body);
-          this.ErrorshowService.Showerror(showerror);
+          this.ErrorshowService.showRespMesg(JSON.parse(err._body));
         }
       );
 
@@ -121,11 +119,10 @@ export class CreateTenantComponent implements OnInit {
       };
       
       this.loginService.verfifyOtp(reqObj).subscribe(data => {
-        this.toastr.success(data.result);
+        this.ErrorshowService.showRespMesg(data);
         this.router.navigate(['/login']);
       }, err => {
-        let showerror = JSON.parse(err._body);
-        this.ErrorshowService.Showerror(showerror);
+        this.ErrorshowService.showRespMesg(JSON.parse(err._body));
       })
     }
   }
@@ -138,10 +135,9 @@ export class CreateTenantComponent implements OnInit {
     };
 
     this.loginService.resendVerification(reqObj).subscribe(data => {
-      this.toastr.success(data.result);
+      this.ErrorshowService.showRespMesg(data);
     }, err => {
-      let showerror = JSON.parse(err._body);
-      this.ErrorshowService.Showerror(showerror);
+      this.ErrorshowService.showRespMesg(JSON.parse(err._body));
     })
     setTimeout(() => {
       this.sendOtpProcessing=false;

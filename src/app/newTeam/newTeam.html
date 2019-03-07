@@ -1,22 +1,32 @@
 <div class="myChreesTribContainer">
-    <div class="row mlr15 mt15">
+    <div class="row mlr0" *ngIf="editLoader">
+        <div class="loading-data">Loading&#8230;</div>
+    </div>
+    <div class="row mlr15 mt15" *ngIf="!editLoader">
         <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb5" [routerLink]="['/Teams']">Back</button>
     </div>
     <div class="row mlr15 mtb15" >
         <div class="col-md-10 athletedetailContainerr box-shadow-details bg-fff-8">
-            <div class="row bg-header-detail brdr-btm-black-1 ptb15" >
+            <div class="row bg-header-detail brdr-btm-black-1 ptb15">
                 <div class="col-md-12 athlete-label font-w-500 font-15 clr-blck-opcty7">
                     <span>Team Detail</span>
                     <ul class="pull-right mb0">
-                        <li class="dis-inline-blk pr15"><button class=" font-13 plr40 ptb5 clr-fff brdr-0 brdr-rds-15 btn-approve" (click)="copyEmailId()">Copy Team Emails</button></li>
+                        <li class="dis-inline-blk pr15"><button
+                                class=" font-13 plr40 ptb5 clr-fff brdr-0 brdr-rds-15 btn-approve"
+                                (click)="copyEmailId()">Copy Team Emails</button></li>
                         <li class="dis-inline-blk pr15" *ngIf="editOrNew=='edit'">
                             <confirmDelete (emitFun)="deleteTeam($event, res)">
-                                <button class=" font-13 btn-reject plr40 brdr-rds-15 clr-fff ptb5 brdr-0">Delete</button>
+                                <button
+                                    class=" font-13 btn-reject plr40 brdr-rds-15 clr-fff ptb5 brdr-0">Delete</button>
                             </confirmDelete>
                         </li>
-                        <li class="dis-inline-blk pr15"><button class="btn-gen font-13 plr40 ptb5 btn-basic brdr-rds-15 btn-noclr" (click)="cancelFun()">Cancel</button></li>
-                    <li class="dis-inline-blk"><button class=" font-13 btn-primaryClr btn-basic plr40 ptb5" (click)="saveTeam()" *ngIf="!param.teamlId" >save</button></li>
-                        <li class="dis-inline-blk"><button class=" font-13 btn-primaryClr btn-basic plr40 ptb5" (click)="updateTeam()" *ngIf="param.teamlId">Update</button></li>
+                        <li class="dis-inline-blk pr15"><button
+                                class="btn-gen font-13 plr40 ptb5 btn-basic brdr-rds-15 btn-noclr"
+                                (click)="cancelFun()">Cancel</button></li>
+                        <li class="dis-inline-blk"><button class=" font-13 btn-primaryClr btn-basic plr40 ptb5"
+                                (click)="saveTeam()" *ngIf="!param.teamlId">save</button></li>
+                        <li class="dis-inline-blk"><button class=" font-13 btn-primaryClr btn-basic plr40 ptb5"
+                                (click)="updateTeam()" *ngIf="param.teamlId">Update</button></li>
                     </ul>
                 </div>
             </div>
@@ -26,22 +36,27 @@
                         <div class="col-md-4 ">
                             <div class="form-group">
                                 <label>Name</label>
-                                <input type="text" [(ngModel)]="teamdata.name"  class="form-control dark_input" />
-                                <span class="text-danger" *ngIf="errorMap.get('teamName')!=null">{{errorMap.get('teamName')}}</span>
+                                <input type="text" [(ngModel)]="teamdata.name" class="form-control dark_input" />
+                                <span class="text-danger"
+                                    *ngIf="errorMap.get('teamName')!=null">{{errorMap.get('teamName')}}</span>
                             </div>
                         </div>
                         <div class="col-md-2 ">
                             <div class="form-group">
                                 <label>Maximum athlete</label>
-                                <input type="text" [(ngModel)]="teamdata.maxAthelte"  class="form-control dark_input width-100-px" />
-                                <span class="text-danger" *ngIf="errorMap.get('maxAthelte')!=null">{{errorMap.get('maxAthelte')}}</span>
+                                <input type="text" [(ngModel)]="teamdata.maxAthelte"
+                                    class="form-control dark_input width-100-px" />
+                                <span class="text-danger"
+                                    *ngIf="errorMap.get('maxAthelte')!=null">{{errorMap.get('maxAthelte')}}</span>
                             </div>
                         </div>
                         <div class="col-md-2 ">
                             <div class="form-group">
                                 <label>Maximum coach</label>
-                                <input type="text" [(ngModel)]="teamdata.maxCoach"  class="form-control dark_input width-100-px" />
-                                <span class="text-danger" *ngIf="errorMap.get('maxCoach')!=null">{{errorMap.get('maxCoach')}}</span>
+                                <input type="text" [(ngModel)]="teamdata.maxCoach"
+                                    class="form-control dark_input width-100-px" />
+                                <span class="text-danger"
+                                    *ngIf="errorMap.get('maxCoach')!=null">{{errorMap.get('maxCoach')}}</span>
                             </div>
                         </div>
                     </div>
@@ -49,12 +64,15 @@
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label>Location</label>
-                                <select class="form-control" [(ngModel)]="teamdata.location" (change)="floorList($event.target.value)">
+                                <select class="form-control" [(ngModel)]="teamdata.location"
+                                    (change)="floorList($event.target.value)">
 
                                     <option value="''" selected>Select a location</option>
-                                    <option *ngFor="let lList of locationListArr" [value]="lList.id" >{{lList.name}}</option>
+                                    <option *ngFor="let lList of locationListArr" [value]="lList.id">{{lList.name}}
+                                    </option>
                                 </select>
-                                <span class="text-danger" *ngIf="errorMap.get('teamLocation')!=null">{{errorMap.get('teamLocation')}}</span>
+                                <span class="text-danger"
+                                    *ngIf="errorMap.get('teamLocation')!=null">{{errorMap.get('teamLocation')}}</span>
                             </div>
                         </div>
                         <div class="col-md-4" *ngIf="floorListArr.length>0">
@@ -62,7 +80,8 @@
                                 <label>Floor</label>
                                 <select class="form-control" [(ngModel)]="teamdata.floor">
                                     <!--<option value="''" selected>Select a floor</option>-->
-                                    <option *ngFor="let lFloor of floorListArr" [value]="lFloor.id">{{lFloor.name}}</option>
+                                    <option *ngFor="let lFloor of floorListArr" [value]="lFloor.id">{{lFloor.name}}
+                                    </option>
                                 </select>
                                 <!--<span class="text-danger" *ngIf="errorMap.get('teamLocation')!=null">{{errorMap.get('teamLocation')}}</span>-->
                             </div>
@@ -72,9 +91,11 @@
                 </div>
                 <div class="col-md-12">
                     <div class="row mlr0">
-                        <span class="text-danger" *ngIf="errorMap.get('athleteListLonger')!=null">{{errorMap.get('athleteListLonger')}}</span>
+                        <span class="text-danger"
+                            *ngIf="errorMap.get('athleteListLonger')!=null">{{errorMap.get('athleteListLonger')}}</span>
                         <br>
-                        <span class="text-danger" *ngIf="errorMap.get('coachlistLonger')!=null">{{errorMap.get('coachlistLonger')}}</span>
+                        <span class="text-danger"
+                            *ngIf="errorMap.get('coachlistLonger')!=null">{{errorMap.get('coachlistLonger')}}</span>
                     </div>
                 </div>
             </div>
@@ -88,14 +109,20 @@
                 </md-tab-group>
             </div>
             <div class="row tab-header ptb6 plr10 bg-header-detail">
-                <addAthlete *ngIf="selectedTabIndx == 0" [selectedAthletes]="athleteListArr" [selectedLocation]="teamdata.location" (emitfun)="addNewAthlete($event,res)">
-                    <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15" >Add Athlete</button>
+                <addAthlete *ngIf="selectedTabIndx == 0" [selectedAthletes]="athleteListArr"
+                    [selectedLocation]="teamdata.location" (emitfun)="addNewAthlete($event,res)">
+                    <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15">Add
+                        Athlete</button>
                 </addAthlete>
-                <addCoach *ngIf="selectedTabIndx == 1" [selectedCoaches]="coachListArr" [selectedLocation]="teamdata.location" (emitfun)="addNewCoach($event,res)">
-                    <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15">Add Coach</button>
+                <addCoach *ngIf="selectedTabIndx == 1" [selectedCoaches]="coachListArr"
+                    [selectedLocation]="teamdata.location" (emitfun)="addNewCoach($event,res)">
+                    <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15">Add
+                        Coach</button>
                 </addCoach>
-                <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15" [routerLink]="['/newEvent']" *ngIf="selectedTabIndx == 2">New Event</button>
-                <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15" (click)="existingEvent()" *ngIf="selectedTabIndx == 2">Add To Existing Event</button>
+                <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15"
+                    [routerLink]="['/newEvent']" *ngIf="selectedTabIndx == 2">New Event</button>
+                <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15"
+                    (click)="existingEvent()" *ngIf="selectedTabIndx == 2">Add To Existing Event</button>
                 <div class="form-group pos-rel widtht-15p plr15" *ngIf="selectedTabIndx == 2">
                     <span class="pr10">Event Type</span>
                     <select class="form-control">
@@ -107,27 +134,29 @@
                 </div>
             </div>
             <div class="row tab-container">
-                <ngx-datatable
-                        class="material"
-                        [rows]="rows"
-                        [columnMode]="'force'"
-                        [headerHeight]="50"
-                        [footerHeight]="50"
-                        [rowHeight]="'auto'"
-                        [limit]="5"
-                        (activate)="onActivate($event)"
-                        (select)='onSelect($event)'>
+                <div *ngIf="!drawAgain" class="rightloader-position">
+                    <span>Loading...</span>
+                    <div class="rightloader"></div>
+                </div>
+                <ngx-datatable *ngIf="drawAgain" class="material" [rows]="rows" [columnMode]="'force'"
+                    [headerHeight]="50" [footerHeight]="50" [rowHeight]="'auto'" [limit]="5"
+                    (activate)="onActivate($event)" (select)='onSelect($event)'>
 
-                    <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList"  [resizeable]="false" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)" >
+                    <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100"
+                        *ngFor="let list of columnList" [resizeable]="false"
+                        [cellClass]="setDynamicClass(list.dynamicClass)"
+                        [headerClass]="setDynamicClass(list.dynamicClass)">
 
-                        <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key != 'deleteAction'">
+                        <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                            *ngIf="list?.key != 'deleteAction'">
                             <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
                                 <span>{{row[list.key]}}</span>
-                               <!-- <span *ngIf="list.key == 'id'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>-->
+                                <!-- <span *ngIf="list.key == 'id'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>-->
                             </div>
                         </ng-template>
 
-                        <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'deleteAction'">
+                        <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                            *ngIf="list?.key == 'deleteAction'">
                             <div class="dlteIcon" aria-hidden="true">
                                 <confirmDelete (emitFun)="deleteAction_list($event, res)" [arrIndex]="row['setindex']">
                                     <span class="micondelete cursorPt"></span>
