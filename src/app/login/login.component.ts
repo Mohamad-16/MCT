@@ -70,6 +70,18 @@ export class LoginComponent {
         }
     }
 
+    generateUniqId() {
+        let uuidLength = 32;
+        let uuid = '';
+        for (let i = 0; i < uuidLength; i++) {
+            uuid = uuid+String.fromCharCode(97+Math.floor(Math.random() * i));
+            if (i==7 || i==15 || i==23) {
+                uuid = uuid+'-'
+            }
+        }
+        return uuid;
+    }
+    
     loginFn() {
         this.loginLoder = true;
         if (this.validateLogin(0)) {
@@ -78,7 +90,7 @@ export class LoginComponent {
                 "password": this.login.pwd,
                 "device": {
                     "platform": "WEB",
-                    "deviceId": "aabbcc",
+                    "deviceId": this.generateUniqId(),
                     "pushToken": "aabbcc",
                     "os": 'ubuntu',
                     "version": 'unknown',
