@@ -17,6 +17,7 @@ import * as moment from "moment";
 import _date = moment.unitOfTime._date;
 import 'rxjs/Rx';
 import { Observable } from 'rxjs';
+import { from } from 'rxjs/observable/from';
 
 @Component({
     selector: 'athelete',
@@ -64,10 +65,10 @@ export class AthleteComponent {
 
     constructor(public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private cd: ChangeDetectorRef, public snackBar: MdSnackBar) {
         this.errorMap = new MapService();
-        
     }
 
     ngOnInit() {
+
         Observable.fromEvent(this.searchText.nativeElement, 'keyup')
             // get value
             .map((evt: any) => evt.target.value)

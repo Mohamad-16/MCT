@@ -3,14 +3,33 @@ import {Http} from '@angular/http';
 import { ToastsManager } from 'ng2-toastr/ng2-toastr';
 import { Router } from '@angular/router';
 import { loginService } from '../services/login.service';
+import { MdDialogRef,MdDialog } from '@angular/material';
+import { RespMsgComponent } from '../shared/dialouges/resp-msg/resp-msg';
+import { from } from 'rxjs/observable/from';
 
 @Injectable()
 export class ErrorshowService {
     state: any;
     showerror:any;
-    constructor( private router : Router,public http: Http,public toastr: ToastsManager, public loginService: loginService) {
-
+    dialogRef: MdDialogRef<RespMsgComponent>;
+    modelConfig: any = {
+        disableClose: false,
+        height: '30%',
+        width: '30%',
+        "min-height": '200px',
+        position: {
+            top: '',
+            bottom: '',
+            left: '',
+            right: ''
+        }
     }
+
+    constructor( private router : Router,
+        public http: Http,
+        public toastr: ToastsManager, 
+        public loginService: loginService,
+        public dialog: MdDialog) {}
 
     Showerror(errorObj) {
         console.log('error mesage here',errorObj);
@@ -52,6 +71,35 @@ export class ErrorshowService {
         }
 
 
+    }
+
+    //show response messages in  dialog
+    showRespMesg(resObj) {
+        this.dialogRef = this.dialog.open(RespMsgComponent, this.modelConfig)
+        this.dialogRef.componentInstance.data = this.formResponse(resObj);
+    }
+
+    //form  response dialog data
+    formResponse(data) {
+        console.log('data', data);
+        
+        let resObj = {}
+        if (data.statusCode=='200') {
+            resObj["header"] = "Success...!";
+            resObj["message"] = data.result;
+        } else if (data.statusCode=='201') {
+            resObj["header"] = "Success...!";
+            resObj["message"] = data.result;
+        } else if(data.statusCode=='401') {
+            resObj["header"] = "Error...!"
+            resObj["message"] = "Authorization expired, please login again and retry";
+            localStorage.clear(); 
+            setTimeout(()=>{this.state.go('appHome.home')});
+        }else {
+            resObj["header"] = "Error...!"
+            resObj["message"] = data.statusMessage;
+        }
+        return resObj;
     }
 
 }

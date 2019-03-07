@@ -712,13 +712,11 @@ export class AthleteDetailComponent {
             injuries: this.athleteDetail.injuries
         };        
         this.AthleteService.upadateBasicInfo(basicData).subscribe(res => {
-            this.toastr.success(res.statusMessage);
+            this.ErrorshowService.showRespMesg(res)
         }, err=> {
-            let showerror = JSON.parse(err._body).statusMessage;
-                console.log('showerror',  showerror);
-                
-                this.toastr.warning(showerror);
-            })      
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+            })  
+    
     };
 
     updateLocation(res){

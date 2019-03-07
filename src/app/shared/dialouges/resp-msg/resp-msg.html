@@ -1,0 +1,18 @@
+<div class="exportDialougeContainer deleteConfirm">
+    <div class="row mlr0 dialouge-header" style="background-color: #9998fc;">
+        <div class="col-md-12 ptb10" style="padding-top: 19px !important;
+        padding-bottom: 19px !important;">
+            <span class="dialouge-title font-w-500">
+            {{header}}</span>
+            <span class="pull-right miconcloseX closeX pos-rel top5 cursorPt" (click)="cancelFunc()"></span>
+        </div>
+    </div>
+    <div class="row mlr0 dialouge-body">
+        <p class="plr15"> {{message}} </p>
+    </div>
+    <div class="row mlr0 model-footer-custom">
+        <div class="col-md-12 brdr-top-ccc-1 pad15 mlr0">
+            <button class="btn-myCheer-save ptb5 plr25 pull-right" (click)="closeModel()">Ok</button>
+        </div>
+    </div>
+</div>

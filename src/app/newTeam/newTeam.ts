@@ -220,11 +220,9 @@ export class NewTeamComponent {
         this
         this.TeamService.updateDetail(dataObj).subscribe(
             data =>{
-                this.toastr.success(data.result,'');
-            },
+                this.ErrorshowService.showRespMesg(data);            },
             err =>{
-                let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror);
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
             }
         )
     }
@@ -312,7 +310,6 @@ export class NewTeamComponent {
             },
             err => {
                 let showerror = JSON.parse(err._body);
-                // console.log('error recieved',showerror);
                 this.ErrorshowService.Showerror(showerror);
             }
         )
@@ -389,7 +386,7 @@ export class NewTeamComponent {
                 data => {
                     console.log('data',data);
                     if (data.statusCode == 201) {
-                        this.toastr.success(data.result, '');
+                        this.ErrorshowService.showRespMesg(data);
                         this.location.back();
                         this.teamdata = {
                             name: '',
@@ -402,8 +399,7 @@ export class NewTeamComponent {
                     }
                 },
                 err => {
-                    let showerror = JSON.parse(err._body);
-                    this.ErrorshowService.Showerror(showerror);
+                    this.ErrorshowService.showRespMesg(JSON.parse(err._body));
                 }
             )
         }
