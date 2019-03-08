@@ -572,11 +572,10 @@ export class Event_newComponent {
                 this.CalenderService.publishFile(pubObj).subscribe(
                     data=>{
                         this.editLoader = false;
-                        this.toastr.success(data.statusMessage);
+                        this.ErrorshowService.showRespMesg(res);
                         this.location.back();
                     },err=>{
-                        let showerror = JSON.parse(err._body);
-                        this.ErrorshowService.Showerror(showerror);
+                        this.ErrorshowService.showRespMesg(JSON.parse(err._body));
                     }
                 )
             } else {
@@ -695,8 +694,7 @@ export class Event_newComponent {
                                 },
                                 err => {
                                     this.editLoader = false;
-                                    let showerror = JSON.parse(err._body);
-                                    this.ErrorshowService.Showerror(showerror);
+                                    this.ErrorshowService.showRespMesg(JSON.parse(err._body));
                                 },
                             )
                             if (Array.length == incr) {
@@ -715,8 +713,7 @@ export class Event_newComponent {
                                                     data=>{
                                                     },error=> {
                                                         this.editLoader = false;
-                                                        let showerror = JSON.parse(error._body);
-                                                        this.ErrorshowService.Showerror(showerror);
+                                                        this.ErrorshowService.showRespMesg(JSON.parse(error._body));  
                                                     }
                                                 )
                                                 let coachObj = {
@@ -728,8 +725,7 @@ export class Event_newComponent {
                                                     data=>{
                                                     },error=> {
                                                         this.editLoader = false;
-                                                        let showerror = JSON.parse(error._body);
-                                                        this.ErrorshowService.Showerror(showerror);
+                                                        this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                                                     }
                                                 )
                                                 let athletObj = {
@@ -741,8 +737,7 @@ export class Event_newComponent {
                                                     data=>{
                                                     },error=> {
                                                         this.editLoader = false;
-                                                        let showerror = JSON.parse(error._body);
-                                                        this.ErrorshowService.Showerror(showerror);
+                                                        this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                                                     }
                                                 )
                                                 let dateObj ={
@@ -757,8 +752,7 @@ export class Event_newComponent {
                                                         this.editLoader = false;
                                                     },error=> {
                                                         this.editLoader = false;
-                                                        let showerror = JSON.parse(error._body);
-                                                        this.ErrorshowService.Showerror(showerror);
+                                                        this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                                                     }
                                                 )
                                                 setTimeout(()=>{
@@ -769,8 +763,7 @@ export class Event_newComponent {
                                             },
                                             error=>{
                                                 this.editLoader = false;
-                                                let showerror = JSON.parse(error._body);
-                                                this.ErrorshowService.Showerror(showerror);
+                                                this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                                             }
                                         )
                                     } else  {
@@ -778,14 +771,13 @@ export class Event_newComponent {
                                             data => {
                                                 if (data.statusCode == 201) {
                                                     this.editLoader = false;
-                                                    this.toastr.success(data.statusMessage);
+                                                    this.ErrorshowService.showRespMesg(data);
                                                     this.eventBack(data);
                                                 }
                                             },
                                             error => {
                                                 this.editLoader = false;
-                                                let showerror = JSON.parse(error._body);
-                                                this.ErrorshowService.Showerror(showerror);
+                                                this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                                             }
                                         );
                                     }
@@ -822,8 +814,7 @@ export class Event_newComponent {
                                             data=>{
                                             },error=> {
                                                 this.editLoader = false;
-                                                let showerror = JSON.parse(error._body);
-                                                this.ErrorshowService.Showerror(showerror);
+                                                this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                                             }
                                         )
                                         let coachObj = {
@@ -835,8 +826,7 @@ export class Event_newComponent {
                                             data=>{
                                             },error=> {
                                                 this.editLoader = false;
-                                                let showerror = JSON.parse(error._body);
-                                                this.ErrorshowService.Showerror(showerror);
+                                                this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                                             }
                                         )
                                         let athletObj = {
@@ -848,8 +838,7 @@ export class Event_newComponent {
                                             data=>{
                                             },error=> {
                                                 this.editLoader = false;
-                                                let showerror = JSON.parse(error._body);
-                                                this.ErrorshowService.Showerror(showerror);
+                                                this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                                             }
                                         )
                                         let dateObj ={
@@ -863,8 +852,7 @@ export class Event_newComponent {
                                             data=>{
                                             },error=> {
                                                 this.editLoader = false;
-                                                let showerror = JSON.parse(error._body);
-                                                this.ErrorshowService.Showerror(showerror);
+                                                this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                                             }
                                         )
                                         setTimeout(()=>{
@@ -876,8 +864,7 @@ export class Event_newComponent {
                                     },
                                     error=>{
                                         this.editLoader = false;
-                                        let showerror = JSON.parse(error._body);
-                                        this.ErrorshowService.Showerror(showerror);
+                                        this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                                     }
                                 )
                             } else  {
@@ -885,14 +872,13 @@ export class Event_newComponent {
                                 data => {
                                     if (data.statusCode == 201) {
                                         this.editLoader = false;
-                                        this.toastr.success(data.statusMessage);
+                                        this.ErrorshowService.showRespMesg(data);
                                         this.eventBack(data);
                                     }
                                 },
                                 error => {
                                     this.editLoader = false;
-                                    let showerror = JSON.parse(error._body);
-                                    this.ErrorshowService.Showerror(showerror);
+                                    this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                                 }
                             );
                             }
@@ -901,8 +887,7 @@ export class Event_newComponent {
                 },
                 err => {
                     this.editLoader = false;
-                    let showerror = JSON.parse(err._body);
-                    this.ErrorshowService.Showerror(showerror);
+                    this.ErrorshowService.showRespMesg(JSON.parse(err._body));
                 }
             )
         } else if (!this.setCoverImage && this.setDocument) {
@@ -915,8 +900,7 @@ export class Event_newComponent {
                     },
                     err => {
                         this.editLoader = false;
-                        let showerror = JSON.parse(err._body);
-                        this.ErrorshowService.Showerror(showerror);
+                        this.ErrorshowService.showRespMesg(JSON.parse(err._body));
                     },
                 )
                 if (Array.length == incr) {
@@ -937,8 +921,7 @@ export class Event_newComponent {
                                         data=>{
                                         },error=> {
                                             this.editLoader = false;
-                                            let showerror = JSON.parse(error._body);
-                                            this.ErrorshowService.Showerror(showerror);
+                                            this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                                         }
                                     )
                                     let coachObj = {
@@ -950,8 +933,7 @@ export class Event_newComponent {
                                         data=>{
                                         },error=> {
                                             this.editLoader = false;
-                                            let showerror = JSON.parse(error._body);
-                                            this.ErrorshowService.Showerror(showerror);
+                                            this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                                         }
                                     )
                                     let athletObj = {
@@ -963,8 +945,7 @@ export class Event_newComponent {
                                         data=>{
                                         },error=> {
                                             this.editLoader = false
-                                            let showerror = JSON.parse(error._body);
-                                            this.ErrorshowService.Showerror(showerror);
+                                            this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                                         }
                                     )
                                     let dateObj ={
@@ -977,8 +958,8 @@ export class Event_newComponent {
                                     this.CalenderService.updateDate(dateObj).subscribe(
                                         data=>{
                                         },error=> {
-                                            let showerror = JSON.parse(error._body);
-                                            this.ErrorshowService.Showerror(showerror);
+                                            this.editLoader = false
+                                            this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                                         }
                                     )
                                     setTimeout(()=>{
@@ -989,8 +970,7 @@ export class Event_newComponent {
                                 },
                                 error=>{
                                     this.editLoader = false;
-                                    let showerror = JSON.parse(error._body);
-                                    this.ErrorshowService.Showerror(showerror);
+                                    this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                                 }
                             )
                         } else  {
@@ -998,14 +978,13 @@ export class Event_newComponent {
                             data => {
                                 if (data.statusCode == 201) {
                                     this.editLoader = false;
-                                    this.toastr.success(data.statusMessage);
+                                    this.ErrorshowService.showRespMesg(data);
                                     this.eventBack(data);
                                 }
                             },
                             error => {
                                 this.editLoader = false;
-                                let showerror = JSON.parse(error._body);
-                                this.ErrorshowService.Showerror(showerror);
+                                this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                             }
                         );
                         }
@@ -1032,8 +1011,7 @@ export class Event_newComponent {
                                 data=>{
                                 },error=> {
                                     this.editLoader = false;
-                                    let showerror = JSON.parse(error._body);
-                                    this.ErrorshowService.Showerror(showerror);
+                                    this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                                 }
                             )
                             let coachObj = {
@@ -1045,8 +1023,7 @@ export class Event_newComponent {
                                 data=>{
                                 },error=> {
                                     this.editLoader = false;
-                                    let showerror = JSON.parse(error._body);
-                                    this.ErrorshowService.Showerror(showerror);
+                                    this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                                 }
                             )
                             let athletObj = {
@@ -1058,8 +1035,7 @@ export class Event_newComponent {
                                 data=>{
                                 },error=> {
                                     this.editLoader = false;
-                                    let showerror = JSON.parse(error._body);
-                                    this.ErrorshowService.Showerror(showerror);
+                                    this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                                 }
                             )
                             let dateObj ={
@@ -1073,8 +1049,7 @@ export class Event_newComponent {
                                 data=>{
                                 },error=> {
                                     this.editLoader = false;
-                                    let showerror = JSON.parse(error._body);
-                                    this.ErrorshowService.Showerror(showerror);
+                                    this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                                 }
                             )
                             setTimeout(()=>{
@@ -1084,8 +1059,7 @@ export class Event_newComponent {
                         },
                         error=>{
                             this.editLoader = false;
-                            let showerror = JSON.parse(error._body);
-                            this.ErrorshowService.Showerror(showerror);
+                            this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                         }
                     )
                 } else  {
@@ -1093,14 +1067,13 @@ export class Event_newComponent {
                     data => {
                         if (data.statusCode == 201) {
                             this.editLoader = false;
-                            this.toastr.success(data.statusMessage);
+                            this.ErrorshowService.showRespMesg(data);
                             this.eventBack(data);    
                         }
                     },
                     error => {
                         this.editLoader = false;
-                        let showerror = JSON.parse(error._body);
-                        this.ErrorshowService.Showerror(showerror);
+                        this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                     }
                 );
                 }

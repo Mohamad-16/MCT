@@ -13,6 +13,7 @@ import { StaffService } from '../services/staffService';
 import {  ToastsManager } from 'ng2-toastr'
 import { from } from 'rxjs/observable/from';
 import * as _ from 'underscore';
+import { ErrorshowService } from '../services/error_show.service';
 
 @Component({
     selector : 'staffDetail',
@@ -56,10 +57,11 @@ export class StaffDetailComponent {
     alreadySelectedTeam: any = [];
     formData: any = [];
     loading: boolean = false;
+    listLoader: boolean = false;
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
     contractFiles : any = [];
-    constructor( private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar,private _location: Location, private SettingService: SettingService, private toastr: ToastsManager, private staffService: StaffService){
+    constructor( private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar,private _location: Location, private SettingService: SettingService, private toastr: ToastsManager, private staffService: StaffService,private ErrorshowService: ErrorshowService){
         this.errorMap = new MapService();
 
     }
@@ -274,7 +276,7 @@ export class StaffDetailComponent {
             "userStatus" : "active",
             "contact" : staffDet.contact,
             "dob" : staffDet.dob,
-            "age" : staffDet.age,
+            "age" : Math.ceil(staffDet.age),
             "email" : staffDet.email,
             "addressLine1" : staffDet.addressLine1,
             "addressLine2" : staffDet.addressLine2,
@@ -436,6 +438,7 @@ export class StaffDetailComponent {
     };
 
     changeStatusTrue(event){
+        this.listLoader = true;
         console.log('event',event);
          let req= {
             "userId": this.staffDetail._id,
@@ -443,13 +446,17 @@ export class StaffDetailComponent {
           }
           this.SettingService.approveorreject(req).subscribe(
               data=>{
-                this.toastr.success(data.result);
+                this.listLoader = false;
+                this.ErrorshowService.showRespMesg(data);
+                this.backFun();
             },
               err=>{
-
+                this.listLoader = false;
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
               });
     }
     changeStatusFalse(event){
+        this.listLoader = true;
         console.log('event',event);
          let req= {
             "userId": this.staffDetail._id,
@@ -457,10 +464,13 @@ export class StaffDetailComponent {
           }
           this.SettingService.approveorreject(req).subscribe(
               data=>{
-                this.toastr.success(data.result);
+                this.listLoader = false;
+                this.ErrorshowService.showRespMesg(data);
+                this.backFun();
             },
               err=>{
-
+                this.listLoader = false;
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
               });
     }
 
@@ -501,7 +511,7 @@ export class StaffDetailComponent {
             age = age - 1;
         }
         console.log('calculateAge', age)
-        this.staffDetail.age = age;
+        this.staffDetail.age = Math.ceil(age);;
         //this.onChangeValue();
     }
 

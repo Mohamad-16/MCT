@@ -81,7 +81,7 @@ export class InjuryReportComponent {
         if (ageMonth < 0 || (ageMonth == 0 && ageDay < 0)) {
             age = age - 1;
         }
-        this.data.age = age;
+        this.data.age = Math.ceil(age);
         console.log('calculateAge', age)
        // this.athleteDetail.age = age;
     }

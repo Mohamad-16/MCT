@@ -177,14 +177,13 @@ export class NewInjuryReportComponent {
        });
        this.SettingService.createInjuryReport(this.reqObj).subscribe(
            data=>{
-            this.toastr.success(data.statusMessage);
+            this.ErrorshowService.showRespMesg(data);
             setTimeout(()=>{
                 location.reload();
             },2000)
            },
            err=>{
-            let showerror = JSON.parse(err._body);
-            this.ErrorshowService.Showerror(showerror);
+            this.ErrorshowService.showRespMesg(JSON.parse(err._body));
            }
        )
        console.log('request object',this.reqObj);
@@ -213,7 +212,7 @@ export class NewInjuryReportComponent {
             age = age - 1;
         }
         console.log('calculateAge', age)
-        // this.athleteDetail.age = age;
+        // this.athleteDetail.age = Math.ceil(age);;
     }
 
 

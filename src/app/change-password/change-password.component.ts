@@ -44,19 +44,18 @@ export class ChangePasswordComponent implements OnInit {
         data => {
           if (data.statusCode == '200') {
             if(this.typePassword && this.typePassword == 'changePassword') {
-              this.toastr.success(data.result);
+              this.ErrorshowService.showRespMesg(data);
               this.router.navigate(['/home']);
             } else {
               localStorage.clear();
-              this.toastr.success(data.result);
+              this.ErrorshowService.showRespMesg(data);
               this.router.navigate(['/login']);
             }
            
           }
         },
         err => {
-          let showerror = JSON.parse(err._body);
-          this.ErrorshowService.Showerror(showerror);
+          this.ErrorshowService.showRespMesg(JSON.parse(err._body));
         },
       );
     }

@@ -30,7 +30,8 @@ export class NewTeamComponent {
     metaColumnList: any;
     count = 0;
     rows = [];
-    drawAgain: boolean = false;
+    drawAgain: boolean = true;
+    editLoader: boolean=false;
     tabListArr: any = ['Athletes', 'Coaches', 'Events'];
     toEnableEditLink: any = [0, 1, 2];
     selectedTabIndx: number = 0;
@@ -190,21 +191,26 @@ export class NewTeamComponent {
 
     };
     getTeamDetail(id) {
+        this.editLoader = true
         this.TeamService.getTeamDetail(id).subscribe(
             data => {
                 this.editOrNew = 'edit';
-                this.floorList(data.result.location.id);
                 this.teamdata.name = data.result.name;
                 this.teamdata.maxAthelte = data.result.maxAthlets;
                 this.teamdata.maxCoach = data.result.maxCoaches;
-                this.teamdata.location = data.result.location[0].id;
-                this.teamdata.floor = data.result.floor.id;
+                this.teamdata.location = data.result.location[0]._id;
+                this.teamdata.floor = data.result.floor._id;
                 this.athleteListArr = data.result.athlets;
                 this.coachListArr = data.result.coaches;
+                console.log('this.teamdata', this.teamdata);
+                this.editLoader = false
+                this.athleteDetailTabChange()
+                
             },
             err => {
-                let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror); 
+                this.editLoader = false
+                // let showerror = JSON.parse(err._body);
+                // this.ErrorshowService.Showerror(showerror); 
              }
         )
     }
@@ -220,15 +226,14 @@ export class NewTeamComponent {
         this
         this.TeamService.updateDetail(dataObj).subscribe(
             data =>{
-                this.toastr.success(data.result,'');
-            },
+                this.ErrorshowService.showRespMesg(data);            },
             err =>{
-                let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror);
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
             }
         )
     }
     athleteDetailTabChange() {
+        this.drawAgain=false;
         console.log(this.selectedTabIndx);
         console.log(this.allArrList[this.selectedTabIndx]);
         console.log(this[this.allArrList[this.selectedTabIndx]]);
@@ -251,6 +256,7 @@ export class NewTeamComponent {
             console.log('in else partttt');
             this.rows = this[this.allArrList[this.selectedTabIndx]]
         }
+        this.drawAgain=true;
 
     }
 
@@ -309,16 +315,20 @@ export class NewTeamComponent {
         this.SettingService.getLocationList().subscribe(
             data => {
                 this.locationListArr = data.result;
+                if(this.editOrNew == 'edit' && this.teamdata) {
+                    this.floorList(this.teamdata.location);
+                }
+                
             },
             err => {
-                let showerror = JSON.parse(err._body);
-                // console.log('error recieved',showerror);
-                this.ErrorshowService.Showerror(showerror);
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body)); 
             }
         )
     }
     floorList(selectedLocation): void {
         this.floorListArr = [];
+        console.log('this.locationListArr',  this.locationListArr);
+        
         for (var i = 0; i < this.locationListArr.length; i++) {
             console.log('check', this.locationListArr[i].id == selectedLocation)
             if (this.locationListArr[i].id == selectedLocation) {
@@ -385,11 +395,13 @@ export class NewTeamComponent {
                 "athlets": _.pluck(this.athleteListArr, '_id'),
                 "coaches": _.pluck(this.coachListArr, '_id')
             }
+            this.drawAgain = false;
             this.TeamService.SaveTeam(dataObj).subscribe(
                 data => {
+                    this.drawAgain = true;
                     console.log('data',data);
                     if (data.statusCode == 201) {
-                        this.toastr.success(data.result, '');
+                        this.ErrorshowService.showRespMesg(data);
                         this.location.back();
                         this.teamdata = {
                             name: '',
@@ -402,8 +414,8 @@ export class NewTeamComponent {
                     }
                 },
                 err => {
-                    let showerror = JSON.parse(err._body);
-                    this.ErrorshowService.Showerror(showerror);
+                    this.drawAgain = true;
+                    this.ErrorshowService.showRespMesg(JSON.parse(err._body));
                 }
             )
         }

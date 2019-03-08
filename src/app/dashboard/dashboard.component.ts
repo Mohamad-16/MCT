@@ -804,8 +804,7 @@ export class DashboardComponent {
                                 this.toastr.success('Comment Added');
                             }, err => {
                                 let showerror = JSON.parse(err._body);
-                                this.ErrorshowService.Showerror(showerror);
-                            }
+                                this.ErrorshowService.showRespMesg(JSON.parse(err._body));                            }
                         )
                     }
 
@@ -907,11 +906,10 @@ export class DashboardComponent {
             console.log('final requ',reqObj);
             this.SettingService.saveFeed(reqObj).subscribe(
                 data=>{
-                    this.toastr.success('New feed successfully');
+                    this.ErrorshowService.showRespMesg(data);
                     this.getFeedList(this.feedFilter);
                 },err=>{
-                    let showerror = JSON.parse(err._body);
-                    this.ErrorshowService.Showerror(showerror);
+                    this.ErrorshowService.showRespMesg(JSON.parse(err._body));
                 }
             )
         },res.imagesEvent.length * 5000);
@@ -931,10 +929,9 @@ export class DashboardComponent {
         this.SettingService.pollClose(obj._id).subscribe(
             data => {
                 obj['toDate'] = moment();
-                this.toastr.success('Poll is closed');
+                this.ErrorshowService.showRespMesg(data);
             }, err => {
-                let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror); 
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
             }
         )
     }
@@ -987,11 +984,10 @@ export class DashboardComponent {
                  });
                 reqObj['createdBy'].push(obj)
                 this.pollListDate.unshift(reqObj);
-                this.toastr.success('poll created');
+                this.ErrorshowService.showRespMesg(data);
             },
             err=>{
-                let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror); 
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body)); 
             }
         )
     }

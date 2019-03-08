@@ -70,6 +70,18 @@ export class LoginComponent {
         }
     }
 
+    generateUniqId() {
+        let uuidLength = 32;
+        let uuid = '';
+        for (let i = 0; i < uuidLength; i++) {
+            uuid = uuid+String.fromCharCode(97+Math.floor(Math.random() * i));
+            if (i==7 || i==15 || i==23) {
+                uuid = uuid+'-'
+            }
+        }
+        return uuid;
+    }
+    
     loginFn() {
         this.loginLoder = true;
         if (this.validateLogin(0)) {
@@ -78,7 +90,7 @@ export class LoginComponent {
                 "password": this.login.pwd,
                 "device": {
                     "platform": "WEB",
-                    "deviceId": "aabbcc",
+                    "deviceId": this.generateUniqId(),
                     "pushToken": "aabbcc",
                     "os": 'ubuntu',
                     "version": 'unknown',
@@ -98,8 +110,6 @@ export class LoginComponent {
 
                             }
                         )
-                      
-                        // this.toastr.success(data.statusMessage);
                         if(data.result.needToChangePassword) {
                             this.router.navigate(['/changePassword']);
                         } else {
@@ -111,9 +121,7 @@ export class LoginComponent {
                 err => {
                      console.log('error',err._body);
                      this.loginLoder = false;
-                    let showerror=JSON.parse(err._body);
-                    // console.log('error recieved',showerror);
-                    this.ErrorshowService.Showerror(showerror);
+                     this.ErrorshowService.showRespMesg(JSON.parse(err._body));
                 },
             );
         }
@@ -129,12 +137,11 @@ export class LoginComponent {
               this.loginService.forgotPassword(obj).subscribe(
                 data => {
                   if (data.statusCode == '200') {
-                    this.toastr.success(data.result);
+                    this.ErrorshowService.showRespMesg(data);
                   }
                 },
                 err => {
-                  let showerror = JSON.parse(err._body);
-                  this.ErrorshowService.Showerror(showerror);
+                    this.ErrorshowService.showRespMesg(JSON.parse(err._body));
                 },
               );
         }
