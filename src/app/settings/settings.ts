@@ -197,13 +197,19 @@ export class SettingComponent {
         }
 
         this.metaJsonfile = [
+            // 'getLocationList',
+            // 'getDocumentList',
+            // 'getMusicList',
+            // 'getClubInformation',
+            // /* Modified */
+            // 'getLinksList',
+            // 'getCalenderSetting'
             'getLocationList',
             'getCalenderSetting',
             'getClubInformation',
-            'getDocumentList',
+            'getDocumentList',  
             'getLinksList',
             'getMusicList',
-            /* Modified */
         ];
         // console.log(this.metaJsonfile);
         this.filterQuery = {
@@ -256,125 +262,6 @@ export class SettingComponent {
             {
                 list: [
                     {
-                        key: "checkbox",
-                        //width : 30,
-                        dynamicClass: 'width60px'
-                    },
-                    {
-                        label: '#',
-                        key: 'setindex',
-                        //width : 30,
-                        dynamicClass: 'width60px'
-                    },
-                    {
-                        label: 'ID',
-                        key: '_id',
-                        //   width : 60
-                    },
-                    {
-                        label: 'File Name',
-                        key: 'fileName',
-                        width: 250
-                    },
-                    {
-                        label: 'Club share status',
-                        key: 'isShared'
-                    },
-                    {
-                        label: 'Uploaded On',
-                        key: 'createdAt'
-                    },
-                    {
-                        label: 'Action',
-                        key: 'deleteAction',
-                        id:'_id',
-                        dynamicClass: 'width76px'
-                    }
-                ]
-            },
-            {
-                list: [
-                    {
-                        key: "checkbox",
-                        // width : 30,
-                        dynamicClass: 'width60px'
-                    },
-                    {
-                        label: '#',
-                        key: 'setindex',
-                        // width : 30,
-                        dynamicClass: 'width60px'
-                    },
-                    {
-                        label: 'ID',
-                        key: '_id',
-                        //width : 60
-                    },
-                    {
-                        label: 'File Name',
-                        key: 'fileName',
-                        width: 250
-                    },
-                    {
-                        label: 'Club share status',
-                        key: 'isShared'
-                    },
-                    {
-                        label: 'Uploaded On',
-                        key: 'createdAt',
-                        //width: 100
-                    },
-                    {
-                        label: 'Action',
-                        key: 'deleteAction',
-                        id:'_id',
-                        dynamicClass: 'width76px'
-                    }
-                ]
-            },{
-
-            }, {
-                list: [
-                    {
-                        key: "checkbox",
-                        // width : 30,
-                        dynamicClass: 'width60px'
-                    },
-                    {
-                        label: '#',
-                        key: 'setindex',
-                        // width : 40
-                        dynamicClass: 'width60px'
-                    },
-                    {
-                        label: 'ID',
-                        key: '_id',
-                        //width : 60
-                    },
-                    {
-                        label: 'Title',
-                        key: 'title',
-                        width: 350
-                    },
-                    {
-                        label: 'Your Link',
-                        key: 'linkAddress',
-                        width: 400
-                        // width: 450
-                    },
-                    {
-                        label: 'Action',
-                        key: 'deleteAction',
-                        id:'_id',
-                        //width:
-                        dynamicClass: 'width76px'
-                    }
-
-                ],
-            },
-            {
-                list: [
-                    {
                         label: '',
                         key: 'expandRow',
                         width: 4,
@@ -417,6 +304,127 @@ export class SettingComponent {
                         dynamicClass: 'width76px'
                     }
                 ]
+            },
+            {
+            },
+            {
+                list: [
+                    {
+                        key: "checkbox",
+                        // width : 30,
+                        dynamicClass: 'width60px'
+                    },
+                    {
+                        label: '#',
+                        key: 'setindex',
+                        // width : 30,
+                        dynamicClass: 'width60px'
+                    },
+                    {
+                        label: 'ID',
+                        key: '_id',
+                        //width : 60
+                    },
+                    {
+                        label: 'File Name',
+                        key: 'fileName',
+                        width: 250
+                    },
+                    {
+                        label: 'Club share status',
+                        key: 'isShared'
+                    },
+                    {
+                        label: 'Uploaded On',
+                        key: 'createdAt',
+                        //width: 100
+                    },
+                    {
+                        label: 'Action',
+                        key: 'deleteAction',
+                        id:'_id',
+                        dynamicClass: 'width76px'
+                    }
+                ]
+            }, 
+            {
+                list: [
+                    {
+                        key: "checkbox",
+                        // width : 30,
+                        dynamicClass: 'width60px'
+                    },
+                    {
+                        label: '#',
+                        key: 'setindex',
+                        // width : 40
+                        dynamicClass: 'width60px'
+                    },
+                    {
+                        label: 'ID',
+                        key: '_id',
+                        //width : 60
+                    },
+                    {
+                        label: 'Title',
+                        key: 'title',
+                        width: 350
+                    },
+                    {
+                        label: 'Your Link',
+                        key: 'linkAddress',
+                        width: 400
+                        // width: 450
+                    },
+                    {
+                        label: 'Action',
+                        key: 'deleteAction',
+                        id:'_id',
+                        //width:
+                        dynamicClass: 'width76px'
+                    }
+
+                ],
+            },
+            {
+                list: [
+                    {
+                        key: "checkbox",
+                        // width : 30,
+                        dynamicClass: 'width60px'
+                    },
+                    {
+                        label: '#',
+                        key: 'setindex',
+                        // width : 30,
+                        dynamicClass: 'width60px'
+                    },
+                    {
+                        label: 'ID',
+                        key: '_id',
+                        //width : 60
+                    },
+                    {
+                        label: 'File Name',
+                        key: 'fileName',
+                        width: 250
+                    },
+                    {
+                        label: 'Club share status',
+                        key: 'isShared'
+                    },
+                    {
+                        label: 'Uploaded On',
+                        key: 'createdAt',
+                        //width: 100
+                    },
+                    {
+                        label: 'Action',
+                        key: 'deleteAction',
+                        id:'_id',
+                        dynamicClass: 'width76px'
+                    }
+                ] 
             }
         ];
 
@@ -546,7 +554,7 @@ export class SettingComponent {
             req.open('GET', this.metaJsonfile[this.selectedTabIndx]);
             req.onload = () => {
                 cb(JSON.parse(req.response));
-                if (this.selectedTabIndx != 3) {
+                if (this.selectedTabIndx != 2) {
                     if (JSON.parse(req.response).length > 10) {
                         this.rowsNumber = 10;
                     } else {
@@ -567,19 +575,19 @@ export class SettingComponent {
                 },
                 err => { this.errFunc(err); }
             )
-        } else if (this.selectedTabIndx == 1) {
+        } else if (this.selectedTabIndx == 5) {
             this.SettingService[this.metaJsonfile[this.selectedTabIndx]]().subscribe(
                 data => {
                     if (data.result.length > 10) {
                         this.rowsNumber = 10;
                     } else {
-                        this.rowsNumber = data.result.length;
+                        this.rowsNumber = data.result.data.length;
                     }
                     cb(data.result.data);
                 },
                 err => { this.errFunc(err); }
             )
-        }else if (this.selectedTabIndx == 2) {
+        }else if (this.selectedTabIndx == 3) {
             this.SettingService[this.metaJsonfile[this.selectedTabIndx]]().subscribe(
                 data => {
                     if (data.result.length > 10) {
@@ -603,7 +611,7 @@ export class SettingComponent {
                 },
                 err => { this.errFunc(err); }
             )
-        } else if (this.selectedTabIndx == 5) {
+        } else if (this.selectedTabIndx == 1) {
           
             this.SettingService[this.metaJsonfile[this.selectedTabIndx]]().subscribe(
                 data => {
@@ -699,7 +707,7 @@ export class SettingComponent {
                 },
                 err => { this.errFunc(err); }
             )
-        } else if (this.selectedTabIndx == 3) {
+        } else if (this.selectedTabIndx == 2) {
             this.SettingService[this.metaJsonfile[this.selectedTabIndx]]().subscribe(
                 data => {
                     console.log('data response clubinfo', data);
@@ -735,6 +743,7 @@ export class SettingComponent {
      Fired function : getInitialData
      */
     onChangeTab() {
+        // alert(this.selectedTabIndx);
         //console.log(this.selectedTabIndx);
         this.showLoader = true;
         // alert(this.showLoader)
@@ -744,7 +753,7 @@ export class SettingComponent {
         this.currentPage = 0;
         this.cIndex = '';
         this.rowList_musicDoc = [];
-        if (this.selectedTabIndx != 3) {
+        if (this.selectedTabIndx != 2) {
             this.columnList = this.globalColumnList[this.selectedTabIndx]['list'];
             console.log(this.columnList);
             this.getInitialData((data) => {
@@ -823,7 +832,7 @@ export class SettingComponent {
             });
         }, 100)
         // $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
-        if (this.selectedTabIndx != 3) {
+        if (this.selectedTabIndx != 2) {
             this.onActivate(this.eventDetails);
         }
     }
@@ -861,9 +870,9 @@ export class SettingComponent {
             url='';
         } else if(this.selectedTabIndx == 1) {
             url='web/api/settings/documents/delete';
-        } else if(this.selectedTabIndx == 2) {
-            url='web/api/settings/music_file/delete';
         } else if(this.selectedTabIndx == 3) {
+            url='web/api/settings/music_file/delete';
+        } else if(this.selectedTabIndx == 2) {
             url='';
         } else if(this.selectedTabIndx == 4) {
             url='web/api/settings/links/delete';
@@ -986,9 +995,9 @@ export class SettingComponent {
             url='';
         } else if(this.selectedTabIndx == 1) {
             url='web/api/settings/documents/delete';
-        } else if(this.selectedTabIndx == 2) {
-            url='web/api/settings/music_file/delete';
         } else if(this.selectedTabIndx == 3) {
+            url='web/api/settings/music_file/delete';
+        } else if(this.selectedTabIndx == 2) {
             url='';
         } else if(this.selectedTabIndx == 4) {
             url='web/api/settings/links/delete';
@@ -1274,35 +1283,41 @@ export class SettingComponent {
         Create new
      */
     savefun() {
-        // alert(this.selectedTabIndx);
+         alert(this.selectedTabIndx);
         console.log('savefunc In');
         if (this.selectedTabIndx == 0) {
+            console.log('selected location');
             if (this.validations(0)) {
                 this.saveLoaction();
             }
         }
         else if (this.selectedTabIndx == 1) {
-            if (this.validations(1)) {
-                this.saveDocument();
+            console.log('selection calender');
+            if (this.validations(5)) {
+                this.saveCategory();
             }
         }
-        else if (this.selectedTabIndx == 2) {
-            console.log('savefunc sent valdidation');
-            if (this.validations(2)) {
+        else if (this.selectedTabIndx == 3) {
+            console.log('selection document');
+            if (this.validations(1)) {
                 console.log('savefunc succ valdidation');
-                this.saveMusic();
+                this.saveDocument();
+               
             }
         }
         else if (this.selectedTabIndx == 4) {
             //console.log('savefunc sent validation' + this.selectedTabIndx);
-            if (this.validations(4)) {
+            console.log('selection link');
+            if (this.validations(5)) {
                 console.log('savefunc success validation');
                 this.saveLink();
             }
         } else if (this.selectedTabIndx == 5) {
-            if (this.validations(5)) {
+            console.log('selection music');
+
+            if (this.validations(2)) {
                 console.log('savefunc success validation');
-                this.saveCategory();
+                 this.saveMusic();
             }
         }
     }
@@ -1845,13 +1860,13 @@ export class SettingComponent {
         //         this.errorMap.put("floorName", MESSAGES.msg["Floor_required"]);
         //     }
         // } 
-        else if (this.selectedTabIndx == 1 && this.isNewDoc) {
+        else if (this.selectedTabIndx == 3 && this.isNewDoc) {
             if (this.rowList_musicDoc.length == 0) {
                 console.log('errrr found...')
                 this.errorMap.put("emptyArr", MESSAGES.msg["ERR10"]);
             }
         }
-        else if (this.selectedTabIndx == 2 && this.isNewDoc) {
+        else if (this.selectedTabIndx == 5 && this.isNewDoc) {
             console.log('errrr...')
             if (this.rowList_musicDoc.length == 0) {
                 this.errorMap.put("emptyArr", MESSAGES.msg["ERR10"]);
@@ -1865,7 +1880,7 @@ export class SettingComponent {
             if (!this.link_datas['yourLink'] && this.link_datas['yourLink'] == '') {
                 this.errorMap.put('yourLink', MESSAGES.msg['ERR27']);
             }
-        } else if (this.selectedTabIndx == 5) {
+        } else if (this.selectedTabIndx == 1) {
             this.category_datas.name = this.category_datas.name.replace(regexp_empty, '');
 
             if (!this.category_datas['name'] || this.category_datas['name'] == '') {

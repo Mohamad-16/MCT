@@ -84,7 +84,7 @@
                     </div>
                 </div>
                 <!-- selectedTabIndex == 1 means tab2(Documents) -->
-                <div class="row brdr-ccc-1 custom-height bg-fff" *ngIf="selectedTabIndx == 1">
+                <div class="row brdr-ccc-1 custom-height bg-fff" *ngIf="selectedTabIndx == 3">
                         <div *ngIf="uploadingDoc" class="rightloader-position">
                             <span>Uploading...</span>
                             <div class="rightloader"></div>
@@ -166,7 +166,7 @@
                     </div>
                 </div>
                 <!-- selectedTabIndex == 2 means tab3(Music) -->
-                <div class="row brdr-ccc-1 custom-height bg-fff" *ngIf="selectedTabIndx == 2">
+                <div class="row brdr-ccc-1 custom-height bg-fff" *ngIf="selectedTabIndx == 5">
                     <div *ngIf="uploadingDoc" class="rightloader-position">
                         <span>Uploading...</span>
                         <div class="rightloader"></div>
@@ -309,7 +309,7 @@
                     </div>
                 </div>
 
-                <div class="row  custom-height bg-fff" *ngIf="selectedTabIndx == 5">
+                <div class="row  custom-height bg-fff" *ngIf="selectedTabIndx == 1">
                     <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
                         <span class="lineH-2"><span *ngIf="isNewDoc">New</span> category<span *ngIf="category_datas.id"> : # {{category_datas.id}}</span></span>
                     </div>
@@ -396,20 +396,22 @@
                     </md-tab>
                     <md-tab>
                         <ng-template md-tab-label>
-                            Calendar&nbsp;Settings
+                                Calendar&nbsp;Settings
+                            
                         </ng-template>
                     </md-tab>
                     <md-tab>
                         <ng-template md-tab-label>
-                            Club Info
+                                Club Info
+                            
                         </ng-template>
                     </md-tab>
                     <md-tab>
                         <ng-template md-tab-label>
-                            Documents
+                                Documents
+                           
                         </ng-template>
                     </md-tab>
-                   
                     <md-tab>
                         <ng-template md-tab-label>
                             Links
@@ -417,14 +419,13 @@
                     </md-tab>
                     <md-tab>
                         <ng-template md-tab-label>
-                            Music
+                                Music
                         </ng-template>
                     </md-tab>
-                   
                 </md-tab-group>
-                <div class=" col-md-12 search-container" *ngIf="selectedTabIndx != 3 ">
+                <div class=" col-md-12 search-container" *ngIf="selectedTabIndx != 2 ">
                     <div class="row">
-                        <div class="col-xs-7 mt15 srchText" *ngIf="selectedTabIndx != 3 ">
+                        <div class="col-xs-7 mt15 srchText" *ngIf="selectedTabIndx != 2 ">
                             <!--<div class="form-group" *ngIf="selectedTabIndx != 4 ">-->
                                 <!--&lt;!&ndash; && selectedTabIndx != 0 &ndash;&gt;-->
                                 <!--<md-icon role="img" class="material-icons mat-icon" aria-label="search">search</md-icon>-->
@@ -448,15 +449,15 @@
                                 </confirmDelete>
                                 <!--<button class="exportBtn" *ngIf="selectedTabIndx == 4">DELETE ALL</button> &lt;!&ndash;(click)="toShowRightContainer('new')"&ndash;&gt;-->
                                 <button class="exportBtn" *ngIf="selectedTabIndx == 0" (click)="toShowRightContainer('new')">New Location</button>
-                                <button class="exportBtn" *ngIf="selectedTabIndx == 1" (click)="toShowRightContainer('new')">New Document</button>
-                                <button class="exportBtn" *ngIf="selectedTabIndx == 2" (click)="toShowRightContainer('new')">New Track</button>
+                                <button class="exportBtn" *ngIf="selectedTabIndx == 3" (click)="toShowRightContainer('new')">New Document</button>
+                                <button class="exportBtn" *ngIf="selectedTabIndx == 5" (click)="toShowRightContainer('new')">New Track</button>
                                 <button class="exportBtn" *ngIf="selectedTabIndx == 4" (click)="toShowRightContainer('new')">New Link</button>
-                                <button class="exportBtn" *ngIf="selectedTabIndx == 5" (click)="toShowRightContainer('new')">New Category</button>
+                                <button class="exportBtn" *ngIf="selectedTabIndx == 1" (click)="toShowRightContainer('new')">New Category</button>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="col-md-12 plr0" *ngIf="selectedTabIndx != 3">
+                <div class="col-md-12 plr0" *ngIf="selectedTabIndx != 2">
                     <ngx-datatable #myTable
                             class="material"
                             [rows]="rows"
@@ -615,7 +616,7 @@
                         </ngx-datatable-footer>
                     </ngx-datatable>
                 </div>
-                <div class="col-md-12 plr0 custom-frm-control bg-fff-6" *ngIf="selectedTabIndx == 3">
+                <div class="col-md-12 plr0 custom-frm-control bg-fff-6" *ngIf="selectedTabIndx == 2">
                     <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
                        <!-- <span class="lineH-2">Club Info </span> -->
                         <span class="pull-right">
