@@ -2,42 +2,32 @@
 <div class="app" #root="$implicit" dir="ltr" [ngClass]="{'app-dark': dark, 'boxed': boxed, 'collapsed-sidebar': collapseSidebar, 'compact-sidebar': compactSidebar}">
   <md-toolbar class="main-header">
     <!-- (click)="sidemenu.toggle()" -->
-    <button md-icon-button>
-      <!--<md-icon>menu</md-icon>-->
-      <img class="width30px" src="../../../assets/cheerTribeImages/meniIcon_outlaws.png">
-    </button>
-    <div class="branding">
-      <!--<div class="logo"></div>-->
-      MY CHEER TRIBE 
-    </div>
-    <div>
-      <select [(ngModel)]="locationName" class="form-control-duplicate width160px" (change)="changeLocation($event.target.value)">
-        <option [selected]="locationId == 'All Club'">All Club</option>
-        <!--<option>Mornington Club</option>-->
-        <!--<option>Bayswater Club</option>-->
-        
-        <option *ngFor="let location of locations" [value]="location.id">{{location.name}}</option>
-      </select>
-    </div>
-    <div class="search-bar" fxFlex style="margin: 0 20%">
-      <!-- <form class="search-form" fxShow="false" fxShow.gt-xs>
-        <md-icon>search</md-icon>
-        <input type="text" placeholder="Search for athletes, coaches, events" autofocus="true" />
-      </form> -->
-      {{clubName}}
-    </div>
-    <button (click)="openNotifi(endTab)" md-icon-button class="ml-xs overflow-visible">
+    <div class="col-sm-12" style="display: flex;align-items: center">
+      <div class="col-sm-4" style="display: flex;align-items: center">
+          <button md-icon-button>
+              <img class="width30px" src="../../../assets/cheerTribeImages/meniIcon_outlaws.png">
+            </button>
+            <div class="branding">
+              MY CHEER TRIBE 
+            </div>
+            <div>
+                <select [(ngModel)]="locationName" class="form-control-duplicate width160px" (change)="changeLocation($event.target.value)">
+                  <option [selected]="locationId == 'All Club'">All Club</option>
+                  <option *ngFor="let location of locations" [value]="location.id">{{location.name}}</option>
+                </select>
+              </div>
+      </div>
+      <div class="col-sm-4" style="text-align: center">
+          {{clubName}}
+      </div>
+      <div class="col-sm-4" style="text-align: right">
+        <button (click)="openNotifi(endTab)" md-icon-button class="ml-xs overflow-visible">
       <md-icon>notifications</md-icon>
-     <!-- <span class="notification-label">5</span>-->
     </button>
     <button md-icon-button (click)="openChat(endTab)" class="ml-xs overflow-visible">
-    <!--  <md-icon>notifications</md-i
-    con>-->
       <i class="fa fa-weixin font-24" aria-hidden="true"></i>
-     <!-- <span class="notification-label">5</span>-->
     </button>
     <button [md-menu-trigger-for]="user" md-icon-button class="ml-xs">
-     <!-- <md-icon>person</md-icon>-->
       <span class="headerProfileImg">
         <img  [src]="getImageUrl(loginUser.profileImage)"  onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'">
       </span>
@@ -51,20 +41,22 @@
         <md-icon>settings</md-icon>
         Change Password
       </button>
-     <!-- <button md-menu-item>
+      <button md-menu-item>
         <md-icon>notifications_off</md-icon>
         Disable notifications
-      </button>-->
-      <!-- <button md-menu-item (click)="navigateComponent('create')">
+      </button>
+      <button md-menu-item (click)="navigateComponent('create')">
           <md-icon>account_box</md-icon>
           Create Tenant
-        </button> -->
+        </button> 
       <button md-menu-item (click)="signOut()">
         <md-icon>exit_to_app</md-icon>
         Sign Out
       </button>
     </md-menu>
-  </md-toolbar>
+        </div>
+    </div>
+     </md-toolbar>
 
   <md-sidenav-container class="app-inner app-leftmenu">
     <md-sidenav #sidemenu class="sidebar-panel customeSideMenu" id="sidebar-panel" [mode]="'over'">

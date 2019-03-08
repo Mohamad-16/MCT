@@ -284,6 +284,7 @@ export class StaffDetailComponent {
             "state" : staffDet.addressLine1,
             "postalCode" : staffDet.postalCode,
             "prefLocationId" : staffDet.prefLocationId,
+            "profilePicId":staffDet.profilePicId,
             "illness" : staffDet.illness,
             "injuries" : staffDet.injuries,
             "contacts" : staffDet.parentsContact.concat(staffDet.emergencyContact),

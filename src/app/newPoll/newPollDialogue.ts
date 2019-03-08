@@ -252,8 +252,8 @@ export class NewPollComponent {
             // if(this.pollEndHour >= 24 || this.pollEndHour < 0 || this.pollEndMin < 0 || this.pollEndMin >= 60){
             //     this.errorMap.put("pollEndDate",MESSAGES.msg["ERR20"]);
             // }\
-            let startTime = 'T'+this.pollStartHour+':00.000Z';
-            let endTime ='T'+this.pollEndHour+':00.000Z';
+            let startTime = 'T'+this.pollStartHour+':00.000';
+            let endTime ='T'+this.pollEndHour+':00.000';
             let sDateF=moment(this.pollStartDate).format('YYYY-MM-DD');
             let eDateF=moment(this.pollEndDate).format('YYYY-MM-DD');
             let sDate = sDateF+startTime;

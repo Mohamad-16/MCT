@@ -618,10 +618,12 @@ export class Event_newComponent {
 
         if(this.locationIds.length  == 0) {
             this.locationError = true;
-        } else if(this.floorIds.length == 0) {
-            this.locationError = false;
-            this.floorError= true;
-        } else {
+        } 
+        // else if(this.floorIds.length == 0) {
+        //     this.locationError = false;
+        //     this.floorError= true;
+        // }
+         else {
             this.locationError = false;
             this.floorError = false;
         this.editLoader = true;
@@ -653,6 +655,7 @@ export class Event_newComponent {
         var reqObj = {
             "coverImageId": "",
             "publishFlag": this.publish,
+            "isLocationLevel":false,
             "basicInfo": {
                 "type": this.eventData.type,
                 "subType": this.eventData.subType,

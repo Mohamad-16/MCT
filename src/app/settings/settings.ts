@@ -1924,7 +1924,8 @@ export class SettingComponent {
                             "clubAddress": this.clubInfo.address,
                             "privacyPolicy": this.editor_privacyPolicy,
                             "absencePolicy": this.editor_absenceP,
-                            "imageId": data.fileKey
+                            "imageId": data.fileKey,
+                            "aboutUs":this.editor_aboutUs
                         }
                         this.SettingService.UpdateClubInfo(reqObj).subscribe(
                             data => {

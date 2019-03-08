@@ -161,20 +161,22 @@ export class DashboardComponent {
         let appChartreq = {
             "isAllLocation": this.selectedLocation=="All Club"? true: false,
             "location": this.selectedLocation,
-            "fromDate": moment(this.frmdate).format('YYYY-MM-DD'),
-            "toDate": moment(this.frmdate).add(1, 'M').format('YYYY-MM-DD')
+            "fromDate": moment(this.frmdate).subtract(1, 'M').format('YYYY-MM-DD'),
+            "toDate":  moment(this.frmdate).format('YYYY-MM-DD')
         }
         this.getAppUserChartData(appChartreq);
         this.SettingService.getLocationList().subscribe(
             data => {
+                let i = 0;
                 data.result.forEach(locationObj => {
                     let obj = {
                         id: locationObj.id,
                         label: locationObj.name,
-                        selected: false,
+                        selected: i== 0?true: false,
                         text: locationObj.name
                     }
                     this.locations.push(obj);
+                    i++;
                 });
                 console.log('location list', this.locations);
             },
@@ -915,12 +917,28 @@ export class DashboardComponent {
         },res.imagesEvent.length * 5000);
     }
 
-    isPollEnds(dte) {
-        if (moment(new Date()).isBefore(dte)) {  // live pole
+    isPollStarts(dte,dte1) { 
+        if (moment(new Date()).isSameOrAfter(dte)  && moment(new Date()).isSameOrBefore(dte1)) {  // live pole
+            return true
+        }
+        else {
+            return false  // closed pole.
+        }
+    }
+    isPollEnds(dte,dte1) { 
+        if ( moment(new Date()).isSameOrBefore(dte1)) {  // live pole
             return false
         }
         else {
             return true  // closed pole.
+        }
+    }
+    isPollYet(dte,dte1) { 
+        if ( moment(new Date()).isSameOrBefore(dte1)) {  // live pole
+            return true
+        }
+        else {
+            return false  // closed pole.
         }
     }
 

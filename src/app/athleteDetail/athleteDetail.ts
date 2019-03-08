@@ -24,6 +24,7 @@ import * as moment from 'moment';
 })
 
 export class AthleteDetailComponent {
+    rootUrl: string = environment.apiHost;
 
     errorMap : any;
     selectedTabIndx : number = 0;
@@ -343,6 +344,7 @@ export class AthleteDetailComponent {
             "lastName" : athleteDetail.lastName,
             "gender" : athleteDetail.gender,
             "isRegisterd": athleteDetail.isRegisterd,
+            "profilePicId":athleteDetail.profilePicId,
             "userStatus" : "active",
             "contact" : athleteDetail.contact,
             "dob" : athleteDetail.dob,
@@ -401,6 +403,9 @@ export class AthleteDetailComponent {
         }
 
         this.dte_dob = new Date(this.athleteDetail.dob);
+    }
+    getImageUrl(id) {
+        return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
     }
 
 
