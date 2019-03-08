@@ -582,7 +582,7 @@
                                                     {{row[list.key]}}
                                                 </span>
                                             </span>
-                                            <span *ngIf="list?.key != 'id'">
+                                            <span *ngIf="list?.key && list?.key != 'id'">
                                                 {{row[list.key]}}
                                             </span>
                                         </div>
