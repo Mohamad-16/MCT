@@ -387,7 +387,7 @@ export class DashboardComponent {
                     },
                     {
                         "key": "isRegisterd",
-                        "value": false
+                        "value": true
                     },
                     {
                         "key": "isDeleted",
@@ -1127,8 +1127,9 @@ export class DashboardComponent {
     }
 
     userPendingRequest(objValue): void {
-        console.log(objValue.lname);
-        var url = '/atheleteDetail/' + objValue.id
+        console.log('obj', objValue);
+        var url = '/atheleteDetail/' + objValue._id;
+        localStorage.setItem('currentData', JSON.stringify(objValue));
         if (objValue.status == 'available') {
             //  url = '/atheleteDetail/'+obj.id+'/approved';
             url += '/approved';
