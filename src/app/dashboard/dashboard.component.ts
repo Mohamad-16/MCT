@@ -382,12 +382,8 @@ export class DashboardComponent {
                 "type": "VALUE",
                 "valueFilters": [
                     {
-                        "key": "scopes",
-                        "value": "COACH"
-                    },
-                    {
                         "key": "isRegisterd",
-                        "value": true
+                        "value": false
                     },
                     {
                         "key": "isDeleted",

@@ -735,7 +735,7 @@ export class SettingComponent {
     }
     errFunc(err) {
         let showerror = JSON.parse(err._body);
-        this.ErrorshowService.Showerror(showerror);
+        this.ErrorshowService.showRespMesg(showerror);
     }
     /*
      Select the tab in location(in:0), Documents(in:1), Music(in:2), ClubInfo(in:3) in table view
@@ -885,13 +885,13 @@ export class SettingComponent {
         }
         this.SettingService.deleteSettings(reqObj,url).subscribe(
             data=>{
-                this.toastr.success(data.result);
+                this.ErrorshowService.showRespMesg(data);
                 this.rows.splice(res.$$index,1);
             },
             err=>{
                 let showerror = JSON.parse(err._body);
                 // console.log('error recieved',showerror);
-                this.ErrorshowService.Showerror(showerror);
+                this.ErrorshowService.showRespMesg(showerror);
             }
         )
     }
@@ -916,17 +916,17 @@ export class SettingComponent {
                 if (data.statusCode == 200) {
                     row.subCategories.splice(indx, 1);
                     this.rows[event - 1] = row;
-                    this.toastr.success(data.statusMessage);
+                    this.ErrorshowService.showRespMesg(data);
                 }
                 if (data.statusCode == 207) {
                     this.onChangeTab();
-                    this.toastr.warning(data.error.message);
+                    this.ErrorshowService.showRespMesg(data);
                 }
             },
             err => {
                 let showerror = JSON.parse(err._body);
                 // console.log('error recieved',showerror);
-                this.ErrorshowService.Showerror(showerror);
+                this.ErrorshowService.showRespMesg(showerror);
             }
         )
 
@@ -1009,13 +1009,13 @@ export class SettingComponent {
         }
         this.SettingService.deleteSettings(reqObj,url).subscribe(
             data=>{
-                this.toastr.success(data.statusMessage);
+                this.ErrorshowService.showRespMesg(data);
                 this.rows=[];
             },
             err=>{
                 let showerror = JSON.parse(err._body);
                 // console.log('error recieved',showerror);
-                this.ErrorshowService.Showerror(showerror);
+                this.ErrorshowService.showRespMesg(showerror);
             }
         )
     }
@@ -1057,7 +1057,7 @@ export class SettingComponent {
                 this.rowList_musicDoc.push(obj)
 
             } else {
-                this.ErrorshowService.Showerror({error: 'Please upload file size below 20Mb'});
+                this.ErrorshowService.showRespMesg({error: 'Please upload file size below 20Mb'});
                 this.snackBar.open('File size exceeds the limit', '', {
                     duration: 1500
                 });
@@ -1074,7 +1074,7 @@ export class SettingComponent {
                 }
                 this.rowList_musicDoc.push(obj)
             } else {
-                this.ErrorshowService.Showerror({error: 'Please upload file size below 20Mb'});
+                this.ErrorshowService.showRespMesg({error: 'Please upload file size below 20Mb'});
                 this.snackBar.open('File size exceeds the limit', '', {
                     duration: 1500
                 });
@@ -1283,7 +1283,6 @@ export class SettingComponent {
         Create new
      */
     savefun() {
-         alert(this.selectedTabIndx);
         console.log('savefunc In');
         if (this.selectedTabIndx == 0) {
             console.log('selected location');
@@ -1354,25 +1353,26 @@ export class SettingComponent {
             delete this.location_datas.floors;
             this.location_datas['floors'] = floorList;
             this.SettingService.locationCreate(this.location_datas).subscribe(
-                data => {
+                data => {                    
                     if (data.statusCode == 201) {
-                        this.onChangeTab();
-                        this.toastr.success(data.statusMessage);
+                        this.ErrorshowService.showRespMesg(data);
                     }
                     if (data.statusCode == 207) {
                         this.onChangeTab();
-                        this.toastr.warning(data.error.message);
+                        this.ErrorshowService.showRespMesg(data);
                     }
                 },
                 err => {
                     let showerror = JSON.parse(err._body);
                     // console.log('error recieved',showerror);
-                    this.ErrorshowService.Showerror(showerror);
+                    this.ErrorshowService.showRespMesg(showerror);
                 }
             )
-            this.updateMainTable();
-            this.closeRightNav();
             this.locationService.locationSave(this.location_datas);
+            this.closeRightNav();
+            this.onChangeTab();
+            this.updateMainTable();
+            
         }
         else {
             if (this.deleteIds.length > 0) {
@@ -1383,27 +1383,26 @@ export class SettingComponent {
                 data => {
                     if (data.statusCode == 200) {
                         this.onChangeTab();
-                        this.toastr.success(data.statusMessage);
+                        this.rows[this.cIndex] = this.location_datas;
+                        this.updateMainTable();
+                        // this.snackBar.open(MESSAGES.msg["location_updated"], '', {
+                        //     duration: 1500
+                        // });
+                        this.locationService.locationEdit(this.location_datas);
+                        this.ErrorshowService.showRespMesg(data);
                     }
                     if (data.statusCode == 207) {
                         this.onChangeTab();
-                        this.toastr.warning(data.error.message);
+                        this.ErrorshowService.showRespMesg(data);
                     }
                 },
                 err => {
                     let showerror = JSON.parse(err._body);
                     // console.log('error recieved',showerror);
-                    this.ErrorshowService.Showerror(showerror);
+                    this.ErrorshowService.showRespMesg(showerror);
                 }
             )
-            this.rows[this.cIndex] = this.location_datas;
-            console.log(this.rows);
-            this.updateMainTable();
-            this.snackBar.open(MESSAGES.msg["location_updated"], '', {
-                duration: 1500
-            });
             this.closeRightNav();
-            this.locationService.locationEdit(this.location_datas);
         }
 
 
@@ -1456,7 +1455,7 @@ export class SettingComponent {
                             this.SettingService.createDocument(req).subscribe(
                                 data=>{
                                     this.uploadingDoc=false;
-                                    this.toastr.success(data.statusMessage);
+                                    this.ErrorshowService.showRespMesg(data);
                                     this.closeRightNav();
                                     // this.updateMainTable();
                                 },
@@ -1464,7 +1463,7 @@ export class SettingComponent {
                                     this.uploadingDoc=false;
                                     let showerror = JSON.parse(err._body);
                                     // console.log('error recieved',showerror);
-                                    this.ErrorshowService.Showerror(showerror);
+                                    this.ErrorshowService.showRespMesg(showerror);
                                 }
                             )
                         },1500);
@@ -1474,7 +1473,7 @@ export class SettingComponent {
                     this.uploadingDoc=false;
                     let showerror = JSON.parse(err._body);
                     // console.log('error recieved',showerror);
-                    this.ErrorshowService.Showerror(showerror);
+                    this.ErrorshowService.showRespMesg(showerror);
                 }
             )
         });
@@ -1539,7 +1538,7 @@ export class SettingComponent {
                             this.SettingService.createMp3(req).subscribe(
                                 data=>{
                                     this.uploadingDoc=false;
-                                    this.toastr.success(data.result);
+                                    this.ErrorshowService.showRespMesg(data);
                                     this.closeRightNav();
                                     // this.updateMainTable();
                                     this.rowList_musicDoc.forEach(element => {
@@ -1551,7 +1550,7 @@ export class SettingComponent {
                                     this.uploadingDoc=false;
                                     let showerror = JSON.parse(err._body);
                                     // console.log('error recieved',showerror);
-                                    this.ErrorshowService.Showerror(showerror);
+                                    this.ErrorshowService.showRespMesg(showerror);
                                 }
                             )
                     }
@@ -1560,7 +1559,7 @@ export class SettingComponent {
                     this.uploadingDoc=false;
                     let showerror = JSON.parse(err._body);
                     // console.log('error recieved',showerror);
-                    this.ErrorshowService.Showerror(showerror);
+                    this.ErrorshowService.showRespMesg(showerror);
                 }
             )
         });
@@ -1572,7 +1571,7 @@ export class SettingComponent {
                 data=>{
                     this.uploadingDoc=false;
                     this.updateMainTable();
-                    this.toastr.success(data.result);
+                    this.ErrorshowService.showRespMesg(data);
                     this.onChangeTab();
                     this.closeRightNav();   
                 },
@@ -1580,7 +1579,7 @@ export class SettingComponent {
                     this.uploadingDoc=false;
                     let showerror = JSON.parse(err._body);
                     // console.log('error recieved',showerror);
-                    this.ErrorshowService.Showerror(showerror);
+                    this.ErrorshowService.showRespMesg(showerror);
 
                 }
             )
@@ -1644,17 +1643,17 @@ export class SettingComponent {
                     if (data.statusCode == 201) {
                         this.onChangeTab();
                         this.rows.push(this.category_datas);
-                        this.toastr.success(data.statusMessage);
+                        this.ErrorshowService.showRespMesg(data);
                     }
                     if (data.statusCode == 207) {
                         this.onChangeTab();
-                        this.toastr.warning(data.error.message);
+                        this.ErrorshowService.showRespMesg(data);
                     }
                 },
                 err => {
                     let showerror = JSON.parse(err._body);
                     // console.log('error recieved',showerror);
-                    this.ErrorshowService.Showerror(showerror);
+                    this.ErrorshowService.showRespMesg(showerror);
                 }
             )
             this.updateMainTable();
@@ -1678,21 +1677,21 @@ export class SettingComponent {
             this.SettingService.updateCalenderSetting(reqObj).subscribe(
                 data => {
                     if (data.statusCode == 200) {
-                        this.snackBar.open(MESSAGES.msg["class_upda ted"], '', {
-                            duration: 1500
-                        });
+                        // this.snackBar.open(MESSAGES.msg["class_upda ted"], '', {
+                        //     duration: 1500
+                        // });
                         this.closeRightNav();
-                        this.toastr.success(data.statusMessage);
+                        this.ErrorshowService.showRespMesg(data);
                     }
                     if (data.statusCode == 207) {
                         this.onChangeTab();
-                        this.toastr.warning(data.error.message);
+                        this.ErrorshowService.showRespMesg(data);
                     }
                 },
                 err => {
                     let showerror = JSON.parse(err._body);
                     // console.log('error recieved',showerror);
-                    this.ErrorshowService.Showerror(showerror);
+                    this.ErrorshowService.showRespMesg(showerror);
                 }
             )
 
@@ -1783,11 +1782,12 @@ export class SettingComponent {
             this.SettingService.createLink(this.link_datas).subscribe(data => {
                 this.closeRightNav();
                 this.onChangeTab();
-                this.toastr.success(MESSAGES.msg["link_added"]);
+                //this.toastr.success(MESSAGES.msg["link_added"]);
+                this.ErrorshowService.showRespMesg(data);
             }, err => {                
-                if (err._body && JSON.parse(err._body).statusMessage) {
-                    this.toastr.warning(JSON.parse(err._body).statusMessage);    
-                }     
+                let showerror = JSON.parse(err._body);
+                // console.log('error recieved',showerror);
+                this.ErrorshowService.showRespMesg(showerror);     
             })
             this.updateMainTable();
         }
@@ -1930,17 +1930,17 @@ export class SettingComponent {
                         this.SettingService.UpdateClubInfo(reqObj).subscribe(
                             data => {
                                 if (data.statusCode == 200) {
-                                    this.toastr.success(data.result);
+                                    this.ErrorshowService.showRespMesg(data);
                                 }
                                 if (data.statusCode == 207) {
                                     this.onChangeTab();
-                                    this.toastr.warning(data.error.message);
+                                    this.ErrorshowService.showRespMesg(data);
                                 }
                             },
                             err => {
                                 let showerror = JSON.parse(err._body);
                                 // console.log('error recieved',showerror);
-                                this.ErrorshowService.Showerror(showerror);
+                                this.ErrorshowService.showRespMesg(showerror);
                             }
                         )
                     }
@@ -1948,7 +1948,7 @@ export class SettingComponent {
                 err => {
                     let showerror = JSON.parse(err._body);
                     // console.log('error recieved',showerror);
-                    this.ErrorshowService.Showerror(showerror);
+                    this.ErrorshowService.showRespMesg(showerror);
                 }
             );
         } else {
@@ -1965,17 +1965,17 @@ export class SettingComponent {
             this.SettingService.UpdateClubInfo(reqObj).subscribe(
                 data => {
                     if (data.statusCode == 200) {
-                        this.toastr.success(data.result);
+                        this.ErrorshowService.showRespMesg(data);
                     }
                     if (data.statusCode == 207) {
                         this.onChangeTab();
-                        this.toastr.warning(data.error.message);
+                        this.ErrorshowService.showRespMesg(data);
                     }
                 },
                 err => {
                     let showerror = JSON.parse(err._body);
                     // console.log('error recieved',showerror);
-                    this.ErrorshowService.Showerror(showerror);
+                    this.ErrorshowService.showRespMesg(showerror);
                 }
             )
 
@@ -1995,12 +1995,12 @@ export class SettingComponent {
         }
         this.SettingService.updateCalenderSetting(reqObj).subscribe(
             data=>{
-                this.toastr.success(data.statusMessage);
+                this.ErrorshowService.showRespMesg(data);
             },
             err=>{
                 let showerror = JSON.parse(err._body);
                 // console.log('error recieved',showerror);
-                this.ErrorshowService.Showerror(showerror);
+                this.ErrorshowService.showRespMesg(showerror);
             }
         )
         // rowChild.checked = !rowChild.checked;
