@@ -338,7 +338,7 @@
                                             <div class="col-md-12 pad10 brdr-btm-black-1 brdr-0-lastChild" *ngFor="let list of data_dashboard.pendingApproval">
                                                 <div class="dis-table width100">
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center " *ngIf="list.profilePicId">
-                                                        <img  [src]="getImageUrl(list.profilePicId)"  onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'">
+                                                        <img  [src]="getImageUrl(list.profilePicId)" style="max-width: 100%;" onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'">
                                                     </div>
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg" *ngIf="!list.profilePicId">
                                                         <span class="lineH-4 text-trans-upper clr-fff">{{list.firstName | substringText : 0 : 1}} {{list.lastName | substringText : 0 : 1}}</span>
@@ -346,7 +346,7 @@
 
                                                     <div class="dis-table-cell vAlign-middle pl10 font-13">
                                                         <p class="clr-blck-opcty087 font-13 mtb0"><a class="pr5" (click)="userPendingRequest(list)">{{list.firstName}} {{list.lastName}}  </a>   </p>
-                                                        <p class="clr-00-Opcty4 font-13 mtb0">Coach   </p>
+                                                        <p class="clr-00-Opcty4 font-13 mtb0">{{list.scopes[0]}}   </p>
                                                     </div>
                                                     <div class="dis-table-cell pull-right">
                                                         <p class="clr-00-Opcty4 font-13 mtb0">{{list.updatedAt}}</p>
