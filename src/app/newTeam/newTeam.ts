@@ -38,8 +38,8 @@ export class NewTeamComponent {
     columnList: any;
     locationListArr: any;
 
-    floorListArr = [];
-    floorBol = false;
+    //floorListArr = [];
+    //floorBol = false;
     teamdata: any;
     editOrNew: string = 'new';
     errorMap: any;
@@ -199,7 +199,7 @@ export class NewTeamComponent {
                 this.teamdata.maxAthelte = data.result.maxAthlets;
                 this.teamdata.maxCoach = data.result.maxCoaches;
                 this.teamdata.location = data.result.location[0]._id;
-                this.teamdata.floor = data.result.floor._id;
+                //this.teamdata.floor = data.result.floor._id;
                 this.athleteListArr = data.result.athlets;
                 this.coachListArr = data.result.coaches;
                 console.log('this.teamdata', this.teamdata);
@@ -219,7 +219,7 @@ export class NewTeamComponent {
             "teamId":this.param.teamlId,
             "name": this.teamdata.name,
             "locationId": this.teamdata.location,
-            "floorId": this.teamdata.floor,
+            //"floorId": this.teamdata.floor,
             "maxAthlet": this.teamdata.maxAthelte,
             "maxCoach": this.teamdata.maxCoach
         }
@@ -315,9 +315,9 @@ export class NewTeamComponent {
         this.SettingService.getLocationList().subscribe(
             data => {
                 this.locationListArr = data.result;
-                if(this.editOrNew == 'edit' && this.teamdata) {
-                    this.floorList(this.teamdata.location);
-                }
+                // if(this.editOrNew == 'edit' && this.teamdata) {
+                //     this.floorList(this.teamdata.location);
+                // }
                 
             },
             err => {
@@ -325,24 +325,24 @@ export class NewTeamComponent {
             }
         )
     }
-    floorList(selectedLocation): void {
-        this.floorListArr = [];
-        console.log('this.locationListArr',  this.locationListArr);
+    // floorList(selectedLocation): void {
+    //     this.floorListArr = [];
+    //     console.log('this.locationListArr',  this.locationListArr);
         
-        for (var i = 0; i < this.locationListArr.length; i++) {
-            console.log('check', this.locationListArr[i].id == selectedLocation)
-            if (this.locationListArr[i].id == selectedLocation) {
-                this.floorBol = true;
-                this.floorListArr = this.locationListArr[i].floors;
-                console.log('floor list', this.floorListArr);
-                this.floorBol = true;
-                this.selectedLocation = selectedLocation;
+    //     for (var i = 0; i < this.locationListArr.length; i++) {
+    //         console.log('check', this.locationListArr[i].id == selectedLocation)
+    //         if (this.locationListArr[i].id == selectedLocation) {
+    //             this.floorBol = true;
+    //             this.floorListArr = this.locationListArr[i].floors;
+    //             console.log('floor list', this.floorListArr);
+    //             this.floorBol = true;
+    //             this.selectedLocation = selectedLocation;
 
-            } else {
-                this.floorBol = false;
-            }
-        }
-    }
+    //         } else {
+    //             this.floorBol = false;
+    //         }
+    //     }
+    // }
 
     copyEmailId() {
         this.snackBar.open(MESSAGES.msg["copyMailIds"], '', {
@@ -389,7 +389,7 @@ export class NewTeamComponent {
             let dataObj = {
                 "name": this.teamdata.name,
                 "locationId": this.teamdata.location,
-                "floorId": this.teamdata.floor,
+                //"floorId": this.teamdata.floor,
                 "maxAthlet": +this.teamdata.maxAthelte,
                 "maxCoach": +this.teamdata.maxCoach,
                 "athlets": _.pluck(this.athleteListArr, '_id'),
