@@ -60,5 +60,9 @@ export class CalenderService {
         var formData: any = new FormData();
         formData.append("file", fileDatas, fileDatas['name']);    
         return this.http.post(respData.url+'?docType=USER', formData, { headers: respData.headers }).map(res => res.json())
-    }   
+    }  
+    deleteEvent(eventId) {
+        var respData = CommonService.authReq('web/api/calendar/event/'+eventId);
+        return this.http.delete(respData.url, { headers: respData.headers }).map(res => res.json())
+    } 
 }

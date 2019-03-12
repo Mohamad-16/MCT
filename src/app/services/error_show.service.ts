@@ -92,12 +92,12 @@ export class ErrorshowService {
             resObj["message"] = data.result;
         } else if(data.statusCode=='401') {
             resObj["header"] = "Error...!"
-            resObj["message"] = "Authorization expired, please login again and retry";
+            resObj["message"] = (data.error && data.error.message)?data.error.message: "Authorization expired, please login again and retry";
             localStorage.clear(); 
             setTimeout(()=>{this.state.go('appHome.home')});
         }else {
             resObj["header"] = "Error...!"
-            resObj["message"] = data.statusMessage;
+            resObj["message"] = (data.error && data.error.message)?data.error.message: data.statusMessage;
         }
         return resObj;
     }

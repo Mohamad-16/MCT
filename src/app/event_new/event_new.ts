@@ -598,6 +598,10 @@ export class Event_newComponent {
         this.finalSave();
     }
 
+    eventSave(res) {
+        this.finalSave();
+    }
+
     eventPublisg(res) {
         this.publish = true;
         // this.snackBar.open(MESSAGES.msg["event_publish"],'', {
@@ -1168,4 +1172,19 @@ export class Event_newComponent {
         console.log('doccccccccc',fileName);
 
     }
+
+    //cancel event
+    deleteEvent() {
+        console.log('this.eventData', this.eventData);
+        
+        if (this.eventData && this.eventData.eventId) {
+            this.CalenderService.deleteEvent(this.eventData.eventId).subscribe(
+            data=>{
+                this.ErrorshowService.showRespMesg(data);
+            }, error=> {
+                this.editLoader = false;
+                this.ErrorshowService.showRespMesg(JSON.parse(error._body));
+            })
+        }
+    };
 }
