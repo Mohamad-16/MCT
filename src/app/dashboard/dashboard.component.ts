@@ -869,7 +869,7 @@ export class DashboardComponent {
             "photoIds": [],
             "videoIds": [],
             "postTo": res.feedOn,
-            "isAllLocations": this.selectedLocation=="All Club"? true: false,
+            "isAllLocations": false,
             "isAllTeam": false,
             "locations": [],
             "teamIds": [],
@@ -883,9 +883,9 @@ export class DashboardComponent {
               if(res.feedOn == 'teams') {
                 reqObj.teamIds.push(res.sharedTo[k]._id);
               } else if(res.feedOn=='clubs') {
-                reqObj.locations.push(res.sharedTo[k]._id);
+                reqObj.locations.push(res.sharedTo[k].id);
               } else {
-                  reqObj.staffs.push(res.sharedTo[k]._id)
+                reqObj.staffs.push(res.sharedTo[k]._id)
               }
           }
           for(let i=0;i<res.imagesEvent.length;i++)  {
