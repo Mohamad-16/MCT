@@ -869,7 +869,7 @@ export class DashboardComponent {
             "photoIds": [],
             "videoIds": [],
             "postTo": res.feedOn,
-            "isAllLocations": this.selectedLocation=="All Club"? true: false,
+            "isAllLocations": false,
             "isAllTeam": false,
             "locations": [],
             "teamIds": [],
