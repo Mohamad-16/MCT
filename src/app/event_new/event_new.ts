@@ -71,6 +71,7 @@ export class Event_newComponent {
     tempRemoveAthl = [];
     tempREmoveStaf = [];
     editData = '';
+    isCancelled: boolean = false;
     @ViewChild(NewTeamModel) newTeamModel: NewTeamModel;
     @ViewChild(AddAthleteModel) newAthleteModel: AddAthleteModel;
     @ViewChild(AddCoachModel) newCoachModel: AddCoachModel;
@@ -148,6 +149,8 @@ export class Event_newComponent {
                         eventId:income_data._id,
                         documentAttachedIds:income_data.documentAttachedIds
                     }
+                    this.isCancelled    =   income_data.cancellationDate? true: false; 
+                    
                     // this.CalenderService.
                      if(income_data.subType.length != 0) {
                         this.eventData['subType'] = income_data.subType[0]._id;
@@ -1178,9 +1181,12 @@ export class Event_newComponent {
         console.log('this.eventData', this.eventData);
         
         if (this.eventData && this.eventData.eventId) {
+            this.editLoader = true;
             this.CalenderService.deleteEvent(this.eventData.eventId).subscribe(
             data=>{
+                this.editLoader = false;
                 this.ErrorshowService.showRespMesg(data);
+                this.eventCancel();
             }, error=> {
                 this.editLoader = false;
                 this.ErrorshowService.showRespMesg(JSON.parse(error._body));

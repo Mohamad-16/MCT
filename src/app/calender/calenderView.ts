@@ -124,6 +124,22 @@ export class CalenderView {
 
            })
     }
+
+    formCalData(dateEvent, element,type) {
+        let f2 = element.timeFrom.slice(-2);
+        let l2 = element.timeFrom.slice(0,-2);
+        
+        let reqObj = {
+            title:type? `Cancelled`+`-`+ element.tittle: f2+` `+ l2+ ` ` +element.tittle,
+            start: moment(new Date(dateEvent)).format('YYYY-MM-DD'),
+            end: moment(new Date(dateEvent)).format('YYYY-MM-DD'),
+            id:element._id,
+            type: element.type[0].name,
+            color: element.type[0].colorCoede
+            };
+        this.calenderEvents.push(reqObj);
+        this.totalEvents.push(element);
+    };
     callCategoryFilter(event) {
         console.log('event trigger heere',event);
         if(event.target.value != 'All') {
@@ -151,26 +167,16 @@ export class CalenderView {
                     this.showCalenderPage = true;   
                 }
                 data['result'].forEach((element,item,array) => {
-
-                   
                     element.activeDates.forEach(dateEvent => {
-                        let f2 = element.timeFrom.slice(-2);
-                        let l2 = element.timeFrom.slice(0,-2);
-                        
-                        let reqObj = {
-                            title:f2+` `+ l2+ ` ` +element.tittle,
-                            start: moment(new Date(dateEvent)).format('YYYY-MM-DD'),
-                            end: moment(new Date(dateEvent)).format('YYYY-MM-DD'),
-                            id:element._id,
-                            type: element.type[0].name,
-                            color: element.type[0].colorCoede
-                           };
-                           increaseCount++;
-                           this.calenderEvents.push(reqObj);
-                           this.totalEvents.push(element);
-                           if(array.length == increaseCount) {
-                               this.showCalenderPage = true;   
-                           }
+                        increaseCount++;                                                
+                        if (element.cancellationDate && moment(dateEvent).isSameOrBefore(element.cancellationDate)) {
+                            this.formCalData(dateEvent, element,true)
+                        } else {
+                            this.formCalData(dateEvent, element,false)
+                        }
+                        if(array.length == increaseCount) {
+                            this.showCalenderPage = true;   
+                        }
                     });
                   
                 });
