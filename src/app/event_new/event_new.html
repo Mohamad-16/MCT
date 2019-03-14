@@ -34,7 +34,7 @@
                                 <span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9" *ngIf="param">UPDATE</span>
                             </confirmBack>
                         </li>
-                        <li  *ngIf="!isCancelled">
+                        <li  *ngIf="!isCancelled && !eventData.publishFlag">
                             <!--<button class="btn ptb5 brdr-rds-8 font-13 clr-fff">PUBLISH</button>-->
                             <confirmBack (emitFun)="eventPublisg()" [valueShowData]="'2'"><span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt">PUBLISH</span></confirmBack>
                             <!--<span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt" (click)="eventPublisg()">PUBLISH</span>-->
