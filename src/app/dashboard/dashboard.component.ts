@@ -930,7 +930,7 @@ export class DashboardComponent {
         }
     }
     isPollYet(dte,dte1) { 
-        if ( moment(new Date()).isSameOrBefore(dte1)) {  // live pole
+        if ( moment(new Date()).isBefore(dte)) {  // live pole
             return true
         }
         else {
