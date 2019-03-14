@@ -72,6 +72,7 @@ export class Event_newComponent {
     tempREmoveStaf = [];
     editData = '';
     isCancelled: boolean = false;
+    canPublish: boolean = false;
     @ViewChild(NewTeamModel) newTeamModel: NewTeamModel;
     @ViewChild(AddAthleteModel) newAthleteModel: AddAthleteModel;
     @ViewChild(AddCoachModel) newCoachModel: AddCoachModel;
@@ -607,6 +608,7 @@ export class Event_newComponent {
 
     eventPublisg(res) {
         this.publish = true;
+        this.canPublish = true;
         // this.snackBar.open(MESSAGES.msg["event_publish"],'', {
         //     duration: 1500
         // });
@@ -766,8 +768,14 @@ export class Event_newComponent {
                                                             this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                                                         }
                                                     )
+                                                    if(this.canPublish){
+                                                        this.eventBack(data);
+                                                    } else {
+                                                        this.ErrorshowService.showRespMesg(data);
+                                                    }
                                                 } else {
                                                     this.ErrorshowService.showRespMesg(data);
+
                                                 }
                                                 setTimeout(()=>{
                                                     this.editLoader = false;
@@ -786,7 +794,11 @@ export class Event_newComponent {
                                             data => {
                                                 if (data.statusCode == 201) {
                                                     this.editLoader = false;
-                                                    this.ErrorshowService.showRespMesg(data);
+                                                    if(this.canPublish){
+                                                        this.eventBack(data);
+                                                    } else {
+                                                        this.ErrorshowService.showRespMesg(data);
+                                                    }
                                                     //this.eventBack(data);
                                                     this.location.back();
                                                 }
@@ -872,6 +884,11 @@ export class Event_newComponent {
                                                     this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                                                 }
                                             )
+                                            if(this.canPublish){
+                                                this.eventBack(data);
+                                            } else {
+                                                this.ErrorshowService.showRespMesg(data);
+                                            }
                                         } else {
                                             this.ErrorshowService.showRespMesg(data);
                                         }
@@ -893,7 +910,11 @@ export class Event_newComponent {
                                 data => {
                                     if (data.statusCode == 201) {
                                         this.editLoader = false;
-                                        this.ErrorshowService.showRespMesg(data);
+                                        if(this.canPublish){
+                                            this.eventBack(data);
+                                        } else {
+                                            this.ErrorshowService.showRespMesg(data);
+                                        }
                                         // this.eventBack(data);
                                         this.location.back();
                                     }
@@ -985,6 +1006,11 @@ export class Event_newComponent {
                                                 this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                                             }
                                         )
+                                        if(this.canPublish){
+                                            this.eventBack(data);
+                                        } else {
+                                            this.ErrorshowService.showRespMesg(data);
+                                        }
                                     } else {
                                         this.ErrorshowService.showRespMesg(data);
                                     }
@@ -1005,7 +1031,11 @@ export class Event_newComponent {
                             data => {
                                 if (data.statusCode == 201) {
                                     this.editLoader = false;
-                                    this.ErrorshowService.showRespMesg(data);
+                                    if(this.canPublish){
+                                        this.eventBack(data);
+                                    } else {
+                                        this.ErrorshowService.showRespMesg(data);
+                                    }
                                     // this.eventBack(data);
                                     this.location.back();
                                 }
@@ -1081,6 +1111,11 @@ export class Event_newComponent {
                                         this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                                     }
                                 )
+                                if(this.canPublish){
+                                    this.eventBack(data);
+                                } else {
+                                    this.ErrorshowService.showRespMesg(data);
+                                }
                             } else {
                                 this.ErrorshowService.showRespMesg(data);
                             }
@@ -1100,7 +1135,11 @@ export class Event_newComponent {
                     data => {
                         if (data.statusCode == 201) {
                             this.editLoader = false;
-                            this.ErrorshowService.showRespMesg(data);
+                            if(this.canPublish){
+                                this.eventBack(data);
+                            } else {
+                                this.ErrorshowService.showRespMesg(data);
+                            }
                             // this.eventBack(data);
                             this.location.back();    
                         }
