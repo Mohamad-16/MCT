@@ -112,17 +112,17 @@ export class AddAthleteModelDialoueComponet {
             this.locFilter.value = parentData.selectedLocation;
             this.selectedAthletes = _.isArray(parentData.selectedAthletes)? parentData.selectedAthletes: [];
             console.log('this.selectedAthletes', this.selectedAthletes, this.data);
-        if (this.athleteLists.length>0) {
             this.filteredOptions = this.myControl.valueChanges
             .startWith(null)
             .map(user => user && typeof user === 'object' ? user.firstName : user)
             .map(firstName => firstName ? this.filter(firstName) : this.athleteLists.slice());
-        }  
         // this.filteredOptions = this.myControl.valueChanges
         //     .startWith(null)
         //     .map(user => user && typeof user === 'object' ? user.firstName : user)
         //     .map(firstName => firstName ? this.filter(firstName) : this.athleteLists.slice());            
-        }
+        console.log('this.filteredOptions', this.filteredOptions);
+            
+    }
     filter(name: string) {
         return this.athleteLists.filter((user: any) => (user.firstName + user.lastName).toLowerCase().indexOf(name.toLowerCase()) > -1);
     }
@@ -167,13 +167,14 @@ export class AddAthleteModelDialoueComponet {
             "filters": []
         };
         this.athleteLists = [];
-        this.getMoreRecords({ offset: this.currentPage });
-        this.getAthleteList();
-        this.errorMap = new MapService();
         if (this.data.length==0) {
             this.data = this.data.concat(this.selectedAthletes);
         }
-        this.showLoader = false;
+        this.getMoreRecords({ offset: this.currentPage });
+        this.getAthleteList();
+        this.errorMap = new MapService();
+        
+        //this.showLoader = false;
         //this.records = this.records.concat(this.selectedAthletes);
     }
 
@@ -264,6 +265,7 @@ export class AddAthleteModelDialoueComponet {
     }
 
     getAthleteList() {
+        this.showLoader = true;
         let obj = {
             "sort": [
                 "+firstName"

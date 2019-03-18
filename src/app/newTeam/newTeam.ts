@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MdSnackBar } from '@angular/material';
 import { MapService } from '../services/errMapServices/errMapService';
@@ -14,6 +14,7 @@ import { Location } from '@angular/common';
 import { from } from 'rxjs/observable/from';
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.OnPush,
     selector: 'newTeam',
     templateUrl: './newTeam.html',
     styleUrls: ['./newTeam.scss']
@@ -215,22 +216,30 @@ export class NewTeamComponent {
         )
     }
     updateTeam() {
+        this.editLoader = true;
         let dataObj = {
             "teamId":this.param.teamlId,
             "name": this.teamdata.name,
             "locationId": this.teamdata.location,
-            //"floorId": this.teamdata.floor,
             "maxAthlet": this.teamdata.maxAthelte,
-            "maxCoach": this.teamdata.maxCoach
+            "maxCoach": this.teamdata.maxCoach,
+            "athlets": _.pluck(this.athleteListArr, '_id'),
+            "coaches": _.pluck(this.coachListArr, '_id')
         }
-        this
         this.TeamService.updateDetail(dataObj).subscribe(
             data =>{
+                this.editLoader = false;
                 this.ErrorshowService.showRespMesg(data);            },
             err =>{
+                this.editLoader = false;
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body));
             }
         )
+        //add selectetd athlete to team
+        this.addAthleteToTeam(this.athleteListArr, this.param.teamlId);
+
+        //add selectetd staff to team
+        this.addStaffToTeam(this.coachListArr, this.param.teamlId);
     }
     athleteDetailTabChange() {
         this.drawAgain=false;
@@ -385,15 +394,15 @@ export class NewTeamComponent {
     }
 
     saveTeam() {
+        console.log('this.athleteListArr', this.athleteListArr,  this.coachListArr);
+        
         if (this.validation_saveTeam(0)) {
             let dataObj = {
                 "name": this.teamdata.name,
                 "locationId": this.teamdata.location,
                 //"floorId": this.teamdata.floor,
                 "maxAthlet": +this.teamdata.maxAthelte,
-                "maxCoach": +this.teamdata.maxCoach,
-                "athlets": _.pluck(this.athleteListArr, '_id'),
-                "coaches": _.pluck(this.coachListArr, '_id')
+                "maxCoach": +this.teamdata.maxCoach
             }
             this.drawAgain = false;
             this.TeamService.SaveTeam(dataObj).subscribe(
@@ -419,6 +428,32 @@ export class NewTeamComponent {
                 }
             )
         }
+    }
+
+    //add athlete to selected teams
+    addAthleteToTeam(selectedAthletes, teamId) {        
+            let reqObj = {
+                "teamId": teamId,
+                "athletsIds": _.pluck(selectedAthletes, '_id')
+              }
+            this.TeamService.addAthleteToTeam(reqObj).subscribe(res => {
+            },  err => {
+                console.log('add err', err);
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+            })
+    }
+
+    //add athlete to selected teams
+    addStaffToTeam(selectedStaff, teamId) {        
+        let reqObj = {
+            "teamId": teamId,
+            "coachesIds": _.pluck(selectedStaff, '_id')
+          }
+        this.TeamService.addStaffToTeam(reqObj).subscribe(res => {
+        },  err => {
+            console.log('add err', err);
+            this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+        })
     }
 
     validation_saveTeam(vCode) {

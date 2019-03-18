@@ -1,4 +1,4 @@
-import { NgModule , Component , ViewChild , Output , ElementRef , Input , EventEmitter } from '@angular/core';
+import { NgModule , Component ,ChangeDetectionStrategy, ViewChild , Output , ElementRef , Input , EventEmitter } from '@angular/core';
 import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
 import {MapService} from '../../services/errMapServices/errMapService';
 import {MESSAGES} from "../../services/messages/messages.services";
@@ -71,6 +71,7 @@ export class AddCoachModel  {
 }
 
 @Component({
+    //changeDetection: ChangeDetectionStrategy.OnPush,
     selector: 'dialog-overview-example-dialog',
     templateUrl: 'dialougecontent.html',
 })
@@ -109,6 +110,7 @@ export class AddCoachModelDialoueComponet {
         
         this.locFilter.value = parentData.selectedLocation;
         this.selectedCoaches = _.isArray(parentData.selectedCoaches)? parentData.selectedCoaches: [];
+        //this.data = this.selectedCoaches;
         this.filteredOptions = this.myControl.valueChanges
             .startWith(null)
             .map(user => user && typeof user === 'object' ? user.firstName : user)
@@ -128,7 +130,6 @@ export class AddCoachModelDialoueComponet {
     }
 
     ngOnInit(){
-        this.showLoader = true;
         this.data = [];
         this.columnList = [
             {
@@ -155,13 +156,12 @@ export class AddCoachModelDialoueComponet {
             "limit": 5,
             "filters":[]
         };
-        this.getMoreRecords({offset : this.currentPage});
-        this.getCoachList();
-        this.errorMap = new MapService();
         if (this.data.length==0) {
             this.data = this.data.concat(this.selectedCoaches);
         }
-
+        this.getMoreRecords({offset : this.currentPage});
+        this.getCoachList();
+        this.errorMap = new MapService();
     }
 
     cancel(){
@@ -215,6 +215,8 @@ export class AddCoachModelDialoueComponet {
     }
 
     getMoreRecords(event){
+        console.log('this.data',  this.data);
+        
         if(this.data.length > 0){
             event.offset = event.offset+1;
             this.filterQuery.index =(event.offset-1)*this.filterQuery.limit;
@@ -229,6 +231,8 @@ export class AddCoachModelDialoueComponet {
             this.totalCount = this.data.length;
             var rec = JSON.parse(JSON.stringify(this.data));
             this.records = rec.splice(start, end);
+            console.log('this.records', this.records);
+            
         }
         else {
             this.records = [];
@@ -243,6 +247,7 @@ export class AddCoachModelDialoueComponet {
     }
 
     getCoachList(){
+        this.showLoader = true;
         let obj = {
             "sort": [
               "+firstName"
@@ -276,14 +281,17 @@ export class AddCoachModelDialoueComponet {
         this.SettingService.getAtheletList(obj).subscribe(
             data=>{
                 this.coachLists =data.result.data;
-                this.selectedCoaches.forEach(selAth => {
-                    this.removeAutoCompleteSource(selAth._id)
-                });
                 this.showLoader = false;
+                if (this.selectedCoaches.length>0) {
+                    this.selectedCoaches.forEach(selAth => {
+                        this.removeAutoCompleteSource(selAth._id)
+                    });
+                }
             },err=>{
                 this.showLoader = false;
             }
         )
+        
         // this.fetchCoachList((data) => {
         //     console.log('data.....' , data)
         //     this.coachLists = data;

@@ -14,6 +14,8 @@ import {  ToastsManager } from 'ng2-toastr'
 import { from } from 'rxjs/observable/from';
 import * as _ from 'underscore';
 import { ErrorshowService } from '../services/error_show.service';
+import { environment } from '../../environments/environment';
+
 
 @Component({
     selector : 'staffDetail',
@@ -22,6 +24,7 @@ import { ErrorshowService } from '../services/error_show.service';
 })
 
 export class StaffDetailComponent {
+    rootUrl: string = environment.apiHost;
 
     errorMap : any;
     selectedTabIndx : number = 0;
@@ -355,8 +358,9 @@ export class StaffDetailComponent {
                 }
             }
             this.rows = rows;
-            console.log('rows' , rows);
             this.drawAgain = true;
+            console.log('rows' , rows, this.drawAgain);
+
         });
     }
 
@@ -377,6 +381,10 @@ export class StaffDetailComponent {
 
     getAthleteList(){
         console.log('responce..')
+    }
+
+    getImageUrl(id) {
+        return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
     }
 
     fetch(cb) {
