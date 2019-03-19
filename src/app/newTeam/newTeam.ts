@@ -14,7 +14,7 @@ import { Location } from '@angular/common';
 import { from } from 'rxjs/observable/from';
 
 @Component({
-    changeDetection: ChangeDetectionStrategy.OnPush,
+    //changeDetection: ChangeDetectionStrategy.OnPush,
     selector: 'newTeam',
     templateUrl: './newTeam.html',
     styleUrls: ['./newTeam.scss']
@@ -227,7 +227,10 @@ export class NewTeamComponent {
         this.TeamService.updateDetail(dataObj).subscribe(
             data =>{
                 this.editLoader = false;
-                this.ErrorshowService.showRespMesg(data);            },
+                this.ErrorshowService.showRespMesg(data);        
+                console.log('this.editLoader',  this.editLoader);
+                    
+            },
             err =>{
                 this.editLoader = false;
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body));
@@ -394,7 +397,6 @@ export class NewTeamComponent {
         if (this.param.teamlId) {
             this.compareData(res);
         }
-        if (res.selectedData.length > 0) {
             res = res.selectedData;
             this.rows.length=0;
             for (let list of res) {
@@ -413,7 +415,6 @@ export class NewTeamComponent {
              this[this.allArrList[this.selectedTabIndx]] = this.rows;
             // this.totalCount = this.rows.length;
             console.log('addAction..', this[this.allArrList[this.selectedTabIndx]], this.athleteListArr)
-        }
     }
 
     compareData(data) {
@@ -439,6 +440,8 @@ export class NewTeamComponent {
                 } else {
                     this.editLoader = false;
                 }
+            } else {
+                this.editLoader = false;
             }
         });
 
@@ -455,6 +458,8 @@ export class NewTeamComponent {
                 } else {
                     this.editLoader = false;
                 }
+            } else {
+                this.editLoader = false;
             }
         })
 
