@@ -101,6 +101,7 @@ export class AddCoachModelDialoueComponet {
     };
     selectedLocation: any;
     selectedCoaches: any = [];
+    oldSelectedCoaches: any = [];
     //******************************************
 
     constructor(public dialogRef: MdDialogRef <AddCoachModelDialoueComponet> , private _sanitizer: DomSanitizer,
@@ -159,6 +160,7 @@ export class AddCoachModelDialoueComponet {
         if (this.data.length==0) {
             this.data = this.data.concat(this.selectedCoaches);
         }
+        this.oldSelectedCoaches = _.clone(this.selectedCoaches);
         this.getMoreRecords({offset : this.currentPage});
         this.getCoachList();
         this.errorMap = new MapService();
@@ -187,7 +189,7 @@ export class AddCoachModelDialoueComponet {
 
     saveFun(){
         if(this.doValidation(0)){
-            this.emitParent.emit(this.records);
+            this.emitParent.emit({selectedData: this.records, alreadySelectedData: this.oldSelectedCoaches});
             this.dialogRef.close();
         }
         // this.dialogRef.close();

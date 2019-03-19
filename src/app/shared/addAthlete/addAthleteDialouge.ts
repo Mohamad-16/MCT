@@ -104,6 +104,7 @@ export class AddAthleteModelDialoueComponet {
     };
     selectedLocation: any;
     selectedAthletes: any = [];
+    oldSelectedAthletes: any = [];
     //******************************************
 
     constructor(public dialogRef: MdDialogRef<AddAthleteModelDialoueComponet>, private _sanitizer: DomSanitizer,
@@ -111,7 +112,7 @@ export class AddAthleteModelDialoueComponet {
             let parentData = this.dialogRef._containerInstance.dialogConfig.data;
             this.locFilter.value = parentData.selectedLocation;
             this.selectedAthletes = _.isArray(parentData.selectedAthletes)? parentData.selectedAthletes: [];
-            console.log('this.selectedAthletes', this.selectedAthletes, this.data);
+            console.log('this.selectedAthletes', this.selectedAthletes, this.oldSelectedAthletes);
             this.filteredOptions = this.myControl.valueChanges
             .startWith(null)
             .map(user => user && typeof user === 'object' ? user.firstName : user)
@@ -171,6 +172,7 @@ export class AddAthleteModelDialoueComponet {
             this.data = this.data.concat(this.selectedAthletes);
         }
         this.getMoreRecords({ offset: this.currentPage });
+        this.oldSelectedAthletes = _.clone(this.selectedAthletes);
         this.getAthleteList();
         this.errorMap = new MapService();
         
@@ -207,8 +209,10 @@ export class AddAthleteModelDialoueComponet {
     }
 
     saveFun() {
-        if (this.doValidation(0)) {            
-            this.emitParent.emit(this.records);
+        if (this.doValidation(0)) {     
+            console.log('this.alreadySelectedAthletes', this.oldSelectedAthletes);
+                   
+            this.emitParent.emit({selectedData: this.records, alreadySelectedData: this.oldSelectedAthletes});
             this.dialogRef.close();
         }
         // this.dialogRef.close();

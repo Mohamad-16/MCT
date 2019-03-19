@@ -52,14 +52,9 @@
                 No data available
             </div>
         </div>
-        <div class="row mlr0" *ngIf="showLoader">
-                <p class="circle">
-                        <span class="ouro ouro3">
-                                <span class="left"><span class="anim"></span></span>
-                                <span class="right"><span class="anim"></span></span>
-
-                        </span>
-                </p>
+        <div *ngIf="showLoader" style="margin-left: 42%;">
+            <span>Loading...</span>
+            <div class="rightloader"></div>
         </div>
         <div class="row mlr0">
             <div class="col-md-12">

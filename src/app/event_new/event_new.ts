@@ -516,7 +516,7 @@ export class Event_newComponent {
     addNewAthlete(res) {
         console.log('response athlet',res);
 
-        res.forEach(element => {
+        res.selectedData.forEach(element => {
             this.eventData.athletes.push(element);
         });
         this.onChangeValue();
@@ -524,7 +524,7 @@ export class Event_newComponent {
     addNewCoach(res) {
         console.log('response coach',res);
 
-        res.forEach(element => {
+        res.selectedData.forEach(element => {
             this.eventData.staffs.push(element);
         });
         this.onChangeValue();
