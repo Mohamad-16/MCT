@@ -7,6 +7,7 @@ import {AbsenceReqModel , ApprovRejComponent} from "../shared/dialouges/adsence_
 import {NewFamilyModel , NewFamilyModelDialoueComponet} from "../shared/newFamily/newFamilyDialouge";
 import {MdSnackBar} from '@angular/material';
 import {Location} from '@angular/common';
+import { FileServices } from '../services/file.service';
 import * as $ from 'jquery';
 import { SettingService } from '../services/settingService';
 import { ErrorshowService } from '../services/error_show.service';
@@ -25,7 +26,7 @@ import * as moment from 'moment';
 
 export class AthleteDetailComponent {
     rootUrl: string = environment.apiHost;
-
+    imgKeyValue :any;
     errorMap : any;
     selectedTabIndx : number = 0;
     columnList : any;
@@ -64,7 +65,7 @@ export class AthleteDetailComponent {
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
 
-    constructor( public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService,private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar,private _location: Location,  private AthleteService: AthleteService){
+    constructor(public FileServices:FileServices, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService,private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar,private _location: Location,  private AthleteService: AthleteService){
          //window.scrollTo(0,0);
          this.route.params.subscribe(params =>
             this.param = params.id);
@@ -403,9 +404,15 @@ export class AthleteDetailComponent {
         }
 
         this.dte_dob = new Date(this.athleteDetail.dob);
+        this.getImageUrl(athleteDetail.profilePicId);
     }
     getImageUrl(id) {
-        return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
+        // return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
+        this.FileServices.getFile(id,'USER').subscribe(
+            data=>{
+                this.imgKeyValue = data;
+            }
+        )
     }
 
 

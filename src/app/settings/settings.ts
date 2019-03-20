@@ -233,17 +233,17 @@ export class SettingComponent {
                         dynamicClass: 'width60px'
                     },
                     {
-                        label: 'ID',
+                        label: 'Name',
                         key: 'id',
                         //width : 60,
                         //dynamicClass : 'width60px'
                     },
-                    {
-                        label: 'Name',
-                        key: 'name',
-                        // Modified
-                        width: 300
-                    },
+                    // {
+                    //     label: 'Name',
+                    //     key: 'name',
+                    //     // Modified
+                    //     width: 300
+                    // },
                     {
                         label: 'Created On',
                         key: 'createdAt',
@@ -274,18 +274,18 @@ export class SettingComponent {
                         dynamicClass: 'width60px'
                     },
                     {
-                        label: 'ID',
+                        label: 'Name',
                         key: 'id',
                         //width : 1
                         dynamicClass: 'width60px'
                     },
-                    {
-                        label: 'Name',
-                        key: 'name',
-                        // Modified
-                        //
-                        width: 400
-                    },
+                    // {
+                    //     label: 'Name',
+                    //     key: 'name',
+                    //     // Modified
+                    //     //
+                    //     width: 400
+                    // },
                     {
                         label: 'Set Color',
                         key: 'color',
@@ -321,15 +321,15 @@ export class SettingComponent {
                         dynamicClass: 'width60px'
                     },
                     {
-                        label: 'ID',
+                        label: 'File Name',
                         key: '_id',
                         //width : 60
                     },
-                    {
-                        label: 'File Name',
-                        key: 'fileName',
-                        width: 250
-                    },
+                    // {
+                    //     label: 'File Name',
+                    //     key: 'fileName',
+                    //     width: 250
+                    // },
                     {
                         label: 'Club share status',
                         key: 'isShared'
@@ -361,15 +361,15 @@ export class SettingComponent {
                         dynamicClass: 'width60px'
                     },
                     {
-                        label: 'ID',
+                        label: 'Title',
                         key: '_id',
                         //width : 60
                     },
-                    {
-                        label: 'Title',
-                        key: 'title',
-                        width: 350
-                    },
+                    // {
+                    //     label: 'Title',
+                    //     key: 'title',
+                    //     width: 350
+                    // },
                     {
                         label: 'Your Link',
                         key: 'linkAddress',
@@ -400,15 +400,15 @@ export class SettingComponent {
                         dynamicClass: 'width60px'
                     },
                     {
-                        label: 'ID',
+                        label: 'File Name',
                         key: '_id',
                         //width : 60
                     },
-                    {
-                        label: 'File Name',
-                        key: 'fileName',
-                        width: 250
-                    },
+                    // {
+                    //     label: 'File Name',
+                    //     key: 'fileName',
+                    //     width: 250
+                    // },
                     {
                         label: 'Club share status',
                         key: 'isShared'
@@ -622,8 +622,7 @@ export class SettingComponent {
                     }
                     let resultObj = [];
                     console.log('color clist', this.colorList);
-                    data.result.forEach(element => {
-                        
+                    data.result.forEach(element => {   
                         this.colorList = [
                             {
                                 "name": "Air Force Blue",
@@ -1145,7 +1144,7 @@ export class SettingComponent {
                 }
             }
         }
-        else if (this.selectedTabIndx == 1) {
+        else if (this.selectedTabIndx == 3) {
             if (obj == 'new') {
                 this.document_datas = {
                     fileName: '',
@@ -1165,7 +1164,7 @@ export class SettingComponent {
                 }
             }
         }
-        else if (this.selectedTabIndx == 2) {            
+        else if (this.selectedTabIndx == 5) {            
             if (obj == 'new') {
                 delete this.music_datas;
                 this.music_datas = {
@@ -1209,7 +1208,7 @@ export class SettingComponent {
                 }
             }
 
-        } else if (this.selectedTabIndx == 5) {
+        } else if (this.selectedTabIndx == 1) {
             if (obj == 'new') {
                 this.category_datas = {
                     name: '',

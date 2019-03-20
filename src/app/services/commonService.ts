@@ -50,6 +50,14 @@ export  class CommonService {
             headers: headers
         }
     }
+    static downloadImage(url:string) {
+        var headers = new Headers();
+        headers.append('authorization', localStorage.getItem('authorization'));
+        return {
+            url:  this.rootUrl + url,
+            headers: headers
+        }
+    }
   
 
 }

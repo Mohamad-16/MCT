@@ -107,7 +107,7 @@
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label class="cus-label">Type</label> 
-                                <select class="form-control" [(ngModel)]="eventData.type" (change)="onChangeValue();onTypeValue($event.target.value)" [disabled]="param">
+                                <select class="form-control" [(ngModel)]="eventData.type" (change)="onChangeValue();onTypeValue($event.target.value,'type')" [disabled]="param">
                                    <option *ngFor="let subObj of subTypes, let i = index" [value]="subObj.id"> {{subObj.name}}</option>
                                 </select>
                             </div>
@@ -228,7 +228,7 @@
                             </div>
                             <span *ngIf="locationError" class="error-text">Please select atleast one location</span>
                         </div>
-                        <div class="col-md-12 pt15" *ngIf="list_floor.length > 0">
+                        <div class="col-md-12 pt15" *ngIf="list_floor.length > 0 && !selectedTypeis">
 
                             <p class="font-13 clr-00-Opcty54">Floor</p>
                             <div class="locationList">
@@ -237,6 +237,15 @@
                             </div>
                             <span *ngIf="floorError" class="error-text">Please select atleast one Floor</span>
 
+                        </div>
+                        <div class="col-md-12 pt15" *ngIf="selectedTypeis">
+                            <p>
+                                Enter Address
+                            </p>
+                            <div>
+                                <input type="text"  [(ngModel)]="eventData.venue.addr" class="form-control dark_input width50"/>
+
+                            </div>
                         </div>
                         <div class="col-md-10 pt15">
                                 <label class="font-13 clr-00-Opcty54">Description</label>
