@@ -104,6 +104,7 @@ export class AddAthleteModelDialoueComponet {
     };
     selectedLocation: any;
     selectedAthletes: any = [];
+    oldSelectedAthletes: any = [];
     //******************************************
 
     constructor(public dialogRef: MdDialogRef<AddAthleteModelDialoueComponet>, private _sanitizer: DomSanitizer,
@@ -111,18 +112,18 @@ export class AddAthleteModelDialoueComponet {
             let parentData = this.dialogRef._containerInstance.dialogConfig.data;
             this.locFilter.value = parentData.selectedLocation;
             this.selectedAthletes = _.isArray(parentData.selectedAthletes)? parentData.selectedAthletes: [];
-            console.log('this.selectedAthletes', this.selectedAthletes, this.data);
-        if (this.athleteLists.length>0) {
+            console.log('this.selectedAthletes', this.selectedAthletes, this.oldSelectedAthletes);
             this.filteredOptions = this.myControl.valueChanges
             .startWith(null)
             .map(user => user && typeof user === 'object' ? user.firstName : user)
             .map(firstName => firstName ? this.filter(firstName) : this.athleteLists.slice());
-        }  
         // this.filteredOptions = this.myControl.valueChanges
         //     .startWith(null)
         //     .map(user => user && typeof user === 'object' ? user.firstName : user)
         //     .map(firstName => firstName ? this.filter(firstName) : this.athleteLists.slice());            
-        }
+        console.log('this.filteredOptions', this.filteredOptions);
+            
+    }
     filter(name: string) {
         return this.athleteLists.filter((user: any) => (user.firstName + user.lastName).toLowerCase().indexOf(name.toLowerCase()) > -1);
     }
@@ -167,13 +168,15 @@ export class AddAthleteModelDialoueComponet {
             "filters": []
         };
         this.athleteLists = [];
-        this.getMoreRecords({ offset: this.currentPage });
-        this.getAthleteList();
-        this.errorMap = new MapService();
         if (this.data.length==0) {
             this.data = this.data.concat(this.selectedAthletes);
         }
-        this.showLoader = false;
+        this.getMoreRecords({ offset: this.currentPage });
+        this.oldSelectedAthletes = _.clone(this.selectedAthletes);
+        this.getAthleteList();
+        this.errorMap = new MapService();
+        
+        //this.showLoader = false;
         //this.records = this.records.concat(this.selectedAthletes);
     }
 
@@ -206,8 +209,10 @@ export class AddAthleteModelDialoueComponet {
     }
 
     saveFun() {
-        if (this.doValidation(0)) {            
-            this.emitParent.emit(this.records);
+        if (this.doValidation(0)) {     
+            console.log('this.alreadySelectedAthletes', this.oldSelectedAthletes);
+                   
+            this.emitParent.emit({selectedData: this.records, alreadySelectedData: this.oldSelectedAthletes});
             this.dialogRef.close();
         }
         // this.dialogRef.close();
@@ -264,6 +269,7 @@ export class AddAthleteModelDialoueComponet {
     }
 
     getAthleteList() {
+        this.showLoader = true;
         let obj = {
             "sort": [
                 "+firstName"
