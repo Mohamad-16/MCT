@@ -19,12 +19,14 @@ import { ErrorshowService } from '../services/error_show.service';
 import { ToastsManager } from 'ng2-toastr';
 import { environment } from '../../environments/environment';
 import { error } from 'util';
+import { find } from 'rxjs/operator/find';
 @Component({
     selector: 'app-dashboard',
     templateUrl: './event_new.html',
     styleUrls: ['./event_new.scss']
 })
 export class Event_newComponent {
+    selectedTypeis = false;
     daysWeek: any = [];
     eventData: any;
     list_day: any;
@@ -99,7 +101,12 @@ export class Event_newComponent {
             documents: [],
             teams: [],
             staffs: [],
-            athletes: []
+            athletes: [],
+            venue:{
+                lat: "",
+                lon: "",
+                addr:""
+              }
         }
         
         this.SettingService.getCalenderSetting().subscribe(
@@ -119,7 +126,7 @@ export class Event_newComponent {
                     }
                     // this.eventData =  JSON.parse(data);
                     this.coverImg =   this.rootUrl + 'file/' + income_data.coverImageId  + '?authorization=' + localStorage.getItem('authorization');
-                    this.onTypeValue(income_data.type[0]._id);
+                    this.onTypeValue(income_data.type[0]._id,'type');
                     
                     income_data.daysOfWeek.forEach(element => {
                         this.daysWeek.push(element);
@@ -132,7 +139,7 @@ export class Event_newComponent {
                         this.floorIds.push(element._id);
                     });
                     
-                   
+                    
                     this.eventData = {
                         title: income_data.tittle,
                         type: income_data.type[0]._id,
@@ -148,7 +155,8 @@ export class Event_newComponent {
                         athletes: income_data.athletes,
                         publishFlag: income_data.publishFlag,
                         eventId:income_data._id,
-                        documentAttachedIds:income_data.documentAttachedIds
+                        documentAttachedIds:income_data.documentAttachedIds,
+                        venue:income_data.venue.addr
                     }
                     this.isCancelled    =   income_data.cancellationDate? true: false; 
                     
@@ -169,6 +177,7 @@ export class Event_newComponent {
                         console.log('event data vhec',obj);
                         this.eventData.dateInfo.dates.push(obj);
                     });
+                    this.eventData.venue = income_data.venue
                     this.editLoader = false;
 
                 } else {        
@@ -680,6 +689,7 @@ export class Event_newComponent {
             "description": this.eventData.toWear,
             "whatToWear": this.eventData.description,
             "documentAttachedIds": [],
+            "venue":this.eventData.venue,
             "teamIds": 
                 teamId
             ,
@@ -688,6 +698,12 @@ export class Event_newComponent {
             ,
             "staffIds": 
                 coachId
+        }
+        if(reqObj.venue.lat == "") {
+            delete reqObj.venue.lat;
+        }
+        if(reqObj.venue.lon == "") {
+            delete reqObj.venue.lon;
         }
         if(reqObj.basicInfo.subType =='' ||reqObj.basicInfo.subType==undefined || reqObj.basicInfo.subType==null){
             delete reqObj.basicInfo.subType;
@@ -1203,7 +1219,16 @@ export class Event_newComponent {
     //        this.staffAddanceView = this.staffAddandance.maybe;
     //    }
     // }
-    onTypeValue(value): void {
+    onTypeValue(value,type?:any): void {
+        if(type == 'type') {
+            let findObj = _.findWhere(this.subTypes,{id:value});
+            console.log('objject',findObj);
+           if(findObj['name'] == 'Social Event' || findObj['name'] == 'Competitions')  {
+                this.selectedTypeis = true;
+           } else {
+               this.selectedTypeis = false;
+           }
+        }
         console.log(value);
         this.subTypesValue = [];
         var values = value.toLowerCase();
