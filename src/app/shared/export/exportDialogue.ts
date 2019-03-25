@@ -40,15 +40,20 @@ export class ExportFile  {
     constructor(public dialog: MdDialog){}
 
     openExportModel(){
-        console.log(this.selectedRecords);
-        this.dialogRef = this.dialog.open(JazzDialogComponent, this.config);
-        this.dialogRef.componentInstance.selectedTabIndx = this.selectedTabIndx;
-        this.dialogRef.componentInstance.menu = this.menu;
-        this.dialogRef.componentInstance.selectedRecords = this.selectedRecords
-        this.dialogRef.afterClosed().subscribe(result => {
-            this.lastCloseResult = result;
-            this.dialogRef = null;
-        });
+        console.log('selected records,',this.selectedRecords);
+        if(this.selectedRecords.length != 0) {
+            this.dialogRef = this.dialog.open(JazzDialogComponent, this.config);
+            this.dialogRef.componentInstance.selectedTabIndx = this.selectedTabIndx;
+            this.dialogRef.componentInstance.menu = this.menu;
+            this.dialogRef.componentInstance.selectedRecords = this.selectedRecords
+            this.dialogRef.afterClosed().subscribe(result => {
+                this.lastCloseResult = result;
+                this.dialogRef = null;
+            });
+        } else {
+            alert('Please tick atleast one data for export')
+        }
+   
        console.log('triggerd model...')
     }
 }
