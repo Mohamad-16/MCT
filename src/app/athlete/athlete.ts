@@ -123,23 +123,23 @@ export class AthleteComponent {
             },
             {
                 label: 'Contact',
-                key: 'addressLine1'
+                key: 'contact'
             },
             // {
             //     label: 'Primary Parent',
             //     key:'primaryParent'
             // },
             {
-                label: 'Contact',
-                key: 'contact'
+                label: 'Emergency Contact',
+                key: 'emgContact'
             },
             // {
-            //     label: 'Emg Contact Name',
+            //     label: 'Emergency Contact Name',
             //     key:'emergencyContactName'
             // },
             //
             // {
-            //     label: 'Emg Contact',
+            //     label: 'Emergency Contact',
             //     key:'emergencyContact'
             // },
             {
@@ -237,6 +237,9 @@ export class AthleteComponent {
             for (let i = start; i < end; i++) {
                 if (data[i]) {
                     data[i]['setindex'] = i + 1;
+                    if (Array.isArray(data[i].emergencyContact) && data[i].emergencyContact.length>0) {
+                        data[i]['emgContact'] = data[i].emergencyContact[0].phone
+                    }
                     if (this.selectedTabIndx == 1) {
                         data[i]['status'] = 'Pending';
                     }
@@ -354,23 +357,23 @@ export class AthleteComponent {
                 },
                 {
                     label: 'Contact',
-                    key: 'addressLine1'
+                    key: 'contact'
                 },
                 // {
                 //     label: 'Primary Parent',
                 //     key:'primaryParent'
                 // },
                 {
-                    label: 'Contact',
-                    key: 'contact'
+                    label: 'Emergency Contact',
+                    key: 'emgContact'
                 },
                 // {
-                //     label: 'Emg Contact Name',
+                //     label: 'Emergency Contact Name',
                 //     key:'emergencyContactName'
                 // },
                 //
                 // {
-                //     label: 'Emg Contact',
+                //     label: 'Emergency Contact',
                 //     key:'emergencyContact'
                 // },
                 {
