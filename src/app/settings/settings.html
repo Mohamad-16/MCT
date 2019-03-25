@@ -311,7 +311,7 @@
 
                 <div class="row  custom-height bg-fff" *ngIf="selectedTabIndx == 1">
                     <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
-                        <span class="lineH-2"><span *ngIf="isNewDoc">New</span> category<span *ngIf="category_datas.id"> : # {{category_datas.id}}</span></span>
+                        <span class="lineH-2"><span *ngIf="isNewDoc">New</span> Category<span *ngIf="category_datas.id"> : # {{category_datas.id}}</span></span>
                     </div>
                     <div class="col-md-12 ptb15 brdr-btm-black-1">
                         <div class="row ">
@@ -325,7 +325,7 @@
                         </div>
                         <div class="row" >
                             <div class="col-md-12">
-                                <span class="label-datepicker pull-left">SubCategory</span>
+                                <span class="label-datepicker pull-left">Subcategory</span>
                             </div>
                             <div class="col-md-12 height-subcatageries custom_scrol" >
                                 <div class="form-group datepicker-component-levReq">
@@ -344,7 +344,7 @@
                                 </div>
                             </div>
                             <div class="col-md-12">
-                                <p class="font-14 clr-primary cursorPt" (click)="newSubCategory()">+ New SubCategory</p>
+                                <p class="font-14 clr-primary cursorPt" (click)="newSubCategory()">+ New Subcategory</p>
                             </div>
                             <!--<div class="dis-table-cell pt27 plr10">-->
                             <!--<span class="cursorPt" (click)="removeCustomDate(i)">-->
@@ -533,12 +533,23 @@
                                 </div>
                             </ng-template>
                             <ng-template let-row="row" let-i="index" let-value="value" ngx-datatable-cell-template *ngIf="list?.key != 'deleteAction' && list?.key != 'sharedStatus' && list?.key != 'cDate'">
-                                <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
+                                <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'" *ngIf="selectedTabIndx == '0' || selectedTabIndx == '1'">
                                     <span *ngIf="list.key != 'id' &&  list.key !='_id'">{{row[list.key]}}</span>
                                     <!-- <span *ngIf="list.key != 'yourLink' && selectedTabIndx == '4'">{{row[list.key]}}</span> -->
-                                    <span *ngIf="list.key == 'id' || list.key =='_id'" class="link-click {{row[list.key]}}" (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row[list.key])">{{row[list.key]}}</span>
+                                    <span *ngIf="list.key == 'id' || list.key =='_id'" class="link-click {{row[list.key]}}" (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row[list.key])">{{row.name}}</span>
                                     <!-- <span *ngIf="list.key == 'yourLink' && selectedTabIndx == '4'" class="link-click {{row[list.key]}}" (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row['id'])">{{row[list.key]}}</span> -->
-
+                                </div>
+                                <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'" *ngIf="selectedTabIndx == '3' || selectedTabIndx == '5'">
+                                    <span *ngIf="list.key != 'id' &&  list.key !='_id'">{{row[list.key]}}</span>
+                                    <!-- <span *ngIf="list.key != 'yourLink' && selectedTabIndx == '4'">{{row[list.key]}}</span> -->
+                                    <span *ngIf="list.key == 'id' || list.key =='_id'" class="link-click {{row[list.key]}}" (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row[list.key])">{{row.fileName}}</span>
+                                    <!-- <span *ngIf="list.key == 'yourLink' && selectedTabIndx == '4'" class="link-click {{row[list.key]}}" (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row['id'])">{{row[list.key]}}</span> -->
+                                </div>
+                                <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'" *ngIf="selectedTabIndx == '4'">
+                                    <span *ngIf="list.key != 'id' &&  list.key !='_id'">{{row[list.key]}}</span>
+                                    <!-- <span *ngIf="list.key != 'yourLink' && selectedTabIndx == '4'">{{row[list.key]}}</span> -->
+                                    <span *ngIf="list.key == 'id' || list.key =='_id'" class="link-click {{row[list.key]}}" (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row[list.key])">{{row.title}}</span>
+                                    <!-- <span *ngIf="list.key == 'yourLink' && selectedTabIndx == '4'" class="link-click {{row[list.key]}}" (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row['id'])">{{row[list.key]}}</span> -->
                                 </div>
                             </ng-template>
 

@@ -75,7 +75,8 @@
                             <div class="row">
                                 <div class="col-xs-1">
                                     <div class="form-group" style="text-align: center;height: 50px;">
-                                            <img  [src]="getImageUrl(athleteDetail?.profilePicId)"  onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'" style="text-align: center;height: 50px;border-radius: 50%">
+                                            <img  [src]="imgKeyValue"  onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'" style="text-align: center;height: 50px;border-radius: 50%">
+                                      
                                         </div>
                                 </div>
                                 <div class="col-xs-2">
@@ -535,7 +536,7 @@
                                             </div>
                                             <div class="col-md-12 pad15">
                                                 <span class="font-11 brdr-black-1 pad4 brdr-rds-10 mr10"
-                                                    *ngFor="let pdte of row.presents">{{pdte}} </span>
+                                                    *ngFor="let pdte of row.presents">{{pdte | date: 'dd/MM/yyyy'}} </span>
                                                 <!--<span class="font-11 brdr-black-1 pad4 brdr-rds-10 mr10">04/07/2017 </span>-->
                                             </div>
                                             <div
@@ -547,7 +548,7 @@
                                             </div>
                                             <div class="col-md-12 pad15">
                                                 <span class="font-11 brdr-black-1 pad4 brdr-rds-10 mr10"
-                                                    *ngFor="let adte of row.absents">{{adte}} </span>
+                                                    *ngFor="let adte of row.absents">{{adte | date: 'dd/MM/yyyy'}} </span>
                                             </div>
                                         </div>
                                     </ng-template>
@@ -587,8 +588,11 @@
                                                     {{row[list.key]}}
                                                 </span>
                                             </span>
-                                            <span *ngIf="list?.key && list?.key != 'id'">
+                                            <span *ngIf="list?.key && list?.key != 'id' && list?.key !='from' && list?.key!='to'">
                                                 {{row[list.key]}}
+                                            </span>
+                                            <span *ngIf="list?.key && list?.key != 'id' && list?.key =='from' || list?.key=='to'">
+                                                {{row[list.key] | date: 'dd/MM/yyyy' }}
                                             </span>
                                         </div>
                                     </ng-template>
