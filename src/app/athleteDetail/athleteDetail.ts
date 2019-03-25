@@ -1,4 +1,4 @@
-import {Component , ViewChild} from '@angular/core';
+import {Component , ViewChild, group} from '@angular/core';
 import { Router , ActivatedRoute } from '@angular/router';
 import {MapService} from '../services/errMapServices/errMapService';
 import {MESSAGES} from "../services/messages/messages.services";
@@ -85,7 +85,7 @@ export class AthleteDetailComponent {
             'assets/data/athleteDetail/familyUnit.json',
             'getTeamList',
             'getCalenderList',
-            'assets/data/athleteDetail/attendance.json',
+            'getAttendanceList',
             'getCalenderList',
             'getAthletList',
             'getInjuryReport',
@@ -95,7 +95,7 @@ export class AthleteDetailComponent {
             '',
             'formTeamList',
             'getCalenderList',
-            '',
+            'getAttendanceList',
             'getCalenderList',
             'getAthletList',
             'getInjuryReport'
@@ -210,21 +210,21 @@ export class AthleteDetailComponent {
                         label: 'Event Name',
                         key:'tittle'
                     },
-                    {
-                        label: 'Team Name',
-                        key:'teamName'
-                    },
-                    {
-                        label: 'Type',
-                        key:'type'
-                    },
+                    // {
+                    //     label: 'Team Name',
+                    //     key:'teamName'
+                    // },
+                    // {
+                    //     label: 'Type',
+                    //     key:'type'
+                    // },
                     {
                         label: 'From',
-                        key:'frmDte'
+                        key:'from'
                     },
                     {
                         label: 'To',
-                        key:'toDte'
+                        key:'to'
                     },
                     {
                         label: 'Attendance %',
@@ -457,23 +457,56 @@ export class AthleteDetailComponent {
         this.fetch((data) => {            
             const start = this.filterQuery.pagination.index
             const end = start + this.filterQuery.pagination.limit;
-            const rows = [];
+            var rows = [];
             this.totalCount = this.totalCount = data.length;;
             console.log('end', end);
             
             //  console.log('totalCount', this.totalCount);
             if (data && data.length>0) {
-                for (let i = start; i < end; i++) {
-                    if(data[i]){
-                        data[i]['setindex'] = rows.length; 
-                        if (this.selectedTabIndx==4) {
-                            data[i].type = data[i].type[0]? data[i].type[0].name: '';
-                            data[i].date = data[i].dates[0]?data[i].dates[0].from: '';    
-                            data[i].team = data[i].teams[0]?data[i].teams[0].name: '';
-                        }                   
-                        rows[i] = data[i];
+                let tempArr = [];
+                if(this.selectedTabIndx ==3) {
+                    data.forEach(dataObj => {
+                        console.log('dattaobj',dataObj.event[0]);
+                        dataObj['eventId'] = dataObj.event[0]._id;
+                    });
+                    console.log('datatata check',data);
+                    // let dataObj= _.groupBy(data,{event._id})
+                    let groupByValues = _.groupBy(data,function(obj) {return obj['eventId']});
+                    console.log('groupbyvalues',groupByValues);
+                    // console.log('object kye values',Object.keys())
+                    let inc= 0;
+                    for (var key in groupByValues) {
+                        tempArr.push(groupByValues[key][0]);
+                        tempArr[inc]['tittle'] = groupByValues[key][0]['event'][0]['tittle'];
+                        tempArr[inc]['from'] = groupByValues[key][0]['event'][0]['dates'][0].from;
+                        tempArr[inc]['to'] = groupByValues[key][0]['event'][0]['dates'][0].to;
+                        tempArr[inc]['presents'] =[];
+                        tempArr[inc]['absents'] = [];
+                         for(let i=0;i<groupByValues[key].length;i++) {
+                             if(groupByValues[key][i]['isPresent']) {
+                                tempArr[inc]['presents'].push(groupByValues[key][i]['date'])
+                             } else {
+                                tempArr[inc]['absents'].push(groupByValues[key][i]['date'])
+                             }
+                        }
+                        inc++;
                     }
-                }   
+                    rows = tempArr;
+                } else {
+                    for (let i = start; i < end; i++) {
+                        if(data[i]){
+                            data[i]['setindex'] = rows.length; 
+                            if (this.selectedTabIndx==4) {
+                                data[i].type = data[i].type[0]? data[i].type[0].name: '';
+                                data[i].date = data[i].dates[0]?data[i].dates[0].from: '';    
+                                data[i].team = data[i].teams[0]?data[i].teams[0].name: '';
+                            }                   
+                            rows[i] = data[i];
+                        }
+                       
+                    }   
+                }
+               
             }
             this.rows = rows;
             console.log('rows' , rows);
@@ -540,10 +573,18 @@ export class AthleteDetailComponent {
                     value: this.athleteDetail._id
                 }
                 this.filterQuery.filters.valueFilters.push(filter);
-            } else {
+            } 
+            // else {
+            //     let filter = {
+            //         key: "athletes._id",
+            //         value: this.athleteDetail._id
+            //     }
+            //     this.filterQuery.filters.valueFilters.push(filter);
+            // }
+            if(this.selectedTabIndx==3) {
                 let filter = {
-                    key: "athletes._id",
-                    value: this.athleteDetail._id
+                    key: "user.scopes",
+                    value: "ATHLET"
                 }
                 this.filterQuery.filters.valueFilters.push(filter);
             }
@@ -572,6 +613,7 @@ export class AthleteDetailComponent {
             this.AthleteService[this.metaJsonfile[this.selectedTabIndx]](this.filterQuery).subscribe(res => {
                 console.log('err', res);
                 _.isArray(res.result)? cb(res.result): cb(res.result.data);
+                
             },  err => {
                 console.log('err', err);
                 

@@ -10,7 +10,7 @@ export class FileServices {
     constructor(private http: Http) {}
     getFile(key,type) {
         var respData = CommonService.downloadImage('file/'+key+'?docType='+type);
-        return this.http.get(respData.url, {headers: respData.headers , responseType:BLOB});
+        return this.http.get(respData.url, {headers: respData.headers});
     }
     getFileNotUser(key,type) {
 

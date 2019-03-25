@@ -199,4 +199,5 @@ export class SettingService {
         return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());
 
     }
+   
 }

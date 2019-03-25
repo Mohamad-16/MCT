@@ -44,5 +44,9 @@ export class AthleteService {
         var respData = CommonService.authReq('web/api/teams/athlets/delete');
         return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json())
     }
+    getAttendanceList(reqObj) {
+        var respData = CommonService.authReq('mobile/api/attendance/list');
+        return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());
+    }
 
 }
