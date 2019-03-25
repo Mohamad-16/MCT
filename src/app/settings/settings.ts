@@ -612,7 +612,6 @@ export class SettingComponent {
                 err => { this.errFunc(err); }
             )
         } else if (this.selectedTabIndx == 1) {
-          
             this.SettingService[this.metaJsonfile[this.selectedTabIndx]]().subscribe(
                 data => {
                     if (data.result.length > 10) {
