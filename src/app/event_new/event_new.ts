@@ -166,6 +166,9 @@ export class Event_newComponent {
                     }  else {
                         this.eventData['subType'] = '';
                     }
+                    if (income_data.coverImageId) {
+                        this.getImageUrl(income_data.coverImageId)
+                    }
                     this.eventData['dateInfo'] = {
                         dates:[]
                     };
@@ -1183,6 +1186,9 @@ export class Event_newComponent {
 }
     gotoAttendanceView(): void {
         this.router.navigate(['/attendanceView/' + 'E0001/' + '281117081217'])
+    }
+    getImageUrl(id) {
+        this.coverImg = this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER';        
     }
     validationOnSave(vCode) {
         // this.publish = false;

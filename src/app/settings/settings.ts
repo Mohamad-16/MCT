@@ -96,6 +96,7 @@ export class SettingComponent {
     clubEvent: any;
     uploadingDoc: boolean = false
     image: any = false;
+    rootUrl: String = environment.apiHost;
 
     public editor;
     public editor_privacyPolicy = `<h3>I am Example content</h3>`;
@@ -1918,24 +1919,8 @@ export class SettingComponent {
             $('.custom-height').css({ height: leftpanHeight + "px" })
         }, 100)
     }
-    getImage(code) {
-        // alert(code);
-        //return environment.apiHost+ 'file/' + code + "?authorization=" + localStorage.getItem("authorization");
-        this.fileServices.getFile(code, 'USER').subscribe(data => {
-            console.log('data', data);
-
-            let res = JSON.parse(JSON.stringify(data));
-            //this.image = 'data:image/jpeg;base64,'+res['_body'];
-            var file = res['_body']; 
-            this.getBase64(file).then(data => console.log(data));
-             
-                     
-            //   this.image = domSanitizer.               
-        }, err => {
-
-        })
-        //console.log('FileServices',  fileServices);
-
+    getImage(id) {
+        return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER';
     }
     getBase64(file) { 
         return new Promise((resolve, reject) => {
