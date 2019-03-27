@@ -16,6 +16,9 @@ import { SettingService } from '../services/settingService';
 import { ErrorshowService } from '../services/error_show.service';
 import { ToastsManager } from 'ng2-toastr';
 import { environment } from '../../environments/environment';
+import { FileServices } from '../services/file.service';
+import { DomSanitizer } from '@angular/platform-browser';
+import { from } from 'rxjs/observable/from';
 
 
 @Component({
@@ -45,7 +48,7 @@ import { environment } from '../../environments/environment';
       ]*/
 })
 export class SettingComponent {
-    showLoader:boolean = false;
+    showLoader: boolean = false;
     removeCategoaryList = [];
     toggleSubList: any;
     colorList: any;
@@ -77,7 +80,7 @@ export class SettingComponent {
     clubLogo: any;
     clubUploadImg = false;
     content: any;
-    fileTypes_music: any = ['mp3','m4a'];
+    fileTypes_music: any = ['mp3', 'm4a'];
     fileTypes_doc: any = ['pdf', 'doc'];
     fileType_logo: any = ["jpg", "gif", "bmp", "png", "jpeg"];
     fileSizes: any = [5, 30];
@@ -92,6 +95,7 @@ export class SettingComponent {
     newIds = [];
     clubEvent: any;
     uploadingDoc: boolean = false
+    image: any = false;
 
     public editor;
     public editor_privacyPolicy = `<h3>I am Example content</h3>`;
@@ -134,7 +138,16 @@ export class SettingComponent {
     @ViewChild('sidemenus') sidemenus;
     @ViewChild('myTable') myTable;
     // @ViewChild('myTable') table: any;
-    constructor(public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private cd: ChangeDetectorRef, private sharedDataService: SharedDataService, public snackBar: MdSnackBar, public locationService: LocationService) {
+    constructor(public toastr: ToastsManager,
+        public ErrorshowService: ErrorshowService,
+        private SettingService: SettingService,
+        private router: Router,
+        private cd: ChangeDetectorRef,
+        private sharedDataService: SharedDataService,
+        public snackBar: MdSnackBar,
+        public locationService: LocationService,
+        private fileServices: FileServices,
+        private domSanitizer: DomSanitizer) {
         //  this.fetch((data) => { this.rows = data; });
         this.errorMap = new MapService();
         this.content = `<p>My HTML</p>`;
@@ -193,7 +206,7 @@ export class SettingComponent {
             contact: '',
             web: '',
             address: '',
-            imageId:''
+            imageId: ''
         }
 
         this.metaJsonfile = [
@@ -207,7 +220,7 @@ export class SettingComponent {
             'getLocationList',
             'getCalenderSetting',
             'getClubInformation',
-            'getDocumentList',  
+            'getDocumentList',
             'getLinksList',
             'getMusicList',
         ];
@@ -254,7 +267,7 @@ export class SettingComponent {
                         label: 'Action',
                         key: 'deleteAction',
                         // width: 60
-                        id:'_id',
+                        id: '_id',
                         dynamicClass: 'width76px'
                     }
                 ],
@@ -299,7 +312,7 @@ export class SettingComponent {
                     {
                         label: 'Action',
                         key: 'deleteAction',
-                        id:'_id',
+                        id: '_id',
                         //width:
                         dynamicClass: 'width76px'
                     }
@@ -342,11 +355,11 @@ export class SettingComponent {
                     {
                         label: 'Action',
                         key: 'deleteAction',
-                        id:'_id',
+                        id: '_id',
                         dynamicClass: 'width76px'
                     }
                 ]
-            }, 
+            },
             {
                 list: [
                     {
@@ -379,7 +392,7 @@ export class SettingComponent {
                     {
                         label: 'Action',
                         key: 'deleteAction',
-                        id:'_id',
+                        id: '_id',
                         //width:
                         dynamicClass: 'width76px'
                     }
@@ -421,10 +434,10 @@ export class SettingComponent {
                     {
                         label: 'Action',
                         key: 'deleteAction',
-                        id:'_id',
+                        id: '_id',
                         dynamicClass: 'width76px'
                     }
-                ] 
+                ]
             }
         ];
 
@@ -452,8 +465,8 @@ export class SettingComponent {
 
         this.rowList_musicDoc = [
             {
-                 sharedStatus : false
-             }
+                sharedStatus: false
+            }
         ];
 
         this.location_datas = {
@@ -549,7 +562,7 @@ export class SettingComponent {
 
     getInitialData(cb) {
         console.log('ineex', this.metaJsonfile[this.selectedTabIndx]);
-        if (this.selectedTabIndx != 0 && this.selectedTabIndx != 5 && this.selectedTabIndx != 2 && this.selectedTabIndx != 3 && this.selectedTabIndx != 1 && this.selectedTabIndx !=4) {
+        if (this.selectedTabIndx != 0 && this.selectedTabIndx != 5 && this.selectedTabIndx != 2 && this.selectedTabIndx != 3 && this.selectedTabIndx != 1 && this.selectedTabIndx != 4) {
             const req = new XMLHttpRequest();
             req.open('GET', this.metaJsonfile[this.selectedTabIndx]);
             req.onload = () => {
@@ -587,7 +600,7 @@ export class SettingComponent {
                 },
                 err => { this.errFunc(err); }
             )
-        }else if (this.selectedTabIndx == 3) {
+        } else if (this.selectedTabIndx == 3) {
             this.SettingService[this.metaJsonfile[this.selectedTabIndx]]().subscribe(
                 data => {
                     if (data.result.length > 10) {
@@ -601,7 +614,7 @@ export class SettingComponent {
             )
         } else if (this.selectedTabIndx == 4) {
             this.SettingService[this.metaJsonfile[this.selectedTabIndx]]().subscribe(
-                data => {                    
+                data => {
                     if (data.result.length > 10) {
                         this.rowsNumber = 10;
                     } else {
@@ -621,80 +634,80 @@ export class SettingComponent {
                     }
                     let resultObj = [];
                     console.log('color clist', this.colorList);
-                    data.result.forEach(element => {   
+                    data.result.forEach(element => {
                         this.colorList = [
                             {
                                 "name": "Air Force Blue",
                                 "code": "bgColor-Air-Force-Blue",
-                                "colorCoede":"#ADD8E6",
+                                "colorCoede": "#ADD8E6",
                                 "checked": element.colorCoede == '#ADD8E6'
                             },
                             {
                                 "name": "Absolute Zero",
                                 "code": "bgColor-Absolute-Zero",
-                                "colorCoede":"#00008B",
+                                "colorCoede": "#00008B",
                                 "checked": element.colorCoede == '#00008B'
                             },
                             {
                                 "name": "Ball Blue",
                                 "code": "bgColor-Ball-Blue",
-                                "colorCoede":"#39FF14",
+                                "colorCoede": "#39FF14",
                                 "checked": element.colorCoede == '#39FF14'
                             },
                             {
                                 "name": "Battery Charged Blue",
                                 "code": "bgColor-Battery-Charged-Blue",
-                                "colorCoede":"#228B22",
+                                "colorCoede": "#228B22",
                                 "checked": element.colorCoede == '#228B22'
                             },
                             {
                                 "name": "Bright Green",
                                 "code": "bgColor-Bright-Green",
-                                "colorCoede":"#FFFF00",
+                                "colorCoede": "#FFFF00",
                                 "checked": element.colorCoede == '#FFFF00'
                             }, {
                                 "name": "Bright Yellow",
                                 "code": "bgColor-Bright-Yellow",
-                                "colorCoede":"#FFA500",
+                                "colorCoede": "#FFA500",
                                 "checked": element.colorCoede == '#FFA500'
                             },
                             {
                                 "name": "Cedar Chest",
                                 "code": "bgColor-Cedar-Chest",
-                                "colorCoede":"#FF0000",
+                                "colorCoede": "#FF0000",
                                 "checked": element.colorCoede == '#FF0000'
                             },
                             {
                                 "name": "Carnelian",
                                 "code": "bgColor-Carnelian",
-                                "colorCoede":"#FF69B4",
+                                "colorCoede": "#FF69B4",
                                 "checked": element.colorCoede == '#FF69B4',
                             },
                             {
                                 "name": "Carmine Red",
                                 "code": "bgColor-Carmine-Red",
-                                "colorCoede":"#000000",
+                                "colorCoede": "#000000",
                                 "checked": element.colorCoede == '#000000'
                             },
                             {
                                 "name": "Dim Gray",
                                 "code": "bgColor-Dim-Gray",
-                                "colorCoede":"#808080",
+                                "colorCoede": "#808080",
                                 "checked": element.colorCoede == '#808080'
                             }]
-                            /*this.colorList = [
-                                {
-                                    "name": "Light Blue",
-                                    "colorCoede":"#ADD8E6",
-                                    "code": "bgColor-Aqua-Blue",
-                                    "checked": element.colorCoede == '#ADD8E6'
-                                },
-                                {
-                                    "name": "Dark Blue",
-                                    "colorCoede":"#00008B",
-                                    "checked": element.colorCoede == '#00008B'
-                                }
-                            ];*/
+                        /*this.colorList = [
+                            {
+                                "name": "Light Blue",
+                                "colorCoede":"#ADD8E6",
+                                "code": "bgColor-Aqua-Blue",
+                                "checked": element.colorCoede == '#ADD8E6'
+                            },
+                            {
+                                "name": "Dark Blue",
+                                "colorCoede":"#00008B",
+                                "checked": element.colorCoede == '#00008B'
+                            }
+                        ];*/
                         element['color'] = this.colorList;
                     });
                     setTimeout(() => {
@@ -709,8 +722,8 @@ export class SettingComponent {
             this.SettingService[this.metaJsonfile[this.selectedTabIndx]]().subscribe(
                 data => {
                     console.log('data response clubinfo', data);
-                    
-                   
+
+
                     // if (data.result.length > 10) {
                     //     this.rowsNumber = 10;
                     // } else {
@@ -775,15 +788,16 @@ export class SettingComponent {
             this.SettingService[this.metaJsonfile[this.selectedTabIndx]]().subscribe(
                 data => {
                     console.log('data response', data);
-                    this.clubInfo.clubName= data.result.clubName;
-                    this.clubInfo.abn= data.result.ABN;
-                    this.clubInfo.contact= data.result.clubContact;
-                    this.clubInfo.web= data.result.webSite;
-                    this.clubInfo.address= data.result.clubAddress;
+                    this.clubInfo.clubName = data.result.clubName;
+                    this.clubInfo.abn = data.result.ABN;
+                    this.clubInfo.contact = data.result.clubContact;
+                    this.clubInfo.web = data.result.webSite;
+                    this.clubInfo.address = data.result.clubAddress;
                     this.clubInfo.imageId = data.result.imageId
                     this.editor_privacyPolicy = data.result.privacyPolicy;
                     this.editor_absenceP = data.result.absencePolicy;
                     this.editor_aboutUs = data.result.aboutUs;
+                    this.getImage(this.clubInfo.imageId);
                     // if (data.result.length > 10) {
                     //     this.rowsNumber = 10;
                     // } else {
@@ -844,10 +858,10 @@ export class SettingComponent {
         In record in delete symbol ([arrIndex]= dynamically row index)
      */
 
-    deleteAction(event,res) {
-        console.log('delete event',event, event.$$index);
-        console.log('responseee',res,res.$$index);
-        var url='';
+    deleteAction(event, res) {
+        console.log('delete event', event, event.$$index);
+        console.log('responseee', res, res.$$index);
+        var url = '';
         // var afterDelete =this.rows;
         // var deleteRecord = afterDelete.splice(res - 1, 1);
         // this.rows = [];
@@ -863,30 +877,30 @@ export class SettingComponent {
         // if (this.selectedTabIndx == 0) {
         //     this.locationService.locationDelete(deleteRecord);
         // }
-        
-        if(this.selectedTabIndx == 0){
-            url='';
-        } else if(this.selectedTabIndx == 1) {
-            url='web/api/settings/documents/delete';
-        } else if(this.selectedTabIndx == 3) {
-            url='web/api/settings/music_file/delete';
-        } else if(this.selectedTabIndx == 2) {
-            url='';
-        } else if(this.selectedTabIndx == 4) {
-            url='web/api/settings/links/delete';
-        } else if(this.selectedTabIndx == 5) {
-            url='';
+
+        if (this.selectedTabIndx == 0) {
+            url = '';
+        } else if (this.selectedTabIndx == 1) {
+            url = 'web/api/settings/documents/delete';
+        } else if (this.selectedTabIndx == 3) {
+            url = 'web/api/settings/music_file/delete';
+        } else if (this.selectedTabIndx == 2) {
+            url = '';
+        } else if (this.selectedTabIndx == 4) {
+            url = 'web/api/settings/links/delete';
+        } else if (this.selectedTabIndx == 5) {
+            url = '';
         }
-        let reqObj={
-            "id":res._id,
-            "isDeleteAll":false
+        let reqObj = {
+            "id": res._id,
+            "isDeleteAll": false
         }
-        this.SettingService.deleteSettings(reqObj,url).subscribe(
-            data=>{
+        this.SettingService.deleteSettings(reqObj, url).subscribe(
+            data => {
                 this.ErrorshowService.showRespMesg(data);
-                this.rows.splice(res.$$index,1);
+                this.rows.splice(res.$$index, 1);
             },
-            err=>{
+            err => {
                 let showerror = JSON.parse(err._body);
                 // console.log('error recieved',showerror);
                 this.ErrorshowService.showRespMesg(showerror);
@@ -935,7 +949,7 @@ export class SettingComponent {
 
     delete_musicDoc(res) {
         console.log('ressss', res);
-        
+
         this.rowList_musicDoc.splice(res, 1);
         this.selected = [];
         // this.totalCount= this.rows.length;
@@ -972,7 +986,7 @@ export class SettingComponent {
         // this.selected = [];
         // this.deleteTimePagination();
         // this.totalCount = this.rows.length;
-        var url='';
+        var url = '';
         // var afterDelete =this.rows;
         // var deleteRecord = afterDelete.splice(res - 1, 1);
         // this.rows = [];
@@ -988,29 +1002,29 @@ export class SettingComponent {
         // if (this.selectedTabIndx == 0) {
         //     this.locationService.locationDelete(deleteRecord);
         // }
-        
-        if(this.selectedTabIndx == 0){
-            url='';
-        } else if(this.selectedTabIndx == 1) {
-            url='web/api/settings/documents/delete';
-        } else if(this.selectedTabIndx == 3) {
-            url='web/api/settings/music_file/delete';
-        } else if(this.selectedTabIndx == 2) {
-            url='';
-        } else if(this.selectedTabIndx == 4) {
-            url='web/api/settings/links/delete';
-        } else if(this.selectedTabIndx == 5) {
-            url='';
+
+        if (this.selectedTabIndx == 0) {
+            url = '';
+        } else if (this.selectedTabIndx == 1) {
+            url = 'web/api/settings/documents/delete';
+        } else if (this.selectedTabIndx == 3) {
+            url = 'web/api/settings/music_file/delete';
+        } else if (this.selectedTabIndx == 2) {
+            url = '';
+        } else if (this.selectedTabIndx == 4) {
+            url = 'web/api/settings/links/delete';
+        } else if (this.selectedTabIndx == 5) {
+            url = '';
         }
-        let reqObj={
-            "isDeleteAll":true
+        let reqObj = {
+            "isDeleteAll": true
         }
-        this.SettingService.deleteSettings(reqObj,url).subscribe(
-            data=>{
+        this.SettingService.deleteSettings(reqObj, url).subscribe(
+            data => {
                 this.ErrorshowService.showRespMesg(data);
-                this.rows=[];
+                this.rows = [];
             },
-            err=>{
+            err => {
                 let showerror = JSON.parse(err._body);
                 // console.log('error recieved',showerror);
                 this.ErrorshowService.showRespMesg(showerror);
@@ -1040,50 +1054,50 @@ export class SettingComponent {
      */
     fileUpload1(res) {
         console.log('res', res.target.files[0].size);
-        console.log('res', res.target.files[0].size<=2e+7);
+        console.log('res', res.target.files[0].size <= 2e+7);
         var obj;
-        if(this.selectedTabIndx == 2) {
-            if(res.target.files[0].size<=2e+7) {
-                console.log('check file size',res.target.files[0].size)
+        if (this.selectedTabIndx == 2) {
+            if (res.target.files[0].size <= 2e+7) {
+                console.log('check file size', res.target.files[0].size)
                 obj = {
                     fileName: res.target.files[0].name,
-                    fileEvent:res.target.files[0],
+                    fileEvent: res.target.files[0],
                     cDate: new Date(),
                     setindex: this.rowList_musicDoc.length + 1,
-                    sharedStatus:true
+                    sharedStatus: true
                 }
                 this.rowList_musicDoc.push(obj)
 
             } else {
-                this.ErrorshowService.showRespMesg({error: 'Please upload file size below 20Mb'});
+                this.ErrorshowService.showRespMesg({ error: 'Please upload file size below 20Mb' });
                 this.snackBar.open('File size exceeds the limit', '', {
                     duration: 1500
                 });
             }
-            
+
         } else {
-            if(res.target.files[0].size<=2e+7) {
+            if (res.target.files[0].size <= 2e+7) {
                 obj = {
                     fileName: res.target.files[0].name,
-                    fileEvent:res.target.files[0],
+                    fileEvent: res.target.files[0],
                     cDate: new Date(),
                     setindex: this.rowList_musicDoc.length + 1,
-                    sharedStatus:true
+                    sharedStatus: true
                 }
                 this.rowList_musicDoc.push(obj)
             } else {
-                this.ErrorshowService.showRespMesg({error: 'Please upload file size below 20Mb'});
+                this.ErrorshowService.showRespMesg({ error: 'Please upload file size below 20Mb' });
                 this.snackBar.open('File size exceeds the limit', '', {
                     duration: 1500
                 });
             }
         }
-       
+
         //rowList_musicDoc
         //this.contractFiles.push(res.target.files[0].name);
     }
-    checkSharedStatus(event,i) {
-        console.log('event',event);
+    checkSharedStatus(event, i) {
+        console.log('event', event);
 
     }
     updateFilter(event) {
@@ -1163,7 +1177,7 @@ export class SettingComponent {
                 }
             }
         }
-        else if (this.selectedTabIndx == 5) {            
+        else if (this.selectedTabIndx == 5) {
             if (obj == 'new') {
                 delete this.music_datas;
                 this.music_datas = {
@@ -1183,8 +1197,8 @@ export class SettingComponent {
                     setindex: obj.setindex
                 }
             }
-            console.log('this.music_datas',this.music_datas);
-            
+            console.log('this.music_datas', this.music_datas);
+
         } else if (this.selectedTabIndx == 4) {
             if (obj == 'new') {
                 this.link_datas = {
@@ -1299,7 +1313,7 @@ export class SettingComponent {
             if (this.validations(1)) {
                 console.log('savefunc succ valdidation');
                 this.saveDocument();
-               
+
             }
         }
         else if (this.selectedTabIndx == 4) {
@@ -1314,7 +1328,7 @@ export class SettingComponent {
 
             if (this.validations(2)) {
                 console.log('savefunc success validation');
-                 this.saveMusic();
+                this.saveMusic();
             }
         }
     }
@@ -1336,11 +1350,11 @@ export class SettingComponent {
                     {
                         id: floor['id'],
                         name: floor['name']
-                });
+                    });
             } else {
                 this.location_datas.newFloors.push(floor['name'])
             }
-        })        
+        })
     }
     saveLoaction() {
         //console.log('this.cIndex', this.cIndex, typeof this.cIndex);
@@ -1351,7 +1365,7 @@ export class SettingComponent {
             delete this.location_datas.floors;
             this.location_datas['floors'] = floorList;
             this.SettingService.locationCreate(this.location_datas).subscribe(
-                data => {                    
+                data => {
                     if (data.statusCode == 201) {
                         this.ErrorshowService.showRespMesg(data);
                     }
@@ -1370,7 +1384,7 @@ export class SettingComponent {
             this.closeRightNav();
             this.onChangeTab();
             this.updateMainTable();
-            
+
         }
         else {
             if (this.deleteIds.length > 0) {
@@ -1429,53 +1443,53 @@ export class SettingComponent {
     }
 
     saveDocument() {
-        var reqDoc=[];
-        let incr= 0;
-        this.uploadingDoc=true;
-        console.log('save doc',this.rowList_musicDoc);
-        this.rowList_musicDoc.forEach((fileobj,item,Array) => {
+        var reqDoc = [];
+        let incr = 0;
+        this.uploadingDoc = true;
+        console.log('save doc', this.rowList_musicDoc);
+        this.rowList_musicDoc.forEach((fileobj, item, Array) => {
             incr++;
             this.SettingService.saveFile(fileobj.fileEvent).subscribe(
-                
-                data=>{
-                    console.log('data',data);
+
+                data => {
+                    console.log('data', data);
 
                     reqDoc.push({
                         "fileName": fileobj.fileName,
                         "s3DocumentId": data.fileKey,
                         "isShared": fileobj.sharedStatus
-                      });
-                      if(Array.length==incr) {
-                        setTimeout(()=>{
-                            let req={
-                                entries:reqDoc
+                    });
+                    if (Array.length == incr) {
+                        setTimeout(() => {
+                            let req = {
+                                entries: reqDoc
                             }
                             this.SettingService.createDocument(req).subscribe(
-                                data=>{
-                                    this.uploadingDoc=false;
+                                data => {
+                                    this.uploadingDoc = false;
                                     this.ErrorshowService.showRespMesg(data);
                                     this.closeRightNav();
                                     // this.updateMainTable();
                                 },
-                                err=>{
-                                    this.uploadingDoc=false;
+                                err => {
+                                    this.uploadingDoc = false;
                                     let showerror = JSON.parse(err._body);
                                     // console.log('error recieved',showerror);
                                     this.ErrorshowService.showRespMesg(showerror);
                                 }
                             )
-                        },1500);
+                        }, 1500);
                     }
                 },
-                err=>{
-                    this.uploadingDoc=false;
+                err => {
+                    this.uploadingDoc = false;
                     let showerror = JSON.parse(err._body);
                     // console.log('error recieved',showerror);
                     this.ErrorshowService.showRespMesg(showerror);
                 }
             )
         });
-        
+
         // this.snackBar.open(MESSAGES.msg["ERR15"],'', {
         //     duration: 1500
         // });
@@ -1490,9 +1504,9 @@ export class SettingComponent {
         //         this.updateMainTable();
 
         //     }
-            // this.snackBar.open(MESSAGES.msg["document_added"], '', {
-            //     duration: 1500
-            // });
+        // this.snackBar.open(MESSAGES.msg["document_added"], '', {
+        //     duration: 1500
+        // });
         //     this.closeRightNav();
         // }
         // else {
@@ -1518,24 +1532,24 @@ export class SettingComponent {
     }
 
     saveMusic() {
-        this.uploadingDoc=true;
+        this.uploadingDoc = true;
         if (typeof this.cIndex == 'string') {
-            var reqDoc=[];
-        var incr= 0;
-        console.log('thisrowlistdocmusic',this.rowList_musicDoc);
-        incr++;
-        this.rowList_musicDoc.forEach((fileobj,item,Array) => {
-            this.SettingService.saveFile(fileobj.fileEvent).subscribe(
-                data=>{
-                    fileobj['s3DocumentId']=data.fileKey;
-                    fileobj['isShared'] =fileobj.sharedStatus
-                    if(Array.length==incr) {
-                            let req={
-                                entries:this.rowList_musicDoc
+            var reqDoc = [];
+            var incr = 0;
+            console.log('thisrowlistdocmusic', this.rowList_musicDoc);
+            incr++;
+            this.rowList_musicDoc.forEach((fileobj, item, Array) => {
+                this.SettingService.saveFile(fileobj.fileEvent).subscribe(
+                    data => {
+                        fileobj['s3DocumentId'] = data.fileKey;
+                        fileobj['isShared'] = fileobj.sharedStatus
+                        if (Array.length == incr) {
+                            let req = {
+                                entries: this.rowList_musicDoc
                             }
                             this.SettingService.createMp3(req).subscribe(
-                                data=>{
-                                    this.uploadingDoc=false;
+                                data => {
+                                    this.uploadingDoc = false;
                                     this.ErrorshowService.showRespMesg(data);
                                     this.closeRightNav();
                                     // this.updateMainTable();
@@ -1544,46 +1558,46 @@ export class SettingComponent {
                                     });
                                     delete this.rowList_musicDoc;
                                 },
-                                err=>{
-                                    this.uploadingDoc=false;
+                                err => {
+                                    this.uploadingDoc = false;
                                     let showerror = JSON.parse(err._body);
                                     // console.log('error recieved',showerror);
                                     this.ErrorshowService.showRespMesg(showerror);
                                 }
                             )
+                        }
+                    },
+                    err => {
+                        this.uploadingDoc = false;
+                        let showerror = JSON.parse(err._body);
+                        // console.log('error recieved',showerror);
+                        this.ErrorshowService.showRespMesg(showerror);
                     }
-                },
-                err=>{
-                    this.uploadingDoc=false;
-                    let showerror = JSON.parse(err._body);
-                    // console.log('error recieved',showerror);
-                    this.ErrorshowService.showRespMesg(showerror);
-                }
-            )
-        });
+                )
+            });
         } else {
             console.log('else');
-            console.log('musiccc else',this.rowList_musicDoc, this.music_datas, this.cIndex);
+            console.log('musiccc else', this.rowList_musicDoc, this.music_datas, this.cIndex);
             this.rows[this.cIndex] = this.music_datas;
             this.SettingService.updateMusicData(this.music_datas).subscribe(
-                data=>{
-                    this.uploadingDoc=false;
+                data => {
+                    this.uploadingDoc = false;
                     this.updateMainTable();
                     this.ErrorshowService.showRespMesg(data);
                     this.onChangeTab();
-                    this.closeRightNav();   
+                    this.closeRightNav();
                 },
-                err=>{
-                    this.uploadingDoc=false;
+                err => {
+                    this.uploadingDoc = false;
                     let showerror = JSON.parse(err._body);
                     // console.log('error recieved',showerror);
                     this.ErrorshowService.showRespMesg(showerror);
 
                 }
             )
-           
+
         }
-        
+
         // if (typeof this.cIndex == 'string') {
         //     console.log('musiccc', this.cIndex);
         //     for (let list of this.rowList_musicDoc) {
@@ -1706,60 +1720,60 @@ export class SettingComponent {
                 {
                     "name": "Air Force Blue",
                     "code": "bgColor-Air-Force-Blue",
-                    "colorCoede":"#ADD8E6",
+                    "colorCoede": "#ADD8E6",
                     "checked": true
                 },
                 {
                     "name": "Absolute Zero",
                     "code": "bgColor-Absolute-Zero",
-                    "colorCoede":"#00008B",
+                    "colorCoede": "#00008B",
                     "checked": false
                 },
                 {
                     "name": "Ball Blue",
                     "code": "bgColor-Ball-Blue",
-                    "colorCoede":"#39FF14",
+                    "colorCoede": "#39FF14",
                     "checked": false
                 },
                 {
                     "name": "Battery Charged Blue",
                     "code": "bgColor-Battery-Charged-Blue",
-                    "colorCoede":"#228B22",
+                    "colorCoede": "#228B22",
                     "checked": false
                 },
                 {
                     "name": "Bright Green",
                     "code": "bgColor-Bright-Green",
-                    "colorCoede":"#FFFF00",
+                    "colorCoede": "#FFFF00",
                     "checked": false
                 }, {
                     "name": "Bright Yellow",
                     "code": "bgColor-Bright-Yellow",
-                    "colorCoede":"#FFA500",
+                    "colorCoede": "#FFA500",
                     "checked": false
                 },
                 {
                     "name": "Cedar Chest",
                     "code": "bgColor-Cedar-Chest",
-                    "colorCoede":"#FF0000",
+                    "colorCoede": "#FF0000",
                     "checked": false
                 },
                 {
                     "name": "Carnelian",
                     "code": "bgColor-Carnelian",
-                    "colorCoede":"#FF69B4",
+                    "colorCoede": "#FF69B4",
                     "checked": false
                 },
                 {
                     "name": "Carmine Red",
                     "code": "bgColor-Carmine-Red",
-                    "colorCoede":"#000000",
+                    "colorCoede": "#000000",
                     "checked": false
                 },
                 {
                     "name": "Dim Gray",
                     "code": "bgColor-Dim-Gray",
-                    "colorCoede":"#808080",
+                    "colorCoede": "#808080",
                     "checked": false
                 }]
         }
@@ -1774,18 +1788,18 @@ export class SettingComponent {
         console.log('this.cIndex', this.cIndex, typeof this.cIndex);
         if (typeof this.cIndex == 'string') {
             this.link_datas;
-            this.link_datas.isShared = this.link_datas.sharedStatus? this.link_datas.sharedStatus: true;
-            this.link_datas.linkAddress = this.link_datas.yourLink? this.link_datas.yourLink: ''; 
+            this.link_datas.isShared = this.link_datas.sharedStatus ? this.link_datas.sharedStatus : true;
+            this.link_datas.linkAddress = this.link_datas.yourLink ? this.link_datas.yourLink : '';
             debugger
             this.SettingService.createLink(this.link_datas).subscribe(data => {
                 this.closeRightNav();
                 this.onChangeTab();
                 //this.toastr.success(MESSAGES.msg["link_added"]);
                 this.ErrorshowService.showRespMesg(data);
-            }, err => {                
+            }, err => {
                 let showerror = JSON.parse(err._body);
                 // console.log('error recieved',showerror);
-                this.ErrorshowService.showRespMesg(showerror);     
+                this.ErrorshowService.showRespMesg(showerror);
             })
             this.updateMainTable();
         }
@@ -1842,7 +1856,7 @@ export class SettingComponent {
         this.errorMap = new MapService();
         console.log('this.isNewDoc', this.isNewDoc);
         var regexp_empty = new RegExp(REGEX.replaceEmpty);
-        if (this.selectedTabIndx == 0) {            
+        if (this.selectedTabIndx == 0) {
             this.location_datas.name = this.location_datas.name.replace(regexp_empty, '');
 
             if (!this.location_datas['name'] || this.location_datas['name'] == '') {
@@ -1906,8 +1920,30 @@ export class SettingComponent {
     }
     getImage(code) {
         // alert(code);
-            return environment.apiHost+ 'file/' + code + "?authorization=" + localStorage.getItem("authorization");
+        //return environment.apiHost+ 'file/' + code + "?authorization=" + localStorage.getItem("authorization");
+        this.fileServices.getFile(code, 'USER').subscribe(data => {
+            console.log('data', data);
+
+            let res = JSON.parse(JSON.stringify(data));
+            //this.image = 'data:image/jpeg;base64,'+res['_body'];
+            var file = res['_body']; 
+            this.getBase64(file).then(data => console.log(data));
+             
+                     
+            //   this.image = domSanitizer.               
+        }, err => {
+
+        })
+        //console.log('FileServices',  fileServices);
+
     }
+    getBase64(file) { 
+        return new Promise((resolve, reject) => {
+             const reader = new FileReader(); 
+             reader.readAsDataURL(file); 
+             reader.onload = () => resolve(reader.result); 
+             reader.onerror = error => reject(error); }); 
+            }
     updateClubInfo() {
         if (this.clubUploadImg) {
             this.SettingService.saveFile(this.clubEvent).subscribe(
@@ -1923,7 +1959,7 @@ export class SettingComponent {
                             "privacyPolicy": this.editor_privacyPolicy,
                             "absencePolicy": this.editor_absenceP,
                             "imageId": data.fileKey,
-                            "aboutUs":this.editor_aboutUs
+                            "aboutUs": this.editor_aboutUs
                         }
                         this.SettingService.UpdateClubInfo(reqObj).subscribe(
                             data => {
@@ -1984,18 +2020,18 @@ export class SettingComponent {
         console.log('row', row);
         console.log('child', rowChild);
         row.color.forEach(colorObj => {
-            colorObj['checked'] =  colorObj.colorCoede == rowChild.colorCoede;
+            colorObj['checked'] = colorObj.colorCoede == rowChild.colorCoede;
         });
         let reqObj = {
-            "catId":row.id,
-            "name":row.name,
-            "colorCode":rowChild.colorCoede
+            "catId": row.id,
+            "name": row.name,
+            "colorCode": rowChild.colorCoede
         }
         this.SettingService.updateCalenderSetting(reqObj).subscribe(
-            data=>{
+            data => {
                 this.ErrorshowService.showRespMesg(data);
             },
-            err=>{
+            err => {
                 let showerror = JSON.parse(err._body);
                 // console.log('error recieved',showerror);
                 this.ErrorshowService.showRespMesg(showerror);

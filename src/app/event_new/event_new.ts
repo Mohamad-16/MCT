@@ -699,11 +699,15 @@ export class Event_newComponent {
             "staffIds": 
                 coachId
         }
-        if(reqObj.venue.lat == "") {
-            delete reqObj.venue.lat;
-        }
-        if(reqObj.venue.lon == "") {
-            delete reqObj.venue.lon;
+        if (this.selectedTypeis) {
+            if(reqObj.venue.lat == "") {
+                delete reqObj.venue.lat;
+            }
+            if(reqObj.venue.lon == "") {
+                delete reqObj.venue.lon;
+            }   
+        } else {
+            delete reqObj.venue;
         }
         if(reqObj.basicInfo.subType =='' ||reqObj.basicInfo.subType==undefined || reqObj.basicInfo.subType==null){
             delete reqObj.basicInfo.subType;
@@ -790,6 +794,7 @@ export class Event_newComponent {
                                                         this.ErrorshowService.showRespMesg(data);
                                                     }
                                                 } else {
+                                                    this.editLoader = false;
                                                     this.ErrorshowService.showRespMesg(data);
 
                                                 }
@@ -811,6 +816,7 @@ export class Event_newComponent {
                                                 if (data.statusCode == 201) {
                                                     this.editLoader = false;
                                                     if(this.canPublish){
+                                                        this.ErrorshowService.showRespMesg(data);
                                                         this.eventBack(data);
                                                     } else {
                                                         this.ErrorshowService.showRespMesg(data);
@@ -927,6 +933,7 @@ export class Event_newComponent {
                                     if (data.statusCode == 201) {
                                         this.editLoader = false;
                                         if(this.canPublish){
+                                            this.ErrorshowService.showRespMesg(data);
                                             this.eventBack(data);
                                         } else {
                                             this.ErrorshowService.showRespMesg(data);
@@ -1023,6 +1030,7 @@ export class Event_newComponent {
                                             }
                                         )
                                         if(this.canPublish){
+                                            this.ErrorshowService.showRespMesg(data);
                                             this.eventBack(data);
                                         } else {
                                             this.ErrorshowService.showRespMesg(data);
@@ -1048,6 +1056,7 @@ export class Event_newComponent {
                                 if (data.statusCode == 201) {
                                     this.editLoader = false;
                                     if(this.canPublish){
+                                        this.ErrorshowService.showRespMesg(data);
                                         this.eventBack(data);
                                     } else {
                                         this.ErrorshowService.showRespMesg(data);
@@ -1128,6 +1137,7 @@ export class Event_newComponent {
                                     }
                                 )
                                 if(this.canPublish){
+                                    this.ErrorshowService.showRespMesg(data);
                                     this.eventBack(data);
                                 } else {
                                     this.ErrorshowService.showRespMesg(data);
@@ -1152,6 +1162,7 @@ export class Event_newComponent {
                         if (data.statusCode == 201) {
                             this.editLoader = false;
                             if(this.canPublish){
+                                this.ErrorshowService.showRespMesg(data);
                                 this.eventBack(data);
                             } else {
                                 this.ErrorshowService.showRespMesg(data);
