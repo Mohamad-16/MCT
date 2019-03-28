@@ -261,7 +261,7 @@ export class CalenderView {
         setTimeout(()=>{
             $('.fc-view-container').css({
                 'overflow-y': 'hidden',
-                'height': 'calc(100vh - 200px)',
+                // 'height': 'calc(100vh - 200px)',
                 'border-radius': '10px'
             })
         },100);

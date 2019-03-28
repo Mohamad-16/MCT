@@ -112,18 +112,18 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-md-4">
+                        <div class="col-md-4" *ngIf="subTypesValue?.length>0">
                             <div class="form-group">
                                 <label class="cus-label">Sub Type</label>
-                                <select class="form-control" [(ngModel)]="eventData.subType" [disabled]="param">
+                                <select class="form-control" [(ngModel)]="eventData.subType" [disabled]="param" >
                                     <option *ngFor="let subTypeObj of subTypesValue; let i = index;" [value]="subTypeObj.id">{{subTypeObj.name}}</option>
                                 </select>
                                 <!--<input type="text" class="form-control dark_input" (change)="onChangeValue()"/>-->
                             </div>
                         </div>
-                        <div class="col-md-4">
+                        <div class="col-md-4" *ngIf="!selectedCapacityis">
                             <div class="form-group">
-                                <label>Class Capacity</label>
+                                <label>Capacity</label>
                                 <input type="text"  [(ngModel)]="eventData.capacity" class="form-control dark_input width50" (change)="onChangeValue()"/>
                             </div>
                         </div>
