@@ -407,12 +407,7 @@ export class AthleteDetailComponent {
         this.getImageUrl(athleteDetail.profilePicId);
     }
     getImageUrl(id) {
-        // return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
-        this.FileServices.getFile(id,'USER').subscribe(
-            data=>{
-                this.imgKeyValue = data;
-            }
-        )
+        this.imgKeyValue = this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
     }
 
 

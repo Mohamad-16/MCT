@@ -96,7 +96,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
 
   }
   getImageUrl(id) {
-    return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
+    return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER';
 }
   openModal(template: TemplateRef<any>) {
     this.modalRef = this.modalService.show(template);

@@ -166,6 +166,9 @@ export class Event_newComponent {
                     }  else {
                         this.eventData['subType'] = '';
                     }
+                    if (income_data.coverImageId) {
+                        this.getImageUrl(income_data.coverImageId)
+                    }
                     this.eventData['dateInfo'] = {
                         dates:[]
                     };
@@ -632,7 +635,7 @@ export class Event_newComponent {
     //     console.log('remove staffs',this.tempREmoveStaf);
     //     console.log('remove teams',this.tempRemoveteam);
     // }
-    finalSave() {
+    finalSave = async function () {
 
         if(this.locationIds.length  == 0) {
             this.locationError = true;
@@ -683,7 +686,6 @@ export class Event_newComponent {
             "daysOfWeek": this.daysWeek,
             "timeFrom": this.myDate,
             "timeTo": this.myDateTo,
-            "dates": this.eventData.dateInfo.dates,
             "locationIds": this.locationIds,
             "floorIds": this.floorIds,
             "description": this.eventData.toWear,
@@ -698,7 +700,15 @@ export class Event_newComponent {
             ,
             "staffIds": 
                 coachId
-        }
+        };
+        console.log('reqObj',  reqObj);
+        this.formatDates(this.eventData.dateInfo.dates, (err,res)=> {
+            if (!err) {
+                reqObj['dates'] = res;
+            }
+        })        
+        console.log('reqObj',  reqObj);
+        
         if (this.selectedTypeis) {
             if(reqObj.venue.lat == "") {
                 delete reqObj.venue.lat;
@@ -1181,8 +1191,31 @@ export class Event_newComponent {
         }
     }
 }
+
+formatDates(dates, cb): any {
+        let formattedDates = [];
+        dates.forEach((date,i) => {
+            let dateObj = {};
+            if (date.from) {
+                dateObj['from']= moment(date.from).format("DD-MM-YYYY")+'T00:00:00Z';
+            }
+            if (date.to) {
+                dateObj['to']= moment(date.to).format("DD-MM-YYYY")+'T00:00:00Z';
+            }
+            formattedDates.push(dateObj);
+            if (dates.length-1==i) {
+                console.log('formatteddates', formattedDates);
+                cb(null, formattedDates);
+            }
+    })
+
+    //return cb(dates);
+}
     gotoAttendanceView(): void {
         this.router.navigate(['/attendanceView/' + 'E0001/' + '281117081217'])
+    }
+    getImageUrl(id) {
+        this.coverImg = this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER';        
     }
     validationOnSave(vCode) {
         // this.publish = false;
