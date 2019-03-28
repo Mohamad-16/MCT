@@ -247,3 +247,12 @@
   max-height: 170px;
   overflow: auto;
 }
+.bgColor-Air-Force-Blue{
+  .mat-checkbox-inner-container{
+    background-color: #ADD8E6 !important;
+  
+  }
+}
+datatable-body-cell:nth-child(1) > div > md-checkbox.example-margin.bgColor-Air-Force-Blue.mat-checkbox > label > div{
+  background-color: #ADD8E6 !important;
+}

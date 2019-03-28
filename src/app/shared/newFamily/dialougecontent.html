@@ -12,7 +12,7 @@
                     <label>Type</label>
                     <select class="form-control" [(ngModel)]="data.contactType" >
                         <option value="Parent">Parent</option>
-                        <option value="Emergency">Emergency</option>
+                        <option value="E">Emergency</option>
                      </select>
                     <span class="text-danger" *ngIf="errorMap.get('contactType')!=null">{{errorMap.get('contactType')}}</span>
                 </div>
@@ -28,17 +28,11 @@
             </div>
         </div>
         <div class="row mlr0">
-            <div class="col-md-6">
+            <div class="col-md-12">
                 <div class="form-group">
-                    <label class="">First Name</label>
-                    <input type="text" class="form-control" [(ngModel)]="data.fname">
+                    <label class="">Name</label>
+                    <input type="text" class="form-control" [(ngModel)]="data.name">
                     <span class="text-danger" *ngIf="errorMap.get('fname')!=null">{{errorMap.get('fname')}}</span>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="form-group">
-                    <label class="">Last Name</label>
-                    <input type="text" class="form-control" [(ngModel)]="data.lname">
                 </div>
             </div>
         </div>
@@ -46,14 +40,14 @@
             <div class="col-md-6">
                 <div class="form-group">
                     <label class="">Contact</label>
-                    <input type="text" class="form-control" [(ngModel)]="data.mNumber.number">
+                    <input type="text" class="form-control" [(ngModel)]="data.phone">
                     <span class="text-danger" *ngIf="errorMap.get('number')!=null">{{errorMap.get('number')}}</span>
                 </div>
             </div>
               <div class="col-md-6">
                 <div class="form-group">
                     <label class="">Email</label>
-                    <input type="text" class="form-control" [(ngModel)]="data.emailId">
+                    <input type="text" class="form-control" [(ngModel)]="data.email">
                     <span class="text-danger" *ngIf="errorMap.get('emailId')!=null">{{errorMap.get('emailId')}}</span>
                 </div>
             </div>

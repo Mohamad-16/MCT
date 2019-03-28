@@ -78,6 +78,7 @@ export class NewFamilyModelDialoueComponet {
     }
 
     ngOnInit(){
+        console.log('datata type',this.data);
         this.errorMap = new MapService();
         if(this.type == 'coach'){
             this.data.contactType = 'Emergency' ;
@@ -105,15 +106,15 @@ export class NewFamilyModelDialoueComponet {
                 this.errorMap.put("contactType",MESSAGES.msg["ERR4"]);
             }
 
-            if(this.data.fname== '' || typeof  this.data.fname == 'undefined'  || this.data.fname == null){
+            if(this.data.name== '' || typeof  this.data.name == 'undefined'  || this.data.name == null){
                 this.errorMap.put("fname",MESSAGES.msg["ERR5"]);
             }
 
-            if(this.data.mNumber.number== '' || typeof  this.data.mNumber.number == 'undefined'  || this.data.mNumber.number == null){
+            if(this.data.phone== '' || typeof  this.data.phone == 'undefined'  || this.data.phone == null){
                 this.errorMap.put("number",MESSAGES.msg["ERR6"]);
             }
             else {
-                if(!number.test(this.data.mNumber.number)){
+                if(!number.test(this.data.phone)){
                     this.errorMap.put("number",MESSAGES.msg["ERR7"]);
                 }
             }

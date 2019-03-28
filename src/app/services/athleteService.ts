@@ -48,5 +48,10 @@ export class AthleteService {
         var respData = CommonService.authReq('mobile/api/attendance/list');
         return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());
     }
+    addContact(reqObj) {
+        var respData = CommonService.authReq('api/user/contact');
+        return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());  
+    }
+        
 
 }
