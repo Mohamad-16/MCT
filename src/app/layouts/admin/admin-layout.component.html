@@ -29,7 +29,7 @@
     </button>
     <button [md-menu-trigger-for]="user" md-icon-button class="ml-xs">
       <span class="headerProfileImg">
-        <img  [src]="getImageUrl(loginUser.profileImage)"  onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'">
+        <img  [src]="getImageUrl(profileImage)"  onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'">
       </span>
     </button>
     <md-menu #user="mdMenu" x-position="before">
@@ -164,7 +164,7 @@
       </button>
     </div>
     <div class="modal-body" style="text-align:center">
-        <img  [src]="getImageUrl(loginUser.profileImage)" style="width:120px;border-radius: 50%;" onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'">
+        <img  [src]="getImageUrl(profileImage)" style="width:120px;border-radius: 50%;" onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'">
         <br>
         <!-- <fileUpload1 (emitfun)="upload_Profile($event ,res)" [filetypes]="coverImgTypes" [fileSizes]="fileSizes">
             <p class=" brdr-rds-15 dis-inline-blk pad10">

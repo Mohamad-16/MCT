@@ -52,6 +52,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   notificationList: any = [];
   loginUser :any;
   clubName:any;
+  profileImage:any;
   filterQuery = {
     "searchKey": "",
     "sort": [
@@ -84,6 +85,14 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
       this.subscription = this.locationService.getResult().subscribe(message=>{  
           this.locationsModification(message)
       })
+      this.SettingService.getClubInformation().subscribe(
+          data=>{
+              console.log('datatta',data.result.imageId);
+            this.profileImage = data.result.imageId;
+          },err=>{
+
+          }
+      )
   }
   navigateComponent(type) {
       if(type == 'password') {

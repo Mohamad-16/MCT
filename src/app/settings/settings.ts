@@ -289,9 +289,8 @@ export class SettingComponent {
                     },
                     {
                         label: 'Name',
-                        key: 'id',
-                        //width : 1
-                        dynamicClass: 'width60px'
+                        key: 'name',
+                        width : 480
                     },
                     // {
                     //     label: 'Name',
@@ -696,23 +695,10 @@ export class SettingComponent {
                                 "colorCoede": "#808080",
                                 "checked": element.colorCoede == '#808080'
                             }]
-                        /*this.colorList = [
-                            {
-                                "name": "Light Blue",
-                                "colorCoede":"#ADD8E6",
-                                "code": "bgColor-Aqua-Blue",
-                                "checked": element.colorCoede == '#ADD8E6'
-                            },
-                            {
-                                "name": "Dark Blue",
-                                "colorCoede":"#00008B",
-                                "checked": element.colorCoede == '#00008B'
-                            }
-                        ];*/
                         element['color'] = this.colorList;
                     });
                     setTimeout(() => {
-                        data.result.push(this)
+                        // data.result.push(this)
                         cb(data.result);
                     }, 1500);
 
@@ -1107,7 +1093,13 @@ export class SettingComponent {
 
         // filter our data
         const temp = this.temp.filter(function (d) {
-            return d.name.toLowerCase().indexOf(val) !== -1 || !val;
+            console.log('tempvalue',d);
+            if(d.name) {
+                return d.name.toLowerCase().indexOf(val) !== -1 || !val;
+            } else if(d.fileName) {
+                return d.fileName.toLowerCase().indexOf(val) !== -1 || !val;
+
+            }
         });
 
         // update the rows

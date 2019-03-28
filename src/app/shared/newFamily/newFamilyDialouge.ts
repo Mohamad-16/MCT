@@ -44,7 +44,8 @@ export class NewFamilyModel  {
                fname : '',
                lname : '',
                mNumber : {number : ''},
-               emailId : ''
+               emailId : '',
+               isPrimary:false,
            };
        }
         this.dialogRef.componentInstance.data = this.data;
@@ -118,13 +119,13 @@ export class NewFamilyModelDialoueComponet {
                     this.errorMap.put("number",MESSAGES.msg["ERR7"]);
                 }
             }
-            if (this.data.emailId == undefined
-                || this.data.emailId == null
-                || this.data.emailId == "") {
+            if (this.data.email == undefined
+                || this.data.email == null
+                || this.data.email == "") {
                 this.errorMap.put("emailId",MESSAGES.msg["ERR1"]);
             }
             else {
-                if(!regexp.test(this.data.emailId)){
+                if(!regexp.test(this.data.email)){
                     this.errorMap.put("emailId",MESSAGES.msg["ERR2"]);
                 }
             }

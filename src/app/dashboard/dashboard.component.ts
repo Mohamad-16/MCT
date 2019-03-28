@@ -118,6 +118,7 @@ export class DashboardComponent {
     setValueDialogue: any;
     teamList: any;
     clubList: any;
+    clubName='';
     avgCountshow=0;
     teamFeedshow: boolean = false;
     clubFeedShow: boolean = false;
@@ -153,7 +154,7 @@ export class DashboardComponent {
     @ViewChild('emailRef') emailRef: ElementRef;
 
     constructor(private atp: AmazingTimePickerService,public CalenderService: CalenderService, public TeamService: TeamService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private sharedDataService: SharedDataService, private router: Router, private cd: ChangeDetectorRef, public locationRefreshService: LocationRefreshService) {
-      
+        this.clubName = localStorage.getItem('clubName');
         this.errorMap = new MapService();
         this.frmdate = new Date();
         this.todate = new Date();

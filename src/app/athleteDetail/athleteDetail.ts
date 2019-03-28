@@ -785,16 +785,45 @@ export class AthleteDetailComponent {
     }
 
     updateContact(res){
-
+        var req={
+            "userId": this.athleteDetail.id,
+            "parentsContact": [],
+            "emergencyContacts": []
+          }
+        var tempObj;
         console.log('testtttt', res);
-        if(res.uIndx == 'new'){
-            this.athleteDetail.contacts.push(res);
+        // if(res.uIndx == 'new'){
+        //     this.athleteDetail.contacts.push(res);
+        // }
+        // else {
+        //     console.log('elseee')
+        //     this.athleteDetail.contacts[res.uIndx] = res;
+        // }
+        if(res.contactType == 'Parent') {
+            tempObj =  {
+                "name": res.name,
+                "email": res.email,
+                "phone": res.phone,
+                "isPrimary": res.isPrimary
+              }
+              req.parentsContact.push(tempObj);
+        } else {
+            tempObj =  {
+                "name": res.name,
+                "email": res.email,
+                "phone": res.phone,
+                "isPrimary": res.isPrimary
+              }
+              req.emergencyContacts.push(tempObj);
         }
-        else {
-            console.log('elseee')
-            this.athleteDetail.contacts[res.uIndx] = res;
-
-        }
+        this.AthleteService.addContact(req).subscribe(
+            data=>{
+                this.athleteDetail.contacts.push(tempObj)
+                this.ErrorshowService.showRespMesg(res)
+            },err=>{
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+            }
+        )
         //this.onChangeValue();
        // this.athleteDetail.prefLocationId = res;
 
