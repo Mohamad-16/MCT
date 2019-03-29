@@ -264,13 +264,13 @@ export class SettingComponent {
                         // Modified
                         width: 300
                     },
-                    {
-                        label: 'Action',
-                        key: 'deleteAction',
-                        // width: 60
-                        id: '_id',
-                        dynamicClass: 'width76px'
-                    }
+                    // {
+                    //     label: 'Action',
+                    //     key: 'deleteAction',
+                    //     // width: 60
+                    //     id: '_id',
+                    //     dynamicClass: 'width76px'
+                    // }
                 ],
             },
             {
@@ -309,13 +309,13 @@ export class SettingComponent {
                     //     key : 'selectedColor',
                     //     width: 300
                     // },
-                    {
-                        label: 'Action',
-                        key: 'deleteAction',
-                        id: '_id',
-                        //width:
-                        dynamicClass: 'width76px'
-                    }
+                    // {
+                    //     label: 'Action',
+                    //     key: 'deleteAction',
+                    //     id: '_id',
+                    //     //width:
+                    //     dynamicClass: 'width76px'
+                    // }
                 ]
             },
             {
