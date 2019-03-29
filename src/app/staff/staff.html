@@ -184,9 +184,17 @@
                     <!--</ng-template>-->
 
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key != 'activeInactive' &&  list.key != 'status' &&  list.key != 'formStatus'" >
-                        <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
+                        <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'" *ngIf="selectedTabIndx != 5">
                                 <span *ngIf="list.key != 'firstName' && list.key != 'location'">{{row[list.key]}}</span>
-                                <span *ngIf="list.key == 'firstName' && list.key != 'location'" class="link-click" (click)="viewDetail(row)"><p *ngIf="selectedTabIndx =='5'"></p><p *ngIf="selectedTabIndx !='5'">{{row[list.key]}}</p></span>
+                                <span *ngIf="list.key == 'firstName' && list.key != 'location'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>
+                                <span *ngIf="list.key == 'location'">{{row.prefLocationId[0].name}}</span>
+                                <!-- <span *ngIf="list.key == 'firstName' && selectedIndex =='5'">{{row|json}}</span> -->
+                        </div>
+                        <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'" *ngIf="selectedTabIndx == 5">
+                                <span *ngIf="list.key != 'name' && list.key != 'location' && list.key != 'from' && list.key != 'to'">{{row[list.key]}}</span>
+                                <span *ngIf="list.key == 'name' && list.key != 'location'" class="link-click" (click)="viewDetail(row)">{{getCouchName(row)}}</span>
+                                <span *ngIf="list.key == 'from'"  (click)="viewDetail(row)">{{row.from|date:'d-M-y'}}</span>
+                                <span *ngIf="list.key == 'to'"  (click)="viewDetail(row)">{{row.to|date:'d-M-y'}}</span>
                                 <span *ngIf="list.key == 'location'">{{row.prefLocationId[0].name}}</span>
                                 <!-- <span *ngIf="list.key == 'firstName' && selectedIndex =='5'">{{row|json}}</span> -->
                         </div>

@@ -300,7 +300,7 @@ export class StaffComponent {
                 // },
                 {
                     label: 'Name',
-                    key: 'firstName'
+                    key: 'name'
                 },
                 {
                     label: 'Description',
@@ -383,6 +383,18 @@ export class StaffComponent {
         this.onActivate(this.intialEvent);
         this.drawAgain = true;
         this.myTable.onFooterPage({ page: 1 })
+    }
+    getCouchName(obj) {
+        if (obj.coach) {
+            let tempobj = obj.coach[0];
+            if (tempobj) {
+                return tempobj.firstName + ' ' + tempobj.lastName;
+            } else {
+                return '';
+            }
+        } else {
+            return '';
+        }
     }
     onSelect({ selected }) {
         console.log('Select Event', selected, this.selected);
