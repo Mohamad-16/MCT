@@ -1227,10 +1227,10 @@ export class Event_newComponent {
         dates.forEach((date, i) => {
             let dateObj = {};
             if (date.from) {
-                dateObj['from'] = moment(date.from).format("DD-MM-YYYY") + 'T00:00:00Z';
+                dateObj['from'] = moment(date.from).format("YYYY-MM-DD") + 'T00:00:00Z';
             }
             if (date.to) {
-                dateObj['to'] = moment(date.to).format("DD-MM-YYYY") + 'T00:00:00Z';
+                dateObj['to'] = moment(date.to).format("YYYY-MM-DD") + 'T00:00:00Z';
             }
             formattedDates.push(dateObj);
             if (dates.length - 1 == i) {

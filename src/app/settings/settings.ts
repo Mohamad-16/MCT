@@ -868,15 +868,15 @@ export class SettingComponent {
         if (this.selectedTabIndx == 0) {
             url = '';
         } else if (this.selectedTabIndx == 1) {
-            url = 'web/api/settings/documents/delete';
+            url = '';
         } else if (this.selectedTabIndx == 3) {
-            url = 'web/api/settings/music_file/delete';
+            url = 'web/api/settings/documents/delete';
         } else if (this.selectedTabIndx == 2) {
             url = '';
         } else if (this.selectedTabIndx == 4) {
             url = 'web/api/settings/links/delete';
         } else if (this.selectedTabIndx == 5) {
-            url = '';
+            url = 'web/api/settings/music_file/delete';
         }
         let reqObj = {
             "id": res._id,

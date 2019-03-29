@@ -828,6 +828,7 @@ export class AthleteDetailComponent {
        // this.athleteDetail.prefLocationId = res;
 
     }
+  
     addNewFamily2(res){
         var afterDelete =  JSON.parse(JSON.stringify(this.rows));
         console.log('afterDelete' , afterDelete);

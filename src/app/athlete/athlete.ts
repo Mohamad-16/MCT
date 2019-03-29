@@ -397,8 +397,6 @@ export class AthleteComponent {
             ];
         } else if (this.selectedTabIndx == 6) {
             this.columnList = [
-
-              
                 {
                     label: '#',
                     key: 'setindex',
@@ -412,7 +410,7 @@ export class AthleteComponent {
                 // },
                 {
                     label: 'Name',
-                    key: 'athlete[0].firstName'
+                    key: 'name'
                 },
                 {
                     label: 'Description',
@@ -470,7 +468,12 @@ export class AthleteComponent {
         this.drawAgain = true;
         this.myTable.onFooterPage({ page: 1 })
     }
-
+    getNameAthlet(obj) {
+        if(obj.athlete){
+            let tempobj = obj.athlete[0];
+            return tempobj.firstName +' '+ tempobj.lastName;
+        }
+    }
     doFilter() {
         var init = {
             offset: 0
