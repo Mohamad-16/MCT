@@ -164,7 +164,7 @@
                             <div class="btns-gr">
                                     <button class="btn-myCheer-save ptb5 plr20 pull-right mr10 mb5" (click)="approveFun1(i)" [ngClass]="group.status !='pending' ? 'cursorNotAllowed' : ''"  [disabled]="group.status !='pending'">Approve</button>
                                     <button class="btn-myCheer-reject ptb5 plr20 pull-right mr10 mb5" (click)="RejectFun1(i)" [ngClass]="group.status !='pending' ? 'cursorNotAllowed' : ''" [disabled]="group.status !='pending'">Reject</button>
-                                    <button class="btn-myCheer-undo ptb5 plr20 pull-right mr10 mb5" (click)="undoFun1(i)" [ngClass]="group.status =='pending' ? 'cursorNotAllowed' : ''"  [disabled]="group.status =='pending'">Undo</button>
+                                    <button class="btn-myCheer-undo ptb5 plr20 pull-right mr10 mb5" (click)="undoFun1(i)" [ngClass]="'cursorNotAllowed'"  [disabled]="true">Undo</button>
                             </div>
                         </accordion-group>
                         <!--[isGroupOpen]="isGroupOpen"-->
@@ -196,7 +196,8 @@
             <button class="btn-myCheer-save ptb5 plr25 pull-right" (click)="confirm()">Confirm</button>
             <!--<button class="btn-myCheer-save ptb5 plr25 pull-right" (click)="approveFun()" [ngClass]="dataObj.status !='pending' ? 'cursorNotAllowed' : ''"  [disabled]="datas.status !='pending'">Approve</button>-->
             <!--<button class="btn-myCheer-reject ptb5 plr25 pull-right mr15" (click)="RejectFun()" [ngClass]="dataObj.status !='pending' ? 'cursorNotAllowed' : ''" [disabled]="datas.status !='pending'">Reject</button>-->
-            <button class="btn-myCheer-undo ptb5 plr25 pull-right mr15" (click)="undoFun()" [ngClass]="dataObj.status =='pending' ? 'cursorNotAllowed' : ''"  [disabled]="datas.status =='pending'">Undo</button>
+            <!-- <button class="btn-myCheer-undo ptb5 plr25 pull-right mr15" (click)="undoFun()" [ngClass]="dataObj.status =='pending' ? 'cursorNotAllowed' : ''"  [disabled]="datas.status =='pending'">Undo</button> -->
+            <button class="btn-myCheer-undo ptb5 plr25 pull-right mr15" (click)="cancel()" >Cancel</button>
 
         </div>
     </div>

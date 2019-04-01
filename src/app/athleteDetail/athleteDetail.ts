@@ -734,7 +734,7 @@ export class AthleteDetailComponent {
             if(this.selectedTabIndx == 5){
                 this.setValToDialogue = obj;
                 console.log('this.setValToDialogue', this.setValToDialogue);
-                this.absenceReqModel.openExportModel(obj);
+                this.absenceReqModel.openExportModel(obj,'');
             }
             else if(this.selectedTabIndx == 6){
                 this.router.navigate(['/injuryReport/athlete/'+obj.id]);

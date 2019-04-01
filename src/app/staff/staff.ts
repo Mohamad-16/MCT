@@ -46,6 +46,19 @@ export class StaffComponent {
         "value": localStorage.getItem("locationName")
     };
 
+
+    staffDetails: any = {
+        "id": "C001",
+        "name": " Kennery",
+        "fDte": "10 Aug 2017",
+        "toDte": "12 Aug 2017",
+        "classes": 2,
+        "appliedDate": "9 Aug 2017",
+        "notes": "",
+        "coachRemark": "",
+        "status": "approved"
+      };
+
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
     @ViewChild(NgxDatatableModule) datatable;
@@ -317,6 +330,10 @@ export class StaffComponent {
                 {
                     label: 'To',
                     key: 'to'
+                },
+                {
+                    label: 'Action',
+                    key:'action'
                 }
             ];
 
@@ -552,12 +569,12 @@ export class StaffComponent {
     /*
         click view More button
      */
-    viewMore(obj) {
+    viewMore(obj, data) {
         console.log(obj);
         this.setValueDialogue = {};
         this.setValueDialogue = obj;
         console.log(this.absenceReqModel);
-        this.absenceReqModel.openExportModel(this.setValueDialogue);
+        this.absenceReqModel.openExportModel(this.setValueDialogue,  data);
     }
     onActivate(event) {
         this.rowsNumber = 0;

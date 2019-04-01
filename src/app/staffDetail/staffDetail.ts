@@ -270,6 +270,8 @@ export class StaffDetailComponent {
 
     getStaffDetail(){
         let staffDet = JSON.parse(localStorage.getItem('currentData'));
+        console.log('staffDet',  staffDet);
+        
         this.staffDetail = {
             "_id" : staffDet._id,
             "firstName": staffDet.firstName,
@@ -538,14 +540,14 @@ export class StaffDetailComponent {
             if(this.selectedTabIndx == 3){
                 this.setValToDialogue = obj;
                 console.log('this.setValToDialogue', this.setValToDialogue);
-                this.absenceReqModel.openExportModel(obj);
+                this.absenceReqModel.openExportModel(obj, '');
             }
 
             if(this.param.type == 'Receptionist'){
                 if(this.selectedTabIndx == 0){
                     this.setValToDialogue = obj;
                     console.log('this.setValToDialogue', this.setValToDialogue);
-                    this.absenceReqModel.openExportModel(obj);
+                    this.absenceReqModel.openExportModel(obj, '');
                 }
             }
 
