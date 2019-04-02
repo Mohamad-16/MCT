@@ -1,4 +1,8 @@
-<div class="exportDialougeContainer cdk-overlay-pane-custom-height">
+<div class="row mlr0 table-container" *ngIf="listLoader">
+        <div class="loading-data">Loading&#8230;</div>
+    </div>
+
+<div class="exportDialougeContainer cdk-overlay-pane-custom-height" *ngIf="!listLoader">
     <div class="row mlr0 dialouge-header">
         <div class="col-md-12 ptb10">
             <span class="dialouge-title font-w-500">

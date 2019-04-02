@@ -54,7 +54,7 @@ export class AthleteService {
     }
 
     approveOrRejectAbsentRequest(obj,  type) {
-        var respData = CommonService.authReq('web/api/user/'+type+'/absent_request/approve');
+        var respData = CommonService.authReq('api/user/'+type+'/absent_request/approve');
         return this.http.put(respData.url,obj, { headers: respData.headers }).map(res => res.json())
     }
     

@@ -42,7 +42,7 @@ export class AbsenceReqModel  {
     }
 
     openExportModel(obj, row){
-        console.log(obj,  row);
+        console.log('obj,  row', obj,  row);
         this.dialogRef = this.dialog.open(ApprovRejComponent, this.config);
         console.log('this.data', obj);
         this.dialogRef.componentInstance.type = obj;
@@ -75,6 +75,7 @@ export class ApprovRejComponent {
     oneAtATime: boolean = true;
     rejectedData: Array<any> = [];
     approvedData: Array<any> = [];
+    listLoader: Boolean = false;
     @ViewChild(AccordionIm) AccordionIm : AccordionIm;
     @ViewChild(AccordionGroupIm) AccordionGroupIm: AccordionGroupIm;
 
@@ -88,15 +89,16 @@ export class ApprovRejComponent {
         console.log(index);
         this.groups[index].status = 'approved';
         this.groups[index].statusDate = new Date();
-        this.approvedData.push(this.dataObj);
+        this.approvedData.push(this.groups[index]);
         console.log('this.approvedData', this.approvedData);
     }
     RejectFun1(index :any) : void {
         console.log(index);
         this.groups[index].status = 'rejected';
         this.groups[index].statusDate = new Date();
-        //this.groups[index].approvedBy = '';
-        this.rejectedData.push(this.dataObj);
+        this.rejectedData.push(this.groups[index]);
+        console.log('this.groups[index]',  this.groups[index]);
+        
         console.log('this.rejectedData', this.rejectedData);
     }
     undoFun1(index :any ): void {
@@ -139,14 +141,14 @@ export class ApprovRejComponent {
         let testData =  [];
         this.rowData.details.forEach((det ,index)=> {
             det.approvalDetails.forEach((approveDet, i) => {                
-                approveDet.event.forEach((eventDet, evetIdx) => {                    
+                approveDet.event.forEach((eventDet, evetIdx) => {                                        
                     this.groups.push({
                         time: eventDet.timeFrom+' to '+eventDet.timeTo,
                         eventName: eventDet.tittle,
                         approvedBy: (approveDet.approvedOrRejectedBy && approveDet.approvedOrRejectedBy.length>0)? approveDet.approvedOrRejectedBy[0].name: '',
                         date: moment(eventDet.dates[0].from).format('DD MMM YYYY')+' to '+moment(eventDet.dates[0].to).format('DD MMM YYYY'),
                         team: det.team[0].name,
-                        status: eventDet.isPending? "pending": (eventDet.isApproved? "approved": "rejected"),
+                        status: approveDet.isPending? "pending": (approveDet.isApproved? "approved": "rejected"),
                         requestId: det.requestId,
                         teamId: det.team[0]._id,
                         eventId: eventDet._id
@@ -184,39 +186,59 @@ export class ApprovRejComponent {
         //this.dialogRef.close();
     }
 
-    approveOrReject(reqData, type) {
-        this.athleteService.approveOrRejectAbsentRequest(reqData, type)
-                    .subscribe(res => {
-
-                }, err => {
-                    
-                })
-    }
     confirm(){
-        console.log(this.groups);
+        this.listLoader = true;
+
+        let counter = 0;
+        let length = this.approvedData.concat(this.rejectedData).length;
+        let approveOrReject = (reqData, type,counter) =>  {
+            this.athleteService.approveOrRejectAbsentRequest(reqData, type)
+                        .subscribe(res => {
+                            counter++
+                            if (counter == length) {
+                                this.listLoader = false;
+                                this.cancel();
+                            }
+                    }, err => {
+                        counter++
+                        if (counter == length) {
+                            this.listLoader = false;
+                            this.cancel();
+                        }
+                    })
+        }
+        console.log(this.approvedData, this.type);
         if (this.approvedData && this.approvedData.length>0) {
-            this.approvedData.forEach((absentReq) => {
+            this.approvedData.forEach((absentReq, index) => {
+                console.log('absentReq', absentReq);
+                
                 let reqData = {
                     "requstId": absentReq.requestId,
                     "teamId": absentReq.teamId,
                     "eventId": absentReq.eventId,
                     "approve": true
                 };
-                this.approveOrReject(reqData, this.type)
+                console.log('reqData', reqData);
+
+                approveOrReject(reqData, this.type,counter)
             })
         }
+        console.log('this.rejectedData', this.rejectedData);
+        
         if (this.rejectedData && this.rejectedData.length>0) {
-            this.approvedData.forEach((absentReq) => {
+            this.rejectedData.forEach((absentReq,index) => {
                 let reqData = {
                     "requstId": absentReq.requestId,
                     "teamId": absentReq.teamId,
                     "eventId": absentReq.eventId,
                     "approve": false
                 };
-                this.approveOrReject(reqData, this.type)
+                approveOrReject(reqData, this.type,counter);
             })
         }
-        this.dialogRef.close();
+        if (length==0) {
+            this.dialogRef.close();
+        }
     }
     cancel(){
         this.dialogRef.close();
