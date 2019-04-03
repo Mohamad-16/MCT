@@ -561,7 +561,7 @@ export class StaffComponent {
         this.setValueDialogue = {};
         this.setValueDialogue = obj;
         console.log(this.absenceReqModel);
-        this.absenceReqModel.openExportModel('coach',  data);
+        this.absenceReqModel.openExportModel('coah',  data);
     }
     onActivate(event) {
         this.rowsNumber = 0;

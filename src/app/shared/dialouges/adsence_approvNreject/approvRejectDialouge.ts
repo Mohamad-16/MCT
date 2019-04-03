@@ -8,6 +8,7 @@ import {AthleteService} from '../../../services/athleteService';
 import { AccordionIm, AccordionGroupIm} from "../../expansion/expansion";
 import * as moment from 'moment';
 import { from } from 'rxjs/observable/from';
+import { ErrorshowService } from '../../../services/error_show.service';
 
 @Component({
     selector : "approveReject_absenceReq_c",
@@ -124,7 +125,7 @@ export class ApprovRejComponent {
         this.silderOpt=val;
         this.dataObjChange.emit(val)
     }
-    constructor(public dialogRef: MdDialogRef <ApprovRejComponent>, private athleteService: AthleteService) {
+    constructor(public dialogRef: MdDialogRef <ApprovRejComponent>, private athleteService: AthleteService, private ErrorshowService: ErrorshowService) {
 
     }
 
@@ -191,40 +192,35 @@ export class ApprovRejComponent {
 
         let counter = 0;
         let length = this.approvedData.concat(this.rejectedData).length;
-        let approveOrReject = (reqData, type,counter) =>  {
+        let approveOrReject = (reqData, type) =>  {
             this.athleteService.approveOrRejectAbsentRequest(reqData, type)
                         .subscribe(res => {
-                            counter++
+                            counter++                            
                             if (counter == length) {
                                 this.listLoader = false;
+                                this.ErrorshowService.showRespMesg(res);
                                 this.cancel();
                             }
                     }, err => {
                         counter++
                         if (counter == length) {
                             this.listLoader = false;
+                            this.ErrorshowService.showRespMesg(JSON.parse(err._body));
                             this.cancel();
                         }
                     })
         }
-        console.log(this.approvedData, this.type);
         if (this.approvedData && this.approvedData.length>0) {
-            this.approvedData.forEach((absentReq, index) => {
-                console.log('absentReq', absentReq);
-                
+            this.approvedData.forEach((absentReq, index) => {                
                 let reqData = {
                     "requstId": absentReq.requestId,
                     "teamId": absentReq.teamId,
                     "eventId": absentReq.eventId,
                     "approve": true
                 };
-                console.log('reqData', reqData);
-
-                approveOrReject(reqData, this.type,counter)
+                approveOrReject(reqData, this.type)
             })
-        }
-        console.log('this.rejectedData', this.rejectedData);
-        
+        }        
         if (this.rejectedData && this.rejectedData.length>0) {
             this.rejectedData.forEach((absentReq,index) => {
                 let reqData = {
@@ -233,7 +229,7 @@ export class ApprovRejComponent {
                     "eventId": absentReq.eventId,
                     "approve": false
                 };
-                approveOrReject(reqData, this.type,counter);
+                approveOrReject(reqData, this.type);
             })
         }
         if (length==0) {
