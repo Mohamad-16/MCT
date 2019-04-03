@@ -159,7 +159,7 @@
                                     <div class="form-group">
                                         <label class="control-label col-sm-5 " *ngIf="group.status == 'approved' || group.status == 'rejected'"><span *ngIf="group.status == 'approved'">Approved</span><span *ngIf="group.status == 'rejected'">Rejected</span> By:</label>
                                         <div class="col-sm-6 pt7" *ngIf="group.status == 'approved' || group.status == 'rejected'">
-                                            <!--{{group.eventName}}-->Linda Rose
+                                            {{group.approvedBy}}
                                         </div>
                                     </div>
                                 </form>
