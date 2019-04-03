@@ -1783,13 +1783,13 @@ export class SettingComponent {
             this.link_datas;
             this.link_datas.isShared = this.link_datas.sharedStatus ? this.link_datas.sharedStatus : true;
             this.link_datas.linkAddress = this.link_datas.yourLink ? this.link_datas.yourLink : '';
-            debugger
             this.SettingService.createLink(this.link_datas).subscribe(data => {
+                this.ErrorshowService.showRespMesg(data);
                 this.closeRightNav();
                 this.onChangeTab();
-                //this.toastr.success(MESSAGES.msg["link_added"]);
-                this.ErrorshowService.showRespMesg(data);
             }, err => {
+                console.log('errrrrrrrrrrrrr', err);
+
                 let showerror = JSON.parse(err._body);
                 // console.log('error recieved',showerror);
                 this.ErrorshowService.showRespMesg(showerror);
