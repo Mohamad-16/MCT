@@ -146,7 +146,7 @@ export class ApprovRejComponent {
                     this.groups.push({
                         time: eventDet.timeFrom+' to '+eventDet.timeTo,
                         eventName: eventDet.tittle,
-                        approvedBy: (approveDet.approvedOrRejectedBy && approveDet.approvedOrRejectedBy.length>0)? approveDet.approvedOrRejectedBy[0].name: '',
+                        approvedBy: (approveDet.approvedOrRejectedBy && approveDet.approvedOrRejectedBy.length>0)? approveDet.approvedOrRejectedBy[0].firstName: '',
                         date: moment(eventDet.dates[0].from).format('DD MMM YYYY')+' to '+moment(eventDet.dates[0].to).format('DD MMM YYYY'),
                         team: det.team[0].name,
                         status: approveDet.isPending? "pending": (approveDet.isApproved? "approved": "rejected"),
