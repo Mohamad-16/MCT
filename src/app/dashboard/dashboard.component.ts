@@ -1119,7 +1119,7 @@ export class DashboardComponent {
         if (setindex == 2) {
             this.setValueDialogue.status = "rejected";
         }
-        this.absenceReqModel.openExportModel(this.setValueDialogue);
+        this.absenceReqModel.openExportModel(this.setValueDialogue, '');
 
     }
 

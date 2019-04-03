@@ -427,6 +427,10 @@ export class AthleteComponent {
                 {
                     label: 'To',
                     key: 'to'
+                },
+                {
+                    label: 'View More',
+                    key: 'action'
                 }
             ];
         } else if (this.selectedTabIndx == 7) {
@@ -738,12 +742,12 @@ export class AthleteComponent {
             return prm;
         }
 
-        viewMore(obj) {
-            console.log(obj);
-            this.setValueDialogue = {};
-            this.setValueDialogue = obj;
+        viewMore(data) {
+            //console.log(obj);
+            //this.setValueDialogue = {};
+            //this.setValueDialogue = obj;
             console.log(this.absenceReqModel);
-            this.absenceReqModel.openExportModel(this.setValueDialogue);
+            this.absenceReqModel.openExportModel('athlet', data);
         }
         // filter(value: any): void {
         //     this.rows = [];

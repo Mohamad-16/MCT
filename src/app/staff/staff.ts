@@ -317,6 +317,10 @@ export class StaffComponent {
                 {
                     label: 'To',
                     key: 'to'
+                },
+                {
+                    label: 'Action',
+                    key:'action'
                 }
             ];
 
@@ -552,12 +556,12 @@ export class StaffComponent {
     /*
         click view More button
      */
-    viewMore(obj) {
+    viewMore(obj, data) {
         console.log(obj);
         this.setValueDialogue = {};
         this.setValueDialogue = obj;
         console.log(this.absenceReqModel);
-        this.absenceReqModel.openExportModel(this.setValueDialogue);
+        this.absenceReqModel.openExportModel('coah',  data);
     }
     onActivate(event) {
         this.rowsNumber = 0;
