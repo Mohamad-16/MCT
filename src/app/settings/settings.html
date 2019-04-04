@@ -11,10 +11,14 @@
                 <!-- selectedTabIndex == 0 means tab1(Location) -->
                 <!--brdr-ccc-1-->
                 <div class="row  custom-height bg-fff" *ngIf="selectedTabIndx == 0">
-                    <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
-                        <span class="lineH-2">Location <span *ngIf="location_datas.id"> : # {{location_datas.id}}</span></span>
+                    <div *ngIf="uploadingDoc" class="rightloader-position">
+                            <span>Creating...</span>
+                            <div class="rightloader"></div>
+                        </div>
+                    <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15"  *ngIf="!uploadingDoc">
+                        <span class="lineH-2">Location <span *ngIf="location_datas.id"> </span></span>
                     </div>
-                    <div class="col-md-12 ptb15 brdr-btm-black-1">
+                    <div class="col-md-12 ptb15 brdr-btm-black-1" *ngIf="!uploadingDoc">
                         <div class="row ">
                             <div class="col-md-12 ">
                                 <div class="form-group">
@@ -67,13 +71,13 @@
                             </div>
                         </div> -->
                     </div>
-                    <div class="col-md-12 ptb15 brdr-btm-black-1">
+                    <div class="col-md-12 ptb15 brdr-btm-black-1" *ngIf="!uploadingDoc">
                         <ul class="li-inline pull-right mb0">
-                            <li>
-                                <confirmDelete (emitFun)="deleteAction($event, list)" [arrIndex]="cIndex+1" *ngIf="!isNewDoc">
+                            <!-- <li>
+                                <confirmDelete (emitFun)="deleteAction($event, location_datas)" [arrIndex]="cIndex+1" *ngIf="!isNewDoc">
                                     <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Delete</button>
                                 </confirmDelete>
-                            </li>
+                            </li> -->
                             <li>
                                 <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25 " (click)="cancelfun(); closeRightNav()">Cancel</button>
                             </li>
@@ -92,7 +96,7 @@
                         <div class="col-md-12" *ngIf="!isNewDoc && !uploadingDoc">
                         <div class="row">
                             <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
-                                <span class="lineH-2">Details <span *ngIf="document_datas.id"> : # {{document_datas.id}}</span></span>
+                                <span class="lineH-2">Document <span *ngIf="document_datas.id"></span></span>
                             </div>
                             <div class="col-md-12 ptb35">
                                 <div class="row">
@@ -150,11 +154,11 @@
                     <div class="col-md-12" *ngIf="!uploadingDoc">
                         <div class="row ptb15 brdr-btm-black-1 brdr-top-black-1">
                             <ul class="li-inline pull-right mb0">
-                                <li *ngIf="!isNewDoc">
-                                    <confirmDelete (emitFun)="deleteAction($event, list)" [arrIndex]="cIndex+1">
+                                <!-- <li *ngIf="!isNewDoc">
+                                    <confirmDelete (emitFun)="deleteAction($event, res)" [arrIndex]="cIndex+1">
                                         <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Delete</button>
                                     </confirmDelete>
-                                </li>
+                                </li> -->
                                 <li>
                                     <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25" (click)="cancelfun(); closeRightNav()">Cancel</button>
                                 </li>
@@ -174,7 +178,7 @@
                     <div class="col-md-12" *ngIf="!isNewDoc && !uploadingDoc">
                         <div class="row">
                             <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
-                                <span class="lineH-2">Details  <span *ngIf="music_datas.id"> : # {{music_datas.id}}</span></span>
+                                <span class="lineH-2">Music  <span *ngIf="music_datas.id"></span></span>
                             </div>
                             <div class="col-md-12 ptb35">
                                 <div class="row">
@@ -234,11 +238,11 @@
                     <div class="col-md-12" *ngIf="!uploadingDoc">
                         <div class="row ptb15 brdr-btm-black-1 brdr-top-black-1">
                             <ul class="li-inline pull-right mb0">
-                                <li *ngIf="!isNewDoc && !uploadingDoc">
+                                <!-- <li *ngIf="!isNewDoc && !uploadingDoc">
                                     <confirmDelete (emitFun)="deleteAction($event, list)" [arrIndex]="cIndex+1">
                                         <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Delete</button>
                                     </confirmDelete>
-                                </li>
+                                </li> -->
                                 <li>
                                     <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25" (click)="cancelfun(); closeRightNav()">Cancel</button>
                                 </li>
@@ -251,10 +255,14 @@
                 </div >
                 <!-- selectedTabIndex == 4 means tab3(Music) -->
                 <div class="row brdr-ccc-1 custom-height bg-fff" *ngIf="selectedTabIndx == 4">
-                    <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
-                        <span class="lineH-2">Add New Link <span *ngIf="link_datas.id"> : # {{link_datas.id}}</span></span>
+                    <div *ngIf="uploadingDoc" class="rightloader-position">
+                        <span>Creating...</span>
+                        <div class="rightloader"></div>
                     </div>
-                    <div class="col-md-12 ptb15 ">
+                    <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15"  *ngIf="!uploadingDoc">
+                        <span class="lineH-2">Add New Link <span *ngIf="link_datas.id"></span></span>
+                    </div>
+                    <div class="col-md-12 ptb15 " *ngIf="!uploadingDoc">
                         <!-- brdr-btm-black-1 -->
                         <div class="row">
                             <div class="col-md-12">
@@ -311,7 +319,7 @@
 
                 <div class="row  custom-height bg-fff" *ngIf="selectedTabIndx == 1">
                     <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
-                        <span class="lineH-2"><span *ngIf="isNewDoc">New</span> Category<span *ngIf="category_datas.id"> : # {{category_datas.id}}</span></span>
+                        <span class="lineH-2"><span *ngIf="isNewDoc">New</span> Category<span *ngIf="category_datas.id"></span></span>
                     </div>
                     <div class="col-md-12 ptb15 brdr-btm-black-1">
                         <div class="row ">
@@ -366,11 +374,11 @@
                     </div>
                     <div class="col-md-12 ptb15 brdr-btm-black-1">
                         <ul class="li-inline pull-right mb0">
-                            <li>
+                            <!-- <li>
                                 <confirmDelete (emitFun)="deleteAction($event, list)" [arrIndex]="cIndex+1" *ngIf="!isNewDoc">
                                     <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Delete</button>
                                 </confirmDelete>
-                            </li>
+                            </li> -->
                             <li>
                                 <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25 " (click)="cancelfun(); closeRightNav()">Cancel</button>
                             </li>

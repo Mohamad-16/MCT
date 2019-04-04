@@ -659,13 +659,14 @@ export class Event_newComponent {
         }
     }
     finalSave = async function () {
-
         if (this.locationIds.length == 0) {
             this.locationError = true;
+            return;
         } else if (this.checkAddress()) {
             alert("Please Enter Addresss");
-        } else if(this.checkCapacity()) {
-
+            return;
+        } else if(!this.selectedCapacityis && this.checkCapacity()) {
+            return;
         }
         // else if(this.floorIds.length == 0) {
         //     this.locationError = false;

@@ -343,10 +343,10 @@ export class SettingComponent {
                     //     key: 'fileName',
                     //     width: 250
                     // },
-                    {
-                        label: 'Club share status',
-                        key: 'isShared'
-                    },
+                    // {
+                    //     label: 'Club share status',
+                    //     key: 'isShared'
+                    // },
                     {
                         label: 'Uploaded On',
                         key: 'createdAt',
@@ -422,10 +422,10 @@ export class SettingComponent {
                     //     key: 'fileName',
                     //     width: 250
                     // },
-                    {
-                        label: 'Club share status',
-                        key: 'isShared'
-                    },
+                    // {
+                    //     label: 'Club share status',
+                    //     key: 'isShared'
+                    // },
                     {
                         label: 'Uploaded On',
                         key: 'createdAt',
@@ -846,25 +846,10 @@ export class SettingComponent {
      */
 
     deleteAction(event, res) {
-        console.log('delete event', event, event.$$index);
-        console.log('responseee', res, res.$$index);
         var url = '';
-        // var afterDelete =this.rows;
-        // var deleteRecord = afterDelete.splice(res - 1, 1);
-        // this.rows = [];
-        // for (let i = 0; i < afterDelete.length; i++) {
-        //     afterDelete[i]['setindex'] = i + 1;
-        //     this.rows.push(afterDelete[i]);
-        // }
-        // //this.toShowRightContainer('new');
-        // this.selected = [];
-        // this.totalCount = this.rows.length;
-        // this.deleteTimePagination();
-        //this.closeRightNav();
-        // if (this.selectedTabIndx == 0) {
-        //     this.locationService.locationDelete(deleteRecord);
-        // }
-
+        console.log('event, res',  event, res);
+        console.log('this.selectedTabIndx',  this.selectedTabIndx);
+        
         if (this.selectedTabIndx == 0) {
             url = '';
         } else if (this.selectedTabIndx == 1) {
@@ -882,10 +867,13 @@ export class SettingComponent {
             "id": res._id,
             "isDeleteAll": false
         }
+        this.uploadingDoc=true;
         this.SettingService.deleteSettings(reqObj, url).subscribe(
             data => {
                 this.ErrorshowService.showRespMesg(data);
-                this.rows.splice(res.$$index, 1);
+                this.uploadingDoc=false;
+                this.onChangeTab()
+                //this.rows.splice(res.$$index, 1);
             },
             err => {
                 let showerror = JSON.parse(err._body);
@@ -1354,60 +1342,59 @@ export class SettingComponent {
 
         if (typeof this.cIndex == 'string') {
             console.log("Save fro");
+            this.uploadingDoc = true; 
             let floorList = _.pluck(this.location_datas.floors, 'name');
             delete this.location_datas.floors;
             this.location_datas['floors'] = floorList;
             this.SettingService.locationCreate(this.location_datas).subscribe(
                 data => {
+                    this.uploadingDoc = false; 
+                    this.closeRightNav();
                     if (data.statusCode == 201) {
                         this.ErrorshowService.showRespMesg(data);
                     }
                     if (data.statusCode == 207) {
-                        this.onChangeTab();
                         this.ErrorshowService.showRespMesg(data);
                     }
+                    this.onChangeTab();
                 },
                 err => {
+                    this.uploadingDoc = false; 
                     let showerror = JSON.parse(err._body);
                     // console.log('error recieved',showerror);
                     this.ErrorshowService.showRespMesg(showerror);
                 }
             )
             this.locationService.locationSave(this.location_datas);
-            this.closeRightNav();
-            this.onChangeTab();
             this.updateMainTable();
-
         }
         else {
             if (this.deleteIds.length > 0) {
                 this.location_datas['deletingdFloors'] = this.deleteIds;
             }
             this.formEditLocation();
+            this.uploadingDoc = true; 
             this.SettingService.updateLocation(this.location_datas).subscribe(
                 data => {
+                    this.uploadingDoc = false; 
                     if (data.statusCode == 200) {
-                        this.onChangeTab();
-                        this.rows[this.cIndex] = this.location_datas;
-                        this.updateMainTable();
-                        // this.snackBar.open(MESSAGES.msg["location_updated"], '', {
-                        //     duration: 1500
-                        // });
-                        this.locationService.locationEdit(this.location_datas);
+                        // this.rows[this.cIndex] = this.location_datas;
+                        // this.locationService.locationEdit(this.location_datas);
                         this.ErrorshowService.showRespMesg(data);
                     }
                     if (data.statusCode == 207) {
-                        this.onChangeTab();
                         this.ErrorshowService.showRespMesg(data);
                     }
+                    this.closeRightNav();
+                    this.onChangeTab();
+                    // this.updateMainTable();
                 },
                 err => {
+                    this.uploadingDoc = false; 
                     let showerror = JSON.parse(err._body);
-                    // console.log('error recieved',showerror);
                     this.ErrorshowService.showRespMesg(showerror);
                 }
             )
-            this.closeRightNav();
         }
 
 
@@ -1462,6 +1449,7 @@ export class SettingComponent {
                                     this.uploadingDoc = false;
                                     this.ErrorshowService.showRespMesg(data);
                                     this.closeRightNav();
+                                    this.onChangeTab();
                                     // this.updateMainTable();
                                 },
                                 err => {
@@ -1546,10 +1534,11 @@ export class SettingComponent {
                                     this.ErrorshowService.showRespMesg(data);
                                     this.closeRightNav();
                                     // this.updateMainTable();
-                                    this.rowList_musicDoc.forEach(element => {
-                                        this.rows.push(element)
-                                    });
-                                    delete this.rowList_musicDoc;
+                                    // this.rowList_musicDoc.forEach(element => {
+                                    //     this.rows.push(element)
+                                    // });
+                                    this.onChangeTab();
+                                    // delete this.rowList_musicDoc;
                                 },
                                 err => {
                                     this.uploadingDoc = false;
@@ -1570,20 +1559,17 @@ export class SettingComponent {
             });
         } else {
             console.log('else');
-            console.log('musiccc else', this.rowList_musicDoc, this.music_datas, this.cIndex);
             this.rows[this.cIndex] = this.music_datas;
             this.SettingService.updateMusicData(this.music_datas).subscribe(
                 data => {
                     this.uploadingDoc = false;
-                    this.updateMainTable();
+                    this.closeRightNav();
                     this.ErrorshowService.showRespMesg(data);
                     this.onChangeTab();
-                    this.closeRightNav();
                 },
                 err => {
                     this.uploadingDoc = false;
                     let showerror = JSON.parse(err._body);
-                    // console.log('error recieved',showerror);
                     this.ErrorshowService.showRespMesg(showerror);
 
                 }
@@ -1780,16 +1766,18 @@ export class SettingComponent {
     saveLink() {
         console.log('this.cIndex', this.cIndex, typeof this.cIndex);
         if (typeof this.cIndex == 'string') {
+            this.uploadingDoc = true; 
             this.link_datas;
             this.link_datas.isShared = this.link_datas.sharedStatus ? this.link_datas.sharedStatus : true;
             this.link_datas.linkAddress = this.link_datas.yourLink ? this.link_datas.yourLink : '';
             this.SettingService.createLink(this.link_datas).subscribe(data => {
                 this.ErrorshowService.showRespMesg(data);
-                this.closeRightNav();
+                //this.closeRightNav();
+                this.uploadingDoc = false; 
                 this.onChangeTab();
             }, err => {
                 console.log('errrrrrrrrrrrrr', err);
-
+                this.uploadingDoc = false; 
                 let showerror = JSON.parse(err._body);
                 // console.log('error recieved',showerror);
                 this.ErrorshowService.showRespMesg(showerror);
