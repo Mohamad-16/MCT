@@ -510,6 +510,15 @@ export class AthleteComponent {
             return '';
         }
     }
+    getLocationList(obj) {
+        let locationList=[];
+        if(obj.prefLocationId) {
+            obj.prefLocationId.forEach(obj => {
+                locationList.push(obj.name);
+            });
+        }
+        return locationList.toString();
+    }
     getAthletAge(obj) {
         if (obj.athlete) {
             let tempobj = obj.athlete[0];
