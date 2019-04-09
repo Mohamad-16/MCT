@@ -184,8 +184,13 @@ export class AthleteComponent {
                 this.filterQuery.filters.valueFilters.push(this.locFilter)
             }
         }
-        this.columnList = this.globalColumnList
+        this.columnList = this.globalColumnList;
         this.getInitialData();
+        if (localStorage.getItem('atheleteTabIdx')) {
+            this.selectedTabIndx = +localStorage.getItem('atheleteTabIdx');
+            localStorage.removeItem('atheleteTabIdx');
+            this.onChangeTab();
+        }
     }
     /*  modified Hareesh */
     showPicker = false;

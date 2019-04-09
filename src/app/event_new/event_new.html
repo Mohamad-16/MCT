@@ -347,8 +347,8 @@
                                             <div class="dis-table-row width100" *ngFor="let list of eventData.athletes; let i = index">
                                                 <div class="dis-table-cell vAlign-top width50px brdr-btm-black-1 ptb10 text-center" >
                                                     <!--<img class="userImg-32-32" src="../../assets/cheerTribeImages/progImg5.png"> -->
-                                                    <img class="userImg-40-40" [src]="list.imageUrl" *ngIf="list.imageUrl">
-                                                    <img class="userImg-40-40" src="../../assets/cheerTribeImages/cheerTribeLogo2.png" *ngIf="!list.imageUrl">
+                                                    <img class="userImg-40-40" [src]="formImageUrl(list.profilePicId)" *ngIf="list.profilePicId">
+                                                    <img class="userImg-40-40" src="../../assets/cheerTribeImages/cheerTribeLogo2.png" *ngIf="!list.profilePicId">
                                                 </div>
                                                 <!--<div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg" *ngIf="!list.imageUrl">-->
                                                     <!--<span class="lineH-4 text-trans-upper clr-fff">{{list.name | substringText : 0 : 1}} {{list.lname | substringText : 0 : 1}}</span>-->
@@ -383,8 +383,8 @@
                                             <div class="dis-table-row width100" *ngFor="let list of eventData.staffs; let i = index">
                                                 <div class="dis-table-cell vAlign-top width50px brdr-btm-black-1 ptb10 text-center" >
                                                     <!--<img class="userImg-32-32" src="../../assets/cheerTribeImages/progImg5.png">-->
-                                                    <img class="userImg-40-40" [src]="list.imageUrl" *ngIf="list.imageUrl">
-                                                    <img class="userImg-40-40" src="../../assets/cheerTribeImages/cheerTribeLogo2.png" *ngIf="!list.imageUrl">
+                                                    <img class="userImg-40-40" [src]="formImageUrl(list.profilePicId)" *ngIf="list.profilePicId">
+                                                    <img class="userImg-40-40" src="../../assets/cheerTribeImages/cheerTribeLogo2.png" *ngIf="!list.profilePicId">
                                                 </div>
                                                 <!--<div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg" *ngIf="!list.imageUrl">-->
                                                     <!--<span class="lineH-4 text-trans-upper clr-fff">{{list.name | substringText : 0 : 1}} {{list.lname | substringText : 0 : 1}}</span>-->

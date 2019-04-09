@@ -252,7 +252,9 @@ export class DashboardComponent {
         })
         let reqObjsend={
             "isAllLocation": this.selectedLocation=="All Club"? true: false,
-            "location": this.selectedLocation
+          }
+          if (!reqObjsend.isAllLocation) {
+            reqObjsend['location']= this.selectedLocation
           }
      this.SettingService.getAvgcount(reqObjsend).subscribe(
          data=>{
@@ -271,8 +273,10 @@ export class DashboardComponent {
             // this.locationWiseChartData.push(data.result.enrolled);
             // this.locationWiseChartData.push(data.result.seatLeft);
             let dataVal = [];
-            dataVal.push(data.result.enrolled);
-            dataVal.push(data.result.seatLeft);
+            dataVal.push(data.result.enrolled? data.result.enrolled: 0);
+            dataVal.push(data.result.seatLeft? data.result.seatLeft:0);
+            console.log('this.locationWiseChartData',  this.locationWiseChartData);
+            
             this.locationWiseChartData = dataVal;
         }, err => {
             let showerror = JSON.parse(err._body);
@@ -540,6 +544,15 @@ export class DashboardComponent {
         }
         this.getFeedList(this.feedFilter);
 
+    }
+    //staff absence request view more
+    viewMore(type,idx) { 
+        console.log('type,idx',type,idx);
+        
+        if (idx) {
+            localStorage.setItem(type+'TabIdx', idx);
+        }    
+        this.router.navigate((['/'+type]));
     }
     selectFilterpoll(value): void {
         //console.log(value);

@@ -1959,7 +1959,8 @@ export class SettingComponent {
                 "webSite": this.clubInfo.web,
                 "clubAddress": this.clubInfo.address,
                 "privacyPolicy": this.editor_privacyPolicy,
-                "absencePolicy": this.editor_absenceP
+                "absencePolicy": this.editor_absenceP,
+                "aboutUs": this.editor_aboutUs
             }
             this.SettingService.UpdateClubInfo(reqObj).subscribe(
                 data => {

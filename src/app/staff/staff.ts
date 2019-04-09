@@ -56,7 +56,7 @@ export class StaffComponent {
         // this.fetch((data) => { this.rows = data; });
         this.errorMap = new MapService();
 
-    }
+    }   
 
     ngOnInit() {
         Observable.fromEvent(this.searchText.nativeElement, 'keyup')
@@ -200,7 +200,12 @@ export class StaffComponent {
             }
             this.listLoader = false;
             console.log('rowData', this.rows);
-        });
+        });        
+        if (localStorage.getItem('StaffTabIdx')) {
+            this.selectedTabIndx = +localStorage.getItem('StaffTabIdx');
+            localStorage.removeItem('StaffTabIdx');
+            this.onChangeTab();
+        }
     }
 
     onChangeTab() {

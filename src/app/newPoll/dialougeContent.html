@@ -5,11 +5,11 @@
             New Poll</span>
             <ul class="pull-right li-inline pr15 mb0">
                 <li>
-                    <button class="btn-myCheer-cancel ptb5 plr25 pull-right mr15" (click)="closeModel()">Cancel</button>
+                    <button class="btn-myCheer-cancel ptb5 plr25 pull-right mr15 btn-dia-cancel" (click)="closeModel()">Cancel</button>
                 </li>
                 <li>
-                    <button class="btn-myCheer-save ptb5 plr25 pull-right" (click)="changeStepper(2)" *ngIf="activeStepper == 1">Next Step</button>
-                    <button class="btn-myCheer-save ptb5 plr25 pull-right" (click)="savePoll()" *ngIf="activeStepper == 2">Post Poll</button>
+                    <button class="btn-myCheer-save ptb5 plr25 pull-right btn-dia-save" (click)="changeStepper(2)" *ngIf="activeStepper == 1">Next Step</button>
+                    <button class="btn-myCheer-save ptb5 plr25 pull-right btn-dia-save" (click)="savePoll()" *ngIf="activeStepper == 2">Post Poll</button>
                 </li>
             </ul>
         </div>

@@ -716,8 +716,8 @@ export class Event_newComponent {
                 "timeTo": this.myDateTo,
                 "locationIds": this.locationIds,
                 "floorIds": this.floorIds,
-                "description": this.eventData.toWear,
-                "whatToWear": this.eventData.description,
+                "description": this.eventData.description,
+                "whatToWear": this.eventData.toWear,
                 "documentAttachedIds": [],
                 "venue": this.eventData.venue,
                 "teamIds":
@@ -1247,6 +1247,9 @@ export class Event_newComponent {
     }
     getImageUrl(id) {
         this.coverImg = this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER';
+    }
+    formImageUrl(id) {
+        return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
     }
     validationOnSave(vCode) {
         // this.publish = false;
