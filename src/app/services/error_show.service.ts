@@ -86,10 +86,10 @@ export class ErrorshowService {
         let resObj = {}
         if (data.statusCode=='200') {
             resObj["header"] = "Success...!";
-            resObj["message"] = data.result;
+            resObj["message"] = data.result? data.result: (data.statusMessage? data.statusMessage: 'Success...!');
         } else if (data.statusCode=='201') {
             resObj["header"] = "Success...!";
-            resObj["message"] = data.result;
+            resObj["message"] = data.result? data.result: (data.statusMessage? data.statusMessage: 'Success...!');
         } else if(data.statusCode=='401') {
             resObj["header"] = "Error...!"
             resObj["message"] = (data.error && data.error.message)?data.error.message: "Authorization expired, please login again and retry";
