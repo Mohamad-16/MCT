@@ -138,11 +138,11 @@ export class AddCoachModelDialoueComponet {
             key:'setindex',
             width : 10
         },
-            {
-                label: 'ID',
-                key:'_id',
-                width : 40
-            },
+            // {
+            //     label: 'ID',
+            //     key:'_id',
+            //     width : 40
+            // },
             {
                 label: 'Name',
                 key:'firstName'

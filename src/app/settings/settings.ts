@@ -1910,6 +1910,7 @@ export class SettingComponent {
              reader.onerror = error => reject(error); }); 
             }
     updateClubInfo() {
+        this.showLoader = true;
         if (this.clubUploadImg) {
             this.SettingService.saveFile(this.clubEvent).subscribe(
                 data => {
@@ -1928,6 +1929,7 @@ export class SettingComponent {
                         }
                         this.SettingService.UpdateClubInfo(reqObj).subscribe(
                             data => {
+                                this.showLoader = false;
                                 if (data.statusCode == 200) {
                                     this.ErrorshowService.showRespMesg(data);
                                 }
@@ -1937,14 +1939,18 @@ export class SettingComponent {
                                 }
                             },
                             err => {
+                                this.showLoader = false;
                                 let showerror = JSON.parse(err._body);
                                 // console.log('error recieved',showerror);
                                 this.ErrorshowService.showRespMesg(showerror);
                             }
                         )
+                    } else {
+                        this.showLoader = false;
                     }
                 },
                 err => {
+                    this.showLoader = false;
                     let showerror = JSON.parse(err._body);
                     // console.log('error recieved',showerror);
                     this.ErrorshowService.showRespMesg(showerror);
@@ -1964,6 +1970,7 @@ export class SettingComponent {
             }
             this.SettingService.UpdateClubInfo(reqObj).subscribe(
                 data => {
+                    this.showLoader = false;
                     if (data.statusCode == 200) {
                         this.ErrorshowService.showRespMesg(data);
                     }
@@ -1973,6 +1980,7 @@ export class SettingComponent {
                     }
                 },
                 err => {
+                    this.showLoader = false;
                     let showerror = JSON.parse(err._body);
                     // console.log('error recieved',showerror);
                     this.ErrorshowService.showRespMesg(showerror);

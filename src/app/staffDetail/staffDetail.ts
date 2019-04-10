@@ -15,6 +15,7 @@ import { from } from 'rxjs/observable/from';
 import * as _ from 'underscore';
 import { ErrorshowService } from '../services/error_show.service';
 import { environment } from '../../environments/environment';
+import * as moment from 'moment';
 
 
 @Component({
@@ -430,7 +431,17 @@ export class StaffDetailComponent {
                     key: "type.name",
                     value: "Class"
                 }
-                this.filterQuery.filters.valueFilters.push(filter);
+                this.filterQuery.filters.rangeFilter= [
+                    {
+                      "key": "activeDates",
+                      "value": {
+                        "from": moment().format(),
+                        "to": moment().add(7, "days").format()
+                      }
+                    }
+                  ];
+                this.filterQuery.filters.type="BOTH";
+                this.filterQuery.filters.valueFilters.push(filter)
             }
             console.log('this.metaJsonfile[this.selectedTabIndx]', this.metaJsonfile[this.selectedTabIndx]);
             

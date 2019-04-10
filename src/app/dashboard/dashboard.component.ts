@@ -237,11 +237,11 @@ export class DashboardComponent {
             }
         });
         this.CalenderService.getCalenderList(calReq).subscribe(data => {
-            this.classList = [];
             data.result.forEach(element => {
                 let Obj = {
                     "_id": element._id,
-                    "tittle": element.tittle
+                    "tittle": element.tittle,
+                    "type": "class"
                 }
                 this.classList.push(Obj);
             });
@@ -486,6 +486,16 @@ export class DashboardComponent {
         this.TeamService.getTeamList(filter).subscribe(
             data => {
                 this.teamList = data.result.data
+                this.teamList.forEach((team) => {
+                    let Obj = {
+                        "_id": team._id,
+                        "tittle": team.name,
+                        "type":"team"
+                    }
+                    this.classList.push(Obj);
+                });
+                console.log('this.classList', this.classList);
+                
             },
             err => {
                 let showerror = JSON.parse(err._body);

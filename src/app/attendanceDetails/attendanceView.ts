@@ -56,12 +56,12 @@ export class AttendanceView implements OnInit{
                     //width : 30,
                     //dynamicClass : 'width60px'
                 },
-                {
-                    label: 'ID',
-                    key:'id',
-                    width : 150,
-                    //dynamicClass : 'width60px'
-                },
+                // {
+                //     label: 'ID',
+                //     key:'id',
+                //     width : 150,
+                //     dynamicClass : 'width60px'
+                // },
                 {
                     label: 'Name',
                     key:'name',

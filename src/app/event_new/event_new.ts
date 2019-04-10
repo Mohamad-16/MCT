@@ -1246,7 +1246,7 @@ export class Event_newComponent {
         this.router.navigate(['/attendanceView/' + 'E0001/' + '281117081217'])
     }
     getImageUrl(id) {
-        this.coverImg = this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER';
+        this.coverImg = this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER';        
     }
     formImageUrl(id) {
         return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'

@@ -596,11 +596,21 @@ export class AthleteDetailComponent {
                 ];
                 this.filterQuery.filters.type="BOTH";
             }
-            if (this.selectedTabIndx==2) {
+            if (this.selectedTabIndx==2) {                
                 let filter = {
                     key: "type.name",
                     value: "Class"
                 }
+                this.filterQuery.filters.rangeFilter= [
+                    {
+                      "key": "activeDates",
+                      "value": {
+                        "from": moment().format(),
+                        "to": moment().add(7, "days").format()
+                      }
+                    }
+                  ];
+                  this.filterQuery.filters.type="BOTH";
                 this.filterQuery.filters.valueFilters.push(filter);
             }
             console.log('this.metaJsonfile[this.selectedTabIndx]', this.metaJsonfile[this.selectedTabIndx]);

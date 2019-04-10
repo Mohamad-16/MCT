@@ -209,7 +209,7 @@
                         <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
                             <span *ngIf="list.key != 'name' && list.key != 'location' && list.key !='from' && list.key!='to'">{{row[list.key]}}</span>
                             <span *ngIf="list.key == 'name' && list.key != 'location'" class="link-click" (click)="viewDetail(row)">{{getNameAthlet(row)}}</span>
-                            <span *ngIf="list.key == 'from' || list.key=='to'">{{row[list.key]|date: 'd/M/y'}}</span>
+                            <span *ngIf="list.key == 'from' || list.key=='to'">{{row[list.key]|date: 'dd/MM/yy'}}</span>
                             <span *ngIf="list.key == 'location'">{{row.prefLocationId[0]?.name}}</span>
                         </div>
                     </ng-template>
@@ -223,8 +223,8 @@
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key != 'activeInactive' &&  list.key != 'status' && selectedTabIndx ==5" >
                         <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
                             <span *ngIf="list.key != 'name' && list.key != 'location' && list.key != 'date' && list.key != 'dob' && list.key != 'age' && list.key!='submittedBy'">{{row[list.key]}}</span>
-                            <span *ngIf="list.key == 'date'">{{row.date|date: 'd/M/y'}}</span>
-                            <span *ngIf="list.key == 'dob'">{{getAthletDob(row)|date: 'd/M/y'}}</span>
+                            <span *ngIf="list.key == 'date'">{{row.date|date: 'dd/MM/yy'}}</span>
+                            <span *ngIf="list.key == 'dob'">{{getAthletDob(row)|date: 'dd/MM/yy'}}</span>
                             <span *ngIf="list.key == 'age'">{{getAthletAge(row)}}</span>
                             <span *ngIf="list.key == 'submittedBy'">{{getCreatedByname(row)}}</span>
                             <span *ngIf="list.key == 'name' && list.key != 'location'" class="link-click" (click)="viewDetail(row)">{{getNameAthlet(row)}}</span>

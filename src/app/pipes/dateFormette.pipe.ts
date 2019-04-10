@@ -23,19 +23,22 @@ export class TimeFormatterPipe implements PipeTransform {
 
         }
         else {
-            if(format == 'customDate1'){
-                return moment(obj).format('DD MMM YYYY');
-                //return moment(obj).format("ddd, hA");
-            }
-            else if(format == 'dashboard'){
-                return moment(obj).format('dddd, DD MMM YYYY');
-            }
-            else if(format == 'onlyTime'){
-                return moment(obj).format('HH : mm');
-            }
-            else if(format == 'dateTime'){
-                return moment(obj).format('DD MMM YYYY HH : mm');
-            }
+            // if(format == 'customDate1'){
+            //     return moment(obj).format('DD MMM YYYY');
+            //     //return moment(obj).format("ddd, hA");
+            // }
+            // else if(format == 'dashboard'){
+            //     return moment(obj).format('dddd, DD MMM YYYY');
+            // }
+            // else if(format == 'onlyTime'){
+            //     return moment(obj).format('HH : mm');
+            // }
+            // else if(format == 'dateTime'){
+            //     return moment(obj).format('DD MMM YYYY HH : mm');
+            // }
+            console.log('format'+format, obj, moment(obj).format('dd/MM/yy, HH:MM'));
+            
+            return moment(obj).format('dd/MM/yy, HH:MM');
         }
     }
 

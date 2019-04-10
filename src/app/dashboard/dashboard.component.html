@@ -208,7 +208,7 @@
                                                     <li>
                                                         <span class="label-datepicker pr15 dis-inline font-13">Class/Team</span>
                                                         <select class="form-control-duplicate dis-inline" (change)="changeClass($event)">
-                                                            <option *ngFor="let classObj of classList, let indOb = inex" [value]="classObj._id">{{classObj.name}}</option>
+                                                            <option *ngFor="let classObj of classList, let indOb = inex" [value]="classObj">{{classObj.tittle}}</option>
                                                         </select>
                                                     </li>
                                                 </ul>
@@ -349,7 +349,7 @@
                                                         <p class="clr-00-Opcty4 font-13 mtb0">{{list.scopes[0]}}   </p>
                                                     </div>
                                                     <div class="dis-table-cell pull-right">
-                                                        <p class="clr-00-Opcty4 font-13 mtb0">{{list.updatedAt}}</p>
+                                                        <p class="clr-00-Opcty4 font-13 mtb0">{{list.updatedAt | date:'dd/MM/yy, HH:MM'}}</p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -521,7 +521,7 @@
                                                         </div> -->
                                                         <div class="dis-table-cell -13 pl10">
                                                             <p class="clr-blck-opcty087 mb5 text text-trans-capatlize">{{list.createdBy[0].firstName}}  {{list.createdBy[0].lastName}}<span class="clr-blck-opcty6 font-w-300"> posted on {{list.postTo}} feeds</span></p>
-                                                            <p class="clr-00-Opcty4 mb5">{{list.createdAt | timeForamter : 'dateTime'}} </p>
+                                                            <p class="clr-00-Opcty4 mb5">{{list.createdAt | date:'dd/MM/yy, HH:MM'}} </p>
                                                         </div>
                                                         <div class="dis-table-cell font-13 pos-absolute rit-15px top-10">
                                                             <button class="btn-myCheer-cancel ptb3 plr15 bg-fff" mdTooltip="{{list.toTooltip}}" [mdTooltipPosition]="'right'" *ngIf="list.postTo == 'teams'">Teams</button>
@@ -615,7 +615,7 @@
                                                                         <div *ngIf="clist.photoIds">
                                                                             <img [src]="getImageUrl(photoObj)" *ngFor="let photoObj of clist.photoIds"  class="max-min-prop-img">
                                                                         </div>
-                                                                        <p class="clr-00-Opcty4 mb5">{{clist.createdAt | timeForamter : 'dateTime'}} </p>
+                                                                        <p class="clr-00-Opcty4 mb5">{{clist.createdAt | date:'dd/MM/yy, HH:MM'}} </p>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -727,10 +727,10 @@
                                                         <!-- <span class="clr-blck-opcty6 font-w-300"> posted this poll in Morington, Bayswater teams -->
                                                             <!-- </span> -->
                                                         </p>
-                                                        <p class="clr-00-Opcty4 mb5 font-12">{{ list.fromDate | timeForamter : 'dateTime'}}
+                                                        <p class="clr-00-Opcty4 mb5 font-12">{{ list.fromDate | date:'dd/MM/yy, HH:MM'}}
                                                             <span class="pipeBefore"></span>
                                                             <!--<span class="endTime plr10 clr-000">Ends In : <span class="remainingTime"> 339 hrs 0 min 27sec &lt;!&ndash; - {{list.pollEnds | amDifference: today :'days'}}&ndash;&gt; </span> </span>-->
-                                                            <span class="" *ngIf="!isPollEnds(list.toDate)">Ends {{ list.toDate | timeForamter : 'customDate1'}} {{ list.toDate | timeForamter : 'onlyTime'}}</span>
+                                                            <span class="" *ngIf="!isPollEnds(list.toDate)">Ends {{ list.toDate | date:'dd/MM/yy, HH:MM'}}</span>
                                                             <span class="" *ngIf="isPollEnds(list.toDate)">Poll Closed</span>
                                                         </p>
                                                     <div class="dis-table-cell font-13 pos-absolute rit-15px top-10">
