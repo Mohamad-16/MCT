@@ -592,12 +592,17 @@ export class AthleteComponent {
                     "value": false
                 };
                 let obj2 = {
+                    "key": "isRejected",
+                    "value": false
+                };
+                let obj3 = {
                     "key": "isDeleted",
                     "value": false
                 }
                 this.filterQuery.filters['valueFilters'].push(obj);
                 this.filterQuery.filters['valueFilters'].push(obj1);
                 this.filterQuery.filters['valueFilters'].push(obj2);
+                this.filterQuery.filters['valueFilters'].push(obj3);
                 this.filterQuery.filters['valueFilters'].push(scopeFilter);
 
             } else if (this.selectedTabIndx == 1) {

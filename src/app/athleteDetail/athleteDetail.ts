@@ -594,6 +594,11 @@ export class AthleteDetailComponent {
                         }
                     }
                 ];
+                let filter1 = {
+                    key: "athlets._id",
+                    value: this.athleteDetail._id
+                }
+                this.filterQuery.filters.valueFilters.push(filter1);
                 this.filterQuery.filters.type="BOTH";
             }
             if (this.selectedTabIndx==2) {                
@@ -611,6 +616,11 @@ export class AthleteDetailComponent {
                     }
                   ];
                   this.filterQuery.filters.type="BOTH";
+                  let filter1 = {
+                    key: "athlets._id",
+                    value: this.athleteDetail._id
+                }
+                this.filterQuery.filters.valueFilters.push(filter1);
                 this.filterQuery.filters.valueFilters.push(filter);
             }
             console.log('this.metaJsonfile[this.selectedTabIndx]', this.metaJsonfile[this.selectedTabIndx]);
