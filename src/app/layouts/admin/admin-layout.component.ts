@@ -89,6 +89,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
           data=>{
               console.log('datatta',data.result.imageId);
             this.profileImage = data.result.imageId;
+            localStorage.setItem('clubImage', this.profileImage);
           },err=>{
 
           }

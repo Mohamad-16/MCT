@@ -124,6 +124,8 @@ export class DashboardComponent {
     clubFeedShow: boolean = false;
     teampollshow:boolean = false;
     clubpollshow:boolean = false;
+    clubImage: any;
+    changeText: boolean = false;
     feedFilter = {
         "sort": ["-createdAt"],
         "filters": {
@@ -440,7 +442,7 @@ export class DashboardComponent {
         this.onChangeTab();
         // add Active class
         this.teamsList();
-
+        this.clubImage = this.getImageUrl(localStorage.getItem('clubImage'));    
     }
     callSearchFunc(event) {
         clearTimeout(timeout);

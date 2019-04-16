@@ -510,7 +510,7 @@
                                     </ng-template>
 
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key != 'deleteAction' &&  list.key != 'status'">
-                                        <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'" class="{{row[list.key]}}">
+                                        <div class="{{row[list.key]}}">
                                             <span *ngIf="list.key == 'id'">
                                                   <span *ngIf="toEnableEditLink.indexOf(this.selectedTabIndx) == -1" >
                                                       {{row[list.key]}}

@@ -45,7 +45,7 @@
                         <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList, let i = index"
                             [resizeable]="false" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)">
                             <ng-template let-row="row" let-value="value" ngx-datatable-cell-template>
-                                <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
+                                <div>
                                     <span *ngIf="list.key != 'name' && list.key != 'location'">{{row[list.key]}}</span>
                                     <span *ngIf="list.key != 'name' && list.key == 'location'">{{row[list.key][0].name}}</span>
                                     <span *ngIf="list.key == 'name'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>

@@ -317,9 +317,22 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="row mlr0 brdr-rds-10 bg-fff">
-                                    <div class="col-md-12 primaryBg brdr-rds-top-10 ptb12 font-16 clr-fff" (click)="viewMore('athelete', null)">
-                                        User Pending Approval
-                                        <span class="pull-right font-13 cursorPt">View more</span>
+                                    <div class="col-md-12 primaryBg brdr-rds-top-10 ptb12 font-16 clr-fff">
+                                        <span>
+                                                User Pending Approval   
+                                        </span>
+                                        <!-- <span class="pull-right font-13 cursorPt">View more</span> -->
+                                        <span class="pull-right font-13 cursorPt" style="margin:0.5%;" (click)="viewMore('Staff', null)"> Staff view more </span>
+                                        <span class="pull-right font-13 cursorPt" style="margin:0.5%;" (click)="viewMore('athelete', null)"> Athletes view more / </span>
+                                        <!-- <div (mouseover)="changeText=true" (mouseout)="changeText=false" >
+                                            <span class="pull-right font-13 cursorPt">View more</span>
+                                            <div>
+                                                <span class="pull-right font-13 cursorPt">Hide</span>
+                                            </div>
+                                            <div>
+                                                <span class="pull-right font-13 cursorPt">Show</span>
+                                            </div>
+                                          </div> -->
                                     </div>
                                     <div class="col-md-12 brdr-rds-btm-10 brdr-black-1">
                                         <div class="row">
@@ -338,7 +351,7 @@
                                             <div class="col-md-12 pad10 brdr-btm-black-1 brdr-0-lastChild" *ngFor="let list of data_dashboard.pendingApproval">
                                                 <div class="dis-table width100">
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center " *ngIf="list.profilePicId">
-                                                        <img  [src]="getImageUrl(list.profilePicId)" style="max-width: 100%;" onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'">
+                                                        <img  [src]="getImageUrl(list.profilePicId)" style="max-width: 100%; border-radius: 50%;" onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'">
                                                     </div>
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg" *ngIf="!list.profilePicId">
                                                         <span class="lineH-4 text-trans-upper clr-fff">{{list.firstName | substringText : 0 : 1}} {{list.lastName | substringText : 0 : 1}}</span>
@@ -514,7 +527,7 @@
                                                            &lt;!&ndash; <img class="userImg-47-47" src="../../assets/cheerTribeImages/noImgIcon.png">&ndash;&gt;
                                                         </div>-->
                                                         <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center " >
-                                                            <img class="userImg" [src]="getImageUrl(list?.createdBy[0]?.profilePicId)" onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'"/>
+                                                            <img class="userImg" [src]="clubImage" onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'"/>
                                                         </div>
                                                         <!-- <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg">
                                                             <span class="lineH-4 text-trans-upper clr-fff">{{list.createdBy[0].firstName | substringText : 0 : 1}} {{list.createdBy[0].lastName | substringText : 0 : 1}}</span>
@@ -719,7 +732,7 @@
                                                 <div class="col-md-12 bg-header-detail ptb10 brdr-rds-top-10">
                                                     <div class="dis-table-cell vAlign-top">
                                                         <!-- <img class="userImg-47-47" [src]="list.mediakey" src-fallback="../../assets/cheerTribeImages/noImgIcon.png"> -->
-                                                        <img class="userImg-47-47" [src]="getImageUrl(list?.createdBy[0]?.profilePicId)" onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'"/>
+                                                        <img class="userImg-47-47" [src]="clubImage" onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'"/>
             
                                                     </div>
                                                     <div class="dis-table-cell font-13 pl10">

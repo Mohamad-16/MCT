@@ -541,20 +541,20 @@
                                 </div>
                             </ng-template>
                             <ng-template let-row="row" let-i="index" let-value="value" ngx-datatable-cell-template *ngIf="list?.key != 'deleteAction' && list?.key != 'sharedStatus' && list?.key != 'cDate'">
-                                <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'" *ngIf="selectedTabIndx == '0'">
+                                <div *ngIf="selectedTabIndx == '0'">
                                     <span *ngIf="list.key != 'id' &&  list.key !='_id' && list.key!='createdAt'">{{row[list.key]}}</span>
                                     <!-- <span *ngIf="list.key != 'yourLink' && selectedTabIndx == '4'">{{row[list.key]}}</span> -->
                                     <span *ngIf="list.key == 'id' || list.key =='_id'" class="link-click {{row[list.key]}}" (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row[list.key])">{{row.name}}</span>
                                     <span *ngIf="list.key == 'createdAt' " >{{row.createdAt|date: 'dd/MM/yy, HH:MM'}}</span>
                                     <!-- <span *ngIf="list.key == 'yourLink' && selectedTabIndx == '4'" class="link-click {{row[list.key]}}" (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row['id'])">{{row[list.key]}}</span> -->
                                 </div>
-                                <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'" *ngIf="selectedTabIndx == '1'">
+                                <div *ngIf="selectedTabIndx == '1'">
                                     <span *ngIf="list.key != 'name'">{{row[list.key]}}</span>
                                     <!-- <span *ngIf="list.key != 'yourLink' && selectedTabIndx == '4'">{{row[list.key]}}</span> -->
                                     <span *ngIf="list.key == 'name'" class="link-click {{row[list.key]}}" (click)="toShowRightContainer(row , row.id);trysetActive($event,row.id)">{{row.name}}</span>
                                     <!-- <span *ngIf="list.key == 'yourLink' && selectedTabIndx == '4'" class="link-click {{row[list.key]}}" (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row['id'])">{{row[list.key]}}</span> -->
                                 </div>
-                                <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'" *ngIf="selectedTabIndx == '3' || selectedTabIndx == '5'">
+                                <div *ngIf="selectedTabIndx == '3' || selectedTabIndx == '5'">
                                     <span *ngIf="list.key != 'id' &&  list.key !='_id' && list.key != 'createdAt'">{{row[list.key]}}</span>
                                     <!-- <span *ngIf="list.key != 'yourLink' && selectedTabIndx == '4'">{{row[list.key]}}</span> -->
                                     <span *ngIf="list.key == 'id' || list.key =='_id'" class="link-click {{row[list.key]}}" (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row[list.key])">{{row.fileName}}</span>
@@ -562,7 +562,7 @@
 
                                     <!-- <span *ngIf="list.key == 'yourLink' && selectedTabIndx == '4'" class="link-click {{row[list.key]}}" (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row['id'])">{{row[list.key]}}</span> -->
                                 </div>
-                                <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'" *ngIf="selectedTabIndx == '4'">
+                                <div *ngIf="selectedTabIndx == '4'">
                                     <span *ngIf="list.key != 'id' &&  list.key !='_id'">{{row[list.key]}}</span>
                                     <!-- <span *ngIf="list.key != 'yourLink' && selectedTabIndx == '4'">{{row[list.key]}}</span> -->
                                     <span *ngIf="list.key == 'id' || list.key =='_id'" class="link-click {{row[list.key]}}" (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row[list.key])">{{row.title}}</span>

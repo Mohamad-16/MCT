@@ -165,13 +165,13 @@ export class StaffDetailComponent {
                         // },
                          {
                             label: 'Class Name',
-                            key:'name'
+                            key:'tittle'
                         },
-                        {
-                            label: 'Action',
-                            key:'deleteAction',
-                            width : 30
-                        },
+                        // {
+                        //     label: 'Action',
+                        //     key:'deleteAction',
+                        //     width : 30
+                        // },
                     ]
                 },
                 {
@@ -395,11 +395,26 @@ export class StaffDetailComponent {
         
         if (this.formData[this.selectedTabIndx] && this.formData[this.selectedTabIndx].length>0) {
             if (this.selectedTabIndx==1) {
+                this.filterQuery.filters.rangeFilter = [
+                    {
+                        key: 'activeDates',
+                        value: {
+                            from: moment(),
+                            to: moment().add(7, 'days')
+                        }
+                    }
+                ];
+                this.filterQuery.filters.type="BOTH";
                 let filter = {
-                    key: "coaches._id",
+                    key: "staffs._id",
                     value: this.staffDetail._id
                 }
+                // let filter1 = {
+                //     key: "type.name",
+                //     value: "Class"
+                // }
                 this.filterQuery.filters.valueFilters.push(filter);
+                // this.filterQuery.filters.valueFilters.push(filter1);
             } else if(this.selectedTabIndx==5 || this.selectedTabIndx==6){
                 let filter = {
                     key: "coaches._id",

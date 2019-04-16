@@ -179,11 +179,11 @@ export class AthleteDetailComponent {
                         label: 'Class Name',
                         key:'tittle'
                     },
-                    {
-                        label: 'Action',
-                        key:'deleteAction',
-                        width : 30
-                    },
+                    // {
+                    //     label: 'Action',
+                    //     key:'deleteAction',
+                    //     width : 30
+                    // },
                 ]
             },
             {
@@ -584,7 +584,6 @@ export class AthleteDetailComponent {
                 this.filterQuery.filters.valueFilters.push(filter);
             }
             if (this.selectedTabIndx==4) {
-                let today = new Date();
                 this.filterQuery.filters.rangeFilter = [
                     {
                         key: 'activeDates',
@@ -595,7 +594,7 @@ export class AthleteDetailComponent {
                     }
                 ];
                 let filter1 = {
-                    key: "athlets._id",
+                    key: "athletes._id",
                     value: this.athleteDetail._id
                 }
                 this.filterQuery.filters.valueFilters.push(filter1);
@@ -617,7 +616,7 @@ export class AthleteDetailComponent {
                   ];
                   this.filterQuery.filters.type="BOTH";
                   let filter1 = {
-                    key: "athlets._id",
+                    key: "athletes._id",
                     value: this.athleteDetail._id
                 }
                 this.filterQuery.filters.valueFilters.push(filter1);

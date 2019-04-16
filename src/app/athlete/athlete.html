@@ -206,7 +206,7 @@
                     <!--</ng-template>-->
 
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key != 'activeInactive' &&  list.key != 'status' && selectedTabIndx ==6" >
-                        <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
+                        <div>
                             <span *ngIf="list.key != 'name' && list.key != 'location' && list.key !='from' && list.key!='to'">{{row[list.key]}}</span>
                             <span *ngIf="list.key == 'name' && list.key != 'location'" class="link-click" (click)="viewDetail(row)">{{getNameAthlet(row)}}</span>
                             <span *ngIf="list.key == 'from' || list.key=='to'">{{row[list.key]|date: 'dd/MM/yy'}}</span>
@@ -214,14 +214,14 @@
                         </div>
                     </ng-template>
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key != 'activeInactive' &&  list.key != 'status' && selectedTabIndx ==7" >
-                        <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
+                        <div>
                             <span *ngIf="list.key != 'name' && list.key != 'location'">{{row[list.key]}}</span>
                             <span *ngIf="list.key == 'name' && list.key != 'location'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>
                             <span *ngIf="list.key == 'location'">{{row.prefLocationId[0]?.name}}</span>
                         </div>
                     </ng-template>
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key != 'activeInactive' &&  list.key != 'status' && selectedTabIndx ==5" >
-                        <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
+                        <div>
                             <span *ngIf="list.key != 'name' && list.key != 'location' && list.key != 'date' && list.key != 'dob' && list.key != 'age' && list.key!='submittedBy'">{{row[list.key]}}</span>
                             <span *ngIf="list.key == 'date'">{{row.date|date: 'dd/MM/yy'}}</span>
                             <span *ngIf="list.key == 'dob'">{{getAthletDob(row)|date: 'dd/MM/yy'}}</span>
@@ -233,13 +233,13 @@
                     </ng-template>
 
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key != 'activeInactive' &&  list.key != 'status' &&  list.key != 'formStatus' && selectedTabIndx !=6 && selectedTabIndx!=7 && selectedTabIndx!=5 && selectedTabIndx!=0" >
-                        <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
+                        <div>
                             <span *ngIf="list.key != 'firstName'">{{row[list.key]}}</span>
                             <span *ngIf="list.key == 'firstName'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>
                         </div>
                     </ng-template>
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key != 'activeInactive' &&  list.key != 'status' &&  list.key != 'formStatus' && selectedTabIndx ==0" >
-                        <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
+                        <div>
                             <span *ngIf="list.key != 'firstName'">{{row[list.key]}}</span>
                             <span *ngIf="list.key == 'firstName'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>
                             <span *ngIf="list.key == 'location'">{{getLocationList(row)}}</span>
