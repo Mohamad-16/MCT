@@ -3,12 +3,14 @@ import { Subscription } from 'rxjs/Subscription';
 import * as moment from 'moment';
 import * as $ from 'jquery';
 import { ChatRefreshService } from "../../services/chatRefreshService";
+import { ChatService, Message } from "../../services/chat.service"
 
 @Component({
     selector : "chat-app",
     templateUrl : "./chatApp.html",
     styleUrls : ['./chatApp.scss']
 })
+
 export class ChatApp implements OnInit{
     exampleDate: any;
     removeChat: boolean;
@@ -16,6 +18,7 @@ export class ChatApp implements OnInit{
     showIcon: boolean = true;
     headerPerson: string = "";
     subscription: Subscription;
+    messageSubscription: Subscription;
     showChat : boolean = false;
     initial = '';
     objValue : any;
@@ -23,73 +26,36 @@ export class ChatApp implements OnInit{
     img: string;
     online: boolean = false;
     @ViewChild('scrollMe') private myScrollContainer: ElementRef;
-constructor(public chatRefreshService: ChatRefreshService){
+
+    constructor(public chatRefreshService: ChatRefreshService, public chatService: ChatService){
     //this.objValue = this.value;
     this.subscription = this.chatRefreshService.getRefresh().subscribe(message=>{
-        console.log(message);
+        console.log("Team ID " + JSON.stringify(message));
+        this.chatService.team = message;
+        this.chatService.connect();
         this.headerPerson = message.name;
         this.setChatObject(message);
         this.showChat = true;
-        this.exampleDate = [
-            {
-                text: "Hi",
-                person: "me",
-                time: "Nov 13th, 2017",
-                status: "online"
-            },
-            {
-                text: "Hi",
-                person: "you",
-                time: "Nov 13th, 2017",
-                status: "offline"
-            },
-            {
-                text: "Yes tell me",
-                person: "me",
-                time: "Nov 13th, 2017",
-                status: "offline"
-            },
-            {
-                text: "Where are you",
-                person: "you",
-                time: "Nov 13th, 2017",
-                status: "online"
-            }
-        ]
-        if(message.status == 'online'){
-            this.online = true;
-        }else{
-            this.online = false;
+        this.exampleDate = []
+        if (this.messageSubscription) {
+            this.messageSubscription.unsubscribe();
         }
+        this.messageSubscription = this.chatService.getMessage().subscribe(message => {
+            this.exampleDate.push({
+                text : message.message,
+                person: message.isSender ? "me" : "you",
+                time: message.date//moment().toString().slice(0,15)
+            })
+            this.scrollToBottom();
+        })
     })
+
+    
 }
 
 ngOnInit(){
-    this.exampleDate = [
-        {
-            text: "Hi",
-            person: "me",
-            time: "Nov 13th, 2017"
-        },
-        {
-            text: "Hi",
-            person: "you",
-            time: "Nov 13th, 2017"
-        },
-        {
-            text: "Yes tell me",
-            person: "me",
-            time: "Nov 13th, 2017"
-        },
-        {
-            text: "Where are you",
-            person: "you",
-            time: "Nov 13th, 2017"
-        }
-    ]
     this.valuePush = "";
     this.scrollToBottom();
-
 }
 setChatObject(mes){
         console.log(mes);
@@ -132,6 +98,6 @@ setChatObject(mes){
     scrollToBottom(): void {
         try {
             this.myScrollContainer.nativeElement.scrollTop = this.myScrollContainer.nativeElement.scrollHeight;
-        } catch(err) { }
+        } catch(err) { console.log(err); }
     }
 }

@@ -58,6 +58,18 @@ export  class CommonService {
             headers: headers
         }
     }
+
+    static getTeamJId(teamID:string) {
+        return teamID + "@" + environment.chatGroupDomain;
+    }
+
+    static getUserJid(userID:string) {
+        return userID + "@" + environment.chatUserDomain
+    }
+
+    static getChatServerHost() {
+        return environment.chatHost;
+    }
   
 
 }

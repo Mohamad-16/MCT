@@ -28,6 +28,7 @@
     "@angular/router": "4.0.1",
     "@pazznetwork/ngx-chat": "^0.2.2",
     "@swimlane/ngx-datatable": "9.2.0",
+    "@types/strophe.js": "^1.2.0",
     "@types/underscore": "^1.8.1",
     "@xmpp/client": "^0.6.0",
     "amazing-time-picker": "^1.8.0",
