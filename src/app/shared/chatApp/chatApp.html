@@ -13,8 +13,8 @@
                 </div>
             </div>
         </div>
-        <div class="chat-body chat-body-height-300" #scrollMe>
-            <!--<div *ngFor="let chat of exampleDate; let i = index;" [ngClass]="chat.person== 'me' ? 'right-float': 'left-float'">-->
+        <div class="chat-body chat-body-height-300" #scrollMe [scrollTop]="scrollMe.scrollHeight" >
+            <!--<div *ngFor="let chat of chatMessages; let i = index;" [ngClass]="chat.person== 'me' ? 'right-float': 'left-float'">-->
                 <!--<div style="display:block;">-->
                 <!--<div style="display: inline">-->
                     <!--<img [src]="img" *ngIf="chat.person != 'me'"   height="30" width="30">-->
@@ -27,7 +27,7 @@
                 <!--</div>-->
         <!--</div>-->
 
-            <div *ngFor="let chat of exampleDate; let i = index;" class="row mar0px pad-5px-10px">
+            <div *ngFor="let chat of chatMessages; let i = index;" class="row mar0px pad-5px-10px">
                 <div class="left-side-view  context-left pad10" *ngIf="chat.person != 'me'" >
                  <!--<div  class="">-->
                         <span class="font-12">{{chat.text}}</span><br/>
@@ -48,7 +48,7 @@
         <div class="chat-footer" style="clear: both;" (click)="maximizeWindow()">
             <form class="form-inline">
                 <div class="form-group">
-                    <input type="text" class="form-control" [(ngModel)]="valuePush" (keyup.enter)="newValueChat();" name="valuePush">
+                    <input type="text" class="form-control" [(ngModel)]="messageText" (keyup.enter)="newValueChat();" name="messageText">
                     <button class="btn btn-de" (click)="newValueChat()">Send</button>
                 </div>
             </form>
