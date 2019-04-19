@@ -1,13 +1,22 @@
 import { Injectable } from '@angular/core';
 import { Http, Response } from '@angular/http';
-import { Observable } from 'rxjs/Rx';
+import { Observable,Subject } from 'rxjs/Rx';
 import { CommonService } from './commonService'
 
 @Injectable()
 
 export class TeamService {
 
+    private subject = new Subject();
     constructor(private http: Http) { }
+
+    refreshTeamList(): void {
+        this.subject.next("Refresh Chat");
+    }
+    
+    refreshChatList(): Observable<any> {
+        return this.subject.asObservable(); 
+    }
 
     getTeamList(dataObj) {
         let proObj =  JSON.parse(localStorage.getItem('profile'))

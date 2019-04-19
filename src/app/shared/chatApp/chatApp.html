@@ -5,7 +5,7 @@
                 <div class="col-md-8">
                     <!-- <img [src]="img"   height="30" width="30"> -->
                     <div class="text-profile">{{chat.initial | uppercase}}</div>
-                    {{headerPerson}}
+                    {{teamName}}
                     <!--<i class="fa fa-circle font-color-42f47d font-12" *ngIf="online"></i> <i class="fa fa-circle font-color-FFFF00 font-12" *ngIf="!online"></i>-->
                 </div>
                 <div class="col-md-4 text-right">
@@ -29,19 +29,21 @@
             <!--</div>-->
             <!--</div>-->
 
-            <div *ngFor="let chat of chatMessages; let i = index;" class="row mar0px pad-5px-10px">
-                <div class="left-side-view  context-left pad10" *ngIf="chat.person != 'me'">
+            <div *ngFor="let chatMessage of chatMessages; let i = index;" class="row mar0px pad-5px-10px">
+                <div class="left-side-view  context-left pad10" *ngIf="!chatMessage.isSender">
                     <!--<div  class="">-->
-                    <span class="font-14 chat-sender">{{chat.sender}}</span><br />
-                    <span class="font-14">{{chat.text}}</span><br />
-                    <span class="font-10 mb0 chat-date">{{chat.time}}</span>
+                    <span class="font-14 chat-sender">{{chatMessage.senderName}}</span><br />
+                    <span class="font-14">{{chatMessage.message}}</span><br />
+                    <span
+                        class="font-10 mb0 chat-date">{{chatMessage.date.format('DD MMM YYYY hh:mm A').toString()}}}</span>
                     <!--</div>-->
                 </div>
 
-                <div class="right-side-view context-right pad10" *ngIf="chat.person == 'me'">
+                <div class="right-side-view context-right pad10" *ngIf="chatMessage.isSender">
                     <!--<div class="">-->
-                    <span class="font-14">{{chat.text}}</span><br />
-                    <span class="font-10 mb0 chat-date">{{chat.time}}</span>
+                    <span class="font-14">{{chatMessage.message}}</span><br />
+                    <span
+                        class="font-10 mb0 chat-date">{{chatMessage.date.format('DD MMM YYYY hh:mm A').toString()}}</span>
                     <!--</div>-->
                 </div>
             </div>

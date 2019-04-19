@@ -59,7 +59,7 @@ export  class CommonService {
         }
     }
 
-    static getTeamJId(teamID:string) {
+    static getTeamJid(teamID:string) {
         return teamID + "@" + environment.chatGroupDomain;
     }
 

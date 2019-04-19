@@ -8,81 +8,91 @@ import * as moment from 'moment';
 export class ChatService {
   private subject = new Subject<any>();
   private connection: Strophe.Connection = null;
-  private joined: boolean = false;
-  private participants = null;
   private currentUserID: string;
-  private team: any;
+  private currentlyViewingTeam: any = null;
+  private teams: Array<any> = [];
+  private allMessages: Array<Message> = [];
 
   transferReceivedMessage(message: Message): void {
-    console.log(message);
     this.subject.next(message);
   }
 
-  getMessage(): Observable<Message> {
-    return this.subject.asObservable(); 
+  getStoredMessages(team: any): Message[] {
+    this.currentlyViewingTeam = team;
+    return this.allMessages
+      .filter(message => message.teamJID == CommonService.getTeamJid(team._id))
+      .sort((message1, message2) => (message1.date.valueOf() - message2.date.valueOf()))
+      .map(function (message) {
+        message.date = moment(message.date);
+        return message;
+      });
   }
 
-  setTeam(team) {
-    this.team = team;
+  getMessage(): Observable<Message> {
+    return this.subject.asObservable();
   }
 
   constructor() {
     this.currentUserID = JSON.parse(localStorage.getItem('profile')).id;
+    if (localStorage.getItem("MCTGroupMessages") !== null) {
+      this.allMessages = JSON.parse(localStorage.getItem("MCTGroupMessages"));
+    }
   }
 
-  connect() {
+  connect(teams: any) {
+
+    this.teams = teams;
     if (this.connection === null) {
-      this.connection = new Strophe.Connection(CommonService.getChatServerHost());
-      console.log("Chat Service : Connect Called");
+      this.connection = new Strophe.Connection(CommonService.getChatServerHost(), { keepalive: true });
+      console.log("Chat Service : Establishing connection to Chat Server...");
       this.connection.connect(CommonService.getUserJid(this.currentUserID), this.currentUserID, (status: Strophe.Status) => {
         this.onStatus(status);
       })
     }
     else {
-      this.joinRoom()
+      this.joinRooms()
     }
   }
 
   onStatus(status: Strophe.Status) {
     if (status === Strophe.Status.CONNECTED) {
-      console.log('Connected');
+      console.log('Chat Service : Connected.');
       this.onConnect();
     }
     else if (status === Strophe.Status.ERROR) {
-      console.log("Error");
-      this.connect();
+      console.log("Chat Service : Error.");
     }
     else if (status === Strophe.Status.CONNECTING) {
-      console.log("Connecting");
+      console.log("Chat Service : Connecting...");
     }
     else if (status === Strophe.Status.CONNFAIL) {
-      console.log("Connection failed");
-      this.connect();
+      console.log("Chat Service : Connection failed.");
     }
     else if (status === Strophe.Status.AUTHENTICATING) {
-      console.log("Authenticated");
+      console.log("Chat Service : Authenticating...");
     }
     else if (status === Strophe.Status.AUTHFAIL) {
-      console.log("Authentication Failed");
+      console.log("Chat Service : Authentication Failed.");
     }
     else if (status === Strophe.Status.DISCONNECTED) {
-      console.log("Disconnected");
-      this.connect();
+      console.log("Chat Service : Disconnected.");
+      // Reconnect
+      this.connection.reset();
+      this.connection = null;
+      this.connect(this.teams);
     }
     else if (status === Strophe.Status.DISCONNECTING) {
-      console.log("Disconnecting");
+      console.log("Chat Service : Disconnecting...");
     }
     else if (status === Strophe.Status.ATTACHED) {
-      console.log("Attached");
+      console.log("Chat Service : Attached...");
     }
     else {
-      console.log("Something else");
+      console.log("Chat Service : Something happened while connecting.");
     }
   }
 
   onConnect() {
-    this.joined = false;
-    this.participants = {};
 
     this.connection.send($pres().c('priority').t('-1'));
 
@@ -95,20 +105,50 @@ export class ChatService {
       return true;
     }, null, "message", "groupchat", null, null, null);
 
-    this.joinRoom();
+    this.joinRooms();
   }
 
-  joinRoom() {
-    this.connection.send(
-      $pres({
-        to: CommonService.getTeamJId(this.team._id) + "/Admin"
-      }).c('x', { xmlns: "http://jabber.org/protocol/muc" }));
+  joinRooms() {
+
+    for (let team of this.teams) {
+      var secondsSinceLastMessage = this.getLastMessageSeconds(team);
+      console.log("Seconds Since Last Message " + secondsSinceLastMessage)
+      console.log("Sending Presence for joining room - " + CommonService.getTeamJid(team._id));
+      if (secondsSinceLastMessage == 0) {
+        this.connection.send(
+          $pres({
+            to: CommonService.getTeamJid(team._id) + "/Admin"
+          })
+            .c('x', { xmlns: "http://jabber.org/protocol/muc" }));
+      }
+      else {
+        this.connection.send(
+          $pres({
+            to: CommonService.getTeamJid(team._id) + "/Admin"
+          })
+            .c('x', { xmlns: "http://jabber.org/protocol/muc" })
+            .c('history', { seconds: secondsSinceLastMessage.toString() }));
+      }
+    }
+
+  }
+
+  getLastMessageSeconds(team): number {
+    var messages = this.allMessages
+      .filter(message => message.teamJID == CommonService.getTeamJid(team._id))
+      .sort((message1, message2) => (moment(message2.date).unix() - moment(message1.date).unix()));
+    if (messages.length != 0) {
+      console.log("Last message in " + team.name + " " + messages[0].message);
+      return moment().unix() - moment(messages[0].date).unix();
+    }
+    return 0;
   }
 
   disconnect() {
     if (this.connection) {
       this.connection.disconnect(null);
       this.connection.reset();
+      this.connection = null;
     }
   }
 
@@ -116,81 +156,99 @@ export class ChatService {
     var from = presence.attributes.from.value;
     var room = Strophe.getBareJidFromJid(from);
 
-    if (room === CommonService.getTeamJId(this.team._id)) {
-      if (presence.attributes.type) {
-        if (presence.attributes.type.value == 'error' && !this.joined) {
-          console.log('Error joining room');
-          this.connection.disconnect("Cannot Join Room");
-        }
-        else if (presence.attributes.type.value != 'error' && !this.joined) {
-          if ($(presence).find("status[code='110']").length > 0) {
-            this.roomJoined();
-          }
+    if (presence.attributes.type) {
+      if (presence.attributes.type.value == 'error') {
+        console.log('Chat Service : Error joining room');
+        this.connection.disconnect("Cannot Join Room");
+      }
+      else {
+        if ($(presence).find("status[code='110']").length > 0) {
+          console.log('Chat Service : Room joined - ' + room);
         }
       }
     }
+    else {
+      if ($(presence).find("status[code='110']").length > 0) {
+        console.log('Chat Service : Room joined - ' + room);
+      }
+    }
+
   }
 
   onMessage(_message: any) {
-    console.log("Message Received");
+    console.log("Chat Service : Message Received");
     var from = _message.attributes.from.value;
     var room = Strophe.getBareJidFromJid(from);
-    console.log(_message);
     var senderJid = _message.attributes.senderJID ? _message.attributes.senderJID.value : "";
-    var timeStamp = 'Today ' + moment().format('hh:mm A').toString();
-
+    //var timeStamp = 'Today ' + moment().format('hh:mm A').toString();
+    var date = moment();
     var hasDelay = false;
     if (_message.getElementsByTagName('delay').length != 0) {
-      var date = moment(_message.getElementsByTagName('delay').item(0).attributes.stamp.value)
-      if(date.isSame(moment(),'day')) {
-        console.log('Today');
-        timeStamp = 'Today ' + moment().format('hh:mm A').toString();
-      }
-      else {
-        timeStamp = date.format('DD MMM YYYY hh:mm A').toString();
-      }
-      
+      date = moment(_message.getElementsByTagName('delay').item(0).attributes.stamp.value);
+      // if(date.isSame(moment(),'day')) {
+      //   console.log('Today');
+      //   timeStamp = 'Today ' + moment().format('hh:mm A').toString();
+      // }
+      // else {
+      //   timeStamp = date.format('DD MMM YYYY hh:mm A').toString();
+      // }
       hasDelay = true;
     }
 
     if (senderJid != CommonService.getUserJid(this.currentUserID) || hasDelay) {
       var message = new Message();
+      message.teamJID = room;
       message.message = _message.firstChild.textContent;
       message.imageOrVideoFileKey = "";
-      message.date = timeStamp
+      message.date = date;
+      message.seconds = date.unix();
       message.senderName = _message.attributes.senderName ? _message.attributes.senderName.value : "";
       message.profilePictureID = _message.attributes.senderProfilePictureID ? _message.attributes.senderProfilePictureID.value : "";
-      if (room === CommonService.getTeamJId(this.team._id)) {
-        if (senderJid == CommonService.getUserJid(this.currentUserID)) {
-          message.isSender = true;
-        }
+      message.isSender = senderJid == CommonService.getUserJid(this.currentUserID);
+      this.storeMessage(message);
+      if (this.currentlyViewingTeam !== null && room === CommonService.getTeamJid(this.currentlyViewingTeam._id)) {
+        this.transferReceivedMessage(message);
       }
-      this.transferReceivedMessage(message);
     }
   }
 
-  sendMessage(message: string) {
+  sendMessage(_message: string): Message {
     this.connection.send($msg());
     this.connection.send(
       $msg({
-        to: CommonService.getTeamJId(this.team._id),
+        to: CommonService.getTeamJid(this.currentlyViewingTeam._id),
         senderJID: CommonService.getUserJid(this.currentUserID),
         senderName: "Admin",
         senderProfilePictureID: localStorage.getItem('clubImage'),
         type: "groupchat"
-      }).c('body').t(message));
+      })
+        .c('body').t(_message));
+    var message = new Message();
+    message.teamJID = CommonService.getTeamJid(this.currentlyViewingTeam._id);
+    message.message = _message;
+    message.imageOrVideoFileKey = "";
+    message.date = moment()
+    message.seconds = message.date.unix();
+    message.senderName = "Admin";
+    message.profilePictureID = localStorage.getItem('clubImage');
+    message.isSender = true;
+    this.storeMessage(message);
+    return message;
   }
 
-  roomJoined() {
-    this.joined = true;
-    console.log('Room joined');
+  storeMessage(message: Message) {
+    this.allMessages.push(message);
+    localStorage.setItem("MCTGroupMessages", JSON.stringify(this.allMessages));
   }
+
 }
 
 export class Message {
+  teamJID: String;
   message: String;
   imageOrVideoFileKey: String;
-  date: String;
+  date: moment.Moment;
+  seconds: number;
   isSender: Boolean;
   senderName: String;
   profilePictureID: String;

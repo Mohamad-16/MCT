@@ -488,6 +488,7 @@ export class NewTeamComponent {
                         this.editLoader = false;
                         this.ErrorshowService.showRespMesg(data);
                         this.location.back();
+                        this.TeamService.refreshTeamList();
                         this.teamdata = {
                             name: '',
                             location: '',
