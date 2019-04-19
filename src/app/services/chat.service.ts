@@ -137,11 +137,19 @@ export class ChatService {
     var room = Strophe.getBareJidFromJid(from);
     console.log(_message);
     var senderJid = _message.attributes.senderJID ? _message.attributes.senderJID.value : "";
-    var timeStamp = moment().toString().slice(0, 15);
+    var timeStamp = 'Today ' + moment().format('hh:mm A').toString();
 
     var hasDelay = false;
     if (_message.getElementsByTagName('delay').length != 0) {
-      timeStamp = _message.getElementsByTagName('delay').item(0).attributes.stamp.value
+      var date = moment(_message.getElementsByTagName('delay').item(0).attributes.stamp.value)
+      if(date.isSame(moment(),'day')) {
+        console.log('Today');
+        timeStamp = 'Today ' + moment().format('hh:mm A').toString();
+      }
+      else {
+        timeStamp = date.format('DD MMM YYYY hh:mm A').toString();
+      }
+      
       hasDelay = true;
     }
 

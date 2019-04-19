@@ -39,6 +39,7 @@ export class ChatApp implements OnInit {
             }
             this.messageSubscription = this.chatService.getMessage().subscribe(message => {
                 this.chatMessages.push({
+                    sender: message.senderName,
                     text: message.message,
                     person: message.isSender ? "me" : "you",
                     time: message.date//moment().toString().slice(0,15)
@@ -74,12 +75,12 @@ export class ChatApp implements OnInit {
         this.showIcon = true;
 
     }
-    newValueChat() {
+    sendMessage() {
         if (this.messageText.length != 0) {
             this.chatMessages.push({
                 text: this.messageText,
                 person: "me",
-                time: moment().toString().slice(0, 15)
+                time: 'Today ' + moment().format('hh:mm A').toString()
             })
             this.chatService.sendMessage(this.messageText);
         }

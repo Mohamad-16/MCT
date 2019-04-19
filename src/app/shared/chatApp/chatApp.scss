@@ -16,7 +16,7 @@
   overflow-x: hidden;
 }
 .chat-body-height-300{
-  height : 250px !important;
+  height : 300px !important;
 }
 .chat-body-height-0{
   height : 0px !important;
@@ -29,6 +29,12 @@
   padding: 1px;
   border-top: 1px solid #f9fafc;
 }
+.chat-sender{
+  color: #a3a3ff;
+}
+.chat-date{
+  float: right;
+}
 .btn-de{
   background-color: #a3a3ff;
   color : #ffffff;
@@ -37,18 +43,20 @@
   float: right;
   color: #ffffff;
   background: #a3a3ff;
-  border-radius: 5px;
-  padding: 10px;
+  border-radius: 15px;
+  border-top-right-radius: 0px;
+  padding: 15px;
   min-width: 150px;
-  max-width: 200px
+  max-width: 200px;
 }
 .context-left{
   float: left;
   background: #ffffff;
-  border-radius: 5px;
-  padding: 10px;
+  border-radius: 15px;
+  border-top-left-radius: 0px;
+  padding: 15px;
   min-width: 150px;
-  max-width: 200px
+  max-width: 200px;
 }
 .right-side-view{
   margin: 0px;
