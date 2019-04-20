@@ -33,17 +33,19 @@
                 <div class="left-side-view  context-left pad10" *ngIf="!chatMessage.isSender">
                     <!--<div  class="">-->
                     <span class="font-14 chat-sender">{{chatMessage.senderName}}</span><br />
+                    <span *ngIf="chatMessage.hasImage"><img class="chatImage-left" (click)="navigateToChatImage(chatMessage)"
+                            [src]="getImageUrl(chatMessage.imageOrVideoFileKey)" /><br /></span>
                     <span class="font-14">{{chatMessage.message}}</span><br />
-                    <span
-                        class="font-10 mb0 chat-date">{{getTimeStampString(chatMessage.date)}}</span>
+                    <span class="font-10 mb0 chat-date">{{getTimeStampString(chatMessage.date)}}</span>
                     <!--</div>-->
                 </div>
 
                 <div class="right-side-view context-right pad10" *ngIf="chatMessage.isSender">
                     <!--<div class="">-->
+                    <!-- <span><img class="chatImage-right"
+                            src="https://i.pinimg.com/originals/b5/55/6e/b5556ea0f34109cd01f6d0397ceacd28.jpg" /><br /></span> -->
                     <span class="font-14">{{chatMessage.message}}</span><br />
-                    <span
-                        class="font-10 mb0 chat-date">{{getTimeStampString(chatMessage.date)}}</span>
+                    <span class="font-10 mb0 chat-date">{{getTimeStampString(chatMessage.date)}}</span>
                     <!--</div>-->
                 </div>
             </div>

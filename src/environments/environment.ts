@@ -10,5 +10,5 @@ export const environment = {
   chatHost : 'http://api.mycheertribe.com.au:7070/http-bind/',
   chatUserDomain : 'mct.com',
   chatGroupDomain : 'testroom.mct.com' // for QA
-  //chatGroupDomain : 'mctgroupchatserivce.mct.com' //for production
+  //chatGroupDomain : 'mctgroupchatserivce.mct.com' // for production
 };

@@ -3,6 +3,7 @@ import { Strophe } from 'strophe.js';
 import { Observable, Subject } from 'rxjs';
 import { CommonService } from './commonService'
 import * as moment from 'moment';
+import { Console } from '@angular/core/src/console';
 
 @Injectable()
 export class ChatService {
@@ -186,11 +187,22 @@ export class ChatService {
       date = moment(_message.getElementsByTagName('delay').item(0).attributes.stamp.value);
       hasDelay = true;
     }
-
     var message = new Message();
+    if (_message.getElementsByTagName('image').length != 0) {
+      console.log('Chat Service : Message contains image key')
+      message.imageOrVideoFileKey = _message.getElementsByTagName('image').item(0).innerHTML;
+      message.hasImage = true;
+      message.hasVideo = false;
+    }
+    else {
+      message.imageOrVideoFileKey = "";
+      message.hasImage = false;
+      message.hasVideo = false;
+    }
+
+    
     message.teamJID = room;
     message.message = _message.firstChild.textContent;
-    message.imageOrVideoFileKey = "";
     message.date = date;
     message.seconds = date.unix();
     message.senderName = _message.attributes.senderName ? _message.attributes.senderName.value : "";
@@ -236,12 +248,14 @@ export class ChatService {
 }
 
 export class Message {
-  teamJID: String;
-  message: String;
-  imageOrVideoFileKey: String;
+  teamJID: string;
+  message: string;
+  imageOrVideoFileKey: string;
   date: moment.Moment;
   seconds: number;
-  isSender: Boolean;
-  senderName: String;
-  profilePictureID: String;
+  isSender: boolean;
+  senderName: string;
+  profilePictureID: string;
+  hasImage: boolean;
+  hasVideo: boolean;
 }

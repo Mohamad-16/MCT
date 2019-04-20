@@ -4,6 +4,7 @@ import * as moment from 'moment';
 import * as $ from 'jquery';
 import { ChatRefreshService } from "../../services/chatRefreshService";
 import { ChatService, Message } from "../../services/chat.service"
+import { environment } from '../../../environments/environment';
 
 @Component({
     selector: "chat-app",
@@ -88,6 +89,14 @@ export class ChatApp implements OnInit {
         else {
             return date.format('DD MMM YYYY hh:mm A').toString();
         }
+    }
+
+    navigateToChatImage(message : Message) {
+        window.open(this.getImageUrl(message.imageOrVideoFileKey));
+    }
+
+    getImageUrl(fileKey : string) : string {
+        return environment.apiHost + 'file/' + fileKey + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
     }
 }
 
