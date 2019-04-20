@@ -70,12 +70,24 @@ export class ChatApp implements OnInit {
         this.showIcon = true;
 
     }
-    
+
     sendMessage() {
         if (this.messageText.trim().length != 0) {
             this.chatMessages.push(this.chatService.sendMessage(this.messageText))
         }
         this.messageText = "";
+    }
+
+    getTimeStampString(date: moment.Moment):string {
+        if (date.isSame(moment(), 'day')) {
+            return 'Today ' + date.format('hh:mm A').toString();
+        }
+        else if (date.isSame(moment().subtract(1,'days'),'day')) {
+            return 'Yesterday ' + date.format('hh:mm A').toString();
+        }
+        else {
+            return date.format('DD MMM YYYY hh:mm A').toString();
+        }
     }
 }
 

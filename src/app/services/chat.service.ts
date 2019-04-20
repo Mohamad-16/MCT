@@ -180,32 +180,25 @@ export class ChatService {
     var from = _message.attributes.from.value;
     var room = Strophe.getBareJidFromJid(from);
     var senderJid = _message.attributes.senderJID ? _message.attributes.senderJID.value : "";
-    //var timeStamp = 'Today ' + moment().format('hh:mm A').toString();
     var date = moment();
     var hasDelay = false;
     if (_message.getElementsByTagName('delay').length != 0) {
       date = moment(_message.getElementsByTagName('delay').item(0).attributes.stamp.value);
-      // if(date.isSame(moment(),'day')) {
-      //   console.log('Today');
-      //   timeStamp = 'Today ' + moment().format('hh:mm A').toString();
-      // }
-      // else {
-      //   timeStamp = date.format('DD MMM YYYY hh:mm A').toString();
-      // }
       hasDelay = true;
     }
 
+    var message = new Message();
+    message.teamJID = room;
+    message.message = _message.firstChild.textContent;
+    message.imageOrVideoFileKey = "";
+    message.date = date;
+    message.seconds = date.unix();
+    message.senderName = _message.attributes.senderName ? _message.attributes.senderName.value : "";
+    message.profilePictureID = _message.attributes.senderProfilePictureID ? _message.attributes.senderProfilePictureID.value : "";
+    message.isSender = senderJid == CommonService.getUserJid(this.currentUserID);
+    this.storeMessage(message);
+
     if (senderJid != CommonService.getUserJid(this.currentUserID) || hasDelay) {
-      var message = new Message();
-      message.teamJID = room;
-      message.message = _message.firstChild.textContent;
-      message.imageOrVideoFileKey = "";
-      message.date = date;
-      message.seconds = date.unix();
-      message.senderName = _message.attributes.senderName ? _message.attributes.senderName.value : "";
-      message.profilePictureID = _message.attributes.senderProfilePictureID ? _message.attributes.senderProfilePictureID.value : "";
-      message.isSender = senderJid == CommonService.getUserJid(this.currentUserID);
-      this.storeMessage(message);
       if (this.currentlyViewingTeam !== null && room === CommonService.getTeamJid(this.currentlyViewingTeam._id)) {
         this.transferReceivedMessage(message);
       }
@@ -232,7 +225,6 @@ export class ChatService {
     message.senderName = "Admin";
     message.profilePictureID = localStorage.getItem('clubImage');
     message.isSender = true;
-    this.storeMessage(message);
     return message;
   }
 

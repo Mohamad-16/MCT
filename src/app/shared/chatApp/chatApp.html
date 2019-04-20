@@ -35,7 +35,7 @@
                     <span class="font-14 chat-sender">{{chatMessage.senderName}}</span><br />
                     <span class="font-14">{{chatMessage.message}}</span><br />
                     <span
-                        class="font-10 mb0 chat-date">{{chatMessage.date.format('DD MMM YYYY hh:mm A').toString()}}}</span>
+                        class="font-10 mb0 chat-date">{{getTimeStampString(chatMessage.date)}}</span>
                     <!--</div>-->
                 </div>
 
@@ -43,7 +43,7 @@
                     <!--<div class="">-->
                     <span class="font-14">{{chatMessage.message}}</span><br />
                     <span
-                        class="font-10 mb0 chat-date">{{chatMessage.date.format('DD MMM YYYY hh:mm A').toString()}}</span>
+                        class="font-10 mb0 chat-date">{{getTimeStampString(chatMessage.date)}}</span>
                     <!--</div>-->
                 </div>
             </div>
