@@ -25,7 +25,7 @@ export class ChatApp implements OnInit {
     //@Input() value;
     img: string;
     online: boolean = false;
-    chatImageTypes = ["jpg","gif","bmp","png","jpeg","mp4","avi","m4v","mov","flv"];
+    chatImageTypes = ["jpg", "gif", "bmp", "png", "jpeg", "mp4", "avi", "m4v", "mov", "flv"];
     chatImageSizes: any = [10, 20];
 
     constructor(public chatRefreshService: ChatRefreshService, public chatService: ChatService) {
@@ -82,11 +82,11 @@ export class ChatApp implements OnInit {
         this.messageText = "";
     }
 
-    getTimeStampString(date: moment.Moment):string {
+    getTimeStampString(date: moment.Moment): string {
         if (date.isSame(moment(), 'day')) {
             return 'Today ' + date.format('hh:mm A').toString();
         }
-        else if (date.isSame(moment().subtract(1,'days'),'day')) {
+        else if (date.isSame(moment().subtract(1, 'days'), 'day')) {
             return 'Yesterday ' + date.format('hh:mm A').toString();
         }
         else {
@@ -94,29 +94,31 @@ export class ChatApp implements OnInit {
         }
     }
 
-    navigateToChatImage(message : Message) {
-        window.open(this.getImageUrl(message));
+    navigateToChatImage(message: Message) {
+        window.open(this.getImageOrVideoUrl(message));
     }
 
-    getImageUrl(message : Message) : string {
-        // if (message.localURL != "") {
-        //     return message.localURL;
-        // }
-        // else {
+    getImageOrVideoUrl(message: Message): string {
+        if (message.localURL != null && message.localURL != "") {
+            return message.localURL;
+        }
+        else {
             return environment.apiHost + 'file/' + message.imageOrVideoFileKey + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
-        // }
+        }
     }
 
     uploadChatImageOrVideo(event: any) {
         var reader = new FileReader();
         reader.onload = (e: FileReaderEvent) => {
-            console.log("Image Chosen")
+            console.log("Image/Video Chosen")
             var isImage = e.target.result.includes("data:image");
-            var message = this.chatService.getMessageObject("Image");
-            message.localURL = e.target.result;
-            message.hasImage = true;
+            console.log('Image ' + isImage);
+            var message = this.chatService.getMessageObject(isImage ? "Image" : "Video", "", e.target.result);
+            message.hasImage = isImage;
+            message.hasVideo = !isImage;
+            console.log(message);
             this.chatMessages.push(message);
-            //this.chatService.sendImageOrVideoMessage(event.target.files[0],isImage);
+            this.chatService.sendImageOrVideoMessage(event.target.files[0], isImage);
         };
         reader.readAsDataURL(event.target.files[0]);
         console.log("File type " + event.target.files[0].docType)

@@ -33,8 +33,14 @@
                 <div class="left-side-view  context-left pad10" *ngIf="!chatMessage.isSender">
                     <!--<div  class="">-->
                     <span class="font-14 chat-sender">{{chatMessage.senderName}}</span><br />
-                    <span *ngIf="chatMessage.hasImage"><img class="chatImage-left" (click)="navigateToChatImage(chatMessage)"
-                            [src]="getImageUrl(chatMessage)" /><br /></span>
+                    <span *ngIf="chatMessage.hasImage"><img class="chatImage-left"
+                            (click)="navigateToChatImage(chatMessage)"
+                            [src]="getImageOrVideoUrl(chatMessage)" /><br /></span>
+                    <span *ngIf="chatMessage.hasVideo">
+                        <video alt="Video thumbnail" class="chatVideo-left" (click)="navigateToChatImage(chatMessage)">
+                            <source [src]="getImageOrVideoUrl(chatMessage)" type="video/mp4" />
+                        </video><br />
+                    </span>
                     <span class="font-14">{{chatMessage.message}}</span><br />
                     <span class="font-10 mb0 chat-date">{{getTimeStampString(chatMessage.date)}}</span>
                     <!--</div>-->
@@ -42,8 +48,14 @@
 
                 <div class="right-side-view context-right pad10" *ngIf="chatMessage.isSender">
                     <!--<div class="">-->
-                    <!-- <span><img class="chatImage-right"
-                            src="https://i.pinimg.com/originals/b5/55/6e/b5556ea0f34109cd01f6d0397ceacd28.jpg" /><br /></span> -->
+                    <span *ngIf="chatMessage.hasImage"><img class="chatImage-right"
+                            (click)="navigateToChatImage(chatMessage)"
+                            [src]="getImageOrVideoUrl(chatMessage)" /><br /></span>
+                    <span *ngIf="chatMessage.hasVideo">
+                        <video alt="Video thumbnail" class="chatVideo-right" (click)="navigateToChatImage(chatMessage)">
+                            <source [src]="getImageOrVideoUrl(chatMessage)" type="video/mp4" />
+                        </video><br />
+                    </span>
                     <span class="font-14">{{chatMessage.message}}</span><br />
                     <span class="font-10 mb0 chat-date">{{getTimeStampString(chatMessage.date)}}</span>
                     <!--</div>-->
@@ -58,10 +70,15 @@
                     <input type="text" class="form-control" [(ngModel)]="messageText" (keyup.enter)="sendMessage();"
                         name="messageText">
                     <!-- <button class="btn btn-de" (click)="sendMessage()">Send</button> -->
-                    <button md-icon-button class="btn-chat" (click)="sendMessage()"><md-icon>send</md-icon></button>
-                    <!-- <fileUpload1 (emitfun)="uploadChatImageOrVideo($event ,res)" [filetypes]="chatImageTypes" [fileSizes]="chatImageSizes">
-                    <button md-icon-button class="btn-chat"><md-icon>image</md-icon></button>
-                    </fileUpload1> -->
+                    <button md-icon-button class="btn-chat" (click)="sendMessage()">
+                        <md-icon>send</md-icon>
+                    </button>
+                    <fileUpload1 (emitfun)="uploadChatImageOrVideo($event ,res)" [filetypes]="chatImageTypes"
+                        [fileSizes]="chatImageSizes">
+                        <button md-icon-button class="btn-chat">
+                            <md-icon>image</md-icon>
+                        </button>
+                    </fileUpload1>
                 </div>
             </form>
         </div>
