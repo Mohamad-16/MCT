@@ -178,6 +178,11 @@ export class DashboardComponent {
                         selected: i== 0?true: false,
                         text: locationObj.name
                     }
+                    if (i==0) {
+                        obj.selected = true;
+                        this.getAthletesAvg(obj);
+                        this.onChange([obj])
+                    }
                     this.locations.push(obj);
                     i++;
                 });
@@ -223,6 +228,10 @@ export class DashboardComponent {
                     {
                         "key": "type.name",
                         "value": "Class"
+                    },
+                    {
+                        "key": "type.name",
+                        "value": "Team"
                     }
                 ]
             }
@@ -239,11 +248,14 @@ export class DashboardComponent {
             }
         });
         this.CalenderService.getCalenderList(calReq).subscribe(data => {
-            data.result.forEach(element => {
+            data.result.forEach((element, idx) => {
                 let Obj = {
                     "_id": element._id,
                     "tittle": element.tittle,
                     "type": "class"
+                }
+                if (idx==0) {
+                    this.changeClass(Obj._id)
                 }
                 this.classList.push(Obj);
             });
@@ -252,12 +264,18 @@ export class DashboardComponent {
             let showerror = JSON.parse(err._body);
             this.ErrorshowService.Showerror(showerror);
         })
+        console.log('this.locations', this.locations);
+    }
+    getAthletesAvg(locObj) {
         let reqObjsend={
-            "isAllLocation": this.selectedLocation=="All Club"? true: false,
+            // "isAllLocation": this.selectedLocation=="All Club"? true: false,
           }
-          if (!reqObjsend.isAllLocation) {
-            reqObjsend['location']= this.selectedLocation
-          }
+        //   if (!reqObjsend.isAllLocation) {
+        //     reqObjsend['location']= this.selectedLocation
+        //   } else if (reqObjsend.isAllLocation) {
+            reqObjsend['location'] = locObj.id;
+            reqObjsend['isAllLocation'] = false;
+        //   }
      this.SettingService.getAvgcount(reqObjsend).subscribe(
          data=>{
             this.avgCountshow = data.result.avg;
@@ -266,10 +284,9 @@ export class DashboardComponent {
          }
      )
     }
-    changeClass(event) {
-        console.log('event value', event);
+    changeClass(eventId) {
         let reqobj = {
-            "classId": event.target.value.toString()
+            "classId": eventId
         }
         this.SettingService.getLocationWiseChart(reqobj).subscribe(data => {
             // this.locationWiseChartData.push(data.result.enrolled);
@@ -283,7 +300,7 @@ export class DashboardComponent {
         }, err => {
             let showerror = JSON.parse(err._body);
             this.ErrorshowService.Showerror(showerror);
-        })
+        });
     }
     getAppUserDataFilter() {
         let appChartreq = {
@@ -441,7 +458,7 @@ export class DashboardComponent {
         this.findTime();
         this.onChangeTab();
         // add Active class
-        this.teamsList();
+        //this.teamsList();
         this.clubImage = this.getImageUrl(localStorage.getItem('clubImage'));    
     }
     callSearchFunc(event) {
@@ -466,45 +483,45 @@ export class DashboardComponent {
     getCommentList(id) {
 
     }
-    teamsList() {
-        // const req = new XMLHttpRequest();
-        // req.open('GET', 'assets/data/teamLists/teamLists.json');
-        // req.onload = () => {
-        //     // cb(JSON.parse(req.response));
-        //     // if (JSON.parse(req.response).length > 10) {
-        //     //     this.rowsNumber = 10;
-        //     // } else {
-        //     //     this.rowsNumber = JSON.parse(req.response).length;
-        //     // }
-        //     console.log(JSON.parse(req.response));
-        //     this.teamList = JSON.parse(req.response)
-        // };
-        // req.send();
-        let filter = {
-            "sort": [
-                "+name"
-            ]
-        };
-        this.TeamService.getTeamList(filter).subscribe(
-            data => {
-                this.teamList = data.result.data
-                this.teamList.forEach((team) => {
-                    let Obj = {
-                        "_id": team._id,
-                        "tittle": team.name,
-                        "type":"team"
-                    }
-                    this.classList.push(Obj);
-                });
-                console.log('this.classList', this.classList);
+    // teamsList() {
+    //     // const req = new XMLHttpRequest();
+    //     // req.open('GET', 'assets/data/teamLists/teamLists.json');
+    //     // req.onload = () => {
+    //     //     // cb(JSON.parse(req.response));
+    //     //     // if (JSON.parse(req.response).length > 10) {
+    //     //     //     this.rowsNumber = 10;
+    //     //     // } else {
+    //     //     //     this.rowsNumber = JSON.parse(req.response).length;
+    //     //     // }
+    //     //     console.log(JSON.parse(req.response));
+    //     //     this.teamList = JSON.parse(req.response)
+    //     // };
+    //     // req.send();
+    //     let filter = {
+    //         "sort": [
+    //             "+name"
+    //         ]
+    //     };
+    //     this.TeamService.getTeamList(filter).subscribe(
+    //         data => {
+    //             this.teamList = data.result.data
+    //             this.teamList.forEach((team) => {
+    //                 let Obj = {
+    //                     "_id": team._id,
+    //                     "tittle": team.name,
+    //                     "type":"team"
+    //                 }
+    //                 this.classList.push(Obj);
+    //             });
+    //             console.log('this.classList', this.classList);
                 
-            },
-            err => {
-                let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror);
-            }
-        )
-    };
+    //         },
+    //         err => {
+    //             let showerror = JSON.parse(err._body);
+    //             this.ErrorshowService.Showerror(showerror);
+    //         }
+    //     )
+    // };
     clubListFun() {
         const req = new XMLHttpRequest();
         req.open('GET', 'assets/data/teamLists/teamLists.json');

@@ -207,8 +207,8 @@
                                                     </li>
                                                     <li>
                                                         <span class="label-datepicker pr15 dis-inline font-13">Class/Team</span>
-                                                        <select class="form-control-duplicate dis-inline" (change)="changeClass($event)">
-                                                            <option *ngFor="let classObj of classList, let indOb = inex" [value]="classObj">{{classObj.tittle}}</option>
+                                                        <select class="form-control-duplicate dis-inline" style="max-width: 138px;" (change)="changeClass($event.target.value)">
+                                                            <option *ngFor="let classObj of classList, let indOb = inex" [value]="classObj._id">{{classObj.tittle}}</option>
                                                         </select>
                                                     </li>
                                                 </ul>
@@ -322,8 +322,8 @@
                                                 User Pending Approval   
                                         </span>
                                         <!-- <span class="pull-right font-13 cursorPt">View more</span> -->
-                                        <span class="pull-right font-13 cursorPt" style="margin:0.5%;" (click)="viewMore('Staff', null)"> Staff view more </span>
-                                        <span class="pull-right font-13 cursorPt" style="margin:0.5%;" (click)="viewMore('athelete', null)"> Athletes view more / </span>
+                                        <span class="pull-right font-13 cursorPt" style="margin:0.5%;" (click)="viewMore('Staff', null)"> View more Staff </span>
+                                        <span class="pull-right font-13 cursorPt" style="margin:0.5%;" (click)="viewMore('athelete', null)"> View more Athletes / </span>
                                         <!-- <div (mouseover)="changeText=true" (mouseout)="changeText=false" >
                                             <span class="pull-right font-13 cursorPt">View more</span>
                                             <div>
