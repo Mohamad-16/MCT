@@ -2,45 +2,52 @@
     <div class="chat-main">
         <div class="chat-hedding">
             <div class="row pad10">
-            <div class="col-md-8">
-                <!-- <img [src]="img"   height="30" width="30"> -->
-                <div class="text-profile">{{chat.initial | uppercase}}</div>
-                 {{headerPerson}} <i class="fa fa-circle font-color-42f47d font-12" *ngIf="online"></i> <i class="fa fa-circle font-color-FFFF00 font-12" *ngIf="!online"></i></div>
+                <div class="col-md-8">
+                    <!-- <img [src]="img"   height="30" width="30"> -->
+                    <div class="text-profile">{{chat.initial | uppercase}}</div>
+                    {{teamName}}
+                    <!--<i class="fa fa-circle font-color-42f47d font-12" *ngIf="online"></i> <i class="fa fa-circle font-color-FFFF00 font-12" *ngIf="!online"></i>-->
+                </div>
                 <div class="col-md-4 text-right">
-                <i class="glyphicon glyphicon-minus pad4 cursorPt" (click)="minimizeWindow()" *ngIf="showIcon"></i>
-                <i class="glyphicon glyphicon-plus pad4 cursorPt" (click)="maximizeWindow()" *ngIf="!showIcon"></i>
-                <i class="glyphicon glyphicon-remove pad4 cursorPt" (click)="closeWindow(chat)"></i>
+                    <i class="glyphicon glyphicon-minus pad4 cursorPt" (click)="minimizeWindow()" *ngIf="showIcon"></i>
+                    <i class="glyphicon glyphicon-plus pad4 cursorPt" (click)="maximizeWindow()" *ngIf="!showIcon"></i>
+                    <i class="glyphicon glyphicon-remove pad4 cursorPt" (click)="closeWindow(chat)"></i>
                 </div>
             </div>
         </div>
-        <div class="chat-body chat-body-height-300" #scrollMe>
-            <!--<div *ngFor="let chat of exampleDate; let i = index;" [ngClass]="chat.person== 'me' ? 'right-float': 'left-float'">-->
-                <!--<div style="display:block;">-->
-                <!--<div style="display: inline">-->
-                    <!--<img [src]="img" *ngIf="chat.person != 'me'"   height="30" width="30">-->
-                <!--</div>-->
-                <!--<div class="chat-context font-11" style="margin-top: 5px; border-radius: 6px;  display: inline"  >-->
+        <div class="chat-body chat-body-height-300" #scrollMe [scrollTop]="scrollMe.scrollHeight">
+            <!--<div *ngFor="let chat of chatMessages; let i = index;" [ngClass]="chat.person== 'me' ? 'right-float': 'left-float'">-->
+            <!--<div style="display:block;">-->
+            <!--<div style="display: inline">-->
+            <!--<img [src]="img" *ngIf="chat.person != 'me'"   height="30" width="30">-->
+            <!--</div>-->
+            <!--<div class="chat-context font-11" style="margin-top: 5px; border-radius: 6px;  display: inline"  >-->
 
-                    <!--{{chat.text}}<br/>-->
-                    <!--<span class="font-8" style="margin-bottom: 0px;">{{chat.time}}</span>-->
-                <!--</div>-->
-                <!--</div>-->
-        <!--</div>-->
+            <!--{{chat.text}}<br/>-->
+            <!--<span class="font-8" style="margin-bottom: 0px;">{{chat.time}}</span>-->
+            <!--</div>-->
+            <!--</div>-->
+            <!--</div>-->
 
-            <div *ngFor="let chat of exampleDate; let i = index;" class="row mar0px pad-5px-10px">
-                <div class="left-side-view  context-left pad10" *ngIf="chat.person != 'me'" >
-                 <!--<div  class="">-->
-                        <span class="font-12">{{chat.text}}</span><br/>
-                        <span class="font-8 mb0">{{chat.time}}</span>
-                 <!--</div>-->
-             </div>
+            <div *ngFor="let chatMessage of chatMessages; let i = index;" class="row mar0px pad-5px-10px">
+                <div class="left-side-view  context-left pad10" *ngIf="!chatMessage.isSender">
+                    <!--<div  class="">-->
+                    <span class="font-14 chat-sender">{{chatMessage.senderName}}</span><br />
+                    <span *ngIf="chatMessage.hasImage"><img class="chatImage-left" (click)="navigateToChatImage(chatMessage)"
+                            [src]="getImageUrl(chatMessage)" /><br /></span>
+                    <span class="font-14">{{chatMessage.message}}</span><br />
+                    <span class="font-10 mb0 chat-date">{{getTimeStampString(chatMessage.date)}}</span>
+                    <!--</div>-->
+                </div>
 
-            <div class="right-side-view context-right pad10"  *ngIf="chat.person == 'me'">
-                <!--<div class="">-->
-                        <span class="font-12">{{chat.text}}</span><br/>
-                        <span class="font-8 mb0" >{{chat.time}}</span>
-                <!--</div>-->
-            </div>
+                <div class="right-side-view context-right pad10" *ngIf="chatMessage.isSender">
+                    <!--<div class="">-->
+                    <!-- <span><img class="chatImage-right"
+                            src="https://i.pinimg.com/originals/b5/55/6e/b5556ea0f34109cd01f6d0397ceacd28.jpg" /><br /></span> -->
+                    <span class="font-14">{{chatMessage.message}}</span><br />
+                    <span class="font-10 mb0 chat-date">{{getTimeStampString(chatMessage.date)}}</span>
+                    <!--</div>-->
+                </div>
             </div>
         </div>
 
@@ -48,8 +55,13 @@
         <div class="chat-footer" style="clear: both;" (click)="maximizeWindow()">
             <form class="form-inline">
                 <div class="form-group">
-                    <input type="text" class="form-control" [(ngModel)]="valuePush" (keyup.enter)="newValueChat();" name="valuePush">
-                    <button class="btn btn-de" (click)="newValueChat()">Send</button>
+                    <input type="text" class="form-control" [(ngModel)]="messageText" (keyup.enter)="sendMessage();"
+                        name="messageText">
+                    <!-- <button class="btn btn-de" (click)="sendMessage()">Send</button> -->
+                    <button md-icon-button class="btn-chat" (click)="sendMessage()"><md-icon>send</md-icon></button>
+                    <!-- <fileUpload1 (emitfun)="uploadChatImageOrVideo($event ,res)" [filetypes]="chatImageTypes" [fileSizes]="chatImageSizes">
+                    <button md-icon-button class="btn-chat"><md-icon>image</md-icon></button>
+                    </fileUpload1> -->
                 </div>
             </form>
         </div>

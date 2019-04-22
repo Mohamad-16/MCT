@@ -35,6 +35,7 @@ import { AmazingTimePickerModule } from 'amazing-time-picker';
 import { AthleteService } from './services/athleteService';
 import {FileServices} from './services/file.service';
 import { StaffService } from './services/staffService';
+import {ChatService} from './services/chat.service'
 import { from } from 'rxjs/observable/from';
 export function createTranslateLoader(http: Http) {
   return new TranslateStaticLoader(http, './assets/i18n', '.json');
@@ -83,6 +84,7 @@ export class CustomOption extends ToastOptions {
     LocationService,
     LocationRefreshService,
     ChatRefreshService,
+    ChatService,
     loginService,
     ErrorshowService,
     SettingService,
