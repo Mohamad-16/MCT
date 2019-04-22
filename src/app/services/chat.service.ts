@@ -3,7 +3,8 @@ import { Strophe } from 'strophe.js';
 import { Observable, Subject } from 'rxjs';
 import { CommonService } from './commonService'
 import * as moment from 'moment';
-import { Console } from '@angular/core/src/console';
+import { SettingService } from './settingService'
+import { ErrorshowService } from '../services/error_show.service';
 
 @Injectable()
 export class ChatService {
@@ -13,6 +14,13 @@ export class ChatService {
   private currentlyViewingTeam: any = null;
   private teams: Array<any> = [];
   private allMessages: Array<Message> = [];
+
+  constructor(public settingService : SettingService, public errorShowService : ErrorshowService) {
+    this.currentUserID = JSON.parse(localStorage.getItem('profile')).id;
+    if (localStorage.getItem("MCTGroupMessages") !== null) {
+      this.allMessages = JSON.parse(localStorage.getItem("MCTGroupMessages"));
+    }
+  }
 
   transferReceivedMessage(message: Message): void {
     this.subject.next(message);
@@ -31,13 +39,6 @@ export class ChatService {
 
   getMessage(): Observable<Message> {
     return this.subject.asObservable();
-  }
-
-  constructor() {
-    this.currentUserID = JSON.parse(localStorage.getItem('profile')).id;
-    if (localStorage.getItem("MCTGroupMessages") !== null) {
-      this.allMessages = JSON.parse(localStorage.getItem("MCTGroupMessages"));
-    }
   }
 
   connect(teams: any) {
@@ -200,7 +201,6 @@ export class ChatService {
       message.hasVideo = false;
     }
 
-    
     message.teamJID = room;
     message.message = _message.firstChild.textContent;
     message.date = date;
@@ -217,8 +217,7 @@ export class ChatService {
     }
   }
 
-  sendMessage(_message: string): Message {
-    this.connection.send($msg());
+  sendMessage(_message: string, imageOrVideoFileKey : string = ""): Message {
     this.connection.send(
       $msg({
         to: CommonService.getTeamJid(this.currentlyViewingTeam._id),
@@ -228,10 +227,34 @@ export class ChatService {
         type: "groupchat"
       })
         .c('body').t(_message));
+    return this.getMessageObject(_message,imageOrVideoFileKey);
+  }
+
+  sendImageOrVideoMessage(imageOrVideo : any, isImage : true) {
+    this.settingService.saveFile(imageOrVideo).subscribe(
+      data => {
+          var imageKey = data.fileKey
+          this.connection.send(
+            $msg({
+              to: CommonService.getTeamJid(this.currentlyViewingTeam._id),
+              senderJID: CommonService.getUserJid(this.currentUserID),
+              senderName: "Admin",
+              senderProfilePictureID: localStorage.getItem('clubImage'),
+              type: "groupchat"
+            })
+              .c('body').t(isImage ? "Image" : "Video").up().c(isImage ? 'image' : 'video').t(imageKey));
+      },
+      err => {
+          this.errorShowService.showRespMesg(JSON.parse(err._body));
+      },
+    )
+  }
+
+  getMessageObject(_message : string, imageOrVideoFileKey : string = "") : Message {
     var message = new Message();
     message.teamJID = CommonService.getTeamJid(this.currentlyViewingTeam._id);
     message.message = _message;
-    message.imageOrVideoFileKey = "";
+    message.imageOrVideoFileKey = imageOrVideoFileKey;
     message.date = moment()
     message.seconds = message.date.unix();
     message.senderName = "Admin";
@@ -244,13 +267,13 @@ export class ChatService {
     this.allMessages.push(message);
     localStorage.setItem("MCTGroupMessages", JSON.stringify(this.allMessages));
   }
-
 }
 
 export class Message {
   teamJID: string;
   message: string;
   imageOrVideoFileKey: string;
+  localURL: string;
   date: moment.Moment;
   seconds: number;
   isSender: boolean;

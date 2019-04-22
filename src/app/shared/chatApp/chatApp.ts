@@ -5,6 +5,7 @@ import * as $ from 'jquery';
 import { ChatRefreshService } from "../../services/chatRefreshService";
 import { ChatService, Message } from "../../services/chat.service"
 import { environment } from '../../../environments/environment';
+import { FileReaderEvent } from "../../interface/fileReader.interface";
 
 @Component({
     selector: "chat-app",
@@ -24,6 +25,8 @@ export class ChatApp implements OnInit {
     //@Input() value;
     img: string;
     online: boolean = false;
+    chatImageTypes = ["jpg","gif","bmp","png","jpeg","mp4","avi","m4v","mov","flv"];
+    chatImageSizes: any = [10, 20];
 
     constructor(public chatRefreshService: ChatRefreshService, public chatService: ChatService) {
 
@@ -92,11 +95,32 @@ export class ChatApp implements OnInit {
     }
 
     navigateToChatImage(message : Message) {
-        window.open(this.getImageUrl(message.imageOrVideoFileKey));
+        window.open(this.getImageUrl(message));
     }
 
-    getImageUrl(fileKey : string) : string {
-        return environment.apiHost + 'file/' + fileKey + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
+    getImageUrl(message : Message) : string {
+        // if (message.localURL != "") {
+        //     return message.localURL;
+        // }
+        // else {
+            return environment.apiHost + 'file/' + message.imageOrVideoFileKey + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
+        // }
     }
+
+    uploadChatImageOrVideo(event: any) {
+        var reader = new FileReader();
+        reader.onload = (e: FileReaderEvent) => {
+            console.log("Image Chosen")
+            var isImage = e.target.result.includes("data:image");
+            var message = this.chatService.getMessageObject("Image");
+            message.localURL = e.target.result;
+            message.hasImage = true;
+            this.chatMessages.push(message);
+            //this.chatService.sendImageOrVideoMessage(event.target.files[0],isImage);
+        };
+        reader.readAsDataURL(event.target.files[0]);
+        console.log("File type " + event.target.files[0].docType)
+    }
+
 }
 
