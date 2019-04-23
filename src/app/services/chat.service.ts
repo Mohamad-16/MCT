@@ -340,7 +340,7 @@ export class ChatService {
     message.isSender = senderJid == CommonService.getUserJid(this.currentUserID);
     this.storeMessage(message);
 
-    if (senderJid != CommonService.getUserJid(this.currentUserID) || hasDelay) {
+    if (senderJid != CommonService.getUserJid(this.currentUserID) || hasDelay || message.hasImage || message.hasVideo) {
       if (this.currentlyViewingTeam !== null && room === CommonService.getTeamJid(this.currentlyViewingTeam._id)) {
         this.transferReceivedMessage(message);
       }
