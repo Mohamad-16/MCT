@@ -25,6 +25,8 @@ export class NewTeamModel  {
     };
 
     @Input() alreadySelectedTeam: any = [];
+    @Input() selectedLocation: any;
+
     @Output() emitfun = new EventEmitter()
 
     ngOnInit(){
@@ -37,13 +39,20 @@ export class NewTeamModel  {
         // this.config.data = {
         //     alreadySelectedTeam: 
         // };
-        this.dialogRef = this.dialog.open(NewTeamModelDialoueComponet, this.config);
         console.log('alreadySelectedTeam' , this.alreadySelectedTeam);
-        this.dialogRef.componentInstance.deafultTeams = this.alreadySelectedTeam;
+        this.config.data = {
+            deafultTeams: this.alreadySelectedTeam,
+            selectedLocation: this.selectedLocation
+        }
+        this.dialogRef = this.dialog.open(NewTeamModelDialoueComponet, this.config);
+        
+        // this.dialogRef.componentInstance.deafultTeams = this.alreadySelectedTeam;
         this.dialogRef.afterClosed().subscribe(result => {
             this.lastCloseResult = result;
             this.dialogRef = null;
         });
+        console.log('this.dialogRef', this.dialogRef);
+        
         this.dialogRef.componentInstance.emitParent.subscribe(res =>{
             console.log('res' , res);
             this.emitfun.emit(res);
@@ -62,16 +71,45 @@ export class NewTeamModelDialoueComponet {
     teamListArr : any;
     selectedTeams : any;
     @Input() deafultTeams : any;
-    @Output() emitParent = new EventEmitter()
+    @Output() emitParent = new EventEmitter();
+    selectedLocation: any;
+    locationsFilter: any = false;
+    addLocFilter: any = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
+    locFilter: any = {
+        "key": "location._id",
+        "value": localStorage.getItem("locationName")
+    };
 
-    constructor(public dialogRef: MdDialogRef <NewTeamModelDialoueComponet>, private TeamService:TeamService) {}
+    
+
+    constructor(public dialogRef: MdDialogRef <NewTeamModelDialoueComponet>, 
+        private TeamService:TeamService) {
+            let parentData = this.dialogRef._containerInstance.dialogConfig.data;
+        console.log('parentData', parentData);
+        
+        console.log('location', parentData.selectedLocation);
+        this.selectedTeams = parentData.deafultTeams
+            if (parentData.selectedLocation && parentData.selectedLocation.length>0) {
+                this.locationsFilter = [];
+                this.addLocFilter = false;
+                parentData.selectedLocation.forEach(locId => {
+                    if (locId) {
+                        this.locationsFilter.push(
+                            {
+                                "key": "location._id",
+                                "value": locId
+                        }
+                        );
+                    }
+                });
+            }
+        }
     
     closeModel(){
         this.dialogRef.close();
     }
 
-    ngOnInit(){
-        this.selectedTeams = this.dialogRef.componentInstance.deafultTeams
+    ngOnInit(){        
         this.teamLoader = true;
         let filter = {
             "searchKey": "",
@@ -81,8 +119,18 @@ export class NewTeamModelDialoueComponet {
             "pagination": {
                 "page": 0,
                 "limit": 0
-            }
+            },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": []
+              }
         };
+        if (this.addLocFilter) {
+            filter.filters.valueFilters.push(this.locFilter)
+        }
+        if (this.locationsFilter && this.locationsFilter.length>0) {
+            filter.filters.valueFilters = filter.filters.valueFilters.concat(this.locationsFilter);
+        }
         this.TeamService.getTeamList(filter).subscribe(
             data=>{
                 this.teamListArr = data.result.data;
@@ -97,9 +145,11 @@ export class NewTeamModelDialoueComponet {
 
     //form  data for checkbox
     formUiData() {
-        for (let i = 0; i < this.teamListArr.length; i++) {
-            if (this.selectedTeams.findIndex(t => t._id==this.teamListArr[i]._id)>-1) {
-                this.teamListArr[i].status=true;
+        if (this.selectedTeams && this.selectedTeams.length>0) {
+            for (let i = 0; i < this.teamListArr.length; i++) {
+                if (this.selectedTeams.findIndex(t => t._id==this.teamListArr[i]._id)>-1) {
+                    this.teamListArr[i].status=true;
+                }
             }
         }
     };

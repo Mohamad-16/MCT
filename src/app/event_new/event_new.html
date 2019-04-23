@@ -371,7 +371,7 @@
                                     </div>
                                 </div>
                                 <div class="col-md-12 myAccordian-pannel">
-                                    <div class="width100 accord_header" (click)="accord_openClose(2)" [ngClass]="{'noborder' : !myaccord_status[2]}">
+                                    <div class="width100 accord_header" (click)="accord_openClose(2)">
                                 <span>
                                    <i class="fa " aria-hidden="true" [ngClass]="myaccord_status[2] ? 'fa-chevron-down' : 'fa-chevron-right'"></i>
                                </span>
@@ -405,14 +405,40 @@
                                         </div>
                                     </div>
                                 </div>
+                                <div class="col-md-12 myAccordian-pannel">
+                                    <div class="width100 accord_header" (click)="accord_openClose(3)" [ngClass]="{'noborder' : !myaccord_status[3]}">
+                                <span>
+                                   <i class="fa " aria-hidden="true" [ngClass]="myaccord_status[3] ? 'fa-chevron-down' : 'fa-chevron-right'"></i>
+                               </span>
+                                        Location
+                                        <span class="pull-right plr15 ptb2 brdr-rds-15  clr-fff cursorPt text-trans-upper bg-9999ff font-14" (click)="accord_addLocation($event)" >Add location</span>
+                                    </div>
+                                    <div class="width100 accord_body" [ngClass]="{'active' : myaccord_status[3]}">
+                                        <div class="dis-table width100">
+                                            <div class="dis-table-row width100" *ngFor="let list of eventData.locationList; let i = index">
+                                                <div class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">
+                                                    {{list.name}}
+                                                </div>
+                                                <div class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb10 text-center width50px">
+                                                    <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt" (click)="accordd_remoAthlete(i)" ></i>
+                                                </div>
+                                            </div>
+                                            <div class="dis-table-cell width100 brdr-btm-black-1 text-center ptb15" *ngIf="eventData.locationList && eventData.locationList.length == 0">
+                                                No Locations added.
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
             </div>
         </div>
     </div>
-<newTeam  [alreadySelectedTeam]="eventData.teams" (emitfun)="addNewTeam($event, res)"> </newTeam>
-<addAthlete [selectedAthletes]="eventData.athletes" [selectedLocation]="eventData.location" (emitfun)="addNewAthlete($event,res)"></addAthlete>
-<addCoach (emitfun)="addNewCoach($event,res)"></addCoach>
+<newTeam  [alreadySelectedTeam]="eventData.teams" [selectedLocation]="locationIds" (emitfun)="addNewTeam($event, res)"> </newTeam>
+<new_location_c  [selectedLocation]="eventData.athletLocations" [locationList]="selectedLocListArr" (emitfun)="addNewLocation($event, res)"> </new_location_c>
+<addAthlete [selectedAthletes]="eventData.athletes" [selectedLocation]="locationIds" (emitfun)="addNewAthlete($event,res)"></addAthlete>
+<addCoach (emitfun)="addNewCoach($event,res)" [selectedLocation]="locationIds" ></addCoach>
 <div class="row">&nbsp;</div>
 </div>
