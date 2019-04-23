@@ -1,5 +1,7 @@
 <div #chat *ngIf="showChat">
     <div class="chat-main">
+
+        <!-- Chat Header -->
         <div class="chat-hedding">
             <div class="row pad10">
                 <div class="col-md-8">
@@ -15,65 +17,62 @@
                 </div>
             </div>
         </div>
-        <div class="chat-body chat-body-height-300" #scrollMe [scrollTop]="scrollMe.scrollHeight">
-            <!--<div *ngFor="let chat of chatMessages; let i = index;" [ngClass]="chat.person== 'me' ? 'right-float': 'left-float'">-->
-            <!--<div style="display:block;">-->
-            <!--<div style="display: inline">-->
-            <!--<img [src]="img" *ngIf="chat.person != 'me'"   height="30" width="30">-->
-            <!--</div>-->
-            <!--<div class="chat-context font-11" style="margin-top: 5px; border-radius: 6px;  display: inline"  >-->
 
-            <!--{{chat.text}}<br/>-->
-            <!--<span class="font-8" style="margin-bottom: 0px;">{{chat.time}}</span>-->
-            <!--</div>-->
-            <!--</div>-->
-            <!--</div>-->
+        <!-- Chat Content -->
+        <div class="chat-body chat-body-height-300" #scrollMe [scrollTop]="scrollMe.scrollHeight">
 
             <div *ngFor="let chatMessage of chatMessages; let i = index;" class="row mar0px pad-5px-10px">
                 <div class="left-side-view  context-left pad10" *ngIf="!chatMessage.isSender">
-                    <!--<div  class="">-->
+                    <!-- Sender Name -->
                     <span class="font-14 chat-sender">{{chatMessage.senderName}}</span><br />
+                    <!-- Image Sent by other users -->
                     <span *ngIf="chatMessage.hasImage"><img class="chatImage-left"
                             (click)="navigateToChatImage(chatMessage)"
                             [src]="getImageOrVideoUrl(chatMessage)" /><br /></span>
+                    <!-- Video sent by other users -->
                     <span *ngIf="chatMessage.hasVideo">
                         <video alt="Video thumbnail" class="chatVideo-left" (click)="navigateToChatImage(chatMessage)">
                             <source [src]="getImageOrVideoUrl(chatMessage)" type="video/mp4" />
                         </video><br />
                     </span>
+                    <!-- Message Text Sent by other users -->
                     <span class="font-14">{{chatMessage.message}}</span><br />
+                    <!-- Time stamp of the message sent by other users -->
                     <span class="font-10 mb0 chat-date">{{getTimeStampString(chatMessage.date)}}</span>
-                    <!--</div>-->
                 </div>
 
                 <div class="right-side-view context-right pad10" *ngIf="chatMessage.isSender">
-                    <!--<div class="">-->
+                    <!-- Image Sent by the admin user -->
                     <span *ngIf="chatMessage.hasImage"><img class="chatImage-right"
                             (click)="navigateToChatImage(chatMessage)"
                             [src]="getImageOrVideoUrl(chatMessage)" /><br /></span>
+                    <!-- Video sent by the admin user -->
                     <span *ngIf="chatMessage.hasVideo">
                         <video alt="Video thumbnail" class="chatVideo-right" (click)="navigateToChatImage(chatMessage)">
                             <source [src]="getImageOrVideoUrl(chatMessage)" type="video/mp4" />
                         </video><br />
                     </span>
+                    <!-- Message Text Sent by the admin user -->
                     <span class="font-14">{{chatMessage.message}}</span><br />
+                    <!-- Time stamp of the message sent by the admin user -->
                     <span class="font-10 mb0 chat-date">{{getTimeStampString(chatMessage.date)}}</span>
-                    <!--</div>-->
                 </div>
             </div>
         </div>
 
-
+        <!-- Chat Footer -->
         <div class="chat-footer" style="clear: both;" (click)="maximizeWindow()">
             <form class="form-inline">
                 <div class="form-group">
+                    <!-- Message text box -->
                     <input type="text" class="form-control" [(ngModel)]="messageText" (keyup.enter)="sendMessage();"
                         name="messageText">
-                    <!-- <button class="btn btn-de" (click)="sendMessage()">Send</button> -->
+                    <!-- Send Button -->
                     <button md-icon-button class="btn-chat" (click)="sendMessage()">
                         <md-icon>send</md-icon>
                     </button>
-                    <fileUpload1 (emitfun)="uploadChatImageOrVideo($event ,res)" [filetypes]="chatImageTypes"
+                    <!-- Image / Video Upload Button -->
+                    <fileUpload1 (emitfun)="sendImageOrVideoMessage($event)" [filetypes]="chatImageTypes"
                         [fileSizes]="chatImageSizes">
                         <button md-icon-button class="btn-chat">
                             <md-icon>image</md-icon>
