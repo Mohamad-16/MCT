@@ -30,7 +30,9 @@
                     </div>
                 </div>
                 <div class="row mlr0 table-container" *ngIf="loading">
-                    <div class="loading-data">Loading&#8230;</div>
+                    <div class="overlay">
+                        <div class="loaderImage"><img src="../../assets/images/star.png" /></div>
+                    </div>
                 </div>
                 <div class="col-md-7 plr0">
                     <ngx-datatable #myTable class="material" [rows]="rows" [columnMode]="'force'" [headerHeight]="50"
@@ -42,13 +44,17 @@
 
                         </ngx-datatable-column>
 
-                        <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList, let i = index"
-                            [resizeable]="false" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)">
+                        <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100"
+                            *ngFor="let list of columnList, let i = index" [resizeable]="false"
+                            [cellClass]="setDynamicClass(list.dynamicClass)"
+                            [headerClass]="setDynamicClass(list.dynamicClass)">
                             <ng-template let-row="row" let-value="value" ngx-datatable-cell-template>
                                 <div>
                                     <span *ngIf="list.key != 'name' && list.key != 'location'">{{row[list.key]}}</span>
-                                    <span *ngIf="list.key != 'name' && list.key == 'location'">{{row[list.key][0].name}}</span>
-                                    <span *ngIf="list.key == 'name'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>
+                                    <span
+                                        *ngIf="list.key != 'name' && list.key == 'location'">{{row[list.key][0].name}}</span>
+                                    <span *ngIf="list.key == 'name'" class="link-click"
+                                        (click)="viewDetail(row)">{{row[list.key]}}</span>
                                 </div>
                             </ng-template>
                         </ngx-datatable-column>
@@ -70,10 +76,10 @@
                                     </div>
                                 </div>
                                 <datatable-pager class="pr10px" [pagerLeftArrowIcon]="'fa fa-angle-left'"
-                                    [pagerRightArrowIcon]="'fa fa-angle-right'" [pagerPreviousIcon]="'fa fa-step-backward'"
-                                    [pagerNextIcon]="'fa fa-step-forward'"  [size]="pageSize" [count]="totalCount"
-                                    [page]="curPage"
-                                    [hidden]="false" (change)="myTable.onFooterPage($event);onActivate($event)" (page)="onChange($event)"
+                                    [pagerRightArrowIcon]="'fa fa-angle-right'"
+                                    [pagerPreviousIcon]="'fa fa-step-backward'" [pagerNextIcon]="'fa fa-step-forward'"
+                                    [size]="pageSize" [count]="totalCount" [page]="curPage" [hidden]="false"
+                                    (change)="myTable.onFooterPage($event);onActivate($event)" (page)="onChange($event)"
                                     (activate)="onActivate($event)" *ngIf="totalCount > 10">
                                 </datatable-pager>
                             </ng-template>
