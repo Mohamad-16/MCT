@@ -117,11 +117,6 @@ export class ChatApp implements OnInit {
             // If the selected file content contains "date:image", we consider it as an image else a video.
             var isImage = e.target.result.includes("data:image");
             console.log('Image ' + isImage);
-            var message = this.chatService.getMessageObject(isImage ? "Image" : "Video", "", e.target.result);
-            message.hasImage = isImage;
-            message.hasVideo = !isImage;
-            console.log(message);
-            this.chatMessages.push(message);
             this.chatService.sendImageOrVideoMessage(event.target.files[0], isImage);
         };
         reader.readAsDataURL(event.target.files[0]);
