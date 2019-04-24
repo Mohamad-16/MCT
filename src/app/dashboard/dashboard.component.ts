@@ -108,6 +108,7 @@ export class DashboardComponent {
         { value: '3', label: 'Parzival' },
         { value: '4', label: 'Shoto', disabled: true }
     ];
+
     locationCount = '';
     staffCount = '';
     eventCount = '';
@@ -719,6 +720,7 @@ export class DashboardComponent {
                         data => {
                             dataObj['commentLimit'] = 2;
                             dataObj['comments'] = data.result.data;
+                            dataObj['viewMoreComments'] = false;
                             this.feedLoader = false;
                         }, err => {
                             this.feedLoader = false;
@@ -769,8 +771,10 @@ export class DashboardComponent {
     showMoreComment(listObj) {
         if (listObj.commentLimit == 2) {
             listObj.commentLimit = listObj.comments.length;
+            listObj.viewMoreComments = true;
         } else {
             listObj.commentLimit = 2;
+            listObj.viewMoreComments = false;
         }
     }
     addMyComment(ref: any) {

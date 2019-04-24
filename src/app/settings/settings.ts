@@ -290,7 +290,7 @@ export class SettingComponent {
                     {
                         label: 'Name',
                         key: 'name',
-                        width : 480
+                        width: 480
                     },
                     // {
                     //     label: 'Name',
@@ -847,9 +847,9 @@ export class SettingComponent {
 
     deleteAction(event, res) {
         var url = '';
-        console.log('event, res',  event, res);
-        console.log('this.selectedTabIndx',  this.selectedTabIndx);
-        
+        console.log('event, res', event, res);
+        console.log('this.selectedTabIndx', this.selectedTabIndx);
+
         if (this.selectedTabIndx == 0) {
             url = '';
         } else if (this.selectedTabIndx == 1) {
@@ -867,11 +867,11 @@ export class SettingComponent {
             "id": res._id,
             "isDeleteAll": false
         }
-        this.uploadingDoc=true;
+        this.uploadingDoc = true;
         this.SettingService.deleteSettings(reqObj, url).subscribe(
             data => {
                 this.ErrorshowService.showRespMesg(data);
-                this.uploadingDoc=false;
+                this.uploadingDoc = false;
                 this.onChangeTab()
                 //this.rows.splice(res.$$index, 1);
             },
@@ -981,15 +981,15 @@ export class SettingComponent {
         if (this.selectedTabIndx == 0) {
             url = '';
         } else if (this.selectedTabIndx == 1) {
-            url = 'web/api/settings/documents/delete';
-        } else if (this.selectedTabIndx == 3) {
-            url = 'web/api/settings/music_file/delete';
+            url = '';
         } else if (this.selectedTabIndx == 2) {
             url = '';
+        } else if (this.selectedTabIndx == 3) {
+            url = 'web/api/settings/documents/delete';
         } else if (this.selectedTabIndx == 4) {
             url = 'web/api/settings/links/delete';
         } else if (this.selectedTabIndx == 5) {
-            url = '';
+            url = 'web/api/settings/music_file/delete';
         }
         let reqObj = {
             "isDeleteAll": true
@@ -1081,10 +1081,10 @@ export class SettingComponent {
 
         // filter our data
         const temp = this.temp.filter(function (d) {
-            console.log('tempvalue',d);
-            if(d.name) {
+            console.log('tempvalue', d);
+            if (d.name) {
                 return d.name.toLowerCase().indexOf(val) !== -1 || !val;
-            } else if(d.fileName) {
+            } else if (d.fileName) {
                 return d.fileName.toLowerCase().indexOf(val) !== -1 || !val;
 
             }
@@ -1342,13 +1342,13 @@ export class SettingComponent {
 
         if (typeof this.cIndex == 'string') {
             console.log("Save fro");
-            this.uploadingDoc = true; 
+            this.uploadingDoc = true;
             let floorList = _.pluck(this.location_datas.floors, 'name');
             delete this.location_datas.floors;
             this.location_datas['floors'] = floorList;
             this.SettingService.locationCreate(this.location_datas).subscribe(
                 data => {
-                    this.uploadingDoc = false; 
+                    this.uploadingDoc = false;
                     this.closeRightNav();
                     if (data.statusCode == 201) {
                         this.ErrorshowService.showRespMesg(data);
@@ -1359,7 +1359,7 @@ export class SettingComponent {
                     this.onChangeTab();
                 },
                 err => {
-                    this.uploadingDoc = false; 
+                    this.uploadingDoc = false;
                     let showerror = JSON.parse(err._body);
                     // console.log('error recieved',showerror);
                     this.ErrorshowService.showRespMesg(showerror);
@@ -1373,10 +1373,10 @@ export class SettingComponent {
                 this.location_datas['deletingdFloors'] = this.deleteIds;
             }
             this.formEditLocation();
-            this.uploadingDoc = true; 
+            this.uploadingDoc = true;
             this.SettingService.updateLocation(this.location_datas).subscribe(
                 data => {
-                    this.uploadingDoc = false; 
+                    this.uploadingDoc = false;
                     if (data.statusCode == 200) {
                         // this.rows[this.cIndex] = this.location_datas;
                         // this.locationService.locationEdit(this.location_datas);
@@ -1390,7 +1390,7 @@ export class SettingComponent {
                     // this.updateMainTable();
                 },
                 err => {
-                    this.uploadingDoc = false; 
+                    this.uploadingDoc = false;
                     let showerror = JSON.parse(err._body);
                     this.ErrorshowService.showRespMesg(showerror);
                 }
@@ -1766,18 +1766,18 @@ export class SettingComponent {
     saveLink() {
         console.log('this.cIndex', this.cIndex, typeof this.cIndex);
         if (typeof this.cIndex == 'string') {
-            this.uploadingDoc = true; 
+            this.uploadingDoc = true;
             this.link_datas;
             this.link_datas.isShared = this.link_datas.sharedStatus ? this.link_datas.sharedStatus : true;
             this.link_datas.linkAddress = this.link_datas.yourLink ? this.link_datas.yourLink : '';
             this.SettingService.createLink(this.link_datas).subscribe(data => {
                 this.ErrorshowService.showRespMesg(data);
                 //this.closeRightNav();
-                this.uploadingDoc = false; 
+                this.uploadingDoc = false;
                 this.onChangeTab();
             }, err => {
                 console.log('errrrrrrrrrrrrr', err);
-                this.uploadingDoc = false; 
+                this.uploadingDoc = false;
                 let showerror = JSON.parse(err._body);
                 // console.log('error recieved',showerror);
                 this.ErrorshowService.showRespMesg(showerror);
@@ -1902,13 +1902,14 @@ export class SettingComponent {
     getImage(id) {
         return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER';
     }
-    getBase64(file) { 
+    getBase64(file) {
         return new Promise((resolve, reject) => {
-             const reader = new FileReader(); 
-             reader.readAsDataURL(file); 
-             reader.onload = () => resolve(reader.result); 
-             reader.onerror = error => reject(error); }); 
-            }
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = error => reject(error);
+        });
+    }
     updateClubInfo() {
         this.showLoader = true;
         if (this.clubUploadImg) {
