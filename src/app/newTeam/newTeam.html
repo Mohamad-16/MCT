@@ -1,11 +1,13 @@
 <div class="myChreesTribContainer">
     <div class="row mlr0" *ngIf="editLoader">
-        <div class="loading-data">Loading&#8230;</div>
+        <div class="overlay">
+            <div class="loaderImage"><img src="../../assets/images/star.png" /></div>
+        </div>
     </div>
-    <div class="row mlr15 mt15" *ngIf="!editLoader">
+    <div class="row mlr15 mt15" *ngIf="editLoader">
         <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb5" [routerLink]="['/Teams']">Back</button>
     </div>
-    <div class="row mlr15 mtb15" >
+    <div class="row mlr15 mtb15">
         <div class="col-md-10 athletedetailContainerr box-shadow-details bg-fff-8">
             <div class="row bg-header-detail brdr-btm-black-1 ptb15">
                 <div class="col-md-12 athlete-label font-w-500 font-15 clr-blck-opcty7">
@@ -148,7 +150,7 @@
 
                         <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
                             *ngIf="list?.key != 'deleteAction'">
-                            <div >
+                            <div>
                                 <span>{{row[list.key]}}</span>
                                 <!-- <span *ngIf="list.key == 'id'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>-->
                             </div>
@@ -157,7 +159,8 @@
                         <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
                             *ngIf="list?.key == 'deleteAction'">
                             <div class="dlteIcon" aria-hidden="true">
-                                <confirmDelete (emitFun)="deleteAction_list($event, row['setindex'])" [arrIndex]="row['setindex']">
+                                <confirmDelete (emitFun)="deleteAction_list($event, row['setindex'])"
+                                    [arrIndex]="row['setindex']">
                                     <span class="micondelete cursorPt"></span>
                                 </confirmDelete>
                             </div>
