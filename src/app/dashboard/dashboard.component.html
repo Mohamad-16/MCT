@@ -550,8 +550,9 @@
                                 <div class="row">
                                     <new_feed class="cursorPt" (emitfun)="upadateFeed($event ,res)">
                                         <div class="col-md-12">
-                                            <div class="brdr-black-1 pad18 brdr-bottom-0 bg-fff brdr-rds-top-10">
-                                                <p class="font-13 clr-00-Opcty54">Write your description here</p>
+                                            <div
+                                                class="brdr-black-1 pad18 brdr-bottom-0 bg-fff no-min-h brdr-rds-top-10">
+                                                <p class="font-13 clr-00-Opcty54"> Create a new Feed </p>
                                             </div>
                                             <div class="brdr-black-1 write-new plr8 brdr-rds-btm-10 pad6">
                                                 <ul
@@ -611,16 +612,18 @@
                                                 </p>
                                             </div>
                                             <div class="dis-table-cell font-13 pos-absolute rit-15px top-10">
-                                                <button class="btn-myCheer-cancel ptb3 plr15 bg-fff"
+                                                <button class="btn-myCheer-cancel ptb3 plr15 bg-fff no-min-h "
                                                     mdTooltip="{{list.toTooltip}}" [mdTooltipPosition]="'right'"
                                                     *ngIf="list.postTo == 'teams'">Teams</button>
-                                                <button class="btn-myCheer-cancel ptb3 plr15 bg-fff"
+                                                <button class="btn-myCheer-cancel ptb3 plr15 bg-fff no-min-h "
                                                     mdTooltip="{{list.toTooltip}}" [mdTooltipPosition]="'right'"
                                                     *ngIf="list.postTo == 'clubs'">Club</button>
-                                                <button class="btn-myCheer-cancel ptb3 plr15 bg-fff"
+                                                <button class="btn-myCheer-cancel ptb3 plr15 bg-fff no-min-h "
                                                     mdTooltip="{{list.toTooltip}}" [mdTooltipPosition]="'right'"
                                                     *ngIf="list.postTo == 'staff'">Staff</button>
-                                                <button md-icon-button [mdMenuTriggerFor]="menu">
+
+                                                <!-- Drop Menu For Deleting a Feed (Uncomment after implementing delete Feed functionality) -->
+                                                <!-- <button md-icon-button [mdMenuTriggerFor]="menu">
                                                     <img src="../../assets/cheerTribeImages/more_horizontalDots.png">
                                                 </button>
                                                 <md-menu #menu="mdMenu">
@@ -628,7 +631,7 @@
                                                         [arrIndex]="feedIndex">
                                                         <p class="pad10 mtb0 cursorPt">Remove</p>
                                                     </confirmDelete>
-                                                </md-menu>
+                                                </md-menu> -->
                                             </div>
                                         </div>
                                         <!-- feed content-->
@@ -841,8 +844,8 @@
                             <div class="col-md-8 col-md-offset-2">
                                 <div class="row">
                                     <new_poll (emitfun)="callbackNewPoll($event,res)" [isEdit]="false" class="cursorPt">
-                                        <div class="col-md-12 brdr-black-1 pad15 bg-fff brdr-rds-10">
-                                            <p class="font-13 clr-00-Opcty54 mtb0"> Creat a New Poll </p>
+                                        <div class="col-md-12 brdr-black-1 pad15 bg-fff no-min-h brdr-rds-10">
+                                            <p class="font-13 clr-00-Opcty54 mtb0"> Create a new Poll </p>
                                         </div>
                                     </new_poll>
                                 </div>
@@ -868,7 +871,7 @@
                                                     <span class="pipeBefore"></span>
                                                     <!--<span class="endTime plr10 clr-000">Ends In : <span class="remainingTime"> 339 hrs 0 min 27sec &lt;!&ndash; - {{list.pollEnds | amDifference: today :'days'}}&ndash;&gt; </span> </span>-->
                                                     <span class="" *ngIf="!isPollEnds(list.toDate)">Ends
-                                                        {{ list.toDate | date:'dd/MM/yy, hh:hh a'}}</span>
+                                                        {{ list.toDate | date:'dd/MM/yy, hh:mm a'}}</span>
                                                     <span class="" *ngIf="isPollEnds(list.toDate)">Poll Closed</span>
                                                 </p>
                                                 <div class="dis-table-cell font-13 pos-absolute rit-15px top-10">

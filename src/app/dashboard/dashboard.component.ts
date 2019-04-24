@@ -1013,6 +1013,7 @@ export class DashboardComponent {
     }
 
     callbackNewPoll(res) {
+        this.pollLoader = true;
         console.log('callbackNewPoll', res);
         var reqObj = {
             "question": res.question,
@@ -1041,25 +1042,27 @@ export class DashboardComponent {
         console.log('final request', reqObj);
         this.SettingService.createPoll(reqObj).subscribe(
             data => {
-                reqObj.choices = [];
-                console.log('success response here');
-                reqObj['createdBy'] = [];
-                let obj = {
-                    "_id": this.loginUser.id,
-                    "firstName": this.loginUser.name.firstName,
-                    "profilePicId": this.loginUser.profileImage,
-                    "lastName": this.loginUser.name.lastName
-                }
+                // reqObj.choices = [];
+                // console.log('success response here');
+                // reqObj['createdBy'] = [];
+                // let obj = {
+                //     "_id": this.loginUser.id,
+                //     "firstName": this.loginUser.name.firstName,
+                //     "profilePicId": this.loginUser.profileImage,
+                //     "lastName": this.loginUser.name.lastName
+                // }
 
-                res.options.forEach(element => {
-                    reqObj.choices.push(element);
-                });
-                reqObj['createdBy'].push(obj)
-                this.pollListDate.unshift(reqObj);
+                // res.options.forEach(element => {
+                //     reqObj.choices.push(element);
+                // });
+                // reqObj['createdBy'].push(obj)
+                this.getPollList(this.pollFilter)
+                //this.pollListDate.unshift(reqObj);
                 this.ErrorshowService.showRespMesg(data);
             },
             err => {
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                this.pollLoader = false;
             }
         )
     }
