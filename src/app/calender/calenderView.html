@@ -1,67 +1,79 @@
 <div class="myChreesTribContainer" *ngIf="!showCalenderPage">
-        <div class="loading-data">Loading&#8230;</div>
+    <div class="overlay">
+        <div class="loaderImage"><img src="../../assets/images/star.png" /></div>
     </div>
+</div>
 <div class="myChreesTribContainer" *ngIf="showCalenderPage">
     <div class="row mlr0 mtb15">
         <div class="col-md-12">
-            <div class="dis-inline mlr30 font-20 clr-fff font-fam-monst-sb" >
-                <span class="arrowprevNxt font-15" (click)="nextPrevfunc('prev')"> <i class="fa fa-chevron-left" aria-hidden="true"></i> </span>
+            <div class="dis-inline mlr30 font-20 clr-fff font-fam-monst-sb">
+                <span class="arrowprevNxt font-15" (click)="nextPrevfunc('prev')"> <i class="fa fa-chevron-left"
+                        aria-hidden="true"></i> </span>
                 <span class="plr10"> {{calenderTitle}}</span>
-                <span class="arrowprevNxt font-15" (click)="nextPrevfunc('next')"> <i class="fa fa-chevron-right" aria-hidden="true"></i></span>
+                <span class="arrowprevNxt font-15" (click)="nextPrevfunc('next')"> <i class="fa fa-chevron-right"
+                        aria-hidden="true"></i></span>
             </div>
             <div class="dis-inline">
-                <button class="btn ptb5 brdr-black-1 brdr-rds-8 font-13 primaryBg clr-fff"  (click)="changeCalendarView('agendaDay')">TODAY</button>
+                <button class="btn ptb5 brdr-black-1 brdr-rds-8 font-13 primaryBg clr-fff"
+                    (click)="changeCalendarView('agendaDay')">TODAY</button>
             </div>
             <div class="dis-inline pull-right font-fam-monst-m font-13">
                 <div class="dis-inline clr-fff pr15">
                     <span class="pr10">Event Status</span>
                     <span class="btn-group calender-filters">
-                <button class="btn ptb5 brdr-black-1 brdr-rds-t-l-8 brdr-rds-b-l-8 font-13"  (click)="changeFilter('all')" [ngClass]="calenderFilterView == 'all' ? 'activeView' : ''">All</button>
-                <button class="btn ptb5 brdr-black-1 font-13"  (click)="changeFilter('live')" [ngClass]="calenderFilterView == 'live' ? 'activeView' : ''">Live</button>
-                <button class="btn ptb5 brdr-black-1 brdr-rds-t-r-8 brdr-rds-b-r-8 font-13"  (click)="changeFilter('draft')" [ngClass]="calenderFilterView == 'draft' ? 'activeView' : ''">Draft</button>
-                </span>
+                        <button class="btn ptb5 brdr-black-1 brdr-rds-t-l-8 brdr-rds-b-l-8 font-13"
+                            (click)="changeFilter('all')"
+                            [ngClass]="calenderFilterView == 'all' ? 'activeView' : ''">All</button>
+                        <button class="btn ptb5 brdr-black-1 font-13" (click)="changeFilter('live')"
+                            [ngClass]="calenderFilterView == 'live' ? 'activeView' : ''">Live</button>
+                        <button class="btn ptb5 brdr-black-1 brdr-rds-t-r-8 brdr-rds-b-r-8 font-13"
+                            (click)="changeFilter('draft')"
+                            [ngClass]="calenderFilterView == 'draft' ? 'activeView' : ''">Draft</button>
+                    </span>
                 </div>
                 <div class="dis-inline clr-fff font-13 pr15">
                     <span class="width120px pr10">Categories</span>
-                    <select [(ngModel)]="selectedCategory" name="selectedCategory" class="form-control dis-inline width120px" (change)="callCategoryFilter($event)">
-                       
+                    <select [(ngModel)]="selectedCategory" name="selectedCategory"
+                        class="form-control dis-inline width120px" (change)="callCategoryFilter($event)">
+
                         <option [selected]="selectedCategory == ''">All</option>
-                        <option *ngFor="let list of categoryList" [value]="list.id" >
+                        <option *ngFor="let list of categoryList" [value]="list.id">
                             {{list.label}}
                         </option>
                     </select>
                 </div>
                 <div class="dis-inline clr-fff font-13">
-                <span class="btn-group calender-btns">
-                    <button class="btn ptb5 brdr-black-1 font-13 brdr-rds-t-l-8 brdr-rds-b-l-8 font-13"  (click)="changeCalendarView('agendaDay')" [ngClass]="calenderActiveView == 'agendaDay' ? 'activeView' : ''">Day</button>
-                    <button class="btn ptb5 brdr-black-1 font-13"  (click)="changeCalendarView('basicWeek')" [ngClass]="calenderActiveView == 'basicWeek' ? 'activeView' : ''">Week</button>
-                    <button class="btn ptb5 brdr-black-1 font-13"  (click)="changeCalendarView('month')" [ngClass]="calenderActiveView == 'month' ? 'activeView' : ''">Month</button>
-                    <button class="btn ptb5 brdr-black-1 font-13 brdr-rds-t-r-8 brdr-rds-b-r-8"  (click)="changeCalendarView('listMonth')" [ngClass]="calenderActiveView == 'listMonth' ? 'activeView' : ''"><!--Agenda-->List view</button>
-                </span>
+                    <span class="btn-group calender-btns">
+                        <button class="btn ptb5 brdr-black-1 font-13 brdr-rds-t-l-8 brdr-rds-b-l-8 font-13"
+                            (click)="changeCalendarView('agendaDay')"
+                            [ngClass]="calenderActiveView == 'agendaDay' ? 'activeView' : ''">Day</button>
+                        <button class="btn ptb5 brdr-black-1 font-13" (click)="changeCalendarView('basicWeek')"
+                            [ngClass]="calenderActiveView == 'basicWeek' ? 'activeView' : ''">Week</button>
+                        <button class="btn ptb5 brdr-black-1 font-13" (click)="changeCalendarView('month')"
+                            [ngClass]="calenderActiveView == 'month' ? 'activeView' : ''">Month</button>
+                        <button class="btn ptb5 brdr-black-1 font-13 brdr-rds-t-r-8 brdr-rds-b-r-8"
+                            (click)="changeCalendarView('listMonth')"
+                            [ngClass]="calenderActiveView == 'listMonth' ? 'activeView' : ''">
+                            <!--Agenda-->List view</button>
+                    </span>
                 </div>
             </div>
         </div>
     </div>
-  
+
     <div class="row mlr0 mb15">
-<!-- {{calendarOptions|json}} -->
+        <!-- {{calendarOptions|json}} -->
 
         <div class="col-md-12 ">
-         
-            <angular2-fullcalendar [options]="calendarOptions" (initialized)="onCalendarInit($event)"></angular2-fullcalendar>
+
+            <angular2-fullcalendar [options]="calendarOptions" (initialized)="onCalendarInit($event)">
+            </angular2-fullcalendar>
         </div>
     </div>
     <div class="btn-floating">
         <button mdTooltip="New Event" [mdTooltipPosition]="'left'" [routerLink]="['/newEvent']">
             <img src="../../assets/cheerTribeImages/plusIcon.png">
         </button>
-        
+
     </div>
 </div>
-
-   
-
-
-
-
-

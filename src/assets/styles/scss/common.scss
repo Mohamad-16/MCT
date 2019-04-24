@@ -1274,6 +1274,7 @@ a.noHover:hover {
 
 .custom_scrol::-webkit-scrollbar-track {
   -webkit-box-shadow: inset 0 0 6px #ffffff;
+  box-shadow: inset 0 0 6px #ffffff;
 }
 
 .custom_scrol::-webkit-scrollbar-thumb {
@@ -2034,6 +2035,7 @@ md-option {
 
 .mat-autocomplete-panel::-webkit-scrollbar-track {
   -webkit-box-shadow: inset 0 0 6px #ffffff;
+  box-shadow: inset 0 0 6px #ffffff;
 }
 
 .mat-autocomplete-panel::-webkit-scrollbar-thumb {
@@ -2270,27 +2272,15 @@ datatable-body-cell:nth-child(1) > div > md-checkbox.example-margin.bgColor-Dim-
 .bgColor-Dim-Gray.mat-checkbox-disabled.mat-checkbox-checked .mat-checkbox-background, .mat-checkbox-disabled.mat-checkbox-indeterminate .mat-checkbox-background{
   background-color: #696969;
 }
-/* Absolute Center Spinner */
-.loading-data {
-  position: fixed;
-  z-index: 999;
-  height: 2em;
-  width: 2em;
-  overflow: show;
-  margin: auto;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  right: 0;
-}
 
 /* Transparent Overlay */
-.loading-data:before {
+.overlay {
   content: '';
   display: block;
   position: fixed;
   top: 0;
   left: 0;
+  z-index: 1;
   width: 100%;
   height: 100%;
     background: radial-gradient(rgba(20, 20, 20,.8), rgba(0, 0, 0, .8));
@@ -2298,32 +2288,97 @@ datatable-body-cell:nth-child(1) > div > md-checkbox.example-margin.bgColor-Dim-
   background: -webkit-radial-gradient(rgba(20, 20, 20,.8), rgba(0, 0, 0,.8));
 }
 
-/* :not(:required) hides these rules from IE9 and below */
-.loading-data:not(:required) {
-  /* hide "loading..." text */
-  font: 0/0 a;
-  color: transparent;
-  text-shadow: none;
-  background-color: transparent;
-  border: 0;
+.loaderImage {
+    display: block;
+    position: relative;
+    left: 47%;
+    top: 43%;
+    width: 100x;
+    height: 100px;
+    /*border-radius: 3em;
+    background: #9a95f1;*/
+}
+.loaderImage img {
+   display: block;
+   margin: 0px;
+   padding: 0px;
+   width: 100px;
+   height: 100px;
+   -webkit-animation: rotation 1.5s infinite linear;
+   -moz-animation: rotation 1.5s infinite linear;
+   -ms-animation: rotation 1.5s infinite linear;
+   -o-animation: rotation 1.5s infinite linear;
+   animation: rotation 1.5s infinite linear;
 }
 
-.loading-data:not(:required):after {
-  content: '';
-  display: block;
-  font-size: 10px;
-  width: 1em;
-  height: 1em;
-  margin-top: -0.5em;
-  -webkit-animation: spinner 1500ms infinite linear;
-  -moz-animation: spinner 1500ms infinite linear;
-  -ms-animation: spinner 1500ms infinite linear;
-  -o-animation: spinner 1500ms infinite linear;
-  animation: spinner 1500ms infinite linear;
-  border-radius: 0.5em;
-  -webkit-box-shadow: rgba(255,255,255, 0.75) 1.5em 0 0 0, rgba(255,255,255, 0.75) 1.1em 1.1em 0 0, rgba(255,255,255, 0.75) 0 1.5em 0 0, rgba(255,255,255, 0.75) -1.1em 1.1em 0 0, rgba(255,255,255, 0.75) -1.5em 0 0 0, rgba(255,255,255, 0.75) -1.1em -1.1em 0 0, rgba(255,255,255, 0.75) 0 -1.5em 0 0, rgba(255,255,255, 0.75) 1.1em -1.1em 0 0;
-box-shadow: rgba(255,255,255, 0.75) 1.5em 0 0 0, rgba(255,255,255, 0.75) 1.1em 1.1em 0 0, rgba(255,255,255, 0.75) 0 1.5em 0 0, rgba(255,255,255, 0.75) -1.1em 1.1em 0 0, rgba(255,255,255, 0.75) -1.5em 0 0 0, rgba(255,255,255, 0.75) -1.1em -1.1em 0 0, rgba(255,255,255, 0.75) 0 -1.5em 0 0, rgba(255,255,255, 0.75) 1.1em -1.1em 0 0;
+@-webkit-keyframes rotation {
+		from {
+        -webkit-transform: rotate(0deg);
+        -moz-transform: rotate(0deg);
+        -ms-transform: rotate(0deg);
+        -o-transform: rotate(0deg);
+        transform: rotate(0deg);
+		}
+		to {
+				-webkit-transform: rotate(359deg);
+        -moz-transform: rotate(359deg);
+        -ms-transform: rotate(359deg);
+        -o-transform: rotate(359deg);
+        transform: rotate(359deg);
+		}
 }
+
+@-moz-keyframes rotation {
+		from {
+        -webkit-transform: rotate(0deg);
+        -moz-transform: rotate(0deg);
+        -ms-transform: rotate(0deg);
+        -o-transform: rotate(0deg);
+        transform: rotate(0deg);
+		}
+		to {
+				-webkit-transform: rotate(359deg);
+        -moz-transform: rotate(359deg);
+        -ms-transform: rotate(359deg);
+        -o-transform: rotate(359deg);
+        transform: rotate(359deg);
+		}
+}
+
+@-o-keyframes rotation {
+		from {
+        -webkit-transform: rotate(0deg);
+        -moz-transform: rotate(0deg);
+        -ms-transform: rotate(0deg);
+        -o-transform: rotate(0deg);
+        transform: rotate(0deg);
+		}
+		to {
+				-webkit-transform: rotate(359deg);
+        -moz-transform: rotate(359deg);
+        -ms-transform: rotate(359deg);
+        -o-transform: rotate(359deg);
+        transform: rotate(359deg);
+		}
+}
+
+@keyframes rotation {
+		from {
+        -webkit-transform: rotate(0deg);
+        -moz-transform: rotate(0deg);
+        -ms-transform: rotate(0deg);
+        -o-transform: rotate(0deg);
+        transform: rotate(0deg);
+		}
+		to {
+				-webkit-transform: rotate(359deg);
+        -moz-transform: rotate(359deg);
+        -ms-transform: rotate(359deg);
+        -o-transform: rotate(359deg);
+        transform: rotate(359deg);
+		}
+}
+
 
 /* Animation */
 
