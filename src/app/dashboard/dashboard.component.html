@@ -740,10 +740,10 @@
                                                         <!-- <span class="clr-blck-opcty6 font-w-300"> posted this poll in Morington, Bayswater teams -->
                                                             <!-- </span> -->
                                                         </p>
-                                                        <p class="clr-00-Opcty4 mb5 font-12">{{ list.fromDate | date:'dd/MM/yy, HH:MM'}}
+                                                        <p class="clr-00-Opcty4 mb5 font-12">Starts {{ list.fromDate | date:'dd/MM/yyyy, hh:mm a'}}
                                                             <span class="pipeBefore"></span>
                                                             <!--<span class="endTime plr10 clr-000">Ends In : <span class="remainingTime"> 339 hrs 0 min 27sec &lt;!&ndash; - {{list.pollEnds | amDifference: today :'days'}}&ndash;&gt; </span> </span>-->
-                                                            <span class="" *ngIf="!isPollEnds(list.toDate)">Ends {{ list.toDate | date:'dd/MM/yy, HH:MM'}}</span>
+                                                            <span class="" *ngIf="!isPollEnds(list.toDate)">Ends {{ list.toDate | date:'dd/MM/yy, hh:hh a'}}</span>
                                                             <span class="" *ngIf="isPollEnds(list.toDate)">Poll Closed</span>
                                                         </p>
                                                     <div class="dis-table-cell font-13 pos-absolute rit-15px top-10">
