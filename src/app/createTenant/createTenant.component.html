@@ -6,13 +6,9 @@
                 <md-card>
                     <md-card-content>
                         <form (ngSubmit)="createNewTenant()" class="mt75" novalidate *ngIf="!isTenentCreated">
-                            <div class="text-xs-center">
+                            <div class="text-xs-center pb-1">
                                 <img src="../../assets/cheerTribeImages/cheerTribeLogo2.png">
                                 <p class="logintext mtb15">Create Business Account
-                                    <!-- <span mdTooltip="The password must be in the following combination.  Minimum Seven characters with 1 number, 1 uppercase, 1 special character."
-                                        [mdTooltipPosition]="'above'">
-                                        <i class="fa fa-info-circle blink"></i>
-                                    </span> -->
                                 </p>
                             </div>
                             <div class="row">
@@ -21,8 +17,8 @@
                                 </div>
                                             <div class="col-xs-12 pb-5">
                                                     <input type="file" name="file" id="file" class="inputfile" (change)="changeListner($event)" />
-                                                    <label for="file">Upload Logo</label>
-                                                    <span class="text-danger" *ngIf="errorMap.get('clubLogo')!=null">{{errorMap.get('clubLogo')}}</span>
+                                                    <label class="btnLoginOut" for="file">Upload Logo</label>
+                                                    <span class="business-cont-text text-danger" *ngIf="errorMap.get('clubLogo')!=null">{{errorMap.get('clubLogo')}}</span>
 
                                             </div>
                                         
@@ -30,7 +26,7 @@
                                     <div class="form-group">
                                         <input type="text" [(ngModel)]="createTenant.businessName" name="businessName"  class="form-control dark_input height45px"
                                             placeholder="Business Name" />
-                                        <span class="text-danger" *ngIf="errorMap.get('businessName')!=null">{{errorMap.get('businessName')}}</span>
+                                        <span class="business-cont-text text-danger" *ngIf="errorMap.get('businessName')!=null">{{errorMap.get('businessName')}}</span>
                                     </div>
                                 </div>
                                
@@ -38,35 +34,36 @@
                                     <div class="form-group">
                                         <input type="text" [(ngModel)]="createTenant.ABN"  name="ABN" class="form-control dark_input height45px"
                                             placeholder="ABN" />
-                                        <span class="text-danger" *ngIf="errorMap.get('ABN')!=null">{{errorMap.get('ABN')}}</span>
+                                        <span class="business-cont-text text-danger" *ngIf="errorMap.get('ABN')!=null">{{errorMap.get('ABN')}}</span>
                                     </div>
                                 </div>
                                 <div class="col-xs-12">
                                     <div class="form-group">
                                         <input type="text" [(ngModel)]="createTenant.businessOwnerName"  name="businessOwnerName" class="form-control dark_input height45px"
                                             placeholder="Business Owner Name" />
-                                        <span class="text-danger" *ngIf="errorMap.get('businessOwnerName')!=null">{{errorMap.get('businessOwnerName')}}</span>
+                                        <span class="business-cont-text text-danger" *ngIf="errorMap.get('businessOwnerName')!=null">{{errorMap.get('businessOwnerName')}}</span>
                                     </div>
                                 </div>
                                 <div class="col-xs-12">
                                     <div class="form-group">
                                         <input type="text" [(ngModel)]="createTenant.adminContact"  name="adminContact" class="form-control dark_input height45px"
                                             placeholder="Business Owner Contact No." />
-                                        <span class="text-danger" *ngIf="errorMap.get('adminContact')!=null">{{errorMap.get('adminContact')}}</span>
+                                        <p class="business-cont-text">Verification code will be sent to admin mobile number</p>
+                                            <span class="business-cont-text text-danger" *ngIf="errorMap.get('adminContact')!=null">{{errorMap.get('adminContact')}}</span>
                                     </div>
                                 </div>
                                 <div class="col-xs-12">
                                     <div class="form-group">
                                         <input type="text" [(ngModel)]="createTenant.clubName"  name="clubName" class="form-control dark_input height45px"
                                             placeholder="Club Name" />
-                                        <span class="text-danger" *ngIf="errorMap.get('clubName')!=null">{{errorMap.get('clubName')}}</span>
+                                        <span class="business-cont-text text-danger" *ngIf="errorMap.get('clubName')!=null">{{errorMap.get('clubName')}}</span>
                                     </div>
                                 </div> 
                                 <div class="col-xs-12">
                                     <div class="form-group">
                                         <input type="text" [(ngModel)]="createTenant.clubAddress"  name="clubAddress" class="form-control dark_input height45px"
                                             placeholder="Club Address" />
-                                        <span class="text-danger" *ngIf="errorMap.get('clubAddress')!=null">{{errorMap.get('clubAddress')}}</span>
+                                        <span class="business-cont-text text-danger" *ngIf="errorMap.get('clubAddress')!=null">{{errorMap.get('clubAddress')}}</span>
                                     </div>
                                 </div>
                                
@@ -74,37 +71,16 @@
                                     <div class="form-group">
                                         <input type="text" [(ngModel)]="createTenant.clubContact"  name="clubContact" class="form-control dark_input height45px"
                                             placeholder="Club Phone Number" />
-                                        <span class="text-danger" *ngIf="errorMap.get('clubContact')!=null">{{errorMap.get('clubContact')}}</span>
+                                        <span class="business-cont-text text-danger" *ngIf="errorMap.get('clubContact')!=null">{{errorMap.get('clubContact')}}</span>
                                     </div>
                                 </div>
                                 <div class="col-xs-12">
                                     <div class="form-group">
                                         <input type="text" [(ngModel)]="createTenant.adminEmail"  name="adminEmail" class="form-control dark_input height45px"
                                             placeholder="Admin Email Address" />
-                                        <span class="text-danger" *ngIf="errorMap.get('adminEmail')!=null">{{errorMap.get('adminEmail')}}</span>
+                                        <span class="business-cont-text text-danger" *ngIf="errorMap.get('adminEmail')!=null">{{errorMap.get('adminEmail')}}</span>
                                     </div>
                                 </div>
-                                <!-- <div class="col-xs-12">
-                                    <div class="form-group">
-                                        <input type="text" [(ngModel)]="createTenant.pword"  name="adminEmail" class="form-control dark_input height45px"
-                                            placeholder="Password" />
-                                        <span class="text-danger" *ngIf="errorMap.get('pwd')!=null">{{errorMap.get('pwd')}} 
-                                                <span mdTooltip="The password must be in the following combination.  Minimum Seven characters with 1 number, 1 uppercase, 1 special character."
-                                                [mdTooltipPosition]="'above'">
-                                                <i class="fa fa-info-circle blink"></i>
-                                            </span>
-                                        </span>
-                                    </div>
-                                </div> -->
-                                
-
-                                <!-- <div class="col-xs-12">
-                                    <div class="form-group">
-                                        <input type="text" [(ngModel)]="createTenant.Cpword"  name="adminEmail" class="form-control dark_input height45px"
-                                            placeholder="Confirm Password" />
-                                        <span class="text-danger" *ngIf="errorMap.get('rpwd')!=null">{{errorMap.get('rpwd')}}</span>
-                                    </div>
-                                </div> -->
                             </div>
                             <div class="row">
                                 <div class="col-xs-12 mt25">
@@ -121,7 +97,7 @@
                                 <div class="form-group">
                                     <input type="text" [(ngModel)]="verfification.verificationCode"  name="verificationCode" class="form-control dark_input height45px"
                                         placeholder="Enter OTP" required/>
-                                        <span class="text-danger" *ngIf="errorMap.get('verificationCode')!=null">{{errorMap.get('verificationCode')}}</span>
+                                        <span class="business-cont-text text-danger" *ngIf="errorMap.get('verificationCode')!=null">{{errorMap.get('verificationCode')}}</span>
                                 </div>
                             </div>
                             <div class="row"  style="text-align: center">

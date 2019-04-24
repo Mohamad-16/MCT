@@ -180,7 +180,7 @@ export class CreateTenantComponent implements OnInit {
         || this.createTenant.clubContact == "") {
           this.errorMap.put("clubContact", 'Club Contact is Required');
         } else if(!contactRegex.test(this.createTenant.clubContact)) {
-          this.errorMap.put("clubContact", 'Contact number format +61 *** *** ***/0 *** *** ***');
+          this.errorMap.put("clubContact", 'Contact number format +61 *********/0 *********');
         } else {
           this.errorMap.remove("clubContact");
         }
@@ -219,7 +219,7 @@ export class CreateTenantComponent implements OnInit {
         || this.createTenant.adminContact == "") {
           this.errorMap.put("adminContact", 'Admin Contact is Required');
         } else if(!contactRegex.test(this.createTenant.adminContact)) {
-          this.errorMap.put("adminContact", 'Mobile number format should be +61 4** *** ***/0 4** *** ***');
+          this.errorMap.put("adminContact", 'Mobile number format should be +61 4********/0 4********');
         } else {
           this.errorMap.remove("adminContact");
         }
