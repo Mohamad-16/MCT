@@ -1,17 +1,17 @@
-import {Component,  ViewChild} from '@angular/core';
-import { Router,ActivatedRoute } from '@angular/router';
+import { Component, ViewChild } from '@angular/core';
+import { Router, ActivatedRoute } from '@angular/router';
 import * as moment from 'moment';
 import * as _ from 'underscore';
-import {CalendarComponent} from "ap-angular2-fullcalendar";
+import { CalendarComponent } from "ap-angular2-fullcalendar";
 import { CalenderService } from '../services/calenderService';
 import { SettingService } from '../services/settingService';
 import * as $ from 'jquery';
 
 
 @Component({
-    selector : 'calenderView',
-    templateUrl : './calenderView.html',
-    styleUrls : ['./calenderView.scss']
+    selector: 'calenderView',
+    templateUrl: './calenderView.html',
+    styleUrls: ['./calenderView.scss']
 })
 
 export class CalenderView {
@@ -19,179 +19,186 @@ export class CalenderView {
     calenderEvents = [];
     totalEvents = [];
     events: any;
-    tog : boolean = false;
-    calendarOptions : any;
-    calenderTitle : string;
-    btn_calenderViews : any;
-    calenderActiveView : string = 'month';
-    calenderFilterView : string = 'all';
-    categoryList : any;
-    filterQuery : any;
-    localFilterArr : any;
-    categoryfilter : any;
+    tog: boolean = false;
+    calendarOptions: any;
+    calenderTitle: string;
+    btn_calenderViews: any;
+    calenderActiveView: string = 'month';
+    calenderFilterView: string = 'all';
+    categoryList: any;
+    filterQuery: any;
+    localFilterArr: any;
+    categoryfilter: any;
     selectedValue: any;
-    param:any;
-    selectedCategory= '';
+    param: any;
+    selectedCategory: any = 'All';
     @ViewChild(CalendarComponent) myCalendar: CalendarComponent;
-    constructor(private SettingService:SettingService,private route: ActivatedRoute,private CalenderService:CalenderService, private router: Router){
-        var reqObj;
-        this.selectedCategory = localStorage.getItem('changeFilter');
-        this.route.params.subscribe(params =>
-            this.param = params.param);
-            console.log('para income',this.param);
-        if (this.param) {
-            this.calenderFilterView = this.param;
-                // this.CalenderService.
-                if(this.param == 'live') {
-                    reqObj = 
-                    {
-                        "filters": {
-                          "type": "VALUE",
-                          "valueFilters": [
-                            {
-                              "key": "publishFlag",
-                              "value": true
-                            }
-                          ]
-                        }
-                };
-                } else {
-                    reqObj = 
-                    {
-                        "filters": {
-                          "type": "VALUE",
-                          "valueFilters": [
-                            {
-                              "key": "publishFlag",
-                              "value": false
-                            }
-                          ]
-                        }
-                };  
-                }
-                if(localStorage.getItem('changeFilter')) {
-                    let obj =   {
-                        "key": "type._id",
-                        "value": localStorage.getItem('changeFilter')
-                    }
-                    console.log('value filtesr',reqObj.filters);
-                    reqObj.filters.valueFilters.push(obj);
-                }
-        } else {
-            this.calenderFilterView = 'all';
-
-            reqObj = 
-            {
-                "filters": {
-                  "type": "RANGE",
-                  "rangeFilter": [
-                    {
-                      "key": "activeDates",
-                      "value": {
-                        // "from": moment(2000-1-1).format('YYYY-MM-DD')+'T00:00:00.000Z',
-                        // "to":  moment().format('YYYY-MM-DD')+'T00:00:00.000Z'
-                      }
-                    }
-                  ]
-                }
-        };       
-        if(localStorage.getItem('changeFilter')) {
-            let obj =   {
-                "key": "type._id",
-                "value": localStorage.getItem('changeFilter')
-            }
-            console.log('value filtesr',reqObj.filters);
-            reqObj.filters.type = "BOTH";
-            reqObj.filters['valueFilters'] = [];
-            reqObj.filters.valueFilters.push(obj);
-        }   
-    }
-     
-        this.getCalenderList(reqObj);
+    constructor(private SettingService: SettingService, private route: ActivatedRoute, private CalenderService: CalenderService, private router: Router) {
+        this.onInit()
         this.SettingService.getCalenderSetting().subscribe(
-            data=>{
+            data => {
                 this.categoryList = [];
-                console.log('gettting response date',data.result);
+                console.log('gettting response date', data.result);
                 data.result.forEach(element => {
-                    let obj ={
-                        label:element.name,
-                        id:element.id
+                    let obj = {
+                        label: element.name,
+                        id: element.id
                     }
                     this.categoryList.push(obj);
 
                 });
-             },err=>{
+            }, err => {
 
-           })
+            })
     }
 
-    formCalData(dateEvent, element,type) {        
-        let sTime = 0+element.timeFrom.split(' ')[0].slice(-4)+':00';
-        let eTime = 0+element.timeTo.split(' ')[0].slice(-4)+':00';
-        
+    onInit() {
+        this.showCalenderPage = false;
+        var reqObj;
+        if (localStorage.getItem('changeFilter')) {
+            this.selectedCategory = localStorage.getItem('changeFilter');
+        }
+        this.route.params.subscribe(params =>
+            this.param = params.param);
+        console.log('para income', this.param);
+        if (this.param) {
+            this.calenderFilterView = this.param;
+            // this.CalenderService.
+            if (this.param == 'live') {
+                reqObj =
+                    {
+                        "filters": {
+                            "type": "VALUE",
+                            "valueFilters": [
+                                {
+                                    "key": "publishFlag",
+                                    "value": true
+                                }
+                            ]
+                        }
+                    };
+            } else {
+                reqObj =
+                    {
+                        "filters": {
+                            "type": "VALUE",
+                            "valueFilters": [
+                                {
+                                    "key": "publishFlag",
+                                    "value": false
+                                }
+                            ]
+                        }
+                    };
+            }
+            if (localStorage.getItem('changeFilter')) {
+                let obj = {
+                    "key": "type._id",
+                    "value": localStorage.getItem('changeFilter')
+                }
+                console.log('value filtesr', reqObj.filters);
+                reqObj.filters.valueFilters.push(obj);
+            }
+        } else {
+            this.calenderFilterView = 'all';
+
+            reqObj =
+                {
+                    "filters": {
+                        "type": "RANGE",
+                        "rangeFilter": [
+                            {
+                                "key": "activeDates",
+                                "value": {
+                                    // "from": moment(2000-1-1).format('YYYY-MM-DD')+'T00:00:00.000Z',
+                                    // "to":  moment().format('YYYY-MM-DD')+'T00:00:00.000Z'
+                                }
+                            }
+                        ]
+                    }
+                };
+            if (localStorage.getItem('changeFilter')) {
+                let obj = {
+                    "key": "type._id",
+                    "value": localStorage.getItem('changeFilter')
+                }
+                console.log('value filtesr', reqObj.filters);
+                reqObj.filters.type = "BOTH";
+                reqObj.filters['valueFilters'] = [];
+                reqObj.filters.valueFilters.push(obj);
+            }
+        }
+        this.getCalenderList(reqObj);
+    }
+
+    formCalData(dateEvent, element, type) {
+        let sTime = 0 + element.timeFrom.split(' ')[0].slice(-4) + ':00';
+        let eTime = 0 + element.timeTo.split(' ')[0].slice(-4) + ':00';
+
         let reqObj = {
-            title:type? `Cancelled`+`-`+ element.tittle: element.tittle,
-            start: element.timeFrom.split(' ')[1]=="PM"? moment(moment(new Date(dateEvent)).format('YYYY-MM-DD')+'T'+sTime).add(12, 'hours'): moment(moment(new Date(dateEvent)).format('YYYY-MM-DD')+'T'+sTime),
-            end:element.timeFrom.split(' ')[1]=="PM"? moment(moment(new Date(dateEvent)).format('YYYY-MM-DD')+'T'+eTime).add(12, 'hours'): moment(moment(new Date(dateEvent)).format('YYYY-MM-DD')+'T'+eTime),
-            id:element._id,
+            title: type ? `Cancelled` + `-` + element.tittle : element.tittle,
+            start: element.timeFrom.split(' ')[1] == "PM" ? moment(moment(new Date(dateEvent)).format('YYYY-MM-DD') + 'T' + sTime).add(12, 'hours') : moment(moment(new Date(dateEvent)).format('YYYY-MM-DD') + 'T' + sTime),
+            end: element.timeFrom.split(' ')[1] == "PM" ? moment(moment(new Date(dateEvent)).format('YYYY-MM-DD') + 'T' + eTime).add(12, 'hours') : moment(moment(new Date(dateEvent)).format('YYYY-MM-DD') + 'T' + eTime),
+            id: element._id,
             type: element.type[0].name,
             color: element.type[0].colorCoede
-            };
-            
+        };
+
         this.calenderEvents.push(reqObj);
         this.totalEvents.push(element);
     };
     callCategoryFilter(event) {
-        console.log('event trigger heere',event);
-        if(event.target.value != 'All') {
-            localStorage.setItem('changeFilter',event.target.value);
+        console.log('event trigger heere', event);
+        if (event.target.value != 'All') {
+            localStorage.setItem('changeFilter', event.target.value);
         } else {
             localStorage.removeItem('changeFilter');
         }
-        if( this.param == 'undefined' || this.param == undefined){
+        if (this.param == 'undefined' || this.param == undefined) {
             this.router.navigate(['Calendar']);
-           } else if(this.param =='live') {
-            this.router.navigate(['Calendarlive/'+this.param]);
-           } else {
-            this.router.navigate(['Calendardraft/'+this.param]);
-           } 
-           location.reload();
+        } else if (this.param == 'live') {
+            this.router.navigate(['Calendarlive/' + this.param]);
+        } else {
+            this.router.navigate(['Calendardraft/' + this.param]);
+        }
+        this.onInit()
+        //location.reload();
     }
     getCalenderList(reqObj) {
         this.calenderEvents = [];
         this.totalEvents = [];
         this.CalenderService.getCalenderList(reqObj).subscribe(
-            data=>{
+            data => {
                 let increaseCount = 0;
-                console.log('final datas',data);
-                if(data['result'].length == 0) {
-                    this.showCalenderPage = true;   
+                console.log('final datas', data);
+                if (data['result'].length == 0) {
+                    this.showCalenderPage = true;
                 }
-                data['result'].forEach((element,item,array) => {
+                data['result'].forEach((element, item, array) => {
                     element.activeDates.forEach(dateEvent => {
-                        increaseCount++;                                                
+                        increaseCount++;
                         if (element.cancellationDate && moment(dateEvent).isSameOrBefore(element.cancellationDate)) {
-                            this.formCalData(dateEvent, element,true)
+                            this.formCalData(dateEvent, element, true)
                         } else {
-                            this.formCalData(dateEvent, element,false)
+                            this.formCalData(dateEvent, element, false)
                         }
-                        if(array.length == increaseCount) {
-                            this.showCalenderPage = true;   
+                        if (array.length == increaseCount) {
+                            this.showCalenderPage = true;
                         }
                     });
-                  
+
                 });
             },
-            err=>{
+            err => {
                 this.showCalenderPage = true;
             }
         );
     }
-    ngAfterContentInit(){
-        setTimeout(()=>{
+    ngAfterContentInit() {
+        setTimeout(() => {
             $('.mat-list-item').removeClass('open');  // remoce active class
             $('.Calendar_state').addClass('open');// add open class
-        },100)
+        }, 100)
         // this.categoryList = [
         //     { label : 'All' , id : ''},
         //     { label : 'Teams', id: 'teams'},
@@ -202,27 +209,27 @@ export class CalenderView {
         // ];
         this.localFilterArr = [];
         this.categoryfilter = '';
-      //  this.localFilterArr['category'] = '';
+        //  this.localFilterArr['category'] = '';
         this.filterQuery = {};
- 
-            this.calendarOptions = {
-                // height: '100px',
-                fixedWeekCount : false,
-                defaultDate: moment().format('YYYY-MM-DD'),
-                editable: false,
-                eventLimit: 5, // allow "more" link when too many events
-                // header: false,
-                header: true,
-                events: this.calenderEvents,
-                /* when ever click any call the calenderEventClick function */
-                eventClick : ((eve)=>{
-                    this.calenderEventClick(eve);
+
+        this.calendarOptions = {
+            // height: '100px',
+            fixedWeekCount: false,
+            defaultDate: moment().format('YYYY-MM-DD'),
+            editable: false,
+            eventLimit: 5, // allow "more" link when too many events
+            // header: false,
+            header: true,
+            events: this.calenderEvents,
+            /* when ever click any call the calenderEventClick function */
+            eventClick: ((eve) => {
+                this.calenderEventClick(eve);
             })
-            };
-            this.tog = true;
-            this.calenderTitle = moment(new Date()).format('MMMM YY');
-            this.colorSettingEvent();
-      
+        };
+        this.tog = true;
+        this.calenderTitle = moment(new Date()).format('MMMM YY');
+        this.colorSettingEvent();
+
         /* event of the calender data */
         // this.calendarOptions['events'] = [
         //     {
@@ -233,24 +240,25 @@ export class CalenderView {
         //         type: "teams"
         //     }
         // ];
-        
+
     }
+    
     colorSettingEvent(): void {
         console.log(this.calendarOptions['events']);
-        for(var i = 0 ;i < this.calendarOptions['events'].length; i++){
-            if(this.calendarOptions['events'][i].type == 'teams'){
+        for (var i = 0; i < this.calendarOptions['events'].length; i++) {
+            if (this.calendarOptions['events'][i].type == 'teams') {
                 this.calendarOptions['events'][i].backgroundColor = this.calendarOptions['events'][i].color;
-            }else if(this.calendarOptions['events'][i].type == 'class') {
+            } else if (this.calendarOptions['events'][i].type == 'class') {
                 this.calendarOptions['events'][i].backgroundColor = this.calendarOptions['events'][i].color;
-            }else if(this.calendarOptions['events'][i].type == 'competition'){
+            } else if (this.calendarOptions['events'][i].type == 'competition') {
                 this.calendarOptions['events'][i].backgroundColor = this.calendarOptions['events'][i].color;
-            }else if(this.calendarOptions['events'][i].type == 'competition'){
+            } else if (this.calendarOptions['events'][i].type == 'competition') {
                 this.calendarOptions['events'][i].backgroundColor = this.calendarOptions['events'][i].color;
             }
 
         }
     }
-    ngAfterViewInit(){
+    ngAfterViewInit() {
         this.setScroll();
     }
 
@@ -258,21 +266,21 @@ export class CalenderView {
         This function used for set scroll for calender view
         It's in set .fc-view-container to set css properties
      */
-    setScroll(){
-        setTimeout(()=>{
+    setScroll() {
+        setTimeout(() => {
             $('.fc-view-container').css({
                 'overflow-y': 'hidden',
                 // 'height': 'calc(100vh - 200px)',
                 'border-radius': '10px'
             })
-        },100);
+        }, 100);
     }
     scrollFunction(value): void {
-        if(value == 'enter'){
+        if (value == 'enter') {
             $('.fc-view-container').css({
                 'overflow-y': 'hidden'
             })
-        }else{
+        } else {
             $('.fc-view-container').css({
                 'overflow-y': 'hidden'
             })
@@ -280,70 +288,69 @@ export class CalenderView {
 
     }
 
-        /* click function - buttons(Day, Week, Month, Agenda)
-        it calls setScroll() function
-        and it set the view of the calender based on selecting button
-         */
-       changeCalendarView(view) {
-        //    this.setScroll();
-           this.calenderActiveView = view;
-           this.myCalendar.fullCalendar('changeView', view);
-           this.getTile();
-       }
+    /* click function - buttons(Day, Week, Month, Agenda)
+    it calls setScroll() function
+    and it set the view of the calender based on selecting button
+     */
+    changeCalendarView(view) {
+        this.calenderActiveView = view;
+        this.myCalendar.fullCalendar('changeView', view);
+        this.getTile();
+    }
     /*this function is set value title, calender date view,
       change next month, previous month nad call the getTitle().
       This function fired at <,> ,Today button clicking time
      */
-       nextPrevfunc(view){
-           if(view != 'today'){
-               this.calenderActiveView = view;
-           }
-           this.setScroll();
-           this.myCalendar.fullCalendar( view );
-           this.getTile();
-       }
+    nextPrevfunc(view) {
+        // if (view != 'today') {
+        //     this.calenderActiveView = view;
+        // }
+        this.setScroll();
+        this.myCalendar.fullCalendar(view);
+        this.getTile();
+    }
 
-       getTile(){
-           var titleObj = this.myCalendar.fullCalendar( 'getView');
-           this.calenderTitle = titleObj['title'];
-       }
-        /*
-            This function is fired at click the button all, live, draft
-         */
-       changeFilter(param){
-           console.log(param);
-           this.calenderFilterView = param;
-           if(param =='all'){
+    getTile() {
+        var titleObj = this.myCalendar.fullCalendar('getView');
+        this.calenderTitle = titleObj['title'];
+    }
+    /*
+        This function is fired at click the button all, live, draft
+     */
+    changeFilter(param) {
+        console.log(param);
+        this.calenderFilterView = param;
+        if (param == 'all') {
             this.router.navigate(['Calendar']);
-           } else if(param =='live') {
-            this.router.navigate(['Calendarlive/'+param]);
-           } else {
-            this.router.navigate(['Calendardraft/'+param]);
-           }
+        } else if (param == 'live') {
+            this.router.navigate(['Calendarlive/' + param]);
+        } else {
+            this.router.navigate(['Calendardraft/' + param]);
+        }
         //    location.reload();
-       }
+    }
 
-    newEvent(){
+    newEvent() {
 
     }
     /*
         when ever any calender in event it navigate to event_details page
         in this pass the id this page to event details page
      */
-    calenderEventClick(data){
-        console.log('data obj',data);
-        console.log('data' , this.totalEvents);
-        let selObj = _.findWhere(this.totalEvents,{_id:data.id});
-        console.log('select obj' , selObj);
+    calenderEventClick(data) {
+        console.log('data obj', data);
+        console.log('data', this.totalEvents);
+        let selObj = _.findWhere(this.totalEvents, { _id: data.id });
+        console.log('select obj', selObj);
 
         delete data.source;
-    // console.log('cccc',check);
-          var myObj = new Object(); 
+        // console.log('cccc',check);
+        var myObj = new Object();
         data.reference = myObj
-        localStorage.setItem('currentEventData',JSON.stringify(selObj));
+        localStorage.setItem('currentEventData', JSON.stringify(selObj));
         // var strDate = data.start._i.toString().replace(/-/g,'');
         // var endDate = data.start._i.toString().replace(/-/g,'')
-        this.router.navigate(['eventDetail/'+data.id]);
+        this.router.navigate(['eventDetail/' + data.id]);
     }
     onCalendarInit(initialized: boolean) {
         console.log('Calendar initialized');

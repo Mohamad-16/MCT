@@ -32,11 +32,11 @@
                     </span>
                 </div>
                 <div class="dis-inline clr-fff font-13 pr15">
-                    <span class="width120px pr10">Categories</span>
+                    <span class="width120px pr10">Categories</span>{{selectedCat}}
                     <select [(ngModel)]="selectedCategory" name="selectedCategory"
                         class="form-control dis-inline width120px" (change)="callCategoryFilter($event)">
 
-                        <option [selected]="selectedCategory == ''">All</option>
+                        <option [selected]="selectedCategory == 'All'">All</option>
                         <option *ngFor="let list of categoryList" [value]="list.id">
                             {{list.label}}
                         </option>
@@ -62,8 +62,6 @@
     </div>
 
     <div class="row mlr0 mb15">
-        <!-- {{calendarOptions|json}} -->
-
         <div class="col-md-12 ">
 
             <angular2-fullcalendar [options]="calendarOptions" (initialized)="onCalendarInit($event)">
