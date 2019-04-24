@@ -10,6 +10,7 @@ import { MESSAGES } from "../services/messages/messages.services";
 import { MapService } from '../services/errMapServices/errMapService';
 import * as _ from 'underscore';
 import { NewTeamModel } from '../shared/newTeam/newTeamDialouge';
+import { NewlocationModel } from '../shared/dialouges/new_location/newLocationDialogue';
 import { AddAthleteModel } from '../shared/addAthlete/addAthleteDialouge';
 import { AddCoachModel } from '../shared/addCoach/addCoachDialouge';
 import { FileReaderEvent } from "../interface/fileReader.interface";
@@ -76,10 +77,22 @@ export class Event_newComponent {
     editData = '';
     isCancelled: boolean = false;
     canPublish: boolean = false;
+    selectedLocListArr: any = [];
     @ViewChild(NewTeamModel) newTeamModel: NewTeamModel;
+    @ViewChild(NewlocationModel) newLocationModel: NewlocationModel;
     @ViewChild(AddAthleteModel) newAthleteModel: AddAthleteModel;
     @ViewChild(AddCoachModel) newCoachModel: AddCoachModel;
-    constructor(public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private CalenderService: CalenderService, private SettingService: SettingService, private location: Location, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar) {
+    constructor(
+        public toastr: ToastsManager, 
+        public ErrorshowService: ErrorshowService, 
+        private CalenderService: CalenderService, 
+        private SettingService: SettingService, 
+        private location: Location, 
+        private router: Router, 
+        private route: ActivatedRoute, 
+        public snackBar: MdSnackBar,
+        // private newlocationModel: NewlocationModel
+        ) {
         //console.log(moment().format('LT') );
 
         this.editLoader = true;
@@ -276,7 +289,7 @@ export class Event_newComponent {
         this.coverImg = '';
 
 
-        this.myaccord_status = [false, false, false];
+        this.myaccord_status = [false, false, false, false];
         // this.subTypes = {
         //     "class": [
         //         { "name": "Tumbling" },
@@ -302,6 +315,8 @@ export class Event_newComponent {
         //     ]
         // }
         // this.subTypesValue = this.subTypes['team']
+        // console.log('this.newLocationModel', this. newTeamModel, this.newlocationModel);
+
     }
     /*  modified Hareesh */
     showPicker = false;
@@ -369,7 +384,6 @@ export class Event_newComponent {
             }
         }
         this.list_floor = this.list_location[index].floors;
-        console.log
         // this.list_location = this.list_location;
     }
     addLocation(list, index) {
@@ -378,10 +392,15 @@ export class Event_newComponent {
         console.log('loaction ids indx', indx);
         if (indx != -1) {
             this.locationIds.splice(indx, 1);
+            this.selectedLocListArr.splice(this.selectedLocListArr.findIndex(data => data.id == list.id), 1);
+            console.log('this.list_location[index].floors', this.list_location[index].floors);
+            
+            this.list_location[index].floors.forEach(floor => this.list_floor.splice(this.list_floor.findIndex(data => data.id=floor.id), 1))
         } else {
             this.locationIds.push(list.id);
+            this.list_floor = this.list_floor.concat(this.list_location[index].floors);
+            this.selectedLocListArr.push(list)
         }
-        this.list_floor = this.list_location[index].floors;
     }
     addFloor(list) {
         console.log('floor list', list);
@@ -513,6 +532,10 @@ export class Event_newComponent {
         e.stopPropagation();
         this.newTeamModel.openExportModel();
     }
+    accord_addLocation(e) {
+        e.stopPropagation();    
+        this.newLocationModel.openExportModel();
+    }
     accord_addAthlete(e) {
         e.stopPropagation();
         this.newAthleteModel.openExportModel()
@@ -541,6 +564,10 @@ export class Event_newComponent {
             this.eventData.staffs.push(element);
         });
         this.onChangeValue();
+    }
+
+    addNewLocation(res) {        
+        this.eventData.athletLocations = res;
     }
 
     accordd_remoTeam(indx) {

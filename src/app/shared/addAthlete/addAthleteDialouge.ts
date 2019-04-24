@@ -98,10 +98,12 @@ export class AddAthleteModelDialoueComponet {
     filteredOptions: any;
     test: '';
     addLocFilter: any = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
+    
     locFilter: any = {
         "key": "prefLocationId._id",
         "value": localStorage.getItem("locationName")
     };
+    locationsFilter: any = false;
     selectedLocation: any;
     selectedAthletes: any = [];
     oldSelectedAthletes: any = [];
@@ -109,10 +111,25 @@ export class AddAthleteModelDialoueComponet {
 
     constructor(public dialogRef: MdDialogRef<AddAthleteModelDialoueComponet>, private _sanitizer: DomSanitizer,
         public snackBar: MdSnackBar, public SettingService: SettingService) {
-            let parentData = this.dialogRef._containerInstance.dialogConfig.data;
-            this.locFilter.value = parentData.selectedLocation;
+
+            let parentData = this.dialogRef._containerInstance.dialogConfig.data; 
+            console.log('location', parentData.selectedLocation);
+           
+            if (parentData.selectedLocation && parentData.selectedLocation.length>0) {
+                this.locationsFilter = [];
+                this.addLocFilter = false;
+                parentData.selectedLocation.forEach(locId => {
+                    if (locId) {
+                        this.locationsFilter.push(
+                            {
+                                "key": "prefLocationId._id",
+                                "value": locId
+                        }
+                        );
+                    }
+                });
+            }
             this.selectedAthletes = _.isArray(parentData.selectedAthletes)? parentData.selectedAthletes: [];
-            console.log('this.selectedAthletes', this.selectedAthletes, this.oldSelectedAthletes);
             this.filteredOptions = this.myControl.valueChanges
             .startWith(null)
             .map(user => user && typeof user === 'object' ? user.firstName : user)
@@ -299,6 +316,9 @@ export class AddAthleteModelDialoueComponet {
         }
         if (this.addLocFilter) {
             obj.filters.valueFilters.push(this.locFilter)
+        }
+        if (this.locationsFilter && this.locationsFilter.length>0) {
+            obj.filters.valueFilters = obj.filters.valueFilters.concat(this.locationsFilter);
         }
         this.SettingService.getAtheletList(obj).subscribe(
             data => {
