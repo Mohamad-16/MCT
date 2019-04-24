@@ -102,6 +102,8 @@ export class AddCoachModelDialoueComponet {
     selectedLocation: any;
     selectedCoaches: any = [];
     oldSelectedCoaches: any = [];
+    locationsFilter: any = false;
+
     //******************************************
 
     constructor(public dialogRef: MdDialogRef <AddCoachModelDialoueComponet> , private _sanitizer: DomSanitizer,
@@ -109,7 +111,22 @@ export class AddCoachModelDialoueComponet {
         let parentData = this.dialogRef._containerInstance.dialogConfig.data;
         console.log('parentData', parentData);
         
-        this.locFilter.value = parentData.selectedLocation;
+        console.log('location', parentData.selectedLocation);
+           
+            if (parentData.selectedLocation && parentData.selectedLocation.length>0) {
+                this.locationsFilter = [];
+                this.addLocFilter = false;
+                parentData.selectedLocation.forEach(locId => {
+                    if (locId) {
+                        this.locationsFilter.push(
+                            {
+                                "key": "prefLocationId._id",
+                                "value": locId
+                        }
+                        );
+                    }
+                });
+            }
         this.selectedCoaches = _.isArray(parentData.selectedCoaches)? parentData.selectedCoaches: [];
         //this.data = this.selectedCoaches;
         this.filteredOptions = this.myControl.valueChanges
@@ -279,6 +296,9 @@ export class AddCoachModelDialoueComponet {
           }
           if (this.addLocFilter) {
             obj.filters.valueFilters.push(this.locFilter)
+        }
+        if (this.locationsFilter && this.locationsFilter.length>0) {
+            obj.filters.valueFilters = obj.filters.valueFilters.concat(this.locationsFilter);
         }
         this.SettingService.getAtheletList(obj).subscribe(
             data=>{
