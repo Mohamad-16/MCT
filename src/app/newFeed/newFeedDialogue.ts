@@ -68,7 +68,7 @@ export class NewFeedComponent {
 
     model: string = 'Write your description here.'
     apiLoader = false;
-    feedOn: string = 'team';
+    feedOn: string = '';
     listArr: any = [];
     alreadySelectedItems: any;
     urlArr: any;
@@ -116,7 +116,7 @@ export class NewFeedComponent {
         this.emptyCheck = false;
         console.log('onChnageFeedOn', this.feedOn);
         this.newFeedData.feedOn = this.feedOn;
-        if (this.feedOn != 'coach') {
+        if (this.feedOn != 'staff') {
             this.getListArr();
         }
     }
