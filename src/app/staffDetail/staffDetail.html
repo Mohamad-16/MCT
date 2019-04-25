@@ -2,25 +2,27 @@
     <div class="row mlr15 mt15">
         <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3" (click)="backFun()">Back</button>
     </div>
-    <div class="row pad15 col-md-12" >
+    <div class="row pad15 col-md-12">
         <div class=" plr0 athletedetailContainerr brdr-rds-top-10">
             <div class="row mlr0 athletedetailHeader pad15 brdr-rds-top-10">
                 <div class="col-md-4 plr0 left-panel">
                     <ul class="li-inline plr0 mb0 pos-rel top5">
-                        <li class="athlete-label font-w-500 font-15 clr-blck-opcty7 font-color-ffffff">{{headerLabel}} :  {{staffDetail?.id}}</li>
+                        <li class="athlete-label font-w-500 font-15 clr-blck-opcty7 font-color-ffffff">{{headerLabel}} :
+                            {{staffDetail?.id}}</li>
                         <li class="danger-clr font-w-500 font-13 pl10" *ngIf="!staffDetail.isRegisterd">
                             <!--<span class="miconstatusInactive"></span>-->
                             <span>
-                                    <img class="vAlign-top" src="../../assets/cheerTribeImages/inactive1.png">
-                                </span>
+                                <img class="vAlign-top" src="../../assets/cheerTribeImages/inactive1.png">
+                            </span>
                             <!--pos-rel top2-->
                             <span class="font-w-500 font-color-ffffff">Unverified</span>
                         </li>
                         <li class="active-clr font-w-500 font-13 pl10" *ngIf="staffDetail.isRegisterd">
                             <!-- <span class="miconstatusActive "></span>-->
                             <span>
-                                    <img class="vAlign-top bg-col-ffffff" src="../../assets/cheerTribeImages/statusActive.png">
-                                </span>
+                                <img class="vAlign-top bg-col-ffffff"
+                                    src="../../assets/cheerTribeImages/statusActive.png">
+                            </span>
                             <span class="font-w-500 font-color-ffffff">Verified</span>
                         </li>
                     </ul>
@@ -35,7 +37,7 @@
                         </li>
                         <li *ngIf="!staffDetail.isRegisterd">
                             <confirmDelete (emitFun)="changeStatusFalse($event)">
-                                <button class="btn-reject font-13 " >Reject</button>
+                                <button class="btn-reject font-13 ">Reject</button>
                             </confirmDelete>
                         </li>
                         <li *ngIf="!staffDetail.isRegisterd">
@@ -50,10 +52,13 @@
                             </generateBtn>
                         </li>
                         <li *ngIf="staffDetail.isRegisterd">
-                            <button class="btn-cancel font-13 clr-000" >Cancel</button>
+                            <button class="btn-cancel font-13 clr-000">Cancel</button>
                         </li>
                         <li *ngIf="staffDetail.isRegisterd">
-                            <button class="btn-save font-13" >Save</button>
+                            <confirmDelete (emitFun)="upadateBasicInfo($event, staffDetail)" [arrIndex]="cIndex+1"
+                                *ngIf="!isNewDoc">
+                                <button class="btn-approve font-13">Save</button>
+                            </confirmDelete>
                         </li>
                     </ul>
                 </div>
@@ -63,27 +68,32 @@
                     <div class="row mlr0 pad20 brdr-btm-ccc-1">
                         <div class="col-md-12 plr0">
                             <div class="row">
-                                    <div class="col-xs-1">
-                                            <div class="form-group" style="text-align: center;height: 50px;">
-                                                    <img  [src]="getImageUrl(staffDetail?.profilePicId)"  onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'" style="text-align: center;height: 50px;border-radius: 50%">
-                                                </div>
-                                        </div>
+                                <div class="col-xs-1">
+                                    <div class="form-group" style="text-align: center;height: 50px;">
+                                        <img [src]="getImageUrl(staffDetail?.profilePicId)"
+                                            onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'"
+                                            style="text-align: center;height: 50px;border-radius: 50%">
+                                    </div>
+                                </div>
                                 <div class="col-xs-2">
                                     <div class="form-group">
                                         <label>First Name</label>
-                                        <input type="text" [(ngModel)]="staffDetail.firstName"  class="form-control dark_input" (change)="onChangeValue()"/>
+                                        <input type="text" [(ngModel)]="staffDetail.firstName"
+                                            class="form-control dark_input" (change)="onChangeValue()" />
                                     </div>
                                 </div>
                                 <div class="col-xs-2">
                                     <div class="form-group">
                                         <label>Last Name</label>
-                                        <input type="text" [(ngModel)]="staffDetail.lastName"   class="form-control dark_input" (change)="onChangeValue()"/>
+                                        <input type="text" [(ngModel)]="staffDetail.lastName"
+                                            class="form-control dark_input" (change)="onChangeValue()" />
                                     </div>
                                 </div>
                                 <div class="col-xs-2">
                                     <div class="form-group">
                                         <label>Sex</label>
-                                        <select class="form-control" [(ngModel)]="staffDetail.gender" (change)="onChangeValue()">
+                                        <select class="form-control" [(ngModel)]="staffDetail.gender"
+                                            (change)="onChangeValue()">
                                             <option value="MALE">Male</option>
                                             <option value="FEMALE">Female</option>
                                         </select>
@@ -102,7 +112,8 @@
                                 <div class="col-xs-2">
                                     <div class="form-group">
                                         <label>Staff / Receptionist</label>
-                                        <select class="form-control" [(ngModel)]="coachOrRecp" (change)="onChangeValue()">
+                                        <select class="form-control" [(ngModel)]="coachOrRecp"
+                                            (change)="onChangeValue()">
                                             <option value="coach">Staff</option>
                                             <option value="receptionist">Receptionist</option>
                                         </select>
@@ -111,7 +122,8 @@
                                 <div class="col-xs-2" *ngIf="param.type == 'Coach' || param.type == 'coach'">
                                     <div class="form-group">
                                         <label>Type</label>
-                                        <select class="form-control" [(ngModel)]="coachLevel" (change)="onChangeValue()">
+                                        <select class="form-control" [(ngModel)]="coachLevel"
+                                            (change)="onChangeValue()">
                                             <option value="coach">Staff</option>
                                             <option value="seniourCoach">senior Staff</option>
                                         </select>
@@ -124,7 +136,8 @@
                                 <div class="col-xs-2">
                                     <div class="form-group">
                                         <label>Contact</label>
-                                        <input type="text" [(ngModel)]="staffDetail.contact"   class="form-control dark_input" (change)="onChangeValue()"/>
+                                        <input type="text" [(ngModel)]="staffDetail.contact"
+                                            class="form-control dark_input" (change)="onChangeValue()" />
                                     </div>
                                 </div>
                                 <div class="col-xs-2">
@@ -132,21 +145,24 @@
                                         <label class=" pull-left">DOB</label>
                                         <br>
                                         <div class="dtePickAndIcon">
-                                            <material-datepicker [(date)]="dte_dob" [dateFormat]="'MM-DD-YYYY'" (change)="calculateAge();" [placeholder] = "''" ></material-datepicker>
-                                           <!-- <span class="miconcalender1 datePickerIcon"></span>-->
+                                            <material-datepicker [(date)]="dte_dob" [dateFormat]="'MM-DD-YYYY'"
+                                                (change)="calculateAge();" [placeholder]="''"></material-datepicker>
+                                            <!-- <span class="miconcalender1 datePickerIcon"></span>-->
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col-xs-2">
                                     <div class="form-group">
                                         <label>Age</label>
-                                        <input type="text" [(ngModel)]="staffDetail.age"   class="form-control dark_input" (change)="onChangeValue()"/>
+                                        <input type="text" [(ngModel)]="staffDetail.age" class="form-control dark_input"
+                                            (change)="onChangeValue()" />
                                     </div>
                                 </div>
                                 <div class="col-xs-2">
                                     <div class="form-group">
                                         <label> Email ID</label>
-                                        <input type="text" [(ngModel)]="staffDetail.email"   class="form-control dark_input" (change)="onChangeValue()"/>
+                                        <input type="text" [(ngModel)]="staffDetail.email"
+                                            class="form-control dark_input" (change)="onChangeValue()" />
                                     </div>
                                 </div>
                             </div>
@@ -158,19 +174,21 @@
                                 <div class="col-xs-12 ">
                                     <p class="cus-label">Mapped Location</p>
                                     <div class="form-group mapedLocation">
-                                <span class="tagText" *ngFor="let lList of staffDetail.prefLocationId; let i = index">
-                                    {{lList.name}}
-                                    <span class="close-icon cursorPt pl10" (click)="removeLocation(i,lList.id)">
-                                        <i class="miconcloseX" aria-hidden="true"></i>
-                                    </span>
-                                </span>
+                                        <span class="tagText"
+                                            *ngFor="let lList of staffDetail.prefLocationId; let i = index">
+                                            {{lList.name}}
+                                            <span class="close-icon cursorPt pl10" (click)="removeLocation(i,lList.id)">
+                                                <i class="miconcloseX" aria-hidden="true"></i>
+                                            </span>
+                                        </span>
                                         <!--
                                                                                 <span class="tagText" *ngIf="staffDetail.prefLocationId.length == 0">No location mapped.</span>
                                         -->
-                                        <new_location_c [selectedLocation]="staffDetail.prefLocationId" (emitfun)="updateLocation($event ,res)">
-                                               <span class=" pl10 clr-primary font-13 cursorPt newLocation">
-                                   + New Location
-                               </span>
+                                        <new_location_c [selectedLocation]="staffDetail.prefLocationId"
+                                            (emitfun)="updateLocation($event ,res)">
+                                            <!-- <span class=" pl10 clr-primary font-13 cursorPt newLocation">
+                                                + New Location
+                                            </span> -->
                                         </new_location_c>
 
                                     </div>
@@ -183,57 +201,67 @@
                                 <div class="col-xs-12 ">
                                     <p class="cus-label">Employment Documents</p>
                                     <div class="form-group mapedLocation">
-                                    <div class="row mappedFiles pad4" *ngFor="let list of contractFiles;let myindex = index">
-                                        <div class="col-md-5">
-                                            <img class="width30px" src="../../assets/svgIcons/fileIcon.svg">
-                                            <span class="width30px hidden-content-letter">{{list}}</span>
-                                        </div>
-                                        <div class="col-md-6">
+                                        <div class="row mappedFiles pad4">
+                                            <div class="col-md-5">
+                                                <div *ngFor="let list of staffDetail.WCCImageIds;let myindex = index">
+                                                    WCCImage
+                                                    <!-- <img class="width40px" *ngIf="list" [src]="getImageUrl(list)"> -->
+                                                </div>
+                                                <div
+                                                    *ngFor="let list of staffDetail.FirstAidImageIds;let myindex = index">
+                                                    First Aid Image
+                                                    <!-- <img class="width40px" *ngIf="list" [src]="getImageUrl(list)"> -->
+                                                </div>
+                                                <!-- <span class="width30px hidden-content-letter">{{list}}</span> -->
+                                            </div>
+                                            <!-- <div class="col-md-6">
                                             <div class="form-group datepicker-component height15px">
                                                 <label class=" pull-left pr10">Valid till</label>
                                                 <div class="dtePickAndIcon">
                                                     <material-datepicker [(date)]="dte_dob" [dateFormat]="'MM-DD-YYYY'" (onSelect)="calculateAge();" [placeholder] = "''" ></material-datepicker>
-                                                   <!-- <span class="miconcalender1 datePickerIcon rit-50"></span>-->
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="col-md-1">
                                             <span class="micondelete cursorPt opacity-5" (click)="deleteContarctfile(myindex,list)"></span>
+                                        </div> -->
                                         </div>
-                                    </div>
-                                    <div *ngIf="contractFiles.length == 0" class="font-13">
-                                        No Document Available.
-                                    </div>
-                                 <span class="dis-block">
+                                        <div *ngIf="staffAttachments.length == 0" class="font-13">
+                                            No Attachments Available.
+                                        </div>
+                                        <!-- <span class="dis-block">
                                        <fileUpload1 (emitfun)="fileUpload1($event ,res)">
                                                <span class=" pl10 clr-primary font-13 cursorPt newLocation">
                                    + New Upload
                                </span>
                                         </fileUpload1>
-                                 </span>
+                                 </span> -->
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    </div>
-                        <!--*ngIf="param.type == 'Coach' || param.type == 'coach'"-->
-                    <div class="row mlr0 ptb20 brdr-btm-ccc-1" *ngIf="headerLabel == 'Coach ID'" >
+                    <!--*ngIf="param.type == 'Coach' || param.type == 'coach'"-->
+                    <div class="row mlr0 ptb20 brdr-btm-ccc-1" *ngIf="headerLabel == 'Coach ID'">
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label>Any illness</label>
-                                <textarea class="form-control height-90" [(ngModel)]="staffDetail.illness" (change)="onChangeValue()">Food allergy, Asthma</textarea>
+                                <textarea class="form-control height-90" [(ngModel)]="staffDetail.illness"
+                                    (change)="onChangeValue()">Food allergy, Asthma</textarea>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label>Any injuries</label>
-                                <textarea class="form-control height-90" [(ngModel)]="staffDetail.injuries" (change)="onChangeValue()"></textarea>
+                                <textarea class="form-control height-90" [(ngModel)]="staffDetail.injuries"
+                                    (change)="onChangeValue()"></textarea>
                             </div>
                         </div>
                         <div class="col-md-4 deactivation" *ngIf="staffDetail.isDeactivaeReq">
                             <div class="form-group">
                                 <label class="danger-clr">Deactivation reason</label>
-                                <textarea class="form-control height-90 danger-clr" [(ngModel)]="staffDetail.deactivateReason" (change)="onChangeValue()">
+                                <textarea class="form-control height-90 danger-clr"
+                                    [(ngModel)]="staffDetail.deactivateReason" (change)="onChangeValue()">
 
                                 </textarea>
                             </div>
@@ -241,13 +269,14 @@
                     </div>
                     <div class="row mlr0 pt20 pb30 brdr-btm-ccc-1 address-container pl15">
                         <p class="clr-00-Opcty5 font-13 nomargin">Contacts</p>
-                        <div class="col-md-2 address-box pad15" *ngFor="let clist of staffDetail.contacts; let ix = index">
+                        <div class="col-md-2 address-box pad15"
+                            *ngFor="let clist of staffDetail.contacts; let ix = index">
                             <newfamily (emitfun)="updateContact($event , res)" [myindex]="ix" [data]="clist">
                                 <p class="width100 mb0 ptextColor">
                                     <span class="max-width90 ellipsis">
                                         {{clist?.name}} {{clist?.fname}} {{clist?.lname}}
                                     </span>
-                                   <!-- <span class="pull-right" *ngIf="clist?.isPrimary">
+                                    <!-- <span class="pull-right" *ngIf="clist?.isPrimary">
                                     <i class="fa fa-star" aria-hidden="true"></i>
                                 </span>-->
                                 </p>
@@ -283,16 +312,18 @@
                         </md-tab-group>
                         <div class="col-md-12 tab-header plr0">
 
-                                <span *ngIf="tabListArr[selectedTabIndx] == 'Family Unit'">
-                                    <newfamily2 (emitfun)="addNewFamily2($event, res)">
-                                         <button class="addBtn pull-right mtb13" >+ New Family</button>
-                                    </newfamily2>
-                                </span>
-                            <newTeam *ngIf="tabListArr[selectedTabIndx] == 'Teams'" [alreadySelectedTeam]="rows" (emitfun)="addNewTeam($event, res)">
+                            <span *ngIf="tabListArr[selectedTabIndx] == 'Family Unit'">
+                                <newfamily2 (emitfun)="addNewFamily2($event, res)">
+                                    <button class="addBtn pull-right mtb13">+ New Family</button>
+                                </newfamily2>
+                            </span>
+                            <newTeam *ngIf="tabListArr[selectedTabIndx] == 'Teams'" [alreadySelectedTeam]="rows"
+                                (emitfun)="addNewTeam($event, res)">
                                 <button class="addBtn pull-right mtb13">+ New Team</button>
                             </newTeam>
-                            <newClass *ngIf="tabListArr[selectedTabIndx] == 'Classes'" [alreadySelectedClass]="rows" (emitfun)="addNewTeam($event, res)">
-                                <button class="addBtn pull-right mtb13" >+ New Class</button>
+                            <newClass *ngIf="tabListArr[selectedTabIndx] == 'Classes'" [alreadySelectedClass]="rows"
+                                (emitfun)="addNewTeam($event, res)">
+                                <button class="addBtn pull-right mtb13">+ New Class</button>
                             </newClass>
 
                             <div class="row mlr0 " *ngIf="tabListArr[selectedTabIndx] == 'Attendance'">
@@ -303,8 +334,9 @@
                                                 <span class="label-datepicker pull-left">From</span>
                                                 <br>
                                                 <div class="dtePickAndIcon">
-                                                    <material-datepicker (onSelect)="dateFilter('frmDte')" [placeholder] = "''"></material-datepicker>
-                                                   <!-- <span class="miconcalender1 datePickerIcon"></span>-->
+                                                    <material-datepicker (onSelect)="dateFilter('frmDte')"
+                                                        [placeholder]="''"></material-datepicker>
+                                                    <!-- <span class="miconcalender1 datePickerIcon"></span>-->
                                                 </div>
 
                                                 <!-- <input type="text"   class="form-control dark_input"  />-->
@@ -315,13 +347,16 @@
                                                 <span class="label-datepicker pull-left">To</span>
                                                 <br>
                                                 <div class="dtePickAndIcon">
-                                                    <material-datepicker (onSelect)="dateFilter('toDte')" [placeholder] = "''"></material-datepicker>
-                                                   <!-- <span class="miconcalender1 datePickerIcon"></span>-->
+                                                    <material-datepicker (onSelect)="dateFilter('toDte')"
+                                                        [placeholder]="''"></material-datepicker>
+                                                    <!-- <span class="miconcalender1 datePickerIcon"></span>-->
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="col-md-2 plr0">
-                                            <button class="primaryBg brdr-rds-15 brdr-primary-btn btn-go color-W font-13 mt15 " (click)="doFilter()">Go</button>
+                                            <button
+                                                class="primaryBg brdr-rds-15 brdr-primary-btn btn-go color-W font-13 mt15 "
+                                                (click)="doFilter()">Go</button>
                                         </div>
                                     </div>
                                 </div>
@@ -359,8 +394,9 @@
                                                 <span class="label-datepicker pull-left">From</span>
                                                 <br>
                                                 <div class="dtePickAndIcon">
-                                                    <material-datepicker (onSelect)="dateFilter('frmDte')" [placeholder] = "''" ></material-datepicker>
-                                                   <!-- <span class="miconcalender1 datePickerIcon"></span>-->
+                                                    <material-datepicker (onSelect)="dateFilter('frmDte')"
+                                                        [placeholder]="''"></material-datepicker>
+                                                    <!-- <span class="miconcalender1 datePickerIcon"></span>-->
                                                 </div>
 
                                                 <!-- <input type="text"   class="form-control dark_input"  />-->
@@ -371,13 +407,16 @@
                                                 <span class="label-datepicker pull-left">To</span>
                                                 <br>
                                                 <div class="dtePickAndIcon">
-                                                    <material-datepicker (onSelect)="dateFilter('toDte')" [placeholder] = "''"></material-datepicker>
+                                                    <material-datepicker (onSelect)="dateFilter('toDte')"
+                                                        [placeholder]="''"></material-datepicker>
                                                     <!--<span class="miconcalender1 datePickerIcon"></span>-->
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="col-md-2 plr0">
-                                            <button class="primaryBg brdr-rds-15 brdr-primary-btn btn-go color-W font-13 mt15" (click)="doFilter()">Go</button>
+                                            <button
+                                                class="primaryBg brdr-rds-15 brdr-primary-btn btn-go color-W font-13 mt15"
+                                                (click)="doFilter()">Go</button>
                                         </div>
                                     </div>
                                 </div>
@@ -406,8 +445,9 @@
                                                 <span class="label-datepicker pull-left">From</span>
                                                 <br>
                                                 <div class="dtePickAndIcon">
-                                                    <material-datepicker (onSelect)="dateFilter('frmDte')" [placeholder] = "''"  ></material-datepicker>
-                                                   <!-- <span class="miconcalender1 datePickerIcon"></span>-->
+                                                    <material-datepicker (onSelect)="dateFilter('frmDte')"
+                                                        [placeholder]="''"></material-datepicker>
+                                                    <!-- <span class="miconcalender1 datePickerIcon"></span>-->
                                                 </div>
                                             </div>
                                         </div>
@@ -416,14 +456,17 @@
                                                 <span class="label-datepicker pull-left">To</span>
                                                 <br>
                                                 <div class="dtePickAndIcon">
-                                                    <material-datepicker (onSelect)="dateFilter('toDte')" [placeholder] = "''"></material-datepicker>
+                                                    <material-datepicker (onSelect)="dateFilter('toDte')"
+                                                        [placeholder]="''"></material-datepicker>
                                                     <!--<span class="miconcalender1 datePickerIcon"></span>-->
                                                 </div>
 
                                             </div>
                                         </div>
                                         <div class="col-md-2 plr0">
-                                            <button class="primaryBg brdr-rds-15 brdr-primary-btn btn-go color-W font-13 mt15 " (click)="doFilter()">Go</button>
+                                            <button
+                                                class="primaryBg brdr-rds-15 brdr-primary-btn btn-go color-W font-13 mt15 "
+                                                (click)="doFilter()">Go</button>
                                         </div>
                                     </div>
                                 </div>
@@ -449,18 +492,22 @@
                                         <div class="col-md-4">
                                             <div class="form-group">
                                                 <span class="label-datepicker dis-block">From</span>
-                                                <material-datepicker (onSelect)="dateFilter('frmDte')" [placeholder] = "''" ></material-datepicker>
+                                                <material-datepicker (onSelect)="dateFilter('frmDte')"
+                                                    [placeholder]="''"></material-datepicker>
                                                 <!-- <input type="text"   class="form-control dark_input"  />-->
                                             </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group">
                                                 <span class="label-datepicker dis-block">To</span>
-                                                <material-datepicker (onSelect)="dateFilter('toDte')" [placeholder] = "''"></material-datepicker>
+                                                <material-datepicker (onSelect)="dateFilter('toDte')"
+                                                    [placeholder]="''"></material-datepicker>
                                             </div>
                                         </div>
                                         <div class="col-md-2 plr0">
-                                            <button class="primaryBg brdr-rds-15 brdr-primary-btn btn-go color-W font-13 mt15" (click)="doFilter()">Go</button>
+                                            <button
+                                                class="primaryBg brdr-rds-15 brdr-primary-btn btn-go color-W font-13 mt15"
+                                                (click)="doFilter()">Go</button>
                                         </div>
                                     </div>
                                 </div>
@@ -485,47 +532,47 @@
                             <div *ngIf="!drawAgain" class="rightloader-position">
                                 <span>Loading...</span>
                                 <div class="rightloader"></div>
-                            </div> 
-                            <ngx-datatable  *ngIf="drawAgain"
-                                    class="material"
-                                    [columnMode]="'force'"
-                                    [headerHeight]="50"
-                                    [footerHeight]="50"
-                                    [rowHeight]="'auto'"
-                                    [rows]="rows"
-                                    [externalPaging]="true"
-                                    [count]="totalCount"
-                                    [limit]="filterQuery.limit"
-                                    [loadingIndicator]="loading"
-                                    (page)='getMoreRecords($event)'>
+                            </div>
+                            <ngx-datatable *ngIf="drawAgain" class="material" [columnMode]="'force'" [headerHeight]="50"
+                                [footerHeight]="50" [rowHeight]="'auto'" [rows]="rows" [externalPaging]="true"
+                                [count]="totalCount" [limit]="filterQuery.limit" [loadingIndicator]="loading"
+                                (page)='getMoreRecords($event)'>
 
-                                <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList" [resizeable]="false" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)" >
-                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'deleteAction'">
+                                <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100"
+                                    *ngFor="let list of columnList" [resizeable]="false"
+                                    [cellClass]="setDynamicClass(list.dynamicClass)"
+                                    [headerClass]="setDynamicClass(list.dynamicClass)">
+                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                                        *ngIf="list?.key == 'deleteAction'">
                                         <div class="dlteIcon" aria-hidden="true">
-                                            <confirmDelete (emitFun)="deleteStaffFromTeam($event, [row])" [arrIndex]="row['setindex']">
+                                            <confirmDelete (emitFun)="deleteStaffFromTeam($event, [row])"
+                                                [arrIndex]="row['setindex']">
                                                 <span class="micondelete"></span>
                                             </confirmDelete>
                                         </div>
                                         <!--<i class="micondelete dlteIcon" aria-hidden="true" (click)="deleteAction(list?.key , row['setindex'])"></i>-->
                                     </ng-template>
 
-                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key != 'deleteAction' &&  list.key != 'status'">
+                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                                        *ngIf="list.key != 'deleteAction' &&  list.key != 'status'">
                                         <div class="{{row[list.key]}}">
                                             <span *ngIf="list.key == 'id'">
-                                                  <span *ngIf="toEnableEditLink.indexOf(this.selectedTabIndx) == -1" >
-                                                      {{row[list.key]}}
-                                                  </span>
-                                            <span *ngIf="toEnableEditLink.indexOf(this.selectedTabIndx) != -1"  class="link-click" (click)="letOpenPopup(row)">
-                                                {{row[list.key]}}
-                                            </span>
+                                                <span *ngIf="toEnableEditLink.indexOf(this.selectedTabIndx) == -1">
+                                                    {{row[list.key]}}
+                                                </span>
+                                                <span *ngIf="toEnableEditLink.indexOf(this.selectedTabIndx) != -1"
+                                                    class="link-click" (click)="letOpenPopup(row)">
+                                                    {{row[list.key]}}
+                                                </span>
                                             </span>
                                             <span *ngIf="list.key != 'id'">
-                                                    {{row[list.key]}}
+                                                {{row[list.key]}}
                                             </span>
                                         </div>
                                     </ng-template>
-                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key == 'status'">
-                                        <div  class="status-clr {{row[list.key]}}">
+                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                                        *ngIf="list.key == 'status'">
+                                        <div class="status-clr {{row[list.key]}}">
                                             {{row[list.key]}}
                                         </div>
                                     </ng-template>
