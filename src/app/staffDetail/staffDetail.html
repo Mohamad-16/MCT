@@ -552,7 +552,7 @@
                                         </div>
                                         <!--<i class="micondelete dlteIcon" aria-hidden="true" (click)="deleteAction(list?.key , row['setindex'])"></i>-->
                                     </ng-template>
-
+                                    
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
                                         *ngIf="list.key != 'deleteAction' &&  list.key != 'status'">
                                         <div class="{{row[list.key]}}">
@@ -566,7 +566,15 @@
                                                 </span>
                                             </span>
                                             <span *ngIf="list.key != 'id'">
-                                                {{row[list.key]}}
+                                                <span *ngIf="list.key == 'from' || list.key == 'to' ">
+                                                    {{row[list.key] | date:'dd/MM/yyyy, hh:mm a'}}
+                                                </span>
+                                                <span *ngIf="(list.key == 'type') && (list.key != 'from' && list.key != 'to') ">
+                                                    {{row[list.key][0].name}}
+                                                </span>
+                                                <span *ngIf="list.key != 'type' && list.key != 'from' && list.key != 'to' ">
+                                                    {{row[list.key]}}
+                                                </span>
                                             </span>
                                         </div>
                                     </ng-template>

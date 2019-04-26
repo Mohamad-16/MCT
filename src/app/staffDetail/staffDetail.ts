@@ -93,11 +93,6 @@ export class StaffDetailComponent {
                             key: 'setindex',
                             width: 5
                         },
-                        // {
-                        //     label: 'ID',
-                        //     key:'id',
-                        //     width : 30
-                        // },
                         {
                             label: 'From',
                             key: 'fDte'
@@ -136,11 +131,6 @@ export class StaffDetailComponent {
                             width: 10,
                             dynamicClass: 'width60px'
                         },
-                        // {
-                        //     label: 'ID',
-                        //     key:'id',
-                        //     width : 30
-                        // }, 
                         {
                             label: 'Team Name',
                             key: 'name'
@@ -160,20 +150,10 @@ export class StaffDetailComponent {
                             width: 10,
                             dynamicClass: 'width60px'
                         },
-                        // {
-                        //     label: 'ID',
-                        //     key:'id',
-                        //     width : 30
-                        // },
                         {
                             label: 'Class Name',
                             key: 'tittle'
                         },
-                        // {
-                        //     label: 'Action',
-                        //     key:'deleteAction',
-                        //     width : 30
-                        // },
                     ]
                 },
                 {
@@ -184,27 +164,18 @@ export class StaffDetailComponent {
                             width: 5,
                             dynamicClass: 'width60px'
                         },
-                        // {
-                        //     label: 'ID',
-                        //     key:'id',
-                        //     width : 30
-                        // },
-                        {
-                            label: 'Date',
-                            key: 'dte'
-                        },
                         {
                             label: 'Event Name',
-                            key: 'eventName'
+                            key: 'tittle'
                         },
                         {
                             label: 'Type',
                             key: 'type'
                         },
-                        {
-                            label: 'Team Name',
-                            key: 'teamName'
-                        }
+                        // {
+                        //     label: 'Team Name',
+                        //     key: 'teamName'
+                        // }
                     ]
                 },
                 {
@@ -215,26 +186,17 @@ export class StaffDetailComponent {
                             width: 5,
                             dynamicClass: 'width60px'
                         },
-                        // {
-                        //     label: 'ID',
-                        //     key:'id',
-                        //     width : 30
-                        // },
                         {
                             label: 'From',
-                            key: 'fDte'
+                            key: 'from'
                         },
                         {
                             label: 'To',
-                            key: 'toDte'
+                            key: 'to'
                         },
                         {
                             label: 'Notes',
-                            key: 'notes'
-                        },
-                        {
-                            label: 'Coach Remark',
-                            key: 'coachRemark'
+                            key: 'desc'
                         },
                         {
                             label: 'Status',
@@ -247,15 +209,15 @@ export class StaffDetailComponent {
             this.metaJsonfile = [
                 'getTeamList',
                 'getCalenderList',
-                'assets/data/staffDetail/upcomingEvents.json',
-                'assets/data/staffDetail/absenceRequest.json'
+                'getCalenderList',
+                'getCoachList'
             ];
 
             this.formData = [
                 'getTeamList',
                 'getCalenderList',
-                '',
                 'getCalenderList',
+                'getCoachList',
                 'getAthletList',
                 'getInjuryReport'
             ];
@@ -302,17 +264,15 @@ export class StaffDetailComponent {
             "FirstAidImageIds": staffDet.FirstAidImageIds
         };
         console.log('this.staffDetail', this.staffDetail.WCCImageIds);
-        staffDet.parentsContact = staffDet.parentsContact? staffDet.parentsContact: [];
-        staffDet.emergencyContact = staffDet.emergencyContact? staffDet.emergencyContact: [];
+        staffDet.parentsContact = staffDet.parentsContact ? staffDet.parentsContact : [];
+        staffDet.emergencyContact = staffDet.emergencyContact ? staffDet.emergencyContact : [];
         this.staffDetail.contacts = staffDet.parentsContact.concat(staffDet.emergencyContact),
 
-        staffDet.WCCImageIds = staffDet.WCCImageIds? staffDet.WCCImageIds: [];
-        staffDet.FirstAidImageId = staffDet.FirstAidImageId? staffDet.FirstAidImageId: [];
+            staffDet.WCCImageIds = staffDet.WCCImageIds ? staffDet.WCCImageIds : [];
+        staffDet.FirstAidImageId = staffDet.FirstAidImageId ? staffDet.FirstAidImageId : [];
         this.staffAttachments = staffDet.WCCImageIds.concat(staffDet.FirstAidImageIds);
         console.log(this.param, this.staffAttachments)
-        // if( this.param.status == 'unapproved'){
-        //     this.staffDetail.isRegisterd = false;
-        // }
+
         if (this.param.status == 'deReq') {
             this.staffDetail.isDeactivaeReq = true;
         }
@@ -354,8 +314,11 @@ export class StaffDetailComponent {
             offset: 0
         };
         this.filterQuery = {
-            "index": 0,
-            "limit": 10,
+            "pagination": {
+                "page": 0,
+                "limit": 10,
+                "index": 0
+            },
             "filters": {
                 type: "VALUE",
                 valueFilters: []
@@ -381,12 +344,17 @@ export class StaffDetailComponent {
     getMoreRecords(event) {
         console.log(event);
         event.offset = event.offset + 1;
-        this.filterQuery.index = (event.offset - 1) * this.filterQuery.limit;
+        // "pagination": {
+        //     "page": 0,
+        //     "limit": 10,
+        //     "index": 0
+        // }
+        this.filterQuery.pagination.index = (event.offset - 1) * this.filterQuery.pagination.limit;
         console.log("count", this.filterQuery);
         this.drawAgain = false;
         this.fetch((data) => {
-            const start = this.filterQuery.index
-            const end = start + this.filterQuery.limit;
+            const start = this.filterQuery.pagination.index
+            const end = start + this.filterQuery.pagination.limit;
             const rows = [];
             this.totalCount = data.length;
             //  console.log('totalCount', this.totalCount);
@@ -410,6 +378,7 @@ export class StaffDetailComponent {
         this.filterQuery = {
             "index": 0,
             "limit": 10,
+            "page": 0,
             "filters": {
                 valueFilters: []
             }
@@ -431,7 +400,7 @@ export class StaffDetailComponent {
         console.log('this.selectedTabIndx', this.selectedTabIndx, this.filterQuery);
 
         if (this.formData[this.selectedTabIndx] && this.formData[this.selectedTabIndx].length > 0) {
-            if (this.selectedTabIndx == 1) {
+            if (this.selectedTabIndx == 1 || this.selectedTabIndx == 2) {
                 this.filterQuery.filters.rangeFilter = [
                     {
                         key: 'activeDates',
@@ -446,18 +415,14 @@ export class StaffDetailComponent {
                     key: "staffs._id",
                     value: this.staffDetail._id
                 }
-                // let filter1 = {
-                //     key: "type.name",
-                //     value: "Class"
-                // }
                 this.filterQuery.filters.valueFilters.push(filter);
-                // this.filterQuery.filters.valueFilters.push(filter1);
-            } else if (this.selectedTabIndx == 5 || this.selectedTabIndx == 6) {
+            } else if (this.selectedTabIndx == 3) {
                 let filter = {
-                    key: "coaches._id",
+                    key: "coach._id",
                     value: this.staffDetail._id
                 }
                 this.filterQuery.filters.valueFilters.push(filter);
+                this.filterQuery.filters.type = "VALUE";
             } else {
                 let filter = {
                     key: "coaches._id",
@@ -465,20 +430,7 @@ export class StaffDetailComponent {
                 }
                 this.filterQuery.filters.valueFilters.push(filter);
             }
-            // if (this.selectedTabIndx==4) {
-            //     let today = new Date();
-            //     this.filterQuery.filters.rangeFilter = [
-            //         {
-            //             key: 'activeDates',
-            //             value: {
-            //                 from: moment(),
-            //                 to: moment().add(7, 'days')
-            //             }
-            //         }
-            //     ];
-            //     this.filterQuery.filters.type="BOTH";
-            // }
-            if (this.selectedTabIndx == 2) {
+            if (this.selectedTabIndx == 1) {
                 let filter = {
                     key: "type.name",
                     value: "Class"
@@ -494,6 +446,18 @@ export class StaffDetailComponent {
                 ];
                 this.filterQuery.filters.type = "BOTH";
                 this.filterQuery.filters.valueFilters.push(filter)
+            }
+            if (this.selectedTabIndx == 2) {
+                this.filterQuery.filters.rangeFilter = [
+                    {
+                        key: 'activeDates',
+                        value: {
+                            from: moment(),
+                            to: moment().add(7, 'days')
+                        }
+                    }
+                ];
+                this.filterQuery.filters.type = "BOTH";
             }
             console.log('this.metaJsonfile[this.selectedTabIndx]', this.metaJsonfile[this.selectedTabIndx]);
 
