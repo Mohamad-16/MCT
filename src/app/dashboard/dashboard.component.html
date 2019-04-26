@@ -502,24 +502,24 @@
                             <ul class="li-inline">
                                 <li class="pos-rel">
                                     <input type="text" #searchText name="searchText" class="form-control dark_input"
-                                        placeholder="Search" (keyup)="callSearchFunc($event)" />
+                                        placeholder="Search Feeds" (keyup)="callSearchFunc($event)" />
                                     <i class="fa fa-search pos-absolute rit-15px btm-10 clr-ccced0"
                                         aria-hidden="true"></i>
                                 </li>
                                 <li class="pl15">
                                     <span class="dis-inline Show label-datepicker font-13 pr10">Show</span>
                                     <select class="form-control-duplicate dis-inline"
-                                        (change)="selectFilter($event.target.value)">
+                                        (change)="selectFilterForFeeds($event.target.value)">
                                         <option>All Feeds</option>
-                                        <option>Club Feed</option>
-                                        <option>Team Feed</option>
-                                        <option>Staff Feed</option>
+                                        <option>Club Feeds</option>
+                                        <option>Team Feeds</option>
+                                        <option>Staff Feeds</option>
                                     </select>
                                 </li>
                                 <li class="pl15" *ngIf="clubFeedShow">
                                     <span class="dis-inline Show label-datepicker font-13 pr10">Clubs</span>
                                     <select class="form-control-duplicate dis-inline max-width-120px"
-                                        (change)="selectChangeFilterValue($event.target.value)">
+                                        (change)="selectSubFilterForFeeds($event.target.value)">
                                         <option>All</option>
                                         <option *ngFor="let item of locations" [value]="item.id">{{item.text}}</option>
                                     </select>
@@ -527,13 +527,13 @@
                                 <li class="pl15" *ngIf="teamFeedshow">
                                     <span class="dis-inline Show label-datepicker font-13 pr10">Team</span>
                                     <select class="form-control-duplicate dis-inline max-width-120px"
-                                        (change)="selectChangeFilterValue($event.target.value)">
+                                        (change)="selectSubFilterForFeeds($event.target.value)">
                                         <option>All</option>
                                         <option *ngFor="let team of teamList; let i = index;" [value]="team._id">
                                             {{team.name}}</option>
                                     </select>
                                 </li>
-                                <li class="pl15 mr40px">
+                                <!-- <li class="pl15 mr40px">
                                     <span class="dis-inline Show label-datepicker font-13 pr10">Sort by</span>
                                     <select class="form-control-duplicate dis-inline"
                                         (change)="sortByFilter($event.target.value)">
@@ -542,7 +542,7 @@
                                         <option>Last Month</option>
                                         <option>Past 6 Month</option>
                                     </select>
-                                </li>
+                                </li> -->
                             </ul>
                         </div>
                         <div class="row pad15 clr-000 font-16">
@@ -670,9 +670,10 @@
                                         </div>
                                         <!-- comment starts-->
                                         <div class="col-md-12 feedComments brdr-top-black-1 bg-f9f9fe brdr-rds-btm-10">
-                                            <p class="font-13 clr-blck-opcty6 ptb15 mtb0"
-                                                *ngIf="list.commentsCount > 0">{{list?.commentsCount}} Comments</p>
-                                            <p class="font-13 clr-blck-opcty6 ptb15 mtb0"
+                                            <p class="font-13 clr-blck-opcty6 ptb15 mtb0 cursorPt"
+                                                *ngIf="list.commentsCount > 0" (click)="getComments(list)">
+                                                {{list?.commentsCount}} Comments</p>
+                                            <p class="font-13 clr-blck-opcty6 ptb15 mtb0 cursorPt"
                                                 *ngIf="list.commentsCount == 0">0 Comments</p>
                                             <div class="row">
                                                 <!-- add new comment -->
@@ -709,8 +710,20 @@
                                                     <!--<button class="btn-myCheer-save ptb5 plr20" (click)="addMyComment(list, feedIndex)">Post Comment</button>-->
                                                     <!--</div>-->
                                                 </div>
+                                                <!-- view comments-->
+                                                <div *ngIf="list.commentsCount > 0 && list.comments.length == 0"
+                                                    class="col-md-12 pad10 bg-f9f9fe clr-primary font-13 bottom-lr-border-radius"
+                                                    (click)="getComments(list)">
+                                                    <span class="pull-right txt-dec-underline cursorPt">View
+                                                        comments</span>
+                                                </div>
+                                                <!-- Loader -->
+                                                <div *ngIf="list.showCommentsLoader"
+                                                    class="col-md-12 mt15 mb15 rightloader-position-comments">
+                                                    <div class="rightloader"></div>
+                                                </div>
                                                 <!-- comment lists-->
-                                                <div class="transition-style">
+                                                <div class="transition-style" *ngIf="!list.showCommentsLoader">
                                                     <div class="col-md-12 mb15"
                                                         *ngFor="let clist of list.comments | slice:0:list.commentLimit">
                                                         <!--<div class="dis-table-cell vAlign-top">
@@ -744,12 +757,15 @@
                                                 </div>
 
                                                 <!-- view more-->
-                                                <div class="col-md-12 pad10 primaryBg clr-fff font-13"
-                                                    *ngIf="list.commentsCount > 2" (click)="showMoreComment(list)">
+                                                <div class="col-md-12 pad10 primaryBg clr-fff font-13 bottom-lr-border-radius"
+                                                    *ngIf="list.comments.length > 2 && !list.showCommentsLoader"
+                                                    (click)="showMoreComment(list)">
                                                     <span *ngIf="!list.viewMoreComments"
-                                                        class="pull-right txt-dec-underline">View more comments</span>
+                                                        class="pull-right txt-dec-underline cursorPt">View more
+                                                        comments</span>
                                                     <span *ngIf="list.viewMoreComments"
-                                                        class="pull-right txt-dec-underline">View less comments</span>
+                                                        class="pull-right txt-dec-underline cursorPt">View less
+                                                        comments</span>
                                                 </div>
                                             </div>
 
@@ -791,10 +807,11 @@
                                 <li class="pl15">
                                     <span class="dis-inline Show label-datepicker font-13 pr10">Show</span>
                                     <select class="form-control-duplicate dis-inline"
-                                        (change)="selectFilterpoll($event.target.value)">
+                                        (change)="selectFilterForPolls($event.target.value)">
                                         <option>All Polls</option>
                                         <option>Club Polls</option>
                                         <option>Team Polls</option>
+                                        <option>Staff Polls</option>
                                     </select>
                                     <!-- <select class="form-control-duplicate dis-inline">
                                         <option>All Polls</option>
@@ -806,20 +823,21 @@
                                 <li class="pl15" *ngIf="clubpollshow">
                                     <span class="dis-inline Show label-datepicker font-13 pr10">Clubs</span>
                                     <select class="form-control-duplicate dis-inline max-width-120px"
-                                        (change)="selectChangeFilterValuepoll($event.target.value)">
+                                        (change)="selectSubFilterForPolls($event.target.value)">
+                                        <option>All</option>
                                         <option *ngFor="let item of locations" [value]="item.id">{{item.text}}</option>
                                     </select>
                                 </li>
                                 <li class="pl15" *ngIf="teampollshow">
                                     <span class="dis-inline Show label-datepicker font-13 pr10">Team</span>
                                     <select class="form-control-duplicate dis-inline max-width-120px"
-                                        (change)="selectChangeFilterValuepoll($event.target.value)">
+                                        (change)="selectSubFilterForPolls($event.target.value)">
                                         <option>All</option>
                                         <option *ngFor="let team of teamList; let i = index;" [value]="team._id">
                                             {{team.name}}</option>
                                     </select>
                                 </li>
-                                <li class="pl15 mr40px">
+                                <!-- <li class="pl15 mr40px">
                                     <span class="dis-inline Show label-datepicker font-13 pr10">Sort by</span>
                                     <select class="form-control-duplicate dis-inline"
                                         (change)="sortByFilter($event.target.value)">
@@ -828,7 +846,7 @@
                                         <option>Last Month</option>
                                         <option>Past 6 Month</option>
                                     </select>
-                                </li>
+                                </li> -->
                                 <!-- <li class="pl15">
                                     <span class="dis-inline Show label-datepicker font-13 pr10">Sort by</span>
                                     <select class="form-control-duplicate dis-inline">
@@ -866,26 +884,33 @@
                                                     <!-- <span class="clr-blck-opcty6 font-w-300"> posted this poll in Morington, Bayswater teams -->
                                                     <!-- </span> -->
                                                 </p>
-                                                <p class="clr-00-Opcty4 mb5 font-12">Starts
-                                                    {{ list.fromDate | date:'dd/MM/yyyy, hh:mm a'}}
-                                                    <span class="pipeBefore"></span>
+                                                <p class="clr-00-Opcty4 mb5 font-12">
+                                                    <span class=""
+                                                        *ngIf="isPollYet(list.fromDate,list.toDate) && !list.isClosed">Starts
+                                                        {{ list.fromDate | date:'dd/MM/yyyy, hh:mm a'}}</span>
+                                                    <span class="pipeBefore"
+                                                        *ngIf="isPollYet(list.fromDate,list.toDate) && !list.isClosed"></span>
                                                     <!--<span class="endTime plr10 clr-000">Ends In : <span class="remainingTime"> 339 hrs 0 min 27sec &lt;!&ndash; - {{list.pollEnds | amDifference: today :'days'}}&ndash;&gt; </span> </span>-->
-                                                    <span class="" *ngIf="!isPollEnds(list.toDate)">Ends
-                                                        {{ list.toDate | date:'dd/MM/yy, hh:mm a'}}</span>
-                                                    <span class="" *ngIf="isPollEnds(list.toDate)">Poll Closed</span>
+                                                    <span class=""
+                                                        *ngIf="!isPollEnds(list.fromDate,list.toDate) && !list.isClosed">Ends
+                                                        {{ list.toDate | date:'dd/MM/yyyy, hh:mm a'}}</span>
+                                                    <span class=""
+                                                        *ngIf="isPollEnds(list.fromDate,list.toDate) || list.isClosed">Poll
+                                                        Closed</span>
                                                 </p>
                                                 <div class="dis-table-cell font-13 pos-absolute rit-15px top-10">
                                                     <ul class="li-inline">
                                                         <li class="plr5">
                                                             <button
                                                                 class="bg-f3102c plr10 clr-fff brdr-rds-5 font-14 font-w-500 text-trans-upper brdr-0"
-                                                                *ngIf="isPollStarts(list.fromDate,list.toDate)">Live</button>
+                                                                *ngIf="isPollStarts(list.fromDate,list.toDate) && !list.isClosed">Live</button>
                                                             <button
                                                                 class=" plr10 bg-215-5 clr-blck-opcty6 brdr-rds-5 font-14 font-w-500 text-trans-upper brdr-0"
-                                                                *ngIf="isPollEnds(list.fromDate,list.toDate)">Ended</button>
+                                                                *ngIf="isPollEnds(list.fromDate,list.toDate) || list.isClosed">Ended</button>
                                                             <button
                                                                 class=" plr10 bg-215-5 clr-blck-opcty6 brdr-rds-5 font-14 font-w-500 text-trans-upper brdr-0"
-                                                                *ngIf="isPollYet(list.fromDate,list.toDate)">Yet To
+                                                                *ngIf="isPollYet(list.fromDate,list.toDate) && !list.isClosed">Yet
+                                                                To
                                                                 Start</button>
                                                         </li>
                                                         <li class="plr5" *ngIf="!isPollEnds(list.toDate)">

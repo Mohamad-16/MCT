@@ -2,13 +2,15 @@
     <div class="row mlr0 dialouge-header">
         <div class="col-md-12 ptb10">
             <span class="dialouge-title font-w-500 lineH-2p5">
-            Post Feed</span>
+                Post Feed</span>
             <ul class="pull-right li-inline pr15 mb0">
                 <li>
-                    <button class="btn-myCheer-cancel ptb5 plr25 pull-right mr15 btn-dia-cancel" (click)="closeModel()">Cancel</button>
+                    <button class="btn-myCheer-cancel ptb5 plr25 pull-right mr15 btn-dia-cancel"
+                        (click)="closeModel()">Cancel</button>
                 </li>
                 <li>
-                    <button class="btn-myCheer-save ptb5 plr25 pull-right btn-dia-save" (click)="saveFeed()">Post feed</button>
+                    <button class="btn-myCheer-save ptb5 plr25 pull-right btn-dia-save" (click)="saveFeed()">Post
+                        feed</button>
                 </li>
             </ul>
         </div>
@@ -18,79 +20,93 @@
             <div class="row mlr0">
                 <div class="col-md-12 ptb15">
                     <div class="row">
-                            <div class="col-md-12">
-                                <div class="brdr-black-1 pad18 brdr-bottom-0 brdr-rds-top-10 "  >
-                                    <!-- <div class="font-13 clr-00-Opcty54 " contenteditable="true" [textContent]="" (input)="feedDesc=$event.target.textContent"></div> -->
-                                   <input type="text" placeholder="Write here !" [(ngModel)]="feedDesc" style="width:100%">
-                                   <span class="text-danger" *ngIf="errorMap.get('feeddesc')!=null">{{errorMap.get('feeddesc')}}</span> 
-                                   <div class="mtb15 pos-rel width100" *ngIf="newFeedData.links.length > 0">
-                                        <div class="dis-block mtb10 pos-rel" *ngFor="let link of newFeedData.links; let i = index">
-                                            <span class="pos-absolute rit-10px top7 cursorPt" (click)="removeUrl(i)">X</span>
-                                            <input type="text" class="form-control" [(ngModel)]="link['linkUrl']">
-                                            <span class="text-danger" *ngIf="errorMap.get('validUrl'+i)!=null">{{errorMap.get('validUrl'+i)}}</span>
-                                        </div>
+                        <div class="col-md-12">
+                            <div class="brdr-black-1 pad18 brdr-bottom-0 brdr-rds-top-10 ">
+                                <!-- <div class="font-13 clr-00-Opcty54 " contenteditable="true" [textContent]="" (input)="feedDesc=$event.target.textContent"></div> -->
+                                <input type="text" placeholder="Write here !" [(ngModel)]="feedDesc" style="width:100%">
+                                <span class="text-danger"
+                                    *ngIf="errorMap.get('feeddesc')!=null">{{errorMap.get('feeddesc')}}</span>
+                                <div class="mtb15 pos-rel width100" *ngIf="newFeedData.links.length > 0">
+                                    <div class="dis-block mtb10 pos-rel"
+                                        *ngFor="let link of newFeedData.links; let i = index">
+                                        <span class="pos-absolute rit-10px top7 cursorPt"
+                                            (click)="removeUrl(i)">X</span>
+                                        <input type="text" class="form-control" [(ngModel)]="link['linkUrl']">
+                                        <span class="text-danger"
+                                            *ngIf="errorMap.get('validUrl'+i)!=null">{{errorMap.get('validUrl'+i)}}</span>
                                     </div>
-                                    <div class="mtb15 pos-rel width100" *ngIf="newFeedData.images.length > 0">
-                                        <div class="dis-inline-blk pr15 pos-rel " *ngFor="let img of newFeedData.images;  let i = index"  [ngClass]="i > 0 ? 'pl15' : ''">
-                                            <span class="pos-absolute rit-0px cursorPt miconcloseX" (click)="removeImg(i)"></span>
-                                            <img [src]="img" class="brdr-rds-5 obj-fit-cover " *ngIf="img.slice(5,10) == 'image'" height="100" width="100">
-                                            <!--<img [src]="img" class="height76px width76px brdr-rds-5 obj-fit-cover brdr-rds-5 obj-fit-cover  (click)="playPause(video)" (mouseenter)="hover(video, 'enter')" (mouseleave)="hover(video, 'leave')"">-->
-                                            <div class="video-thumbnail video-thumnail-hidden" *ngIf="img.slice(5,10) == 'video'">
-                                                <video class="brdr-rds-5 obj-fit-cover "#video alt="Video thumbnail" width="100" height="100" id="myvideo"  (click)="playPause(video)" (mouseenter)="hover(video, 'enter')" (mouseleave)="hover(video, 'leave')">
-                                                    <source [src]="img" type="video/mp4">
-                                                </video>
-                                            </div>
-                                        </div>
-                                        <div class="dis-inline-blk pr15" *ngFor="let img of newFeedData.links">
-
-                                        </div>
-                                    </div>
-
-
                                 </div>
-                                <div class="brdr-black-1 write-new plr0 brdr-rds-btm-10 pad5">
-                                    <ul class="li-inline font-13 clr-blck-opcty6 mtb0 plr5 dis-inline-blk">
-                                        <!--<li class="brdr-right-black-1 ptb5 plr15 cursorPt" (click)="addLink()">-->
-                                            <!--<span class="miconlinkIcon pr5 bgc-bt"></span>-->
-                                            <!--Link</li>-->
-                                        <!--<li class="plr15 brdr-right-black-1 ptb5 cursorPt">-->
-                                            <!--<fileUpload1  (emitfun)="fileUpload1($event ,res)" [filetypes]="uploadFileType" [fileSizes]="fileSizes">-->
-                                                <!--<span class="miconuploadImg pr5 bgc-bt"></span>-->
-                                                <!--&lt;!&ndash;Upload Image&ndash;&gt;Photo/Video-->
-                                            <!--</fileUpload1>-->
-                                        <!--</li>-->
-                                        <li classs="cursorPt" (click)="addLink()">
-                                            <button class="btn-feed"><span class="miconlinkIcon pr5 bgc-bt fn-size"></span>
-                                                Link</button>
-                                        </li>
-                                        <li class="cursorPt">
-                                            <fileUpload1  (emitfun)="fileUpload1($event ,res)" [filetypes]="uploadFileType" [fileSizes]="fileSizes">
+                                <div class="mtb15 pos-rel width100" *ngIf="newFeedData.images.length > 0">
+                                    <div class="dis-inline-blk pr15 pos-rel "
+                                        *ngFor="let img of newFeedData.images;  let i = index"
+                                        [ngClass]="i > 0 ? 'pl15' : ''">
+                                        <span class="pos-absolute rit-0px cursorPt miconcloseX"
+                                            (click)="removeImg(i)"></span>
+                                        <img [src]="img" class="brdr-rds-5 obj-fit-cover "
+                                            *ngIf="img.slice(5,10) == 'image'" height="100" width="100">
+                                        <!--<img [src]="img" class="height76px width76px brdr-rds-5 obj-fit-cover brdr-rds-5 obj-fit-cover  (click)="playPause(video)" (mouseenter)="hover(video, 'enter')" (mouseleave)="hover(video, 'leave')"">-->
+                                        <div class="video-thumbnail video-thumnail-hidden"
+                                            *ngIf="img.slice(5,10) == 'video'">
+                                            <video class="brdr-rds-5 obj-fit-cover " #video alt="Video thumbnail"
+                                                width="100" height="100" id="myvideo" (click)="playPause(video)"
+                                                (mouseenter)="hover(video, 'enter')"
+                                                (mouseleave)="hover(video, 'leave')">
+                                                <source [src]="img" type="video/mp4">
+                                            </video>
+                                        </div>
+                                    </div>
+                                    <div class="dis-inline-blk pr15" *ngFor="let img of newFeedData.links">
+
+                                    </div>
+                                </div>
+
+
+                            </div>
+                            <div class="brdr-black-1 write-new plr0 brdr-rds-btm-10 pad5">
+                                <ul class="li-inline font-13 clr-blck-opcty6 mtb0 plr5 dis-inline-blk">
+                                    <!--<li class="brdr-right-black-1 ptb5 plr15 cursorPt" (click)="addLink()">-->
+                                    <!--<span class="miconlinkIcon pr5 bgc-bt"></span>-->
+                                    <!--Link</li>-->
+                                    <!--<li class="plr15 brdr-right-black-1 ptb5 cursorPt">-->
+                                    <!--<fileUpload1  (emitfun)="fileUpload1($event ,res)" [filetypes]="uploadFileType" [fileSizes]="fileSizes">-->
+                                    <!--<span class="miconuploadImg pr5 bgc-bt"></span>-->
+                                    <!--&lt;!&ndash;Upload Image&ndash;&gt;Photo/Video-->
+                                    <!--</fileUpload1>-->
+                                    <!--</li>-->
+                                    <li classs="cursorPt" (click)="addLink()">
+                                        <button class="btn-feed"><span class="miconlinkIcon pr5 bgc-bt fn-size"></span>
+                                            Link</button>
+                                    </li>
+                                    <li class="cursorPt">
+                                        <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="uploadFileType"
+                                            [fileSizes]="fileSizes">
                                             <button class="btn-feed">
-                                                <span class="miconuploadImg pr5 bgc-bt fn-size" ></span>
+                                                <span class="miconuploadImg pr5 bgc-bt fn-size"></span>
                                                 Upload Photo
                                             </button>
-                                            </fileUpload1>
-                                        </li>
-                                        <li class="cursorPt">
-                                            <fileUpload1  (emitfun)="fileUpload1($event ,res)" [filetypes]="uploadFileType" [fileSizes]="fileSizes">
-                                                <button class="btn-feed">
-                                                    <span class="miconuploadImg pr5 bgc-bt fn-size" ></span>
-                                                    Upload Video
-                                                </button>
-                                            </fileUpload1>
-                                        </li>
+                                        </fileUpload1>
+                                    </li>
+                                    <li class="cursorPt">
+                                        <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="uploadFileType"
+                                            [fileSizes]="fileSizes">
+                                            <button class="btn-feed">
+                                                <span class="miconuploadImg pr5 bgc-bt fn-size"></span>
+                                                Upload Video
+                                            </button>
+                                        </fileUpload1>
+                                    </li>
 
-                                       <!-- <li class="plr15 brdr-right-black-1 ptb5 cursorPt">
+                                    <!-- <li class="plr15 brdr-right-black-1 ptb5 cursorPt">
                                             <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="uploadFileType">
                                                 <span class="miconuploadImg pr5"></span>
                                                 Upload Image
                                             </fileUpload1>
                                         </li> -->
-                                    </ul>
-                                </div>
+                                </ul>
                             </div>
+                        </div>
                     </div>
-                   <!-- <div class="row">
+                    <!-- <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">
                                 <label>Post Description</label>
@@ -126,7 +142,8 @@
                         <div class="col-md-12">
                             <div class="form-group custom-form-style">
                                 <label>Post it to</label>
-                                <select class="form-control width30-pcnt" [(ngModel)]="feedOn" (change)="onChnageFeedOn()">
+                                <select class="form-control width30-pcnt" [(ngModel)]="feedOn"
+                                    (change)="onChnageFeedOn()">
                                     <option value="teams">Teams</option>
                                     <option value="staff">Staff</option>
                                     <option value="clubs">Club</option>
@@ -138,25 +155,26 @@
                         </div>
                     </div>
                     <p class="mtb15" *ngIf="feedOn == 'teams'">Select teams</p>
-                    <!--<p class="mtb15" *ngIf="feedOn == 'coach'">Select coaches</p>-->
                     <p class="mtb15" *ngIf="feedOn == 'clubs'">Select clubs</p>
-                    <div class="text-center" *ngIf="this.emptyCheck && !apiLoader" style="color:red">Please select atleast one.</div>
+                    <div class="text-center" *ngIf="this.emptyCheck && !apiLoader" style="color:red">Please select
+                        atleast one.</div>
 
                     <div class="row height180px over-y custom_scrol" *ngIf="feedOn != 'staff'">
-                        <!-- {{locationListArr|json}}-->
                         <div *ngIf="!apiLoader">
-                                <div class="col-md-4 mb5" *ngFor="let list of listArr">
-                                        <md-checkbox mdRipple="false" [(ngModel)]="list.status" [disableRipple]="true" >{{list.name}}</md-checkbox>
-                                    </div>
-                        </div>   
-                        <div class="text-center" *ngIf="listArr.length == 0 && !apiLoader">No records found.</div>
+                            <div class="col-md-4 mb5" *ngFor="let list of listArr">
+                                <md-checkbox mdRipple="false" [(ngModel)]="list.status" [disableRipple]="true">
+                                    {{list.name}}</md-checkbox>
+                            </div>
+                        </div>
+                        <div class="text-center" *ngIf="listArr.length == 0 && !apiLoader && feedOn != ''">No records
+                            found.</div>
                         <div class="text-center" *ngIf="apiLoader">
-                                <p class="circle">
-                                        <span class="ouro ouro3">
-                                                <span class="left"><span class="anim"></span></span>
-                                                <span class="right"><span class="anim"></span></span>
-                                              </span>
-                                  </p>
+                            <p class="circle">
+                                <span class="ouro ouro3">
+                                    <span class="left"><span class="anim"></span></span>
+                                    <span class="right"><span class="anim"></span></span>
+                                </span>
+                            </p>
                         </div>
                     </div>
                 </div>

@@ -157,3 +157,12 @@
 .transition-style{
   transition: 250px 0.25s ease-in;
 }
+
+.rightloader-position-comments {
+  margin-left: 44% !important;
+}
+
+.bottom-lr-border-radius {
+  border-bottom-right-radius: 10px;
+  border-bottom-left-radius: 10px;
+}
