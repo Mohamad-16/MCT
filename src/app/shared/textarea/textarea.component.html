@@ -1,11 +1,14 @@
 <div class="comment-input textarea-view">
-    <textarea class="my-textarea textarea-format" autosize [(ngModel)]="userComment[feedIndex]" rows="1" (keyup.enter)="addMyComment1($event)"  placeholder="Write a comment......">
+    <textarea class="my-textarea textarea-format" autosize [(ngModel)]="userComment[feedIndex]" rows="1"
+        (keyup.enter)="addMyComment1($event);false" placeholder="Write a comment...">
     </textarea>
-    <fileUpload2 class="my-p file-view" (emitfunc)="uploadImage1($event, res)" [filetypes2]="FileType" [fileSizes2]="FileSize" [indexValue]="feedIndex">
+    <fileUpload2 class="my-p file-view" (emitfunc)="uploadImage1($event, res)" [filetypes2]="FileType"
+        [fileSizes2]="FileSize" [indexValue]="feedIndex">
         <span class="glyphicon glyphicon-camera btn-lg text-icon">
         </span>
     </fileUpload2>
 </div>
 <div class="image-view" *ngIf="this.listOfFeeds[feedIndex].preview">
-    <img [src]="this.listOfFeeds[feedIndex].preview" height="100"><span class="pos-absolute rit-25px top-65 cursorPt miconcloseX" (click)="removeImage()"></span>
+    <img [src]="this.listOfFeeds[feedIndex].preview" height="100"><span
+        class="pos-absolute rit-25px top-65 cursorPt miconcloseX" (click)="removeImage()"></span>
 </div>

@@ -670,9 +670,10 @@
                                         </div>
                                         <!-- comment starts-->
                                         <div class="col-md-12 feedComments brdr-top-black-1 bg-f9f9fe brdr-rds-btm-10">
-                                            <p class="font-13 clr-blck-opcty6 ptb15 mtb0"
-                                                *ngIf="list.commentsCount > 0">{{list?.commentsCount}} Comments</p>
-                                            <p class="font-13 clr-blck-opcty6 ptb15 mtb0"
+                                            <p class="font-13 clr-blck-opcty6 ptb15 mtb0 cursorPt"
+                                                *ngIf="list.commentsCount > 0" (click)="getComments(list)">
+                                                {{list?.commentsCount}} Comments</p>
+                                            <p class="font-13 clr-blck-opcty6 ptb15 mtb0 cursorPt"
                                                 *ngIf="list.commentsCount == 0">0 Comments</p>
                                             <div class="row">
                                                 <!-- add new comment -->
@@ -709,8 +710,20 @@
                                                     <!--<button class="btn-myCheer-save ptb5 plr20" (click)="addMyComment(list, feedIndex)">Post Comment</button>-->
                                                     <!--</div>-->
                                                 </div>
+                                                <!-- view comments-->
+                                                <div *ngIf="list.commentsCount > 0 && list.comments.length == 0"
+                                                    class="col-md-12 pad10 bg-f9f9fe clr-primary font-13 bottom-lr-border-radius"
+                                                    (click)="getComments(list)">
+                                                    <span class="pull-right txt-dec-underline cursorPt">View
+                                                        comments</span>
+                                                </div>
+                                                <!-- Loader -->
+                                                <div *ngIf="list.showCommentsLoader"
+                                                    class="col-md-12 mt15 mb15 rightloader-position-comments">
+                                                    <div class="rightloader"></div>
+                                                </div>
                                                 <!-- comment lists-->
-                                                <div class="transition-style">
+                                                <div class="transition-style" *ngIf="!list.showCommentsLoader">
                                                     <div class="col-md-12 mb15"
                                                         *ngFor="let clist of list.comments | slice:0:list.commentLimit">
                                                         <!--<div class="dis-table-cell vAlign-top">
@@ -744,8 +757,9 @@
                                                 </div>
 
                                                 <!-- view more-->
-                                                <div class="col-md-12 pad10 primaryBg clr-fff font-13"
-                                                    *ngIf="list.commentsCount > 2" (click)="showMoreComment(list)">
+                                                <div class="col-md-12 pad10 primaryBg clr-fff font-13 bottom-lr-border-radius"
+                                                    *ngIf="list.comments.length > 2 && !list.showCommentsLoader"
+                                                    (click)="showMoreComment(list)">
                                                     <span *ngIf="!list.viewMoreComments"
                                                         class="pull-right txt-dec-underline cursorPt">View more
                                                         comments</span>

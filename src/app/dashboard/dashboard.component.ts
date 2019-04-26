@@ -34,7 +34,7 @@ interface city {
 @Component({
     selector: 'app-dashboard',
     templateUrl: './dashboard.component.html',
-    styleUrls: ['./dashboard.component.scss']
+    styleUrls: ['./dashboard.component.css', './dashboard.component.scss']
 })
 export class DashboardComponent {
     appChartisEmpty = false;
@@ -500,9 +500,7 @@ export class DashboardComponent {
     getImageUrl(id) {
         return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
     }
-    getCommentList(id) {
 
-    }
 
     // Filter for feeds
     selectFilterForFeeds(value): void {
@@ -729,36 +727,38 @@ export class DashboardComponent {
         this.SettingService.getFeedList(feedFilter).subscribe(
             data => {
                 this.feedListDate = data.result.data;
+
                 this.feedLoader = false;
                 if (this.feedListDate.length == 0) {
                     this.feedEmpty = true;
                 }
-                this.getFeedComments()
+                this.feedListDate.forEach(dataObj => {
+                    dataObj['commentLimit'] = 2;
+                    dataObj['comments'] = []
+                    dataObj['viewMoreComments'] = false;
+                });
             },
             err => {
                 console.log("Feed List Error " + err);
                 this.feedLoader = false;
                 this.feedEmpty = true;
                 this.feedListDate = []
-                // let showerror = JSON.parse(err._body);
-                // this.ErrorshowService.Showerror(showerror); 
             }
         )
     }
 
-    getFeedComments() {
-        this.feedListDate.forEach(dataObj => {
-            this.SettingService.getCommentList(dataObj._id).subscribe(
-                data => {
-                    dataObj['commentLimit'] = 2;
-                    dataObj['comments'] = data.result.data;
-                    dataObj['viewMoreComments'] = false;
-                }, err => {
-                    // let showerror = JSON.parse(err._body);
-                    // this.ErrorshowService.Showerror(showerror); 
-                }
-            )
-        });
+    getComments(feed) {
+        feed['showCommentsLoader'] = feed.comments.length == 0;
+        this.SettingService.getCommentList(feed._id).subscribe(
+            data => {
+                feed['commentLimit'] = 2;
+                feed['comments'] = data.result.data;
+                feed['viewMoreComments'] = false;
+                feed['showCommentsLoader'] = false;
+            }, err => {
+                feed['showCommentsLoader'] = false;
+            }
+        )
     }
 
     onScroll() {
@@ -809,43 +809,7 @@ export class DashboardComponent {
         }
     }
     addMyComment(ref: any) {
-        // alert('yes its come');
-        console.log('rreeefffee', ref);
-        // var obj = ref.list1;
-        // var indx = ref.feedIndex1;
-        // var comment = ref.comment1;
-        // if (ref.image1) {
-        //     var image = ref.image1;
-        // } else {
-        //     image = "";
-        // }
 
-        // console.log(ref);
-        // this.errorMap = new MapService();
-        // //var regexp_empty = new RegExp(REGEX.replaceEmpty);
-        // //this.userComment[indx] = this.userComment[indx] ? this.userComment[indx] : '';
-        // //this.userComment[indx] = this.userComment[indx].replace(regexp_empty , '');
-
-        // // if(!this.userComment[indx] || this.userComment[indx] == '' ) {
-        // //     this.errorMap.put("commentBox"+indx,MESSAGES.msg["ERR17"]);
-        // //     console.log("Fired");
-        // // }
-        // // else {
-        // let cmtObj = {
-        //     commenterName: localStorage.getItem('mct_userName'),
-        //     // name: this.loginUser.name,
-        //     // lname: this.loginUser.lname,
-        //     mediakey: this.loginUser.mediakey,
-        //     //content : this.userComment[indx],
-        //     content: comment,
-        //     image: image,
-        //     cDate: new Date(),
-        //     commentId: obj.feedId + obj.comments.length
-        // }
-        // console.log(cmtObj);
-        // obj.comments.unshift(cmtObj);
-        // this.userComment[indx] = '';
-        //}
         if (ref.imageEvent) {
             this.CalenderService.saveFileUser(ref.imageEvent).subscribe(
                 data => {
@@ -859,25 +823,9 @@ export class DashboardComponent {
                         reqObj.photoIds.push(this.tempFileKey);
                         this.SettingService.addComment(reqObj).subscribe(
                             data => {
-                                console.log('request object check here', reqObj);
-                                let req = {
-                                    "createdBy": [
-                                        {
-                                            "_id": this.loginUser.id,
-                                            "profilePicId": this.loginUser.profileImage,
-                                            "firstName": this.loginUser.name.firstName,
-                                            "lastName": this.loginUser.name.lastName
-                                        }
-                                    ],
-                                    "photoIds": [this.tempFileKey],
-                                    "updatedAt": new Date(),
-                                    "createdAt": new Date(),
-                                    "commentText": ref.comment1
-                                }
-                                console.log('added request check', req);
+                                console.log("Comment Added");
                                 ref.list1.commentsCount++;
-                                ref.list1.comments.unshift(req);
-                                this.toastr.success('Comment Added');
+                                this.getComments(ref.list1);
                             }, err => {
                                 let showerror = JSON.parse(err._body);
                                 this.ErrorshowService.showRespMesg(JSON.parse(err._body));
@@ -890,30 +838,17 @@ export class DashboardComponent {
                     this.ErrorshowService.Showerror(showerror);
                 }
             )
-        } else {
+        }
+        else {
             let reqObj = {
                 "feedId": ref.list1._id,
                 "commentText": ref.comment1
             }
             this.SettingService.addComment(reqObj).subscribe(
                 data => {
-                    let req = {
-                        "createdBy": [
-                            {
-                                "_id": this.loginUser.id,
-                                "profilePicId": this.loginUser.profileImage,
-                                "firstName": this.loginUser.name.firstName,
-                                "lastName": this.loginUser.name.lastName
-                            }
-                        ],
-                        "photoIds": [],
-                        "updatedAt": new Date(),
-                        "createdAt": new Date(),
-                        "commentText": ref.comment1
-                    }
+                    console.log("Comment Added");
                     ref.list1.commentsCount++;
-                    ref.list1.comments.unshift(req);
-                    this.toastr.success('Comment Added');
+                    this.getComments(ref.list1);
                 }, err => {
                     let showerror = JSON.parse(err._body);
                     this.ErrorshowService.Showerror(showerror);
@@ -922,18 +857,6 @@ export class DashboardComponent {
         }
 
 
-    }
-    async uploadFiles(imgObj) {
-        //    return new Promise((resolve,reject)=>{
-        // this.CalenderService.saveFileUser(imgObj).subscribe(
-        //     data=>{
-        //         return data.fileKey;
-        //     },err=>{
-        //         let showerror = JSON.parse(err._body);
-        //         this.ErrorshowService.Showerror(showerror);
-        //     }
-        // )
-        //    })
     }
 
     async upadateFeed(res) {
