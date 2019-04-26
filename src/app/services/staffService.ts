@@ -45,4 +45,9 @@ export class StaffService {
         return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json())
     }
 
+    getCoachList(reqObj){
+        var respData = CommonService.authReq('mobile/api/user/coah/absent_request/list');
+        return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());
+    }
+
 }

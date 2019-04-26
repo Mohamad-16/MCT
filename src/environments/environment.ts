@@ -5,10 +5,10 @@
 
 export const environment = {
   production: false,
-  apiHost : 'https://api.qa.mycheertribe.com.au/',
-  cdnHost : '',
-  chatHost : 'https://api.mycheertribe.com.au:7070/http-bind/',
-  chatUserDomain : 'mct.com',
-  chatGroupDomain : 'testroom.mct.com' // for QA
+  apiHost: 'https://api.qa.mycheertribe.com.au/',
+  cdnHost: '',
+  chatHost: 'http://api.mycheertribe.com.au:7070/http-bind/',
+  chatUserDomain: 'mct.com',
+  chatGroupDomain: 'testroom.mct.com' // for QA
   //chatGroupDomain : 'mctgroupchatserivce.mct.com' // for production
 };
