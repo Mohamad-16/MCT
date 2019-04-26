@@ -295,7 +295,6 @@ export class StaffDetailComponent {
             "profilePicId": staffDet.profilePicId,
             "illness": staffDet.illness,
             "injuries": staffDet.injuries,
-            "contacts": staffDet.parentsContact.concat(staffDet.emergencyContact),
             "isDeactivaeReq": false,
             "deactivateReason": "I would like to take a break",
             "isVerified": staffDet.isRegisterd,
@@ -303,7 +302,12 @@ export class StaffDetailComponent {
             "FirstAidImageIds": staffDet.FirstAidImageIds
         };
         console.log('this.staffDetail', this.staffDetail.WCCImageIds);
+        staffDet.parentsContact = staffDet.parentsContact? staffDet.parentsContact: [];
+        staffDet.emergencyContact = staffDet.emergencyContact? staffDet.emergencyContact: [];
+        this.staffDetail.contacts = staffDet.parentsContact.concat(staffDet.emergencyContact),
 
+        staffDet.WCCImageIds = staffDet.WCCImageIds? staffDet.WCCImageIds: [];
+        staffDet.FirstAidImageId = staffDet.FirstAidImageId? staffDet.FirstAidImageId: [];
         this.staffAttachments = staffDet.WCCImageIds.concat(staffDet.FirstAidImageIds);
         console.log(this.param, this.staffAttachments)
         // if( this.param.status == 'unapproved'){
