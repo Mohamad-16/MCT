@@ -266,94 +266,83 @@ export class NewPollComponent {
             }
         }
         else if (vCode == 1) {
-            // console.log(this.pollStartDate);
-            // console.log(this.pollEndDate);
-            // console.log(this.pollStartHour);
-            // console.log(this.pollEndHour);
-            // var startDate = moment(this.pollStartDate).format('YYYY-MM-DD') + 'T' + this.pollStartHour + ':00.000';
-            // console.log(startDate);
-            // var endDate = moment(this.pollEndDate).format('YYYY-MM-DD') + 'T' + this.pollEndHour + ':00.000';
-            // console.log(endDate);
-            // if (moment(startDate).isSameOrAfter(moment(), 'minutes') && moment(startDate).isBefore(moment(endDate))) {
-            //     console.log("Valid Start and End Date and Times")
-            //     this.polldata.pollStarts = new Date(startDate);
-            //     this.polldata.pollEnds = new Date(endDate);
-            // }
-            // else {
-            //     console.log("Invalid Start and End Date and Times")
-            // }
-
-
-            // if(this.pollStartHour >= 24 || this.pollStartHour < 0 ){
-            //     this.errorMap.put("pollStartDate",MESSAGES.msg["ERR20"]);
-            // }
-
-            // if(this.pollEndHour >= 24 || this.pollEndHour < 0 || this.pollEndMin < 0 || this.pollEndMin >= 60){
-            //     this.errorMap.put("pollEndDate",MESSAGES.msg["ERR20"]);
-            // }\
-            let startTime = 'T' + this.pollStartHour + ':00.000';
-            let endTime = 'T' + this.pollEndHour + ':00.000';
-            let sDateF = moment(this.pollStartDate).format('YYYY-MM-DD');
-            let eDateF = moment(this.pollEndDate).format('YYYY-MM-DD');
-            let sDate = sDateF + startTime;
-            let eDate = eDateF + endTime;
-            var currentDate = new Date();
-            var currentHour = currentDate.getHours();
-            var currentMinute = currentDate.getMinutes();
-            if (this.errorMap.isEmpty() && this.mergeDateTime()) {
-                if (moment(sDateF).isSameOrAfter(moment(new Date()).format('YYYY-MM-DD'))) {
-                    this.errorMap.remove("startDate");
-                    let startHr = this.pollStartHour.substring(0, 2);
-                    if (startHr < currentHour) {
-                        this.errorMap.put("startTime", MESSAGES.msg["STARTTIME"]);
-                    } else if (startHr == currentHour) {
-                        this.errorMap.remove("startTime");
-                        if (currentMinute < this.pollStartHour.substring(-2)) {
-                            this.errorMap.put("startmts", MESSAGES.msg["STARTMTS"]);
-                        }
-                    } else {
-                        this.errorMap.remove("startmts");
-                    }
-                } else {
+            console.log(this.pollStartDate);
+            console.log(this.pollEndDate);
+            console.log(this.pollStartHour);
+            console.log(this.pollEndHour);
+            var startDate = moment(this.pollStartDate).format('YYYY-MM-DD') + 'T' + this.pollStartHour + ':00.000';
+            console.log(startDate);
+            var endDate = moment(this.pollEndDate).format('YYYY-MM-DD') + 'T' + this.pollEndHour + ':00.000';
+            console.log(endDate);
+            if (moment(startDate).isSameOrAfter(moment(), 'minutes') && moment(startDate).isBefore(moment(endDate))) {
+                this.errorMap.remove("startDate");
+                this.errorMap.remove("sameTime");
+                this.errorMap.remove("endDate");
+                this.errorMap.remove("otherError");
+                console.log("Valid Start and End Date and Time")
+                this.polldata.pollStarts = new Date(startDate);
+                this.polldata.pollEnds = new Date(endDate);
+            }
+            else {
+                if (moment(startDate).isBefore(moment(), 'minutes') || moment(endDate).isBefore(moment(), 'minutes')) {
                     this.errorMap.put("startDate", MESSAGES.msg["ERR23"]);
                 }
-                if (moment(sDateF).isSameOrAfter(moment(eDateF))) {
-                    this.errorMap.remove("endDate");
-                    if (moment(sDateF).isSame(moment(eDateF))) {
-                        let startHr = this.pollStartHour.substring(0, 2);
-                        if (startHr > this.pollEndHour.substring(0, 2)) {
-                            this.errorMap.put("endDate", MESSAGES.msg["ENTTIME"]);
-                        } else if (this.pollStartHour == this.pollEndHour.substring(0, 2)) {
-                            if (this.pollEndDate.substring(-2) < this.pollStartHour.substring(-2)) {
-                                this.errorMap.put("enddatatime", MESSAGES.msg["ENDTMS"]);
-                            }
-                        }
-                    } else {
-                        this.errorMap.put("endDate", MESSAGES.msg["ERR24"]);
-                    }
+                else if (moment(startDate).isSame(moment(endDate))) {
+                    this.errorMap.put("sameTime", MESSAGES.msg["ERR25"]);
                 }
-                // else {
-                //     if(moment(new Date()).isSame(new Date(sDate)))
-                //     this.errorMap.remove("startDate");
-
-                //     let currentHour =currentDate.getHours();
-                //     console.log('check diff current house',currentHour,this.pollStartHour.substring(0,2));
-                //     // if(this.pollStartHour.substring(0,2)>currentHour)
-                //     if(this.pollStartHour.substring(0,2)>currentHour){
-                //         this.errorMap.put("endDate", MESSAGES.msg["ERR24"]);  //End date and time must be greater than start date and time
-                //     }
-                //     else if(moment(sDate).isSame(eDate)){
-                //         this.errorMap.put("sameTime", MESSAGES.msg["ERR25"]);  //Start time and end time must not be same.
-                //     }
-                //     else {
-                //         this.errorMap.remove("endDate");
-                //     }
-                // }
-
-
-                //  return false;
-
+                else if (!moment(startDate).isBefore(moment(endDate))) {
+                    this.errorMap.put("endDate", MESSAGES.msg["ERR24"]);
+                }
+                else {
+                    this.errorMap.put("otherError", "Invalid Start or End date and time");
+                }
+                console.log("Invalid Start or End Date and Time")
             }
+
+
+            // let startTime = 'T' + this.pollStartHour + ':00.000';
+            // let endTime = 'T' + this.pollEndHour + ':00.000';
+            // let sDateF = moment(this.pollStartDate).format('YYYY-MM-DD');
+            // let eDateF = moment(this.pollEndDate).format('YYYY-MM-DD');
+            // let sDate = sDateF + startTime;
+            // let eDate = eDateF + endTime;
+            // var currentDate = new Date();
+            // var currentHour = currentDate.getHours();
+            // var currentMinute = currentDate.getMinutes();
+            // if (this.errorMap.isEmpty() && this.mergeDateTime()) {
+            //     if (moment(sDateF).isSameOrAfter(moment(new Date()).format('YYYY-MM-DD'))) {
+            //         this.errorMap.remove("startDate");
+            //         let startHr = this.pollStartHour.substring(0, 2);
+            //         if (startHr < currentHour) {
+            //             this.errorMap.put("startTime", MESSAGES.msg["STARTTIME"]);
+            //         } else if (startHr == currentHour) {
+            //             this.errorMap.remove("startTime");
+            //             if (currentMinute < this.pollStartHour.substring(-2)) {
+            //                 this.errorMap.put("startmts", MESSAGES.msg["STARTMTS"]);
+            //             }
+            //         } else {
+            //             this.errorMap.remove("startmts");
+            //         }
+            //     } else {
+            //         this.errorMap.put("startDate", MESSAGES.msg["ERR23"]);
+            //     }
+            //     if (moment(sDateF).isSameOrAfter(moment(eDateF))) {
+            //         this.errorMap.remove("endDate");
+            //         if (moment(sDateF).isSame(moment(eDateF))) {
+            //             let startHr = this.pollStartHour.substring(0, 2);
+            //             if (startHr > this.pollEndHour.substring(0, 2)) {
+            //                 this.errorMap.put("endDate", MESSAGES.msg["ENTTIME"]);
+            //             } else if (this.pollStartHour == this.pollEndHour.substring(0, 2)) {
+            //                 if (this.pollEndDate.substring(-2) < this.pollStartHour.substring(-2)) {
+            //                     this.errorMap.put("enddatatime", MESSAGES.msg["ENDTMS"]);
+            //                 }
+            //             }
+            //         } else {
+            //             this.errorMap.put("endDate", MESSAGES.msg["ERR24"]);
+            //         }
+            //     }
+
+            // }
         }
         console.log('this.errorMap', this.errorMap);
         if (this.errorMap.isEmpty()) {
