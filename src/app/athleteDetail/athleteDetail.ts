@@ -779,6 +779,14 @@ export class AthleteDetailComponent {
     }
 
     upadateBasicInfo(e, athlete) {
+        //function to remove null or  undefined
+        function removeNull(obj) {
+            Object.keys(obj).forEach(key => (
+                (obj[key]==null || obj[key]==undefined) && delete obj[key]) || 
+                (typeof obj[key]=='object' && removeNull(obj[key])
+            ))
+        };
+        
         let basicData = {
             userId: this.athleteDetail._id,
             profilePicId: this.athleteDetail.profilePicId,
@@ -797,6 +805,11 @@ export class AthleteDetailComponent {
             illness: this.athleteDetail.illness,
             injuries: this.athleteDetail.injuries
         };
+        console.log('basicData', basicData);
+
+        removeNull(basicData);
+        console.log('basicData', basicData);
+
         this.AthleteService.upadateBasicInfo(basicData).subscribe(res => {
             this.ErrorshowService.showRespMesg(res)
         }, err => {
