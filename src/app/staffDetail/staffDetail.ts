@@ -64,6 +64,7 @@ export class StaffDetailComponent {
     loading: boolean = false;
     listLoader: boolean = false;
     staffAttachments: any = [];
+    selectedFilter: any = "false";
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
     contractFiles: any = [];
@@ -398,7 +399,7 @@ export class StaffDetailComponent {
 
     fetch(cb) {
         console.log('this.selectedTabIndx', this.selectedTabIndx, this.filterQuery);
-
+        this.drawAgain = false;
         if (this.formData[this.selectedTabIndx] && this.formData[this.selectedTabIndx].length > 0) {
             if (this.selectedTabIndx == 1 || this.selectedTabIndx == 2) {
                 this.filterQuery.filters.rangeFilter = [
@@ -448,6 +449,15 @@ export class StaffDetailComponent {
                 this.filterQuery.filters.valueFilters.push(filter)
             }
             if (this.selectedTabIndx == 2) {
+                console.log('this.selectedFilter', this.selectedFilter, typeof this.selectedFilter);
+
+                if (this.selectedFilter != "false") {
+                    let filter = {
+                        key: "type.name",
+                        value: this.selectedFilter
+                    };
+                    this.filterQuery.filters.valueFilters.push(filter);
+                }
                 this.filterQuery.filters.rangeFilter = [
                     {
                         key: 'activeDates',
@@ -720,6 +730,12 @@ export class StaffDetailComponent {
     }
     onChangeValue(): void {
         console.log("Fired");
+    }
+
+    //on filter changes in bottom menu
+    onFilterSelect(e): void {
+        this.selectedFilter = e;
+        this.staffDetailTabChange()
     }
 }
 
