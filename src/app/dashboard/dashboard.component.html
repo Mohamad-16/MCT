@@ -323,24 +323,26 @@
                                                 *ngFor="let list of data_dashboard.leaveReq; let setindex = index">
                                                 <div class="dis-table width100">
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center "
-                                                        *ngIf="list.mediakey">
-                                                        <img class="userImg" [src]="list.mediakey">
+                                                        *ngIf="list.coach[0].profilePicId">
+                                                        <img class="userImg"
+                                                            [src]="getImageUrl(list.coach[0].profilePicId)">
                                                     </div>
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg"
-                                                        *ngIf="!list.mediakey">
+                                                        *ngIf="!list.coach[0].profilePicId">
                                                         <span
-                                                            class="lineH-4 text-trans-upper clr-fff">{{list.name | substringText : 0 : 1}}
-                                                            {{list.lname | substringText : 0 : 1}}</span>
+                                                            class="lineH-4 text-trans-upper clr-fff">{{list.coach[0].firstName | substringText : 0 : 1}}
+                                                            {{list.coach[0].lastName | substringText : 0 : 1}}</span>
                                                     </div>
                                                     <div class="dis-table-cell vAlign-middle pl10 font-13">
-                                                        <p class="clr-blck-opcty087 font-13 mtb0"><a
-                                                                class="blue-link pr5"
-                                                                (click)="staffLeaveRequest(list, setindex)">{{list.id}}
-                                                            </a> {{list.name}} {{list.lname}} </p>
-                                                        <p class="clr-00-Opcty4 font-13 mtb0">{{list.time}} </p>
+                                                        <p class="clr-blck-opcty087 font-13 mtb0">
+                                                            <a class="blue-link pr5" (click)="viewAbsenceRequest(list)">
+                                                                {{list.coach[0].firstName}} {{list.coach[0].lastName}}
+                                                            </a> </p>
+                                                        <p class="clr-00-Opcty4 font-13 mtb0">COACH </p>
                                                     </div>
                                                     <div class="dis-table-cell pull-right">
-                                                        <p class="clr-00-Opcty4 font-13 mtb0">{{list.cDate}} </p>
+                                                        <p class="clr-00-Opcty4 font-13 mtb0">
+                                                            {{list.createdAt | date:'dd/MM/yyyy, hh:mm a'}} </p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -400,7 +402,8 @@
                                                     </div>
 
                                                     <div class="dis-table-cell vAlign-middle pl10 font-13">
-                                                        <p class="clr-blck-opcty087 font-13 mtb0"><a class="pr5"
+                                                        <p class="clr-blck-opcty087 font-13 mtb0"><a
+                                                                class="blue-link pr5"
                                                                 (click)="userPendingRequest(list)">{{list.firstName}}
                                                                 {{list.lastName}} </a> </p>
                                                         <p class="clr-00-Opcty4 font-13 mtb0">{{list.scopes[0]}} </p>
@@ -424,20 +427,22 @@
                                         Upcoming Events
                                     </div>
                                     <div class="col-md-12">
-                                        <div class="row brdr-black-1 brdr-rds-btm-10 pt10">
+                                        <div class="row brdr-black-1 brdr-rds-btm-10 pt10"
+                                            *ngFor="let item of data_dashboard.events">
                                             <div class="col-md-12 " style="min-height: 55px;">
                                                 <div class="dis-table-cell pos-rel top-10 width50px">
                                                     <img class="eventIcon"
                                                         src="../../assets/cheerTribeImages/eventIcon.png">
                                                 </div>
-                                                <div class="dis-table-cell vAlign-top font-13"
-                                                    *ngFor="let item of data_dashboard.events">
+                                                <div class="dis-table-cell vAlign-top font-13">
                                                     <p class="clr-blck-opcty087 font-13 mtb0"> <a class="blue-link pr5"
-                                                            (click)="upComingEvent()">{{item.id}} </a> {{item.title}}
+                                                            (click)="upComingEvent(item.data)">{{item.name}}</a>
                                                     </p>
-                                                    <p class="clr-00-Opcty4 font-13">21 Feb - 22 Feb</p>
-                                                    <p class="tags" *ngFor="let obj of item.teams">
-                                                        <span class="tagText"> {{obj.name}}</span>
+                                                    <p class="clr-00-Opcty4 font-13 mtb0">{{item.locations}}</p>
+                                                    <p class="clr-00-Opcty4 font-13">{{item.dates}}</p>
+                                                    <p class="tags">
+                                                        <span class="tagText"
+                                                            *ngFor="let team of item.teams">{{team}}</span>
                                                     </p>
                                                 </div>
                                             </div>

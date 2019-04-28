@@ -71,7 +71,7 @@ export class DashboardComponent {
     activNInactivChartColors: any[] = [{
         backgroundColor: ['#a7adff', '#66d2f1', '#f9da49', '#f9ab57']
     }];
-    locationWiseChartLabels: string[] = ['ENROLLED', 'SEATS LEFT '];
+    locationWiseChartLabels: string[] = ['ENROLLED', 'SEATS LEFT'];
     locationWiseChartColors: any[] = [{
         backgroundColor: ['#7ed367', '#a793f1']
     }];
@@ -392,24 +392,25 @@ export class DashboardComponent {
             let showerror = JSON.parse(err._body);
             this.ErrorshowService.Showerror(showerror);
         });
+        var oneMonthAfter = new Date();
+        oneMonthAfter.setMonth(oneMonthAfter.getMonth() + 1);
+        console.log("One month after " + oneMonthAfter + Date());
         let reqObj = {
             "sort": [
                 "+firstName"
             ],
-            "pagination": {
-                "page": 0,
-                "limit": 100,
-                "index": 0
-            },
             "filters": {
-                "type": "VALUE",
-                "valueFilters": [
+                "type": "RANGE",
+                "rangeFilter": [
                     {
-                        "key": "scopes",
-                        "value": "COACH"
+                        "key": "activeDates",
+                        "value": {
+                            "from": new Date(),
+                            "to": oneMonthAfter
+                        }
                     }
                 ]
-            }
+            },
         }
 
         let pendinReq = {
@@ -435,6 +436,34 @@ export class DashboardComponent {
                 ]
             }
         }
+
+        let coachAbsenceRequest = {
+
+            "sort": ["+firstName"],
+            "pagination": {
+                "page": 0,
+                "limit": 5
+            },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": [
+                    {
+                        "key": "details.approvalDetails.isPending",
+                        "value": true
+                    }
+                ]
+            }
+        }
+
+        this.SettingService.getCoachList(coachAbsenceRequest).subscribe(
+            data => {
+                this.data_dashboard.leaveReq = data.result.data;
+            },
+            err => {
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror);
+            }
+        )
         this.SettingService.getAtheletList(pendinReq).subscribe(
             data => {
                 this.data_dashboard.pendingApproval = data.result.data;
@@ -444,16 +473,16 @@ export class DashboardComponent {
                 this.ErrorshowService.Showerror(showerror);
             }
         )
+
         this.CalenderService.getCalenderList(reqObj).subscribe(
             data => {
                 data['result'].forEach((element, item, array) => {
                     let obj = {
-                        id: element._id,
-                        lname: element.tittle,
                         name: element.tittle,
-                        location: element.locations[0].name,
-                        // time: "21 Feb 2017 - 22 Feb 2019",
-                        teams: element.locations[0].teams
+                        locations: element.locations.map((location) => { return location.name; }).join(" | "),
+                        dates: element.dates.map((date) => { return moment(date.from).format("DD MMM YYYY") + " - " + moment(date.to).format("DD MMM YYYY") }).join("\n"),
+                        teams: element.teams.map((team) => { return team.name }),
+                        data: element
                     }
                     this.data_dashboard.events.push(obj);
                 });
@@ -1157,7 +1186,9 @@ export class DashboardComponent {
         this.router.navigate(([url]));
     }
 
-
+    viewAbsenceRequest(data) {
+        this.absenceReqModel.openExportModel('coah', data);
+    }
 
     deactivationRequest(objValue): void {
         console.log(objValue);
@@ -1165,9 +1196,9 @@ export class DashboardComponent {
         this.router.navigate(([url]));
 
     }
-    upComingEvent(objValue: object): void {
+    upComingEvent(objValue: any): void {
         console.log(objValue);
-        this.router.navigate((['eventDetail/' + 'E018']))
-        //this.router.navigate(['eventDetail/'+objValue.id]);
+        localStorage.setItem('currentEventData', JSON.stringify(objValue));
+        this.router.navigate(['eventDetail/' + objValue._id]);
     }
 }
