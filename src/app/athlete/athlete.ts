@@ -720,14 +720,14 @@ export class AthleteComponent {
                 url += '/unapproved';
             }
             if (this.selectedTabIndx == 4) {
-                url = '/atheleteDetail/' + obj.id + '/deReq';
+                url = '/atheleteDetail/' + obj._id + '/deReq';
                 // url += '/deReq';
             }
             if (this.selectedTabIndx == 5) {
-                url = '/injuryReport/athlete/' + obj.id;
+                url = '/injuryReport/athlete/' + obj._id;
             }
             if (this.selectedTabIndx == 7) {
-                url = '/allergyReport/athlete/' + obj.id
+                url = '/allergyReport/athlete/' + obj._id
             }
             if (this.selectedTabIndx==6) {
                 let filterQuery = 
