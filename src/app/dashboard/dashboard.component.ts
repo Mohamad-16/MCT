@@ -72,12 +72,12 @@ export class DashboardComponent {
     appUsersChartColors: any[] = [{
         backgroundColor: ['#7ee4d6', '#fcbbc1', '#a7adff']
     }];
-    appUsersChartLabels: string[] = [];
+    appUsersChartLabels: string[] = ["Athletes", "Coaches"];
     activNInactivChartLabels: string[] = [];
     activNInactivChartColors: any[] = [{
         backgroundColor: ['#a7adff', '#66d2f1', '#f9da49', '#f9ab57']
     }];
-    locationWiseChartLabels: string[] = ['ENROLLED', 'SEATS LEFT'];
+    locationWiseChartLabels: string[] = ['Enrolled', 'Seats Left'];
     locationWiseChartColors: any[] = [{
         backgroundColor: ['#7ed367', '#a793f1']
     }];
@@ -167,14 +167,16 @@ export class DashboardComponent {
     constructor(private atp: AmazingTimePickerService, public CalenderService: CalenderService, public TeamService: TeamService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private sharedDataService: SharedDataService, private router: Router, private cd: ChangeDetectorRef, public locationRefreshService: LocationRefreshService) {
         this.clubName = localStorage.getItem('clubName');
         this.errorMap = new MapService();
-        this.frmdate = new Date();
+        var oneMonthBefore = new Date();
+        oneMonthBefore.setMonth(oneMonthBefore.getMonth() - 1);
+        this.frmdate = oneMonthBefore
         this.todate = new Date();
         this.locations = [];
         let appChartreq = {
             "isAllLocation": this.selectedLocation == "All Club" ? true : false,
             "location": this.selectedLocation,
-            "fromDate": moment(this.frmdate).subtract(1, 'M').format('YYYY-MM-DD'),
-            "toDate": moment(this.frmdate).format('YYYY-MM-DD')
+            "fromDate": moment(this.frmdate).format('YYYY-MM-DD'),
+            "toDate": moment(this.todate).format('YYYY-MM-DD')
         }
         this.getAppUserChartData(appChartreq);
         this.SettingService.getLocationList().subscribe(
@@ -357,7 +359,7 @@ export class DashboardComponent {
         this.ageChartLoading = true;
         this.SettingService.getAppUserChart(req).subscribe(
             data => {
-                this.appUsersChartLabels = data.result.fields;
+                this.appUsersChartLabels = ["Athletes", "Coaches"];
                 this.appUsersChartData = data.result.counts;
                 console.log('appuse rcount', data.result.counts);
                 console.log('check count', data.result.counts[0]);
