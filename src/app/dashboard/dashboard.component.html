@@ -129,16 +129,21 @@
                                                 <div class="row">
                                                     <div class="col-md-7 text-center">
                                                         <p class="clr-00-8 font-13">App users </p>
-                                                        <canvas *ngIf="!appChartisEmpty" height="200" baseChart
-                                                            class="chart" [data]="appUsersChartData"
+                                                        <canvas *ngIf="!appChartisEmpty &&!appChartLoading" height="200"
+                                                            baseChart class="chart" [data]="appUsersChartData"
                                                             [labels]="appUsersChartLabels" [options]="doughnutOptions"
                                                             [colors]="appUsersChartColors"
                                                             [chartType]="doughnutChartType">
 
                                                         </canvas>
+                                                        <div *ngIf="appChartLoading"
+                                                            class="col-md-12 loader-position-appchart">
+                                                            <div class="loader"></div>
+                                                        </div>
                                                         <div *ngIf="appChartisEmpty">
                                                             <p>No Data Available</p>
                                                         </div>
+
                                                     </div>
                                                     <div class="col-md-5 mt30">
                                                         <div class="dis-flex align-center pb10"
@@ -155,14 +160,19 @@
                                                 <div class="row">
                                                     <div class="col-md-7 text-center">
                                                         <p class="clr-00-8 font-13 ">Athlete Age </p>
-                                                        <canvas *ngIf="!ageChartisEmpty" height="200" baseChart
-                                                            class="chart" [data]="activNInactivChartData"
+                                                        <canvas *ngIf="!ageChartisEmpty && !ageChartLoading"
+                                                            height="200" baseChart class="chart"
+                                                            [data]="activNInactivChartData"
                                                             [labels]="activNInactivChartLabels"
                                                             [options]="doughnutOptions"
                                                             [colors]="activNInactivChartColors"
                                                             [chartType]="doughnutChartType">
 
                                                         </canvas>
+                                                        <div *ngIf="ageChartLoading"
+                                                            class="col-md-12 loader-position-appchart">
+                                                            <div class="loader"></div>
+                                                        </div>
                                                         <div *ngIf="ageChartisEmpty">
                                                             <p>No Data Available</p>
                                                         </div>
@@ -240,13 +250,17 @@
                                             </div>
                                             <div class="col-md-8 col-md-offset-2">
                                                 <div class="col-md-6">
-                                                    <canvas height="200" baseChart class="chart"
-                                                        [data]="locationWiseChartData"
+                                                    <canvas *ngIf="!locationChartLoading" height="200" baseChart
+                                                        class="chart" [data]="locationWiseChartData"
                                                         [labels]="locationWiseChartLabels" [options]="doughnutOptions"
                                                         [colors]="locationWiseChartColors"
                                                         [chartType]="doughnutChartType">
 
                                                     </canvas>
+                                                    <div *ngIf="locationChartLoading"
+                                                        class="col-md-12 loader-position-appchart">
+                                                        <div class="loader"></div>
+                                                    </div>
                                                 </div>
                                                 <div class="col-md-6 mt30">
                                                     <div class="dis-flex align-center pb10">
@@ -318,6 +332,10 @@
                                         <span class="pull-right font-13 cursorPt">View more</span>
                                     </div>
                                     <div class="col-md-12 brdr-rds-btm-10 brdr-black-1">
+                                        <div *ngIf="staffLeaveListLoading"
+                                            class="col-md-12 mt15 mb15 rightloader-position-comments">
+                                            <div class="rightloader"></div>
+                                        </div>
                                         <div class="row">
                                             <div class="col-md-12 pad10 brdr-btm-black-1 brdr-0-lastChild"
                                                 *ngFor="let list of data_dashboard.leaveReq; let setindex = index">
@@ -372,6 +390,10 @@
                                           </div> -->
                                     </div>
                                     <div class="col-md-12 brdr-rds-btm-10 brdr-black-1">
+                                        <div *ngIf="pendingApprovalListLoading"
+                                            class="col-md-12 mt15 mb15 rightloader-position-comments">
+                                            <div class="rightloader"></div>
+                                        </div>
                                         <div class="row">
                                             <!-- <div class="col-md-12 brdr-btm-black-1">
                                                 <ul class="li-inline ptb15-21px plr0 mtb0">
@@ -426,9 +448,13 @@
                                     <div class="col-md-12 primaryBg brdr-rds-top-10 ptb12 font-16 clr-fff">
                                         Upcoming Events
                                     </div>
-                                    <div class="col-md-12">
-                                        <div class="row brdr-black-1 brdr-rds-btm-10 pt10"
-                                            *ngFor="let item of data_dashboard.events">
+                                    <div *ngIf="upcomingEventListLoading"
+                                        class="col-md-12 mt15 mb15 rightloader-position-comments">
+                                        <div class="rightloader"></div>
+                                    </div>
+                                    <div class="col-md-12 events">
+
+                                        <div class="row brdr-black-1  pt10" *ngFor="let item of data_dashboard.events">
                                             <div class="col-md-12 " style="min-height: 55px;">
                                                 <div class="dis-table-cell pos-rel top-10 width50px">
                                                     <img class="eventIcon"

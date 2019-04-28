@@ -39,6 +39,12 @@ interface city {
 export class DashboardComponent {
     appChartisEmpty = false;
     ageChartisEmpty = false;
+    appChartLoading = true;
+    ageChartLoading = true;
+    locationChartLoading = true;
+    staffLeaveListLoading: boolean;
+    pendingApprovalListLoading: boolean;
+    upcomingEventListLoading: boolean;
     feedEmpty = false;
     pollEmpty = false;
     rootUrl: string = environment.apiHost;
@@ -156,6 +162,7 @@ export class DashboardComponent {
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
     @ViewChild('emailRef') emailRef: ElementRef;
+
 
     constructor(private atp: AmazingTimePickerService, public CalenderService: CalenderService, public TeamService: TeamService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private sharedDataService: SharedDataService, private router: Router, private cd: ChangeDetectorRef, public locationRefreshService: LocationRefreshService) {
         this.clubName = localStorage.getItem('clubName');
@@ -307,6 +314,7 @@ export class DashboardComponent {
         let reqobj = {
             "classId": eventId
         }
+        this.locationChartLoading = true;
         this.SettingService.getLocationWiseChart(reqobj).subscribe(data => {
             // this.locationWiseChartData.push(data.result.enrolled);
             // this.locationWiseChartData.push(data.result.seatLeft);
@@ -316,7 +324,9 @@ export class DashboardComponent {
             console.log('this.locationWiseChartData', this.locationWiseChartData);
 
             this.locationWiseChartData = dataVal;
+            this.locationChartLoading = false;
         }, err => {
+            this.locationChartLoading = false;
             let showerror = JSON.parse(err._body);
             this.ErrorshowService.Showerror(showerror);
         });
@@ -343,6 +353,8 @@ export class DashboardComponent {
         this.getAppUserChartData(appChartreq);
     }
     getAppUserChartData(req) {
+        this.appChartLoading = true;
+        this.ageChartLoading = true;
         this.SettingService.getAppUserChart(req).subscribe(
             data => {
                 this.appUsersChartLabels = data.result.fields;
@@ -354,8 +366,10 @@ export class DashboardComponent {
                 } else {
                     this.appChartisEmpty = false
                 }
+                this.appChartLoading = false;
             },
             err => {
+                this.appChartLoading = false;
                 let showerror = JSON.parse(err._body);
                 this.ErrorshowService.Showerror(showerror);
             }
@@ -369,8 +383,10 @@ export class DashboardComponent {
                 } else {
                     this.ageChartisEmpty = false;
                 }
+                this.ageChartLoading = false;
             },
             err => {
+                this.ageChartLoading = false;
                 let showerror = JSON.parse(err._body);
                 this.ErrorshowService.Showerror(showerror);
             }
@@ -455,25 +471,31 @@ export class DashboardComponent {
             }
         }
 
+        this.staffLeaveListLoading = true;
         this.SettingService.getCoachList(coachAbsenceRequest).subscribe(
             data => {
                 this.data_dashboard.leaveReq = data.result.data;
+                this.staffLeaveListLoading = false;
             },
             err => {
                 let showerror = JSON.parse(err._body);
                 this.ErrorshowService.Showerror(showerror);
+                this.staffLeaveListLoading = false;
             }
         )
+        this.pendingApprovalListLoading = true;
         this.SettingService.getAtheletList(pendinReq).subscribe(
             data => {
                 this.data_dashboard.pendingApproval = data.result.data;
+                this.pendingApprovalListLoading = false;
             },
             err => {
                 let showerror = JSON.parse(err._body);
                 this.ErrorshowService.Showerror(showerror);
+                this.pendingApprovalListLoading = false;
             }
         )
-
+        this.upcomingEventListLoading = true;
         this.CalenderService.getCalenderList(reqObj).subscribe(
             data => {
                 data['result'].forEach((element, item, array) => {
@@ -486,11 +508,13 @@ export class DashboardComponent {
                     }
                     this.data_dashboard.events.push(obj);
                 });
-                this.eventCount = data.result.length;
+                this.data_dashboard.events.splice(5);
+                this.upcomingEventListLoading = false;
             },
             err => {
                 let showerror = JSON.parse(err._body);
                 this.ErrorshowService.Showerror(showerror);
+                this.upcomingEventListLoading = false;
             }
         )
     }
