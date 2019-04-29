@@ -225,23 +225,21 @@ export class AthleteComponent {
     searchKey(event) {
         console.log('event', event.target.value);
     }
-    //pagination Event
 
-    getMoreRecords(event) {
-        console.log('evnt', event);
-
-        // console.log(event);
-        // event.offset = event.offset+1;
+    getMoreRecords(event): void {
+        this.listLoader = true;
+        
         var offsetValue = event.offset
         offsetValue = offsetValue + 1
+
         this.filterQuery.pagination.index = (offsetValue - 1) * this.filterQuery.pagination.limit;
-        this.fetch((data) => {
-            const start = this.filterQuery.pagination.index;
-            const end = start + this.filterQuery.pagination.limit;
-            this.totalCount = data.length;
-            for (let i = start; i < end; i++) {
+        this.filterQuery.pagination.page = event.offset;
+        
+        this.fetch((res) => {            
+            let data = res.data;
+            for (let i = 0; i < data.length; i++) {
                 if (data[i]) {
-                    data[i]['setindex'] = i + 1;
+                    data[i]['setindex'] = i + this.filterQuery.pagination.index + 1;
                     if (Array.isArray(data[i].emergencyContact) && data[i].emergencyContact.length > 0) {
                         data[i]['emgContact'] = data[i].emergencyContact[0].phone
                     }
@@ -249,28 +247,26 @@ export class AthleteComponent {
                         data[i]['status'] = 'Pending';
                     }
                 }
+            };
+            this.rows = data;
+            
+            if (res.pageInfo && res.pageInfo[0]) {
+                this.totalCount = res.pageInfo[0].count;
+                this.rowsNumber = res.pageInfo[0].count;
+            } else {
+                this.totalCount = 0;
             }
-            console.log('before data', data);
-            console.log('start end', start, end);
-            this.rows = [];
-            var updateRow = data.splice(start, end);
-            console.log(updateRow);
-            if (this.drawAgain) {
-                for (let obj of updateRow) {
-                    this.rows.push(obj);
-                }
-            }
+            
+            this.onActivate({page: this.filterQuery.pagination.page+1});
             this.listLoader = false;
-
-            console.log('rowData', this.rows);
-        });
-    }
+        })
+    };
 
     /*
       When ever the tab click this function in fired
       that call server respective data is getted
      */
-    onChangeTab() {
+    onChangeTab() {        
         this.listLoader = true;
         // console.log(this.selectedTabIndx);
         // console.log(this.offset);
@@ -561,23 +557,6 @@ export class AthleteComponent {
         }
 
         fetch(cb) {
-            // const req = new XMLHttpRequest();
-            // req.open('GET', this.metaJsonfile[this.selectedTabIndx]);
-
-            // req.onload = () => {
-            //     cb(JSON.parse(req.response));
-            //     if(JSON.parse(req.response).length > 10){
-            //         this.rowsNumber = 10;
-            //     }else{
-            //         this.rowsNumber = JSON.parse(req.response).length;
-            //     }
-            //     // if(this.selectedTabIndx == 6){
-            //     //     this.filterDataValue(JSON.parse(req.response));
-            //     // }
-            // };
-
-            // req.send();
-
             let scopeFilter = {
                 "key": "scopes",
                 "value": "ATHLET"
@@ -649,14 +628,16 @@ export class AthleteComponent {
             if (this.addLocFilter) {
                 this.filterQuery.filters.valueFilters.push(this.locFilter)
             }
+            console.log('this.listLoader', this.listLoader);
+            
             this.SettingService[this.metaJsonfile[this.selectedTabIndx]](this.filterQuery).subscribe(
                 data => {
-                    if (data.result.length > 10) {
-                        this.rowsNumber = 10;
-                    } else {
-                        this.rowsNumber = data.result.length;
-                    }
-                    cb(data.result.data);
+                    // if (data.result.length > 10) {
+                    //     this.rowsNumber = 10;
+                    // } else {
+                    //     this.rowsNumber = data.result.length;
+                    // }
+                    cb(data.result);
                 },
                 err => {
                     this.rows = [];
@@ -781,6 +762,9 @@ export class AthleteComponent {
                     this.rowsNumber = (10 * (Number(event.page) - 1)) + this.totalCount % 10;
                 }
             }
+            
+            console.log(this.totalCount, this.rowsNumber,  event);
+            console.log('this.totalCount', this.totalCount);            
         }
         setDynamicClass(prm) {
             return prm;
