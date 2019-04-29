@@ -39,6 +39,12 @@ interface city {
 export class DashboardComponent {
     appChartisEmpty = false;
     ageChartisEmpty = false;
+    appChartLoading = true;
+    ageChartLoading = true;
+    locationChartLoading = true;
+    staffLeaveListLoading: boolean;
+    pendingApprovalListLoading: boolean;
+    upcomingEventListLoading: boolean;
     feedEmpty = false;
     pollEmpty = false;
     rootUrl: string = environment.apiHost;
@@ -66,12 +72,12 @@ export class DashboardComponent {
     appUsersChartColors: any[] = [{
         backgroundColor: ['#7ee4d6', '#fcbbc1', '#a7adff']
     }];
-    appUsersChartLabels: string[] = [];
+    appUsersChartLabels: string[] = ["Athletes", "Coaches"];
     activNInactivChartLabels: string[] = [];
     activNInactivChartColors: any[] = [{
         backgroundColor: ['#a7adff', '#66d2f1', '#f9da49', '#f9ab57']
     }];
-    locationWiseChartLabels: string[] = ['ENROLLED', 'SEATS LEFT '];
+    locationWiseChartLabels: string[] = ['Enrolled', 'Seats Left'];
     locationWiseChartColors: any[] = [{
         backgroundColor: ['#7ed367', '#a793f1']
     }];
@@ -157,17 +163,20 @@ export class DashboardComponent {
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
     @ViewChild('emailRef') emailRef: ElementRef;
 
+
     constructor(private atp: AmazingTimePickerService, public CalenderService: CalenderService, public TeamService: TeamService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private sharedDataService: SharedDataService, private router: Router, private cd: ChangeDetectorRef, public locationRefreshService: LocationRefreshService) {
         this.clubName = localStorage.getItem('clubName');
         this.errorMap = new MapService();
-        this.frmdate = new Date();
+        var oneMonthBefore = new Date();
+        oneMonthBefore.setMonth(oneMonthBefore.getMonth() - 1);
+        this.frmdate = oneMonthBefore
         this.todate = new Date();
         this.locations = [];
         let appChartreq = {
             "isAllLocation": this.selectedLocation == "All Club" ? true : false,
             "location": this.selectedLocation,
-            "fromDate": moment(this.frmdate).subtract(1, 'M').format('YYYY-MM-DD'),
-            "toDate": moment(this.frmdate).format('YYYY-MM-DD')
+            "fromDate": moment(this.frmdate).format('YYYY-MM-DD'),
+            "toDate": moment(this.todate).format('YYYY-MM-DD')
         }
         this.getAppUserChartData(appChartreq);
         this.SettingService.getLocationList().subscribe(
@@ -307,6 +316,7 @@ export class DashboardComponent {
         let reqobj = {
             "classId": eventId
         }
+        this.locationChartLoading = true;
         this.SettingService.getLocationWiseChart(reqobj).subscribe(data => {
             // this.locationWiseChartData.push(data.result.enrolled);
             // this.locationWiseChartData.push(data.result.seatLeft);
@@ -316,7 +326,9 @@ export class DashboardComponent {
             console.log('this.locationWiseChartData', this.locationWiseChartData);
 
             this.locationWiseChartData = dataVal;
+            this.locationChartLoading = false;
         }, err => {
+            this.locationChartLoading = false;
             let showerror = JSON.parse(err._body);
             this.ErrorshowService.Showerror(showerror);
         });
@@ -343,9 +355,11 @@ export class DashboardComponent {
         this.getAppUserChartData(appChartreq);
     }
     getAppUserChartData(req) {
+        this.appChartLoading = true;
+        this.ageChartLoading = true;
         this.SettingService.getAppUserChart(req).subscribe(
             data => {
-                this.appUsersChartLabels = data.result.fields;
+                this.appUsersChartLabels = ["Athletes", "Coaches"];
                 this.appUsersChartData = data.result.counts;
                 console.log('appuse rcount', data.result.counts);
                 console.log('check count', data.result.counts[0]);
@@ -354,8 +368,10 @@ export class DashboardComponent {
                 } else {
                     this.appChartisEmpty = false
                 }
+                this.appChartLoading = false;
             },
             err => {
+                this.appChartLoading = false;
                 let showerror = JSON.parse(err._body);
                 this.ErrorshowService.Showerror(showerror);
             }
@@ -369,8 +385,10 @@ export class DashboardComponent {
                 } else {
                     this.ageChartisEmpty = false;
                 }
+                this.ageChartLoading = false;
             },
             err => {
+                this.ageChartLoading = false;
                 let showerror = JSON.parse(err._body);
                 this.ErrorshowService.Showerror(showerror);
             }
@@ -392,24 +410,25 @@ export class DashboardComponent {
             let showerror = JSON.parse(err._body);
             this.ErrorshowService.Showerror(showerror);
         });
+        var oneMonthAfter = new Date();
+        oneMonthAfter.setMonth(oneMonthAfter.getMonth() + 1);
+        console.log("One month after " + oneMonthAfter + Date());
         let reqObj = {
             "sort": [
                 "+firstName"
             ],
-            "pagination": {
-                "page": 0,
-                "limit": 100,
-                "index": 0
-            },
             "filters": {
-                "type": "VALUE",
-                "valueFilters": [
+                "type": "RANGE",
+                "rangeFilter": [
                     {
-                        "key": "scopes",
-                        "value": "COACH"
+                        "key": "activeDates",
+                        "value": {
+                            "from": new Date(),
+                            "to": oneMonthAfter
+                        }
                     }
                 ]
-            }
+            },
         }
 
         let pendinReq = {
@@ -435,33 +454,69 @@ export class DashboardComponent {
                 ]
             }
         }
-        this.SettingService.getAtheletList(pendinReq).subscribe(
+
+        let coachAbsenceRequest = {
+
+            "sort": ["+firstName"],
+            "pagination": {
+                "page": 0,
+                "limit": 5
+            },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": [
+                    {
+                        "key": "details.approvalDetails.isPending",
+                        "value": true
+                    }
+                ]
+            }
+        }
+
+        this.staffLeaveListLoading = true;
+        this.SettingService.getCoachList(coachAbsenceRequest).subscribe(
             data => {
-                this.data_dashboard.pendingApproval = data.result.data;
+                this.data_dashboard.leaveReq = data.result.data;
+                this.staffLeaveListLoading = false;
             },
             err => {
                 let showerror = JSON.parse(err._body);
                 this.ErrorshowService.Showerror(showerror);
+                this.staffLeaveListLoading = false;
             }
         )
+        this.pendingApprovalListLoading = true;
+        this.SettingService.getAtheletList(pendinReq).subscribe(
+            data => {
+                this.data_dashboard.pendingApproval = data.result.data;
+                this.pendingApprovalListLoading = false;
+            },
+            err => {
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror);
+                this.pendingApprovalListLoading = false;
+            }
+        )
+        this.upcomingEventListLoading = true;
         this.CalenderService.getCalenderList(reqObj).subscribe(
             data => {
                 data['result'].forEach((element, item, array) => {
                     let obj = {
-                        id: element._id,
-                        lname: element.tittle,
                         name: element.tittle,
-                        location: element.locations[0].name,
-                        // time: "21 Feb 2017 - 22 Feb 2019",
-                        teams: element.locations[0].teams
+                        locations: element.locations.map((location) => { return location.name; }).join(" | "),
+                        dates: element.dates.map((date) => { return moment(date.from).format("DD MMM YYYY") + " - " + moment(date.to).format("DD MMM YYYY") }).join("\n"),
+                        teams: element.teams.map((team) => { return team.name }),
+                        data: element
                     }
                     this.data_dashboard.events.push(obj);
                 });
-                this.eventCount = data.result.length;
+                this.data_dashboard.events.splice(5);
+                this.upcomingEventListLoading = false;
             },
             err => {
                 let showerror = JSON.parse(err._body);
                 this.ErrorshowService.Showerror(showerror);
+                this.upcomingEventListLoading = false;
             }
         )
     }
@@ -1157,7 +1212,9 @@ export class DashboardComponent {
         this.router.navigate(([url]));
     }
 
-
+    viewAbsenceRequest(data) {
+        this.absenceReqModel.openExportModel('coah', data);
+    }
 
     deactivationRequest(objValue): void {
         console.log(objValue);
@@ -1165,9 +1222,9 @@ export class DashboardComponent {
         this.router.navigate(([url]));
 
     }
-    upComingEvent(objValue: object): void {
+    upComingEvent(objValue: any): void {
         console.log(objValue);
-        this.router.navigate((['eventDetail/' + 'E018']))
-        //this.router.navigate(['eventDetail/'+objValue.id]);
+        localStorage.setItem('currentEventData', JSON.stringify(objValue));
+        this.router.navigate(['eventDetail/' + objValue._id]);
     }
 }
