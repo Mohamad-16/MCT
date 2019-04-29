@@ -294,6 +294,8 @@ export class StaffComponent {
         // else
         if (this.selectedTabIndx == 5) {
             console.log(this.selectedTabIndx);
+            this.fromDate = undefined;
+            this.toDate = undefined;
             this.columnList = [
 
                 {
