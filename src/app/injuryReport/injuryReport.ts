@@ -107,7 +107,7 @@ export class InjuryReportComponent {
         });
         this.SettingService.getAtheletList(reqObj).subscribe(res => {
             if (res && res.result && res.result.data && res.result.data[0]) {
-                localStorage.setItem('currentData', res.result.data[0]);
+                localStorage.setItem('currentData', JSON.stringify(res.result.data[0]));
                 let url = '/atheleteDetail/' + id + '/approved'
                 this.router.navigate([url]);
             }
