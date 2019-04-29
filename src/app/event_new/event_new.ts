@@ -97,6 +97,7 @@ export class Event_newComponent {
 
         this.editLoader = true;
         this.eventData = {
+            coverImageId: '',
             title: '',
             type: '',
             subType: '',
@@ -155,6 +156,7 @@ export class Event_newComponent {
 
 
                     this.eventData = {
+                        coverImageId : income_data.coverImageId,
                         title: income_data.tittle,
                         type: income_data.type[0]._id,
                         // subType:  income_data.subType[0]._id,
@@ -780,474 +782,230 @@ export class Event_newComponent {
             if (reqObj.basicInfo.subType == '' || reqObj.basicInfo.subType == undefined || reqObj.basicInfo.subType == null) {
                 delete reqObj.basicInfo.subType;
             }
-            if (this.setCoverImage && this.setDocument) {
-                this.SettingService.saveFile(this.coverImage).subscribe(
-                    dataimg => {
-                        if (dataimg.statusCode == 200) {
-                            reqObj['coverImageId'] = dataimg.fileKey;
-                            var incr = 0;
-                            this.eventData.documents.forEach((docObj, item, Array) => {
-                                incr++;
-                                this.SettingService.saveFile(docObj.docFile).subscribe(
-                                    data => {
-                                        reqObj['documentAttachedIds'].push(data.fileKey);
-                                    },
-                                    err => {
-                                        this.editLoader = false;
-                                        this.ErrorshowService.showRespMesg(JSON.parse(err._body));
-                                    },
-                                )
-                                if (Array.length == incr) {
-                                    setTimeout(() => {
-                                        if (this.param) {
-                                            reqObj['eventId'] = this.eventData.eventId;
-                                            this.CalenderService.updateCalenderEvent(reqObj).subscribe(
-                                                data => {
-                                                    // this.toastr.success(data.statusMessage);
-                                                    if (!this.eventData.publishFlag) {
-                                                        let teamObj = {
-                                                            "eventId": this.eventData.eventId,
-                                                            "teamIdsToAdd": newAddteam,
-                                                            "teamIdsToRemove": this.tempRemoveteam
-                                                        }
-                                                        this.CalenderService.updateTeam(teamObj).subscribe(
-                                                            data => {
-                                                            }, error => {
-                                                                this.editLoader = false;
-                                                                this.ErrorshowService.showRespMesg(JSON.parse(error._body));
-                                                            }
-                                                        )
-                                                        let coachObj = {
-                                                            "eventId": this.eventData.eventId,
-                                                            "coachIdsToAdd": newAddcoach,
-                                                            "coachToRemove": this.tempREmoveStaf
-                                                        }
-                                                        this.CalenderService.updateCoach(coachObj).subscribe(
-                                                            data => {
-                                                            }, error => {
-                                                                this.editLoader = false;
-                                                                this.ErrorshowService.showRespMesg(JSON.parse(error._body));
-                                                            }
-                                                        )
-                                                        let athletObj = {
-                                                            "eventId": this.eventData.eventId,
-                                                            "athleteIdsToAdd": newAddathlet,
-                                                            "athleteIdsToRemove": this.tempRemoveAthl
-                                                        }
-                                                        this.CalenderService.updateAthlet(athletObj).subscribe(
-                                                            data => {
-                                                            }, error => {
-                                                                this.editLoader = false;
-                                                                this.ErrorshowService.showRespMesg(JSON.parse(error._body));
-                                                            }
-                                                        )
-                                                        let dateObj = {
-                                                            "eventId": this.eventData.eventId,
-                                                            "daysOfWeek": this.daysWeek,
-                                                            "timeFrom": this.myDate,
-                                                            "timeTo": this.myDateTo,
-                                                            "dates": this.eventData.dateInfo.dates,
-                                                        }
-                                                        this.CalenderService.updateDate(dateObj).subscribe(
-                                                            data => {
-                                                                this.editLoader = false;
-                                                            }, error => {
-                                                                this.editLoader = false;
-                                                                this.ErrorshowService.showRespMesg(JSON.parse(error._body));
-                                                            }
-                                                        )
-                                                        if (this.canPublish) {
-                                                            this.eventBack(data);
-                                                        } else {
-                                                            this.ErrorshowService.showRespMesg(data);
-                                                        }
-                                                    } else {
-                                                        this.editLoader = false;
-                                                        this.ErrorshowService.showRespMesg(data);
 
-                                                    }
-                                                    setTimeout(() => {
-                                                        this.editLoader = false;
-                                                        // this.eventBack(data);
-                                                        this.location.back();
+            if (this.param) {
+                reqObj['coverImageId'] = this.eventData.coverImageId;
+                reqObj['documentAttachedIds'] = this.eventData.documentAttachedIds
+            }
+             
+            if (this.setCoverImage) {
+                reqObj['coverImageId'] = await this.uploadFile(this.coverImage);
+            }
 
-                                                    }, 3000)
-                                                },
-                                                error => {
-                                                    this.editLoader = false;
-                                                    this.ErrorshowService.showRespMesg(JSON.parse(error._body));
-                                                }
-                                            )
-                                        } else {
-                                            this.CalenderService.createCalenderEvent(reqObj).subscribe(
-                                                data => {
-                                                    if (data.statusCode == 201) {
-                                                        this.editLoader = false;
-                                                        if (this.canPublish) {
-                                                            this.ErrorshowService.showRespMesg(data);
-                                                            this.eventBack(data);
-                                                        } else {
-                                                            this.ErrorshowService.showRespMesg(data);
-                                                        }
-                                                        //this.eventBack(data);
-                                                        this.location.back();
-                                                    }
-                                                },
-                                                error => {
-                                                    this.editLoader = false;
-                                                    this.ErrorshowService.showRespMesg(JSON.parse(error._body));
-                                                }
-                                            );
-                                        }
-                                    }, 5000);
-                                }
-                            });
-                        }
-                    },
-                    err => {
-                        this.editLoader = false;
-                        let showerror = JSON.parse(err._body);
-                        this.ErrorshowService.Showerror(showerror);
-                    }
-                );
-            } else if (this.setCoverImage && !this.setDocument) {
-                this.SettingService.saveFile(this.coverImage).subscribe(
+            if (this.setDocument) {
+                for (const doc of this.eventData.documents) {
+                    var documentKey = await this.uploadFile(doc.docFile)
+                    reqObj['documentAttachedIds'].push(documentKey);
+                }
+            }
+
+            // if it is an edit
+            if (this.param) {
+                reqObj['eventId'] = this.eventData.eventId;
+                this.updateEvent(reqObj,newAddteam,newAddcoach,newAddathlet)
+            }
+            // if it is a new event 
+            else {
+                this.createEvent(reqObj);
+            }
+
+        }
+    }
+
+    uploadFile(file) {
+        return new Promise((resolve, reject) => {
+            try 
+            {
+                this.CalenderService.saveFileUser(file).subscribe(
                     data => {
-                        if (data.statusCode == 200) {
-                            reqObj['coverImageId'] = data.fileKey
-                            setTimeout(() => {
-                                if (this.param) {
-                                    reqObj['eventId'] = this.eventData.eventId;
-                                    delete reqObj['documentAttachedIds'];
-                                    this.CalenderService.updateCalenderEvent(reqObj).subscribe(
-                                        data => {
-                                            // this.toastr.success(data.statusMessage);
-                                            // this.eventBack(data);
-                                            if (!this.eventData.publishFlag) {
-                                                let teamObj = {
-                                                    "eventId": this.eventData.eventId,
-                                                    "teamIdsToAdd": newAddteam,
-                                                    "teamIdsToRemove": this.tempRemoveteam
-                                                }
-                                                this.CalenderService.updateTeam(teamObj).subscribe(
-                                                    data => {
-                                                    }, error => {
-                                                        this.editLoader = false;
-                                                        this.ErrorshowService.showRespMesg(JSON.parse(error._body));
-                                                    }
-                                                )
-                                                let coachObj = {
-                                                    "eventId": this.eventData.eventId,
-                                                    "coachIdsToAdd": newAddcoach,
-                                                    "coachToRemove": this.tempREmoveStaf
-                                                }
-                                                this.CalenderService.updateCoach(coachObj).subscribe(
-                                                    data => {
-                                                    }, error => {
-                                                        this.editLoader = false;
-                                                        this.ErrorshowService.showRespMesg(JSON.parse(error._body));
-                                                    }
-                                                )
-                                                let athletObj = {
-                                                    "eventId": this.eventData.eventId,
-                                                    "athleteIdsToAdd": newAddathlet,
-                                                    "athleteIdsToRemove": this.tempRemoveAthl
-                                                }
-                                                this.CalenderService.updateAthlet(athletObj).subscribe(
-                                                    data => {
-                                                    }, error => {
-                                                        this.editLoader = false;
-                                                        this.ErrorshowService.showRespMesg(JSON.parse(error._body));
-                                                    }
-                                                )
-                                                let dateObj = {
-                                                    "eventId": this.eventData.eventId,
-                                                    "daysOfWeek": this.daysWeek,
-                                                    "timeFrom": this.myDate,
-                                                    "timeTo": this.myDateTo,
-                                                    "dates": this.eventData.dateInfo.dates,
-                                                }
-                                                this.CalenderService.updateDate(dateObj).subscribe(
-                                                    data => {
-                                                    }, error => {
-                                                        this.editLoader = false;
-                                                        this.ErrorshowService.showRespMesg(JSON.parse(error._body));
-                                                    }
-                                                )
-                                                if (this.canPublish) {
-                                                    this.eventBack(data);
-                                                } else {
-                                                    this.ErrorshowService.showRespMesg(data);
-                                                }
-                                            } else {
-                                                this.ErrorshowService.showRespMesg(data);
-                                            }
-                                            setTimeout(() => {
-                                                this.editLoader = false;
-                                                //this.eventBack(data);
-                                                this.location.back();
-
-                                            }, 3000)
-
-                                        },
-                                        error => {
-                                            this.editLoader = false;
-                                            this.ErrorshowService.showRespMesg(JSON.parse(error._body));
-                                        }
-                                    )
-                                } else {
-                                    this.CalenderService.createCalenderEvent(reqObj).subscribe(
-                                        data => {
-                                            if (data.statusCode == 201) {
-                                                this.editLoader = false;
-                                                if (this.canPublish) {
-                                                    this.ErrorshowService.showRespMesg(data);
-                                                    this.eventBack(data);
-                                                } else {
-                                                    this.ErrorshowService.showRespMesg(data);
-                                                }
-                                                // this.eventBack(data);
-                                                this.location.back();
-                                            }
-                                        },
-                                        error => {
-                                            this.editLoader = false;
-                                            this.ErrorshowService.showRespMesg(JSON.parse(error._body));
-                                        }
-                                    );
-                                }
-                            }, 1500);
-                        }
-                    },
-                    err => {
+                        resolve(data.fileKey);
+                        console.log("File uploaded");
+                    }, err => {
+                        reject(JSON.parse(err._body));
                         this.editLoader = false;
-                        this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                        this.ErrorshowService.Showerror(JSON.parse(err._body));
                     }
                 )
-            } else if (!this.setCoverImage && this.setDocument) {
-                var incr = 0;
-                this.eventData.documents.forEach((docObj, item, Array) => {
-                    incr++;
-                    this.SettingService.saveFile(docObj.docFile).subscribe(
-                        data => {
-                            reqObj['documentAttachedIds'].push(data.fileKey);
-                        },
-                        err => {
-                            this.editLoader = false;
-                            this.ErrorshowService.showRespMesg(JSON.parse(err._body));
-                        },
-                    )
-                    if (Array.length == incr) {
-                        setTimeout(() => {
-                            if (this.param) {
-                                reqObj['eventId'] = this.eventData.eventId;
-                                delete reqObj['coverImageId'];
-                                this.CalenderService.updateCalenderEvent(reqObj).subscribe(
-                                    data => {
-                                        // this.toastr.success(data.statusMessage);
-                                        // this.eventBack(data);
-                                        if (!this.eventData.publishFlag) {
-                                            let teamObj = {
-                                                "eventId": this.eventData.eventId,
-                                                "teamIdsToAdd": newAddteam,
-                                                "teamIdsToRemove": this.tempRemoveteam
-                                            }
-                                            this.CalenderService.updateTeam(teamObj).subscribe(
-                                                data => {
-                                                }, error => {
-                                                    this.editLoader = false;
-                                                    this.ErrorshowService.showRespMesg(JSON.parse(error._body));
-                                                }
-                                            )
-                                            let coachObj = {
-                                                "eventId": this.eventData.eventId,
-                                                "coachIdsToAdd": newAddcoach,
-                                                "coachToRemove": this.tempREmoveStaf
-                                            }
-                                            this.CalenderService.updateCoach(coachObj).subscribe(
-                                                data => {
-                                                }, error => {
-                                                    this.editLoader = false;
-                                                    this.ErrorshowService.showRespMesg(JSON.parse(error._body));
-                                                }
-                                            )
-                                            let athletObj = {
-                                                "eventId": this.eventData.eventId,
-                                                "athleteIdsToAdd": newAddathlet,
-                                                "athleteIdsToRemove": this.tempRemoveAthl
-                                            }
-                                            this.CalenderService.updateAthlet(athletObj).subscribe(
-                                                data => {
-                                                }, error => {
-                                                    this.editLoader = false
-                                                    this.ErrorshowService.showRespMesg(JSON.parse(error._body));
-                                                }
-                                            )
-                                            let dateObj = {
-                                                "eventId": this.eventData.eventId,
-                                                "daysOfWeek": this.daysWeek,
-                                                "timeFrom": this.myDate,
-                                                "timeTo": this.myDateTo,
-                                                "dates": this.eventData.dateInfo.dates,
-                                            }
-                                            this.CalenderService.updateDate(dateObj).subscribe(
-                                                data => {
-                                                }, error => {
-                                                    this.editLoader = false
-                                                    this.ErrorshowService.showRespMesg(JSON.parse(error._body));
-                                                }
-                                            )
-                                            if (this.canPublish) {
-                                                this.ErrorshowService.showRespMesg(data);
-                                                this.eventBack(data);
-                                            } else {
-                                                this.ErrorshowService.showRespMesg(data);
-                                            }
-                                        } else {
-                                            this.ErrorshowService.showRespMesg(data);
-                                        }
-                                        setTimeout(() => {
-                                            this.editLoader = false;
-                                            // this.eventBack(data);
-                                            this.location.back();
-
-                                        }, 3000)
-                                    },
-                                    error => {
-                                        this.editLoader = false;
-                                        this.ErrorshowService.showRespMesg(JSON.parse(error._body));
-                                    }
-                                )
-                            } else {
-                                this.CalenderService.createCalenderEvent(reqObj).subscribe(
-                                    data => {
-                                        if (data.statusCode == 201) {
-                                            this.editLoader = false;
-                                            if (this.canPublish) {
-                                                this.ErrorshowService.showRespMesg(data);
-                                                this.eventBack(data);
-                                            } else {
-                                                this.ErrorshowService.showRespMesg(data);
-                                            }
-                                            // this.eventBack(data);
-                                            this.location.back();
-                                        }
-                                    },
-                                    error => {
-                                        this.editLoader = false;
-                                        this.ErrorshowService.showRespMesg(JSON.parse(error._body));
-                                    }
-                                );
-                            }
-                        }, 1500);
-                    }
-                });
-            } else {
-                delete reqObj['coverImageId'];
-                delete reqObj['documentAttachedIds'];
-                setTimeout(() => {
-                    if (this.param) {
-                        reqObj['eventId'] = this.eventData.eventId;
-                        delete reqObj['coverImageId'];
-                        this.CalenderService.updateCalenderEvent(reqObj).subscribe(
-                            data => {
-                                // this.toastr.success(data.statusMessage);
-                                // this.eventBack(data);
-                                if (!this.eventData.publishFlag) {
-                                    let teamObj = {
-                                        "eventId": this.eventData.eventId,
-                                        "teamIdsToAdd": newAddteam,
-                                        "teamIdsToRemove": this.tempRemoveteam
-                                    }
-                                    this.CalenderService.updateTeam(teamObj).subscribe(
-                                        data => {
-                                        }, error => {
-                                            this.editLoader = false;
-                                            this.ErrorshowService.showRespMesg(JSON.parse(error._body));
-                                        }
-                                    )
-                                    let coachObj = {
-                                        "eventId": this.eventData.eventId,
-                                        "coachIdsToAdd": newAddcoach,
-                                        "coachToRemove": this.tempREmoveStaf
-                                    }
-                                    this.CalenderService.updateCoach(coachObj).subscribe(
-                                        data => {
-                                        }, error => {
-                                            this.editLoader = false;
-                                            this.ErrorshowService.showRespMesg(JSON.parse(error._body));
-                                        }
-                                    )
-                                    let athletObj = {
-                                        "eventId": this.eventData.eventId,
-                                        "athleteIdsToAdd": newAddathlet,
-                                        "athleteIdsToRemove": this.tempRemoveAthl
-                                    }
-                                    this.CalenderService.updateAthlet(athletObj).subscribe(
-                                        data => {
-                                        }, error => {
-                                            this.editLoader = false;
-                                            this.ErrorshowService.showRespMesg(JSON.parse(error._body));
-                                        }
-                                    )
-                                    let dateObj = {
-                                        "eventId": this.eventData.eventId,
-                                        "daysOfWeek": this.daysWeek,
-                                        "timeFrom": this.myDate,
-                                        "timeTo": this.myDateTo,
-                                        "dates": this.eventData.dateInfo.dates,
-                                    }
-                                    this.CalenderService.updateDate(dateObj).subscribe(
-                                        data => {
-                                        }, error => {
-                                            this.editLoader = false;
-                                            this.ErrorshowService.showRespMesg(JSON.parse(error._body));
-                                        }
-                                    )
-                                    if (this.canPublish) {
-                                        this.ErrorshowService.showRespMesg(data);
-                                        this.eventBack(data);
-                                    } else {
-                                        this.ErrorshowService.showRespMesg(data);
-                                    }
-                                } else {
-                                    this.ErrorshowService.showRespMesg(data);
-                                }
-                                setTimeout(() => {
-                                    this.editLoader = false
-                                    // this.eventBack(data);
-                                    this.location.back();
-                                }, 3000)
-                            },
-                            error => {
-                                this.editLoader = false;
-                                this.ErrorshowService.showRespMesg(JSON.parse(error._body));
-                            }
-                        )
-                    } else {
-                        this.CalenderService.createCalenderEvent(reqObj).subscribe(
-                            data => {
-                                if (data.statusCode == 201) {
-                                    this.editLoader = false;
-                                    if (this.canPublish) {
-                                        this.ErrorshowService.showRespMesg(data);
-                                        this.eventBack(data);
-                                    } else {
-                                        this.ErrorshowService.showRespMesg(data);
-                                    }
-                                    // this.eventBack(data);
-                                    this.location.back();
-                                }
-                            },
-                            error => {
-                                this.editLoader = false;
-                                this.ErrorshowService.showRespMesg(JSON.parse(error._body));
-                            }
-                        );
-                    }
-                }, 1500);
+            } 
+            catch (e) {
+                console.log("File upload error " + e);
             }
+        });
+
+    }
+
+    updateTeam(teamObj) {
+        return new Promise((resolve, reject) => {
+            try 
+            {
+                this.CalenderService.updateTeam(teamObj).subscribe(
+                    data => {
+                        resolve();
+                        console.log("Teams updated");
+                    }, error => {
+                        reject(JSON.parse(error._body));
+                        this.editLoader = false;
+                        this.ErrorshowService.showRespMesg(JSON.parse(error._body));
+                    }
+                )
+            }
+            catch(e) {
+                console.log("Team update error " + e);
+            }
+        });
+    }
+
+    updateCoaches(coachObj) {
+        return new Promise((resolve, reject) => {
+            try 
+            {
+                this.CalenderService.updateCoach(coachObj).subscribe(
+                    data => {
+                        resolve();
+                        console.log("Coaches updated");
+                    }, error => {
+                        reject(JSON.parse(error._body));
+                        this.editLoader = false;
+                        this.ErrorshowService.showRespMesg(JSON.parse(error._body));
+                    }
+                )
+            }
+            catch(e) {
+                console.log("Coach update error " + e);
+            }
+        });
+    }
+
+    updateAthletes(athletObj) {
+        return new Promise((resolve, reject) => {
+            try 
+            {
+                this.CalenderService.updateAthlet(athletObj).subscribe(
+                    data => {
+                        resolve();
+                        console.log("Athletes Updated");
+                    }, error => {
+                        reject(JSON.parse(error._body));
+                        this.editLoader = false;
+                        this.ErrorshowService.showRespMesg(JSON.parse(error._body));
+                    }
+                )
+            }
+            catch(e) {
+                console.log("Athlete update error " + e);
+            }
+        });
+    }
+
+    updateEventBasicDetails(reqObj) {
+        return new Promise((resolve, reject) => {
+            try 
+            {
+                this.CalenderService.updateCalenderEvent(reqObj).subscribe(
+                    data => {
+                        resolve(data);
+                        this.editLoader = false;
+                        console.log("Event Basic Details Updated");
+                    }, error => {
+                        reject(JSON.parse(error._body));
+                        this.editLoader = false;
+                        this.ErrorshowService.showRespMesg(JSON.parse(error._body));
+                    }
+                )
+            }
+            catch(e) {
+                console.log("Athlete update error " + e);
+            }
+        });
+    }
+
+    updateDate(dateObj) {
+        return new Promise((resolve, reject) => {
+            try 
+            {
+                this.CalenderService.updateDate(dateObj).subscribe(
+                    data => {
+                        resolve();
+                    }, error => {
+                        this.editLoader = false;
+                        reject(JSON.parse(error._body));
+                        this.ErrorshowService.showRespMesg(JSON.parse(error._body));
+                    }
+                )
+            }
+            catch(e) {
+                console.log("Athlete update error " + e);
+            }
+        });
+    }
+
+    async updateEvent(reqObj,newAddteam,newAddcoach,newAddathlet) {
+        
+        if (newAddteam.length !=0 || this.tempRemoveteam.length != 0) {
+            let teamObj = {
+                "eventId": this.eventData.eventId,
+                "teamIdsToAdd": newAddteam,
+                "teamIdsToRemove": this.tempRemoveteam
+            }
+            
+            await this.updateTeam(teamObj);
         }
+
+        if (newAddcoach.length != 0 || this.tempREmoveStaf.length !=0) {
+            let coachObj = {
+                "eventId": this.eventData.eventId,
+                "coachIdsToAdd": newAddcoach,
+                "coachToRemove": this.tempREmoveStaf
+            }
+            await this.updateCoaches(coachObj);
+        }
+
+        if (newAddathlet.length !=0 || this.tempRemoveAthl.length != 0) {
+            let athletObj = {
+                "eventId": this.eventData.eventId,
+                "athleteIdsToAdd": newAddathlet,
+                "athleteIdsToRemove": this.tempRemoveAthl
+            }
+            await this.updateAthletes(athletObj);
+        }
+
+        let dateObj = {
+            "eventId": this.eventData.eventId,
+            "daysOfWeek": this.daysWeek,
+            "timeFrom": this.myDate,
+            "timeTo": this.myDateTo,
+            "dates": this.eventData.dateInfo.dates,
+        }
+        await this.updateDate(dateObj)
+        var data = await this.updateEventBasicDetails(reqObj);
+        if (this.canPublish) {
+            this.eventBack(data);
+        } else {
+            this.ErrorshowService.showRespMesg(data);
+        }
+
+    }
+
+    createEvent(reqObj) {
+        this.CalenderService.createCalenderEvent(reqObj).subscribe(
+            data => {
+                if (data.statusCode == 201) {
+                    this.editLoader = false;
+                    if (this.canPublish) {
+                        this.ErrorshowService.showRespMesg(data);
+                        this.eventBack(data);
+                    } else {
+                        this.ErrorshowService.showRespMesg(data);
+                    }
+                    //this.eventBack(data);
+                    this.location.back();
+                }
+            },
+            error => {
+                this.editLoader = false;
+                this.ErrorshowService.showRespMesg(JSON.parse(error._body));
+            }
+        );
     }
 
     formatDates(dates, cb): any {

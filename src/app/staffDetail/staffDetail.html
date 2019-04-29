@@ -365,11 +365,12 @@
                                         <div class="col-md-6">
                                             <div class="form-group ">
                                                 <span class="pr10">Event Type</span>
-                                                <select class="form-control" (select)="onChangeValue()">
-                                                    <option>All</option>
-                                                    <option>Competition</option>
-                                                    <option>Class</option>
-                                                    <option>Social Event</option>
+                                                <select class="form-control" (ngModel)="selectedFilter"
+                                                    (change)="onChangeValue()">
+                                                    <option value="false">All</option>
+                                                    <!-- <option value="">Competition</option> -->
+                                                    <option value="Class">Class</option>
+                                                    <option value="Social Event">Social Event</option>
                                                 </select>
                                             </div>
                                         </div>
@@ -426,11 +427,14 @@
                                         <div class="col-md-4">
                                             <div class="form-group">
                                                 <span class="pr10">Event Type</span>
-                                                <select class="form-control" (select)="onChangeValue()">
-                                                    <option>All</option>
-                                                    <option>Competition</option>
-                                                    <option>Class</option>
-                                                    <option>Social Event</option>
+                                                <select class="form-control" (ngModel)="selectedFilter"
+                                                    (change)="onFilterSelect($event.target.value)">
+                                                    <option value="false" [selected]="selectedFilter=='false'">All
+                                                    </option>
+                                                    <option value="Class" [selected]="selectedFilter=='Class'">Class
+                                                    </option>
+                                                    <option value="Team" [selected]="selectedFilter=='Team'">Team
+                                                    </option>
                                                 </select>
                                             </div>
                                         </div>
@@ -552,7 +556,7 @@
                                         </div>
                                         <!--<i class="micondelete dlteIcon" aria-hidden="true" (click)="deleteAction(list?.key , row['setindex'])"></i>-->
                                     </ng-template>
-                                    
+
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
                                         *ngIf="list.key != 'deleteAction' &&  list.key != 'status'">
                                         <div class="{{row[list.key]}}">
@@ -569,10 +573,12 @@
                                                 <span *ngIf="list.key == 'from' || list.key == 'to' ">
                                                     {{row[list.key] | date:'dd/MM/yyyy, hh:mm a'}}
                                                 </span>
-                                                <span *ngIf="(list.key == 'type') && (list.key != 'from' && list.key != 'to') ">
-                                                    {{row[list.key][0].name}}
+                                                <span
+                                                    *ngIf="(list.key == 'type') && (list.key != 'from' && list.key != 'to') && row[list.key]">
+                                                    {{row[list.key][0]?.name}}
                                                 </span>
-                                                <span *ngIf="list.key != 'type' && list.key != 'from' && list.key != 'to' ">
+                                                <span
+                                                    *ngIf="list.key != 'type' && list.key != 'from' && list.key != 'to' ">
                                                     {{row[list.key]}}
                                                 </span>
                                             </span>

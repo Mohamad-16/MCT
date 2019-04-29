@@ -1,12 +1,12 @@
-import {Component , ViewChild, group} from '@angular/core';
-import { Router , ActivatedRoute } from '@angular/router';
-import {MapService} from '../services/errMapServices/errMapService';
-import {MESSAGES} from "../services/messages/messages.services";
-import {REGEX} from "../services/regx.service";
-import {AbsenceReqModel , ApprovRejComponent} from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
-import {NewFamilyModel , NewFamilyModelDialoueComponet} from "../shared/newFamily/newFamilyDialouge";
-import {MdSnackBar} from '@angular/material';
-import {Location} from '@angular/common';
+import { Component, ViewChild, group } from '@angular/core';
+import { Router, ActivatedRoute } from '@angular/router';
+import { MapService } from '../services/errMapServices/errMapService';
+import { MESSAGES } from "../services/messages/messages.services";
+import { REGEX } from "../services/regx.service";
+import { AbsenceReqModel, ApprovRejComponent } from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
+import { NewFamilyModel, NewFamilyModelDialoueComponet } from "../shared/newFamily/newFamilyDialouge";
+import { MdSnackBar } from '@angular/material';
+import { Location } from '@angular/common';
 import { FileServices } from '../services/file.service';
 import * as $ from 'jquery';
 import { SettingService } from '../services/settingService';
@@ -19,57 +19,58 @@ import * as _ from 'underscore';
 import * as moment from 'moment';
 
 @Component({
-    selector : 'atheleteDetail',
-    templateUrl : './athleteDetail.html',
-    styleUrls : ['./athleteDetail.scss']
+    selector: 'atheleteDetail',
+    templateUrl: './athleteDetail.html',
+    styleUrls: ['./athleteDetail.scss']
 })
 
 export class AthleteDetailComponent {
     rootUrl: string = environment.apiHost;
-    imgKeyValue :any;
-    errorMap : any;
-    selectedTabIndx : number = 0;
-    columnList : any;
-    totalCount:number = 0;
-    filterQuery:any;
-    metaJsonfile : any;
-    metaColumnList : any;
-    dte_dob : any ;
+    imgKeyValue: any;
+    errorMap: any;
+    selectedTabIndx: number = 0;
+    columnList: any;
+    totalCount: number = 0;
+    filterQuery: any;
+    metaJsonfile: any;
+    metaColumnList: any;
+    dte_dob: any;
     count = 0;
     rows = [];
-    drawAgain : boolean  = false;
-    param : any;
-    sub : any;
-    setValToDialogue : any = {};
-    ansRadio_1 : string;
-    radioBtn_1 : any = [
+    drawAgain: boolean = false;
+    param: any;
+    sub: any;
+    setValToDialogue: any = {};
+    ansRadio_1: string;
+    radioBtn_1: any = [
         {
-            label : 'Active',
-            value : 'active'
+            label: 'Active',
+            value: 'active'
         },
         {
-            label : 'Inactive',
-            value : 'inactive'
+            label: 'Inactive',
+            value: 'inactive'
         }
     ];
-    tabListArr : any = ['Family Unit', 'Teams' , 'Classes' , 'Attendance' , 'Upcoming Events' , 'Absence Requests' , 'Injury Report'];
-    athleteDetail : any;
-    toEnableEditLink : any = [0 , 4, 5, 6];
+    tabListArr: any = ['Family Unit', 'Teams', 'Classes', 'Attendance', 'Upcoming Events', 'Absence Requests', 'Injury Report'];
+    athleteDetail: any;
+    toEnableEditLink: any = [0, 4, 5, 6];
     expanded: any = {};
     back: boolean = false;
     formData: any;
     loading: boolean = false;
     alreadySelectedTeam: any = [];
+    selectedFilter: any = "false";
     @ViewChild('myTable') table: any;
     listLoader: boolean = false;
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
 
-    constructor(public FileServices:FileServices, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService,private router: Router , private route: ActivatedRoute, public snackBar: MdSnackBar,private _location: Location,  private AthleteService: AthleteService){
-         //window.scrollTo(0,0);
-         this.route.params.subscribe(params =>
+    constructor(public FileServices: FileServices, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private AthleteService: AthleteService) {
+        //window.scrollTo(0,0);
+        this.route.params.subscribe(params =>
             this.param = params.id);
-            
+
         $("html, body").animate({
             scrollTop: 0
         }, 600);
@@ -77,7 +78,7 @@ export class AthleteDetailComponent {
 
     }
 
-    ngOnInit(){
+    ngOnInit() {
         $('.mat-list-item').removeClass('open');  // remoce active class
         $('.athelete_state').addClass('open');  // set active route class
 
@@ -103,48 +104,48 @@ export class AthleteDetailComponent {
         this.athleteDetail = {};
         this.metaColumnList = [
             {
-            mycolumn : [
-                {
-                    label: '#',
-                    key:'setindex',
-                    width : 10,
-                    dynamicClass : 'width60px'
-                },
-                // {
-                //     label: 'ID',
-                //     key:'id',
-                //     width : 40
-                // },
-                {
-                    label: 'Name',
-                    key:'name'
-                },
-                {
-                    label: 'Relation',
-                    key:'relationType'
-                },
-                {
-                    label: 'Contact',
-                    key:'contact'
-                },
-                {
-                    label: 'Email',
-                    key:'email'
-                },
-                {
-                    label: 'Action',
-                    key:'deleteAction',
-                    width : 30
-                },
-            ]
-        },
-            {
-                mycolumn : [
+                mycolumn: [
                     {
                         label: '#',
-                        key:'setindex',
-                        width : 10,
-                        dynamicClass : 'width60px'
+                        key: 'setindex',
+                        width: 10,
+                        dynamicClass: 'width60px'
+                    },
+                    // {
+                    //     label: 'ID',
+                    //     key:'id',
+                    //     width : 40
+                    // },
+                    {
+                        label: 'Name',
+                        key: 'name'
+                    },
+                    {
+                        label: 'Relation',
+                        key: 'relationType'
+                    },
+                    {
+                        label: 'Contact',
+                        key: 'contact'
+                    },
+                    {
+                        label: 'Email',
+                        key: 'email'
+                    },
+                    {
+                        label: 'Action',
+                        key: 'deleteAction',
+                        width: 30
+                    },
+                ]
+            },
+            {
+                mycolumn: [
+                    {
+                        label: '#',
+                        key: 'setindex',
+                        width: 10,
+                        dynamicClass: 'width60px'
                     },
                     // {
                     //     label: 'ID',
@@ -153,22 +154,22 @@ export class AthleteDetailComponent {
                     // }
                     , {
                         label: 'Team Name',
-                        key:'name'
+                        key: 'name'
                     },
                     {
                         label: 'Action',
-                        key:'deleteAction',
-                        width : 30
+                        key: 'deleteAction',
+                        width: 30
                     },
                 ]
             },
             {
-                mycolumn : [
+                mycolumn: [
                     {
                         label: '#',
-                        key:'setindex',
-                        width : 10,
-                        dynamicClass : 'width60px'
+                        key: 'setindex',
+                        width: 10,
+                        dynamicClass: 'width60px'
                     },
                     // {
                     //     label: 'ID',
@@ -177,7 +178,7 @@ export class AthleteDetailComponent {
                     // }
                     , {
                         label: 'Class Name',
-                        key:'tittle'
+                        key: 'tittle'
                     },
                     // {
                     //     label: 'Action',
@@ -187,18 +188,18 @@ export class AthleteDetailComponent {
                 ]
             },
             {
-                mycolumn : [
+                mycolumn: [
                     {
                         label: '',
-                        key:'expandRow',
-                        width : 5,
-                        dynamicClass : 'width60px'
+                        key: 'expandRow',
+                        width: 5,
+                        dynamicClass: 'width60px'
                     },
                     {
                         label: '#',
-                        key:'setindex',
-                        width : 10,
-                        dynamicClass : 'width60px'
+                        key: 'setindex',
+                        width: 10,
+                        dynamicClass: 'width60px'
                     },
                     // {
                     //     label: 'ID',
@@ -206,9 +207,9 @@ export class AthleteDetailComponent {
                     //     width : 50
                     // }
                     // ,
-                     {
+                    {
                         label: 'Event Name',
-                        key:'tittle'
+                        key: 'tittle'
                     },
                     // {
                     //     label: 'Team Name',
@@ -220,26 +221,26 @@ export class AthleteDetailComponent {
                     // },
                     {
                         label: 'From',
-                        key:'from'
+                        key: 'from'
                     },
                     {
                         label: 'To',
-                        key:'to'
+                        key: 'to'
                     },
                     {
                         label: 'Attendance %',
-                        key:'pcent',
-                        width : 50
+                        key: 'pcent',
+                        width: 50
                     },
                 ]
             },
             {
-                mycolumn : [
+                mycolumn: [
                     {
                         label: '#',
-                        key:'setindex',
-                        width : 5,
-                        dynamicClass : 'width60px'
+                        key: 'setindex',
+                        width: 5,
+                        dynamicClass: 'width60px'
                     },
                     // {
                     //     label: 'ID',
@@ -248,30 +249,30 @@ export class AthleteDetailComponent {
                     // },
                     {
                         label: 'Date',
-                        key:'date'
+                        key: 'date'
                     },
                     {
                         label: 'Event Name',
-                        key:'tittle'
+                        key: 'tittle'
                     },
                     {
                         label: 'Type',
-                        key:'type'
+                        key: 'type'
                     },
                     {
                         label: 'Team Name',
-                        key:'team'
+                        key: 'team'
                     }
                 ]
             },
             {
-                mycolumn : [
+                mycolumn: [
 
                     {
                         label: '#',
-                        key:'setindex',
-                        width : 5,
-                        dynamicClass : 'width60px'
+                        key: 'setindex',
+                        width: 5,
+                        dynamicClass: 'width60px'
                     },
                     // {
                     //     label: 'ID',
@@ -280,11 +281,11 @@ export class AthleteDetailComponent {
                     // },
                     {
                         label: 'From',
-                        key:'from'
+                        key: 'from'
                     },
                     {
                         label: 'To',
-                        key:'to'
+                        key: 'to'
                     },
                     // {
                     //     label: 'Notes',
@@ -302,12 +303,12 @@ export class AthleteDetailComponent {
                 ]
             },
             {
-                mycolumn : [
+                mycolumn: [
                     {
                         label: '#',
-                        key:'setindex',
-                        width : 5,
-                        dynamicClass : 'width60px'
+                        key: 'setindex',
+                        width: 5,
+                        dynamicClass: 'width60px'
                     },
                     // {
                     //     label: 'ID',
@@ -316,51 +317,51 @@ export class AthleteDetailComponent {
                     // }, 
                     {
                         label: 'Injuiry Date',
-                        key:'injuryDte'
+                        key: 'injuryDte'
                     },
                     {
                         label: 'Submitted By',
-                        key:'createdby'
+                        key: 'createdby'
                     },
                 ]
             }
         ];
-         this.route.params.subscribe( params =>
-             this.param = params);
+        this.route.params.subscribe(params =>
+            this.param = params);
         this.getInitialData();
 
     }
 
-    getInitialData(){
+    getInitialData() {
         this.getAtheleteDetail();
         this.athleteDetailTabChange();
     }
 
-    getAtheleteDetail(){        
+    getAtheleteDetail() {
         let athleteDetail = JSON.parse(localStorage.getItem('currentData'));
-        
+
         this.athleteDetail = {
-            "_id" : athleteDetail._id,
+            "_id": athleteDetail._id,
             "firstName": athleteDetail.firstName,
-            "lastName" : athleteDetail.lastName,
-            "gender" : athleteDetail.gender,
+            "lastName": athleteDetail.lastName,
+            "gender": athleteDetail.gender,
             "isRegisterd": athleteDetail.isRegisterd,
-            "profilePicId":athleteDetail.profilePicId,
-            "userStatus" : "active",
-            "contact" : athleteDetail.contact,
-            "dob" : athleteDetail.dob,
-            "age" : Math.ceil(athleteDetail.age),
-            "email" : athleteDetail.email,
-            "addressLine1" : athleteDetail.addressLine1,
-            "addressLine2" : athleteDetail.addressLine2,
-            "subUrbn" : athleteDetail.subUrbn,
-            "state" : athleteDetail.addressLine1,
-            "postalCode" : athleteDetail.postalCode,
-            "prefLocationId" : athleteDetail.prefLocationId,
-            "contacts" : athleteDetail.parentsContact.concat(athleteDetail.emergencyContact),
-            "isDeactivaeReq" : false,
+            "profilePicId": athleteDetail.profilePicId,
+            "userStatus": "active",
+            "contact": athleteDetail.contact,
+            "dob": athleteDetail.dob,
+            "age": Math.ceil(athleteDetail.age),
+            "email": athleteDetail.email,
+            "addressLine1": athleteDetail.addressLine1,
+            "addressLine2": athleteDetail.addressLine2,
+            "subUrbn": athleteDetail.subUrbn,
+            "state": athleteDetail.addressLine1,
+            "postalCode": athleteDetail.postalCode,
+            "prefLocationId": athleteDetail.prefLocationId,
+            "contacts": athleteDetail.parentsContact.concat(athleteDetail.emergencyContact),
+            "isDeactivaeReq": false,
             "quickReason": "Cost",
-            "deactivateReason" : "I would like to take a break"
+            "deactivateReason": "I would like to take a break"
         };
 
         setTimeout(() => {
@@ -369,37 +370,37 @@ export class AthleteDetailComponent {
         }, 500);
 
 
-    this.athleteDetail.data = [{
-        "firstName" : "Clare",
-        "lastName" : "Ashley",
-        "emailId" : "Ashley@gmail.com",
-        "mNumber" : { "code" : "+61" , "number" : "454545485"},
-        "isPrimary" : true,
-        "contactType" : "Parent"
-    }, {
-        "firstName" : "Sybill",
-        "lastName" : "Martinez",
-        "emailId" : "Martinez@gmail.com",
-        "mNumber" : { "code" : "+61" , "number" : "23941429"},
-        "isPrimary" : false,
-        "contactType" : "Parent"
-    },
+        this.athleteDetail.data = [{
+            "firstName": "Clare",
+            "lastName": "Ashley",
+            "emailId": "Ashley@gmail.com",
+            "mNumber": { "code": "+61", "number": "454545485" },
+            "isPrimary": true,
+            "contactType": "Parent"
+        }, {
+            "firstName": "Sybill",
+            "lastName": "Martinez",
+            "emailId": "Martinez@gmail.com",
+            "mNumber": { "code": "+61", "number": "23941429" },
+            "isPrimary": false,
+            "contactType": "Parent"
+        },
         {
-            "firstName" : "Cathleen",
-            "lastName" : "Boyer",
-            "emailId" : "Boyer@gmail.com",
-            "mNumber" : { "code" : "+61" , "number" : "43733139"},
-            "isPrimary" : false,
-            "contactType" : "Emergency"
-        } ]
+            "firstName": "Cathleen",
+            "lastName": "Boyer",
+            "emailId": "Boyer@gmail.com",
+            "mNumber": { "code": "+61", "number": "43733139" },
+            "isPrimary": false,
+            "contactType": "Emergency"
+        }]
         console.log('this.athleteDetail.isRegisterd', this.athleteDetail.isRegisterd);
-        
+
         this.athleteDetail.deactivateReason = this.athleteDetail.quickReason + " - " + this.athleteDetail.deactivateReason;
         console.log(this.param)
         // if( this.param.status == 'unapproved'){
         //     this.athleteDetail.isRegisterd = false;
         // }
-        if(this.param.status == 'deReq'){
+        if (this.param.status == 'deReq') {
             this.athleteDetail.isDeactivaeReq = true;
         }
 
@@ -411,17 +412,17 @@ export class AthleteDetailComponent {
     }
 
 
-    athleteDetailTabChange(){
+    athleteDetailTabChange() {
         console.log(this.selectedTabIndx);
         var init = {
-            offset : 0
+            offset: 0
         };
-        this.filterQuery= {
+        this.filterQuery = {
             "pagination": {
                 "page": 0,
                 "limit": 10,
                 "index": 0
-              },
+            },
             "filters": {
                 "type": "VALUE",
                 "valueFilters": []
@@ -432,104 +433,104 @@ export class AthleteDetailComponent {
 
         var myDom = $('.tab-header material-datepicker .datepicker');
 
-        if(!myDom.hasClass( "dtePicIconClr" )){
+        if (!myDom.hasClass("dtePicIconClr")) {
             myDom.append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-5"></span>');
         }
     }
 
-    getColumnList(){
+    getColumnList() {
         this.columnList = this.metaColumnList[this.selectedTabIndx]['mycolumn'];
         console.log('this.columnList', this.columnList);
     }
 
     //pagination Event
     getMoreRecords(event) {
-        this.loading=true;
+        this.loading = true;
         console.log('event', event);
-        event.offset = event.offset+1;
-        this.filterQuery.index =(event.offset-1)*this.filterQuery.pagination.limit;
+        event.offset = event.offset + 1;
+        this.filterQuery.index = (event.offset - 1) * this.filterQuery.pagination.limit;
         this.drawAgain = false;
-        this.fetch((data) => {            
+        this.fetch((data) => {
             const start = this.filterQuery.pagination.index
             const end = start + this.filterQuery.pagination.limit;
             var rows = [];
             this.totalCount = this.totalCount = data.length;;
             console.log('end', end);
-            
+
             //  console.log('totalCount', this.totalCount);
-            if (data && data.length>0) {
+            if (data && data.length > 0) {
                 let tempArr = [];
-                if(this.selectedTabIndx ==3) {
+                if (this.selectedTabIndx == 3) {
                     data.forEach(dataObj => {
-                        console.log('dattaobj',dataObj.event[0]);
+                        console.log('dattaobj', dataObj.event[0]);
                         dataObj['eventId'] = dataObj.event[0]._id;
                     });
-                    console.log('datatata check',data);
+                    console.log('datatata check', data);
                     // let dataObj= _.groupBy(data,{event._id})
-                    let groupByValues = _.groupBy(data,function(obj) {return obj['eventId']});
-                    console.log('groupbyvalues',groupByValues);
+                    let groupByValues = _.groupBy(data, function (obj) { return obj['eventId'] });
+                    console.log('groupbyvalues', groupByValues);
                     // console.log('object kye values',Object.keys())
-                    let inc= 0;
+                    let inc = 0;
                     for (var key in groupByValues) {
                         tempArr.push(groupByValues[key][0]);
                         tempArr[inc]['tittle'] = groupByValues[key][0]['event'][0]['tittle'];
                         tempArr[inc]['from'] = groupByValues[key][0]['event'][0]['dates'][0].from;
                         tempArr[inc]['to'] = groupByValues[key][0]['event'][0]['dates'][0].to;
-                        tempArr[inc]['presents'] =[];
+                        tempArr[inc]['presents'] = [];
                         tempArr[inc]['absents'] = [];
-                         for(let i=0;i<groupByValues[key].length;i++) {
-                             if(groupByValues[key][i]['isPresent']) {
+                        for (let i = 0; i < groupByValues[key].length; i++) {
+                            if (groupByValues[key][i]['isPresent']) {
                                 tempArr[inc]['presents'].push(groupByValues[key][i]['date'])
-                             } else {
+                            } else {
                                 tempArr[inc]['absents'].push(groupByValues[key][i]['date'])
-                             }
+                            }
                         }
                         inc++;
                     }
                     rows = tempArr;
                 } else {
                     for (let i = start; i < end; i++) {
-                        if(data[i]){
-                            data[i]['setindex'] = rows.length; 
-                            if (this.selectedTabIndx==4) {
-                                data[i].type = data[i].type[0]? data[i].type[0].name: '';
-                                data[i].date = data[i].dates[0]?data[i].dates[0].from: '';    
-                                data[i].team = data[i].teams[0]?data[i].teams[0].name: '';
-                            }                   
+                        if (data[i]) {
+                            data[i]['setindex'] = rows.length;
+                            if (this.selectedTabIndx == 4) {
+                                data[i].type = data[i].type[0] ? data[i].type[0].name : '';
+                                data[i].date = data[i].dates[0] ? data[i].dates[0].from : '';
+                                data[i].team = data[i].teams[0] ? data[i].teams[0].name : '';
+                            }
                             rows[i] = data[i];
                         }
-                       
-                    }   
+
+                    }
                 }
-               
+
             }
             this.rows = rows;
-            console.log('rows' , rows);
-            if (this.selectedTabIndx==1) {
+            console.log('rows', rows);
+            if (this.selectedTabIndx == 1) {
                 this.alreadySelectedTeam = this.rows;
             }
             this.drawAgain = true;
-            this.loading=false;
+            this.loading = false;
         });
     }
 
-    doFilter(){
+    doFilter() {
         var init = {
-            offset : 0
+            offset: 0
         };
-        this.filterQuery= {
+        this.filterQuery = {
             "pagination": {
                 "page": 0,
                 "limit": 10,
                 "index": 0
-              },
-            "filters":[]
+            },
+            "filters": []
         };
         this.getAthleteList();
     }
-    
 
-    getAthleteList(){
+
+    getAthleteList() {
         console.log('responce..')
     }
     fetch(cb) {
@@ -541,7 +542,7 @@ export class AthleteDetailComponent {
         // };
 
         // req.send();
-        
+
         // this.filterQuery = {
         //     "index": 0,
         //     "limit": 10,
@@ -553,22 +554,22 @@ export class AthleteDetailComponent {
         //         "valueFilters": []
         //     }
         // };        
-        console.log('this.metaJsonfile[this.selectedTabIndx]', this.selectedTabIndx,  this.formData[this.selectedTabIndx]);
+        console.log('this.metaJsonfile[this.selectedTabIndx]', this.selectedTabIndx, this.formData[this.selectedTabIndx]);
 
-        if (this.formData[this.selectedTabIndx] && this.formData[this.selectedTabIndx].length>0) {
-            if (this.selectedTabIndx==1) {
+        if (this.formData[this.selectedTabIndx] && this.formData[this.selectedTabIndx].length > 0) {
+            if (this.selectedTabIndx == 1) {
                 let filter = {
                     key: "athlets._id",
                     value: this.athleteDetail._id
                 }
                 this.filterQuery.filters.valueFilters.push(filter);
-            } else if(this.selectedTabIndx==5 || this.selectedTabIndx==6){
+            } else if (this.selectedTabIndx == 5 || this.selectedTabIndx == 6) {
                 let filter = {
                     key: "athlete._id",
                     value: this.athleteDetail._id
                 }
                 this.filterQuery.filters.valueFilters.push(filter);
-            } 
+            }
             // else {
             //     let filter = {
             //         key: "athletes._id",
@@ -576,14 +577,21 @@ export class AthleteDetailComponent {
             //     }
             //     this.filterQuery.filters.valueFilters.push(filter);
             // }
-            if(this.selectedTabIndx==3) {
+            if (this.selectedTabIndx == 3) {
                 let filter = {
                     key: "user.scopes",
                     value: "ATHLET"
                 }
                 this.filterQuery.filters.valueFilters.push(filter);
             }
-            if (this.selectedTabIndx==4) {
+            if (this.selectedTabIndx == 4) {
+                if (this.selectedFilter != "false") {
+                    let filter = {
+                        key: "type.name",
+                        value: this.selectedFilter
+                    };
+                    this.filterQuery.filters.valueFilters.push(filter);
+                }
                 this.filterQuery.filters.rangeFilter = [
                     {
                         key: 'activeDates',
@@ -598,24 +606,24 @@ export class AthleteDetailComponent {
                     value: this.athleteDetail._id
                 }
                 this.filterQuery.filters.valueFilters.push(filter1);
-                this.filterQuery.filters.type="BOTH";
+                this.filterQuery.filters.type = "BOTH";
             }
-            if (this.selectedTabIndx==2) {                
+            if (this.selectedTabIndx == 2) {
                 let filter = {
                     key: "type.name",
                     value: "Class"
                 }
-                this.filterQuery.filters.rangeFilter= [
+                this.filterQuery.filters.rangeFilter = [
                     {
-                      "key": "activeDates",
-                      "value": {
-                        "from": moment().format(),
-                        "to": moment().add(7, "days").format()
-                      }
+                        "key": "activeDates",
+                        "value": {
+                            "from": moment().format(),
+                            "to": moment().add(7, "days").format()
+                        }
                     }
-                  ];
-                  this.filterQuery.filters.type="BOTH";
-                  let filter1 = {
+                ];
+                this.filterQuery.filters.type = "BOTH";
+                let filter1 = {
                     key: "athletes._id",
                     value: this.athleteDetail._id
                 }
@@ -623,63 +631,63 @@ export class AthleteDetailComponent {
                 this.filterQuery.filters.valueFilters.push(filter);
             }
             console.log('this.metaJsonfile[this.selectedTabIndx]', this.metaJsonfile[this.selectedTabIndx]);
-            
+
             this.AthleteService[this.metaJsonfile[this.selectedTabIndx]](this.filterQuery).subscribe(res => {
                 console.log('err', res);
-                _.isArray(res.result)? cb(res.result): cb(res.result.data);
-                
-            },  err => {
+                _.isArray(res.result) ? cb(res.result) : cb(res.result.data);
+
+            }, err => {
                 console.log('err', err);
-                
+
             })
         } else {
-            this.loading=false;
+            this.loading = false;
             cb([])
         }
-        
+
     };
 
     formTeamList() {
 
     };
-    changeStatusTrue(event,list){
+    changeStatusTrue(event, list) {
         this.listLoader = true;
-        console.log('event',event,list);
-         let req= {
+        console.log('event', event, list);
+        let req = {
             "userId": this.param.athleteId,
             "isApprove": true
-          }
-          this.SettingService.approveorreject(req).subscribe(
-              data=>{
+        }
+        this.SettingService.approveorreject(req).subscribe(
+            data => {
                 this.listLoader = false;
                 this.ErrorshowService.showRespMesg(data);
                 this.backFun();
-              },
-              err=>{
+            },
+            err => {
                 this.listLoader = false;
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body));
-              });
+            });
     }
-    changeStatusFalse(event,list){
+    changeStatusFalse(event, list) {
         this.listLoader = true
-        console.log('event',event,list);
-         let req= {
+        console.log('event', event, list);
+        let req = {
             "userId": this.param.athleteId,
             "isApprove": false
-          }
-          this.SettingService.approveorreject(req).subscribe(
-              data=>{
+        }
+        this.SettingService.approveorreject(req).subscribe(
+            data => {
                 this.listLoader = false;
                 this.ErrorshowService.showRespMesg(data);
                 this.backFun();
-              },
-              err=>{
+            },
+            err => {
                 this.listLoader = false;
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body));
-              });
+            });
     }
 
-    deleteAction(res,idx){
+    deleteAction(res, idx) {
         // console.log('delete confirm...' , res);
         // var afterDelete =  JSON.parse(JSON.stringify(this.rows));
         // console.log('afterDelete' , afterDelete);
@@ -692,19 +700,19 @@ export class AthleteDetailComponent {
         // }
 
         // console.log('  this.rows' ,   this.rows)
-        console.log('event-->',res, idx);
-         let req= {
+        console.log('event-->', res, idx);
+        let req = {
             "userId": this.param.athleteId,
             "isApprove": this.param.status
-          }
-          this.SettingService.approveorreject(req).subscribe(
-              data=>{
+        }
+        this.SettingService.approveorreject(req).subscribe(
+            data => {
                 this.ErrorshowService.showRespMesg(data);
-                
-              },
-              err=>{
-                this.ErrorshowService.showRespMesg(JSON.parse(err._body));  
-              });
+
+            },
+            err => {
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+            });
 
 
     }
@@ -713,7 +721,7 @@ export class AthleteDetailComponent {
         this.rows.splice(res, 1);
     }
 
-    calculateAge(){
+    calculateAge() {
         console.log('dte_dob', this.dte_dob);
         var dateOfBirth = new Date(this.dte_dob);
         var dateToCalculate = new Date();
@@ -740,23 +748,23 @@ export class AthleteDetailComponent {
     }
 
 
-    removeLocation(indx , locationId){
-        console.log('indx , locationId' , indx , locationId);
-        this.athleteDetail.prefLocationId.splice(indx , 1);
+    removeLocation(indx, locationId) {
+        console.log('indx , locationId', indx, locationId);
+        this.athleteDetail.prefLocationId.splice(indx, 1);
         this.onChangeValue();
     }
 
-    letOpenPopup(obj){
-        console.log('detail page ->',obj);
+    letOpenPopup(obj) {
+        console.log('detail page ->', obj);
         this.setValToDialogue = {};
-        if(obj){
-            if(this.selectedTabIndx == 5){
+        if (obj) {
+            if (this.selectedTabIndx == 5) {
                 this.setValToDialogue = obj;
                 console.log('this.setValToDialogue', this.setValToDialogue);
-                this.absenceReqModel.openExportModel(obj,'');
+                this.absenceReqModel.openExportModel(obj, '');
             }
-            else if(this.selectedTabIndx == 6){
-                this.router.navigate(['/injuryReport/athlete/'+obj.id]);
+            else if (this.selectedTabIndx == 6) {
+                this.router.navigate(['/injuryReport/athlete/' + obj.id]);
             }
 
 
@@ -765,12 +773,20 @@ export class AthleteDetailComponent {
 
     }
 
-    onTextAreaChange(key,value) {
+    onTextAreaChange(key, value) {
         this.athleteDetail[key] = value;
         this.onChangeValue();
     }
- 
+
     upadateBasicInfo(e, athlete) {
+        //function to remove null or  undefined
+        function removeNull(obj) {
+            Object.keys(obj).forEach(key => (
+                (obj[key]==null || obj[key]==undefined) && delete obj[key]) || 
+                (typeof obj[key]=='object' && removeNull(obj[key])
+            ))
+        };
+        
         let basicData = {
             userId: this.athleteDetail._id,
             profilePicId: this.athleteDetail.profilePicId,
@@ -788,27 +804,32 @@ export class AthleteDetailComponent {
             },
             illness: this.athleteDetail.illness,
             injuries: this.athleteDetail.injuries
-        };        
+        };
+        console.log('basicData', basicData);
+
+        removeNull(basicData);
+        console.log('basicData', basicData);
+
         this.AthleteService.upadateBasicInfo(basicData).subscribe(res => {
             this.ErrorshowService.showRespMesg(res)
-        }, err=> {
-                this.ErrorshowService.showRespMesg(JSON.parse(err._body))
-            })  
-    
+        }, err => {
+            this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+        })
+
     };
 
-    updateLocation(res){
+    updateLocation(res) {
         console.log('arr', res);
         this.athleteDetail.prefLocationId = res;
 
     }
 
-    updateContact(res){
-        var req={
+    updateContact(res) {
+        var req = {
             "userId": this.athleteDetail.id,
             "parentsContact": [],
             "emergencyContacts": []
-          }
+        }
         var tempObj;
         console.log('testtttt', res);
         // if(res.uIndx == 'new'){
@@ -818,58 +839,58 @@ export class AthleteDetailComponent {
         //     console.log('elseee')
         //     this.athleteDetail.contacts[res.uIndx] = res;
         // }
-        if(res.contactType == 'Parent') {
-            tempObj =  {
+        if (res.contactType == 'Parent') {
+            tempObj = {
                 "name": res.name,
                 "email": res.email,
                 "phone": res.phone,
                 "isPrimary": res.isPrimary
-              }
-              req.parentsContact.push(tempObj);
+            }
+            req.parentsContact.push(tempObj);
         } else {
-            tempObj =  {
+            tempObj = {
                 "name": res.name,
                 "email": res.email,
                 "phone": res.phone,
                 "isPrimary": res.isPrimary
-              }
-              req.emergencyContacts.push(tempObj);
+            }
+            req.emergencyContacts.push(tempObj);
         }
         this.AthleteService.addContact(req).subscribe(
-            data=>{
+            data => {
                 this.athleteDetail.contacts.push(tempObj)
                 this.ErrorshowService.showRespMesg(res)
-            },err=>{
+            }, err => {
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body))
             }
         )
         //this.onChangeValue();
-       // this.athleteDetail.prefLocationId = res;
+        // this.athleteDetail.prefLocationId = res;
 
     }
-  
-    addNewFamily2(res){
-        var afterDelete =  JSON.parse(JSON.stringify(this.rows));
-        console.log('afterDelete' , afterDelete);
+
+    addNewFamily2(res) {
+        var afterDelete = JSON.parse(JSON.stringify(this.rows));
+        console.log('afterDelete', afterDelete);
         afterDelete.push(res);
         this.totalCount = afterDelete.length;
         this.rows = [];
-        for(let i=0; i < afterDelete.length; i++ ){
-            afterDelete[i]['setindex'] = i+1;
-            this.rows.push( afterDelete[i]);
+        for (let i = 0; i < afterDelete.length; i++) {
+            afterDelete[i]['setindex'] = i + 1;
+            this.rows.push(afterDelete[i]);
         }
 
     }
 
-    addNewTeam(res){
+    addNewTeam(res) {
         this.drawAgain = false;
         this.loading = true;
-        
+
         //previously selected teams should not be sent to server
-        let filteredTeams = res.selectedTeams.filter(sEachTeam => this.rows.findIndex(row => row._id==sEachTeam._id)==-1);
+        let filteredTeams = res.selectedTeams.filter(sEachTeam => this.rows.findIndex(row => row._id == sEachTeam._id) == -1);
         //console.log('this.rows', this.rows, filteredTeams);
         this.rows = [];
-        for(let i=0; i < res.selectedTeams.length; i++ ){            
+        for (let i = 0; i < res.selectedTeams.length; i++) {
             res.selectedTeams[i]['setindex'] = this.rows.length;
             this.rows.push(res.selectedTeams[i]);
         }
@@ -882,27 +903,27 @@ export class AthleteDetailComponent {
         //add athlete to newly selected teams
         this.addAthleteToTeam(filteredTeams);
         //remove athlete from disselected teams
-        this.deleteAthleteFromTeam(false, res.removedTeams);        
+        this.deleteAthleteFromTeam(false, res.removedTeams);
     }
 
     //add athlete to selected teams
     addAthleteToTeam(selectedTeams) {
-        console.log('selectedTeams',  selectedTeams);
-        
+        console.log('selectedTeams', selectedTeams);
+
         selectedTeams.forEach(team => {
             let reqObj = {
                 "teamId": team._id,
                 "athletsIds": [
-                  this.athleteDetail._id
+                    this.athleteDetail._id
                 ]
-              }
+            }
             this.AthleteService.addAthleteToTeam(reqObj).subscribe(res => {
                 console.log('add res', res);
-            },  err => {
+            }, err => {
                 console.log('add err', err);
-                
+
                 this.drawAgain = false;
-                this.rows.splice(this.rows.findIndex(row => row._id==team._id), 1);
+                this.rows.splice(this.rows.findIndex(row => row._id == team._id), 1);
                 this.totalCount = this.rows.length;
                 this.drawAgain = true;
             })
@@ -911,50 +932,50 @@ export class AthleteDetailComponent {
     //delete athlete from  selected teams
     deleteAthleteFromTeam(e, removedTeams) {
         console.log('removedTeams', e, removedTeams);
-        if (typeof e=="number") {
+        if (typeof e == "number") {
             this.drawAgain = false;
         }
         removedTeams.forEach(team => {
             let reqObj = {
                 "teamId": team._id,
                 "athletsIds": [
-                  this.athleteDetail._id
+                    this.athleteDetail._id
                 ]
-              }
+            }
             this.AthleteService.deleteAthleteFromTeam(reqObj).subscribe(res => {
                 console.log('remove res', res);
-                    if (typeof e=="number") {
-                        this.rows.splice(e, 1);
-                        this.drawAgain = true;
-                        this.totalCount = this.rows.length;
-                    }
-            },  err => {
+                if (typeof e == "number") {
+                    this.rows.splice(e, 1);
+                    this.drawAgain = true;
+                    this.totalCount = this.rows.length;
+                }
+            }, err => {
                 this.drawAgain = true;
                 console.log('remove err', err);
             })
         })
     }
-    
 
 
-   resetPass(){
-        this.snackBar.open('Password has been successfully sent to registered Email ID','', {
+
+    resetPass() {
+        this.snackBar.open('Password has been successfully sent to registered Email ID', '', {
             duration: 3000
         });
-   }
+    }
 
 
 
-    backFun(){
+    backFun() {
         /*this.router.navigate(['/athelete']);*/
         this._location.back();
     }
 
-    setDynamicClass(prm){
+    setDynamicClass(prm) {
         return prm;
     }
 
-    ngAfterViewInit(){
+    ngAfterViewInit() {
         $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-5"></span>');
     }
 
@@ -969,12 +990,18 @@ export class AthleteDetailComponent {
         console.log('Detail Toggled', event);
     }
 
-    dateFilter(datePosition:string): void {
+    dateFilter(datePosition: string): void {
         console.log(datePosition);
     }
     onChangeValue(): void {
         console.log("Fired");
         this.back = true;
+    }
+
+    //on filter changes in bottom menu
+    onFilterSelect(e): void {
+        this.selectedFilter = e;
+        this.athleteDetailTabChange()
     }
 }
 

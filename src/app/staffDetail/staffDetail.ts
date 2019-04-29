@@ -64,6 +64,7 @@ export class StaffDetailComponent {
     loading: boolean = false;
     listLoader: boolean = false;
     staffAttachments: any = [];
+    selectedFilter: any = "false";
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
     contractFiles: any = [];
@@ -281,6 +282,13 @@ export class StaffDetailComponent {
     }
 
     upadateBasicInfo(e, athlete) {
+        //function to remove null or  undefined
+        function removeNull(obj) {
+            Object.keys(obj).forEach(key => (
+                (obj[key]==null || obj[key]==undefined) && delete obj[key]) || 
+                (typeof obj[key]=='object' && removeNull(obj[key])
+            ))
+        };
         let basicData = {
             userId: this.staffDetail._id,
             profilePicId: this.staffDetail.profilePicId,
@@ -299,6 +307,7 @@ export class StaffDetailComponent {
             illness: this.staffDetail.illness,
             injuries: this.staffDetail.injuries
         };
+        removeNull(basicData)
         this.AthleteService.upadateBasicInfo(basicData).subscribe(res => {
             this.ErrorshowService.showRespMesg(res)
         }, err => {
@@ -398,7 +407,7 @@ export class StaffDetailComponent {
 
     fetch(cb) {
         console.log('this.selectedTabIndx', this.selectedTabIndx, this.filterQuery);
-
+        this.drawAgain = false;
         if (this.formData[this.selectedTabIndx] && this.formData[this.selectedTabIndx].length > 0) {
             if (this.selectedTabIndx == 1 || this.selectedTabIndx == 2) {
                 this.filterQuery.filters.rangeFilter = [
@@ -448,6 +457,15 @@ export class StaffDetailComponent {
                 this.filterQuery.filters.valueFilters.push(filter)
             }
             if (this.selectedTabIndx == 2) {
+                console.log('this.selectedFilter', this.selectedFilter, typeof this.selectedFilter);
+
+                if (this.selectedFilter != "false") {
+                    let filter = {
+                        key: "type.name",
+                        value: this.selectedFilter
+                    };
+                    this.filterQuery.filters.valueFilters.push(filter);
+                }
                 this.filterQuery.filters.rangeFilter = [
                     {
                         key: 'activeDates',
@@ -720,6 +738,12 @@ export class StaffDetailComponent {
     }
     onChangeValue(): void {
         console.log("Fired");
+    }
+
+    //on filter changes in bottom menu
+    onFilterSelect(e): void {
+        this.selectedFilter = e;
+        this.staffDetailTabChange()
     }
 }
 

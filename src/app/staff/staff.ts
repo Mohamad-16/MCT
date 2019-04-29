@@ -551,36 +551,41 @@ export class StaffComponent {
         //     url = '/injuryReport/staff/'+obj.id;
         // }
         console.log('url', url);
-        let filterQuery = 
-            {
-                "sort": [
-                    "+firstName"
-                ],
-                "filters": {
-                    "type": "VALUE",
-                    "valueFilters": [
-                        {
-                            "key": "_id",
-                            "value": obj.coach[0]._id
-                        }
-                    ]
-                },
-                "pagination": {
-                    "page": 0,
-                    "limit": 0
+        if (this.selectedTabIndx==5) {
+            let filterQuery = 
+                {
+                    "sort": [
+                        "+firstName"
+                    ],
+                    "filters": {
+                        "type": "VALUE",
+                        "valueFilters": [
+                            {
+                                "key": "_id",
+                                "value": obj.coach[0]._id
+                            }
+                        ]
+                    },
+                    "pagination": {
+                        "page": 0,
+                        "limit": 0
+                    }
                 }
-             }
-             this.listLoader = true;
-        this.SettingService.getAtheletList(filterQuery).subscribe(res => {            
-            if (res.result.data && res.result.data[0]) {
-                localStorage.setItem('currentData', JSON.stringify(res.result.data[0]));
-                this.router.navigate([url]);
-            } else {
+                this.listLoader = true;
+            this.SettingService.getAtheletList(filterQuery).subscribe(res => {            
+                if (res.result.data && res.result.data[0]) {
+                    localStorage.setItem('currentData', JSON.stringify(res.result.data[0]));
+                    this.router.navigate([url]);
+                } else {
+                    this.listLoader = false;
+                }
+            }, err => {
                 this.listLoader = false;
-            }
-        }, err => {
-            this.listLoader = false;
-        })
+            })
+        } else {
+            localStorage.setItem('currentData', JSON.stringify(obj));
+            this.router.navigate([url]);
+        }
     }
 
     setDynamicClass(prm) {

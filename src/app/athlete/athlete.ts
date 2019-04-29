@@ -720,16 +720,50 @@ export class AthleteComponent {
                 url += '/unapproved';
             }
             if (this.selectedTabIndx == 4) {
-                url = '/atheleteDetail/' + obj.id + '/deReq';
+                url = '/atheleteDetail/' + obj._id + '/deReq';
                 // url += '/deReq';
             }
             if (this.selectedTabIndx == 5) {
-                url = '/injuryReport/athlete/' + obj.id;
+                url = '/injuryReport/athlete/' + obj._id;
             }
             if (this.selectedTabIndx == 7) {
-                url = '/allergyReport/athlete/' + obj.id
+                url = '/allergyReport/athlete/' + obj._id
             }
-            this.router.navigate([url]);
+            if (this.selectedTabIndx==6) {
+                let filterQuery = 
+                    {
+                        "sort": [
+                            "+firstName"
+                        ],
+                        "filters": {
+                            "type": "VALUE",
+                            "valueFilters": [
+                                {
+                                    "key": "_id",
+                                    "value": obj.athlete[0]._id
+                                }
+                            ]
+                        },
+                        "pagination": {
+                            "page": 0,
+                            "limit": 0
+                        }
+                    }
+                    this.listLoader = true;
+                this.SettingService.getAtheletList(filterQuery).subscribe(res => {            
+                    if (res.result.data && res.result.data[0]) {
+                        localStorage.setItem('currentData', JSON.stringify(res.result.data[0]));
+                        this.router.navigate([url]);
+                    } else {
+                        this.listLoader = false;
+                    }
+                }, err => {
+                    this.listLoader = false;
+                })
+            } else {
+                localStorage.setItem('currentData', JSON.stringify(obj));
+                this.router.navigate([url]);
+            }
         }
         onActivate(event) {
 

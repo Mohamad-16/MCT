@@ -351,11 +351,14 @@
                                         <div class="col-md-6">
                                             <div class="form-group ">
                                                 <span class="pr10">Event Type</span>
-                                                <select class="form-control">
-                                                    <option>All</option>
-                                                    <option>Competition</option>
-                                                    <option>Class</option>
-                                                    <option>Social Event</option>
+                                                <select class="form-control" (ngModel)="selectedFilter"
+                                                    (change)="onFilterSelect($event.target.value)">
+                                                    <option value="false" [selected]="selectedFilter=='false'">All
+                                                    </option>
+                                                    <option value="Class" [selected]="selectedFilter=='Class'">Class
+                                                    </option>
+                                                    <option value="Team" [selected]="selectedFilter=='Team'">Team
+                                                    </option>
                                                 </select>
                                             </div>
                                         </div>
@@ -414,11 +417,14 @@
                                         <div class="col-md-4">
                                             <div class="form-group">
                                                 <span class="pr10">Event Type</span>
-                                                <select class="form-control">
-                                                    <option>All</option>
-                                                    <option>Competition</option>
-                                                    <option>Class</option>
-                                                    <option>Social Event</option>
+                                                <select class="form-control" (ngModel)="selectedFilter"
+                                                    (change)="onFilterSelect($event.target.value)">
+                                                    <option value="false" [selected]="selectedFilter=='false'">All
+                                                    </option>
+                                                    <option value="Class" [selected]="selectedFilter=='Class'">Class
+                                                    </option>
+                                                    <option value="Team" [selected]="selectedFilter=='Team'">Team
+                                                    </option>
                                                 </select>
                                             </div>
                                         </div>
