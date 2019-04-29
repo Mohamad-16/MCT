@@ -163,16 +163,21 @@
 }
 
 .loader-position-appchart {
-  margin-left: 10% !important;
+  width: 50%;
+  margin: 0 auto;
 }
 
 .loader {
-  border: 30px solid #f3f3f3;
+  border: 15px solid #f3f3f3;
   border-radius: 50%;
-  border-top: 30px solid #9999ff;
-  width: 120px;
-  height: 120px;
+  border-top: 15px solid #9999ff;
+  width: 100px;
+  height: 100px;
   animation: spin 1s linear infinite;
+}
+
+.chart-location {
+  padding: 15px;
 }
 
 .bottom-lr-border-radius {
