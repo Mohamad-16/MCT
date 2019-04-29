@@ -1,65 +1,65 @@
-import {Component , ViewChild} from '@angular/core';
-import { Router , ActivatedRoute } from '@angular/router';
-import {MapService} from '../services/errMapServices/errMapService';
-import {MESSAGES} from "../services/messages/messages.services";
-import {REGEX} from "../services/regx.service";
-import {Location} from '@angular/common';
+import { Component, ViewChild } from '@angular/core';
+import { Router, ActivatedRoute } from '@angular/router';
+import { MapService } from '../services/errMapServices/errMapService';
+import { MESSAGES } from "../services/messages/messages.services";
+import { REGEX } from "../services/regx.service";
+import { Location } from '@angular/common';
 import { environment } from '../../environments/environment';
-import {SettingService} from '../services/settingService'; 
-import {AthleteService} from '../services/athleteService'; 
+import { SettingService } from '../services/settingService';
+import { AthleteService } from '../services/athleteService';
 import { from } from 'rxjs/observable/from';
 
 @Component({
-    selector : 'injuryReport',
-    templateUrl : './injuryReport.html',
-    styleUrls : ['./injuryReport.scss']
+    selector: 'injuryReport',
+    templateUrl: './injuryReport.html',
+    styleUrls: ['./injuryReport.scss']
 })
 
 export class InjuryReportComponent {
-    dte_dob :any = new Date();
+    dte_dob: any = new Date();
 
-    param : any;
-    data :any = false;
+    param: any;
+    data: any = false;
     rootUrl: string = environment.apiHost;
     reqFilters: any;
-    constructor(private router: Router , private route: ActivatedRoute, private _location: Location, private SettingService: SettingService,  private AthleteService: AthleteService){
+    constructor(private router: Router, private route: ActivatedRoute, private _location: Location, private SettingService: SettingService, private AthleteService: AthleteService) {
         this.reqFilters = {
             "sort": [
-              "+firstName"
+                "+firstName"
             ],
             "pagination": {
-              "page": 0,
-              "limit": 10,
-              "index": 0
+                "page": 0,
+                "limit": 10,
+                "index": 0
             },
             "filters": {
-              "type": "VALUE",
-              "valueFilters": []
+                "type": "VALUE",
+                "valueFilters": []
             }
-          };
+        };
     }
 
 
-    ngOnInit(){
-        this.route.params.subscribe( params =>
+    ngOnInit() {
+        this.route.params.subscribe(params =>
             this.param = params);
-        console.log('this.param' , this.param);
+        console.log('this.param', this.param);
         this.getInjuryData();
         // this.formInjuryDetails();
     }
 
 
-    backFun(){
-       /* if(this.param.purl == 'athelete'){
-            this.router.navigate(['/athelete']);
-        }else {
-            this.router.navigate(['/Staff']);
-        }*/
+    backFun() {
+        /* if(this.param.purl == 'athelete'){
+             this.router.navigate(['/athelete']);
+         }else {
+             this.router.navigate(['/Staff']);
+         }*/
         this._location.back();
     }
 
 
-    calculateAge(){
+    calculateAge() {
         console.log('dte_dob', this.data.dob);
         var dateOfBirth = new Date(this.data.dob);
         var dateToCalculate = new Date();
@@ -81,7 +81,7 @@ export class InjuryReportComponent {
         }
         this.data.age = Math.ceil(age);
         console.log('calculateAge', age)
-       // this.athleteDetail.age = age;
+        // this.athleteDetail.age = age;
     }
 
     getInjuryData(): void {
@@ -90,30 +90,30 @@ export class InjuryReportComponent {
             "key": "_id",
             "value": this.param.id
         });
-          this.SettingService.getInjuryReport(reqObj).subscribe(res => {
+        this.SettingService.getInjuryReport(reqObj).subscribe(res => {
             if (res && res.result && res.result.data && res.result.data[0]) {
                 this.formInjuryDetails(res.result.data[0]);
             }
-          }, err =>  {
+        }, err => {
 
-          })
+        })
     }
 
-    getAthletData(id):void {
+    getAthletData(id): void {
         let reqObj = this.reqFilters;
         reqObj.filters.valueFilters.push({
             "key": "_id",
             "value": id
         });
-          this.SettingService.getAtheletList(reqObj).subscribe(res => {
+        this.SettingService.getAtheletList(reqObj).subscribe(res => {
             if (res && res.result && res.result.data && res.result.data[0]) {
                 localStorage.setItem('currentData', res.result.data[0]);
-                let url = '/atheleteDetail/' + id+'/approved'
+                let url = '/atheleteDetail/' + id + '/approved'
                 this.router.navigate([url]);
             }
-          }, err =>  {
+        }, err => {
 
-          })
+        })
     }
 
     viewAthleteProfile(): void {
@@ -124,18 +124,19 @@ export class InjuryReportComponent {
         // let injuryDetals = JSON.parse(localStorage.getItem('currentData'));
         let athleteData = injuryDetals.athlete[0];
         this.data = {
-            fname : athleteData.firstName,
-            lanme : athleteData.lastName,
-            dob :new Date(athleteData.dob),
-            doi : new Date(injuryDetals.date),
-            membershipNumber : '',
-            minAge : '20',
-            maxAge : '35',
+            fname: athleteData.firstName,
+            lanme: athleteData.lastName,
+            dob: new Date(athleteData.dob),
+            doi: new Date(injuryDetals.date),
+            membershipNumber: '',
+            minAge: '20',
+            maxAge: '35',
             sex: athleteData.gender,
             reports: injuryDetals.details,
             treatment: injuryDetals.treatment,
             createdBy: injuryDetals.createdBy[0],
-            athleteId: athleteData._id
+            athleteId: athleteData._id,
+            description: injuryDetals.desc
         };
         this.calculateAge();
     }
