@@ -540,17 +540,24 @@ export class StaffComponent {
     viewDetail(obj) {
         console.log('obj', obj);
 
-        var url = '/staffDetail/' + obj.id;
-        if (obj.status == 'available') {
-            //  url = '/atheleteDetail/'+obj.id+'/approved';
-            url += '/approved/' + obj.type;
-        } else {
-            //url = '/atheleteDetail/'+obj.id+'/unapproved';
-            url += '/unapproved/' + obj.type;
+        var url = '/staffDetail/' + obj._id;
+
+        if (obj.isRejected) {
+            url += '/rejected';
         }
+        else if (obj.isDeleted) {
+            url += '/inactive';
+        }
+        else if (obj.isRegisterd) {
+            url += '/approved';
+        }
+        else {
+            url += '/pending';
+        }
+
         if (this.selectedTabIndx == 4) {
             //  url = '/atheleteDetail/'+obj.id+'/deReq';
-            url = '/staffDetail/' + obj.id + '/deReq/' + obj.type;
+            url = '/staffDetail/' + obj._id + '/deReq/';
         }
         // if(this.selectedTabIndx == 5){
         //     url = '/injuryReport/staff/'+obj.id;

@@ -668,13 +668,20 @@ export class AthleteComponent {
         console.log('obj', obj);
         var url = '/atheleteDetail/' + obj._id;
         localStorage.setItem('currentData', JSON.stringify(obj));
-        if (obj.status == 'available') {
-            //  url = '/atheleteDetail/'+obj.id+'/approved';
-            url += '/approved';
-        } else {
-            //url = '/atheleteDetail/'+obj.id+'/unapproved';
-            url += '/unapproved';
+
+        if (obj.isRejected) {
+            url += '/rejected';
         }
+        else if (obj.isDeleted) {
+            url += '/inactive';
+        }
+        else if (obj.isRegisterd) {
+            url += '/approved';
+        }
+        else {
+            url += '/pending';
+        }
+
         if (this.selectedTabIndx == 4) {
             url = '/atheleteDetail/' + obj._id + '/deReq';
             // url += '/deReq';

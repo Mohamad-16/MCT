@@ -45,7 +45,7 @@ export const AppRoutes: Routes = [{
     canActivate: [AuthServiceCheck]
   },
   {
-    path: 'staffDetail/:athleteId/:status/:type',
+    path: 'staffDetail/:athleteId/:status',
     loadChildren: './staffDetail/staffDetail.module#StaffDetailModule',
     canActivate: [AuthServiceCheck]
   },

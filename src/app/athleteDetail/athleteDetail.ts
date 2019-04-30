@@ -5,7 +5,7 @@ import { MESSAGES } from "../services/messages/messages.services";
 import { REGEX } from "../services/regx.service";
 import { AbsenceReqModel, ApprovRejComponent } from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
 import { NewFamilyModel, NewFamilyModelDialoueComponet } from "../shared/newFamily/newFamilyDialouge";
-import { MdSnackBar } from '@angular/material';
+import { MdSnackBar, CdkMonitorFocus } from '@angular/material';
 import { Location } from '@angular/common';
 import { FileServices } from '../services/file.service';
 import * as $ from 'jquery';
@@ -391,6 +391,8 @@ export class AthleteDetailComponent {
             "postalCode": athleteDetail.postalCode,
             "prefLocationId": athleteDetail.prefLocationId,
             "contacts": athleteDetail.parentsContact.concat(athleteDetail.emergencyContact),
+            "prefTeams": athleteDetail.prefTeamIds,
+            "prefClasses": athleteDetail.prefClassIds,
             "isDeactivaeReq": false,
             "quickReason": "Cost",
             "deactivateReason": "I would like to take a break"
@@ -574,141 +576,154 @@ export class AthleteDetailComponent {
 
     fetch(cb) {
 
-        console.log('this.metaJsonfile[this.selectedTabIndx]', this.selectedTabIndx, this.formData[this.selectedTabIndx]);
-
-        if (this.formData[this.selectedTabIndx] && this.formData[this.selectedTabIndx].length > 0) {
+        if (!this.athleteDetail.isRegisterd) {
             if (this.selectedTabIndx == 1) {
-                let filter = {
-                    key: "athlets._id",
-                    value: this.athleteDetail._id
-                }
-                this.filterQuery.filters.type = "VALUE";
-                this.filterQuery.filters.valueFilters = [filter];
-            } else if (this.selectedTabIndx == 5 || this.selectedTabIndx == 6) {
-                this.filterQuery.filters.valueFilters = []
-                let filter = {
-                    key: "athlete._id",
-                    value: this.athleteDetail._id
-                }
-                this.filterQuery.filters.valueFilters.push(filter);
+                cb(this.athleteDetail.prefTeams);
+            }
+            else if (this.selectedTabIndx == 2) {
+                cb(this.athleteDetail.prefClasses)
+            }
+            else {
+                cb([]);
+            }
+        }
+        else {
+            console.log('this.metaJsonfile[this.selectedTabIndx]', this.selectedTabIndx, this.formData[this.selectedTabIndx]);
 
-                if (this.selectedFilter != "false") {
+            if (this.formData[this.selectedTabIndx] && this.formData[this.selectedTabIndx].length > 0) {
+                if (this.selectedTabIndx == 1) {
                     let filter = {
-                        key: this.selectedFilter == "Pending" ? "details.approvalDetails.isPending" : "details.approvalDetails.isApproved",
-                        value: true
-                    };
+                        key: "athlets._id",
+                        value: this.athleteDetail._id
+                    }
+                    this.filterQuery.filters.type = "VALUE";
+                    this.filterQuery.filters.valueFilters = [filter];
+                } else if (this.selectedTabIndx == 5 || this.selectedTabIndx == 6) {
+                    this.filterQuery.filters.valueFilters = []
+                    let filter = {
+                        key: "athlete._id",
+                        value: this.athleteDetail._id
+                    }
                     this.filterQuery.filters.valueFilters.push(filter);
-                }
 
-                if (this.dateFilterApplied && this.fromDate && this.toDate) {
-                    this.dateFilterApplied = false;
-                    this.filterQuery.filters.rangeFilter = [
-                        {
-                            "key": "createdAt",
-                            "value": {
-                                "from": moment(this.fromDate).format('YYYY-MM-DD'),
-                                "to": moment(this.toDate).add(1, 'days').format('YYYY-MM-DD')
+                    if (this.selectedFilter != "false") {
+                        let filter = {
+                            key: this.selectedFilter == "Pending" ? "details.approvalDetails.isPending" : "details.approvalDetails.isApproved",
+                            value: true
+                        };
+                        this.filterQuery.filters.valueFilters.push(filter);
+                    }
+
+                    if (this.dateFilterApplied && this.fromDate && this.toDate) {
+                        this.dateFilterApplied = false;
+                        this.filterQuery.filters.rangeFilter = [
+                            {
+                                "key": "createdAt",
+                                "value": {
+                                    "from": moment(this.fromDate).format('YYYY-MM-DD'),
+                                    "to": moment(this.toDate).add(1, 'days').format('YYYY-MM-DD')
+                                }
                             }
-                        }
-                    ];
+                        ];
+                        this.filterQuery.filters.type = "BOTH";
+                    }
+                }
+                if (this.selectedTabIndx == 3) {
+                    this.filterQuery.filters.valueFilters = []
+                    let filter = {
+                        key: "user._id",
+                        value: this.athleteDetail._id
+                    }
+                    this.filterQuery.filters.valueFilters.push(filter);
+                    if (this.selectedFilter != "false") {
+                        let filter = {
+                            key: "event.type.name",
+                            value: this.selectedFilter
+                        };
+                        this.filterQuery.filters.valueFilters.push(filter);
+                    }
+                    if (this.selectedFilter2 != "false") {
+                        let filter = {
+                            key: "isPresent",
+                            value: this.selectedFilter2 == "Present" ? true : false
+                        };
+                        this.filterQuery.filters.valueFilters.push(filter);
+                    }
+                    if (this.dateFilterApplied && this.fromDate && this.toDate) {
+                        this.dateFilterApplied = false;
+                        this.filterQuery.filters.rangeFilter = [
+                            {
+                                key: 'date',
+                                value: {
+                                    from: moment(this.fromDate).format('YYYY-MM-DD'),
+                                    to: moment(this.toDate).format('YYYY-MM-DD')
+                                }
+                            }
+                        ];
+                    }
                     this.filterQuery.filters.type = "BOTH";
                 }
-            }
-            if (this.selectedTabIndx == 3) {
-                this.filterQuery.filters.valueFilters = []
-                let filter = {
-                    key: "user._id",
-                    value: this.athleteDetail._id
-                }
-                this.filterQuery.filters.valueFilters.push(filter);
-                if (this.selectedFilter != "false") {
-                    let filter = {
-                        key: "event.type.name",
-                        value: this.selectedFilter
-                    };
-                    this.filterQuery.filters.valueFilters.push(filter);
-                }
-                if (this.selectedFilter2 != "false") {
-                    let filter = {
-                        key: "isPresent",
-                        value: this.selectedFilter2 == "Present" ? true : false
-                    };
-                    this.filterQuery.filters.valueFilters.push(filter);
-                }
-                if (this.dateFilterApplied && this.fromDate && this.toDate) {
-                    this.dateFilterApplied = false;
+                if (this.selectedTabIndx == 4) {
+                    this.filterQuery.filters.valueFilters = []
+                    if (this.selectedFilter != "false") {
+                        let filter = {
+                            key: "type.name",
+                            value: this.selectedFilter
+                        };
+                        this.filterQuery.filters.valueFilters.push(filter);
+                    }
                     this.filterQuery.filters.rangeFilter = [
                         {
-                            key: 'date',
+                            key: 'activeDates',
                             value: {
                                 from: moment(this.fromDate).format('YYYY-MM-DD'),
                                 to: moment(this.toDate).format('YYYY-MM-DD')
                             }
                         }
                     ];
+                    let filter1 = {
+                        key: "athletes._id",
+                        value: this.athleteDetail._id
+                    }
+                    this.filterQuery.filters.valueFilters.push(filter1);
+                    this.filterQuery.filters.type = "BOTH";
                 }
-                this.filterQuery.filters.type = "BOTH";
-            }
-            if (this.selectedTabIndx == 4) {
-                this.filterQuery.filters.valueFilters = []
-                if (this.selectedFilter != "false") {
+                if (this.selectedTabIndx == 2) {
                     let filter = {
                         key: "type.name",
-                        value: this.selectedFilter
-                    };
+                        value: "Class"
+                    }
+                    this.filterQuery.filters.rangeFilter = [
+                        {
+                            "key": "activeDates",
+                            "value": {
+                                "from": moment().format('YYYY-MM-DD'),
+                                "to": moment().add(7, "days").format('YYYY-MM-DD')
+                            }
+                        }
+                    ];
+                    this.filterQuery.filters.type = "BOTH";
+                    let filter1 = {
+                        key: "athletes._id",
+                        value: this.athleteDetail._id
+                    }
+                    this.filterQuery.filters.valueFilters.push(filter1);
                     this.filterQuery.filters.valueFilters.push(filter);
                 }
-                this.filterQuery.filters.rangeFilter = [
-                    {
-                        key: 'activeDates',
-                        value: {
-                            from: moment(this.fromDate).format('YYYY-MM-DD'),
-                            to: moment(this.toDate).format('YYYY-MM-DD')
-                        }
-                    }
-                ];
-                let filter1 = {
-                    key: "athletes._id",
-                    value: this.athleteDetail._id
-                }
-                this.filterQuery.filters.valueFilters.push(filter1);
-                this.filterQuery.filters.type = "BOTH";
+                console.log('this.metaJsonfile[this.selectedTabIndx]', this.metaJsonfile[this.selectedTabIndx]);
+
+                this.AthleteService[this.metaJsonfile[this.selectedTabIndx]](this.filterQuery).subscribe(res => {
+                    console.log('err', res);
+                    _.isArray(res.result) ? cb(res.result) : cb(res.result.data);
+
+                }, err => {
+                    console.log('err', err);
+
+                })
+            } else {
+                this.loading = false;
+                cb([])
             }
-            if (this.selectedTabIndx == 2) {
-                let filter = {
-                    key: "type.name",
-                    value: "Class"
-                }
-                this.filterQuery.filters.rangeFilter = [
-                    {
-                        "key": "activeDates",
-                        "value": {
-                            "from": moment().format('YYYY-MM-DD'),
-                            "to": moment().add(7, "days").format('YYYY-MM-DD')
-                        }
-                    }
-                ];
-                this.filterQuery.filters.type = "BOTH";
-                let filter1 = {
-                    key: "athletes._id",
-                    value: this.athleteDetail._id
-                }
-                this.filterQuery.filters.valueFilters.push(filter1);
-                this.filterQuery.filters.valueFilters.push(filter);
-            }
-            console.log('this.metaJsonfile[this.selectedTabIndx]', this.metaJsonfile[this.selectedTabIndx]);
-
-            this.AthleteService[this.metaJsonfile[this.selectedTabIndx]](this.filterQuery).subscribe(res => {
-                console.log('err', res);
-                _.isArray(res.result) ? cb(res.result) : cb(res.result.data);
-
-            }, err => {
-                console.log('err', err);
-
-            })
-        } else {
-            this.loading = false;
-            cb([])
         }
 
     };
