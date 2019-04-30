@@ -33,21 +33,12 @@ export class SettingService {
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
 
     }
-    getDocumentList(){
-        let obj ={
-            "sort":[
-                "+fileName"
-            ]
-        } 
+    getDocumentList(obj){
+        obj["sort"] = ["+fileName"];
         var respData = CommonService.authReq('web/api/settings/documents/list');
         return this.http.post(respData.url,obj, { headers: respData.headers }).map(res => res.json())
     }
-    getLinksList(){
-        let obj ={
-            "sort":[
-                "+fileName"
-            ]
-        } 
+    getLinksList(obj){
         var respData = CommonService.authReq('web/api/settings/links/list');
         return this.http.post(respData.url,obj, { headers: respData.headers }).map(res => res.json())
     }
@@ -92,12 +83,8 @@ export class SettingService {
         var respData = CommonService.authReq('web/api/settings/music_file');
         return this.http.put(respData.url, data, { headers: respData.headers }).map(res => res.json())
     }
-    getMusicList() {
-        let obj ={
-            "sort":[
-                "+fileName"
-            ]
-        }      
+    getMusicList(obj) {
+        obj["sort"] = ["+fileName"];
         var respData = CommonService.authReq('web/api/settings/music_file/list');
         return this.http.post(respData.url, obj, { headers: respData.headers }).map(res => res.json())
     }

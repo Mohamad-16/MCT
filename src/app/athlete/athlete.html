@@ -278,7 +278,7 @@
                             <div flex>
                                 <div class="lh-30">
                                     <div *ngIf="selected.length == 0">
-                                        Showing {{rowsNumber}} of {{rowCount}}
+                                        Showing {{rowsNumber}} of {{rowCount}}={{offset}}={{curPage}}={{filterQuery.limit}}={{pageSize}}
                                     </div>
                                     <div *ngIf="selected.length != 0">
                                         {{selected.length}} Selected/ {{rowCount}} Total
