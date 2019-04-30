@@ -451,7 +451,7 @@
                                         class="col-md-12 mt15 mb15 rightloader-position-comments">
                                         <div class="rightloader"></div>
                                     </div>
-                                    <div class="col-md-12 events">
+                                    <div class="col-md-12">
 
                                         <div class="row brdr-black-1  pt10" *ngFor="let item of data_dashboard.events">
                                             <div class="col-md-12 " style="min-height: 55px;">
@@ -463,8 +463,11 @@
                                                     <p class="clr-blck-opcty087 font-13 mtb0"> <a class="blue-link pr5"
                                                             (click)="upComingEvent(item.data)">{{item.name}}</a>
                                                     </p>
-                                                    <p class="clr-00-Opcty4 font-13 mtb0">{{item.locations}}</p>
-                                                    <p class="clr-00-Opcty4 font-13">{{item.dates}}</p>
+                                                    <p class="clr-00-Opcty4 font-13 mtb5" *ngIf="item.address">
+                                                        {{item.address}}</p>
+                                                    <p class="clr-00-Opcty4 font-13 mtb5">{{item.locations}}</p>
+                                                    <p class="clr-00-Opcty4 font-13 mtb5"
+                                                        *ngFor="let date of item.dates">{{date}}</p>
                                                     <p class="tags">
                                                         <span class="tagText"
                                                             *ngFor="let team of item.teams">{{team}}</span>

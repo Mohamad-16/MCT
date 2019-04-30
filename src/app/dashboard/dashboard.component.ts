@@ -503,8 +503,9 @@ export class DashboardComponent {
                 data['result'].forEach((element, item, array) => {
                     let obj = {
                         name: element.tittle,
+                        address: element.venue.addr,
                         locations: element.locations.map((location) => { return location.name; }).join(" | "),
-                        dates: element.dates.map((date) => { return moment(date.from).format("DD MMM YYYY") + " - " + moment(date.to).format("DD MMM YYYY") }).join("\n"),
+                        dates: element.dates.map((date) => { return moment(date.from).format("DD MMMM YYYY") + " - " + moment(date.to).format("DD MMMM YYYY") + " | " + element.timeFrom + " - " + element.timeTo }),
                         teams: element.teams.map((team) => { return team.name }),
                         data: element
                     }
