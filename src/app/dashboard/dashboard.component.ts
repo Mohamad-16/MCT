@@ -423,8 +423,8 @@ export class DashboardComponent {
                     {
                         "key": "activeDates",
                         "value": {
-                            "from": new Date(),
-                            "to": oneMonthAfter
+                            "from": moment(new Date()).format('YYYY-MM-DD'),
+                            "to": moment(oneMonthAfter).format('YYYY-MM-DD')
                         }
                     }
                 ]
@@ -511,7 +511,7 @@ export class DashboardComponent {
                     }
                     this.data_dashboard.events.push(obj);
                 });
-                this.data_dashboard.events.splice(5);
+                //this.data_dashboard.events.splice(5);
                 this.upcomingEventListLoading = false;
             },
             err => {

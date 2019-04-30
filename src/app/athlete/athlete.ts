@@ -441,12 +441,12 @@ export class AthleteComponent {
                     key: 'to'
                 },
                 {
-                    label: 'View More',
-                    key: 'action'
-                },
-                {
                     label: 'Created At',
                     key: 'createdAt'
+                },
+                {
+                    label: '',
+                    key: 'action'
                 }
             ];
         } else if (this.selectedTabIndx == 7) {

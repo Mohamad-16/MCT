@@ -505,3 +505,9 @@ a {
 .info br + a {
   text-decoration: none;
 }
+
+.events {
+  height : 400px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}

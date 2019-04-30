@@ -169,7 +169,7 @@
                         <!--[ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'"-->
                         <div>
                             <!--class="link-click-view"-->
-                            <button (click)="viewMore(row)" class="view_more_btn">View more</button>
+                            <button (click)="viewMore(row)" class="view_more_btn">View request</button>
                         </div>
                     </ng-template>
 
@@ -220,8 +220,8 @@
                                 *ngIf="list.key != 'name' && list.key != 'location' && list.key !='from' && list.key!='to' && list.key!='createdAt'">{{row[list.key]}}</span>
                             <span *ngIf="list.key == 'name' && list.key != 'location'" class="link-click"
                                 (click)="viewDetail(row)">{{getNameAthlet(row)}}</span>
-                            <span
-                                *ngIf="list.key == 'from' || list.key=='to' || list.key=='createdAt'">{{row[list.key]|date: 'dd MMM y'}}</span>
+                            <span *ngIf="list.key == 'from' || list.key=='to'">{{row[list.key]|date: 'dd MMM y'}}</span>
+                            <span *ngIf="list.key == 'createdAt'">{{row.createdAt|date:'dd MMM y hh:mm a'}}</span>
                             <!-- <span *ngIf="list.key == 'location'">{{row.prefLocationId[0]?.name}}</span> -->
                         </div>
                     </ng-template>

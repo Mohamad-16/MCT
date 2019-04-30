@@ -330,12 +330,12 @@ export class StaffComponent {
                     key: 'to'
                 },
                 {
-                    label: 'Action',
-                    key: 'action'
-                },
-                {
                     label: 'Created At',
                     key: 'createdAt'
+                },
+                {
+                    label: '',
+                    key: 'action'
                 }
             ];
 

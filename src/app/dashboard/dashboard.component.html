@@ -451,7 +451,7 @@
                                         class="col-md-12 mt15 mb15 rightloader-position-comments">
                                         <div class="rightloader"></div>
                                     </div>
-                                    <div class="col-md-12">
+                                    <div *ngIf="!upcomingEventListLoading" class="col-md-12 events">
 
                                         <div class="row brdr-black-1  pt10" *ngFor="let item of data_dashboard.events">
                                             <div class="col-md-12 " style="min-height: 55px;">
@@ -478,6 +478,7 @@
                                     </div>
                                 </div>
                             </div>
+
                             <div class="col-md-6">
                                 <div class="row mlr0 brdr-rds-10 bg-fff">
                                     <div class="col-md-12 primaryBg brdr-rds-top-10 ptb12 font-16 clr-fff">

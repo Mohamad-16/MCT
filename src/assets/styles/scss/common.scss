@@ -1223,7 +1223,6 @@ a.noHover:hover {
 }
 .bg-fff {
   background-color: #fff !important;
-  min-height: 115px;
 }
 .no-min-h {
   min-height: 0px;
@@ -1283,6 +1282,26 @@ a.noHover:hover {
 .custom_scrol::-webkit-scrollbar-thumb {
   background-color: $primary-text-pink;
   border-radius: 6px;
+}
+
+/* width */
+::-webkit-scrollbar {
+  width: 15px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: #ffffff; 
+}
+ 
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #9999ff; 
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #7979ce; 
 }
 
 /******************** scroll bar customise end********************/
