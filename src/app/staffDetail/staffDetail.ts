@@ -17,6 +17,7 @@ import { ErrorshowService } from '../services/error_show.service';
 import { environment } from '../../environments/environment';
 import * as moment from 'moment';
 import { AthleteService } from '../services/athleteService';
+import { CalenderService } from '../services/calenderService';
 
 
 @Component({
@@ -73,7 +74,7 @@ export class StaffDetailComponent {
     dateFilterApplied: boolean;
     fromDate: any;
     toDate: any;
-    constructor(private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private SettingService: SettingService, private toastr: ToastsManager, private staffService: StaffService, private ErrorshowService: ErrorshowService, private AthleteService: AthleteService) {
+    constructor(private CalenderService: CalenderService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private SettingService: SettingService, private toastr: ToastsManager, private staffService: StaffService, private ErrorshowService: ErrorshowService, private AthleteService: AthleteService) {
         this.errorMap = new MapService();
 
     }
@@ -368,10 +369,10 @@ export class StaffDetailComponent {
             }
         };
         if (this.selectedTabIndx == 1 || this.selectedTabIndx == 2) {
-            var oneWeekAfter = new Date();
-            oneWeekAfter.setDate(oneWeekAfter.getDate() + 7);
+            var oneMonthAfter = new Date();
+            oneMonthAfter.setMonth(oneMonthAfter.getMonth() + 1);
             this.fromDate = new Date();
-            this.toDate = oneWeekAfter;
+            this.toDate = oneMonthAfter;
         }
         else {
             this.fromDate = undefined;
@@ -379,6 +380,18 @@ export class StaffDetailComponent {
         }
         this.selectedFilter = "false"
         this.getColumnList();
+        if (!this.staffDetail.isRegisterd && this.selectedTabIndx == 1) {
+            this.columnList = [
+                {
+                    label: '#',
+                    key: 'setindex',
+                },
+                {
+                    label: 'Class Name',
+                    key: 'tittle'
+                }
+            ];
+        }
         this.getMoreRecords(init);
 
         var myDom = $('.tab-header material-datepicker .datepicker');
@@ -736,6 +749,55 @@ export class StaffDetailComponent {
             this.rows.push(afterDelete[i]);
         }
 
+    }
+
+    async addNewClass(res) {
+        let filteredClass = res.selectedClasses.filter(class_ => this.rows.findIndex(row => row._id == class_._id) == -1);
+        this.totalCount = this.rows.length;
+        this.drawAgain = false;
+        let coachObj = {
+            "eventId": "",
+            "coachIdsToAdd": [],
+            "coachToRemove": []
+        }
+        var promises = [];
+        for (const _class of filteredClass) {
+            coachObj.eventId = _class._id;
+            coachObj.coachIdsToAdd = [this.staffDetail._id];
+            coachObj.coachToRemove = [];
+            promises.push(this.addOrRemoveCoachfromClass(coachObj));
+        }
+        for (const _class of res.removedClasses) {
+            coachObj.eventId = _class._id;
+            coachObj.coachIdsToAdd = [];
+            coachObj.coachToRemove = [this.staffDetail._id];
+            promises.push(this.addOrRemoveCoachfromClass(coachObj));
+        }
+        await Promise.all(promises);
+        var init = {
+            offset: 0
+        };
+        this.getMoreRecords(init)
+        console.log("Added to class(es)");
+    }
+
+    addOrRemoveCoachfromClass(athletObj) {
+        return new Promise((resolve, reject) => {
+            try {
+                this.CalenderService.updateCoach(athletObj).subscribe(
+                    data => {
+                        resolve();
+                        console.log("Athletes Updated");
+                    }, error => {
+                        reject(JSON.parse(error._body));
+                        this.ErrorshowService.showRespMesg(JSON.parse(error._body));
+                    }
+                )
+            }
+            catch (e) {
+                console.log("Athlete update error " + e);
+            }
+        });
     }
 
     addNewTeam(res) {

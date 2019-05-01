@@ -295,7 +295,8 @@
                                 </ng-template>
                             </md-tab>
                         </md-tab-group>
-                        <div class="col-md-12 tab-header plr0" *ngIf="selectedTabIndx != 6">
+                        <div class="col-md-12 tab-header plr0"
+                            *ngIf="selectedTabIndx != 6 && athleteDetail.isRegisterd">
 
                             <span *ngIf="tabListArr[selectedTabIndx] == 'Family Unit'">
                                 <newfamily2 (emitfun)="addNewFamily2($event, res)">
@@ -307,7 +308,7 @@
                                 <button class="addBtn pull-right mtb13">+ New Team</button>
                             </newTeam>
                             <newClass *ngIf="tabListArr[selectedTabIndx] == 'Classes'" [alreadySelectedClass]="rows"
-                                (emitfun)="addNewTeam($event, res)">
+                                (emitfun)="addNewClass($event, res)">
                                 <button class="addBtn pull-right mtb13">+ New Class</button>
                             </newClass>
 
@@ -633,7 +634,7 @@
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
                                         *ngIf="list?.key == 'deleteAction'">
                                         <div class="dlteIcon" aria-hidden="true">
-                                            <confirmDelete (emitFun)="deleteAthleteFromTeam($event, [row])"
+                                            <confirmDelete (emitFun)="deleteAthleteFromTeam(row)"
                                                 [arrIndex]="row['setindex']">
                                                 <span class="micondelete"></span>
                                             </confirmDelete>

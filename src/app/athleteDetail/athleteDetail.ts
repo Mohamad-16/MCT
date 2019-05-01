@@ -15,6 +15,7 @@ import { ToastsManager } from 'ng2-toastr';
 import { environment } from '../../environments/environment';
 import { TranslateModule } from 'ng2-translate';
 import { AthleteService } from '../services/athleteService';
+import { CalenderService } from '../services/calenderService';
 import * as _ from 'underscore';
 import * as moment from 'moment';
 
@@ -61,6 +62,7 @@ export class AthleteDetailComponent {
     formData: any;
     loading: boolean = false;
     alreadySelectedTeam: any = [];
+    alreadySelectedClass: any = [];
     selectedFilter: any = "false";
     selectedFilter2: any = "false";
     @ViewChild('myTable') table: any;
@@ -72,7 +74,7 @@ export class AthleteDetailComponent {
     fromDate: any;
     toDate: any;
 
-    constructor(public FileServices: FileServices, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private AthleteService: AthleteService) {
+    constructor(private CalenderService: CalenderService, public FileServices: FileServices, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private AthleteService: AthleteService) {
         //window.scrollTo(0,0);
         this.route.params.subscribe(params =>
             this.param = params.id);
@@ -456,10 +458,10 @@ export class AthleteDetailComponent {
             }
         };
         if (this.selectedTabIndx == 4 || this.selectedTabIndx == 2) {
-            var oneWeekAfter = new Date();
-            oneWeekAfter.setDate(oneWeekAfter.getDate() + 7);
+            var oneMonthAfter = new Date();
+            oneMonthAfter.setMonth(oneMonthAfter.getMonth() + 1);
             this.fromDate = new Date();
-            this.toDate = oneWeekAfter;
+            this.toDate = oneMonthAfter;
         }
         else {
             this.fromDate = undefined;
@@ -575,6 +577,9 @@ export class AthleteDetailComponent {
             console.log('rows', rows);
             if (this.selectedTabIndx == 1) {
                 this.alreadySelectedTeam = this.rows;
+            }
+            if (this.selectedTabIndx == 2) {
+                this.alreadySelectedClass = this.rows;
             }
             this.drawAgain = true;
             this.tabsDisabled = false;
@@ -714,12 +719,10 @@ export class AthleteDetailComponent {
                     }
                     this.filterQuery.filters.rangeFilter = [
                         {
-                            "key": "activeDates",
-                            "value": {
-                                value: {
-                                    from: moment(this.fromDate).format('YYYY-MM-DD'),
-                                    to: moment(this.toDate).format('YYYY-MM-DD')
-                                }
+                            key: "activeDates",
+                            value: {
+                                from: moment(this.fromDate).format('YYYY-MM-DD'),
+                                to: moment(this.toDate).format('YYYY-MM-DD')
                             }
                         }
                     ];
@@ -985,78 +988,150 @@ export class AthleteDetailComponent {
 
     }
 
-    addNewTeam(res) {
+
+    async addNewClass(res) {
+        let filteredClass = res.selectedClasses.filter(class_ => this.rows.findIndex(row => row._id == class_._id) == -1);
+        this.totalCount = this.rows.length;
+
+        this.alreadySelectedClass = this.rows;
         this.drawAgain = false;
-        this.loading = true;
+        let athleteObj = {
+            "eventId": "",
+            "athleteIdsToAdd": [],
+            "athleteIdsToRemove": []
+        }
+        var promises = [];
+        for (const _class of filteredClass) {
+            athleteObj.eventId = _class._id;
+            athleteObj.athleteIdsToAdd = [this.athleteDetail._id];
+            athleteObj.athleteIdsToRemove = [];
+            promises.push(this.addOrRemoveAthletefromClass(athleteObj));
+        }
+        for (const _class of res.removedClasses) {
+            athleteObj.eventId = _class._id;
+            athleteObj.athleteIdsToAdd = [];
+            athleteObj.athleteIdsToRemove = [this.athleteDetail._id];
+            promises.push(this.addOrRemoveAthletefromClass(athleteObj));
+        }
+        await Promise.all(promises);
+        var init = {
+            offset: 0
+        };
+        this.getMoreRecords(init)
+        console.log("Added to class(es)");
+    }
+
+    addOrRemoveAthletefromClass(athletObj) {
+        return new Promise((resolve, reject) => {
+            try {
+                this.CalenderService.updateAthlet(athletObj).subscribe(
+                    data => {
+                        resolve();
+                        console.log("Athletes Updated");
+                    }, error => {
+                        reject(JSON.parse(error._body));
+                        this.ErrorshowService.showRespMesg(JSON.parse(error._body));
+                    }
+                )
+            }
+            catch (e) {
+                console.log("Athlete update error " + e);
+            }
+        });
+    }
+
+
+    async addNewTeam(res) {
 
         //previously selected teams should not be sent to server
         let filteredTeams = res.selectedTeams.filter(sEachTeam => this.rows.findIndex(row => row._id == sEachTeam._id) == -1);
         //console.log('this.rows', this.rows, filteredTeams);
         this.rows = [];
-        for (let i = 0; i < res.selectedTeams.length; i++) {
-            res.selectedTeams[i]['setindex'] = this.rows.length;
-            this.rows.push(res.selectedTeams[i]);
-        }
-
         this.totalCount = this.rows.length;
-
         this.alreadySelectedTeam = this.rows;
-        this.drawAgain = true;
-        this.loading = false;
+        this.drawAgain = false;
+
+        var promises = [];
         //add athlete to newly selected teams
-        this.addAthleteToTeam(filteredTeams);
-        //remove athlete from disselected teams
-        this.deleteAthleteFromTeam(false, res.removedTeams);
-    }
-
-    //add athlete to selected teams
-    addAthleteToTeam(selectedTeams) {
-        console.log('selectedTeams', selectedTeams);
-
-        selectedTeams.forEach(team => {
+        console.log('selectedTeams', filteredTeams);
+        for (const team of filteredTeams) {
             let reqObj = {
                 "teamId": team._id,
                 "athletsIds": [
                     this.athleteDetail._id
                 ]
             }
-            this.AthleteService.addAthleteToTeam(reqObj).subscribe(res => {
-                console.log('add res', res);
-            }, err => {
-                console.log('add err', err);
+            promises.push(this.addAthleteToTeams(reqObj));
+            //await this.addAthleteToTeams(reqObj);
+        }
 
-                this.drawAgain = false;
-                this.rows.splice(this.rows.findIndex(row => row._id == team._id), 1);
-                this.totalCount = this.rows.length;
-                this.drawAgain = true;
-            })
+        //remove athlete from disselected teams
+        console.log('removedTeams', res.removedTeams);
+        for (const team of res.removedTeams) {
+            let reqObj = {
+                "teamId": team._id,
+                "athletsIds": [
+                    this.athleteDetail._id
+                ]
+            }
+            promises.push(this.deleteAthleteFromTeams(reqObj));
+            //await this.deleteAthleteFromTeams(reqObj);
+        }
+        await Promise.all(promises);
+        var init = {
+            offset: 0
+        };
+        this.getMoreRecords(init)
+    }
+
+    async deleteAthleteFromTeam(teamToRemove) {
+        this.drawAgain = false;
+        let reqObj = {
+            "teamId": teamToRemove._id,
+            "athletsIds": [
+                this.athleteDetail._id
+            ]
+        }
+        await this.deleteAthleteFromTeams(reqObj);
+        var init = {
+            offset: 0
+        };
+        this.getMoreRecords(init)
+    }
+    //add athlete to selected teams
+    addAthleteToTeams(reqObj) {
+        return new Promise((resolve, reject) => {
+            try {
+                this.AthleteService.addAthleteToTeam(reqObj).subscribe(res => {
+                    resolve();
+                    console.log("Athlete added to team");
+                }, err => {
+                    reject(JSON.parse(err._body));
+                    this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                })
+            }
+            catch (e) {
+                console.log("Athlete update error " + e);
+            }
         });
     }
+
     //delete athlete from  selected teams
-    deleteAthleteFromTeam(e, removedTeams) {
-        console.log('removedTeams', e, removedTeams);
-        if (typeof e == "number") {
-            this.drawAgain = false;
-        }
-        removedTeams.forEach(team => {
-            let reqObj = {
-                "teamId": team._id,
-                "athletsIds": [
-                    this.athleteDetail._id
-                ]
+    deleteAthleteFromTeams(reqObj) {
+        return new Promise((resolve, reject) => {
+            try {
+                this.AthleteService.deleteAthleteFromTeam(reqObj).subscribe(res => {
+                    resolve();
+                    console.log("Athlete removed to team");
+                }, err => {
+                    reject(JSON.parse(err._body));
+                    this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                })
             }
-            this.AthleteService.deleteAthleteFromTeam(reqObj).subscribe(res => {
-                console.log('remove res', res);
-                if (typeof e == "number") {
-                    this.rows.splice(e, 1);
-                    this.drawAgain = true;
-                    this.totalCount = this.rows.length;
-                }
-            }, err => {
-                this.drawAgain = true;
-                console.log('remove err', err);
-            })
-        })
+            catch (e) {
+                console.log("Athlete update error " + e);
+            }
+        });
     }
 
     viewMore(data) {
