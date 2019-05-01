@@ -288,7 +288,8 @@
                     </div>
                     <div class="row mlr0 brdr-btm-ccc-1 tab-container plr0">
                         <md-tab-group (selectChange)="athleteDetailTabChange()" [(selectedIndex)]="selectedTabIndx">
-                            <md-tab *ngFor="let tabName of tabListArr" [disabled]="tabsDisabled">
+                            <md-tab *ngFor="let tabName of tabListArr"
+                                [disabled]="tabsDisabled || (!athleteDetail.isRegisterd && tabsDisabledForPendingAthlete.indexOf(tabName) > -1)">
                                 <ng-template md-tab-label>
                                     {{tabName}}
                                 </ng-template>

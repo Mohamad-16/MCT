@@ -53,6 +53,7 @@ export class AthleteDetailComponent {
         }
     ];
     tabListArr: any = ['Family Unit', 'Teams', 'Classes', 'Attendance', 'Upcoming Events', 'Absence Requests', 'Injury Report'];
+    tabsDisabledForPendingAthlete: any = ['Family Unit', 'Attendance', 'Upcoming Events', 'Absence Requests', 'Injury Report'];
     athleteDetail: any;
     toEnableEditLink: any = [0, 4, 5, 6];
     expanded: any = {};
@@ -416,30 +417,9 @@ export class AthleteDetailComponent {
         }, 500);
 
 
-        this.athleteDetail.data = [{
-            "firstName": "Clare",
-            "lastName": "Ashley",
-            "emailId": "Ashley@gmail.com",
-            "mNumber": { "code": "+61", "number": "454545485" },
-            "isPrimary": true,
-            "contactType": "Parent"
-        }, {
-            "firstName": "Sybill",
-            "lastName": "Martinez",
-            "emailId": "Martinez@gmail.com",
-            "mNumber": { "code": "+61", "number": "23941429" },
-            "isPrimary": false,
-            "contactType": "Parent"
-        },
-        {
-            "firstName": "Cathleen",
-            "lastName": "Boyer",
-            "emailId": "Boyer@gmail.com",
-            "mNumber": { "code": "+61", "number": "43733139" },
-            "isPrimary": false,
-            "contactType": "Emergency"
-        }]
-        console.log('this.athleteDetail.isRegisterd', this.athleteDetail.isRegisterd);
+        if (!this.athleteDetail.isRegisterd) {
+            this.selectedTabIndx = 1;
+        }
 
         this.athleteDetail.deactivateReason = this.athleteDetail.quickReason + " - " + this.athleteDetail.deactivateReason;
         console.log(this.param)
@@ -488,6 +468,18 @@ export class AthleteDetailComponent {
         this.selectedFilter = "false"
         this.selectedFilter2 = "false"
         this.getColumnList();
+        if (!this.athleteDetail.isRegisterd && this.selectedTabIndx == 2) {
+            this.columnList = [
+                {
+                    label: '#',
+                    key: 'setindex',
+                },
+                {
+                    label: 'Class Name',
+                    key: 'tittle'
+                }
+            ];
+        }
         this.getMoreRecords(init);
 
         var myDom = $('.tab-header material-datepicker .datepicker');
@@ -553,12 +545,24 @@ export class AthleteDetailComponent {
                         if (data[i]) {
                             data[i]['setindex'] = rows.length;
                             if (this.selectedTabIndx == 4 || this.selectedTabIndx == 2) {
-                                data[i].type = data[i].type[0] ? data[i].type[0].name : '';
-                                data[i].date = data[i].dates[0] ? data[i].dates[0].from + " - " + data[i].dates[0].to : '';
-                                data[i].team = data[i].teams[0] ? data[i].teams[0].name : '';
-                                data[i].from = data[i].dates[0] ? data[i].dates[0].from : '';
-                                data[i].to = data[i].dates[0] ? data[i].dates[0].to : '';
-                                data[i].time = data[i].timeFrom + " - " + data[i].timeTo;
+                                if (data[i].type) {
+                                    data[i].type = data[i].type[0] ? data[i].type[0].name : '';
+                                }
+                                if (data[i].dates) {
+                                    data[i].date = data[i].dates[0] ? data[i].dates[0].from + " - " + data[i].dates[0].to : '';
+                                }
+                                if (data[i].teams) {
+                                    data[i].team = data[i].teams[0] ? data[i].teams[0].name : '';
+                                }
+                                if (data[i].dates) {
+                                    data[i].from = data[i].dates[0] ? data[i].dates[0].from : '';
+                                }
+                                if (data[i].dates) {
+                                    data[i].to = data[i].dates[0] ? data[i].dates[0].to : '';
+                                }
+                                if (data[i].timeFrom && data[i].timeTo) {
+                                    data[i].time = data[i].timeFrom + " - " + data[i].timeTo;
+                                }
                             }
                             rows[i] = data[i];
                         }

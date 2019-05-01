@@ -56,6 +56,7 @@ export class StaffDetailComponent {
     ];
     coachOrRecp: string = 'coach';
     tabListArr: any = ['Teams', 'Classes', 'Upcoming Events', 'Absence Requests'];
+    tabsDisabledForPendingCoach: any = ['Upcoming Events', 'Absence Requests'];
     staffDetail: any;
     coachLevel: string = 'coach';
     headerLabel: string = 'Coach';
@@ -293,7 +294,9 @@ export class StaffDetailComponent {
             "deactivateReason": "I would like to take a break",
             "isVerified": staffDet.isRegisterd,
             "WCCImageIds": staffDet.WCCImageIds,
-            "FirstAidImageIds": staffDet.FirstAidImageIds
+            "FirstAidImageIds": staffDet.FirstAidImageIds,
+            "prefTeams": staffDet.prefTeamIds,
+            "prefClasses": staffDet.prefClassIds
         };
         console.log('this.staffDetail', this.staffDetail.WCCImageIds);
         staffDet.parentsContact = staffDet.parentsContact ? staffDet.parentsContact : [];
@@ -414,12 +417,24 @@ export class StaffDetailComponent {
                 if (data[i]) {
                     data[i]['setindex'] = rows.length;
                     if (this.selectedTabIndx == 1 || this.selectedTabIndx == 2) {
-                        data[i].type = data[i].type[0] ? data[i].type[0].name : '';
-                        data[i].date = data[i].dates[0] ? data[i].dates[0].from + " - " + data[i].dates[0].to : '';
-                        data[i].team = data[i].teams[0] ? data[i].teams[0].name : '';
-                        data[i].from = data[i].dates[0] ? data[i].dates[0].from : '';
-                        data[i].to = data[i].dates[0] ? data[i].dates[0].to : '';
-                        data[i].time = data[i].timeFrom + " - " + data[i].timeTo;
+                        if (data[i].type) {
+                            data[i].type = data[i].type[0] ? data[i].type[0].name : '';
+                        }
+                        if (data[i].dates) {
+                            data[i].date = data[i].dates[0] ? data[i].dates[0].from + " - " + data[i].dates[0].to : '';
+                        }
+                        if (data[i].teams) {
+                            data[i].team = data[i].teams[0] ? data[i].teams[0].name : '';
+                        }
+                        if (data[i].dates) {
+                            data[i].from = data[i].dates[0] ? data[i].dates[0].from : '';
+                        }
+                        if (data[i].dates) {
+                            data[i].to = data[i].dates[0] ? data[i].dates[0].to : '';
+                        }
+                        if (data[i].timeFrom && data[i].timeTo) {
+                            data[i].time = data[i].timeFrom + " - " + data[i].timeTo;
+                        }
                     }
                     rows[i] = data[i];
                 }
@@ -451,111 +466,124 @@ export class StaffDetailComponent {
     fetch(cb) {
         console.log('this.selectedTabIndx', this.selectedTabIndx, this.filterQuery);
         this.drawAgain = false;
-        if (this.formData[this.selectedTabIndx] && this.formData[this.selectedTabIndx].length > 0) {
-            if (this.selectedTabIndx == 1 || this.selectedTabIndx == 2) {
-                this.filterQuery.filters.rangeFilter = [
-                    {
-                        key: 'activeDates',
-                        value: {
-                            from: moment(),
-                            to: moment().add(7, 'days')
-                        }
-                    }
-                ];
-                this.filterQuery.filters.type = "BOTH";
-                let filter = {
-                    key: "staffs._id",
-                    value: this.staffDetail._id
-                }
-                this.filterQuery.filters.valueFilters = [filter];
-            } else if (this.selectedTabIndx == 3) {
-                this.filterQuery.filters.valueFilters = [];
-                let filter = {
-                    key: "coach._id",
-                    value: this.staffDetail._id
-                }
-                this.filterQuery.filters.valueFilters.push(filter);
-
-                if (this.selectedFilter != "false") {
-                    let filter = {
-                        key: this.selectedFilter == "Pending" ? "details.approvalDetails.isPending" : "details.approvalDetails.isApproved",
-                        value: true
-                    };
-                    this.filterQuery.filters.valueFilters.push(filter);
-                }
-
-                if (this.dateFilterApplied && this.fromDate && this.toDate) {
-                    this.dateFilterApplied = false;
+        if (!this.staffDetail.isRegisterd) {
+            if (this.selectedTabIndx == 0) {
+                cb(this.staffDetail.prefTeams);
+            }
+            else if (this.selectedTabIndx == 1) {
+                cb(this.staffDetail.prefClasses)
+            }
+            else {
+                cb([]);
+            }
+        }
+        else {
+            if (this.formData[this.selectedTabIndx] && this.formData[this.selectedTabIndx].length > 0) {
+                if (this.selectedTabIndx == 1 || this.selectedTabIndx == 2) {
                     this.filterQuery.filters.rangeFilter = [
                         {
-                            "key": "createdAt",
-                            "value": {
-                                "from": moment(this.fromDate).format('YYYY-MM-DD'),
-                                "to": moment(this.toDate).add(1, 'days').format('YYYY-MM-DD')
+                            key: 'activeDates',
+                            value: {
+                                from: moment(),
+                                to: moment().add(7, 'days')
+                            }
+                        }
+                    ];
+                    this.filterQuery.filters.type = "BOTH";
+                    let filter = {
+                        key: "staffs._id",
+                        value: this.staffDetail._id
+                    }
+                    this.filterQuery.filters.valueFilters = [filter];
+                } else if (this.selectedTabIndx == 3) {
+                    this.filterQuery.filters.valueFilters = [];
+                    let filter = {
+                        key: "coach._id",
+                        value: this.staffDetail._id
+                    }
+                    this.filterQuery.filters.valueFilters.push(filter);
+
+                    if (this.selectedFilter != "false") {
+                        let filter = {
+                            key: this.selectedFilter == "Pending" ? "details.approvalDetails.isPending" : "details.approvalDetails.isApproved",
+                            value: true
+                        };
+                        this.filterQuery.filters.valueFilters.push(filter);
+                    }
+
+                    if (this.dateFilterApplied && this.fromDate && this.toDate) {
+                        this.dateFilterApplied = false;
+                        this.filterQuery.filters.rangeFilter = [
+                            {
+                                "key": "createdAt",
+                                "value": {
+                                    "from": moment(this.fromDate).format('YYYY-MM-DD'),
+                                    "to": moment(this.toDate).add(1, 'days').format('YYYY-MM-DD')
+                                }
+                            }
+                        ];
+                        this.filterQuery.filters.type = "BOTH";
+                    }
+                } else {
+                    this.filterQuery.filters.valueFilters = [];
+                    let filter = {
+                        key: "coaches._id",
+                        value: this.staffDetail._id
+                    }
+                    this.filterQuery.filters.type = "VALUE";
+                    this.filterQuery.filters.valueFilters.push(filter);
+                }
+                if (this.selectedTabIndx == 1) {
+                    let filter = {
+                        key: "type.name",
+                        value: "Class"
+                    }
+                    this.filterQuery.filters.rangeFilter = [
+                        {
+                            key: 'activeDates',
+                            value: {
+                                from: moment(this.fromDate).format('YYYY-MM-DD'),
+                                to: moment(this.toDate).format('YYYY-MM-DD')
+                            }
+                        }
+                    ];
+                    this.filterQuery.filters.type = "BOTH";
+                    this.filterQuery.filters.valueFilters.push(filter)
+                }
+                if (this.selectedTabIndx == 2) {
+                    console.log('this.selectedFilter', this.selectedFilter, typeof this.selectedFilter);
+
+                    if (this.selectedFilter != "false") {
+                        let filter = {
+                            key: "type.name",
+                            value: this.selectedFilter
+                        };
+                        this.filterQuery.filters.valueFilters.push(filter);
+                    }
+                    this.filterQuery.filters.rangeFilter = [
+                        {
+                            key: 'activeDates',
+                            value: {
+                                from: moment(this.fromDate).format('YYYY-MM-DD'),
+                                to: moment(this.toDate).format('YYYY-MM-DD')
                             }
                         }
                     ];
                     this.filterQuery.filters.type = "BOTH";
                 }
+                console.log('this.metaJsonfile[this.selectedTabIndx]', this.metaJsonfile[this.selectedTabIndx]);
+
+                this.staffService[this.metaJsonfile[this.selectedTabIndx]](this.filterQuery).subscribe(res => {
+                    console.log('err', res);
+                    _.isArray(res.result) ? cb(res.result) : cb(res.result.data);
+                }, err => {
+                    console.log('err', err);
+
+                })
             } else {
-                this.filterQuery.filters.valueFilters = [];
-                let filter = {
-                    key: "coaches._id",
-                    value: this.staffDetail._id
-                }
-                this.filterQuery.filters.type = "VALUE";
-                this.filterQuery.filters.valueFilters.push(filter);
+                this.loading = false;
+                cb([])
             }
-            if (this.selectedTabIndx == 1) {
-                let filter = {
-                    key: "type.name",
-                    value: "Class"
-                }
-                this.filterQuery.filters.rangeFilter = [
-                    {
-                        key: 'activeDates',
-                        value: {
-                            from: moment(this.fromDate).format('YYYY-MM-DD'),
-                            to: moment(this.toDate).format('YYYY-MM-DD')
-                        }
-                    }
-                ];
-                this.filterQuery.filters.type = "BOTH";
-                this.filterQuery.filters.valueFilters.push(filter)
-            }
-            if (this.selectedTabIndx == 2) {
-                console.log('this.selectedFilter', this.selectedFilter, typeof this.selectedFilter);
-
-                if (this.selectedFilter != "false") {
-                    let filter = {
-                        key: "type.name",
-                        value: this.selectedFilter
-                    };
-                    this.filterQuery.filters.valueFilters.push(filter);
-                }
-                this.filterQuery.filters.rangeFilter = [
-                    {
-                        key: 'activeDates',
-                        value: {
-                            from: moment(this.fromDate).format('YYYY-MM-DD'),
-                            to: moment(this.toDate).format('YYYY-MM-DD')
-                        }
-                    }
-                ];
-                this.filterQuery.filters.type = "BOTH";
-            }
-            console.log('this.metaJsonfile[this.selectedTabIndx]', this.metaJsonfile[this.selectedTabIndx]);
-
-            this.staffService[this.metaJsonfile[this.selectedTabIndx]](this.filterQuery).subscribe(res => {
-                console.log('err', res);
-                _.isArray(res.result) ? cb(res.result) : cb(res.result.data);
-            }, err => {
-                console.log('err', err);
-
-            })
-        } else {
-            this.loading = false;
-            cb([])
         }
 
     };

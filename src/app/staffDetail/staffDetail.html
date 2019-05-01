@@ -196,7 +196,7 @@
                             </div>
                         </div>
                         <!-- *ngIf="param.type == 'Coach' || param.type == 'coach'" -->
-                        <div class="col-xs-6" *ngIf="headerLabel == 'Coach ID'">
+                        <div class="col-xs-6" *ngIf="headerLabel == 'Coach'">
                             <div class="row ">
                                 <div class="col-xs-12 ">
                                     <p class="cus-label">Employment Documents</p>
@@ -304,13 +304,14 @@
                     </div>
                     <div class="row mlr0 brdr-btm-ccc-1 tab-container plr0">
                         <md-tab-group (selectChange)="staffDetailTabChange()" [(selectedIndex)]="selectedTabIndx">
-                            <md-tab *ngFor="let tabName of tabListArr" [disabled]="tabsDisabled">
+                            <md-tab *ngFor="let tabName of tabListArr"
+                                [disabled]="tabsDisabled || (!staffDetail.isRegisterd && tabsDisabledForPendingCoach.indexOf(tabName) > -1)">
                                 <ng-template md-tab-label>
                                     {{tabName}}
                                 </ng-template>
                             </md-tab>
                         </md-tab-group>
-                        <div class="col-md-12 tab-header plr0">
+                        <div class="col-md-12 tab-header plr0" *ngIf="staffDetail.isRegisterd">
 
                             <span *ngIf="tabListArr[selectedTabIndx] == 'Family Unit'">
                                 <newfamily2 (emitfun)="addNewFamily2($event, res)">
