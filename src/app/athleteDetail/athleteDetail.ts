@@ -64,6 +64,7 @@ export class AthleteDetailComponent {
     selectedFilter2: any = "false";
     @ViewChild('myTable') table: any;
     listLoader: boolean = false;
+    tabsDisabled: boolean = false;
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
     dateFilterApplied: boolean;
@@ -508,6 +509,7 @@ export class AthleteDetailComponent {
         event.offset = event.offset + 1;
         this.filterQuery.index = (event.offset - 1) * this.filterQuery.pagination.limit;
         this.drawAgain = false;
+        this.tabsDisabled = true;
         this.fetch((data) => {
             const start = this.filterQuery.pagination.index
             const end = start + this.filterQuery.pagination.limit;
@@ -571,6 +573,7 @@ export class AthleteDetailComponent {
                 this.alreadySelectedTeam = this.rows;
             }
             this.drawAgain = true;
+            this.tabsDisabled = false;
             this.loading = false;
         });
     }

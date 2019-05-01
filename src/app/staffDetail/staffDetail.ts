@@ -39,6 +39,7 @@ export class StaffDetailComponent {
     count = 0;
     rows = [];
     drawAgain: boolean = false;
+    tabsDisabled: boolean = false;
     param: any;
     sub: any;
     setValToDialogue: any = {};
@@ -402,6 +403,7 @@ export class StaffDetailComponent {
         this.filterQuery.pagination.index = (event.offset - 1) * this.filterQuery.pagination.limit;
         console.log("count", this.filterQuery);
         this.drawAgain = false;
+        this.tabsDisabled = true;
         this.fetch((data) => {
             const start = this.filterQuery.pagination.index
             const end = start + this.filterQuery.pagination.limit;
@@ -424,6 +426,7 @@ export class StaffDetailComponent {
             }
             this.rows = rows;
             this.drawAgain = true;
+            this.tabsDisabled = false;
             console.log('rows', rows, this.drawAgain);
 
         });

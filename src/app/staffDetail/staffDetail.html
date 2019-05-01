@@ -304,7 +304,7 @@
                     </div>
                     <div class="row mlr0 brdr-btm-ccc-1 tab-container plr0">
                         <md-tab-group (selectChange)="staffDetailTabChange()" [(selectedIndex)]="selectedTabIndx">
-                            <md-tab *ngFor="let tabName of tabListArr">
+                            <md-tab *ngFor="let tabName of tabListArr" [disabled]="tabsDisabled">
                                 <ng-template md-tab-label>
                                     {{tabName}}
                                 </ng-template>
