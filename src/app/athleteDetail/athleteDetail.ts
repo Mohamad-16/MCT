@@ -175,15 +175,22 @@ export class AthleteDetailComponent {
                         width: 10,
                         dynamicClass: 'width60px'
                     },
-                    // {
-                    //     label: 'ID',
-                    //     key:'_id',
-                    //     width : 30
-                    // }
-                    , {
+                    {
                         label: 'Class Name',
                         key: 'tittle'
                     },
+                    {
+                        label: 'From',
+                        key: 'from'
+                    },
+                    {
+                        label: 'To',
+                        key: 'to'
+                    },
+                    {
+                        label: 'Time',
+                        key: 'time'
+                    }
                     // {
                     //     label: 'Action',
                     //     key:'deleteAction',
@@ -256,6 +263,10 @@ export class AthleteDetailComponent {
                     //     key: 'date'
                     // },
                     {
+                        label: 'Event Name',
+                        key: 'tittle'
+                    },
+                    {
                         label: 'From',
                         key: 'from'
                     },
@@ -264,8 +275,8 @@ export class AthleteDetailComponent {
                         key: 'to'
                     },
                     {
-                        label: 'Event Name',
-                        key: 'tittle'
+                        label: 'Time',
+                        key: 'time'
                     },
                     {
                         label: 'Type',
@@ -539,12 +550,13 @@ export class AthleteDetailComponent {
                     for (let i = start; i < end; i++) {
                         if (data[i]) {
                             data[i]['setindex'] = rows.length;
-                            if (this.selectedTabIndx == 4) {
+                            if (this.selectedTabIndx == 4 || this.selectedTabIndx == 2) {
                                 data[i].type = data[i].type[0] ? data[i].type[0].name : '';
                                 data[i].date = data[i].dates[0] ? data[i].dates[0].from + " - " + data[i].dates[0].to : '';
                                 data[i].team = data[i].teams[0] ? data[i].teams[0].name : '';
                                 data[i].from = data[i].dates[0] ? data[i].dates[0].from : '';
                                 data[i].to = data[i].dates[0] ? data[i].dates[0].to : '';
+                                data[i].time = data[i].timeFrom + " - " + data[i].timeTo;
                             }
                             rows[i] = data[i];
                         }

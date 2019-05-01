@@ -57,7 +57,7 @@ export class StaffDetailComponent {
     tabListArr: any = ['Teams', 'Classes', 'Upcoming Events', 'Absence Requests'];
     staffDetail: any;
     coachLevel: string = 'coach';
-    headerLabel: string = 'Coach ID';
+    headerLabel: string = 'Coach';
     toEnableEditLink: any = [0, 3];
     alreadySelectedTeam: any = [];
     formData: any = [];
@@ -155,6 +155,18 @@ export class StaffDetailComponent {
                             label: 'Class Name',
                             key: 'tittle'
                         },
+                        {
+                            label: 'From',
+                            key: 'from'
+                        },
+                        {
+                            label: 'To',
+                            key: 'to'
+                        },
+                        {
+                            label: 'Time',
+                            key: 'time'
+                        }
                     ]
                 },
                 {
@@ -170,13 +182,25 @@ export class StaffDetailComponent {
                             key: 'tittle'
                         },
                         {
+                            label: 'From',
+                            key: 'from'
+                        },
+                        {
+                            label: 'To',
+                            key: 'to'
+                        },
+                        {
+                            label: 'Time',
+                            key: 'time'
+                        },
+                        {
                             label: 'Type',
                             key: 'type'
                         },
-                        // {
-                        //     label: 'Team Name',
-                        //     key: 'teamName'
-                        // }
+                        {
+                            label: 'Team Name',
+                            key: 'team'
+                        }
                     ]
                 },
                 {
@@ -285,9 +309,9 @@ export class StaffDetailComponent {
         //function to remove null or  undefined
         function removeNull(obj) {
             Object.keys(obj).forEach(key => (
-                (obj[key]==null || obj[key]==undefined) && delete obj[key]) || 
-                (typeof obj[key]=='object' && removeNull(obj[key])
-            ))
+                (obj[key] == null || obj[key] == undefined) && delete obj[key]) ||
+                (typeof obj[key] == 'object' && removeNull(obj[key])
+                ))
         };
         let basicData = {
             userId: this.staffDetail._id,
@@ -370,6 +394,14 @@ export class StaffDetailComponent {
             for (let i = start; i < end; i++) {
                 if (data[i]) {
                     data[i]['setindex'] = rows.length;
+                    if (this.selectedTabIndx == 1 || this.selectedTabIndx == 2) {
+                        data[i].type = data[i].type[0] ? data[i].type[0].name : '';
+                        data[i].date = data[i].dates[0] ? data[i].dates[0].from + " - " + data[i].dates[0].to : '';
+                        data[i].team = data[i].teams[0] ? data[i].teams[0].name : '';
+                        data[i].from = data[i].dates[0] ? data[i].dates[0].from : '';
+                        data[i].to = data[i].dates[0] ? data[i].dates[0].to : '';
+                        data[i].time = data[i].timeFrom + " - " + data[i].timeTo;
+                    }
                     rows[i] = data[i];
                 }
             }

@@ -7,8 +7,8 @@
             <div class="row mlr0 athletedetailHeader pad15 brdr-rds-top-10">
                 <div class="col-md-4 plr0 left-panel">
                     <ul class="li-inline plr0 mb0 pos-rel top5">
-                        <li class="athlete-label font-w-500 font-15 clr-blck-opcty7 font-color-ffffff">{{headerLabel}} :
-                            {{staffDetail?.id}}</li>
+                        <li class="athlete-label font-w-500 font-15 clr-blck-opcty7 font-color-ffffff">{{headerLabel}}
+                        </li>
                         <li class="danger-clr font-w-500 font-13 pl10" *ngIf="!staffDetail.isRegisterd">
                             <!--<span class="miconstatusInactive"></span>-->
                             <span>
@@ -533,14 +533,14 @@
                             </div>
                         </div>
                         <div class="col-md-12 tab-content plr0">
-                            <div *ngIf="!drawAgain" class="rightloader-position">
-                                <span>Loading...</span>
-                                <div class="rightloader"></div>
+                            <div *ngIf="!drawAgain">
+                                <div class="rightloader rightloader-position"></div>
                             </div>
-                            <ngx-datatable *ngIf="drawAgain" class="material" [columnMode]="'force'" [headerHeight]="50"
-                                [footerHeight]="50" [rowHeight]="'auto'" [rows]="rows" [externalPaging]="true"
-                                [count]="totalCount" [limit]="filterQuery.limit" [loadingIndicator]="loading"
-                                (page)='getMoreRecords($event)'>
+                            <ngx-datatable *ngIf="drawAgain" class="material expandable" [columnMode]="'force'"
+                                [headerHeight]="50" [footerHeight]="0" [rowHeight]="'auto'" [rows]="rows"
+                                [externalPaging]="true" [count]="totalCount" [limit]="filterQuery.limit"
+                                [loadingIndicator]="loading" (page)='getMoreRecords($event)'
+                                style="height: 300px; overflow: auto; overflow-x: hidden;">
 
                                 <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100"
                                     *ngFor="let list of columnList" [resizeable]="false"
@@ -573,12 +573,11 @@
                                                 <span *ngIf="list.key == 'from' || list.key == 'to' ">
                                                     {{row[list.key] | date:'dd/MM/yyyy, hh:mm a'}}
                                                 </span>
-                                                <span
+                                                <!-- <span
                                                     *ngIf="(list.key == 'type') && (list.key != 'from' && list.key != 'to') && row[list.key]">
                                                     {{row[list.key][0]?.name}}
-                                                </span>
-                                                <span
-                                                    *ngIf="list.key != 'type' && list.key != 'from' && list.key != 'to' ">
+                                                </span> -->
+                                                <span *ngIf="list.key != 'from' && list.key != 'to' ">
                                                     {{row[list.key]}}
                                                 </span>
                                             </span>
