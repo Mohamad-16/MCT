@@ -474,7 +474,7 @@ export class AthleteDetailComponent {
                 "rangeFilter": []
             }
         };
-        if (this.selectedTabIndx == 4) {
+        if (this.selectedTabIndx == 4 || this.selectedTabIndx == 2) {
             var oneWeekAfter = new Date();
             oneWeekAfter.setDate(oneWeekAfter.getDate() + 7);
             this.fromDate = new Date();
@@ -709,8 +709,10 @@ export class AthleteDetailComponent {
                         {
                             "key": "activeDates",
                             "value": {
-                                "from": moment().format('YYYY-MM-DD'),
-                                "to": moment().add(7, "days").format('YYYY-MM-DD')
+                                value: {
+                                    from: moment(this.fromDate).format('YYYY-MM-DD'),
+                                    to: moment(this.toDate).format('YYYY-MM-DD')
+                                }
                             }
                         }
                     ];
@@ -719,6 +721,7 @@ export class AthleteDetailComponent {
                         key: "athletes._id",
                         value: this.athleteDetail._id
                     }
+                    this.filterQuery.filters.valueFilters = [];
                     this.filterQuery.filters.valueFilters.push(filter1);
                     this.filterQuery.filters.valueFilters.push(filter);
                 }

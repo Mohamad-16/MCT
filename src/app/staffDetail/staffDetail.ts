@@ -68,6 +68,9 @@ export class StaffDetailComponent {
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
     contractFiles: any = [];
+    dateFilterApplied: boolean;
+    fromDate: any;
+    toDate: any;
     constructor(private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private SettingService: SettingService, private toastr: ToastsManager, private staffService: StaffService, private ErrorshowService: ErrorshowService, private AthleteService: AthleteService) {
         this.errorMap = new MapService();
 
@@ -212,6 +215,10 @@ export class StaffDetailComponent {
                             dynamicClass: 'width60px'
                         },
                         {
+                            label: 'Description',
+                            key: 'desc'
+                        },
+                        {
                             label: 'From',
                             key: 'from'
                         },
@@ -220,14 +227,13 @@ export class StaffDetailComponent {
                             key: 'to'
                         },
                         {
-                            label: 'Notes',
-                            key: 'desc'
+                            label: '',
+                            key: 'action'
                         },
                         {
-                            label: 'Status',
-                            key: 'status',
-                            width: 30
-                        },
+                            label: 'Created At',
+                            key: 'createdAt'
+                        }
                     ]
                 }
             ];
@@ -357,6 +363,17 @@ export class StaffDetailComponent {
                 valueFilters: []
             }
         };
+        if (this.selectedTabIndx == 1 || this.selectedTabIndx == 2) {
+            var oneWeekAfter = new Date();
+            oneWeekAfter.setDate(oneWeekAfter.getDate() + 7);
+            this.fromDate = new Date();
+            this.toDate = oneWeekAfter;
+        }
+        else {
+            this.fromDate = undefined;
+            this.toDate = undefined;
+        }
+        this.selectedFilter = "false"
         this.getColumnList();
         this.getMoreRecords(init);
 
@@ -413,23 +430,14 @@ export class StaffDetailComponent {
     }
 
     doFilter() {
-        var init = {
-            offset: 0
-        };
-        this.filterQuery = {
-            "index": 0,
-            "limit": 10,
-            "page": 0,
-            "filters": {
-                valueFilters: []
-            }
-        };
-        this.getAthleteList();
-        //this.onChangeValue();
-    }
-
-    getAthleteList() {
-        console.log('responce..')
+        if (this.fromDate && this.toDate) {
+            this.dateFilterApplied = true;
+            var init = {
+                offset: 0
+            };
+            this.loading = true;
+            this.getMoreRecords(init);
+        }
     }
 
     getImageUrl(id) {
@@ -456,19 +464,43 @@ export class StaffDetailComponent {
                     key: "staffs._id",
                     value: this.staffDetail._id
                 }
-                this.filterQuery.filters.valueFilters.push(filter);
+                this.filterQuery.filters.valueFilters = [filter];
             } else if (this.selectedTabIndx == 3) {
+                this.filterQuery.filters.valueFilters = [];
                 let filter = {
                     key: "coach._id",
                     value: this.staffDetail._id
                 }
                 this.filterQuery.filters.valueFilters.push(filter);
-                this.filterQuery.filters.type = "VALUE";
+
+                if (this.selectedFilter != "false") {
+                    let filter = {
+                        key: this.selectedFilter == "Pending" ? "details.approvalDetails.isPending" : "details.approvalDetails.isApproved",
+                        value: true
+                    };
+                    this.filterQuery.filters.valueFilters.push(filter);
+                }
+
+                if (this.dateFilterApplied && this.fromDate && this.toDate) {
+                    this.dateFilterApplied = false;
+                    this.filterQuery.filters.rangeFilter = [
+                        {
+                            "key": "createdAt",
+                            "value": {
+                                "from": moment(this.fromDate).format('YYYY-MM-DD'),
+                                "to": moment(this.toDate).add(1, 'days').format('YYYY-MM-DD')
+                            }
+                        }
+                    ];
+                    this.filterQuery.filters.type = "BOTH";
+                }
             } else {
+                this.filterQuery.filters.valueFilters = [];
                 let filter = {
                     key: "coaches._id",
                     value: this.staffDetail._id
                 }
+                this.filterQuery.filters.type = "VALUE";
                 this.filterQuery.filters.valueFilters.push(filter);
             }
             if (this.selectedTabIndx == 1) {
@@ -478,10 +510,10 @@ export class StaffDetailComponent {
                 }
                 this.filterQuery.filters.rangeFilter = [
                     {
-                        "key": "activeDates",
-                        "value": {
-                            "from": moment().format(),
-                            "to": moment().add(7, "days").format()
+                        key: 'activeDates',
+                        value: {
+                            from: moment(this.fromDate).format('YYYY-MM-DD'),
+                            to: moment(this.toDate).format('YYYY-MM-DD')
                         }
                     }
                 ];
@@ -502,8 +534,8 @@ export class StaffDetailComponent {
                     {
                         key: 'activeDates',
                         value: {
-                            from: moment(),
-                            to: moment().add(7, 'days')
+                            from: moment(this.fromDate).format('YYYY-MM-DD'),
+                            to: moment(this.toDate).format('YYYY-MM-DD')
                         }
                     }
                 ];
@@ -775,7 +807,18 @@ export class StaffDetailComponent {
     //on filter changes in bottom menu
     onFilterSelect(e): void {
         this.selectedFilter = e;
-        this.staffDetailTabChange()
+        var init = {
+            offset: 0
+        };
+        this.getMoreRecords(init);
+    }
+
+    viewMore(data) {
+        //console.log(obj);
+        //this.setValueDialogue = {};
+        //this.setValueDialogue = obj;
+        console.log(this.absenceReqModel);
+        this.absenceReqModel.openExportModel('athlet', data);
     }
 }
 
