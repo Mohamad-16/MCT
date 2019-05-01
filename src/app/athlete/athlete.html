@@ -178,10 +178,10 @@
                         *ngIf="list?.key == 'status'&&  selectedTabIndx != 6">
                         <!--[ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'"-->
                         <div class="activInactivStatus" [mdTooltipPosition]="'above'"
-                            [mdTooltip]="row?.status == 'available' ? 'Verified' : 'Unverified'">
+                            [mdTooltip]="row?.isRegisterd? (row?.isDeleted? 'Deleted' : 'Approved'): (row?.isRejected? 'Rejected': 'Pending')">
                             <img src="../../assets/cheerTribeImages/statusActive.png"
-                                *ngIf="row?.status == 'available'">
-                            <img src="../../assets/cheerTribeImages/inactive1.png" *ngIf="row?.status != 'available'">
+                                *ngIf="row?.isRegisterd">
+                            <img src="../../assets/cheerTribeImages/inactive1.png" *ngIf="!row?.isRegisterd">
                         </div>
                     </ng-template>
 
