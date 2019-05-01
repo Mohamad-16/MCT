@@ -34,18 +34,6 @@ import { from } from 'rxjs/observable/from';
                 transition('visible <=> hidden', animate(300))
             ])
     ]
-    /*  animations: [
-          trigger('doAnimation', [
-              state('slideIn', style({
-                  transform: 'scale(1)',
-              })),
-              state('slideOut', style({
-                  transform: 'scale(1.2)',
-              })),
-              transition('slideIn <=> slideOut', animate('300ms ease-in', style({
-                  transform: 'translateY(40px)'})))
-          ]),
-      ]*/
 })
 export class SettingComponent {
     showLoader: boolean = false;
@@ -97,6 +85,8 @@ export class SettingComponent {
     uploadingDoc: boolean = false
     image: any = false;
     rootUrl: String = environment.apiHost;
+    rowCount: number = 0;
+    curIndex: number;
 
     public editor;
     public editor_privacyPolicy = `<h3>I am Example content</h3>`;
@@ -111,12 +101,8 @@ export class SettingComponent {
             toolbar: [
                 ['bold', 'italic', 'underline', 'strike'],
                 [{ 'list': 'ordered' }, { 'list': 'bullet' }],
-                // [{ 'direction': 'rtl' }],
-                //  [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
                 [{ 'color': [] }, { 'background': [] }],
                 [{ 'script': 'sub' }, { 'script': 'super' }],
-                //   [{'indent': -1}, {'indent': +1}],
-                //   ['blockquote', 'code-block'],
                 [{ 'font': [] }],
                 [{ 'align': [] }],
                 ['link', 'image'],
@@ -211,13 +197,6 @@ export class SettingComponent {
         }
 
         this.metaJsonfile = [
-            // 'getLocationList',
-            // 'getDocumentList',
-            // 'getMusicList',
-            // 'getClubInformation',
-            // /* Modified */
-            // 'getLinksList',
-            // 'getCalenderSetting'
             'getLocationList',
             'getCalenderSetting',
             'getClubInformation',
@@ -225,11 +204,16 @@ export class SettingComponent {
             'getLinksList',
             'getMusicList',
         ];
-        // console.log(this.metaJsonfile);
         this.filterQuery = {
-            "index": 0,
-            "limit": 10,
-            "filters": []
+            "pagination": {
+                "page": 0,
+                "limit": 10,
+                "index": 0
+            },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": []
+            }
         };
 
         this.globalColumnList = [
@@ -561,6 +545,7 @@ export class SettingComponent {
 
 
     getInitialData(cb) {
+        this.showLoader = true;
         console.log('ineex', this.metaJsonfile[this.selectedTabIndx]);
         if (this.selectedTabIndx != 0 && this.selectedTabIndx != 5 && this.selectedTabIndx != 2 && this.selectedTabIndx != 3 && this.selectedTabIndx != 1 && this.selectedTabIndx != 4) {
             const req = new XMLHttpRequest();
@@ -589,36 +574,37 @@ export class SettingComponent {
                 err => { this.errFunc(err); }
             )
         } else if (this.selectedTabIndx == 5) {
-            this.SettingService[this.metaJsonfile[this.selectedTabIndx]]().subscribe(
+            this.SettingService[this.metaJsonfile[this.selectedTabIndx]](this.filterQuery).subscribe(
                 data => {
-                    if (data.result.length > 10) {
-                        this.rowsNumber = 10;
-                    } else {
-                        this.rowsNumber = data.result.data.length;
+                    if (data.result.pageInfo && data.result.pageInfo[0]) {
+                        this.totalCount = data.result.pageInfo[0].count;
+                        this.rowCount = data.result.pageInfo[0].count;
+                        this.rowsNumber = data.result.pageInfo[0].count > 10 ? 10 : data.result.data.length;
                     }
                     cb(data.result.data);
                 },
                 err => { this.errFunc(err); }
             )
         } else if (this.selectedTabIndx == 3) {
-            this.SettingService[this.metaJsonfile[this.selectedTabIndx]]().subscribe(
+            console.log('this.filterQuery', this.filterQuery);
+            this.SettingService[this.metaJsonfile[this.selectedTabIndx]](this.filterQuery).subscribe(
                 data => {
-                    if (data.result.length > 10) {
-                        this.rowsNumber = 10;
-                    } else {
-                        this.rowsNumber = data.result.length;
+                    if (data.result.pageInfo && data.result.pageInfo[0]) {
+                        this.totalCount = data.result.pageInfo[0].count;
+                        this.rowCount = data.result.pageInfo[0].count;
+                        this.rowsNumber = data.result.pageInfo[0].count > 10 ? 10 : data.result.data.length;
                     }
                     cb(data.result.data);
                 },
                 err => { this.errFunc(err); }
             )
         } else if (this.selectedTabIndx == 4) {
-            this.SettingService[this.metaJsonfile[this.selectedTabIndx]]().subscribe(
+            this.SettingService[this.metaJsonfile[this.selectedTabIndx]](this.filterQuery).subscribe(
                 data => {
-                    if (data.result.length > 10) {
-                        this.rowsNumber = 10;
-                    } else {
-                        this.rowsNumber = data.result.length;
+                    if (data.result.pageInfo && data.result.pageInfo[0]) {
+                        this.totalCount = data.result.pageInfo[0].count;
+                        this.rowCount = data.result.pageInfo[0].count;
+                        this.rowsNumber = data.result.pageInfo[0].count > 10 ? 10 : data.result.data.length;
                     }
                     cb(data.result.data);
                 },
@@ -741,35 +727,54 @@ export class SettingComponent {
      Fired function : getInitialData
      */
     onChangeTab() {
-        // alert(this.selectedTabIndx);
-        //console.log(this.selectedTabIndx);
         this.showLoader = true;
-        // alert(this.showLoader)
         this.selected = [];
         this.openRightContainer = false;
         this.visibility = 'hidden';
-        this.currentPage = 0;
         this.cIndex = '';
         this.rowList_musicDoc = [];
+        if (this.curIndex != this.selectedTabIndx) {
+            this.currentPage = 0;
+            this.offsetValue = 1;
+            console.log('this.offsetValue', this.offsetValue, this.offset);
+            this.filterQuery.pagination.page = 0;
+            this.filterQuery.pagination.index = 0;
+        }
         if (this.selectedTabIndx != 2) {
+            this.showLoader = true;
             this.columnList = this.globalColumnList[this.selectedTabIndx]['list'];
             console.log(this.columnList);
             this.getInitialData((data) => {
-                console.log('data', data)
-                var i = 1;
-                this.rows = [];
-                this.temp = [];
-                for (let obj of data) {
-                    obj['setindex'] = i;
-                    this.rows.push(obj);
-                    this.temp.push(obj);
-                    i++;
-                }
-                this.totalCount = this.rows.length;
-                this.showLoader = false;
-                // alert(this.showLoader);
-            });
+                if (this.selectedTabIndx != 3 && this.selectedTabIndx != 4 && this.selectedTabIndx != 5) {
+                    console.log('data', data)
+                    let i = 1;
+                    this.rows = [];
+                    this.temp = [];
+                    for (let obj of data) {
+                        obj['setindex'] = i;
+                        this.rows.push(obj);
+                        this.temp.push(obj);
+                        i++;
+                    }
+                    this.totalCount = this.rows.length;
+                } else {
+                    console.log('data', data, this.filterQuery.pagination)
+                    let i = this.filterQuery.pagination.index + 1;
+                    this.rows = [];
+                    this.temp = [];
+                    for (let obj of data) {
+                        obj['setindex'] = i;
+                        this.rows.push(obj);
+                        this.temp.push(obj);
+                        i++;
+                    }
 
+                    this.onActivate({ page: this.filterQuery.pagination.page + 1 })
+                }
+                console.log('this.rowsthis.rowsthis.rowsthis.rows', this.rows, this.showLoader);
+                // alert(this.showLoader);
+                this.showLoader = false;
+            });
         }
         else {
             this.SettingService[this.metaJsonfile[this.selectedTabIndx]]().subscribe(
@@ -1942,7 +1947,6 @@ export class SettingComponent {
                             err => {
                                 this.showLoader = false;
                                 let showerror = JSON.parse(err._body);
-                                // console.log('error recieved',showerror);
                                 this.ErrorshowService.showRespMesg(showerror);
                             }
                         )
@@ -1953,7 +1957,6 @@ export class SettingComponent {
                 err => {
                     this.showLoader = false;
                     let showerror = JSON.parse(err._body);
-                    // console.log('error recieved',showerror);
                     this.ErrorshowService.showRespMesg(showerror);
                 }
             );
@@ -1983,7 +1986,6 @@ export class SettingComponent {
                 err => {
                     this.showLoader = false;
                     let showerror = JSON.parse(err._body);
-                    // console.log('error recieved',showerror);
                     this.ErrorshowService.showRespMesg(showerror);
                 }
             )
@@ -2008,19 +2010,9 @@ export class SettingComponent {
             },
             err => {
                 let showerror = JSON.parse(err._body);
-                // console.log('error recieved',showerror);
                 this.ErrorshowService.showRespMesg(showerror);
             }
         )
-        // rowChild.checked = !rowChild.checked;
-        // for (var i = 0; i < row.color.length; i++) {
-        //     if (row.color[i].name == rowChild.name) {
-        //         row.color[i].checked = true;
-        //         row.selectedColor = row.color[i].code;
-        //     } else {
-        //         row.color[i].checked = false;
-        //     }
-        // }
         this.rows[row.setindex - 1] = row;
         this.updateMainTable();
     }
@@ -2041,8 +2033,6 @@ export class SettingComponent {
 
     onActivate(event) {
         console.log('Activate Event', event);
-        console.log('Activate Event', event);
-        this.totalCount = this.rows.length;
         if (event.page) {
             this.rowsNumber = 0;
             this.offsetValue = event.page;
@@ -2052,28 +2042,33 @@ export class SettingComponent {
             } else if (event.page == 1 && this.totalCount < 10) {
                 this.rowsNumber = this.totalCount;
             } else {
-                console.log((this.totalCount - ((event.page - 1) * 10)));
                 if ((this.totalCount - ((event.page - 1) * 10)) >= 10 || (this.totalCount - (event.page * 10)) >= 0) {
                     this.rowsNumber = 10 * (Number(event.page))
                 } else {
                     this.rowsNumber = (10 * (Number(event.page) - 1)) + this.totalCount % 10;
                 }
-
-                console.log(this.rowsNumber);
             }
-        } else {
-            console.log(this.offsetValue);
         }
-
+        this.rowCount = this.totalCount
     }
 
     onChange(event: any): void {
+        this.showLoader = true;
+        this.rows.length = 0;
+
+        let offsetValue = event.offset
+        offsetValue = offsetValue + 1
+
+        this.filterQuery.pagination.index = (offsetValue - 1) * this.filterQuery.pagination.limit;
+        this.filterQuery.pagination.page = event.offset;
         this.currentPage = event.offset;
+        console.log('this.filterQuery', this.filterQuery);
+        this.curIndex = this.selectedTabIndx;
+        this.onChangeTab();
     }
 
     trysetActive(e, ids) {
         console.log(ids);
-        console.log('trysetActive', e);
         // e.css({'background': 'red'});
         $(".datatable-row-center.datatable-row-group").removeClass('highlightRow-custom');
         $(".link-click." + ids).parent().parent().parent().parent().addClass('highlightRow-custom');
@@ -2118,11 +2113,5 @@ export class SettingComponent {
         console.log("Close");
         this.visibility = this.visibility == 'hidden' ? 'visible' : 'hidden';
     }
-    // closeRightNavDelete(){
-    //     if(this.visibility == 'hidden'){
-    //         this.visibility = 'visible';
-    //     }
-    //
-    // }
 
 }

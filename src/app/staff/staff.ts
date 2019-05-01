@@ -21,7 +21,7 @@ import { Observable } from 'rxjs';
     styleUrls: ['./staff.scss']
 })
 export class StaffComponent {
-    listLoader=false;
+    listLoader = false;
     errorMap: any;
     selectedTabIndx: number = 0;
     count = 0;
@@ -40,23 +40,26 @@ export class StaffComponent {
     intialEvent: any = {
         page: 1
     }
-    addLocFilter: any = localStorage.getItem("locationName")!=="All Club"? localStorage.getItem("locationName"): false;
+    addLocFilter: any = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
     locFilter: any = {
         "key": "prefLocationId._id",
         "value": localStorage.getItem("locationName")
     };
+    fromDate: any;
+    toDate: any;
 
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
     @ViewChild(NgxDatatableModule) datatable;
     @ViewChild('myTable') myTable;
     @ViewChild('searchText') searchText: ElementRef;
+    filterApplied: boolean;
 
     constructor(public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private cd: ChangeDetectorRef) {
         // this.fetch((data) => { this.rows = data; });
         this.errorMap = new MapService();
 
-    }   
+    }
 
     ngOnInit() {
         Observable.fromEvent(this.searchText.nativeElement, 'keyup')
@@ -82,7 +85,7 @@ export class StaffComponent {
         ]
         this.globalColumnList = [
             {
-                list:[
+                list: [
                     {
                         label: '#',
                         key: 'setindex',
@@ -115,7 +118,7 @@ export class StaffComponent {
                 ],
             },
             {
-                list:[
+                list: [
                     {
                         label: '#',
                         key: 'setindex',
@@ -149,9 +152,9 @@ export class StaffComponent {
                     }
                 ],
             }
-           
+
         ];
-       
+
         this.getInitialData();
     }
 
@@ -180,7 +183,7 @@ export class StaffComponent {
             for (let i = start; i < end; i++) {
                 if (data[i]) {
                     data[i]['setindex'] = i + 1;
-                    if (Array.isArray(data[i].emergencyContact) && data[i].emergencyContact.length>0) {
+                    if (Array.isArray(data[i].emergencyContact) && data[i].emergencyContact.length > 0) {
                         data[i]['emgContact'] = data[i].emergencyContact[0].phone
                     }
                     if (this.selectedTabIndx == 1) {
@@ -200,7 +203,7 @@ export class StaffComponent {
             }
             this.listLoader = false;
             console.log('rowData', this.rows);
-        });        
+        });
         if (localStorage.getItem('StaffTabIdx')) {
             this.selectedTabIndx = +localStorage.getItem('StaffTabIdx');
             localStorage.removeItem('StaffTabIdx');
@@ -209,7 +212,7 @@ export class StaffComponent {
     }
 
     onChangeTab() {
-        if(this.selectedTabIndx != 5) {
+        if (this.selectedTabIndx != 5) {
             this.columnList = this.globalColumnList[0]['list'];
 
         } else {
@@ -224,7 +227,7 @@ export class StaffComponent {
         var init = {
             offset: 0
         };
-        this.filterQuery = {};
+
         this.filterQuery = {
 
             "sort": ["+firstName"],
@@ -233,22 +236,23 @@ export class StaffComponent {
                 "limit": 10
             },
             "filters": {
-                "type": "VALUE",
+                "type": "BOTH",
                 "valueFilters": [
                     {
                         "key": "scopes",
                         "value": "COACH"
                     }
-                ]
+                ],
+                "rangeFilter": []
             }
 
         };
         if (this.addLocFilter) {
             if (this.addLocFilter) {
-                if(this.locFilter.value != 'All Club') {
+                if (this.locFilter.value != 'All Club') {
                     this.filterQuery.filters.valueFilters.push(this.locFilter)
                 }
-            }        
+            }
         }
         console.log('init', init);
         // if(this.selectedTabIndx == 5){
@@ -290,6 +294,8 @@ export class StaffComponent {
         // else
         if (this.selectedTabIndx == 5) {
             console.log(this.selectedTabIndx);
+            this.fromDate = undefined;
+            this.toDate = undefined;
             this.columnList = [
 
                 {
@@ -324,8 +330,12 @@ export class StaffComponent {
                     key: 'to'
                 },
                 {
-                    label: 'Action',
-                    key:'action'
+                    label: 'Created At',
+                    key: 'createdAt'
+                },
+                {
+                    label: '',
+                    key: 'action'
                 }
             ];
 
@@ -423,22 +433,12 @@ export class StaffComponent {
     //     // };
     // }
     doFilter() {
+        this.filterApplied = true;
         var init = {
             offset: 0
         };
-        this.filterQuery = {
-            "index": 0,
-            "limit": 10,
-            "filters": []
-        };
-        //  this.currentPage = 0;
-
+        this.listLoader = true;
         this.getMoreRecords(init);
-        this.getAthleteList();
-    }
-
-    getAthleteList() {
-        console.log('responce..')
     }
 
     fetch(cb) {
@@ -487,8 +487,23 @@ export class StaffComponent {
                 "value": true
             }
             this.filterQuery.filters['valueFilters'].push(obj);
-        } else if(this.selectedTabIndx == 5) {
-            delete this.filterQuery.filters;
+        } else if (this.selectedTabIndx == 5) {
+            this.filterQuery.filters.valueFilters = [];
+            if (this.filterApplied && this.fromDate && this.toDate) {
+                this.filterApplied = false;
+                this.filterQuery.filters.rangeFilter = [
+                    {
+                        "key": "createdAt",
+                        "value": {
+                            "from": moment(this.fromDate).format('YYYY-MM-DD'),
+                            "to": moment(this.toDate).add(1, 'days').format('YYYY-MM-DD')
+                        }
+                    }
+                ];
+            }
+            else {
+                this.filterQuery.filters.rangeFilter = [];
+            }
         }
         this.SettingService[this.metaJsonfile[this.selectedTabIndx]](this.filterQuery).subscribe(
             data => {
@@ -522,57 +537,54 @@ export class StaffComponent {
 
     };
 
-    dateFilter(prms) {
-        if (prms == 'frmDte') {
-
-        }
-        else {
-
-        }
-        console.log('date chanfefd');
-    }
-
     viewDetail(obj) {
         console.log('obj', obj);
 
-        var url = '/staffDetail/' + obj.id;
-        if (obj.status == 'available') {
-            //  url = '/atheleteDetail/'+obj.id+'/approved';
-            url += '/approved/' + obj.type;
-        } else {
-            //url = '/atheleteDetail/'+obj.id+'/unapproved';
-            url += '/unapproved/' + obj.type;
+        var url = '/staffDetail/' + obj._id;
+
+        if (obj.isRejected) {
+            url += '/rejected';
         }
+        else if (obj.isDeleted) {
+            url += '/inactive';
+        }
+        else if (obj.isRegisterd) {
+            url += '/approved';
+        }
+        else {
+            url += '/pending';
+        }
+
         if (this.selectedTabIndx == 4) {
             //  url = '/atheleteDetail/'+obj.id+'/deReq';
-            url = '/staffDetail/' + obj.id + '/deReq/' + obj.type;
+            url = '/staffDetail/' + obj._id + '/deReq/';
         }
         // if(this.selectedTabIndx == 5){
         //     url = '/injuryReport/staff/'+obj.id;
         // }
         console.log('url', url);
-        if (this.selectedTabIndx==5) {
-            let filterQuery = 
-                {
-                    "sort": [
-                        "+firstName"
-                    ],
-                    "filters": {
-                        "type": "VALUE",
-                        "valueFilters": [
-                            {
-                                "key": "_id",
-                                "value": obj.coach[0]._id
-                            }
-                        ]
-                    },
-                    "pagination": {
-                        "page": 0,
-                        "limit": 0
-                    }
+        if (this.selectedTabIndx == 5) {
+            let filterQuery =
+            {
+                "sort": [
+                    "+firstName"
+                ],
+                "filters": {
+                    "type": "VALUE",
+                    "valueFilters": [
+                        {
+                            "key": "_id",
+                            "value": obj.coach[0]._id
+                        }
+                    ]
+                },
+                "pagination": {
+                    "page": 0,
+                    "limit": 0
                 }
-                this.listLoader = true;
-            this.SettingService.getAtheletList(filterQuery).subscribe(res => {            
+            }
+            this.listLoader = true;
+            this.SettingService.getAtheletList(filterQuery).subscribe(res => {
                 if (res.result.data && res.result.data[0]) {
                     localStorage.setItem('currentData', JSON.stringify(res.result.data[0]));
                     this.router.navigate([url]);
@@ -604,7 +616,7 @@ export class StaffComponent {
         this.setValueDialogue = {};
         this.setValueDialogue = obj;
         console.log(this.absenceReqModel);
-        this.absenceReqModel.openExportModel('coah',  data);
+        this.absenceReqModel.openExportModel('coah', data);
     }
     onActivate(event) {
         this.rowsNumber = 0;

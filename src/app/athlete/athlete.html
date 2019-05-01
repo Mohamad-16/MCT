@@ -72,15 +72,15 @@
                                     placeholder="Search" />
                             </div>
                         </div>
-                        <div class="col-xs-6 mt15"
-                            *ngIf="(selectedTabIndx == 1) || (selectedTabIndx == 2) ||(selectedTabIndx == 0) || (selectedTabIndx == 3) || (selectedTabIndx == 4) || (selectedTabIndx == 6)">
+                        <div class="col-xs-6 mt15" *ngIf="selectedTabIndx == 6">
                             <div class="row mlr0">
                                 <div class="col-xs-5 col-lg-5 col-md-5 plr0 text-center">
                                     <div class="form-group  datepicker-component">
-                                        <span class="label-datepicker pr15">From</span>
+                                        <span class="label-datepicker pr15">Created From</span>
                                         <div class="dtePickAndIcon dis-inline">
-                                            <material-datepicker (onSelect)="dateFilterfrom($event,'from')"
-                                                [placeholder]="''"></material-datepicker>
+                                            <material-datepicker [placeholder]="''" [(date)]="fromDate"
+                                                [accentColor]="'#9999ff'" [dateFormat]="'DD-MM-YYYY'">
+                                            </material-datepicker>
                                             <!-- <input type="text"   class="form-control dark_input"  />-->
                                             <!--<span class="miconcalender1 datePickerIcon btm-25 rit-40"></span>-->
                                         </div>
@@ -90,8 +90,9 @@
                                     <div class="form-group datepicker-component">
                                         <span class="label-datepicker pr15">To</span>
                                         <div class="dtePickAndIcon dis-inline">
-                                            <material-datepicker (onSelect)="dateFilterto($event,'to')"
-                                                [placeholder]="''"></material-datepicker>
+                                            <material-datepicker [placeholder]="''" [(date)]="toDate"
+                                                [accentColor]="'#9999ff'" [dateFormat]="'DD-MM-YYYY'">
+                                            </material-datepicker>
                                             <!--<span class="miconcalender1 datePickerIcon btm-25 rit-50"></span>-->
                                         </div>
                                     </div>
@@ -114,7 +115,7 @@
                         <!--</select>-->
                         <!--</div>-->
                         <!--</div>-->
-                        <div class="col-xs-3 mt15 text-right"
+                        <div class="col-xs-3 mt15 text-right export"
                             *ngIf="selectedTabIndx != 5 && (selectedTabIndx == 1 || selectedTabIndx == 2)">
                             <exportBtn [selectedRecords]="selected" [menu]="'athlet'">
                                 <button class="exportBtn">Export</button>
@@ -123,12 +124,12 @@
                             <!--<button class="exportBtn">Export</button>-->
                             <!--</exportBtn_injury>-->
                         </div>
-                        <div class="col-xs-2 col-xs-offset-4 mt15 text-right" *ngIf="selectedTabIndx == 5">
+                        <div class="col-xs-2 col-xs-offset-4 mt15 text-right export" *ngIf="selectedTabIndx == 5">
                             <exportBtn_injury [selectedRecords]="selected">
                                 <button class="exportBtn">Export</button>
                             </exportBtn_injury>
                         </div>
-                        <div class="col-xs-4  col-xs-offset-2 mt15 text-right" *ngIf="selectedTabIndx == 7">
+                        <div class="col-xs-4  col-xs-offset-2 mt15 text-right export" *ngIf="selectedTabIndx == 7">
                             <button class="exportBtn" (click)="exportTeams()">Export</button>
                         </div>
                     </div>
@@ -166,9 +167,9 @@
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
                         *ngIf="list?.key == 'action'">
                         <!--[ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'"-->
-                        <div class="activInactivStatus">
+                        <div>
                             <!--class="link-click-view"-->
-                            <button (click)="viewMore(row)" class="view_more_btn">View more</button>
+                            <button (click)="viewMore(row)" class="view_more_btn">View request</button>
                         </div>
                     </ng-template>
 
@@ -216,11 +217,12 @@
                         *ngIf="list.key != 'activeInactive' &&  list.key != 'status' && selectedTabIndx ==6">
                         <div>
                             <span
-                                *ngIf="list.key != 'name' && list.key != 'location' && list.key !='from' && list.key!='to'">{{row[list.key]}}</span>
+                                *ngIf="list.key != 'name' && list.key != 'location' && list.key !='from' && list.key!='to' && list.key!='createdAt'">{{row[list.key]}}</span>
                             <span *ngIf="list.key == 'name' && list.key != 'location'" class="link-click"
                                 (click)="viewDetail(row)">{{getNameAthlet(row)}}</span>
-                            <span *ngIf="list.key == 'from' || list.key=='to'">{{row[list.key]|date: 'dd/MM/yy'}}</span>
-                            <span *ngIf="list.key == 'location'">{{row.prefLocationId[0]?.name}}</span>
+                            <span *ngIf="list.key == 'from' || list.key=='to'">{{row[list.key]|date: 'dd MMM y'}}</span>
+                            <span *ngIf="list.key == 'createdAt'">{{row.createdAt|date:'dd MMM y hh:mm a'}}</span>
+                            <!-- <span *ngIf="list.key == 'location'">{{row.prefLocationId[0]?.name}}</span> -->
                         </div>
                     </ng-template>
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
@@ -229,7 +231,7 @@
                             <span *ngIf="list.key != 'name' && list.key != 'location'">{{row[list.key]}}</span>
                             <span *ngIf="list.key == 'name' && list.key != 'location'" class="link-click"
                                 (click)="viewDetail(row)">{{row[list.key]}}</span>
-                            <span *ngIf="list.key == 'location'">{{row.prefLocationId[0]?.name}}</span>
+                            <!-- <span *ngIf="list.key == 'location'">{{row.prefLocationId[0]?.name}}</span> -->
                         </div>
                     </ng-template>
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
@@ -237,54 +239,46 @@
                         <div>
                             <span
                                 *ngIf="list.key != 'name' && list.key != 'location' && list.key != 'date' && list.key != 'dob' && list.key != 'age' && list.key!='submittedBy'">{{row[list.key]}}</span>
-                            <span *ngIf="list.key == 'date'">{{row.date|date: 'dd/MM/yy'}}</span>
-                            <span *ngIf="list.key == 'dob'">{{getAthletDob(row)|date: 'dd/MM/yy'}}</span>
+                            <span *ngIf="list.key == 'date'">{{row.date|date: 'dd MMM y'}}</span>
+                            <span *ngIf="list.key == 'dob'">{{getAthletDob(row)|date: 'dd MMM y'}}</span>
                             <span *ngIf="list.key == 'age'">{{getAthletAge(row)}}</span>
                             <span *ngIf="list.key == 'submittedBy'">{{getCreatedByname(row)}}</span>
                             <span *ngIf="list.key == 'name' && list.key != 'location'" class="link-click"
                                 (click)="viewDetail(row)">{{getNameAthlet(row)}}</span>
-                            <span *ngIf="list.key == 'location'">{{row.prefLocationId[0]?.name}}</span>
+                            <!-- <span *ngIf="list.key == 'location'">{{row.prefLocationId[0]?.name}}</span> -->
                         </div>
                     </ng-template>
 
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
                         *ngIf="list.key != 'activeInactive' &&  list.key != 'status' &&  list.key != 'formStatus' && selectedTabIndx !=6 && selectedTabIndx!=7 && selectedTabIndx!=5 && selectedTabIndx!=0">
                         <div>
-                            <span *ngIf="list.key != 'firstName'">{{row[list.key]}}</span>
+                            <span
+                                *ngIf="list.key != 'firstName' && list.key != 'prefLocationId'">{{row[list.key]}}</span>
                             <span *ngIf="list.key == 'firstName'" class="link-click"
                                 (click)="viewDetail(row)">{{row[list.key]}}</span>
+                            <span *ngIf="list.key == 'prefLocationId'">{{getLocationList(row)}}</span>
                         </div>
                     </ng-template>
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
                         *ngIf="list.key != 'activeInactive' &&  list.key != 'status' &&  list.key != 'formStatus' && selectedTabIndx ==0">
                         <div>
-                            <span *ngIf="list.key != 'firstName'">{{row[list.key]}}</span>
+                            <span
+                                *ngIf="list.key != 'firstName' && list.key != 'prefLocationId'">{{row[list.key]}}</span>
                             <span *ngIf="list.key == 'firstName'" class="link-click"
                                 (click)="viewDetail(row)">{{row[list.key]}}</span>
-                            <span *ngIf="list.key == 'location'">{{getLocationList(row)}}</span>
+                            <span *ngIf="list.key == 'prefLocationId'">{{getLocationList(row)}}</span>
                         </div>
                     </ng-template>
                 </ngx-datatable-column>
                 <ngx-datatable-footer>
                     <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize"
                         let-selectedCount="selectedCount" let-curPage="curPage" let-offset="offset">
-                        <!--<div style="padding-left: 10px;" flex space_between>-->
-                        <!--<div flex>-->
-                        <!--<div class="lh-30">-->
-                        <!--<div>-->
-                        <!--Showing {{rowsNumber}} of {{totalCount}}-->
-                        <!--</div>-->
-                        <!--<div>-->
-                        <!--</div>-->
-                        <!--</div>-->
-                        <!--</div>-->
-                        <!--</div>-->
                         <div class="pl10" flex space_between>
                             <!--style="padding-left: 10px;"-->
                             <div flex>
                                 <div class="lh-30">
                                     <div *ngIf="selected.length == 0">
-                                        Showing {{rowsNumber}} of {{rowCount}}
+                                        Showing {{rowsNumber}} of {{rowCount}}={{offset}}={{curPage}}={{filterQuery.limit}}={{pageSize}}
                                     </div>
                                     <div *ngIf="selected.length != 0">
                                         {{selected.length}} Selected/ {{rowCount}} Total
@@ -296,9 +290,9 @@
                         </div>
                         <datatable-pager class="pr10px" [pagerLeftArrowIcon]="'fa fa-angle-left'"
                             [pagerRightArrowIcon]="'fa fa-angle-right'" [pagerPreviousIcon]="'fa fa-step-backward'"
-                            [pagerNextIcon]="'fa fa-step-forward'" [page]="curPage" [size]="pageSize" [count]="rowCount"
+                            [pagerNextIcon]="'fa fa-step-forward'" [page]="curPage" [size]="10" [count]="rowCount"
                             [hidden]="false" (change)="myTable.onFooterPage($event);onActivate($event)"
-                            (page)="onChange($event)" (activate)="onActivate($event)" *ngIf="totalCount > 10">
+                            (activate)="onActivate($event)" (page)="onChange($event)" *ngIf="totalCount > 10">
                         </datatable-pager>
                     </ng-template>
                 </ngx-datatable-footer>

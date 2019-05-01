@@ -318,9 +318,9 @@
                                                 <span class="label-datepicker pull-left">From</span>
                                                 <br>
                                                 <div class="dtePickAndIcon">
-                                                    <material-datepicker
-                                                        (onSelect)="dateFilter('frmDte');onChangeValue();"
-                                                        [placeholder]="''"></material-datepicker>
+                                                    <material-datepicker [placeholder]="''" [(date)]="fromDate"
+                                                        [accentColor]="'#9999ff'" [dateFormat]="'DD-MM-YYYY'">
+                                                    </material-datepicker>
                                                     <!--<span class="miconcalender1 datePickerIcon"></span>-->
                                                 </div>
 
@@ -332,9 +332,9 @@
                                                 <span class="label-datepicker pull-left">To</span>
                                                 <br>
                                                 <div class="dtePickAndIcon">
-                                                    <material-datepicker
-                                                        (onSelect)="dateFilter('toDte');onChangeValue();"
-                                                        [placeholder]="''"></material-datepicker>
+                                                    <material-datepicker [placeholder]="''" [(date)]="toDate"
+                                                        [accentColor]="'#9999ff'" [dateFormat]="'DD-MM-YYYY'">
+                                                    </material-datepicker>
                                                     <!--<span class="miconcalender1 datePickerIcon"></span>-->
                                                 </div>
                                             </div>
@@ -342,7 +342,7 @@
                                         <div class="col-md-2 plr0">
                                             <button
                                                 class="primaryBg brdr-rds-15 brdr-primary-btn btn-go color-W font-13 mt15 "
-                                                (change)="doFilter()">Go</button>
+                                                (click)="doFilter()">Go</button>
                                         </div>
                                     </div>
                                 </div>
@@ -365,10 +365,15 @@
                                         <div class="col-md-6 ">
                                             <div class="form-group">
                                                 <span class="pr10">Status</span>
-                                                <select class="form-control">
-                                                    <option selected>All</option>
-                                                    <option>Leave</option>
-                                                    <option>Absent</option>
+                                                <select class="form-control" (ngModel)="selectedFilter2"
+                                                    (change)="onFilterSelect2($event.target.value)">
+                                                    <option value="false" [selected]="selectedFilter2=='false'">All
+                                                    </option>
+                                                    <option value="Present" [selected]="selectedFilter2=='Present'">
+                                                        Present
+                                                    </option>
+                                                    <option value="Absent" [selected]="selectedFilter2=='Absent'">Absent
+                                                    </option>
                                                 </select>
                                             </div>
                                         </div>
@@ -383,9 +388,9 @@
                                                 <span class="label-datepicker pull-left">From</span>
                                                 <br>
                                                 <div class="dtePickAndIcon">
-                                                    <material-datepicker
-                                                        (onSelect)="dateFilter('frmDte');onChangeValue()"
-                                                        [placeholder]="''"></material-datepicker>
+                                                    <material-datepicker [placeholder]="''" [(date)]="fromDate"
+                                                        [accentColor]="'#9999ff'" [dateFormat]="'DD-MM-YYYY'">
+                                                    </material-datepicker>
                                                     <!--<span class="miconcalender1 datePickerIcon"></span>-->
                                                 </div>
 
@@ -397,9 +402,9 @@
                                                 <span class="label-datepicker pull-left">To</span>
                                                 <br>
                                                 <div class="dtePickAndIcon">
-                                                    <material-datepicker
-                                                        (onSelect)="dateFilter('toDte');onChangeValue();"
-                                                        [placeholder]="''"></material-datepicker>
+                                                    <material-datepicker [placeholder]="''" [(date)]="toDate"
+                                                        [accentColor]="'#9999ff'" [dateFormat]="'DD-MM-YYYY'">
+                                                    </material-datepicker>
                                                     <!-- <span class="miconcalender1 datePickerIcon"></span>-->
                                                 </div>
                                             </div>
@@ -407,7 +412,7 @@
                                         <div class="col-md-2 plr0">
                                             <button
                                                 class="primaryBg brdr-rds-15 brdr-primary-btn btn-go color-W font-13 mt15"
-                                                (change)="doFilter()">Go</button>
+                                                (click)="doFilter()">Go</button>
                                         </div>
                                     </div>
                                 </div>
@@ -436,11 +441,12 @@
                                     <div class="row mlr0">
                                         <div class="col-md-4">
                                             <div class="form-group  datepicker-component-levReq">
-                                                <span class="label-datepicker pull-left">From</span>
+                                                <span class="label-datepicker pull-left">Created From</span>
                                                 <br>
                                                 <div class="dtePickAndIcon">
-                                                    <material-datepicker (onSelect)="dateFilter('frmDte')"
-                                                        [placeholder]="''"></material-datepicker>
+                                                    <material-datepicker [placeholder]="''" [(date)]="fromDate"
+                                                        [accentColor]="'#9999ff'" [dateFormat]="'DD-MM-YYYY'">
+                                                    </material-datepicker>
                                                     <!--<span class="miconcalender1 datePickerIcon"></span>-->
                                                 </div>
                                             </div>
@@ -450,8 +456,9 @@
                                                 <span class="label-datepicker pull-left">To</span>
                                                 <br>
                                                 <div class="dtePickAndIcon">
-                                                    <material-datepicker (onSelect)="dateFilter('toDte')"
-                                                        [placeholder]="''"></material-datepicker>
+                                                    <material-datepicker [placeholder]="''" [(date)]="toDate"
+                                                        [accentColor]="'#9999ff'" [dateFormat]="'DD-MM-YYYY'">
+                                                    </material-datepicker>
                                                     <!-- <span class="miconcalender1 datePickerIcon"></span>-->
                                                 </div>
 
@@ -470,10 +477,16 @@
                                         <div class="col-md-4">
                                             <div class="form-group">
                                                 <span class="pr10">Status</span>
-                                                <select class="form-control">
-                                                    <option>All</option>
-                                                    <option>Approved</option>
-                                                    <option>Pending</option>
+                                                <select class="form-control" (ngModel)="selectedFilter"
+                                                    (change)="onFilterSelect($event.target.value)">
+                                                    <option value="false" [selected]="selectedFilter=='false'">All
+                                                    </option>
+                                                    <option value="Approved" [selected]="selectedFilter=='Approved'">
+                                                        Approved
+                                                    </option>
+                                                    <option value="Pending" [selected]="selectedFilter=='Pending'">
+                                                        Pending
+                                                    </option>
                                                 </select>
                                             </div>
                                         </div>
@@ -523,14 +536,14 @@
                             </div>
                         </div>
                         <div class="col-md-12 tab-content plr0">
-                            <div *ngIf="!drawAgain" class="rightloader-position">
-                                <span>Loading...</span>
-                                <div class="rightloader"></div>
+                            <div *ngIf="!drawAgain">
+                                <div class="rightloader-position rightloader"></div>
                             </div>
                             <ngx-datatable *ngIf="drawAgain" #myTable class="material expandable" [columnMode]="'force'"
-                                [headerHeight]="50" [footerHeight]="50" [rowHeight]="'auto'" [rows]="rows"
+                                [headerHeight]="50" [footerHeight]="0" [rowHeight]="'auto'" [rows]="rows"
                                 [externalPaging]="true" [count]="totalCount" [limit]="filterQuery.limit"
-                                [loadingIndicator]="loading" (page)='getMoreRecords($event)'>
+                                [loadingIndicator]="loading" (page)='getMoreRecords($event)'
+                                style="height: 300px; overflow: auto; overflow-x: hidden;">
                                 <!-- Row Detail Template -->
                                 <ngx-datatable-row-detail [rowHeight]="'auto'" #myDetailRow
                                     (toggle)="onDetailToggle($event)">
@@ -589,9 +602,8 @@
                                         </div>
                                     </ng-template>
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                                        *ngIf="list?.key != 'deleteAction' &&  list?.key != 'status'">
-                                        <div mdTooltip="{{row[list?.key]}}" [mdTooltipPosition]="'above'"
-                                            class="{{row[list?.key]}}">
+                                        *ngIf="list?.key != 'deleteAction' &&  list?.key != 'status' && list?.key != 'action' && list?.key != 'viewReport'">
+                                        <div class="{{row[list?.key]}}">
                                             <span *ngIf="list?.key == 'id'">
                                                 <span *ngIf="toEnableEditLink.indexOf(this.selectedTabIndx) == -1">
                                                     {{row[list.key]}}
@@ -602,13 +614,30 @@
                                                 </span>
                                             </span>
                                             <span
-                                                *ngIf="list?.key && list?.key != 'id' && list?.key !='from' && list?.key!='to'">
+                                                *ngIf="list?.key && list?.key != 'id' && list?.key !='from' && list?.key!='to' && list?.key!='createdAt' && list?.key!='date' && list?.key!='createdBy'">
                                                 {{row[list.key]}}
                                             </span>
                                             <span
-                                                *ngIf="list?.key && list?.key != 'id' && list?.key =='from' || list?.key=='to'">
-                                                {{row[list.key] | date: 'dd/MM/yyyy' }}
+                                                *ngIf="list?.key == 'createdBy'">{{row.createdBy[0].firstName + ' ' + (row.createdBy[0].lastName ? row.createdBy[0].lastName : "")}}</span>
+                                            <span
+                                                *ngIf="list?.key == 'createdAt'">{{row.createdAt|date:'dd MMM y hh:mm a'}}</span>
+                                            <span
+                                                *ngIf="list?.key && list?.key != 'id' && list?.key =='from' || list?.key=='to' || list?.key=='date'">
+                                                {{row[list.key] | date: 'dd MMM y' }}
                                             </span>
+                                        </div>
+                                    </ng-template>
+                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                                        *ngIf="list?.key == 'action'">
+                                        <div>
+                                            <button (click)="viewMore(row)" class="view_more_btn">View request</button>
+                                        </div>
+                                    </ng-template>
+                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                                        *ngIf="list?.key == 'viewReport'">
+                                        <div>
+                                            <button (click)="viewInjuryReport(row)" class="view_more_btn">View
+                                                report</button>
                                         </div>
                                     </ng-template>
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template

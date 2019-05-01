@@ -73,7 +73,7 @@ export class DashboardComponent {
         backgroundColor: ['#7ee4d6', '#fcbbc1', '#a7adff']
     }];
     appUsersChartLabels: string[] = ["Athletes", "Coaches"];
-    activNInactivChartLabels: string[] = [];
+    activNInactivChartLabels: string[] = ["Age 2-7", "Age 8-12", "Age 13-17", "Age 18+"];
     activNInactivChartColors: any[] = [{
         backgroundColor: ['#a7adff', '#66d2f1', '#f9da49', '#f9ab57']
     }];
@@ -378,7 +378,7 @@ export class DashboardComponent {
         )
         this.SettingService.getAthletAgeChart(req).subscribe(
             data => {
-                this.activNInactivChartLabels = data.result.fields;
+                this.activNInactivChartLabels = ["Age 2-7", "Age 8-12", "Age 13-17", "Age 18+"];
                 this.activNInactivChartData = data.result.counts;
                 if (data.result.counts[0] == 0 && data.result.counts[1] == 0 && data.result.counts[2] == 0 && data.result.counts[3] == 0) {
                     this.ageChartisEmpty = true;
@@ -423,8 +423,8 @@ export class DashboardComponent {
                     {
                         "key": "activeDates",
                         "value": {
-                            "from": new Date(),
-                            "to": oneMonthAfter
+                            "from": moment(new Date()).format('YYYY-MM-DD'),
+                            "to": moment(oneMonthAfter).format('YYYY-MM-DD')
                         }
                     }
                 ]
@@ -503,14 +503,15 @@ export class DashboardComponent {
                 data['result'].forEach((element, item, array) => {
                     let obj = {
                         name: element.tittle,
+                        address: element.venue.addr,
                         locations: element.locations.map((location) => { return location.name; }).join(" | "),
-                        dates: element.dates.map((date) => { return moment(date.from).format("DD MMM YYYY") + " - " + moment(date.to).format("DD MMM YYYY") }).join("\n"),
+                        dates: element.dates.map((date) => { return moment(date.from).format("DD MMMM YYYY") + " - " + moment(date.to).format("DD MMMM YYYY") + " | " + element.timeFrom + " - " + element.timeTo }),
                         teams: element.teams.map((team) => { return team.name }),
                         data: element
                     }
                     this.data_dashboard.events.push(obj);
                 });
-                this.data_dashboard.events.splice(5);
+                //this.data_dashboard.events.splice(5);
                 this.upcomingEventListLoading = false;
             },
             err => {
@@ -1088,7 +1089,7 @@ export class DashboardComponent {
     }
 
     setChartHeight() {
-        $('.chart-location').css('height', $('.chart-overallstatic').height())
+        //$('.chart-location').css('height', $('.chart-overallstatic').height())
     }
 
     deletePoll(res) {
