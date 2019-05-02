@@ -288,13 +288,15 @@
                     </div>
                     <div class="row mlr0 brdr-btm-ccc-1 tab-container plr0">
                         <md-tab-group (selectChange)="athleteDetailTabChange()" [(selectedIndex)]="selectedTabIndx">
-                            <md-tab *ngFor="let tabName of tabListArr">
+                            <md-tab *ngFor="let tabName of tabListArr"
+                                [disabled]="tabsDisabled || (!athleteDetail.isRegisterd && tabsDisabledForPendingAthlete.indexOf(tabName) > -1)">
                                 <ng-template md-tab-label>
                                     {{tabName}}
                                 </ng-template>
                             </md-tab>
                         </md-tab-group>
-                        <div class="col-md-12 tab-header plr0" *ngIf="selectedTabIndx != 6">
+                        <div class="col-md-12 tab-header plr0"
+                            *ngIf="selectedTabIndx != 6 && athleteDetail.isRegisterd">
 
                             <span *ngIf="tabListArr[selectedTabIndx] == 'Family Unit'">
                                 <newfamily2 (emitfun)="addNewFamily2($event, res)">
@@ -306,7 +308,7 @@
                                 <button class="addBtn pull-right mtb13">+ New Team</button>
                             </newTeam>
                             <newClass *ngIf="tabListArr[selectedTabIndx] == 'Classes'" [alreadySelectedClass]="rows"
-                                (emitfun)="addNewTeam($event, res)">
+                                (emitfun)="addNewClass($event, res)">
                                 <button class="addBtn pull-right mtb13">+ New Class</button>
                             </newClass>
 
@@ -376,6 +378,43 @@
                                                     </option>
                                                 </select>
                                             </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mlr0 " *ngIf="tabListArr[selectedTabIndx] == 'Classes'">
+                                <div class="col-md-6 plr0">
+                                    <div class="row mlr0">
+                                        <div class="col-md-4">
+                                            <div class="form-group datepicker-component-levReq">
+                                                <span class="label-datepicker pull-left">From</span>
+                                                <br>
+                                                <div class="dtePickAndIcon">
+                                                    <material-datepicker [placeholder]="''" [(date)]="fromDate"
+                                                        [accentColor]="'#9999ff'" [dateFormat]="'DD-MM-YYYY'">
+                                                    </material-datepicker>
+                                                    <!-- <span class="miconcalender1 datePickerIcon"></span>-->
+                                                </div>
+
+                                                <!-- <input type="text"   class="form-control dark_input"  />-->
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group datepicker-component-levReq">
+                                                <span class="label-datepicker pull-left">To</span>
+                                                <br>
+                                                <div class="dtePickAndIcon">
+                                                    <material-datepicker [placeholder]="''" [(date)]="toDate"
+                                                        [accentColor]="'#9999ff'" [dateFormat]="'DD-MM-YYYY'">
+                                                    </material-datepicker>
+                                                    <!--<span class="miconcalender1 datePickerIcon"></span>-->
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2 plr0">
+                                            <button
+                                                class="primaryBg brdr-rds-15 brdr-primary-btn btn-go color-W font-13 mt15"
+                                                (click)="doFilter()">Go</button>
                                         </div>
                                     </div>
                                 </div>
@@ -542,7 +581,7 @@
                             <ngx-datatable *ngIf="drawAgain" #myTable class="material expandable" [columnMode]="'force'"
                                 [headerHeight]="50" [footerHeight]="0" [rowHeight]="'auto'" [rows]="rows"
                                 [externalPaging]="true" [count]="totalCount" [limit]="filterQuery.limit"
-                                [loadingIndicator]="loading" (page)='getMoreRecords($event)'
+                                (page)='getMoreRecords($event)'
                                 style="height: 300px; overflow: auto; overflow-x: hidden;">
                                 <!-- Row Detail Template -->
                                 <ngx-datatable-row-detail [rowHeight]="'auto'" #myDetailRow
@@ -595,7 +634,7 @@
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
                                         *ngIf="list?.key == 'deleteAction'">
                                         <div class="dlteIcon" aria-hidden="true">
-                                            <confirmDelete (emitFun)="deleteAthleteFromTeam($event, [row])"
+                                            <confirmDelete (emitFun)="deleteAthleteFromTeam(row)"
                                                 [arrIndex]="row['setindex']">
                                                 <span class="micondelete"></span>
                                             </confirmDelete>
@@ -618,7 +657,7 @@
                                                 {{row[list.key]}}
                                             </span>
                                             <span
-                                                *ngIf="list?.key == 'createdBy'">{{row.createdBy[0].firstName + ' ' + (row.createdBy[0].lastName ? row.createdBy[0].lastName : "")}}</span>
+                                                *ngIf="list?.key == 'createdBy'">{{row.createdBy[0]?.firstName + ' ' + (row.createdBy[0]?.lastName ? row.createdBy[0].lastName : "")}}</span>
                                             <span
                                                 *ngIf="list?.key == 'createdAt'">{{row.createdAt|date:'dd MMM y hh:mm a'}}</span>
                                             <span
