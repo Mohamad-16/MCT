@@ -115,7 +115,7 @@ export class AddAthleteModelDialoueComponet {
             let parentData = this.dialogRef._containerInstance.dialogConfig.data; 
             console.log('location', parentData.selectedLocation);
            
-            if (parentData.selectedLocation && parentData.selectedLocation.length>0) {
+            if (parentData.selectedLocation && Array.isArray(parentData.selectedLocation) && parentData.selectedLocation.length>0) {
                 this.locationsFilter = [];
                 this.addLocFilter = false;
                 parentData.selectedLocation.forEach(locId => {
@@ -128,6 +128,14 @@ export class AddAthleteModelDialoueComponet {
                         );
                     }
                 });
+            } else if(parentData.selectedLocation){
+                this.locationsFilter = [];
+                this.addLocFilter = false;
+                this.locationsFilter.push(
+                    {
+                        "key": "prefLocationId._id",
+                        "value": parentData.selectedLocation
+                })
             }
             this.selectedAthletes = _.isArray(parentData.selectedAthletes)? parentData.selectedAthletes: [];
             this.filteredOptions = this.myControl.valueChanges

@@ -113,7 +113,7 @@ export class AddCoachModelDialoueComponet {
         
         console.log('location', parentData.selectedLocation);
            
-            if (parentData.selectedLocation && parentData.selectedLocation.length>0) {
+            if (parentData.selectedLocation && Array.isArray(parentData.selectedLocation) && parentData.selectedLocation.length>0) {
                 this.locationsFilter = [];
                 this.addLocFilter = false;
                 parentData.selectedLocation.forEach(locId => {
@@ -126,6 +126,14 @@ export class AddCoachModelDialoueComponet {
                         );
                     }
                 });
+            } else if(parentData.selectedLocation){
+                this.locationsFilter = [];
+                this.addLocFilter = false;
+                this.locationsFilter.push(
+                    {
+                        "key": "prefLocationId._id",
+                        "value": parentData.selectedLocation
+                })
             }
         this.selectedCoaches = _.isArray(parentData.selectedCoaches)? parentData.selectedCoaches: [];
         //this.data = this.selectedCoaches;
