@@ -171,18 +171,20 @@ export class StaffComponent {
 
     }
     getMoreRecords(event) {
-        // console.log(event);
-        // event.offset = event.offset+1;
+        this.listLoader = true;
+
         var offsetValue = event.offset
         offsetValue = offsetValue + 1
+
         this.filterQuery.pagination.index = (offsetValue - 1) * this.filterQuery.pagination.limit;
-        this.fetch((data) => {
-            const start = this.filterQuery.pagination.index;
-            const end = start + this.filterQuery.pagination.limit;
-            this.totalCount = data.length;
-            for (let i = start; i < end; i++) {
+        this.filterQuery.pagination.page = event.offset;
+
+        this.fetch((res) => {
+            
+            let data = res.data;
+            for (let i = 0; i < data.length; i++) {
                 if (data[i]) {
-                    data[i]['setindex'] = i + 1;
+                    data[i]['setindex'] = i + this.filterQuery.pagination.index + 1;
                     if (Array.isArray(data[i].emergencyContact) && data[i].emergencyContact.length > 0) {
                         data[i]['emgContact'] = data[i].emergencyContact[0].phone
                     }
@@ -190,20 +192,18 @@ export class StaffComponent {
                         data[i]['status'] = 'Pending';
                     }
                 }
+            };
+            this.rows = data;
+            if (res.pageInfo && res.pageInfo[0]) {
+                this.totalCount = res.pageInfo[0].count;
+                this.rowsNumber = res.pageInfo[0].count;
+            } else {
+                this.totalCount = 0;
             }
-            console.log('before data', data);
-            console.log('start end', start, end);
-            this.rows = [];
-            var updateRow = data.splice(start, end);
-            console.log(updateRow);
-            if (this.drawAgain) {
-                for (let obj of updateRow) {
-                    this.rows.push(obj);
-                }
-            }
+            
+            this.onActivate({ page: this.filterQuery.pagination.page + 1 });
             this.listLoader = false;
-            console.log('rowData', this.rows);
-        });
+        })
         if (localStorage.getItem('StaffTabIdx')) {
             this.selectedTabIndx = +localStorage.getItem('StaffTabIdx');
             localStorage.removeItem('StaffTabIdx');
@@ -442,6 +442,7 @@ export class StaffComponent {
     }
 
     fetch(cb) {
+        // this.listLoader = true;
         if (this.selectedTabIndx == 0) {
             let obj = {
                 "key": "isRegisterd",
@@ -507,12 +508,12 @@ export class StaffComponent {
         }
         this.SettingService[this.metaJsonfile[this.selectedTabIndx]](this.filterQuery).subscribe(
             data => {
-                if (data.result.length > 10) {
-                    this.rowsNumber = 10;
-                } else {
-                    this.rowsNumber = data.result.length;
-                }
-                cb(data.result.data);
+                // if (data.result.length > 10) {
+                //     this.rowsNumber = 10;
+                // } else {
+                //     this.rowsNumber = data.result.length;
+                // }
+                cb(data.result);
             },
             err => {
                 this.rows = [];
@@ -638,7 +639,6 @@ export class StaffComponent {
                 this.rowsNumber = (10 * (Number(event.page) - 1)) + this.totalCount % 10;
             }
 
-            console.log(this.rowsNumber);
         }
 
     }

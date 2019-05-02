@@ -232,7 +232,7 @@
                         </div>
                         <datatable-pager class="pr10px" [pagerLeftArrowIcon]="'fa fa-angle-left'"
                             [pagerRightArrowIcon]="'fa fa-angle-right'" [pagerPreviousIcon]="'fa fa-step-backward'"
-                            [pagerNextIcon]="'fa fa-step-forward'" [page]="curPage" [size]="pageSize" [count]="rowCount"
+                            [pagerNextIcon]="'fa fa-step-forward'" [page]="curPage" [size]="10" [count]="rowCount"
                             [hidden]="false" (change)="myTable.onFooterPage($event);onActivate($event)"
                             (page)="onChange($event)" (activate)="onActivate($event)" *ngIf="totalCount > 10">
                         </datatable-pager>

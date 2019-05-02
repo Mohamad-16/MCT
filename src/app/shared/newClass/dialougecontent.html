@@ -2,21 +2,33 @@
     <div class="row mlr0 dialouge-header">
         <div class="col-md-12 ptb10">
             <span class="dialouge-title font-w-500">
-            Select Class</span>
+                Select Class</span>
             <span class="pull-right miconcloseX closeX pos-rel top5 cursorPt" (click)="closeModel()"></span>
         </div>
     </div>
     <div class="row mlr0 dialouge-body mtb15">
-        <div class="col-md-12">
+        <div class="col-md-12" *ngIf="!classLoader">
             <div class="row height482px over-y custom_scrol">
-                <!-- {{locationListArr|json}}-->
-                <div class="col-md-4 mb5 pt25" *ngFor="let list of classListArr" mdTooltip="{{list.name}}" [mdTooltipPosition]="'above'">
-                    <md-checkbox [(ngModel)]="list.status">{{list.name}}</md-checkbox>
+                <div class="col-md-4 mb5 pt25" *ngFor="let list of classListArr">
+                    <md-checkbox mdRipple="false" [(ngModel)]="list.status" [disableRipple]="true">
+                        <p class="font-14 mtb5">{{list.tittle}}</p>
+                        <p class="clr-00-Opcty4 font-13 mtb5">
+                            {{list.dates[0].from | date:'dd MMM yyyy'}}{{ "- " }}{{list.dates[0].to | date:'dd MMM yyyy'}}
+                        </p>
+                        <p class="clr-00-Opcty4 font-13 mtb5">
+                            {{list.timeFrom}}{{ "- " }}{{list.timeTo}}
+                        </p>
+                    </md-checkbox>
                 </div>
-                <!--<div class="height-100p text-center">
-                    <span class="pos-rel top-50p">Coming Soon...</span>
-                </div>-->
             </div>
+        </div>
+        <div class="col-md-12" *ngIf="classLoader" class="text-center">
+            <p class="circle">
+                <span class="ouro ouro3">
+                    <span class="left"><span class="anim"></span></span>
+                    <span class="right"><span class="anim"></span></span>
+                </span>
+            </p>
         </div>
     </div>
     <div class="row mlr0 model-footer-custom">

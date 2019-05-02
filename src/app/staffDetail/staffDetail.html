@@ -7,8 +7,8 @@
             <div class="row mlr0 athletedetailHeader pad15 brdr-rds-top-10">
                 <div class="col-md-4 plr0 left-panel">
                     <ul class="li-inline plr0 mb0 pos-rel top5">
-                        <li class="athlete-label font-w-500 font-15 clr-blck-opcty7 font-color-ffffff">{{headerLabel}} :
-                            {{staffDetail?.id}}</li>
+                        <li class="athlete-label font-w-500 font-15 clr-blck-opcty7 font-color-ffffff">{{headerLabel}}
+                        </li>
                         <li class="danger-clr font-w-500 font-13 pl10" *ngIf="!staffDetail.isRegisterd">
                             <!--<span class="miconstatusInactive"></span>-->
                             <span>
@@ -196,7 +196,7 @@
                             </div>
                         </div>
                         <!-- *ngIf="param.type == 'Coach' || param.type == 'coach'" -->
-                        <div class="col-xs-6" *ngIf="headerLabel == 'Coach ID'">
+                        <div class="col-xs-6" *ngIf="headerLabel == 'Coach'">
                             <div class="row ">
                                 <div class="col-xs-12 ">
                                     <p class="cus-label">Employment Documents</p>
@@ -304,13 +304,14 @@
                     </div>
                     <div class="row mlr0 brdr-btm-ccc-1 tab-container plr0">
                         <md-tab-group (selectChange)="staffDetailTabChange()" [(selectedIndex)]="selectedTabIndx">
-                            <md-tab *ngFor="let tabName of tabListArr">
+                            <md-tab *ngFor="let tabName of tabListArr"
+                                [disabled]="tabsDisabled || (!staffDetail.isRegisterd && tabsDisabledForPendingCoach.indexOf(tabName) > -1)">
                                 <ng-template md-tab-label>
                                     {{tabName}}
                                 </ng-template>
                             </md-tab>
                         </md-tab-group>
-                        <div class="col-md-12 tab-header plr0">
+                        <div class="col-md-12 tab-header plr0" *ngIf="staffDetail.isRegisterd">
 
                             <span *ngIf="tabListArr[selectedTabIndx] == 'Family Unit'">
                                 <newfamily2 (emitfun)="addNewFamily2($event, res)">
@@ -322,7 +323,7 @@
                                 <button class="addBtn pull-right mtb13">+ New Team</button>
                             </newTeam>
                             <newClass *ngIf="tabListArr[selectedTabIndx] == 'Classes'" [alreadySelectedClass]="rows"
-                                (emitfun)="addNewTeam($event, res)">
+                                (emitfun)="addNewClass($event, res)">
                                 <button class="addBtn pull-right mtb13">+ New Class</button>
                             </newClass>
 
@@ -387,7 +388,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="row mlr0 " *ngIf="tabListArr[selectedTabIndx] == 'Upcoming Events'">
+                            <div class="row mlr0 " *ngIf="tabListArr[selectedTabIndx] == 'Classes'">
                                 <div class="col-md-6 plr0">
                                     <div class="row mlr0">
                                         <div class="col-md-4">
@@ -395,8 +396,9 @@
                                                 <span class="label-datepicker pull-left">From</span>
                                                 <br>
                                                 <div class="dtePickAndIcon">
-                                                    <material-datepicker (onSelect)="dateFilter('frmDte')"
-                                                        [placeholder]="''"></material-datepicker>
+                                                    <material-datepicker [placeholder]="''" [(date)]="fromDate"
+                                                        [accentColor]="'#9999ff'" [dateFormat]="'DD-MM-YYYY'">
+                                                    </material-datepicker>
                                                     <!-- <span class="miconcalender1 datePickerIcon"></span>-->
                                                 </div>
 
@@ -408,8 +410,46 @@
                                                 <span class="label-datepicker pull-left">To</span>
                                                 <br>
                                                 <div class="dtePickAndIcon">
-                                                    <material-datepicker (onSelect)="dateFilter('toDte')"
-                                                        [placeholder]="''"></material-datepicker>
+                                                    <material-datepicker [placeholder]="''" [(date)]="toDate"
+                                                        [accentColor]="'#9999ff'" [dateFormat]="'DD-MM-YYYY'">
+                                                    </material-datepicker>
+                                                    <!--<span class="miconcalender1 datePickerIcon"></span>-->
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2 plr0">
+                                            <button
+                                                class="primaryBg brdr-rds-15 brdr-primary-btn btn-go color-W font-13 mt15"
+                                                (click)="doFilter()">Go</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mlr0 " *ngIf="tabListArr[selectedTabIndx] == 'Upcoming Events'">
+                                <div class="col-md-6 plr0">
+                                    <div class="row mlr0">
+                                        <div class="col-md-4">
+                                            <div class="form-group datepicker-component-levReq">
+                                                <span class="label-datepicker pull-left">From</span>
+                                                <br>
+                                                <div class="dtePickAndIcon">
+                                                    <material-datepicker [placeholder]="''" [(date)]="fromDate"
+                                                        [accentColor]="'#9999ff'" [dateFormat]="'DD-MM-YYYY'">
+                                                    </material-datepicker>
+                                                    <!-- <span class="miconcalender1 datePickerIcon"></span>-->
+                                                </div>
+
+                                                <!-- <input type="text"   class="form-control dark_input"  />-->
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group datepicker-component-levReq">
+                                                <span class="label-datepicker pull-left">To</span>
+                                                <br>
+                                                <div class="dtePickAndIcon">
+                                                    <material-datepicker [placeholder]="''" [(date)]="toDate"
+                                                        [accentColor]="'#9999ff'" [dateFormat]="'DD-MM-YYYY'">
+                                                    </material-datepicker>
                                                     <!--<span class="miconcalender1 datePickerIcon"></span>-->
                                                 </div>
                                             </div>
@@ -446,11 +486,12 @@
                                     <div class="row mlr0">
                                         <div class="col-md-4">
                                             <div class="form-group  datepicker-component-levReq">
-                                                <span class="label-datepicker pull-left">From</span>
+                                                <span class="label-datepicker pull-left">Created From</span>
                                                 <br>
                                                 <div class="dtePickAndIcon">
-                                                    <material-datepicker (onSelect)="dateFilter('frmDte')"
-                                                        [placeholder]="''"></material-datepicker>
+                                                    <material-datepicker [placeholder]="''" [(date)]="fromDate"
+                                                        [accentColor]="'#9999ff'" [dateFormat]="'DD-MM-YYYY'">
+                                                    </material-datepicker>
                                                     <!-- <span class="miconcalender1 datePickerIcon"></span>-->
                                                 </div>
                                             </div>
@@ -460,8 +501,9 @@
                                                 <span class="label-datepicker pull-left">To</span>
                                                 <br>
                                                 <div class="dtePickAndIcon">
-                                                    <material-datepicker (onSelect)="dateFilter('toDte')"
-                                                        [placeholder]="''"></material-datepicker>
+                                                    <material-datepicker [placeholder]="''" [(date)]="toDate"
+                                                        [accentColor]="'#9999ff'" [dateFormat]="'DD-MM-YYYY'">
+                                                    </material-datepicker>
                                                     <!--<span class="miconcalender1 datePickerIcon"></span>-->
                                                 </div>
 
@@ -480,10 +522,16 @@
                                         <div class="col-md-4">
                                             <div class="form-group">
                                                 <span class="pr10">Status</span>
-                                                <select class="form-control" (select)="onChangeValue()">
-                                                    <option>All</option>
-                                                    <option>Approved</option>
-                                                    <option>Pending</option>
+                                                <select class="form-control" (ngModel)="selectedFilter"
+                                                    (change)="onFilterSelect($event.target.value)">
+                                                    <option value="false" [selected]="selectedFilter=='false'">All
+                                                    </option>
+                                                    <option value="Approved" [selected]="selectedFilter=='Approved'">
+                                                        Approved
+                                                    </option>
+                                                    <option value="Pending" [selected]="selectedFilter=='Pending'">
+                                                        Pending
+                                                    </option>
                                                 </select>
                                             </div>
                                         </div>
@@ -533,14 +581,14 @@
                             </div>
                         </div>
                         <div class="col-md-12 tab-content plr0">
-                            <div *ngIf="!drawAgain" class="rightloader-position">
-                                <span>Loading...</span>
-                                <div class="rightloader"></div>
+                            <div *ngIf="!drawAgain">
+                                <div class="rightloader rightloader-position"></div>
                             </div>
-                            <ngx-datatable *ngIf="drawAgain" class="material" [columnMode]="'force'" [headerHeight]="50"
-                                [footerHeight]="50" [rowHeight]="'auto'" [rows]="rows" [externalPaging]="true"
-                                [count]="totalCount" [limit]="filterQuery.limit" [loadingIndicator]="loading"
-                                (page)='getMoreRecords($event)'>
+                            <ngx-datatable *ngIf="drawAgain" class="material expandable" [columnMode]="'force'"
+                                [headerHeight]="50" [footerHeight]="0" [rowHeight]="'auto'" [rows]="rows"
+                                [externalPaging]="true" [count]="totalCount" [limit]="filterQuery.limit"
+                                (page)='getMoreRecords($event)'
+                                style="height: 300px; overflow: auto; overflow-x: hidden;">
 
                                 <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100"
                                     *ngFor="let list of columnList" [resizeable]="false"
@@ -558,7 +606,7 @@
                                     </ng-template>
 
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                                        *ngIf="list.key != 'deleteAction' &&  list.key != 'status'">
+                                        *ngIf="list.key != 'deleteAction' &&  list.key != 'status' && list.key != 'action'">
                                         <div class="{{row[list.key]}}">
                                             <span *ngIf="list.key == 'id'">
                                                 <span *ngIf="toEnableEditLink.indexOf(this.selectedTabIndx) == -1">
@@ -571,14 +619,16 @@
                                             </span>
                                             <span *ngIf="list.key != 'id'">
                                                 <span *ngIf="list.key == 'from' || list.key == 'to' ">
-                                                    {{row[list.key] | date:'dd/MM/yyyy, hh:mm a'}}
+                                                    {{row[list.key] | date: 'dd MMM y'}}
                                                 </span>
                                                 <span
+                                                    *ngIf="list?.key == 'createdAt'">{{row.createdAt|date:'dd MMM y hh:mm a'}}</span>
+                                                <!-- <span
                                                     *ngIf="(list.key == 'type') && (list.key != 'from' && list.key != 'to') && row[list.key]">
                                                     {{row[list.key][0]?.name}}
-                                                </span>
+                                                </span> -->
                                                 <span
-                                                    *ngIf="list.key != 'type' && list.key != 'from' && list.key != 'to' ">
+                                                    *ngIf="list.key != 'from' && list.key != 'to' && list?.key != 'createdAt'">
                                                     {{row[list.key]}}
                                                 </span>
                                             </span>
@@ -588,6 +638,12 @@
                                         *ngIf="list.key == 'status'">
                                         <div class="status-clr {{row[list.key]}}">
                                             {{row[list.key]}}
+                                        </div>
+                                    </ng-template>
+                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                                        *ngIf="list?.key == 'action'">
+                                        <div>
+                                            <button (click)="viewMore(row)" class="view_more_btn">View request</button>
                                         </div>
                                     </ng-template>
 
