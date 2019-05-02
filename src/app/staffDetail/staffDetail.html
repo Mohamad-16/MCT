@@ -32,8 +32,10 @@
                         <li *ngIf="staffDetail.isDeactivaeReq">
                             <button class="btn-deActivation font-13 ">Deactivation Request</button>
                         </li>
-                        <li class="resetPass cursorPt" (click)="resetPass()">
-                            Reset Password
+                        <li class="resetPass cursorPt">
+                            <confirmDelete (emitFun)="resetPass()">
+                                Reset Password
+                            </confirmDelete>
                         </li>
                         <li *ngIf="!staffDetail.isRegisterd">
                             <confirmDelete (emitFun)="changeStatusFalse($event)">
@@ -597,7 +599,7 @@
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
                                         *ngIf="list?.key == 'deleteAction'">
                                         <div class="dlteIcon" aria-hidden="true">
-                                            <confirmDelete (emitFun)="deleteStaffFromTeam($event, [row])"
+                                            <confirmDelete (emitFun)="deleteStaffFromTeam(row)"
                                                 [arrIndex]="row['setindex']">
                                                 <span class="micondelete"></span>
                                             </confirmDelete>
