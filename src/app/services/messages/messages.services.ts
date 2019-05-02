@@ -5,6 +5,7 @@ export const MESSAGES = {
         "ERR3": "Password is mandatory.",
         "ERR4": "Type is mandatory.",
         "ERR5": "Name is mandatory.",
+        "Subcategory": "Add atlease one Sub Category",
         "ERR6": "Number is mandatory.",
         "ERR7": "Number is not valid.",
         "ERR8": "Invalid credentials.",
@@ -57,6 +58,13 @@ export const MESSAGES = {
         "CONFIRM_PWD": "Confirm Password is Mandatory",
         "MISMATCH_PWD": "Password din't match",
         "InvalidPwd": "Password does not match our requirement",
-        "Floor_required": "Atlease one floor should be added"
+        "Floor_required": "Atleast one floor should be added",
+
+        "clubName": "Club name is required",
+        "clubABN": "ABN is required",
+        "clubContact": "Contact is required",
+        "clubWebsite": "Website is required",
+        "clubAddress": "Club address is required",
+        "clubPrivacy": "The Code of Conduct is required"
     }
 }
