@@ -533,7 +533,7 @@
                     <ngx-datatable #myTable class="material" [rows]="rows" [columnMode]="'force'" [headerHeight]="50"
                         [footerHeight]="50" [rowHeight]="'auto'" [limit]="10" [selected]="selected"
                         [selectionType]="'checkbox'" [offset]="currentPage" (select)='onSelect($event)'
-                        (activate)="onActivate($event)" (page)="onChange($event)">
+                        (page)="onChange($event)">
                         <ngx-datatable-row-detail [rowHeight]="'auto'" #myDetailRow (toggle)="onDetailToggle($event)">
                             <ng-template let-row="row" let-expanded="expanded" ngx-datatable-row-detail-template>
                                 <div class="width-75p ml7p">
@@ -710,8 +710,8 @@
                                     [pagerRightArrowIcon]="'fa fa-angle-right'"
                                     [pagerPreviousIcon]="'fa fa-step-backward'" [pagerNextIcon]="'fa fa-step-forward'"
                                     [page]="curPage" [size]="pageSize" [count]="totalCount" [hidden]="false"
-                                    (change)="myTable.onFooterPage($event);onActivate($event)" (page)="onChange($event)"
-                                    [count]="totalCount" (activate)="onActivate($event)" *ngIf="totalCount > 10">
+                                    (change)="myTable.onFooterPage($event)" (page)="onChange($event)"
+                                    [count]="totalCount" *ngIf="totalCount > 10">
                                 </datatable-pager>
                             </ng-template>
                         </ngx-datatable-footer>
@@ -722,7 +722,7 @@
                     <ngx-datatable #myTable class="material" [rows]="rows" [columnMode]="'force'" [headerHeight]="50"
                         [footerHeight]="50" [externalPaging]="true" [rowHeight]="'auto'" [limit]="10"
                         [selected]="selected" [selectionType]="'checkbox'" [offset]="currentPage"
-                        (select)='onSelect($event)' (activate)="onActivate($event)" (page)="onChange($event)"
+                        (select)='onSelect($event)' (page)="onChange($event)"
                         [count]="totalCount">
 
                         <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 200"
@@ -829,8 +829,8 @@
                                     [pagerRightArrowIcon]="'fa fa-angle-right'"
                                     [pagerPreviousIcon]="'fa fa-step-backward'" [pagerNextIcon]="'fa fa-step-forward'"
                                     [page]="curPage" [size]="pageSize" [count]="totalCount" [hidden]="false"
-                                    (change)="myTable.onFooterPage($event);onActivate($event)" (page)="onChange($event)"
-                                    (activate)="onActivate($event)" *ngIf="totalCount > 10">
+                                    (change)="myTable.onFooterPage($event)" (page)="onChange($event)"
+                                    *ngIf="totalCount > 10">
                                 </datatable-pager>
                             </ng-template>
                         </ngx-datatable-footer>

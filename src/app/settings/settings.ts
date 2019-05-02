@@ -758,6 +758,7 @@ export class SettingComponent {
                         i++;
                     }
                     this.totalCount = this.rows.length;
+                    this.onActivate({ page: this.filterQuery.pagination.page + 1 })
                 } else {
                     console.log('data', data, this.filterQuery.pagination)
                     let i = this.filterQuery.pagination.index + 1;
@@ -1939,20 +1940,24 @@ export class SettingComponent {
     }
 
     onActivate(event) {
-        console.log('Activate Event', event, this.rows);
-        if (event.page) {
-            this.rowsNumber = 0;
-            this.offsetValue = event.page;
-            console.log(event.page);
-            if (event.page == 1 && this.totalCount >= 10) {
-                this.rowsNumber = 10;
-            } else if (event.page == 1 && this.totalCount < 10) {
-                this.rowsNumber = this.totalCount;
-            } else {
-                if ((this.totalCount - ((event.page - 1) * 10)) >= 10 || (this.totalCount - (event.page * 10)) >= 0) {
-                    this.rowsNumber = 10 * (Number(event.page))
+        console.log('Activate Event', event, event.page);
+        if (this.selectedTabIndx==0 ||  this.selectedTabIndx==1) {
+            this.rowsNumber = event.page*10>=this.totalCount? this.totalCount: event.page*10;
+        } else {
+            if (event.page) {
+                this.rowsNumber = 0;
+                this.offsetValue = event.page;
+                console.log(event.page);
+                if (event.page == 1 && this.totalCount >= 10) {
+                    this.rowsNumber = 10;
+                } else if (event.page == 1 && this.totalCount < 10) {
+                    this.rowsNumber = this.totalCount;
                 } else {
-                    this.rowsNumber = (10 * (Number(event.page) - 1)) + this.totalCount % 10;
+                    if ((this.totalCount - ((event.page - 1) * 10)) >= 10 || (this.totalCount - (event.page * 10)) >= 0) {
+                        this.rowsNumber = 10 * (Number(event.page))
+                    } else {
+                        this.rowsNumber = (10 * (Number(event.page) - 1)) + this.totalCount % 10;
+                    }
                 }
             }
         }
