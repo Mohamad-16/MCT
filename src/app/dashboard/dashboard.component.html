@@ -94,7 +94,7 @@
                                 <div class="row mlr0 brdr-rds-10 bg-fff">
                                     <div class="col-md-12 primaryBg brdr-rds-top-10 ptb12 font-16 clr-fff">Overall
                                         Statistics</div>
-                                    <div class="col-md-12 brdr-rds-btm-10 brdr-black-1">
+                                    <div class="col-md-12 brdr-rds-btm-10 brdr-black-1 dashboard-height">
                                         <div class="row">
                                             <div class="col-md-12 brdr-btm-black-1">
                                                 <ul class="li-inline mtb0 ptb10">
@@ -209,7 +209,7 @@
                                     <div class="col-md-12 primaryBg brdr-rds-top-10 ptb12 font-16 clr-fff">
                                         Club Report
                                     </div>
-                                    <div class="col-md-12 brdr-rds-btm-10 brdr-black-1">
+                                    <div class="col-md-12 brdr-rds-btm-10 brdr-black-1 dashboard-height">
                                         <div class="row">
                                             <div class="col-md-12 brdr-btm-black-1">
 
@@ -325,16 +325,21 @@
                         <div class="row mtb15">
                             <div class="col-md-6 pr0">
                                 <div class="row mlr0 brdr-rds-10 bg-fff">
-                                    <div class="col-md-12 primaryBg brdr-rds-top-10 ptb12 font-16 clr-fff"
+                                    <div class="col-md-12 cursorPt primaryBg brdr-rds-top-10 ptb12 font-16 clr-fff"
                                         (click)="viewMore('Staff', '5')">
                                         Staff Leave Request
                                         <span class="pull-right font-13 cursorPt">View more</span>
                                     </div>
-                                    <div class="col-md-12 brdr-rds-btm-10 brdr-black-1">
-                                        <div *ngIf="staffLeaveListLoading"
-                                            class="col-md-12 mt15 mb15 rightloader-position-comments">
-                                            <div class="rightloader"></div>
+                                    <div *ngIf="staffLeaveListLoading" class="col-md-12">
+                                        <div class="rightloader-position-dashboard rightloader"></div>
+                                    </div>
+                                    <div *ngIf="!staffLeaveListLoading && data_dashboard.leaveReq.length == 0"
+                                        class="col-md-12">
+                                        <div class="rightloader-position-dashboard centerText font-18">No Data Available
                                         </div>
+                                    </div>
+                                    <div *ngIf="!staffLeaveListLoading && data_dashboard.leaveReq.length > 0"
+                                        class="col-md-12 brdr-rds-btm-10 brdr-black-1 dashboard-height">
                                         <div class="row">
                                             <div class="col-md-12 pad10 brdr-btm-black-1 brdr-0-lastChild"
                                                 *ngFor="let list of data_dashboard.leaveReq; let setindex = index">
@@ -370,14 +375,12 @@
                             <div class="col-md-6">
                                 <div class="row mlr0 brdr-rds-10 bg-fff">
                                     <div class="col-md-12 primaryBg brdr-rds-top-10 ptb12 font-16 clr-fff">
-                                        <span>
-                                            User Pending Approval
-                                        </span>
+                                        User Pending Approval
                                         <!-- <span class="pull-right font-13 cursorPt">View more</span> -->
-                                        <span class="pull-right font-13 cursorPt" style="margin:0.5%;"
-                                            (click)="viewMore('Staff', null)"> View more Staff </span>
-                                        <span class="pull-right font-13 cursorPt" style="margin:0.5%;"
-                                            (click)="viewMore('athelete', null)"> View more Athletes / </span>
+                                        <span class="pull-right font-13 cursorPt" (click)="viewMore('Staff', null)">
+                                            View more Staff </span>
+                                        <span class="pull-right font-13 cursorPt" (click)="viewMore('athelete', null)">
+                                            View more Athletes / </span>
                                         <!-- <div (mouseover)="changeText=true" (mouseout)="changeText=false" >
                                             <span class="pull-right font-13 cursorPt">View more</span>
                                             <div>
@@ -388,11 +391,17 @@
                                             </div>
                                           </div> -->
                                     </div>
-                                    <div class="col-md-12 brdr-rds-btm-10 brdr-black-1">
-                                        <div *ngIf="pendingApprovalListLoading"
-                                            class="col-md-12 mt15 mb15 rightloader-position-comments">
-                                            <div class="rightloader"></div>
+                                    <div *ngIf="pendingApprovalListLoading" class="col-md-12">
+                                        <div class="rightloader-position-dashboard rightloader"></div>
+                                    </div>
+                                    <div *ngIf="!pendingApprovalListLoading && data_dashboard.pendingApproval.length == 0"
+                                        class="col-md-12">
+                                        <div class="rightloader-position-dashboard centerText font-18">No Data Available
                                         </div>
+                                    </div>
+                                    <div *ngIf="!pendingApprovalListLoading && data_dashboard.pendingApproval.length > 0"
+                                        class="col-md-12 brdr-rds-btm-10 brdr-black-1 dashboard-height">
+
                                         <div class="row">
                                             <!-- <div class="col-md-12 brdr-btm-black-1">
                                                 <ul class="li-inline ptb15-21px plr0 mtb0">
@@ -411,8 +420,7 @@
                                                 <div class="dis-table width100">
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center "
                                                         *ngIf="list.profilePicId">
-                                                        <img [src]="getImageUrl(list.profilePicId)"
-                                                            style="max-width: 100%; border-radius: 50%;"
+                                                        <img class="userImg" [src]="getImageUrl(list.profilePicId)"
                                                             onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'">
                                                     </div>
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg"
@@ -447,11 +455,16 @@
                                     <div class="col-md-12 primaryBg brdr-rds-top-10 ptb12 font-16 clr-fff">
                                         Upcoming Events
                                     </div>
-                                    <div *ngIf="upcomingEventListLoading"
-                                        class="col-md-12 mt15 mb15 rightloader-position-comments">
-                                        <div class="rightloader"></div>
+                                    <div *ngIf="upcomingEventListLoading" class="col-md-12">
+                                        <div class="rightloader-position-dashboard rightloader"></div>
                                     </div>
-                                    <div *ngIf="!upcomingEventListLoading" class="col-md-12 events">
+                                    <div *ngIf="!upcomingEventListLoading && data_dashboard.events.length == 0"
+                                        class="col-md-12">
+                                        <div class="rightloader-position-dashboard centerText font-18">No Data Available
+                                        </div>
+                                    </div>
+                                    <div *ngIf="!upcomingEventListLoading && data_dashboard.events.length > 0"
+                                        class="col-md-12 events">
 
                                         <div class="row brdr-black-1  pt10" *ngFor="let item of data_dashboard.events">
                                             <div class="col-md-12 " style="min-height: 55px;">
@@ -484,7 +497,16 @@
                                     <div class="col-md-12 primaryBg brdr-rds-top-10 ptb12 font-16 clr-fff">
                                         Deactivation Request
                                     </div>
-                                    <div class="col-md-12 brdr-rds-btm-10 brdr-black-1">
+                                    <div *ngIf="deactivateListLoading" class="col-md-12">
+                                        <div class="rightloader-position-dashboard rightloader"></div>
+                                    </div>
+                                    <div *ngIf="!deactivateListLoading && data_dashboard.deactiveReq.length == 0"
+                                        class="col-md-12">
+                                        <div class="rightloader-position-dashboard centerText font-18">No Data Available
+                                        </div>
+                                    </div>
+                                    <div *ngIf="!deactivateListLoading && data_dashboard.deactiveReq.length > 0"
+                                        class="col-md-12 brdr-rds-btm-10 brdr-black-1 dashboard-height">
                                         <div class="row">
                                             <div class="col-md-12 brdr-btm-black-1">
                                                 <ul class="li-inline ptb15 plr0 mtb0">

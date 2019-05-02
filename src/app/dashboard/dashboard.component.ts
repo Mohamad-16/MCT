@@ -372,6 +372,7 @@ export class DashboardComponent {
             },
             err => {
                 this.appChartLoading = false;
+                this.appChartisEmpty = true;
                 let showerror = JSON.parse(err._body);
                 this.ErrorshowService.Showerror(showerror);
             }
@@ -389,6 +390,7 @@ export class DashboardComponent {
             },
             err => {
                 this.ageChartLoading = false;
+                this.ageChartisEmpty = true;
                 let showerror = JSON.parse(err._body);
                 this.ErrorshowService.Showerror(showerror);
             }
