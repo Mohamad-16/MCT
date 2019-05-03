@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Http, Response } from '@angular/http';
-import { Observable } from 'rxjs/Rx';
+import { Observable, Subject } from 'rxjs/Rx';
 import { CommonService } from './commonService'
 
 @Injectable()
@@ -9,21 +9,31 @@ export class SettingService {
 
     constructor(private http: Http) { }
 
+    private subject = new Subject();
+
+    refreshClubName(): void {
+        this.subject.next("Refresh Club Name");
+    }
+
+    refreshClubNameInHeader(): Observable<any> {
+        return this.subject.asObservable();
+    }
+
     getLocationList() {
-        let proObj =  JSON.parse(localStorage.getItem('profile'))
-        var respData = CommonService.authReq('web/api/settings/locations/'+proObj.tId);
+        let proObj = JSON.parse(localStorage.getItem('profile'))
+        var respData = CommonService.authReq('web/api/settings/locations/' + proObj.tId);
         return this.http.get(respData.url, { headers: respData.headers }).map(res => res.json())
     }
     getAppUserChart(data) {
         var respData = CommonService.authReq('web/api/dashboard/appuser_chart');
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
     }
-    getAthletAgeChart(data){
+    getAthletAgeChart(data) {
         var respData = CommonService.authReq('web/api/dashboard/athlete_age_wise_chart');
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
 
     }
-    getAthletAbsentList(data){
+    getAthletAbsentList(data) {
         var respData = CommonService.authReq('mobile/api/user/athlet/absent_request/list');
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
 
@@ -33,18 +43,18 @@ export class SettingService {
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
 
     }
-    getDocumentList(obj){
+    getDocumentList(obj) {
         obj["sort"] = ["+fileName"];
         var respData = CommonService.authReq('web/api/settings/documents/list');
-        return this.http.post(respData.url,obj, { headers: respData.headers }).map(res => res.json())
+        return this.http.post(respData.url, obj, { headers: respData.headers }).map(res => res.json())
     }
-    getLinksList(obj){
+    getLinksList(obj) {
         var respData = CommonService.authReq('web/api/settings/links/list');
-        return this.http.post(respData.url,obj, { headers: respData.headers }).map(res => res.json())
+        return this.http.post(respData.url, obj, { headers: respData.headers }).map(res => res.json())
     }
     createLink(data) {
         var respData = CommonService.authReq('web/api/settings/links');
-        return this.http.post(respData.url, data, {headers: respData.headers}).map(res => res.json());
+        return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json());
     }
     createDocument(data) {
         var respData = CommonService.authReq('web/api/settings/documents');
@@ -63,20 +73,20 @@ export class SettingService {
         return this.http.put(respData.url, data, { headers: respData.headers }).map(res => res.json())
     }
     pollClose(data) {
-        var respData = CommonService.authReq('api/polls/close/'+data);
-        return this.http.put(respData.url,{}, { headers: respData.headers }).map(res => res.json())
+        var respData = CommonService.authReq('api/polls/close/' + data);
+        return this.http.put(respData.url, {}, { headers: respData.headers }).map(res => res.json())
     }
-    createPoll(data){
+    createPoll(data) {
         var respData = CommonService.authReq('api/polls');
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
     }
-    getAvgcount(data){
+    getAvgcount(data) {
         var respData = CommonService.authReq('web/api/dashboard/avg_athlete_in_class');
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
 
     }
     pollDelete(data) {
-        var respData = CommonService.authReq('api/polls/'+data);
+        var respData = CommonService.authReq('api/polls/' + data);
         return this.http.delete(respData.url, { headers: respData.headers }).map(res => res.json())
     }
     updateMusicData(data) {
@@ -114,77 +124,77 @@ export class SettingService {
         return this.http.put(respData.url, data, { headers: respData.headers }).map(res => res.json())
 
     }
-    saveFile(fileDatas:File[]) {
-        console.log('file datas',fileDatas);
+    saveFile(fileDatas: File[]) {
+        console.log('file datas', fileDatas);
         var respData = CommonService.uploadReq('file');
         var formData: any = new FormData();
         formData.append("file", fileDatas, fileDatas['name']);
-        return this.http.post(respData.url+'?docType=USER', formData, { headers: respData.headers }).map(res => res.json())
-    }   
-    saveFilebasic(fileDatas:File[]) {
-        console.log('file datas',fileDatas);
+        return this.http.post(respData.url + '?docType=USER', formData, { headers: respData.headers }).map(res => res.json())
+    }
+    saveFilebasic(fileDatas: File[]) {
+        console.log('file datas', fileDatas);
         var respData = CommonService.uploadReqbasic('file');
         var formData: any = new FormData();
         formData.append("file", fileDatas, fileDatas['name']);
-        return this.http.post(respData.url+'?docType=USER', formData, { headers: respData.headers }).map(res => res.json())
-    }   
-    deleteSettings(reqObj,url) {
+        return this.http.post(respData.url + '?docType=USER', formData, { headers: respData.headers }).map(res => res.json())
+    }
+    deleteSettings(reqObj, url) {
         var respData = CommonService.authReq(url);
-        return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());
+        return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
     }
     getAtheletList(reqObj) {
         var respData = CommonService.authReq('web/api/user/list');
-        return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());
+        return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
     }
     getInjuryReport(reqObj) {
         var respData = CommonService.authReq('api/user/athlet/injuiry_report/list');
-        return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());
+        return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
     }
     createInjuryReport(reqObj) {
         var respData = CommonService.authReq('api/user/athlet/injuiry_report');
-        return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());
+        return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
     }
-    getAthletList(reqObj){
+    getAthletList(reqObj) {
         var respData = CommonService.authReq('mobile/api/user/athlet/absent_request/list');
-        return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());
+        return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
     }
-    getAllergiesList(reqObj){
+    getAllergiesList(reqObj) {
         var respData = CommonService.authReq('api/user/allergy/list');
-        return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());
+        return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
     }
-    getCoachList(reqObj){
+    getCoachList(reqObj) {
         var respData = CommonService.authReq('mobile/api/user/coah/absent_request/list');
-        return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());
+        return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
     }
     approveorreject(reqObj) {
         var respData = CommonService.authReq('web/api/user/approve_or_reject');
-        return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());
+        return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
     }
     getDashCountList(reqObj) {
         var respData = CommonService.authReq('web/api/dashboard/counts');
-        return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());
+        return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
 
     }
     getFeedList(reqObj) {
         var respData = CommonService.authReq('api/feed/list');
-        return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());
+        return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
     }
     getPollList(reqObj) {
         var respData = CommonService.authReq('api/polls/list');
-        return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());
+        return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
     }
     getCommentList(id) {
-        var respData = CommonService.authReq('api/feed/comment/'+id);
+        var respData = CommonService.authReq('api/feed/comment/' + id);
         return this.http.get(respData.url, { headers: respData.headers }).map(res => res.json())
-    }   
+    }
     addComment(reqObj) {
         var respData = CommonService.authReq('api/feed/comment');
-        return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());
+        return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
     }
     saveFeed(reqObj) {
         var respData = CommonService.authReq('api/feed');
-        return this.http.post(respData.url,reqObj,{ headers:respData.headers}).map(res => res.json());
+        return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
 
     }
-   
+
 }

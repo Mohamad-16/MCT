@@ -580,6 +580,10 @@ export class SettingComponent {
                         this.totalCount = data.result.pageInfo[0].count;
                         this.rowCount = data.result.pageInfo[0].count;
                         this.rowsNumber = data.result.pageInfo[0].count > 10 ? 10 : data.result.data.length;
+                    } else {
+                        this.totalCount = 0;
+                        this.rowCount = 0;
+                        this.rowsNumber = 0;
                     }
                     cb(data.result.data);
                 },
@@ -593,6 +597,10 @@ export class SettingComponent {
                         this.totalCount = data.result.pageInfo[0].count;
                         this.rowCount = data.result.pageInfo[0].count;
                         this.rowsNumber = data.result.pageInfo[0].count > 10 ? 10 : data.result.data.length;
+                    } else {
+                        this.totalCount = 0;
+                        this.rowCount = 0;
+                        this.rowsNumber = 0;
                     }
                     cb(data.result.data);
                 },
@@ -605,6 +613,10 @@ export class SettingComponent {
                         this.totalCount = data.result.pageInfo[0].count;
                         this.rowCount = data.result.pageInfo[0].count;
                         this.rowsNumber = data.result.pageInfo[0].count > 10 ? 10 : data.result.data.length;
+                    } else {
+                        this.totalCount = 0;
+                        this.rowCount = 0;
+                        this.rowsNumber = 0;
                     }
                     cb(data.result.data);
                 },
@@ -758,6 +770,7 @@ export class SettingComponent {
                         i++;
                     }
                     this.totalCount = this.rows.length;
+                    this.onActivate({ page: this.filterQuery.pagination.page + 1 })
                 } else {
                     console.log('data', data, this.filterQuery.pagination)
                     let i = this.filterQuery.pagination.index + 1;
@@ -910,6 +923,7 @@ export class SettingComponent {
                     row.subCategories.splice(indx, 1);
                     this.rows[event - 1] = row;
                     this.ErrorshowService.showRespMesg(data);
+                    this.onChangeTab();
                 }
                 if (data.statusCode == 207) {
                     this.onChangeTab();
@@ -1004,6 +1018,7 @@ export class SettingComponent {
             data => {
                 this.ErrorshowService.showRespMesg(data);
                 this.rows = [];
+                this.onChangeTab();
             },
             err => {
                 let showerror = JSON.parse(err._body);
@@ -1884,6 +1899,8 @@ export class SettingComponent {
                 data => {
                     this.showLoader = false;
                     if (data.statusCode == 200) {
+                        localStorage.setItem('clubName', this.clubInfo.clubName)
+                        this.SettingService.refreshClubName();
                         this.ErrorshowService.showRespMesg(data);
                     }
                     if (data.statusCode == 207) {
@@ -1939,20 +1956,24 @@ export class SettingComponent {
     }
 
     onActivate(event) {
-        console.log('Activate Event', event, this.rows);
-        if (event.page) {
-            this.rowsNumber = 0;
-            this.offsetValue = event.page;
-            console.log(event.page);
-            if (event.page == 1 && this.totalCount >= 10) {
-                this.rowsNumber = 10;
-            } else if (event.page == 1 && this.totalCount < 10) {
-                this.rowsNumber = this.totalCount;
-            } else {
-                if ((this.totalCount - ((event.page - 1) * 10)) >= 10 || (this.totalCount - (event.page * 10)) >= 0) {
-                    this.rowsNumber = 10 * (Number(event.page))
+        console.log('Activate Event', event, event.page);
+        if (this.selectedTabIndx == 0 || this.selectedTabIndx == 1) {
+            this.rowsNumber = event.page * 10 >= this.totalCount ? this.totalCount : event.page * 10;
+        } else {
+            if (event.page) {
+                this.rowsNumber = 0;
+                this.offsetValue = event.page;
+                console.log(event.page);
+                if (event.page == 1 && this.totalCount >= 10) {
+                    this.rowsNumber = 10;
+                } else if (event.page == 1 && this.totalCount < 10) {
+                    this.rowsNumber = this.totalCount;
                 } else {
-                    this.rowsNumber = (10 * (Number(event.page) - 1)) + this.totalCount % 10;
+                    if ((this.totalCount - ((event.page - 1) * 10)) >= 10 || (this.totalCount - (event.page * 10)) >= 0) {
+                        this.rowsNumber = 10 * (Number(event.page))
+                    } else {
+                        this.rowsNumber = (10 * (Number(event.page) - 1)) + this.totalCount % 10;
+                    }
                 }
             }
         }

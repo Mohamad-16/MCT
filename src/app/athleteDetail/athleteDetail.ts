@@ -18,6 +18,7 @@ import { AthleteService } from '../services/athleteService';
 import { CalenderService } from '../services/calenderService';
 import * as _ from 'underscore';
 import * as moment from 'moment';
+import { loginService } from '../services/login.service';
 
 @Component({
     selector: 'atheleteDetail',
@@ -74,7 +75,7 @@ export class AthleteDetailComponent {
     fromDate: any;
     toDate: any;
 
-    constructor(private CalenderService: CalenderService, public FileServices: FileServices, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private AthleteService: AthleteService) {
+    constructor(public loginService: loginService, private CalenderService: CalenderService, public FileServices: FileServices, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private AthleteService: AthleteService) {
         //window.scrollTo(0,0);
         this.route.params.subscribe(params =>
             this.param = params.id);
@@ -380,12 +381,42 @@ export class AthleteDetailComponent {
     }
 
     getInitialData() {
-        this.getAtheleteDetail();
-        this.athleteDetailTabChange();
+        this.getAthletData(this.param.athleteId);
     }
 
-    getAtheleteDetail() {
-        let athleteDetail = JSON.parse(localStorage.getItem('currentData'));
+    getAthletData(id): void {
+        this.listLoader = true;
+
+        let reqObj = {
+            "sort": [
+                "+firstName"
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 10,
+                "index": 0
+            },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": []
+            }
+        };
+        reqObj.filters.valueFilters.push({
+            "key": "_id",
+            "value": id
+        });
+        this.SettingService.getAtheletList(reqObj).subscribe(res => {
+            if (res && res.result && res.result.data && res.result.data[0]) {
+                this.getAtheleteDetail(res.result.data[0]);
+            }
+        }, err => {
+            this.listLoader = false
+            this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+        })
+    }
+
+    getAtheleteDetail(athleteDetail) {
+        // let athleteDetail = JSON.parse(localStorage.getItem('currentData'));
 
         this.athleteDetail = {
             "_id": athleteDetail._id,
@@ -434,6 +465,8 @@ export class AthleteDetailComponent {
 
         this.dte_dob = new Date(this.athleteDetail.dob);
         this.getImageUrl(athleteDetail.profilePicId);
+        this.listLoader = false
+        this.athleteDetailTabChange();
     }
     getImageUrl(id) {
         this.imgKeyValue = this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
@@ -545,7 +578,7 @@ export class AthleteDetailComponent {
                 } else {
                     for (let i = start; i < end; i++) {
                         if (data[i]) {
-                            data[i]['setindex'] = rows.length;
+                            data[i]['setindex'] = rows.length+1;
                             if (this.selectedTabIndx == 4 || this.selectedTabIndx == 2) {
                                 if (data[i].type) {
                                     data[i].type = data[i].type[0] ? data[i].type[0].name : '';
@@ -1045,24 +1078,23 @@ export class AthleteDetailComponent {
 
         //previously selected teams should not be sent to server
         let filteredTeams = res.selectedTeams.filter(sEachTeam => this.rows.findIndex(row => row._id == sEachTeam._id) == -1);
-        //console.log('this.rows', this.rows, filteredTeams);
         this.rows = [];
         this.totalCount = this.rows.length;
         this.alreadySelectedTeam = this.rows;
         this.drawAgain = false;
 
         var promises = [];
+
         //add athlete to newly selected teams
-        console.log('selectedTeams', filteredTeams);
         for (const team of filteredTeams) {
             let reqObj = {
                 "teamId": team._id,
                 "athletsIds": [
                     this.athleteDetail._id
-                ]
+                ],
+                "teamName": team.name
             }
             promises.push(this.addAthleteToTeams(reqObj));
-            //await this.addAthleteToTeams(reqObj);
         }
 
         //remove athlete from disselected teams
@@ -1075,7 +1107,6 @@ export class AthleteDetailComponent {
                 ]
             }
             promises.push(this.deleteAthleteFromTeams(reqObj));
-            //await this.deleteAthleteFromTeams(reqObj);
         }
         await Promise.all(promises);
         var init = {
@@ -1084,20 +1115,6 @@ export class AthleteDetailComponent {
         this.getMoreRecords(init)
     }
 
-    async deleteAthleteFromTeam(teamToRemove) {
-        this.drawAgain = false;
-        let reqObj = {
-            "teamId": teamToRemove._id,
-            "athletsIds": [
-                this.athleteDetail._id
-            ]
-        }
-        await this.deleteAthleteFromTeams(reqObj);
-        var init = {
-            offset: 0
-        };
-        this.getMoreRecords(init)
-    }
     //add athlete to selected teams
     addAthleteToTeams(reqObj) {
         return new Promise((resolve, reject) => {
@@ -1106,8 +1123,15 @@ export class AthleteDetailComponent {
                     resolve();
                     console.log("Athlete added to team");
                 }, err => {
-                    reject(JSON.parse(err._body));
-                    this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                    resolve(JSON.parse(err._body));
+                    var errorBody = JSON.parse(err._body);
+                    var errorMessage = (errorBody.error && errorBody.error.message) ? errorBody.error.message : errorBody.statusMessage;
+                    if (errorMessage.includes("maximum number of athlets reached for this team")) {
+                        if (errorBody.error) {
+                            errorBody.error.message = "Maximum number of Athletes reached for the team  \"" + reqObj.teamName + "\". Cannot add this user to the team."
+                        }
+                    }
+                    this.ErrorshowService.showRespMesg(errorBody);
                 })
             }
             catch (e) {
@@ -1134,6 +1158,21 @@ export class AthleteDetailComponent {
         });
     }
 
+    async deleteAthleteFromTeam(teamToRemove) {
+        this.drawAgain = false;
+        let reqObj = {
+            "teamId": teamToRemove._id,
+            "athletsIds": [
+                this.athleteDetail._id
+            ]
+        }
+        await this.deleteAthleteFromTeams(reqObj);
+        var init = {
+            offset: 0
+        };
+        this.getMoreRecords(init)
+    }
+
     viewMore(data) {
         //console.log(obj);
         //this.setValueDialogue = {};
@@ -1144,9 +1183,21 @@ export class AthleteDetailComponent {
 
 
     resetPass() {
-        this.snackBar.open('Password has been successfully sent to registered Email ID', '', {
-            duration: 3000
-        });
+        let requestObject = {
+            "email": this.athleteDetail.email
+        }
+        this.loginService.forgotPassword(requestObject).subscribe(
+            data => {
+                if (data.statusCode == '200') {
+                    this.snackBar.open('Password has been successfully sent to the registered Email ID', '', {
+                        duration: 3000
+                    });
+                }
+            },
+            err => {
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+            },
+        );
     }
 
 

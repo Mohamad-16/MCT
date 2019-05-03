@@ -100,20 +100,20 @@ export class InjuryReportComponent {
     }
 
     getAthletData(id): void {
-        let reqObj = this.reqFilters;
-        reqObj.filters.valueFilters.push({
-            "key": "_id",
-            "value": id
-        });
-        this.SettingService.getAtheletList(reqObj).subscribe(res => {
-            if (res && res.result && res.result.data && res.result.data[0]) {
-                localStorage.setItem('currentData', JSON.stringify(res.result.data[0]));
-                let url = '/atheleteDetail/' + id + '/approved'
-                this.router.navigate([url]);
-            }
-        }, err => {
+        // let reqObj = this.reqFilters;
+        // reqObj.filters.valueFilters.push({
+        //     "key": "_id",
+        //     "value": id
+        // });
+        // this.SettingService.getAtheletList(reqObj).subscribe(res => {
+        //     if (res && res.result && res.result.data && res.result.data[0]) {
+        // localStorage.setItem('currentData', JSON.stringify(res.result.data[0]));
+        let url = '/atheleteDetail/' + id + '/approved'
+        this.router.navigate([url]);
+        //     }
+        // }, err => {
 
-        })
+        // })
     }
 
     viewAthleteProfile(): void {

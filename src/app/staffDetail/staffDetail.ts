@@ -18,6 +18,7 @@ import { environment } from '../../environments/environment';
 import * as moment from 'moment';
 import { AthleteService } from '../services/athleteService';
 import { CalenderService } from '../services/calenderService';
+import { loginService } from '../services/login.service';
 
 
 @Component({
@@ -74,7 +75,7 @@ export class StaffDetailComponent {
     dateFilterApplied: boolean;
     fromDate: any;
     toDate: any;
-    constructor(private CalenderService: CalenderService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private SettingService: SettingService, private toastr: ToastsManager, private staffService: StaffService, private ErrorshowService: ErrorshowService, private AthleteService: AthleteService) {
+    constructor(public loginService: loginService, private CalenderService: CalenderService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private SettingService: SettingService, private toastr: ToastsManager, private staffService: StaffService, private ErrorshowService: ErrorshowService, private AthleteService: AthleteService) {
         this.errorMap = new MapService();
 
     }
@@ -263,13 +264,43 @@ export class StaffDetailComponent {
     }
 
     getInitialData() {
-        this.getStaffDetail();
-        this.staffDetailTabChange();
+        this.getAthletData(this.param.athleteId);
     }
 
-    getStaffDetail() {
-        let staffDet = JSON.parse(localStorage.getItem('currentData'));
-        console.log('staffDet', staffDet);
+    getAthletData(id): void {
+        this.listLoader = true;
+
+        let reqObj = {
+            "sort": [
+                "+firstName"
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 10,
+                "index": 0
+            },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": []
+            }
+        };
+        reqObj.filters.valueFilters.push({
+            "key": "_id",
+            "value": id
+        });
+        this.SettingService.getAtheletList(reqObj).subscribe(res => {
+            if (res && res.result && res.result.data && res.result.data[0]) {
+                this.getStaffDetail(res.result.data[0]);
+            }
+        }, err => {
+            this.listLoader = false
+            this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+        })
+    }
+
+    getStaffDetail(staffDet) {
+        // let staffDet = JSON.parse(localStorage.getItem('currentData'));
+        // console.log('staffDet', staffDet, this.param);
 
         this.staffDetail = {
             "_id": staffDet._id,
@@ -314,6 +345,8 @@ export class StaffDetailComponent {
         }
 
         this.dte_dob = new Date(this.staffDetail.dob);
+        this.listLoader = false
+        this.staffDetailTabChange();
     }
 
     upadateBasicInfo(e, athlete) {
@@ -428,7 +461,7 @@ export class StaffDetailComponent {
             //  console.log('totalCount', this.totalCount);
             for (let i = start; i < end; i++) {
                 if (data[i]) {
-                    data[i]['setindex'] = rows.length;
+                    data[i]['setindex'] = rows.length+1;
                     if (this.selectedTabIndx == 1 || this.selectedTabIndx == 2) {
                         if (data[i].type) {
                             data[i].type = data[i].type[0] ? data[i].type[0].name : '';
@@ -800,79 +833,122 @@ export class StaffDetailComponent {
         });
     }
 
-    addNewTeam(res) {
-        console.log('addNewTeam', res);
-        this.drawAgain = false;
+    async addNewTeam(res) {
+
         //previously selected teams should not be sent to serve
         let filteredTeams = res.selectedTeams.filter(sEachTeam => this.rows.findIndex(row => row._id == sEachTeam._id) == -1)
         this.totalCount = res.selectedTeams.length;
-
         this.rows = [];
+        this.alreadySelectedTeam = this.rows;
+        this.drawAgain = false;
 
-        for (let i = 0; i < res.selectedTeams.length; i++) {
-            res.selectedTeams[i]['setindex'] = this.rows.length;
-            this.rows.push(res.selectedTeams[i]);
+        var promises = [];
+
+        //add coach to newly selected teams
+        for (const team of filteredTeams) {
+            let reqObj = {
+                "teamId": team._id,
+                "coachesIds": [
+                    this.staffDetail._id
+                ],
+                "teamName": team.name
+            }
+            promises.push(this.addStaffToTeams(reqObj));
         }
 
-        this.alreadySelectedTeam = this.rows;
-        this.drawAgain = true;
-        //add athlete to newly selected teams
-        this.addStaffToTeam(filteredTeams);
-        //remove athlete from disselected teams
-        this.deleteStaffFromTeam(false, res.removedTeams);
+        //remove coach from disselected teams
+        for (const team of res.removedTeams) {
+            let reqObj = {
+                "teamId": team._id,
+                "coachesIds": [
+                    this.staffDetail._id
+                ],
+                "teamName": team.name
+            }
+            promises.push(this.deleteStaffFromTeams(reqObj));
+        }
+        await Promise.all(promises);
+        var init = {
+            offset: 0
+        };
+        this.getMoreRecords(init)
     }
 
     //add staff to selected teams
-    addStaffToTeam(selectedTeams) {
-        selectedTeams.forEach((team, index) => {
-            let reqObj = {
-                "teamId": team._id,
-                "coachesIds": [
-                    this.staffDetail._id
-                ]
+    addStaffToTeams(reqObj) {
+        return new Promise((resolve, reject) => {
+            try {
+                this.staffService.addStaffToTeam(reqObj).subscribe(res => {
+                    resolve();
+                    console.log("Coach added to team");
+                }, err => {
+                    resolve(JSON.parse(err._body));
+                    var errorBody = JSON.parse(err._body);
+                    var errorMessage = (errorBody.error && errorBody.error.message) ? errorBody.error.message : errorBody.statusMessage;
+                    if (errorMessage.includes("maximum number of coaches reached for this team")) {
+                        if (errorBody.error) {
+                            errorBody.error.message = "Maximum number of coaches reached for the team  \"" + reqObj.teamName + "\". Cannot add this user to the team."
+                        }
+                    }
+                    this.ErrorshowService.showRespMesg(errorBody);
+                })
             }
-            this.staffService.addStaffToTeam(reqObj).subscribe(res => {
-
-            }, err => {
-                console.log('add err', err);
-
-                this.drawAgain = false;
-                this.rows.splice(this.rows.findIndex(row => row._id == team._id), 1);
-                this.totalCount = this.rows.length;
-                this.drawAgain = true;
-
-            })
+            catch (e) {
+                console.log("Coach update error " + e);
+            }
         });
     }
+
     //delete athlete from  selected teams
-    deleteStaffFromTeam(e, removedTeams) {
-        console.log('removedTeams', e, removedTeams);
-        if (typeof e == "number") {
-            this.drawAgain = false;
-        }
-        removedTeams.forEach(team => {
-            let reqObj = {
-                "teamId": team._id,
-                "coachesIds": [
-                    this.staffDetail._id
-                ]
+    deleteStaffFromTeams(reqObj) {
+        return new Promise((resolve, reject) => {
+            try {
+                this.staffService.deleteStaffFromTeam(reqObj).subscribe(res => {
+                    resolve();
+                    console.log("Coach removed to team");
+                }, err => {
+                    reject(JSON.parse(err._body));
+                    this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                })
             }
-            this.staffService.deleteStaffFromTeam(reqObj).subscribe(res => {
-                if (typeof e == "number") {
-                    this.rows.splice(e, 1);
-                    console.log('rows', this.rows);
-                    this.drawAgain = true;
-                }
-            }, err => {
-                this.drawAgain = true;
-            })
-        })
+            catch (e) {
+                console.log("Coach update error " + e);
+            }
+        });
+    }
+
+    async deleteStaffFromTeam(teamToRemove) {
+        this.drawAgain = false;
+        let reqObj = {
+            "teamId": teamToRemove._id,
+            "coachesIds": [
+                this.staffDetail._id
+            ]
+        }
+        await this.deleteStaffFromTeams(reqObj);
+        var init = {
+            offset: 0
+        };
+        this.getMoreRecords(init)
     }
 
     resetPass() {
-        this.snackBar.open('Password has been successfully sent to registered Email ID', '', {
-            duration: 3000
-        });
+
+        let requestObject = {
+            "email": this.staffDetail.email
+        }
+        this.loginService.forgotPassword(requestObject).subscribe(
+            data => {
+                if (data.statusCode == '200') {
+                    this.snackBar.open('Password has been successfully sent to the registered Email ID', '', {
+                        duration: 3000
+                    });
+                }
+            },
+            err => {
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+            },
+        );
     }
 
 

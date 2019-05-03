@@ -22,6 +22,8 @@
   margin-right: 5px;
   min-width: 47px;
   text-align: center;
+  display: inline-flex;
+  margin-bottom: 4px;
   &.active {
     border: 1px solid #9999ff;
     color: #9999ff;
@@ -31,6 +33,10 @@
     color: #e3f2fd;
     background-color: #9999ff;
   }
+}
+
+.loc-list {
+  margin: 0 0 3px;
 }
 
 //.locationList

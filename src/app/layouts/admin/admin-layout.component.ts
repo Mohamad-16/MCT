@@ -87,7 +87,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     this.subscription = this.locationService.getResult().subscribe(message => {
       this.locationsModification(message)
     })
-    this.teamlistRefreshSubscription = this.TeamService.refreshChatList().subscribe( refresh => {
+    this.teamlistRefreshSubscription = this.TeamService.refreshChatList().subscribe(refresh => {
       this.getTeamList();
     })
     this.SettingService.getClubInformation().subscribe(
@@ -99,7 +99,11 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
 
       }
     )
+    this.SettingService.refreshClubNameInHeader().subscribe(refresh => {
+      this.clubName = localStorage.getItem('clubName');
+    })
   }
+
   navigateComponent(type) {
     if (type == 'password') {
       this.router.navigate(['./changePassword/', { type: 'changePassword' }]);
