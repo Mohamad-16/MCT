@@ -127,7 +127,7 @@
                                             </div>
                                         </div>
                                         <div class="row chart-overallstatic">
-                                            <div class="col-md-6 ptb15">
+                                            <div class="col-md-6 ptb15 chart-container">
                                                 <div class="row">
                                                     <div class="col-md-7 text-center">
                                                         <p class="clr-00-8 font-13">App users </p>
@@ -157,7 +157,7 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="col-md-6 ptb15">
+                                            <div class="col-md-6 ptb15 chart-container">
                                                 <div class="row">
                                                     <div class="col-md-7 text-center">
                                                         <p class="clr-00-8 font-13 ">Athlete Age </p>
@@ -244,7 +244,7 @@
                                                 </ul>
                                             </div>
                                         </div>
-                                        <div class="row chart-location">
+                                        <div class="row chart-location chart-container">
                                             <div class="col-md-12 text-center">
                                                 <p class="clr-00-8 font-13">Enrolled vs Seats left</p>
                                             </div>
@@ -335,7 +335,8 @@
                                     </div>
                                     <div *ngIf="!staffLeaveListLoading && data_dashboard.leaveReq.length == 0"
                                         class="col-md-12">
-                                        <div class="rightloader-position-dashboard centerText font-18">No Data Available
+                                        <div class="rightloader-position-dashboard centerText font-18">No Pending Staff
+                                            Leave Request
                                         </div>
                                     </div>
                                     <div *ngIf="!staffLeaveListLoading && data_dashboard.leaveReq.length > 0"
@@ -396,7 +397,8 @@
                                     </div>
                                     <div *ngIf="!pendingApprovalListLoading && data_dashboard.pendingApproval.length == 0"
                                         class="col-md-12">
-                                        <div class="rightloader-position-dashboard centerText font-18">No Data Available
+                                        <div class="rightloader-position-dashboard centerText font-18">No Pendiing
+                                            Approvals
                                         </div>
                                     </div>
                                     <div *ngIf="!pendingApprovalListLoading && data_dashboard.pendingApproval.length > 0"
@@ -460,7 +462,8 @@
                                     </div>
                                     <div *ngIf="!upcomingEventListLoading && data_dashboard.events.length == 0"
                                         class="col-md-12">
-                                        <div class="rightloader-position-dashboard centerText font-18">No Data Available
+                                        <div class="rightloader-position-dashboard centerText font-18">No Upcoming
+                                            Events
                                         </div>
                                     </div>
                                     <div *ngIf="!upcomingEventListLoading && data_dashboard.events.length > 0"
@@ -502,7 +505,8 @@
                                     </div>
                                     <div *ngIf="!deactivateListLoading && data_dashboard.deactiveReq.length == 0"
                                         class="col-md-12">
-                                        <div class="rightloader-position-dashboard centerText font-18">No Data Available
+                                        <div class="rightloader-position-dashboard centerText font-18">No Deactivation
+                                            Requests
                                         </div>
                                     </div>
                                     <div *ngIf="!deactivateListLoading && data_dashboard.deactiveReq.length > 0"
