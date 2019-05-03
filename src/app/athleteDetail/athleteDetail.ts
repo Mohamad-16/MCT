@@ -578,7 +578,7 @@ export class AthleteDetailComponent {
                 } else {
                     for (let i = start; i < end; i++) {
                         if (data[i]) {
-                            data[i]['setindex'] = rows.length;
+                            data[i]['setindex'] = rows.length+1;
                             if (this.selectedTabIndx == 4 || this.selectedTabIndx == 2) {
                                 if (data[i].type) {
                                     data[i].type = data[i].type[0] ? data[i].type[0].name : '';
