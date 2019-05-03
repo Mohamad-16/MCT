@@ -29,7 +29,7 @@ export class LoginComponent {
         status: false
     }
 
-    constructor(public SettingService:SettingService,public ErrorshowService : ErrorshowService ,public toastr: ToastsManager, vcr: ViewContainerRef, private fb: FormBuilder, private router: Router, public loginService: loginService) {
+    constructor(public SettingService: SettingService, public ErrorshowService: ErrorshowService, public toastr: ToastsManager, vcr: ViewContainerRef, private fb: FormBuilder, private router: Router, public loginService: loginService) {
         this.errorMap = new MapService();
         this.toastr.setRootViewContainerRef(vcr);
     }
@@ -74,14 +74,14 @@ export class LoginComponent {
         let uuidLength = 32;
         let uuid = '';
         for (let i = 0; i < uuidLength; i++) {
-            uuid = uuid+String.fromCharCode(97+Math.floor(Math.random() * i));
-            if (i==7 || i==15 || i==23) {
-                uuid = uuid+'-'
+            uuid = uuid + String.fromCharCode(97 + Math.floor(Math.random() * i));
+            if (i == 7 || i == 15 || i == 23) {
+                uuid = uuid + '-'
             }
         }
         return uuid;
     }
-    
+
     loginFn() {
         this.loginLoder = true;
         if (this.validateLogin(0)) {
@@ -100,17 +100,17 @@ export class LoginComponent {
             this.loginService.checkLogin(obj).subscribe(
                 data => {
                     if (data.statusCode == '200') {
-                        localStorage.setItem('authorization',data.result.jwtToken);
-                        localStorage.setItem('profile',JSON.stringify(data.result));
+                        localStorage.setItem('authorization', data.result.jwtToken);
+                        localStorage.setItem('profile', JSON.stringify(data.result));
                         this.SettingService.getClubInformation().subscribe(
-                            datas=>{
-                               localStorage.setItem('clubName',datas.result.clubName);
+                            datas => {
+                                localStorage.setItem('clubName', datas.result.clubName);
                             },
-                            err=>{
+                            err => {
 
                             }
                         )
-                        if(data.result.needToChangePassword) {
+                        if (data.result.needToChangePassword) {
                             this.router.navigate(['/changePassword']);
                         } else {
                             this.router.navigate(['/home']);
@@ -119,9 +119,9 @@ export class LoginComponent {
                     }
                 },
                 err => {
-                     console.log('error',err._body);
-                     this.loginLoder = false;
-                     this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                    console.log('error', err._body);
+                    this.loginLoder = false;
+                    this.ErrorshowService.showRespMesg(JSON.parse(err._body));
                 },
             );
         }
@@ -133,17 +133,17 @@ export class LoginComponent {
             this.pass_resetDone = true;
             let obj = {
                 "email": this.forgot.emailId
-              }
-              this.loginService.forgotPassword(obj).subscribe(
+            }
+            this.loginService.forgotPassword(obj).subscribe(
                 data => {
-                  if (data.statusCode == '200') {
-                    this.ErrorshowService.showRespMesg(data);
-                  }
+                    if (data.statusCode == '200') {
+                        this.ErrorshowService.showRespMesg(data);
+                    }
                 },
                 err => {
                     this.ErrorshowService.showRespMesg(JSON.parse(err._body));
                 },
-              );
+            );
         }
     }
 
