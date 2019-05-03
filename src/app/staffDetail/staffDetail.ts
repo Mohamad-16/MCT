@@ -264,13 +264,43 @@ export class StaffDetailComponent {
     }
 
     getInitialData() {
-        this.getStaffDetail();
-        this.staffDetailTabChange();
+        this.getAthletData(this.param.athleteId);
     }
 
-    getStaffDetail() {
-        let staffDet = JSON.parse(localStorage.getItem('currentData'));
-        console.log('staffDet', staffDet);
+    getAthletData(id): void {
+        this.listLoader = true;
+
+        let reqObj = {
+            "sort": [
+                "+firstName"
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 10,
+                "index": 0
+            },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": []
+            }
+        };
+        reqObj.filters.valueFilters.push({
+            "key": "_id",
+            "value": id
+        });
+        this.SettingService.getAtheletList(reqObj).subscribe(res => {
+            if (res && res.result && res.result.data && res.result.data[0]) {
+                this.getStaffDetail(res.result.data[0]);
+            }
+        }, err => {
+            this.listLoader = false
+            this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+        })
+    }
+
+    getStaffDetail(staffDet) {
+        // let staffDet = JSON.parse(localStorage.getItem('currentData'));
+        // console.log('staffDet', staffDet, this.param);
 
         this.staffDetail = {
             "_id": staffDet._id,
@@ -315,6 +345,8 @@ export class StaffDetailComponent {
         }
 
         this.dte_dob = new Date(this.staffDetail.dob);
+        this.listLoader = false
+        this.staffDetailTabChange();
     }
 
     upadateBasicInfo(e, athlete) {

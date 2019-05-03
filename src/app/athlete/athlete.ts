@@ -665,66 +665,33 @@ export class AthleteComponent {
         this.selected.push(...selected);
     }
     viewDetail(obj) {
-        console.log('obj', obj);
-        var url = '/atheleteDetail/' + obj._id;
-        localStorage.setItem('currentData', JSON.stringify(obj));
-
-        if (obj.isRejected) {
-            url += '/rejected';
-        }
-        else if (obj.isDeleted) {
-            url += '/inactive';
-        }
-        else if (obj.isRegisterd) {
-            url += '/approved';
+        if (this.selectedTabIndx == 6) {
+            let url = '/atheleteDetail/' + obj.athlete[0]._id + '/approved';
+            this.router.navigate([url]);
         }
         else {
-            url += '/pending';
-        }
-
-        if (this.selectedTabIndx == 4) {
-            url = '/atheleteDetail/' + obj._id + '/deReq';
-            // url += '/deReq';
-        }
-        if (this.selectedTabIndx == 5) {
-            url = '/injuryReport/athlete/' + obj._id;
-        }
-        if (this.selectedTabIndx == 7) {
-            url = '/allergyReport/athlete/' + obj._id
-        }
-        if (this.selectedTabIndx == 6) {
-            let filterQuery =
-            {
-                "sort": [
-                    "+firstName"
-                ],
-                "filters": {
-                    "type": "VALUE",
-                    "valueFilters": [
-                        {
-                            "key": "_id",
-                            "value": obj.athlete[0]._id
-                        }
-                    ]
-                },
-                "pagination": {
-                    "page": 0,
-                    "limit": 0
-                }
+            var url = '/atheleteDetail/' + obj._id;
+            if (obj.isRejected) {
+                url += '/rejected';
             }
-            this.listLoader = true;
-            this.SettingService.getAtheletList(filterQuery).subscribe(res => {
-                if (res.result.data && res.result.data[0]) {
-                    localStorage.setItem('currentData', JSON.stringify(res.result.data[0]));
-                    this.router.navigate([url]);
-                } else {
-                    this.listLoader = false;
-                }
-            }, err => {
-                this.listLoader = false;
-            })
-        } else {
-            localStorage.setItem('currentData', JSON.stringify(obj));
+            else if (obj.isDeleted) {
+                url += '/inactive';
+            }
+            else if (obj.isRegisterd) {
+                url += '/approved';
+            }
+            else {
+                url += '/pending';
+            }
+            if (this.selectedTabIndx == 4) {
+                url = '/atheleteDetail/' + obj._id + '/deReq';
+            }
+            if (this.selectedTabIndx == 5) {
+                url = '/injuryReport/athlete/' + obj._id;
+            }
+            if (this.selectedTabIndx == 7) {
+                url = '/allergyReport/athlete/' + obj._id
+            }
             this.router.navigate([url]);
         }
     }

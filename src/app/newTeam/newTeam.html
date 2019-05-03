@@ -100,7 +100,7 @@
                     </div>
                 </div>
             </div>
-            <div class="row tab-container">
+            <div class="row tab-container" *ngIf="!editLoader">
                 <md-tab-group (selectChange)="athleteDetailTabChange()" [(selectedIndex)]="selectedTabIndx">
                     <md-tab *ngFor="let tabName of tabListArr">
                         <ng-template md-tab-label>

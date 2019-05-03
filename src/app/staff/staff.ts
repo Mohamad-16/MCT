@@ -180,7 +180,7 @@ export class StaffComponent {
         this.filterQuery.pagination.page = event.offset;
 
         this.fetch((res) => {
-            
+
             let data = res.data;
             for (let i = 0; i < data.length; i++) {
                 if (data[i]) {
@@ -200,7 +200,7 @@ export class StaffComponent {
             } else {
                 this.totalCount = 0;
             }
-            
+
             this.onActivate({ page: this.filterQuery.pagination.page + 1 });
             this.listLoader = false;
         })
@@ -539,64 +539,29 @@ export class StaffComponent {
     };
 
     viewDetail(obj) {
-        console.log('obj', obj);
 
-        var url = '/staffDetail/' + obj._id;
-
-        if (obj.isRejected) {
-            url += '/rejected';
-        }
-        else if (obj.isDeleted) {
-            url += '/inactive';
-        }
-        else if (obj.isRegisterd) {
-            url += '/approved';
+        if (this.selectedTabIndx == 5) {
+            let url = '/staffDetail/' + obj.coach[0]._id + '/approved';
+            this.router.navigate([url]);
         }
         else {
-            url += '/pending';
-        }
+            var url = '/staffDetail/' + obj._id;
 
-        if (this.selectedTabIndx == 4) {
-            //  url = '/atheleteDetail/'+obj.id+'/deReq';
-            url = '/staffDetail/' + obj._id + '/deReq/';
-        }
-        // if(this.selectedTabIndx == 5){
-        //     url = '/injuryReport/staff/'+obj.id;
-        // }
-        console.log('url', url);
-        if (this.selectedTabIndx == 5) {
-            let filterQuery =
-            {
-                "sort": [
-                    "+firstName"
-                ],
-                "filters": {
-                    "type": "VALUE",
-                    "valueFilters": [
-                        {
-                            "key": "_id",
-                            "value": obj.coach[0]._id
-                        }
-                    ]
-                },
-                "pagination": {
-                    "page": 0,
-                    "limit": 0
-                }
+            if (obj.isRejected) {
+                url += '/rejected';
             }
-            this.listLoader = true;
-            this.SettingService.getAtheletList(filterQuery).subscribe(res => {
-                if (res.result.data && res.result.data[0]) {
-                    localStorage.setItem('currentData', JSON.stringify(res.result.data[0]));
-                    this.router.navigate([url]);
-                } else {
-                    this.listLoader = false;
-                }
-            }, err => {
-                this.listLoader = false;
-            })
-        } else {
-            localStorage.setItem('currentData', JSON.stringify(obj));
+            else if (obj.isDeleted) {
+                url += '/inactive';
+            }
+            else if (obj.isRegisterd) {
+                url += '/approved';
+            }
+            else {
+                url += '/pending';
+            }
+            if (this.selectedTabIndx == 4) {
+                url = '/staffDetail/' + obj._id + '/deReq/';
+            }
             this.router.navigate([url]);
         }
     }

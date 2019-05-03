@@ -452,6 +452,10 @@ export class DashboardComponent {
                     {
                         "key": "isDeleted",
                         "value": false
+                    },
+                    {
+                        "key": "isRejected",
+                        "value": false
                     }
                 ]
             }
@@ -1203,16 +1207,25 @@ export class DashboardComponent {
 
     userPendingRequest(objValue): void {
         console.log('obj', objValue);
-        var url = '/atheleteDetail/' + objValue._id;
-        localStorage.setItem('currentData', JSON.stringify(objValue));
-        if (objValue.status == 'available') {
-            //  url = '/atheleteDetail/'+obj.id+'/approved';
-            url += '/approved';
-        } else {
-            //url = '/atheleteDetail/'+obj.id+'/unapproved';
-            url += '/unapproved';
+        // var url = '/atheleteDetail/' + objValue._id;
+        // localStorage.setItem('currentData', JSON.stringify(objValue));
+        // if (objValue.status == 'available') {
+        //     //  url = '/atheleteDetail/'+obj.id+'/approved';
+        //     url += '/approved';
+        // } else {
+        //     //url = '/atheleteDetail/'+obj.id+'/unapproved';
+        //     url += '/unapproved';
+        // }
+
+        if (objValue.scopes[0] == 'COACH') {
+            let url = '/staffDetail/' + objValue._id + '/pending';
+            this.router.navigate([url]);
         }
-        this.router.navigate(([url]));
+        else {
+            let url = '/atheleteDetail/' + objValue._id + '/pending';
+            this.router.navigate(([url]));
+        }
+
     }
 
     viewAbsenceRequest(data) {

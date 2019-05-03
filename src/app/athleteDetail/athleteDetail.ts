@@ -381,12 +381,42 @@ export class AthleteDetailComponent {
     }
 
     getInitialData() {
-        this.getAtheleteDetail();
-        this.athleteDetailTabChange();
+        this.getAthletData(this.param.athleteId);
     }
 
-    getAtheleteDetail() {
-        let athleteDetail = JSON.parse(localStorage.getItem('currentData'));
+    getAthletData(id): void {
+        this.listLoader = true;
+
+        let reqObj = {
+            "sort": [
+                "+firstName"
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 10,
+                "index": 0
+            },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": []
+            }
+        };
+        reqObj.filters.valueFilters.push({
+            "key": "_id",
+            "value": id
+        });
+        this.SettingService.getAtheletList(reqObj).subscribe(res => {
+            if (res && res.result && res.result.data && res.result.data[0]) {
+                this.getAtheleteDetail(res.result.data[0]);
+            }
+        }, err => {
+            this.listLoader = false
+            this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+        })
+    }
+
+    getAtheleteDetail(athleteDetail) {
+        // let athleteDetail = JSON.parse(localStorage.getItem('currentData'));
 
         this.athleteDetail = {
             "_id": athleteDetail._id,
@@ -435,6 +465,8 @@ export class AthleteDetailComponent {
 
         this.dte_dob = new Date(this.athleteDetail.dob);
         this.getImageUrl(athleteDetail.profilePicId);
+        this.listLoader = false
+        this.athleteDetailTabChange();
     }
     getImageUrl(id) {
         this.imgKeyValue = this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
