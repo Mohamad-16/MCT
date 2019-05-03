@@ -36,21 +36,21 @@ export class AddAthleteModel {
         }
     };
     ngOnInit() {
-        console.log('data',  this.selectedAthletes);
-        
+        console.log('data', this.selectedAthletes);
+
     }
 
     constructor(public dialog: MdDialog) {
-        console.log('dtaa3', this.selectedAthletes, this.selectedLocation);        
+        console.log('dtaa3', this.selectedAthletes, this.selectedLocation);
 
     }
 
-    openExportModel(selectedAthletes?: any, index?: any,  selectedLocation?: any) {
-        console.log('dtaa1', this.selectedAthletes, this.selectedLocation);    
+    openExportModel(selectedAthletes?: any, index?: any, selectedLocation?: any) {
+        console.log('dtaa1', this.selectedAthletes, this.selectedLocation);
         this.config.data = {
             selectedAthletes: this.selectedAthletes,
             selectedLocation: this.selectedLocation
-        }    
+        }
         this.dialogRef = this.dialog.open(AddAthleteModelDialoueComponet, this.config);
         if (this.myindex == 'new') {
             // this.data = {
@@ -98,7 +98,7 @@ export class AddAthleteModelDialoueComponet {
     filteredOptions: any;
     test: '';
     addLocFilter: any = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
-    
+
     locFilter: any = {
         "key": "prefLocationId._id",
         "value": localStorage.getItem("locationName")
@@ -112,42 +112,37 @@ export class AddAthleteModelDialoueComponet {
     constructor(public dialogRef: MdDialogRef<AddAthleteModelDialoueComponet>, private _sanitizer: DomSanitizer,
         public snackBar: MdSnackBar, public SettingService: SettingService) {
 
-            let parentData = this.dialogRef._containerInstance.dialogConfig.data; 
-            console.log('location', parentData.selectedLocation);
-           
-            if (parentData.selectedLocation && Array.isArray(parentData.selectedLocation) && parentData.selectedLocation.length>0) {
-                this.locationsFilter = [];
-                this.addLocFilter = false;
-                parentData.selectedLocation.forEach(locId => {
-                    if (locId) {
-                        this.locationsFilter.push(
-                            {
-                                "key": "prefLocationId._id",
-                                "value": locId
+        let parentData = this.dialogRef._containerInstance.dialogConfig.data;
+
+        if (parentData.selectedLocation && Array.isArray(parentData.selectedLocation) && parentData.selectedLocation.length > 0) {
+            this.locationsFilter = [];
+            this.addLocFilter = false;
+            parentData.selectedLocation.forEach(locId => {
+                if (locId) {
+                    this.locationsFilter.push(
+                        {
+                            "key": "prefLocationId._id",
+                            "value": locId
                         }
-                        );
-                    }
-                });
-            } else if(parentData.selectedLocation){
-                this.locationsFilter = [];
-                this.addLocFilter = false;
-                this.locationsFilter.push(
-                    {
-                        "key": "prefLocationId._id",
-                        "value": parentData.selectedLocation
+                    );
+                }
+            });
+        } else if (parentData.selectedLocation && parentData.selectedLocation.trim().length > 2) {
+            this.locationsFilter = [];
+            this.addLocFilter = false;
+            this.locationsFilter.push(
+                {
+                    "key": "prefLocationId._id",
+                    "value": parentData.selectedLocation
                 })
-            }
-            this.selectedAthletes = _.isArray(parentData.selectedAthletes)? parentData.selectedAthletes: [];
-            this.filteredOptions = this.myControl.valueChanges
+        }
+        this.selectedAthletes = _.isArray(parentData.selectedAthletes) ? parentData.selectedAthletes : [];
+        this.filteredOptions = this.myControl.valueChanges
             .startWith(null)
             .map(user => user && typeof user === 'object' ? user.firstName : user)
             .map(firstName => firstName ? this.filter(firstName) : this.athleteLists.slice());
-        // this.filteredOptions = this.myControl.valueChanges
-        //     .startWith(null)
-        //     .map(user => user && typeof user === 'object' ? user.firstName : user)
-        //     .map(firstName => firstName ? this.filter(firstName) : this.athleteLists.slice());            
         console.log('this.filteredOptions', this.filteredOptions);
-            
+
     }
     filter(name: string) {
         return this.athleteLists.filter((user: any) => (user.firstName + user.lastName).toLowerCase().indexOf(name.toLowerCase()) > -1);
@@ -193,14 +188,14 @@ export class AddAthleteModelDialoueComponet {
             "filters": []
         };
         this.athleteLists = [];
-        if (this.data.length==0) {
+        if (this.data.length == 0) {
             this.data = this.data.concat(this.selectedAthletes);
         }
         this.getMoreRecords({ offset: this.currentPage });
         this.oldSelectedAthletes = _.clone(this.selectedAthletes);
         this.getAthleteList();
         this.errorMap = new MapService();
-        
+
         //this.showLoader = false;
         //this.records = this.records.concat(this.selectedAthletes);
     }
@@ -217,7 +212,7 @@ export class AddAthleteModelDialoueComponet {
             this.removeAutoCompleteSource(this.tempData['_id'].toString());
             //this.selectedAthletes.push(this.tempData);
             console.log('this.data', this.data);
-            
+
             this.getMoreRecords({ offset: this.currentPage });
             this.tempData = '';
             this.autoCompSelectedval = '';
@@ -234,13 +229,8 @@ export class AddAthleteModelDialoueComponet {
     }
 
     saveFun() {
-        if (this.doValidation(0)) {     
-            console.log('this.alreadySelectedAthletes', this.oldSelectedAthletes);
-                   
-            this.emitParent.emit({selectedData: this.records, alreadySelectedData: this.oldSelectedAthletes});
-            this.dialogRef.close();
-        }
-        // this.dialogRef.close();
+        this.emitParent.emit({ selectedData: this.data, alreadySelectedData: this.oldSelectedAthletes });
+        this.dialogRef.close();
     }
 
     doValidation(vcode) {
@@ -277,7 +267,7 @@ export class AddAthleteModelDialoueComponet {
                 }
             }
             this.records = [];
-            this.totalCount = this.data.length;            
+            this.totalCount = this.data.length;
             var rec = JSON.parse(JSON.stringify(this.data));
             this.records = rec.splice(start, end);
         }
@@ -325,13 +315,13 @@ export class AddAthleteModelDialoueComponet {
         if (this.addLocFilter) {
             obj.filters.valueFilters.push(this.locFilter)
         }
-        if (this.locationsFilter && this.locationsFilter.length>0) {
+        if (this.locationsFilter && this.locationsFilter.length > 0) {
             obj.filters.valueFilters = obj.filters.valueFilters.concat(this.locationsFilter);
         }
         this.SettingService.getAtheletList(obj).subscribe(
             data => {
                 this.athleteLists = data.result.data;
-                
+
                 this.showLoader = false;
                 this.selectedAthletes.forEach(selAth => {
                     this.removeAutoCompleteSource(selAth._id)
@@ -349,15 +339,19 @@ export class AddAthleteModelDialoueComponet {
 
 
     removeAutoCompleteSource(cId) {
-        let idx = this.athleteLists.findIndex(ath => cId==ath._id);
-        this.athleteLists.splice(idx,1);
+        let idx = this.athleteLists.findIndex(ath => cId == ath._id);
+        this.athleteLists.splice(idx, 1);
     }
 
     deleteAction_list(myindx, obj) {
         console.log('myindx', myindx);
+        console.log('this.data', this.data);
+
         this.data.splice(myindx - 1, 1);
-        console.log('this.filteredOptions', this.filteredOptions);
-        
+        console.log('this.data', this.data);
+
+        // console.log('this.filteredOptions', this.filteredOptions);
+
         this.athleteLists.push(obj);
         this.getMoreRecords({ offset: this.currentPage });
         this.addAutoCompleteSourcr(obj)

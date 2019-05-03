@@ -389,15 +389,17 @@ export class Event_newComponent {
         // this.list_location = this.list_location;
     }
     addLocation(list, index) {
-        console.log('location list', list);
+        // console.log('location list', list);
         let indx = _.indexOf(this.locationIds, list.id);
-        console.log('loaction ids indx', indx);
+        // console.log('loaction ids indx', indx);
         if (indx != -1) {
             this.locationIds.splice(indx, 1);
-            this.selectedLocListArr.splice(this.selectedLocListArr.findIndex(data => data.id == list.id), 1);
-            console.log('this.list_location[index].floors', this.list_location[index].floors);
-            
-            this.list_location[index].floors.forEach(floor => this.list_floor.splice(this.list_floor.findIndex(data => data.id=floor.id), 1))
+            this.selectedLocListArr = this.selectedLocListArr.filter(id => id != list.id);
+            // console.log('this.list_location[index].floors', this.list_location[index].floors);
+            let curFloors = this.list_location[index].floors
+            curFloors.forEach(
+                floor => 
+                this.list_floor  = this.list_floor.filter(data => data.id!=floor.id))
         } else {
             this.locationIds.push(list.id);
             this.list_floor = this.list_floor.concat(this.list_location[index].floors);
@@ -405,11 +407,11 @@ export class Event_newComponent {
         }
     }
     addFloor(list) {
-        console.log('floor list', list);
+        // console.log('floor list', list,  this.floorIds);
         let indx = _.indexOf(this.floorIds, list.id);
-        console.log('floor ids indx', indx);
+        // console.log('floor ids indx', indx);
         if (indx != -1) {
-            this.floorIds.splice(indx, 1);
+            this.floorIds = this.floorIds.filter(id => id != list.id);
         } else {
             this.floorIds.push(list.id);
         }

@@ -52,6 +52,7 @@ export class AthleteComponent {
     intialEvent: any = {
         page: 1
     }
+    page: number = 1;
     addLocFilter: any = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
     locFilter: any = {
         "key": "prefLocationId._id",
@@ -281,6 +282,7 @@ export class AthleteComponent {
         let init = {
             offset: 0
         };
+        this.page=1;
         this.filterQuery = {
 
             "sort": ["+firstName"],
