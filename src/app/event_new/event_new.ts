@@ -83,16 +83,16 @@ export class Event_newComponent {
     @ViewChild(AddAthleteModel) newAthleteModel: AddAthleteModel;
     @ViewChild(AddCoachModel) newCoachModel: AddCoachModel;
     constructor(
-        public toastr: ToastsManager, 
-        public ErrorshowService: ErrorshowService, 
-        private CalenderService: CalenderService, 
-        private SettingService: SettingService, 
-        private location: Location, 
-        private router: Router, 
-        private route: ActivatedRoute, 
+        public toastr: ToastsManager,
+        public ErrorshowService: ErrorshowService,
+        private CalenderService: CalenderService,
+        private SettingService: SettingService,
+        private location: Location,
+        private router: Router,
+        private route: ActivatedRoute,
         public snackBar: MdSnackBar,
         // private newlocationModel: NewlocationModel
-        ) {
+    ) {
         //console.log(moment().format('LT') );
 
         this.editLoader = true;
@@ -156,7 +156,7 @@ export class Event_newComponent {
 
 
                     this.eventData = {
-                        coverImageId : income_data.coverImageId,
+                        coverImageId: income_data.coverImageId,
                         title: income_data.tittle,
                         type: income_data.type[0]._id,
                         // subType:  income_data.subType[0]._id,
@@ -398,8 +398,8 @@ export class Event_newComponent {
             // console.log('this.list_location[index].floors', this.list_location[index].floors);
             let curFloors = this.list_location[index].floors
             curFloors.forEach(
-                floor => 
-                this.list_floor  = this.list_floor.filter(data => data.id!=floor.id))
+                floor =>
+                    this.list_floor = this.list_floor.filter(data => data.id != floor.id))
         } else {
             this.locationIds.push(list.id);
             this.list_floor = this.list_floor.concat(this.list_location[index].floors);
@@ -537,7 +537,7 @@ export class Event_newComponent {
         this.newTeamModel.openExportModel();
     }
     accord_addLocation(e) {
-        e.stopPropagation();    
+        e.stopPropagation();
         this.newLocationModel.openExportModel();
     }
     accord_addAthlete(e) {
@@ -570,7 +570,7 @@ export class Event_newComponent {
         this.onChangeValue();
     }
 
-    addNewLocation(res) {        
+    addNewLocation(res) {
         this.eventData.athletLocations = res;
     }
 
@@ -679,8 +679,8 @@ export class Event_newComponent {
         }
     }
     checkCapacity() {
-        if(!this.selectedCapacityis){
-            if(this.eventData.capacity=="" || this.eventData.capacity == undefined) {
+        if (!this.selectedCapacityis) {
+            if (this.eventData.capacity == "" || this.eventData.capacity == undefined) {
                 return true;
             } else {
                 return false;
@@ -696,7 +696,7 @@ export class Event_newComponent {
         } else if (this.checkAddress()) {
             alert("Please Enter Addresss");
             return;
-        } else if(!this.selectedCapacityis && this.checkCapacity()) {
+        } else if (!this.selectedCapacityis && this.checkCapacity()) {
             return;
         }
         // else if(this.floorIds.length == 0) {
@@ -789,7 +789,7 @@ export class Event_newComponent {
                 reqObj['coverImageId'] = this.eventData.coverImageId;
                 reqObj['documentAttachedIds'] = this.eventData.documentAttachedIds
             }
-             
+
             if (this.setCoverImage) {
                 reqObj['coverImageId'] = await this.uploadFile(this.coverImage);
             }
@@ -804,7 +804,7 @@ export class Event_newComponent {
             // if it is an edit
             if (this.param) {
                 reqObj['eventId'] = this.eventData.eventId;
-                this.updateEvent(reqObj,newAddteam,newAddcoach,newAddathlet)
+                this.updateEvent(reqObj, newAddteam, newAddcoach, newAddathlet)
             }
             // if it is a new event 
             else {
@@ -816,8 +816,7 @@ export class Event_newComponent {
 
     uploadFile(file) {
         return new Promise((resolve, reject) => {
-            try 
-            {
+            try {
                 this.CalenderService.saveFileUser(file).subscribe(
                     data => {
                         resolve(data.fileKey);
@@ -828,7 +827,7 @@ export class Event_newComponent {
                         this.ErrorshowService.Showerror(JSON.parse(err._body));
                     }
                 )
-            } 
+            }
             catch (e) {
                 console.log("File upload error " + e);
             }
@@ -838,20 +837,19 @@ export class Event_newComponent {
 
     updateTeam(teamObj) {
         return new Promise((resolve, reject) => {
-            try 
-            {
+            try {
                 this.CalenderService.updateTeam(teamObj).subscribe(
                     data => {
                         resolve();
                         console.log("Teams updated");
                     }, error => {
-                        reject(JSON.parse(error._body));
+                        resolve(JSON.parse(error._body));
                         this.editLoader = false;
                         this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                     }
                 )
             }
-            catch(e) {
+            catch (e) {
                 console.log("Team update error " + e);
             }
         });
@@ -859,20 +857,19 @@ export class Event_newComponent {
 
     updateCoaches(coachObj) {
         return new Promise((resolve, reject) => {
-            try 
-            {
+            try {
                 this.CalenderService.updateCoach(coachObj).subscribe(
                     data => {
                         resolve();
                         console.log("Coaches updated");
                     }, error => {
-                        reject(JSON.parse(error._body));
+                        resolve(JSON.parse(error._body));
                         this.editLoader = false;
                         this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                     }
                 )
             }
-            catch(e) {
+            catch (e) {
                 console.log("Coach update error " + e);
             }
         });
@@ -880,20 +877,19 @@ export class Event_newComponent {
 
     updateAthletes(athletObj) {
         return new Promise((resolve, reject) => {
-            try 
-            {
+            try {
                 this.CalenderService.updateAthlet(athletObj).subscribe(
                     data => {
                         resolve();
                         console.log("Athletes Updated");
                     }, error => {
-                        reject(JSON.parse(error._body));
+                        resolve(JSON.parse(error._body));
                         this.editLoader = false;
                         this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                     }
                 )
             }
-            catch(e) {
+            catch (e) {
                 console.log("Athlete update error " + e);
             }
         });
@@ -901,21 +897,20 @@ export class Event_newComponent {
 
     updateEventBasicDetails(reqObj) {
         return new Promise((resolve, reject) => {
-            try 
-            {
+            try {
                 this.CalenderService.updateCalenderEvent(reqObj).subscribe(
                     data => {
                         resolve(data);
                         this.editLoader = false;
                         console.log("Event Basic Details Updated");
                     }, error => {
-                        reject(JSON.parse(error._body));
+                        resolve(JSON.parse(error._body));
                         this.editLoader = false;
                         this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                     }
                 )
             }
-            catch(e) {
+            catch (e) {
                 console.log("Athlete update error " + e);
             }
         });
@@ -923,52 +918,54 @@ export class Event_newComponent {
 
     updateDate(dateObj) {
         return new Promise((resolve, reject) => {
-            try 
-            {
+            try {
                 this.CalenderService.updateDate(dateObj).subscribe(
                     data => {
                         resolve();
                     }, error => {
                         this.editLoader = false;
-                        reject(JSON.parse(error._body));
+                        resolve(JSON.parse(error._body));
                         this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                     }
                 )
             }
-            catch(e) {
+            catch (e) {
                 console.log("Athlete update error " + e);
             }
         });
     }
 
-    async updateEvent(reqObj,newAddteam,newAddcoach,newAddathlet) {
-        
-        if (newAddteam.length !=0 || this.tempRemoveteam.length != 0) {
+    async updateEvent(reqObj, newAddteam, newAddcoach, newAddathlet) {
+
+        var promises = []
+        if (newAddteam.length != 0 || this.tempRemoveteam.length != 0) {
             let teamObj = {
                 "eventId": this.eventData.eventId,
                 "teamIdsToAdd": newAddteam,
                 "teamIdsToRemove": this.tempRemoveteam
             }
-            
-            await this.updateTeam(teamObj);
+            promises.push(this.updateTeam(teamObj))
+            //await this.updateTeam(teamObj)
         }
 
-        if (newAddcoach.length != 0 || this.tempREmoveStaf.length !=0) {
+        if (newAddcoach.length != 0 || this.tempREmoveStaf.length != 0) {
             let coachObj = {
                 "eventId": this.eventData.eventId,
                 "coachIdsToAdd": newAddcoach,
                 "coachToRemove": this.tempREmoveStaf
             }
-            await this.updateCoaches(coachObj);
+            promises.push(this.updateCoaches(coachObj))
+            //await this.updateCoaches(coachObj);
         }
 
-        if (newAddathlet.length !=0 || this.tempRemoveAthl.length != 0) {
+        if (newAddathlet.length != 0 || this.tempRemoveAthl.length != 0) {
             let athletObj = {
                 "eventId": this.eventData.eventId,
                 "athleteIdsToAdd": newAddathlet,
                 "athleteIdsToRemove": this.tempRemoveAthl
             }
-            await this.updateAthletes(athletObj);
+            promises.push(this.updateAthletes(athletObj))
+            //await this.updateAthletes(athletObj);
         }
 
         let dateObj = {
@@ -978,12 +975,16 @@ export class Event_newComponent {
             "timeTo": this.myDateTo,
             "dates": this.eventData.dateInfo.dates,
         }
-        await this.updateDate(dateObj)
+        promises.push(this.updateDate(dateObj))
+
+        await Promise.all(promises)
+        //await this.updateDate(dateObj)
         var data = await this.updateEventBasicDetails(reqObj);
         if (this.canPublish) {
             this.eventBack(data);
         } else {
             this.ErrorshowService.showRespMesg(data);
+            this.location.back();
         }
 
     }
@@ -999,8 +1000,6 @@ export class Event_newComponent {
                     } else {
                         this.ErrorshowService.showRespMesg(data);
                     }
-                    //this.eventBack(data);
-                    this.location.back();
                 }
             },
             error => {
@@ -1033,7 +1032,7 @@ export class Event_newComponent {
         this.router.navigate(['/attendanceView/' + 'E0001/' + '281117081217'])
     }
     getImageUrl(id) {
-        this.coverImg = this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER';        
+        this.coverImg = this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER';
     }
     formImageUrl(id) {
         return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
@@ -1093,7 +1092,7 @@ export class Event_newComponent {
             } else {
                 this.selectedTypeis = false;
             }
-            if(findObj['name'] =='Social Event') {
+            if (findObj['name'] == 'Social Event') {
                 this.selectedCapacityis = true;
             } else {
                 this.selectedCapacityis = false;

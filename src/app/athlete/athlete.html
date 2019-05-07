@@ -229,7 +229,7 @@
                         <div>
                             <span *ngIf="list.key != 'name' && list.key != 'location'">{{row[list.key]}}</span>
                             <span *ngIf="list.key == 'name' && list.key != 'location'" class="link-click"
-                                (click)="viewDetail(row)">{{row[list.key]}}</span>
+                                (click)="viewDetail(row)">{{getNameAthlet(row)}}</span>
                             <!-- <span *ngIf="list.key == 'location'">{{row.prefLocationId[0]?.name}}</span> -->
                         </div>
                     </ng-template>

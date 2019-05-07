@@ -254,8 +254,9 @@
                                 <span class="chips">Sydney</span> -->
                                 <!---->
                                 <span class="chips" [ngClass]="checkLocation(list) ? 'active' : 'inActive'"
-                                    *ngFor="let list of list_location; let i = index;"
-                                    (click)="addLocation(list,i)"><p class="loc-list">{{list.name}}</p></span>
+                                    *ngFor="let list of list_location; let i = index;" (click)="addLocation(list,i)">
+                                    <p class="loc-list">{{list.name}}</p>
+                                </span>
                             </div>
                             <span *ngIf="locationError" class="error-text">Please select atleast one location</span>
                         </div>
@@ -266,10 +267,11 @@
                                 <!--list.active= !list.active;-->
                                 <!-- <span class="chips" [ngClass]="checkFloor(list) ? 'active' : 'inActive'"
                                     *ngFor="let list of list_floor" (click)="addFloor(list)">{{list.name}}</span> -->
-                                    <span class="chips" [ngClass]="checkFloor(list) ? 'active' : 'inActive'"
-                                    *ngFor="let list of list_floor"
-                                    (click)="addFloor(list)"><p class="loc-list">{{list.name}}</p></span>
-                                </div>
+                                <span class="chips" [ngClass]="checkFloor(list) ? 'active' : 'inActive'"
+                                    *ngFor="let list of list_floor" (click)="addFloor(list)">
+                                    <p class="loc-list">{{list.name}}</p>
+                                </span>
+                            </div>
                             <span *ngIf="floorError" class="error-text">Please select atleast one Floor</span>
 
                         </div>
@@ -434,9 +436,10 @@
                                 </div>
                                 <div class="col-md-12 myAccordian-pannel">
                                     <div class="width100 accord_header" (click)="accord_openClose(2)">
-                                <span>
-                                   <i class="fa " aria-hidden="true" [ngClass]="myaccord_status[2] ? 'fa-chevron-down' : 'fa-chevron-right'"></i>
-                               </span>
+                                        <span>
+                                            <i class="fa " aria-hidden="true"
+                                                [ngClass]="myaccord_status[2] ? 'fa-chevron-down' : 'fa-chevron-right'"></i>
+                                        </span>
                                         <!--Coach --> Staff
                                         <span
                                             class="pull-right plr15 ptb2 brdr-rds-15 clr-fff cursorPt text-trans-upper bg-9999ff font-14"
@@ -510,9 +513,12 @@
             </div>
         </div>
     </div>
-<newTeam  [alreadySelectedTeam]="eventData.teams" [selectedLocation]="locationIds" (emitfun)="addNewTeam($event, res)"> </newTeam>
-<new_location_c  [selectedLocation]="eventData.athletLocations" [locationList]="selectedLocListArr" (emitfun)="addNewLocation($event, res)"> </new_location_c>
-<addAthlete [selectedAthletes]="eventData.athletes" [selectedLocation]="locationIds" (emitfun)="addNewAthlete($event,res)"></addAthlete>
-<addCoach (emitfun)="addNewCoach($event,res)" [selectedLocation]="locationIds" ></addCoach>
-<div class="row">&nbsp;</div>
+    <newTeam [alreadySelectedTeam]="eventData.teams" [selectedLocation]="locationIds"
+        (emitfun)="addNewTeam($event, res)"> </newTeam>
+    <new_location_c [selectedLocation]="eventData.athletLocations" [locationList]="selectedLocListArr"
+        (emitfun)="addNewLocation($event, res)"> </new_location_c>
+    <addAthlete [selectedAthletes]="eventData.athletes" [selectedLocation]="locationIds"
+        (emitfun)="addNewAthlete($event,res)"></addAthlete>
+    <addCoach (emitfun)="addNewCoach($event,res)" [selectedLocation]="locationIds"></addCoach>
+    <div class="row">&nbsp;</div>
 </div>
