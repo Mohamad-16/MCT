@@ -54,7 +54,7 @@
                     <div class="row">
                         <div class="col-xs-2 mt15" *ngIf="selectedTabIndx == 5">
                             <div class="row mlr0">
-                                <button class="exportBtn" [routerLink]="['/newInjuryReport', 'athelete']">+ New Injuiry
+                                <button class="exportBtn" [routerLink]="['/newInjuryReport', 'athelete']">+ New Injury
                                     Report</button>
                             </div>
                         </div>
@@ -179,8 +179,7 @@
                         <!--[ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'"-->
                         <div class="activInactivStatus" [mdTooltipPosition]="'above'"
                             [mdTooltip]="row?.isRegisterd? (row?.isDeleted? 'Deleted' : 'Approved'): (row?.isRejected? 'Rejected': 'Pending')">
-                            <img src="../../assets/cheerTribeImages/statusActive.png"
-                                *ngIf="row?.isRegisterd">
+                            <img src="../../assets/cheerTribeImages/statusActive.png" *ngIf="row?.isRegisterd">
                             <img src="../../assets/cheerTribeImages/inactive1.png" *ngIf="!row?.isRegisterd">
                         </div>
                     </ng-template>
