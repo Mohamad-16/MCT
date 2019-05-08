@@ -34,6 +34,8 @@ export class Event_newComponent {
     list_day: any;
     editLoader = false;
     locationError = false;
+    addressError = false;
+    capacityError = false;
     floorError = false;
     // modified
     rootUrl: string = environment.apiHost;
@@ -140,7 +142,9 @@ export class Event_newComponent {
                         let findObj = _.findWhere(this.list_location, { _id: income_data.locations[0]._id });
                     }
                     // this.eventData =  JSON.parse(data);
-                    this.coverImg = this.rootUrl + 'file/' + income_data.coverImageId + '?authorization=' + localStorage.getItem('authorization');
+                    if (income_data.coverImageId != "") {
+                        this.coverImg = this.rootUrl + 'file/' + income_data.coverImageId + '?authorization=' + localStorage.getItem('authorization');
+                    }
                     this.onTypeValue(income_data.type[0]._id, 'type');
 
                     income_data.daysOfWeek.forEach(element => {
@@ -689,23 +693,66 @@ export class Event_newComponent {
             return true;
         }
     }
-    finalSave = async function () {
-        if (this.locationIds.length == 0) {
-            this.locationError = true;
-            return;
-        } else if (this.checkAddress()) {
-            alert("Please Enter Addresss");
-            return;
-        } else if (!this.selectedCapacityis && this.checkCapacity()) {
-            return;
+
+    validationOnSave() {
+
+        this.errorMap = new MapService()
+
+        if (!this.eventData.type || this.eventData.type == "") {
+            this.errorMap.put("typeError", "Please select the type of event.")
         }
+        if (!this.eventData.title || this.eventData.title == "") {
+            this.errorMap.put("titleError", "Please enter the event title.")
+        }
+        else if (this.eventData.title.length < 3) {
+            this.errorMap.put("titleError", "Title must contain atleast 3 characters")
+        }
+        if (this.locationIds.length == 0) {
+            //this.locationError = true;
+            this.errorMap.put("locationError", "Please select atleast one location.")
+        }
+        if (this.checkAddress()) {
+            //this.addressError = true
+            this.errorMap.put("addressError", "Please enter the address.")
+
+        }
+        if (!this.selectedCapacityis && this.checkCapacity()) {
+            //this.capacityError = true;
+            this.errorMap.put("capacityError", "Please enter the capacity.")
+        }
+        if (this.eventData.description == "") {
+            this.errorMap.put("descriptionError", "Please enter the event description.")
+        }
+        if (this.eventData.toWear == "") {
+            this.errorMap.put("wearError", "Please enter What to wear.")
+        }
+        if (this.errorMap.isEmpty()) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    finalSave = async function () {
+        // if (this.locationIds.length == 0) {
+        //     this.locationError = true;
+        //     return;
+        // } else if (this.checkAddress()) {
+        //     this.addressError = true;
+        //     return;
+        // } else if (!this.selectedCapacityis && this.checkCapacity()) {
+        //     this.capacityError = true;
+        //     return;
+        // }
         // else if(this.floorIds.length == 0) {
         //     this.locationError = false;
         //     this.floorError= true;
         // }
-        else {
+        if (this.validationOnSave()) {
             this.locationError = false;
+            this.addressError = false;
             this.floorError = false;
+            this.capacityError = false;
             this.editLoader = true;
             let teamId = [];
             let athlet = [];
@@ -1037,18 +1084,7 @@ export class Event_newComponent {
     formImageUrl(id) {
         return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
     }
-    validationOnSave(vCode) {
-        // this.publish = false;
-        if (vCode == 0) {
 
-        }
-
-        if (this.errorMap.isEmpty()) {
-            return true;
-        } else {
-            return false;
-        }
-    }
     // absentListAthlet(value: string): void {
     //     if (value == "present") {
     //         $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');

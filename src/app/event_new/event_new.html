@@ -18,7 +18,7 @@
             <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3" (click)="eventCancel($event)"
                 *ngIf="!publish">Back</button>
             <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3 pull-right"
-                (click)="gotoAttendanceView()" *ngIf="attendanceViewAvialable">View Attendance</button>
+                (click)="gotoAttendanceView()">View Attendance</button>
         </div>
         <div class="col-md-12 mtb15">
             <div class="row mlr0">
@@ -94,13 +94,24 @@
                                         New Cover Image
                                     </p>
                                 </fileUpload1>
-
+                            </div>
+                            <div class="width100 replace-image vAlign-middle dis-table-cell height250px"
+                                *ngIf="coverImg">
+                                <fileUpload1 (emitfun)="upload_coverImg($event ,res)" [filetypes]="coverImgTypes"
+                                    [fileSizes]="fileSizes">
+                                    <p class="primaryBg brdr-rds-15 dis-inline-blk pad10">
+                                        <img src="../../assets/cheerTribeImages/plusIcon.png">
+                                    </p>
+                                    <p *ngIf="coverImg">
+                                        Replace Cover Image
+                                    </p>
+                                </fileUpload1>
                             </div>
                             <div class="width100" *ngIf="coverImg">
                                 <img class="obj-fit-cover width100 height250px" [src]="coverImg">
                             </div>
                         </div>
-                        <div class="col-md-8 replace-image height250px" *ngIf="coverImg"
+                        <!-- <div class="col-md-8 replace-image height250px" *ngIf="coverImg"
                             style="margin-top: 85px !important;">
                             <fileUpload1 (emitfun)="upload_coverImg($event ,res)" [filetypes]="coverImgTypes"
                                 [fileSizes]="fileSizes">
@@ -111,11 +122,20 @@
                                     Replace Cover Image
                                 </p>
                             </fileUpload1>
-                        </div>
+                        </div> -->
                     </div>
                     <div class="row">
                         <div class="col-md-12 ptb15">
                             <p class="bar-before000">Basic Info </p>
+                        </div>
+                        <div class="col-md-10">
+                            <div class="form-group">
+                                <label>Title</label>
+                                <input type="text" class="form-control" placeholder="Untitled Event" maxlength="30"
+                                    [(ngModel)]="eventData.title" (change)="onChangeValue()" />
+                                <span class="text-danger"
+                                    *ngIf="errorMap.get('titleError')!=null">{{errorMap.get('titleError')}}</span>
+                            </div>
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
@@ -126,6 +146,8 @@
                                     <option *ngFor="let subObj of subTypes, let i = index" [value]="subObj.id">
                                         {{subObj.name}}</option>
                                 </select>
+                                <span class="text-danger"
+                                    *ngIf="errorMap.get('typeError')!=null">{{errorMap.get('typeError')}}</span>
                             </div>
                         </div>
                         <div class="col-md-4" *ngIf="subTypesValue?.length>0">
@@ -141,15 +163,10 @@
                         <div class="col-md-4" *ngIf="!selectedCapacityis">
                             <div class="form-group">
                                 <label>Capacity</label>
-                                <input type="text" [(ngModel)]="eventData.capacity"
+                                <input type="number" [(ngModel)]="eventData.capacity"
                                     class="form-control dark_input width50" (change)="onChangeValue()" />
-                            </div>
-                        </div>
-                        <div class="col-md-8">
-                            <div class="form-group">
-                                <label>Title</label>
-                                <input type="text" class="form-control" placeholder="Untitled Event" maxlength="30"
-                                    [(ngModel)]="eventData.title" (change)="onChangeValue()" />
+                                <span class="text-danger"
+                                    *ngIf="errorMap.get('capacityError')!=null">{{errorMap.get('capacityError')}}</span>
                             </div>
                         </div>
                         <div class="col-md-12">
@@ -248,19 +265,26 @@
                     <div class="row">
                         <div class="col-md-12 pt15">
                             <!-- <p class="bar-before000">Location & Descriptions</p> -->
-                            <p class="font-13 clr-00-Opcty54">Location</p>
+                            <p class="bar-before000">Location</p>
                             <div class="locationList">
                                 <!--Modified
                                 <span class="chips">Brisbane</span>
                                 <span class="chips">Melbourne</span>
                                 <span class="chips">Sydney</span> -->
                                 <!---->
-                                <span class="chips" [ngClass]="checkLocation(list) ? 'active' : 'inActive'"
+                                <ul class="li-inline font-13 font-w-300 plr0 daysLi">
+                                    <li class="cursorPt mb10" [ngClass]="checkLocation(list) ? 'active' : 'inActive'"
+                                        *ngFor="let list of list_location; let i = index;"
+                                        (click)="addLocation(list,i)">{{list.name}}
+                                    </li>
+                                </ul>
+                                <!-- <span class="chips" [ngClass]="checkLocation(list) ? 'active' : 'inActive'"
                                     *ngFor="let list of list_location; let i = index;" (click)="addLocation(list,i)">
                                     <p class="loc-list">{{list.name}}</p>
-                                </span>
+                                </span> -->
                             </div>
-                            <span *ngIf="locationError" class="error-text">Please select atleast one location</span>
+                            <span class="text-danger"
+                                *ngIf="errorMap.get('locationError')!=null">{{errorMap.get('locationError')}}</span>
                         </div>
                         <div class="col-md-12 pt15" *ngIf="list_floor.length > 0 && !selectedTypeis">
 
@@ -269,31 +293,40 @@
                                 <!--list.active= !list.active;-->
                                 <!-- <span class="chips" [ngClass]="checkFloor(list) ? 'active' : 'inActive'"
                                     *ngFor="let list of list_floor" (click)="addFloor(list)">{{list.name}}</span> -->
-                                <span class="chips" [ngClass]="checkFloor(list) ? 'active' : 'inActive'"
+                                <ul class="li-inline font-13 font-w-300 plr0 daysLi">
+                                    <li class="cursorPt mb10" [ngClass]="checkFloor(list) ? 'active' : 'inActive'"
+                                        *ngFor="let list of list_floor" (click)="addFloor(list)">{{list.name}}
+                                    </li>
+                                </ul>
+                                <!-- <span class="chips" [ngClass]="checkFloor(list) ? 'active' : 'inActive'"
                                     *ngFor="let list of list_floor" (click)="addFloor(list)">
                                     <p class="loc-list">{{list.name}}</p>
-                                </span>
+                                </span> -->
                             </div>
                             <span *ngIf="floorError" class="error-text">Please select atleast one Floor</span>
 
                         </div>
                         <div class="col-md-12 pt15" *ngIf="selectedTypeis">
-                            <p>
-                                Enter Address
-                            </p>
+                            <label class="font-13 clr-00-Opcty54">Address</label>
                             <div>
                                 <input type="text" [(ngModel)]="eventData.venue.addr"
                                     class="form-control dark_input width50" />
+                                <span class="text-danger"
+                                    *ngIf="errorMap.get('addressError')!=null">{{errorMap.get('addressError')}}</span>
 
                             </div>
                         </div>
                         <div class="col-md-10 pt15">
                             <label class="font-13 clr-00-Opcty54">Description</label>
                             <textarea class="form-control height-90" [(ngModel)]="eventData.description"></textarea>
+                            <span class="text-danger"
+                                *ngIf="errorMap.get('descriptionError')!=null">{{errorMap.get('descriptionError')}}</span>
                         </div>
                         <div class="col-md-10 pt15">
                             <label class="font-13 clr-00-Opcty54">What to wear?</label>
                             <textarea class="form-control height-90" [(ngModel)]="eventData.toWear"></textarea>
+                            <span class="text-danger"
+                                *ngIf="errorMap.get('wearError')!=null">{{errorMap.get('wearError')}}</span>
                         </div>
                     </div>
                     <div class="row mt15 mrb15px">
