@@ -15,9 +15,10 @@
                 </div>
                 <div class="col-md-6">
                     <ul class="pull-right pr15 mb0">
-                        <li class="dis-inline-blk pr15"><button
-                                class="btn-gen font-13 plr40 ptb3 btn-basic plr40 ptb3 btn-noclr">Close</button></li>
-                        <li class="dis-inline-blk"><button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3"
+                        <!-- <li class="dis-inline-blk pr15"><button
+                        class="btn-gen font-13 plr40 ptb3 btn-basic plr40 ptb3 btn-noclr">Close</button></li> -->
+                        <li class="dis-inline-blk"><button
+                                class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3 border-ffffff"
                                 (click)="saveInjury()">Save</button></li>
                     </ul>
                 </div>
@@ -122,7 +123,8 @@
                 <div class="col-md-12" *ngIf="createDOM">
                     <div class="row" *ngFor="let list of reportObj.reportList;let ind = index">
                         <div class="col-md-12 brdr-btm-ccc-1 ptb20">
-                            <md-checkbox class="example-margin" [(ngModel)]="list.status">{{list.name}}</md-checkbox>
+                            <md-checkbox class="example-margin" [(ngModel)]="list.status"
+                                (change)="validateChildReport(list.id,false)">{{list.name}}</md-checkbox>
                             <br />
                             <span class="text-danger"
                                 *ngIf="errorMap.get(list.id)!=null && list.status">{{errorMap.get(list.id)}}</span>
@@ -134,7 +136,8 @@
                                     <div class="row">
                                         <div class="col-md-3 ptb15" *ngFor="let clist of list.childReport">
                                             <md-checkbox class="example-margin" mdTooltip="{{clist.name}}"
-                                                [mdTooltipPosition]="'above'" (change)="validateChildReport()"
+                                                [mdTooltipPosition]="'above'"
+                                                (change)="validateChildReport(list.id,false)"
                                                 [(ngModel)]="clist.status">{{clist.name}}
                                             </md-checkbox>
                                         </div>
@@ -244,7 +247,7 @@
                                     <md-checkbox class="example-margin" [(ngModel)]="reportObj.injuryHappened.status">Describe How Injuiry Happened?</md-checkbox>
                                 </div>-->
                                 <div class="col-md-12">
-                                    <label>Describe How Injuiry Happened?</label>
+                                    <label>Describe How Injury Happened?</label>
                                     <span class="text-danger"
                                         *ngIf="errorMap.get('descriptionError')!=null">{{errorMap.get('descriptionError')}}</span>
                                     <textarea class="form-control height-90" [(ngModel)]="reqObj.desc"></textarea>

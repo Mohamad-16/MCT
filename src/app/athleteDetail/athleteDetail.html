@@ -141,7 +141,8 @@
                                         <br>
                                         <div class="dtePickAndIcon">
                                             <material-datepicker [(date)]="dte_dob" [dateFormat]="'MM-DD-YYYY'"
-                                                (onSelect)="calculateAge()" [placeholder]="''"></material-datepicker>
+                                                [accentColor]="'#9999ff'" (onSelect)="calculateAge()"
+                                                [placeholder]="''"></material-datepicker>
                                             <!-- <span class="miconcalender1 datePickerIcon"></span>-->
                                         </div>
                                     </div>
@@ -551,7 +552,7 @@
                                             <div class="form-group">
                                                 <span class="label-datepicker dis-block">To</span>
                                                 <material-datepicker (onSelect)="dateFilter('toDte')"
-                                                    [placeholder]="''"></material-datepicker>
+                                                    [accentColor]="'#9999ff'" [placeholder]="''"></material-datepicker>
                                             </div>
                                         </div>
                                         <div class="col-md-2 plr0">

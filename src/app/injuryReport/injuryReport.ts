@@ -17,7 +17,6 @@ import { from } from 'rxjs/observable/from';
 
 export class InjuryReportComponent {
     dte_dob: any = new Date();
-
     param: any;
     data: any = false;
     rootUrl: string = environment.apiHost;
@@ -45,16 +44,10 @@ export class InjuryReportComponent {
             this.param = params);
         console.log('this.param', this.param);
         this.getInjuryData();
-        // this.formInjuryDetails();
     }
 
 
     backFun() {
-        /* if(this.param.purl == 'athelete'){
-             this.router.navigate(['/athelete']);
-         }else {
-             this.router.navigate(['/Staff']);
-         }*/
         this._location.back();
     }
 
@@ -74,14 +67,12 @@ export class InjuryReportComponent {
         var age = calculateYear - birthYear;
         var ageMonth = calculateMonth - birthMonth;
         var ageDay = calculateDay - birthDay;
-        var gotAge;
 
         if (ageMonth < 0 || (ageMonth == 0 && ageDay < 0)) {
             age = age - 1;
         }
         this.data.age = Math.ceil(age);
         console.log('calculateAge', age)
-        // this.athleteDetail.age = age;
     }
 
     getInjuryData(): void {
@@ -100,20 +91,8 @@ export class InjuryReportComponent {
     }
 
     getAthletData(id): void {
-        // let reqObj = this.reqFilters;
-        // reqObj.filters.valueFilters.push({
-        //     "key": "_id",
-        //     "value": id
-        // });
-        // this.SettingService.getAtheletList(reqObj).subscribe(res => {
-        //     if (res && res.result && res.result.data && res.result.data[0]) {
-        // localStorage.setItem('currentData', JSON.stringify(res.result.data[0]));
         let url = '/atheleteDetail/' + id + '/approved'
         this.router.navigate([url]);
-        //     }
-        // }, err => {
-
-        // })
     }
 
     viewAthleteProfile(): void {
@@ -125,7 +104,7 @@ export class InjuryReportComponent {
         let athleteData = injuryDetals.athlete[0];
         this.data = {
             fname: athleteData.firstName,
-            lanme: athleteData.lastName,
+            lname: athleteData.lastName,
             dob: new Date(athleteData.dob),
             doi: new Date(injuryDetals.date),
             membershipNumber: '',
@@ -150,7 +129,6 @@ export class InjuryReportComponent {
         window.print();
 
         document.body.innerHTML = originalContents;
-        // this.formInjuryDetails()
     }
 
     getImageUrl(id) {

@@ -1,63 +1,55 @@
-import {Component , ViewChild} from '@angular/core';
-import { Router , ActivatedRoute } from '@angular/router';
-import {MapService} from '../services/errMapServices/errMapService';
-import {MESSAGES} from "../services/messages/messages.services";
-import {REGEX} from "../services/regx.service";
-import {Location} from '@angular/common';
+import { Component, ViewChild } from '@angular/core';
+import { Router, ActivatedRoute } from '@angular/router';
+import { MapService } from '../services/errMapServices/errMapService';
+import { MESSAGES } from "../services/messages/messages.services";
+import { REGEX } from "../services/regx.service";
+import { Location } from '@angular/common';
+import { environment } from '../../environments/environment';
+import { SettingService } from '../services/settingService';
+import { AthleteService } from '../services/athleteService';
 
 @Component({
     selector: 'allergyReport',
     templateUrl: './allergyReport.html',
     styleUrls: ['./allergyReport.scss']
 })
-export class AllergyReport{
-    radioBtn_1 : any = [
-        {
-            label : 'Athlete',
-            value : 'athlete'
-        },
-        {
-            label : 'Coach',
-            value : 'coach'
-        }
-    ];
-    dte_dob :any = new Date();
-
-    param : any;
-    data :any;
-
-    constructor(private router: Router , private route: ActivatedRoute, private _location: Location){
-
+export class AllergyReport {
+    dte_dob: any = new Date();
+    param: any;
+    data: any;
+    rootUrl: string = environment.apiHost;
+    reqFilters: any;
+    constructor(private router: Router, private route: ActivatedRoute, private _location: Location, private SettingService: SettingService, private AthleteService: AthleteService) {
+        this.reqFilters = {
+            "sort": [
+                "+firstName"
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 10,
+                "index": 0
+            },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": []
+            }
+        };
     }
 
 
-    ngOnInit(){
-        this.route.params.subscribe( params =>
+    ngOnInit() {
+        this.route.params.subscribe(params =>
             this.param = params);
-        console.log('this.param' , this.param);
-
-        this.data = {
-            fname : 'Steve',
-            lanme : 'Jone',
-            dob :new Date("1991-03-25"),
-            doi : new Date("2000-03-5"),
-            age : 26,
-            membershipNumber : '',
-            minAge : '20',
-            maxAge : '35'
-        }
+        console.log('this.param', this.param);
+        this.getAllergyData();
     }
 
 
-    backFun(){
-        /* if(this.param.purl == 'athelete'){
-             this.router.navigate(['/athelete']);
-         }else {
-             this.router.navigate(['/Staff']);
-         }*/
+    backFun() {
         this._location.back();
     }
-    calculateAge(){
+
+    calculateAge() {
         console.log('dte_dob', this.data.dob);
         var dateOfBirth = new Date(this.data.dob);
         var dateToCalculate = new Date();
@@ -71,14 +63,73 @@ export class AllergyReport{
 
         var age = calculateYear - birthYear;
         var ageMonth = calculateMonth - birthMonth;
-        var ageDay = calculateDay - birthDay;
-        var gotAge;
+        var ageDay = calculateDay - birthDay;;
 
         if (ageMonth < 0 || (ageMonth == 0 && ageDay < 0)) {
             age = age - 1;
         }
         this.data.age = age;
         console.log('calculateAge', age)
-        // this.athleteDetail.age = age;
+    }
+
+    getAllergyData(): void {
+        let reqObj = this.reqFilters;
+        reqObj.filters.valueFilters.push({
+            "key": "_id",
+            "value": this.param.id
+        });
+        this.SettingService.getAllergiesList(reqObj).subscribe(res => {
+            if (res && res.result && res.result.data && res.result.data[0]) {
+                this.formAllegryDetails(res.result.data.filter((allergyReport) => {
+                    return allergyReport._id == this.param.id
+                })[0]);
+            }
+        }, err => {
+
+        })
+    }
+
+    getAthletData(id): void {
+        let url = '/atheleteDetail/' + id + '/approved'
+        this.router.navigate([url]);
+    }
+
+    viewAthleteProfile(): void {
+        this.getAthletData(this.data.athleteId);
+    }
+
+    formAllegryDetails(allergyDetail): void {
+
+        let athleteData = allergyDetail.athleteId[0];
+        this.data = {
+            fname: athleteData.firstName,
+            lname: athleteData.lastName,
+            dob: new Date(athleteData.dob),
+            doa: new Date(allergyDetail.allergyStartDate),
+            membershipNumber: '',
+            minAge: '20',
+            maxAge: '35',
+            sex: athleteData.gender,
+            report: allergyDetail.allergyReport,
+            createdBy: allergyDetail.createdBy[0] ? allergyDetail.createdBy[0] : { firstName: "No Data", lastName: "Available" },
+            athleteId: athleteData._id,
+        };
+        this.calculateAge();
+    }
+
+    printReport(divName): void {
+        var printContents = document.getElementById(divName).innerHTML;
+        var originalContents = document.body.innerHTML;
+
+        document.body.innerHTML = printContents;
+
+        window.print();
+
+        document.body.innerHTML = originalContents;
+
+    }
+
+    getImageUrl(id) {
+        return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
     }
 }

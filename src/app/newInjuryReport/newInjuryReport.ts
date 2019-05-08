@@ -21,16 +21,6 @@ import * as moment from 'moment';
 export class NewInjuryReportComponent {
     InjuryType: '';
     athletList: any = [];
-    radioBtn_1: any = [
-        {
-            label: 'Athlete',
-            value: 'athlete'
-        },
-        {
-            label: 'Coach',
-            value: 'coach'
-        }
-    ];
     reqObj: any = {
         "athleteId": "",
         "date": "",
@@ -76,38 +66,21 @@ export class NewInjuryReportComponent {
             this.reportObj = data;
             this.createDOM = true
         });
-        this.arrayOfStrings = [{
-            "id": 'A9714',
-            "value": "Olivia Hughes",
-            "email": "Dorsey@hm.com",
-            "number": "+61 0278 5603"
-        },
-        {
-            "id": 'A8035',
-            "value": "Sara Hernandez",
-            "email": "GonzaleJaden@hm.com",
-            "contactNumb": "++61 2279 8301"
-        },
-        {
-            "id": 'A9347',
-            "value": "Shay Shaw",
-            "email": "WillaKnox@gm.com",
-            "contactNumb": "+61 3180 6772"
-        },
-        {
-            "id": 'A5485',
-            "value": "Ella Fleming",
-            "email": "Deirdrerichmond@gm.com",
-            "contactNumb": "+61 5281 3542"
-        },
-        {
-            "id": 'A6166',
-            "value": "Morgan Richard",
-            "email": "Yardley@gm.com",
-            "contactNumb": "+61 3180 6772"
-        }
-        ];
+
+
     }
+
+    fetch(cb) {
+        const req = new XMLHttpRequest();
+        req.open('GET', 'assets/data/injuryReport/newinjuryReport.json');
+
+        req.onload = () => {
+            cb(JSON.parse(req.response));
+        };
+
+        req.send();
+    };
+
     autocompleListFormatter = (data: any) => {
         let html = `${data.firstName + " " + data.lastName}`;
         return this._sanitizer.bypassSecurityTrustHtml(html);
@@ -155,17 +128,6 @@ export class NewInjuryReportComponent {
         )
     }
 
-    fetch(cb) {
-        const req = new XMLHttpRequest();
-        req.open('GET', 'assets/data/injuryReport/newinjuryReport.json');
-
-        req.onload = () => {
-            cb(JSON.parse(req.response));
-        };
-
-        req.send();
-    };
-
     validateReport() {
         if (this.reqObj.athleteId == "") {
             this.errorMap.put("athleteError", "Please choose an athlete.")
@@ -195,7 +157,7 @@ export class NewInjuryReportComponent {
         }
     }
 
-    validateChildReport() {
+    validateChildReport(id: string = null, validateSub: boolean = true) {
         this.reqObj.injuiryReport = []
         this.reportObj.reportList.forEach(obj => {
             let insObj = {
@@ -203,7 +165,6 @@ export class NewInjuryReportComponent {
                 "options": [],
                 "other": ""
             }
-            this.errorMap.remove(obj.id)
             if (obj.status) {
                 insObj.question = obj.name;
                 obj.childReport.forEach(reportObj => {
@@ -212,35 +173,41 @@ export class NewInjuryReportComponent {
                     }
                 });
                 insObj.other = obj.others.value;
-                if (insObj.options.length == 0 && !insObj.other && insObj.other == "") {
+                if (insObj.options.length == 0 && !insObj.other && insObj.other == "" && validateSub) {
                     this.errorMap.put(obj.id, "Please choose atleast one under this category")
                 }
                 else {
-                    this.errorMap.remove(obj.id)
+                    if ((id && obj.id == id) || validateSub) {
+                        this.errorMap.remove(obj.id)
+                    }
                 }
                 this.reqObj.injuiryReport.push(insObj);
             }
+            else {
+                this.errorMap.remove(obj.id)
+            }
         });
+
+        if (this.reqObj.injuiryReport.length == 0 && validateSub) {
+            this.errorMap.put("noInjuryReportError", "Please choose atleast one of the following")
+        }
+        else {
+            this.errorMap.remove("noInjuryReportError")
+        }
     }
 
     saveInjury() {
 
         this.reqObj.date = moment(this.injuryDate).format('YYYY-MM-DD')
         this.validateChildReport()
-
-        if (this.reqObj.injuiryReport.length == 0) {
-            this.errorMap.put("noInjuryReportError", "Please choose atleast one of the following")
-        }
-        else {
-            this.errorMap.remove("noInjuryReportError")
-        }
-
         if (this.validateReport()) {
             this.listLoader = true
             this.SettingService.createInjuryReport(this.reqObj).subscribe(
                 data => {
                     this.ErrorshowService.showRespMesg(data);
-                    this.backFun()
+                    setTimeout(() => {
+                        this.backFun()
+                    }, 2000);
                     this.listLoader = false
                 },
                 err => {

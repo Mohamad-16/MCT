@@ -217,7 +217,8 @@
                                             *ngFor="let dlist of eventData.dateInfo.dates; let i = index">
                                             <div class="dis-table-cell ptb10">
                                                 <material-datepicker [dateFormat]="dateFormat" [(date)]="dlist.from"
-                                                    [placeholder]="''" (onSelect)="selectDateFrom($event,i)">
+                                                    [accentColor]="'#9999ff'" [placeholder]="''"
+                                                    (onSelect)="selectDateFrom($event,i)">
                                                 </material-datepicker>
                                             </div>
                                             <div class="dis-table-cell plr10 ptb10">
@@ -225,7 +226,8 @@
                                             </div>
                                             <div class="dis-table-cell ptb10">
                                                 <material-datepicker [dateFormat]="dateFormat" [(date)]="dlist.to"
-                                                    [placeholder]="''" (onSelect)="selectDateTo($event,i)">
+                                                    [accentColor]="'#9999ff'" [placeholder]="''"
+                                                    (onSelect)="selectDateTo($event,i)">
                                                 </material-datepicker>
                                             </div>
                                             <div class="dis-table-cell ptb10 plr10" *ngIf="dlist.optional">
