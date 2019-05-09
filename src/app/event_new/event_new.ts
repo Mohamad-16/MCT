@@ -19,8 +19,10 @@ import { CalenderService } from '../services/calenderService';
 import { ErrorshowService } from '../services/error_show.service';
 import { ToastsManager } from 'ng2-toastr';
 import { environment } from '../../environments/environment';
+import { AmazingTimePickerService } from 'amazing-time-picker';
 import { error } from 'util';
 import { find } from 'rxjs/operator/find';
+import { MomentModule } from 'angular2-moment';
 @Component({
     selector: 'app-dashboard',
     templateUrl: './event_new.html',
@@ -57,7 +59,9 @@ export class Event_newComponent {
     coverImg: any;
     param: any;
     errorMap: any;
-    mytime: Date = new Date();
+    timeFrom: any = moment().format("HH:mm")
+    timeTo: any = moment().format("HH:mm")
+    mytime: any = new Date();
     myDate = moment(new Date()).format('LT');
     myDate1: any;
     myDateTo = moment(new Date()).add(1000000, 'milliseconds').format('LT');
@@ -93,6 +97,7 @@ export class Event_newComponent {
         private router: Router,
         private route: ActivatedRoute,
         public snackBar: MdSnackBar,
+        private atp: AmazingTimePickerService
         // private newlocationModel: NewlocationModel
     ) {
         //console.log(moment().format('LT') );
@@ -180,6 +185,13 @@ export class Event_newComponent {
                     }
                     this.isCancelled = income_data.cancellationDate ? true : false;
 
+                    if (income_data && income_data.timeFrom && income_data.timeTo) {
+                        // this.myDate = income_data.timeFrom;
+                        // this.myDateTo = income_data.timeTo;
+                        this.timeFrom = moment(income_data.timeFrom, "hh:mm A").format("HH:mm");
+                        this.timeTo = moment(income_data.timeTo, "hh:mm A").format("HH:mm");
+                    }
+
                     // this.CalenderService.
                     if (income_data.subType.length != 0) {
                         this.eventData['subType'] = income_data.subType[0]._id;
@@ -237,11 +249,13 @@ export class Event_newComponent {
         this.SettingService.getLocationList().subscribe(
             data => {
                 this.list_location = data.result;
-                let income_data = JSON.parse(localStorage.getItem('currentEventData'));
-                if (income_data && income_data.timeFrom && income_data.timeTo) {
-                    this.myDate = income_data.timeFrom;
-                    this.myDateTo = income_data.timeTo;
-                }
+                // let income_data = JSON.parse(localStorage.getItem('currentEventData'));
+                // if (income_data && income_data.timeFrom && income_data.timeTo) {
+                //     // this.myDate = income_data.timeFrom;
+                //     // this.myDateTo = income_data.timeTo;
+                //     this.timeFrom = income_data.timeFrom;
+                //     this.timeTo = income_data.timeTo;
+                // }
             },
             error => {
                 let showerror = JSON.parse(error._body);
@@ -375,6 +389,39 @@ export class Event_newComponent {
         }
     }
 
+    openTimeFrom(timeFrom) {
+        const amazingTimePicker = this.atp.open({
+            time: timeFrom,
+            changeToMinutes: true,
+            arrowStyle: {
+                background: '#9999ff',
+            }
+        });
+        amazingTimePicker.afterClose().subscribe(time => {
+            // this.selectedTime = time;
+            this.timeFrom = time;
+            console.log(time)
+        });
+    }
+
+    openTimeTo(timeTo) {
+        const amazingTimePicker = this.atp.open({
+            time: timeTo,
+            changeToMinutes: true,
+            arrowStyle: {
+                background: '#9999ff',
+            }
+        });
+        amazingTimePicker.afterClose().subscribe(time => {
+            // this.selectedTime = time;
+            this.timeTo = time;
+            console.log(time)
+        });
+    }
+
+    getDisplayDispalyTime(hour24) {
+        return moment(hour24, 'HH:mm').format('hh:mm A')
+    }
     /*
      select the location
      */
@@ -730,20 +777,7 @@ export class Event_newComponent {
     }
 
     finalSave = async function () {
-        // if (this.locationIds.length == 0) {
-        //     this.locationError = true;
-        //     return;
-        // } else if (this.checkAddress()) {
-        //     this.addressError = true;
-        //     return;
-        // } else if (!this.selectedCapacityis && this.checkCapacity()) {
-        //     this.capacityError = true;
-        //     return;
-        // }
-        // else if(this.floorIds.length == 0) {
-        //     this.locationError = false;
-        //     this.floorError= true;
-        // }
+
         if (this.validationOnSave()) {
             this.locationError = false;
             this.addressError = false;
@@ -786,8 +820,8 @@ export class Event_newComponent {
                     "tittle": this.eventData.title
                 },
                 "daysOfWeek": this.daysWeek,
-                "timeFrom": this.myDate,
-                "timeTo": this.myDateTo,
+                "timeFrom": moment(this.timeFrom, "HH:mm").format("hh:mm A"),
+                "timeTo": moment(this.timeTo, "HH:mm").format("hh:mm A"),
                 "locationIds": this.locationIds,
                 "floorIds": this.floorIds,
                 "description": this.eventData.description,
@@ -1020,8 +1054,8 @@ export class Event_newComponent {
         let dateObj = {
             "eventId": this.eventData.eventId,
             "daysOfWeek": this.daysWeek,
-            "timeFrom": this.myDate,
-            "timeTo": this.myDateTo,
+            "timeFrom": moment(this.timeFrom, "HH:mm").format("hh:mm A"),
+            "timeTo": moment(this.timeTo, "HH:mm").format("hh:mm A"),
             "dates": this.eventData.dateInfo.dates,
         }
         promises.push(this.updateDate(dateObj))

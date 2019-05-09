@@ -132,13 +132,10 @@ export class CalenderView {
     }
 
     formCalData(dateEvent, element, type) {
-        let sTime = 0 + element.timeFrom.split(' ')[0].slice(-4) + ':00';
-        let eTime = 0 + element.timeTo.split(' ')[0].slice(-4) + ':00';
-
         let reqObj = {
             title: type ? `Cancelled` + `-` + element.tittle : element.tittle,
-            start: element.timeFrom.split(' ')[1] == "PM" ? moment(moment(new Date(dateEvent)).format('YYYY-MM-DD') + 'T' + sTime).add(12, 'hours') : moment(moment(new Date(dateEvent)).format('YYYY-MM-DD') + 'T' + sTime),
-            end: element.timeFrom.split(' ')[1] == "PM" ? moment(moment(new Date(dateEvent)).format('YYYY-MM-DD') + 'T' + eTime).add(12, 'hours') : moment(moment(new Date(dateEvent)).format('YYYY-MM-DD') + 'T' + eTime),
+            start: moment(dateEvent).format('YYYY-MM-DD') + 'T' + moment(element.timeFrom, "hh:mm A").format("HH:mm"),//element.timeFrom.split(' ')[1] == "PM" ? moment(moment(new Date(dateEvent)).format('YYYY-MM-DD') + 'T' + sTime).add(12, 'hours') : moment(moment(new Date(dateEvent)).format('YYYY-MM-DD') + 'T' + sTime),
+            end: moment(dateEvent).format('YYYY-MM-DD') + 'T' + moment(element.timeTo, "hh:mm A").format("HH:mm"),//element.timeFrom.split(' ')[1] == "PM" ? moment(moment(new Date(dateEvent)).format('YYYY-MM-DD') + 'T' + eTime).add(12, 'hours') : moment(moment(new Date(dateEvent)).format('YYYY-MM-DD') + 'T' + eTime),
             id: element._id,
             type: element.type[0].name,
             color: element.type[0].colorCoede
@@ -242,7 +239,7 @@ export class CalenderView {
         // ];
 
     }
-    
+
     colorSettingEvent(): void {
         console.log(this.calendarOptions['events']);
         for (var i = 0; i < this.calendarOptions['events'].length; i++) {
