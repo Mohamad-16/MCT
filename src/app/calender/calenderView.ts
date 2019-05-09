@@ -224,7 +224,7 @@ export class CalenderView {
             })
         };
         this.tog = true;
-        this.calenderTitle = moment(new Date()).format('MMMM YY');
+        this.calenderTitle = moment(new Date()).format('MMMM YYYY');
         this.colorSettingEvent();
 
         /* event of the calender data */
@@ -292,6 +292,12 @@ export class CalenderView {
     changeCalendarView(view) {
         this.calenderActiveView = view;
         this.myCalendar.fullCalendar('changeView', view);
+        this.getTile();
+    }
+
+    // this function takes the current view to today's date
+    goToToday() {
+        this.myCalendar.fullCalendar('changeView', this.calenderActiveView, new Date())
         this.getTile();
     }
     /*this function is set value title, calender date view,
