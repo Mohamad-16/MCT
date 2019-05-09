@@ -643,10 +643,6 @@ export class Event_newComponent {
 
     eventDraft(res) {
         this.publish = false;
-        // this.snackBar.open(MESSAGES.msg["event_daft"],'', {
-        //     duration: 1500
-        // });
-        // this.eventBack(res);
         this.finalSave();
     }
 
@@ -720,10 +716,10 @@ export class Event_newComponent {
             //this.capacityError = true;
             this.errorMap.put("capacityError", "Please enter the capacity.")
         }
-        if (this.eventData.description == "") {
+        if (this.eventData.description == "" && this.publish) {
             this.errorMap.put("descriptionError", "Please enter the event description.")
         }
-        if (this.eventData.toWear == "") {
+        if (this.eventData.toWear == "" && this.publish) {
             this.errorMap.put("wearError", "Please enter What to wear.")
         }
         if (this.errorMap.isEmpty()) {
@@ -809,6 +805,12 @@ export class Event_newComponent {
             };
             if (this.selectedCapacityis) {
                 delete reqObj.basicInfo.classCapacity;
+            }
+            if (this.eventData.description == "" && !this.publish) {
+                delete reqObj.description
+            }
+            if (this.eventData.toWear == "" && !this.publish) {
+                delete reqObj.whatToWear
             }
             console.log('reqObj', reqObj);
             this.formatDates(this.eventData.dateInfo.dates, (err, res) => {
@@ -1045,6 +1047,7 @@ export class Event_newComponent {
                         this.ErrorshowService.showRespMesg(data);
                         this.eventBack(data);
                     } else {
+                        data.result = "Successfully Drafted the Event"
                         this.ErrorshowService.showRespMesg(data);
                     }
                 }
