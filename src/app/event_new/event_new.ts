@@ -1113,7 +1113,7 @@ export class Event_newComponent {
         //return cb(dates);
     }
     gotoAttendanceView(): void {
-        this.router.navigate(['/attendanceView/' + 'E0001/' + '281117081217'])
+        this.router.navigate(['/attendanceView/' + this.param + '/281117081217'])
     }
     getImageUrl(id) {
         this.coverImg = this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER';

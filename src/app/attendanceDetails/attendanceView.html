@@ -1,9 +1,15 @@
 <div class="myChreesTribContainer">
+    <div class="row mlr0" *ngIf="editLoader">
+        <div class="overlay">
+            <div class="loaderImage"><img src="../../assets/images/star.png" /></div>
+        </div>
+    </div>
     <div class="row mlr0">
         <!--<div class="row col-md-8 col-md-offset-2 mt15">-->
         <div class="col-md-8 col-md-offset-2 greetin-row ptb15">
-            <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3 mar-7" (click)="eventBack(1)">Back</button>
-            <span class="ptb3 ml10">Walt Disney Dance Event - Attendance</span>
+            <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3 mar-7"
+                (click)="eventBack(1)">Back</button>
+            <span class="ptb3 ml10">{{eventData.tittle + ' - Attendance'}}</span>
         </div>
         <div class="row col-md-8 col-md-offset-2 tab-container setTopBrdrRadius plr0 brdr-rds-10 brdr-black-1 mt15">
             <md-tab-group (selectChange)="onChangeTab()" [(selectedIndex)]="selectedTabIndx">
@@ -20,55 +26,55 @@
             </md-tab-group>
             <div class="col-md-12 attendance-view-date-container">
                 <div class="row col-md-4 col-md-offset-4 btn-pro">
-                   <button class="glyphicon glyphicon-chevron-left btn-arrow"  (click)="viewData(-7)" [disabled]="leftIcon"></button >
-                    <span>&nbsp;&nbsp;<!--04/11/2017 - 12/11/2017 -->{{firstDate}} - {{lastDate}}&nbsp;&nbsp;</span>
-                    <button class="glyphicon glyphicon-chevron-right btn-arrow" (click)="viewData(7)" [disabled]="rightIcon"></button>
+                    <button *ngIf="!leftIcon" class="glyphicon glyphicon-chevron-left btn-arrow" (click)="viewData(-7)"
+                        [disabled]="leftIcon"></button>
+                    <span>&nbsp;&nbsp;
+                        {{firstDate.format('DD MMM YYYY')}} -
+                        {{lastDate.format('DD MMM YYYY')}}&nbsp;&nbsp;</span>
+                    <button *ngIf="!rightIcon" class="glyphicon glyphicon-chevron-right btn-arrow" (click)="viewData(7)"
+                        [disabled]="rightIcon"></button>
                 </div>
             </div>
             <div class="col-md-12 plr0">
-                <ngx-datatable #myTable
-                        class="material"
-                        [rows]="rows"
-                        [columnMode]="'force'"
-                        [headerHeight]="50"
-                        [footerHeight]="50"
-                        [count]="totalCount"
-                        [rowHeight]="'auto'"
-                        [limit]="10"
-                        [offset]="currentPage"
-                        (activate)="onActivate($event)" (page)="onChange($event)"
-                >
+                <ngx-datatable #myTable class="material" [rows]="rows" [columnMode]="'force'" [headerHeight]="50"
+                    [footerHeight]="50" [count]="totalCount" [rowHeight]="'auto'" [limit]="10" [offset]="currentPage"
+                    (activate)="onActivate($event)" (page)="onChange($event)">
                     <!-- (activate)="onActivate($event)"   (page)="onChange($event)"  (activate)="onActivate($event)"     -->
 
-                    <ngx-datatable-column name="{{list.label}}"   [width]="list.width ? list.width : 150 " [ngClass]="list.deleteAction? float-right : false" *ngFor="let list of columnList"  [resizeable]="true" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)" [flexGrow]="3">
+                    <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 150 "
+                        [ngClass]="list.deleteAction? float-right : false" *ngFor="let list of columnList"
+                        [resizeable]="true" [cellClass]="setDynamicClass(list.dynamicClass)"
+                        [headerClass]="setDynamicClass(list.dynamicClass)" [flexGrow]="3">
 
-                        <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key == 'setindex' || list.key == 'name' || list.key == 'id'">
-                            <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'" >
+                        <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                            *ngIf="list.key == 'setindex' || list.key == 'name' || list.key == 'id'">
+                            <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
                                 <span *ngIf="list.key != 'id'">{{row[list.key]}}{{row[list.width]}}</span>
-                                <span *ngIf="list.key == 'id'" class="link-view" (click)="viewDetail(row)">{{row[list.key]}}</span>
+                                <span *ngIf="list.key == 'id'" class="link-view"
+                                    (click)="viewDetail(row)">{{row[list.key]}}</span>
                                 <!--<span *ngIf="list.key == 'id'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>-->
                             </div>
                         </ng-template>
-                        <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list.key != 'setindex' || list.key != 'name' || list.key != 'id'" >
-                            <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'" >
+                        <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                            *ngIf="list.key != 'setindex' || list.key != 'name' || list.key != 'id'">
+                            <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
                                 <span *ngIf="list.key != 'id'">
-                                    <img src="../../assets/cheerTribeImages/statusActive.png" *ngIf="row[list.key]== 'available'">
-                                    <img src="../../assets/cheerTribeImages/notApproved.png" *ngIf="row[list.key]== 'not approved'">
-                                    <img src="../../assets/cheerTribeImages/inactive1.png" *ngIf="row[list.key] == 'not available'">
-                                    <img src="../../assets/cheerTribeImages/statusMaybe.png" *ngIf="row[list.key] == 'maybe'">
+                                    <img src="../../assets/cheerTribeImages/statusActive.png"
+                                        *ngIf="row[list.key]== 'available'">
+                                    <img src="../../assets/cheerTribeImages/notApproved.png"
+                                        *ngIf="row[list.key]== 'not approved'">
+                                    <img src="../../assets/cheerTribeImages/inactive1.png"
+                                        *ngIf="row[list.key] == 'not available'">
+                                    <img src="../../assets/cheerTribeImages/statusMaybe.png"
+                                        *ngIf="row[list.key] == 'maybe'">
                                     <!--{{row[list.key]}}-->
                                 </span>
                             </div>
                         </ng-template>
                     </ngx-datatable-column>
                     <ngx-datatable-footer>
-                        <ng-template ngx-datatable-footer-template
-                                let-rowCount="rowCount"
-                                let-pageSize="pageSize"
-                                let-selectedCount="selectedCount"
-                                let-curPage="curPage"
-                                let-offset="offset"
-                        >
+                        <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize"
+                            let-selectedCount="selectedCount" let-curPage="curPage" let-offset="offset">
                             <div style="padding-left: 10px;" flex space_between>
                                 <div flex>
                                     <div class="lh-30">
@@ -81,19 +87,12 @@
                                 </div>
                             </div>
                             <!--class="pr10px"-->
-                            <datatable-pager
-                                        [pagerLeftArrowIcon]="'fa fa-angle-left'"
-                                        [pagerRightArrowIcon]="'fa fa-angle-right'"
-                                        [pagerPreviousIcon]="'fa fa-step-backward'"
-                                        [pagerNextIcon]="'fa fa-step-forward'"
-                                        [page]="curPage"
-                                        [size]="pageSize"
-                                        [count]="rowCount"
-                                        [hidden]="false"
-                                        (change)="myTable.onFooterPage($event);onActivate($event)"
-                                        (page)="onChange($event)"
-                                        (activate)="onActivate($event)"
-                                        >
+                            <datatable-pager [pagerLeftArrowIcon]="'fa fa-angle-left'"
+                                [pagerRightArrowIcon]="'fa fa-angle-right'" [pagerPreviousIcon]="'fa fa-step-backward'"
+                                [pagerNextIcon]="'fa fa-step-forward'" [page]="curPage" [size]="pageSize"
+                                [count]="rowCount" [hidden]="false"
+                                (change)="myTable.onFooterPage($event);onActivate($event)" (page)="onChange($event)"
+                                (activate)="onActivate($event)">
                             </datatable-pager>
                         </ng-template>
                     </ngx-datatable-footer>
