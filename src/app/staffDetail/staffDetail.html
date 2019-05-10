@@ -149,11 +149,12 @@
                                 </div>
                                 <div class="col-xs-2">
                                     <div class="form-group datepicker-component">
-                                        <label class=" pull-left">DOB</label>
+                                        <label class="dis-blocklabel-datepicker pull-lef">dob</label>
                                         <br>
                                         <div class="dtePickAndIcon">
                                             <material-datepicker [(date)]="dte_dob" [dateFormat]="'MM-DD-YYYY'"
-                                                (change)="calculateAge();" [placeholder]="''"></material-datepicker>
+                                                [accentColor]="'#9999ff'" (change)="calculateAge();" [placeholder]="''">
+                                            </material-datepicker>
                                             <!-- <span class="miconcalender1 datePickerIcon"></span>-->
                                         </div>
                                     </div>
@@ -343,7 +344,8 @@
                                                 <br>
                                                 <div class="dtePickAndIcon">
                                                     <material-datepicker (onSelect)="dateFilter('frmDte')"
-                                                        [placeholder]="''"></material-datepicker>
+                                                        [accentColor]="'#9999ff'" [placeholder]="''">
+                                                    </material-datepicker>
                                                     <!-- <span class="miconcalender1 datePickerIcon"></span>-->
                                                 </div>
 
@@ -356,7 +358,8 @@
                                                 <br>
                                                 <div class="dtePickAndIcon">
                                                     <material-datepicker (onSelect)="dateFilter('toDte')"
-                                                        [placeholder]="''"></material-datepicker>
+                                                        [accentColor]="'#9999ff'" [placeholder]="''">
+                                                    </material-datepicker>
                                                     <!-- <span class="miconcalender1 datePickerIcon"></span>-->
                                                 </div>
                                             </div>
@@ -552,7 +555,7 @@
                                             <div class="form-group">
                                                 <span class="label-datepicker dis-block">From</span>
                                                 <material-datepicker (onSelect)="dateFilter('frmDte')"
-                                                    [placeholder]="''"></material-datepicker>
+                                                    [accentColor]="'#9999ff'" [placeholder]="''"></material-datepicker>
                                                 <!-- <input type="text"   class="form-control dark_input"  />-->
                                             </div>
                                         </div>
@@ -560,7 +563,7 @@
                                             <div class="form-group">
                                                 <span class="label-datepicker dis-block">To</span>
                                                 <material-datepicker (onSelect)="dateFilter('toDte')"
-                                                    [placeholder]="''"></material-datepicker>
+                                                    [accentColor]="'#9999ff'" [placeholder]="''"></material-datepicker>
                                             </div>
                                         </div>
                                         <div class="col-md-2 plr0">

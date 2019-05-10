@@ -162,6 +162,7 @@ export class DashboardComponent {
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
     @ViewChild('emailRef') emailRef: ElementRef;
+    locationChartisEmpty: boolean;
 
 
     constructor(private atp: AmazingTimePickerService, public CalenderService: CalenderService, public TeamService: TeamService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private sharedDataService: SharedDataService, private router: Router, private cd: ChangeDetectorRef, public locationRefreshService: LocationRefreshService) {
@@ -234,7 +235,8 @@ export class DashboardComponent {
             showUncheckAll: true,
             checkClasses: ['fa', 'fa-fw', 'fa-check'],
             uncheckClasses: ['fa', 'fa-fw', 'fa-times'],
-            scrollingHeight: 200
+            scrollingHeight: 250,
+            maxInline: 1
         };
 
         this.subscription = this.locationRefreshService.getRefresh().subscribe(message => {
@@ -276,6 +278,7 @@ export class DashboardComponent {
             }
         });
         this.CalenderService.getCalenderList(calReq).subscribe(data => {
+            this.classList = [];
             data.result.forEach((element, idx) => {
                 let Obj = {
                     "_id": element._id,
@@ -287,6 +290,9 @@ export class DashboardComponent {
                 }
                 this.classList.push(Obj);
             });
+            if (this.classList.length == 0) {
+                this.locationChartisEmpty = true;
+            }
             // this.changeClass()
         }, err => {
             let showerror = JSON.parse(err._body);
@@ -317,6 +323,7 @@ export class DashboardComponent {
             "classId": eventId
         }
         this.locationChartLoading = true;
+        this.locationChartisEmpty = false;
         this.SettingService.getLocationWiseChart(reqobj).subscribe(data => {
             // this.locationWiseChartData.push(data.result.enrolled);
             // this.locationWiseChartData.push(data.result.seatLeft);
@@ -329,6 +336,7 @@ export class DashboardComponent {
             this.locationChartLoading = false;
         }, err => {
             this.locationChartLoading = false;
+            this.locationChartisEmpty = true;
             let showerror = JSON.parse(err._body);
             this.ErrorshowService.Showerror(showerror);
         });
@@ -1216,8 +1224,8 @@ export class DashboardComponent {
         //     //url = '/atheleteDetail/'+obj.id+'/unapproved';
         //     url += '/unapproved';
         // }
-
-        if (objValue.scopes[0] == 'COACH') {
+        if (objValue.scopes.includes('COACH')) {
+            // if (objValue.scopes[0] == 'COACH') {
             let url = '/staffDetail/' + objValue._id + '/pending';
             this.router.navigate([url]);
         }

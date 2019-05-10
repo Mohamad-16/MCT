@@ -1,0 +1,35 @@
+import { Injectable } from '@angular/core';
+import * as firebase from 'firebase';
+import { environment } from '../../environments/environment';
+
+@Injectable()
+
+export class MessagingService {
+  messaging: any;
+  constructor() {
+    //initialize firebase
+    firebase.initializeApp(environment.firebase);
+    this.messaging = firebase.messaging();
+
+    // this.getPermission();
+    // this.messaging.onMessage((payload) => {
+    //   console.log("Message received. ", payload);
+    // })
+  }
+
+  getPermission() {
+    this.messaging.requestPermission()
+      .then(() => {
+        console.log('Notification permission granted.');
+        return this.messaging.getToken()
+      })
+      .then(token => {
+        console.log(token)
+        //   this.updateToken(token)
+      })
+      .catch((err) => {
+        console.log('Unable to get permission to notify.', err);
+      });
+  }
+
+}

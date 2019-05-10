@@ -90,9 +90,9 @@ export class NewPollComponent {
     //for pick time.
     pollStartDate: any = new Date();
     pollEndDate: any = new Date();
-    pollStartHour: any = '12:00';
     pollStartMin: any = 0;
-    pollEndHour: any = '12:00';
+    pollStartHour: any = moment().add(1, "minute").format("HH:mm")
+    pollEndHour: any = moment().add(1, "day").format("HH:mm")
     pollEndMin: any = 0;
     // pollStartHour = '';
     // pollEndHour = '';

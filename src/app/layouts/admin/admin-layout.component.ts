@@ -320,7 +320,13 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     this.locationName = changedLocactionName;
     this.locationId = this.locationName;
     localStorage.setItem('locationName', this.locationName);
-    this.router.navigateByUrl('/home');
+
+    if (this.router.url === '/home') {
+      this.router.navigateByUrl('/home-refreshed');
+    }
+    else {
+      this.router.navigateByUrl('/home');
+    }
   }
   locationsModification(message): void {
     if (message.action == "Save") {

@@ -96,34 +96,40 @@
                                         Statistics</div>
                                     <div class="col-md-12 brdr-rds-btm-10 brdr-black-1 dashboard-height">
                                         <div class="row">
-                                            <div class="col-md-12 brdr-btm-black-1">
-                                                <ul class="li-inline mtb0 ptb10">
-                                                    <li class="pr15">
-                                                        <div class=" datepicker-component">
-                                                            <span class="label-datepicker pr15 font-13">From</span>
-                                                            <div class="dtePickAndIcon dis-inline">
-                                                                <material-datepicker [placeholder]="''"
-                                                                    [(date)]="frmdate" [accentColor]="'#9999ff'"
-                                                                    [dateFormat]="'DD-MM-YYYY'"></material-datepicker>
-                                                            </div>
-                                                        </div>
-                                                    </li>
-                                                    <li>
-                                                        <div class=" datepicker-component">
-                                                            <span class="label-datepicker pr15 font-13">To</span>
-                                                            <div class="dtePickAndIcon dis-inline">
-                                                                <material-datepicker [placeholder]="''"
-                                                                    [(date)]="todate" [accentColor]="'#9999ff'"
-                                                                    [dateFormat]="'DD-MM-YYYY'"></material-datepicker>
-                                                            </div>
-                                                        </div>
-                                                    </li>
-                                                    <li>
-                                                        <button
-                                                            class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15 go"
-                                                            (click)="getAppUserDataFilter()">Go</button>
-                                                    </li>
-                                                </ul>
+                                            <div class="col-md-12 brdr-btm-black-1 ptb10">
+                                                <!-- <ul class="li-inline mtb0 ptb10">
+                                                    <li class="pr15"> -->
+                                                <div class=" datepicker-component col-md-5">
+                                                    <!-- <span
+                                                        class="label-datepicker pr15 font-13 col-md-3 mtb0">From</span> -->
+                                                    <div class="label-datepicker font-13 col-md-3 plr0 mtb0 ptb7"
+                                                        style="text-align: right;">From</div>
+                                                    <div class="dis-inline col-md-9">
+                                                        <material-datepicker [placeholder]="''" [(date)]="frmdate"
+                                                            [accentColor]="'#9999ff'" [dateFormat]="'DD-MM-YYYY'">
+                                                        </material-datepicker>
+                                                    </div>
+                                                </div>
+                                                <!-- </li>
+                                                    <li> -->
+                                                <div class=" datepicker-component col-md-5">
+                                                    <!-- <span class="label-datepicker pr15 font-13 col-md-3 mtb0">To</span> -->
+                                                    <div class="label-datepicker font-13 col-md-3 plr0 mtb0 ptb7"
+                                                        style="text-align: right;">To</div>
+                                                    <div class="dis-inline col-md-9">
+                                                        <material-datepicker [placeholder]="''" [(date)]="todate"
+                                                            [accentColor]="'#9999ff'" [dateFormat]="'DD-MM-YYYY'">
+                                                        </material-datepicker>
+                                                    </div>
+                                                </div>
+                                                <!-- </li>
+                                                    <li> -->
+                                                <div class="col-md-2">
+                                                    <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 go"
+                                                        (click)="getAppUserDataFilter()">Go</button>
+                                                </div>
+                                                <!-- </li> -->
+                                                <!-- </ul> -->
                                             </div>
                                         </div>
                                         <div class="row chart-overallstatic">
@@ -131,10 +137,10 @@
                                                 <div class="row">
                                                     <div class="col-md-7 text-center">
                                                         <p class="clr-00-8 font-13">App users </p>
-                                                        <canvas *ngIf="!appChartisEmpty &&!appChartLoading" height="200"
-                                                            baseChart class="chart" [data]="appUsersChartData"
-                                                            [labels]="appUsersChartLabels" [options]="doughnutOptions"
-                                                            [colors]="appUsersChartColors"
+                                                        <canvas *ngIf="!appChartisEmpty && !appChartLoading"
+                                                            height="200" baseChart class="chart"
+                                                            [data]="appUsersChartData" [labels]="appUsersChartLabels"
+                                                            [options]="doughnutOptions" [colors]="appUsersChartColors"
                                                             [chartType]="doughnutChartType">
 
                                                         </canvas>
@@ -211,37 +217,46 @@
                                     </div>
                                     <div class="col-md-12 brdr-rds-btm-10 brdr-black-1 dashboard-height">
                                         <div class="row">
-                                            <div class="col-md-12 brdr-btm-black-1">
+                                            <div class="col-md-12 brdr-btm-black-1 ptb10">
 
-                                                <ul class="li-inline  mtb0 ptb10">
-                                                    <li class="pr15">
-                                                        <span
-                                                            class="label-datepicker pr15 dis-inline font-13">Location</span>
-                                                        <!--<select class="form-control-duplicate dis-inline">
+                                                <!-- <ul class="li-inline  mtb0 ptb10">
+                                                    <li class="pr15"> -->
+                                                <div class=" datepicker-component col-md-6">
+                                                    <div class="label-datepicker font-13 col-md-4 plr0 mtb0 ptb7"
+                                                        style="text-align: right;">
+                                                        Location</div>
+                                                    <!--<select class="form-control-duplicate dis-inline">
                                                             <option>All</option>
                                                             <option>Melbourne</option>
                                                             <option>Sydney</option>
                                                         </select> -->
+                                                    <div class="dis-inline col-md-8">
                                                         <dropdown-multiselect [(ngModel)]="locations"
                                                             [dropdownConfig]="options"
-                                                            (ngModelChange)="onChange($event)">
-                                                            <option>All</option>
+                                                            (ngModelChange)="onChange($event)" [autoClose]=true>
                                                         </dropdown-multiselect>
+                                                    </div>
+                                                </div>
 
-                                                        <!--<select2 class="dis-inline"[options]="locations" [(ngModel)]="optionSelected" (onSelect)="onSelect($event)" multiple></select2>-->
-                                                        <!--<p-multiSelect [options]="locations" [(ngModel)]="selectedCities1"></p-multiSelect>-->
-                                                    </li>
-                                                    <li>
-                                                        <span
-                                                            class="label-datepicker pr15 dis-inline font-13">Class/Team</span>
+                                                <!--<select2 class="dis-inline"[options]="locations" [(ngModel)]="optionSelected" (onSelect)="onSelect($event)" multiple></select2>-->
+                                                <!--<p-multiSelect [options]="locations" [(ngModel)]="selectedCities1"></p-multiSelect>-->
+                                                <!-- </li>
+                                                    <li> -->
+                                                <div class=" datepicker-component col-md-4">
+                                                    <div class="label-datepicker font-13 col-md-4 plr0 mtb0 ptb7"
+                                                        style="text-align: right;">
+                                                        Class/Team</div>
+                                                    <div class="dis-inline col-md-8">
                                                         <select class="form-control-duplicate dis-inline"
                                                             style="max-width: 138px;"
                                                             (change)="changeClass($event.target.value)">
                                                             <option *ngFor="let classObj of classList, let indOb = inex"
                                                                 [value]="classObj._id">{{classObj.tittle}}</option>
                                                         </select>
-                                                    </li>
-                                                </ul>
+                                                    </div>
+                                                </div>
+                                                <!-- </li>
+                                                    </ul> -->
                                             </div>
                                         </div>
                                         <div class="row chart-location chart-container">
@@ -250,15 +265,19 @@
                                             </div>
                                             <div class="col-md-8 col-md-offset-2">
                                                 <div class="col-md-6">
-                                                    <canvas *ngIf="!locationChartLoading" height="200" baseChart
-                                                        class="chart" [data]="locationWiseChartData"
+                                                    <canvas *ngIf="!locationChartLoading && !locationChartisEmpty"
+                                                        height="200" baseChart class="chart"
+                                                        [data]="locationWiseChartData"
                                                         [labels]="locationWiseChartLabels" [options]="doughnutOptions"
                                                         [colors]="locationWiseChartColors"
                                                         [chartType]="doughnutChartType">
 
                                                     </canvas>
-                                                    <div *ngIf="locationChartLoading"
+                                                    <div *ngIf="locationChartLoading && !locationChartisEmpty"
                                                         class="loader-position-appchart loader">
+                                                    </div>
+                                                    <div *ngIf="locationChartisEmpty">
+                                                        <p>No Data Available</p>
                                                     </div>
                                                 </div>
                                                 <div class="col-md-6 mt30">
@@ -305,7 +324,7 @@
                                         </div>
                                         <div class="row">
                                             <div class="col-md-12 text-center brdr-top-black-1">
-                                                <p class="ptb10 mtb0">
+                                                <p class="ptb10 mtb0 auto-adjust-font">
                                                     <span class="clr-00-Opcty5 font-24 plr5">
                                                         <i class="micondash_athlete1 font-24"></i>
                                                     </span> {{avgCountshow}} Average Athletes in each class
@@ -314,7 +333,7 @@
                                                         <i
                                                             class="miconstaricon1 clr-00-Opcty5 pos-absolute font-13 left-25 top0"></i>
                                                     </i>
-                                                    {{appUsersChartData[1]}} Unique athletes in entire club
+                                                    {{appUsersChartData[0]}} Unique athletes in entire club
                                                 </p>
                                             </div>
                                         </div>
@@ -335,7 +354,8 @@
                                     </div>
                                     <div *ngIf="!staffLeaveListLoading && data_dashboard.leaveReq.length == 0"
                                         class="col-md-12">
-                                        <div class="rightloader-position-dashboard centerText font-18">No Pending Staff
+                                        <div class="rightloader-position-dashboard centerText font-18">No Pending
+                                            Staff
                                             Leave Request
                                         </div>
                                     </div>
@@ -359,7 +379,8 @@
                                                     <div class="dis-table-cell vAlign-middle pl10 font-13">
                                                         <p class="clr-blck-opcty087 font-13 mtb0">
                                                             <a class="blue-link pr5" (click)="viewAbsenceRequest(list)">
-                                                                {{list.coach[0].firstName}} {{list.coach[0].lastName}}
+                                                                {{list.coach[0].firstName}}
+                                                                {{list.coach[0].lastName}}
                                                             </a> </p>
                                                         <p class="clr-00-Opcty4 font-13 mtb0">COACH </p>
                                                     </div>
@@ -380,8 +401,9 @@
                                         <!-- <span class="pull-right font-13 cursorPt">View more</span> -->
                                         <span class="pull-right font-13 cursorPt" (click)="viewMore('Staff', null)">
                                             View more Staff </span>
+                                        <span class="pull-right font-13 setBar-bfore plr10"></span>
                                         <span class="pull-right font-13 cursorPt" (click)="viewMore('athelete', null)">
-                                            View more Athletes / </span>
+                                            View more Athletes </span>
                                         <!-- <div (mouseover)="changeText=true" (mouseout)="changeText=false" >
                                             <span class="pull-right font-13 cursorPt">View more</span>
                                             <div>
@@ -437,7 +459,8 @@
                                                                 class="blue-link pr5"
                                                                 (click)="userPendingRequest(list)">{{list.firstName}}
                                                                 {{list.lastName}} </a> </p>
-                                                        <p class="clr-00-Opcty4 font-13 mtb0">{{list.scopes[0]}} </p>
+                                                        <p class="clr-00-Opcty4 font-13 mtb0">{{list.scopes[0]}}
+                                                        </p>
                                                     </div>
                                                     <div class="dis-table-cell pull-right">
                                                         <p class="clr-00-Opcty4 font-13 mtb0">
@@ -505,7 +528,8 @@
                                     </div>
                                     <div *ngIf="!deactivateListLoading && data_dashboard.deactiveReq.length == 0"
                                         class="col-md-12">
-                                        <div class="rightloader-position-dashboard centerText font-18">No Deactivation
+                                        <div class="rightloader-position-dashboard centerText font-18">No
+                                            Deactivation
                                             Requests
                                         </div>
                                     </div>
@@ -581,7 +605,8 @@
                                     <select class="form-control-duplicate dis-inline max-width-120px"
                                         (change)="selectSubFilterForFeeds($event.target.value)">
                                         <option>All</option>
-                                        <option *ngFor="let item of locations" [value]="item.id">{{item.text}}</option>
+                                        <option *ngFor="let item of locations" [value]="item.id">{{item.text}}
+                                        </option>
                                     </select>
                                 </li>
                                 <li class="pl15" *ngIf="teamFeedshow">
@@ -664,8 +689,10 @@
                                                         </div> -->
                                             <div class="dis-table-cell -13 pl10">
                                                 <p class="clr-blck-opcty087 mb5 text text-trans-capatlize">
-                                                    {{list.createdBy[0].firstName}} {{list.createdBy[0].lastName}}<span
-                                                        class="clr-blck-opcty6 font-w-300"> posted on {{list.postTo}}
+                                                    {{list.createdBy[0].firstName}}
+                                                    {{list.createdBy[0].lastName}}<span
+                                                        class="clr-blck-opcty6 font-w-300"> posted on
+                                                        {{list.postTo}}
                                                         feeds</span></p>
                                                 <p class="clr-00-Opcty4 mb5">
                                                     {{list.createdAt | date:'dd/MM/yyyy, hh:mm a'}}
@@ -811,7 +838,8 @@
                                                                     class="max-min-prop-img">
                                                             </div>
                                                             <p class="clr-00-Opcty4 mb5">
-                                                                {{clist.createdAt | date:'dd/MM/yyyy, hh:mm a'}} </p>
+                                                                {{clist.createdAt | date:'dd/MM/yyyy, hh:mm a'}}
+                                                            </p>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -885,7 +913,8 @@
                                     <select class="form-control-duplicate dis-inline max-width-120px"
                                         (change)="selectSubFilterForPolls($event.target.value)">
                                         <option>All</option>
-                                        <option *ngFor="let item of locations" [value]="item.id">{{item.text}}</option>
+                                        <option *ngFor="let item of locations" [value]="item.id">{{item.text}}
+                                        </option>
                                     </select>
                                 </li>
                                 <li class="pl15" *ngIf="teampollshow">
@@ -1008,7 +1037,8 @@
                                                     <div class="height16px width100 bg-000 pos-absolute brdr-rds-8">
                                                     </div>
                                                     <div class="height16px primaryBg pos-absolute brdr-rds-8"
-                                                        [style.width.%]="option.vote / list.responseCount * 100"> </div>
+                                                        [style.width.%]="option.vote / list.responseCount * 100">
+                                                    </div>
                                                     <!--<span class="height16px width90"></span>-->
                                                 </div>
                                                 <div class="col-md-1 col-md-offset-1">
@@ -1020,8 +1050,9 @@
                                             </div>
                                             <div class="row">
                                                 <div class="col-md-12 brdr-black-1 brdr-bottom-0 ptb10">
-                                                    <div class="dis-inline-blk brdr-right-black-1 pr20"> Response <span
-                                                            class="pl10 clr-primary">{{list.responseCount}}</span></div>
+                                                    <div class="dis-inline-blk brdr-right-black-1 pr20"> Response
+                                                        <span class="pl10 clr-primary">{{list.responseCount}}</span>
+                                                    </div>
                                                     <div class="dis-inline-blk plr15">Total Audience <span
                                                             class="plr10 clr-primary">{{list.responseCountTotal}}</span>
                                                     </div>

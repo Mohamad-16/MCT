@@ -16,6 +16,10 @@ export const AppRoutes: Routes = [{
     loadChildren: './dashboard/dashboard.module#DashboardModule',
     canActivate: [AuthServiceCheck]
   }, {
+    path: 'home-refreshed',
+    loadChildren: './dashboard/dashboard.module#DashboardModule',
+    canActivate: [AuthServiceCheck]
+  }, {
     path: 'apps',
     loadChildren: './apps/apps.module#AppsModule'
   },
@@ -105,7 +109,7 @@ export const AppRoutes: Routes = [{
     canActivate: [AuthServiceCheck]
   },
   {
-    path: 'attendanceView/:id/:date',
+    path: 'attendanceView/:eventId',
     loadChildren: './attendanceDetails/attendanceView.module#AttendanceViewModule',
     canActivate: [AuthServiceCheck]
   }

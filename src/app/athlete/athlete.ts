@@ -190,11 +190,13 @@ export class AthleteComponent {
             }
         }
         this.columnList = this.globalColumnList;
-        this.getInitialData();
+
         if (localStorage.getItem('atheleteTabIdx')) {
             this.selectedTabIndx = +localStorage.getItem('atheleteTabIdx');
-            localStorage.removeItem('atheleteTabIdx');
             this.onChangeTab();
+        }
+        else {
+            this.getInitialData();
         }
     }
     /*  modified Hareesh */
@@ -218,7 +220,12 @@ export class AthleteComponent {
         this.onChangeTab();
     }
     callSearchFunc(text) {
-        this.filterQuery.searchKey = text;
+        if (text != "") {
+            this.filterQuery.searchKey = text;
+        }
+        else {
+            delete this.filterQuery.searchKey
+        }
         // this.getInitialData(this.filterQuery);
         let init = {
             offset: 0
@@ -272,6 +279,7 @@ export class AthleteComponent {
       that call server respective data is getted
      */
     onChangeTab() {
+        localStorage.setItem('atheleteTabIdx', this.selectedTabIndx.toString())
         this.listLoader = true;
         // console.log(this.selectedTabIndx);
         // console.log(this.offset);
@@ -282,10 +290,10 @@ export class AthleteComponent {
         let init = {
             offset: 0
         };
-        this.page=1;
+        this.page = 1;
         this.filterQuery = {
 
-            "sort": ["+firstName"],
+            "sort": ["+firstName", "+createdAt"],
             "pagination": {
                 "page": 0,
                 "limit": 10
@@ -466,18 +474,18 @@ export class AthleteComponent {
                     width: 30,
                     dynamicClass: 'width60px'
                 },
-                {
-                    label: 'ID',
-                    key: 'id',
-                    width: 40
-                },
+                // {
+                //     label: 'ID',
+                //     key: 'id',
+                //     width: 40
+                // },
                 {
                     label: 'Name',
                     key: 'name'
                 },
                 {
                     label: 'Allergy',
-                    key: 'allergy'
+                    key: 'allergyReport'
                 }
 
             ];
@@ -499,7 +507,16 @@ export class AthleteComponent {
             } else {
                 return '';
             }
-        } else {
+        }
+        else if (obj.athleteId) {
+            let tempobj = obj.athleteId[0];
+            if (tempobj) {
+                return tempobj.firstName + ' ' + tempobj.lastName;
+            } else {
+                return '';
+            }
+        }
+        else {
             return '';
         }
     }

@@ -1,43 +1,51 @@
 <div class="myChreesTribContainer">
+    <div class="row mlr0 table-container" *ngIf="listLoader">
+        <div class="overlay">
+            <div class="loaderImage"><img src="../../assets/images/star.png" /></div>
+        </div>
+    </div>
     <div class="row mlr15 mt15">
         <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3" (click)="backFun()">Back</button>
     </div>
-    <div class="row mlr15 mtb15" >
+    <div class="row mlr15 mtb15">
         <div class="col-md-10 athletedetailContainerr box-shadow-details">
-            <div class="row bg-header-detail brdr-btm-black-1 ptb15 brdr-rds-top-10" >
-                <div class="col-md-6 athlete-label font-w-500 font-15 clr-blck-opcty7">
-                    New Injuiry Report
+            <div class="row bg-header-detail brdr-btm-black-1 ptb15 brdr-rds-top-10">
+                <div class="col-md-6 athlete-label font-w-500 font-15 clr-blck-opcty7 font-color-ffffff">
+                    New Injury Report
                 </div>
                 <div class="col-md-6">
                     <ul class="pull-right pr15 mb0">
-                        <li class="dis-inline-blk pr15"><button class="btn-gen font-13 plr40 ptb3 btn-basic plr40 ptb3 btn-noclr">Close</button></li>
-                        <li class="dis-inline-blk"><button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3" (click)="saveInjury()">Save</button></li>
+                        <!-- <li class="dis-inline-blk pr15"><button
+                        class="btn-gen font-13 plr40 ptb3 btn-basic plr40 ptb3 btn-noclr">Close</button></li> -->
+                        <li class="dis-inline-blk"><button
+                                class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3 border-ffffff"
+                                (click)="saveInjury()">Save</button></li>
                     </ul>
                 </div>
             </div>
             <div class="row body-container bg-fff">
                 <div class="col-md-12 brdr-btm-ccc-1 ptb10">
                     <div class="row">
-                        <div class="col-xs-3">
+                        <!-- <div class="col-xs-3">
                             <div class="form-group">
                                 <label class="cus-label">Athlete / Coach</label>
-                               <!-- <md-radio-group name="active_inactive"  fxLayout="column">
-                                    <md-radio-button *ngFor="let season of radioBtn_1" name="active_inactive" [value]="season.value" class="radio-activInact">
-                                        {{season.label}}
-                                    </md-radio-button>
-                                </md-radio-group>-->
                                 <select class="form-control" [(ngModel)]="InjuryType">
-                                    <option  value="athlete">Athlete</option>
+                                    <option value="athlete">Athlete</option>
                                     <option value="coach">Coach</option>
                                 </select>
                             </div>
-                        </div>
+                        </div> -->
                         <div class="col-xs-3">
                             <div class="form-group datepicker-component">
-                                <label class="dis-blocklabel-datepicker pull-lef">Date of Injuiry</label>
+                                <label class="dis-blocklabel-datepicker pull-lef">Date of Injury</label>
                                 <div class="dtePickAndIcon">
-                                    <material-datepicker [(date)]="reqObj.date" [dateFormat]="'MM-DD-YYYY'" (onSelect)="calculateAge()" [placeholder] = "''"></material-datepicker>
-                                    <span class="miconcalender1 datePickerIcon rit-100"></span>
+                                    <material-datepicker [(date)]="injuryDate" [accentColor]="'#9999ff'"
+                                        [dateFormat]="'DD-MM-YYYY'" (onSelect)="validateDate()" [placeholder]="''">
+                                    </material-datepicker>
+                                    <br />
+                                    <span class="text-danger"
+                                        *ngIf="errorMap.get('futureDataError')!=null">{{errorMap.get('futureDataError')}}</span>
+                                    <!-- <span class="miconcalender1 datePickerIcon rit-100"></span> -->
                                 </div>
                             </div>
                         </div>
@@ -45,16 +53,14 @@
                     <div class="row">
                         <div class="col-xs-3">
                             <label>Athlete Name</label>
-                            <div ng2-auto-complete
-                                 [source]="athletList"
-                                 [list-formatter]="autocompleListFormatter"
-                                 value-property-name="_id"
-                                 display-property-name="firstName"
-                                 (valueChanged)="autoCompleteChanged($event)"
-                                 placeholder="enter text">
+                            <div ng2-auto-complete [source]="athletList" [list-formatter]="autocompleListFormatter"
+                                value-property-name="_id" display-property-name="name"
+                                (valueChanged)="autoCompleteChanged($event)" placeholder="enter text">
                                 <input [ngModel]="" />
                                 <i class="fa fa-caret-down" aria-hidden="true"></i>
                             </div>
+                            <span class="text-danger"
+                                *ngIf="errorMap.get('athleteError')!=null">{{errorMap.get('athleteError')}}</span>
                         </div>
                         <!-- <div class="col-xs-2">
                             <div class="form-group datepicker-component">
@@ -107,32 +113,44 @@
                     </div>
                 </div> -->
                 <div class="col-md-12 brdr-btm-ccc-1">
-                    <div class="row bg-header-detail ptb15">
+                    <div class="row bg-header-detail ptb15 font-color-ffffff">
                         <p class="col-md-12 mtb0">Report Details</p>
+                        <span class="text-danger col-md-12 mtb0"
+                            *ngIf="errorMap.get('noInjuryReportError')!=null">{{errorMap.get('noInjuryReportError')}}</span>
                     </div>
                 </div>
                 <!-- Intrgration start -->
                 <div class="col-md-12" *ngIf="createDOM">
                     <div class="row" *ngFor="let list of reportObj.reportList;let ind = index">
                         <div class="col-md-12 brdr-btm-ccc-1 ptb20">
-                            <md-checkbox class="example-margin" [(ngModel)]="list.status" >{{list.name}}</md-checkbox>
+                            <md-checkbox class="example-margin" [(ngModel)]="list.status"
+                                (change)="validateChildReport(list.id,false)">{{list.name}}</md-checkbox>
+                            <br />
+                            <span class="text-danger"
+                                *ngIf="errorMap.get(list.id)!=null && list.status">{{errorMap.get(list.id)}}</span>
                         </div>
-                        <div class="col-md-12 brdr-btm-ccc-1 bg-header-detail ptb20 openCloseChild" [ngClass]="list.status ? 'open' : 'close'">
+                        <div class="col-md-12 brdr-btm-ccc-1 ptb20 openCloseChild"
+                            [ngClass]="list.status ? 'open' : 'close'">
                             <div class="row">
                                 <div class="col-xs-12">
                                     <div class="row">
-                                             <div class="col-md-3 ptb15" *ngFor="let clist of list.childReport">
-                                            <md-checkbox class="example-margin" mdTooltip="{{clist.name}}" [mdTooltipPosition]="'above'"  [(ngModel)]="clist.status">{{clist.name}}</md-checkbox>
+                                        <div class="col-md-3 ptb15" *ngFor="let clist of list.childReport">
+                                            <md-checkbox class="example-margin" mdTooltip="{{clist.name}}"
+                                                [mdTooltipPosition]="'above'"
+                                                (change)="validateChildReport(list.id,false)"
+                                                [(ngModel)]="clist.status">{{clist.name}}
+                                            </md-checkbox>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col-xs-4">
                                     <div class="row">
-                                              <div class="col-md-12">
+                                        <div class="col-md-12">
                                             <md-checkbox class="example-margin">Other</md-checkbox>
                                         </div>
                                         <div class="col-md-12 pt20">
-                                            <textarea class="form-control height-90" [(ngModel)]="list.others.value"></textarea>
+                                            <textarea class="form-control height-90"
+                                                [(ngModel)]="list.others.value"></textarea>
                                         </div>
                                     </div>
                                 </div>
@@ -143,7 +161,7 @@
 
                 <!-- Intrgration end -->
 
-             <!--   <div class="col-md-12 brdr-btm-ccc-1 ptb20">
+                <!--   <div class="col-md-12 brdr-btm-ccc-1 ptb20">
                     <md-checkbox class="example-margin">Type of Stunt / Tumbling Pass at Injuiry</md-checkbox>
                 </div>
                 <div class="col-md-12 brdr-btm-ccc-1 ptb20">
@@ -221,7 +239,7 @@
                 <div class="col-md-12 brdr-btm-ccc-1 ptb20">
                     <md-checkbox class="example-margin">Primary Type of Injuired</md-checkbox>
                 </div>  -->
-                <div class="col-md-12 bg-header-detail pt20 pb65" *ngIf="createDOM">
+                <div class="col-md-12 pt20 pb65" *ngIf="createDOM">
                     <div class="row">
                         <div class="col-md-6">
                             <div class="row">
@@ -229,20 +247,25 @@
                                     <md-checkbox class="example-margin" [(ngModel)]="reportObj.injuryHappened.status">Describe How Injuiry Happened?</md-checkbox>
                                 </div>-->
                                 <div class="col-md-12">
-                                    <label>Describe How Injuiry Happened?</label>
+                                    <label>Describe How Injury Happened?</label>
+                                    <span class="text-danger"
+                                        *ngIf="errorMap.get('descriptionError')!=null">{{errorMap.get('descriptionError')}}</span>
                                     <textarea class="form-control height-90" [(ngModel)]="reqObj.desc"></textarea>
                                 </div>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="row">
-                               <!-- <div class="col-md-12 pb15">
+                                <!-- <div class="col-md-12 pb15">
                                     <md-checkbox class="example-margin" [(ngModel)]="reportObj.treatment.status">Treatment Provided</md-checkbox>
                                 </div>-->
 
                                 <div class="col-md-12">
                                     <label c>Treatment Provided</label>
-                                    <textarea class="form-control height-90" [(ngModel)]="reqObj.treatmentDone"></textarea>
+                                    <span class="text-danger"
+                                        *ngIf="errorMap.get('treatmentError')!=null">{{errorMap.get('treatmentError')}}</span>
+                                    <textarea class="form-control height-90"
+                                        [(ngModel)]="reqObj.treatmentDone"></textarea>
                                 </div>
                             </div>
                         </div>

@@ -1,18 +1,20 @@
-import { Component,OnInit, ViewChild} from "@angular/core";
+import { Component, OnInit, ViewChild } from "@angular/core";
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { Location } from '@angular/common';
 import * as $ from "jquery";
 import * as moment from 'moment';
+import { SettingService } from '../services/settingService';
+import { ErrorshowService } from '../services/error_show.service';
 
 @Component({
     selector: 'AttendanceView',
-    templateUrl : 'attendanceView.html',
-    styleUrls : ['attendanceView.scss']
+    templateUrl: 'attendanceView.html',
+    styleUrls: ['attendanceView.scss']
 })
-export class AttendanceView implements OnInit{
+export class AttendanceView implements OnInit {
     selectedTabIndx: number = 0;
     rows: any = [];
-    selected : any;
+    selected: any;
     openRightContainer: boolean;
     visibility: string;
     currentPage: number;
@@ -22,25 +24,53 @@ export class AttendanceView implements OnInit{
     columnList: any;
     globalColumnList: any;
     viewValue: number = 0;
-    leftIcon: boolean = true;
+    leftIcon: boolean = false;
     rightIcon: boolean = false;
-    firstDate: any;
-    lastDate: any;
+    firstDate: moment.Moment;
+    lastDate: moment.Moment;
     rowsNumber: any = 0;
+    editLoader: boolean = false;
     initialEvent: any = {
-        page : 1
+        page: 1
     }
+    eventData: any;
+    eventStartDate: moment.Moment;
+    eventEndDate: moment.Moment;
+    athletes: UserAttendance[];
+    coaches: UserAttendance[];
     @ViewChild(NgxDatatableModule) datatable;
 
-    constructor(private location: Location) {
-        console.log()
+    constructor(private location: Location,
+        private SettingService: SettingService,
+        public ErrorshowService: ErrorshowService) {
+        this.athletes = []
+        this.coaches = []
+        this.eventData = JSON.parse(localStorage.getItem('currentEventData'));
+        this.eventData.athletes.forEach(athlete => {
+            var user = new UserAttendance()
+            user.id = athlete._id
+            user.name = athlete.firstName + " " + athlete.lastName
+            this.athletes.push(user)
+        });
+        this.eventData.staffs.forEach(coach => {
+            var user = new UserAttendance()
+            user.id = coach._id
+            user.name = coach.firstName + " " + coach.lastName
+            this.coaches.push(user)
+        });
+
+
     }
-    ngOnInit(){
-        setTimeout(()=>{
+
+    ngOnInit() {
+
+        setTimeout(() => {
             $('.mat-list-item').removeClass('open');  // remoce active class
             $('.Calendar_state').addClass('open');// add open class
 
-        },1000)
+        }, 1000)
+
+
         /*
          This array of string are url of the Json files
          */
@@ -48,49 +78,63 @@ export class AttendanceView implements OnInit{
             'assets/data/attendance/attendanceAthlete.json',
             'assets/data/attendance/attendanceCoach.json'
         ]
-        this.onChangeTab();
-           this.globalColumnList = [
-                {
-                    label: '#',
-                    key:'setindex',
-                    //width : 30,
-                    //dynamicClass : 'width60px'
-                },
-                // {
-                //     label: 'ID',
-                //     key:'id',
-                //     width : 150,
-                //     dynamicClass : 'width60px'
-                // },
-                {
-                    label: 'Name',
-                    key:'name',
-                    // Modified
-                    width : 250
-                },
-               {
-                   key:'key1'
-               },
-               {
-                   key:'key2'
-               },
-               {
 
-                   key:'key3'
-               },
-               {
-                   key:'key4'
-               },
-               {
-                   key:'key5'
-               },
-               {
-                   key:'key6'
-               },
-               {
-                   key:'key7'
-               }
-               ]
+        this.globalColumnList = [
+            {
+                label: '#',
+                key: 'setindex',
+                //width : 30,
+                //dynamicClass : 'width60px'
+            },
+            // {
+            //     label: 'ID',
+            //     key: 'id',
+            //     width: 150,
+            //     //dynamicClass : 'width60px'
+            // },
+            {
+                label: 'Name',
+                key: 'name',
+                // Modified
+                width: 450
+            },
+            {
+                key: 'key1'
+            },
+            {
+                key: 'key2'
+            },
+            {
+                key: 'key3'
+            },
+            {
+                key: 'key4'
+            },
+            {
+                key: 'key5'
+            },
+            {
+                key: 'key6'
+            },
+            {
+                key: 'key7'
+            }
+        ]
+        this.eventStartDate = moment(this.eventData.dates[0].from).clone()
+        this.eventEndDate = moment(this.eventData.dates[0].to).clone()
+        this.eventData.dates.forEach(dateRange => {
+            if (moment(dateRange.from).isBefore(this.eventStartDate)) {
+                this.eventStartDate = moment(dateRange.from)
+            }
+
+            if (moment(dateRange.to).isAfter(this.eventEndDate)) {
+                this.eventEndDate = moment(dateRange.to)
+            }
+        });
+
+        // this.firstDate = this.eventStartDate
+        // this.lastDate = this.firstDate.add(7,'days')
+        this.onChangeTab();
 
     }
     /*
@@ -98,19 +142,34 @@ export class AttendanceView implements OnInit{
       and set the footer page last number(show) of the in data
      */
     getInitialData(cb) {
-        const req = new XMLHttpRequest();
-        req.open('GET', this.metaJsonfile[this.selectedTabIndx]);
-        req.onload = () => {
-            cb(JSON.parse(req.response));
-            /* Edited by Hareesh */
-            console.log(JSON.parse(req.response))
-            if(JSON.parse(req.response).length > 10){
-                this.rowsNumber = 10;
-            }else{
-                this.rowsNumber = JSON.parse(req.response).length;
-            }
-        };
-        req.send();
+        // const req = new XMLHttpRequest();
+        // req.open('GET', this.metaJsonfile[this.selectedTabIndx]);
+        // req.onload = () => {
+        //     cb(JSON.parse(req.response));
+        //     /* Edited by Hareesh */
+        //     console.log(JSON.parse(req.response))
+        //     if (JSON.parse(req.response).length > 10) {
+        //         this.rowsNumber = 10;
+        //     } else {
+        //         this.rowsNumber = JSON.parse(req.response).length;
+        //     }
+        // };
+        // req.send();
+        var data: any
+        if (this.selectedTabIndx == 0) {
+            cb(this.athletes)
+            data = this.athletes
+        }
+        else {
+            cb(this.coaches)
+            data = this.coaches
+        }
+
+        if (data.length > 10) {
+            this.rowsNumber = 10;
+        } else {
+            this.rowsNumber = data.length;
+        }
     }
     onChangeTab(): void {
         this.selected = [];
@@ -120,10 +179,10 @@ export class AttendanceView implements OnInit{
         this.cIndex = '';
         this.viewValue = 0;
         this.getInitialData((data) => {
-            console.log('data' , data)
+            console.log('data', data)
             var i = 1;
             this.rows = [];
-            for(let obj of data){
+            for (let obj of data) {
                 obj['setindex'] = i;
                 this.rows.push(obj);
                 i++;
@@ -133,19 +192,19 @@ export class AttendanceView implements OnInit{
 
         });
 
-        setTimeout(()=>{
+        setTimeout(() => {
             $(".datatable-header-inner").css({
-                "background-color" : "#ffffff"
+                "background-color": "#ffffff"
             });
             $(".datatable-footer-inner").css({
-                "background-color" : "#ffffff"
+                "background-color": "#ffffff"
             });
         }, 100)
 
         this.onActivate(this.initialEvent);
     }
 
-    setDynamicClass(prm){
+    setDynamicClass(prm) {
         return prm;
     }
     onChange(event: any): void {
@@ -154,26 +213,26 @@ export class AttendanceView implements OnInit{
     viewDetail(row): void {
         console.log(row);
     }
-    eventBack(res){
+    eventBack(res) {
         console.log(res);
         this.location.back();
     }
     onActivate(event) {
         console.log('Activate Event', event);
         console.log(this.rows.length);
-        if(event.page == 1 && this.rows.length >= 10){
+        if (event.page == 1 && this.rows.length >= 10) {
             this.rowsNumber = 10;
-        }else if(event.page == 1 && this.rows.length < 10){
+        } else if (event.page == 1 && this.rows.length < 10) {
             this.rowsNumber = this.rows.length;
-        }else if(event.page == 1){
+        } else if (event.page == 1) {
 
         }
-        else{
-            console.log(this.rows.length-((event.page-1)*10))
-            if((this.rows.length-((event.page-1)*10)) >= 10  || (this.rows.length-(event.page*10)) == 0){
-                this.rowsNumber =  10*(Number(event.page))
-            }else{
-                this.rowsNumber = (10*(Number(event.page) - 1))+ this.rows.length%10;
+        else {
+            console.log(this.rows.length - ((event.page - 1) * 10))
+            if ((this.rows.length - ((event.page - 1) * 10)) >= 10 || (this.rows.length - (event.page * 10)) == 0) {
+                this.rowsNumber = 10 * (Number(event.page))
+            } else {
+                this.rowsNumber = (10 * (Number(event.page) - 1)) + this.rows.length % 10;
             }
         }
 
@@ -181,65 +240,147 @@ export class AttendanceView implements OnInit{
 
     viewData(viewNumber: number): void {
         this.viewValue = this.viewValue + viewNumber;
-        if(this.viewValue  == 0){
+        if (viewNumber >= 0) {
+            this.firstDate = this.eventStartDate.clone().add(this.viewValue, 'days')
+        }
+        else {
+            this.firstDate = this.firstDate.subtract(7, "days")//this.eventStartDate.clone().subtract((this.viewValue % 6) * 7, 'days')
+        }
+        this.lastDate = this.firstDate.clone().add(6, 'days')
+
+        if (this.viewValue == 0) {
             this.leftIcon = true;
-        }else{
+        } else {
             this.leftIcon = false;
         }
-        if((this.viewValue + 7) < this.rows[0].aryAttendanceList.length){
+        if (this.lastDate.isSameOrBefore(this.eventEndDate)) {
             this.rightIcon = false;
-        }else{
+        } else {
             this.rightIcon = true;
         }
-        var globalRows = [];
-        console.log(this.rows);
-         for(let j = 0 ; j < this.rows.length ; j++) {
-             if(this.rows[j].aryAttendanceList[this.viewValue + 0] && (this.rows[j].aryAttendanceList[this.viewValue + 0].date == '24/11/2017' || this.rows[j].aryAttendanceList[this.viewValue + 0].date == '01/12/2017')){
-                 this.rows[j].key1 = this.rows[j].aryAttendanceList[this.viewValue + 0].status;
-             }else{
-                 this.rows[j].key1 = "";
-             }
-             if( this.rows[j].aryAttendanceList[this.viewValue + 1] && (this.rows[j].aryAttendanceList[this.viewValue + 1].date == '25/11/2017' || this.rows[j].aryAttendanceList[this.viewValue + 1].date == '02/12/2017')){
-                 this.rows[j].key2 = this.rows[j].aryAttendanceList[this.viewValue + 1].status;
-             }else{
-                 this.rows[j].key2 = "";
-             }
-             if(this.rows[j].aryAttendanceList[this.viewValue + 2] && (this.rows[j].aryAttendanceList[this.viewValue + 2].date == '26/11/2017' || this.rows[j].aryAttendanceList[this.viewValue + 2].date == '03/12/2017')){
-                 this.rows[j].key3 = this.rows[j].aryAttendanceList[this.viewValue + 2].status;
-             }else{
-                 this.rows[j].key3 = "";
-             }
-             if(this.rows[j].aryAttendanceList[this.viewValue + 3]) {
-                 this.rows[j].key4 = this.rows[j].aryAttendanceList[this.viewValue + 3].status;
-             }else{
-                 this.rows[j].key4 = "";
-             }
-             if(this.rows[j].aryAttendanceList[this.viewValue + 4]){
-                 this.rows[j].key5 = this.rows[j].aryAttendanceList[this.viewValue + 4].status;
-             }else{
-                 this.rows[j].key5 = "";
-             }
-             if(this.rows[j].aryAttendanceList[this.viewValue + 5]){
-                 this.rows[j].key6 = this.rows[j].aryAttendanceList[this.viewValue + 5].status;
-             }else{
-                 this.rows[j].key6 = "";
-             }
-             if(this.rows[j].aryAttendanceList[this.viewValue + 6]){
-                 this.rows[j].key7 = this.rows[j].aryAttendanceList[this.viewValue + 6].status;
-             }else{
-                 this.rows[j].key7 = "";
-             }
-             globalRows.push(this.rows[j]);
-         }
-        this.rows = globalRows;
-        var date = this.rows[0].aryAttendanceList[this.viewValue + 0].date.slice(3,6) + this.rows[0].aryAttendanceList[this.viewValue + 0].date.slice(0,3)+this.rows[0].aryAttendanceList[this.viewValue + 0].date.slice(6);
-        this.firstDate = moment(new Date(date)).format('DD/MM/YYYY');
-        this.lastDate = moment(new Date(date)).add(6,'days').format('DD/MM/YYYY');
-        for(let i = 0; i < 7; i++){
-            var dateColumn = moment(new Date(date));
-            this.globalColumnList[3+i].label = dateColumn.add(i,'days').format('DD/MM');
-            //this.globalColumnList[3+i].width = 100;
+
+        for (let i = 0; i < 7; i++) {
+            var dateColumn = this.firstDate.clone()
+            this.globalColumnList[2 + i].label = dateColumn.add(i, 'days').format('DD/MM');
         }
         this.columnList = JSON.parse(JSON.stringify(this.globalColumnList));
+        this.resetAttendanceDetails()
+        this.getAttendanceDetails()
     }
+    resetAttendanceDetails() {
+        this.athletes.forEach(athlete => {
+            athlete.key1 = "Attendance Not Marked"
+            athlete.key2 = "Attendance Not Marked"
+            athlete.key3 = "Attendance Not Marked"
+            athlete.key4 = "Attendance Not Marked"
+            athlete.key5 = "Attendance Not Marked"
+            athlete.key6 = "Attendance Not Marked"
+            athlete.key7 = "Attendance Not Marked"
+        });
+        this.coaches.forEach(coach => {
+            coach.key1 = "Attendance Not Marked"
+            coach.key2 = "Attendance Not Marked"
+            coach.key3 = "Attendance Not Marked"
+            coach.key4 = "Attendance Not Marked"
+            coach.key5 = "Attendance Not Marked"
+            coach.key6 = "Attendance Not Marked"
+            coach.key7 = "Attendance Not Marked"
+        });
+    }
+    getAttendanceDetails() {
+
+        var attendanceListRequestObject = {
+            "pagination": {
+                "page": 0,
+                "limit": 0
+            },
+            "filters": {
+                "type": "BOTH",
+                "valueFilters": [
+                    {
+                        "key": "event._id",
+                        "value": this.eventData._id
+                    },
+                    {
+                        "key": "user.scopes",
+                        "value": this.selectedTabIndx == 0 ? "ATHLET" : "COACH"
+                    }
+                ],
+                "rangeFilter": [
+                    {
+                        "key": "date",
+                        "value": {
+                            "from": this.firstDate.format("YYYY-MM-DD"),
+                            "to": this.lastDate.format("YYYY-MM-DD")
+                        }
+                    }
+                ]
+            }
+        }
+        this.editLoader = true;
+        this.SettingService.getAttendanceList(attendanceListRequestObject).subscribe(
+            data => {
+                this.processAttendanceData(data.result.data)
+            }, err => {
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+            }
+        )
+    }
+
+    processAttendanceData(attendanceData: any) {
+        attendanceData.forEach(data => {
+            var userID = data.user[0]._id
+
+            var user: UserAttendance
+            if (this.selectedTabIndx == 0) {
+                user = this.athletes.find(athlete => athlete.id == userID)
+            }
+            else {
+                user = this.coaches.find(coach => coach.id == userID)
+            }
+
+            if (!user) {
+                console.log("No User Found")
+            }
+            else {
+                var attendanceDate = moment(data.date)
+                var difference = attendanceDate.diff(this.firstDate, 'days')
+                var status = data.isPresent ? "Present" : "Absent"
+                if (difference == 0) {
+                    user.key1 = status
+                }
+                else if (difference == 1) {
+                    user.key2 = status
+                }
+                else if (difference == 2) {
+                    user.key3 = status
+                }
+                else if (difference == 3) {
+                    user.key4 = status
+                }
+                else if (difference == 4) {
+                    user.key5 = status
+                }
+                else if (difference == 5) {
+                    user.key6 = status
+                }
+                else if (difference == 6) {
+                    user.key7 = status
+                }
+            }
+        });
+        this.editLoader = false;
+    }
+}
+
+class UserAttendance {
+    id: string
+    name: string
+    key1: string = ""
+    key2: string = ""
+    key3: string = ""
+    key4: string = ""
+    key5: string = ""
+    key6: string = ""
+    key7: string = ""
 }

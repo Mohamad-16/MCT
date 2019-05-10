@@ -19,9 +19,9 @@
                         <li class="dis-inline-blk pr15"><button
                                 class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3 border-ffffff"
                                 (click)="printReport('printReport')">Print</button></li>
-                        <li class="dis-inline-blk"><button
+                        <!-- <li class="dis-inline-blk"><button
                                 class="btn-gen font-13 plr40 ptb3 btn-basic plr40 ptb3 btn-noclr bg-btn-ffffff">Close</button>
-                        </li>
+                        </li> -->
                     </ul>
                 </div>
             </div>
@@ -37,7 +37,7 @@
                         <div class="col-xs-3">
                             <div class="form-group">
                                 <label>Last Name</label>
-                                <input type="text" [(ngModel)]="data.lanme" class="form-control dark_input" />
+                                <input type="text" [(ngModel)]="data.lname" class="form-control dark_input" />
                             </div>
                         </div>
                         <div class="col-xs-3">
@@ -49,7 +49,7 @@
                                         </p>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
+                                <!-- <div class="col-md-6">
                                     <div class="form-group">
                                         <label class="cus-label">Athlete / Coach</label>
                                         <select class="form-control">
@@ -57,7 +57,7 @@
                                             <option>Coach</option>
                                         </select>
                                     </div>
-                                </div>
+                                </div> -->
                             </div>
 
                         </div>
@@ -65,9 +65,9 @@
                             <div class="form-group datepicker-component">
                                 <label class="dis-blocklabel-datepicker pull-lef">Date of Injury</label>
                                 <div class="dtePickAndIcon">
-                                    <material-datepicker [dateFormat]="'MM-DD-YYYY'" [(date)]="data.dob"
-                                        (onSelect)="calculateAge()" [placeholder]="''"></material-datepicker>
-                                    <span class="miconcalender1 datePickerIcon rit-100"></span>
+                                    <material-datepicker [dateFormat]="'MM-DD-YYYY'" [(date)]="data.doi"
+                                        [accentColor]="'#9999ff'" [placeholder]="''"></material-datepicker>
+                                    <!-- <span class="miconcalender1 datePickerIcon rit-100"></span> -->
                                 </div>
                             </div>
                         </div>
@@ -87,8 +87,9 @@
                                 <label class="dis-blocklabel-datepicker pull-lef">DOB</label>
                                 <div class="dtePickAndIcon">
                                     <material-datepicker [(date)]="data.dob" [dateFormat]="'MM-DD-YYYY'"
-                                        (onSelect)="calculateAge()" [placeholder]="''"></material-datepicker>
-                                    <span class="miconcalender1 datePickerIcon rit-100"></span>
+                                        [accentColor]="'#9999ff'" (onSelect)="calculateAge()" [placeholder]="''">
+                                    </material-datepicker>
+                                    <!-- <span class="miconcalender1 datePickerIcon rit-100"></span> -->
                                 </div>
                             </div>
                         </div>
@@ -123,11 +124,11 @@
                                     <!-- <h4 class="media-heading">Media heading</h4>-->
                                     <p class="font-13 clr-blck-opcty087">{{data.createdBy.firstName}}
                                         {{data.createdBy.lastName}}</p>
-                                    <p class="link-viewProfile cursorPt">View Profile</p>
+                                    <!-- <p class="link-viewProfile cursorPt">View Profile</p> -->
                                 </div>
                             </div>
                         </div>
-                        <div class="col-xs-3">
+                        <!-- <div class="col-xs-3">
                             <div class="form-group">
                                 <label>AASCF Membership Number</label>
                                 <input type="text" [(ngModel)]="data.membershipNumber"
@@ -145,11 +146,11 @@
                                 <label>ISAF Squad Level - Max Age</label>
                                 <input type="text" [(ngModel)]="data.maxAge" class="form-control dark_input width50" />
                             </div>
-                        </div>
+                        </div> -->
                     </div>
                 </div>
                 <div class="col-md-12">
-                    <div class="row bg-header-detail brdr-btm-black-1 ptb15">
+                    <div class="row bg-header-detail brdr-btm-black-1 ptb15 font-color-ffffff">
                         <p class="col-md-12 mtb0">Report Details</p>
                     </div>
                     <div class="row">
