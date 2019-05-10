@@ -109,7 +109,7 @@ export const AppRoutes: Routes = [{
     canActivate: [AuthServiceCheck]
   },
   {
-    path: 'attendanceView/:id/:date',
+    path: 'attendanceView/:eventId',
     loadChildren: './attendanceDetails/attendanceView.module#AttendanceViewModule',
     canActivate: [AuthServiceCheck]
   }

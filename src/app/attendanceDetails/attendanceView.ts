@@ -3,6 +3,8 @@ import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { Location } from '@angular/common';
 import * as $ from "jquery";
 import * as moment from 'moment';
+import { SettingService } from '../services/settingService';
+import { ErrorshowService } from '../services/error_show.service';
 
 @Component({
     selector: 'AttendanceView',
@@ -38,7 +40,9 @@ export class AttendanceView implements OnInit {
     coaches: UserAttendance[];
     @ViewChild(NgxDatatableModule) datatable;
 
-    constructor(private location: Location) {
+    constructor(private location: Location,
+        private SettingService: SettingService,
+        public ErrorshowService: ErrorshowService) {
         this.athletes = []
         this.coaches = []
         this.eventData = JSON.parse(localStorage.getItem('currentEventData'));
@@ -92,7 +96,7 @@ export class AttendanceView implements OnInit {
                 label: 'Name',
                 key: 'name',
                 // Modified
-                width: 300
+                width: 450
             },
             {
                 key: 'key1'
@@ -236,47 +240,6 @@ export class AttendanceView implements OnInit {
 
     viewData(viewNumber: number): void {
         this.viewValue = this.viewValue + viewNumber;
-        var globalRows = [];
-        console.log(this.rows);
-        for (let j = 0; j < this.rows.length; j++) {
-            // if (this.rows[j].aryAttendanceList[this.viewValue + 0] && (this.rows[j].aryAttendanceList[this.viewValue + 0].date == '24/11/2017' || this.rows[j].aryAttendanceList[this.viewValue + 0].date == '01/12/2017')) {
-            //     this.rows[j].key1 = this.rows[j].aryAttendanceList[this.viewValue + 0].status;
-            // } else {
-            //     this.rows[j].key1 = "";
-            // }
-            // if (this.rows[j].aryAttendanceList[this.viewValue + 1] && (this.rows[j].aryAttendanceList[this.viewValue + 1].date == '25/11/2017' || this.rows[j].aryAttendanceList[this.viewValue + 1].date == '02/12/2017')) {
-            //     this.rows[j].key2 = this.rows[j].aryAttendanceList[this.viewValue + 1].status;
-            // } else {
-            //     this.rows[j].key2 = "";
-            // }
-            // if (this.rows[j].aryAttendanceList[this.viewValue + 2] && (this.rows[j].aryAttendanceList[this.viewValue + 2].date == '26/11/2017' || this.rows[j].aryAttendanceList[this.viewValue + 2].date == '03/12/2017')) {
-            //     this.rows[j].key3 = this.rows[j].aryAttendanceList[this.viewValue + 2].status;
-            // } else {
-            //     this.rows[j].key3 = "";
-            // }
-            // if (this.rows[j].aryAttendanceList[this.viewValue + 3]) {
-            //     this.rows[j].key4 = this.rows[j].aryAttendanceList[this.viewValue + 3].status;
-            // } else {
-            //     this.rows[j].key4 = "";
-            // }
-            // if (this.rows[j].aryAttendanceList[this.viewValue + 4]) {
-            //     this.rows[j].key5 = this.rows[j].aryAttendanceList[this.viewValue + 4].status;
-            // } else {
-            //     this.rows[j].key5 = "";
-            // }
-            // if (this.rows[j].aryAttendanceList[this.viewValue + 5]) {
-            //     this.rows[j].key6 = this.rows[j].aryAttendanceList[this.viewValue + 5].status;
-            // } else {
-            //     this.rows[j].key6 = "";
-            // }
-            // if (this.rows[j].aryAttendanceList[this.viewValue + 6]) {
-            //     this.rows[j].key7 = this.rows[j].aryAttendanceList[this.viewValue + 6].status;
-            // } else {
-            //     this.rows[j].key7 = "";
-            // }
-            globalRows.push(this.rows[j]);
-        }
-        this.rows = globalRows;
         if (viewNumber >= 0) {
             this.firstDate = this.eventStartDate.clone().add(this.viewValue, 'days')
         }
@@ -301,6 +264,112 @@ export class AttendanceView implements OnInit {
             this.globalColumnList[2 + i].label = dateColumn.add(i, 'days').format('DD/MM');
         }
         this.columnList = JSON.parse(JSON.stringify(this.globalColumnList));
+        this.resetAttendanceDetails()
+        this.getAttendanceDetails()
+    }
+    resetAttendanceDetails() {
+        this.athletes.forEach(athlete => {
+            athlete.key1 = "Attendance Not Marked"
+            athlete.key2 = "Attendance Not Marked"
+            athlete.key3 = "Attendance Not Marked"
+            athlete.key4 = "Attendance Not Marked"
+            athlete.key5 = "Attendance Not Marked"
+            athlete.key6 = "Attendance Not Marked"
+            athlete.key7 = "Attendance Not Marked"
+        });
+        this.coaches.forEach(coach => {
+            coach.key1 = "Attendance Not Marked"
+            coach.key2 = "Attendance Not Marked"
+            coach.key3 = "Attendance Not Marked"
+            coach.key4 = "Attendance Not Marked"
+            coach.key5 = "Attendance Not Marked"
+            coach.key6 = "Attendance Not Marked"
+            coach.key7 = "Attendance Not Marked"
+        });
+    }
+    getAttendanceDetails() {
+
+        var attendanceListRequestObject = {
+            "pagination": {
+                "page": 0,
+                "limit": 0
+            },
+            "filters": {
+                "type": "BOTH",
+                "valueFilters": [
+                    {
+                        "key": "event._id",
+                        "value": this.eventData._id
+                    },
+                    {
+                        "key": "user.scopes",
+                        "value": this.selectedTabIndx == 0 ? "ATHLET" : "COACH"
+                    }
+                ],
+                "rangeFilter": [
+                    {
+                        "key": "date",
+                        "value": {
+                            "from": this.firstDate.format("YYYY-MM-DD"),
+                            "to": this.lastDate.format("YYYY-MM-DD")
+                        }
+                    }
+                ]
+            }
+        }
+        this.editLoader = true;
+        this.SettingService.getAttendanceList(attendanceListRequestObject).subscribe(
+            data => {
+                this.processAttendanceData(data.result.data)
+            }, err => {
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+            }
+        )
+    }
+
+    processAttendanceData(attendanceData: any) {
+        attendanceData.forEach(data => {
+            var userID = data.user[0]._id
+
+            var user: UserAttendance
+            if (this.selectedTabIndx == 0) {
+                user = this.athletes.find(athlete => athlete.id == userID)
+            }
+            else {
+                user = this.coaches.find(coach => coach.id == userID)
+            }
+
+            if (!user) {
+                console.log("No User Found")
+            }
+            else {
+                var attendanceDate = moment(data.date)
+                var difference = attendanceDate.diff(this.firstDate, 'days')
+                var status = data.isPresent ? "Present" : "Absent"
+                if (difference == 0) {
+                    user.key1 = status
+                }
+                else if (difference == 1) {
+                    user.key2 = status
+                }
+                else if (difference == 2) {
+                    user.key3 = status
+                }
+                else if (difference == 3) {
+                    user.key4 = status
+                }
+                else if (difference == 4) {
+                    user.key5 = status
+                }
+                else if (difference == 5) {
+                    user.key6 = status
+                }
+                else if (difference == 6) {
+                    user.key7 = status
+                }
+            }
+        });
+        this.editLoader = false;
     }
 }
 

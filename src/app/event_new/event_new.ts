@@ -671,7 +671,8 @@ export class Event_newComponent {
                 this.CalenderService.publishFile(pubObj).subscribe(
                     data => {
                         this.editLoader = false;
-                        this.ErrorshowService.showRespMesg(res);
+                        data.result = "Successfully Published the Event"
+                        this.ErrorshowService.showRespMesg(data);
                         this.location.back();
                     }, err => {
                         this.ErrorshowService.showRespMesg(JSON.parse(err._body));
@@ -869,8 +870,8 @@ export class Event_newComponent {
             }
 
             if (this.param) {
-                reqObj['coverImageId'] = this.eventData.coverImageId;
-                reqObj['documentAttachedIds'] = this.eventData.documentAttachedIds
+                reqObj['coverImageId'] = this.eventData.coverImageId ? this.eventData.coverImageId : ""
+                reqObj['documentAttachedIds'] = this.eventData.documentAttachedIds ? this.eventData.documentAttachedIds : []
             }
 
             if (this.setCoverImage) {
@@ -983,8 +984,8 @@ export class Event_newComponent {
             try {
                 this.CalenderService.updateCalenderEvent(reqObj).subscribe(
                     data => {
+                        data.result = "Successfully Updated the Event"
                         resolve(data);
-                        this.editLoader = false;
                         console.log("Event Basic Details Updated");
                     }, error => {
                         resolve(JSON.parse(error._body));
@@ -1066,6 +1067,7 @@ export class Event_newComponent {
         if (this.canPublish) {
             this.eventBack(data);
         } else {
+            this.editLoader = false;
             this.ErrorshowService.showRespMesg(data);
             this.location.back();
         }
@@ -1113,7 +1115,7 @@ export class Event_newComponent {
         //return cb(dates);
     }
     gotoAttendanceView(): void {
-        this.router.navigate(['/attendanceView/' + this.param + '/281117081217'])
+        this.router.navigate(['/attendanceView/' + this.param])
     }
     getImageUrl(id) {
         this.coverImg = this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER';

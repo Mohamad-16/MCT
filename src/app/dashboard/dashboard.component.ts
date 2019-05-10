@@ -1224,8 +1224,8 @@ export class DashboardComponent {
         //     //url = '/atheleteDetail/'+obj.id+'/unapproved';
         //     url += '/unapproved';
         // }
-
-        if (objValue.scopes[0] == 'COACH') {
+        if (objValue.scopes.includes('COACH')) {
+            // if (objValue.scopes[0] == 'COACH') {
             let url = '/staffDetail/' + objValue._id + '/pending';
             this.router.navigate([url]);
         }
