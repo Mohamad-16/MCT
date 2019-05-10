@@ -145,8 +145,7 @@
                         <!--[ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'"-->
                         <div class="activInactivStatus" [mdTooltipPosition]="'above'"
                             [mdTooltip]="row?.isRegisterd? (row?.isDeleted? 'Deleted' : 'Approved'): (row?.isRejected? 'Rejected': 'Pending')">
-                            <img src="../../assets/cheerTribeImages/statusActive.png"
-                                *ngIf="row?.isRegisterd">
+                            <img src="../../assets/cheerTribeImages/statusActive.png" *ngIf="row?.isRegisterd">
                             <img src="../../assets/cheerTribeImages/inactive1.png" *ngIf="!row?.isRegisterd">
                         </div>
 
@@ -203,9 +202,9 @@
                             <span *ngIf="list.key == 'name' && list.key != 'location'" class="link-click"
                                 (click)="viewDetail(row)">{{getCouchName(row)}}</span>
                             <span *ngIf="list.key == 'from'"
-                                (click)="viewMore(staffDetails, row)">{{row.from|date:'dd MMM y'}}</span>
+                                (click)="viewMore(staffDetails, row)">{{getFormattedDate(row.from)}}</span>
                             <span *ngIf="list.key == 'to'"
-                                (click)="viewMore(staffDetails, row)">{{row.to|date:'dd MMM y'}}</span>
+                                (click)="viewMore(staffDetails, row)">{{getFormattedDate(row.to)}}</span>
                             <span *ngIf="list.key == 'createdAt'">{{row.createdAt|date:'dd MMM y hh:mm a'}}</span>
                             <span *ngIf="list.key == 'location'">{{row.prefLocationId[0].name}}</span>
                             <!-- <span *ngIf="list.key == 'firstName' && selectedIndex =='5'">{{row|json}}</span> -->

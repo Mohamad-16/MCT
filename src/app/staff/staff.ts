@@ -614,4 +614,8 @@ export class StaffComponent {
         }
 
     }
+
+    getFormattedDate(date) {
+        return (moment(date.slice(0, -1)).format("DD MMM YYYY"))
+    }
 }

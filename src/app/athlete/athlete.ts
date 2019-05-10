@@ -796,5 +796,9 @@ export class AthleteComponent {
             duration: 3000
         });
     }
+
+    getFormattedDate(date) {
+        return (moment(date.slice(0, -1)).format("DD MMM YYYY"))
+    }
 }
 

@@ -287,8 +287,139 @@ export class AttendanceView implements OnInit {
             coach.key7 = "Attendance Not Marked"
         });
     }
-    getAttendanceDetails() {
 
+    async getAttendanceDetails() {
+
+        this.editLoader = true;
+        await this.getAttendanceList()
+        await this.getAbsenceRequestList()
+        this.editLoader = false;
+    }
+
+    getAbsenceRequestList() {
+        var absentRequestListRequest = {
+            "pagination": {
+                "page": 0,
+                "limit": 0
+            },
+            "filters": {
+                "type": "BOTH",
+                "valueFilters": [
+                    {
+                        "key": "details.approvalDetails.event._id",
+                        "value": this.eventData._id
+                    },
+                    {
+                        "key": "details.approvalDetails.isApproved",
+                        "value": true
+                    }
+                ],
+                "rangeFilter": [
+                    {
+                        "key": "date",
+                        "value": {
+                            "from": this.firstDate.format("YYYY-MM-DD"),
+                            "to": this.lastDate.format("YYYY-MM-DD")
+                        }
+                    }
+                ]
+            }
+        }
+        var ApiToHit = [
+            'getAthletAbsentList',
+            'getCoachAbsentList',
+        ]
+
+        return new Promise((resolve, reject) => {
+            try {
+                this.SettingService[ApiToHit[this.selectedTabIndx]](absentRequestListRequest).subscribe(
+                    data => {
+                        this.processAbsenceRequestData(data.result.data)
+                        resolve()
+                    }, err => {
+                        this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                        reject()
+                    }
+                )
+            }
+            catch (e) {
+                console.log("Attendance List Error " + e);
+            }
+        });
+    }
+
+    processAbsenceRequestData(absenceRequestData: any) {
+        absenceRequestData.forEach(absenceRequest => {
+            var fromDate = moment(absenceRequest.from)
+            var toDate = moment(absenceRequest.to)
+
+            if (!fromDate.isAfter(this.lastDate) && !toDate.isBefore(this.firstDate)) {
+                var approvalDetails = []
+
+                absenceRequest.details.forEach(detail => {
+                    detail.approvalDetails.forEach(approvalDetail => {
+                        if (approvalDetail.event[0]._id == this.eventData._id) {
+                            approvalDetails.push(approvalDetail)
+                        }
+                    });
+                });
+
+                var totalCount = approvalDetails.length
+                var approvedCount = 0
+                var rejectedOrPendingCount = 0
+                approvalDetails.forEach(approvalDetail => {
+                    if (approvalDetail.isApproved) {
+                        approvedCount++
+                    }
+                    else {
+                        rejectedOrPendingCount++
+                    }
+                });
+
+                var status = (approvedCount == totalCount) ? "Approved Absence" : ((rejectedOrPendingCount == totalCount) ? "Unapproved Absence" : "Partially Approved Absence")
+
+                var user: UserAttendance
+                if (this.selectedTabIndx == 0) {
+                    user = this.athletes.find(athlete => athlete.id == absenceRequest.athlete[0]._id)
+                }
+                else {
+                    user = this.coaches.find(coach => coach.id == absenceRequest.coach[0]._id)
+                }
+
+                if (!user) {
+                    console.log("No User Found")
+                }
+                else {
+                    for (var date = fromDate; date.isSameOrBefore(toDate); date.add(1, 'days')) {
+                        var difference = date.diff(this.firstDate, 'days')
+                        if (difference == 0) {
+                            user.key1 = user.key1 == "Present" ? user.key1 : status
+                        }
+                        else if (difference == 1) {
+                            user.key2 = user.key2 == "Present" ? user.key3 : status
+                        }
+                        else if (difference == 2) {
+                            user.key3 = user.key3 == "Present" ? user.key3 : status
+                        }
+                        else if (difference == 3) {
+                            user.key4 = user.key4 == "Present" ? user.key4 : status
+                        }
+                        else if (difference == 4) {
+                            user.key5 = user.key5 == "Present" ? user.key5 : status
+                        }
+                        else if (difference == 5) {
+                            user.key6 = user.key6 == "Present" ? user.key6 : status
+                        }
+                        else if (difference == 6) {
+                            user.key7 = user.key7 == "Present" ? user.key7 : status
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    getAttendanceList() {
         var attendanceListRequestObject = {
             "pagination": {
                 "page": 0,
@@ -317,14 +448,22 @@ export class AttendanceView implements OnInit {
                 ]
             }
         }
-        this.editLoader = true;
-        this.SettingService.getAttendanceList(attendanceListRequestObject).subscribe(
-            data => {
-                this.processAttendanceData(data.result.data)
-            }, err => {
-                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+        return new Promise((resolve, reject) => {
+            try {
+                this.SettingService.getAttendanceList(attendanceListRequestObject).subscribe(
+                    data => {
+                        this.processAttendanceData(data.result.data)
+                        resolve()
+                    }, err => {
+                        this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                        reject()
+                    }
+                )
             }
-        )
+            catch (e) {
+                console.log("Attendance List Error " + e);
+            }
+        });
     }
 
     processAttendanceData(attendanceData: any) {
@@ -345,7 +484,7 @@ export class AttendanceView implements OnInit {
             else {
                 var attendanceDate = moment(data.date)
                 var difference = attendanceDate.diff(this.firstDate, 'days')
-                var status = data.isPresent ? "Present" : "Absent"
+                var status = data.isPresent ? "Present" : "Unapproved Absence"
                 if (difference == 0) {
                     user.key1 = status
                 }
@@ -369,7 +508,6 @@ export class AttendanceView implements OnInit {
                 }
             }
         });
-        this.editLoader = false;
     }
 }
 
