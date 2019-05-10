@@ -311,7 +311,7 @@ export class StaffDetailComponent {
             "userStatus": "active",
             "contact": staffDet.contact,
             "dob": staffDet.dob,
-            "age": Math.ceil(staffDet.age),
+            "age": Math.floor(staffDet.age),
             "email": staffDet.email,
             "addressLine1": staffDet.addressLine1,
             "addressLine2": staffDet.addressLine2,
@@ -461,7 +461,7 @@ export class StaffDetailComponent {
             //  console.log('totalCount', this.totalCount);
             for (let i = start; i < end; i++) {
                 if (data[i]) {
-                    data[i]['setindex'] = rows.length+1;
+                    data[i]['setindex'] = rows.length + 1;
                     if (this.selectedTabIndx == 1 || this.selectedTabIndx == 2) {
                         if (data[i].type) {
                             data[i].type = data[i].type[0] ? data[i].type[0].name : '';
@@ -708,7 +708,7 @@ export class StaffDetailComponent {
             age = age - 1;
         }
         console.log('calculateAge', age)
-        this.staffDetail.age = Math.ceil(age);;
+        this.staffDetail.age = Math.floor(age);;
         //this.onChangeValue();
     }
 

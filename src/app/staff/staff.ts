@@ -155,7 +155,13 @@ export class StaffComponent {
 
         ];
 
-        this.getInitialData();
+        if (localStorage.getItem('coachTabIdx')) {
+            this.selectedTabIndx = +localStorage.getItem('coachTabIdx');
+            this.onChangeTab();
+        }
+        else {
+            this.getInitialData();
+        }
     }
 
     getInitialData() {
@@ -212,6 +218,7 @@ export class StaffComponent {
     }
 
     onChangeTab() {
+        localStorage.setItem('coachTabIdx', this.selectedTabIndx.toString())
         if (this.selectedTabIndx != 5) {
             this.columnList = this.globalColumnList[0]['list'];
 

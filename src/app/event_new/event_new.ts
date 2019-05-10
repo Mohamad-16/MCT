@@ -19,8 +19,10 @@ import { CalenderService } from '../services/calenderService';
 import { ErrorshowService } from '../services/error_show.service';
 import { ToastsManager } from 'ng2-toastr';
 import { environment } from '../../environments/environment';
+import { AmazingTimePickerService } from 'amazing-time-picker';
 import { error } from 'util';
 import { find } from 'rxjs/operator/find';
+import { MomentModule } from 'angular2-moment';
 @Component({
     selector: 'app-dashboard',
     templateUrl: './event_new.html',
@@ -34,6 +36,8 @@ export class Event_newComponent {
     list_day: any;
     editLoader = false;
     locationError = false;
+    addressError = false;
+    capacityError = false;
     floorError = false;
     // modified
     rootUrl: string = environment.apiHost;
@@ -55,7 +59,9 @@ export class Event_newComponent {
     coverImg: any;
     param: any;
     errorMap: any;
-    mytime: Date = new Date();
+    timeFrom: any = moment().format("HH:mm")
+    timeTo: any = moment().format("HH:mm")
+    mytime: any = new Date();
     myDate = moment(new Date()).format('LT');
     myDate1: any;
     myDateTo = moment(new Date()).add(1000000, 'milliseconds').format('LT');
@@ -83,16 +89,17 @@ export class Event_newComponent {
     @ViewChild(AddAthleteModel) newAthleteModel: AddAthleteModel;
     @ViewChild(AddCoachModel) newCoachModel: AddCoachModel;
     constructor(
-        public toastr: ToastsManager, 
-        public ErrorshowService: ErrorshowService, 
-        private CalenderService: CalenderService, 
-        private SettingService: SettingService, 
-        private location: Location, 
-        private router: Router, 
-        private route: ActivatedRoute, 
+        public toastr: ToastsManager,
+        public ErrorshowService: ErrorshowService,
+        private CalenderService: CalenderService,
+        private SettingService: SettingService,
+        private location: Location,
+        private router: Router,
+        private route: ActivatedRoute,
         public snackBar: MdSnackBar,
+        private atp: AmazingTimePickerService
         // private newlocationModel: NewlocationModel
-        ) {
+    ) {
         //console.log(moment().format('LT') );
 
         this.editLoader = true;
@@ -140,7 +147,9 @@ export class Event_newComponent {
                         let findObj = _.findWhere(this.list_location, { _id: income_data.locations[0]._id });
                     }
                     // this.eventData =  JSON.parse(data);
-                    this.coverImg = this.rootUrl + 'file/' + income_data.coverImageId + '?authorization=' + localStorage.getItem('authorization');
+                    if (income_data.coverImageId != "") {
+                        this.coverImg = this.rootUrl + 'file/' + income_data.coverImageId + '?authorization=' + localStorage.getItem('authorization');
+                    }
                     this.onTypeValue(income_data.type[0]._id, 'type');
 
                     income_data.daysOfWeek.forEach(element => {
@@ -156,7 +165,7 @@ export class Event_newComponent {
 
 
                     this.eventData = {
-                        coverImageId : income_data.coverImageId,
+                        coverImageId: income_data.coverImageId,
                         title: income_data.tittle,
                         type: income_data.type[0]._id,
                         // subType:  income_data.subType[0]._id,
@@ -175,6 +184,13 @@ export class Event_newComponent {
                         venue: income_data.venue.addr
                     }
                     this.isCancelled = income_data.cancellationDate ? true : false;
+
+                    if (income_data && income_data.timeFrom && income_data.timeTo) {
+                        // this.myDate = income_data.timeFrom;
+                        // this.myDateTo = income_data.timeTo;
+                        this.timeFrom = moment(income_data.timeFrom, "hh:mm A").format("HH:mm");
+                        this.timeTo = moment(income_data.timeTo, "hh:mm A").format("HH:mm");
+                    }
 
                     // this.CalenderService.
                     if (income_data.subType.length != 0) {
@@ -233,11 +249,13 @@ export class Event_newComponent {
         this.SettingService.getLocationList().subscribe(
             data => {
                 this.list_location = data.result;
-                let income_data = JSON.parse(localStorage.getItem('currentEventData'));
-                if (income_data && income_data.timeFrom && income_data.timeTo) {
-                    this.myDate = income_data.timeFrom;
-                    this.myDateTo = income_data.timeTo;
-                }
+                // let income_data = JSON.parse(localStorage.getItem('currentEventData'));
+                // if (income_data && income_data.timeFrom && income_data.timeTo) {
+                //     // this.myDate = income_data.timeFrom;
+                //     // this.myDateTo = income_data.timeTo;
+                //     this.timeFrom = income_data.timeFrom;
+                //     this.timeTo = income_data.timeTo;
+                // }
             },
             error => {
                 let showerror = JSON.parse(error._body);
@@ -371,6 +389,39 @@ export class Event_newComponent {
         }
     }
 
+    openTimeFrom(timeFrom) {
+        const amazingTimePicker = this.atp.open({
+            time: timeFrom,
+            changeToMinutes: true,
+            arrowStyle: {
+                background: '#9999ff',
+            }
+        });
+        amazingTimePicker.afterClose().subscribe(time => {
+            // this.selectedTime = time;
+            this.timeFrom = time;
+            console.log(time)
+        });
+    }
+
+    openTimeTo(timeTo) {
+        const amazingTimePicker = this.atp.open({
+            time: timeTo,
+            changeToMinutes: true,
+            arrowStyle: {
+                background: '#9999ff',
+            }
+        });
+        amazingTimePicker.afterClose().subscribe(time => {
+            // this.selectedTime = time;
+            this.timeTo = time;
+            console.log(time)
+        });
+    }
+
+    getDisplayDispalyTime(hour24) {
+        return moment(hour24, 'HH:mm').format('hh:mm A')
+    }
     /*
      select the location
      */
@@ -398,8 +449,8 @@ export class Event_newComponent {
             // console.log('this.list_location[index].floors', this.list_location[index].floors);
             let curFloors = this.list_location[index].floors
             curFloors.forEach(
-                floor => 
-                this.list_floor  = this.list_floor.filter(data => data.id!=floor.id))
+                floor =>
+                    this.list_floor = this.list_floor.filter(data => data.id != floor.id))
         } else {
             this.locationIds.push(list.id);
             this.list_floor = this.list_floor.concat(this.list_location[index].floors);
@@ -537,7 +588,7 @@ export class Event_newComponent {
         this.newTeamModel.openExportModel();
     }
     accord_addLocation(e) {
-        e.stopPropagation();    
+        e.stopPropagation();
         this.newLocationModel.openExportModel();
     }
     accord_addAthlete(e) {
@@ -570,7 +621,7 @@ export class Event_newComponent {
         this.onChangeValue();
     }
 
-    addNewLocation(res) {        
+    addNewLocation(res) {
         this.eventData.athletLocations = res;
     }
 
@@ -620,7 +671,8 @@ export class Event_newComponent {
                 this.CalenderService.publishFile(pubObj).subscribe(
                     data => {
                         this.editLoader = false;
-                        this.ErrorshowService.showRespMesg(res);
+                        data.result = "Successfully Published the Event"
+                        this.ErrorshowService.showRespMesg(data);
                         this.location.back();
                     }, err => {
                         this.ErrorshowService.showRespMesg(JSON.parse(err._body));
@@ -639,10 +691,6 @@ export class Event_newComponent {
 
     eventDraft(res) {
         this.publish = false;
-        // this.snackBar.open(MESSAGES.msg["event_daft"],'', {
-        //     duration: 1500
-        // });
-        // this.eventBack(res);
         this.finalSave();
     }
 
@@ -679,8 +727,8 @@ export class Event_newComponent {
         }
     }
     checkCapacity() {
-        if(!this.selectedCapacityis){
-            if(this.eventData.capacity=="" || this.eventData.capacity == undefined) {
+        if (!this.selectedCapacityis) {
+            if (this.eventData.capacity == "" || this.eventData.capacity == undefined) {
                 return true;
             } else {
                 return false;
@@ -689,23 +737,53 @@ export class Event_newComponent {
             return true;
         }
     }
-    finalSave = async function () {
-        if (this.locationIds.length == 0) {
-            this.locationError = true;
-            return;
-        } else if (this.checkAddress()) {
-            alert("Please Enter Addresss");
-            return;
-        } else if(!this.selectedCapacityis && this.checkCapacity()) {
-            return;
+
+    validationOnSave() {
+
+        this.errorMap = new MapService()
+
+        if (!this.eventData.type || this.eventData.type == "") {
+            this.errorMap.put("typeError", "Please select the type of event.")
         }
-        // else if(this.floorIds.length == 0) {
-        //     this.locationError = false;
-        //     this.floorError= true;
-        // }
-        else {
+        if (!this.eventData.title || this.eventData.title == "") {
+            this.errorMap.put("titleError", "Please enter the event title.")
+        }
+        else if (this.eventData.title.length < 3) {
+            this.errorMap.put("titleError", "Title must contain atleast 3 characters")
+        }
+        if (this.locationIds.length == 0) {
+            //this.locationError = true;
+            this.errorMap.put("locationError", "Please select atleast one location.")
+        }
+        if (this.checkAddress()) {
+            //this.addressError = true
+            this.errorMap.put("addressError", "Please enter the address.")
+
+        }
+        if (!this.selectedCapacityis && this.checkCapacity()) {
+            //this.capacityError = true;
+            this.errorMap.put("capacityError", "Please enter the capacity.")
+        }
+        if (this.eventData.description == "" && this.publish) {
+            this.errorMap.put("descriptionError", "Please enter the event description.")
+        }
+        if (this.eventData.toWear == "" && this.publish) {
+            this.errorMap.put("wearError", "Please enter What to wear.")
+        }
+        if (this.errorMap.isEmpty()) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    finalSave = async function () {
+
+        if (this.validationOnSave()) {
             this.locationError = false;
+            this.addressError = false;
             this.floorError = false;
+            this.capacityError = false;
             this.editLoader = true;
             let teamId = [];
             let athlet = [];
@@ -743,8 +821,8 @@ export class Event_newComponent {
                     "tittle": this.eventData.title
                 },
                 "daysOfWeek": this.daysWeek,
-                "timeFrom": this.myDate,
-                "timeTo": this.myDateTo,
+                "timeFrom": moment(this.timeFrom, "HH:mm").format("hh:mm A"),
+                "timeTo": moment(this.timeTo, "HH:mm").format("hh:mm A"),
                 "locationIds": this.locationIds,
                 "floorIds": this.floorIds,
                 "description": this.eventData.description,
@@ -762,6 +840,12 @@ export class Event_newComponent {
             };
             if (this.selectedCapacityis) {
                 delete reqObj.basicInfo.classCapacity;
+            }
+            if (this.eventData.description == "" && !this.publish) {
+                delete reqObj.description
+            }
+            if (this.eventData.toWear == "" && !this.publish) {
+                delete reqObj.whatToWear
             }
             console.log('reqObj', reqObj);
             this.formatDates(this.eventData.dateInfo.dates, (err, res) => {
@@ -786,10 +870,10 @@ export class Event_newComponent {
             }
 
             if (this.param) {
-                reqObj['coverImageId'] = this.eventData.coverImageId;
-                reqObj['documentAttachedIds'] = this.eventData.documentAttachedIds
+                reqObj['coverImageId'] = this.eventData.coverImageId ? this.eventData.coverImageId : ""
+                reqObj['documentAttachedIds'] = this.eventData.documentAttachedIds ? this.eventData.documentAttachedIds : []
             }
-             
+
             if (this.setCoverImage) {
                 reqObj['coverImageId'] = await this.uploadFile(this.coverImage);
             }
@@ -804,7 +888,7 @@ export class Event_newComponent {
             // if it is an edit
             if (this.param) {
                 reqObj['eventId'] = this.eventData.eventId;
-                this.updateEvent(reqObj,newAddteam,newAddcoach,newAddathlet)
+                this.updateEvent(reqObj, newAddteam, newAddcoach, newAddathlet)
             }
             // if it is a new event 
             else {
@@ -816,8 +900,7 @@ export class Event_newComponent {
 
     uploadFile(file) {
         return new Promise((resolve, reject) => {
-            try 
-            {
+            try {
                 this.CalenderService.saveFileUser(file).subscribe(
                     data => {
                         resolve(data.fileKey);
@@ -828,7 +911,7 @@ export class Event_newComponent {
                         this.ErrorshowService.Showerror(JSON.parse(err._body));
                     }
                 )
-            } 
+            }
             catch (e) {
                 console.log("File upload error " + e);
             }
@@ -838,20 +921,19 @@ export class Event_newComponent {
 
     updateTeam(teamObj) {
         return new Promise((resolve, reject) => {
-            try 
-            {
+            try {
                 this.CalenderService.updateTeam(teamObj).subscribe(
                     data => {
                         resolve();
                         console.log("Teams updated");
                     }, error => {
-                        reject(JSON.parse(error._body));
+                        resolve(JSON.parse(error._body));
                         this.editLoader = false;
                         this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                     }
                 )
             }
-            catch(e) {
+            catch (e) {
                 console.log("Team update error " + e);
             }
         });
@@ -859,20 +941,19 @@ export class Event_newComponent {
 
     updateCoaches(coachObj) {
         return new Promise((resolve, reject) => {
-            try 
-            {
+            try {
                 this.CalenderService.updateCoach(coachObj).subscribe(
                     data => {
                         resolve();
                         console.log("Coaches updated");
                     }, error => {
-                        reject(JSON.parse(error._body));
+                        resolve(JSON.parse(error._body));
                         this.editLoader = false;
                         this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                     }
                 )
             }
-            catch(e) {
+            catch (e) {
                 console.log("Coach update error " + e);
             }
         });
@@ -880,20 +961,19 @@ export class Event_newComponent {
 
     updateAthletes(athletObj) {
         return new Promise((resolve, reject) => {
-            try 
-            {
+            try {
                 this.CalenderService.updateAthlet(athletObj).subscribe(
                     data => {
                         resolve();
                         console.log("Athletes Updated");
                     }, error => {
-                        reject(JSON.parse(error._body));
+                        resolve(JSON.parse(error._body));
                         this.editLoader = false;
                         this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                     }
                 )
             }
-            catch(e) {
+            catch (e) {
                 console.log("Athlete update error " + e);
             }
         });
@@ -901,21 +981,20 @@ export class Event_newComponent {
 
     updateEventBasicDetails(reqObj) {
         return new Promise((resolve, reject) => {
-            try 
-            {
+            try {
                 this.CalenderService.updateCalenderEvent(reqObj).subscribe(
                     data => {
+                        data.result = "Successfully Updated the Event"
                         resolve(data);
-                        this.editLoader = false;
                         console.log("Event Basic Details Updated");
                     }, error => {
-                        reject(JSON.parse(error._body));
+                        resolve(JSON.parse(error._body));
                         this.editLoader = false;
                         this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                     }
                 )
             }
-            catch(e) {
+            catch (e) {
                 console.log("Athlete update error " + e);
             }
         });
@@ -923,67 +1002,74 @@ export class Event_newComponent {
 
     updateDate(dateObj) {
         return new Promise((resolve, reject) => {
-            try 
-            {
+            try {
                 this.CalenderService.updateDate(dateObj).subscribe(
                     data => {
                         resolve();
                     }, error => {
                         this.editLoader = false;
-                        reject(JSON.parse(error._body));
+                        resolve(JSON.parse(error._body));
                         this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                     }
                 )
             }
-            catch(e) {
+            catch (e) {
                 console.log("Athlete update error " + e);
             }
         });
     }
 
-    async updateEvent(reqObj,newAddteam,newAddcoach,newAddathlet) {
-        
-        if (newAddteam.length !=0 || this.tempRemoveteam.length != 0) {
+    async updateEvent(reqObj, newAddteam, newAddcoach, newAddathlet) {
+
+        var promises = []
+        if (newAddteam.length != 0 || this.tempRemoveteam.length != 0) {
             let teamObj = {
                 "eventId": this.eventData.eventId,
                 "teamIdsToAdd": newAddteam,
                 "teamIdsToRemove": this.tempRemoveteam
             }
-            
-            await this.updateTeam(teamObj);
+            promises.push(this.updateTeam(teamObj))
+            //await this.updateTeam(teamObj)
         }
 
-        if (newAddcoach.length != 0 || this.tempREmoveStaf.length !=0) {
+        if (newAddcoach.length != 0 || this.tempREmoveStaf.length != 0) {
             let coachObj = {
                 "eventId": this.eventData.eventId,
                 "coachIdsToAdd": newAddcoach,
                 "coachToRemove": this.tempREmoveStaf
             }
-            await this.updateCoaches(coachObj);
+            promises.push(this.updateCoaches(coachObj))
+            //await this.updateCoaches(coachObj);
         }
 
-        if (newAddathlet.length !=0 || this.tempRemoveAthl.length != 0) {
+        if (newAddathlet.length != 0 || this.tempRemoveAthl.length != 0) {
             let athletObj = {
                 "eventId": this.eventData.eventId,
                 "athleteIdsToAdd": newAddathlet,
                 "athleteIdsToRemove": this.tempRemoveAthl
             }
-            await this.updateAthletes(athletObj);
+            promises.push(this.updateAthletes(athletObj))
+            //await this.updateAthletes(athletObj);
         }
 
         let dateObj = {
             "eventId": this.eventData.eventId,
             "daysOfWeek": this.daysWeek,
-            "timeFrom": this.myDate,
-            "timeTo": this.myDateTo,
+            "timeFrom": moment(this.timeFrom, "HH:mm").format("hh:mm A"),
+            "timeTo": moment(this.timeTo, "HH:mm").format("hh:mm A"),
             "dates": this.eventData.dateInfo.dates,
         }
-        await this.updateDate(dateObj)
+        promises.push(this.updateDate(dateObj))
+
+        await Promise.all(promises)
+        //await this.updateDate(dateObj)
         var data = await this.updateEventBasicDetails(reqObj);
         if (this.canPublish) {
             this.eventBack(data);
         } else {
+            this.editLoader = false;
             this.ErrorshowService.showRespMesg(data);
+            this.location.back();
         }
 
     }
@@ -997,10 +1083,9 @@ export class Event_newComponent {
                         this.ErrorshowService.showRespMesg(data);
                         this.eventBack(data);
                     } else {
+                        data.result = "Successfully Drafted the Event"
                         this.ErrorshowService.showRespMesg(data);
                     }
-                    //this.eventBack(data);
-                    this.location.back();
                 }
             },
             error => {
@@ -1030,26 +1115,15 @@ export class Event_newComponent {
         //return cb(dates);
     }
     gotoAttendanceView(): void {
-        this.router.navigate(['/attendanceView/' + 'E0001/' + '281117081217'])
+        this.router.navigate(['/attendanceView/' + this.param])
     }
     getImageUrl(id) {
-        this.coverImg = this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER';        
+        this.coverImg = this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER';
     }
     formImageUrl(id) {
         return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
     }
-    validationOnSave(vCode) {
-        // this.publish = false;
-        if (vCode == 0) {
 
-        }
-
-        if (this.errorMap.isEmpty()) {
-            return true;
-        } else {
-            return false;
-        }
-    }
     // absentListAthlet(value: string): void {
     //     if (value == "present") {
     //         $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');
@@ -1093,7 +1167,7 @@ export class Event_newComponent {
             } else {
                 this.selectedTypeis = false;
             }
-            if(findObj['name'] =='Social Event') {
+            if (findObj['name'] == 'Social Event') {
                 this.selectedCapacityis = true;
             } else {
                 this.selectedCapacityis = false;

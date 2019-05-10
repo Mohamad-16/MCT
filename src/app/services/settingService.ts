@@ -38,6 +38,10 @@ export class SettingService {
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
 
     }
+    getAttendanceList(reqObj) {
+        var respData = CommonService.authReq('mobile/api/attendance/list');
+        return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
+    }
     getLocationWiseChart(data) {
         var respData = CommonService.authReq('web/api/dashboard/enrolled_seat_left_chart');
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
@@ -152,6 +156,10 @@ export class SettingService {
     }
     createInjuryReport(reqObj) {
         var respData = CommonService.authReq('api/user/athlet/injuiry_report');
+        return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
+    }
+    createAllergyReport(reqObj) {
+        var respData = CommonService.authReq('web/api/user/allergy');
         return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
     }
     getAthletList(reqObj) {
