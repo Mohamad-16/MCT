@@ -34,6 +34,16 @@
                     <button *ngIf="!rightIcon" class="glyphicon glyphicon-chevron-right btn-arrow" (click)="viewData(7)"
                         [disabled]="rightIcon"></button>
                 </div>
+                <div class="row col-md-2 btn-pro">
+                    <button class="brdr-black-1 brdr-rds-8 font-13 primaryBg clr-fff pull-left"
+                        (click)="goToToday()">TODAY</button>
+                </div>
+                <div class="row col-md-2 btn-pro">
+                    <exportBtn [selectedRecords]="currentUsers" [menu]="'attendance'" [columns]="columns"
+                        [header]="header">
+                        <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 mar-7 pull-right">Export</button>
+                    </exportBtn>
+                </div>
             </div>
             <div class="col-md-12 plr0">
                 <ngx-datatable #myTable class="material" [rows]="rows" [columnMode]="'force'" [headerHeight]="50"
@@ -58,16 +68,15 @@
                         <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
                             *ngIf="list.key != 'setindex' || list.key != 'name' || list.key != 'id'">
                             <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
-                                <span *ngIf="list.key != 'id'">
+                                <span *ngIf="list.key != 'id' && row[list.key] != 'Not Active'">
                                     <img src="../../assets/cheerTribeImages/statusActive.png"
                                         *ngIf="row[list.key]== 'Available' || row[list.key]== 'Present'">
                                     <img src="../../assets/cheerTribeImages/notApproved.png"
-                                        *ngIf="row[list.key]== 'Unapproved Absence'">
+                                        *ngIf="row[list.key]== 'Absent (Unapproved)'">
                                     <img src="../../assets/cheerTribeImages/inactive1.png"
-                                        *ngIf="row[list.key] == 'Not Available' || row[list.key] == 'Approved Absence' || row[list.key] == 'Partially Approved Absence'">
+                                        *ngIf="row[list.key] == 'Not Available' || row[list.key] == 'Absent (Approved)' || row[list.key] == 'Absent (Partially Approved)'">
                                     <img src="../../assets/cheerTribeImages/statusMaybe.png"
                                         *ngIf="row[list.key] == 'Maybe' || row[list.key] == 'Attendance Not Marked'">
-                                    <!--{{row[list.key]}}-->
                                 </span>
                             </div>
                         </ng-template>

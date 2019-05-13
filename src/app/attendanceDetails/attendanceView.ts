@@ -38,28 +38,14 @@ export class AttendanceView implements OnInit {
     eventEndDate: moment.Moment;
     athletes: UserAttendance[];
     coaches: UserAttendance[];
+    currentUsers: UserAttendance[];
+    columns: any[];
+    header: string;
     @ViewChild(NgxDatatableModule) datatable;
 
     constructor(private location: Location,
         private SettingService: SettingService,
         public ErrorshowService: ErrorshowService) {
-        this.athletes = []
-        this.coaches = []
-        this.eventData = JSON.parse(localStorage.getItem('currentEventData'));
-        this.eventData.athletes.forEach(athlete => {
-            var user = new UserAttendance()
-            user.id = athlete._id
-            user.name = athlete.firstName + " " + athlete.lastName
-            this.athletes.push(user)
-        });
-        this.eventData.staffs.forEach(coach => {
-            var user = new UserAttendance()
-            user.id = coach._id
-            user.name = coach.firstName + " " + coach.lastName
-            this.coaches.push(user)
-        });
-
-
     }
 
     ngOnInit() {
@@ -120,6 +106,24 @@ export class AttendanceView implements OnInit {
                 key: 'key7'
             }
         ]
+
+        this.athletes = []
+        this.coaches = []
+        this.eventData = JSON.parse(localStorage.getItem('currentEventData'));
+        this.eventData.activeDays = this.eventData.activeDates.map((data) => { return moment(data).format("DD-MM-YYYY") })
+        this.eventData.athletes.forEach(athlete => {
+            var user = new UserAttendance()
+            user.id = athlete._id
+            user.name = athlete.firstName + " " + athlete.lastName
+            this.athletes.push(user)
+        });
+        this.eventData.staffs.forEach(coach => {
+            var user = new UserAttendance()
+            user.id = coach._id
+            user.name = coach.firstName + " " + coach.lastName
+            this.coaches.push(user)
+        });
+
         this.eventStartDate = moment(this.eventData.dates[0].from).clone()
         this.eventEndDate = moment(this.eventData.dates[0].to).clone()
         this.eventData.dates.forEach(dateRange => {
@@ -132,8 +136,7 @@ export class AttendanceView implements OnInit {
             }
         });
 
-        // this.firstDate = this.eventStartDate
-        // this.lastDate = this.firstDate.add(7,'days')
+
         this.onChangeTab();
 
     }
@@ -187,7 +190,12 @@ export class AttendanceView implements OnInit {
                 this.rows.push(obj);
                 i++;
             }
-            this.viewData(0);
+            if (moment().isBetween(this.eventStartDate, this.eventEndDate)) {
+                this.goToToday()
+            }
+            else {
+                this.viewData(0);
+            }
             this.totalCount = this.rows.length;
 
         });
@@ -202,6 +210,14 @@ export class AttendanceView implements OnInit {
         }, 100)
 
         this.onActivate(this.initialEvent);
+    }
+
+    goToToday() {
+        var difference = moment().diff(this.eventStartDate, 'days')
+        if (this.viewValue != Math.trunc(difference / 7) * 7) {
+            this.viewValue = 0;
+            this.viewData(Math.trunc(difference / 7) * 7)
+        }
     }
 
     setDynamicClass(prm) {
@@ -244,7 +260,7 @@ export class AttendanceView implements OnInit {
             this.firstDate = this.eventStartDate.clone().add(this.viewValue, 'days')
         }
         else {
-            this.firstDate = this.firstDate.subtract(7, "days")//this.eventStartDate.clone().subtract((this.viewValue % 6) * 7, 'days')
+            this.firstDate = this.firstDate.subtract(7, "days")
         }
         this.lastDate = this.firstDate.clone().add(6, 'days')
 
@@ -259,41 +275,71 @@ export class AttendanceView implements OnInit {
             this.rightIcon = true;
         }
 
+        // For Export
+        this.header = this.eventData.tittle + " - Attendance Report of " + (this.selectedTabIndx == 0 ? "Athletes" : "Coaches") + "\n"
+            + this.firstDate.format('DD MMM YYYY') + " - " + this.lastDate.format('DD MMM YYYY')
+        this.columns = []
+        this.columns.push({ header: 'Name', dataKey: 'name' })
         for (let i = 0; i < 7; i++) {
             var dateColumn = this.firstDate.clone()
             this.globalColumnList[2 + i].label = dateColumn.add(i, 'days').format('DD/MM');
+            this.columns.push({ header: dateColumn.add(i, 'days').format('DD MMM (ddd)'), dataKey: 'key' + (i + 1) })
         }
+
         this.columnList = JSON.parse(JSON.stringify(this.globalColumnList));
         this.resetAttendanceDetails()
         this.getAttendanceDetails()
     }
+
     resetAttendanceDetails() {
         this.athletes.forEach(athlete => {
-            athlete.key1 = "Attendance Not Marked"
-            athlete.key2 = "Attendance Not Marked"
-            athlete.key3 = "Attendance Not Marked"
-            athlete.key4 = "Attendance Not Marked"
-            athlete.key5 = "Attendance Not Marked"
-            athlete.key6 = "Attendance Not Marked"
-            athlete.key7 = "Attendance Not Marked"
+            for (let i = 1; i <= 7; i++) {
+                athlete["key" + i] = "Attendance Not Marked"
+            }
         });
         this.coaches.forEach(coach => {
-            coach.key1 = "Attendance Not Marked"
-            coach.key2 = "Attendance Not Marked"
-            coach.key3 = "Attendance Not Marked"
-            coach.key4 = "Attendance Not Marked"
-            coach.key5 = "Attendance Not Marked"
-            coach.key6 = "Attendance Not Marked"
-            coach.key7 = "Attendance Not Marked"
+            for (let i = 1; i <= 7; i++) {
+                coach["key" + i] = "Attendance Not Marked"
+            }
         });
     }
 
     async getAttendanceDetails() {
 
         this.editLoader = true;
+        this.configureActiveDates()
         await this.getAttendanceList()
         await this.getAbsenceRequestList()
+        if (this.selectedTabIndx == 0) {
+            this.currentUsers = this.athletes
+        }
+        else {
+            this.currentUsers = this.coaches
+        }
         this.editLoader = false;
+    }
+
+    configureActiveDates() {
+        var users: UserAttendance[]
+        for (let i = 0; i < 7; i++) {
+            var dateColumn = this.firstDate.clone()
+            var date = dateColumn.add(i, 'days').format("DD-MM-YYYY")
+
+            if (!this.eventData.activeDays.includes(date)) {
+
+                if (this.selectedTabIndx == 0) {
+                    users = this.athletes
+                }
+                else {
+                    users = this.coaches
+                }
+                var key = "key" + (i + 1)
+                console.log(key)
+                users.forEach(user => {
+                    user[key] = "Not Active"
+                });
+            }
+        }
     }
 
     getAbsenceRequestList() {
@@ -376,7 +422,7 @@ export class AttendanceView implements OnInit {
                     }
                 });
 
-                var status = (approvedCount == totalCount) ? "Approved Absence" : ((rejectedOrPendingCount == totalCount) ? "Unapproved Absence" : "Partially Approved Absence")
+                var status = (approvedCount == totalCount) ? "Absent (Approved)" : ((rejectedOrPendingCount == totalCount) ? "Absent (Unapproved)" : "Absent (Partially Approved)")
 
                 var user: UserAttendance
                 if (this.selectedTabIndx == 0) {
@@ -392,27 +438,7 @@ export class AttendanceView implements OnInit {
                 else {
                     for (var date = fromDate; date.isSameOrBefore(toDate); date.add(1, 'days')) {
                         var difference = date.diff(this.firstDate, 'days')
-                        if (difference == 0) {
-                            user.key1 = user.key1 == "Present" ? user.key1 : status
-                        }
-                        else if (difference == 1) {
-                            user.key2 = user.key2 == "Present" ? user.key3 : status
-                        }
-                        else if (difference == 2) {
-                            user.key3 = user.key3 == "Present" ? user.key3 : status
-                        }
-                        else if (difference == 3) {
-                            user.key4 = user.key4 == "Present" ? user.key4 : status
-                        }
-                        else if (difference == 4) {
-                            user.key5 = user.key5 == "Present" ? user.key5 : status
-                        }
-                        else if (difference == 5) {
-                            user.key6 = user.key6 == "Present" ? user.key6 : status
-                        }
-                        else if (difference == 6) {
-                            user.key7 = user.key7 == "Present" ? user.key7 : status
-                        }
+                        user["key" + (difference + 1)] = user["key" + (difference + 1)] == "Present" ? user["key" + (difference + 1)] : status
                     }
                 }
             }
@@ -484,28 +510,8 @@ export class AttendanceView implements OnInit {
             else {
                 var attendanceDate = moment(data.date)
                 var difference = attendanceDate.diff(this.firstDate, 'days')
-                var status = data.isPresent ? "Present" : "Unapproved Absence"
-                if (difference == 0) {
-                    user.key1 = status
-                }
-                else if (difference == 1) {
-                    user.key2 = status
-                }
-                else if (difference == 2) {
-                    user.key3 = status
-                }
-                else if (difference == 3) {
-                    user.key4 = status
-                }
-                else if (difference == 4) {
-                    user.key5 = status
-                }
-                else if (difference == 5) {
-                    user.key6 = status
-                }
-                else if (difference == 6) {
-                    user.key7 = status
-                }
+                var status = data.isPresent ? "Present" : "Absent (Unapproved)"
+                user["key" + (difference + 1)] = status
             }
         });
     }
