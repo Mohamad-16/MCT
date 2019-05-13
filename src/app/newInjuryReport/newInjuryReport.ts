@@ -46,6 +46,7 @@ export class NewInjuryReportComponent {
         this.getAthletList();
         this.errorMap = new MapService()
         this.injuryDate = new Date()
+        this.logAmplitudeEvent('ADMIN_NEW_INJURY_REP');
     }
 
     ngOnInit() {
@@ -69,6 +70,15 @@ export class NewInjuryReportComponent {
 
 
     }
+
+    //log amplitude event 
+    logAmplitudeEvent(eventName): void {
+        let amplitudeData = {
+            eventName: eventName,
+            eventProperties: {}
+        }
+        this.ErrorshowService.logAmplitudeEvent(amplitudeData);
+    };
 
     fetch(cb) {
         const req = new XMLHttpRequest();

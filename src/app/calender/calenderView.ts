@@ -6,6 +6,7 @@ import { CalendarComponent } from "ap-angular2-fullcalendar";
 import { CalenderService } from '../services/calenderService';
 import { SettingService } from '../services/settingService';
 import * as $ from 'jquery';
+import { ErrorshowService } from '../services/error_show.service';
 
 
 @Component({
@@ -33,7 +34,7 @@ export class CalenderView {
     param: any;
     selectedCategory: any = 'All';
     @ViewChild(CalendarComponent) myCalendar: CalendarComponent;
-    constructor(private SettingService: SettingService, private route: ActivatedRoute, private CalenderService: CalenderService, private router: Router) {
+    constructor(private SettingService: SettingService, private route: ActivatedRoute, private CalenderService: CalenderService, private router: Router, private ErrorshowService: ErrorshowService) {
         this.onInit()
         this.SettingService.getCalenderSetting().subscribe(
             data => {
@@ -50,6 +51,7 @@ export class CalenderView {
             }, err => {
 
             })
+            this.logAmplitudeEvent('ADMIN_CALENDER_VIEW');
     }
 
     onInit() {
@@ -130,6 +132,14 @@ export class CalenderView {
         }
         this.getCalenderList(reqObj);
     }
+    //log amplitude event 
+    logAmplitudeEvent(eventName): void {
+        let amplitudeData = {
+            eventName: eventName,
+            eventProperties: {}
+        }
+        this.ErrorshowService.logAmplitudeEvent(amplitudeData);
+    };
 
     formCalData(dateEvent, element, type) {
         let reqObj = {

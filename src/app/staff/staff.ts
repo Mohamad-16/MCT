@@ -162,7 +162,17 @@ export class StaffComponent {
         else {
             this.getInitialData();
         }
+        this.logAmplitudeEvent('ADMIN_STAFF_VISIT');
     }
+
+    //log amplitude event 
+    logAmplitudeEvent(eventName): void {
+        let amplitudeData = {
+            eventName: eventName,
+            eventProperties: {}
+        }
+        this.ErrorshowService.logAmplitudeEvent(amplitudeData);
+    };
 
     getInitialData() {
         this.onChangeTab();

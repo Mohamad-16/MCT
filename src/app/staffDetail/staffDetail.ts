@@ -260,8 +260,18 @@ export class StaffDetailComponent {
         this.getInitialData();
 
         console.log('this.selectedTabIndx ', this.selectedTabIndx);
+        this.logAmplitudeEvent('ADMIN_STAFF_DETAIL_VISIT');
 
     }
+
+    //log amplitude event 
+    logAmplitudeEvent(eventName): void {
+        let amplitudeData = {
+            eventName: eventName,
+            eventProperties: {}
+        }
+        this.ErrorshowService.logAmplitudeEvent(amplitudeData);
+    };
 
     getInitialData() {
         this.getAthletData(this.param.athleteId);

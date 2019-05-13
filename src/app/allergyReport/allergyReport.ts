@@ -7,6 +7,7 @@ import { Location } from '@angular/common';
 import { environment } from '../../environments/environment';
 import { SettingService } from '../services/settingService';
 import { AthleteService } from '../services/athleteService';
+import { ErrorshowService } from '../services/error_show.service';
 
 @Component({
     selector: 'allergyReport',
@@ -19,7 +20,7 @@ export class AllergyReport {
     data: any;
     rootUrl: string = environment.apiHost;
     reqFilters: any;
-    constructor(private router: Router, private route: ActivatedRoute, private _location: Location, private SettingService: SettingService, private AthleteService: AthleteService) {
+    constructor(private router: Router, private route: ActivatedRoute, private _location: Location, private SettingService: SettingService, private AthleteService: AthleteService,  private ErrorshowService: ErrorshowService) {
         this.reqFilters = {
             "sort": [
                 "+firstName"
@@ -34,8 +35,18 @@ export class AllergyReport {
                 "valueFilters": []
             }
         };
+        this.logAmplitudeEvent('ADMIN_ALERGY_REPORT_VISIT');
+
     }
 
+    //log amplitude event 
+    logAmplitudeEvent(eventName): void {
+        let amplitudeData = {
+            eventName: eventName,
+            eventProperties: {}
+        }
+        this.ErrorshowService.logAmplitudeEvent(amplitudeData);
+    };
 
     ngOnInit() {
         this.route.params.subscribe(params =>

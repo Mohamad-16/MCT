@@ -497,7 +497,18 @@ export class AthleteComponent {
         //this.getMoreRecords(init);
         this.drawAgain = true;
         this.myTable.onFooterPage({ page: 1 })
+        this.logAmplitudeEvent('ADMIN_ATHLET_LIST_VISIT');
+
     }
+
+    //log amplitude event 
+    logAmplitudeEvent(eventName): void {
+        let amplitudeData = {
+            eventName: eventName,
+            eventProperties: {}
+        }
+        this.ErrorshowService.logAmplitudeEvent(amplitudeData);
+    };
     getNameAthlet(obj) {
 
         if (obj.athlete) {

@@ -140,6 +140,7 @@ export class Event_newComponent {
 
 
                 if (this.param) {
+                    this.logAmplitudeEvent('ADMIN_EVENT_UPDATE');
                     // console.log('json parse',));
                     let income_data = JSON.parse(localStorage.getItem('currentEventData'));
                     console.log('locations list ffffff', this.list_location);
@@ -217,6 +218,7 @@ export class Event_newComponent {
 
                 } else {
                     this.editLoader = false;
+                    this.logAmplitudeEvent('ADMIN_NEW_EVENT');
                     console.log('not param check');
                 }
             },
@@ -356,6 +358,14 @@ export class Event_newComponent {
             this.showPicker = true;
         }
     }
+    //log amplitude event 
+    logAmplitudeEvent(eventName): void {
+        let amplitudeData = {
+            eventName: eventName,
+            eventProperties: {}
+        }
+        this.ErrorshowService.logAmplitudeEvent(amplitudeData);
+    };
     addDays(val) {
         // let indx = this.eventData['daysOfWeek'].findIndex(val);
         console.log('days of week check', val);

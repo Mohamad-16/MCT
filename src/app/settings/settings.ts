@@ -536,8 +536,17 @@ export class SettingComponent {
         }
 
         this.onChangeTab();
+        this.logAmplitudeEvent('ADMIN_SETTINGS_VISIT');
 
+    };
 
+    //log amplitude event 
+    logAmplitudeEvent(eventName): void {
+        let amplitudeData = {
+            eventName: eventName,
+            eventProperties: {}
+        }
+        this.ErrorshowService.logAmplitudeEvent(amplitudeData);
     };
 
 

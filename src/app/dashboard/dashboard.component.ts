@@ -242,6 +242,8 @@ export class DashboardComponent {
         this.subscription = this.locationRefreshService.getRefresh().subscribe(message => {
             console.log("Refresh");
         })
+
+        this.logAmplitudeEvent('ADMIN_DASHBOARD_VISIT')
     }
     open() {
         const amazingTimePicker = this.atp.open();
@@ -249,6 +251,15 @@ export class DashboardComponent {
             console.log(time);
         });
     }
+
+    //log amplitude event 
+    logAmplitudeEvent(eventName): void {
+        let amplitudeData = {
+            eventName: eventName,
+            eventProperties: {}
+        }
+        this.ErrorshowService.logAmplitudeEvent(amplitudeData);
+    };
     onChange($event) {
         console.log('event check', $event);
         let calReq = {

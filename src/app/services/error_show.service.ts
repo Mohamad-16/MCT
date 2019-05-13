@@ -37,36 +37,13 @@ export class ErrorshowService {
             this.toastr.error(errorObj.error.message, '');
         } else if (errorObj.statusCode == '401') {
             this.toastr.error(errorObj.error.message, '');
+            localStorage.clear();
             this.router.navigate((['login']));
-            // this.loginService.logoutService().subscribe({
-            //         // data => { localStorage.clear(); setTimeout(()=>{this.state.go('appHome.home');},500);},
-            //         // err => {
-            //         //     localStorage.clear();
-            //         //     setTimeout(()=>{
-            //         //         this.state.go('appHome.home');
-            //         //     },500);
-
-            //         //     //this.showerror=JSON.parse(err._body);
-            //         //     //this.Showerror(this.showerror.statusCode);
-            //     }
-            //);
-
         } else if (errorObj.statusCode == '400') {
             this.toastr.error(errorObj.error.message, '');
             this.router.navigate((['login']));
-            // this.loginService.logoutService().subscribe(
-            //         data => { localStorage.clear(); setTimeout(()=>{ this.state.go('appHome.home');},500);},
-            //         err => {
-            //             localStorage.clear();
-            //         //this.showerror=JSON.parse(err._body);
-            //             setTimeout(()=>{
-            //                 this.state.go('appHome.home');
-            //             },500);
-            //         //this.Showerror(this.showerror.statusCode);
-            //     }
-            // );
         } else {
-            // localStorage.clear();
+            localStorage.clear();
             this.toastr.error(errorObj.error, '');
         }
 
@@ -83,23 +60,43 @@ export class ErrorshowService {
     formResponse(data) {
         console.log('data', data);
         
-        let resObj = {}
+        let resObj = {};
+        let amplitudeData = {};
         if (data.statusCode=='200') {
             resObj["header"] = "Success...!";
             resObj["message"] = data.result? data.result: (data.statusMessage? data.statusMessage: 'Success...!');
+            amplitudeData['eventName'] = "SUCCESS_RES",
+            amplitudeData['eventProperties'] = data;
         } else if (data.statusCode=='201') {
             resObj["header"] = "Success...!";
             resObj["message"] = data.result? data.result: (data.statusMessage? data.statusMessage: 'Success...!');
+            amplitudeData['eventName'] = "SUCCESS_RES",
+            amplitudeData['eventProperties'] = data;
         } else if(data.statusCode=='401') {
             resObj["header"] = "Error...!"
             resObj["message"] = (data.error && data.error.message)?data.error.message: "Authorization expired, please login again and retry";
+            amplitudeData['eventName'] = "ERROE_RES",
+            amplitudeData['eventProperties'] = data;
             localStorage.clear(); 
             setTimeout(()=>{this.state.go('appHome.home')});
         }else {
             resObj["header"] = "Error...!"
             resObj["message"] = (data.error && data.error.message)?data.error.message: data.statusMessage;
+            amplitudeData['eventName'] = "ERROR_RES",
+            amplitudeData['eventProperties'] = data;
         }
+        this.logAmplitudeEvent(amplitudeData)
         return resObj;
     }
+
+    logAmplitudeEvent(amplitudeData) {
+        if (localStorage.getItem('profile')) {
+            amplitudeData['eventProperties']['userId'] = JSON.parse(localStorage.getItem('profile'))['id'];
+        }
+        if (localStorage.getItem('clubName')) {
+            amplitudeData['eventProperties']['clubName'] = localStorage.getItem('clubName');
+        }
+        window['amplitude'].getInstance().logEvent(amplitudeData.eventName,  amplitudeData.eventProperties)
+    };
 
 }

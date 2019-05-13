@@ -32,6 +32,7 @@ export class LoginComponent {
     constructor(public SettingService: SettingService, public ErrorshowService: ErrorshowService, public toastr: ToastsManager, vcr: ViewContainerRef, private fb: FormBuilder, private router: Router, public loginService: loginService) {
         this.errorMap = new MapService();
         this.toastr.setRootViewContainerRef(vcr);
+        this.logAmplitudeEvent('ADMIN_LOGIN')
     }
 
     ngOnInit() {
@@ -55,6 +56,15 @@ export class LoginComponent {
              uname: [null , Validators.compose ( [ Validators.required ] )] , password: [null , Validators.compose ( [ Validators.required ] )]
          } );*/
     }
+
+    //log amplitude event 
+    logAmplitudeEvent(eventName): void {
+        let amplitudeData = {
+            eventName: eventName,
+            eventProperties: {}
+        }
+        this.ErrorshowService.logAmplitudeEvent(amplitudeData);
+    };
 
     rememberLoginFunc() {
         console.log('rememberLoginFunc');

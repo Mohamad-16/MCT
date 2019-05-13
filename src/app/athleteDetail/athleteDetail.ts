@@ -377,8 +377,18 @@ export class AthleteDetailComponent {
         this.route.params.subscribe(params =>
             this.param = params);
         this.getInitialData();
+        this.logAmplitudeEvent('ADMIN_ATHLET_DETAIL_VISIT');
 
     }
+
+    //log amplitude event 
+    logAmplitudeEvent(eventName): void {
+        let amplitudeData = {
+            eventName: eventName,
+            eventProperties: {}
+        }
+        this.ErrorshowService.logAmplitudeEvent(amplitudeData);
+    };
 
     getInitialData() {
         this.getAthletData(this.param.athleteId);

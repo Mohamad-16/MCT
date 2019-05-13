@@ -174,8 +174,18 @@ export class NewTeamComponent {
 
         this.athleteDetailTabChange();
         this.locationList();
+        this.logAmplitudeEvent('ADMIN_NEW_TEAM');
 
     }
+
+    //log amplitude event 
+    logAmplitudeEvent(eventName): void {
+        let amplitudeData = {
+            eventName: eventName,
+            eventProperties: {}
+        }
+        this.ErrorshowService.logAmplitudeEvent(amplitudeData);
+    };
 
 
 
