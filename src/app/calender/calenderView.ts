@@ -133,7 +133,7 @@ export class CalenderView {
 
     formCalData(dateEvent, element, type) {
         let reqObj = {
-            title: type ? `Cancelled` + `-` + element.tittle : element.tittle,
+            title: type ? element.tittle + " (Cancelled)" : element.tittle,
             start: moment(dateEvent).format('YYYY-MM-DD') + 'T' + moment(element.timeFrom, "hh:mm A").format("HH:mm"),//element.timeFrom.split(' ')[1] == "PM" ? moment(moment(new Date(dateEvent)).format('YYYY-MM-DD') + 'T' + sTime).add(12, 'hours') : moment(moment(new Date(dateEvent)).format('YYYY-MM-DD') + 'T' + sTime),
             end: moment(dateEvent).format('YYYY-MM-DD') + 'T' + moment(element.timeTo, "hh:mm A").format("HH:mm"),//element.timeFrom.split(' ')[1] == "PM" ? moment(moment(new Date(dateEvent)).format('YYYY-MM-DD') + 'T' + eTime).add(12, 'hours') : moment(moment(new Date(dateEvent)).format('YYYY-MM-DD') + 'T' + eTime),
             id: element._id,
@@ -170,6 +170,7 @@ export class CalenderView {
                 console.log('final datas', data);
                 if (data['result'].length == 0) {
                     this.showCalenderPage = true;
+                    this.setCalendarOptions()
                 }
                 data['result'].forEach((element, item, array) => {
                     element.activeDates.forEach(dateEvent => {
@@ -181,10 +182,14 @@ export class CalenderView {
                         }
                         if (array.length == increaseCount) {
                             this.showCalenderPage = true;
+                            this.setCalendarOptions()
                         }
                     });
 
                 });
+
+
+
             },
             err => {
                 this.showCalenderPage = true;
@@ -209,20 +214,7 @@ export class CalenderView {
         //  this.localFilterArr['category'] = '';
         this.filterQuery = {};
 
-        this.calendarOptions = {
-            // height: '100px',
-            fixedWeekCount: false,
-            defaultDate: moment().format('YYYY-MM-DD'),
-            editable: false,
-            eventLimit: 5, // allow "more" link when too many events
-            // header: false,
-            header: true,
-            events: this.calenderEvents,
-            /* when ever click any call the calenderEventClick function */
-            eventClick: ((eve) => {
-                this.calenderEventClick(eve);
-            })
-        };
+        this.setCalendarOptions()
         this.tog = true;
         this.calenderTitle = moment(new Date()).format('MMMM YYYY');
         this.colorSettingEvent();
@@ -239,7 +231,22 @@ export class CalenderView {
         // ];
 
     }
-
+    setCalendarOptions() {
+        this.calendarOptions = {
+            // height: '100px',
+            fixedWeekCount: false,
+            defaultDate: moment().format('YYYY-MM-DD'),
+            editable: false,
+            eventLimit: 5, // allow "more" link when too many events
+            // header: false,
+            header: true,
+            events: this.calenderEvents,
+            /* when ever click any call the calenderEventClick function */
+            eventClick: ((eve) => {
+                this.calenderEventClick(eve);
+            })
+        };
+    }
     colorSettingEvent(): void {
         console.log(this.calendarOptions['events']);
         for (var i = 0; i < this.calendarOptions['events'].length; i++) {

@@ -1,49 +1,61 @@
-
 <div class="loginContainer">
     <div class="session mat-indigo">
         <div class="session-content">
             <div class="session-wrapper">
-                    <loader [loaderStatus]="showLoader"></loader>
+                <loader [loaderStatus]="showLoader"></loader>
                 <md-card *ngIf="!showLoader">
                     <md-card-content>
-                        <form (ngSubmit)="loginFn()" class="mt75" novalidate  *ngIf="showLogin && !pass_resetDone">
+                        <form (ngSubmit)="loginFn()" class="mt75" novalidate *ngIf="showLogin && !pass_resetDone">
                             <div class="text-xs-center">
                                 <img src="../../assets/cheerTribeImages/cheerTribeLogo2.png">
-                                <p class="logintext mtb15">Sign in with your app id to continue.</p>
+                                <p class="logintext mtb15">Sign in with your Admin ID & Password</p>
                             </div>
                             <div class="row">
                                 <div class="col-xs-12">
                                     <div class="form-group">
-                                        <input type="text" [(ngModel)]="login.emailId"  name="loginEmail" (blur)="validateLogin(1)"    class="form-control dark_input height45px" placeholder="Email"  />
-                                        <span class="text-danger" *ngIf="errorMap.get('emailId')!=null">{{errorMap.get('emailId')}}</span>
+                                        <input type="text" [(ngModel)]="login.emailId" name="loginEmail"
+                                            (blur)="validateLogin(1)" class="form-control dark_input height45px"
+                                            placeholder="Email" />
+                                        <span class="text-danger"
+                                            *ngIf="errorMap.get('emailId')!=null">{{errorMap.get('emailId')}}</span>
                                     </div>
                                 </div>
                                 <div class="col-xs-12">
                                     <div class="form-group">
-                                        <input type="password" [(ngModel)]="login.pwd" (blur)="validateLogin(2)"  name="loginPassword"  class="form-control dark_input height45px" placeholder="Password"/>
-                                        <span class="text-danger" *ngIf="errorMap.get('pwd')!=null">{{errorMap.get('pwd')}}</span>
+                                        <input type="password" [(ngModel)]="login.pwd" (blur)="validateLogin(2)"
+                                            name="loginPassword" class="form-control dark_input height45px"
+                                            placeholder="Password" />
+                                        <span class="text-danger"
+                                            *ngIf="errorMap.get('pwd')!=null">{{errorMap.get('pwd')}}</span>
                                     </div>
                                 </div>
                                 <div class="col-xs-12">
-                                    <md-checkbox  [(ngModel)]="login.rememberLogin" name="rememberLogins" >Stay logged in</md-checkbox>
+                                    <md-checkbox [(ngModel)]="login.rememberLogin" name="rememberLogins">Stay logged in
+                                    </md-checkbox>
                                 </div>
                             </div>
 
                             <div class="row">
                                 <div class="col-xs-12 mt25">
-                                    <input type="submit" value="Login" class="btn btn-block btn-accent btnLoginOut ptb10" *ngIf="!loginLoder"/>
-                                    <input type="submit" value="Please Wait" class="btn btn-block btn-accent btnLoginOut ptb10" [disabled]="loginLoder" *ngIf="loginLoder"/>
-                                    <p class="text-danger text-center mt20 mb0" *ngIf="errorMap.get('invalidCred')!=null">{{errorMap.get('invalidCred')}}</p>
+                                    <input type="submit" value="Login"
+                                        class="btn btn-block btn-accent btnLoginOut ptb10" *ngIf="!loginLoder" />
+                                    <input type="submit" value="Please Wait"
+                                        class="btn btn-block btn-accent btnLoginOut ptb10" [disabled]="loginLoder"
+                                        *ngIf="loginLoder" />
+                                    <p class="text-danger text-center mt20 mb0"
+                                        *ngIf="errorMap.get('invalidCred')!=null">{{errorMap.get('invalidCred')}}</p>
                                 </div>
                             </div>
                             <div class="row plr0 mt15">
                                 <div class="col-xs-12 text-xs-center">
-                                    <a href="javascript:void(0);" (click)="showLogin=false" class="txt-dec-none color-normal noHover fpass">Forgot Password?</a>
+                                    <a href="javascript:void(0);" (click)="showLogin=false"
+                                        class="txt-dec-none color-normal noHover fpass">Forgot Password?</a>
                                 </div>
                             </div>
                             <div class="row plr0 mt15">
                                 <div class="col-xs-12 text-xs-center">
-                                    <a href="javascript:void(0);"  [routerLink]="[ '/createTenant']" class="txt-dec-none color-normal noHover fpass">Business Sign Up</a>
+                                    <a href="javascript:void(0);" [routerLink]="[ '/createTenant']"
+                                        class="txt-dec-none color-normal noHover fpass">Business Sign Up</a>
                                 </div>
                             </div>
 
@@ -57,21 +69,26 @@
                             <div class="row">
                                 <div class="col-xs-12">
                                     <div class="form-group">
-                                        <input type="text" [(ngModel)]="forgot.emailId"  name="loginEmail" (blur)="validateForgot(1)"    class="form-control dark_input height45px" placeholder="Email"  />
-                                        <span class="text-danger" *ngIf="errorMap.get('forgotEmail')!=null">{{errorMap.get('forgotEmail')}}</span>
+                                        <input type="text" [(ngModel)]="forgot.emailId" name="loginEmail"
+                                            (blur)="validateForgot(1)" class="form-control dark_input height45px"
+                                            placeholder="Email" />
+                                        <span class="text-danger"
+                                            *ngIf="errorMap.get('forgotEmail')!=null">{{errorMap.get('forgotEmail')}}</span>
                                     </div>
                                 </div>
                             </div>
 
                             <div class="row">
                                 <div class="col-xs-12 mt25">
-                                    <input type="submit" value="SUBMIT" class="btn btn-block btn-accent btnLoginOut ptb10" />
+                                    <input type="submit" value="SUBMIT"
+                                        class="btn btn-block btn-accent btnLoginOut ptb10" />
 
                                 </div>
                             </div>
                             <div class="row plr0 mt15">
                                 <div class="col-xs-12 text-xs-center">
-                                    <a href="javascript:void(0);" (click)="showLogin=true" class="txt-dec-none color-normal noHover fpass">Back to login</a>
+                                    <a href="javascript:void(0);" (click)="showLogin=true"
+                                        class="txt-dec-none color-normal noHover fpass">Back to login</a>
                                 </div>
                             </div>
                         </form>
@@ -84,7 +101,8 @@
 
                             <div class="row">
                                 <div class="col-xs-12 mt25">
-                                    <input type="submit" value="Login" class="btn btn-block btn-accent btnLoginOut ptb10" (click)="donePassReset()"/>
+                                    <input type="submit" value="Login"
+                                        class="btn btn-block btn-accent btnLoginOut ptb10" (click)="donePassReset()" />
 
                                 </div>
                             </div>
@@ -95,4 +113,3 @@
         </div>
     </div>
 </div>
-

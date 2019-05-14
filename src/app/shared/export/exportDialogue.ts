@@ -159,7 +159,7 @@ export class JazzDialogComponent {
                     name: data.name,
                     athletsData: _.isArray(data.athlets) ? data.athlets.map(athlet => athlet.firstName + ' ' + athlet.lastName).join(",\n") : '',
                     coachesData: _.isArray(data.coaches) ? data.coaches.map(coache => coache.firstName + ' ' + coache.lastName).join(",\n") : '',
-                    locationData: _.isArray(data.location) ? data.location.map(location => location.name).join(", ") : '',
+                    locationData: _.isArray(data.location) ? data.location.map(location => location.name).join(",\n") : '',
                     maxAthlets: data.maxAthlets,
                     maxCoaches: data.maxCoaches
                 })
@@ -211,8 +211,8 @@ export class JazzDialogComponent {
                     gender: data.gender,
                     emergencyContact: data.emergencyContact ? data.emergencyContact[0].phone : '',
                     parentsContact: data.parentsContact ? data.parentsContact[0].phone : '',
-                    teamData: _.isArray(data.prefTeamIds) ? data.prefTeamIds.map(team => team.name).join(", ") : '',
-                    locationData: _.isArray(data.prefLocationId) ? data.prefLocationId.map(location => location.name).join(", ") : '',
+                    teamData: _.isArray(data.prefTeamIds) ? data.prefTeamIds.map(team => team.name).join(",\n") : '',
+                    locationData: _.isArray(data.prefLocationId) ? data.prefLocationId.map(location => location.name).join(",\n") : '',
                     address: (data.addressLine1 ? data.addressLine1 : '') + ' ' + (data.addressLine2 ? data.addressLine2 : ''),
                     subUrbn: data.subUrbn ? data.subUrbn : '',
                     postalCode: data.postalCode ? data.postalCode : ''
@@ -245,8 +245,8 @@ export class JazzDialogComponent {
                     dob: moment(data.dob).format("DD MMM YYYY"),
                     gender: data.gender,
                     emergencyContact: data.emergencyContact ? data.emergencyContact[0].phone : '',
-                    teamData: _.isArray(data.prefTeamIds) ? data.prefTeamIds.map(team => team.name).join(", ") : '',
-                    locationData: _.isArray(data.prefLocationId) ? data.prefLocationId.map(location => location.name).join(", ") : '',
+                    teamData: _.isArray(data.prefTeamIds) ? data.prefTeamIds.map(team => team.name).join(",\n") : '',
+                    locationData: _.isArray(data.prefLocationId) ? data.prefLocationId.map(location => location.name).join(",\n") : '',
                     address: (data.addressLine1 ? data.addressLine1 : '') + ' ' + (data.addressLine2 ? data.addressLine2 : ''),
                     subUrbn: data.subUrbn ? data.subUrbn : '',
                     postalCode: data.postalCode ? data.postalCode : ''
@@ -261,9 +261,9 @@ export class JazzDialogComponent {
             this.selectedRecords.forEach((data, idx) => {
                 excelData.push({
                     "Name": data.name,
-                    "Athlets": _.isArray(data.athlets) ? data.athlets.map(athlet => athlet.firstName + ' ' + athlet.lastName).join(", ") : '',
-                    "Coaches": _.isArray(data.coaches) ? data.coaches.map(coache => coache.firstName + ' ' + coache.lastName).join(", ") : '',
-                    "Location": _.isArray(data.location) ? data.location.map(location => location.name).join(", ") : '',
+                    "Athlets": _.isArray(data.athlets) ? data.athlets.map(athlet => athlet.firstName + ' ' + athlet.lastName).join(",\n") : '',
+                    "Coaches": _.isArray(data.coaches) ? data.coaches.map(coache => coache.firstName + ' ' + coache.lastName).join(",\n") : '',
+                    "Location": _.isArray(data.location) ? data.location.map(location => location.name).join(",\n") : '',
                     "Max Athlets": data.maxAthlets,
                     "Max Coaches": data.maxCoaches
                 })
@@ -308,8 +308,8 @@ export class JazzDialogComponent {
                     "gender": data.gender,
                     "Emergency Contact": data.emergencyContact ? data.emergencyContact[0].phone : '',
                     "Parents Contact": data.parentsContact ? data.parentsContact[0].phone : '',
-                    "Teams": _.isArray(data.prefTeamIds) ? data.prefTeamIds.map(team => team.name).join(", ") : '',
-                    "Location": _.isArray(data.prefLocationId) ? data.prefLocationId.map(location => location.name).join(", ") : '',
+                    "Teams": _.isArray(data.prefTeamIds) ? data.prefTeamIds.map(team => team.name).join(",\n") : '',
+                    "Location": _.isArray(data.prefLocationId) ? data.prefLocationId.map(location => location.name).join(",\n") : '',
                     "Address": (data.addressLine1 ? data.addressLine1 : '') + ' ' + (data.addressLine2 ? data.addressLine2 : ''),
                     "SubUrb": data.subUrbn ? data.subUrbn : '',
                     "Postal Code": data.postalCode ? data.postalCode : ''
@@ -331,8 +331,8 @@ export class JazzDialogComponent {
                     "Date Of Birth": moment(data.dob).format("DD MMM YYYY"),
                     "gender": data.gender,
                     "Emergency Contact": data.emergencyContact ? data.emergencyContact[0].phone : '',
-                    "Teams": _.isArray(data.prefTeamIds) ? data.prefTeamIds.map(team => team.name).join(", ") : '',
-                    "Location": _.isArray(data.prefLocationId) ? data.prefLocationId.map(location => location.name).join(", ") : '',
+                    "Teams": _.isArray(data.prefTeamIds) ? data.prefTeamIds.map(team => team.name).join(",\n") : '',
+                    "Location": _.isArray(data.prefLocationId) ? data.prefLocationId.map(location => location.name).join(",\n") : '',
                     "Address": (data.addressLine1 ? data.addressLine1 : '') + ' ' + (data.addressLine2 ? data.addressLine2 : ''),
                     "SubUrb": data.subUrbn ? data.subUrbn : '',
                     "Postal Code": data.postalCode ? data.postalCode : ''
