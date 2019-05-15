@@ -129,7 +129,7 @@
                         <div class="col-md-12 ptb15">
                             <p class="bar-before000">Basic Info </p>
                         </div>
-                        <div class="col-md-10">
+                        <div class="col-md-12">
                             <div class="form-group">
                                 <label>Title</label>
                                 <input type="text" class="form-control" placeholder="Untitled Event" maxlength="30"
@@ -314,25 +314,32 @@
                         <div class="col-md-12 pt15" *ngIf="selectedTypeis">
                             <label class="font-13 clr-00-Opcty54">Address</label>
                             <div>
-                                <input type="text" [(ngModel)]="eventData.venue.addr"
-                                    class="form-control dark_input width50" />
+                                <input type="text" [(ngModel)]="eventData.venue.addr" class="form-control dark_input" />
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('addressError')!=null">{{errorMap.get('addressError')}}</span>
                             </div>
 
                         </div>
-                        <div #gmap class="col-md-12 pt15 mt25" style="width:100%;height:400px" *ngIf="selectedTypeis">
+                        <div class="col-md-12 mt25" *ngIf="selectedTypeis">
+                            <p class="bar-before000">Mark the location in Map</p>
+                            <span class="text-danger"
+                                *ngIf="errorMap.get('mapError')!=null">{{errorMap.get('mapError')}}</span>
+                            <div #gmap class="col-md-12" class="map">
+                                <div class="centerText font-18">
+                                    Loading Map...
+                                </div>
+                            </div>
                         </div>
                         <div class="col-md-12 mt25">
                             <hr>
                         </div>
-                        <div class="col-md-10 pt15">
+                        <div class="col-md-12 pt15">
                             <label class="font-13 clr-00-Opcty54">Description</label>
                             <textarea class="form-control height-90" [(ngModel)]="eventData.description"></textarea>
                             <span class="text-danger"
                                 *ngIf="errorMap.get('descriptionError')!=null">{{errorMap.get('descriptionError')}}</span>
                         </div>
-                        <div class="col-md-10 pt15">
+                        <div class="col-md-12 pt15">
                             <label class="font-13 clr-00-Opcty54">What to wear?</label>
                             <textarea class="form-control height-90" [(ngModel)]="eventData.toWear"></textarea>
                             <span class="text-danger"

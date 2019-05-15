@@ -35,6 +35,7 @@ export class Event_newComponent {
     @ViewChild('gmap') gmapElement: any;
     map: google.maps.Map;
     marker: google.maps.Marker
+    //geocoder: google.maps.Geocoder
     currentLocationSubscription: Subscription
     selectedTypeis = false;
     selectedCapacityis = false;
@@ -263,7 +264,8 @@ export class Event_newComponent {
                     console.log('Position is not available');
                 },
                 {
-                    enableHighAccuracy: true
+                    enableHighAccuracy: true,
+                    timeout: 10000
                 };
         });
     }
@@ -277,12 +279,13 @@ export class Event_newComponent {
             map: this.map,
             title: ''
         });
-        this.map.setZoom(15)
+        //this.map.setZoom(15)
         this.map.panTo(latLng);
 
         if (updateLocation) {
             this.eventData.venue.lat = this.marker.getPosition().lat().toString()
             this.eventData.venue.lon = this.marker.getPosition().lng().toString()
+            this.errorMap.remove("mapError")
         }
     }
 
@@ -300,11 +303,12 @@ export class Event_newComponent {
         });
 
         if (currentPosition) {
-            this.currentLocationSubscription = this.getCurrentPosition().subscribe((pos: Position) => {
-                this.placeMarkerAndPanTo(new google.maps.LatLng(pos.coords.latitude, pos.coords.longitude), false)
+            navigator.geolocation.getCurrentPosition((position: Position) => {
+                this.placeMarkerAndPanTo(new google.maps.LatLng(position.coords.latitude, position.coords.longitude), false)
                 this.marker.setTitle("Your Current Location")
-                this.currentLocationSubscription.unsubscribe()
-            });
+            }, () => {
+                console.log('Position is not available');
+            }, { enableHighAccuracy: true, timeout: 10000 });
         }
     }
 
@@ -716,6 +720,18 @@ export class Event_newComponent {
             return false;
         }
     }
+    checkMap() {
+        if (this.selectedTypeis) {
+            if (this.eventData.venue.lat == "" || this.eventData.venue.lat == undefined ||
+                this.eventData.venue.lon == "" || this.eventData.venue.lat == undefined) {
+                return true;
+            } else {
+                return false;
+            }
+        } else {
+            return false;
+        }
+    }
     checkCapacity() {
         if (!this.selectedCapacityis) {
             if (this.eventData.capacity == "" || this.eventData.capacity == undefined) {
@@ -748,7 +764,9 @@ export class Event_newComponent {
         if (this.checkAddress()) {
             //this.addressError = true
             this.errorMap.put("addressError", "Please enter the address.")
-
+        }
+        if (this.checkMap()) {
+            this.errorMap.put("mapError", "Please mark the location in map")
         }
         if (!this.selectedCapacityis && this.checkCapacity()) {
             //this.capacityError = true;
