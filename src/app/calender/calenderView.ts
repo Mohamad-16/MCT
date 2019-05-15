@@ -187,9 +187,6 @@ export class CalenderView {
                     });
 
                 });
-
-
-
             },
             err => {
                 this.showCalenderPage = true;
@@ -214,10 +211,10 @@ export class CalenderView {
         //  this.localFilterArr['category'] = '';
         this.filterQuery = {};
 
-        this.setCalendarOptions()
+        //this.setCalendarOptions()
         this.tog = true;
-        this.calenderTitle = moment(new Date()).format('MMMM YYYY');
-        this.colorSettingEvent();
+        //this.calenderTitle = moment(new Date()).format('MMMM YYYY');
+        //this.colorSettingEvent();
 
         /* event of the calender data */
         // this.calendarOptions['events'] = [
@@ -232,10 +229,15 @@ export class CalenderView {
 
     }
     setCalendarOptions() {
+        var defaultDate = moment().format('YYYY-MM-DD')
+        if (localStorage.getItem("currentMonthViewing")) {
+            defaultDate = localStorage.getItem("currentMonthViewing")
+            localStorage.removeItem("currentMonthViewing")
+        }
         this.calendarOptions = {
             // height: '100px',
             fixedWeekCount: false,
-            defaultDate: moment().format('YYYY-MM-DD'),
+            defaultDate: defaultDate,//moment().add(20, "days").format('YYYY-MM-DD'),
             editable: false,
             eventLimit: 5, // allow "more" link when too many events
             // header: false,
@@ -243,9 +245,12 @@ export class CalenderView {
             events: this.calenderEvents,
             /* when ever click any call the calenderEventClick function */
             eventClick: ((eve) => {
+                var current = this.myCalendar.fullCalendar('getDate')
+                localStorage.setItem("currentMonthViewing", moment(current).format('YYYY-MM-DD'))
                 this.calenderEventClick(eve);
-            })
+            }),
         };
+        this.colorSettingEvent();
     }
     colorSettingEvent(): void {
         console.log(this.calendarOptions['events']);
@@ -321,8 +326,15 @@ export class CalenderView {
     }
 
     getTile() {
-        var titleObj = this.myCalendar.fullCalendar('getView');
-        this.calenderTitle = titleObj['title'];
+        if (this.myCalendar) {
+            var titleObj = this.myCalendar.fullCalendar('getView');
+            this.calenderTitle = titleObj['title'];
+
+
+        }
+        else {
+            this.calenderTitle = moment(new Date()).format('MMMM YYYY')
+        }
     }
     /*
         This function is fired at click the button all, live, draft
@@ -364,6 +376,7 @@ export class CalenderView {
     }
     onCalendarInit(initialized: boolean) {
         console.log('Calendar initialized');
+        this.getTile()
     }
 
 }
