@@ -8,6 +8,7 @@ import { environment } from '../../environments/environment';
 import { SettingService } from '../services/settingService';
 import { AthleteService } from '../services/athleteService';
 import { from } from 'rxjs/observable/from';
+import { ErrorshowService } from '../services/error_show.service';
 
 @Component({
     selector: 'injuryReport',
@@ -21,7 +22,7 @@ export class InjuryReportComponent {
     data: any = false;
     rootUrl: string = environment.apiHost;
     reqFilters: any;
-    constructor(private router: Router, private route: ActivatedRoute, private _location: Location, private SettingService: SettingService, private AthleteService: AthleteService) {
+    constructor(private router: Router, private route: ActivatedRoute, private _location: Location, private SettingService: SettingService, private AthleteService: AthleteService, private ErrorshowService:  ErrorshowService) {
         this.reqFilters = {
             "sort": [
                 "+firstName"
@@ -36,6 +37,7 @@ export class InjuryReportComponent {
                 "valueFilters": []
             }
         };
+        this.logAmplitudeEvent('ADMIN_INJURY_REPORT_VIEW');
     }
 
 
@@ -45,6 +47,15 @@ export class InjuryReportComponent {
         console.log('this.param', this.param);
         this.getInjuryData();
     }
+
+    //log amplitude event 
+    logAmplitudeEvent(eventName): void {
+        let amplitudeData = {
+            eventName: eventName,
+            eventProperties: {}
+        }
+        this.ErrorshowService.logAmplitudeEvent(amplitudeData);
+    };
 
 
     backFun() {

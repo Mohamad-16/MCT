@@ -8,6 +8,7 @@ import { REGEX } from "../services/regx.service";
 //import { NewFeedComponent} from "./newFeed.Component";
 import { SettingService } from '../services/settingService';
 import { TeamService } from '../services/team.service';
+import { ErrorshowService } from '../services/error_show.service';
 @Component({
     selector: "new_feed",
     templateUrl: "newFeedDialouge.html"
@@ -36,7 +37,18 @@ export class NewFeedModel {
 
     }
 
-    constructor(public dialog: MdDialog) { }
+    constructor(public dialog: MdDialog,  private ErrorshowService: ErrorshowService) { 
+        this.logAmplitudeEvent('ADMIN_NEWs_FEED_VISIT');
+    }
+
+    //log amplitude event 
+    logAmplitudeEvent(eventName): void {
+        let amplitudeData = {
+            eventName: eventName,
+            eventProperties: {}
+        }
+        this.ErrorshowService.logAmplitudeEvent(amplitudeData);
+    };
 
     openExportModel() {
         this.dialogRef = this.dialog.open(NewFeedComponent, this.config);

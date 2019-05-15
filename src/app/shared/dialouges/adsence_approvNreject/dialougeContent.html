@@ -30,7 +30,8 @@
                                 <label class="">From</label>
                                 <div class="dtePickAndIcon pointerNone">
                                     <material-datepicker [(date)]="fDte" (onSelect)="dateFilter('frmDte')"
-                                        [accentColor]="'#9999ff'" [placeholder]="''" [disabled]="disabled">
+                                        [accentColor]="'#9999ff'" [dateFormat]="'DD-MM-YYYY'" [placeholder]="''"
+                                        [disabled]="disabled">
                                     </material-datepicker>
                                     <!-- <input type="text"   class="form-control dark_input"  />-->
                                     <span class="miconcalender1 datePickerIcon"></span>
@@ -43,7 +44,8 @@
                                 <label class="">To</label>
                                 <div class="dtePickAndIcon pointerNone">
                                     <material-datepicker [(date)]="toDte" (onSelect)="dateFilter('toDte')"
-                                        [accentColor]="'#9999ff'" [placeholder]="''"></material-datepicker>
+                                        [accentColor]="'#9999ff'" [dateFormat]="'DD-MM-YYYY'" [placeholder]="''">
+                                    </material-datepicker>
                                     <span class="miconcalender1 datePickerIcon"></span>
                                 </div>
                             </div>

@@ -377,8 +377,18 @@ export class AthleteDetailComponent {
         this.route.params.subscribe(params =>
             this.param = params);
         this.getInitialData();
+        this.logAmplitudeEvent('ADMIN_ATHLET_DETAIL_VISIT');
 
     }
+
+    //log amplitude event 
+    logAmplitudeEvent(eventName): void {
+        let amplitudeData = {
+            eventName: eventName,
+            eventProperties: {}
+        }
+        this.ErrorshowService.logAmplitudeEvent(amplitudeData);
+    };
 
     getInitialData() {
         this.getAthletData(this.param.athleteId);
@@ -796,6 +806,7 @@ export class AthleteDetailComponent {
             "userId": this.param.athleteId,
             "isApprove": true
         }
+        this.logAmplitudeEvent('ADMIN_ATHLET_APPROVE');
         this.SettingService.approveorreject(req).subscribe(
             data => {
                 this.listLoader = false;
@@ -814,6 +825,7 @@ export class AthleteDetailComponent {
             "userId": this.param.athleteId,
             "isApprove": false
         }
+        this.logAmplitudeEvent('ADMIN_ATHLET_REJECT');
         this.SettingService.approveorreject(req).subscribe(
             data => {
                 this.listLoader = false;
@@ -844,6 +856,7 @@ export class AthleteDetailComponent {
             "userId": this.param.athleteId,
             "isApprove": this.param.status
         }
+        this.logAmplitudeEvent('ADMIN_ATHLET_DELETE');
         this.SettingService.approveorreject(req).subscribe(
             data => {
                 this.ErrorshowService.showRespMesg(data);
@@ -948,7 +961,7 @@ export class AthleteDetailComponent {
 
         removeNull(basicData);
         console.log('basicData', basicData);
-
+        this.logAmplitudeEvent('ADMIN_ATHLET_UPDATE');
         this.AthleteService.upadateBasicInfo(basicData).subscribe(res => {
             this.ErrorshowService.showRespMesg(res)
         }, err => {
@@ -995,6 +1008,7 @@ export class AthleteDetailComponent {
             }
             req.emergencyContacts.push(tempObj);
         }
+        this.logAmplitudeEvent('ADMIN_ATHLET_CONNTACT_UPDATE');
         this.AthleteService.addContact(req).subscribe(
             data => {
                 this.athleteDetail.contacts.push(tempObj)
@@ -1119,6 +1133,7 @@ export class AthleteDetailComponent {
     addAthleteToTeams(reqObj) {
         return new Promise((resolve, reject) => {
             try {
+                this.logAmplitudeEvent('ADMIN_ATHLET_ADD_TO_TEAM');
                 this.AthleteService.addAthleteToTeam(reqObj).subscribe(res => {
                     resolve();
                     console.log("Athlete added to team");
@@ -1144,6 +1159,7 @@ export class AthleteDetailComponent {
     deleteAthleteFromTeams(reqObj) {
         return new Promise((resolve, reject) => {
             try {
+                this.logAmplitudeEvent('ADMIN_ATHLET_DELETE_FROM_TEAM');
                 this.AthleteService.deleteAthleteFromTeam(reqObj).subscribe(res => {
                     resolve();
                     console.log("Athlete removed to team");
@@ -1186,6 +1202,7 @@ export class AthleteDetailComponent {
         let requestObject = {
             "email": this.athleteDetail.email
         }
+        this.logAmplitudeEvent('ADMIN_ATHLET_RESET_PASSWORD');
         this.loginService.forgotPassword(requestObject).subscribe(
             data => {
                 if (data.statusCode == '200') {

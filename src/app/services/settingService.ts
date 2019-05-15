@@ -38,6 +38,10 @@ export class SettingService {
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
 
     }
+    getCoachAbsentList(reqObj) {
+        var respData = CommonService.authReq('mobile/api/user/coah/absent_request/list');
+        return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
+    }
     getAttendanceList(reqObj) {
         var respData = CommonService.authReq('mobile/api/attendance/list');
         return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());

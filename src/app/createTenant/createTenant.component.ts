@@ -36,6 +36,7 @@ export class CreateTenantComponent implements OnInit {
     this.errorMap = new MapService();
     this.toastr.setRootViewContainerRef(vcr);
     this.route.params.subscribe(params => { this.typePassword = params['type']; });
+    this.logAmplitudeEvent('ADMIN_SIGNUP')
   }
   ngOnInit() {
     this.createTenant = {
@@ -71,6 +72,15 @@ export class CreateTenantComponent implements OnInit {
       verricationCode:[null,Validators.compose([Validators.required])],
     })
   }
+
+  //log amplitude event 
+  logAmplitudeEvent(eventName): void {
+    let amplitudeData = {
+        eventName: eventName,
+            eventProperties: {}
+    }
+    this.ErrorshowService.logAmplitudeEvent(amplitudeData);
+};
   
   
   createNewTenant() {

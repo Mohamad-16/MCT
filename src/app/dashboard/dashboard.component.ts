@@ -242,6 +242,8 @@ export class DashboardComponent {
         this.subscription = this.locationRefreshService.getRefresh().subscribe(message => {
             console.log("Refresh");
         })
+
+        this.logAmplitudeEvent('ADMIN_DASHBOARD_VISIT')
     }
     open() {
         const amazingTimePicker = this.atp.open();
@@ -249,6 +251,15 @@ export class DashboardComponent {
             console.log(time);
         });
     }
+
+    //log amplitude event 
+    logAmplitudeEvent(eventName): void {
+        let amplitudeData = {
+            eventName: eventName,
+            eventProperties: {}
+        }
+        this.ErrorshowService.logAmplitudeEvent(amplitudeData);
+    };
     onChange($event) {
         console.log('event check', $event);
         let calReq = {
@@ -803,6 +814,11 @@ export class DashboardComponent {
                     this.feedEmpty = true;
                 }
                 this.feedListDate.forEach(dataObj => {
+
+                    var createdBy = dataObj.createdBy[0]
+                    if (createdBy._id == this.loginUser.id) {
+                        dataObj.createdBy[0].firstName = localStorage.getItem("clubName")
+                    }
                     dataObj['commentLimit'] = 2;
                     dataObj['comments'] = []
                     dataObj['viewMoreComments'] = false;
@@ -879,7 +895,6 @@ export class DashboardComponent {
         }
     }
     addMyComment(ref: any) {
-
         if (ref.imageEvent) {
             this.CalenderService.saveFileUser(ref.imageEvent).subscribe(
                 data => {
@@ -891,6 +906,7 @@ export class DashboardComponent {
                             "photoIds": []
                         }
                         reqObj.photoIds.push(this.tempFileKey);
+                        this.logAmplitudeEvent("ADMIN_POST_ADD_COMMENT")
                         this.SettingService.addComment(reqObj).subscribe(
                             data => {
                                 console.log("Comment Added");
@@ -914,6 +930,7 @@ export class DashboardComponent {
                 "feedId": ref.list1._id,
                 "commentText": ref.comment1
             }
+            this.logAmplitudeEvent("ADMIN_POST_ADD_COMMENT")
             this.SettingService.addComment(reqObj).subscribe(
                 data => {
                     console.log("Comment Added");
@@ -966,6 +983,7 @@ export class DashboardComponent {
             }
         }
         console.log("All Files uploaded");
+        this.logAmplitudeEvent("ADMIN_FEED_CREATE")
         this.SettingService.saveFeed(reqObj).subscribe(
             data => {
                 this.ErrorshowService.showRespMesg(data);
@@ -1028,6 +1046,7 @@ export class DashboardComponent {
 
     pollMarkClose(obj) {
         // console.log('pollMarkRead', obj);
+        this.logAmplitudeEvent("ADMIN_POLL_CLOSE")
         this.SettingService.pollClose(obj._id).subscribe(
             data => {
                 obj['toDate'] = moment();
@@ -1070,6 +1089,7 @@ export class DashboardComponent {
         });
         // this.pollListDate.unshift(res);
         console.log('final request', reqObj);
+        this.logAmplitudeEvent("ADMIN_POLL_CREATE")
         this.SettingService.createPoll(reqObj).subscribe(
             data => {
                 // reqObj.choices = [];
@@ -1108,6 +1128,7 @@ export class DashboardComponent {
 
     deletePoll(res) {
         console.log('response', res);
+        this.logAmplitudeEvent("ADMIN_POLL_DELETE")
         this.SettingService.pollDelete(res._id).subscribe(
             data => {
                 this.pollListDate.splice(res, 1);

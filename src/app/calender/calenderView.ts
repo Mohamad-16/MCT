@@ -6,6 +6,7 @@ import { CalendarComponent } from "ap-angular2-fullcalendar";
 import { CalenderService } from '../services/calenderService';
 import { SettingService } from '../services/settingService';
 import * as $ from 'jquery';
+import { ErrorshowService } from '../services/error_show.service';
 
 
 @Component({
@@ -33,7 +34,7 @@ export class CalenderView {
     param: any;
     selectedCategory: any = 'All';
     @ViewChild(CalendarComponent) myCalendar: CalendarComponent;
-    constructor(private SettingService: SettingService, private route: ActivatedRoute, private CalenderService: CalenderService, private router: Router) {
+    constructor(private SettingService: SettingService, private route: ActivatedRoute, private CalenderService: CalenderService, private router: Router, private ErrorshowService: ErrorshowService) {
         this.onInit()
         this.SettingService.getCalenderSetting().subscribe(
             data => {
@@ -50,6 +51,7 @@ export class CalenderView {
             }, err => {
 
             })
+            this.logAmplitudeEvent('ADMIN_CALENDER_VIEW');
     }
 
     onInit() {
@@ -130,10 +132,18 @@ export class CalenderView {
         }
         this.getCalenderList(reqObj);
     }
+    //log amplitude event 
+    logAmplitudeEvent(eventName): void {
+        let amplitudeData = {
+            eventName: eventName,
+            eventProperties: {}
+        }
+        this.ErrorshowService.logAmplitudeEvent(amplitudeData);
+    };
 
     formCalData(dateEvent, element, type) {
         let reqObj = {
-            title: type ? `Cancelled` + `-` + element.tittle : element.tittle,
+            title: type ? element.tittle + " (Cancelled)" : element.tittle,
             start: moment(dateEvent).format('YYYY-MM-DD') + 'T' + moment(element.timeFrom, "hh:mm A").format("HH:mm"),//element.timeFrom.split(' ')[1] == "PM" ? moment(moment(new Date(dateEvent)).format('YYYY-MM-DD') + 'T' + sTime).add(12, 'hours') : moment(moment(new Date(dateEvent)).format('YYYY-MM-DD') + 'T' + sTime),
             end: moment(dateEvent).format('YYYY-MM-DD') + 'T' + moment(element.timeTo, "hh:mm A").format("HH:mm"),//element.timeFrom.split(' ')[1] == "PM" ? moment(moment(new Date(dateEvent)).format('YYYY-MM-DD') + 'T' + eTime).add(12, 'hours') : moment(moment(new Date(dateEvent)).format('YYYY-MM-DD') + 'T' + eTime),
             id: element._id,
@@ -170,6 +180,7 @@ export class CalenderView {
                 console.log('final datas', data);
                 if (data['result'].length == 0) {
                     this.showCalenderPage = true;
+                    this.setCalendarOptions()
                 }
                 data['result'].forEach((element, item, array) => {
                     element.activeDates.forEach(dateEvent => {
@@ -181,6 +192,7 @@ export class CalenderView {
                         }
                         if (array.length == increaseCount) {
                             this.showCalenderPage = true;
+                            this.setCalendarOptions()
                         }
                     });
 
@@ -209,23 +221,10 @@ export class CalenderView {
         //  this.localFilterArr['category'] = '';
         this.filterQuery = {};
 
-        this.calendarOptions = {
-            // height: '100px',
-            fixedWeekCount: false,
-            defaultDate: moment().format('YYYY-MM-DD'),
-            editable: false,
-            eventLimit: 5, // allow "more" link when too many events
-            // header: false,
-            header: true,
-            events: this.calenderEvents,
-            /* when ever click any call the calenderEventClick function */
-            eventClick: ((eve) => {
-                this.calenderEventClick(eve);
-            })
-        };
+        //this.setCalendarOptions()
         this.tog = true;
-        this.calenderTitle = moment(new Date()).format('MMMM YYYY');
-        this.colorSettingEvent();
+        //this.calenderTitle = moment(new Date()).format('MMMM YYYY');
+        //this.colorSettingEvent();
 
         /* event of the calender data */
         // this.calendarOptions['events'] = [
@@ -239,7 +238,27 @@ export class CalenderView {
         // ];
 
     }
-
+    setCalendarOptions() {
+        var defaultDate = moment().format('YYYY-MM-DD')
+        if (localStorage.getItem("currentMonthViewing")) {
+            defaultDate = localStorage.getItem("currentMonthViewing")
+            localStorage.removeItem("currentMonthViewing")
+        }
+        this.calendarOptions = {
+            fixedWeekCount: false,
+            defaultDate: defaultDate,
+            editable: false,
+            eventLimit: 5, // allow "more" link when too many events
+            header: true,
+            events: this.calenderEvents,
+            eventClick: ((eve) => {
+                var current = this.myCalendar.fullCalendar('getDate')
+                localStorage.setItem("currentMonthViewing", moment(current).format('YYYY-MM-DD'))
+                this.calenderEventClick(eve);
+            }),
+        };
+        this.colorSettingEvent();
+    }
     colorSettingEvent(): void {
         console.log(this.calendarOptions['events']);
         for (var i = 0; i < this.calendarOptions['events'].length; i++) {
@@ -314,8 +333,15 @@ export class CalenderView {
     }
 
     getTile() {
-        var titleObj = this.myCalendar.fullCalendar('getView');
-        this.calenderTitle = titleObj['title'];
+        if (this.myCalendar) {
+            var titleObj = this.myCalendar.fullCalendar('getView');
+            this.calenderTitle = titleObj['title'];
+
+
+        }
+        else {
+            this.calenderTitle = moment(new Date()).format('MMMM YYYY')
+        }
     }
     /*
         This function is fired at click the button all, live, draft
@@ -357,6 +383,7 @@ export class CalenderView {
     }
     onCalendarInit(initialized: boolean) {
         console.log('Calendar initialized');
+        this.getTile()
     }
 
 }

@@ -162,7 +162,27 @@ export class StaffComponent {
         else {
             this.getInitialData();
         }
+        // this.logAmplitudeEvent('ADMIN_STAFF_VISIT');
     }
+
+    //log amplitude event 
+    logAmplitudeEvent(): void {
+        let metaEvents = {
+            0: "STAFF_PENDING_VISIT",
+            1: "STAFF_ACTIVE_VISIT",
+            2: "STAFF_INACTIVE_VISIT",
+            3: "STAFF_REJECTED_VISIT",
+            4: "STAFF_DEACTIVATION_REQ_VISIT",
+            5: "STAFF_INURY_REP_VISIT",
+            6: "STAFF_ABSENCE_REQ_VISIT",
+            7: "STAFF_ALLERGIES_VISIT"
+        }
+        let amplitudeData = {
+            eventName: metaEvents[this.selectedTabIndx],
+            eventProperties: {}
+        }
+        this.ErrorshowService.logAmplitudeEvent(amplitudeData);
+    };
 
     getInitialData() {
         this.onChangeTab();
@@ -218,6 +238,7 @@ export class StaffComponent {
     }
 
     onChangeTab() {
+        this.logAmplitudeEvent()
         localStorage.setItem('coachTabIdx', this.selectedTabIndx.toString())
         if (this.selectedTabIndx != 5) {
             this.columnList = this.globalColumnList[0]['list'];
@@ -613,5 +634,9 @@ export class StaffComponent {
 
         }
 
+    }
+
+    getFormattedDate(date) {
+        return (moment(date.slice(0, -1)).format("DD MMM YYYY"))
     }
 }

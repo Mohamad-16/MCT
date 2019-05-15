@@ -23,6 +23,7 @@ export class ChangePasswordComponent implements OnInit {
     this.errorMap = new MapService();
     this.toastr.setRootViewContainerRef(vcr);
     this.route.params.subscribe(params => { this.typePassword = params['type']; });
+    this.logAmplitudeEvent('ADMIN_CHANGE_PASSWORD')
   }
 
   ngOnInit() {
@@ -35,6 +36,15 @@ export class ChangePasswordComponent implements OnInit {
       newPword: [null, Validators.compose([Validators.required])], confirmPword: [null, Validators.compose([Validators.required])]
     });
   }
+
+  //log amplitude event 
+  logAmplitudeEvent(eventName): void {
+    let amplitudeData = {
+        eventName: eventName,
+            eventProperties: {}
+    }
+    this.ErrorshowService.logAmplitudeEvent(amplitudeData);
+};
   changePwordFn() {
     if (this.validateLogout(0)) {
       let obj = {

@@ -11,6 +11,7 @@ import { SettingService } from '../services/settingService';
 import { TeamService } from '../services/team.service';
 import { AmazingTimePickerService } from 'amazing-time-picker';
 import { MomentModule } from 'angular2-moment';
+import { ErrorshowService } from '../services/error_show.service';
 
 @Component({
     selector: "new_poll",
@@ -97,7 +98,7 @@ export class NewPollComponent {
     // pollStartHour = '';
     // pollEndHour = '';
 
-    constructor(private atp: AmazingTimePickerService, private SettingService: SettingService, public TeamService: TeamService, public dialogRef: MdDialogRef<NewPollComponent>, private _formBuilder: FormBuilder) {
+    constructor(private atp: AmazingTimePickerService, private SettingService: SettingService, public TeamService: TeamService, public dialogRef: MdDialogRef<NewPollComponent>, private _formBuilder: FormBuilder, private ErrorshowService: ErrorshowService) {
 
     }
 
@@ -151,6 +152,7 @@ export class NewPollComponent {
             this.polldata.pollTo = [];
             this.seperateTime();
         }
+        this.logAmplitudeEvent('ADMIN_NEW_POLL_VISIT')
     }
     open(start) {
         const amazingTimePicker = this.atp.open({
@@ -166,6 +168,14 @@ export class NewPollComponent {
             console.log(time)
         });
     }
+    //log amplitude event 
+    logAmplitudeEvent(eventName): void {
+        let amplitudeData = {
+            eventName: eventName,
+            eventProperties: {}
+        }
+        this.ErrorshowService.logAmplitudeEvent(amplitudeData);
+    };
     openend(end) {
         const amazingTimePicker = this.atp.open({
             time: end,
