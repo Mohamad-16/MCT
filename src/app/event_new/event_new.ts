@@ -20,15 +20,23 @@ import { ErrorshowService } from '../services/error_show.service';
 import { ToastsManager } from 'ng2-toastr';
 import { environment } from '../../environments/environment';
 import { AmazingTimePickerService } from 'amazing-time-picker';
+import { Observable } from 'rxjs/Observable';
 import { error } from 'util';
 import { find } from 'rxjs/operator/find';
 import { MomentModule } from 'angular2-moment';
+import { } from "googlemaps";
+import { Subscription } from 'rxjs';
 @Component({
     selector: 'app-dashboard',
     templateUrl: './event_new.html',
     styleUrls: ['./event_new.scss']
 })
 export class Event_newComponent {
+    @ViewChild('gmap') gmapElement: any;
+    map: google.maps.Map;
+    marker: google.maps.Marker
+    //geocoder: google.maps.Geocoder
+    currentLocationSubscription: Subscription
     selectedTypeis = false;
     selectedCapacityis = false;
     daysWeek: any = [];
@@ -151,8 +159,6 @@ export class Event_newComponent {
                     if (income_data.coverImageId != "") {
                         this.coverImg = this.rootUrl + 'file/' + income_data.coverImageId + '?authorization=' + localStorage.getItem('authorization');
                     }
-                    this.onTypeValue(income_data.type[0]._id, 'type');
-
                     income_data.daysOfWeek.forEach(element => {
                         this.daysWeek.push(element);
                     });
@@ -182,8 +188,11 @@ export class Event_newComponent {
                         publishFlag: income_data.publishFlag,
                         eventId: income_data._id,
                         documentAttachedIds: income_data.documentAttachedIds,
-                        venue: income_data.venue.addr
+                        venue: income_data.venue.addr,
+                        lat: income_data.venue.lat,
+                        lon: income_data.venue.lon
                     }
+                    this.onTypeValue(income_data.type[0]._id, 'type');
                     this.isCancelled = income_data.cancellationDate ? true : false;
 
                     if (income_data && income_data.timeFrom && income_data.timeTo) {
@@ -229,35 +238,9 @@ export class Event_newComponent {
             }
         )
 
-        // if(this.param.id){
-        //     var lastDate = this.param.id.slice(this.param.id.length-8);
-        //     lastDate = lastDate.slice(0,4)+ "-"+lastDate.slice(4,6)+"-"+lastDate.slice(6);
-        //     lastDate =moment(new Date(lastDate));
-        //     var date = moment(new Date());
-        //     var diffDays = date.diff(lastDate, 'minutes');
-        //     this.eventData.title = 'Walt Disney Dance Event';
-        //      if(diffDays > 0){
-        //          this.attendanceViewAvialable = true;
-        //      }
-        // }else{
-        //     this.eventData.documents = [];
-        //     this.eventData.teams = [];
-        //     this.eventData.athletes = [];
-        //     this.eventData.staffs = [];
-        // }
-
-
-
         this.SettingService.getLocationList().subscribe(
             data => {
                 this.list_location = data.result;
-                // let income_data = JSON.parse(localStorage.getItem('currentEventData'));
-                // if (income_data && income_data.timeFrom && income_data.timeTo) {
-                //     // this.myDate = income_data.timeFrom;
-                //     // this.myDateTo = income_data.timeTo;
-                //     this.timeFrom = income_data.timeFrom;
-                //     this.timeTo = income_data.timeTo;
-                // }
             },
             error => {
                 let showerror = JSON.parse(error._body);
@@ -270,29 +253,72 @@ export class Event_newComponent {
         $("html, body").animate({
             scrollTop: 0
         }, 600);
-        // $('.brdr-rgt-black-l2').removeClass('text-color-9999ff');
-        // $('.brdr-rgt-black-r5').addClass('text-color-9999ff');
-        // //this.staffAddanceView = this.staffAddandance.absent;
-        // $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');
-        // $('.brdr-rgt-black-r2').addClass('text-color-9999ff');
-        //this.athletAttandanceView = this.athletAttandance.absent;
+
+    }
+
+    // For getting current location
+    getCurrentPosition(): Observable<Position> {
+        return Observable.create((observer) => {
+            navigator.geolocation.watchPosition((pos: Position) => {
+                observer.next(pos);
+            }),
+                () => {
+                    console.log('Position is not available');
+                },
+                {
+                    enableHighAccuracy: true,
+                    timeout: 10000
+                };
+        });
+    }
+
+    placeMarkerAndPanTo(latLng, updateLocation = true) {
+        if (this.marker) {
+            this.marker.setMap(null)
+        }
+        this.marker = new google.maps.Marker({
+            position: latLng,
+            map: this.map,
+            title: ''
+        });
+        //this.map.setZoom(15)
+        this.map.panTo(latLng);
+
+        if (updateLocation) {
+            this.eventData.venue.lat = this.marker.getPosition().lat().toString()
+            this.eventData.venue.lon = this.marker.getPosition().lng().toString()
+            this.errorMap.remove("mapError")
+        }
+    }
+
+    configureMap(lat = 0.0, lon = 0.0, currentPosition = false) {
+        var mapProp = {
+            center: new google.maps.LatLng(lat, lon),
+            zoom: 15,
+            mapTypeId: google.maps.MapTypeId.ROADMAP
+        };
+        this.map = new google.maps.Map(this.gmapElement.nativeElement, mapProp);
+        this.placeMarkerAndPanTo(mapProp.center, false)
+        this.map.addListener('click', (e) => {
+            console.log("Map Clicked")
+            this.placeMarkerAndPanTo(e.latLng);
+        });
+
+        if (currentPosition) {
+            navigator.geolocation.getCurrentPosition((position: Position) => {
+                this.placeMarkerAndPanTo(new google.maps.LatLng(position.coords.latitude, position.coords.longitude), false)
+                this.marker.setTitle("Your Current Location")
+            }, () => {
+                console.log('Position is not available');
+            }, { enableHighAccuracy: true, timeout: 10000 });
+        }
     }
 
     ngOnInit() {
+
         setTimeout(() => {
             $('.mat-list-item').removeClass('open');  // remoce active class
             $('.Calendar_state').addClass('open');// add open class
-            // $('.brdr-rgt-black-l2').removeClass('text-color-9999ff');
-            // $('.brdr-rgt-black-r5').addClass('text-color-9999ff');
-            // $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');
-            // $('.brdr-rgt-black-r2').addClass('text-color-9999ff');
-            // $('.brdr-rgt-black-l2').removeClass('text-color-9999ff');
-            // $('.brdr-rgt-black-r5').addClass('text-color-9999ff');
-            // this.staffAddanceView = this.staffAddandance.absent;
-            // $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');
-            // $('.brdr-rgt-black-r2').addClass('text-color-9999ff');
-            // this.athletAttandanceView = this.athletAttandance.absent;
-
         }, 1000)
         this.errorMap = new MapService();
 
@@ -301,43 +327,11 @@ export class Event_newComponent {
             { day: 'Wed', value: 'WED', active: true }, { day: 'Thu', value: 'THU', active: true }, { day: 'Fri', value: 'FRI', active: true },
             { day: 'Sat', value: 'SAT', active: true }
         ];
-        //modified
-        //   this.list_location=[
-        //       {name: 'Mornington Club',active:true,floors: []}, {name:'Bayswater Club', active:true, floors:[
-        //           {name: 'Floor 1',active:true}, {name:'Floor 2', active:true},{name: 'Floor 3',active:true}
-        //       ]}
-        //   ]
-        //this.list_floor=[]
+
         this.coverImg = '';
 
 
         this.myaccord_status = [false, false, false, false];
-        // this.subTypes = {
-        //     "class": [
-        //         { "name": "Tumbling" },
-        //         { "name": "Flyer", "optional": true },
-        //         { "name": "Stunt Class", "optional": true }
-        //     ],
-        //     "team": [
-        //         { "name": "Award Nights" },
-        //         { "name": "Dancing", "optional": true },
-        //         { "name": "Stunt Class", "optional": true }
-        //     ],
-        //     "social event": [
-        //         { "name": "Tumbling" },
-        //         { "name": "Flyer", "optional": true },
-        //         { "name": "Team Training", "optional": true },
-        //         { "name": "Award Nights", "optional": true },
-        //         { "name": "Dancing", "optional": true }
-        //     ],
-        //     "competetition": [
-        //         { "name": "Tumbling" },
-        //         { "name": "Flyer", "optional": true },
-        //         { "name": "Team Training", "optional": true }
-        //     ]
-        // }
-        // this.subTypesValue = this.subTypes['team']
-        // console.log('this.newLocationModel', this. newTeamModel, this.newlocationModel);
 
     }
     /*  modified Hareesh */
@@ -736,6 +730,18 @@ export class Event_newComponent {
             return false;
         }
     }
+    checkMap() {
+        if (this.selectedTypeis) {
+            if (this.eventData.venue.lat == "" || this.eventData.venue.lat == undefined ||
+                this.eventData.venue.lon == "" || this.eventData.venue.lat == undefined) {
+                return true;
+            } else {
+                return false;
+            }
+        } else {
+            return false;
+        }
+    }
     checkCapacity() {
         if (!this.selectedCapacityis) {
             if (this.eventData.capacity == "" || this.eventData.capacity == undefined) {
@@ -768,7 +774,9 @@ export class Event_newComponent {
         if (this.checkAddress()) {
             //this.addressError = true
             this.errorMap.put("addressError", "Please enter the address.")
-
+        }
+        if (this.checkMap()) {
+            this.errorMap.put("mapError", "Please mark the location in map")
         }
         if (!this.selectedCapacityis && this.checkCapacity()) {
             //this.capacityError = true;
@@ -1174,6 +1182,16 @@ export class Event_newComponent {
             console.log('objject', findObj);
             if (findObj['name'] == 'Social Event' || findObj['name'] == 'Competitions') {
                 this.selectedTypeis = true;
+                if (this.param) {
+                    setTimeout(() => {
+                        this.configureMap(this.eventData.lat, this.eventData.lon)
+                    }, 3000);
+                }
+                else {
+                    setTimeout(() => {
+                        this.configureMap(0.0, 0.0, true)
+                    }, 3000);
+                }
             } else {
                 this.selectedTypeis = false;
             }

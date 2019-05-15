@@ -814,6 +814,11 @@ export class DashboardComponent {
                     this.feedEmpty = true;
                 }
                 this.feedListDate.forEach(dataObj => {
+
+                    var createdBy = dataObj.createdBy[0]
+                    if (createdBy._id == this.loginUser.id) {
+                        dataObj.createdBy[0].firstName = localStorage.getItem("clubName")
+                    }
                     dataObj['commentLimit'] = 2;
                     dataObj['comments'] = []
                     dataObj['viewMoreComments'] = false;

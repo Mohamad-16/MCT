@@ -115,6 +115,7 @@ export class LoginComponent {
                         this.SettingService.getClubInformation().subscribe(
                             datas => {
                                 localStorage.setItem('clubName', datas.result.clubName);
+                                this.SettingService.refreshClubName()
                             },
                             err => {
 

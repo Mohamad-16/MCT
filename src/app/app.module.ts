@@ -18,6 +18,7 @@ import { AuthLayoutComponent } from './layouts/auth/auth-layout.component';
 import { SharedModule } from './shared/shared.module';
 import { TopNav } from './topNav/topNav';
 import { CalendarModule, CalendarDateFormatter } from 'angular-calendar';
+
 // services.
 import { AuthServiceCheck } from './services/authService';
 import { SharedDataService } from './services/sharedDataService';
@@ -34,9 +35,9 @@ import { ErrorshowService } from './services/error_show.service';
 import { VerificationService } from './services/verification.service';
 import { AmazingTimePickerModule } from 'amazing-time-picker';
 import { AthleteService } from './services/athleteService';
-import {FileServices} from './services/file.service';
+import { FileServices } from './services/file.service';
 import { StaffService } from './services/staffService';
-import {ChatService} from './services/chat.service'
+import { ChatService } from './services/chat.service'
 // import {MessagingService} from './services/me'
 
 import { from } from 'rxjs/observable/from';
