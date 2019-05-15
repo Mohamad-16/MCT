@@ -235,15 +235,12 @@ export class CalenderView {
             localStorage.removeItem("currentMonthViewing")
         }
         this.calendarOptions = {
-            // height: '100px',
             fixedWeekCount: false,
-            defaultDate: defaultDate,//moment().add(20, "days").format('YYYY-MM-DD'),
+            defaultDate: defaultDate,
             editable: false,
             eventLimit: 5, // allow "more" link when too many events
-            // header: false,
             header: true,
             events: this.calenderEvents,
-            /* when ever click any call the calenderEventClick function */
             eventClick: ((eve) => {
                 var current = this.myCalendar.fullCalendar('getDate')
                 localStorage.setItem("currentMonthViewing", moment(current).format('YYYY-MM-DD'))
