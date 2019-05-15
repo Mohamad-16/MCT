@@ -152,6 +152,7 @@ export class NewPollComponent {
             this.polldata.pollTo = [];
             this.seperateTime();
         }
+        this.logAmplitudeEvent('ADMIN_NEW_POLL_VISIT')
     }
     open(start) {
         const amazingTimePicker = this.atp.open({

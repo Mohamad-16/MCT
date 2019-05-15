@@ -38,7 +38,7 @@ export class NewFeedModel {
     }
 
     constructor(public dialog: MdDialog,  private ErrorshowService: ErrorshowService) { 
-        this.logAmplitudeEvent('ADMIN_FEED_VISIT');
+        this.logAmplitudeEvent('ADMIN_NEWs_FEED_VISIT');
     }
 
     //log amplitude event 

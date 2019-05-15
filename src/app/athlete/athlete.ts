@@ -87,17 +87,6 @@ export class AthleteComponent {
         setTimeout(() => {
             $('.mat-list-item').removeClass('open');  // remoce active class
             $('.athelete_state').addClass('open');// add open class
-            // $('.brdr-rgt-black-l2').removeClass('text-color-9999ff');
-            // $('.brdr-rgt-black-r5').addClass('text-color-9999ff');
-            // $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');
-            // $('.brdr-rgt-black-r2').addClass('text-color-9999ff');
-            // $('.brdr-rgt-black-l2').removeClass('text-color-9999ff');
-            // $('.brdr-rgt-black-r5').addClass('text-color-9999ff');
-            // this.staffAddanceView = this.staffAddandance.absent;
-            // $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');
-            // $('.brdr-rgt-black-r2').addClass('text-color-9999ff');
-            // this.athletAttandanceView = this.athletAttandance.absent;
-
         }, 1000)
         this.metaJsonfile = [
             'getAtheletList',
@@ -279,6 +268,7 @@ export class AthleteComponent {
       that call server respective data is getted
      */
     onChangeTab() {
+        this.logAmplitudeEvent()
         localStorage.setItem('atheleteTabIdx', this.selectedTabIndx.toString())
         this.listLoader = true;
         // console.log(this.selectedTabIndx);
@@ -497,14 +487,24 @@ export class AthleteComponent {
         //this.getMoreRecords(init);
         this.drawAgain = true;
         this.myTable.onFooterPage({ page: 1 })
-        this.logAmplitudeEvent('ADMIN_ATHLET_LIST_VISIT');
+        // this.logAmplitudeEvent('ADMIN_ATHLET_LIST_VISIT');
 
     }
 
     //log amplitude event 
-    logAmplitudeEvent(eventName): void {
+    logAmplitudeEvent(): void {
+        let metaEvents = {
+            0: "ATHLET_PENDING_VISIT",
+            1: "ATHLET_ACTIVE_VISIT",
+            2: "ATHLET_INACTIVE_VISIT",
+            3: "ATHLET_REJECTED_VISIT",
+            4: "ATHLET_DEACTIVATION_REQ_VISIT",
+            5: "ATHLET_INURY_REP_VISIT",
+            6: "ATHLET_ABSENCE_REQ_VISIT",
+            7: "ATHLET_ALLERGIES_VISIT"
+        }
         let amplitudeData = {
-            eventName: eventName,
+            eventName: metaEvents[this.selectedTabIndx],
             eventProperties: {}
         }
         this.ErrorshowService.logAmplitudeEvent(amplitudeData);
@@ -667,19 +667,12 @@ export class AthleteComponent {
 
         this.SettingService[this.metaJsonfile[this.selectedTabIndx]](this.filterQuery).subscribe(
             data => {
-                // if (data.result.length > 10) {
-                //     this.rowsNumber = 10;
-                // } else {
-                //     this.rowsNumber = data.result.length;
-                // }
                 cb(data.result);
             },
             err => {
                 this.rows = [];
                 let data = [];
                 cb(data);
-                // let showerror = JSON.parse(err._body);
-                // this.ErrorshowService.Showerror(showerror); 
             }
         )
 
@@ -750,53 +743,9 @@ export class AthleteComponent {
     }
 
     viewMore(data) {
-        //console.log(obj);
-        //this.setValueDialogue = {};
-        //this.setValueDialogue = obj;
         console.log(this.absenceReqModel);
         this.absenceReqModel.openExportModel('athlet', data);
     }
-    // filter(value: any): void {
-    //     this.rows = [];
-    //     if(value == 'All'){
-    //         this.onChangeTab();
-    //     }else if(value == 'Approved'){
-    //         this.rows = this.approvedAbsentArray;
-    //         this.totalCount = this.rows.length;
-    //     }else if(value == 'Pending'){
-    //         console.log(value);
-    //         this.rows = this.pendingAbsentArray;
-    //         this.totalCount = this.rows.length;
-    //     }else if(value == 'Rejected'){
-    //         this.rows = this.rejectedAbsentArray;
-    //         this.totalCount = this.rows.length;
-    //     }
-    // }
-    // approvedAbsentArray: any = [];
-    // rejectedAbsentArray: any = [];
-    // pendingAbsentArray: any = [];
-    //
-    // filterDataValue(data) : void{
-    //     this.approvedAbsentArray = [];
-    //     this.rejectedAbsentArray = [];
-    //     this.pendingAbsentArray = [];
-    //     var k = 1 , l = 1, m = 1;
-    //     for(let i = 0; i< this.totalCount; i++){
-    //         if(data[i].status == "approved"){
-    //             data[i].setindex = k;
-    //             this.approvedAbsentArray.push(data[i]);
-    //             k++;
-    //         }else if(data[i].status == "rejected"){
-    //             data[i].setindex = l;
-    //             this.rejectedAbsentArray.push(data[i]);
-    //             l++
-    //         }else{
-    //             data[i].setindex = m;
-    //             this.pendingAbsentArray.push(data[i]);
-    //             m++;
-    //         }
-    //     }
-    // }
     ngAfterViewInit() {
         $('.mat-list-item').removeClass('open');  // remoce active class
         $('.athelete_state').addClass('open');  // set active route class

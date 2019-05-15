@@ -386,6 +386,7 @@ export class StaffDetailComponent {
             injuries: this.staffDetail.injuries
         };
         removeNull(basicData)
+        this.logAmplitudeEvent('ADMIN_STAFF_UPDATE');
         this.AthleteService.upadateBasicInfo(basicData).subscribe(res => {
             this.ErrorshowService.showRespMesg(res)
         }, err => {
@@ -651,6 +652,7 @@ export class StaffDetailComponent {
             "userId": this.staffDetail._id,
             "isApprove": true
         }
+        this.logAmplitudeEvent('ADMIN_STAFF_APPROVE');
         this.SettingService.approveorreject(req).subscribe(
             data => {
                 this.listLoader = false;
@@ -668,7 +670,8 @@ export class StaffDetailComponent {
         let req = {
             "userId": this.staffDetail._id,
             "isApprove": false
-        }
+        };
+        this.logAmplitudeEvent('ADMIN_STAFF_REJECT');
         this.SettingService.approveorreject(req).subscribe(
             data => {
                 this.listLoader = false;
@@ -827,6 +830,7 @@ export class StaffDetailComponent {
     addOrRemoveCoachfromClass(athletObj) {
         return new Promise((resolve, reject) => {
             try {
+                this.logAmplitudeEvent('ADMIN_STAFF_CLASS_UPDATE');
                 this.CalenderService.updateCoach(athletObj).subscribe(
                     data => {
                         resolve();
@@ -888,6 +892,7 @@ export class StaffDetailComponent {
     addStaffToTeams(reqObj) {
         return new Promise((resolve, reject) => {
             try {
+                this.logAmplitudeEvent('ADMIN_STAFF_ADD_TO_TEAM');
                 this.staffService.addStaffToTeam(reqObj).subscribe(res => {
                     resolve();
                     console.log("Coach added to team");
@@ -913,6 +918,7 @@ export class StaffDetailComponent {
     deleteStaffFromTeams(reqObj) {
         return new Promise((resolve, reject) => {
             try {
+                this.logAmplitudeEvent('ADMIN_STAFF_DELETE_FROM_TEAM');
                 this.staffService.deleteStaffFromTeam(reqObj).subscribe(res => {
                     resolve();
                     console.log("Coach removed to team");

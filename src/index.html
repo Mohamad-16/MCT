@@ -21,6 +21,7 @@
   <script src="https://unpkg.com/jspdf@1.5.3/dist/jspdf.min.js"></script>
   <script src="https://unpkg.com/jspdf-autotable@3.0.13/dist/jspdf.plugin.autotable.js"></script>
   <script type="text/javascript">
+  }
     (function(e,t){var n=e.amplitude||{_q:[],_iq:{}};var r=t.createElement("script")
     ;r.type="text/javascript"
     ;r.integrity="sha384-d/yhnowERvm+7eCU79T/bYjOiMmq4F11ElWYLmt0ktvYEVgqLDazh4+gW9CKMpYW"
@@ -45,7 +46,7 @@
     ;if(!n._iq.hasOwnProperty(e)){n._iq[e]={_q:[]};v(n._iq[e])}return n._iq[e]}
     ;e.amplitude=n})(window,document);
     if (window.location.host.indexOf('web')>=0) {
-      
+      amplitude.getInstance().init("0ff772525c2d9bd61407f01e03bd87f3");
     } else {
       amplitude.getInstance().init("8ad1238320ba40cf33bad332597842d7");
     }

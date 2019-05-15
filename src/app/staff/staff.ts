@@ -162,13 +162,23 @@ export class StaffComponent {
         else {
             this.getInitialData();
         }
-        this.logAmplitudeEvent('ADMIN_STAFF_VISIT');
+        // this.logAmplitudeEvent('ADMIN_STAFF_VISIT');
     }
 
     //log amplitude event 
-    logAmplitudeEvent(eventName): void {
+    logAmplitudeEvent(): void {
+        let metaEvents = {
+            0: "STAFF_PENDING_VISIT",
+            1: "STAFF_ACTIVE_VISIT",
+            2: "STAFF_INACTIVE_VISIT",
+            3: "STAFF_REJECTED_VISIT",
+            4: "STAFF_DEACTIVATION_REQ_VISIT",
+            5: "STAFF_INURY_REP_VISIT",
+            6: "STAFF_ABSENCE_REQ_VISIT",
+            7: "STAFF_ALLERGIES_VISIT"
+        }
         let amplitudeData = {
-            eventName: eventName,
+            eventName: metaEvents[this.selectedTabIndx],
             eventProperties: {}
         }
         this.ErrorshowService.logAmplitudeEvent(amplitudeData);
@@ -228,6 +238,7 @@ export class StaffComponent {
     }
 
     onChangeTab() {
+        this.logAmplitudeEvent()
         localStorage.setItem('coachTabIdx', this.selectedTabIndx.toString())
         if (this.selectedTabIndx != 5) {
             this.columnList = this.globalColumnList[0]['list'];

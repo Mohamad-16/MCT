@@ -90,12 +90,16 @@ export class ErrorshowService {
     }
 
     logAmplitudeEvent(amplitudeData) {
+        amplitudeData['userProperties'] = {};
         if (localStorage.getItem('profile')) {
             amplitudeData['eventProperties']['userId'] = JSON.parse(localStorage.getItem('profile'))['id'];
+            amplitudeData['userProperties']['User ID'] = JSON.parse(localStorage.getItem('profile'))['id'];
         }
         if (localStorage.getItem('clubName')) {
             amplitudeData['eventProperties']['clubName'] = localStorage.getItem('clubName');
         }
+        console.log('amplitudeData',amplitudeData);
+        
         window['amplitude'].getInstance().logEvent(amplitudeData.eventName,  amplitudeData.eventProperties)
     };
 

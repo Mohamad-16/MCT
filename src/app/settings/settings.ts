@@ -536,14 +536,21 @@ export class SettingComponent {
         }
 
         this.onChangeTab();
-        this.logAmplitudeEvent('ADMIN_SETTINGS_VISIT');
-
     };
 
+    
     //log amplitude event 
     logAmplitudeEvent(eventName): void {
+        let metaEvents = {
+            0: "ADMIN_SETTINGS_Location_VISIT",
+            1: "ADMIN_SETTINGS_CALENDAR_SETTINGS_VISIT",
+            2: "ADMIN_SETTINGS_CLUB_INFO_VISIT",
+            3: "ADMIN_SETTINGS_DOCUMENTS_VISIT",
+            4: "ADMIN_SETTINGS_LINKS_VISIT",
+            5: "ADMIN_SETTINGS_MUSIC_VISIT",
+        }
         let amplitudeData = {
-            eventName: eventName,
+            eventName: eventName? eventName: metaEvents[this.selectedTabIndx],
             eventProperties: {}
         }
         this.ErrorshowService.logAmplitudeEvent(amplitudeData);
@@ -761,6 +768,7 @@ export class SettingComponent {
             console.log('this.offsetValue', this.offsetValue, this.offset);
             this.filterQuery.pagination.page = 0;
             this.filterQuery.pagination.index = 0;
+            this.logAmplitudeEvent(false)
         }
         if (this.selectedTabIndx != 2) {
             this.showLoader = true;
@@ -883,12 +891,15 @@ export class SettingComponent {
         } else if (this.selectedTabIndx == 1) {
             url = '';
         } else if (this.selectedTabIndx == 3) {
+            this.logAmplitudeEvent('ADMIN_SETTINGS_DOCUMENTS_DELETE')
             url = 'web/api/settings/documents/delete';
         } else if (this.selectedTabIndx == 2) {
             url = '';
         } else if (this.selectedTabIndx == 4) {
+            this.logAmplitudeEvent('ADMIN_SETTINGS_LINK_DELETE')
             url = 'web/api/settings/links/delete';
         } else if (this.selectedTabIndx == 5) {
+            this.logAmplitudeEvent('ADMIN_SETTINGS_MUSIC_DELETE')
             url = 'web/api/settings/music_file/delete';
         }
         let reqObj = {
@@ -926,6 +937,7 @@ export class SettingComponent {
         //
         //     }
         // }
+        this.logAmplitudeEvent('ADMIN_SETTINGS_SUBCAT_DELETE')
         this.SettingService.updateCalenderSetting(reqObj).subscribe(
             data => {
                 if (data.statusCode == 200) {
@@ -1376,6 +1388,7 @@ export class SettingComponent {
             let floorList = _.pluck(this.location_datas.floors, 'name');
             delete this.location_datas.floors;
             this.location_datas['floors'] = floorList;
+            this.logAmplitudeEvent('ADMIN_SETTINGS_LOCATION_CREATE')
             this.SettingService.locationCreate(this.location_datas).subscribe(
                 data => {
                     this.uploadingDoc = false;
@@ -1406,6 +1419,7 @@ export class SettingComponent {
             }
             this.formEditLocation();
             this.uploadingDoc = true;
+            this.logAmplitudeEvent('ADMIN_SETTINGS_LOCATION_UPDATE')
             this.SettingService.updateLocation(this.location_datas).subscribe(
                 data => {
                     this.uploadingDoc = false;
@@ -1475,6 +1489,7 @@ export class SettingComponent {
         let req = {
             entries: reqDoc
         }
+        this.logAmplitudeEvent('ADMIN_SETTINGS_DOCUMENT_CREATE')
         this.SettingService.createDocument(req).subscribe(
             data => {
                 this.uploadingDoc = false;
@@ -1506,6 +1521,7 @@ export class SettingComponent {
             let req = {
                 entries: this.rowList_musicDoc
             }
+            this.logAmplitudeEvent('ADMIN_SETTINGS_MUSIC_CREATE')
             this.SettingService.createMp3(req).subscribe(
                 data => {
                     this.uploadingDoc = false;
@@ -1523,6 +1539,7 @@ export class SettingComponent {
         } else {
             console.log('else');
             this.rows[this.cIndex] = this.music_datas;
+            this.logAmplitudeEvent('ADMIN_SETTINGS_MUSIC_UPDATE')
             this.SettingService.updateMusicData(this.music_datas).subscribe(
                 data => {
                     this.uploadingDoc = false;
@@ -1579,6 +1596,7 @@ export class SettingComponent {
                 subCategories: subClasses
             }
             console.log('reqob', reqObj);
+            this.logAmplitudeEvent('ADMIN_SETTINGS_CATEGORY_CREATE')
             this.SettingService.calenderCreationSetting(reqObj).subscribe(
                 data => {
                     if (data.statusCode == 201) {
@@ -1612,6 +1630,7 @@ export class SettingComponent {
                 "subCategoriesIdsToDelete": this.removeCategoaryList,
                 "subCategoriesAddOrEdit": this.category_datas.subCategories
             };
+            this.logAmplitudeEvent('ADMIN_SETTINGS_MUSIC_UPDATE')
             this.SettingService.updateCalenderSetting(reqObj).subscribe(
                 data => {
                     if (data.statusCode == 200) {
@@ -1717,6 +1736,7 @@ export class SettingComponent {
             this.link_datas;
             this.link_datas.isShared = this.link_datas.sharedStatus ? this.link_datas.sharedStatus : true;
             this.link_datas.linkAddress = this.link_datas.yourLink ? this.link_datas.yourLink : '';
+            this.logAmplitudeEvent('ADMIN_SETTINGS_LINK_CREATE')
             this.SettingService.createLink(this.link_datas).subscribe(data => {
                 this.ErrorshowService.showRespMesg(data);
                 //this.closeRightNav();
@@ -1904,6 +1924,7 @@ export class SettingComponent {
                 reqObj["imageId"] = logoFileKey
             }
             removeNull(reqObj);
+            this.logAmplitudeEvent('ADMIN_SETTINGS_CLUB_UPDATE')
             this.SettingService.UpdateClubInfo(reqObj).subscribe(
                 data => {
                     this.showLoader = false;
@@ -1937,6 +1958,7 @@ export class SettingComponent {
             "name": row.name,
             "colorCode": rowChild.colorCoede
         }
+        this.logAmplitudeEvent('ADMIN_SETTINGS_CALENDAR_SETTING_UPDATE')
         this.SettingService.updateCalenderSetting(reqObj).subscribe(
             data => {
                 this.ErrorshowService.showRespMesg(data);
