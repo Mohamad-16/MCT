@@ -282,8 +282,9 @@ export class AttendanceView implements OnInit {
         this.columns.push({ header: 'Name', dataKey: 'name' })
         for (let i = 0; i < 7; i++) {
             var dateColumn = this.firstDate.clone()
-            this.globalColumnList[2 + i].label = dateColumn.add(i, 'days').format('DD/MM');
-            this.columns.push({ header: dateColumn.add(i, 'days').format('DD MMM (ddd)'), dataKey: 'key' + (i + 1) })
+            var columnDate = dateColumn.add(i, 'days')
+            this.globalColumnList[2 + i].label = columnDate.format('DD/MM (ddd)');
+            this.columns.push({ header: columnDate.format('DD MMM (ddd)'), dataKey: 'key' + (i + 1) })
         }
 
         this.columnList = JSON.parse(JSON.stringify(this.globalColumnList));

@@ -318,9 +318,10 @@
                                     class="form-control dark_input width50" />
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('addressError')!=null">{{errorMap.get('addressError')}}</span>
-
                             </div>
 
+                        </div>
+                        <div #gmap class="col-md-12 pt15 mt25" style="width:100%;height:400px" *ngIf="selectedTypeis">
                         </div>
                         <div class="col-md-12 mt25">
                             <hr>
