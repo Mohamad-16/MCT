@@ -258,7 +258,7 @@ export class StaffComponent {
 
         this.filterQuery = {
 
-            "sort": ["+firstName"],
+            "sort": ["+firstName", "-createdAt"],
             "pagination": {
                 "page": 0,
                 "limit": 10
@@ -637,6 +637,8 @@ export class StaffComponent {
     }
 
     getFormattedDate(date) {
-        return (moment(date.slice(0, -1)).format("DD MMM YYYY"))
+        if (date) {
+            return (moment(date.slice(0, -1)).format("DD MMM YYYY"))
+        }
     }
 }
