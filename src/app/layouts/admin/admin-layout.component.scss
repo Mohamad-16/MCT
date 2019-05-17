@@ -12,7 +12,6 @@
     border-bottom-color: #512da81c;
     border-bottom-width: 1px;
     border-bottom-style: solid;
-    border-radius: 100px;
     z-index: 71;
   &:hover{
     background-color: #d6d8db;
@@ -31,16 +30,20 @@
 }
 
 .notification-de{
-  background-color:  #f7f9fc; padding: 10px;
-  border-bottom: 1px solid rgb(205, 205, 205);
+  background-color: #ffffff; 
+  padding: 10px;
+  border-bottom-color: #512da81c;
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
   &:hover{
     background-color: #d6d8db;
     cursor: pointer;
   }
 }
+
 .date-notifi{
   color: #9999ff;
-  padding-left: 202px;
+  text-align: right;
 }
 
 //.right-side-nav-br-radius{
@@ -55,7 +58,7 @@ modal-container{
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: #512DA8;
+  background: #9999ff;
   font-size: 20px;
   color: #fff;
   text-align: center;

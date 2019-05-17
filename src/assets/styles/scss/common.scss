@@ -1770,6 +1770,30 @@ input.datepicker__input {
     }
   }
 
+  .tab-container-chat-noti {
+    md-tab-group md-tab-header
+    {
+      background-color: rgba(153, 153, 255, .23);
+      .mat-tab-label-container .mat-tab-list .mat-tab-labels {
+        background-color: #a3a3ff;
+        .mat-tab-label {
+          font-family: Montserrat-medium;
+          font-size: 16px;
+          font-weight: 400;
+          color: rgba(255,255,255,0.7);
+        }
+        .mat-tab-label-active {
+          opacity: 1 !important;
+          color: #ffffff;
+        }
+      }
+    }
+
+    .mat-ink-bar {
+      height: 0px;
+    }
+  }
+
 .tab-container.setTopBrdrRadius {
   md-tab-group md-tab-header {
     .mat-tab-label-container .mat-tab-list .mat-tab-labels {
