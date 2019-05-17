@@ -1608,13 +1608,17 @@ md-toolbar.main-header .search-bar .search-form {
   }
 }
 
+.mat-dialog-container {
+  // height: 43% !important;
+}
+
 .generate-dialouge {
   .dialouge-body {
     .options {
       border:1px solid #ccc;
       min-height: 100px;
-      max-height: 100px;
-      height: 100px;
+      max-height: 43%;
+      height: 43%;
       display: table-cell;
       vertical-align: middle;
       text-align: center;
@@ -1816,6 +1820,10 @@ input.datepicker__input {
   position: absolute !important;
   bottom: 0px !important;
   width: 100% !important;
+}
+
+.cdk-overlay-pane {
+  height: 43% !important;
 }
 
 .btn-myCheer-cancel {

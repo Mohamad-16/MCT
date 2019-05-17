@@ -11,7 +11,7 @@ export class MessagingService {
     firebase.initializeApp(environment.firebase);
     this.messaging = firebase.messaging();
 
-    // this.getPermission();
+    this.getPermission();
     // this.messaging.onMessage((payload) => {
     //   console.log("Message received. ", payload);
     // })
@@ -26,6 +26,10 @@ export class MessagingService {
       .then(token => {
         console.log(token)
         //   this.updateToken(token)
+
+        if (!localStorage.getItem('pushToken') || (localStorage.getItem('pushToken')!=token)) {
+          localStorage.setItem('pushToken', token);
+        }
       })
       .catch((err) => {
         console.log('Unable to get permission to notify.', err);

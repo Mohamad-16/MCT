@@ -129,6 +129,7 @@ export class CreateTenantComponent implements OnInit {
       };
       
       this.loginService.verfifyOtp(reqObj).subscribe(data => {
+        data['statusMessage'] = "Thank you for signing your club up to my Cheer Tribe. Your account will be approved within 48 hours. Once it has been approved, you will receive an email to let you know your account is ready to go, so keep an eye out!"
         this.ErrorshowService.showRespMesg(data);
         this.router.navigate(['/login']);
       }, err => {
@@ -319,6 +320,7 @@ export class CreateTenantComponent implements OnInit {
       }
     }
   }
+  
   getExtension(filename) {
     var parts = filename.split('.');
     return parts[parts.length - 1];

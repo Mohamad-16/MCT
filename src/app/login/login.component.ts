@@ -100,8 +100,8 @@ export class LoginComponent {
                 "password": this.login.pwd,
                 "device": {
                     "platform": "WEB",
-                    "deviceId": this.generateUniqId(),
-                    "pushToken": "aabbcc",
+                    "deviceId": localStorage.getItem('pushToken')? localStorage.getItem('pushToken'): this.generateUniqId(),
+                    "pushToken": localStorage.getItem('pushToken')? localStorage.getItem('pushToken'): "UNKNOWN",
                     "os": 'ubuntu',
                     "version": 'unknown',
                     "deviceName": 'unknown'
