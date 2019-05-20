@@ -46,7 +46,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   locationName: string = "All Club";
   subscription: Subscription;
   teamlistRefreshSubscription: Subscription;
-  chatList: any;
+  chatList: any = [];
   chatPersonValue: any;
   chatBoolean: boolean = false;
   @ViewChild('sidemenu') sidemenu;
@@ -65,6 +65,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
       "limit": 0
     }
   };
+  teamListLoading: boolean;
 
   constructor(private TeamService: TeamService, private modalService: BsModalService, private router: Router, public menuItems: MenuItems, public location: Location, public translate: TranslateService,
     public locationService: LocationService, public locationRefreshService: LocationRefreshService, public chatRefreshService: ChatRefreshService, private SettingService: SettingService, public chatService: ChatService) {
@@ -121,6 +122,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     this.modalRef = this.modalService.show(template);
   }
   getTeamList() {
+    this.teamListLoading = true
     this.TeamService.getTeamList(this.filterQuery).subscribe(
       data => {
         this.chatList = data.result.data;
@@ -128,6 +130,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
         this.chatList.forEach(element => {
           element['Fletter'] = element['name'].charAt(0);
         });
+        this.teamListLoading = false
       },
       err => {
 
@@ -201,42 +204,14 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     ]*/
 
     this.notificationList = [
-      {
-        "notification": "Dizzle Michle applied an abscence request on 14 JAN 2018",
-        "createdDate": "07 DEC 2017"
-      },
-      {
-        "notification": "Kathrina Paul injury report has been added",
-        "createdDate": "04 DEC 2017"
-      },
-      {
-        "notification": "Charlotte Mathew applied an absence request",
-        "createdDate": "03 DEC 2017"
-      },
-      {
-        "notification": "New Event - Spirit Festival - Connecticut’s 2-Day cheer & dance Nationals",
-        "createdDate": "29 NOV 2017"
-      },
-      {
-        "notification": "Hi there, we have an mega event at Malaysia. Hope we can make it. Check the below link...",
-        "createdDate": "28 NOV 2017"
-      },
-      {
-        "notification": "Who is the best coach of 2017?.. To Respond to the Poll. Click here...",
-        "createdDate": "27 NOV 2017"
-      },
-      {
-        "notification": "Beat It music has been uploaded",
-        "createdDate": "24 NOV 2017"
-      },
-      {
-        "notification": "Outlaw's Edge terms and condition document has beed uploaded.",
-        "createdDate": "27 NOV 2017"
-      },
-      {
-        "notification": "Link Shared - Outlaws All Stars (Australia) - Kelly Girls [2016 International Open All Girl 5 Finals]",
-        "createdDate": "27 NOV 2017"
-      }
+      // {
+      //   "notification": "A Sample Notification",
+      //   "createdDate": "Yesterday at 09:30 AM"
+      // },
+      // {
+      //   "notification": "Yet another sample notification",
+      //   "createdDate": "25 Mar 2019 05:30 PM"
+      // }
     ]
 
     this.getLocationList()

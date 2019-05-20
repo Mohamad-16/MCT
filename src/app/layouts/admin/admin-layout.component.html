@@ -1,75 +1,80 @@
-
-<div class="app" #root="$implicit" dir="ltr" [ngClass]="{'app-dark': dark, 'boxed': boxed, 'collapsed-sidebar': collapseSidebar, 'compact-sidebar': compactSidebar}">
+<div class="app" #root="$implicit" dir="ltr"
+  [ngClass]="{'app-dark': dark, 'boxed': boxed, 'collapsed-sidebar': collapseSidebar, 'compact-sidebar': compactSidebar}">
   <md-toolbar class="main-header">
     <!-- (click)="sidemenu.toggle()" -->
     <div class="col-sm-12" style="display: flex;align-items: center">
       <div class="col-sm-4" style="display: flex;align-items: center">
-          <!-- <button md-icon-button>
+        <!-- <button md-icon-button>
               <img class="width30px" src="../../../assets/cheerTribeImages/meniIcon_outlaws.png">
             </button> -->
-            <div class="branding">
-              MY CHEER TRIBE 
-            </div>
-            <div>
-                <select [(ngModel)]="locationName" class="form-control-duplicate width160px" (change)="changeLocation($event.target.value)">
-                  <option [selected]="locationId == 'All Club'">All Club</option>
-                  <option *ngFor="let location of locations" [value]="location.id">{{location.name}}</option>
-                </select>
-              </div>
+        <div class="branding">
+          MY CHEER TRIBE
+        </div>
+        <div>
+          <select [(ngModel)]="locationName" class="form-control-duplicate width160px"
+            (change)="changeLocation($event.target.value)">
+            <option [selected]="locationId == 'All Club'">All Club</option>
+            <option *ngFor="let location of locations" [value]="location.id">{{location.name}}</option>
+          </select>
+        </div>
       </div>
       <div class="col-sm-4" style="text-align: center;text-transform: uppercase;font-weight: 600">
-          {{clubName}}
+        {{clubName}}
       </div>
       <div class="col-sm-4" style="text-align: right">
         <button (click)="openNotifi(endTab)" md-icon-button class="ml-xs overflow-visible">
-      <md-icon>notifications</md-icon>
-    </button>
-    <button md-icon-button (click)="openChat(endTab)" class="ml-xs overflow-visible">
-      <i class="fa fa-weixin font-24" aria-hidden="true"></i>
-    </button>
-    <button [md-menu-trigger-for]="user" md-icon-button class="ml-xs">
-      <span class="headerProfileImg">
-        <img  [src]="getImageUrl(profileImage)"  onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'">
-      </span>
-    </button>
-    <md-menu #user="mdMenu" x-position="before">
-      <button md-menu-item (click)="openModal(template)">
-        <md-icon>account_box</md-icon>
-        Profile
-      </button>
-      <button md-menu-item  (click)="navigateComponent('password')" >
-        <md-icon>settings</md-icon>
-        Change Password
-      </button>
-      <button md-menu-item>
-        <md-icon>notifications_off</md-icon>
-        Disable notifications
-      </button>
-      <button md-menu-item (click)="navigateComponent('create')">
-          <md-icon>account_box</md-icon>
-          Create Tenant
-        </button> 
-      <button md-menu-item (click)="signOut()">
-        <md-icon>exit_to_app</md-icon>
-        Sign Out
-      </button>
-    </md-menu>
-        </div>
+          <md-icon>notifications</md-icon>
+        </button>
+        <button md-icon-button (click)="openChat(endTab)" class="ml-xs overflow-visible">
+          <i class="fa fa-weixin font-24" aria-hidden="true"></i>
+        </button>
+        <button [md-menu-trigger-for]="user" md-icon-button class="ml-xs">
+          <span class="headerProfileImg">
+            <img [src]="getImageUrl(profileImage)"
+              onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'">
+          </span>
+        </button>
+        <md-menu #user="mdMenu" x-position="before">
+          <button md-menu-item (click)="openModal(template)">
+            <md-icon>account_box</md-icon>
+            Profile
+          </button>
+          <button md-menu-item (click)="navigateComponent('password')">
+            <md-icon>settings</md-icon>
+            Change Password
+          </button>
+          <button md-menu-item>
+            <md-icon>notifications_off</md-icon>
+            Disable notifications
+          </button>
+          <button md-menu-item (click)="navigateComponent('create')">
+            <md-icon>account_box</md-icon>
+            Create Tenant
+          </button>
+          <button md-menu-item (click)="signOut()">
+            <md-icon>exit_to_app</md-icon>
+            Sign Out
+          </button>
+        </md-menu>
+      </div>
     </div>
-     </md-toolbar>
+  </md-toolbar>
 
   <md-sidenav-container class="app-inner app-leftmenu">
     <md-sidenav #sidemenu class="sidebar-panel customeSideMenu" id="sidebar-panel" [mode]="'over'">
       <md-nav-list appAccordion class="navigation">
-        <md-list-item appAccordionLink *ngFor="let menuitem of tempMenuArr" group="{{menuitem.state}}"  [ngClass]="menuitem.state+'_state'" mdTooltip="{{menuitem.name | translate}}" [mdTooltipPosition]="'right'"> <!--[ngClass]="menuitem.activeClass? open:'inActive'"-->
-          <a appAccordionToggle class="relative" md-ripple [routerLink]="['/', menuitem.state]" *ngIf="menuitem.type === 'link'">
+        <md-list-item appAccordionLink *ngFor="let menuitem of tempMenuArr" group="{{menuitem.state}}"
+          [ngClass]="menuitem.state+'_state'" mdTooltip="{{menuitem.name | translate}}" [mdTooltipPosition]="'right'">
+          <!--[ngClass]="menuitem.activeClass? open:'inActive'"-->
+          <a appAccordionToggle class="relative" md-ripple [routerLink]="['/', menuitem.state]"
+            *ngIf="menuitem.type === 'link'">
             <!--<md-icon>{{ menuitem.icon }}</md-icon>-->
             <span class="{{ menuitem.icon }}"> </span>
             <!--<span class="menuTile">{{ menuitem.name | translate }}</span>-->
             <span fxFlex></span>
             <span class="menu-badge mat-{{ badge.type }}" *ngFor="let badge of menuitem.badge">{{ badge.value }}</span>
           </a>
-         <!-- <a appAccordionToggle class="relative" md-ripple href="{{menuitem.state}}" *ngIf="menuitem.type === 'extLink'">
+          <!-- <a appAccordionToggle class="relative" md-ripple href="{{menuitem.state}}" *ngIf="menuitem.type === 'extLink'">
             <md-icon>{{ menuitem.icon }}</md-icon>
             <span>{{ menuitem.name | translate }}</span>
             <span fxFlex></span>
@@ -94,7 +99,7 @@
             </md-list-item>
           </md-nav-list>-->
         </md-list-item>
-       <!-- <md-divider></md-divider>
+        <!-- <md-divider></md-divider>
         <md-list-item>
           <a (click)="addMenuItem()">
             <md-icon>add</md-icon>
@@ -105,47 +110,56 @@
     </md-sidenav>
 
     <!--<md-sidenav #end align="end" class="chat-panel" mode="over" opened="false">-->
-      <!--<md-tab-group [selectedIndex]="1" md-stretch-tabs>-->
-        <!--<md-tab>-->
-          <!--<ng-template md-tab-label>Notifications</ng-template>-->
-          <!--<div class="scroll text-center pos-rel top-50">-->
-              <!--coming soon...-->
-          <!--</div>-->
-        <!--</md-tab>-->
-      <!--</md-tab-group>-->
+    <!--<md-tab-group [selectedIndex]="1" md-stretch-tabs>-->
+    <!--<md-tab>-->
+    <!--<ng-template md-tab-label>Notifications</ng-template>-->
+    <!--<div class="scroll text-center pos-rel top-50">-->
+    <!--coming soon...-->
+    <!--</div>-->
+    <!--</md-tab>-->
+    <!--</md-tab-group>-->
     <!--</md-sidenav>-->
 
     <md-sidenav #endTab align="end" class="chat-panel right-side-nav-br-radius" mode="over" opened="false">
-      <div *ngIf="tabMode == 'notifi'">
+      <div *ngIf="tabMode == 'notifi'" class="tab-container-chat-noti">
         <md-tab-group [selectedIndex]="1" md-stretch-tabs>
           <md-tab>
             <ng-template md-tab-label>Notifications</ng-template>
-            <div class="scroll pos-rel">
-              <div *ngFor="let notification of notificationList; let i = index" class="notification-de" style="    border-radius: 10px;
-    padding: 2px;
-    border: 1px solid #d4cece; margin: 2px">
-                <div style="padding: 5px;">{{notification.notification}}</div>
-                <div class="date-notifi">{{notification.createdDate}}</div>
-              </div>
-            </div>
           </md-tab>
         </md-tab-group>
+        <div class="scroll pos-rel">
+          <div *ngFor="let notification of notificationList; let i = index" class="notification-de">
+            <div style="padding: 5px;">{{notification.notification}}</div>
+            <div class="date-notifi">{{notification.createdDate}}</div>
+          </div>
+          <div>
+            <div *ngIf="notificationList.length == 0" class="centerText font-18">
+              No Notifications
+            </div>
+          </div>
+        </div>
       </div>
-      <div *ngIf="tabMode=='chat'">
+      <div *ngIf="tabMode=='chat'" class="tab-container-chat-noti">
         <md-tab-group [selectedIndex]="1" md-stretch-tabs>
           <md-tab>
             <ng-template md-tab-label>Chat</ng-template>
-            <div class="scroll pos-rel">
-              <!--coming soon...-->
-              <div class="chat-list-width" *ngFor="let chat of chatList; let i = index" (click)="chatPerson(chat)">
-                <!-- <img [src]="chat.imgUrl" width="34" height="34"> -->
-                <div class="text-profile">{{chat.Fletter | uppercase}}</div>
-                <span class="pad10">{{chat.name}}</span>
-                <!--<span class="pad5" [ngClass]="chat.status == 'online' ? 'online-view': 'offline-view'">{{chat.status}}</span>-->
-              </div>
-            </div>
           </md-tab>
         </md-tab-group>
+        <div class="scroll pos-rel">
+          <!--coming soon...-->
+          <div class="chat-list-width" *ngFor="let chat of chatList; let i = index" (click)="chatPerson(chat)">
+            <div class="text-profile">{{chat.Fletter | uppercase}}</div>
+            <span class="pad10">{{chat.name}}</span>
+          </div>
+          <div>
+            <div *ngIf="chatList.length == 0 && !teamListLoading" class="centerText font-18">
+              No Teams to Chat
+            </div>
+          </div>
+
+          <div *ngIf="teamListLoading" class="rightloader loader-pos"></div>
+
+        </div>
       </div>
     </md-sidenav>
     <router-outlet></router-outlet>
@@ -164,18 +178,18 @@
       </button>
     </div>
     <div class="modal-body" style="text-align:center">
-        <img  [src]="getImageUrl(profileImage)" style="width:120px;border-radius: 50%;" onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'">
-        <br>
-        <!-- <fileUpload1 (emitfun)="upload_Profile($event ,res)" [filetypes]="coverImgTypes" [fileSizes]="fileSizes">
+      <img [src]="getImageUrl(profileImage)" style="width:120px;border-radius: 50%;"
+        onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'">
+      <br>
+      <!-- <fileUpload1 (emitfun)="upload_Profile($event ,res)" [filetypes]="coverImgTypes" [fileSizes]="fileSizes">
             <p class=" brdr-rds-15 dis-inline-blk pad10">
                 <i class="fa fa-edit"></i>
             </p> -->
-        <!-- </fileUpload1> -->
-        <!-- {{loginUser|json}} -->
-        <h5>{{loginUser.name.firstName}} {{loginUser.name.lastName}}</h5>
-        <h5>{{loginUser.emailId}}</h5>
-        <h5>{{loginUser.role}}</h5>
+      <!-- </fileUpload1> -->
+      <!-- {{loginUser|json}} -->
+      <h5>{{loginUser.name.firstName}} {{loginUser.name.lastName}}</h5>
+      <h5>{{loginUser.emailId}}</h5>
+      <h5>{{loginUser.role}}</h5>
     </div>
   </ng-template>
 </div>
-

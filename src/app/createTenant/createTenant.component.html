@@ -24,9 +24,9 @@
             </div>
 
             <div class="right-form">
-                <md-card>
+                <md-card *ngIf="!isTenentCreated">
                     <md-card-content>
-                        <form (ngSubmit)="createNewTenant()" class="mt75" novalidate *ngIf="!isTenentCreated">
+                        <form (ngSubmit)="createNewTenant()" class="mt75" novalidate>
                             <div class="text-xs-center pb-1">
                                 <img src="../../assets/cheerTribeImages/cheerTribeLogo2.png">
                                 <p class="logintext mtb15">Create Business Account
@@ -125,8 +125,11 @@
                                 </div>
                             </div>
                         </form>
-                        <form (ngSubmit)="verifyOtp(verfification.verificationCode)" class="mt75"
-                            *ngIf="isTenentCreated" novalidate>
+                    </md-card-content>
+                </md-card>
+                <md-card *ngIf="isTenentCreated" class="verifyOtp">
+                    <md-card-content>
+                        <form (ngSubmit)="verifyOtp(verfification.verificationCode)" class="mt75" novalidate>
                             <div class="text-xs-center">
                                 <img src="../../assets/cheerTribeImages/cheerTribeLogo2.png">
                                 <p class="logintext mtb15">Verify Your Mobile Number</p>
