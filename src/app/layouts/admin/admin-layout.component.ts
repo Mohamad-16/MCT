@@ -46,7 +46,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   locationName: string = "All Club";
   subscription: Subscription;
   teamlistRefreshSubscription: Subscription;
-  chatList: any;
+  chatList: any = [];
   chatPersonValue: any;
   chatBoolean: boolean = false;
   @ViewChild('sidemenu') sidemenu;
@@ -65,6 +65,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
       "limit": 0
     }
   };
+  teamListLoading: boolean;
 
   constructor(private TeamService: TeamService, private modalService: BsModalService, private router: Router, public menuItems: MenuItems, public location: Location, public translate: TranslateService,
     public locationService: LocationService, public locationRefreshService: LocationRefreshService, public chatRefreshService: ChatRefreshService, private SettingService: SettingService, public chatService: ChatService) {
@@ -121,6 +122,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     this.modalRef = this.modalService.show(template);
   }
   getTeamList() {
+    this.teamListLoading = true
     this.TeamService.getTeamList(this.filterQuery).subscribe(
       data => {
         this.chatList = data.result.data;
@@ -128,6 +130,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
         this.chatList.forEach(element => {
           element['Fletter'] = element['name'].charAt(0);
         });
+        this.teamListLoading = false
       },
       err => {
 

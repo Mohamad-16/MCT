@@ -856,7 +856,14 @@ export class DashboardComponent {
 
         this.SettingService.getPollList(pollFilter).subscribe(
             data => {
+
                 this.pollListDate = data.result.data;
+                this.pollListDate.forEach(dataObj => {
+                    var createdBy = dataObj.createdBy[0]
+                    if (createdBy._id == this.loginUser.id) {
+                        dataObj.createdBy[0].firstName = localStorage.getItem("clubName")
+                    }
+                });
                 this.pollLoader = false;
                 if (this.pollListDate.length == 0) {
                     this.pollEmpty = true;

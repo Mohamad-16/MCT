@@ -75,6 +75,7 @@ export class StaffDetailComponent {
     dateFilterApplied: boolean;
     fromDate: any;
     toDate: any;
+    usasf_exp: Date;
     constructor(public loginService: loginService, private CalenderService: CalenderService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private SettingService: SettingService, private toastr: ToastsManager, private staffService: StaffService, private ErrorshowService: ErrorshowService, private AthleteService: AthleteService) {
         this.errorMap = new MapService();
 
@@ -323,6 +324,8 @@ export class StaffDetailComponent {
             "dob": staffDet.dob,
             "age": Math.floor(staffDet.age),
             "email": staffDet.email,
+            "USASFno": staffDet.USASFno,
+            "USASFExpDate": staffDet.USASFExpDate,
             "addressLine1": staffDet.addressLine1,
             "addressLine2": staffDet.addressLine2,
             "subUrbn": staffDet.subUrbn,
@@ -355,6 +358,7 @@ export class StaffDetailComponent {
         }
 
         this.dte_dob = new Date(this.staffDetail.dob);
+        this.usasf_exp = new Date(this.staffDetail.USASFExpDate)
         this.listLoader = false
         this.staffDetailTabChange();
     }
@@ -374,7 +378,7 @@ export class StaffDetailComponent {
             lastName: this.staffDetail.lastName,
             email: this.staffDetail.email,
             contact: this.staffDetail.contact,
-            dob: this.staffDetail.dob,
+            dob: moment(this.dte_dob).format("YYYY-MM-DD"),//this.staffDetail.dob,
             gender: this.staffDetail.gender,
             address: {
                 addressLine1: this.staffDetail.addressLine1,

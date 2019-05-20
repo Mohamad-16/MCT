@@ -132,6 +132,11 @@
             <div style="padding: 5px;">{{notification.notification}}</div>
             <div class="date-notifi">{{notification.createdDate}}</div>
           </div>
+          <div>
+            <div *ngIf="notificationList.length == 0" class="centerText font-18">
+              No Notifications
+            </div>
+          </div>
         </div>
       </div>
       <div *ngIf="tabMode=='chat'" class="tab-container-chat-noti">
@@ -143,11 +148,17 @@
         <div class="scroll pos-rel">
           <!--coming soon...-->
           <div class="chat-list-width" *ngFor="let chat of chatList; let i = index" (click)="chatPerson(chat)">
-            <!-- <img [src]="chat.imgUrl" width="34" height="34"> -->
             <div class="text-profile">{{chat.Fletter | uppercase}}</div>
             <span class="pad10">{{chat.name}}</span>
-            <!--<span class="pad5" [ngClass]="chat.status == 'online' ? 'online-view': 'offline-view'">{{chat.status}}</span>-->
           </div>
+          <div>
+            <div *ngIf="chatList.length == 0 && !teamListLoading" class="centerText font-18">
+              No Teams to Chat
+            </div>
+          </div>
+
+          <div *ngIf="teamListLoading" class="rightloader loader-pos"></div>
+
         </div>
       </div>
     </md-sidenav>
