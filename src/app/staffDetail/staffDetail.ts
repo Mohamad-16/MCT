@@ -76,12 +76,17 @@ export class StaffDetailComponent {
     fromDate: any;
     toDate: any;
     usasf_exp: Date;
+    buildingSkillLevels: { level: string; value: string; active: boolean; }[];
+    tumblingLevels: { level: string; value: string; active: boolean; }[];
+    WCCExpDate: Date;
+    FirstAidExpDate: Date;
     constructor(public loginService: loginService, private CalenderService: CalenderService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private SettingService: SettingService, private toastr: ToastsManager, private staffService: StaffService, private ErrorshowService: ErrorshowService, private AthleteService: AthleteService) {
         this.errorMap = new MapService();
 
     }
 
     ngOnInit() {
+
         $('.mat-list-item').removeClass('open');  // remoce active class
         $('.Staff_state').addClass('open');  // set active route class
 
@@ -339,10 +344,27 @@ export class StaffDetailComponent {
             "deactivateReason": "I would like to take a break",
             "isVerified": staffDet.isRegisterd,
             "WCCImageIds": staffDet.WCCImageIds,
+            "WCCExpDate": staffDet.WCCExpDate,
+            "WCCId": staffDet.WCCId,
             "FirstAidImageIds": staffDet.FirstAidImageIds,
+            "FirstAidExpDate": staffDet.FirstAidExpDate,
+            "FirstAidId": staffDet.FirstAidId,
             "prefTeams": staffDet.prefTeamIds,
-            "prefClasses": staffDet.prefClassIds
+            "prefClasses": staffDet.prefClassIds,
+            "levelBuilding": staffDet.prefUSAFLevelBuildingSkills,
+            "levelTumbling": staffDet.prefUSAFLevelTumbling
         };
+
+        this.buildingSkillLevels = [
+            { level: '1', value: '1', active: false }, { level: '2', value: '2', active: false }, { level: '3', value: '3', active: false },
+            { level: '4', value: '4', active: false }, { level: '5', value: '5', active: false }
+        ];
+
+        this.tumblingLevels = [
+            { level: '1', value: '1', active: false }, { level: '2', value: '2', active: false }, { level: '3', value: '3', active: false },
+            { level: '4', value: '4', active: false }, { level: '5', value: '5', active: false }
+        ];
+
         console.log('this.staffDetail', this.staffDetail.WCCImageIds);
         staffDet.parentsContact = staffDet.parentsContact ? staffDet.parentsContact : [];
         staffDet.emergencyContact = staffDet.emergencyContact ? staffDet.emergencyContact : [];
@@ -359,8 +381,28 @@ export class StaffDetailComponent {
 
         this.dte_dob = new Date(this.staffDetail.dob);
         this.usasf_exp = new Date(this.staffDetail.USASFExpDate)
+        this.WCCExpDate = new Date(this.staffDetail.WCCExpDate)
+        this.FirstAidExpDate = new Date(this.staffDetail.FirstAidExpDate)
         this.listLoader = false
         this.staffDetailTabChange();
+    }
+
+    checkLevelBuilding(level) {
+        if (this.staffDetail.levelBuilding) {
+            if (this.staffDetail.levelBuilding.includes(level)) {
+                return true
+            }
+        }
+        return false
+    }
+
+    checkLevelTumbling(level) {
+        if (this.staffDetail.levelTumbling) {
+            if (this.staffDetail.levelTumbling.includes(level)) {
+                return true
+            }
+        }
+        return false
     }
 
     upadateBasicInfo(e, athlete) {
@@ -522,6 +564,10 @@ export class StaffDetailComponent {
     getImageUrl(id) {
 
         return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
+    }
+
+    openDocument(id) {
+        window.open(this.getImageUrl(id));
     }
 
     fetch(cb) {

@@ -74,6 +74,7 @@ export class AthleteDetailComponent {
     dateFilterApplied: boolean;
     fromDate: any;
     toDate: any;
+    startingDate: string;
 
     constructor(public loginService: loginService, private CalenderService: CalenderService, public FileServices: FileServices, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private AthleteService: AthleteService) {
         //window.scrollTo(0,0);
@@ -429,6 +430,7 @@ export class AthleteDetailComponent {
         // let athleteDetail = JSON.parse(localStorage.getItem('currentData'));
 
         this.athleteDetail = {
+            "createdAt": athleteDetail.createdAt,
             "_id": athleteDetail._id,
             "firstName": athleteDetail.firstName,
             "lastName": athleteDetail.lastName,
@@ -474,6 +476,7 @@ export class AthleteDetailComponent {
         }
 
         this.dte_dob = new Date(this.athleteDetail.dob);
+        this.startingDate = moment(this.athleteDetail.createdAt).format("DD/MM/YYYY")
         this.getImageUrl(athleteDetail.profilePicId);
         this.listLoader = false
         this.athleteDetailTabChange();

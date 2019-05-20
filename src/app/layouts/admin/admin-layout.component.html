@@ -64,7 +64,7 @@
     <md-sidenav #sidemenu class="sidebar-panel customeSideMenu" id="sidebar-panel" [mode]="'over'">
       <md-nav-list appAccordion class="navigation">
         <md-list-item appAccordionLink *ngFor="let menuitem of tempMenuArr" group="{{menuitem.state}}"
-          [ngClass]="menuitem.state+'_state'" mdTooltip="{{menuitem.name | translate}}" [mdTooltipPosition]="'right'">
+          [ngClass]="menuitem.state+'_state'">
           <!--[ngClass]="menuitem.activeClass? open:'inActive'"-->
           <a appAccordionToggle class="relative" md-ripple [routerLink]="['/', menuitem.state]"
             *ngIf="menuitem.type === 'link'">

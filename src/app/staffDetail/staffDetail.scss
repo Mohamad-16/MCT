@@ -144,6 +144,33 @@ label  , .cus-label {
   margin-top: 15px;
 }
 
+.skillsList li{
+  // border-radius: 50%;
+  // padding: 8px 8px;
+  // height: 50px;
+  // width: 50px;
+  // border: 1px solid rgba(0,0,0,.4);
+  // margin-right: 5px;
+  // text-align: center;
+  // vertical-align: middle;
+  // line-height: 50px;
+  border-radius: 14px;
+  padding: 3px 3px;
+  border: 1px solid rgba(0,0,0,.4);
+  margin-right: 5px;
+  min-width: 47px;
+  text-align: center;
+  &.active {
+    border: 1px solid #9999ff;
+    color: #9999ff;
+  }
+  &.inActive {
+    border: 1px solid #9999ff;
+    color: #e3f2fd;
+    background-color: #9999ff;
+  }
+}
+
 .datepicker .datepicker__input{
   height: 25px;
   padding: 1px 12px;

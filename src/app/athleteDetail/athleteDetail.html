@@ -80,11 +80,11 @@
                     <div class="row mlr0 pad20 brdr-btm-ccc-1">
                         <div class="col-md-12 plr0">
                             <div class="row">
-                                <div class="col-xs-1">
-                                    <div class="form-group" style="text-align: center;height: 50px;">
+                                <div class="col-md-12">
+                                    <div class="form-group" style="height: 75px;">
                                         <img [src]="imgKeyValue"
                                             onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'"
-                                            style="text-align: center;height: 50px;border-radius: 50%">
+                                            style="height: 75px;border-radius: 50%">
 
                                     </div>
                                 </div>
@@ -104,7 +104,7 @@
                                 </div>
                                 <div class="col-xs-2">
                                     <div class="form-group">
-                                        <label>Sex</label>
+                                        <label>Gender</label>
                                         <select class="form-control" [(ngModel)]="athleteDetail.gender">
                                             <option value="MALE">Male</option>
                                             <option value="FEMALE">Female</option>
@@ -137,7 +137,7 @@
                                 </div>
                                 <div class="col-xs-2">
                                     <div class="form-group datepicker-component">
-                                        <label class="dis-blocklabel-datepicker pull-lef">DOB</label>
+                                        <label class="dis-blocklabel-datepicker pull-lef">Date of Birth</label>
                                         <br>
                                         <div class="dtePickAndIcon">
                                             <material-datepicker [(date)]="dte_dob" [dateFormat]="'MM-DD-YYYY'"
@@ -159,6 +159,13 @@
                                         <label>Billing Email ID</label>
                                         <input type="text" [(ngModel)]="athleteDetail.email"
                                             class="form-control dark_input" (change)="onChangeValue()" />
+                                    </div>
+                                </div>
+                                <div class="col-xs-2">
+                                    <div class="form-group pointerNone">
+                                        <label>Started From</label>
+                                        <input type="text" [(ngModel)]="startingDate" class="form-control dark_input"
+                                            (change)="onChangeValue()" />
                                     </div>
                                 </div>
                             </div>

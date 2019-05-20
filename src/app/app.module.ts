@@ -18,7 +18,6 @@ import { AuthLayoutComponent } from './layouts/auth/auth-layout.component';
 import { SharedModule } from './shared/shared.module';
 import { TopNav } from './topNav/topNav';
 import { CalendarModule, CalendarDateFormatter } from 'angular-calendar';
-
 // services.
 import { AuthServiceCheck } from './services/authService';
 import { SharedDataService } from './services/sharedDataService';
