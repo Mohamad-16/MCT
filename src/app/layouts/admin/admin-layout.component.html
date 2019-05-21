@@ -7,8 +7,8 @@
         <!-- <button md-icon-button>
               <img class="width30px" src="../../../assets/cheerTribeImages/meniIcon_outlaws.png">
             </button> -->
-        <div>
-          <img class="headerlogo" src="../../assets/cheerTribeImages/mctlogo.png">
+        <div style="padding-bottom: 7px">
+          <img class="headerlogo" src="../../assets/cheerTribeImages/cheerTribeLogo4.png">
         </div>
         <div class="branding">
           MY CHEER TRIBE
@@ -68,7 +68,7 @@
       [mode]="'over'">
       <md-nav-list appAccordion class="navigation">
         <md-list-item appAccordionLink *ngFor="let menuitem of tempMenuArr" group="{{menuitem.state}}"
-          [ngClass]="menuitem.state+'_state'">
+          [ngClass]="menuitem.state+'_state'" mdTooltip="{{menuitem.name | translate}}" [mdTooltipPosition]="'right'">
           <!--[ngClass]="menuitem.activeClass? open:'inActive'"-->
           <a appAccordionToggle class="relative" md-ripple [routerLink]="['/', menuitem.state]"
             *ngIf="menuitem.type === 'link'">
