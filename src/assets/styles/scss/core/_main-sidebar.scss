@@ -14,7 +14,7 @@ md-sidenav.sidebar-panel {
   .mat-list-item .mat-list-item-content {
     display: block;
     height: auto;
-    max-height: 48px;
+    height: 80px;
     overflow: hidden;
     padding: 0;
     -webkit-transition: max-height .3s cubic-bezier(.35, 0, .25, 1);
@@ -35,8 +35,8 @@ md-sidenav.sidebar-panel {
     display: flex;
     flex-direction: row;
     align-items: center;
-    height: 48px;
-    padding: 0 16px;
+    height: 80px;
+    padding: 16px 16px;
     text-align: center !important;
   }
   .sub-menu {

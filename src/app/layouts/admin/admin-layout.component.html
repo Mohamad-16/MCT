@@ -7,6 +7,9 @@
         <!-- <button md-icon-button>
               <img class="width30px" src="../../../assets/cheerTribeImages/meniIcon_outlaws.png">
             </button> -->
+        <div>
+          <img class="headerlogo" src="../../assets/cheerTribeImages/mctlogo.png">
+        </div>
         <div class="branding">
           MY CHEER TRIBE
         </div>
@@ -61,7 +64,8 @@
   </md-toolbar>
 
   <md-sidenav-container class="app-inner app-leftmenu">
-    <md-sidenav #sidemenu class="sidebar-panel customeSideMenu" id="sidebar-panel" [mode]="'over'">
+    <md-sidenav #sidemenu class="sidebar-panel customeSideMenu" style="background : rgba(0,0,0,0)" id="sidebar-panel"
+      [mode]="'over'">
       <md-nav-list appAccordion class="navigation">
         <md-list-item appAccordionLink *ngFor="let menuitem of tempMenuArr" group="{{menuitem.state}}"
           [ngClass]="menuitem.state+'_state'">
