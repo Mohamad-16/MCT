@@ -366,7 +366,7 @@
 
                     <div class="row  custom-height bg-fff" *ngIf="selectedTabIndx == 1">
                         <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
-                            <span class="lineH-2"><span *ngIf="isNewDoc">New</span> Category<span
+                            <span class="lineH-2"><span *ngIf="isNewDoc">New</span> Event Type<span
                                     *ngIf="category_datas.id"></span></span>
                         </div>
                         <div class="col-md-12 ptb15 brdr-btm-black-1">
@@ -468,7 +468,7 @@
                     </md-tab>
                     <md-tab>
                         <ng-template md-tab-label>
-                            Calendar&nbsp;Settings
+                            Event&nbsp;Types
 
                         </ng-template>
                     </md-tab>
@@ -531,7 +531,7 @@
                                 <button class="exportBtn" *ngIf="selectedTabIndx == 4"
                                     (click)="toShowRightContainer('new')">New Link</button>
                                 <button class="exportBtn" *ngIf="selectedTabIndx == 1"
-                                    (click)="toShowRightContainer('new')">New Category</button>
+                                    (click)="toShowRightContainer('new')">New Event Type</button>
                             </div>
                         </div>
                     </div>
