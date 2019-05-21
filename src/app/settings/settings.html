@@ -120,7 +120,7 @@
                                             <div class="form-group">
                                                 <label>Name</label>
                                                 <input type="text" class="form-control"
-                                                    [(ngModel)]="document_datas.fileName" [disabled]="document_datas.id">
+                                                    [(ngModel)]="document_datas.fileName">
                                             </div>
                                         </div>
                                         <!-- <div class="col-md-12">
@@ -186,9 +186,13 @@
                                         <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25"
                                             (click)="cancelfun(); closeRightNav()">Cancel</button>
                                     </li>
-                                    <li>
+                                    <li *ngIf="!document_datas.id">
                                         <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
                                             (click)="savefun()">Upload</button>
+                                    </li>
+                                    <li *ngIf="document_datas.id">
+                                        <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
+                                            (click)="savefun()">Update</button>
                                     </li>
                                 </ul>
                             </div>
@@ -278,9 +282,13 @@
                                         <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25"
                                             (click)="cancelfun(); closeRightNav()">Cancel</button>
                                     </li>
-                                    <li>
+                                    <li *ngIf="!music_datas.id">
                                         <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
                                             (click)="savefun()">Upload</button>
+                                    </li>
+                                    <li *ngIf="music_datas.id">
+                                        <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
+                                            (click)="savefun()">Update</button>
                                     </li>
                                 </ul>
                             </div>
@@ -313,7 +321,7 @@
                                     <div class="form-group">
                                         <!-- <label>Name</label> -->
                                         <input type="text" class="form-control" [(ngModel)]="link_datas.yourLink"
-                                            placeholder="https://www.instagram.com/itzzme">
+                                            placeholder="https://www.mycheertribe.com.au/home">
                                         <span class="text-danger"
                                             *ngIf="errorMap.get('yourLink')!=null">{{errorMap.get('yourLink')}}</span>
                                     </div>
@@ -335,7 +343,7 @@
                             </div>
                         </div> -->
                         </div>
-                        <div class="col-md-12  brdr-btm-black-1 brdr-top-black-1">
+                        <div class="col-md-12  brdr-btm-black-1 brdr-top-black-1" *ngIf="!uploadingDoc">
                             <!--ptb15 brdr-btm-black-1 brdr-top-black-1-->
                             <!-- brdr-btm-black-1 = dividing above line ** ptb15 -->
                             <ul class="li-inline ptb15 pull-right mb0">
@@ -722,8 +730,7 @@
                     <ngx-datatable #myTable class="material" [rows]="rows" [columnMode]="'force'" [headerHeight]="50"
                         [footerHeight]="50" [externalPaging]="true" [rowHeight]="'auto'" [limit]="10"
                         [selected]="selected" [selectionType]="'checkbox'" [offset]="currentPage"
-                        (select)='onSelect($event)' (page)="onChange($event)"
-                        [count]="totalCount">
+                        (select)='onSelect($event)' (page)="onChange($event)" [count]="totalCount">
 
                         <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 200"
                             [ngClass]="list.deleteAction? float-right : false" *ngFor="let list of columnList"

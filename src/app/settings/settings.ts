@@ -538,7 +538,7 @@ export class SettingComponent {
         this.onChangeTab();
     };
 
-    
+
     //log amplitude event 
     logAmplitudeEvent(eventName): void {
         let metaEvents = {
@@ -550,7 +550,7 @@ export class SettingComponent {
             5: "ADMIN_SETTINGS_MUSIC_VISIT",
         }
         let amplitudeData = {
-            eventName: eventName? eventName: metaEvents[this.selectedTabIndx],
+            eventName: eventName ? eventName : metaEvents[this.selectedTabIndx],
             eventProperties: {}
         }
         this.ErrorshowService.logAmplitudeEvent(amplitudeData);
@@ -1185,7 +1185,7 @@ export class SettingComponent {
                 this.document_datas = {
                     fileName: '',
                     cDate: new Date(),
-                    sharedStatus: true,
+                    isShared: true,
                     id: obj.id,
                     setindex: obj.setindex
                 }
@@ -1194,7 +1194,7 @@ export class SettingComponent {
                 this.document_datas = {
                     fileName: obj.fileName,
                     cDate: new Date(obj.cDate),
-                    sharedStatus: obj.sharedStatus,
+                    isShared: obj.isShared,
                     id: obj._id,
                     setindex: obj.setindex
                 }
@@ -1206,7 +1206,7 @@ export class SettingComponent {
                 this.music_datas = {
                     fileName: '',
                     cDate: new Date(),
-                    sharedStatus: true,
+                    isShared: true,
                     id: obj.id,
                     setindex: obj.setindex
                 }
@@ -1228,6 +1228,7 @@ export class SettingComponent {
                     title: '',
                     cDate: new Date(),
                     yourLink: '',
+                    isShared: true,
                     id: '',
                     setindex: ''
                 }
@@ -1364,13 +1365,13 @@ export class SettingComponent {
     }
 
     async formEditLocation(editLocation) {
-        return new Promise((resolve,reject) =>  {
+        return new Promise((resolve, reject) => {
             editLocation.updatingFloors = [];
             editLocation.newFloors = [];
-            if (editLocation.floors && editLocation.floors.length>0) {
+            if (editLocation.floors && editLocation.floors.length > 0) {
                 resolve(editLocation);
             }
-            _.each(editLocation.floors, (floor,idx) => {
+            _.each(editLocation.floors, (floor, idx) => {
                 if (floor && floor['id']) {
                     editLocation.updatingFloors.push(
                         {
@@ -1380,14 +1381,14 @@ export class SettingComponent {
                 } else {
                     editLocation.newFloors.push(floor['name'])
                 }
-                if (idx==editLocation.floors.length-1) {
+                if (idx == editLocation.floors.length - 1) {
                     resolve(editLocation);
                 }
             })
         });
     }
     async saveLoaction() {
-        let locationObj = Object.assign({},this.location_datas);
+        let locationObj = Object.assign({}, this.location_datas);
         if (typeof this.cIndex == 'string') {
             this.uploadingDoc = true;
             let floorList = _.pluck(this.location_datas.floors, 'name');
@@ -1407,7 +1408,7 @@ export class SettingComponent {
                     this.ErrorshowService.showRespMesg(data);
                     this.onChangeTab();
                 },
-                err => {                    
+                err => {
                     this.uploadingDoc = false;
                     let showerror = JSON.parse(err._body);
                     this.ErrorshowService.showRespMesg(showerror);
@@ -1448,7 +1449,7 @@ export class SettingComponent {
     }
     checklength(event, obj) {
         console.log('event, obj', event, obj);
-        
+
         const val = event.target.value.toLowerCase();
         if (val.length < 3) {
             obj['error'] = 'Floor name should be minimum 3 letter';
@@ -1460,47 +1461,64 @@ export class SettingComponent {
     }
 
     async saveDocument() {
-        var reqDoc = [];
-        let incr = 0;
+
         this.uploadingDoc = true;
-        console.log('save doc', this.rowList_musicDoc);
+        if (typeof this.cIndex == 'string') {
+            var reqDoc = [];
+            console.log('save doc', this.rowList_musicDoc);
 
-        for (var document of this.rowList_musicDoc) {
-            var fileKey = await this.uploadFile(document.fileEvent);
-            reqDoc.push({
-                "fileName": document.fileName,
-                "s3DocumentId": fileKey,
-                "isShared": document.sharedStatus
-            });
-        }
-
-        let req = {
-            entries: reqDoc
-        }
-        this.logAmplitudeEvent('ADMIN_SETTINGS_DOCUMENT_CREATE')
-        this.SettingService.createDocument(req).subscribe(
-            data => {
-                this.uploadingDoc = false;
-                this.ErrorshowService.showRespMesg(data);
-                this.closeRightNav();
-                this.onChangeTab();
-            },
-            err => {
-                this.uploadingDoc = false;
-                let showerror = JSON.parse(err._body);
-                this.ErrorshowService.showRespMesg(showerror);
+            for (var document of this.rowList_musicDoc) {
+                var fileKey = await this.uploadFile(document.fileEvent);
+                reqDoc.push({
+                    "fileName": document.fileName,
+                    "s3DocumentId": fileKey,
+                    "isShared": document.sharedStatus
+                });
             }
-        )
+
+            let req = {
+                entries: reqDoc
+            }
+            this.logAmplitudeEvent('ADMIN_SETTINGS_DOCUMENT_CREATE')
+            this.SettingService.createDocument(req).subscribe(
+                data => {
+                    this.uploadingDoc = false;
+                    this.ErrorshowService.showRespMesg(data);
+                    this.closeRightNav();
+                    this.onChangeTab();
+                },
+                err => {
+                    this.uploadingDoc = false;
+                    let showerror = JSON.parse(err._body);
+                    this.ErrorshowService.showRespMesg(showerror);
+                }
+            )
+        }
+        else {
+            console.log('else');
+            this.rows[this.cIndex] = this.document_datas;
+            this.logAmplitudeEvent('ADMIN_SETTINGS_DOCUMENT_UPDATE')
+            this.SettingService.updateDocument(this.document_datas).subscribe(
+                data => {
+                    this.uploadingDoc = false;
+                    this.closeRightNav();
+                    this.ErrorshowService.showRespMesg(data);
+                    this.onChangeTab();
+                },
+                err => {
+                    this.uploadingDoc = false;
+                    let showerror = JSON.parse(err._body);
+                    this.ErrorshowService.showRespMesg(showerror);
+
+                }
+            )
+        }
     }
 
     async saveMusic() {
         this.uploadingDoc = true;
         if (typeof this.cIndex == 'string') {
-            var reqDoc = [];
-            var incr = 0;
             console.log('thisrowlistdocmusic', this.rowList_musicDoc);
-            incr++;
-
             for (var music of this.rowList_musicDoc) {
                 music['s3DocumentId'] = await this.uploadFile(music.fileEvent);
                 music['isShared'] = music.sharedStatus;
@@ -1699,7 +1717,7 @@ export class SettingComponent {
         if (typeof this.cIndex == 'string') {
             this.uploadingDoc = true;
             this.link_datas;
-            this.link_datas.isShared = this.link_datas.sharedStatus ? this.link_datas.sharedStatus : true;
+            this.link_datas.isShared = true;
             this.link_datas.linkAddress = this.link_datas.yourLink ? this.link_datas.yourLink : '';
             this.logAmplitudeEvent('ADMIN_SETTINGS_LINK_CREATE')
             this.SettingService.createLink(this.link_datas).subscribe(data => {
@@ -1717,28 +1735,38 @@ export class SettingComponent {
             this.updateMainTable();
         }
         else {
-            //console.log('this.link_datas' , this.link_datas);
-            //console.log(this.link_datas);
+            console.log('else');
             this.rows[this.cIndex] = this.link_datas;
-            console.log(this.rows);
-            this.updateMainTable();
-            this.snackBar.open(MESSAGES.msg["link_updated"], '', {
-                duration: 1500
-            });
-            this.closeRightNav();
-        }
-        this.link_datas = {
-            title: '',
-            cDate: new Date(),
-            yourLink: '',
-            id: '',
-            setindex: ''
-        }
-        /* Edited Hareesh
+            this.link_datas.isShared = true;
+            this.link_datas.linkAddress = this.link_datas.yourLink ? this.link_datas.yourLink : '';
+            this.logAmplitudeEvent('ADMIN_SETTINGS_LINK_UPDATE')
+            this.SettingService.updateLink(this.link_datas).subscribe(
+                data => {
+                    this.uploadingDoc = false;
+                    this.closeRightNav();
+                    this.ErrorshowService.showRespMesg(data);
+                    this.onChangeTab();
+                },
+                err => {
+                    this.uploadingDoc = false;
+                    let showerror = JSON.parse(err._body);
+                    this.ErrorshowService.showRespMesg(showerror);
 
-         */
-        this.totalCount = this.rows.length;
-        this.onActivate({ page: this.offsetValue });
+                }
+            )
+        }
+        // this.link_datas = {
+        //     title: '',
+        //     cDate: new Date(),
+        //     yourLink: '',
+        //     id: '',
+        //     setindex: ''
+        // }
+        // /* Edited Hareesh
+
+        //  */
+        // this.totalCount = this.rows.length;
+        // this.onActivate({ page: this.offsetValue });
     }
     /*
         updateMainTable function fired at Curd operation time it is rised and refresh the data in
@@ -1847,7 +1875,7 @@ export class SettingComponent {
                 myDom.append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-5"></span>');
             }
             var leftpanHeight = $('.tab-container').height() + 25;
-            $('.custom-height').css({ height: leftpanHeight + "px" })
+            //$('.custom-height').css({ height: leftpanHeight + "px" })
         }, 100)
     }
     getImage(id) {
