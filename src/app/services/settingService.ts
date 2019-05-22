@@ -158,6 +158,14 @@ export class SettingService {
         var respData = CommonService.authReq(url);
         return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
     }
+    deleteLocation(url) {
+        var respData = CommonService.authReq(url);
+        return this.http.delete(respData.url, { headers: respData.headers }).map(res => res.json());
+    }
+    changeLocationStatus(reqObj, url) {
+        var respData = CommonService.authReq(url);
+        return this.http.put(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
+    }
     getAtheletList(reqObj) {
         var respData = CommonService.authReq('web/api/user/list');
         return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());

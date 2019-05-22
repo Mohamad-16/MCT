@@ -93,7 +93,7 @@ export class AthleteDetailComponent {
         $('.athelete_state').addClass('open');  // set active route class
 
         this.metaJsonfile = [
-            'assets/data/athleteDetail/familyUnit.json',
+            '',
             'getTeamList',
             'getCalenderList',
             'getAttendanceList',
@@ -102,15 +102,6 @@ export class AthleteDetailComponent {
             'getInjuryReport',
         ];
 
-        this.formData = [
-            '',
-            'formTeamList',
-            'getCalenderList',
-            'getAttendanceList',
-            'getCalenderList',
-            'getAthletList',
-            'getInjuryReport'
-        ];
         this.athleteDetail = {};
         this.metaColumnList = [
             {
@@ -659,9 +650,9 @@ export class AthleteDetailComponent {
             }
         }
         else {
-            console.log('this.metaJsonfile[this.selectedTabIndx]', this.selectedTabIndx, this.formData[this.selectedTabIndx]);
+            console.log('this.metaJsonfile[this.selectedTabIndx]', this.selectedTabIndx, this.metaJsonfile[this.selectedTabIndx]);
 
-            if (this.formData[this.selectedTabIndx] && this.formData[this.selectedTabIndx].length > 0) {
+            if (this.metaJsonfile[this.selectedTabIndx] && this.metaJsonfile[this.selectedTabIndx].length > 0) {
                 if (this.selectedTabIndx == 1) {
                     let filter = {
                         key: "athlets._id",

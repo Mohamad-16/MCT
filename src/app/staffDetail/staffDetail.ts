@@ -251,17 +251,10 @@ export class StaffDetailComponent {
                 'getTeamList',
                 'getCalenderList',
                 'getCalenderList',
-                'getCoachList'
+                'getCoachList',
+                'getAttendanceList'
             ];
 
-            this.formData = [
-                'getTeamList',
-                'getCalenderList',
-                'getCalenderList',
-                'getCoachList',
-                'getAthletList',
-                'getInjuryReport'
-            ];
         }
         this.getInitialData();
 
@@ -586,7 +579,7 @@ export class StaffDetailComponent {
             }
         }
         else {
-            if (this.formData[this.selectedTabIndx] && this.formData[this.selectedTabIndx].length > 0) {
+            if (this.metaJsonfile[this.selectedTabIndx] && this.metaJsonfile[this.selectedTabIndx].length > 0) {
                 if (this.selectedTabIndx == 1 || this.selectedTabIndx == 2) {
                     this.filterQuery.filters.rangeFilter = [
                         {

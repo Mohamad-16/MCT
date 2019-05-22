@@ -246,15 +246,27 @@ export class SettingComponent {
                         label: 'Created On',
                         key: 'createdAt',
                         // Modified
-                        width: 300
+                        //width: 300
+                    },
+                    {
+                        label: 'Status',
+                        key: 'isActive',
+                        dynamicClass: 'text-center width76px',
+                        // Modified
+                        //width: 300
+
                     },
                     // {
-                    //     label: 'Action',
-                    //     key: 'deleteAction',
-                    //     // width: 60
-                    //     id: '_id',
-                    //     dynamicClass: 'width76px'
-                    // }
+                    //     label: '',
+                    //     key: 'statusAction',
+                    // },
+                    {
+                        label: 'Action',
+                        key: 'deleteAction',
+                        // width: 60
+                        id: '_id',
+                        dynamicClass: 'width76px'
+                    }
                 ],
             },
             {
@@ -457,7 +469,8 @@ export class SettingComponent {
             name: "",
             cDate: new Date(),
             id: '',
-            setindex: ''
+            setindex: '',
+            isActive: true
         };
         this.music_datas = {
             fileName: '',
@@ -881,13 +894,34 @@ export class SettingComponent {
         In record in delete symbol ([arrIndex]= dynamically row index)
      */
 
+    changeLocationStatus(locationID, activate) {
+        var url = "web/api/settings/locations/" + locationID
+        var reqObject = {
+            "isActivate": activate
+        }
+        this.uploadingDoc = true;
+        this.SettingService.changeLocationStatus(reqObject, url).subscribe(
+            data => {
+                this.ErrorshowService.showRespMesg(data);
+                this.uploadingDoc = false;
+                this.onChangeTab()
+            },
+            err => {
+                let showerror = JSON.parse(err._body);
+                this.uploadingDoc = false;
+                this.ErrorshowService.showRespMesg(showerror);
+            }
+        )
+    }
+
     deleteAction(event, res) {
         var url = '';
         console.log('event, res', event, res);
         console.log('this.selectedTabIndx', this.selectedTabIndx);
 
         if (this.selectedTabIndx == 0) {
-            url = '';
+            this.logAmplitudeEvent('ADMIN_SETTINGS_LOCATIONS_DELETE')
+            url = 'web/api/settings/locations/' + res.id;
         } else if (this.selectedTabIndx == 1) {
             url = '';
         } else if (this.selectedTabIndx == 3) {
@@ -902,24 +936,41 @@ export class SettingComponent {
             this.logAmplitudeEvent('ADMIN_SETTINGS_MUSIC_DELETE')
             url = 'web/api/settings/music_file/delete';
         }
-        let reqObj = {
-            "id": res._id,
-            "isDeleteAll": false
-        }
         this.uploadingDoc = true;
-        this.SettingService.deleteSettings(reqObj, url).subscribe(
-            data => {
-                this.ErrorshowService.showRespMesg(data);
-                this.uploadingDoc = false;
-                this.onChangeTab()
-                //this.rows.splice(res.$$index, 1);
-            },
-            err => {
-                let showerror = JSON.parse(err._body);
-                // console.log('error recieved',showerror);
-                this.ErrorshowService.showRespMesg(showerror);
+
+        if (this.selectedTabIndx == 0) {
+            this.SettingService.deleteLocation(url).subscribe(
+                data => {
+                    this.ErrorshowService.showRespMesg(data);
+                    this.uploadingDoc = false;
+                    this.onChangeTab()
+                },
+                err => {
+                    let showerror = JSON.parse(err._body);
+                    this.uploadingDoc = false;
+                    this.ErrorshowService.showRespMesg(showerror);
+                }
+            )
+        }
+        else {
+            let reqObj = {
+                "id": res._id,
+                "isDeleteAll": false
             }
-        )
+            this.SettingService.deleteSettings(reqObj, url).subscribe(
+                data => {
+                    this.ErrorshowService.showRespMesg(data);
+                    this.uploadingDoc = false;
+                    this.onChangeTab()
+                    //this.rows.splice(res.$$index, 1);
+                },
+                err => {
+                    let showerror = JSON.parse(err._body);
+                    this.uploadingDoc = false;
+                    this.ErrorshowService.showRespMesg(showerror);
+                }
+            )
+        }
     }
     deleteSubCategory(event, res, row, value, indx) {
         // console.log(event);
@@ -1176,7 +1227,8 @@ export class SettingComponent {
                     cDate: new Date(obj.cDate),
                     id: obj.id,
                     setindex: obj.setindex,
-                    floors: obj.floors
+                    floors: obj.floors,
+                    isActive: obj.isActive
                 }
             }
         }
