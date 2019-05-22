@@ -91,7 +91,7 @@ export class Event_newComponent {
     editData = '';
     isCancelled: boolean = false;
     canPublish: boolean = false;
-    selectedLocListArr: any = [];
+    selectedLocListArr: any = [];    
     @ViewChild(NewTeamModel) newTeamModel: NewTeamModel;
     @ViewChild(NewlocationModel) newLocationModel: NewlocationModel;
     @ViewChild(AddAthleteModel) newAthleteModel: AddAthleteModel;
@@ -136,7 +136,8 @@ export class Event_newComponent {
                 lat: "",
                 lon: "",
                 addr: ""
-            }
+            },
+            isStaffOnly: false
         }
 
         this.SettingService.getCalenderSetting().subscribe(
@@ -190,7 +191,8 @@ export class Event_newComponent {
                         documentAttachedIds: income_data.documentAttachedIds,
                         venue: income_data.venue.addr,
                         lat: income_data.venue.lat,
-                        lon: income_data.venue.lon
+                        lon: income_data.venue.lon,
+                        isStaffOnly: income_data.isStaffOnly? income_data.isStaffOnly: false
                     }
                     this.onTypeValue(income_data.type[0]._id, 'type');
                     this.isCancelled = income_data.cancellationDate ? true : false;
@@ -626,6 +628,7 @@ export class Event_newComponent {
     }
 
     addNewLocation(res) {
+        console.log('ressss',  res)
         this.eventData.athletLocations = res;
     }
 
@@ -642,6 +645,9 @@ export class Event_newComponent {
         this.tempRemoveAthl.push(findObj._id);
         this.eventData.athletes.splice(indx, 1);
         this.onChangeValue();
+    }
+    accordd_remoAthletLoc(idx) {
+        this.eventData.athletLocations.splice(idx, 1);
     }
     accordd_remoStaff(indx) {
         let findObj = this.eventData.staffs[indx];
@@ -854,7 +860,8 @@ export class Event_newComponent {
                     athlet
                 ,
                 "staffIds":
-                    coachId
+                    coachId,
+                "isStaffOnly": this.eventData.isStaffOnly
             };
             if (this.selectedCapacityis) {
                 delete reqObj.basicInfo.classCapacity;
@@ -901,6 +908,11 @@ export class Event_newComponent {
                     var documentKey = await this.uploadFile(doc.docFile)
                     reqObj['documentAttachedIds'].push(documentKey);
                 }
+            }
+
+            if (this.eventData.athletLocations) {
+                reqObj['isLocationLevel'] = true;
+                reqObj['locationsToAddUsers'] = this.eventData.athletLocations.map(loc => loc['id'])
             }
 
             // if it is an edit
@@ -1099,11 +1111,11 @@ export class Event_newComponent {
                     this.editLoader = false;
                     if (this.canPublish) {
                         this.ErrorshowService.showRespMesg(data);
-                        this.eventBack(data);
                     } else {
                         data.result = "Successfully Drafted the Event"
                         this.ErrorshowService.showRespMesg(data);
                     }
+                    this.eventBack(data);
                 }
             },
             error => {

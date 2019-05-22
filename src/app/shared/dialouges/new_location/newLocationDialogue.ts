@@ -101,9 +101,11 @@ export class NewlocationComponent {
             )
         }
         else {
-            this.locationListArr.filter(list => {
+            this.locationListArr.filter(list => {                
                 if (dfltIds.indexOf(list.id) != -1) {
                     list['status'] = true;
+                } else {
+                    delete list['status'];
                 }
             });
         }
