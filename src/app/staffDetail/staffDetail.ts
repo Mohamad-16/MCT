@@ -338,6 +338,7 @@ export class StaffDetailComponent {
             "postalCode": staffDet.postalCode,
             "prefLocationId": staffDet.prefLocationId,
             "profilePicId": staffDet.profilePicId,
+            "signatureId": staffDet.signatureId,
             "illness": staffDet.illness,
             "injuries": staffDet.injuries,
             "isDeactivaeReq": false,

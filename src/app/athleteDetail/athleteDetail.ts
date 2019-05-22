@@ -437,6 +437,7 @@ export class AthleteDetailComponent {
             "gender": athleteDetail.gender,
             "isRegisterd": athleteDetail.isRegisterd,
             "profilePicId": athleteDetail.profilePicId,
+            "signatureId": athleteDetail.signatureId,
             "userStatus": "active",
             "contact": athleteDetail.contact,
             "dob": athleteDetail.dob,
@@ -477,12 +478,12 @@ export class AthleteDetailComponent {
 
         this.dte_dob = new Date(this.athleteDetail.dob);
         this.startingDate = moment(this.athleteDetail.createdAt).format("DD/MM/YYYY")
-        this.getImageUrl(athleteDetail.profilePicId);
+        //this.getImageUrl(athleteDetail.profilePicId);
         this.listLoader = false
         this.athleteDetailTabChange();
     }
     getImageUrl(id) {
-        this.imgKeyValue = this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
+        return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
     }
 
 
