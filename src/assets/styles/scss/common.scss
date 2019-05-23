@@ -1443,7 +1443,7 @@ md-toolbar.main-header .search-bar .search-form {
 /*header search box ends..*/
 
 .myChreesTribContainer {
-  padding-left: 56px !important;
+  padding-left: 80px !important;
   //padding-left: 0 !important;
 }
 
@@ -1593,8 +1593,8 @@ md-toolbar.main-header .search-bar .search-form {
 .dialouge-header {
   background-color: #9998fc;
   .dialouge-title {
-    opacity: 0.54;
-    color: #151515;
+    //opacity: 0.54;
+    color: #ffffff;
     font-family: Montserrat-medium;
     font-size: 15px;
     font-weight: 300;
@@ -1608,17 +1608,13 @@ md-toolbar.main-header .search-bar .search-form {
   }
 }
 
-.mat-dialog-container {
-  // height: 43% !important;
-}
-
 .generate-dialouge {
   .dialouge-body {
     .options {
       border:1px solid #ccc;
-      min-height: 100px;
-      max-height: 43%;
-      height: 43%;
+      // min-height: 100px;
+      // max-height: 100px;
+      // height: 100px;
       display: table-cell;
       vertical-align: middle;
       text-align: center;
@@ -1844,10 +1840,6 @@ input.datepicker__input {
   position: absolute !important;
   bottom: 0px !important;
   width: 100% !important;
-}
-
-.cdk-overlay-pane {
-  height: 43% !important;
 }
 
 .btn-myCheer-cancel {

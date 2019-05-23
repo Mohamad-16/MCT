@@ -127,7 +127,7 @@ export class AddAthleteModelDialoueComponet {
                     );
                 }
             });
-        } else if (parentData.selectedLocation && parentData.selectedLocation.trim().length > 2) {
+        } else if (parentData.selectedLocation && parentData.selectedLocation.length > 2) {
             this.locationsFilter = [];
             this.addLocFilter = false;
             this.locationsFilter.push(

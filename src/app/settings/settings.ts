@@ -246,15 +246,27 @@ export class SettingComponent {
                         label: 'Created On',
                         key: 'createdAt',
                         // Modified
-                        width: 300
+                        //width: 300
+                    },
+                    {
+                        label: 'Status',
+                        key: 'isActive',
+                        dynamicClass: 'text-center width76px',
+                        // Modified
+                        //width: 300
+
                     },
                     // {
-                    //     label: 'Action',
-                    //     key: 'deleteAction',
-                    //     // width: 60
-                    //     id: '_id',
-                    //     dynamicClass: 'width76px'
-                    // }
+                    //     label: '',
+                    //     key: 'statusAction',
+                    // },
+                    {
+                        label: 'Action',
+                        key: 'deleteAction',
+                        // width: 60
+                        id: '_id',
+                        dynamicClass: 'width76px'
+                    }
                 ],
             },
             {
@@ -457,7 +469,8 @@ export class SettingComponent {
             name: "",
             cDate: new Date(),
             id: '',
-            setindex: ''
+            setindex: '',
+            isActive: true
         };
         this.music_datas = {
             fileName: '',
@@ -538,7 +551,7 @@ export class SettingComponent {
         this.onChangeTab();
     };
 
-    
+
     //log amplitude event 
     logAmplitudeEvent(eventName): void {
         let metaEvents = {
@@ -550,7 +563,7 @@ export class SettingComponent {
             5: "ADMIN_SETTINGS_MUSIC_VISIT",
         }
         let amplitudeData = {
-            eventName: eventName? eventName: metaEvents[this.selectedTabIndx],
+            eventName: eventName ? eventName : metaEvents[this.selectedTabIndx],
             eventProperties: {}
         }
         this.ErrorshowService.logAmplitudeEvent(amplitudeData);
@@ -881,13 +894,34 @@ export class SettingComponent {
         In record in delete symbol ([arrIndex]= dynamically row index)
      */
 
+    changeLocationStatus(locationID, activate) {
+        var url = "web/api/settings/locations/" + locationID
+        var reqObject = {
+            "isActivate": activate
+        }
+        this.uploadingDoc = true;
+        this.SettingService.changeLocationStatus(reqObject, url).subscribe(
+            data => {
+                this.ErrorshowService.showRespMesg(data);
+                this.uploadingDoc = false;
+                this.onChangeTab()
+            },
+            err => {
+                let showerror = JSON.parse(err._body);
+                this.uploadingDoc = false;
+                this.ErrorshowService.showRespMesg(showerror);
+            }
+        )
+    }
+
     deleteAction(event, res) {
         var url = '';
         console.log('event, res', event, res);
         console.log('this.selectedTabIndx', this.selectedTabIndx);
 
         if (this.selectedTabIndx == 0) {
-            url = '';
+            this.logAmplitudeEvent('ADMIN_SETTINGS_LOCATIONS_DELETE')
+            url = 'web/api/settings/locations/' + res.id;
         } else if (this.selectedTabIndx == 1) {
             url = '';
         } else if (this.selectedTabIndx == 3) {
@@ -902,24 +936,41 @@ export class SettingComponent {
             this.logAmplitudeEvent('ADMIN_SETTINGS_MUSIC_DELETE')
             url = 'web/api/settings/music_file/delete';
         }
-        let reqObj = {
-            "id": res._id,
-            "isDeleteAll": false
-        }
         this.uploadingDoc = true;
-        this.SettingService.deleteSettings(reqObj, url).subscribe(
-            data => {
-                this.ErrorshowService.showRespMesg(data);
-                this.uploadingDoc = false;
-                this.onChangeTab()
-                //this.rows.splice(res.$$index, 1);
-            },
-            err => {
-                let showerror = JSON.parse(err._body);
-                // console.log('error recieved',showerror);
-                this.ErrorshowService.showRespMesg(showerror);
+
+        if (this.selectedTabIndx == 0) {
+            this.SettingService.deleteLocation(url).subscribe(
+                data => {
+                    this.ErrorshowService.showRespMesg(data);
+                    this.uploadingDoc = false;
+                    this.onChangeTab()
+                },
+                err => {
+                    let showerror = JSON.parse(err._body);
+                    this.uploadingDoc = false;
+                    this.ErrorshowService.showRespMesg(showerror);
+                }
+            )
+        }
+        else {
+            let reqObj = {
+                "id": res._id,
+                "isDeleteAll": false
             }
-        )
+            this.SettingService.deleteSettings(reqObj, url).subscribe(
+                data => {
+                    this.ErrorshowService.showRespMesg(data);
+                    this.uploadingDoc = false;
+                    this.onChangeTab()
+                    //this.rows.splice(res.$$index, 1);
+                },
+                err => {
+                    let showerror = JSON.parse(err._body);
+                    this.uploadingDoc = false;
+                    this.ErrorshowService.showRespMesg(showerror);
+                }
+            )
+        }
     }
     deleteSubCategory(event, res, row, value, indx) {
         // console.log(event);
@@ -1176,7 +1227,8 @@ export class SettingComponent {
                     cDate: new Date(obj.cDate),
                     id: obj.id,
                     setindex: obj.setindex,
-                    floors: obj.floors
+                    floors: obj.floors,
+                    isActive: obj.isActive
                 }
             }
         }
@@ -1185,7 +1237,7 @@ export class SettingComponent {
                 this.document_datas = {
                     fileName: '',
                     cDate: new Date(),
-                    sharedStatus: true,
+                    isShared: true,
                     id: obj.id,
                     setindex: obj.setindex
                 }
@@ -1194,7 +1246,7 @@ export class SettingComponent {
                 this.document_datas = {
                     fileName: obj.fileName,
                     cDate: new Date(obj.cDate),
-                    sharedStatus: obj.sharedStatus,
+                    isShared: obj.isShared,
                     id: obj._id,
                     setindex: obj.setindex
                 }
@@ -1206,7 +1258,7 @@ export class SettingComponent {
                 this.music_datas = {
                     fileName: '',
                     cDate: new Date(),
-                    sharedStatus: true,
+                    isShared: true,
                     id: obj.id,
                     setindex: obj.setindex
                 }
@@ -1228,6 +1280,7 @@ export class SettingComponent {
                     title: '',
                     cDate: new Date(),
                     yourLink: '',
+                    isShared: true,
                     id: '',
                     setindex: ''
                 }
@@ -1320,7 +1373,7 @@ export class SettingComponent {
     savefun() {
         console.log('savefunc In');
         if (this.selectedTabIndx == 0) {
-            console.log('selected location');
+            console.log('selected location', this.location_datas);
             if (this.validations(0)) {
                 this.saveLoaction();
             }
@@ -1363,104 +1416,92 @@ export class SettingComponent {
         this.location_datas.floors = floor;
     }
 
-    formEditLocation() {
-        this.location_datas.updatingFloors = [];
-        this.location_datas.newFloors = [];
-
-        _.each(this.location_datas.floors, (floor) => {
-            if (floor && floor['id']) {
-                this.location_datas.updatingFloors.push(
-                    {
-                        id: floor['id'],
-                        name: floor['name']
-                    });
-            } else {
-                this.location_datas.newFloors.push(floor['name'])
+    async formEditLocation(editLocation) {
+        return new Promise((resolve, reject) => {
+            editLocation.updatingFloors = [];
+            editLocation.newFloors = [];
+            if (editLocation.floors && editLocation.floors.length > 0) {
+                resolve(editLocation);
             }
-        })
+            _.each(editLocation.floors, (floor, idx) => {
+                if (floor && floor['id']) {
+                    editLocation.updatingFloors.push(
+                        {
+                            id: floor['id'],
+                            name: floor['name']
+                        });
+                } else {
+                    editLocation.newFloors.push(floor['name'])
+                }
+                if (idx == editLocation.floors.length - 1) {
+                    resolve(editLocation);
+                }
+            })
+        });
     }
-    saveLoaction() {
-        //console.log('this.cIndex', this.cIndex, typeof this.cIndex);
-
+    async saveLoaction() {
+        let locationObj = Object.assign({}, this.location_datas);
         if (typeof this.cIndex == 'string') {
-            console.log("Save fro");
             this.uploadingDoc = true;
             let floorList = _.pluck(this.location_datas.floors, 'name');
-            delete this.location_datas.floors;
-            this.location_datas['floors'] = floorList;
+            locationObj['floors'] = floorList;
             this.logAmplitudeEvent('ADMIN_SETTINGS_LOCATION_CREATE')
-            this.SettingService.locationCreate(this.location_datas).subscribe(
+            this.SettingService.locationCreate(locationObj).subscribe(
                 data => {
                     this.uploadingDoc = false;
                     this.closeRightNav();
-                    if (data.statusCode == 201) {
-                        this.ErrorshowService.showRespMesg(data);
+                    this.location_datas = {
+                        name: "",
+                        cDate: new Date(),
+                        id: "",
+                        setindex: "",
+                        floors: []
                     }
-                    if (data.statusCode == 207) {
-                        this.ErrorshowService.showRespMesg(data);
-                    }
+                    this.ErrorshowService.showRespMesg(data);
                     this.onChangeTab();
                 },
                 err => {
                     this.uploadingDoc = false;
                     let showerror = JSON.parse(err._body);
-                    // console.log('error recieved',showerror);
                     this.ErrorshowService.showRespMesg(showerror);
-                    this.closeRightNav();
-                    this.onChangeTab();
                 }
             )
-            this.locationService.locationSave(this.location_datas);
-            this.updateMainTable();
         }
         else {
             if (this.deleteIds.length > 0) {
-                this.location_datas['deletingdFloors'] = this.deleteIds;
+                locationObj['deletingdFloors'] = this.deleteIds;
             }
-            this.formEditLocation();
+            locationObj = await this.formEditLocation(locationObj);
             this.uploadingDoc = true;
             this.logAmplitudeEvent('ADMIN_SETTINGS_LOCATION_UPDATE')
-            this.SettingService.updateLocation(this.location_datas).subscribe(
+            this.SettingService.updateLocation(locationObj).subscribe(
                 data => {
                     this.uploadingDoc = false;
-                    if (data.statusCode == 200) {
-                        // this.rows[this.cIndex] = this.location_datas;
-                        // this.locationService.locationEdit(this.location_datas);
-                        this.ErrorshowService.showRespMesg(data);
-                    }
-                    if (data.statusCode == 207) {
-                        this.ErrorshowService.showRespMesg(data);
+                    this.ErrorshowService.showRespMesg(data);
+                    this.location_datas = {
+                        name: "",
+                        cDate: new Date(),
+                        id: "",
+                        setindex: "",
+                        floors: []
                     }
                     this.closeRightNav();
                     this.onChangeTab();
-                    // this.updateMainTable();
                 },
                 err => {
                     this.uploadingDoc = false;
 
                     let showerror = JSON.parse(err._body);
                     this.ErrorshowService.showRespMesg(showerror);
-                    this.closeRightNav();
-                    this.onChangeTab();
+                    // this.closeRightNav();
+                    // this.onChangeTab();
                 }
             )
         }
-
-
-        this.location_datas = {
-            name: "",
-            cDate: new Date(),
-            id: "",
-            setindex: "",
-            floors: []
-        }
-        /* Edited Hareesh
-
-         */
-        this.totalCount = this.rows.length;
-        this.onActivate({ page: this.offsetValue });
     }
     checklength(event, obj) {
+        console.log('event, obj', event, obj);
+
         const val = event.target.value.toLowerCase();
         if (val.length < 3) {
             obj['error'] = 'Floor name should be minimum 3 letter';
@@ -1472,47 +1513,64 @@ export class SettingComponent {
     }
 
     async saveDocument() {
-        var reqDoc = [];
-        let incr = 0;
+
         this.uploadingDoc = true;
-        console.log('save doc', this.rowList_musicDoc);
+        if (typeof this.cIndex == 'string') {
+            var reqDoc = [];
+            console.log('save doc', this.rowList_musicDoc);
 
-        for (var document of this.rowList_musicDoc) {
-            var fileKey = await this.uploadFile(document.fileEvent);
-            reqDoc.push({
-                "fileName": document.fileName,
-                "s3DocumentId": fileKey,
-                "isShared": document.sharedStatus
-            });
-        }
-
-        let req = {
-            entries: reqDoc
-        }
-        this.logAmplitudeEvent('ADMIN_SETTINGS_DOCUMENT_CREATE')
-        this.SettingService.createDocument(req).subscribe(
-            data => {
-                this.uploadingDoc = false;
-                this.ErrorshowService.showRespMesg(data);
-                this.closeRightNav();
-                this.onChangeTab();
-            },
-            err => {
-                this.uploadingDoc = false;
-                let showerror = JSON.parse(err._body);
-                this.ErrorshowService.showRespMesg(showerror);
+            for (var document of this.rowList_musicDoc) {
+                var fileKey = await this.uploadFile(document.fileEvent);
+                reqDoc.push({
+                    "fileName": document.fileName,
+                    "s3DocumentId": fileKey,
+                    "isShared": document.sharedStatus
+                });
             }
-        )
+
+            let req = {
+                entries: reqDoc
+            }
+            this.logAmplitudeEvent('ADMIN_SETTINGS_DOCUMENT_CREATE')
+            this.SettingService.createDocument(req).subscribe(
+                data => {
+                    this.uploadingDoc = false;
+                    this.ErrorshowService.showRespMesg(data);
+                    this.closeRightNav();
+                    this.onChangeTab();
+                },
+                err => {
+                    this.uploadingDoc = false;
+                    let showerror = JSON.parse(err._body);
+                    this.ErrorshowService.showRespMesg(showerror);
+                }
+            )
+        }
+        else {
+            console.log('else');
+            this.rows[this.cIndex] = this.document_datas;
+            this.logAmplitudeEvent('ADMIN_SETTINGS_DOCUMENT_UPDATE')
+            this.SettingService.updateDocument(this.document_datas).subscribe(
+                data => {
+                    this.uploadingDoc = false;
+                    this.closeRightNav();
+                    this.ErrorshowService.showRespMesg(data);
+                    this.onChangeTab();
+                },
+                err => {
+                    this.uploadingDoc = false;
+                    let showerror = JSON.parse(err._body);
+                    this.ErrorshowService.showRespMesg(showerror);
+
+                }
+            )
+        }
     }
 
     async saveMusic() {
         this.uploadingDoc = true;
         if (typeof this.cIndex == 'string') {
-            var reqDoc = [];
-            var incr = 0;
             console.log('thisrowlistdocmusic', this.rowList_musicDoc);
-            incr++;
-
             for (var music of this.rowList_musicDoc) {
                 music['s3DocumentId'] = await this.uploadFile(music.fileEvent);
                 music['isShared'] = music.sharedStatus;
@@ -1581,8 +1639,6 @@ export class SettingComponent {
     }
 
     saveCategory() {
-
-        console.log("Save fro");
         if (typeof this.cIndex == 'string') {
             this.category_datas['setindex'] = this.rows.length + 1;
             this.category_datas['id'] = 'L00' + (this.rows.length + 1);
@@ -1599,31 +1655,19 @@ export class SettingComponent {
             this.logAmplitudeEvent('ADMIN_SETTINGS_CATEGORY_CREATE')
             this.SettingService.calenderCreationSetting(reqObj).subscribe(
                 data => {
-                    if (data.statusCode == 201) {
-                        this.onChangeTab();
-                        this.rows.push(this.category_datas);
-                        this.ErrorshowService.showRespMesg(data);
-                    }
-                    if (data.statusCode == 207) {
-                        this.onChangeTab();
-                        this.ErrorshowService.showRespMesg(data);
-                    }
+                    this.closeRightNav();
+                    this.onChangeTab();
+                    this.ErrorshowService.showRespMesg(data);
                 },
                 err => {
                     let showerror = JSON.parse(err._body);
-                    this.onChangeTab();
                     this.ErrorshowService.showRespMesg(showerror);
                 }
             )
-            this.updateMainTable();
-            this.closeRightNav();
         }
         else {
-            //console.log('this.category_datas', this.category_datas);
-            //console.log(this.category_datas.subCategories);
             this.rows[this.cIndex] = this.category_datas;
-            //console.log(this.rows);
-            this.updateMainTable();
+            // this.updateMainTable();
             let reqObj = {
                 "catId": this.category_datas.id,
                 "name": this.category_datas.name,
@@ -1633,21 +1677,12 @@ export class SettingComponent {
             this.logAmplitudeEvent('ADMIN_SETTINGS_MUSIC_UPDATE')
             this.SettingService.updateCalenderSetting(reqObj).subscribe(
                 data => {
-                    if (data.statusCode == 200) {
-                        // this.snackBar.open(MESSAGES.msg["class_upda ted"], '', {
-                        //     duration: 1500
-                        // });
-                        this.closeRightNav();
-                        this.ErrorshowService.showRespMesg(data);
-                    }
-                    if (data.statusCode == 207) {
-                        this.onChangeTab();
-                        this.ErrorshowService.showRespMesg(data);
-                    }
+                    this.closeRightNav();
+                    this.onChangeTab();
+                    this.ErrorshowService.showRespMesg(data);
                 },
                 err => {
                     let showerror = JSON.parse(err._body);
-                    // console.log('error recieved',showerror);
                     this.ErrorshowService.showRespMesg(showerror);
                 }
             )
@@ -1734,7 +1769,7 @@ export class SettingComponent {
         if (typeof this.cIndex == 'string') {
             this.uploadingDoc = true;
             this.link_datas;
-            this.link_datas.isShared = this.link_datas.sharedStatus ? this.link_datas.sharedStatus : true;
+            this.link_datas.isShared = true;
             this.link_datas.linkAddress = this.link_datas.yourLink ? this.link_datas.yourLink : '';
             this.logAmplitudeEvent('ADMIN_SETTINGS_LINK_CREATE')
             this.SettingService.createLink(this.link_datas).subscribe(data => {
@@ -1752,28 +1787,38 @@ export class SettingComponent {
             this.updateMainTable();
         }
         else {
-            //console.log('this.link_datas' , this.link_datas);
-            //console.log(this.link_datas);
+            console.log('else');
             this.rows[this.cIndex] = this.link_datas;
-            console.log(this.rows);
-            this.updateMainTable();
-            this.snackBar.open(MESSAGES.msg["link_updated"], '', {
-                duration: 1500
-            });
-            this.closeRightNav();
-        }
-        this.link_datas = {
-            title: '',
-            cDate: new Date(),
-            yourLink: '',
-            id: '',
-            setindex: ''
-        }
-        /* Edited Hareesh
+            this.link_datas.isShared = true;
+            this.link_datas.linkAddress = this.link_datas.yourLink ? this.link_datas.yourLink : '';
+            this.logAmplitudeEvent('ADMIN_SETTINGS_LINK_UPDATE')
+            this.SettingService.updateLink(this.link_datas).subscribe(
+                data => {
+                    this.uploadingDoc = false;
+                    this.closeRightNav();
+                    this.ErrorshowService.showRespMesg(data);
+                    this.onChangeTab();
+                },
+                err => {
+                    this.uploadingDoc = false;
+                    let showerror = JSON.parse(err._body);
+                    this.ErrorshowService.showRespMesg(showerror);
 
-         */
-        this.totalCount = this.rows.length;
-        this.onActivate({ page: this.offsetValue });
+                }
+            )
+        }
+        // this.link_datas = {
+        //     title: '',
+        //     cDate: new Date(),
+        //     yourLink: '',
+        //     id: '',
+        //     setindex: ''
+        // }
+        // /* Edited Hareesh
+
+        //  */
+        // this.totalCount = this.rows.length;
+        // this.onActivate({ page: this.offsetValue });
     }
     /*
         updateMainTable function fired at Curd operation time it is rised and refresh the data in
@@ -1882,7 +1927,7 @@ export class SettingComponent {
                 myDom.append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-5"></span>');
             }
             var leftpanHeight = $('.tab-container').height() + 25;
-            $('.custom-height').css({ height: leftpanHeight + "px" })
+            //$('.custom-height').css({ height: leftpanHeight + "px" })
         }, 100)
     }
     getImage(id) {

@@ -20,7 +20,7 @@ export class AllergyReport {
     data: any;
     rootUrl: string = environment.apiHost;
     reqFilters: any;
-    constructor(private router: Router, private route: ActivatedRoute, private _location: Location, private SettingService: SettingService, private AthleteService: AthleteService,  private ErrorshowService: ErrorshowService) {
+    constructor(private router: Router, private route: ActivatedRoute, private _location: Location, private SettingService: SettingService, private AthleteService: AthleteService, private ErrorshowService: ErrorshowService) {
         this.reqFilters = {
             "sort": [
                 "+firstName"
