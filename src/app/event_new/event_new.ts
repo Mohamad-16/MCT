@@ -35,7 +35,7 @@ export class Event_newComponent {
     @ViewChild('gmap') gmapElement: any;
     map: google.maps.Map;
     marker: google.maps.Marker
-    //geocoder: google.maps.Geocoder
+    geocoder: google.maps.Geocoder
     currentLocationSubscription: Subscription
     selectedTypeis = false;
     selectedCapacityis = false;
@@ -293,6 +293,18 @@ export class Event_newComponent {
         }
     }
 
+    codeAddress(e) {
+        console.log("Address " + e.target.value)
+        this.geocoder.geocode({ 'address': e.target.value }, (results, status) => {
+            if (status.toString() == 'OK') {
+                this.placeMarkerAndPanTo(results[0].geometry.location, true)
+            }
+            else {
+                console.log('Geocode was not successful for the following reason: ' + status);
+            }
+        });
+    }
+
     configureMap(lat = 0.0, lon = 0.0, currentPosition = false) {
         var mapProp = {
             center: new google.maps.LatLng(lat, lon),
@@ -300,6 +312,7 @@ export class Event_newComponent {
             mapTypeId: google.maps.MapTypeId.ROADMAP
         };
         this.map = new google.maps.Map(this.gmapElement.nativeElement, mapProp);
+        this.geocoder = new google.maps.Geocoder();
         this.placeMarkerAndPanTo(mapProp.center, false)
         this.map.addListener('click', (e) => {
             console.log("Map Clicked")

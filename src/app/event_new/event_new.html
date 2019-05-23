@@ -252,7 +252,8 @@
                         <div class="col-md-12 pt15" *ngIf="selectedTypeis">
                             <label class="font-13 clr-00-Opcty54">Address</label>
                             <div>
-                                <input type="text" [(ngModel)]="eventData.venue.addr" class="form-control dark_input" />
+                                <input type="text" [(ngModel)]="eventData.venue.addr" class="form-control dark_input"
+                                    (keyup)="codeAddress($event)" />
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('addressError')!=null">{{errorMap.get('addressError')}}</span>
                             </div>

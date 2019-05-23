@@ -2,9 +2,9 @@
 
 md-sidenav-container.app-leftmenu {
   .mat-sidenav.mat-sidenav-closed.customeSideMenu , md-sidenav.md-closed.customeSideMenu {
-    min-width: 56px !important;
-    max-width: 56px !important;
-    width: 56px !important;
+    min-width: 80px !important;
+    max-width: 80px !important;
+    width: 80px !important;
     visibility: visible !important;
     transform: translate3d(-0%,0,0) !important;
   }
@@ -29,18 +29,16 @@ md-toolbar.main-header {
 }
 
 md-list-item.open.mat-list-item {
-  color : #9999FF !important;
-  background-color:#9999FF;
+  //color : #9999FF !important;
+  //background-color:#9999FF;
   pointer-events: none;
   a {
     span {
       &[class^="micon"], [class*=" micon"] {
-        //color: #9999FF;
-        color: #FFFFFF;
-       // background-color: #9999FF;
+        color: #9999FF;
       }
       &.menuTile {
-        color: #9999FF;
+        //color: #9999FF;
         //background-color: #9999FF;
       }
     }
@@ -52,9 +50,12 @@ md-list-item {
     span {
       &[class^="micon"], [class*=" micon"]{
         font-size: 20px !important;
-        min-width: 23px;
-        max-width: 23px;
-        color: rgba(0,0,0,0.5);
+        width: 46px;
+        height: 46px;
+        line-height: 42px;
+        color: #ffffff;
+        border: 2px solid;
+        border-radius: 50%;
       }
       &.menuTile {
         color: rgba(0,0,0,0.8);

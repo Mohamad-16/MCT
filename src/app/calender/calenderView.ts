@@ -51,7 +51,7 @@ export class CalenderView {
             }, err => {
 
             })
-            this.logAmplitudeEvent('ADMIN_CALENDER_VIEW');
+        this.logAmplitudeEvent('ADMIN_CALENDER_VIEW');
     }
 
     onInit() {
@@ -238,6 +238,7 @@ export class CalenderView {
         // ];
 
     }
+
     setCalendarOptions() {
         var defaultDate = moment().format('YYYY-MM-DD')
         if (localStorage.getItem("currentMonthViewing")) {
@@ -253,6 +254,7 @@ export class CalenderView {
             events: this.calenderEvents,
             eventClick: ((eve) => {
                 var current = this.myCalendar.fullCalendar('getDate')
+                console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
                 localStorage.setItem("currentMonthViewing", moment(current).format('YYYY-MM-DD'))
                 this.calenderEventClick(eve);
             }),
@@ -310,6 +312,7 @@ export class CalenderView {
      */
     changeCalendarView(view) {
         this.calenderActiveView = view;
+        localStorage.setItem("calendarActiveView", view)
         this.myCalendar.fullCalendar('changeView', view);
         this.getTile();
     }
@@ -384,6 +387,10 @@ export class CalenderView {
     onCalendarInit(initialized: boolean) {
         console.log('Calendar initialized');
         this.getTile()
+        if (localStorage.getItem("calendarActiveView")) {
+            this.changeCalendarView(localStorage.getItem("calendarActiveView"))
+            localStorage.removeItem("calendarActiveView")
+        }
     }
 
 }

@@ -74,6 +74,7 @@ export class AthleteDetailComponent {
     dateFilterApplied: boolean;
     fromDate: any;
     toDate: any;
+    startingDate: string;
 
     constructor(public loginService: loginService, private CalenderService: CalenderService, public FileServices: FileServices, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private AthleteService: AthleteService) {
         //window.scrollTo(0,0);
@@ -92,7 +93,7 @@ export class AthleteDetailComponent {
         $('.athelete_state').addClass('open');  // set active route class
 
         this.metaJsonfile = [
-            'assets/data/athleteDetail/familyUnit.json',
+            '',
             'getTeamList',
             'getCalenderList',
             'getAttendanceList',
@@ -101,15 +102,6 @@ export class AthleteDetailComponent {
             'getInjuryReport',
         ];
 
-        this.formData = [
-            '',
-            'formTeamList',
-            'getCalenderList',
-            'getAttendanceList',
-            'getCalenderList',
-            'getAthletList',
-            'getInjuryReport'
-        ];
         this.athleteDetail = {};
         this.metaColumnList = [
             {
@@ -429,12 +421,14 @@ export class AthleteDetailComponent {
         // let athleteDetail = JSON.parse(localStorage.getItem('currentData'));
 
         this.athleteDetail = {
+            "createdAt": athleteDetail.createdAt,
             "_id": athleteDetail._id,
             "firstName": athleteDetail.firstName,
             "lastName": athleteDetail.lastName,
             "gender": athleteDetail.gender,
             "isRegisterd": athleteDetail.isRegisterd,
             "profilePicId": athleteDetail.profilePicId,
+            "signatureId": athleteDetail.signatureId,
             "userStatus": "active",
             "contact": athleteDetail.contact,
             "dob": athleteDetail.dob,
@@ -474,12 +468,13 @@ export class AthleteDetailComponent {
         }
 
         this.dte_dob = new Date(this.athleteDetail.dob);
-        this.getImageUrl(athleteDetail.profilePicId);
+        this.startingDate = moment(this.athleteDetail.createdAt).format("DD/MM/YYYY")
+        //this.getImageUrl(athleteDetail.profilePicId);
         this.listLoader = false
         this.athleteDetailTabChange();
     }
     getImageUrl(id) {
-        this.imgKeyValue = this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
+        return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
     }
 
 
@@ -655,9 +650,9 @@ export class AthleteDetailComponent {
             }
         }
         else {
-            console.log('this.metaJsonfile[this.selectedTabIndx]', this.selectedTabIndx, this.formData[this.selectedTabIndx]);
+            console.log('this.metaJsonfile[this.selectedTabIndx]', this.selectedTabIndx, this.metaJsonfile[this.selectedTabIndx]);
 
-            if (this.formData[this.selectedTabIndx] && this.formData[this.selectedTabIndx].length > 0) {
+            if (this.metaJsonfile[this.selectedTabIndx] && this.metaJsonfile[this.selectedTabIndx].length > 0) {
                 if (this.selectedTabIndx == 1) {
                     let filter = {
                         key: "athlets._id",

@@ -76,11 +76,33 @@
                         <div class="col-md-12 plr0">
                             <div class="row">
                                 <div class="col-md-12">
-                                    <div class="form-group" style="height: 75px;">
+                                    <!-- <div class="form-group" style="height: 75px;">
                                         <img [src]="getImageUrl(staffDetail?.profilePicId)"
                                             onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'"
                                             style="height: 75px;border-radius: 50%">
+                                    </div> -->
+                                    <div class="col-md-10 form-group">
+                                        <img [src]="getImageUrl(staffDetail.profilePicId)"
+                                            onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'"
+                                            class="profilePicture">
+
                                     </div>
+                                    <div class="col-md-2">
+                                        <div class="form-group">
+                                            <label class="signatureLabel pull-right txtCenter">Signature</label>
+                                            <img [src]="getImageUrl(staffDetail.signatureId)"
+                                                class="col-md-12 signature pull-right">
+                                        </div>
+                                    </div>
+                                    <!-- <div class="row" *ngIf="description">
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label class="">Description</label>
+                                                <textarea class="form-control height-75" [(ngModel)]="description" disabled>
+                                                                    </textarea>
+                                            </div>
+                                        </div>
+                                    </div> -->
                                 </div>
                                 <div class="col-xs-2">
                                     <div class="form-group">
@@ -156,7 +178,6 @@
                                                 [accentColor]="'#9999ff'" (onSelect)="calculateAge()"
                                                 [placeholder]="''">
                                             </material-datepicker>
-                                            <!-- <span class="miconcalender1 datePickerIcon"></span>-->
                                         </div>
                                     </div>
                                 </div>
@@ -260,26 +281,32 @@
                                 </div>
                             </div>
                         </div>
-                        <!-- <div class="col-md-12">
+                        <div class="col-xs-8">
                             <div class="row">
-                                <div class="col-xs-3">
+                                <div class="col-xs-6">
                                     <div class="form-group">
                                         <label>USASF Level - Building Skills</label>
-                                        <input type="text" [(ngModel)]="staffDetail.USASFno"
-                                            class="form-control dark_input" (change)="onChangeValue()"
-                                            [disabled]="true" />
+                                        <ul class="li-inline font-13 font-w-300 plr0 skillsList">
+                                            <li class="pointerNone"
+                                                [ngClass]="!checkLevelBuilding(list.value) ? 'active' : 'inActive'"
+                                                *ngFor=" let list of buildingSkillLevels">{{list.level}}
+                                            </li>
+                                        </ul>
                                     </div>
                                 </div>
-                                <div class="col-xs-3">
+                                <div class="col-xs-6">
                                     <div class="form-group">
                                         <label>USASF Level - Tumbling</label>
-                                        <input type="text" [(ngModel)]="staffDetail.USASFno"
-                                            class="form-control dark_input" (change)="onChangeValue()"
-                                            [disabled]="true" />
+                                        <ul class="li-inline font-13 font-w-300 plr0 skillsList li">
+                                            <li class="pointerNone"
+                                                [ngClass]="!checkLevelTumbling(list.value) ? 'active' : 'inActive'"
+                                                *ngFor=" let list of tumblingLevels">{{list.level}}
+                                            </li>
+                                        </ul>
                                     </div>
                                 </div>
                             </div>
-                        </div> -->
+                        </div>
                         <!-- *ngIf="param.type == 'Coach' || param.type == 'coach'" -->
                         <div class="col-xs-6" *ngIf="headerLabel == 'Coach'">
                             <div class="row ">
@@ -287,18 +314,50 @@
                                     <p class="cus-label">Employment Documents</p>
                                     <div class="form-group mapedLocation">
                                         <div class="row mappedFiles pad4">
-                                            <div class="col-md-5">
-                                                <div *ngFor="let list of staffDetail.WCCImageIds;let myindex = index">
-                                                    WCCImage
-                                                    <!-- <img class="width40px" *ngIf="list" [src]="getImageUrl(list)"> -->
+                                            <div *ngFor="let list of staffDetail.WCCImageIds;let myindex = index">
+                                                <div class="col-md-12">
+                                                    <div class="col-md-5 cursorPt" (click)="openDocument(list)">
+                                                        <img class="width30px" src="../../assets/svgIcons/fileIcon.svg">
+                                                        <span class="width30px hidden-content-letter">WCC -
+                                                            {{staffDetail.WCCId}}</span>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group datepicker-component height15px">
+                                                            <label class=" pull-left pr10">Valid till</label>
+                                                            <div class="dtePickAndIcon">
+                                                                <material-datepicker [(date)]="WCCExpDate"
+                                                                    [accentColor]="'#9999ff'"
+                                                                    [dateFormat]="'DD-MM-YYYY'" [placeholder]="''">
+                                                                </material-datepicker>
+                                                                <!-- <span class="miconcalender1 datePickerIcon rit-50"></span>-->
+                                                            </div>
+                                                        </div>
+                                                    </div>
                                                 </div>
-                                                <div
-                                                    *ngFor="let list of staffDetail.FirstAidImageIds;let myindex = index">
-                                                    First Aid Image
-                                                    <!-- <img class="width40px" *ngIf="list" [src]="getImageUrl(list)"> -->
-                                                </div>
-                                                <!-- <span class="width30px hidden-content-letter">{{list}}</span> -->
                                             </div>
+                                            <div *ngFor="let list of staffDetail.FirstAidImageIds;let myindex = index">
+                                                <div class="col-md-12 mt15">
+                                                    <div class="col-md-5 cursorPt" (click)="openDocument(list)">
+                                                        <img class="width30px" src="../../assets/svgIcons/fileIcon.svg">
+                                                        <span class="width30px hidden-content-letter">First Aid -
+                                                            {{staffDetail.FirstAidId}}</span>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group datepicker-component height15px">
+                                                            <label class=" pull-left pr10">Valid till</label>
+                                                            <div class="dtePickAndIcon">
+                                                                <material-datepicker [(date)]="FirstAidExpDate"
+                                                                    [accentColor]="'#9999ff'"
+                                                                    [dateFormat]="'DD-MM-YYYY'" [placeholder]="''">
+                                                                </material-datepicker>
+                                                                <!-- <span class="miconcalender1 datePickerIcon rit-50"></span>-->
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <!-- <img class="width40px" *ngIf="list" [src]="getImageUrl(list)"> -->
+                                            </div>
+                                            <!-- <span class="width30px hidden-content-letter">{{list}}</span> -->
                                             <!-- <div class="col-md-6">
                                             <div class="form-group datepicker-component height15px">
                                                 <label class=" pull-left pr10">Valid till</label>
@@ -311,8 +370,8 @@
                                             <span class="micondelete cursorPt opacity-5" (click)="deleteContarctfile(myindex,list)"></span>
                                         </div> -->
                                         </div>
-                                        <div *ngIf="staffAttachments.length == 0" class="font-13">
-                                            No Attachments Available.
+                                        <div *ngIf="staffAttachments.length == 0" class="font-13 pad4">
+                                            No Documents Available.
                                         </div>
                                         <!-- <span class="dis-block">
                                        <fileUpload1 (emitfun)="fileUpload1($event ,res)">

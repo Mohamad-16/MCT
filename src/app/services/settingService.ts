@@ -64,9 +64,17 @@ export class SettingService {
         var respData = CommonService.authReq('web/api/settings/links');
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json());
     }
+    updateLink(data) {
+        var respData = CommonService.authReq('web/api/settings/links');
+        return this.http.put(respData.url, data, { headers: respData.headers }).map(res => res.json());
+    }
     createDocument(data) {
         var respData = CommonService.authReq('web/api/settings/documents');
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
+    }
+    updateDocument(data) {
+        var respData = CommonService.authReq('web/api/settings/documents');
+        return this.http.put(respData.url, data, { headers: respData.headers }).map(res => res.json())
     }
     createMp3(data) {
         var respData = CommonService.authReq('web/api/settings/music_file');
@@ -149,6 +157,14 @@ export class SettingService {
     deleteSettings(reqObj, url) {
         var respData = CommonService.authReq(url);
         return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
+    }
+    deleteLocation(url) {
+        var respData = CommonService.authReq(url);
+        return this.http.delete(respData.url, { headers: respData.headers }).map(res => res.json());
+    }
+    changeLocationStatus(reqObj, url) {
+        var respData = CommonService.authReq(url);
+        return this.http.put(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
     }
     getAtheletList(reqObj) {
         var respData = CommonService.authReq('web/api/user/list');
