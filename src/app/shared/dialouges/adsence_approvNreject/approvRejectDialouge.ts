@@ -70,6 +70,7 @@ export class ApprovRejComponent {
     fDte: any;
     toDte: any;
     name: string;
+    description: string;
     classes: number;
     silderOpt: string;
     isGroupOpen = false;
@@ -91,6 +92,7 @@ export class ApprovRejComponent {
         this.groups[index].status = 'approved';
         this.groups[index].statusDate = new Date();
         this.approvedData.push(this.groups[index]);
+        console.log('this.groups[index]', this.groups[index]);
         console.log('this.approvedData', this.approvedData);
     }
     RejectFun1(index: any): void {
@@ -99,14 +101,26 @@ export class ApprovRejComponent {
         this.groups[index].statusDate = new Date();
         this.rejectedData.push(this.groups[index]);
         console.log('this.groups[index]', this.groups[index]);
-
         console.log('this.rejectedData', this.rejectedData);
     }
     undoFun1(index: any): void {
         console.log(index);
+        var deleteIndex: number = this.approvedData.indexOf(this.groups[index])
+        if (deleteIndex !== -1) {
+            this.approvedData.splice(deleteIndex, 1);
+        }
+        else {
+            deleteIndex = this.rejectedData.indexOf(this.groups[index]);
+            if (deleteIndex !== -1) {
+                this.rejectedData.splice(deleteIndex, 1);
+            }
+        }
         this.groups[index].status = 'pending';
         this.groups[index].statusDate = new Date();
         this.groups[index].approvedBy = '';
+        console.log('this.groups[index]', this.groups[index]);
+        console.log('this.approvedData', this.approvedData);
+        console.log('this.rejectedData', this.rejectedData);
     }
 
 
@@ -133,19 +147,27 @@ export class ApprovRejComponent {
         return (moment(date.slice(0, -1)).format("DD MMM YYYY"))
     }
     ngOnInit() {
-
         console.log('ngOnInit', this.type, this.rowData);
         this.fDte = new Date(this.getFormattedDate(this.rowData.from))
         this.toDte = new Date(this.getFormattedDate(this.rowData.to))
-        if (this.type.name) {
-            this.name = this.type.fir;
-            this.classes = this.type.classes;
+
+        if (this.rowData.coach) {
+            var coach = this.rowData.coach[0]
+            this.name = coach.firstName + " " + coach.lastName
         }
+        else if (this.rowData.athlete) {
+            var athlete = this.rowData.athlete[0]
+            this.name = athlete.firstName + " " + athlete.lastName
+        }
+        this.description = this.rowData.desc
+
+        this.classes = 0
         this.isGroupOpen = false;
         let testData = [];
         this.rowData.details.forEach((det, index) => {
             det.approvalDetails.forEach((approveDet, i) => {
                 approveDet.event.forEach((eventDet, evetIdx) => {
+                    this.classes++
                     this.groups.push({
                         time: eventDet.timeFrom + ' to ' + eventDet.timeTo,
                         eventName: eventDet.tittle,
@@ -155,7 +177,10 @@ export class ApprovRejComponent {
                         status: approveDet.isPending ? "pending" : (approveDet.isApproved ? "approved" : "rejected"),
                         requestId: det.requestId,
                         teamId: det.team[0]._id,
-                        eventId: eventDet._id
+                        eventId: eventDet._id,
+                        absenceDate: moment(approveDet.date).format('DD MMM YYYY'),
+                        notes: approveDet.note,
+                        published: approveDet.isPending ? false : true
                     })
                 });
             });
@@ -219,7 +244,9 @@ export class ApprovRejComponent {
                     "requstId": absentReq.requestId,
                     "teamId": absentReq.teamId,
                     "eventId": absentReq.eventId,
-                    "approve": true
+                    "approve": true,
+                    "date": moment(absentReq.absenceDate, "DD MMM YYYY").format("YYYY-MM-DD"),
+                    "note": absentReq.notes
                 };
                 approveOrReject(reqData, this.type)
             })
@@ -230,7 +257,9 @@ export class ApprovRejComponent {
                     "requstId": absentReq.requestId,
                     "teamId": absentReq.teamId,
                     "eventId": absentReq.eventId,
-                    "approve": false
+                    "approve": false,
+                    "date": moment(absentReq.absenceDate, "DD MMM YYYY").format("YYYY-MM-DD"),
+                    "note": absentReq.notes
                 };
                 approveOrReject(reqData, this.type);
             })

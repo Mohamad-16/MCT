@@ -1047,7 +1047,7 @@ export class StaffDetailComponent {
         //this.setValueDialogue = {};
         //this.setValueDialogue = obj;
         console.log(this.absenceReqModel);
-        this.absenceReqModel.openExportModel('athlet', data);
+        this.absenceReqModel.openExportModel('coah', data);
     }
 }
 

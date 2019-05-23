@@ -439,7 +439,11 @@ export class StaffComponent {
             } else {
                 return '';
             }
-        } else {
+        }
+        else if (obj.firstName && obj.lastName) {
+            return obj.firstName + ' ' + obj.lastName;
+        }
+        else {
             return '';
         }
     }

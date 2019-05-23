@@ -52,7 +52,7 @@
                         </div>
                     </div>
 
-                    <div class="row" *ngIf="name">
+                    <div class="row" *ngIf="classes">
                         <div class="col-md-12">
                             <div class="form-group">
                                 <label class="">No. of Classes</label>
@@ -60,7 +60,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row" *ngIf="!name">
+                    <!-- <div class="row" *ngIf="!name">
                         <div class="col-md-12">
                             <div class="form-group">
                                 <label class="">Notes</label>
@@ -69,17 +69,17 @@
                                 </textarea>
                             </div>
                         </div>
-                    </div>
-                    <div class="row" *ngIf="name">
+                    </div> -->
+                    <div class="row" *ngIf="description">
                         <div class="col-md-12">
                             <div class="form-group">
-                                <label class="">Notes</label>
-                                <textarea class="form-control height-75" [(ngModel)]="dataObj.notes" disabled>
+                                <label class="">Description</label>
+                                <textarea class="form-control height-75" [(ngModel)]="description" disabled>
                                 </textarea>
                             </div>
                         </div>
                     </div>
-                    <div class="row" *ngIf="!name">
+                    <!-- <div class="row" *ngIf="!name">
                         <div class="col-md-12">
                             <div class="form-group">
                                 <label class="">Remarks</label>
@@ -97,7 +97,7 @@
                                 </textarea>
                             </div>
                         </div>
-                    </div>
+                    </div> -->
                 </div>
                 <div class="col-md-6">
                     <!--<span *ngIf="dataObj.status=='approved'">-->
@@ -132,16 +132,42 @@
                                     *ngFor="let group of groups;let i = index;">
                                     <div>
                                         <form class="form-horizontal font-size-12px">
-                                            <div class="form-group">
-                                                <label class="control-label col-sm-5 ">Event Name:</label>
-                                                <div class="col-sm-6 pt7">
-                                                    {{group.eventName}}
-                                                </div>
+                                            <div class="border-btm pad7">
+                                                <label class="mb0">Class Details</label>
+                                                <p class="clr-00-Opcty4 font-13 mb0">{{group.eventName}}</p>
+                                                <p class="clr-00-Opcty4 font-13 mb0">{{group.date}}</p>
+                                                <p class="clr-00-Opcty4 font-13 mb0">{{group.time}}</p>
                                             </div>
+                                            <div class="border-btm pad7">
+                                                <label class="mb0">Absence Date</label>
+                                                <p class="clr-00-Opcty4 font-13 mb0">{{group.absenceDate}}</p>
+                                            </div>
+                                            <div class="border-btm pad7"
+                                                *ngIf="(group.status == 'approved' || group.status == 'rejected') && group.approvedBy != ''">
+                                                <label class="mb0"
+                                                    *ngIf="group.status == 'approved' || group.status == 'rejected'"><span
+                                                        *ngIf="group.status == 'approved'">Approved</span><span
+                                                        *ngIf="group.status == 'rejected'">Rejected</span>
+                                                    By</label>
+                                                <p class="clr-00-Opcty4 font-13 mb0"
+                                                    *ngIf="group.status == 'approved' || group.status == 'rejected'">
+                                                    {{group.approvedBy}}
+                                                </p>
+                                            </div>
+                                            <div class="border-btm pad7">
+                                                <label class="mb0">Notes</label>
+                                                <textarea class="form-control height-75" name="notes"
+                                                    [(ngModel)]="group.notes"
+                                                    [disabled]="group.status == 'approved' || group.status == 'rejected'"></textarea>
+                                            </div>
+                                            <!-- <div class="pad7">
+                                                <label class="mb0 floatLeft">Absence Date :&nbsp;</label>
+                                                <p class="clr-00-Opcty4 font-13 mb0 floatLeft">{{group.absenceDate}}</p>
+                                            </div> -->
                                         </form>
-                                        <form class="form-horizontal font-size-12px">
+                                        <!-- <form class="form-horizontal font-size-12px">
                                             <div class="form-group">
-                                                <label class="control-label col-sm-5 ">Team:</label>
+                                                <label class="col-sm-5 ">Team:</label>
                                                 <div class="col-sm-6 pt7">
                                                     {{group.team}}
                                                 </div>
@@ -162,8 +188,8 @@
                                                     {{group.date}}
                                                 </div>
                                             </div>
-                                        </form>
-                                        <form class="form-horizontal font-size-12px">
+                                        </form> -->
+                                        <!-- <form class="form-horizontal font-size-12px">
                                             <div class="form-group">
                                                 <label class="control-label col-sm-5 "
                                                     *ngIf="group.status == 'approved' || group.status == 'rejected'"><span
@@ -174,10 +200,10 @@
                                                     {{group.approvedBy}}
                                                 </div>
                                             </div>
-                                        </form>
+                                        </form> -->
                                     </div>
 
-                                    <div class="btns-gr">
+                                    <div class="btns-gr" *ngIf="!group.published">
                                         <button class="btn-myCheer-save ptb5 plr20 pull-right mr10 mb5"
                                             (click)="approveFun1(i)"
                                             [ngClass]="group.status !='pending' ? 'cursorNotAllowed' : ''"
@@ -187,8 +213,9 @@
                                             [ngClass]="group.status !='pending' ? 'cursorNotAllowed' : ''"
                                             [disabled]="group.status !='pending'">Reject</button>
                                         <button class="btn-myCheer-undo ptb5 plr20 pull-right mr10 mb5"
-                                            (click)="undoFun1(i)" [ngClass]="'cursorNotAllowed'"
-                                            [disabled]="true">Undo</button>
+                                            (click)="undoFun1(i)"
+                                            [ngClass]="group.status =='pending' ? 'cursorNotAllowed' : ''"
+                                            [disabled]="group.status =='pending'">Undo</button>
                                     </div>
                                 </accordion-group>
                                 <!--[isGroupOpen]="isGroupOpen"-->
