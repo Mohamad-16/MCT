@@ -247,7 +247,7 @@ export class ApprovRejComponent {
                     "eventId": absentReq.eventId,
                     "approve": true,
                     "date": moment(absentReq.absenceDate, "DD MMM YYYY").format("YYYY-MM-DD"),
-                    "note": absentReq.notes
+                    "note": absentReq.notes? absentReq.notes: 'Approved' 
                 };
                 approveOrReject(reqData, this.type)
             })
@@ -260,7 +260,7 @@ export class ApprovRejComponent {
                     "eventId": absentReq.eventId,
                     "approve": false,
                     "date": moment(absentReq.absenceDate, "DD MMM YYYY").format("YYYY-MM-DD"),
-                    "note": absentReq.notes
+                    "note": absentReq.notes? absentReq.notes: 'Rejected' 
                 };
                 approveOrReject(reqData, this.type);
             })
