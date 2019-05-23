@@ -19,8 +19,8 @@
                 <div class="col-md-6">
                     <div class="row" *ngIf="name">
                         <div class="form-group">
-                            <label class="control-label col-sm-2">Name:</label>
-                            <label class="control-label col-sm-8">{{name}}</label>
+                            <!-- <label class="control-label col-sm-2">Name:</label> -->
+                            <label class="control-label col-sm-8 font-16 clr-primary">{{name}}</label>
                         </div>
                     </div>
                     <div class="row">
@@ -60,6 +60,15 @@
                             </div>
                         </div>
                     </div>
+
+                    <div class="row" *ngIf="referringTo">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="">Referring To</label>
+                                <input class="form-control input-model-size" [(ngModel)]="referringTo" disabled>
+                            </div>
+                        </div>
+                    </div>
                     <!-- <div class="row" *ngIf="!name">
                         <div class="col-md-12">
                             <div class="form-group">
@@ -79,17 +88,8 @@
                             </div>
                         </div>
                     </div>
-                    <!-- <div class="row" *ngIf="!name">
-                        <div class="col-md-12">
-                            <div class="form-group">
-                                <label class="">Remarks</label>
-                                <textarea class="form-control height-90" [(ngModel)]="dataObj.coachRemark">
 
-                                </textarea>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row" *ngIf="name">
+                    <!-- <div class="row" *ngIf="name">
                         <div class="col-md-12">
                             <div class="form-group">
                                 <label class="">Remarks</label>

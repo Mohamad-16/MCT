@@ -86,6 +86,7 @@ export class ApprovRejComponent {
 
 
     groups: Array<any> = [];
+    referringTo: any;
 
     approveFun1(index: any): void {
         console.log(index);
@@ -150,7 +151,7 @@ export class ApprovRejComponent {
         console.log('ngOnInit', this.type, this.rowData);
         this.fDte = new Date(this.getFormattedDate(this.rowData.from))
         this.toDte = new Date(this.getFormattedDate(this.rowData.to))
-
+        this.referringTo = this.rowData.refering
         if (this.rowData.coach) {
             var coach = this.rowData.coach[0]
             this.name = coach.firstName + " " + coach.lastName
@@ -180,7 +181,7 @@ export class ApprovRejComponent {
                         eventId: eventDet._id,
                         absenceDate: moment(approveDet.date).format('DD MMM YYYY'),
                         notes: approveDet.note,
-                        published: approveDet.isPending ? false : true
+                        published: approveDet.isPending ? false : true,
                     })
                 });
             });
