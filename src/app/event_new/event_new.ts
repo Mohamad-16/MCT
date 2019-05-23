@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, ViewChild, ElementRef } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MdSnackBar } from '@angular/material';
 import { Location } from '@angular/common';
@@ -33,6 +33,7 @@ import { Subscription } from 'rxjs';
 })
 export class Event_newComponent {
     @ViewChild('gmap') gmapElement: any;
+    @ViewChild('addressText') addressText: ElementRef;
     map: google.maps.Map;
     marker: google.maps.Marker
     geocoder: google.maps.Geocoder
@@ -293,9 +294,9 @@ export class Event_newComponent {
         }
     }
 
-    codeAddress(e) {
-        console.log("Address " + e.target.value)
-        this.geocoder.geocode({ 'address': e.target.value }, (results, status) => {
+    codeAddress(text) {
+        console.log("Address " + text)
+        this.geocoder.geocode({ 'address': text }, (results, status) => {
             if (status.toString() == 'OK') {
                 this.placeMarkerAndPanTo(results[0].geometry.location, true)
             }
@@ -1201,6 +1202,17 @@ export class Event_newComponent {
     //        this.staffAddanceView = this.staffAddandance.maybe;
     //    }
     // }
+    configureGeocode() {
+        Observable.fromEvent(this.addressText.nativeElement, 'keyup')
+            // get value
+            .map((evt: any) => evt.target.value)
+            // emit after 1s of silence
+            .debounceTime(1000)
+            // emit only if data changes since the last emit       
+            .distinctUntilChanged()
+            // subscription
+            .subscribe((text: string) => this.codeAddress(text));
+    }
     onTypeValue(value, type?: any): void {
         if (type == 'type') {
             let findObj = _.findWhere(this.subTypes, { id: value });
@@ -1210,13 +1222,16 @@ export class Event_newComponent {
                 if (this.param) {
                     setTimeout(() => {
                         this.configureMap(this.eventData.lat, this.eventData.lon)
+                        this.configureGeocode()
                     }, 3000);
                 }
                 else {
                     setTimeout(() => {
                         this.configureMap(0.0, 0.0, true)
+                        this.configureGeocode()
                     }, 3000);
                 }
+
             } else {
                 this.selectedTypeis = false;
             }
