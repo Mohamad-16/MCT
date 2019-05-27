@@ -303,6 +303,7 @@ export class DashboardComponent {
             });
             if (this.classList.length == 0) {
                 this.locationChartisEmpty = true;
+                this.locationChartLoading = false;
             }
             // this.changeClass()
         }, err => {
