@@ -132,6 +132,9 @@ export class AddCoachModelDialoueComponet {
                     "value": parentData.selectedLocation
                 })
         }
+        if (parentData.selectedLocation) {
+            this.addLocFilter = false;
+        }
         this.selectedCoaches = _.isArray(parentData.selectedCoaches) ? parentData.selectedCoaches : [];
         //this.data = this.selectedCoaches;
         this.filteredOptions = this.myControl.valueChanges

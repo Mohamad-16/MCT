@@ -87,6 +87,10 @@ export class NewTeamModelDialoueComponet {
         console.log('parentData', parentData);
         console.log('location', parentData.selectedLocation);
         this.selectedTeams = parentData.deafultTeams
+        this.selectedLocation = parentData.selectedLocation
+        if (this.selectedLocation) {
+            this.addLocFilter = false
+        }
     }
 
     closeModel() {

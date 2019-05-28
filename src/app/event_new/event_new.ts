@@ -92,7 +92,7 @@ export class Event_newComponent {
     editData = '';
     isCancelled: boolean = false;
     canPublish: boolean = false;
-    selectedLocListArr: any = [];    
+    selectedLocListArr: any = [];
     @ViewChild(NewTeamModel) newTeamModel: NewTeamModel;
     @ViewChild(NewlocationModel) newLocationModel: NewlocationModel;
     @ViewChild(AddAthleteModel) newAthleteModel: AddAthleteModel;
@@ -193,7 +193,7 @@ export class Event_newComponent {
                         venue: income_data.venue.addr,
                         lat: income_data.venue.lat,
                         lon: income_data.venue.lon,
-                        isStaffOnly: income_data.isStaffOnly? income_data.isStaffOnly: false
+                        isStaffOnly: income_data.isStaffOnly ? income_data.isStaffOnly : false
                     }
                     this.onTypeValue(income_data.type[0]._id, 'type');
                     this.isCancelled = income_data.cancellationDate ? true : false;
@@ -465,7 +465,7 @@ export class Event_newComponent {
         // console.log('loaction ids indx', indx);
         if (indx != -1) {
             this.locationIds.splice(indx, 1);
-            this.selectedLocListArr = this.selectedLocListArr.filter(id => id != list.id);
+            this.selectedLocListArr = this.selectedLocListArr.filter(location => location.id != list.id);
             // console.log('this.list_location[index].floors', this.list_location[index].floors);
             let curFloors = this.list_location[index].floors
             curFloors.forEach(
@@ -642,7 +642,7 @@ export class Event_newComponent {
     }
 
     addNewLocation(res) {
-        console.log('ressss',  res)
+        console.log('ressss', res)
         this.eventData.athletLocations = res;
     }
 
@@ -829,12 +829,14 @@ export class Event_newComponent {
             let newAddteam = [];
             let newAddathlet = [];
             let newAddcoach = [];
-            this.eventData.athletes.forEach(obj => {
-                athlet.push(obj._id);
-                if (obj.tId) {
-                    newAddathlet.push(obj._id);
-                }
-            });
+            if (!this.eventData.isStaffOnly) {
+                this.eventData.athletes.forEach(obj => {
+                    athlet.push(obj._id);
+                    if (obj.tId) {
+                        newAddathlet.push(obj._id);
+                    }
+                });
+            }
             this.eventData.teams.forEach(obj => {
                 teamId.push(obj._id);
                 if (obj.tId) {
