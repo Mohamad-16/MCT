@@ -82,7 +82,8 @@
                     <div class="row">
                         <div class="col-md-12 ptb15">
                             <span class="bar-before000">Basic Info </span>
-                            <md-checkbox [(ngModel)]="eventData.isStaffOnly" class="fr" [disabled]="param">Staff only</md-checkbox>
+                            <md-checkbox [(ngModel)]="eventData.isStaffOnly" class="fr" [disabled]="param">Staff only
+                            </md-checkbox>
                         </div>
                         <div class="col-md-12">
                             <div class="form-group">
@@ -225,7 +226,7 @@
                     <div class="row">
                         <div class="col-md-12 pt15">
                             <p class="bar-before000">Location</p>
-                            <div class="locationList">
+                            <div class="locationList" [ngClass]="param ? 'pointerNone' : 'cursorPt'">
                                 <ul class="li-inline font-13 font-w-300 plr0 daysLi">
                                     <li class="cursorPt mb10" [ngClass]="checkLocation(list) ? 'active' : 'inActive'"
                                         *ngFor="let list of list_location; let i = index;"
@@ -371,7 +372,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-12 myAccordian-pannel">
+                                <div class="col-md-12 myAccordian-pannel" *ngIf="!eventData.isStaffOnly">
                                     <div class="width100 accord_header" (click)="accord_openClose(1)">
                                         <span>
                                             <i class="fa " aria-hidden="true"
@@ -455,24 +456,33 @@
                                     </div>
                                 </div>
                                 <div class="col-md-12 myAccordian-pannel" *ngIf="!param">
-                                    <div class="width100 accord_header" (click)="accord_openClose(3)" [ngClass]="{'noborder' : !myaccord_status[3]}">
-                                <span>
-                                   <i class="fa " aria-hidden="true" [ngClass]="myaccord_status[3] ? 'fa-chevron-down' : 'fa-chevron-right'"></i>
-                               </span>
+                                    <div class="width100 accord_header" (click)="accord_openClose(3)"
+                                        [ngClass]="{'noborder' : !myaccord_status[3]}">
+                                        <span>
+                                            <i class="fa " aria-hidden="true"
+                                                [ngClass]="myaccord_status[3] ? 'fa-chevron-down' : 'fa-chevron-right'"></i>
+                                        </span>
                                         Location
-                                        <span class="pull-right plr15 ptb2 brdr-rds-15  clr-fff cursorPt text-trans-upper bg-9999ff font-14" (click)="accord_addLocation($event)" >Add location</span>
+                                        <span
+                                            class="pull-right plr15 ptb2 brdr-rds-15  clr-fff cursorPt text-trans-upper bg-9999ff font-14"
+                                            (click)="accord_addLocation($event)">Add location</span>
                                     </div>
                                     <div class="width100 accord_body" [ngClass]="{'active' : myaccord_status[3]}">
                                         <div class="dis-table width100">
-                                            <div class="dis-table-row width100" *ngFor="let list of eventData.athletLocations; let i = index">
-                                                <div class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">
+                                            <div class="dis-table-row width100"
+                                                *ngFor="let list of eventData.athletLocations; let i = index">
+                                                <div
+                                                    class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">
                                                     {{list.name}}
                                                 </div>
-                                                <div class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb10 text-center width50px">
-                                                    <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt" (click)="accordd_remoAthletLoc(i)" ></i>
+                                                <div
+                                                    class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb10 text-center width50px">
+                                                    <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"
+                                                        (click)="accordd_remoAthletLoc(i)"></i>
                                                 </div>
                                             </div>
-                                            <div class="dis-table-cell width100 brdr-btm-black-1 text-center ptb15" *ngIf="!eventData.athletLocations || eventData.athletLocations.length == 0">
+                                            <div class="dis-table-cell width100 brdr-btm-black-1 text-center ptb15"
+                                                *ngIf="!eventData.athletLocations || eventData.athletLocations.length == 0">
                                                 No Locations added.
                                             </div>
 

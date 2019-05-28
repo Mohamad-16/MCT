@@ -136,6 +136,9 @@ export class AddAthleteModelDialoueComponet {
                     "value": parentData.selectedLocation
                 })
         }
+        if (parentData.selectedLocation) {
+            this.addLocFilter = false;
+        }
         this.selectedAthletes = _.isArray(parentData.selectedAthletes) ? parentData.selectedAthletes : [];
         this.filteredOptions = this.myControl.valueChanges
             .startWith(null)

@@ -176,8 +176,8 @@ export class DashboardComponent {
         let appChartreq = {
             "isAllLocation": this.selectedLocation == "All Club" ? true : false,
             "location": this.selectedLocation,
-            "fromDate": moment(this.frmdate).format('YYYY-MM-DD'),
-            "toDate": moment(this.todate).format('YYYY-MM-DD')
+            "fromDate": moment(moment(this.frmdate).format('YYYY-MM-DD')).set('hour', 0).set('minute', 1).set('seconds', 0).utcOffset("+00:00", true),
+            "toDate": moment(moment(this.todate).format('YYYY-MM-DD')).set('hour', 24).set('minute', 0).set('seconds', 0).utcOffset("+00:00", true),
         }
         this.getAppUserChartData(appChartreq);
         this.SettingService.getLocationList().subscribe(
@@ -303,6 +303,7 @@ export class DashboardComponent {
             });
             if (this.classList.length == 0) {
                 this.locationChartisEmpty = true;
+                this.locationChartLoading = false;
             }
             // this.changeClass()
         }, err => {
@@ -352,27 +353,7 @@ export class DashboardComponent {
             this.ErrorshowService.Showerror(showerror);
         });
     }
-    getAppUserDataFilter() {
-        let appChartreq = {
 
-            "isAllLocation": this.selectedLocation == "All Club" ? true : false,
-            "location": this.selectedLocation,
-            "fromDate": moment(this.frmdate).format('YYYY-MM-DD'),
-            "toDate": moment(this.todate).format('YYYY-MM-DD')
-        }
-        if (localStorage.getItem('locationName')) {
-            let location = localStorage.getItem('locationName');
-            if (location == 'All Club') {
-                appChartreq['isAllLocation'] = true;
-            } else {
-                appChartreq['isAllLocation'] = false;
-                appChartreq['location'] = location;
-            }
-        } else {
-
-        }
-        this.getAppUserChartData(appChartreq);
-    }
     getAppUserChartData(req) {
         this.appChartLoading = true;
         this.ageChartLoading = true;

@@ -12,8 +12,10 @@
                 <div class="col-md-4 mb5" *ngFor="let list of locationListArr">
                     <md-checkbox [(ngModel)]="list.status">{{list.name}}</md-checkbox>
                 </div>
-                <span class="no-records" *ngIf="locationListArr && locationListArr.length==0">
-                    No locations available
+            </div>
+            <div class="row no-records">
+                <span *ngIf="locationListArr && locationListArr.length==0">
+                    You have not selected any locations.
                 </span>
             </div>
         </div>

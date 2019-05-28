@@ -214,7 +214,7 @@ export class AttendanceView implements OnInit {
 
     goToToday() {
         var difference = moment().diff(this.eventStartDate, 'days')
-        if (this.viewValue != Math.trunc(difference / 7) * 7) {
+        if (this.viewValue != Math.trunc((difference / 7) * 7) || difference == 0) {
             this.viewValue = 0;
             this.viewData(Math.trunc(difference / 7) * 7)
         }
