@@ -60,12 +60,10 @@ export class CalenderView {
         if (localStorage.getItem('changeFilter')) {
             this.selectedCategory = localStorage.getItem('changeFilter');
         }
-        this.route.params.subscribe(params =>
-            this.param = params.param);
+        this.route.params.subscribe(params => this.param = params.param);
         console.log('para income', this.param);
         if (this.param) {
             this.calenderFilterView = this.param;
-            // this.CalenderService.
             if (this.param == 'live') {
                 reqObj =
                     {
@@ -104,21 +102,7 @@ export class CalenderView {
         } else {
             this.calenderFilterView = 'all';
 
-            reqObj =
-                {
-                    "filters": {
-                        "type": "RANGE",
-                        "rangeFilter": [
-                            {
-                                "key": "activeDates",
-                                "value": {
-                                    // "from": moment(2000-1-1).format('YYYY-MM-DD')+'T00:00:00.000Z',
-                                    // "to":  moment().format('YYYY-MM-DD')+'T00:00:00.000Z'
-                                }
-                            }
-                        ]
-                    }
-                };
+            reqObj = {};
             if (localStorage.getItem('changeFilter')) {
                 let obj = {
                     "key": "type._id",
@@ -144,8 +128,8 @@ export class CalenderView {
     formCalData(dateEvent, element, type) {
         let reqObj = {
             title: type ? element.tittle + " (Cancelled)" : element.tittle,
-            start: moment(dateEvent).format('YYYY-MM-DD') + 'T' + moment(element.timeFrom, "hh:mm A").format("HH:mm"),//element.timeFrom.split(' ')[1] == "PM" ? moment(moment(new Date(dateEvent)).format('YYYY-MM-DD') + 'T' + sTime).add(12, 'hours') : moment(moment(new Date(dateEvent)).format('YYYY-MM-DD') + 'T' + sTime),
-            end: moment(dateEvent).format('YYYY-MM-DD') + 'T' + moment(element.timeTo, "hh:mm A").format("HH:mm"),//element.timeFrom.split(' ')[1] == "PM" ? moment(moment(new Date(dateEvent)).format('YYYY-MM-DD') + 'T' + eTime).add(12, 'hours') : moment(moment(new Date(dateEvent)).format('YYYY-MM-DD') + 'T' + eTime),
+            start: moment(dateEvent).format('YYYY-MM-DD') + 'T' + moment(element.timeFrom, "hh:mm A").format("HH:mm"),
+            end: moment(dateEvent).format('YYYY-MM-DD') + 'T' + moment(element.timeTo, "hh:mm A").format("HH:mm"),
             id: element._id,
             type: element.type[0].name,
             color: element.type[0].colorCoede
@@ -169,7 +153,6 @@ export class CalenderView {
             this.router.navigate(['Calendardraft/' + this.param]);
         }
         this.onInit()
-        //location.reload();
     }
     getCalenderList(reqObj) {
         this.calenderEvents = [];
@@ -185,7 +168,7 @@ export class CalenderView {
                 data['result'].forEach((element, item, array) => {
                     element.activeDates.forEach(dateEvent => {
                         increaseCount++;
-                        if (element.cancellationDate && moment(dateEvent).isSameOrBefore(element.cancellationDate)) {
+                        if (element.cancellationDate && moment(dateEvent).isSameOrAfter(element.cancellationDate)) {
                             this.formCalData(dateEvent, element, true)
                         } else {
                             this.formCalData(dateEvent, element, false)
@@ -208,35 +191,11 @@ export class CalenderView {
             $('.mat-list-item').removeClass('open');  // remoce active class
             $('.Calendar_state').addClass('open');// add open class
         }, 100)
-        // this.categoryList = [
-        //     { label : 'All' , id : ''},
-        //     { label : 'Teams', id: 'teams'},
-        //     { label : 'Class' , id : 'class'},
-        //     { label : 'Competition' , id : 'competition'},
-        //     { label : 'Social' , id : 'social'}
 
-        // ];
         this.localFilterArr = [];
         this.categoryfilter = '';
-        //  this.localFilterArr['category'] = '';
         this.filterQuery = {};
-
-        //this.setCalendarOptions()
         this.tog = true;
-        //this.calenderTitle = moment(new Date()).format('MMMM YYYY');
-        //this.colorSettingEvent();
-
-        /* event of the calender data */
-        // this.calendarOptions['events'] = [
-        //     {
-        //         title: 'Class 1',
-        //         start: moment().format('YYYY-MM-DD'),
-        //         end: moment(moment().add(2, 'day')).format('YYYY-MM-DD'),
-        //         id: 'E001',
-        //         type: "teams"
-        //     }
-        // ];
-
     }
 
     setCalendarOptions() {
