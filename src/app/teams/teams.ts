@@ -34,32 +34,32 @@ export class TeamComponent {
     offsetValue: number = 1;
     locations: any = [];
     offset = 0;
-    curPage:number = 1;
+    curPage: number = 1;
     loading: boolean = false;
     intialEvent: any = {
         page: 1
     }
-    page:any = {
+    page: any = {
         size: 0,
         totalElements: 0,
         totalPages: 0,
-        pageNumber:  0
+        pageNumber: 0
     }
-    addLocFilter: any = localStorage.getItem("locationName")!=="All Club"? localStorage.getItem("locationName"): false;
+    addLocFilter: any = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
     locFilter: any = {
         "key": "location._id",
         "value": localStorage.getItem("locationName")
     };
     @ViewChild('searchText') searchText: ElementRef;
     @ViewChild('myTable') myTable;
-    constructor(private SettingService:SettingService,public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private TeamService: TeamService, private router: Router, private route: ActivatedRoute, private sharedDataService: SharedDataService, public snackBar: MdSnackBar) {
+    constructor(private SettingService: SettingService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private TeamService: TeamService, private router: Router, private route: ActivatedRoute, private sharedDataService: SharedDataService, public snackBar: MdSnackBar) {
         //this.fetch((data) => { this.rows = data; });
         this.page.pageNumber = 0;
         this.page.size = 10;
-    
+
         console.log(this.myTable, "table")
         this.newTeam();
-        let data = [{"Vehicle":"BMW","Date":"30, Jul 2013 09:24 AM","Location":"Hauz Khas, Enclave, New Delhi, Delhi, India","Speed":42},{"Vehicle":"Honda CBR","Date":"30, Jul 2013 12:00 AM","Location":"Military Road,  West Bengal 734013,  India","Speed":0},{"Vehicle":"Supra","Date":"30, Jul 2013 07:53 AM","Location":"Sec-45, St. Angel's School, Gurgaon, Haryana, India","Speed":58},{"Vehicle":"Land Cruiser","Date":"30, Jul 2013 09:35 AM","Location":"DLF Phase I, Marble Market, Gurgaon, Haryana, India","Speed":83},{"Vehicle":"Suzuki Swift","Date":"30, Jul 2013 12:02 AM","Location":"Behind Central Bank RO, Ram Krishna Rd by-lane, Siliguri, West Bengal, India","Speed":0},{"Vehicle":"Honda Civic","Date":"30, Jul 2013 12:00 AM","Location":"Behind Central Bank RO, Ram Krishna Rd by-lane, Siliguri, West Bengal, India","Speed":0},{"Vehicle":"Honda Accord","Date":"30, Jul 2013 11:05 AM","Location":"DLF Phase IV, Super Mart 1, Gurgaon, Haryana, India","Speed":71}]
+        let data = [{ "Vehicle": "BMW", "Date": "30, Jul 2013 09:24 AM", "Location": "Hauz Khas, Enclave, New Delhi, Delhi, India", "Speed": 42 }, { "Vehicle": "Honda CBR", "Date": "30, Jul 2013 12:00 AM", "Location": "Military Road,  West Bengal 734013,  India", "Speed": 0 }, { "Vehicle": "Supra", "Date": "30, Jul 2013 07:53 AM", "Location": "Sec-45, St. Angel's School, Gurgaon, Haryana, India", "Speed": 58 }, { "Vehicle": "Land Cruiser", "Date": "30, Jul 2013 09:35 AM", "Location": "DLF Phase I, Marble Market, Gurgaon, Haryana, India", "Speed": 83 }, { "Vehicle": "Suzuki Swift", "Date": "30, Jul 2013 12:02 AM", "Location": "Behind Central Bank RO, Ram Krishna Rd by-lane, Siliguri, West Bengal, India", "Speed": 0 }, { "Vehicle": "Honda Civic", "Date": "30, Jul 2013 12:00 AM", "Location": "Behind Central Bank RO, Ram Krishna Rd by-lane, Siliguri, West Bengal, India", "Speed": 0 }, { "Vehicle": "Honda Accord", "Date": "30, Jul 2013 11:05 AM", "Location": "DLF Phase IV, Super Mart 1, Gurgaon, Haryana, India", "Speed": 71 }]
         this.logAmplitudeEvent('ADMIN_TEAMS_VISIT');
     }
 
@@ -97,12 +97,12 @@ export class TeamComponent {
         };
         if (this.addLocFilter) {
             if (this.addLocFilter) {
-                if(this.locFilter.value != 'All Club') {
+                if (this.locFilter.value != 'All Club') {
                     //('add clueb')
                     this.filterQuery.filters.valueFilters.push(this.locFilter)
                 }
-            }       
-         }
+            }
+        }
         this.columnList = [
 
             {
@@ -116,7 +116,7 @@ export class TeamComponent {
             //     key: '_id',
             //     width: 30
             // },
-             {
+            {
                 label: 'Team Name',
                 key: 'name'
             },
@@ -140,37 +140,38 @@ export class TeamComponent {
         this.loading = true;
         this.TeamService.getTeamList(filters).subscribe(
             data => {
-                this.loading=false;
-                if (data.result.data && data.result.data.length>0) {
+                this.loading = false;
+                if (data.result.data && data.result.data.length > 0) {
                     this.totalCount = data.result.pageInfo[0].count;
-                    if(data.result.pageInfo[0].count > 10){
+                    if (data.result.pageInfo[0].count > 10) {
                         this.rowsNumber = 10;
-                    }else{
+                    } else {
                         this.rowsNumber = data.result.pageInfo[0].count;
                     }
-                    if(data.result.pageInfo[0].page == 0) {
-                        var i = 1;    
+                    if (data.result.pageInfo[0].page == 0) {
+                        var i = 1;
                     } else {
                         var i = data.result.pageInfo[0].page * 10;
-                        i = i+1; 
+                        i = i + 1;
                     }
-                    
+
                     this.rows = [];
                     for (let obj of data.result.data) {
                         obj['setindex'] = i;
                         this.rows.push(obj);
                         i++;
                     }
-                    this.myTable.onFooterPage({page:1})
-                    setTimeout(()=>{
+                    this.myTable.onFooterPage({ page: 1 })
+                    setTimeout(() => {
                         this.drawAgain = true;
                         this.onActivate(data.result.pageInfo[0]);
-                        this.myTable.onFooterPage({page:1})
-                    },2000);
+                        this.myTable.onFooterPage({ page: 1 })
+                    }, 2000);
                 }
             },
             err => {
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                this.loading = false;
             }
         )
     }
@@ -203,21 +204,21 @@ export class TeamComponent {
         this.rowsNumber = 0;
         console.log('Activate Event', event);
         console.log(event);
-        event.page =  event.page +1;
-        console.log(1,this.totalCount);
-        if(event.page == 1 && this.totalCount >= 10){
+        event.page = event.page + 1;
+        console.log(1, this.totalCount);
+        if (event.page == 1 && this.totalCount >= 10) {
             this.rowsNumber = 10;
             console.log(2);
-        }else if(event.page == 1 && this.totalCount < 10){
+        } else if (event.page == 1 && this.totalCount < 10) {
             console.log(3)
             this.rowsNumber = this.totalCount;
-        }else{
+        } else {
             console.log(4);
-            console.log((this.totalCount-((event.page-1)*10)));
-            if((this.totalCount-((event.page-1)*10)) >= 10 || (this.totalCount-(event.page*10)) >= 0){
-                this.rowsNumber =  10*(Number(event.page))
-            }else{
-                this.rowsNumber = (10*(Number(event.page) - 1))+ this.totalCount%10;
+            console.log((this.totalCount - ((event.page - 1) * 10)));
+            if ((this.totalCount - ((event.page - 1) * 10)) >= 10 || (this.totalCount - (event.page * 10)) >= 0) {
+                this.rowsNumber = 10 * (Number(event.page))
+            } else {
+                this.rowsNumber = (10 * (Number(event.page) - 1)) + this.totalCount % 10;
             }
 
             console.log(this.rowsNumber);
