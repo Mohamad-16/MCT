@@ -75,6 +75,34 @@ export class AthleteDetailComponent {
     fromDate: any;
     toDate: any;
     startingDate: string;
+    filterForAddingClass = {
+        "searchKey": "",
+        "sort": [
+            ""
+        ],
+        "pagination": {
+            "page": 0,
+            "limit": 0
+        },
+        "filters": {
+            "type": "BOTH",
+            "valueFilters": [
+                {
+                    "key": "type.name",
+                    "value": "Class"
+                },
+                {
+                    "key": "isStaffOnly",
+                    "value": false
+                },
+                {
+                    "key": "isActive",
+                    "value": true
+                }
+            ],
+            "rangeFilter": []
+        }
+    };
 
     constructor(public loginService: loginService, private CalenderService: CalenderService, public FileServices: FileServices, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private AthleteService: AthleteService) {
         //window.scrollTo(0,0);
@@ -743,18 +771,23 @@ export class AthleteDetailComponent {
                             }
                         }
                     ];
-                    let filter1 = {
-                        key: "athletes._id",
-                        value: this.athleteDetail._id
-                    }
-                    this.filterQuery.filters.valueFilters.push(filter1);
+                    this.filterQuery.filters.valueFilters.push(
+                        {
+                            key: "athletes._id",
+                            value: this.athleteDetail._id
+                        },
+                        {
+                            key: "isStaffOnly",
+                            value: false
+                        },
+                        {
+                            key: "isActive",
+                            value: true
+                        }
+                    );
                     this.filterQuery.filters.type = "BOTH";
                 }
                 if (this.selectedTabIndx == 2) {
-                    let filter = {
-                        key: "type.name",
-                        value: "Class"
-                    }
                     this.filterQuery.filters.rangeFilter = [
                         {
                             key: "activeDates",
@@ -770,8 +803,24 @@ export class AthleteDetailComponent {
                         value: this.athleteDetail._id
                     }
                     this.filterQuery.filters.valueFilters = [];
-                    this.filterQuery.filters.valueFilters.push(filter1);
-                    this.filterQuery.filters.valueFilters.push(filter);
+                    this.filterQuery.filters.valueFilters.push(
+                        {
+                            key: "athletes._id",
+                            value: this.athleteDetail._id
+                        },
+                        {
+                            key: "type.name",
+                            value: "Class"
+                        },
+                        {
+                            key: "isStaffOnly",
+                            value: false
+                        },
+                        {
+                            key: "isActive",
+                            value: true
+                        }
+                    );
                 }
                 console.log('this.metaJsonfile[this.selectedTabIndx]', this.metaJsonfile[this.selectedTabIndx]);
 

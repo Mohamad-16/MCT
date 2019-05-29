@@ -326,8 +326,8 @@
                                 (emitfun)="addNewTeam($event, res)">
                                 <button class="addBtn pull-right mtb13">+ New Team</button>
                             </newTeam>
-                            <newClass *ngIf="tabListArr[selectedTabIndx] == 'Classes'" [alreadySelectedClass]="rows"
-                                (emitfun)="addNewClass($event, res)">
+                            <newClass *ngIf="tabListArr[selectedTabIndx] == 'Classes'" [filter]="filterForAddingClass"
+                                [alreadySelectedClass]="rows" (emitfun)="addNewClass($event, res)">
                                 <button class="addBtn pull-right mtb13">+ New Class</button>
                             </newClass>
 

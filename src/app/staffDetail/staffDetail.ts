@@ -80,6 +80,31 @@ export class StaffDetailComponent {
     tumblingLevels: { level: string; value: string; active: boolean; }[];
     WCCExpDate: Date;
     FirstAidExpDate: Date;
+    filterForAddingClass = {
+        "searchKey": "",
+        "sort": [
+            ""
+        ],
+        "pagination": {
+            "page": 0,
+            "limit": 0
+        },
+        "filters": {
+            "type": "BOTH",
+            "valueFilters": [
+                {
+                    "key": "type.name",
+                    "value": "Class"
+                },
+                {
+                    "key": "isActive",
+                    "value": true
+                }
+            ],
+            "rangeFilter": []
+        }
+    };
+
     constructor(public loginService: loginService, private CalenderService: CalenderService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private SettingService: SettingService, private toastr: ToastsManager, private staffService: StaffService, private ErrorshowService: ErrorshowService, private AthleteService: AthleteService) {
         this.errorMap = new MapService();
 
@@ -649,7 +674,10 @@ export class StaffDetailComponent {
                         }
                     ];
                     this.filterQuery.filters.type = "BOTH";
-                    this.filterQuery.filters.valueFilters.push(filter)
+                    this.filterQuery.filters.valueFilters.push(filter, {
+                        "key": "isActive",
+                        "value": true
+                    })
                 }
                 if (this.selectedTabIndx == 2) {
                     console.log('this.selectedFilter', this.selectedFilter, typeof this.selectedFilter);
@@ -661,6 +689,10 @@ export class StaffDetailComponent {
                         };
                         this.filterQuery.filters.valueFilters.push(filter);
                     }
+                    this.filterQuery.filters.valueFilters.push({
+                        "key": "isActive",
+                        "value": true
+                    })
                     this.filterQuery.filters.rangeFilter = [
                         {
                             key: 'activeDates',

@@ -99,7 +99,7 @@ export class StaffComponent {
                     // },
                     {
                         label: 'Name',
-                        key: 'firstName'
+                        key: 'name'
                     },
                     {
                         label: 'Contact',
@@ -132,7 +132,7 @@ export class StaffComponent {
                     // },
                     {
                         label: 'Name',
-                        key: 'firstName'
+                        key: 'name'
                     },
                     {
                         label: 'Description',
@@ -367,7 +367,7 @@ export class StaffComponent {
                 }
             ];
 
-        } else if (this.selectedTabIndx == 0 || this.selectedTabIndx == 1 || this.selectedTabIndx == 2) {
+        } else if (this.selectedTabIndx == 1 || this.selectedTabIndx == 2) {
             this.columnList = [];
             this.columnList = [
                 {
@@ -388,7 +388,7 @@ export class StaffComponent {
                 // },
                 {
                     label: 'Name',
-                    key: 'firstName'
+                    key: 'name'
                 },
                 // {
                 //     label: 'Staff / Receptionist',
