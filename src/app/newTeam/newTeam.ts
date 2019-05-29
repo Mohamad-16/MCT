@@ -212,6 +212,10 @@ export class NewTeamComponent {
                         {
                             key: "teams._id",
                             value: this.param.teamlId
+                        },
+                        {
+                            key: "isActive",
+                            value: true
                         }
                     ]
                 }
@@ -598,11 +602,13 @@ export class NewTeamComponent {
             // this.editLoader = false;
             this.drawAgain = true
             this.ErrorshowService.showRespMesg(res);
+            this.getTeamDetail(this.param.teamlId);
         }, err => {
             console.log('add err', err);
             // this.editLoader = false;
             this.drawAgain = true
             this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+            this.getTeamDetail(this.param.teamlId);
         })
     }
 
@@ -620,10 +626,12 @@ export class NewTeamComponent {
             //this.editLoader = false;
             this.drawAgain = true;
             this.ErrorshowService.showRespMesg(res);
+            this.getTeamDetail(this.param.teamlId);
         }, err => {
             this.drawAgain = true;
             //this.editLoader = false;
-            console.log('remove err', err);
+            this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+            this.getTeamDetail(this.param.teamlId);
         })
     }
 
@@ -639,11 +647,13 @@ export class NewTeamComponent {
             // this.editLoader = false;
             this.drawAgain = true
             this.ErrorshowService.showRespMesg(res);
+            this.getTeamDetail(this.param.teamlId);
         }, err => {
             console.log('add err', err);
             // this.editLoader = false;
             this.drawAgain = true
             this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+            this.getTeamDetail(this.param.teamlId);
         })
         //this.getTeamDetail(this.param.teamlId)
     }
@@ -662,9 +672,12 @@ export class NewTeamComponent {
             // this.editLoader = false;
             this.drawAgain = true
             this.ErrorshowService.showRespMesg(res);
+            this.getTeamDetail(this.param.teamlId);
         }, err => {
             console.log('remove err', err);
             this.drawAgain = true
+            this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+            this.getTeamDetail(this.param.teamlId);
             // this.editLoader = false;
         })
         //this.getTeamDetail(this.param.teamlId)

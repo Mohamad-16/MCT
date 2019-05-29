@@ -62,6 +62,7 @@ export class NewClassModelDialoueComponet {
     classLoader = false;
     classListArr: any;
     selectedClass: any;
+    filter: any;
     @Input() deafultClass: any;
     @Output() emitParent = new EventEmitter()
     addLocFilter: any = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
@@ -73,6 +74,7 @@ export class NewClassModelDialoueComponet {
     constructor(public dialogRef: MdDialogRef<NewClassModelDialoueComponet>, public CalenderService: CalenderService) {
         let parentData = this.dialogRef._containerInstance.dialogConfig.data;
         this.selectedClass = parentData.alreadySelectedClass;
+        this.filter = parentData.filter
     }
 
     closeModel() {
@@ -84,27 +86,27 @@ export class NewClassModelDialoueComponet {
         var oneMonthAfter = new Date();
         oneMonthAfter.setMonth(oneMonthAfter.getMonth() + 1);
 
-        let filter = {
-            "searchKey": "",
-            "sort": [
-                ""
-            ],
-            "pagination": {
-                "page": 0,
-                "limit": 0
-            },
-            "filters": {
-                "type": "BOTH",
-                "valueFilters": [
-                    {
-                        "key": "type.name",
-                        "value": "Class"
-                    }
-                ],
-                "rangeFilter": []
-            }
-        };
-        filter.filters.rangeFilter = [
+        // let filter = {
+        //     "searchKey": "",
+        //     "sort": [
+        //         ""
+        //     ],
+        //     "pagination": {
+        //         "page": 0,
+        //         "limit": 0
+        //     },
+        //     "filters": {
+        //         "type": "BOTH",
+        //         "valueFilters": [
+        //             {
+        //                 "key": "type.name",
+        //                 "value": "Class"
+        //             }
+        //         ],
+        //         "rangeFilter": []
+        //     }
+        // };
+        this.filter.filters.rangeFilter = [
             {
                 key: 'activeDates',
                 value: {
@@ -114,9 +116,9 @@ export class NewClassModelDialoueComponet {
             }
         ];
         if (this.addLocFilter) {
-            filter.filters.valueFilters.push(this.locFilter)
+            this.filter.filters.valueFilters.push(this.locFilter)
         }
-        this.CalenderService.getCalenderList(filter).subscribe(
+        this.CalenderService.getCalenderList(this.filter).subscribe(
             data => {
                 this.classListArr = data.result;
                 this.formUiData()
