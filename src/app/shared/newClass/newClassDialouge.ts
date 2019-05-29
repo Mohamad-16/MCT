@@ -26,6 +26,7 @@ export class NewClassModel {
     };
 
     @Input() alreadySelectedClass: any;
+    @Input() filter: any;
     @Output() emitfun = new EventEmitter()
 
     ngOnInit() {
@@ -37,6 +38,7 @@ export class NewClassModel {
     openExportModel() {
         this.config.data = {
             alreadySelectedClass: this.alreadySelectedClass,
+            filter: this.filter
         }
         this.dialogRef = this.dialog.open(NewClassModelDialoueComponet, this.config);
         this.dialogRef.afterClosed().subscribe(result => {

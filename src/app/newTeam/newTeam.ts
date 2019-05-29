@@ -11,7 +11,7 @@ import { SettingService } from '../services/settingService';
 import * as $ from 'jquery';
 import * as _ from 'underscore';
 import { Location } from '@angular/common';
-import { from } from 'rxjs/observable/from';
+import { CalenderService } from '../services/calenderService';
 
 @Component({
     //changeDetection: ChangeDetectionStrategy.OnPush,
@@ -32,13 +32,13 @@ export class NewTeamComponent {
     count = 0;
     rows = [];
     drawAgain: boolean = true;
-    editLoader: boolean=false;
+    editLoader: boolean = false;
     tabListArr: any = ['Athletes', 'Coaches', 'Events'];
     toEnableEditLink: any = [0, 1, 2];
     selectedTabIndx: number = 0;
     columnList: any;
     locationListArr: any;
-
+    selectedEventFilter: any = "false";
     //floorListArr = [];
     //floorBol = false;
     teamdata: any;
@@ -55,7 +55,7 @@ export class NewTeamComponent {
         "value": localStorage.getItem("locationName")
     };
     selectedLocation: any = this.addLocFilter;
-    constructor(public ErrorshowService: ErrorshowService, private SettingService: SettingService, private TeamService: TeamService, public toastr: ToastsManager, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar,  private location: Location) {
+    constructor(private CalenderService: CalenderService, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private TeamService: TeamService, public toastr: ToastsManager, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private location: Location) {
 
     }
     ngOnInit() {
@@ -68,9 +68,10 @@ export class NewTeamComponent {
         console.log('this.param', this.param);
         this.teamdata = {
             name: '',
-            location: this.addLocFilter? localStorage.getItem("locationName"): '',
+            location: this.addLocFilter ? localStorage.getItem("locationName") : '',
             maxAthelte: '',
-            maxCoach: ''
+            maxCoach: '',
+            isStaffOnly: false
         };
         if (this.param.teamlId) {
             // this.editOrNew = 'edit';
@@ -132,7 +133,7 @@ export class NewTeamComponent {
                     //     key: '_id',
                     //     width: 30
                     // },
-                     {
+                    {
                         label: 'Name',
                         key: 'firstName'
                     },
@@ -148,26 +149,38 @@ export class NewTeamComponent {
                     {
                         label: '#',
                         key: 'setindex',
-                        width: 10,
+                        width: 5,
                         dynamicClass: 'width60px'
                     },
                     // {
                     //     label: 'ID',
-                    //     key: 'id',
-                    //     width: 30
+                    //     key:'_id',
+                    //     width : 30
+                    // },
+                    // {
+                    //     label: 'Date',
+                    //     key: 'date'
                     // },
                     {
-                        label: 'Date',
-                        key: 'date'
+                        label: 'Event Name',
+                        key: 'tittle'
                     },
                     {
-                        label: 'Name',
-                        key: 'name'
+                        label: 'From',
+                        key: 'from'
+                    },
+                    {
+                        label: 'To',
+                        key: 'to'
+                    },
+                    {
+                        label: 'Time',
+                        key: 'time'
                     },
                     {
                         label: 'Type',
                         key: 'type'
-                    },
+                    }
                 ]
             }
         ];
@@ -190,16 +203,41 @@ export class NewTeamComponent {
 
 
     fetch(cb) {
-        const req = new XMLHttpRequest();
 
-        req.open('GET', this.metaJsonfile[this.selectedTabIndx]);
+        if (this.selectedTabIndx == 2) {
+            var req = {
+                filters: {
+                    type: "VALUE",
+                    valueFilters: [
+                        {
+                            key: "teams._id",
+                            value: this.param.teamlId
+                        }
+                    ]
+                }
+            }
+            if (this.selectedEventFilter != "false") {
+                let filter = {
+                    key: "type.name",
+                    value: this.selectedEventFilter
+                };
+                req.filters.valueFilters.push(filter);
+            }
+            this.drawAgain = false
+            this.CalenderService.getCalenderList(req).subscribe(res => {
+                console.log('err', res);
+                var data = _.isArray(res.result) ? res.result : res.result.data;
+                cb(data)
+                this.drawAgain = true
 
-        req.onload = () => {
-            cb(JSON.parse(req.response));
-        };
+            }, err => {
+                console.log('err', err);
 
-        req.send();
-
+            })
+        }
+        else {
+            cb([])
+        }
     };
     getTeamDetail(id) {
         this.editLoader = true
@@ -210,45 +248,48 @@ export class NewTeamComponent {
                 this.teamdata.maxAthelte = data.result.maxAthlets;
                 this.teamdata.maxCoach = data.result.maxCoaches;
                 this.teamdata.location = data.result.location[0]._id;
+                this.teamdata.isStaffOnly = data.result.isStaffOnly;
                 //this.teamdata.floor = data.result.floor._id;
                 this.athleteListArr = data.result.athlets;
                 this.coachListArr = data.result.coaches;
                 console.log('this.teamdata', this.teamdata);
                 this.editLoader = false
+                if (data.result.isStaffOnly) {
+                    this.configureStaffOnly()
+                }
                 this.athleteDetailTabChange()
-                
+
             },
             err => {
                 this.editLoader = false
                 // let showerror = JSON.parse(err._body);
                 // this.ErrorshowService.Showerror(showerror); 
-             }
+            }
         )
     }
     updateTeam() {
         this.editLoader = true;
         let dataObj = {
-            "teamId":this.param.teamlId,
+            "teamId": this.param.teamlId,
             "name": this.teamdata.name,
             "locationId": this.teamdata.location,
             "maxAthlet": this.teamdata.maxAthelte,
             "maxCoach": this.teamdata.maxCoach
         }
         this.TeamService.updateDetail(dataObj).subscribe(
-            data =>{
+            data => {
                 this.editLoader = false;
-                this.ErrorshowService.showRespMesg(data);        
-                console.log('this.editLoader',  this.editLoader);
-                    
+                this.ErrorshowService.showRespMesg(data);
+                this.TeamService.refreshTeamList();
+
             },
-            err =>{
+            err => {
                 this.editLoader = false;
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body));
             }
         )
     }
     athleteDetailTabChange() {
-        this.drawAgain=false;
         console.log(this.selectedTabIndx);
         console.log(this.allArrList[this.selectedTabIndx]);
         console.log(this[this.allArrList[this.selectedTabIndx]]);
@@ -273,21 +314,19 @@ export class NewTeamComponent {
             console.log('in else partttt');
             this.rows = this[this.allArrList[this.selectedTabIndx]]
         }
-        this.drawAgain=true;
-
     }
 
     formForPagination(data) {
         var i = 1;
-            this.rows = [];
-            for (let obj of data) {
-                obj['setindex'] = i;
-                this.rows.push(obj);
-                i++;
-            }
-            console.log('this.rows',  this.rows);
-            
-            this[this.allArrList[this.selectedTabIndx]] = JSON.parse(JSON.stringify(this.rows));
+        this.rows = [];
+        for (let obj of data) {
+            obj['setindex'] = i;
+            this.rows.push(obj);
+            i++;
+        }
+        console.log('this.rows', this.rows);
+
+        this[this.allArrList[this.selectedTabIndx]] = JSON.parse(JSON.stringify(this.rows));
     }
 
     getColumnList() {
@@ -297,28 +336,57 @@ export class NewTeamComponent {
 
     getMoreRecords(event) {
         this.fetch((data) => {
-            var i = 1;
-            this.rows = [];
-            for (let obj of data) {
-                obj['setindex'] = i;
-                this.rows.push(obj);
-                i++;
+
+            if (this.selectedTabIndx != 2) {
+                var i = 1;
+                this.rows = [];
+                for (let obj of data) {
+                    obj['setindex'] = i;
+                    this.rows.push(obj);
+                    i++;
+                }
             }
-            console.log('this.rows',  this.rows);
-            
+            else {
+                this.rows = []
+                for (var eventData of data) {
+                    if (eventData) {
+                        eventData['setindex'] = this.rows.length + 1;
+                        if (eventData.type) {
+                            eventData.type = eventData.type[0] ? eventData.type[0].name : '';
+                        }
+                        if (eventData.dates) {
+                            eventData.date = eventData.dates[0] ? eventData.dates[0].from + " - " + eventData.dates[0].to : '';
+                        }
+                        if (eventData.teams) {
+                            eventData.team = eventData.teams[0] ? eventData.teams[0].name : '';
+                        }
+                        if (eventData.dates) {
+                            eventData.from = eventData.dates[0] ? eventData.dates[0].from : '';
+                        }
+                        if (eventData.dates) {
+                            eventData.to = eventData.dates[0] ? eventData.dates[0].to : '';
+                        }
+                        if (eventData.timeFrom && eventData.timeTo) {
+                            eventData.time = eventData.timeFrom + " - " + eventData.timeTo;
+                        }
+                        this.rows.push(eventData);
+                    }
+
+                }
+            }
+            console.log('this.rows', this.rows);
+
             this[this.allArrList[this.selectedTabIndx]] = JSON.parse(JSON.stringify(this.rows));
         });
     }
 
 
     deleteAction_list(res, i) {
-        this.editLoader = true;
-        console.log('test', res,  i);
-        this.drawAgain  = false;
-        if (this.selectedTabIndx==0 && this.param.teamlId) {
-            this.deleteAthleteFromTeam([this.rows[res-1]],this.param.teamlId)
-        } else if(this.selectedTabIndx==1 && this.param.teamlId){
-            this.deleteStaffFromTeam([this.rows[res-1]],this.param.teamlId)
+        console.log('test', res, i);
+        if (this.selectedTabIndx == 0 && this.param.teamlId) {
+            this.deleteAthleteFromTeam([this.rows[res - 1]], this.param.teamlId)
+        } else if (this.selectedTabIndx == 1 && this.param.teamlId) {
+            this.deleteStaffFromTeam([this.rows[res - 1]], this.param.teamlId)
         }
         var afterDelete = JSON.parse(JSON.stringify(this.rows));
         afterDelete.splice(res - 1, 1);
@@ -330,8 +398,6 @@ export class NewTeamComponent {
         }
         this[this.allArrList[this.selectedTabIndx]] = JSON.parse(JSON.stringify(this.rows));
         console.log('  this.rows', this.rows)
-        this.drawAgain  = true;
-        //this.editLoader = false;
     }
 
     deleteTeam(res) {
@@ -360,17 +426,17 @@ export class NewTeamComponent {
                 // if(this.editOrNew == 'edit' && this.teamdata) {
                 //     this.floorList(this.teamdata.location);
                 // }
-                
+
             },
             err => {
-                this.ErrorshowService.showRespMesg(JSON.parse(err._body)); 
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
             }
         )
     }
     // floorList(selectedLocation): void {
     //     this.floorListArr = [];
     //     console.log('this.locationListArr',  this.locationListArr);
-        
+
     //     for (var i = 0; i < this.locationListArr.length; i++) {
     //         console.log('check', this.locationListArr[i].id == selectedLocation)
     //         if (this.locationListArr[i].id == selectedLocation) {
@@ -394,7 +460,7 @@ export class NewTeamComponent {
 
 
     addNewAthlete(res) {
-        console.log('addNewAthlete emiteddd', res, this.athleteListArr,this[this.allArrList[this.selectedTabIndx]]);
+        console.log('addNewAthlete emiteddd', res, this.athleteListArr, this[this.allArrList[this.selectedTabIndx]]);
         this.addAction(res);
     }
 
@@ -407,45 +473,45 @@ export class NewTeamComponent {
         if (this.param.teamlId) {
             this.compareData(res);
         }
-            res = res.selectedData;
-            this.rows.length=0;
-            for (let list of res) {
-                if (typeof list =="object") {
-                    list['setindex'] = this.rows.length + 1;
-                    this.rows.push(list);       
-                    //console.log('check',  this[this.allArrList[this.selectedTabIndx]]);
-                            
-                    //this[this.allArrList[this.selectedTabIndx]].push(list)
-                }
+        res = res.selectedData;
+        this.rows.length = 0;
+        for (let list of res) {
+            if (typeof list == "object") {
+                list['setindex'] = this.rows.length + 1;
+                this.rows.push(list);
+                //console.log('check',  this[this.allArrList[this.selectedTabIndx]]);
+
+                //this[this.allArrList[this.selectedTabIndx]].push(list)
             }
-            console.log('this.rows', this.rows);
-            
-            //this[this.allArrList[this.selectedTabIndx]] = JSON.parse(JSON.stringify(this.rows));
-            console.log();
-             this[this.allArrList[this.selectedTabIndx]] = this.rows;
-            // this.totalCount = this.rows.length;
-            console.log('addAction..', this[this.allArrList[this.selectedTabIndx]], this.athleteListArr)
+        }
+        console.log('this.rows', this.rows);
+
+        //this[this.allArrList[this.selectedTabIndx]] = JSON.parse(JSON.stringify(this.rows));
+        console.log();
+        this[this.allArrList[this.selectedTabIndx]] = this.rows;
+        // this.totalCount = this.rows.length;
+        console.log('addAction..', this[this.allArrList[this.selectedTabIndx]], this.athleteListArr)
     }
 
     compareData(data) {
-        this.editLoader = true;
-        console.log('data',  data);
-        
+        //this.editLoader = true;
+        console.log('data', data);
+
         let newData = data.selectedData;
         let oldData = data.alreadySelectedData
         console.log('newData, oldData', newData, oldData);
-        
+
         let removedData = [];
         let addedData = [];
 
         _.each(oldData, (eachOldData, idx) => {
-            if (_.findIndex(newData, {_id: eachOldData['_id']})==-1) {
+            if (_.findIndex(newData, { _id: eachOldData['_id'] }) == -1) {
                 removedData.push(eachOldData)
             }
-            if (idx == oldData.length-1 && removedData.length>0) {
-                if (this.selectedTabIndx==0) {
+            if (idx == oldData.length - 1 && removedData.length > 0) {
+                if (this.selectedTabIndx == 0) {
                     this.deleteAthleteFromTeam(removedData, this.param.teamlId);
-                } else if(this.selectedTabIndx==1) {
+                } else if (this.selectedTabIndx == 1) {
                     this.deleteStaffFromTeam(removedData, this.param.teamlId);
                 } else {
                     this.editLoader = false;
@@ -455,15 +521,15 @@ export class NewTeamComponent {
             }
         });
 
-        _.each(newData, (eachNewData,idx) => {
-            if (_.findIndex(oldData, {_id: eachNewData['_id']})==-1) {
+        _.each(newData, (eachNewData, idx) => {
+            if (_.findIndex(oldData, { _id: eachNewData['_id'] }) == -1) {
                 addedData.push(eachNewData)
             }
 
-            if (idx == newData.length-1 && addedData.length>0) {
-                if (this.selectedTabIndx==0) {
+            if (idx == newData.length - 1 && addedData.length > 0) {
+                if (this.selectedTabIndx == 0) {
                     this.addAthleteToTeam(addedData, this.param.teamlId)
-                } else if(this.selectedTabIndx==1) {
+                } else if (this.selectedTabIndx == 1) {
                     this.addStaffToTeam(addedData, this.param.teamlId)
                 } else {
                     this.editLoader = false;
@@ -476,24 +542,25 @@ export class NewTeamComponent {
     }
 
     saveTeam() {
-        console.log('this.athleteListArr', this.athleteListArr,  this.coachListArr);
-        
+        console.log('this.athleteListArr', this.athleteListArr, this.coachListArr);
+
         if (this.validation_saveTeam(0)) {
             this.editLoader = true;
             let dataObj = {
                 "name": this.teamdata.name,
                 "locationId": this.teamdata.location,
                 //"floorId": this.teamdata.floor,
-                "maxAthlet": +this.teamdata.maxAthelte,
+                "maxAthlet": this.teamdata.isStaffOnly ? 0 : +this.teamdata.maxAthelte,
                 "maxCoach": +this.teamdata.maxCoach,
                 "athlets": _.pluck(this.athleteListArr, '_id'),
-                "coaches": _.pluck(this.coachListArr, '_id')
+                "coaches": _.pluck(this.coachListArr, '_id'),
+                "isStaffOnly": this.teamdata.isStaffOnly
             }
             this.drawAgain = false;
             this.TeamService.SaveTeam(dataObj).subscribe(
                 data => {
                     this.drawAgain = true;
-                    console.log('data',data);
+                    console.log('data', data);
                     if (data.statusCode == 201) {
                         this.editLoader = false;
                         this.ErrorshowService.showRespMesg(data);
@@ -520,54 +587,62 @@ export class NewTeamComponent {
     }
 
     //add athlete to selected teams
-    addAthleteToTeam(selectedAthletes, teamId) {  
-        this.editLoader = true;      
-            let reqObj = {
-                "teamId": teamId,
-                "athletsIds": _.pluck(selectedAthletes, '_id')
-              }
-            this.TeamService.addAthleteToTeam(reqObj).subscribe(res => {
-                this.editLoader = false;    
-                this.ErrorshowService.showRespMesg(res);  
-            },  err => {
-                console.log('add err', err);
-                this.editLoader = false;      
-                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
-            })
+    addAthleteToTeam(selectedAthletes, teamId) {
+        // this.editLoader = true;
+        this.drawAgain = false
+        let reqObj = {
+            "teamId": teamId,
+            "athletsIds": _.pluck(selectedAthletes, '_id')
+        }
+        this.TeamService.addAthleteToTeam(reqObj).subscribe(res => {
+            // this.editLoader = false;
+            this.drawAgain = true
+            this.ErrorshowService.showRespMesg(res);
+        }, err => {
+            console.log('add err', err);
+            // this.editLoader = false;
+            this.drawAgain = true
+            this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+        })
     }
 
     //delete athlete from  selected teams
     deleteAthleteFromTeam(removedAthletes, teamId) {
-        this.editLoader = true;      
+        //this.editLoader = true;
+        this.drawAgain = false;
         console.log('removedTeams', removedAthletes);
-            let reqObj = {
-                "teamId": teamId,
-                "athletsIds": _.pluck(removedAthletes, '_id')
-              }
-            this.TeamService.deleteAthleteFromTeam(reqObj).subscribe(res => {
-                console.log('remove res', res);
-                this.editLoader = false;      
-                this.ErrorshowService.showRespMesg(res);  
-            },  err => {
-                this.drawAgain = true;
-                this.editLoader = false;      
-                console.log('remove err', err);
-            })
+        let reqObj = {
+            "teamId": teamId,
+            "athletsIds": _.pluck(removedAthletes, '_id')
+        }
+        this.TeamService.deleteAthleteFromTeam(reqObj).subscribe(res => {
+            console.log('remove res', res);
+            //this.editLoader = false;
+            this.drawAgain = true;
+            this.ErrorshowService.showRespMesg(res);
+        }, err => {
+            this.drawAgain = true;
+            //this.editLoader = false;
+            console.log('remove err', err);
+        })
     }
 
     //add athlete to selected teams
-    addStaffToTeam(selectedStaff, teamId) {   
-        this.editLoader = true;           
+    addStaffToTeam(selectedStaff, teamId) {
+        //this.editLoader = true;
+        this.drawAgain = false;
         let reqObj = {
             "teamId": teamId,
             "coachesIds": _.pluck(selectedStaff, '_id')
-          }
+        }
         this.TeamService.addStaffToTeam(reqObj).subscribe(res => {
-            this.editLoader = false;  
-            this.ErrorshowService.showRespMesg(res);      
-        },  err => {
+            // this.editLoader = false;
+            this.drawAgain = true
+            this.ErrorshowService.showRespMesg(res);
+        }, err => {
             console.log('add err', err);
-            this.editLoader = false;      
+            // this.editLoader = false;
+            this.drawAgain = true
             this.ErrorshowService.showRespMesg(JSON.parse(err._body));
         })
         //this.getTeamDetail(this.param.teamlId)
@@ -575,21 +650,24 @@ export class NewTeamComponent {
 
     //delete athlete from  selected teams
     deleteStaffFromTeam(removedStaff, teamId) {
-        this.editLoader = true;      
+        // this.editLoader = true;
+        this.drawAgain = false
         console.log('removedTeams', removedStaff);
-            let reqObj = {
-                "teamId": teamId,
-                "coachesIds": _.pluck(removedStaff, '_id')
-              }
-            this.TeamService.deleteStaffFromTeam(reqObj).subscribe(res => {
-                console.log('remove res', res);
-                this.editLoader = false;  
-                this.ErrorshowService.showRespMesg(res);      
-            },  err => {
-                console.log('remove err', err);
-                this.editLoader = false;      
-            })
-            //this.getTeamDetail(this.param.teamlId)
+        let reqObj = {
+            "teamId": teamId,
+            "coachesIds": _.pluck(removedStaff, '_id')
+        }
+        this.TeamService.deleteStaffFromTeam(reqObj).subscribe(res => {
+            console.log('remove res', res);
+            // this.editLoader = false;
+            this.drawAgain = true
+            this.ErrorshowService.showRespMesg(res);
+        }, err => {
+            console.log('remove err', err);
+            this.drawAgain = true
+            // this.editLoader = false;
+        })
+        //this.getTeamDetail(this.param.teamlId)
     }
 
     validation_saveTeam(vCode) {
@@ -606,7 +684,7 @@ export class NewTeamComponent {
         if (!this.teamdata.location || this.teamdata.location == '') {
             this.errorMap.put("teamLocation", MESSAGES.msg["ERR9"]);
         }
-        if (!this.teamdata.maxAthelte || this.teamdata.maxAthelte == '' || !regexp_number.test(this.teamdata.maxAthelte)) {
+        if ((!this.teamdata.maxAthelte || this.teamdata.maxAthelte == '' || !regexp_number.test(this.teamdata.maxAthelte)) && !this.teamdata.isStaffOnly) {
             this.errorMap.put("maxAthelte", MESSAGES.msg["ERR11"]);
         }
         else {
@@ -658,5 +736,28 @@ export class NewTeamComponent {
     // addExistingEvent(){
     //      this.router.navigate(['/newEvent']]);
     // }
+
+    configureStaffOnly() {
+        if (this.teamdata.isStaffOnly) {
+
+            this[this.allArrList[0]] = []
+            this.tabListArr = ['Athletes', 'Staffs', 'Events'];
+            if (this.selectedTabIndx == 0) {
+                this.selectedTabIndx = 1
+                this.rows = this[this.allArrList[this.selectedTabIndx]]
+            }
+        }
+        else {
+            this.tabListArr = ['Athletes', 'Coaches', 'Events'];
+        }
+    }
+
+    onFilterSelect(e): void {
+        this.selectedEventFilter = e;
+        var init = {
+            offset: 0
+        };
+        this.getMoreRecords(init);
+    }
 
 }

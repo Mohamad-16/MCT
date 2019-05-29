@@ -13,9 +13,9 @@
                 <div class="col-md-12 athlete-label font-w-500 font-15 clr-blck-opcty7">
                     <span>Team Detail</span>
                     <ul class="pull-right mb0">
-                        <li class="dis-inline-blk pr15"><button
+                        <!-- <li class="dis-inline-blk pr15"><button
                                 class=" font-13 plr40 ptb5 clr-fff brdr-0 brdr-rds-15 btn-approve"
-                                (click)="copyEmailId()">Copy Team Emails</button></li>
+                                (click)="copyEmailId()" *ngIf="param.teamlId">Copy Team Emails</button></li> -->
                         <li class="dis-inline-blk pr15" *ngIf="editOrNew=='edit'">
                             <confirmDelete (emitFun)="deleteTeam($event, res)">
                                 <button
@@ -26,7 +26,7 @@
                                 class="btn-gen font-13 plr40 ptb5 btn-basic brdr-rds-15 btn-noclr"
                                 (click)="cancelFun()">Cancel</button></li>
                         <li class="dis-inline-blk"><button class=" font-13 btn-primaryClr btn-basic plr40 ptb5"
-                                (click)="saveTeam()" *ngIf="!param.teamlId">save</button></li>
+                                (click)="saveTeam()" *ngIf="!param.teamlId">Save</button></li>
                         <li class="dis-inline-blk"><button class=" font-13 btn-primaryClr btn-basic plr40 ptb5"
                                 (click)="updateTeam()" *ngIf="param.teamlId">Update</button></li>
                     </ul>
@@ -43,9 +43,9 @@
                                     *ngIf="errorMap.get('teamName')!=null">{{errorMap.get('teamName')}}</span>
                             </div>
                         </div>
-                        <div class="col-md-2 ">
+                        <div class="col-md-2 " *ngIf="!teamdata.isStaffOnly">
                             <div class="form-group">
-                                <label>Maximum athlete</label>
+                                <label>Maximum Athletes</label>
                                 <input type="text" [(ngModel)]="teamdata.maxAthelte"
                                     class="form-control dark_input width-100-px" />
                                 <span class="text-danger"
@@ -54,11 +54,19 @@
                         </div>
                         <div class="col-md-2 ">
                             <div class="form-group">
-                                <label>Maximum coach</label>
+                                <label *ngIf="!teamdata.isStaffOnly">Maximum Coaches</label>
+                                <label *ngIf="teamdata.isStaffOnly">Maximum Staffs</label>
                                 <input type="text" [(ngModel)]="teamdata.maxCoach"
                                     class="form-control dark_input width-100-px" />
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('maxCoach')!=null">{{errorMap.get('maxCoach')}}</span>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group mt25">
+                                <md-checkbox [(ngModel)]="teamdata.isStaffOnly" [disabled]="param.teamlId"
+                                    (change)="configureStaffOnly()">Staff only
+                                </md-checkbox>
                             </div>
                         </div>
                     </div>
@@ -102,7 +110,8 @@
             </div>
             <div class="row tab-container" *ngIf="!editLoader">
                 <md-tab-group (selectChange)="athleteDetailTabChange()" [(selectedIndex)]="selectedTabIndx">
-                    <md-tab *ngFor="let tabName of tabListArr">
+                    <md-tab *ngFor="let tabName of tabListArr"
+                        [disabled]="(tabName == 'Athletes' && teamdata.isStaffOnly) || (tabName == 'Events' && !param.teamlId)">
                         <ng-template md-tab-label>
                             {{tabName}}
                         </ng-template>
@@ -126,18 +135,21 @@
                     (click)="existingEvent()" *ngIf="selectedTabIndx == 2">Add To Existing Event</button>
                 <div class="form-group pos-rel widtht-15p plr15" *ngIf="selectedTabIndx == 2">
                     <span class="pr10">Event Type</span>
-                    <select class="form-control">
-                        <option>All</option>
-                        <option>Competition</option>
-                        <option>Class</option>
-                        <option>Social Event</option>
+                    <select class="form-control" (ngModel)="selectedEventFilter"
+                        (change)="onFilterSelect($event.target.value)">
+                        <option value="false" [selected]="selectedEventFilter=='false'">All</option>
+                        <option value="Class" [selected]="selectedEventFilter=='Class'">Class</option>
+                        <option value="Team" [selected]="selectedEventFilter=='Team'">Team</option>
+                        <option value="Social Event" [selected]="selectedEventFilter=='Social Event'">Social Event
+                        </option>
+                        <option value="Competitions" [selected]="selectedEventFilter=='Competitions'">Competitions
+                        </option>
                     </select>
                 </div>
             </div>
             <div class="row tab-container">
-                <div *ngIf="!drawAgain" class="rightloader-position">
-                    <span>Loading...</span>
-                    <div class="rightloader"></div>
+                <div *ngIf="!drawAgain">
+                    <div class="rightloader-position rightloader"></div>
                 </div>
                 <ngx-datatable *ngIf="drawAgain" class="material" [rows]="rows" [columnMode]="'force'"
                     [headerHeight]="50" [footerHeight]="50" [rowHeight]="'auto'" [limit]="5"
@@ -149,10 +161,19 @@
                         [headerClass]="setDynamicClass(list.dynamicClass)">
 
                         <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                            *ngIf="list?.key != 'deleteAction'">
+                            *ngIf="list?.key != 'deleteAction' && list?.key != 'from' && list?.key != 'to'">
                             <div>
                                 <span>{{row[list.key]}}</span>
                                 <!-- <span *ngIf="list.key == 'id'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>-->
+                            </div>
+                        </ng-template>
+
+                        <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                            *ngIf="list?.key != 'deleteAction'">
+                            <div>
+                                <span *ngIf="list?.key =='from' || list?.key=='to' || list?.key=='date'">
+                                    {{row[list.key] | date: 'dd MMM y' }}
+                                </span>
                             </div>
                         </ng-template>
 
