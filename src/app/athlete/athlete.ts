@@ -112,7 +112,7 @@ export class AthleteComponent {
             // },
             {
                 label: 'Name',
-                key: 'firstName'
+                key: 'name'
             },
             {
                 label: 'Contact',
@@ -363,7 +363,7 @@ export class AthleteComponent {
                 // },
                 {
                     label: 'Name',
-                    key: 'firstName'
+                    key: 'name'
                 },
                 {
                     label: 'Contact',
@@ -526,6 +526,9 @@ export class AthleteComponent {
             } else {
                 return '';
             }
+        }
+        else if (obj.firstName && obj.lastName) {
+            return obj.firstName + ' ' + obj.lastName;
         }
         else {
             return '';
