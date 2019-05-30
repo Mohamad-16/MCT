@@ -2,6 +2,7 @@ import { NgModule, Component, EventEmitter, Output, Input } from '@angular/core'
 import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
 import * as _ from 'underscore';
 import { CalenderService } from '../../services/calenderService';
+import { SettingService } from '../../services/settingService';
 import * as moment from 'moment';
 
 @Component({
@@ -60,21 +61,34 @@ export class NewClassModel {
 
 export class NewClassModelDialoueComponet {
     classLoader = false;
-    classListArr: any;
+    eventListArray: any = []
+    eventTypes: any = []
     selectedClass: any;
     filter: any;
+    eventsEmpty: boolean = false
     @Input() deafultClass: any;
     @Output() emitParent = new EventEmitter()
     addLocFilter: any = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
     locFilter: any = {
-        "key": "location._id",
+        "key": "locations._id",
         "value": localStorage.getItem("locationName")
     };
 
-    constructor(public dialogRef: MdDialogRef<NewClassModelDialoueComponet>, public CalenderService: CalenderService) {
+    constructor(public dialogRef: MdDialogRef<NewClassModelDialoueComponet>, public CalenderService: CalenderService, private SettingService: SettingService) {
         let parentData = this.dialogRef._containerInstance.dialogConfig.data;
-        this.selectedClass = parentData.alreadySelectedClass;
-        this.filter = parentData.filter
+        this.selectedClass = parentData.alreadySelectedClass ? parentData.alreadySelectedClass : []
+        this.filter = parentData.filter ? parentData.filter : {
+            filters: {
+                type: "BOTH",
+                valueFilters: [
+                    {
+                        key: "isActive",
+                        value: true
+                    }
+                ],
+                rangeFilter: []
+            }
+        }
     }
 
     closeModel() {
@@ -85,75 +99,60 @@ export class NewClassModelDialoueComponet {
         this.classLoader = true;
         var oneMonthAfter = new Date();
         oneMonthAfter.setMonth(oneMonthAfter.getMonth() + 1);
-
-        // let filter = {
-        //     "searchKey": "",
-        //     "sort": [
-        //         ""
-        //     ],
-        //     "pagination": {
-        //         "page": 0,
-        //         "limit": 0
-        //     },
-        //     "filters": {
-        //         "type": "BOTH",
-        //         "valueFilters": [
-        //             {
-        //                 "key": "type.name",
-        //                 "value": "Class"
-        //             }
-        //         ],
-        //         "rangeFilter": []
-        //     }
-        // };
-        this.filter.filters.rangeFilter = [
-            {
-                key: 'activeDates',
-                value: {
-                    from: moment(new Date()).format('YYYY-MM-DD'),
-                    to: moment(oneMonthAfter).format('YYYY-MM-DD')
+        if (this.filter.filter) {
+            this.filter.filters.rangeFilter = [
+                {
+                    key: 'activeDates',
+                    value: {
+                        from: moment(new Date()).format('YYYY-MM-DD'),
+                        to: moment(oneMonthAfter).format('YYYY-MM-DD')
+                    }
                 }
-            }
-        ];
-        if (this.addLocFilter) {
+            ];
+        }
+
+        if (this.addLocFilter && this.filter.filter) {
             this.filter.filters.valueFilters.push(this.locFilter)
         }
+        this.SettingService.getCalenderSetting().subscribe(
+            data => {
+                this.eventTypes = data.result
+            },
+        )
         this.CalenderService.getCalenderList(this.filter).subscribe(
             data => {
-                this.classListArr = data.result;
+                this.eventListArray = data.result;
                 this.formUiData()
                 this.classLoader = false;
+                if (this.eventListArray.length == 0) {
+                    this.eventsEmpty = true
+                }
             }, err => {
                 this.classLoader = false;
+                this.eventsEmpty = true
             }
         )
 
     }
 
     formUiData() {
+        console.log(this.selectedClass)
         if (this.selectedClass && this.selectedClass.length > 0) {
-            for (let i = 0; i < this.classListArr.length; i++) {
-                if (this.selectedClass.findIndex(t => t._id == this.classListArr[i]._id) > -1) {
-                    this.classListArr[i].status = true;
+            for (let i = 0; i < this.eventListArray.length; i++) {
+                if (this.selectedClass.findIndex(t => t._id == this.eventListArray[i]._id) > -1) {
+                    this.eventListArray[i].status = true;
+                    console.log("True")
                 }
             }
         }
     };
 
-    // setUpData(){
-    //     var dfltIds = _.pluck(this.deafultClass, 'id');
-    //     console.log('dfltIds' , dfltIds);
-    //     this.classListArr.filter(list =>{
-    //         if(dfltIds.indexOf(list.id) == -1){
-    //             list['status'] = false;
-    //         }
-    //         else {
-    //             list['status'] = true;
-    //         }
-    //     });
-
-    //     console.log(this.classListArr);
-    // }
+    getEventsOfType(type) {
+        var events = this.eventListArray.filter(list => {
+            return list.type[0]._id === type.id
+        });
+        return events
+    }
 
     saveFun() {
         this.selectedClass = [];
@@ -161,7 +160,7 @@ export class NewClassModelDialoueComponet {
             selectedClasses: [],
             removedClasses: []
         };
-        this.classListArr.filter(list => {
+        this.eventListArray.filter(list => {
             if (list.status == true) {
                 finalClass.selectedClasses.push(list);
             } else if (list.status == false) {

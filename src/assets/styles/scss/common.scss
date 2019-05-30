@@ -1354,6 +1354,9 @@ a.noHover:hover {
 .clr-ccced0 {
   color: #ccced0 !important;
 }
+.clr-9999ff {
+  color: #9999ff;
+}
 
 
 
@@ -1369,6 +1372,8 @@ a.noHover:hover {
 .clr-000 {
   color: #000000 !important;
 }
+
+
 
 .primaryBg {
   background-color: $primarybg !important;
@@ -2728,4 +2733,13 @@ datatable-body-cell:nth-child(1) > div > md-checkbox.example-margin.bgColor-Dim-
     background-color: #808080 !important;
   
   }
+}
+
+.eventBorder {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.hide {
+  visibility: hidden
 }

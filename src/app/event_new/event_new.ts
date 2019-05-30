@@ -231,6 +231,11 @@ export class Event_newComponent {
                 } else {
                     this.editLoader = false;
                     this.logAmplitudeEvent('ADMIN_NEW_EVENT');
+                    if (localStorage.getItem("TeamToAdd")) {
+                        this.eventData.teams = [JSON.parse(localStorage.getItem('TeamToAdd'))]
+                        localStorage.removeItem("TeamToAdd")
+                    }
+
                     console.log('not param check');
                 }
             },
