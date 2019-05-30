@@ -42,6 +42,7 @@ export class NewTeamComponent {
     //floorListArr = [];
     //floorBol = false;
     teamdata: any;
+    originalTeamData: any
     editOrNew: string = 'new';
     errorMap: any;
     athleteListArr: any = [];
@@ -248,6 +249,7 @@ export class NewTeamComponent {
         this.TeamService.getTeamDetail(id).subscribe(
             data => {
                 this.editOrNew = 'edit';
+                this.originalTeamData = data.result
                 this.teamdata.name = data.result.name;
                 this.teamdata.maxAthelte = data.result.maxAthlets;
                 this.teamdata.maxCoach = data.result.maxCoaches;
@@ -681,6 +683,66 @@ export class NewTeamComponent {
             // this.editLoader = false;
         })
         //this.getTeamDetail(this.param.teamlId)
+    }
+
+    async addToEvents(res) {
+        let filteredClass = res.selectedClasses.filter(class_ => this.rows.findIndex(row => row._id == class_._id) == -1);
+        this.totalCount = this.rows.length;
+        this.drawAgain = false;
+        let requestObject = {
+            "eventId": "",
+            "teamIdsToAdd": [
+            ],
+            "teamIdsToRemove": [
+            ]
+        }
+        var promises = [];
+        for (const _class of filteredClass) {
+            requestObject.eventId = _class._id;
+            requestObject.teamIdsToAdd = [this.param.teamlId];
+            requestObject.teamIdsToRemove = [];
+            promises.push(this.updateEvents(requestObject));
+        }
+        for (const _class of res.removedClasses) {
+            requestObject.eventId = _class._id;
+            requestObject.teamIdsToAdd = [];
+            requestObject.teamIdsToRemove = [this.param.teamlId];
+            promises.push(this.updateEvents(requestObject));
+        }
+        await Promise.all(promises);
+        //this.drawAgain = true
+        var init = {
+            offset: 0
+        };
+        setTimeout(() => {
+            this.getMoreRecords(init)
+        }, 2000);
+        console.log("Added to class(es)");
+    }
+
+    updateEvents(teamObj) {
+        return new Promise((resolve, reject) => {
+            try {
+                this.CalenderService.updateTeam(teamObj).subscribe(
+                    data => {
+                        resolve();
+                        console.log("Teams updated");
+                    }, error => {
+                        resolve(JSON.parse(error._body));
+                        this.editLoader = false;
+                        this.ErrorshowService.showRespMesg(JSON.parse(error._body));
+                    }
+                )
+            }
+            catch (e) {
+                console.log("Team update error " + e);
+            }
+        });
+    }
+
+    createNewEvent() {
+        localStorage.setItem('TeamToAdd', JSON.stringify(this.originalTeamData))
+        this.router.navigate(["/newEvent"]);
     }
 
     validation_saveTeam(vCode) {

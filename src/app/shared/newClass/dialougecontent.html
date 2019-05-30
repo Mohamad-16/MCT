@@ -2,23 +2,31 @@
     <div class="row mlr0 dialouge-header">
         <div class="col-md-12 ptb10">
             <span class="dialouge-title font-w-500">
-                Select Class</span>
+                Select</span>
             <span class="pull-right miconcloseX closeX pos-rel top5 cursorPt" (click)="closeModel()"></span>
         </div>
     </div>
-    <div class="row mlr0 dialouge-body mtb15">
+    <div class="row mlr0 dialouge-body">
         <div class="col-md-12" *ngIf="!classLoader">
             <div class="row height482px over-y custom_scrol">
-                <div class="col-md-4 mb5 pt25" *ngFor="let list of classListArr">
-                    <md-checkbox mdRipple="false" [(ngModel)]="list.status" [disableRipple]="true">
-                        <p class="font-14 mtb5">{{list.tittle}}</p>
-                        <p class="clr-00-Opcty4 font-13 mtb5">
-                            {{list.dates[0].from | date:'dd MMM yyyy'}}{{ "- " }}{{list.dates[0].to | date:'dd MMM yyyy'}}
-                        </p>
-                        <p class="clr-00-Opcty4 font-13 mtb5">
-                            {{list.timeFrom}}{{ "- " }}{{list.timeTo}}
-                        </p>
-                    </md-checkbox>
+                <span class="col-md-12 dialouge-title font-16 ptb15 text-center" *ngIf="eventsEmpty">No
+                    Events</span>
+                <div *ngFor="let eventType of eventTypes">
+                    <span class="col-md-12 dialouge-title font-16 ptb15 "
+                        *ngIf="getEventsOfType(eventType).length > 0">{{eventType.name}}</span>
+                    <div class="col-md-4 ptb5 plr5" *ngFor="let list of getEventsOfType(eventType)">
+                        <div class="mlr10 mtb10 eventBorder pad15">
+                            <md-checkbox mdRipple="false" [(ngModel)]="list.status" [disableRipple]="true">
+                                <p class="font-14 mtb5 clr-9999ff">{{list.tittle}}</p>
+                                <p class="clr-00-Opcty5 font-13 mtb5">
+                                    {{list.dates[0].from | date:'dd MMM yyyy'}}{{ "- " }}{{list.dates[0].to | date:'dd MMM yyyy'}}
+                                </p>
+                                <p class="clr-00-Opcty5 font-13 mtb5">
+                                    {{list.timeFrom}}{{ "- " }}{{list.timeTo}}
+                                </p>
+                            </md-checkbox>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
