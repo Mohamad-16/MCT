@@ -349,6 +349,11 @@ export class SettingComponent {
                         //width: 100
                     },
                     {
+                        label: 'Viewed By',
+                        key: 'isStaffOnly',
+                        dynamicClass: 'text-center'
+                    },
+                    {
                         label: 'Action',
                         key: 'deleteAction',
                         id: '_id',
@@ -384,6 +389,11 @@ export class SettingComponent {
                         key: 'linkAddress',
                         width: 400
                         // width: 450
+                    },
+                    {
+                        label: 'Viewed By',
+                        key: 'isStaffOnly',
+                        dynamicClass: 'text-center'
                     },
                     {
                         label: 'Action',
@@ -426,6 +436,11 @@ export class SettingComponent {
                         label: 'Uploaded On',
                         key: 'createdAt',
                         //width: 100
+                    },
+                    {
+                        label: 'Viewed By',
+                        key: 'isStaffOnly',
+                        dynamicClass: 'text-center'
                     },
                     {
                         label: 'Action',
@@ -480,7 +495,8 @@ export class SettingComponent {
         this.document_datas = {
             fileName: '',
             cDate: new Date(),
-            isShared: true
+            isShared: true,
+            isStaffOnly: false
         }
         this.link_datas = {
             title: '',
@@ -1239,7 +1255,8 @@ export class SettingComponent {
                     cDate: new Date(),
                     isShared: true,
                     id: obj.id,
-                    setindex: obj.setindex
+                    setindex: obj.setindex,
+                    isStaffOnly: false
                 }
             }
             else {
@@ -1248,7 +1265,8 @@ export class SettingComponent {
                     cDate: new Date(obj.cDate),
                     isShared: obj.isShared,
                     id: obj._id,
-                    setindex: obj.setindex
+                    setindex: obj.setindex,
+                    isStaffOnly: obj.isStaffOnly
                 }
             }
         }
@@ -1260,7 +1278,8 @@ export class SettingComponent {
                     cDate: new Date(),
                     isShared: true,
                     id: obj.id,
-                    setindex: obj.setindex
+                    setindex: obj.setindex,
+                    isStaffOnly: false
                 }
             }
             else {
@@ -1269,7 +1288,8 @@ export class SettingComponent {
                     cDate: new Date(obj.cDate),
                     isShared: obj.isShared,
                     id: obj._id,
-                    setindex: obj.setindex
+                    setindex: obj.setindex,
+                    isStaffOnly: obj.isStaffOnly
                 }
             }
             console.log('this.music_datas', this.music_datas);
@@ -1282,7 +1302,8 @@ export class SettingComponent {
                     yourLink: '',
                     isShared: true,
                     id: '',
-                    setindex: ''
+                    setindex: '',
+                    isStaffOnly: false
                 }
             }
             else {
@@ -1293,7 +1314,8 @@ export class SettingComponent {
                     sharedStatus: obj.isShared,
                     id: obj._id,
                     setindex: obj.setindex,
-                    isShared: obj.isShared
+                    isShared: obj.isShared,
+                    isStaffOnly: obj.isStaffOnly
                 }
             }
 
@@ -1524,7 +1546,8 @@ export class SettingComponent {
                 reqDoc.push({
                     "fileName": document.fileName,
                     "s3DocumentId": fileKey,
-                    "isShared": document.sharedStatus
+                    "isShared": document.sharedStatus,
+                    "isStaffOnly": this.document_datas.isStaffOnly
                 });
             }
 
@@ -1574,6 +1597,7 @@ export class SettingComponent {
             for (var music of this.rowList_musicDoc) {
                 music['s3DocumentId'] = await this.uploadFile(music.fileEvent);
                 music['isShared'] = music.sharedStatus;
+                music['isStaffOnly'] = this.music_datas.isStaffOnly
             }
 
             let req = {
@@ -1768,7 +1792,6 @@ export class SettingComponent {
         console.log('this.cIndex', this.cIndex, typeof this.cIndex);
         if (typeof this.cIndex == 'string') {
             this.uploadingDoc = true;
-            this.link_datas;
             this.link_datas.isShared = true;
             this.link_datas.linkAddress = this.link_datas.yourLink ? this.link_datas.yourLink : '';
             this.logAmplitudeEvent('ADMIN_SETTINGS_LINK_CREATE')

@@ -192,6 +192,11 @@
                                         <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Delete</button>
                                     </confirmDelete>
                                 </li> -->
+                                    <li class="plr10">
+                                        <md-checkbox [(ngModel)]="document_datas.isStaffOnly">Staff
+                                            only
+                                        </md-checkbox>
+                                    </li>
                                     <li>
                                         <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25"
                                             (click)="cancelfun(); closeRightNav()">Cancel</button>
@@ -288,6 +293,11 @@
                                         <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Delete</button>
                                     </confirmDelete>
                                 </li> -->
+                                    <li class="plr10">
+                                        <md-checkbox [(ngModel)]="music_datas.isStaffOnly">Staff
+                                            only
+                                        </md-checkbox>
+                                    </li>
                                     <li>
                                         <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25"
                                             (click)="cancelfun(); closeRightNav()">Cancel</button>
@@ -361,7 +371,12 @@
                                     <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Delete</button>
                                 </confirmDelete>
                             </li> -->
-                                <li class="btn-button-margin">
+                                <li class="plr10">
+                                    <md-checkbox [(ngModel)]="link_datas.isStaffOnly">Staff
+                                        only
+                                    </md-checkbox>
+                                </li>
+                                <li>
                                     <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25 "
                                         (click)="cancelfun(); closeRightNav()">Cancel</button>
                                 </li>
@@ -627,7 +642,7 @@
                                 </div>
                             </ng-template>
                             <ng-template let-row="row" let-i="index" let-value="value" ngx-datatable-cell-template
-                                *ngIf="list?.key != 'deleteAction' && list?.key != 'sharedStatus' && list?.key != 'cDate'">
+                                *ngIf="list?.key != 'deleteAction' && list?.key != 'isStaffOnly' && list?.key != 'sharedStatus' && list?.key != 'cDate'">
                                 <div *ngIf="selectedTabIndx == '0'">
                                     <span
                                         *ngIf="list.key != 'id' &&  list.key !='_id' && list.key!='createdAt' && list.key != 'isActive'">{{row[list.key]}}</span>
@@ -779,7 +794,7 @@
                             </ng-template>
 
                             <ng-template let-row="row" let-i="index" let-value="value" ngx-datatable-cell-template
-                                *ngIf="list?.key != 'deleteAction' && list?.key != 'sharedStatus' && list?.key != 'cDate'">
+                                *ngIf="list?.key != 'deleteAction' && list?.key != 'isStaffOnly' && list?.key != 'sharedStatus' && list?.key != 'cDate'">
                                 <div *ngIf="selectedTabIndx == '3' || selectedTabIndx == '5'">
                                     <span
                                         *ngIf="list.key != 'id' &&  list.key !='_id' && list.key != 'createdAt'">{{row[list.key]}}</span>
@@ -826,6 +841,14 @@
                                     </span>
                                     <span *ngIf="!row[list.key]">
                                         Private
+                                    </span>
+                                </div>
+                            </ng-template>
+                            <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                                *ngIf="list?.key == 'isStaffOnly'" style="float: right">
+                                <div class="txtCenter">
+                                    <span>
+                                        {{row.isStaffOnly ? "Staff Only" : "All"}}
                                     </span>
                                 </div>
                             </ng-template>
