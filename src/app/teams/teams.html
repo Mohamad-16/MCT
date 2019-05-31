@@ -11,8 +11,9 @@
                             <!--(click)="newTeam()"-->
                             <button class="exportBtn" [routerLink]="['/newTeam']">+ New Team</button>
                         </div>
+                        <!--Do not remove the class 'btn-copy-email' in the below button, it is used for copying to clipboard-->
                         <div class="col-xs-3 mt15" *ngIf="selected.length > 0">
-                            <button class="exportBtn" (click)="copyEmailId()">Copy Team Emails</button>
+                            <button class="exportBtn btn-copy-email" (click)="copyEmailId()">Copy Team Emails</button>
                         </div>
                         <div class="col-xs-2 mt15">
                             <!--<button class="exportBtn" (click)="exportTeams()">Export</button>-->

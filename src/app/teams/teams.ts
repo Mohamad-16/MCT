@@ -12,6 +12,7 @@ import { Observable } from 'rxjs';
 import { Http } from '@angular/http';
 import { ErrorshowService } from '../services/error_show.service';
 import { ToastsManager } from 'ng2-toastr';
+import * as ClipboardJS from 'clipboard'
 import 'rxjs/Rx';
 @Component({
     selector: 'team',
@@ -182,8 +183,45 @@ export class TeamComponent {
 
 
     copyEmailId() {
-        this.snackBar.open(MESSAGES.msg["copyMailIds"], '', {
-            duration: 3000
+        this.configureClipboard(this.selected)
+    }
+
+    configureClipboard(selectedTeams) {
+        var clipboard = new ClipboardJS('.btn-copy-email', {
+            text: (trigger) => {
+                var users = []
+
+                selectedTeams.forEach(team => {
+                    users = users.concat(team.athlets.concat(team.coaches))
+                });
+
+                return users.filter((user) => {
+                    return user.email || user.parents.length > 0
+                }).map((user) => {
+                    return user.email ? user.email : user.parents.map((parent) => { return parent.email }).filter(onlyUnique).join(", ")
+                }).filter(onlyUnique).join(", ")
+            }
+        });
+
+        function onlyUnique(value, index, self) {
+            return self.indexOf(value) === index;
+        }
+
+        clipboard.on('success', (e) => {
+            console.info('Action:', e.action);
+            console.info('Text:', e.text);
+            console.info('Trigger:', e.trigger);
+            this.snackBar.open('Team Email IDs copied to clipboard', '', {
+                duration: 3000
+            });
+            e.clearSelection();
+            clipboard.destroy()
+        });
+
+        clipboard.on('error', (e) => {
+            console.error('Action:', e.action);
+            console.error('Trigger:', e.trigger);
+            clipboard.destroy()
         });
     }
 

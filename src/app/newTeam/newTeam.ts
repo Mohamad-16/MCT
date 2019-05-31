@@ -12,6 +12,8 @@ import * as $ from 'jquery';
 import * as _ from 'underscore';
 import { Location } from '@angular/common';
 import { CalenderService } from '../services/calenderService';
+import * as ClipboardJS from 'clipboard'
+import { from } from 'rxjs/observable/from';
 
 @Component({
     //changeDetection: ChangeDetectionStrategy.OnPush,
@@ -244,6 +246,33 @@ export class NewTeamComponent {
             cb([])
         }
     };
+
+    getName(obj) {
+
+        if (obj.athlete) {
+            let tempobj = obj.athlete[0];
+            if (tempobj) {
+                return tempobj.firstName + ' ' + tempobj.lastName;
+            } else {
+                return '';
+            }
+        }
+        else if (obj.athleteId) {
+            let tempobj = obj.athleteId[0];
+            if (tempobj) {
+                return tempobj.firstName + ' ' + tempobj.lastName;
+            } else {
+                return '';
+            }
+        }
+        else if (obj.firstName && obj.lastName) {
+            return obj.firstName + ' ' + obj.lastName;
+        }
+        else {
+            return '';
+        }
+    }
+
     getTeamDetail(id) {
         this.editLoader = true
         this.TeamService.getTeamDetail(id).subscribe(
@@ -264,7 +293,6 @@ export class NewTeamComponent {
                     this.configureStaffOnly()
                 }
                 this.athleteDetailTabChange()
-
             },
             err => {
                 this.editLoader = false
@@ -272,6 +300,45 @@ export class NewTeamComponent {
                 // this.ErrorshowService.Showerror(showerror); 
             }
         )
+    }
+
+    copyEmailId() {
+        this.configureClipboard()
+    }
+
+    configureClipboard() {
+        var clipboard = new ClipboardJS('.btn-copy-email', {
+            text: (trigger) => {
+                var users = this.originalTeamData.athlets.concat(this.originalTeamData.coaches)
+
+                return users.filter((user) => {
+                    return user.email || user.parents.length > 0
+                }).map((user) => {
+                    return user.email ? user.email : user.parents.map((parent) => { return parent.email }).filter(onlyUnique).join(", ")
+                }).filter(onlyUnique).join(", ")
+            }
+        });
+
+        function onlyUnique(value, index, self) {
+            return self.indexOf(value) === index;
+        }
+
+        clipboard.on('success', (e) => {
+            console.info('Action:', e.action);
+            console.info('Text:', e.text);
+            console.info('Trigger:', e.trigger);
+            this.snackBar.open('Team Email IDs copied to clipboard', '', {
+                duration: 3000
+            });
+            e.clearSelection();
+            clipboard.destroy()
+        });
+
+        clipboard.on('error', (e) => {
+            console.error('Action:', e.action);
+            console.error('Trigger:', e.trigger);
+            clipboard.destroy()
+        });
     }
     updateTeam() {
         this.editLoader = true;
@@ -458,11 +525,7 @@ export class NewTeamComponent {
     //     }
     // }
 
-    copyEmailId() {
-        this.snackBar.open(MESSAGES.msg["copyMailIds"], '', {
-            duration: 3000
-        });
-    }
+
 
 
     addNewAthlete(res) {

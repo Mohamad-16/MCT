@@ -151,10 +151,10 @@ export class AddAthleteModelDialoueComponet {
         return this.athleteLists.filter((user: any) => (user.firstName + user.lastName).toLowerCase().indexOf(name.toLowerCase()) > -1);
     }
     displayFn(user): string {
-        if (user && !user.firstName) {
+        if (user && !user.firstName && !user.lastName) {
             return '';
         }
-        return user ? user.firstName : user;
+        return user ? user.firstName + user.lastName : user;
     }
 
     onSelectAutocomplete(obj) {
@@ -201,6 +201,32 @@ export class AddAthleteModelDialoueComponet {
 
         //this.showLoader = false;
         //this.records = this.records.concat(this.selectedAthletes);
+    }
+
+    getName(obj) {
+
+        if (obj.athlete) {
+            let tempobj = obj.athlete[0];
+            if (tempobj) {
+                return tempobj.firstName + ' ' + tempobj.lastName;
+            } else {
+                return '';
+            }
+        }
+        else if (obj.athleteId) {
+            let tempobj = obj.athleteId[0];
+            if (tempobj) {
+                return tempobj.firstName + ' ' + tempobj.lastName;
+            } else {
+                return '';
+            }
+        }
+        else if (obj.firstName && obj.lastName) {
+            return obj.firstName + ' ' + obj.lastName;
+        }
+        else {
+            return '';
+        }
     }
 
     cancel() {

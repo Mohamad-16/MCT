@@ -36,13 +36,13 @@
                         <label>Athlete Name</label>
                         <i class="fa fa-caret-down pos-absolute top-30px rit-30px pointerNone" aria-hidden="true"></i>
                         <md-input-container>
-                            <input type="text" mdInput [formControl]="myControl" [(ngModel)]="test" [mdAutocomplete]="auto"
-                                class="form-control" id="athletInput">
+                            <input type="text" mdInput [formControl]="myControl" [(ngModel)]="test"
+                                [mdAutocomplete]="auto" class="form-control" id="athletInput">
                         </md-input-container>
                         <md-autocomplete #auto="mdAutocomplete" [displayWith]="displayFn">
                             <md-option *ngFor="let option of filteredOptions | async" [value]="option"
                                 (onSelectionChange)="onSelectAutocomplete(option)">
-                                {{ option.firstName }} ( {{option._id}} )
+                                {{ option.firstName + ' ' + option.lastName }}
                             </md-option>
                         </md-autocomplete>
                     </div>
@@ -70,9 +70,10 @@
                         <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
                             *ngIf="list?.key != 'deleteAction'">
                             <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
-                                <span *ngIf="list.key != 'id'">{{row[list.key]}}</span>
+                                <span *ngIf="list.key != 'id' && list.key != 'firstName'">{{row[list.key]}}</span>
                                 <span *ngIf="list.key == 'id'" class="link-click"
                                     (click)="viewDetail(row)">{{row[list.key]}}</span>
+                                <span *ngIf="list.key == 'firstName'">{{getName(row)}}</span>
                             </div>
                         </ng-template>
 

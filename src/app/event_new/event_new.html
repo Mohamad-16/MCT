@@ -28,21 +28,16 @@
                         </li>
                         <li class="plr15" *ngIf="!isCancelled">
                             <!--<button class="btn ptb5 brdr-rds-8 font-13 bg-fff-9">SAVE AS DRAFT</button>-->
-                            <confirmBack *ngIf="!param" (emitFun)="eventDraft()" [valueShowData]="'1'">
-                                <span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9"
-                                    *ngIf="!param">Save as Draft</span>
-                            </confirmBack>
-                            <confirmBack *ngIf="param" (emitFun)="eventSave()" [valueShowData]="'1'">
-                                <span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9"
-                                    *ngIf="param">UPDATE</span>
-                            </confirmBack>
+                            <span (click)="saveAsDraft()"
+                                class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9"
+                                *ngIf="!param">Save as Draft</span>
+                            <span (click)="updateEventDetails()"
+                                class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9"
+                                *ngIf="param">UPDATE</span>
                         </li>
                         <li *ngIf="!isCancelled && !eventData.publishFlag">
-                            <!--<button class="btn ptb5 brdr-rds-8 font-13 clr-fff">PUBLISH</button>-->
-                            <confirmBack (emitFun)="eventPublisg()" [valueShowData]="'2'"><span
-                                    class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt">PUBLISH</span>
-                            </confirmBack>
-                            <!--<span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt" (click)="eventPublisg()">PUBLISH</span>-->
+                            <span (click)="publishEvent()"
+                                class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt">Publish</span>
                         </li>
                     </ul>
                 </div>
@@ -88,8 +83,8 @@
                         <div class="col-md-12">
                             <div class="form-group">
                                 <label>Title</label>
-                                <input type="text" class="form-control" placeholder="Untitled Event" maxlength="30"
-                                    [(ngModel)]="eventData.title" (change)="onChangeValue()" />
+                                <input #EventTitle type="text" class="form-control" placeholder="Untitled Event"
+                                    maxlength="30" [(ngModel)]="eventData.title" (change)="onChangeValue()" />
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('titleError')!=null">{{errorMap.get('titleError')}}</span>
                             </div>
@@ -97,7 +92,7 @@
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label class="cus-label">Type</label>
-                                <select class="form-control" [(ngModel)]="eventData.type"
+                                <select #EventType class="form-control" [(ngModel)]="eventData.type"
                                     (change)="onChangeValue();onTypeValue($event.target.value,'type')"
                                     [disabled]="param">
                                     <option *ngFor="let subObj of subTypes, let i = index" [value]="subObj.id">
@@ -120,7 +115,7 @@
                         <div class="col-md-4" *ngIf="!selectedCapacityis">
                             <div class="form-group">
                                 <label>Capacity</label>
-                                <input type="number" [(ngModel)]="eventData.capacity"
+                                <input #EventCapacity type="number" [(ngModel)]="eventData.capacity"
                                     class="form-control dark_input width50" (change)="onChangeValue()" />
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('capacityError')!=null">{{errorMap.get('capacityError')}}</span>
@@ -224,7 +219,7 @@
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-md-12 pt15">
+                        <div #EventLocation class="col-md-12 pt15">
                             <p class="bar-before000">Location</p>
                             <div class="locationList" [ngClass]="param ? 'pointerNone' : 'cursorPt'">
                                 <ul class="li-inline font-13 font-w-300 plr0 daysLi">
@@ -253,14 +248,14 @@
                         <div class="col-md-12 pt15" *ngIf="selectedTypeis">
                             <label class="font-13 clr-00-Opcty54">Address</label>
                             <div>
-                                <input type="text" #addressText [(ngModel)]="eventData.venue.addr"
+                                <input #EventAddress type="text" #addressText [(ngModel)]="eventData.venue.addr"
                                     class="form-control dark_input" />
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('addressError')!=null">{{errorMap.get('addressError')}}</span>
                             </div>
 
                         </div>
-                        <div class="col-md-12 mt25" *ngIf="selectedTypeis">
+                        <div #EventMap class="col-md-12 mt25" *ngIf="selectedTypeis">
                             <p class="bar-before000">Mark the location in Map</p>
                             <span class="text-danger"
                                 *ngIf="errorMap.get('mapError')!=null">{{errorMap.get('mapError')}}</span>
@@ -275,13 +270,15 @@
                         </div>
                         <div class="col-md-12 pt15">
                             <label class="font-13 clr-00-Opcty54">Description</label>
-                            <textarea class="form-control height-90" [(ngModel)]="eventData.description"></textarea>
+                            <textarea #EventDescription class="form-control height-90"
+                                [(ngModel)]="eventData.description"></textarea>
                             <span class="text-danger"
                                 *ngIf="errorMap.get('descriptionError')!=null">{{errorMap.get('descriptionError')}}</span>
                         </div>
                         <div class="col-md-12 pt15">
                             <label class="font-13 clr-00-Opcty54">What to wear?</label>
-                            <textarea class="form-control height-90" [(ngModel)]="eventData.toWear"></textarea>
+                            <textarea #EventWear class="form-control height-90"
+                                [(ngModel)]="eventData.toWear"></textarea>
                             <span class="text-danger"
                                 *ngIf="errorMap.get('wearError')!=null">{{errorMap.get('wearError')}}</span>
                         </div>
@@ -503,5 +500,8 @@
     <addAthlete [selectedAthletes]="eventData.athletes" [selectedLocation]="locationIds"
         (emitfun)="addNewAthlete($event,res)"></addAthlete>
     <addCoach (emitfun)="addNewCoach($event,res)" [selectedLocation]="locationIds"></addCoach>
+    <confirmBack #EventPublish (emitFun)="finalSave()" [valueShowData]="'2'"></confirmBack>
+    <confirmBack #EventSaveAsDraft (emitFun)="finalSave()" [valueShowData]="'1'"></confirmBack>
+    <confirmBack #EventUpdate (emitFun)="finalSave()" [valueShowData]="'1'"></confirmBack>
     <div class="row">&nbsp;</div>
 </div>
