@@ -85,7 +85,7 @@ export class CustomOption extends ToastOptions {
     MdCheckboxModule,
     CoreModule.forRoot(),
     CalendarModule.forRoot(),
-    ToastModule.forRoot(),
+    ToastModule.forRoot()
     // AngularFireModule.initializeApp(environment.firebase),
     // AngularFireMessagingModule
   ],
