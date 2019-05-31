@@ -148,7 +148,10 @@ export class AddCoachModelDialoueComponet {
     }
 
     displayFn(user): string {
-        return user ? user.firstName : user;
+        if (user && !user.firstName && !user.lastName) {
+            return '';
+        }
+        return user ? user.firstName + user.lastName : user;
     }
 
     onSelectAutocomplete(obj) {
@@ -189,6 +192,32 @@ export class AddCoachModelDialoueComponet {
         this.getMoreRecords({ offset: this.currentPage });
         this.getCoachList();
         this.errorMap = new MapService();
+    }
+
+    getName(obj) {
+
+        if (obj.athlete) {
+            let tempobj = obj.athlete[0];
+            if (tempobj) {
+                return tempobj.firstName + ' ' + tempobj.lastName;
+            } else {
+                return '';
+            }
+        }
+        else if (obj.athleteId) {
+            let tempobj = obj.athleteId[0];
+            if (tempobj) {
+                return tempobj.firstName + ' ' + tempobj.lastName;
+            } else {
+                return '';
+            }
+        }
+        else if (obj.firstName && obj.lastName) {
+            return obj.firstName + ' ' + obj.lastName;
+        }
+        else {
+            return '';
+        }
     }
 
     cancel() {

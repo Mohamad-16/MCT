@@ -16,7 +16,7 @@
                         <!--Do not remove the class 'btn-copy-email' in the below button, it is used for copying to clipboard-->
                         <li class="dis-inline-blk pr15"><button
                                 class=" font-13 plr40 ptb5 clr-fff brdr-0 brdr-rds-15 btn-approve btn-copy-email"
-                                *ngIf="param.teamlId">Copy Team Emails</button></li>
+                                (click)="copyEmailId()" *ngIf="param.teamlId">Copy Team Emails</button></li>
                         <li class="dis-inline-blk pr15" *ngIf="editOrNew=='edit'">
                             <confirmDelete (emitFun)="deleteTeam($event, res)">
                                 <button
@@ -169,7 +169,7 @@
                         [headerClass]="setDynamicClass(list.dynamicClass)">
 
                         <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                            *ngIf="list?.key != 'deleteAction' && list?.key != 'from' && list?.key != 'to'">
+                            *ngIf="list?.key != 'deleteAction' && list?.key != 'from' && list?.key != 'to' && list?.key !='firstName'">
                             <div>
                                 <span>{{row[list.key]}}</span>
                                 <!-- <span *ngIf="list.key == 'id'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>-->
@@ -181,6 +181,9 @@
                             <div>
                                 <span *ngIf="list?.key =='from' || list?.key=='to' || list?.key=='date'">
                                     {{row[list.key] | date: 'dd MMM y' }}
+                                </span>
+                                <span *ngIf="list?.key =='firstName'">
+                                    {{getName(row)}}
                                 </span>
                             </div>
                         </ng-template>

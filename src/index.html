@@ -136,9 +136,22 @@
       top: 50%;
       left: 50%;
       z-index: 1;
-      height: 200px;
-      width: 200px;
+      height: 100px;
+      width: 100px;
       transform: translate(-50%, -50%);
+    }
+
+    .starLoader {
+      display: block;
+      margin: 0px;
+      padding: 0px;
+      width: 100px;
+      height: 100px;
+      -webkit-animation: rotation 1.5s infinite linear;
+      -moz-animation: rotation 1.5s infinite linear;
+      -ms-animation: rotation 1.5s infinite linear;
+      -o-animation: rotation 1.5s infinite linear;
+      animation: rotation 1.5s infinite linear;
     }
   </style>
 </head>
@@ -147,9 +160,12 @@
   <app-root>
 
     <div class="spinner">
-      <img src="../../../assets/images/loader-cheer.gif" height="175px">
-      <h5>Please Wait...</h5>
+      <!-- <img src="../../../assets/images/loader-cheer.gif" height="175px"> -->
+      <img class="starLoader" src="../../assets/images/star.png" />
+      <!-- <h5>Please Wait...</h5> -->
     </div>
+
+
 
 </body>
 

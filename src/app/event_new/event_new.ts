@@ -34,6 +34,14 @@ import { Subscription } from 'rxjs';
 export class Event_newComponent {
     @ViewChild('gmap') gmapElement: any;
     @ViewChild('addressText') addressText: ElementRef;
+    @ViewChild('EventTitle') eventTitle: ElementRef;
+    @ViewChild('EventType') eventType: ElementRef;
+    @ViewChild('EventCapacity') eventCapacity: ElementRef;
+    @ViewChild('EventLocation') eventLocation: ElementRef;
+    @ViewChild('EventAddress') eventAddress: ElementRef;
+    @ViewChild('EventMap') eventMap: ElementRef;
+    @ViewChild('EventDescription') eventDescription: ElementRef;
+    @ViewChild('EventWear') eventWear: ElementRef;
     map: google.maps.Map;
     marker: google.maps.Marker
     geocoder: google.maps.Geocoder
@@ -261,7 +269,6 @@ export class Event_newComponent {
         $("html, body").animate({
             scrollTop: 0
         }, 600);
-
     }
 
     // For getting current location
@@ -336,13 +343,11 @@ export class Event_newComponent {
     }
 
     ngOnInit() {
-
         setTimeout(() => {
             $('.mat-list-item').removeClass('open');  // remoce active class
             $('.Calendar_state').addClass('open');// add open class
         }, 1000)
         this.errorMap = new MapService();
-
         this.list_day = [
             { day: 'Sun', value: 'SUN', active: true }, { day: 'Mon', value: 'MON', active: true }, { day: 'Tue', value: 'TUE', active: true },
             { day: 'Wed', value: 'WED', active: true }, { day: 'Thu', value: 'THU', active: true }, { day: 'Fri', value: 'FRI', active: true },
@@ -353,7 +358,6 @@ export class Event_newComponent {
 
 
         this.myaccord_status = [false, false, false, false];
-
     }
     /*  modified Hareesh */
     showPicker = false;
@@ -783,39 +787,77 @@ export class Event_newComponent {
 
         this.errorMap = new MapService()
 
-        if (!this.eventData.type || this.eventData.type == "") {
-            this.errorMap.put("typeError", "Please select the type of event.")
-        }
+        var targetElement: any
+
         if (!this.eventData.title || this.eventData.title == "") {
             this.errorMap.put("titleError", "Please enter the event title.")
+            if (!targetElement) {
+                targetElement = this.eventTitle.nativeElement
+                targetElement.focus()
+            }
         }
         else if (this.eventData.title.length < 3) {
             this.errorMap.put("titleError", "Title must contain atleast 3 characters")
+            if (!targetElement) {
+                targetElement = this.eventTitle.nativeElement
+                targetElement.focus()
+            }
         }
-        if (this.locationIds.length == 0) {
-            //this.locationError = true;
-            this.errorMap.put("locationError", "Please select atleast one location.")
-        }
-        if (this.checkAddress()) {
-            //this.addressError = true
-            this.errorMap.put("addressError", "Please enter the address.")
-        }
-        if (this.checkMap()) {
-            this.errorMap.put("mapError", "Please mark the location in map")
+        if (!this.eventData.type || this.eventData.type == "") {
+            this.errorMap.put("typeError", "Please select the type of event.")
+            if (!targetElement) {
+                targetElement = this.eventType.nativeElement
+                targetElement.focus()
+            }
         }
         if (!this.selectedCapacityis && this.checkCapacity()) {
             //this.capacityError = true;
             this.errorMap.put("capacityError", "Please enter the capacity.")
+            if (!targetElement) {
+                targetElement = this.eventCapacity.nativeElement
+                targetElement.focus()
+            }
         }
+        if (this.locationIds.length == 0) {
+            //this.locationError = true;
+            this.errorMap.put("locationError", "Please select atleast one location.")
+            if (!targetElement) {
+                targetElement = this.eventLocation.nativeElement
+            }
+        }
+        if (this.checkAddress()) {
+            //this.addressError = true
+            this.errorMap.put("addressError", "Please enter the address.")
+            if (!targetElement) {
+                targetElement = this.eventAddress.nativeElement
+                targetElement.focus()
+            }
+        }
+        if (this.checkMap()) {
+            this.errorMap.put("mapError", "Please mark the location in map")
+            if (!targetElement) {
+                targetElement = this.eventMap.nativeElement
+            }
+        }
+
         if (this.eventData.description == "" && this.publish) {
             this.errorMap.put("descriptionError", "Please enter the event description.")
+            if (!targetElement) {
+                targetElement = this.eventDescription.nativeElement
+                targetElement.focus()
+            }
         }
         if (this.eventData.toWear == "" && this.publish) {
             this.errorMap.put("wearError", "Please enter What to wear.")
+            if (!targetElement) {
+                targetElement = this.eventWear.nativeElement
+                targetElement.focus()
+            }
         }
         if (this.errorMap.isEmpty()) {
             return true;
         } else {
+            targetElement.scrollIntoView({ behavior: "smooth", block: 'center' })
             return false;
         }
     }

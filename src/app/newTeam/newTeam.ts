@@ -246,6 +246,33 @@ export class NewTeamComponent {
             cb([])
         }
     };
+
+    getName(obj) {
+
+        if (obj.athlete) {
+            let tempobj = obj.athlete[0];
+            if (tempobj) {
+                return tempobj.firstName + ' ' + tempobj.lastName;
+            } else {
+                return '';
+            }
+        }
+        else if (obj.athleteId) {
+            let tempobj = obj.athleteId[0];
+            if (tempobj) {
+                return tempobj.firstName + ' ' + tempobj.lastName;
+            } else {
+                return '';
+            }
+        }
+        else if (obj.firstName && obj.lastName) {
+            return obj.firstName + ' ' + obj.lastName;
+        }
+        else {
+            return '';
+        }
+    }
+
     getTeamDetail(id) {
         this.editLoader = true
         this.TeamService.getTeamDetail(id).subscribe(
@@ -266,7 +293,6 @@ export class NewTeamComponent {
                     this.configureStaffOnly()
                 }
                 this.athleteDetailTabChange()
-                this.configureClipboard()
             },
             err => {
                 this.editLoader = false
@@ -276,17 +302,26 @@ export class NewTeamComponent {
         )
     }
 
+    copyEmailId() {
+        this.configureClipboard()
+    }
+
     configureClipboard() {
         var clipboard = new ClipboardJS('.btn-copy-email', {
             text: (trigger) => {
                 var users = this.originalTeamData.athlets.concat(this.originalTeamData.coaches)
+
                 return users.filter((user) => {
-                    return user.email
+                    return user.email || user.parents.length > 0
                 }).map((user) => {
-                    return user.email
-                }).join(", ")
+                    return user.email ? user.email : user.parents.map((parent) => { return parent.email }).filter(onlyUnique).join(", ")
+                }).filter(onlyUnique).join(", ")
             }
         });
+
+        function onlyUnique(value, index, self) {
+            return self.indexOf(value) === index;
+        }
 
         clipboard.on('success', (e) => {
             console.info('Action:', e.action);
@@ -296,11 +331,13 @@ export class NewTeamComponent {
                 duration: 3000
             });
             e.clearSelection();
+            clipboard.destroy()
         });
 
         clipboard.on('error', (e) => {
             console.error('Action:', e.action);
             console.error('Trigger:', e.trigger);
+            clipboard.destroy()
         });
     }
     updateTeam() {
