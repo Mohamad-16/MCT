@@ -9,6 +9,7 @@ import { REGEX } from "../services/regx.service";
 import { MESSAGES } from "../services/messages/messages.services";
 import { MapService } from '../services/errMapServices/errMapService';
 import * as _ from 'underscore';
+import { ConfirmBackModel } from '../shared/dialouges/newEventConfirmBack/confirmBackDialogue';
 import { NewTeamModel } from '../shared/newTeam/newTeamDialouge';
 import { NewlocationModel } from '../shared/dialouges/new_location/newLocationDialogue';
 import { AddAthleteModel } from '../shared/addAthlete/addAthleteDialouge';
@@ -105,6 +106,10 @@ export class Event_newComponent {
     @ViewChild(NewlocationModel) newLocationModel: NewlocationModel;
     @ViewChild(AddAthleteModel) newAthleteModel: AddAthleteModel;
     @ViewChild(AddCoachModel) newCoachModel: AddCoachModel;
+    @ViewChild("EventPublish") eventPublishConfirmModel: ConfirmBackModel;
+    @ViewChild("EventSaveAsDraft") eventSaveAsDraftConfirmModel: ConfirmBackModel;
+    @ViewChild("EventUpdate") eventUpdateConfirmModel: ConfirmBackModel;
+
     constructor(
         public toastr: ToastsManager,
         public ErrorshowService: ErrorshowService,
@@ -722,32 +727,32 @@ export class Event_newComponent {
         }
     }
 
-    eventDraft(res) {
+    saveAsDraft() {
         this.publish = false;
-        this.finalSave();
+        if (this.validationOnSave()) {
+            this.eventSaveAsDraftConfirmModel.openExportModel()
+        }
     }
 
-    eventSave(res) {
-        this.finalSave();
-    }
-
-    eventPublisg(res) {
+    publishEvent() {
         this.publish = true;
         this.canPublish = true;
-        // this.snackBar.open(MESSAGES.msg["event_publish"],'', {
-        //     duration: 1500
-        // });
-        // this.eventBack(res);
-        this.finalSave();
+        if (this.validationOnSave()) {
+            this.eventPublishConfirmModel.openExportModel()
+        }
     }
-    // finalSave() {
-    //     console.log('athlets data',this.eventData.athletes);
-    //     console.log('stafflist ',this.eventData.staffs);
-    //     console.log('teaams',this.eventData.teams);
-    //     console.log('remove athlets',this.tempRemoveAthl);
-    //     console.log('remove staffs',this.tempREmoveStaf);
-    //     console.log('remove teams',this.tempRemoveteam);
-    // }
+
+    updateEventDetails() {
+        if (this.eventData.publishFlag) {
+            this.publish = true;
+        }
+        if (this.validationOnSave()) {
+            this.eventUpdateConfirmModel.openExportModel()
+        }
+    }
+
+
+
     checkAddress() {
         if (this.selectedTypeis) {
             if (this.eventData.venue.addr == "" || this.eventData.venue.addr == undefined) {
@@ -1298,7 +1303,7 @@ export class Event_newComponent {
         this.subTypesValue = object['subCategories'];
     }
     onChangeValue(): void {
-        this.publish = true;
+        //this.publish = true;
     }
     selectDateFrom(event, i) {
 

@@ -28,21 +28,16 @@
                         </li>
                         <li class="plr15" *ngIf="!isCancelled">
                             <!--<button class="btn ptb5 brdr-rds-8 font-13 bg-fff-9">SAVE AS DRAFT</button>-->
-                            <confirmBack *ngIf="!param" (emitFun)="eventDraft()" [valueShowData]="'1'">
-                                <span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9"
-                                    *ngIf="!param">Save as Draft</span>
-                            </confirmBack>
-                            <confirmBack *ngIf="param" (emitFun)="eventSave()" [valueShowData]="'1'">
-                                <span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9"
-                                    *ngIf="param">UPDATE</span>
-                            </confirmBack>
+                            <span (click)="saveAsDraft()"
+                                class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9"
+                                *ngIf="!param">Save as Draft</span>
+                            <span (click)="updateEventDetails()"
+                                class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9"
+                                *ngIf="param">UPDATE</span>
                         </li>
                         <li *ngIf="!isCancelled && !eventData.publishFlag">
-                            <!--<button class="btn ptb5 brdr-rds-8 font-13 clr-fff">PUBLISH</button>-->
-                            <confirmBack (emitFun)="eventPublisg()" [valueShowData]="'2'"><span
-                                    class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt">PUBLISH</span>
-                            </confirmBack>
-                            <!--<span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt" (click)="eventPublisg()">PUBLISH</span>-->
+                            <span (click)="publishEvent()"
+                                class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt">Publish</span>
                         </li>
                     </ul>
                 </div>
@@ -505,8 +500,8 @@
     <addAthlete [selectedAthletes]="eventData.athletes" [selectedLocation]="locationIds"
         (emitfun)="addNewAthlete($event,res)"></addAthlete>
     <addCoach (emitfun)="addNewCoach($event,res)" [selectedLocation]="locationIds"></addCoach>
-    <!-- <confirmBack #EventPublish (emitFun)="eventPublisg()" [valueShowData]="'2'"><span
-            class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt">PUBLISH</span>
-    </confirmBack> -->
+    <confirmBack #EventPublish (emitFun)="finalSave()" [valueShowData]="'2'"></confirmBack>
+    <confirmBack #EventSaveAsDraft (emitFun)="finalSave()" [valueShowData]="'1'"></confirmBack>
+    <confirmBack #EventUpdate (emitFun)="finalSave()" [valueShowData]="'1'"></confirmBack>
     <div class="row">&nbsp;</div>
 </div>
