@@ -34,6 +34,11 @@ export class CalenderView {
     param: any;
     selectedCategory: any = 'All';
     @ViewChild(CalendarComponent) myCalendar: CalendarComponent;
+    addLocFilter: any = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
+    locFilter: any = {
+        "key": "locations._id",
+        "value": localStorage.getItem("locationName")
+    };
     constructor(private SettingService: SettingService, private route: ActivatedRoute, private CalenderService: CalenderService, private router: Router, private ErrorshowService: ErrorshowService) {
         this.onInit()
         this.SettingService.getCalenderSetting().subscribe(
@@ -157,6 +162,21 @@ export class CalenderView {
     getCalenderList(reqObj) {
         this.calenderEvents = [];
         this.totalEvents = [];
+        if (this.addLocFilter) {
+            if (this.locFilter.value != 'All Club') {
+                if (reqObj.filters) {
+                    reqObj.filters.valueFilters.push(this.locFilter)
+                }
+                else {
+                    reqObj = {
+                        filters: {
+                            type: "VALUE",
+                            valueFilters: [this.locFilter]
+                        }
+                    }
+                }
+            }
+        }
         this.CalenderService.getCalenderList(reqObj).subscribe(
             data => {
                 let increaseCount = 0;
