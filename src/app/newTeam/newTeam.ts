@@ -280,7 +280,9 @@ export class NewTeamComponent {
         var clipboard = new ClipboardJS('.btn-copy-email', {
             text: (trigger) => {
                 var users = this.originalTeamData.athlets.concat(this.originalTeamData.coaches)
-                return users.map((user) => {
+                return users.filter((user) => {
+                    return user.email
+                }).map((user) => {
                     return user.email
                 }).join(", ")
             }
