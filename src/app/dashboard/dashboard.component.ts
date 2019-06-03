@@ -1260,4 +1260,16 @@ export class DashboardComponent {
         localStorage.setItem('currentEventData', JSON.stringify(objValue));
         this.router.navigate(['eventDetail/' + objValue._id]);
     }
+
+    getScope(user) {
+        if (user) {
+            if (user.scopes[0].toLowerCase() == "COACH".toLowerCase()) {
+                return "COACH"
+            }
+            else if (user.scopes[0].toLowerCase() == "ATHLET".toLowerCase()) {
+                return "ATHLETE"
+            }
+        }
+        return ""
+    }
 }

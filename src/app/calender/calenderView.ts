@@ -107,15 +107,19 @@ export class CalenderView {
         } else {
             this.calenderFilterView = 'all';
 
-            reqObj = {};
+            reqObj = {
+                filters: {
+                    type: "BOTH",
+                    valueFilters: [],
+                    rangeFilter: []
+                }
+            };
             if (localStorage.getItem('changeFilter')) {
                 let obj = {
                     "key": "type._id",
                     "value": localStorage.getItem('changeFilter')
                 }
                 console.log('value filtesr', reqObj.filters);
-                reqObj.filters.type = "BOTH";
-                reqObj.filters['valueFilters'] = [];
                 reqObj.filters.valueFilters.push(obj);
             }
         }

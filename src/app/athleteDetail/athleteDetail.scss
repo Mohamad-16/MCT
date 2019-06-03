@@ -1,3 +1,8 @@
+// For Hiding the third tab (As per client's request)
+:host /deep/ .mat-tab-label:nth-child(3) {
+  display: none;
+}
+
 .athletedetailContainerr {
   box-shadow: 0 0 7px rgba(0, 0, 0, 0.2);
   background-color: #ffffff;

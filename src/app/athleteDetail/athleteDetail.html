@@ -307,8 +307,11 @@
                     </div>
                     <div class="row mlr0 brdr-btm-ccc-1 tab-container plr0">
                         <md-tab-group (selectChange)="athleteDetailTabChange()" [(selectedIndex)]="selectedTabIndx">
-                            <md-tab *ngFor="let tabName of tabListArr"
-                                [disabled]="tabsDisabled || (!athleteDetail.isRegisterd && tabsDisabledForPendingAthlete.indexOf(tabName) > -1)">
+                            <!-- The third tab is hidden as per client's request through this component's css 
+                            :host /deep/ .mat-tab-label:nth-child(3) { display: none; } 
+                            -->
+                            <md-tab *ngFor="let tabName of tabListArr" [disabled]=" tabsDisabled || (!athleteDetail.isRegisterd &&
+                                tabsDisabledForPendingAthlete.indexOf(tabName)> -1)">
                                 <ng-template md-tab-label>
                                     {{tabName}}
                                 </ng-template>
@@ -326,9 +329,10 @@
                                 (emitfun)="addNewTeam($event, res)">
                                 <button class="addBtn pull-right mtb13">+ New Team</button>
                             </newTeam>
-                            <newClass *ngIf="tabListArr[selectedTabIndx] == 'Classes'" [filter]="filterForAddingClass"
-                                [alreadySelectedClass]="rows" (emitfun)="addNewClass($event, res)">
-                                <button class="addBtn pull-right mtb13">+ New Class</button>
+                            <newClass *ngIf="tabListArr[selectedTabIndx] == 'Upcoming Events'"
+                                [filter]="filterForAddingClass" [alreadySelectedClass]="rows"
+                                (emitfun)="addNewClass($event, res)">
+                                <button class="addBtn pull-right mtb13">+ Add To An Event</button>
                             </newClass>
 
                             <div class="row mlr0 " *ngIf="tabListArr[selectedTabIndx] == 'Attendance'">
@@ -474,9 +478,8 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-md-3">
                                     <div class="row">
-                                        <div class="col-md-2"></div>
                                         <div class="col-md-4">
                                             <div class="form-group">
                                                 <span class="pr10">Event Type</span>
@@ -710,16 +713,25 @@
                             </ngx-datatable>
                         </div>
                     </div>
-                </div>
+                    <!-- <div class="row mlr0 ptb20 brdr-btm-ccc-1">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label>Notes</label>
+                                <textarea class="form-control height-90" [value]="athleteDetail.illness"
+                                    (change)="onTextAreaChange('illness', $event.target.value)" name="illness"
+                                    ([ngModel])="athleteDetail.illness"></textarea>
+                            </div>
+                        </div>
+                    </div> -->
 
+                </div>
             </div>
         </div>
+
+        <approveReject_absenceReq_c>
+        </approveReject_absenceReq_c>
+
+        <!--<newfamily (emitfun)="updateContact($event , res)" [clist]="athleteDetail.contacts"></newfamily>-->
+
+
     </div>
-
-    <approveReject_absenceReq_c>
-    </approveReject_absenceReq_c>
-
-    <!--<newfamily (emitfun)="updateContact($event , res)" [clist]="athleteDetail.contacts"></newfamily>-->
-
-
-</div>

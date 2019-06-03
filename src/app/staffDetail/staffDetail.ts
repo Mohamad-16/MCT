@@ -57,8 +57,8 @@ export class StaffDetailComponent {
         }
     ];
     coachOrRecp: string = 'coach';
-    tabListArr: any = ['Teams', 'Classes', 'Upcoming Events', 'Absence Requests'];
-    tabsDisabledForPendingCoach: any = ['Upcoming Events', 'Absence Requests'];
+    tabListArr: any = ['Teams', 'Classes', 'Upcoming Events', 'Absence Requests', 'Attendance', 'Family Unit'];
+    tabsDisabledForPendingCoach: any = ['Upcoming Events', 'Absence Requests', 'Attendance', 'Family Unit'];
     staffDetail: any;
     coachLevel: string = 'coach';
     headerLabel: string = 'Coach';
@@ -69,6 +69,7 @@ export class StaffDetailComponent {
     listLoader: boolean = false;
     staffAttachments: any = [];
     selectedFilter: any = "false";
+    selectedFilter2: any = "false";
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
     contractFiles: any = [];
@@ -80,6 +81,7 @@ export class StaffDetailComponent {
     tumblingLevels: { level: string; value: string; active: boolean; }[];
     WCCExpDate: Date;
     FirstAidExpDate: Date;
+    @ViewChild('myTable') table: any;
     filterForAddingClass = {
         "searchKey": "",
         "sort": [
@@ -92,10 +94,6 @@ export class StaffDetailComponent {
         "filters": {
             "type": "BOTH",
             "valueFilters": [
-                {
-                    "key": "type.name",
-                    "value": "Class"
-                },
                 {
                     "key": "isActive",
                     "value": true
@@ -270,6 +268,75 @@ export class StaffDetailComponent {
                             key: 'createdAt'
                         }
                     ]
+                },
+                {
+                    mycolumn: [
+                        {
+                            label: '',
+                            key: 'expandRow',
+                            width: 5,
+                            dynamicClass: 'width60px'
+                        },
+                        {
+                            label: '#',
+                            key: 'setindex',
+                            width: 10,
+                            dynamicClass: 'width60px'
+                        },
+                        {
+                            label: 'Event Name',
+                            key: 'tittle'
+                        },
+                        {
+                            label: 'From',
+                            key: 'from'
+                        },
+                        {
+                            label: 'To',
+                            key: 'to'
+                        },
+                        {
+                            label: 'Attendance %',
+                            key: 'pcent',
+                            width: 50
+                        },
+                    ]
+                },
+                {
+                    mycolumn: [
+                        {
+                            label: '#',
+                            key: 'setindex',
+                            width: 10,
+                            dynamicClass: 'width60px'
+                        },
+                        // {
+                        //     label: 'ID',
+                        //     key:'id',
+                        //     width : 40
+                        // },
+                        {
+                            label: 'Name',
+                            key: 'name'
+                        },
+                        {
+                            label: 'Relation',
+                            key: 'relationType'
+                        },
+                        {
+                            label: 'Contact',
+                            key: 'contact'
+                        },
+                        {
+                            label: 'Email',
+                            key: 'email'
+                        },
+                        {
+                            label: 'Action',
+                            key: 'deleteAction',
+                            width: 30
+                        },
+                    ]
                 }
             ];
             this.metaJsonfile = [
@@ -277,7 +344,8 @@ export class StaffDetailComponent {
                 'getCalenderList',
                 'getCalenderList',
                 'getCoachList',
-                'getAttendanceList'
+                'getAttendanceList',
+                ''
             ];
 
         }
@@ -473,8 +541,9 @@ export class StaffDetailComponent {
                 "index": 0
             },
             "filters": {
-                type: "VALUE",
-                valueFilters: []
+                type: "BOTH",
+                valueFilters: [],
+                rangeFilter: []
             }
         };
         if (this.selectedTabIndx == 1 || this.selectedTabIndx == 2) {
@@ -488,6 +557,7 @@ export class StaffDetailComponent {
             this.toDate = undefined;
         }
         this.selectedFilter = "false"
+        this.selectedFilter2 = "false"
         this.getColumnList();
         if (!this.staffDetail.isRegisterd && this.selectedTabIndx == 1) {
             this.columnList = [
@@ -532,33 +602,67 @@ export class StaffDetailComponent {
         this.fetch((data) => {
             const start = this.filterQuery.pagination.index
             const end = start + this.filterQuery.pagination.limit;
-            const rows = [];
+            var rows = [];
             this.totalCount = data.length;
             //  console.log('totalCount', this.totalCount);
-            for (let i = start; i < end; i++) {
-                if (data[i]) {
-                    data[i]['setindex'] = rows.length + 1;
-                    if (this.selectedTabIndx == 1 || this.selectedTabIndx == 2) {
-                        if (data[i].type) {
-                            data[i].type = data[i].type[0] ? data[i].type[0].name : '';
+            if (data && data.length > 0) {
+                let tempArr = [];
+                if (this.selectedTabIndx == 4) {
+                    data.forEach(dataObj => {
+                        console.log('dattaobj', dataObj.event[0]);
+                        dataObj['eventId'] = dataObj.event[0]._id;
+                    });
+                    console.log('datatata check', data);
+                    // let dataObj= _.groupBy(data,{event._id})
+                    let groupByValues = _.groupBy(data, function (obj) { return obj['eventId'] });
+                    console.log('groupbyvalues', groupByValues);
+                    // console.log('object kye values',Object.keys())
+                    let inc = 0;
+                    for (var key in groupByValues) {
+                        tempArr.push(groupByValues[key][0]);
+                        tempArr[inc]['tittle'] = groupByValues[key][0]['event'][0]['tittle'];
+                        tempArr[inc]['from'] = groupByValues[key][0]['event'][0]['dates'][0].from;
+                        tempArr[inc]['to'] = groupByValues[key][0]['event'][0]['dates'][0].to;
+                        tempArr[inc]['presents'] = [];
+                        tempArr[inc]['absents'] = [];
+                        for (let i = 0; i < groupByValues[key].length; i++) {
+                            if (groupByValues[key][i]['isPresent']) {
+                                tempArr[inc]['presents'].push(groupByValues[key][i]['date'])
+                            } else {
+                                tempArr[inc]['absents'].push(groupByValues[key][i]['date'])
+                            }
                         }
-                        if (data[i].dates) {
-                            data[i].date = data[i].dates[0] ? data[i].dates[0].from + " - " + data[i].dates[0].to : '';
-                        }
-                        if (data[i].teams) {
-                            data[i].team = data[i].teams[0] ? data[i].teams[0].name : '';
-                        }
-                        if (data[i].dates) {
-                            data[i].from = data[i].dates[0] ? data[i].dates[0].from : '';
-                        }
-                        if (data[i].dates) {
-                            data[i].to = data[i].dates[0] ? data[i].dates[0].to : '';
-                        }
-                        if (data[i].timeFrom && data[i].timeTo) {
-                            data[i].time = data[i].timeFrom + " - " + data[i].timeTo;
+                        inc++;
+                    }
+                    rows = tempArr;
+                }
+                else {
+                    for (let i = start; i < end; i++) {
+                        if (data[i]) {
+                            data[i]['setindex'] = rows.length + 1;
+                            if (this.selectedTabIndx == 1 || this.selectedTabIndx == 2) {
+                                if (data[i].type) {
+                                    data[i].type = data[i].type[0] ? data[i].type[0].name : '';
+                                }
+                                if (data[i].dates) {
+                                    data[i].date = data[i].dates[0] ? data[i].dates[0].from + " - " + data[i].dates[0].to : '';
+                                }
+                                if (data[i].teams) {
+                                    data[i].team = data[i].teams[0] ? data[i].teams[0].name : '';
+                                }
+                                if (data[i].dates) {
+                                    data[i].from = data[i].dates[0] ? data[i].dates[0].from : '';
+                                }
+                                if (data[i].dates) {
+                                    data[i].to = data[i].dates[0] ? data[i].dates[0].to : '';
+                                }
+                                if (data[i].timeFrom && data[i].timeTo) {
+                                    data[i].time = data[i].timeFrom + " - " + data[i].timeTo;
+                                }
+                            }
+                            rows[i] = data[i];
                         }
                     }
-                    rows[i] = data[i];
                 }
             }
             this.rows = rows;
@@ -578,6 +682,16 @@ export class StaffDetailComponent {
             this.loading = true;
             this.getMoreRecords(init);
         }
+    }
+
+    toggleExpandRow(row) {
+        console.log('Toggled Expand Row!', row);
+        row.expanded = !row.expanded;
+        this.table.rowDetail.toggleExpandRow(row);
+    }
+
+    onDetailToggle(event) {
+        console.log('Detail Toggled', event);
     }
 
     getImageUrl(id) {
@@ -650,7 +764,43 @@ export class StaffDetailComponent {
                         ];
                         this.filterQuery.filters.type = "BOTH";
                     }
-                } else {
+                }
+                else if (this.selectedTabIndx == 4) {
+                    this.filterQuery.filters.valueFilters = []
+                    let filter = {
+                        key: "user._id",
+                        value: this.staffDetail._id
+                    }
+                    this.filterQuery.filters.valueFilters.push(filter);
+                    if (this.selectedFilter != "false") {
+                        let filter = {
+                            key: "event.type.name",
+                            value: this.selectedFilter
+                        };
+                        this.filterQuery.filters.valueFilters.push(filter);
+                    }
+                    if (this.selectedFilter2 != "false") {
+                        let filter = {
+                            key: "isPresent",
+                            value: this.selectedFilter2 == "Present" ? true : false
+                        };
+                        this.filterQuery.filters.valueFilters.push(filter);
+                    }
+                    if (this.dateFilterApplied && this.fromDate && this.toDate) {
+                        this.dateFilterApplied = false;
+                        this.filterQuery.filters.rangeFilter = [
+                            {
+                                key: 'date',
+                                value: {
+                                    from: moment(this.fromDate).format('YYYY-MM-DD'),
+                                    to: moment(this.toDate).format('YYYY-MM-DD')
+                                }
+                            }
+                        ];
+                    }
+                    this.filterQuery.filters.type = "BOTH";
+                }
+                else {
                     this.filterQuery.filters.valueFilters = [];
                     let filter = {
                         key: "coaches._id",
@@ -1068,6 +1218,14 @@ export class StaffDetailComponent {
     //on filter changes in bottom menu
     onFilterSelect(e): void {
         this.selectedFilter = e;
+        var init = {
+            offset: 0
+        };
+        this.getMoreRecords(init);
+    }
+
+    onFilterSelect2(e): void {
+        this.selectedFilter2 = e;
         var init = {
             offset: 0
         };

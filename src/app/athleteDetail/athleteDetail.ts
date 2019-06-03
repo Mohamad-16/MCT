@@ -88,10 +88,6 @@ export class AthleteDetailComponent {
             "type": "BOTH",
             "valueFilters": [
                 {
-                    "key": "type.name",
-                    "value": "Class"
-                },
-                {
                     "key": "isStaffOnly",
                     "value": false
                 },
@@ -750,6 +746,9 @@ export class AthleteDetailComponent {
                                 }
                             }
                         ];
+                    }
+                    else {
+
                     }
                     this.filterQuery.filters.type = "BOTH";
                 }
