@@ -97,7 +97,7 @@ export class JazzDialogComponent {
     constructor(public dialogRef: MdDialogRef<JazzDialogComponent>, public snackBar: MdSnackBar) { }
 
     onExprtTabChange() {
-        console.log(this.selectedTabIndx)
+        // console.log(this.selectedTabIndx)
         if (this.selectedTabIndx == 1) {
             this.buttonText = 'Download';
         }
@@ -107,7 +107,7 @@ export class JazzDialogComponent {
     }
 
     ngOnInit() {
-        console.log(this.menu);
+        // console.log(this.menu);
         if (this.menu == 'staff') {
             this.downloadOption = [
                 //     {
@@ -142,31 +142,121 @@ export class JazzDialogComponent {
 
     }
 
-    downloadFun() {
-        console.log(this.selectedOption, this.selectedTabIndx, this.selectedRecords);
-        if (this.selectedTabIndx == 0 && this.menu == 'team' && this.selectedOption == 1) {
-            let columns = [
-                { header: 'Name', dataKey: 'name' },
-                { header: 'Athlets', dataKey: 'athletsData' },
-                { header: 'Coaches', dataKey: 'coachesData' },
-                { header: 'Location', dataKey: 'locationData' },
-                { header: 'Max Athlets', dataKey: 'maxAthlets' },
-                { header: 'Max Coaches', dataKey: 'maxCoaches' }
-            ]
+    formatPdfData(): any {
+        return new Promise((resolve, reject) => {
             let pdfData = [];
             this.selectedRecords.forEach((data, idx) => {
-                pdfData.push({
-                    name: data.name,
-                    athletsData: _.isArray(data.athlets) ? data.athlets.map(athlet => athlet.firstName + ' ' + athlet.lastName).join(",\n") : '',
-                    coachesData: _.isArray(data.coaches) ? data.coaches.map(coache => coache.firstName + ' ' + coache.lastName).join(",\n") : '',
-                    locationData: _.isArray(data.location) ? data.location.map(location => location.name).join(",\n") : '',
-                    maxAthlets: data.maxAthlets,
-                    maxCoaches: data.maxCoaches
-                })
-                if (this.selectedRecords.length == pdfData.length) {
-                    this.makePdf('Team Report', columns, pdfData, 800, 600)
+                //athlete data
+                let athlets = data.athlets.map(athlet => {
+                    return {
+                        "Member Name"      : `${athlet.firstName} ${athlet.lastName}`,
+                        "Member Type": "ATHLETE",
+                        "Email"     : athlet.email? athlet.email: '',
+                        "Contact No"   : athlet.contact,
+                        "DOB"       : athlet.dob? moment(athlet.dob).format('DD MMM YYYY'): '',
+                        "parents"   : athlet.parents
+                    }
+                });
+
+                //coach data
+                let coaches = data.coaches.map(coach => {
+                    return {
+                        "Member Name"      : `${coach.firstName} ${coach.lastName}`,
+                        "Member Type": "COACH",
+                        "Email"     : coach.email? coach.email: '',
+                        "Contact No"   : coach.contact,
+                        "DOB"       : coach.dob? moment(coach.dob).format('DD MMM YYYY'): '',
+                        "parents"   : coach.parents
+                    }
+                });
+
+                //common team data
+                let commonData = {
+                    "Team Name": data.name,
+                    "Locations": _.isArray(data.location) ? data.location.map(location => location.name).join(",\n") : '',
+                    "members"   : []
+                }
+
+                let members = athlets.concat(coaches);
+                pdfData[idx] = commonData;
+                members.forEach((member, memberIdx) => {
+                    
+                    if (memberIdx==0) {
+                        member = Object.assign(
+                            {"Team Name": commonData['Team Name'], 
+                            "Locations": commonData['Locations']}, member)
+                    } else {
+                        member = Object.assign(
+                            {"Team Name": '', 
+                            "Locations": ''}, member)
+                    }
+                    let parents = member.parents;
+                    
+                    delete member['parents'];
+                    if (parents && parents.length>0) {
+                        parents.forEach((parent, parentIdx) => {
+                            
+                            if (parentIdx==0) {
+                                pdfData[idx]['members'].push(Object.assign({}, member, {
+                                    "Parent Name": `${parent.firstName} ${parent.lastName}`,
+                                    "Parent Email"     : parent.email? parent.email: '',
+                                    "Parent Contact"   : parent.contact,
+                                }))
+                            } else {
+                                pdfData[idx]['members'].push(Object.assign({
+                                    "Member Name"      : '',
+                                    "Member Type": '',
+                                    "Email"     : '',
+                                    "Contact"   : '',
+                                    "DOB"       : '',
+                                    "parents"   : ''
+                                }, {
+                                    "Parent Name": `${parent.firstName} ${parent.lastName}`,
+                                    "Parent Email"     : parent.email? parent.email: '',
+                                    "Parent Contact"   : parent.contact,
+                                }))
+                            }
+
+                            if ((idx == this.selectedRecords.length-1) && (memberIdx == members.length-1) && (parentIdx == member.parents.length-1)) {                                
+                                resolve(pdfData)
+                            }
+                        })
+                    } else {
+                        pdfData[idx]['members'].push(Object.assign({}, member, {
+                            "Parent Name": '',
+                            "Parent Email"     : '',
+                            "Parent Contact"   : '',
+                        }))
+                        if ((idx == this.selectedRecords.length-1) && (memberIdx == members.length-1)) {                            
+                            resolve(pdfData);
+                        }
+                    }
+                });
+                if ((idx == this.selectedRecords.length-1) && (members.length==0)) {                    
+                    resolve(pdfData);
                 }
             });
+        });
+    }
+
+    async downloadFun() {
+        // console.log(this.selectedOption, this.selectedTabIndx, this.selectedRecords);
+        if (this.selectedTabIndx == 0 && this.menu == 'team' && this.selectedOption == 1) {
+           let columns = [
+            { header: 'Member Name', dataKey: 'Member Name' },
+            { header: 'Member Type', dataKey: 'Member Type' },
+            { header: 'Email', dataKey: 'Email' },
+            { header: 'DOB', dataKey: 'DOB' },
+            { header: 'Contact No', dataKey: 'Contact No' },
+            { header: 'Parent Name', dataKey: 'Parent Name' },
+            { header: 'Parent Email', dataKey: 'Parent Email' },
+            { header: 'Parent Contact No', dataKey: 'Parent Contact' },
+        ];
+
+        let pdfData = await this.formatPdfData();
+        // console.log('pdfData', pdfData);
+        
+        this.makeTeamPdf('Team Report', columns, pdfData, 900, 600);
         } else if (this.selectedTabIndx == 0 && this.menu == 'attendance' && this.selectedOption == 1) {
             let columns = this.columns;
             let pdfData = [];
@@ -257,23 +347,18 @@ export class JazzDialogComponent {
             });
         }
         if (this.selectedTabIndx == 0 && this.menu == 'team' && (this.selectedOption == 2 || 3)) {
-            let excelData = [];
-            this.selectedRecords.forEach((data, idx) => {
-                excelData.push({
-                    "Name": data.name,
-                    "Athlets": _.isArray(data.athlets) ? data.athlets.map(athlet => athlet.firstName + ' ' + athlet.lastName).join(",\n") : '',
-                    "Coaches": _.isArray(data.coaches) ? data.coaches.map(coache => coache.firstName + ' ' + coache.lastName).join(",\n") : '',
-                    "Location": _.isArray(data.location) ? data.location.map(location => location.name).join(",\n") : '',
-                    "Max Athlets": data.maxAthlets,
-                    "Max Coaches": data.maxCoaches
-                })
-                if (this.selectedRecords.length == excelData.length && this.selectedOption == 2) {
-                    this.JSONToCSVConvertor(excelData, 'Team Report', true, 'xlsx')
-                }
-                if (this.selectedRecords.length == excelData.length && this.selectedOption == 3) {
-                    this.JSONToCSVConvertor(excelData, 'Team Report', true, 'csv')
-                }
-            });
+            
+            let formattedData = await this.formatPdfData();
+            let csvData = formattedData.map(team => team.members);
+
+            csvData = csvData.reduce((a , b) => a.concat(b), []);
+            if (this.selectedOption == 2) {
+                this.JSONToCSVConvertor(csvData, 'Team Report', true, 'xlsx')
+            }
+            if (this.selectedOption == 3) {
+                this.JSONToCSVConvertor(csvData, 'Team Report', true, 'csv')
+            }
+                // console.log('pdfData', csvData);
         }
         else if (this.selectedTabIndx == 0 && this.menu == 'attendance' && (this.selectedOption == 2 || 3)) {
             let columns = this.columns;
@@ -351,22 +436,18 @@ export class JazzDialogComponent {
         this.dialogRef.close();
     }
 
+
+
     makePdf(name, columns, data, width, height) {
         width ? width : 1200;
         height ? height : 900;
         var doc = new jsPDF('l', 'mm', [width, height]);
-        //var rows = [];
-        //rows = data.map(eachItem => (_.map(eachItem, (val, key) => val)))
-        //let faker = window.faker
-        //doc.splitTextToSize(faker.lorem.sentence(45), 100 - 35, {});
-        console.log('rowsrowsrows', data);
+        // console.log('rowsrowsrows', data);
         doc.setFontSize(20)
         if (this.header) {
-
+            // console.log('this.header', this.header);
             doc.text(this.header, 14, 15);
             doc.autoTable({
-                //columnStyles: {europe: {halign: 'center'}}, // European countries centered
-                //body: [{europe: 'Sweden', america: 'Canada', asia: 'China'}, {europe: 'Norway', america: 'Mexico', asia: 'Japan'}],
                 body: data,
                 columns: columns,
                 theme: 'grid',
@@ -375,17 +456,47 @@ export class JazzDialogComponent {
         }
         else {
             doc.autoTable({
-                //columnStyles: {europe: {halign: 'center'}}, // European countries centered
-                //body: [{europe: 'Sweden', america: 'Canada', asia: 'China'}, {europe: 'Norway', america: 'Mexico', asia: 'Japan'}],
                 body: data,
                 columns: columns,
                 theme: 'grid'
             })
         }
 
-        //doc.autoTable(col, rows);
-
         doc.save(name + '.pdf');
+    }
+
+    makeTeamPdf(name, columns, data, width, height) {
+        width ? width : 1200;
+        height ? height : 900;
+        var doc = new jsPDF('l', 'mm', [width, height]);
+        for (let i = 0; i < data.length; i++) {
+            if (i>0 && data[i].members>10) {
+                doc.addPage('l', 'mm', [width, height]);
+            } else if (i>0){
+                doc.addPage('l', 'mm', [width, height/2]);
+            }
+
+            let keys = Object.keys(data[i]);
+
+            keys.forEach((key, idx) => {
+                if (data[i].hasOwnProperty(key) && !Array.isArray(data[i][key])) {
+                    doc.text(`${key} : ${data[i][key]}`, 15, (idx*10)+20);
+                } 
+                
+                else if (data[i].hasOwnProperty(key) && Array.isArray(data[i][key])) {
+                    doc.autoTable({
+                        body: data[i].members,
+                        columns: columns,
+                        theme: 'grid',
+                        startY: 40
+                    })
+                }
+
+                if ((i== data.length-1) && (idx == keys.length-1)) {                    
+                    doc.save(name + '.pdf');
+                }
+            });
+        }
     }
 
     JSONToCSVConvertor(JSONData, ReportTitle, ShowLabel, fileFormat) {
