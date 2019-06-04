@@ -366,11 +366,14 @@ export class StaffDetailComponent {
     };
 
     getInitialData() {
-        this.getAthletData(this.param.athleteId);
+        this.getStaffData(this.param.athleteId);
     }
 
-    getAthletData(id): void {
-        this.listLoader = true;
+    getStaffData(id, showLoader = true): void {
+
+        if (showLoader) {
+            this.listLoader = true;
+        }
 
         let reqObj = {
             "sort": [
@@ -998,17 +1001,55 @@ export class StaffDetailComponent {
     }
 
     updateContact(res) {
-        console.log('testtttt', res);
         if (res.uIndx == 'new') {
-            this.staffDetail.contacts.push(res);
+            this.addContact(res)
         }
         else {
-            console.log('elseee')
-            this.staffDetail.contacts[res.uIndx] = res;
+            this.editContact(res)
         }
-        //this.onChangeValue();
-        // this.staffDetail.mappedLocation = res;
+    }
 
+    editContact(contact) {
+        var req = {
+            "userId": this.staffDetail._id,
+            "contactId": contact._id,
+            "name": contact.name,
+            "email": contact.email,
+            "phone": contact.phone,
+            "isPrimary": contact.isPrimary,
+            "typeOfContact": contact.typeOfContact
+        }
+        this.logAmplitudeEvent('ADMIN_ATHLET_CONTACT_EDIT');
+        this.AthleteService.editContact(req).subscribe(
+            data => {
+                this.staffDetail.contacts[contact.uIndx] = contact;
+                this.getStaffData(this.param.athleteId, false);
+            }, err => {
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+            }
+        )
+    }
+
+    addContact(contact) {
+        var req = {
+            "userId": this.staffDetail._id,
+            "parentsContact": [],
+            "emergencyContacts": []
+        }
+        if (contact.typeOfContact.toUpperCase() == 'PARENT'.toUpperCase()) {
+            req.parentsContact.push(contact);
+        } else {
+            req.emergencyContacts.push(contact);
+        }
+        this.logAmplitudeEvent('ADMIN_ATHLET_CONTACT_ADD');
+        this.AthleteService.addContact(req).subscribe(
+            data => {
+                this.staffDetail.contacts.push(contact)
+                this.getStaffData(this.param.athleteId, false);
+            }, err => {
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+            }
+        )
     }
     addNewFamily2(res) {
         var afterDelete = JSON.parse(JSON.stringify(this.rows));

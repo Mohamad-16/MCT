@@ -415,7 +415,8 @@
                         <p class="clr-00-Opcty5 font-13 nomargin">Contacts</p>
                         <div class="col-md-2 address-box pad15"
                             *ngFor="let clist of staffDetail.contacts; let ix = index">
-                            <newfamily (emitfun)="updateContact($event , res)" [myindex]="ix" [data]="clist">
+                            <newfamily (emitfun)="updateContact($event , res)" [myindex]="ix" [data]="clist"
+                                [type]="'coach'">
                                 <p class="width100 mb0 ptextColor">
                                     <span class="max-width90 ellipsis">
                                         {{clist?.name}} {{clist?.fname}} {{clist?.lname}}
@@ -433,7 +434,7 @@
 
                         </div>
                         <!--*ngIf="param.type == 'Coach' || param.type == 'coach'"-->
-                        <div class="col-md-2 address-add-box" *ngIf="headerLabel == 'Coach ID'">
+                        <div class="col-md-2 address-add-box">
                             <newfamily (emitfun)="updateContact($event , res)" [myindex]="'new'" [type]="'coach'">
                                 <div class="row plusIcon">
                                     <p class="ptextColor">
@@ -443,7 +444,6 @@
                                     <p class="ptextColor">Add Contact</p>
                                 </div>
                             </newfamily>
-
                         </div>
                     </div>
                     <div class="row mlr0 brdr-btm-ccc-1 tab-container plr0">
