@@ -381,7 +381,7 @@ export class StaffDetailComponent {
             ],
             "pagination": {
                 "page": 0,
-                "limit": 10,
+                "limit": 0,
                 "index": 0
             },
             "filters": {
@@ -540,7 +540,7 @@ export class StaffDetailComponent {
         this.filterQuery = {
             "pagination": {
                 "page": 0,
-                "limit": 10,
+                "limit": 0,
                 "index": 0
             },
             "filters": {
@@ -591,20 +591,15 @@ export class StaffDetailComponent {
 
     //pagination Event
     getMoreRecords(event) {
-        console.log(event);
-        event.offset = event.offset + 1;
-        // "pagination": {
-        //     "page": 0,
-        //     "limit": 10,
-        //     "index": 0
-        // }
-        this.filterQuery.pagination.index = (event.offset - 1) * this.filterQuery.pagination.limit;
-        console.log("count", this.filterQuery);
+        // console.log(event);
+        // event.offset = event.offset + 1;
+        // this.filterQuery.pagination.index = (event.offset - 1) * this.filterQuery.pagination.limit;
+        // console.log("count", this.filterQuery);
         this.drawAgain = false;
         this.tabsDisabled = true;
         this.fetch((data) => {
-            const start = this.filterQuery.pagination.index
-            const end = start + this.filterQuery.pagination.limit;
+            // const start = this.filterQuery.pagination.index
+            // const end = start + this.filterQuery.pagination.limit;
             var rows = [];
             this.totalCount = data.length;
             //  console.log('totalCount', this.totalCount);
@@ -640,32 +635,61 @@ export class StaffDetailComponent {
                     rows = tempArr;
                 }
                 else {
-                    for (let i = start; i < end; i++) {
-                        if (data[i]) {
-                            data[i]['setindex'] = rows.length + 1;
-                            if (this.selectedTabIndx == 1 || this.selectedTabIndx == 2) {
-                                if (data[i].type) {
-                                    data[i].type = data[i].type[0] ? data[i].type[0].name : '';
+                    // for (let i = start; i < end; i++) {
+                    //     if (data[i]) {
+                    //         data[i]['setindex'] = rows.length + 1;
+                    //         if (this.selectedTabIndx == 1 || this.selectedTabIndx == 2) {
+                    //             if (data[i].type) {
+                    //                 data[i].type = data[i].type[0] ? data[i].type[0].name : '';
+                    //             }
+                    //             if (data[i].dates) {
+                    //                 data[i].date = data[i].dates[0] ? data[i].dates[0].from + " - " + data[i].dates[0].to : '';
+                    //             }
+                    //             if (data[i].teams) {
+                    //                 data[i].team = data[i].teams[0] ? data[i].teams[0].name : '';
+                    //             }
+                    //             if (data[i].dates) {
+                    //                 data[i].from = data[i].dates[0] ? data[i].dates[0].from : '';
+                    //             }
+                    //             if (data[i].dates) {
+                    //                 data[i].to = data[i].dates[0] ? data[i].dates[0].to : '';
+                    //             }
+                    //             if (data[i].timeFrom && data[i].timeTo) {
+                    //                 data[i].time = data[i].timeFrom + " - " + data[i].timeTo;
+                    //             }
+                    //         }
+                    //         rows[i] = data[i];
+                    //     }
+                    // }
+                    data.forEach(data => {
+
+
+                        if (data) {
+                            data['setindex'] = rows.length + 1;
+                            if (this.selectedTabIndx == 4 || this.selectedTabIndx == 2) {
+                                if (data.type) {
+                                    data.type = data.type[0] ? data.type[0].name : '';
                                 }
-                                if (data[i].dates) {
-                                    data[i].date = data[i].dates[0] ? data[i].dates[0].from + " - " + data[i].dates[0].to : '';
+                                if (data.dates) {
+                                    data.date = data.dates[0] ? data.dates[0].from + " - " + data.dates[0].to : '';
                                 }
-                                if (data[i].teams) {
-                                    data[i].team = data[i].teams[0] ? data[i].teams[0].name : '';
+                                if (data.teams) {
+                                    data.team = data.teams[0] ? data.teams[0].name : '';
                                 }
-                                if (data[i].dates) {
-                                    data[i].from = data[i].dates[0] ? data[i].dates[0].from : '';
+                                if (data.dates) {
+                                    data.from = data.dates[0] ? data.dates[0].from : '';
                                 }
-                                if (data[i].dates) {
-                                    data[i].to = data[i].dates[0] ? data[i].dates[0].to : '';
+                                if (data.dates) {
+                                    data.to = data.dates[0] ? data.dates[0].to : '';
                                 }
-                                if (data[i].timeFrom && data[i].timeTo) {
-                                    data[i].time = data[i].timeFrom + " - " + data[i].timeTo;
+                                if (data.timeFrom && data.timeTo) {
+                                    data.time = data.timeFrom + " - " + data.timeTo;
                                 }
                             }
-                            rows[i] = data[i];
+                            rows.push(data);
                         }
-                    }
+
+                    });
                 }
             }
             this.rows = rows;
