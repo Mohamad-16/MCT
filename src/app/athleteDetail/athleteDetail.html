@@ -305,6 +305,16 @@
 
                         </div>
                     </div>
+                    <div class="row mlr0 ptb20 brdr-btm-ccc-1" *ngIf="athleteDetail.isRegisterd">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label>Notes</label>
+                                <textarea class="form-control height-90" [value]="athleteDetail.adminNotes"
+                                    (change)="onTextAreaChange('adminNotes', $event.target.value)" name="adminNotes"
+                                    ([ngModel])="athleteDetail.adminNotes"></textarea>
+                            </div>
+                        </div>
+                    </div>
                     <div class="row mlr0 brdr-btm-ccc-1 tab-container plr0">
                         <md-tab-group (selectChange)="athleteDetailTabChange()" [(selectedIndex)]="selectedTabIndx">
                             <!-- The third tab is hidden as per client's request through this component's css 
@@ -723,16 +733,6 @@
                             </ngx-datatable>
                         </div>
                     </div>
-                    <!-- <div class="row mlr0 ptb20 brdr-btm-ccc-1">
-                        <div class="col-md-12">
-                            <div class="form-group">
-                                <label>Notes</label>
-                                <textarea class="form-control height-90" [value]="athleteDetail.illness"
-                                    (change)="onTextAreaChange('illness', $event.target.value)" name="illness"
-                                    ([ngModel])="athleteDetail.illness"></textarea>
-                            </div>
-                        </div>
-                    </div> -->
 
                 </div>
             </div>

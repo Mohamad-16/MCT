@@ -603,10 +603,16 @@ export class StaffDetailComponent {
                 {
                     label: '#',
                     key: 'setindex',
+                    dynamicClass: 'width60px'
                 },
                 {
                     label: 'Class Name',
                     key: 'tittle'
+                },
+                {
+                    label: '',
+                    key: 'deleteAction',
+                    width: 30
                 }
             ];
         }
