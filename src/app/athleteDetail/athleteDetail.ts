@@ -20,6 +20,7 @@ import * as _ from 'underscore';
 import * as moment from 'moment';
 import { loginService } from '../services/login.service';
 
+
 @Component({
     selector: 'atheleteDetail',
     templateUrl: './athleteDetail.html',
