@@ -655,9 +655,18 @@
                                         </div>
                                     </ng-template>
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                                        *ngIf="list?.key == 'deleteAction'">
+                                        *ngIf="list?.key == 'deleteAction' && tabListArr[selectedTabIndx] == 'Teams'">
                                         <div class="dlteIcon" aria-hidden="true">
                                             <confirmDelete (emitFun)="deleteAthleteFromTeam(row)"
+                                                [arrIndex]="row['setindex']">
+                                                <span class="micondelete"></span>
+                                            </confirmDelete>
+                                        </div>
+                                    </ng-template>
+                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                                        *ngIf="list?.key == 'deleteAction' && (tabListArr[selectedTabIndx] == 'Upcoming Events' || tabListArr[selectedTabIndx] == 'Classes')">
+                                        <div class="dlteIcon" aria-hidden="true">
+                                            <confirmDelete (emitFun)="deleteAthleteFromEvent(row)"
                                                 [arrIndex]="row['setindex']">
                                                 <span class="micondelete"></span>
                                             </confirmDelete>
@@ -675,7 +684,7 @@
                                                     {{row[list.key]}}
                                                 </span>
                                             </span>
-                                            <span
+                                            <span mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'"
                                                 *ngIf="list?.key && list?.key != 'id' && list?.key !='from' && list?.key!='to' && list?.key!='createdAt' && list?.key!='date' && list?.key!='createdBy'">
                                                 {{row[list.key]}}
                                             </span>
@@ -704,7 +713,8 @@
                                     </ng-template>
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
                                         *ngIf="list?.key == 'status'">
-                                        <div class="status-clr {{row[list?.key]}}">
+                                        <div class="status-clr {{row[list?.key]}}" mdTooltip="{{row[list.key]}}"
+                                            [mdTooltipPosition]="'above'">
                                             {{row[list.key]}}
                                         </div>
                                     </ng-template>

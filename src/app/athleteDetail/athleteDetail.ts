@@ -188,7 +188,7 @@ export class AthleteDetailComponent {
                         key: 'email'
                     },
                     {
-                        label: 'Action',
+                        label: '',
                         key: 'deleteAction',
                         width: 30
                     },
@@ -212,7 +212,7 @@ export class AthleteDetailComponent {
                         key: 'name'
                     },
                     {
-                        label: 'Action',
+                        label: '',
                         key: 'deleteAction',
                         width: 30
                     },
@@ -241,12 +241,12 @@ export class AthleteDetailComponent {
                     {
                         label: 'Time',
                         key: 'time'
-                    }
-                    // {
-                    //     label: 'Action',
-                    //     key:'deleteAction',
-                    //     width : 30
-                    // },
+                    },
+                    {
+                        label: '',
+                        key: 'deleteAction',
+                        width: 30
+                    },
                 ]
             },
             {
@@ -336,6 +336,11 @@ export class AthleteDetailComponent {
                     {
                         label: 'Team Name',
                         key: 'team'
+                    },
+                    {
+                        label: '',
+                        key: 'deleteAction',
+                        width: 30
                     }
                 ]
             },
@@ -594,18 +599,11 @@ export class AthleteDetailComponent {
     //pagination Event
     getMoreRecords(event) {
         this.loading = true;
-        console.log('event', event);
-        // event.offset = event.offset + 1;
-        // this.filterQuery.index = (event.offset - 1) * this.filterQuery.pagination.limit;
         this.drawAgain = false;
         this.tabsDisabled = true;
         this.fetch((data) => {
-            // const start = this.filterQuery.pagination.index
-            // const end = start + this.filterQuery.pagination.limit;
             var rows = [];
             this.totalCount = data.length;;
-
-            //  console.log('totalCount', this.totalCount);
             if (data && data.length > 0) {
                 let tempArr = [];
 
@@ -616,10 +614,8 @@ export class AthleteDetailComponent {
                         dataObj['eventId'] = dataObj.event[0]._id;
                     });
                     console.log('datatata check', data);
-                    // let dataObj= _.groupBy(data,{event._id})
                     let groupByValues = _.groupBy(data, function (obj) { return obj['eventId'] });
                     console.log('groupbyvalues', groupByValues);
-                    // console.log('object kye values',Object.keys())
                     let inc = 0;
                     for (var key in groupByValues) {
                         tempArr.push(groupByValues[key][0]);
@@ -639,36 +635,7 @@ export class AthleteDetailComponent {
                     }
                     rows = tempArr;
                 } else {
-                    // for (let i = start; i < end; i++) {
-                    //     if (data[i]) {
-                    //         data[i]['setindex'] = rows.length + 1;
-                    //         if (this.selectedTabIndx == 4 || this.selectedTabIndx == 2) {
-                    //             if (data[i].type) {
-                    //                 data[i].type = data[i].type[0] ? data[i].type[0].name : '';
-                    //             }
-                    //             if (data[i].dates) {
-                    //                 data[i].date = data[i].dates[0] ? data[i].dates[0].from + " - " + data[i].dates[0].to : '';
-                    //             }
-                    //             if (data[i].teams) {
-                    //                 data[i].team = data[i].teams[0] ? data[i].teams[0].name : '';
-                    //             }
-                    //             if (data[i].dates) {
-                    //                 data[i].from = data[i].dates[0] ? data[i].dates[0].from : '';
-                    //             }
-                    //             if (data[i].dates) {
-                    //                 data[i].to = data[i].dates[0] ? data[i].dates[0].to : '';
-                    //             }
-                    //             if (data[i].timeFrom && data[i].timeTo) {
-                    //                 data[i].time = data[i].timeFrom + " - " + data[i].timeTo;
-                    //             }
-                    //         }
-                    //         rows[i] = data[i];
-                    //     }
-
-                    // }
                     data.forEach(data => {
-
-
                         if (data) {
                             data['setindex'] = rows.length + 1;
                             if (this.selectedTabIndx == 4 || this.selectedTabIndx == 2) {
@@ -679,7 +646,7 @@ export class AthleteDetailComponent {
                                     data.date = data.dates[0] ? data.dates[0].from + " - " + data.dates[0].to : '';
                                 }
                                 if (data.teams) {
-                                    data.team = data.teams[0] ? data.teams[0].name : '';
+                                    data.team = data.teams ? data.teams.map((team) => { return team.name }).join(", ") : '';
                                 }
                                 if (data.dates) {
                                     data.from = data.dates[0] ? data.dates[0].from : '';
@@ -1176,6 +1143,21 @@ export class AthleteDetailComponent {
         };
         this.getMoreRecords(init)
         console.log("Added to class(es)");
+    }
+
+    async deleteAthleteFromEvent(event) {
+        this.drawAgain = false;
+        let athleteObj = {
+            "eventId": event._id,
+            "athleteIdsToAdd": [],
+            "athleteIdsToRemove": [this.athleteDetail._id]
+        }
+        await this.addOrRemoveAthletefromClass(athleteObj)
+        var init = {
+            offset: 0
+        };
+        this.getMoreRecords(init)
+        console.log("Deleted from class");
     }
 
     addOrRemoveAthletefromClass(athletObj) {

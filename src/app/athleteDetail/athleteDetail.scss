@@ -2,7 +2,12 @@
 // :host /deep/ .mat-tab-label:nth-child(3) {
 //   display: none;
 // }
-
+.toolTip {
+    height: 35px !important;
+    background-color: red !important;
+    color: white !important;
+    border-radius: 5px;
+}
 .athletedetailContainerr {
   box-shadow: 0 0 7px rgba(0, 0, 0, 0.2);
   background-color: #ffffff;
