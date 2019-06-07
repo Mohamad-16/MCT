@@ -470,10 +470,15 @@
                                 <button class="addBtn pull-right mtb13">+ New Team</button>
                             </newTeam>
                             <newClass *ngIf="tabListArr[selectedTabIndx] == 'Upcoming Events'"
-                                [filter]="filterForAddingClass" [alreadySelectedClass]="rows"
+                                [filter]="filterForAddingEvents" [alreadySelectedClass]="rows"
                                 (emitfun)="addNewClass($event, res)">
                                 <button class="addBtn pull-right mtb13">+ Add To An Event</button>
                             </newClass>
+                            <newClass *ngIf="tabListArr[selectedTabIndx] == 'Classes'" [filter]="filterForAddingClass"
+                                [alreadySelectedClass]="rows" (emitfun)="addNewClass($event, res)">
+                                <button class="addBtn pull-right mtb13">+ Add To A Class</button>
+                            </newClass>
+
 
                             <div class="row mlr0 " *ngIf="tabListArr[selectedTabIndx] == 'Attendance'">
                                 <div class="col-md-6 plr0">

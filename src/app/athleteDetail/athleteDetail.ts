@@ -1,4 +1,4 @@
-import { Component, ViewChild, group } from '@angular/core';
+import { Component, ViewChild, group, ViewEncapsulation } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MapService } from '../services/errMapServices/errMapService';
 import { MESSAGES } from "../services/messages/messages.services";
@@ -23,7 +23,8 @@ import { loginService } from '../services/login.service';
 @Component({
     selector: 'atheleteDetail',
     templateUrl: './athleteDetail.html',
-    styleUrls: ['./athleteDetail.scss']
+    styleUrls: ['./athleteDetail.scss'],
+    encapsulation: ViewEncapsulation.None
 })
 
 export class AthleteDetailComponent {
@@ -76,6 +77,35 @@ export class AthleteDetailComponent {
     toDate: any;
     startingDate: string;
     filterForAddingClass = {
+        "searchKey": "",
+        "sort": [
+            ""
+        ],
+        "pagination": {
+            "page": 0,
+            "limit": 0
+        },
+        "filters": {
+            "type": "BOTH",
+            "valueFilters": [
+                {
+                    "key": "isStaffOnly",
+                    "value": false
+                },
+                {
+                    "key": "isActive",
+                    "value": true
+                },
+                {
+                    "key": "type.name",
+                    "value": 'Class'
+                }
+            ],
+            "rangeFilter": []
+        }
+    };
+
+    filterForAddingEvents = {
         "searchKey": "",
         "sort": [
             ""
@@ -523,10 +553,10 @@ export class AthleteDetailComponent {
             }
         };
         if (this.selectedTabIndx == 4 || this.selectedTabIndx == 2) {
-            var oneMonthAfter = new Date();
-            oneMonthAfter.setMonth(oneMonthAfter.getMonth() + 12);
+            var oneYearAfter = new Date();
+            oneYearAfter.setMonth(oneYearAfter.getMonth() + 12);
             this.fromDate = new Date();
-            this.toDate = oneMonthAfter;
+            this.toDate = oneYearAfter;
         }
         else {
             this.fromDate = undefined;
@@ -578,6 +608,8 @@ export class AthleteDetailComponent {
             //  console.log('totalCount', this.totalCount);
             if (data && data.length > 0) {
                 let tempArr = [];
+
+                // Attendance Tab
                 if (this.selectedTabIndx == 3) {
                     data.forEach(dataObj => {
                         console.log('dattaobj', dataObj.event[0]);

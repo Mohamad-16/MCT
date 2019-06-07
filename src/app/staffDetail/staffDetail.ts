@@ -97,6 +97,31 @@ export class StaffDetailComponent {
                 {
                     "key": "isActive",
                     "value": true
+                },
+                {
+                    "key": "type.name",
+                    "value": 'Class'
+                }
+            ],
+            "rangeFilter": []
+        }
+    };
+
+    filterForAddingEvents = {
+        "searchKey": "",
+        "sort": [
+            ""
+        ],
+        "pagination": {
+            "page": 0,
+            "limit": 0
+        },
+        "filters": {
+            "type": "BOTH",
+            "valueFilters": [
+                {
+                    "key": "isActive",
+                    "value": true
                 }
             ],
             "rangeFilter": []
@@ -666,7 +691,7 @@ export class StaffDetailComponent {
 
                         if (data) {
                             data['setindex'] = rows.length + 1;
-                            if (this.selectedTabIndx == 4 || this.selectedTabIndx == 2) {
+                            if (this.selectedTabIndx == 1 || this.selectedTabIndx == 2) {
                                 if (data.type) {
                                     data.type = data.type[0] ? data.type[0].name : '';
                                 }
