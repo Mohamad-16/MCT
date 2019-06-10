@@ -19,6 +19,7 @@ import { CalenderService } from '../services/calenderService';
 import * as _ from 'underscore';
 import * as moment from 'moment';
 import { loginService } from '../services/login.service';
+import {INgxMyDpOptions} from 'ngx-mydatepicker';
 
 
 @Component({
@@ -77,6 +78,10 @@ export class AthleteDetailComponent {
     fromDate: any;
     toDate: any;
     startingDate: string;
+    myOptions: INgxMyDpOptions = {
+        // other options...
+        dateFormat: 'dd/mm/yyyy',
+    };
     filterForAddingClass = {
         "searchKey": "",
         "sort": [
@@ -534,7 +539,7 @@ export class AthleteDetailComponent {
             this.athleteDetail.isDeactivaeReq = true;
         }
 
-        this.dte_dob = new Date(this.athleteDetail.dob);
+        this.dte_dob = {jsdate: new Date(this.athleteDetail.dob)};
         this.startingDate = moment(this.athleteDetail.createdAt).format("DD/MM/YYYY")
         //this.getImageUrl(athleteDetail.profilePicId);
         this.listLoader = false
@@ -946,7 +951,7 @@ export class AthleteDetailComponent {
 
     calculateAge() {
         console.log('dte_dob', this.dte_dob);
-        var dateOfBirth = new Date(this.dte_dob);
+        var dateOfBirth = new Date(this.dte_dob.jsdate);
         var dateToCalculate = new Date();
         var calculateYear = dateToCalculate.getFullYear();
         var calculateMonth = dateToCalculate.getMonth();
@@ -1017,7 +1022,7 @@ export class AthleteDetailComponent {
             lastName: this.athleteDetail.lastName,
             email: this.athleteDetail.email,
             contact: this.athleteDetail.contact,
-            dob: this.athleteDetail.dob,
+            dob: this.dte_dob.jsdate,
             gender: this.athleteDetail.gender,
             address: {
                 addressLine1: this.athleteDetail.addressLine1,

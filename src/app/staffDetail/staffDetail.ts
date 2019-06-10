@@ -19,6 +19,7 @@ import * as moment from 'moment';
 import { AthleteService } from '../services/athleteService';
 import { CalenderService } from '../services/calenderService';
 import { loginService } from '../services/login.service';
+import {INgxMyDpOptions} from 'ngx-mydatepicker';
 
 
 @Component({
@@ -76,11 +77,15 @@ export class StaffDetailComponent {
     dateFilterApplied: boolean;
     fromDate: any;
     toDate: any;
-    usasf_exp: Date;
+    usasf_exp: any;
     buildingSkillLevels: { level: string; value: string; active: boolean; }[];
     tumblingLevels: { level: string; value: string; active: boolean; }[];
-    WCCExpDate: Date;
-    FirstAidExpDate: Date;
+    WCCExpDate: any;
+    FirstAidExpDate: any;
+    myOptions: INgxMyDpOptions = {
+        // other options...
+        dateFormat: 'dd/mm/yyyy',
+    };
     @ViewChild('myTable') table: any;
     filterForAddingClass = {
         "searchKey": "",
@@ -518,10 +523,10 @@ export class StaffDetailComponent {
             this.staffDetail.isDeactivaeReq = true;
         }
 
-        this.dte_dob = new Date(this.staffDetail.dob);
-        this.usasf_exp = new Date(this.staffDetail.USASFExpDate)
-        this.WCCExpDate = new Date(this.staffDetail.WCCExpDate)
-        this.FirstAidExpDate = new Date(this.staffDetail.FirstAidExpDate)
+        this.dte_dob = {jsdate: new Date(this.staffDetail.dob)};
+        this.usasf_exp = new Date(this.staffDetail.USASFExpDate);
+        this.WCCExpDate = {jsdate: new Date(this.staffDetail.WCCExpDate)}
+        this.FirstAidExpDate = {jsdate: new Date(this.staffDetail.FirstAidExpDate)}
         this.listLoader = false
         this.staffDetailTabChange();
     }
@@ -550,6 +555,8 @@ export class StaffDetailComponent {
     }
 
     upadateBasicInfo(e, athlete) {
+        console.log('this.dte_dob', this.dte_dob.jsdate);
+        
         //function to remove null or  undefined
         function removeNull(obj) {
             Object.keys(obj).forEach(key => (
@@ -564,7 +571,7 @@ export class StaffDetailComponent {
             lastName: this.staffDetail.lastName,
             email: this.staffDetail.email,
             contact: this.staffDetail.contact,
-            dob: moment(this.dte_dob).format("YYYY-MM-DD"),//this.staffDetail.dob,
+            dob: moment(this.dte_dob.jsdate).format("YYYY-MM-DD"),//this.staffDetail.dob,
             gender: this.staffDetail.gender,
             address: {
                 addressLine1: this.staffDetail.addressLine1,
@@ -977,7 +984,7 @@ export class StaffDetailComponent {
 
     calculateAge() {
         console.log('dte_dob', this.dte_dob);
-        var dateOfBirth = new Date(this.dte_dob);
+        var dateOfBirth = new Date(this.dte_dob.jsdate);
         var dateToCalculate = new Date();
         var calculateYear = dateToCalculate.getFullYear();
         var calculateMonth = dateToCalculate.getMonth();
@@ -1444,6 +1451,11 @@ export class StaffDetailComponent {
         //this.setValueDialogue = obj;
         console.log(this.absenceReqModel);
         this.absenceReqModel.openExportModel('coah', data);
+    }
+
+    onDateChanged(event) {
+        console.log('event',  event);
+        
     }
 }
 

@@ -36,7 +36,9 @@ import { AmazingTimePickerModule } from 'amazing-time-picker';
 import { AthleteService } from './services/athleteService';
 import { FileServices } from './services/file.service';
 import { StaffService } from './services/staffService';
-import { ChatService } from './services/chat.service'
+import { ChatService } from './services/chat.service';
+import {DatepickerModule} from 'ngx-date-picker';
+
 // import {MessagingService} from './services/me'
 
 import { from } from 'rxjs/observable/from';
@@ -85,7 +87,8 @@ export class CustomOption extends ToastOptions {
     MdCheckboxModule,
     CoreModule.forRoot(),
     CalendarModule.forRoot(),
-    ToastModule.forRoot()
+    ToastModule.forRoot(),
+    DatepickerModule
     // AngularFireModule.initializeApp(environment.firebase),
     // AngularFireMessagingModule
   ],

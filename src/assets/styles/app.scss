@@ -66,3 +66,16 @@
 
 
 
+.dashBoard >.input-group-btn >.headerbtn > [class^="icon-"]:before, [class*=" icon-"]:before {
+  font-family: ngx-mydatepicker !important;    
+}
+
+.ngxmdp .selectedday .datevalue, .ngxmdp .selectedmonth .monthvalue, .ngxmdp .selectedyear .yearvalue {
+  border: none;
+  background-color: #9999ff !important;
+  border-radius: 2px;
+}
+
+.ngxmdp .daycell, .ngxmdp .monthcell, .ngxmdp .monthlabel, .ngxmdp .yearcell, .ngxmdp .yearlabel {
+  cursor: pointer;
+}
