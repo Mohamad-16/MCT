@@ -27,6 +27,7 @@ import { find } from 'rxjs/operator/find';
 import { MomentModule } from 'angular2-moment';
 import { } from "googlemaps";
 import { Subscription } from 'rxjs';
+import { EventCancelModel } from 'app/shared/eventCancel/eventCancel';
 @Component({
     selector: 'app-dashboard',
     templateUrl: './event_new.html',
@@ -102,10 +103,14 @@ export class Event_newComponent {
     isCancelled: boolean = false;
     canPublish: boolean = false;
     selectedLocListArr: any = [];
+    futureActiveDates: any = []
+    eventDate: any;
+    APIEventData: any;
     @ViewChild(NewTeamModel) newTeamModel: NewTeamModel;
     @ViewChild(NewlocationModel) newLocationModel: NewlocationModel;
     @ViewChild(AddAthleteModel) newAthleteModel: AddAthleteModel;
     @ViewChild(AddCoachModel) newCoachModel: AddCoachModel;
+    @ViewChild(EventCancelModel) eventCancelModel: EventCancelModel;
     @ViewChild("EventPublish") eventPublishConfirmModel: ConfirmBackModel;
     @ViewChild("EventSaveAsDraft") eventSaveAsDraftConfirmModel: ConfirmBackModel;
     @ViewChild("EventUpdate") eventUpdateConfirmModel: ConfirmBackModel;
@@ -158,14 +163,72 @@ export class Event_newComponent {
             data => {
                 console.log('calender list category', data.result);
                 this.subTypes = data.result;
-                this.route.params.subscribe(params =>
-                    this.param = params.id);
-
+                this.route.params.subscribe(params => {
+                    this.param = params.id
+                });
+                this.route.queryParams.subscribe(params => {
+                    this.eventDate = params.date
+                });
 
                 if (this.param) {
+
                     this.logAmplitudeEvent('ADMIN_EVENT_UPDATE');
-                    // console.log('json parse',));
-                    let income_data = JSON.parse(localStorage.getItem('currentEventData'));
+                    this.getEventDetails()
+
+                } else {
+                    this.editLoader = false;
+                    this.logAmplitudeEvent('ADMIN_NEW_EVENT');
+                    if (localStorage.getItem("TeamToAdd")) {
+                        this.eventData.teams = [JSON.parse(localStorage.getItem('TeamToAdd'))]
+                        localStorage.removeItem("TeamToAdd")
+                    }
+
+                    console.log('not param check');
+                }
+            },
+            err => {
+                this.editLoader = false;
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror);
+            }
+        )
+
+        this.SettingService.getLocationList().subscribe(
+            data => {
+                this.list_location = data.result;
+            },
+            error => {
+                let showerror = JSON.parse(error._body);
+                this.ErrorshowService.Showerror(showerror);
+            }
+
+        )
+        this.errorMap = new MapService();
+
+        $("html, body").animate({
+            scrollTop: 0
+        }, 600);
+    }
+
+
+    getEventDetails() {
+        this.editLoader = true
+        var eventDetailReqObj = {
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": [
+                    {
+                        "key": "_id",
+                        "value": this.param
+                    }
+                ]
+            }
+        };
+        this.CalenderService.getCalenderList(eventDetailReqObj).subscribe(
+            data => {
+                if (data && data.result.length > 0) {
+                    let income_data = data.result[0]
+                    this.APIEventData = data.result[0]
                     console.log('locations list ffffff', this.list_location);
                     if (income_data.locations.length > 0) {
                         let findObj = _.findWhere(this.list_location, { _id: income_data.locations[0]._id });
@@ -206,8 +269,13 @@ export class Event_newComponent {
                         venue: income_data.venue.addr,
                         lat: income_data.venue.lat,
                         lon: income_data.venue.lon,
-                        isStaffOnly: income_data.isStaffOnly ? income_data.isStaffOnly : false
+                        isStaffOnly: income_data.isStaffOnly ? income_data.isStaffOnly : false,
+                        activeDates: income_data.activeDates,
+                        cancelledActiveDates: income_data.cancelledActiveDates
                     }
+                    this.futureActiveDates = income_data.activeDates.filter(activeDate => {
+                        return moment(activeDate).isSameOrAfter(moment())
+                    })
                     this.onTypeValue(income_data.type[0]._id, 'type');
                     this.isCancelled = income_data.cancellationDate ? true : false;
 
@@ -240,40 +308,17 @@ export class Event_newComponent {
                     });
                     this.eventData.venue = income_data.venue
                     this.editLoader = false;
-
-                } else {
+                }
+                else {
                     this.editLoader = false;
-                    this.logAmplitudeEvent('ADMIN_NEW_EVENT');
-                    if (localStorage.getItem("TeamToAdd")) {
-                        this.eventData.teams = [JSON.parse(localStorage.getItem('TeamToAdd'))]
-                        localStorage.removeItem("TeamToAdd")
-                    }
-
-                    console.log('not param check');
+                    this.location.back()
                 }
             },
             err => {
                 this.editLoader = false;
-                let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror);
+                this.location.back()
             }
-        )
-
-        this.SettingService.getLocationList().subscribe(
-            data => {
-                this.list_location = data.result;
-            },
-            error => {
-                let showerror = JSON.parse(error._body);
-                this.ErrorshowService.Showerror(showerror);
-            }
-
-        )
-        this.errorMap = new MapService();
-
-        $("html, body").animate({
-            scrollTop: 0
-        }, 600);
+        );
     }
 
     // For getting current location
@@ -1213,6 +1258,7 @@ export class Event_newComponent {
         //return cb(dates);
     }
     gotoAttendanceView(): void {
+        localStorage.setItem('currentEventData', JSON.stringify(this.APIEventData))
         this.router.navigate(['/attendanceView/' + this.param])
     }
     getImageUrl(id) {
@@ -1347,4 +1393,41 @@ export class Event_newComponent {
                 })
         }
     };
+
+    async cancelEvent(res) {
+        this.editLoader = true
+        console.log(res)
+        var promises = []
+        var cancelRequest = {
+            id: this.param,
+            cancellingDate: ""
+        }
+        res.forEach(activeDate => {
+            cancelRequest.cancellingDate = moment(activeDate).format("YYYY-MM-DD")
+            promises.push(
+                new Promise((resolve, reject) => {
+                    try {
+                        this.CalenderService.cancelEvent(cancelRequest).subscribe(
+                            data => {
+                                resolve();
+                            }, error => {
+                                resolve(JSON.parse(error._body));
+                            }
+                        )
+                    }
+                    catch (e) {
+                        console.log("Athlete update error " + e);
+                    }
+                })
+            )
+        });
+        await Promise.all(promises)
+        this.editLoader = false
+        this.ErrorshowService.showRespMesg({ statusCode: '200', result: "The Event has been cancelled on the  given dates" });
+        this.getEventDetails()
+    }
+
+    openEventCancelModel(e) {
+        this.eventCancelModel.openExportModel()
+    }
 }
