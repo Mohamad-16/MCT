@@ -386,7 +386,7 @@
                         </div>
                     </div>
                     <!--*ngIf="param.type == 'Coach' || param.type == 'coach'"-->
-                    <div class="row mlr0 ptb20 brdr-btm-ccc-1" *ngIf="headerLabel == 'Coach ID'">
+                    <div class="row mlr0 ptb20 brdr-btm-ccc-1">
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label>Any illness</label>
@@ -446,6 +446,16 @@
                             </newfamily>
                         </div>
                     </div>
+                    <div class="row mlr0 ptb20 brdr-btm-ccc-1" *ngIf="staffDetail.isRegisterd">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label>Notes</label>
+                                <textarea class="form-control height-90" [value]="staffDetail.adminNotes"
+                                    (change)="onTextAreaChange('adminNotes', $event.target.value)" name="adminNotes"
+                                    ([ngModel])="staffDetail.adminNotes"></textarea>
+                            </div>
+                        </div>
+                    </div>
                     <div class="row mlr0 brdr-btm-ccc-1 tab-container plr0">
                         <md-tab-group (selectChange)="staffDetailTabChange()" [(selectedIndex)]="selectedTabIndx">
                             <!-- The second tab is hidden as per client's request through this component's css 
@@ -458,7 +468,7 @@
                                 </ng-template>
                             </md-tab>
                         </md-tab-group>
-                        <div class="col-md-12 tab-header plr0" *ngIf="staffDetail.isRegisterd">
+                        <div class="col-md-12 tab-header plr0">
 
                             <span *ngIf="tabListArr[selectedTabIndx] == 'Family Unit'">
                                 <newfamily2 (emitfun)="addNewFamily2($event, res)">
