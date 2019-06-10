@@ -1,15 +1,15 @@
-import { NgModule , Component , ViewChild , Output , ElementRef , Input , EventEmitter } from '@angular/core';
+import { NgModule, Component, ViewChild, Output, ElementRef, Input, EventEmitter } from '@angular/core';
 import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
-import {MapService} from '../../services/errMapServices/errMapService';
-import {MESSAGES} from "../../services/messages/messages.services";
-import {REGEX} from "../../services/regx.service";
+import { MapService } from '../../services/errMapServices/errMapService';
+import { MESSAGES } from "../../services/messages/messages.services";
+import { REGEX } from "../../services/regx.service";
 
 @Component({
-    selector : "newfamily",
-    templateUrl : "newFamilyDialouge.html"
+    selector: "newfamily",
+    templateUrl: "newFamilyDialouge.html"
 })
 
-export class NewFamilyModel  {
+export class NewFamilyModel {
 
     dialogRef: MdDialogRef<NewFamilyModelDialoueComponet>;
     lastCloseResult: string;
@@ -26,36 +26,34 @@ export class NewFamilyModel  {
     };
     @Output() emitfun = new EventEmitter()
 
-    @Input() myindex : any;
-    @Input() data : any;
-    @Input() type : any;
+    @Input() myindex: any;
+    @Input() data: any;
+    @Input() type: any;
 
-    ngOnInit(){
+    ngOnInit() {
 
     }
 
-    constructor(public dialog: MdDialog){}
+    constructor(public dialog: MdDialog) { }
 
-    openExportModel(data,index ?: any){
+    openExportModel(data, index?: any) {
         this.dialogRef = this.dialog.open(NewFamilyModelDialoueComponet, this.config);
-       if(this.myindex == 'new'){
-           this.data = {
-               contactType : '',
-               fname : '',
-               lname : '',
-               mNumber : {number : ''},
-               emailId : '',
-               isPrimary:false,
-           };
-       }
+        if (this.myindex == 'new') {
+            this.data = {};
+        }
+
+        if (!this.data.isPrimary) {
+            this.data.isPrimary = false
+        }
         this.dialogRef.componentInstance.data = this.data;
         this.dialogRef.componentInstance.type = this.type;
+        this.dialogRef.componentInstance.myindex = this.myindex;
         this.dialogRef.afterClosed().subscribe(result => {
             this.lastCloseResult = result;
             this.dialogRef = null;
         });
-        this.dialogRef.componentInstance.emitParent.subscribe(res =>{
-            console.log('res' , res);
+        this.dialogRef.componentInstance.emitParent.subscribe(res => {
+            console.log('res', res);
             res['uIndx'] = this.myindex;
             this.emitfun.emit(res);
         });
@@ -70,70 +68,71 @@ export class NewFamilyModel  {
 
 export class NewFamilyModelDialoueComponet {
 
-    @Input() data : any;
-    @Input() type : any;
+    @Input() data: any;
+    @Input() type: any;
+    @Input() myindex: any;
     @Output() emitParent = new EventEmitter()
-    errorMap : any;
-    constructor(public dialogRef: MdDialogRef <NewFamilyModelDialoueComponet> ) {
+    errorMap: any;
+    constructor(public dialogRef: MdDialogRef<NewFamilyModelDialoueComponet>) {
 
     }
 
-    ngOnInit(){
-        console.log('datata type',this.data);
+    ngOnInit() {
+        console.log('datata type', this.data);
         this.errorMap = new MapService();
-        if(this.type == 'coach'){
-            this.data.contactType = 'Emergency' ;
+        if (this.type == 'coach') {
+            this.data.typeOfContact = 'EMERGENCY';
         }
     }
 
-    cancel(){
+    cancel() {
         this.dialogRef.close();
     }
 
-    saveFun(){
-        if(this.doValidation(0)){
+    saveFun() {
+        if (this.doValidation(0)) {
             this.emitParent.emit(this.data);
             this.dialogRef.close();
         }
-       // this.dialogRef.close();
+        // this.dialogRef.close();
     }
 
-    doValidation(vcode){
-        if(vcode == 0) {
+    doValidation(vcode) {
+        if (vcode == 0) {
             var regexp = new RegExp(REGEX.email);
-            var number = new RegExp(REGEX.number);
+            var number = new RegExp(REGEX.australianPhoneNumber);
             this.errorMap = new MapService();
-            if(this.data.contactType == '' || typeof  this.data.contactType == 'undefined'  || this.data.contactType == null){
-                this.errorMap.put("contactType",MESSAGES.msg["ERR4"]);
+            if (this.data.typeOfContact == '' || typeof this.data.typeOfContact == 'undefined' || this.data.typeOfContact == null) {
+                this.errorMap.put("contactType", MESSAGES.msg["ERR4"]);
             }
 
-            if(this.data.name== '' || typeof  this.data.name == 'undefined'  || this.data.name == null){
-                this.errorMap.put("fname",MESSAGES.msg["ERR5"]);
+            if (this.data.name == '' || typeof this.data.name == 'undefined' || this.data.name == null) {
+                this.errorMap.put("fname", MESSAGES.msg["ERR5"]);
             }
 
-            if(this.data.phone== '' || typeof  this.data.phone == 'undefined'  || this.data.phone == null){
-                this.errorMap.put("number",MESSAGES.msg["ERR6"]);
+            if (this.data.phone == '' || typeof this.data.phone == 'undefined' || this.data.phone == null) {
+                this.errorMap.put("number", MESSAGES.msg["ERR6"]);
             }
             else {
-                if(!number.test(this.data.phone)){
-                    this.errorMap.put("number",MESSAGES.msg["ERR7"]);
+                if (!number.test(this.data.phone)) {
+                    this.errorMap.put("number", MESSAGES.msg["ERR7"]);
                 }
             }
             if (this.data.email == undefined
                 || this.data.email == null
                 || this.data.email == "") {
-                this.errorMap.put("emailId",MESSAGES.msg["ERR1"]);
+                this.errorMap.put("emailId", MESSAGES.msg["ERR1"]);
             }
             else {
-                if(!regexp.test(this.data.email)){
-                    this.errorMap.put("emailId",MESSAGES.msg["ERR2"]);
+                if (!regexp.test(this.data.email)) {
+                    this.errorMap.put("emailId", MESSAGES.msg["ERR2"]);
                 }
             }
 
         }
-        if(this.errorMap.isEmpty()){
+        if (this.errorMap.isEmpty()) {
             return true;
-        }else{
+        } else {
             return false;
         }
     }

@@ -21,9 +21,9 @@
                     <span class="font-16">{{eventData.title}}</span>
                     <ul class="li-inline nomargin pull-right">
                         <li class="plr15" *ngIf="!isCancelled">
-                            <confirmBack *ngIf="param" (emitFun)="deleteEvent()" [valueShowData]="'1'">
-                                <span
-                                    class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9">Delete</span>
+                            <confirmBack *ngIf="param" (emitFun)="openEventCancelModel()" [valueShowData]="'1'">
+                                <span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9">Cancel
+                                    Event</span>
                             </confirmBack>
                         </li>
                         <li class="plr15" *ngIf="!isCancelled">
@@ -500,6 +500,9 @@
     <addAthlete [selectedAthletes]="eventData.athletes" [selectedLocation]="locationIds"
         (emitfun)="addNewAthlete($event,res)"></addAthlete>
     <addCoach (emitfun)="addNewCoach($event,res)" [selectedLocation]="locationIds"></addCoach>
+    <eventCancel [activeDates]="futureActiveDates" [cancelledActiveDates]="eventData.cancelledActiveDates"
+        [eventDate]="eventDate" (emitfun)="cancelEvent($event,res)">
+    </eventCancel>
     <confirmBack #EventPublish (emitFun)="finalSave()" [valueShowData]="'2'"></confirmBack>
     <confirmBack #EventSaveAsDraft (emitFun)="finalSave()" [valueShowData]="'1'"></confirmBack>
     <confirmBack #EventUpdate (emitFun)="finalSave()" [valueShowData]="'1'"></confirmBack>

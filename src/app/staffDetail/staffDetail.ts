@@ -97,11 +97,42 @@ export class StaffDetailComponent {
                 {
                     "key": "isActive",
                     "value": true
+                },
+                {
+                    "key": "type.name",
+                    "value": 'Class'
                 }
             ],
             "rangeFilter": []
         }
     };
+
+    filterForAddingEvents = {
+        "searchKey": "",
+        "sort": [
+            ""
+        ],
+        "pagination": {
+            "page": 0,
+            "limit": 0
+        },
+        "filters": {
+            "type": "BOTH",
+            "valueFilters": [
+                {
+                    "key": "isActive",
+                    "value": true
+                }
+            ],
+            "rangeFilter": []
+        }
+    };
+
+    // After approval
+    teamsToDelete = []
+    teamsToAdd = []
+    classesToDelete = []
+    classesToAdd = []
 
     constructor(public loginService: loginService, private CalenderService: CalenderService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private SettingService: SettingService, private toastr: ToastsManager, private staffService: StaffService, private ErrorshowService: ErrorshowService, private AthleteService: AthleteService) {
         this.errorMap = new MapService();
@@ -173,7 +204,7 @@ export class StaffDetailComponent {
                             key: 'name'
                         },
                         {
-                            label: 'Action',
+                            label: '',
                             key: 'deleteAction',
                             width: 30
                         },
@@ -202,7 +233,13 @@ export class StaffDetailComponent {
                         {
                             label: 'Time',
                             key: 'time'
+                        },
+                        {
+                            label: '',
+                            key: 'deleteAction',
+                            width: 30
                         }
+
                     ]
                 },
                 {
@@ -236,6 +273,11 @@ export class StaffDetailComponent {
                         {
                             label: 'Team Name',
                             key: 'team'
+                        },
+                        {
+                            label: '',
+                            key: 'deleteAction',
+                            width: 30
                         }
                     ]
                 },
@@ -332,7 +374,7 @@ export class StaffDetailComponent {
                             key: 'email'
                         },
                         {
-                            label: 'Action',
+                            label: '',
                             key: 'deleteAction',
                             width: 30
                         },
@@ -366,11 +408,14 @@ export class StaffDetailComponent {
     };
 
     getInitialData() {
-        this.getAthletData(this.param.athleteId);
+        this.getStaffData(this.param.athleteId);
     }
 
-    getAthletData(id): void {
-        this.listLoader = true;
+    getStaffData(id, showLoader = true): void {
+
+        if (showLoader) {
+            this.listLoader = true;
+        }
 
         let reqObj = {
             "sort": [
@@ -378,7 +423,7 @@ export class StaffDetailComponent {
             ],
             "pagination": {
                 "page": 0,
-                "limit": 10,
+                "limit": 0,
                 "index": 0
             },
             "filters": {
@@ -437,10 +482,17 @@ export class StaffDetailComponent {
             "FirstAidExpDate": staffDet.FirstAidExpDate,
             "FirstAidId": staffDet.FirstAidId,
             "prefTeams": staffDet.prefTeamIds,
+            "prefTeamsCopy": staffDet.prefTeamIds,
             "prefClasses": staffDet.prefClassIds,
+            "prefClassesCopy": staffDet.prefClassIds,
             "levelBuilding": staffDet.prefUSAFLevelBuildingSkills,
-            "levelTumbling": staffDet.prefUSAFLevelTumbling
+            "levelTumbling": staffDet.prefUSAFLevelTumbling,
+            "adminNotes": staffDet.adminNotes,
         };
+
+        setTimeout(() => {
+            this.onTextAreaChange('adminNotes', staffDet.adminNotes);
+        }, 500);
 
         this.buildingSkillLevels = [
             { level: '1', value: '1', active: false }, { level: '2', value: '2', active: false }, { level: '3', value: '3', active: false },
@@ -492,6 +544,11 @@ export class StaffDetailComponent {
         return false
     }
 
+    onTextAreaChange(key, value) {
+        this.staffDetail[key] = value;
+        this.onChangeValue();
+    }
+
     upadateBasicInfo(e, athlete) {
         //function to remove null or  undefined
         function removeNull(obj) {
@@ -516,7 +573,8 @@ export class StaffDetailComponent {
                 postalCode: this.staffDetail.postalCode
             },
             illness: this.staffDetail.illness,
-            injuries: this.staffDetail.injuries
+            injuries: this.staffDetail.injuries,
+            adminNotes: this.staffDetail.adminNotes
         };
         removeNull(basicData)
         this.logAmplitudeEvent('ADMIN_STAFF_UPDATE');
@@ -537,7 +595,7 @@ export class StaffDetailComponent {
         this.filterQuery = {
             "pagination": {
                 "page": 0,
-                "limit": 10,
+                "limit": 0,
                 "index": 0
             },
             "filters": {
@@ -564,10 +622,16 @@ export class StaffDetailComponent {
                 {
                     label: '#',
                     key: 'setindex',
+                    dynamicClass: 'width60px'
                 },
                 {
                     label: 'Class Name',
                     key: 'tittle'
+                },
+                {
+                    label: '',
+                    key: 'deleteAction',
+                    width: 30
                 }
             ];
         }
@@ -588,23 +652,11 @@ export class StaffDetailComponent {
 
     //pagination Event
     getMoreRecords(event) {
-        console.log(event);
-        event.offset = event.offset + 1;
-        // "pagination": {
-        //     "page": 0,
-        //     "limit": 10,
-        //     "index": 0
-        // }
-        this.filterQuery.pagination.index = (event.offset - 1) * this.filterQuery.pagination.limit;
-        console.log("count", this.filterQuery);
         this.drawAgain = false;
         this.tabsDisabled = true;
         this.fetch((data) => {
-            const start = this.filterQuery.pagination.index
-            const end = start + this.filterQuery.pagination.limit;
             var rows = [];
             this.totalCount = data.length;
-            //  console.log('totalCount', this.totalCount);
             if (data && data.length > 0) {
                 let tempArr = [];
                 if (this.selectedTabIndx == 4) {
@@ -613,10 +665,8 @@ export class StaffDetailComponent {
                         dataObj['eventId'] = dataObj.event[0]._id;
                     });
                     console.log('datatata check', data);
-                    // let dataObj= _.groupBy(data,{event._id})
                     let groupByValues = _.groupBy(data, function (obj) { return obj['eventId'] });
                     console.log('groupbyvalues', groupByValues);
-                    // console.log('object kye values',Object.keys())
                     let inc = 0;
                     for (var key in groupByValues) {
                         tempArr.push(groupByValues[key][0]);
@@ -637,32 +687,33 @@ export class StaffDetailComponent {
                     rows = tempArr;
                 }
                 else {
-                    for (let i = start; i < end; i++) {
-                        if (data[i]) {
-                            data[i]['setindex'] = rows.length + 1;
+                    data.forEach(data => {
+                        if (data) {
+                            data['setindex'] = rows.length + 1;
                             if (this.selectedTabIndx == 1 || this.selectedTabIndx == 2) {
-                                if (data[i].type) {
-                                    data[i].type = data[i].type[0] ? data[i].type[0].name : '';
+                                if (data.type) {
+                                    data.type = data.type[0] ? data.type[0].name : '';
                                 }
-                                if (data[i].dates) {
-                                    data[i].date = data[i].dates[0] ? data[i].dates[0].from + " - " + data[i].dates[0].to : '';
+                                if (data.dates) {
+                                    data.date = data.dates[0] ? data.dates[0].from + " - " + data.dates[0].to : '';
                                 }
-                                if (data[i].teams) {
-                                    data[i].team = data[i].teams[0] ? data[i].teams[0].name : '';
+                                if (data.teams) {
+                                    data.team = data.teams ? data.teams.map((team) => { return team.name }).join(", ") : '';
                                 }
-                                if (data[i].dates) {
-                                    data[i].from = data[i].dates[0] ? data[i].dates[0].from : '';
+                                if (data.dates) {
+                                    data.from = data.dates[0] ? data.dates[0].from : '';
                                 }
-                                if (data[i].dates) {
-                                    data[i].to = data[i].dates[0] ? data[i].dates[0].to : '';
+                                if (data.dates) {
+                                    data.to = data.dates[0] ? data.dates[0].to : '';
                                 }
-                                if (data[i].timeFrom && data[i].timeTo) {
-                                    data[i].time = data[i].timeFrom + " - " + data[i].timeTo;
+                                if (data.timeFrom && data.timeTo) {
+                                    data.time = data.timeFrom + " - " + data.timeTo;
                                 }
                             }
-                            rows[i] = data[i];
+                            rows.push(data);
                         }
-                    }
+
+                    });
                 }
             }
             this.rows = rows;
@@ -881,9 +932,7 @@ export class StaffDetailComponent {
         this.logAmplitudeEvent('ADMIN_STAFF_APPROVE');
         this.SettingService.approveorreject(req).subscribe(
             data => {
-                this.listLoader = false;
-                this.ErrorshowService.showRespMesg(data);
-                this.backFun();
+                this.addOrRemoveCoachFromTeamsOrClassesAfterApproval(data)
             },
             err => {
                 this.listLoader = false;
@@ -998,17 +1047,55 @@ export class StaffDetailComponent {
     }
 
     updateContact(res) {
-        console.log('testtttt', res);
         if (res.uIndx == 'new') {
-            this.staffDetail.contacts.push(res);
+            this.addContact(res)
         }
         else {
-            console.log('elseee')
-            this.staffDetail.contacts[res.uIndx] = res;
+            this.editContact(res)
         }
-        //this.onChangeValue();
-        // this.staffDetail.mappedLocation = res;
+    }
 
+    editContact(contact) {
+        var req = {
+            "userId": this.staffDetail._id,
+            "contactId": contact._id,
+            "name": contact.name,
+            "email": contact.email,
+            "phone": contact.phone,
+            "isPrimary": contact.isPrimary,
+            "typeOfContact": contact.typeOfContact
+        }
+        this.logAmplitudeEvent('ADMIN_ATHLET_CONTACT_EDIT');
+        this.AthleteService.editContact(req).subscribe(
+            data => {
+                this.staffDetail.contacts[contact.uIndx] = contact;
+                this.getStaffData(this.param.athleteId, false);
+            }, err => {
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+            }
+        )
+    }
+
+    addContact(contact) {
+        var req = {
+            "userId": this.staffDetail._id,
+            "parentsContact": [],
+            "emergencyContacts": []
+        }
+        if (contact.typeOfContact.toUpperCase() == 'PARENT'.toUpperCase()) {
+            req.parentsContact.push(contact);
+        } else {
+            req.emergencyContacts.push(contact);
+        }
+        this.logAmplitudeEvent('ADMIN_ATHLET_CONTACT_ADD');
+        this.AthleteService.addContact(req).subscribe(
+            data => {
+                this.staffDetail.contacts.push(contact)
+                this.getStaffData(this.param.athleteId, false);
+            }, err => {
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+            }
+        )
     }
     addNewFamily2(res) {
         var afterDelete = JSON.parse(JSON.stringify(this.rows));
@@ -1024,33 +1111,61 @@ export class StaffDetailComponent {
     }
 
     async addNewClass(res) {
-        let filteredClass = res.selectedClasses.filter(class_ => this.rows.findIndex(row => row._id == class_._id) == -1);
-        this.totalCount = this.rows.length;
-        this.drawAgain = false;
-        let coachObj = {
-            "eventId": "",
-            "coachIdsToAdd": [],
-            "coachToRemove": []
+
+        if (!this.staffDetail.isRegisterd) {
+            this.staffDetail.prefClasses = res.selectedClasses
+            this.findClassesToDeleteAndAdd()
         }
-        var promises = [];
-        for (const _class of filteredClass) {
-            coachObj.eventId = _class._id;
-            coachObj.coachIdsToAdd = [this.staffDetail._id];
-            coachObj.coachToRemove = [];
-            promises.push(this.addOrRemoveCoachfromClass(coachObj));
+        else {
+            let filteredClass = res.selectedClasses.filter(class_ => this.rows.findIndex(row => row._id == class_._id) == -1);
+            this.totalCount = this.rows.length;
+            this.drawAgain = false;
+            let coachObj = {
+                "eventId": "",
+                "coachIdsToAdd": [],
+                "coachToRemove": []
+            }
+            var promises = [];
+            for (const _class of filteredClass) {
+                coachObj.eventId = _class._id;
+                coachObj.coachIdsToAdd = [this.staffDetail._id];
+                coachObj.coachToRemove = [];
+                promises.push(this.addOrRemoveCoachfromClass(coachObj));
+            }
+            for (const _class of res.removedClasses) {
+                coachObj.eventId = _class._id;
+                coachObj.coachIdsToAdd = [];
+                coachObj.coachToRemove = [this.staffDetail._id];
+                promises.push(this.addOrRemoveCoachfromClass(coachObj));
+            }
+            await Promise.all(promises);
         }
-        for (const _class of res.removedClasses) {
-            coachObj.eventId = _class._id;
-            coachObj.coachIdsToAdd = [];
-            coachObj.coachToRemove = [this.staffDetail._id];
-            promises.push(this.addOrRemoveCoachfromClass(coachObj));
-        }
-        await Promise.all(promises);
         var init = {
             offset: 0
         };
         this.getMoreRecords(init)
         console.log("Added to class(es)");
+    }
+
+    async deleteCoachFromEvent(event) {
+        if (!this.staffDetail.isRegisterd) {
+            this.staffDetail.prefClasses = this.staffDetail.prefClasses.filter(_class => _class !== event)
+            this.findClassesToDeleteAndAdd()
+        }
+        else {
+            this.drawAgain = false;
+            let coachObj = {
+                "eventId": event._id,
+                "coachIdsToAdd": [],
+                "coachToRemove": [this.staffDetail._id]
+            }
+            await this.addOrRemoveCoachfromClass(coachObj)
+        }
+        var init = {
+            offset: 0
+        };
+        this.getMoreRecords(init)
+        console.log("Deleted from class");
     }
 
     addOrRemoveCoachfromClass(athletObj) {
@@ -1062,7 +1177,7 @@ export class StaffDetailComponent {
                         resolve();
                         console.log("Athletes Updated");
                     }, error => {
-                        reject(JSON.parse(error._body));
+                        resolve(JSON.parse(error._body));
                         this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                     }
                 )
@@ -1075,17 +1190,55 @@ export class StaffDetailComponent {
 
     async addNewTeam(res) {
 
-        //previously selected teams should not be sent to serve
-        let filteredTeams = res.selectedTeams.filter(sEachTeam => this.rows.findIndex(row => row._id == sEachTeam._id) == -1)
-        this.totalCount = res.selectedTeams.length;
-        this.rows = [];
-        this.alreadySelectedTeam = this.rows;
-        this.drawAgain = false;
+        if (!this.staffDetail.isRegisterd) {
+            this.staffDetail.prefTeams = res.selectedTeams
+            this.findTeamsToDeleteAndAdd()
+        }
+        else {
+            //previously selected teams should not be sent to serve
+            let filteredTeams = res.selectedTeams.filter(sEachTeam => this.rows.findIndex(row => row._id == sEachTeam._id) == -1)
+            this.totalCount = res.selectedTeams.length;
+            this.rows = [];
+            this.alreadySelectedTeam = this.rows;
+            this.drawAgain = false;
 
+            var promises = [];
+
+            //add coach to newly selected teams
+            for (const team of filteredTeams) {
+                let reqObj = {
+                    "teamId": team._id,
+                    "coachesIds": [
+                        this.staffDetail._id
+                    ],
+                    "teamName": team.name
+                }
+                promises.push(this.addStaffToTeams(reqObj));
+            }
+
+            //remove coach from disselected teams
+            for (const team of res.removedTeams) {
+                let reqObj = {
+                    "teamId": team._id,
+                    "coachesIds": [
+                        this.staffDetail._id
+                    ],
+                    "teamName": team.name
+                }
+                promises.push(this.deleteStaffFromTeams(reqObj));
+            }
+            await Promise.all(promises);
+        }
+        var init = {
+            offset: 0
+        };
+        this.getMoreRecords(init)
+    }
+
+    async addOrRemoveCoachFromTeamsOrClassesAfterApproval(responseData) {
         var promises = [];
 
-        //add coach to newly selected teams
-        for (const team of filteredTeams) {
+        for (const team of this.teamsToAdd) {
             let reqObj = {
                 "teamId": team._id,
                 "coachesIds": [
@@ -1096,22 +1249,39 @@ export class StaffDetailComponent {
             promises.push(this.addStaffToTeams(reqObj));
         }
 
-        //remove coach from disselected teams
-        for (const team of res.removedTeams) {
+        for (const team of this.teamsToDelete) {
             let reqObj = {
                 "teamId": team._id,
                 "coachesIds": [
                     this.staffDetail._id
-                ],
-                "teamName": team.name
+                ]
             }
             promises.push(this.deleteStaffFromTeams(reqObj));
         }
+
+        let athleteObj = {
+            "eventId": "",
+            "coachIdsToAdd": [],
+            "coachToRemove": [this.staffDetail._id]
+        }
+        for (const _class of this.classesToAdd) {
+            athleteObj.eventId = _class._id;
+            athleteObj.coachIdsToAdd = [this.staffDetail._id];
+            athleteObj.coachToRemove = [];
+            promises.push(this.addOrRemoveCoachfromClass(athleteObj));
+        }
+
+        for (const _class of this.classesToDelete) {
+            athleteObj.eventId = _class._id;
+            athleteObj.coachIdsToAdd = [];
+            athleteObj.coachToRemove = [this.staffDetail._id];
+            promises.push(this.addOrRemoveCoachfromClass(athleteObj));
+        }
+
         await Promise.all(promises);
-        var init = {
-            offset: 0
-        };
-        this.getMoreRecords(init)
+        this.listLoader = false;
+        this.ErrorshowService.showRespMesg(responseData);
+        this.backFun();
     }
 
     //add staff to selected teams
@@ -1149,7 +1319,7 @@ export class StaffDetailComponent {
                     resolve();
                     console.log("Coach removed to team");
                 }, err => {
-                    reject(JSON.parse(err._body));
+                    resolve(JSON.parse(err._body));
                     this.ErrorshowService.showRespMesg(JSON.parse(err._body));
                 })
             }
@@ -1159,15 +1329,51 @@ export class StaffDetailComponent {
         });
     }
 
+    findTeamsToDeleteAndAdd() {
+
+        // Delete teams that are preferred by athlete but deleted by admin
+        this.teamsToDelete = this.staffDetail.prefTeamsCopy.filter((team) => {
+            return !(this.staffDetail.prefTeams.map(team => team._id).includes(team._id))
+        })
+        console.log("Teams to delete : ", this.teamsToDelete)
+
+        // Add teams that are not preferred by athlete but added by admin
+        this.teamsToAdd = this.staffDetail.prefTeams.filter((team) => {
+            return !(this.staffDetail.prefTeamsCopy.map(team => team._id).includes(team._id))
+        })
+        console.log("Teams to Add : ", this.teamsToAdd)
+    }
+
+    findClassesToDeleteAndAdd() {
+        // Delete class that are preferred by athlete but deleted by admin
+        this.classesToDelete = this.staffDetail.prefClassesCopy.filter((_class) => {
+            return !(this.staffDetail.prefClasses.map(_class => _class._id).includes(_class._id))
+        })
+        console.log("Classes to delete : ", this.classesToDelete)
+
+        // Add classes that are not preferred by athlete but added by admin
+        this.classesToAdd = this.staffDetail.prefClasses.filter((_class) => {
+            return !(this.staffDetail.prefClassesCopy.map(_class => _class._id).includes(_class._id))
+        })
+        console.log("Classes to Add : ", this.classesToAdd)
+    }
+
     async deleteStaffFromTeam(teamToRemove) {
-        this.drawAgain = false;
-        let reqObj = {
-            "teamId": teamToRemove._id,
-            "coachesIds": [
-                this.staffDetail._id
-            ]
+
+        if (!this.staffDetail.isRegisterd) {
+            this.staffDetail.prefTeams = this.staffDetail.prefTeams.filter(team => team !== teamToRemove)
+            this.findTeamsToDeleteAndAdd()
         }
-        await this.deleteStaffFromTeams(reqObj);
+        else {
+            this.drawAgain = false;
+            let reqObj = {
+                "teamId": teamToRemove._id,
+                "coachesIds": [
+                    this.staffDetail._id
+                ]
+            }
+            await this.deleteStaffFromTeams(reqObj);
+        }
         var init = {
             offset: 0
         };

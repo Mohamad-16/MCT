@@ -26,7 +26,7 @@ export class NewTeamModel {
 
     @Input() alreadySelectedTeam: any = [];
     @Input() selectedLocation: any;
-
+    @Input() forAthletes: boolean
     @Output() emitfun = new EventEmitter()
 
     ngOnInit() {
@@ -42,7 +42,8 @@ export class NewTeamModel {
         console.log('alreadySelectedTeam', this.alreadySelectedTeam);
         this.config.data = {
             deafultTeams: this.alreadySelectedTeam,
-            selectedLocation: this.selectedLocation
+            selectedLocation: this.selectedLocation,
+            forAthletes: this.forAthletes ? this.forAthletes : false
         }
         this.dialogRef = this.dialog.open(NewTeamModelDialoueComponet, this.config);
 
@@ -70,6 +71,7 @@ export class NewTeamModelDialoueComponet {
     teamLoader = false;
     teamListArr: any;
     selectedTeams: any;
+    forAthletes: boolean = false
     @Input() deafultTeams: any;
     @Output() emitParent = new EventEmitter();
     selectedLocation: any;
@@ -88,6 +90,7 @@ export class NewTeamModelDialoueComponet {
         console.log('location', parentData.selectedLocation);
         this.selectedTeams = parentData.deafultTeams
         this.selectedLocation = parentData.selectedLocation
+        this.forAthletes = parentData.forAthletes
         if (this.selectedLocation) {
             this.addLocFilter = false
         }
@@ -113,6 +116,12 @@ export class NewTeamModelDialoueComponet {
                 "valueFilters": []
             }
         };
+        if (this.forAthletes) {
+            filter.filters.valueFilters.push({
+                key: "isStaffOnly",
+                value: false
+            })
+        }
         if (this.addLocFilter) {
             filter.filters.valueFilters.push(this.locFilter)
         }

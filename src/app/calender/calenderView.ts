@@ -192,7 +192,7 @@ export class CalenderView {
                 data['result'].forEach((element, item, array) => {
                     element.activeDates.forEach(dateEvent => {
                         increaseCount++;
-                        if (element.cancellationDate && moment(dateEvent).isSameOrAfter(element.cancellationDate)) {
+                        if ((element.cancellationDate && moment(dateEvent).isSameOrAfter(element.cancellationDate)) || (element.cancelledActiveDates && element.cancelledActiveDates.includes(dateEvent))) {
                             this.formCalData(dateEvent, element, true)
                         } else {
                             this.formCalData(dateEvent, element, false)
@@ -357,15 +357,10 @@ export class CalenderView {
         console.log('data', this.totalEvents);
         let selObj = _.findWhere(this.totalEvents, { _id: data.id });
         console.log('select obj', selObj);
-
         delete data.source;
-        // console.log('cccc',check);
         var myObj = new Object();
         data.reference = myObj
-        localStorage.setItem('currentEventData', JSON.stringify(selObj));
-        // var strDate = data.start._i.toString().replace(/-/g,'');
-        // var endDate = data.start._i.toString().replace(/-/g,'')
-        this.router.navigate(['eventDetail/' + data.id]);
+        this.router.navigate(['eventDetail/' + data.id], { queryParams: { date: data.start.startOf('day') } });
     }
     onCalendarInit(initialized: boolean) {
         console.log('Calendar initialized');

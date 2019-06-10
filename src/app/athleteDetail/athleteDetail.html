@@ -305,6 +305,16 @@
 
                         </div>
                     </div>
+                    <div class="row mlr0 ptb20 brdr-btm-ccc-1" *ngIf="athleteDetail.isRegisterd">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label>Notes</label>
+                                <textarea class="form-control height-90" [value]="athleteDetail.adminNotes"
+                                    (change)="onTextAreaChange('adminNotes', $event.target.value)" name="adminNotes"
+                                    ([ngModel])="athleteDetail.adminNotes"></textarea>
+                            </div>
+                        </div>
+                    </div>
                     <div class="row mlr0 brdr-btm-ccc-1 tab-container plr0">
                         <md-tab-group (selectChange)="athleteDetailTabChange()" [(selectedIndex)]="selectedTabIndx">
                             <!-- The third tab is hidden as per client's request through this component's css 
@@ -317,22 +327,25 @@
                                 </ng-template>
                             </md-tab>
                         </md-tab-group>
-                        <div class="col-md-12 tab-header plr0"
-                            *ngIf="selectedTabIndx != 6 && athleteDetail.isRegisterd">
+                        <div class="col-md-12 tab-header plr0" *ngIf="selectedTabIndx != 6">
 
                             <span *ngIf="tabListArr[selectedTabIndx] == 'Family Unit'">
                                 <newfamily2 (emitfun)="addNewFamily2($event, res)">
                                     <button class="addBtn pull-right mtb13">+ New Family</button>
                                 </newfamily2>
                             </span>
-                            <newTeam *ngIf="tabListArr[selectedTabIndx] == 'Teams'" [alreadySelectedTeam]="rows"
-                                (emitfun)="addNewTeam($event, res)">
+                            <newTeam [forAthletes]="true" *ngIf="tabListArr[selectedTabIndx] == 'Teams'"
+                                [alreadySelectedTeam]="rows" (emitfun)="addNewTeam($event, res)">
                                 <button class="addBtn pull-right mtb13">+ New Team</button>
                             </newTeam>
                             <newClass *ngIf="tabListArr[selectedTabIndx] == 'Upcoming Events'"
-                                [filter]="filterForAddingClass" [alreadySelectedClass]="rows"
+                                [filter]="filterForAddingEvents" [alreadySelectedClass]="rows"
                                 (emitfun)="addNewClass($event, res)">
                                 <button class="addBtn pull-right mtb13">+ Add To An Event</button>
+                            </newClass>
+                            <newClass *ngIf="tabListArr[selectedTabIndx] == 'Classes'" [filter]="filterForAddingClass"
+                                [alreadySelectedClass]="rows" (emitfun)="addNewClass($event, res)">
+                                <button class="addBtn pull-right mtb13">+ Add To A Class</button>
                             </newClass>
 
                             <div class="row mlr0 " *ngIf="tabListArr[selectedTabIndx] == 'Attendance'">
@@ -601,10 +614,7 @@
                                 <div class="rightloader-position rightloader"></div>
                             </div>
                             <ngx-datatable *ngIf="drawAgain" #myTable class="material expandable" [columnMode]="'force'"
-                                [headerHeight]="50" [footerHeight]="0" [rowHeight]="'auto'" [rows]="rows"
-                                [externalPaging]="true" [count]="totalCount" [limit]="filterQuery.limit"
-                                (page)='getMoreRecords($event)'
-                                style="height: 300px; overflow: auto; overflow-x: hidden;">
+                                [headerHeight]="50" [footerHeight]="50" [rowHeight]="'auto'" [rows]="rows" [limit]='5'>
                                 <!-- Row Detail Template -->
                                 <ngx-datatable-row-detail [rowHeight]="'auto'" #myDetailRow
                                     (toggle)="onDetailToggle($event)">
@@ -654,9 +664,18 @@
                                         </div>
                                     </ng-template>
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                                        *ngIf="list?.key == 'deleteAction'">
+                                        *ngIf="list?.key == 'deleteAction' && tabListArr[selectedTabIndx] == 'Teams'">
                                         <div class="dlteIcon" aria-hidden="true">
                                             <confirmDelete (emitFun)="deleteAthleteFromTeam(row)"
+                                                [arrIndex]="row['setindex']">
+                                                <span class="micondelete"></span>
+                                            </confirmDelete>
+                                        </div>
+                                    </ng-template>
+                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                                        *ngIf="list?.key == 'deleteAction' && (tabListArr[selectedTabIndx] == 'Upcoming Events' || tabListArr[selectedTabIndx] == 'Classes')">
+                                        <div class="dlteIcon" aria-hidden="true">
+                                            <confirmDelete (emitFun)="deleteAthleteFromEvent(row)"
                                                 [arrIndex]="row['setindex']">
                                                 <span class="micondelete"></span>
                                             </confirmDelete>
@@ -674,7 +693,7 @@
                                                     {{row[list.key]}}
                                                 </span>
                                             </span>
-                                            <span
+                                            <span mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'"
                                                 *ngIf="list?.key && list?.key != 'id' && list?.key !='from' && list?.key!='to' && list?.key!='createdAt' && list?.key!='date' && list?.key!='createdBy'">
                                                 {{row[list.key]}}
                                             </span>
@@ -703,7 +722,8 @@
                                     </ng-template>
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
                                         *ngIf="list?.key == 'status'">
-                                        <div class="status-clr {{row[list?.key]}}">
+                                        <div class="status-clr {{row[list?.key]}}" mdTooltip="{{row[list.key]}}"
+                                            [mdTooltipPosition]="'above'">
                                             {{row[list.key]}}
                                         </div>
                                     </ng-template>
@@ -713,16 +733,6 @@
                             </ngx-datatable>
                         </div>
                     </div>
-                    <!-- <div class="row mlr0 ptb20 brdr-btm-ccc-1">
-                        <div class="col-md-12">
-                            <div class="form-group">
-                                <label>Notes</label>
-                                <textarea class="form-control height-90" [value]="athleteDetail.illness"
-                                    (change)="onTextAreaChange('illness', $event.target.value)" name="illness"
-                                    ([ngModel])="athleteDetail.illness"></textarea>
-                            </div>
-                        </div>
-                    </div> -->
 
                 </div>
             </div>

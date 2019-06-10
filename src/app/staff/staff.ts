@@ -424,7 +424,7 @@ export class StaffComponent {
             ]
         }
         else {
-            this.columnList = this.globalColumnList
+            this.columnList = this.globalColumnList[0]['list'];
         }
         //this.getMoreRecords(init);
         this.onActivate(this.intialEvent);
