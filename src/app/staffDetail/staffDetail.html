@@ -178,12 +178,14 @@
                                                 [accentColor]="'#9999ff'" (onSelect)="calculateAge()"
                                                 [placeholder]="''">
                                             </material-datepicker> -->
-                                            
 
-                                        <span class="input-group-btn">
-                                                <input class="form-control dash1" style="float:none" placeholder="Select a date" ngx-mydatepicker name="dte_dob"
-                                                [(ngModel)]="dte_dob" [options]="myOptions" #dp="ngx-mydatepicker" (click)="dp.toggleCalendar()" (dateChanged)="calculateAge()"/> 
-                                        </span>
+
+                                            <span class="input-group-btn">
+                                                <input class="form-control dash1" style="float:none"
+                                                    placeholder="Select a date" ngx-mydatepicker name="dte_dob"
+                                                    [(ngModel)]="dte_dob" [options]="myOptions" #dp="ngx-mydatepicker"
+                                                    (click)="dp.toggleCalendar()" (dateChanged)="calculateAge()" />
+                                            </span>
 
                                         </div>
                                     </div>
@@ -341,8 +343,12 @@
                                                                     [dateFormat]="'DD-MM-YYYY'" [placeholder]="''">
                                                                 </material-datepicker> -->
                                                                 <span class="input-group-btn">
-                                                                        <input class="form-control dash1" style="float:none" placeholder="Select a date" ngx-mydatepicker name="mydate"
-                                                                        [(ngModel)]="WCCExpDate" [options]="myOptions" #dp="ngx-mydatepicker" (click)="dp.toggleCalendar()" (dateChanged)="onDateChanged($event)"/> 
+                                                                    <input class="form-control dash1" style="float:none"
+                                                                        placeholder="Select a date" ngx-mydatepicker
+                                                                        name="mydate" [(ngModel)]="WCCExpDate"
+                                                                        [options]="myOptions" #dp="ngx-mydatepicker"
+                                                                        (click)="dp.toggleCalendar()"
+                                                                        (dateChanged)="onDateChanged($event)" />
                                                                 </span>
                                                                 <!-- <span class="miconcalender1 datePickerIcon rit-50"></span>-->
                                                             </div>
@@ -366,8 +372,12 @@
                                                                     [dateFormat]="'DD-MM-YYYY'" [placeholder]="''">
                                                                 </material-datepicker> -->
                                                                 <span class="input-group-btn">
-                                                                        <input class="form-control dash1" style="float:none" placeholder="Select a date" ngx-mydatepicker name="mydate"
-                                                                        [(ngModel)]="FirstAidExpDate" [options]="myOptions" #dp="ngx-mydatepicker" (click)="dp.toggleCalendar()" (dateChanged)="onDateChanged($event)"/> 
+                                                                    <input class="form-control dash1" style="float:none"
+                                                                        placeholder="Select a date" ngx-mydatepicker
+                                                                        name="mydate" [(ngModel)]="FirstAidExpDate"
+                                                                        [options]="myOptions" #dp="ngx-mydatepicker"
+                                                                        (click)="dp.toggleCalendar()"
+                                                                        (dateChanged)="onDateChanged($event)" />
                                                                 </span>
                                                                 <!-- <span class="miconcalender1 datePickerIcon rit-50"></span>-->
                                                             </div>
@@ -898,7 +908,8 @@
                                                     {{row[list.key][0]?.name}}
                                                 </span> -->
                                                 <span
-                                                    *ngIf="list.key != 'from' && list.key != 'to' && list?.key != 'createdAt'">
+                                                    *ngIf="list.key != 'from' && list.key != 'to' && list?.key != 'createdAt'"
+                                                    mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
                                                     {{row[list.key]}}
                                                 </span>
                                             </span>
@@ -938,15 +949,4 @@
     <!--<newfamily (emitfun)="updateContact($event , res)" [clist]="staffDetail.contacts"></newfamily>-->
 
 
-</div>
-
-<div class="input-group">
-    <input class="form-control dash1" style="float:none" placeholder="Select a date" ngx-mydatepicker name="mydate"
-           [(ngModel)]="date" [options]="myOptions" #dp="ngx-mydatepicker" (dateChanged)="onDateChanged($event)"/>
-
-    <span class="input-group-btn">
-        <button type="button" class="btn btn-default" (click)="dp.toggleCalendar()">
-            <i class="glyphicon glyphicon-calendar"></i>
-        </button>
-    </span>
 </div>

@@ -11,7 +11,7 @@
         <div class="col-md-12" *ngIf="!teamLoader">
             <div class="row height482px over-y custom_scrol">
                 <span class="col-md-12 dialouge-title font-16 ptb15 text-center" *ngIf="isSelectedDateCancelable">
-                    Cancel Event for <br /> This date ({{getFormattedDate(eventDate)}})
+                    This date ({{getFormattedDate(eventDate)}})
                     <md-slide-toggle ngDefaultControl [(ngModel)]="cancelSelection"
                         [disabled]="!isSelectedDateCancelable"></md-slide-toggle>
                     This and Future dates
