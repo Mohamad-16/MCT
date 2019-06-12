@@ -1139,6 +1139,7 @@ export class SettingComponent {
     fileUpload1(res) {
         console.log('res', res.target.files[0].size);
         console.log('res', res.target.files[0].size <= 2e+7);
+        this.errorMap = new MapService();
         var obj;
         if (this.selectedTabIndx == 2) {
             if (res.target.files[0].size <= 2e+7) {
@@ -1279,7 +1280,8 @@ export class SettingComponent {
                     isShared: true,
                     id: obj.id,
                     setindex: obj.setindex,
-                    isStaffOnly: false
+                    isStaffOnly: false,
+                    haveRights: false
                 }
             }
             else {
@@ -1892,6 +1894,9 @@ export class SettingComponent {
             console.log('errrr...')
             if (this.rowList_musicDoc.length == 0) {
                 this.errorMap.put("emptyArr", MESSAGES.msg["ERR10"]);
+            }
+            else if (!this.music_datas.haveRights) {
+                this.errorMap.put("noRights", "Please confirm that you have the rights to share");
             }
         }
         else if (this.selectedTabIndx == 4) {
