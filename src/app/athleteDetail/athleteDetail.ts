@@ -58,7 +58,7 @@ export class AthleteDetailComponent {
         }
     ];
     tabListArr: any = ['Family Unit', 'Teams', 'Classes', 'Attendance', 'Upcoming Events', 'Absence Requests', 'Injury Report'];
-    tabsDisabledForPendingAthlete: any = ['Family Unit', 'Attendance', 'Upcoming Events', 'Absence Requests', 'Injury Report'];
+    tabsDisabledForPendingAthlete: any = ['Family Unit', 'Attendance', 'Absence Requests', 'Injury Report'];
     athleteDetail: any;
     toEnableEditLink: any = [0, 4, 5, 6];
     expanded: any = {};
@@ -713,7 +713,7 @@ export class AthleteDetailComponent {
             if (this.selectedTabIndx == 1) {
                 cb(this.athleteDetail.prefTeams);
             }
-            else if (this.selectedTabIndx == 2) {
+            else if (this.selectedTabIndx == 4) {
                 cb(this.athleteDetail.prefClasses)
             }
             else {
