@@ -324,12 +324,14 @@
                             <!-- The third tab is hidden as per client's request through this component's css 
                             :host /deep/ .mat-tab-label:nth-child(3) { display: none; } 
                             -->
-                            <md-tab *ngFor="let tabName of tabListArr" [disabled]=" tabsDisabled || (!athleteDetail.isRegisterd &&
+                            <ng-container *ngFor="let tabName of tabListArr;">
+                            <md-tab *ngIf="tabName!='Classes'" [disabled]=" tabsDisabled || (!athleteDetail.isRegisterd &&
                                 tabsDisabledForPendingAthlete.indexOf(tabName)> -1)">
                                 <ng-template md-tab-label>
                                     {{tabName}}
                                 </ng-template>
                             </md-tab>
+                            </ng-container>
                         </md-tab-group>
                         <div class="col-md-12 tab-header plr0" *ngIf="selectedTabIndx != 6">
 
