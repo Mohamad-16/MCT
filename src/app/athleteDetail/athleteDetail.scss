@@ -1,7 +1,8 @@
-// For Hiding the third tab (As per client's request)
-// :host /deep/ .mat-tab-label:nth-child(3) {
-//   display: none;
-// }
+// For Hiding the third tab (As per client's request) 
+:host /deep/ .mat-tab-label:nth-child(3) {
+  display: none;
+}
+
 .toolTip {
     height: 35px !important;
     background-color: red !important;

@@ -491,7 +491,7 @@
                                 :host /deep/ .mat-tab-label:nth-child(2) { display: none; } 
                             -->
                             <ng-container *ngFor="let tabName of tabListArr">
-                                <md-tab *ngIf="tabName!='Classes'" [disabled]="tabsDisabled || (!staffDetail.isRegisterd && tabsDisabledForPendingCoach.indexOf(tabName) > -1)">
+                                <md-tab [disabled]="tabsDisabled || (!staffDetail.isRegisterd && tabsDisabledForPendingCoach.indexOf(tabName) > -1)">
                                 <ng-template md-tab-label>
                                     {{tabName}}
                                 </ng-template>
@@ -594,7 +594,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="row mlr0 " *ngIf="tabListArr[selectedTabIndx] == 'Classes'">
+                            <div class="row mlr0 " *ngIf="tabListArr[selectedTabIndx] == 'Classes' && staffDetail.isRegisterd">
                                 <div class="col-md-6 plr0">
                                     <div class="row mlr0">
                                         <div class="col-md-4">
@@ -639,7 +639,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="row mlr0 " *ngIf="tabListArr[selectedTabIndx] == 'Upcoming Events'">
+                            <div class="row mlr0 " *ngIf="tabListArr[selectedTabIndx] == 'Upcoming Events' && staffDetail.isRegisterd">
                                 <div class="col-md-6 plr0">
                                     <div class="row mlr0">
                                         <div class="col-md-4">
@@ -685,7 +685,7 @@
                                 </div>
                                 <div class="col-md-3">
                                     <div class="row">
-                                        <div class="col-md-4">
+                                        <div class="col-md-12">
                                             <div class="form-group">
                                                 <span class="pr10">Event Type</span>
                                                 <select class="form-control" (ngModel)="selectedFilter"

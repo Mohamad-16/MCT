@@ -1,4 +1,4 @@
-import { Component, ViewChild, group, ViewEncapsulation } from '@angular/core';
+import { Component, ViewChild, group} from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MapService } from '../services/errMapServices/errMapService';
 import { MESSAGES } from "../services/messages/messages.services";
@@ -26,7 +26,6 @@ import {INgxMyDpOptions} from 'ngx-mydatepicker';
     selector: 'atheleteDetail',
     templateUrl: './athleteDetail.html',
     styleUrls: ['./athleteDetail.scss'],
-    encapsulation: ViewEncapsulation.None
 })
 
 export class AthleteDetailComponent {
