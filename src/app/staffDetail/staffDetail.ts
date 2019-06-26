@@ -59,7 +59,7 @@ export class StaffDetailComponent {
     ];
     coachOrRecp: string = 'coach';
     tabListArr: any = ['Teams', 'Classes', 'Upcoming Events', 'Absence Requests', 'Attendance', 'Family Unit'];
-    tabsDisabledForPendingCoach: any = ['Upcoming Events', 'Absence Requests', 'Attendance', 'Family Unit'];
+    tabsDisabledForPendingCoach: any = ['Absence Requests', 'Attendance', 'Family Unit'];
     staffDetail: any;
     coachLevel: string = 'coach';
     headerLabel: string = 'Coach';
@@ -768,7 +768,7 @@ export class StaffDetailComponent {
             if (this.selectedTabIndx == 0) {
                 cb(this.staffDetail.prefTeams);
             }
-            else if (this.selectedTabIndx == 1) {
+            else if (this.selectedTabIndx == 2) {
                 cb(this.staffDetail.prefClasses)
             }
             else {

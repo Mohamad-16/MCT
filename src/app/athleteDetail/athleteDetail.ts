@@ -1,4 +1,4 @@
-import { Component, ViewChild, group, ViewEncapsulation } from '@angular/core';
+import { Component, ViewChild, group} from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MapService } from '../services/errMapServices/errMapService';
 import { MESSAGES } from "../services/messages/messages.services";
@@ -26,7 +26,6 @@ import {INgxMyDpOptions} from 'ngx-mydatepicker';
     selector: 'atheleteDetail',
     templateUrl: './athleteDetail.html',
     styleUrls: ['./athleteDetail.scss'],
-    encapsulation: ViewEncapsulation.None
 })
 
 export class AthleteDetailComponent {
@@ -58,7 +57,7 @@ export class AthleteDetailComponent {
         }
     ];
     tabListArr: any = ['Family Unit', 'Teams', 'Classes', 'Attendance', 'Upcoming Events', 'Absence Requests', 'Injury Report'];
-    tabsDisabledForPendingAthlete: any = ['Family Unit', 'Attendance', 'Upcoming Events', 'Absence Requests', 'Injury Report'];
+    tabsDisabledForPendingAthlete: any = ['Family Unit', 'Attendance', 'Absence Requests', 'Injury Report'];
     athleteDetail: any;
     toEnableEditLink: any = [0, 4, 5, 6];
     expanded: any = {};
@@ -713,7 +712,7 @@ export class AthleteDetailComponent {
             if (this.selectedTabIndx == 1) {
                 cb(this.athleteDetail.prefTeams);
             }
-            else if (this.selectedTabIndx == 2) {
+            else if (this.selectedTabIndx == 4) {
                 cb(this.athleteDetail.prefClasses)
             }
             else {

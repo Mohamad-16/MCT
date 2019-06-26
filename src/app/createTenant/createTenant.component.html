@@ -73,9 +73,12 @@
                                 </div>
                                 <div class="col-xs-12">
                                     <div class="form-group">
-                                        <input type="text" [(ngModel)]="createTenant.adminContact" name="adminContact"
+                                        <input type="text" [textMask]="{mask: mobileNumberMask}"
+                                            [(ngModel)]="createTenant.adminContact" name="adminContact"
                                             class="form-control dark_input height45px"
-                                            placeholder="Business Owner Contact No." />
+                                            placeholder="Business Owner Contact No."
+                                            onfocus="this.placeholder ='+614 1234 5678'"
+                                            onblur="this.placeholder = 'Business Owner Contact No.'" />
                                         <p class="business-cont-text">Verification code will be sent to admin mobile
                                             number</p>
                                         <span class="business-cont-text text-danger"
@@ -102,8 +105,10 @@
                                 <div class="col-xs-12">
                                     <div class="form-group">
                                         <input type="text" [(ngModel)]="createTenant.clubContact" name="clubContact"
-                                            class="form-control dark_input height45px"
-                                            placeholder="Club Phone Number" />
+                                            class="form-control dark_input height45px" placeholder="Club Phone Number"
+                                            [textMask]="{mask: phoneNumberMask}"
+                                            onfocus="this.placeholder ='+61X 1234 5678'"
+                                            onblur="this.placeholder = 'Club Phone Number'" />
                                         <span class="business-cont-text text-danger"
                                             *ngIf="errorMap.get('clubContact')!=null">{{errorMap.get('clubContact')}}</span>
                                     </div>

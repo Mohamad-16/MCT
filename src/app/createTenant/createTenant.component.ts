@@ -9,6 +9,7 @@ import { ToastsManager } from 'ng2-toastr';
 import { ErrorshowService } from '../services/error_show.service';
 import { FileReaderEvent } from "../interface/fileReader.interface";
 import { SettingService } from '../services/settingService';
+
 @Component({
   selector: 'create-new-tenant',
   templateUrl: './createTenant.component.html',
@@ -32,6 +33,8 @@ export class CreateTenantComponent implements OnInit {
     tenentCreationMsg: `Thank you for signing your club up to my Cheer Tribe. Your account will be approved within 48 hours. 
     Once it has been approved, you will receive an email to let you know your account is ready to go, so keep an eye out!`
   };
+  mobileNumberMask = ['+', 6, 1, 4, ' ', /\d/, /\d/, /\d/, /\d/, ' ', /\d/, /\d/, /\d/, /\d/]
+  phoneNumberMask = ['+', 6, 1, /(2|4|3|7|8)/, ' ', /\d/, /\d/, /\d/, /\d/, ' ', /\d/, /\d/, /\d/, /\d/]
   constructor(private SettingService: SettingService, public ErrorshowService: ErrorshowService, public toastr: ToastsManager, vcr: ViewContainerRef, private fb: FormBuilder, private router: Router, private route: ActivatedRoute, public loginService: loginService) {
     this.errorMap = new MapService();
     this.toastr.setRootViewContainerRef(vcr);
@@ -192,7 +195,7 @@ export class CreateTenantComponent implements OnInit {
         || this.createTenant.clubContact == "") {
         this.errorMap.put("clubContact", 'Club Contact is Required');
       } else if (!contactRegex.test(this.createTenant.clubContact)) {
-        this.errorMap.put("clubContact", 'Contact number format +61 *********/0 *********');
+        this.errorMap.put("clubContact", 'Contact number format +61* **** ****');
       } else {
         this.errorMap.remove("clubContact");
       }
@@ -231,7 +234,7 @@ export class CreateTenantComponent implements OnInit {
         || this.createTenant.adminContact == "") {
         this.errorMap.put("adminContact", 'Admin Contact is Required');
       } else if (!contactRegex.test(this.createTenant.adminContact)) {
-        this.errorMap.put("adminContact", 'Mobile number format should be +61 4********/0 4********');
+        this.errorMap.put("adminContact", 'Mobile number format should be +614 **** ****');
       } else {
         this.errorMap.remove("adminContact");
       }

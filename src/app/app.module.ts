@@ -37,7 +37,7 @@ import { AthleteService } from './services/athleteService';
 import { FileServices } from './services/file.service';
 import { StaffService } from './services/staffService';
 import { ChatService } from './services/chat.service';
-import {DatepickerModule} from 'ngx-date-picker';
+import { DatepickerModule } from 'ngx-date-picker';
 
 // import {MessagingService} from './services/me'
 

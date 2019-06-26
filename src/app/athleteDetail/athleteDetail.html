@@ -36,13 +36,12 @@
                         <li *ngIf="athleteDetail.isDeactivaeReq">
                             <button class="btn-deActivation font-13 ">Deactivation Request</button>
                         </li>
-                        <li class="resetPass cursorPt">
-                            <!-- Child athletes won't have an email ID -->
+                        <!-- <li class="resetPass cursorPt">
                             <confirmDelete (emitFun)="resetPass()"
                                 *ngIf="athleteDetail.email && athleteDetail.email != ''">
                                 Reset Password
                             </confirmDelete>
-                        </li>
+                        </li> -->
                         <li *ngIf="!athleteDetail.isRegisterd">
                             <confirmDelete (emitFun)="changeStatusFalse($event, list,false)" [arrIndex]="cIndex+1"
                                 *ngIf="!isNewDoc">
@@ -324,12 +323,14 @@
                             <!-- The third tab is hidden as per client's request through this component's css 
                             :host /deep/ .mat-tab-label:nth-child(3) { display: none; } 
                             -->
-                            <md-tab *ngFor="let tabName of tabListArr" [disabled]=" tabsDisabled || (!athleteDetail.isRegisterd &&
+                            <ng-container *ngFor="let tabName of tabListArr">
+                            <md-tab [disabled]="tabsDisabled || (!athleteDetail.isRegisterd &&
                                 tabsDisabledForPendingAthlete.indexOf(tabName)> -1)">
                                 <ng-template md-tab-label>
                                     {{tabName}}
                                 </ng-template>
                             </md-tab>
+                            </ng-container>
                         </md-tab-group>
                         <div class="col-md-12 tab-header plr0" *ngIf="selectedTabIndx != 6">
 
@@ -422,7 +423,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="row mlr0 " *ngIf="tabListArr[selectedTabIndx] == 'Classes'">
+                            <div class="row mlr0 " *ngIf="tabListArr[selectedTabIndx] == 'Classes' && athleteDetail.isRegisterd">
                                 <div class="col-md-6 plr0">
                                     <div class="row mlr0">
                                         <div class="col-md-4">
@@ -459,7 +460,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="row mlr0 " *ngIf="tabListArr[selectedTabIndx] == 'Upcoming Events'">
+                            <div class="row mlr0 " *ngIf="tabListArr[selectedTabIndx] == 'Upcoming Events' && athleteDetail.isRegisterd">
                                 <div class="col-md-6 plr0">
                                     <div class="row mlr0">
                                         <div class="col-md-4">
@@ -497,7 +498,7 @@
                                 </div>
                                 <div class="col-md-3">
                                     <div class="row">
-                                        <div class="col-md-4">
+                                        <div class="col-md-12">
                                             <div class="form-group">
                                                 <span class="pr10">Event Type</span>
                                                 <select class="form-control" (ngModel)="selectedFilter"
