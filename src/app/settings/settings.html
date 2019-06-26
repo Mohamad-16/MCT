@@ -1,9 +1,9 @@
 <div class="myChreesTribContainer height-100p">
     <!--<span class="comin-soon">Coming Soon...</span>-->
     <div class="atheleteContainer">
-        <div class="open_setupNavBg" (click)="closeRightNav()" *ngIf="visibility == 'visible'"></div>
+        <div class="open_setupNavBg" (click)="closeRightNav()" [hidden]="visibility != 'visible'"></div>
 
-        <div class="pos-fixed height-100p top0 bg-fff brdr-black-1 rightNavSlider" *ngIf="visibility == 'visible'"
+        <div class="pos-fixed height-100p top0 bg-fff brdr-black-1 rightNavSlider" [hidden]="visibility != 'visible'"
             [@visibilityChanged]="visibility">
             <div class="col-md-12">
 
