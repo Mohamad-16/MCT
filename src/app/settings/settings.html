@@ -3,19 +3,15 @@
     <div class="atheleteContainer">
         <div class="open_setupNavBg" (click)="closeRightNav()" *ngIf="visibility == 'visible'"></div>
 
-        <div class="pos-fixed height-100p top0 bg-fff brdr-black-1 rightNavSlider" [@visibilityChanged]="visibility">
+        <div class="pos-fixed height-100p top0 bg-fff brdr-black-1 rightNavSlider" *ngIf="visibility == 'visible'"
+            [@visibilityChanged]="visibility">
             <div class="col-md-12">
-                <div class="row mlr0 table-container" *ngIf="showLoader">
-                    <div class="overlay">
-                        <div class="loaderImage"><img src="../../assets/images/star.png" /></div>
-                    </div>
-                </div>
+
                 <div *ngIf="!showLoader">
                     <!-- selectedTabIndex == 0 means tab1(Location) -->
                     <!--brdr-ccc-1-->
                     <div class="row  custom-height bg-fff" *ngIf="selectedTabIndx == 0">
                         <div *ngIf="uploadingDoc" class="rightloader-position">
-                            <span>Creating...</span>
                             <div class="rightloader"></div>
                         </div>
                         <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15" *ngIf="!uploadingDoc">
@@ -497,7 +493,11 @@
                 </div>
             </div>
         </div>
-
+        <div class="row mlr0 table-container" *ngIf="showLoader">
+            <div class="overlay">
+                <div class="loaderImage"><img src="../../assets/images/star.png" /></div>
+            </div>
+        </div>
         <div class="row mlr0" *ngIf="!showLoader">
             <div class="col-md-8 col-md-offset-2 greetin-row ptb15">
                 Settings
