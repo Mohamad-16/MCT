@@ -61,6 +61,11 @@
   margin-top: 1%;
 }
 
+.agreementText {
+  color: rgba(0,0,0,0.87);
+  font-family: Roboto,"Helvetica Neue",sans-serif;
+}
+
 .logintext {
   color: rgba(0,0,0,0.87);
   font-family: Montserrat-semiBold;
@@ -107,4 +112,12 @@
 
 .justify {
   text-align: justify;
+}
+
+.link {
+  color : #9999ff;
+}
+
+.link:hover {
+  color : #7575fa;
 }

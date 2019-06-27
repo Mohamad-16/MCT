@@ -9,7 +9,7 @@ import { ToastsManager } from 'ng2-toastr';
 import { ErrorshowService } from '../services/error_show.service';
 import { FileReaderEvent } from "../interface/fileReader.interface";
 import { SettingService } from '../services/settingService';
-
+import { TermsAndConditionsModel } from '../shared/termAndConditions/termsAndConditions';
 @Component({
   selector: 'create-new-tenant',
   templateUrl: './createTenant.component.html',
@@ -29,6 +29,7 @@ export class CreateTenantComponent implements OnInit {
   adminContact: number;
   verfification: any;
   sendOtpProcessing: boolean = false;
+  agreementAccepted: boolean = false;
   messages: any = {
     tenentCreationMsg: `Thank you for signing your club up to my Cheer Tribe. Your account will be approved within 48 hours. 
     Once it has been approved, you will receive an email to let you know your account is ready to go, so keep an eye out!`
@@ -257,6 +258,13 @@ export class CreateTenantComponent implements OnInit {
         this.errorMap.remove("ABN");
       }
     }
+    if (validateCode == 0) {
+      if (!this.agreementAccepted) {
+        this.errorMap.put("agreement", 'Please accept the Terms & Conditions and Privacy Policy');
+      } else {
+        this.errorMap.remove("ABN");
+      }
+    }
     // if (validateCode == 0 || validateCode == 1) {
     //   if (this.createTenant.pword == undefined
     //     || this.createTenant.pword == null
@@ -328,5 +336,9 @@ export class CreateTenantComponent implements OnInit {
   getExtension(filename) {
     var parts = filename.split('.');
     return parts[parts.length - 1];
+  }
+
+  clickLink(event) {
+    event.stopPropagation()
   }
 }

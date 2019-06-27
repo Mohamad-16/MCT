@@ -124,6 +124,28 @@
                                 </div>
                             </div>
                             <div class="row">
+                                <div class="col-xs-12" style="text-align: center;">
+                                    <!-- <p class="agreementText"> -->
+                                    <div class="form-group">
+                                        <md-checkbox [(ngModel)]="agreementAccepted" name="agreement">Agree to My Cheer
+                                            Tribe
+                                            <a class="link" (click)="clickLink($event)" style="pointer-events: all">
+                                                <termsAndConditions [content]="'Terms And Conditions'">Terms &
+                                                    Conditions
+                                                </termsAndConditions>
+                                            </a> and
+                                            <a class="link" (click)="clickLink($event)" style="pointer-events: all">
+                                                <termsAndConditions [content]="'Privacy Policy'">Privacy Policy
+                                                </termsAndConditions>
+                                            </a>
+                                        </md-checkbox>
+
+                                    </div>
+                                    <span class="business-cont-text text-danger"
+                                        *ngIf="errorMap.get('agreement')!=null">{{errorMap.get('agreement')}}</span>
+                                </div>
+                            </div>
+                            <div class="row">
                                 <div class="col-xs-12 mt25">
                                     <input type="submit" value="Sign Up"
                                         class="btn btn-block btn-accent btnLoginOut ptb10" />

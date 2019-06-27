@@ -224,5 +224,9 @@ export class SettingService {
         return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
 
     }
+    getMCTInfo() {
+        var respData = CommonService.noAuthReq('web/api/mct/settings');
+        return this.http.get(respData.url, { headers: respData.headers }).map(res => res.json());
+    }
 
 }
