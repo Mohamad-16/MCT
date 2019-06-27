@@ -35,6 +35,7 @@ import { AbsenceReqModel, ApprovRejComponent } from "./shared/dialouges/adsence_
 import { NewlocationModel, NewlocationComponent } from "./shared/dialouges/new_location/newLocationDialogue";
 import { AddAthleteModel, AddAthleteModelDialoueComponet } from './shared/addAthlete/addAthleteDialouge';
 import { AddCoachModel, AddCoachModelDialoueComponet } from './shared/addCoach/addCoachDialouge';
+import { TermsAndConditionsModel, TermsAndConditionsDialoueComponet } from './shared/termAndConditions/termsAndConditions';
 import { fileUpload1 } from './shared/fileUpload/fileUplod';
 import { fileUpload2 } from './shared/fileUpload/fileUplod2';
 import { NewFeedModel, NewFeedComponent } from './newFeed/newFeedDialogue'
@@ -78,19 +79,19 @@ import { SubstringPipe } from "./pipes/substring.pipe";
         GenerateDialoueComponet, GenerateModel, NewFamilyModel, NewFamilyModelDialoueComponet, NewTeamModel, NewTeamModelDialoueComponet, EventCancelModel, EventCancelModelDialoueComponet,
         NewClassModel, NewClassModelDialoueComponet, NewFamily2Model, NewFamily2ModelDialoueComponet, AccordionIm, AccordionGroupIm, AbsenceReqModel, ApprovRejComponent,
         NewlocationModel, NewlocationComponent, AddAthleteModel, AddAthleteModelDialoueComponet, AddCoachModel, AddCoachModelDialoueComponet,
-        fileUpload1, fileUpload2, TimeFormatterPipe, TimeAgoPipe, NewFeedModel, NewFeedComponent, NewPollModel, NewPollComponent, SubstringPipe, ContenteditableModel, TextareaComponent, ChatApp],
+        fileUpload1, fileUpload2, TimeFormatterPipe, TimeAgoPipe, NewFeedModel, NewFeedComponent, NewPollModel, NewPollComponent, SubstringPipe, ContenteditableModel, TextareaComponent, ChatApp, TermsAndConditionsModel, TermsAndConditionsDialoueComponet],
 
     declarations: [ExportFile, JazzDialogComponent, ExportinjuryComp, ExportFileInjury, ConfirmDeleteModel, ConfirmDeleteComponent, ConfirmBackModel, ConfirmBackComponent,
         GenerateDialoueComponet, GenerateModel, NewFamilyModel, NewFamilyModelDialoueComponet, NewTeamModel, NewTeamModelDialoueComponet, EventCancelModel, EventCancelModelDialoueComponet,
         NewClassModel, NewClassModelDialoueComponet, NewFamily2Model, NewFamily2ModelDialoueComponet, AccordionIm, AccordionGroupIm, AbsenceReqModel, ApprovRejComponent,
         NewlocationModel, NewlocationComponent, AddAthleteModel, AddAthleteModelDialoueComponet, AddCoachModel, AddCoachModelDialoueComponet,
         fileUpload1, fileUpload2, TimeFormatterPipe, TimeAgoPipe, NewFeedModel, NewFeedComponent, NewPollModel, NewPollComponent, SubstringPipe, ContenteditableModel,
-        Autosize, TextareaComponent, ChatApp],
+        Autosize, TextareaComponent, ChatApp, TermsAndConditionsModel, TermsAndConditionsDialoueComponet],
 
 
     entryComponents: [JazzDialogComponent, ExportinjuryComp, ConfirmDeleteComponent, ConfirmBackComponent, GenerateDialoueComponet,
         NewFamilyModelDialoueComponet, NewTeamModelDialoueComponet, EventCancelModelDialoueComponet, NewClassModelDialoueComponet, NewFamily2ModelDialoueComponet,
-        ApprovRejComponent, NewlocationComponent, AddAthleteModelDialoueComponet, AddCoachModelDialoueComponet, fileUpload1, fileUpload2, NewFeedModel, NewFeedComponent,
+        ApprovRejComponent, NewlocationComponent, AddAthleteModelDialoueComponet, TermsAndConditionsDialoueComponet, AddCoachModelDialoueComponet, fileUpload1, fileUpload2, NewFeedModel, NewFeedComponent,
         NewPollComponent]
 })
 

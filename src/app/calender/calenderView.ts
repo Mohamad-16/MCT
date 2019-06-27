@@ -241,6 +241,22 @@ export class CalenderView {
                 localStorage.setItem("currentMonthViewing", moment(current).format('YYYY-MM-DD'))
                 this.calenderEventClick(eve);
             }),
+            views: {
+                week: {
+                    columnFormat: "dddd D/MM",
+                    timeFormat: "hh:mm A"
+                },
+                day: {
+                    titleFormat: "dddd d MMMM YYYY",
+                    columnFormat: "dddd d",
+                    timeFormat: "hh:mm A"
+                },
+                month: {
+                    columnFormat: "dddd",
+                    timeFormat: "hh:mm A"
+                }
+            },
+
         };
         this.colorSettingEvent();
     }

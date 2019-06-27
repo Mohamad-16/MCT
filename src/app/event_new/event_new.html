@@ -21,10 +21,11 @@
                     <span class="font-16">{{eventData.title}}</span>
                     <ul class="li-inline nomargin pull-right">
                         <li class="plr15" *ngIf="!isCancelled">
-                            <confirmBack *ngIf="param" (emitFun)="openEventCancelModel()" [valueShowData]="'1'">
-                                <span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9">Cancel
-                                    Event</span>
-                            </confirmBack>
+
+                            <span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9"
+                                (click)="openEventCancelModel()">Cancel
+                                Event</span>
+
                         </li>
                         <li class="plr15" *ngIf="!isCancelled">
                             <!--<button class="btn ptb5 brdr-rds-8 font-13 bg-fff-9">SAVE AS DRAFT</button>-->
