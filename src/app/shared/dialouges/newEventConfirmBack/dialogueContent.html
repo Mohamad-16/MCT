@@ -2,7 +2,7 @@
     <div class="row mlr0 dialouge-header">
         <div class="col-md-12 ptb10">
             <span class="dialouge-title font-w-500">
-            Confirmation</span>
+                Confirmation</span>
             <span class="pull-right miconcloseX closeX pos-rel top5 cursorPt" (click)="cancelFunc()"></span>
         </div>
     </div>
@@ -14,6 +14,9 @@
     </div>
     <div class="row mlr0 dialouge-body" *ngIf="valueShowData == 2">
         <p class="plr15"> Are you sure to publish this event? </p>
+    </div>
+    <div class="row mlr0 dialouge-body" *ngIf="valueShowData == 3">
+        <p class="plr15"> Are you sure to cancel this event? </p>
     </div>
     <div class="row mlr0 model-footer-custom">
         <div class="col-md-12 brdr-top-ccc-1 pad15 mlr0">
