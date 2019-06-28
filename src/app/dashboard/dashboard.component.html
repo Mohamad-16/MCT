@@ -250,8 +250,16 @@
                                                         <select class="form-control-duplicate dis-inline"
                                                             style="max-width: 138px;"
                                                             (change)="changeClass($event.target.value)">
-                                                            <option *ngFor="let classObj of classList, let indOb = inex"
-                                                                [value]="classObj._id">{{classObj.tittle}}</option>
+                                                            <optgroup label="Classes">
+                                                                <option
+                                                                    *ngFor="let classObj of classEventList, let indOb = inex"
+                                                                    [value]="classObj._id">{{classObj.tittle}}</option>
+                                                            </optgroup>
+                                                            <optgroup label="Teams">
+                                                                <option
+                                                                    *ngFor="let classObj of teamEventList, let indOb = inex"
+                                                                    [value]="classObj._id">{{classObj.tittle}}</option>
+                                                            </optgroup>
                                                         </select>
                                                     </div>
                                                 </div>
