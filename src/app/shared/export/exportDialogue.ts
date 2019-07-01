@@ -8,8 +8,6 @@ import jsPDF from 'jspdf';
 import 'jspdf-autotable';
 import * as _ from 'underscore';
 import * as moment from 'moment';
-
-
 @Component({
     selector: "exportBtn",
     templateUrl: "exportDialouge.html",
@@ -542,6 +540,7 @@ export class JazzDialogComponent {
     }
 
     JSONToCSVConvertor(JSONData, ReportTitle, ShowLabel, fileFormat) {
+
         //If JSONData is not an object then JSON.parse will parse the JSON string in an Object
         var arrData = typeof JSONData != 'object' ? JSON.parse(JSONData) : JSONData;
 
