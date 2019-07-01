@@ -49,6 +49,8 @@ export class DashboardComponent {
     pollEmpty = false;
     rootUrl: string = environment.apiHost;
     classList = [];
+    classEventList = []
+    teamEventList = []
     rows = [];
     feedLoader = false;
     pollLoader = false;
@@ -290,17 +292,34 @@ export class DashboardComponent {
         });
         this.CalenderService.getCalenderList(calReq).subscribe(data => {
             this.classList = [];
+            this.classEventList = []
+            this.teamEventList = []
             data.result.forEach((element, idx) => {
                 let Obj = {
                     "_id": element._id,
                     "tittle": element.tittle,
-                    "type": "class"
+                    "type": element.type[0].name
                 }
-                if (idx == 0) {
-                    this.changeClass(Obj._id)
-                }
+                // if (idx == 0) {
+                //     this.changeClass(Obj._id)
+                // }
                 this.classList.push(Obj);
+                if (Obj.type == 'Class') {
+                    this.classEventList.push(Obj)
+                }
+                else if (Obj.type == 'Team') {
+                    this.teamEventList.push(Obj)
+                }
             });
+            this.classEventList.sort(compareClass)
+            this.teamEventList.sort(compareClass)
+            if (this.classEventList.length > 0) {
+                this.changeClass(this.classEventList[0]._id)
+            }
+            else if (this.teamEventList.length > 0) {
+                this.changeClass(this.teamEventList[0]._id)
+            }
+
             if (this.classList.length == 0) {
                 this.locationChartisEmpty = true;
                 this.locationChartLoading = false;
@@ -311,7 +330,20 @@ export class DashboardComponent {
             this.ErrorshowService.Showerror(showerror);
         })
         console.log('this.locations', this.locations);
+
+        function compareClass(a, b) {
+            if (a.tittle < b.tittle) {
+                return -1;
+            }
+            if (a.tittle > b.tittle) {
+                return 1;
+            }
+            return 0;
+        }
     }
+
+
+
     getAthletesAvg(locObj) {
         let reqObjsend = {
             // "isAllLocation": this.selectedLocation=="All Club"? true: false,
