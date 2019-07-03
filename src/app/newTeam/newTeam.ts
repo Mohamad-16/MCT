@@ -314,8 +314,15 @@ export class NewTeamComponent {
                 return users.filter((user) => {
                     return user.email || user.parents.length > 0
                 }).map((user) => {
-                    return user.email ? user.email : user.parents.map((parent) => { return parent.email }).filter(onlyUnique).join(", ")
-                }).filter(onlyUnique).join(", ")
+                    var parentsEmail = user.parents.map((parent) => { return parent.email })
+                    if (user.email) {
+                        parentsEmail.push(user.email)
+                        return parentsEmail.filter(onlyUnique).join(", ")
+                    }
+                    else {
+                        return parentsEmail.filter(onlyUnique).join(", ")
+                    }
+                }).filter(onlyUnique).join(", ").split(", ").filter(onlyUnique).join(", ")
             }
         });
 
