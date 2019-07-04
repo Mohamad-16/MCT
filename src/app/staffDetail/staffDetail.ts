@@ -19,7 +19,8 @@ import * as moment from 'moment';
 import { AthleteService } from '../services/athleteService';
 import { CalenderService } from '../services/calenderService';
 import { loginService } from '../services/login.service';
-import {INgxMyDpOptions} from 'ngx-mydatepicker';
+import { INgxMyDpOptions } from 'ngx-mydatepicker';
+import { FileReaderEvent } from 'app/interface/fileReader.interface';
 
 
 @Component({
@@ -68,7 +69,6 @@ export class StaffDetailComponent {
     formData: any = [];
     loading: boolean = false;
     listLoader: boolean = false;
-    staffAttachments: any = [];
     selectedFilter: any = "false";
     selectedFilter2: any = "false";
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
@@ -515,18 +515,23 @@ export class StaffDetailComponent {
         this.staffDetail.contacts = staffDet.parentsContact.concat(staffDet.emergencyContact),
 
             staffDet.WCCImageIds = staffDet.WCCImageIds ? staffDet.WCCImageIds : [];
-        staffDet.FirstAidImageId = staffDet.FirstAidImageId ? staffDet.FirstAidImageId : [];
-        this.staffAttachments = staffDet.WCCImageIds.concat(staffDet.FirstAidImageIds);
-        console.log(this.param, this.staffAttachments)
+        staffDet.FirstAidImageIds = staffDet.FirstAidImageIds ? staffDet.FirstAidImageIds : [];
 
         if (this.param.status == 'deReq') {
             this.staffDetail.isDeactivaeReq = true;
         }
 
-        this.dte_dob = {jsdate: new Date(this.staffDetail.dob)};
+        this.dte_dob = { jsdate: new Date(this.staffDetail.dob) };
         this.usasf_exp = new Date(this.staffDetail.USASFExpDate);
-        this.WCCExpDate = {jsdate: new Date(this.staffDetail.WCCExpDate)}
-        this.FirstAidExpDate = {jsdate: new Date(this.staffDetail.FirstAidExpDate)}
+        this.WCCExpDate = { jsdate: new Date(this.staffDetail.WCCExpDate) }
+        this.FirstAidExpDate = { jsdate: new Date(this.staffDetail.FirstAidExpDate) }
+        this.contractFiles = []
+        staffDet.WCCImageIds.forEach(wcc => {
+            this.contractFiles.push({ name: "WCC - " + staffDet.WCCId, expiry: this.WCCExpDate, fileId: this.getImageUrl(wcc) })
+        });
+        staffDet.FirstAidImageIds.forEach(firstAid => {
+            this.contractFiles.push({ name: "First Aid - " + staffDet.FirstAidId, expiry: this.FirstAidExpDate, fileId: this.getImageUrl(firstAid) })
+        });
         this.listLoader = false
         this.staffDetailTabChange();
     }
@@ -556,7 +561,7 @@ export class StaffDetailComponent {
 
     upadateBasicInfo(e, athlete) {
         console.log('this.dte_dob', this.dte_dob.jsdate);
-        
+
         //function to remove null or  undefined
         function removeNull(obj) {
             Object.keys(obj).forEach(key => (
@@ -753,12 +758,12 @@ export class StaffDetailComponent {
     }
 
     getImageUrl(id) {
-
         return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
     }
 
     openDocument(id) {
-        window.open(this.getImageUrl(id));
+        console.log("ID : ", id)
+        let docWindow = window.open(id)
     }
 
     fetch(cb) {
@@ -1045,8 +1050,12 @@ export class StaffDetailComponent {
 
     fileUpload1(res) {
         console.log('res 1 ', res);
-        this.contractFiles.push(res.target.files[0].name);
-        //this.onChangeValue();
+        var reader = new FileReader();
+        reader.onload = (e: FileReaderEvent) => {
+            console.log(e);
+            this.contractFiles.push({ name: res.target.files[0].name, expiry: { jsdate: new Date() }, fileId: e.target.result });
+        };
+        reader.readAsDataURL(res.target.files[0]);
     }
 
     deleteContarctfile(i, file) {
@@ -1454,8 +1463,8 @@ export class StaffDetailComponent {
     }
 
     onDateChanged(event) {
-        console.log('event',  event);
-        
+        console.log('event', event);
+
     }
 }
 
