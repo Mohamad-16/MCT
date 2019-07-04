@@ -149,10 +149,12 @@
                                             <!-- <material-datepicker [(date)]="dte_dob" [dateFormat]="'MM-DD-YYYY'"
                                                 [accentColor]="'#9999ff'" (onSelect)="calculateAge()"
                                                 [placeholder]="''"></material-datepicker> -->
-                                                <span class="input-group-btn">
-                                                        <input class="form-control dash1" style="float:none" placeholder="Select a date" ngx-mydatepicker name="dte_dob"
-                                                        [(ngModel)]="dte_dob" [options]="myOptions" #dp="ngx-mydatepicker" (click)="dp.toggleCalendar()" (dateChanged)="calculateAge()"/> 
-                                                </span>
+                                            <span class="input-group-btn">
+                                                <input class="form-control dash1" style="float:none"
+                                                    placeholder="Select a date" ngx-mydatepicker name="dte_dob"
+                                                    [(ngModel)]="dte_dob" [options]="myOptions" #dp="ngx-mydatepicker"
+                                                    (click)="dp.toggleCalendar()" (dateChanged)="calculateAge()" />
+                                            </span>
                                             <!-- <span class="miconcalender1 datePickerIcon"></span>-->
                                         </div>
                                     </div>
@@ -264,6 +266,34 @@
                                     ([ngModel])="athleteDetail.injuries"></textarea>
                             </div>
                         </div>
+                        <div class="col-md-4">
+                            <div class="col-md-6 pad15 height-130">
+                                <div class="centerText">
+                                    <p class="width100 mb0 ptextColor text-center">
+                                        <span class="max-width90 ellipsis">
+                                            AASCF Waiver Form
+                                        </span>
+                                    </p>
+                                    <p class="mtb0 formStatus hidden-content text-center"
+                                        [ngClass]="athleteDetail.waiverFormStatus ? 'Downloaded' : ''">
+                                        {{athleteDetail.waiverFormStatus ? "Submitted": "Not Submitted"}}
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 pad15 height-130">
+                                <div class="centerText">
+                                    <p class="width100 mb0 ptextColor text-center">
+                                        <span class="max-width90 ellipsis">
+                                            AASCF Membership Form
+                                        </span>
+                                    </p>
+                                    <p class="mtb0 formStatus hidden-content text-center"
+                                        [ngClass]="athleteDetail.membershipFormStatus ? 'Downloaded' : ''">
+                                        {{athleteDetail.membershipFormStatus ? "Submitted": "Not Submitted"}}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
                         <div class="col-md-4 deactivation" *ngIf="athleteDetail.isDeactivaeReq">
                             <div class="form-group">
                                 <label class="danger-clr">Deactivation reason</label>
@@ -324,12 +354,12 @@
                             :host /deep/ .mat-tab-label:nth-child(3) { display: none; } 
                             -->
                             <ng-container *ngFor="let tabName of tabListArr">
-                            <md-tab [disabled]="tabsDisabled || (!athleteDetail.isRegisterd &&
+                                <md-tab [disabled]="tabsDisabled || (!athleteDetail.isRegisterd &&
                                 tabsDisabledForPendingAthlete.indexOf(tabName)> -1)">
-                                <ng-template md-tab-label>
-                                    {{tabName}}
-                                </ng-template>
-                            </md-tab>
+                                    <ng-template md-tab-label>
+                                        {{tabName}}
+                                    </ng-template>
+                                </md-tab>
                             </ng-container>
                         </md-tab-group>
                         <div class="col-md-12 tab-header plr0" *ngIf="selectedTabIndx != 6">
@@ -423,7 +453,8 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="row mlr0 " *ngIf="tabListArr[selectedTabIndx] == 'Classes' && athleteDetail.isRegisterd">
+                            <div class="row mlr0 "
+                                *ngIf="tabListArr[selectedTabIndx] == 'Classes' && athleteDetail.isRegisterd">
                                 <div class="col-md-6 plr0">
                                     <div class="row mlr0">
                                         <div class="col-md-4">
@@ -460,7 +491,8 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="row mlr0 " *ngIf="tabListArr[selectedTabIndx] == 'Upcoming Events' && athleteDetail.isRegisterd">
+                            <div class="row mlr0 "
+                                *ngIf="tabListArr[selectedTabIndx] == 'Upcoming Events' && athleteDetail.isRegisterd">
                                 <div class="col-md-6 plr0">
                                     <div class="row mlr0">
                                         <div class="col-md-4">

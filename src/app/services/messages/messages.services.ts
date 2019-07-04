@@ -65,6 +65,11 @@ export const MESSAGES = {
         "clubContact": "Contact is required",
         "clubWebsite": "Website is required",
         "clubAddress": "Club address is required",
-        "clubPrivacy": "The Code of Conduct is required"
+        "clubPrivacy": "The Code of Conduct is required",
+
+        "teamMinAgeInvalid": "Invalid minimum Age",
+        "teamMaxAgeInvalid": "Invalid maximum Age",
+        "maxAthleteError": "There are {numberOfAthletes} athlete(s), Please adjust maximum count accordingly",
+        "maxCoachError": "There are {numberOfCoaches} coach(es), Please adjust maximum count accordingly"
     }
 }

@@ -9,6 +9,7 @@ import { FormControl } from '@angular/forms';
 import * as _ from 'underscore';
 import { Observable } from 'rxjs/Observable'
 import { SettingService } from '../../services/settingService';
+import * as moment from 'moment';
 
 @Component({
     selector: "addAthlete",
@@ -163,6 +164,7 @@ export class AddAthleteModelDialoueComponet {
 
 
     ngOnInit() {
+        this.data = [];
         this.showLoader = true;
         //this.data = [];
         this.columnList = [
@@ -194,13 +196,10 @@ export class AddAthleteModelDialoueComponet {
         if (this.data.length == 0) {
             this.data = this.data.concat(this.selectedAthletes);
         }
-        this.getMoreRecords({ offset: this.currentPage });
         this.oldSelectedAthletes = _.clone(this.selectedAthletes);
+        this.getMoreRecords({ offset: this.currentPage });
         this.getAthleteList();
         this.errorMap = new MapService();
-
-        //this.showLoader = false;
-        //this.records = this.records.concat(this.selectedAthletes);
     }
 
     getName(obj) {
@@ -235,20 +234,14 @@ export class AddAthleteModelDialoueComponet {
 
     addAthlete() {
         if (this.tempData) {
-            console.log('this.tempData', this.tempData);
-            console.log('this.data', this.data);
             this.data.push(this.tempData);
             this.removeAutoCompleteSource(this.tempData['_id'].toString());
-            //this.selectedAthletes.push(this.tempData);
-            console.log('this.data', this.data);
-
-            this.getMoreRecords({ offset: this.currentPage });
             this.tempData = '';
             this.autoCompSelectedval = '';
             this.test = '';
+            this.getMoreRecords({ offset: this.currentPage });
         }
         else {
-            console.log('Please select a athlete.');
             this.snackBar.open(MESSAGES.msg["sele_athlete"], '', {
                 duration: 3000
             });
@@ -349,7 +342,7 @@ export class AddAthleteModelDialoueComponet {
         }
         this.SettingService.getAtheletList(obj).subscribe(
             data => {
-                this.athleteLists = data.result.data;
+                this.athleteLists = data.result.data.map((athlete) => { athlete['age'] = moment().diff(moment(athlete.dob), 'years', false); return athlete; });;
 
                 this.showLoader = false;
                 this.selectedAthletes.forEach(selAth => {
@@ -373,15 +366,7 @@ export class AddAthleteModelDialoueComponet {
     }
 
     deleteAction_list(myindx, obj) {
-        console.log('myindx', myindx);
-        console.log('this.data', this.data);
-
         this.data.splice(myindx - 1, 1);
-        console.log('this.data', this.data);
-
-        // console.log('this.filteredOptions', this.filteredOptions);
-
-        this.athleteLists.push(obj);
         this.getMoreRecords({ offset: this.currentPage });
         this.addAutoCompleteSourcr(obj)
     }

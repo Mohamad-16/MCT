@@ -231,7 +231,6 @@ export class AddCoachModelDialoueComponet {
             this.tempData = '';
             this.test = ''
             this.autoCompSelectedval = '';
-            //this.selectedCoaches.push(this.tempData);
             this.getMoreRecords({ offset: this.currentPage });
         }
         else {
@@ -364,7 +363,6 @@ export class AddCoachModelDialoueComponet {
     }
 
     deleteAction_list(myindx, obj) {
-        console.log('myindx', myindx);
         this.data.splice(myindx - 1, 1);
         this.getMoreRecords({ offset: this.currentPage });
         this.addAutoCompleteSourcr(obj)
