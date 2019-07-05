@@ -48,6 +48,7 @@ export class StaffDetailComponent {
     sub: any;
     setValToDialogue: any = {};
     ansRadio_1: string;
+    docTypes: any = ['pdf', 'PDF', 'jpg', 'gif', 'bmp', 'png', 'jpeg'];
     radioBtn_1: any = [
         {
             label: 'Active',

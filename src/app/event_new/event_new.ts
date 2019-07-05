@@ -4,9 +4,6 @@ import { MdSnackBar } from '@angular/material';
 import { Location } from '@angular/common';
 import * as $ from "jquery";
 import * as moment from "moment";
-import _date = moment.unitOfTime._date;
-import { REGEX } from "../services/regx.service";
-import { MESSAGES } from "../services/messages/messages.services";
 import { MapService } from '../services/errMapServices/errMapService';
 import * as _ from 'underscore';
 import { ConfirmBackModel } from '../shared/dialouges/newEventConfirmBack/confirmBackDialogue';
@@ -22,9 +19,6 @@ import { ToastsManager } from 'ng2-toastr';
 import { environment } from '../../environments/environment';
 import { AmazingTimePickerService } from 'amazing-time-picker';
 import { Observable } from 'rxjs/Observable';
-import { error } from 'util';
-import { find } from 'rxjs/operator/find';
-import { MomentModule } from 'angular2-moment';
 import { } from "googlemaps";
 import { Subscription } from 'rxjs';
 import { EventCancelModel } from 'app/shared/eventCancel/eventCancel';
@@ -58,11 +52,9 @@ export class Event_newComponent {
     addressError = false;
     capacityError = false;
     floorError = false;
-    // modified
     rootUrl: string = environment.apiHost;
     list_location: any;
     list_floor: any = [];
-    //
     dateFormat = "DD-MM-YYYY";
     locationIds: any = [];
     floorIds: any = [];
@@ -156,7 +148,9 @@ export class Event_newComponent {
                 lon: "",
                 addr: ""
             },
-            isStaffOnly: false
+            isStaffOnly: false,
+            isACasualOnly: false,
+            isAlsoACasualClass: false
         }
 
         this.SettingService.getCalenderSetting().subscribe(
@@ -231,7 +225,6 @@ export class Event_newComponent {
                     this.APIEventData = data.result[0]
                     console.log('locations list ffffff', this.list_location);
                     if (income_data.locations.length > 0) {
-                        let findObj = _.findWhere(this.list_location, { _id: income_data.locations[0]._id });
                     }
                     // this.eventData =  JSON.parse(data);
                     if (income_data.coverImageId != "") {
@@ -270,6 +263,10 @@ export class Event_newComponent {
                         lat: income_data.venue.lat,
                         lon: income_data.venue.lon,
                         isStaffOnly: income_data.isStaffOnly ? income_data.isStaffOnly : false,
+                        // Temporary 
+                        isACasualOnly: income_data.isACasualOnly ? income_data.isACasualOnly : false,
+                        isAlsoACasualClass: income_data.isAlsoACasualClass ? income_data.isAlsoACasualClass : false,
+
                         activeDates: income_data.activeDates,
                         cancelledActiveDates: income_data.cancelledActiveDates
                     }
@@ -314,7 +311,7 @@ export class Event_newComponent {
                     this.location.back()
                 }
             },
-            err => {
+            () => {
                 this.editLoader = false;
                 this.location.back()
             }
@@ -631,7 +628,7 @@ export class Event_newComponent {
         this.onChangeValue();
     }
 
-    uploadDoc(event: any, res) {
+    uploadDoc(event: any) {
         var reader = new FileReader();
         reader.onload = (e: FileReaderEvent) => {
             this.setDocument = true;
@@ -974,7 +971,10 @@ export class Event_newComponent {
                 ,
                 "staffIds":
                     coachId,
-                "isStaffOnly": this.eventData.isStaffOnly
+                "isStaffOnly": this.eventData.isStaffOnly,
+                "isACasualOnly": this.eventData.isACasualOnly,
+                "isAlsoACasualClass": this.eventData.isAlsoACasualClass,
+
             };
             if (this.selectedCapacityis) {
                 delete reqObj.basicInfo.classCapacity;
@@ -1063,10 +1063,10 @@ export class Event_newComponent {
     }
 
     updateTeam(teamObj) {
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve) => {
             try {
                 this.CalenderService.updateTeam(teamObj).subscribe(
-                    data => {
+                    () => {
                         resolve();
                         console.log("Teams updated");
                     }, error => {
@@ -1083,10 +1083,10 @@ export class Event_newComponent {
     }
 
     updateCoaches(coachObj) {
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve) => {
             try {
                 this.CalenderService.updateCoach(coachObj).subscribe(
-                    data => {
+                    () => {
                         resolve();
                         console.log("Coaches updated");
                     }, error => {
@@ -1103,10 +1103,10 @@ export class Event_newComponent {
     }
 
     updateAthletes(athletObj) {
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve) => {
             try {
                 this.CalenderService.updateAthlet(athletObj).subscribe(
-                    data => {
+                    () => {
                         resolve();
                         console.log("Athletes Updated");
                     }, error => {
@@ -1123,7 +1123,7 @@ export class Event_newComponent {
     }
 
     updateEventBasicDetails(reqObj) {
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve) => {
             try {
                 this.CalenderService.updateCalenderEvent(reqObj).subscribe(
                     data => {
@@ -1144,10 +1144,10 @@ export class Event_newComponent {
     }
 
     updateDate(dateObj) {
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve) => {
             try {
                 this.CalenderService.updateDate(dateObj).subscribe(
-                    data => {
+                    () => {
                         resolve();
                     }, error => {
                         this.editLoader = false;
@@ -1254,8 +1254,6 @@ export class Event_newComponent {
                 cb(null, formattedDates);
             }
         })
-
-        //return cb(dates);
     }
     gotoAttendanceView(): void {
         localStorage.setItem('currentEventData', JSON.stringify(this.APIEventData))
@@ -1268,40 +1266,6 @@ export class Event_newComponent {
         return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
     }
 
-    // absentListAthlet(value: string): void {
-    //     if (value == "present") {
-    //         $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');
-    //         $('.brdr-rgt-black-r1').addClass('text-color-9999ff');
-    //         this.athletAttandanceView = this.athletAttandance.present;
-    //     } else if (value == "absent") {
-    //         $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');
-    //         $('.brdr-rgt-black-r2').addClass('text-color-9999ff');
-    //         this.athletAttandanceView = this.athletAttandance.absent;
-    //     } else {
-    //         $('.brdr-rgt-black-l1').removeClass('text-color-9999ff');
-    //         $('.brdr-rgt-black-r3').addClass('text-color-9999ff');
-    //         this.athletAttandanceView = this.athletAttandance.maybe;
-    //
-    //     }
-    // }
-    // absentListStaff(value: string): void{
-    //    if(value == "present"){
-    //        $('.brdr-rgt-black-l2').removeClass('text-color-9999ff');
-    //        $('.brdr-rgt-black-r4').addClass('text-color-9999ff');
-    //
-    //        this.staffAddanceView = this.staffAddandance.present;
-    //    }else if(value == "absent"){
-    //        $('.brdr-rgt-black-l2').removeClass('text-color-9999ff');
-    //        $('.brdr-rgt-black-r5').addClass('text-color-9999ff');
-    //
-    //        this.staffAddanceView = this.staffAddandance.absent;
-    //
-    //    }else{
-    //        $('.brdr-rgt-black-l2').removeClass('text-color-9999ff');
-    //        $('.brdr-rgt-black-r6').addClass('text-color-9999ff');
-    //        this.staffAddanceView = this.staffAddandance.maybe;
-    //    }
-    // }
     configureGeocode() {
         Observable.fromEvent(this.addressText.nativeElement, 'keyup')
             // get value
@@ -1405,10 +1369,10 @@ export class Event_newComponent {
         res.forEach(activeDate => {
             cancelRequest.cancellingDate = moment(activeDate).format("YYYY-MM-DD")
             promises.push(
-                new Promise((resolve, reject) => {
+                new Promise((resolve) => {
                     try {
                         this.CalenderService.cancelEvent(cancelRequest).subscribe(
-                            data => {
+                            () => {
                                 resolve();
                             }, error => {
                                 resolve(JSON.parse(error._body));
@@ -1427,7 +1391,19 @@ export class Event_newComponent {
         this.getEventDetails()
     }
 
-    openEventCancelModel(e) {
+    openEventCancelModel() {
         this.eventCancelModel.openExportModel()
+    }
+
+    checkAddToCasualClass() {
+        if (this.eventData.isAlsoACasualClass) {
+            this.eventData.isACasualOnly = false
+        }
+    }
+
+    checkOnlyCasualClass() {
+        if (this.eventData.isACasualOnly) {
+            this.eventData.isAlsoACasualClass = false
+        }
     }
 }
