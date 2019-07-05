@@ -106,6 +106,7 @@ export class Event_newComponent {
     @ViewChild("EventPublish") eventPublishConfirmModel: ConfirmBackModel;
     @ViewChild("EventSaveAsDraft") eventSaveAsDraftConfirmModel: ConfirmBackModel;
     @ViewChild("EventUpdate") eventUpdateConfirmModel: ConfirmBackModel;
+    selectedTypeIsClass: boolean;
 
     constructor(
         public toastr: ToastsManager,
@@ -150,13 +151,18 @@ export class Event_newComponent {
             },
             isStaffOnly: false,
             isACasualOnly: false,
-            isAlsoACasualClass: false
+            isCasual: false
         }
 
         this.SettingService.getCalenderSetting().subscribe(
             data => {
                 console.log('calender list category', data.result);
                 this.subTypes = data.result;
+
+                if (this.subTypes.length > 0) {
+                    this.eventData.type = this.subTypes[0].id
+                    this.onTypeValue(this.subTypes[0].id, 'type')
+                }
                 this.route.params.subscribe(params => {
                     this.param = params.id
                 });
@@ -265,7 +271,7 @@ export class Event_newComponent {
                         isStaffOnly: income_data.isStaffOnly ? income_data.isStaffOnly : false,
                         // Temporary 
                         isACasualOnly: income_data.isACasualOnly ? income_data.isACasualOnly : false,
-                        isAlsoACasualClass: income_data.isAlsoACasualClass ? income_data.isAlsoACasualClass : false,
+                        isCasual: income_data.isCasual ? income_data.isCasual : false,
 
                         activeDates: income_data.activeDates,
                         cancelledActiveDates: income_data.cancelledActiveDates
@@ -973,7 +979,7 @@ export class Event_newComponent {
                     coachId,
                 "isStaffOnly": this.eventData.isStaffOnly,
                 "isACasualOnly": this.eventData.isACasualOnly,
-                "isAlsoACasualClass": this.eventData.isAlsoACasualClass,
+                "isCasual": this.eventData.isCasual,
 
             };
             if (this.selectedCapacityis) {
@@ -1281,6 +1287,13 @@ export class Event_newComponent {
         if (type == 'type') {
             let findObj = _.findWhere(this.subTypes, { id: value });
             console.log('objject', findObj);
+            if (findObj['name'] == 'Class') {
+                this.selectedTypeIsClass = true
+            }
+            else {
+                this.selectedTypeIsClass = false
+                this.eventData.isCasual = false
+            }
             if (findObj['name'] == 'Social Event' || findObj['name'] == 'Competitions') {
                 this.selectedTypeis = true;
                 if (this.param) {
@@ -1396,14 +1409,14 @@ export class Event_newComponent {
     }
 
     checkAddToCasualClass() {
-        if (this.eventData.isAlsoACasualClass) {
+        if (this.eventData.isCasual) {
             this.eventData.isACasualOnly = false
         }
     }
 
     checkOnlyCasualClass() {
         if (this.eventData.isACasualOnly) {
-            this.eventData.isAlsoACasualClass = false
+            this.eventData.isCasual = false
         }
     }
 }
