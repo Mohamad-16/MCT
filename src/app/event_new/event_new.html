@@ -78,7 +78,8 @@
                     <div class="row">
                         <div class="col-md-12 ptb15">
                             <span class="bar-before000">Basic Info </span>
-                            <md-checkbox [(ngModel)]="eventData.isAlsoACasualClass" class="fr mlr10" [disabled]="param"
+                            <!-- uncomment after inplementing casual classes -->
+                            <!-- <md-checkbox [(ngModel)]="eventData.isAlsoACasualClass" class="fr mlr10" [disabled]="param"
                                 (change)="checkAddToCasualClass()">
                                 Add to
                                 Casual Classes
@@ -87,7 +88,7 @@
                                 (change)="checkOnlyCasualClass()">
                                 Available
                                 only as Casual Class
-                            </md-checkbox>
+                            </md-checkbox> -->
                             <md-checkbox [(ngModel)]="eventData.isStaffOnly" class="fr mlr10" [disabled]="param">Staff
                                 only
                             </md-checkbox>
