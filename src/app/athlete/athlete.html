@@ -200,16 +200,23 @@
                         </ul>
                     </ng-template>
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                        *ngIf="list?.key == 'formStatus'">
-                        <p class="mtb0 formStatus hidden-content" [ngClass]="row?.formStatus">
-                            {{row[list.key]== "Downloaded"? "Downloaded": "To be downloaded"}}
+                        *ngIf="list?.key == 'waiverFormStatus'">
+                        <p class="mtb0 formStatus hidden-content" [ngClass]="row?.waiverFormStatus ? 'Downloaded' : ''">
+                            {{row[list.key] ? "Submitted": "Not Submitted"}}
                         </p>
                     </ng-template>
-                    <!--<ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'formStatus'">-->
+                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                        *ngIf="list?.key == 'membershipFormStatus'">
+                        <p class="mtb0 formStatus hidden-content"
+                            [ngClass]="row?.membershipFormStatus ? 'Downloaded' : ''">
+                            {{row[list.key] ? "Submitted": "Not Submitted"}}
+                        </p>
+                    </ng-template>
+                    <!-- <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'formStatus'">-->
                     <!--<p class="mtb0 formStatus Downloaded">-->
                     <!--Downloaded-->
                     <!--</p>-->
-                    <!--</ng-template>-->
+                    <!--</ng-template> -->
 
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
                         *ngIf="list.key != 'activeInactive' &&  list.key != 'status' && selectedTabIndx ==6">
@@ -249,7 +256,7 @@
                     </ng-template>
 
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                        *ngIf="list.key != 'activeInactive' &&  list.key != 'status' &&  list.key != 'formStatus' && selectedTabIndx !=6 && selectedTabIndx!=7 && selectedTabIndx!=5 && selectedTabIndx!=0">
+                        *ngIf="list.key != 'activeInactive' &&  list.key != 'status' &&  list.key != 'waiverFormStatus' && list.key != 'membershipFormStatus' && selectedTabIndx !=6 && selectedTabIndx!=7 && selectedTabIndx!=5 && selectedTabIndx!=0">
                         <div>
                             <span *ngIf="list.key != 'name' && list.key != 'prefLocationId'">{{row[list.key]}}</span>
                             <span *ngIf="list.key == 'name'" class="link-click"
@@ -258,7 +265,7 @@
                         </div>
                     </ng-template>
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                        *ngIf="list.key != 'activeInactive' &&  list.key != 'status' &&  list.key != 'formStatus' && selectedTabIndx ==0">
+                        *ngIf="list.key != 'activeInactive' &&  list.key != 'status' &&  list.key != 'waiverFormStatus' && list.key != 'membershipFormStatus' && selectedTabIndx ==0">
                         <div>
                             <span *ngIf="list.key != 'name' && list.key != 'prefLocationId'">{{row[list.key]}}</span>
                             <span *ngIf="list.key == 'name'" class="link-click"

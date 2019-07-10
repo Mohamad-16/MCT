@@ -819,6 +819,9 @@ i.fa {
 .height-100p {
   height: 100% !important;
 }
+.height-130 {
+  height: 130px !important;
+}
 .width-60p {
   width: 60% !important;
 }
@@ -1996,6 +1999,7 @@ input.datepicker__input {
 .formStatus {
   font-family: Montserrat-medium;
   font-size: 13px;
+  color: rgb(255, 0, 0);
   &.Downloaded {
     color: rgb(57, 181, 74);
   }

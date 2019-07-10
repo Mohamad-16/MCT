@@ -175,13 +175,8 @@ export class DashboardComponent {
         this.frmdate = oneMonthBefore
         this.todate = new Date();
         this.locations = [];
-        let appChartreq = {
-            "isAllLocation": this.selectedLocation == "All Club" ? true : false,
-            "location": this.selectedLocation,
-            "fromDate": moment(moment(this.frmdate).format('YYYY-MM-DD')).set('hour', 0).set('minute', 1).set('seconds', 0).utcOffset("+00:00", true),
-            "toDate": moment(moment(this.todate).format('YYYY-MM-DD')).set('hour', 24).set('minute', 0).set('seconds', 0).utcOffset("+00:00", true),
-        }
-        this.getAppUserChartData(appChartreq);
+
+        this.getAppUserChartData();
         this.SettingService.getLocationList().subscribe(
             data => {
                 let i = 0;
@@ -386,7 +381,13 @@ export class DashboardComponent {
         });
     }
 
-    getAppUserChartData(req) {
+    getAppUserChartData() {
+        let req = {
+            "isAllLocation": this.selectedLocation == "All Club" ? true : false,
+            "location": this.selectedLocation,
+            "fromDate": moment(moment(this.frmdate).format('YYYY-MM-DD')).set('hour', 0).set('minute', 1).set('seconds', 0).utcOffset("+00:00", true),
+            "toDate": moment(moment(this.todate).format('YYYY-MM-DD')).set('hour', 24).set('minute', 0).set('seconds', 0).utcOffset("+00:00", true),
+        }
         this.appChartLoading = true;
         this.ageChartLoading = true;
         this.SettingService.getAppUserChart(req).subscribe(

@@ -153,6 +153,16 @@ export class AthleteComponent {
             //     label : 'Form status',
             //     key:'formStatus'
             // }
+            {
+                label: 'AASCF Waiver Form',
+                key: 'waiverFormStatus',
+                dynamicClass: 'text-center'
+            },
+            {
+                label: 'AASCF Membership Form',
+                key: 'membershipFormStatus',
+                dynamicClass: 'text-center'
+            }
         ];
         this.filterQuery = {
 
@@ -400,10 +410,16 @@ export class AthleteComponent {
                 //     label: 'Active/Inactive',
                 //     key:'activeInactive'
                 // },
-                // {
-                //     label : 'Form status',
-                //     key:'formStatus'
-                // }
+                {
+                    label: 'AASCF Waiver Form',
+                    key: 'waiverFormStatus',
+                    dynamicClass: 'text-center'
+                },
+                {
+                    label: 'AASCF Membership Form',
+                    key: 'membershipFormStatus',
+                    dynamicClass: 'text-center'
+                }
             ];
         } else if (this.selectedTabIndx == 6) {
             this.fromDate = undefined;

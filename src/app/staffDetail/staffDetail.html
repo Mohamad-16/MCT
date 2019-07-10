@@ -325,90 +325,47 @@
                             <div class="row ">
                                 <div class="col-xs-12 ">
                                     <p class="cus-label">Employment Documents</p>
-                                    <div class="form-group mapedLocation">
+                                    <div class="form-group mapedLocation pad15">
                                         <div class="row mappedFiles pad4">
-                                            <div *ngFor="let list of staffDetail.WCCImageIds;let myindex = index">
-                                                <div class="col-md-12">
-                                                    <div class="col-md-5 cursorPt" (click)="openDocument(list)">
-                                                        <img class="width30px" src="../../assets/svgIcons/fileIcon.svg">
-                                                        <span class="width30px hidden-content-letter">WCC -
-                                                            {{staffDetail.WCCId}}</span>
-                                                    </div>
-                                                    <div class="col-md-6">
-                                                        <div class="form-group datepicker-component height15px">
-                                                            <label class=" pull-left pr10">Valid till</label>
-                                                            <div class="dtePickAndIcon">
-                                                                <!-- <material-datepicker [(date)]="WCCExpDate"
-                                                                    [accentColor]="'#9999ff'"
-                                                                    [dateFormat]="'DD-MM-YYYY'" [placeholder]="''">
-                                                                </material-datepicker> -->
-                                                                <span class="input-group-btn">
-                                                                    <input class="form-control dash1" style="float:none"
-                                                                        placeholder="Select a date" ngx-mydatepicker
-                                                                        name="mydate" [(ngModel)]="WCCExpDate"
-                                                                        [options]="myOptions" #dp="ngx-mydatepicker"
-                                                                        (click)="dp.toggleCalendar()"
-                                                                        (dateChanged)="onDateChanged($event)" />
-                                                                </span>
-                                                                <!-- <span class="miconcalender1 datePickerIcon rit-50"></span>-->
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div *ngFor="let list of staffDetail.FirstAidImageIds;let myindex = index">
+                                            <div *ngFor="let list of contractFiles;let myindex = index">
                                                 <div class="col-md-12 mt15">
-                                                    <div class="col-md-5 cursorPt" (click)="openDocument(list)">
+                                                    <div class="col-md-5 cursorPt" (click)="openDocument(list.fileId)">
                                                         <img class="width30px" src="../../assets/svgIcons/fileIcon.svg">
-                                                        <span class="width30px hidden-content-letter">First Aid -
-                                                            {{staffDetail.FirstAidId}}</span>
+                                                        <span
+                                                            class="width30px hidden-content-letter">{{list.name}}</span>
                                                     </div>
                                                     <div class="col-md-6">
                                                         <div class="form-group datepicker-component height15px">
                                                             <label class=" pull-left pr10">Valid till</label>
                                                             <div class="dtePickAndIcon">
-                                                                <!-- <material-datepicker [(date)]="FirstAidExpDate"
-                                                                    [accentColor]="'#9999ff'"
-                                                                    [dateFormat]="'DD-MM-YYYY'" [placeholder]="''">
-                                                                </material-datepicker> -->
                                                                 <span class="input-group-btn">
                                                                     <input class="form-control dash1" style="float:none"
                                                                         placeholder="Select a date" ngx-mydatepicker
-                                                                        name="mydate" [(ngModel)]="FirstAidExpDate"
+                                                                        name="mydate" [(ngModel)]="list.expiry"
                                                                         [options]="myOptions" #dp="ngx-mydatepicker"
                                                                         (click)="dp.toggleCalendar()"
                                                                         (dateChanged)="onDateChanged($event)" />
                                                                 </span>
-                                                                <!-- <span class="miconcalender1 datePickerIcon rit-50"></span>-->
                                                             </div>
                                                         </div>
                                                     </div>
-                                                </div>
-                                                <!-- <img class="width40px" *ngIf="list" [src]="getImageUrl(list)"> -->
-                                            </div>
-                                            <!-- <span class="width30px hidden-content-letter">{{list}}</span> -->
-                                            <!-- <div class="col-md-6">
-                                            <div class="form-group datepicker-component height15px">
-                                                <label class=" pull-left pr10">Valid till</label>
-                                                <div class="dtePickAndIcon">
-                                                    <material-datepicker [(date)]="dte_dob" [dateFormat]="'MM-DD-YYYY'" (onSelect)="calculateAge();" [placeholder] = "''" ></material-datepicker>
+                                                    <div class="col-md-1">
+                                                        <span class="micondelete cursorPt opacity-5"
+                                                            (click)="deleteContarctfile(myindex,list)"></span>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col-md-1">
-                                            <span class="micondelete cursorPt opacity-5" (click)="deleteContarctfile(myindex,list)"></span>
-                                        </div> -->
-                                        </div>
-                                        <div *ngIf="staffAttachments.length == 0" class="font-13 pad4">
+                                        <div *ngIf="contractFiles.length == 0" class="font-13 pad4">
                                             No Documents Available.
                                         </div>
-                                        <!-- <span class="dis-block">
-                                       <fileUpload1 (emitfun)="fileUpload1($event ,res)">
-                                               <span class=" pl10 clr-primary font-13 cursorPt newLocation">
-                                   + New Upload
-                               </span>
-                                        </fileUpload1>
-                                 </span> -->
+                                        <span class="dis-block">
+                                            <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="docTypes">
+                                                <span class=" pl10 clr-primary font-13 cursorPt newLocation">
+                                                    + New Upload
+                                                </span>
+                                            </fileUpload1>
+                                        </span>
                                     </div>
                                 </div>
                             </div>
@@ -491,10 +448,11 @@
                                 :host /deep/ .mat-tab-label:nth-child(2) { display: none; } 
                             -->
                             <ng-container *ngFor="let tabName of tabListArr">
-                                <md-tab [disabled]="tabsDisabled || (!staffDetail.isRegisterd && tabsDisabledForPendingCoach.indexOf(tabName) > -1)">
-                                <ng-template md-tab-label>
-                                    {{tabName}}
-                                </ng-template>
+                                <md-tab
+                                    [disabled]="tabsDisabled || (!staffDetail.isRegisterd && tabsDisabledForPendingCoach.indexOf(tabName) > -1)">
+                                    <ng-template md-tab-label>
+                                        {{tabName}}
+                                    </ng-template>
                                 </md-tab>
                             </ng-container>
                         </md-tab-group>
@@ -594,7 +552,8 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="row mlr0 " *ngIf="tabListArr[selectedTabIndx] == 'Classes' && staffDetail.isRegisterd">
+                            <div class="row mlr0 "
+                                *ngIf="tabListArr[selectedTabIndx] == 'Classes' && staffDetail.isRegisterd">
                                 <div class="col-md-6 plr0">
                                     <div class="row mlr0">
                                         <div class="col-md-4">
@@ -639,7 +598,8 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="row mlr0 " *ngIf="tabListArr[selectedTabIndx] == 'Upcoming Events' && staffDetail.isRegisterd">
+                            <div class="row mlr0 "
+                                *ngIf="tabListArr[selectedTabIndx] == 'Upcoming Events' && staffDetail.isRegisterd">
                                 <div class="col-md-6 plr0">
                                     <div class="row mlr0">
                                         <div class="col-md-4">

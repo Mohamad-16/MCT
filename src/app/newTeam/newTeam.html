@@ -4,7 +4,7 @@
             <div class="loaderImage"><img src="../../assets/images/star.png" /></div>
         </div>
     </div>
-    <div class="row mlr15 mt15" *ngIf="editLoader">
+    <div class="row mlr15 mt15">
         <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb5" [routerLink]="['/Teams']">Back</button>
     </div>
     <div class="row mlr15 mtb15">
@@ -44,21 +44,46 @@
                                     *ngIf="errorMap.get('teamName')!=null">{{errorMap.get('teamName')}}</span>
                             </div>
                         </div>
+                    </div>
+                    <div class="row">
                         <div class="col-md-2 " *ngIf="!teamdata.isStaffOnly">
                             <div class="form-group">
                                 <label>Maximum Athletes</label>
                                 <input type="text" [(ngModel)]="teamdata.maxAthelte"
-                                    class="form-control dark_input width-100-px" />
+                                    class="form-control dark_input width-100-px"
+                                    (blur)="validateCapacityForAthletes()" />
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('maxAthelte')!=null">{{errorMap.get('maxAthelte')}}</span>
                             </div>
                         </div>
+                        <!-- Uncomment after implementing Age limit for teams -->
+                        <!--<div class="col-md-2 " *ngIf="!teamdata.isStaffOnly">
+                            <div class="form-group">
+                                <label>Minimum Age</label>
+                                <input type="text" [(ngModel)]="teamdata.minAge"
+                                    class="form-control dark_input width-100-px" />
+                                <span class="text-danger"
+                                    *ngIf="errorMap.get('minAge')!=null">{{errorMap.get('minAge')}}</span>
+                            </div>
+                        </div>
+                        <div class="col-md-2 " *ngIf="!teamdata.isStaffOnly">
+                            <div class="form-group">
+                                <label>Maximum Age</label>
+                                <input type="text" [(ngModel)]="teamdata.maxAge"
+                                    class="form-control dark_input width-100-px" />
+                                <span class="text-danger"
+                                    *ngIf="errorMap.get('maxAge')!=null">{{errorMap.get('maxAge')}}</span>
+                            </div>
+                        </div>-->
+                    </div>
+                    <div class="row">
                         <div class="col-md-2 ">
                             <div class="form-group">
                                 <label *ngIf="!teamdata.isStaffOnly">Maximum Coaches</label>
                                 <label *ngIf="teamdata.isStaffOnly">Maximum Staffs</label>
                                 <input type="text" [(ngModel)]="teamdata.maxCoach"
-                                    class="form-control dark_input width-100-px" />
+                                    class="form-control dark_input width-100-px"
+                                    (blur)="validateCapacityForCoaches()" />
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('maxCoach')!=null">{{errorMap.get('maxCoach')}}</span>
                             </div>

@@ -1,4 +1,4 @@
-import { Component, ViewChild, group} from '@angular/core';
+import { Component, ViewChild, group } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MapService } from '../services/errMapServices/errMapService';
 import { MESSAGES } from "../services/messages/messages.services";
@@ -19,7 +19,7 @@ import { CalenderService } from '../services/calenderService';
 import * as _ from 'underscore';
 import * as moment from 'moment';
 import { loginService } from '../services/login.service';
-import {INgxMyDpOptions} from 'ngx-mydatepicker';
+import { INgxMyDpOptions } from 'ngx-mydatepicker';
 
 
 @Component({
@@ -515,7 +515,10 @@ export class AthleteDetailComponent {
             "isDeactivaeReq": false,
             "adminNotes": athleteDetail.adminNotes,
             "quickReason": "Cost",
-            "deactivateReason": "I would like to take a break"
+            "deactivateReason": "I would like to take a break",
+            // Temporary
+            "waiverFormStatus": true,
+            "membershipFormStatus": false
         };
 
         setTimeout(() => {
@@ -538,7 +541,7 @@ export class AthleteDetailComponent {
             this.athleteDetail.isDeactivaeReq = true;
         }
 
-        this.dte_dob = {jsdate: new Date(this.athleteDetail.dob)};
+        this.dte_dob = { jsdate: new Date(this.athleteDetail.dob) };
         this.startingDate = moment(this.athleteDetail.createdAt).format("DD/MM/YYYY")
         //this.getImageUrl(athleteDetail.profilePicId);
         this.listLoader = false
