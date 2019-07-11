@@ -252,15 +252,26 @@
                     <div class="row mlr0 ptb20 brdr-btm-ccc-1">
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label>Any illness</label>
+                                <label>Allergies / Illnesses</label>
                                 <textarea class="form-control height-90" [value]="athleteDetail.illness"
-                                    (change)="onTextAreaChange('illness', $event.target.value)" name="illness"
-                                    ([ngModel])="athleteDetail.illness"></textarea>
+                                    [disabled]="true" (change)="onTextAreaChange('illness', $event.target.value)"
+                                    name="illness" ([ngModel])="athleteDetail.illness"></textarea>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <label class="mb15">Allergy Attachments</label>
+                            <div class="col-md-12 plr0">
+                                <p>
+                                    <img [src]="getImageUrl(image)" *ngFor="let image of athleteDetail.allergyPics"
+                                        onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'"
+                                        class="allergyImage mar10">
+
+                                </p>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label>Any injuries</label>
+                                <label>Injuries</label>
                                 <textarea class="form-control height-90" [value]="athleteDetail.injuries"
                                     (change)="onTextAreaChange('injuries', $event.target.value)"
                                     ([ngModel])="athleteDetail.injuries"></textarea>
@@ -275,8 +286,8 @@
                                         </span>
                                     </p>
                                     <p class="mtb0 formStatus hidden-content text-center"
-                                        [ngClass]="athleteDetail.waiverFormStatus ? 'Downloaded' : ''">
-                                        {{athleteDetail.waiverFormStatus ? "Submitted": "Not Submitted"}}
+                                        [ngClass]="athleteDetail.filledAASCFParticipantWaiverForm ? 'Downloaded' : ''">
+                                        {{athleteDetail.filledAASCFParticipantWaiverForm ? "Submitted": "Not Submitted"}}
                                     </p>
                                 </div>
                             </div>
@@ -288,8 +299,8 @@
                                         </span>
                                     </p>
                                     <p class="mtb0 formStatus hidden-content text-center"
-                                        [ngClass]="athleteDetail.membershipFormStatus ? 'Downloaded' : ''">
-                                        {{athleteDetail.membershipFormStatus ? "Submitted": "Not Submitted"}}
+                                        [ngClass]="athleteDetail.filledAthleteMembershipForm ? 'Downloaded' : ''">
+                                        {{athleteDetail.filledAthleteMembershipForm ? "Submitted": "Not Submitted"}}
                                     </p>
                                 </div>
                             </div>

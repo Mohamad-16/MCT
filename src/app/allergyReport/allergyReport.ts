@@ -116,14 +116,15 @@ export class AllergyReport {
             fname: athleteData.firstName,
             lname: athleteData.lastName,
             dob: new Date(athleteData.dob),
-            doa: new Date(allergyDetail.allergyStartDate),
+            doa: allergyDetail.allergyStartDate ? new Date(allergyDetail.allergyStartDate) : null,
             membershipNumber: '',
             minAge: '20',
             maxAge: '35',
             sex: athleteData.gender,
             report: allergyDetail.allergyReport,
-            createdBy: allergyDetail.createdBy[0] ? allergyDetail.createdBy[0] : { firstName: "No Data", lastName: "Available" },
+            createdBy: allergyDetail.createdBy[0] ? allergyDetail.createdBy[0] : null,
             athleteId: athleteData._id,
+            pics: allergyDetail.pics ? allergyDetail.pics : []
         };
         this.calculateAge();
     }

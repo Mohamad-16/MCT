@@ -60,7 +60,7 @@
                             </div>
 
                         </div>
-                        <div class="col-xs-3">
+                        <div class="col-xs-3" *ngIf="data.doa">
                             <div class="form-group datepicker-component">
                                 <label class="dis-blocklabel-datepicker pull-lef">Allergy Starting Date</label>
                                 <div class="dtePickAndIcon">
@@ -100,7 +100,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-12 brdr-btm-ccc-1 ptb10">
+                <div class="col-md-12 brdr-btm-ccc-1 ptb10" *ngIf="data.createdBy">
                     <div class="row">
                         <p class="plr15"><label>Submited by</label></p>
                         <div class="col-md-3">
@@ -152,11 +152,30 @@
                     <!--<div class="row bg-header-detail brdr-btm-black-1 ptb15">-->
                     <!--<p class="col-md-12 mtb0">Report Details</p>-->
                     <!--</div>-->
-                    <div class="row pt20 pb65">
+                    <div class="row pt20 pb20">
                         <div class="col-md-6">
                             <label class="mb15">Allergy Report</label>
                             <textarea class="form-control height-90" disabled>{{data.report}}</textarea>
 
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-md-12" *ngIf="data.pics.length > 0">
+                    <!--<div class="row bg-header-detail brdr-btm-black-1 ptb15">-->
+                    <!--<p class="col-md-12 mtb0">Report Details</p>-->
+                    <!--</div>-->
+                    <div class="row pt20 pb20">
+                        <div class="col-md-12">
+                            <label class="mb15">Attachments</label>
+                            <div class="col-md-12 plr0">
+                                <p>
+                                    <img [src]="getImageUrl(image)" *ngFor="let image of data.pics"
+                                        onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'"
+                                        class="profilePicture mar10">
+
+                                </p>
+                            </div>
                         </div>
                     </div>
 
