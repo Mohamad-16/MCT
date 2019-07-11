@@ -517,15 +517,49 @@ export class AthleteDetailComponent {
             "quickReason": "Cost",
             "deactivateReason": "I would like to take a break",
             // Temporary
-            "waiverFormStatus": true,
-            "membershipFormStatus": false
+            "filledAASCFParticipantWaiverForm": athleteDetail.filledAASCFParticipantWaiverForm,
+            "filledAthleteMembershipForm": athleteDetail.filledAthleteMembershipForm,
+            "allergyPics": athleteDetail.illness ? athleteDetail.illness.pics : []
         };
 
         setTimeout(() => {
-            this.onTextAreaChange('illness', athleteDetail.illness);
+            //this.onTextAreaChange('illness', athleteDetail.illness ? athleteDetail.illness.illness : null);
             this.onTextAreaChange('injuries', athleteDetail.injuries);
             this.onTextAreaChange('adminNotes', athleteDetail.adminNotes);
         }, 500);
+
+        var filter = {
+            "pagination": {
+                "page": 0,
+                "limit": 0,
+                "index": 0
+            },
+            "filters": {
+                "type": "BOTH",
+                "valueFilters": [{
+                    key: "athleteId._id",
+                    value: athleteDetail._id
+                }],
+                "rangeFilter": []
+            }
+        };
+
+        var allergyReport = ""
+        this.athleteDetail.allergyPics = []
+        this.SettingService.getAllergiesList(filter).subscribe(
+            data => {
+                data.result.data.forEach(allergy => {
+
+                    if (allergy.athleteId[0]._id == athleteDetail._id) {
+                        this.athleteDetail.allergyPics = this.athleteDetail.allergyPics.concat(allergy.pics ? allergy.pics : [])
+                        console.log("Allergy Pics", this.athleteDetail.allergyPics)
+                        allergyReport = allergyReport + allergy.allergyReport + "\n\n"
+                        this.athleteDetail.illness = allergyReport
+                        console.log("Allergies", allergyReport)
+                    }
+                });
+            }
+        )
 
 
         if (!this.athleteDetail.isRegisterd) {
