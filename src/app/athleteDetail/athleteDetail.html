@@ -56,11 +56,11 @@
                                     [disabled]="athleteDetail.isRegisterd">Approve</button>
                             </confirmDelete>
                         </li>
-                        <li *ngIf="athleteDetail.isRegisterd">
+                        <!-- <li *ngIf="athleteDetail.isRegisterd">
                             <generateBtn>
                                 <button class="btn-gen font-13">Generate</button>
                             </generateBtn>
-                        </li>
+                        </li> -->
                         <li *ngIf="athleteDetail.isRegisterd">
                             <button class="btn-cancel font-13 clr-000">Cancel</button>
                         </li>
@@ -254,11 +254,11 @@
                             <div class="form-group">
                                 <label>Allergies / Illnesses</label>
                                 <textarea class="form-control height-90" [value]="athleteDetail.illness"
-                                    [disabled]="true" (change)="onTextAreaChange('illness', $event.target.value)"
-                                    name="illness" ([ngModel])="athleteDetail.illness"></textarea>
+                                    (change)="onTextAreaChange('illness', $event.target.value)" name="illness"
+                                    ([ngModel])="athleteDetail.illness"></textarea>
                             </div>
                         </div>
-                        <div class="col-md-8">
+                        <div class="col-md-8" *ngIf="athleteDetail.allergyPics && athleteDetail.allergyPics.length > 0">
                             <label class="mb15">Allergy Attachments</label>
                             <div class="col-md-12 plr0">
                                 <p>
