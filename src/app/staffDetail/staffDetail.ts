@@ -476,7 +476,7 @@ export class StaffDetailComponent {
             "prefLocationId": staffDet.prefLocationId,
             "profilePicId": staffDet.profilePicId,
             "signatureId": staffDet.signatureId,
-            "illness": staffDet.illness,
+            "illness": staffDet.illness ? staffDet.illness.illness : "",
             "injuries": staffDet.injuries,
             "isDeactivaeReq": false,
             "deactivateReason": "I would like to take a break",
@@ -585,9 +585,11 @@ export class StaffDetailComponent {
                 subUrbn: this.staffDetail.subUrbn,
                 postalCode: this.staffDetail.postalCode
             },
-            illness: this.staffDetail.illness,
+            illness: this.staffDetail.illness ? { illness: this.staffDetail.illness } : null,
             injuries: this.staffDetail.injuries,
-            adminNotes: this.staffDetail.adminNotes
+            adminNotes: this.staffDetail.adminNotes,
+            filledAASCFParticipantWaiverForm: false,
+            filledAthleteMembershipForm: false
         };
         removeNull(basicData)
         this.logAmplitudeEvent('ADMIN_STAFF_UPDATE');

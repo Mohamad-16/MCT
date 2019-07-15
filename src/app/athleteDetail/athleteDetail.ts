@@ -1068,9 +1068,11 @@ export class AthleteDetailComponent {
                 subUrbn: this.athleteDetail.subUrbn,
                 postalCode: this.athleteDetail.postalCode
             },
-            illness: this.athleteDetail.illness,
+            illness: this.athleteDetail.illness ? { illness: this.athleteDetail.illness, pics: this.athleteDetail.allergyPics } : null,
             injuries: this.athleteDetail.injuries,
-            adminNotes: this.athleteDetail.adminNotes
+            adminNotes: this.athleteDetail.adminNotes,
+            filledAASCFParticipantWaiverForm: this.athleteDetail.filledAASCFParticipantWaiverForm,
+            filledAthleteMembershipForm: this.athleteDetail.filledAthleteMembershipForm
         };
         console.log('basicData', basicData);
 
