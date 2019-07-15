@@ -48,7 +48,8 @@ export class StaffDetailComponent {
     sub: any;
     setValToDialogue: any = {};
     ansRadio_1: string;
-    docTypes: any = ['pdf', 'PDF', 'jpg', 'gif', 'bmp', 'png', 'jpeg'];
+    docTypes: any = ['pdf', 'PDF'];
+    fileSizes: any = [10, 20];
     radioBtn_1: any = [
         {
             label: 'Active',
@@ -75,6 +76,7 @@ export class StaffDetailComponent {
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
     contractFiles: any = [];
+    contractUploaded: boolean = false
     dateFilterApplied: boolean;
     fromDate: any;
     toDate: any;
@@ -494,6 +496,7 @@ export class StaffDetailComponent {
             "levelBuilding": staffDet.prefUSAFLevelBuildingSkills,
             "levelTumbling": staffDet.prefUSAFLevelTumbling,
             "adminNotes": staffDet.adminNotes,
+            "contractFile": staffDet.coachCotract
         };
 
         setTimeout(() => {
@@ -528,11 +531,21 @@ export class StaffDetailComponent {
         this.FirstAidExpDate = { jsdate: new Date(this.staffDetail.FirstAidExpDate) }
         this.contractFiles = []
         staffDet.WCCImageIds.forEach(wcc => {
-            this.contractFiles.push({ name: "WCC - " + staffDet.WCCId, expiry: this.WCCExpDate, fileId: this.getImageUrl(wcc) })
+            this.contractFiles.push({ name: "WCC - " + staffDet.WCCId, expiry: this.WCCExpDate, fileId: this.getImageUrl(wcc), isContract: false })
         });
         staffDet.FirstAidImageIds.forEach(firstAid => {
-            this.contractFiles.push({ name: "First Aid - " + staffDet.FirstAidId, expiry: this.FirstAidExpDate, fileId: this.getImageUrl(firstAid) })
+            this.contractFiles.push({ name: "First Aid - " + staffDet.FirstAidId, expiry: this.FirstAidExpDate, fileId: this.getImageUrl(firstAid), isContract: false })
         });
+
+        if (this.staffDetail.contractFile) {
+            console.log(this.staffDetail.contractFile.docId)
+            this.staffDetail.contractFile.docId.forEach(doc => {
+                console.log("Document IDs " + doc)
+                this.contractUploaded = true
+                var expDate = { jsdate: new Date(this.staffDetail.contractFile.expDate) }
+                this.contractFiles.push({ name: "Contract Document", expiry: expDate, fileId: this.getImageUrl(doc), fileKey: doc, isContract: true, isUploaded: true })
+            });
+        }
         this.listLoader = false
         this.staffDetailTabChange();
     }
@@ -560,8 +573,23 @@ export class StaffDetailComponent {
         this.onChangeValue();
     }
 
-    upadateBasicInfo(e, athlete) {
+    async upadateBasicInfo(e, athlete) {
         console.log('this.dte_dob', this.dte_dob.jsdate);
+
+        var coachContract = { docId: [], expDate: new Date() }
+        var contractDocs = this.contractFiles.filter((file) => { return file.isContract })
+        if (contractDocs.length > 0) {
+            for (const doc of contractDocs) {
+                if (!doc.isUploaded) {
+                    var documentKey = await this.uploadFile(doc.doc)
+                    coachContract.docId.push(documentKey);
+                }
+                else {
+                    coachContract.docId.push(doc.fileKey);
+                }
+                coachContract.expDate = doc.expiry.jsdate
+            }
+        }
 
         //function to remove null or  undefined
         function removeNull(obj) {
@@ -589,12 +617,14 @@ export class StaffDetailComponent {
             injuries: this.staffDetail.injuries,
             adminNotes: this.staffDetail.adminNotes,
             filledAASCFParticipantWaiverForm: false,
-            filledAthleteMembershipForm: false
+            filledAthleteMembershipForm: false,
+            coachCotract: coachContract
         };
         removeNull(basicData)
         this.logAmplitudeEvent('ADMIN_STAFF_UPDATE');
         this.AthleteService.upadateBasicInfo(basicData).subscribe(res => {
             this.ErrorshowService.showRespMesg(res)
+            this.getInitialData()
         }, err => {
             this.ErrorshowService.showRespMesg(JSON.parse(err._body))
         })
@@ -1056,13 +1086,40 @@ export class StaffDetailComponent {
         var reader = new FileReader();
         reader.onload = (e: FileReaderEvent) => {
             console.log(e);
-            this.contractFiles.push({ name: res.target.files[0].name, expiry: { jsdate: new Date() }, fileId: e.target.result });
+            this.contractFiles.push({ doc: res.target.files[0], name: res.target.files[0].name, expiry: { jsdate: new Date() }, fileId: e.target.result, isContract: true, isUploaded: false });
+            this.contractUploaded = true
         };
         reader.readAsDataURL(res.target.files[0]);
     }
 
     deleteContarctfile(i, file) {
-        this.contractFiles.splice(i, 1);
+
+        if (file.isContract) {
+            this.contractFiles.splice(i, 1);
+            if (this.contractFiles.filter((file) => { return file.isContract }).length == 0) {
+                this.contractUploaded = false
+            }
+        }
+    }
+
+    uploadFile(file) {
+        return new Promise((resolve, reject) => {
+            try {
+                this.CalenderService.saveFileUser(file).subscribe(
+                    data => {
+                        resolve(data.fileKey);
+                        console.log("File uploaded");
+                    }, err => {
+                        reject(JSON.parse(err._body));
+                        this.ErrorshowService.Showerror(JSON.parse(err._body));
+                    }
+                )
+            }
+            catch (e) {
+                console.log("File upload error " + e);
+            }
+        });
+
     }
 
     updateContact(res) {
