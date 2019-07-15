@@ -349,7 +349,7 @@
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div class="col-md-1">
+                                                    <div class="col-md-1" *ngIf="list.isContract">
                                                         <span class="micondelete cursorPt opacity-5"
                                                             (click)="deleteContarctfile(myindex,list)"></span>
                                                     </div>
@@ -359,10 +359,11 @@
                                         <div *ngIf="contractFiles.length == 0" class="font-13 pad4">
                                             No Documents Available.
                                         </div>
-                                        <span class="dis-block">
-                                            <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="docTypes">
+                                        <span class="dis-block" *ngIf="!contractUploaded">
+                                            <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="docTypes"
+                                                [fileSizes]="fileSizes">
                                                 <span class=" pl10 clr-primary font-13 cursorPt newLocation">
-                                                    + New Upload
+                                                    + Add Contract Document (PDF)
                                                 </span>
                                             </fileUpload1>
                                         </span>
@@ -374,6 +375,7 @@
                     <!--*ngIf="param.type == 'Coach' || param.type == 'coach'"-->
                     <div class="row mlr0 ptb20 brdr-btm-ccc-1">
                         <div class="col-md-4">
+
                             <div class="form-group">
                                 <label>Allergies / Illnesses</label>
                                 <textarea class="form-control height-90" [(ngModel)]="staffDetail.illness"
