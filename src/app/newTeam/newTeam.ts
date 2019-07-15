@@ -73,8 +73,8 @@ export class NewTeamComponent {
             location: this.addLocFilter ? localStorage.getItem("locationName") : '',
             maxAthelte: '',
             maxCoach: '',
-            minAge: '',
-            maxAge: '',
+            minAthleteAge: 0,
+            maxAthleteAge: 0,
             isStaffOnly: false
         };
         if (this.param.teamlId) {
@@ -286,8 +286,8 @@ export class NewTeamComponent {
                 this.originalTeamData = data.result
                 this.teamdata.name = data.result.name;
                 this.teamdata.maxAthelte = data.result.maxAthlets;
-                this.teamdata.minAge = data.result.minAge;
-                this.teamdata.maxAge = data.result.maxAge
+                this.teamdata.minAthleteAge = data.result.minAthleteAge;
+                this.teamdata.maxAthleteAge = data.result.maxAthleteAge
                 this.teamdata.maxCoach = data.result.maxCoaches;
                 this.teamdata.location = data.result.location[0]._id;
                 this.teamdata.isStaffOnly = data.result.isStaffOnly;
@@ -366,8 +366,8 @@ export class NewTeamComponent {
                 "locationId": this.teamdata.location,
                 "maxAthlet": this.teamdata.maxAthelte,
                 "maxCoach": this.teamdata.maxCoach,
-                "minAge": this.teamdata.minAge,
-                "maxAge": this.teamdata.maxAge
+                "minAthleteAge": this.teamdata.minAthleteAge,
+                "maxAthleteAge": this.teamdata.maxAthleteAge
             }
             this.TeamService.updateDetail(dataObj).subscribe(
                 data => {
@@ -639,8 +639,8 @@ export class NewTeamComponent {
                 //"floorId": this.teamdata.floor,
                 "maxAthlet": this.teamdata.isStaffOnly ? 0 : +this.teamdata.maxAthelte,
                 "maxCoach": +this.teamdata.maxCoach,
-                "minAge": +this.teamdata.minAge,
-                "maxAge": +this.teamdata.maxAge,
+                "minAthleteAge": +this.teamdata.minAthleteAge,
+                "maxAthleteAge": +this.teamdata.maxAthleteAge,
                 "athlets": _.pluck(this.athleteListArr, '_id'),
                 "coaches": _.pluck(this.coachListArr, '_id'),
                 "isStaffOnly": this.teamdata.isStaffOnly
@@ -876,11 +876,11 @@ export class NewTeamComponent {
             this.validateCapacityForCoaches()
         }
 
-        if (this.teamdata.minAge != "" && this.teamdata.minAge && !regexp_number.test(this.teamdata.minAge)) {
+        if (this.teamdata.minAthleteAge != "" && this.teamdata.minAthleteAge && !regexp_number.test(this.teamdata.minAthleteAge)) {
             this.errorMap.put("minAge", MESSAGES.msg["teamMinAgeInvalid"]);
         }
 
-        if (this.teamdata.maxAge != "" && this.teamdata.maxAge && !regexp_number.test(this.teamdata.maxAge)) {
+        if (this.teamdata.maxAthleteAge != "" && this.teamdata.maxAthleteAge && !regexp_number.test(this.teamdata.maxAthleteAge)) {
             this.errorMap.put("maxAge", MESSAGES.msg["teamMaxAgeInvalid"]);
         }
 

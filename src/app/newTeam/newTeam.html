@@ -56,11 +56,10 @@
                                     *ngIf="errorMap.get('maxAthelte')!=null">{{errorMap.get('maxAthelte')}}</span>
                             </div>
                         </div>
-                        <!-- Uncomment after implementing Age limit for teams -->
-                        <!--<div class="col-md-2 " *ngIf="!teamdata.isStaffOnly">
+                        <div class="col-md-2 " *ngIf="!teamdata.isStaffOnly">
                             <div class="form-group">
                                 <label>Minimum Age</label>
-                                <input type="text" [(ngModel)]="teamdata.minAge"
+                                <input type="text" [(ngModel)]="teamdata.minAthleteAge"
                                     class="form-control dark_input width-100-px" />
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('minAge')!=null">{{errorMap.get('minAge')}}</span>
@@ -69,12 +68,12 @@
                         <div class="col-md-2 " *ngIf="!teamdata.isStaffOnly">
                             <div class="form-group">
                                 <label>Maximum Age</label>
-                                <input type="text" [(ngModel)]="teamdata.maxAge"
+                                <input type="text" [(ngModel)]="teamdata.maxAthleteAge"
                                     class="form-control dark_input width-100-px" />
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('maxAge')!=null">{{errorMap.get('maxAge')}}</span>
                             </div>
-                        </div>-->
+                        </div>
                     </div>
                     <div class="row">
                         <div class="col-md-2 ">

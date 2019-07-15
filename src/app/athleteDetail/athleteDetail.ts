@@ -523,7 +523,7 @@ export class AthleteDetailComponent {
         };
 
         setTimeout(() => {
-            //this.onTextAreaChange('illness', athleteDetail.illness ? athleteDetail.illness.illness : null);
+            this.onTextAreaChange('illness', athleteDetail.illness ? athleteDetail.illness.illness : null);
             this.onTextAreaChange('injuries', athleteDetail.injuries);
             this.onTextAreaChange('adminNotes', athleteDetail.adminNotes);
         }, 500);
@@ -544,22 +544,24 @@ export class AthleteDetailComponent {
             }
         };
 
-        var allergyReport = ""
-        this.athleteDetail.allergyPics = []
-        this.SettingService.getAllergiesList(filter).subscribe(
-            data => {
-                data.result.data.forEach(allergy => {
+        // var allergyReport = ""
+        if (this.athleteDetail.isRegisterd) {
+            this.athleteDetail.allergyPics = []
+            this.SettingService.getAllergiesList(filter).subscribe(
+                data => {
+                    data.result.data.forEach(allergy => {
 
-                    if (allergy.athleteId[0]._id == athleteDetail._id) {
-                        this.athleteDetail.allergyPics = this.athleteDetail.allergyPics.concat(allergy.pics ? allergy.pics : [])
-                        console.log("Allergy Pics", this.athleteDetail.allergyPics)
-                        allergyReport = allergyReport + allergy.allergyReport + "\n\n"
-                        this.athleteDetail.illness = allergyReport
-                        console.log("Allergies", allergyReport)
-                    }
-                });
-            }
-        )
+                        if (allergy.athleteId[0]._id == athleteDetail._id) {
+                            this.athleteDetail.allergyPics = this.athleteDetail.allergyPics.concat(allergy.pics ? allergy.pics : [])
+                            console.log("Allergy Pics", this.athleteDetail.allergyPics)
+                            // allergyReport = allergyReport + allergy.allergyReport + "\n\n"
+                            // this.athleteDetail.illness = allergyReport
+                            // console.log("Allergies", allergyReport)
+                        }
+                    });
+                }
+            )
+        }
 
 
         if (!this.athleteDetail.isRegisterd) {
@@ -1066,9 +1068,11 @@ export class AthleteDetailComponent {
                 subUrbn: this.athleteDetail.subUrbn,
                 postalCode: this.athleteDetail.postalCode
             },
-            illness: this.athleteDetail.illness,
+            illness: this.athleteDetail.illness ? { illness: this.athleteDetail.illness, pics: this.athleteDetail.allergyPics } : null,
             injuries: this.athleteDetail.injuries,
-            adminNotes: this.athleteDetail.adminNotes
+            adminNotes: this.athleteDetail.adminNotes,
+            filledAASCFParticipantWaiverForm: this.athleteDetail.filledAASCFParticipantWaiverForm,
+            filledAthleteMembershipForm: this.athleteDetail.filledAthleteMembershipForm
         };
         console.log('basicData', basicData);
 
