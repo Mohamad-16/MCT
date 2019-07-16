@@ -167,7 +167,7 @@ export class Event_newComponent {
                     this.param = params.id
                 });
                 this.route.queryParams.subscribe(params => {
-                    this.eventDate = params.date
+                    this.eventDate = params.date ? params.date : moment().startOf('day')
                 });
 
                 if (this.param) {

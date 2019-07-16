@@ -3,6 +3,7 @@ import { CoreModule } from "../../../core.module";
 import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
 import { debug } from "util";
 import { AthleteService } from '../../../services/athleteService';
+import { SettingService } from '../../../services/settingService';
 
 //import { Accordion, AccordionGroup} from ''
 import { AccordionIm, AccordionGroupIm } from "../../expansion/expansion";
@@ -29,7 +30,7 @@ export class AbsenceReqModel {
             bottom: '',
             left: '',
             right: ''
-        }
+        },
     };
     isGroupOpen = false;
     oneAtATime: boolean = true;
@@ -140,25 +141,50 @@ export class ApprovRejComponent {
         this.silderOpt = val;
         this.dataObjChange.emit(val)
     }
-    constructor(public dialogRef: MdDialogRef<ApprovRejComponent>, private athleteService: AthleteService, private ErrorshowService: ErrorshowService) {
+    constructor(public dialogRef: MdDialogRef<ApprovRejComponent>, private SettingService: SettingService, private athleteService: AthleteService, private ErrorshowService: ErrorshowService) {
 
     }
 
     getFormattedDate(date) {
         return (moment(date.slice(0, -1)).format("DD MMM YYYY"))
     }
-    ngOnInit() {
+    async ngOnInit() {
         console.log('ngOnInit', this.type, this.rowData);
+
+        if (this.rowData.getAbsenceRequest) {
+            this.listLoader = true;
+            let coachAbsenceRequest = {
+
+                "sort": ["+firstName"],
+                "pagination": {
+                    "page": 0,
+                    "limit": 5
+                },
+                "filters": {
+                    "type": "VALUE",
+                    "valueFilters": [
+                        {
+                            "key": "_id",
+                            "value": this.rowData.getAbsenceRequest
+                        }
+                    ]
+                }
+            }
+
+            this.rowData = await this.getDetail(coachAbsenceRequest)
+        }
         this.fDte = new Date(this.getFormattedDate(this.rowData.from))
         this.toDte = new Date(this.getFormattedDate(this.rowData.to))
         this.referringTo = this.rowData.refering
         if (this.rowData.coach) {
             var coach = this.rowData.coach[0]
             this.name = coach.firstName + " " + coach.lastName
+            this.type = "coah"
         }
         else if (this.rowData.athlete) {
             var athlete = this.rowData.athlete[0]
             this.name = athlete.firstName + " " + athlete.lastName
+            this.type = "athlet"
         }
         this.description = this.rowData.desc
 
@@ -187,6 +213,28 @@ export class ApprovRejComponent {
             });
         });
         console.log('testData', this.groups);
+    }
+
+    getDetail(coachAbsenceRequest) {
+        return new Promise((resolve, reject) => {
+            try {
+                this.SettingService.getCoachList(coachAbsenceRequest).subscribe(
+                    data => {
+                        resolve(data.result.data[0]);
+                        this.listLoader = false;
+                    },
+                    err => {
+                        let showerror = JSON.parse(err._body);
+                        this.ErrorshowService.Showerror(showerror);
+                        this.listLoader = false;
+                    }
+                )
+            }
+            catch (e) {
+                console.log("Absence Request Error : " + e);
+            }
+        });
+
     }
 
     approveFun() {
@@ -247,7 +295,7 @@ export class ApprovRejComponent {
                     "eventId": absentReq.eventId,
                     "approve": true,
                     "date": moment(absentReq.absenceDate, "DD MMM YYYY").format("YYYY-MM-DD"),
-                    "note": absentReq.notes? absentReq.notes: 'Approved' 
+                    "note": absentReq.notes ? absentReq.notes : 'Approved'
                 };
                 approveOrReject(reqData, this.type)
             })
@@ -260,7 +308,7 @@ export class ApprovRejComponent {
                     "eventId": absentReq.eventId,
                     "approve": false,
                     "date": moment(absentReq.absenceDate, "DD MMM YYYY").format("YYYY-MM-DD"),
-                    "note": absentReq.notes? absentReq.notes: 'Rejected' 
+                    "note": absentReq.notes ? absentReq.notes : 'Rejected'
                 };
                 approveOrReject(reqData, this.type);
             })

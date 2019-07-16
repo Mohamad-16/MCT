@@ -1853,6 +1853,10 @@ input.datepicker__input {
   width: 100% !important;
 }
 
+.mat-dialog-container {
+  overflow-x: hidden !important;
+}
+
 .btn-myCheer-cancel {
   border-radius: 12px;
   border: 1px solid rgba(0, 0, 0,.12);

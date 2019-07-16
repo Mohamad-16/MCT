@@ -17,6 +17,10 @@ import { ChatRefreshService } from "../../services/chatRefreshService";
 import { environment } from '../../../environments/environment';
 import { TeamService } from '../../services/team.service';
 import { ChatService, Message } from "../../services/chat.service"
+import * as moment from "moment"
+import 'rxjs/add/observable/interval';
+import { Observable } from 'rxjs';
+import { AbsenceReqModel, ApprovRejComponent } from "../../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
 
 @Component({
   selector: 'app-layout',
@@ -66,6 +70,8 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     }
   };
   teamListLoading: boolean;
+  @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
+  notificationSubscription: Subscription
 
   constructor(private TeamService: TeamService, private modalService: BsModalService, private router: Router, public menuItems: MenuItems, public location: Location, public translate: TranslateService,
     public locationService: LocationService, public locationRefreshService: LocationRefreshService, public chatRefreshService: ChatRefreshService, private SettingService: SettingService, public chatService: ChatService) {
@@ -163,23 +169,6 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
 
     this._router = this.router.events.filter(event => event instanceof NavigationEnd).subscribe((event: NavigationEnd) => {
       this.url = event.url;
-      // if(this.url == 'newTeam'){
-      //     this.tempMenuArr[0].activeClass = false;
-      //     this.tempMenuArr[1].activeClass = false;
-      //     this.tempMenuArr[2].activeClass = false;
-      //     this.tempMenuArr[3].activeClass = false;
-      //     this.tempMenuArr[4].activeClass = true;
-      //     this.tempMenuArr[5].activeClass = false;
-      // }else{
-      // console.log(this.url);
-      // for(let i = 0; i < this.tempMenuArr.length; i++) {
-      //     if(this.url == this.tempMenuArr[i].state){
-      //         this.tempMenuArr[i].activeClass = true;
-      //     }else{
-      //         this.tempMenuArr[i].activeClass = false;
-      //     }
-      // }
-      //  }
 
       if (this.isOver()) {
         this.sidemenu.close();
@@ -190,31 +179,15 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
       }
     });
 
-    /*this.locations = [
-        {
-            "id" : "L001",
-            "name" : "Mornington Club",
-            "cDate" : "12 Jan 2017"
-        },
-        {
-            "id" : "L002",
-            "name" : "Bayswater Club",
-            "cDate" : "23 Feb 2017"
-        }
-    ]*/
-
     this.notificationList = [
-      // {
-      //   "notification": "A Sample Notification",
-      //   "createdDate": "Yesterday at 09:30 AM"
-      // },
-      // {
-      //   "notification": "Yet another sample notification",
-      //   "createdDate": "25 Mar 2019 05:30 PM"
-      // }
+
     ]
 
     this.getLocationList()
+    this.getNotificationList()
+    this.notificationSubscription = Observable.interval(10000)
+      .subscribe(() => { this.getNotificationList() });
+
   }
   chatPerson(chat) {
     // console.log(chat);
@@ -277,6 +250,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   }
 
   signOut() {
+    this.notificationSubscription.unsubscribe()
     localStorage.clear();
     this.router.navigate(['']);
   }
@@ -287,6 +261,71 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     }, err => {
       //handle error
     })
+  }
+
+  getNotificationList() {
+    this.SettingService.getNotificationList().subscribe(data => {
+      this.notificationList = []
+      data.result = data.result.sort((notification1, notification2) => (moment(notification2.createdAt).valueOf() - moment(notification1.createdAt).valueOf()))
+      data.result.forEach(notification => {
+
+        var notificationDate = moment(notification.createdAt)
+        var formattedDate = ""
+        if (notificationDate.isSame(moment(), 'day')) {
+          formattedDate = 'Today ' + notificationDate.format('hh:mm A').toString();
+        }
+        else if (notificationDate.isSame(moment().subtract(1, 'days'), 'day')) {
+          formattedDate = 'Yesterday ' + notificationDate.format('hh:mm A').toString();
+        }
+        else {
+          formattedDate = notificationDate.format('DD MMM YYYY hh:mm A').toString();
+        }
+        this.notificationList.push({
+          notification: notification.notification.notification.title + " - " + notification.notification.notification.body,
+          createdDate: formattedDate,
+          data: notification.notification.data
+        })
+      });
+
+    }, err => {
+      //handle error
+    })
+  }
+
+  navigateTo(notification) {
+    switch (notification.data.flag) {
+      case "EVENT": {
+        console.log("Event notification")
+        if (notification.data.eventId) {
+          this.router.navigate(['eventDetail/' + notification.data.eventId]);
+        }
+        break
+      }
+      case "ABS_REQ": {
+        console.log("Absent request notification")
+        if (notification.data.abId) {
+          var data = { getAbsenceRequest: notification.data.abId }
+          this.absenceReqModel.openExportModel('coah', data);
+        }
+        break
+      }
+      case "FEED": {
+        console.log("Feed notification")
+        break
+      }
+      case "POLL": {
+        console.log("Poll notification")
+        break
+      }
+      case "INJ_RPT": {
+        console.log("Injury report notification")
+        if (notification.data.injId) {
+          this.router.navigate(['/injuryReport/athlete/' + notification.data.injId]);
+        }
+        break
+      }
+
+    }
   }
 
   changeLocation(changedLocactionName: any) {

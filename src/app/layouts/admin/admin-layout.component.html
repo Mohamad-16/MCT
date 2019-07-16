@@ -132,7 +132,8 @@
           </md-tab>
         </md-tab-group>
         <div class="scroll pos-rel">
-          <div *ngFor="let notification of notificationList; let i = index" class="notification-de">
+          <div *ngFor="let notification of notificationList; let i = index" class="notification-de"
+            (click)="navigateTo(notification)">
             <div style="padding: 5px;">{{notification.notification}}</div>
             <div class="date-notifi">{{notification.createdDate}}</div>
           </div>
@@ -196,4 +197,5 @@
       <h5>{{loginUser.role}}</h5>
     </div>
   </ng-template>
+  <approveReject_absenceReq_c></approveReject_absenceReq_c>
 </div>

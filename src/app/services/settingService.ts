@@ -14,11 +14,13 @@ export class SettingService {
     refreshClubName(): void {
         this.subject.next("Refresh Club Name");
     }
-
     refreshClubNameInHeader(): Observable<any> {
         return this.subject.asObservable();
     }
-
+    getNotificationList() {
+        var respData = CommonService.authReq('api/user/notifications');
+        return this.http.get(respData.url, { headers: respData.headers }).map(res => res.json())
+    }
     getLocationList() {
         let proObj = JSON.parse(localStorage.getItem('profile'))
         var respData = CommonService.authReq('web/api/settings/locations/' + proObj.tId);
