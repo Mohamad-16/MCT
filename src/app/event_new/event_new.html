@@ -97,7 +97,7 @@
                             <div class="form-group">
                                 <label>Title</label>
                                 <input #EventTitle type="text" class="form-control" placeholder="Untitled Event"
-                                    maxlength="30" [(ngModel)]="eventData.title" (change)="onChangeValue()" />
+                                    maxlength="40" [(ngModel)]="eventData.title" (change)="onChangeValue()" />
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('titleError')!=null">{{errorMap.get('titleError')}}</span>
                             </div>
