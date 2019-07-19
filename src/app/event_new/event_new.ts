@@ -1362,7 +1362,7 @@ export class Event_newComponent {
             this.CalenderService.deleteEvent(this.eventData.eventId).subscribe(
                 data => {
                     this.editLoader = false;
-                    this.ErrorshowService.showRespMesg(data);
+                    this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Successfuly Deleted the Event" });
                     this.eventCancel();
                 }, error => {
                     this.editLoader = false;
@@ -1379,29 +1379,35 @@ export class Event_newComponent {
             id: this.param,
             cancellingDate: ""
         }
-        res.forEach(activeDate => {
-            cancelRequest.cancellingDate = moment(activeDate).format("YYYY-MM-DD")
-            promises.push(
-                new Promise((resolve) => {
-                    try {
-                        this.CalenderService.cancelEvent(cancelRequest).subscribe(
-                            () => {
-                                resolve();
-                            }, error => {
-                                resolve(JSON.parse(error._body));
-                            }
-                        )
-                    }
-                    catch (e) {
-                        console.log("Athlete update error " + e);
-                    }
-                })
-            )
-        });
-        await Promise.all(promises)
-        this.editLoader = false
-        this.ErrorshowService.showRespMesg({ statusCode: '200', result: "The Event has been cancelled on the  given dates" });
-        this.getEventDetails()
+        if (res.isAllCancelled) {
+            this.deleteEvent()
+        }
+        else {
+            res.selectedActiveDates.forEach(activeDate => {
+                cancelRequest.cancellingDate = moment(activeDate).format("YYYY-MM-DD")
+                promises.push(
+                    new Promise((resolve) => {
+                        try {
+                            this.CalenderService.cancelEvent(cancelRequest).subscribe(
+                                () => {
+                                    resolve();
+                                }, error => {
+                                    resolve(JSON.parse(error._body));
+                                }
+                            )
+                        }
+                        catch (e) {
+                            console.log("Athlete update error " + e);
+                        }
+                    })
+                )
+            });
+            await Promise.all(promises)
+            this.editLoader = false
+            this.ErrorshowService.showRespMesg({ statusCode: '200', result: "The Event has been cancelled on the  given dates" });
+            this.getEventDetails()
+        }
+
     }
 
     openEventCancelModel() {

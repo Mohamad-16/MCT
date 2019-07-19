@@ -129,7 +129,7 @@ export class EventCancelModelDialoueComponet {
 
     saveFun() {
 
-        //this.activeDates.includes(this.eventDate.format("YYYY-MM-DDT00:00:00.000") + "Z")
+
         if (this.cancelSelection) {
             this.selectedActiveDates = this.activeDatesArray.filter(
                 activeDate => {
@@ -140,7 +140,15 @@ export class EventCancelModelDialoueComponet {
         else {
             this.selectedActiveDates = [this.eventDate.format("YYYY-MM-DDT00:00:00.000") + "Z"]
         }
-        this.emitParent.emit(this.selectedActiveDates);
+        var response = {
+            selectedActiveDates: this.selectedActiveDates,
+            isAllCancelled: this.activeDates.length == this.activeDatesArray.filter(
+                activeDate => {
+                    return activeDate.status == true
+                }
+            ).length
+        }
+        this.emitParent.emit(response);
         this.dialogRef.close();
     }
 }
