@@ -34,6 +34,11 @@
                 </md-tab>
                 <md-tab>
                     <ng-template md-tab-label class="my-font-size">
+                        Casual&nbsp;Class&nbsp;Bookings
+                    </ng-template>
+                </md-tab>
+                <md-tab>
+                    <ng-template md-tab-label class="my-font-size">
                         Injury&nbsp;Report
                     </ng-template>
                 </md-tab>
@@ -52,13 +57,13 @@
             <div class=" col-md-12 search-container">
                 <form class="" novalidate>
                     <div class="row">
-                        <div class="col-xs-2 mt15" *ngIf="selectedTabIndx == 5">
+                        <div class="col-xs-2 mt15" *ngIf="selectedTabIndx == 6">
                             <div class="row mlr0">
                                 <button class="exportBtn" [routerLink]="['/newInjuryReport', 'athelete']">+ New Injury
                                     Report</button>
                             </div>
                         </div>
-                        <div class="col-xs-2 mt15" *ngIf="selectedTabIndx == 7">
+                        <div class="col-xs-2 mt15" *ngIf="selectedTabIndx == 8">
                             <div class="row mlr0">
                                 <button class="exportBtn" [routerLink]="['/newAllergyReport', 'athelete']">+
                                     Allergy</button>
@@ -71,7 +76,7 @@
                                     placeholder="Search" />
                             </div>
                         </div>
-                        <div class="col-xs-6 mt15" *ngIf="selectedTabIndx == 6">
+                        <div class="col-xs-6 mt15" *ngIf="selectedTabIndx == 7">
                             <div class="row mlr0">
                                 <div class="col-xs-5 col-lg-5 col-md-5 plr0 text-center">
                                     <div class="form-group  datepicker-component">
@@ -123,12 +128,12 @@
                             <!--<button class="exportBtn">Export</button>-->
                             <!--</exportBtn_injury>-->
                         </div>
-                        <div class="col-xs-2 col-xs-offset-4 mt15 text-right export" *ngIf="selectedTabIndx == 5">
+                        <div class="col-xs-2 col-xs-offset-4 mt15 text-right export" *ngIf="selectedTabIndx == 6">
                             <exportBtn_injury [selectedRecords]="selected">
                                 <button class="exportBtn">Export</button>
                             </exportBtn_injury>
                         </div>
-                        <div class="col-xs-4  col-xs-offset-2 mt15 text-right export" *ngIf="selectedTabIndx == 7">
+                        <div class="col-xs-4  col-xs-offset-2 mt15 text-right export" *ngIf="selectedTabIndx == 8">
                             <button class="exportBtn" (click)="exportTeams()">Export</button>
                         </div>
                     </div>
@@ -166,15 +171,19 @@
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
                         *ngIf="list?.key == 'action'">
                         <!--[ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'"-->
-                        <div>
+                        <div *ngIf="selectedTabIndx == 7">
                             <!--class="link-click-view"-->
-                            <button (click)="viewMore(row)" class="view_more_btn">View request</button>
+                            <button (click)="viewMore(row)" class="view_more_btn">View Request</button>
+                        </div>
+                        <div *ngIf="selectedTabIndx == 5">
+                            <!--class="link-click-view"-->
+                            <button (click)="viewBookingDetail(row)" class="view_more_btn">View Detail</button>
                         </div>
                     </ng-template>
 
 
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                        *ngIf="list?.key == 'status'&&  selectedTabIndx != 6">
+                        *ngIf="list?.key == 'status'&&  selectedTabIndx != 7">
                         <!--[ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'"-->
                         <div class="activInactivStatus" [mdTooltipPosition]="'above'"
                             [mdTooltip]="row?.isRegisterd? (row?.isDeleted? 'Deleted' : 'Approved'): (row?.isRejected? 'Rejected': 'Pending')">
@@ -185,7 +194,7 @@
 
 
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                        *ngIf="list?.key == 'status'&&  selectedTabIndx == 6">
+                        *ngIf="list?.key == 'status'&&  selectedTabIndx == 7">
                         <span *ngIf="row[list.key] == 'approved'" class="approved">{{row[list.key]}}</span>
                         <span *ngIf="row[list.key] == 'rejected'" class="rejected">{{row[list.key]}}</span>
                         <span *ngIf="row[list.key] == 'pending'" class="pending">{{row[list.key]}}</span>
@@ -220,7 +229,7 @@
                     <!--</ng-template> -->
 
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                        *ngIf="list.key != 'activeInactive' &&  list.key != 'status' && selectedTabIndx ==6">
+                        *ngIf="list.key != 'activeInactive' &&  list.key != 'status' && selectedTabIndx ==7">
                         <div>
                             <span
                                 *ngIf="list.key != 'name' && list.key != 'location' && list.key !='from' && list.key!='to' && list.key!='createdAt'">{{row[list.key]}}</span>
@@ -233,7 +242,7 @@
                         </div>
                     </ng-template>
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                        *ngIf="list.key != 'activeInactive' &&  list.key != 'status' && selectedTabIndx ==7">
+                        *ngIf="list.key != 'activeInactive' &&  list.key != 'status' && selectedTabIndx ==8">
                         <div>
                             <span *ngIf="list.key != 'name' && list.key != 'location'">{{row[list.key]}}</span>
                             <span *ngIf="list.key == 'name' && list.key != 'location'" class="link-click"
@@ -242,7 +251,7 @@
                         </div>
                     </ng-template>
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                        *ngIf="list.key != 'activeInactive' &&  list.key != 'status' && selectedTabIndx ==5">
+                        *ngIf="list.key != 'activeInactive' &&  list.key != 'status' && selectedTabIndx ==6">
                         <div>
                             <span
                                 *ngIf="list.key != 'name' && list.key != 'location' && list.key != 'date' && list.key != 'dob' && list.key != 'age' && list.key!='submittedBy'">{{row[list.key]}}</span>
@@ -257,7 +266,7 @@
                     </ng-template>
 
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                        *ngIf="list.key != 'activeInactive' &&  list.key != 'status' &&  list.key != 'filledAASCFParticipantWaiverForm' && list.key != 'filledAthleteMembershipForm' && selectedTabIndx !=6 && selectedTabIndx!=7 && selectedTabIndx!=5 && selectedTabIndx!=0">
+                        *ngIf="list.key != 'activeInactive' &&  list.key != 'status' &&  list.key != 'filledAASCFParticipantWaiverForm' && list.key != 'filledAthleteMembershipForm' && selectedTabIndx !=7 && selectedTabIndx!=8 && selectedTabIndx!=6 && selectedTabIndx!=0">
                         <div>
                             <span *ngIf="list.key != 'name' && list.key != 'prefLocationId'">{{row[list.key]}}</span>
                             <span *ngIf="list.key == 'name'" class="link-click"
@@ -305,4 +314,5 @@
         </div>
     </div>
     <approveReject_absenceReq_c></approveReject_absenceReq_c>
+    <casualClassBooking></casualClassBooking>
 </div>

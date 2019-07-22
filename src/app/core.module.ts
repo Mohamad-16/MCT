@@ -32,6 +32,7 @@ import { NewClassModel, NewClassModelDialoueComponet } from "./shared/newClass/n
 import { NewFamily2Model, NewFamily2ModelDialoueComponet } from "./shared/newFamily2/newFamilyDialouge";
 import { AccordionIm, AccordionGroupIm } from "./shared/expansion/expansion";
 import { AbsenceReqModel, ApprovRejComponent } from "./shared/dialouges/adsence_approvNreject/approvRejectDialouge";
+import { CasualClassBookingModel, CasualClassBookingComponent } from "./shared/dialouges/casualClassBooking/casualClassBookingDialogue";
 import { NewlocationModel, NewlocationComponent } from "./shared/dialouges/new_location/newLocationDialogue";
 import { AddAthleteModel, AddAthleteModelDialoueComponet } from './shared/addAthlete/addAthleteDialouge';
 import { AddCoachModel, AddCoachModelDialoueComponet } from './shared/addCoach/addCoachDialouge';
@@ -77,13 +78,13 @@ import { SubstringPipe } from "./pipes/substring.pipe";
     ],
     exports: [ExportFile, JazzDialogComponent, ExportinjuryComp, ExportFileInjury, ConfirmDeleteModel, ConfirmDeleteComponent, ConfirmBackModel, ConfirmBackComponent,
         GenerateDialoueComponet, GenerateModel, NewFamilyModel, NewFamilyModelDialoueComponet, NewTeamModel, NewTeamModelDialoueComponet, EventCancelModel, EventCancelModelDialoueComponet,
-        NewClassModel, NewClassModelDialoueComponet, NewFamily2Model, NewFamily2ModelDialoueComponet, AccordionIm, AccordionGroupIm, AbsenceReqModel, ApprovRejComponent,
+        NewClassModel, NewClassModelDialoueComponet, NewFamily2Model, NewFamily2ModelDialoueComponet, AccordionIm, AccordionGroupIm, AbsenceReqModel, CasualClassBookingModel, ApprovRejComponent, CasualClassBookingComponent,
         NewlocationModel, NewlocationComponent, AddAthleteModel, AddAthleteModelDialoueComponet, AddCoachModel, AddCoachModelDialoueComponet,
         fileUpload1, fileUpload2, TimeFormatterPipe, TimeAgoPipe, NewFeedModel, NewFeedComponent, NewPollModel, NewPollComponent, SubstringPipe, ContenteditableModel, TextareaComponent, ChatApp, TermsAndConditionsModel, TermsAndConditionsDialoueComponet],
 
     declarations: [ExportFile, JazzDialogComponent, ExportinjuryComp, ExportFileInjury, ConfirmDeleteModel, ConfirmDeleteComponent, ConfirmBackModel, ConfirmBackComponent,
         GenerateDialoueComponet, GenerateModel, NewFamilyModel, NewFamilyModelDialoueComponet, NewTeamModel, NewTeamModelDialoueComponet, EventCancelModel, EventCancelModelDialoueComponet,
-        NewClassModel, NewClassModelDialoueComponet, NewFamily2Model, NewFamily2ModelDialoueComponet, AccordionIm, AccordionGroupIm, AbsenceReqModel, ApprovRejComponent,
+        NewClassModel, NewClassModelDialoueComponet, NewFamily2Model, NewFamily2ModelDialoueComponet, AccordionIm, AccordionGroupIm, AbsenceReqModel, ApprovRejComponent, CasualClassBookingModel, CasualClassBookingComponent,
         NewlocationModel, NewlocationComponent, AddAthleteModel, AddAthleteModelDialoueComponet, AddCoachModel, AddCoachModelDialoueComponet,
         fileUpload1, fileUpload2, TimeFormatterPipe, TimeAgoPipe, NewFeedModel, NewFeedComponent, NewPollModel, NewPollComponent, SubstringPipe, ContenteditableModel,
         Autosize, TextareaComponent, ChatApp, TermsAndConditionsModel, TermsAndConditionsDialoueComponet],
@@ -91,7 +92,7 @@ import { SubstringPipe } from "./pipes/substring.pipe";
 
     entryComponents: [JazzDialogComponent, ExportinjuryComp, ConfirmDeleteComponent, ConfirmBackComponent, GenerateDialoueComponet,
         NewFamilyModelDialoueComponet, NewTeamModelDialoueComponet, EventCancelModelDialoueComponet, NewClassModelDialoueComponet, NewFamily2ModelDialoueComponet,
-        ApprovRejComponent, NewlocationComponent, AddAthleteModelDialoueComponet, TermsAndConditionsDialoueComponet, AddCoachModelDialoueComponet, fileUpload1, fileUpload2, NewFeedModel, NewFeedComponent,
+        ApprovRejComponent, CasualClassBookingComponent, NewlocationComponent, AddAthleteModelDialoueComponet, TermsAndConditionsDialoueComponet, AddCoachModelDialoueComponet, fileUpload1, fileUpload2, NewFeedModel, NewFeedComponent,
         NewPollComponent]
 })
 

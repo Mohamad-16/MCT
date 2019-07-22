@@ -6,6 +6,7 @@ import { REGEX } from "../services/regx.service";
 import { JazzDialogComponent } from "../shared/export/exportDialogue";
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { AbsenceReqModel, ApprovRejComponent } from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
+import { CasualClassBookingModel, CasualClassBookingComponent } from "../shared/dialouges/casualClassBooking/casualClassBookingDialogue";
 import { NewFamilyModel, NewFamilyModelDialoueComponet } from "../shared/newFamily/newFamilyDialouge";
 import { MdSnackBar } from '@angular/material';
 import * as $ from "jquery";
@@ -62,6 +63,7 @@ export class AthleteComponent {
     toDate: any;
     @ViewChild(NgxDatatableModule) datatable;
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
+    @ViewChild(CasualClassBookingModel) casualClassBookingModel: CasualClassBookingModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
     @ViewChild('myTable') myTable;
     @ViewChild('searchText') searchText: ElementRef;
@@ -89,6 +91,7 @@ export class AthleteComponent {
             $('.athelete_state').addClass('open');// add open class
         }, 1000)
         this.metaJsonfile = [
+            'getAtheletList',
             'getAtheletList',
             'getAtheletList',
             'getAtheletList',
@@ -257,6 +260,11 @@ export class AthleteComponent {
                     if (this.selectedTabIndx == 1) {
                         data[i]['status'] = 'Pending';
                     }
+                    if (this.selectedTabIndx == 5) {
+                        data[i]['className'] = 'Dance Class for Kids | August 2019 - October 2019';
+                        data[i]['classType'] = 'Dance';
+                        data[i]['classDate'] = '02 Aug 2019';
+                    }
                 }
             };
             this.rows = data;
@@ -310,7 +318,7 @@ export class AthleteComponent {
             }
         };
         console.log('init', init);
-        if (this.selectedTabIndx == 5) {
+        if (this.selectedTabIndx == 6) {
             this.columnList = [];
             this.columnList = [
                 {
@@ -421,7 +429,58 @@ export class AthleteComponent {
                     dynamicClass: 'text-center'
                 }
             ];
-        } else if (this.selectedTabIndx == 6) {
+        }
+        else if (this.selectedTabIndx == 5) {
+            this.columnList = [];
+            this.columnList = [
+                {
+                    key: "checkbox",
+                    width: 30,
+                    dynamicClass: 'width60px'
+                },
+                {
+                    label: '#',
+                    key: 'setindex',
+                    width: 30,
+                    dynamicClass: 'width60px'
+                },
+                {
+                    label: 'Name',
+                    key: 'name'
+                },
+                {
+                    label: 'Contact',
+                    key: 'contact'
+                },
+                {
+                    label: 'Emergency Contact',
+                    key: 'emgContact'
+                },
+                {
+                    label: 'Location',
+                    key: 'prefLocationId'
+                },
+                {
+                    label: 'Class Name',
+                    key: 'className'
+                },
+                {
+                    label: 'Class Type',
+                    key: 'classType'
+                },
+                {
+                    label: 'Date',
+                    key: 'classDate'
+                },
+                {
+                    label: '',
+                    key: 'action'
+                }
+
+
+            ];
+        }
+        else if (this.selectedTabIndx == 7) {
             this.fromDate = undefined;
             this.toDate = undefined;
             this.columnList = [
@@ -465,7 +524,7 @@ export class AthleteComponent {
                     key: 'action'
                 }
             ];
-        } else if (this.selectedTabIndx == 7) {
+        } else if (this.selectedTabIndx == 8) {
             this.columnList = [];
             this.columnList = [
 
@@ -661,7 +720,7 @@ export class AthleteComponent {
                 "value": true
             }
             this.filterQuery.filters['valueFilters'].push(obj);
-        } else if (this.selectedTabIndx == 6) {
+        } else if (this.selectedTabIndx == 7) {
             this.filterQuery.filters.valueFilters = [];
             if (this.filterApplied && this.fromDate && this.toDate) {
                 this.filterApplied = false;
@@ -707,7 +766,7 @@ export class AthleteComponent {
         this.selected.push(...selected);
     }
     viewDetail(obj) {
-        if (this.selectedTabIndx == 6) {
+        if (this.selectedTabIndx == 7) {
             let url = '/atheleteDetail/' + obj.athlete[0]._id + '/approved';
             this.router.navigate([url]);
         }
@@ -728,10 +787,10 @@ export class AthleteComponent {
             if (this.selectedTabIndx == 4) {
                 url = '/atheleteDetail/' + obj._id + '/deReq';
             }
-            if (this.selectedTabIndx == 5) {
+            if (this.selectedTabIndx == 6) {
                 url = '/injuryReport/athlete/' + obj._id;
             }
-            if (this.selectedTabIndx == 7) {
+            if (this.selectedTabIndx == 8) {
                 url = '/allergyReport/athlete/' + obj._id
             }
             this.router.navigate([url]);
@@ -765,6 +824,12 @@ export class AthleteComponent {
         console.log(this.absenceReqModel);
         this.absenceReqModel.openExportModel('athlet', data);
     }
+
+    viewBookingDetail(data) {
+        console.log(this.casualClassBookingModel);
+        this.casualClassBookingModel.openExportModel(data);
+    }
+
     ngAfterViewInit() {
         $('.mat-list-item').removeClass('open');  // remoce active class
         $('.athelete_state').addClass('open');  // set active route class
