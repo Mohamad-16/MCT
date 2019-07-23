@@ -83,16 +83,16 @@
                             <span class="bar-before000">Basic Info </span>
                             <!-- uncomment after inplementing casual classes -->
                             <md-checkbox *ngIf="selectedTypeIsClass" [(ngModel)]="eventData.isCasual" class="fr mlr10"
-                                [disabled]="param" (change)="checkAddToCasualClass()">
+                                (change)="checkAddToCasualClass()">
                                 Add to
                                 Casual Classes
                             </md-checkbox>
-                            <!-- <md-checkbox [(ngModel)]="eventData.isACasualOnly" class="fr mlr10" [disabled]="param"
-                                (change)="checkOnlyCasualClass()">
+                            <md-checkbox *ngIf="selectedTypeIsClass" [(ngModel)]="eventData.isACasualOnly"
+                                class="fr mlr10" (change)="checkOnlyCasualClass()">
                                 Available
                                 only as Casual Class
-                            </md-checkbox> -->
-                            <md-checkbox [(ngModel)]="eventData.isStaffOnly" class="fr mlr10" [disabled]="param">Staff
+                            </md-checkbox>
+                            <md-checkbox [disabled]="param" [(ngModel)]="eventData.isStaffOnly" class="fr mlr10">Staff
                                 only
                             </md-checkbox>
                         </div>

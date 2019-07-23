@@ -269,9 +269,8 @@ export class Event_newComponent {
                         lat: income_data.venue.lat,
                         lon: income_data.venue.lon,
                         isStaffOnly: income_data.isStaffOnly ? income_data.isStaffOnly : false,
-                        // Temporary 
-                        isACasualOnly: income_data.isACasualOnly ? income_data.isACasualOnly : false,
-                        isCasual: income_data.isCasual ? income_data.isCasual : false,
+                        isACasualOnly: income_data.isOnlyCasualClass,
+                        isCasual: income_data.isCasual ? (income_data.isOnlyCasualClass ? false : income_data.isCasual) : income_data.isCasual,
 
                         activeDates: income_data.activeDates,
                         cancelledActiveDates: income_data.cancelledActiveDates
@@ -980,6 +979,7 @@ export class Event_newComponent {
                 "isStaffOnly": this.eventData.isStaffOnly,
                 "isACasualOnly": this.eventData.isACasualOnly,
                 "isCasual": this.eventData.isCasual,
+                "isOnlyCasualClass": this.eventData.isACasualOnly
 
             };
             if (this.selectedCapacityis) {
@@ -1293,6 +1293,7 @@ export class Event_newComponent {
             else {
                 this.selectedTypeIsClass = false
                 this.eventData.isCasual = false
+                this.eventData.isOnlyCasualClass = false
             }
             if (findObj['name'] == 'Social Event' || findObj['name'] == 'Competitions') {
                 this.selectedTypeis = true;
