@@ -43,6 +43,7 @@ export class Event_newComponent {
     geocoder: google.maps.Geocoder
     currentLocationSubscription: Subscription
     selectedTypeis = false;
+    selectedTypeIsSocial = false
     selectedCapacityis = false;
     daysWeek: any = [];
     eventData: any;
@@ -1296,6 +1297,13 @@ export class Event_newComponent {
                 this.eventData.isOnlyCasualClass = false
             }
             if (findObj['name'] == 'Social Event' || findObj['name'] == 'Competitions') {
+
+                if (findObj['name'] == 'Social Event') {
+                    this.selectedTypeIsSocial = true
+                }
+                else {
+                    this.selectedTypeIsSocial = false
+                }
                 this.selectedTypeis = true;
                 if (this.param) {
                     setTimeout(() => {
@@ -1312,6 +1320,7 @@ export class Event_newComponent {
 
             } else {
                 this.selectedTypeis = false;
+                this.selectedTypeIsSocial = false
             }
             if (findObj['name'] == 'Social Event') {
                 this.selectedCapacityis = true;

@@ -47,7 +47,7 @@
                 </div>
             </div>
             <div class="row mlr0 bg-fff-9 bottom-radius-15px">
-                <div class="col-md-8 brdr-right-black-1">
+                <div [ngClass]="selectedTypeIsSocial ? 'col-md-12' : 'col-md-8 brdr-right-black-1'">
                     <div class="row">
                         <div class="col-md-12 text-center height200px brdr-btm-black-1 dis-table plr0 bg-ededed">
                             <div class="width100 vAlign-middle dis-table-cell height250px" *ngIf="!coverImg">
@@ -81,7 +81,6 @@
                     <div class="row">
                         <div class="col-md-12 ptb15">
                             <span class="bar-before000">Basic Info </span>
-                            <!-- uncomment after inplementing casual classes -->
                             <md-checkbox *ngIf="selectedTypeIsClass" [(ngModel)]="eventData.isCasual" class="fr mlr10"
                                 (change)="checkAddToCasualClass()">
                                 Add to
@@ -342,7 +341,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-4" *ngIf="!selectedTypeIsSocial">
 
                     <div class="row myAccordian-container plr15">
                         <div class="col-md-12">
