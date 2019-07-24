@@ -125,7 +125,11 @@ export class TeamComponent {
                 label: 'Location',
                 key: 'location',
                 width: 30
-            }
+            },
+            {
+                key: 'deleteAction',
+                width: 30
+            },
         ];
         this.route.params.subscribe(params =>
             this.param = params);
@@ -307,5 +311,27 @@ export class TeamComponent {
         }
         this.sharedDataService.set(0);
         // },0);
+    }
+
+    deleteTeam(res, i) {
+        console.log('test', res, i);
+        var teamToDelete = this.rows[res - 1]
+        console.log(teamToDelete)
+        this.loading = true;
+        this.TeamService.deleteTeam(teamToDelete._id).subscribe(res => {
+            this.loading = false;
+            this.ErrorshowService.showRespMesg(res);
+            this.getInitialData(this.filterQuery);
+            this.TeamService.refreshTeamList();
+        }, err => {
+            console.log('remove err', err);
+            this.loading = false;
+            this.ErrorshowService.showRespMesg({
+                error: { message: "The team has associated Athlete(s) and Coach(es)", info: "" },
+                info: "",
+                message: "Team is associated with Coaches/Athlets",
+                statusCode: 400
+            });
+        })
     }
 }
