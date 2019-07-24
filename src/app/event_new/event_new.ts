@@ -929,26 +929,46 @@ export class Event_newComponent {
             let newAddteam = [];
             let newAddathlet = [];
             let newAddcoach = [];
+
             if (!this.eventData.isStaffOnly) {
-                this.eventData.athletes.forEach(obj => {
-                    athlet.push(obj._id);
+                if (this.selectedTypeIsSocial) {
+                    let athleteList = await this.getUsersFromSelectedLocations(true)
+                    athlet = athleteList.map((athlete) => {
+                        return athlete._id
+                    })
+                }
+                else {
+                    this.eventData.athletes.forEach(obj => {
+                        athlet.push(obj._id);
+                        if (obj.tId) {
+                            newAddathlet.push(obj._id);
+                        }
+                    });
+                }
+            }
+            if (!this.selectedTypeIsSocial) {
+                this.eventData.teams.forEach(obj => {
+                    teamId.push(obj._id);
                     if (obj.tId) {
-                        newAddathlet.push(obj._id);
+                        newAddteam.push(obj._id);
                     }
                 });
             }
-            this.eventData.teams.forEach(obj => {
-                teamId.push(obj._id);
-                if (obj.tId) {
-                    newAddteam.push(obj._id);
-                }
-            });
-            this.eventData.staffs.forEach(obj => {
-                coachId.push(obj._id);
-                if (obj.tId) {
-                    newAddcoach.push(obj._id);
-                }
-            });
+
+            if (this.selectedTypeIsSocial) {
+                let coachList = await this.getUsersFromSelectedLocations(false)
+                coachId = coachList.map((staff) => {
+                    return staff._id
+                })
+            }
+            else {
+                this.eventData.staffs.forEach(obj => {
+                    coachId.push(obj._id);
+                    if (obj.tId) {
+                        newAddcoach.push(obj._id);
+                    }
+                });
+            }
 
             var reqObj = {
                 "coverImageId": "",
@@ -1046,6 +1066,52 @@ export class Event_newComponent {
             }
 
         }
+    }
+
+    getUsersFromSelectedLocations(isAthlete) {
+
+        var requestObject = {
+            "sort": [
+                "+firstName"
+            ],
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": [
+                    {
+                        "key": "scopes",
+                        "value": isAthlete ? "ATHLET" : "COACH"
+                    }
+                ]
+            },
+            "pagination": {
+                "page": 0,
+                "limit": 0
+            }
+        }
+
+        this.locationIds.forEach(locationID => {
+            requestObject.filters.valueFilters.push({
+                key: "prefLocationId._id",
+                value: locationID
+            })
+        });
+
+        return new Promise((resolve, reject) => {
+            try {
+                this.SettingService.getAtheletList(requestObject).subscribe(
+                    data => {
+                        resolve(data.result.data);
+                        console.log(isAthlete ? "Athletes Fetched" : "Staffs Fetched");
+                    }, error => {
+                        reject(JSON.parse(error._body));
+                        this.ErrorshowService.showRespMesg(JSON.parse(error._body));
+                    }
+                )
+            }
+            catch (e) {
+                console.log(isAthlete ? "Error fetching athletes " : "Error fetching staffs" + e);
+            }
+        });
     }
 
     uploadFile(file) {
