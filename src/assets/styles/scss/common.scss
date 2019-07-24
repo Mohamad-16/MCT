@@ -1120,6 +1120,9 @@ a.noHover:hover {
 .brdr-top-ccc-1 {
   border-top: 1px solid #ccc;
 }
+.brdr-right-ccc-1 {
+  border-right: 1px solid #ccc;
+}
 .brdr-rds-11 {
   border-radius: 11px;
 }
@@ -2163,23 +2166,47 @@ select{
 .fc-view {
   background: #ffffff;
 }
+// .fc-head {
+//     // border-radius: 10px 10px 0 0;
+//     background-color: #a3a3ff;
+//   color: #ffffff;
+//   /* font-family: Montserrat; */
+//   font-size: 13px;
+//   font-weight: 300;
+//   border-width: 0px;
+//   thead {
+//     tr {
+//       border: #a3a3ff solid;
+//       height: 52px;
+//       th {
+//         vertical-align: top;
+//         font-family: Montserrat-light;
+//         border: #a3a3ff solid
+//       }
+//     }
+//   }
+// }
+
 .fc-head {
-    border-radius: 10px 10px 0 0;
+    // border-radius: 10px 10px 0 0;
     background-color: #a3a3ff;
   color: #ffffff;
   /* font-family: Montserrat; */
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 300;
-  thead {
+  border-width: 0px;
+  
     tr {
-      height: 52px;
+      border: #a3a3ff solid;
+      height: 25px;
       th {
-        vertical-align: bottom;
+        vertical-align: top;
         font-family: Montserrat-light;
+        border: #a3a3ff solid
       }
-    }
-  }
+    } 
 }
+
 
 /*Greeting text..*/
 .greetin-row {
@@ -2762,4 +2789,8 @@ datatable-body-cell:nth-child(1) > div > md-checkbox.example-margin.bgColor-Dim-
 
 .mat-slide-toggle.mat-checked:not(.mat-disabled) .mat-slide-toggle-bar {
     background-color: #c9caffeb !important;
+}
+
+textarea {
+  resize: none; 
 }

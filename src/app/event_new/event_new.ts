@@ -43,6 +43,7 @@ export class Event_newComponent {
     geocoder: google.maps.Geocoder
     currentLocationSubscription: Subscription
     selectedTypeis = false;
+    selectedTypeIsSocial = false
     selectedCapacityis = false;
     daysWeek: any = [];
     eventData: any;
@@ -269,9 +270,8 @@ export class Event_newComponent {
                         lat: income_data.venue.lat,
                         lon: income_data.venue.lon,
                         isStaffOnly: income_data.isStaffOnly ? income_data.isStaffOnly : false,
-                        // Temporary 
-                        isACasualOnly: income_data.isACasualOnly ? income_data.isACasualOnly : false,
-                        isCasual: income_data.isCasual ? income_data.isCasual : false,
+                        isACasualOnly: income_data.isOnlyCasualClass,
+                        isCasual: income_data.isCasual ? (income_data.isOnlyCasualClass ? false : income_data.isCasual) : income_data.isCasual,
 
                         activeDates: income_data.activeDates,
                         cancelledActiveDates: income_data.cancelledActiveDates
@@ -929,26 +929,46 @@ export class Event_newComponent {
             let newAddteam = [];
             let newAddathlet = [];
             let newAddcoach = [];
+
             if (!this.eventData.isStaffOnly) {
-                this.eventData.athletes.forEach(obj => {
-                    athlet.push(obj._id);
+                if (this.selectedTypeIsSocial) {
+                    let athleteList = await this.getUsersFromSelectedLocations(true)
+                    athlet = athleteList.map((athlete) => {
+                        return athlete._id
+                    })
+                }
+                else {
+                    this.eventData.athletes.forEach(obj => {
+                        athlet.push(obj._id);
+                        if (obj.tId) {
+                            newAddathlet.push(obj._id);
+                        }
+                    });
+                }
+            }
+            if (!this.selectedTypeIsSocial) {
+                this.eventData.teams.forEach(obj => {
+                    teamId.push(obj._id);
                     if (obj.tId) {
-                        newAddathlet.push(obj._id);
+                        newAddteam.push(obj._id);
                     }
                 });
             }
-            this.eventData.teams.forEach(obj => {
-                teamId.push(obj._id);
-                if (obj.tId) {
-                    newAddteam.push(obj._id);
-                }
-            });
-            this.eventData.staffs.forEach(obj => {
-                coachId.push(obj._id);
-                if (obj.tId) {
-                    newAddcoach.push(obj._id);
-                }
-            });
+
+            if (this.selectedTypeIsSocial) {
+                let coachList = await this.getUsersFromSelectedLocations(false)
+                coachId = coachList.map((staff) => {
+                    return staff._id
+                })
+            }
+            else {
+                this.eventData.staffs.forEach(obj => {
+                    coachId.push(obj._id);
+                    if (obj.tId) {
+                        newAddcoach.push(obj._id);
+                    }
+                });
+            }
 
             var reqObj = {
                 "coverImageId": "",
@@ -980,6 +1000,7 @@ export class Event_newComponent {
                 "isStaffOnly": this.eventData.isStaffOnly,
                 "isACasualOnly": this.eventData.isACasualOnly,
                 "isCasual": this.eventData.isCasual,
+                "isOnlyCasualClass": this.eventData.isACasualOnly
 
             };
             if (this.selectedCapacityis) {
@@ -1045,6 +1066,52 @@ export class Event_newComponent {
             }
 
         }
+    }
+
+    getUsersFromSelectedLocations(isAthlete) {
+
+        var requestObject = {
+            "sort": [
+                "+firstName"
+            ],
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": [
+                    {
+                        "key": "scopes",
+                        "value": isAthlete ? "ATHLET" : "COACH"
+                    }
+                ]
+            },
+            "pagination": {
+                "page": 0,
+                "limit": 0
+            }
+        }
+
+        this.locationIds.forEach(locationID => {
+            requestObject.filters.valueFilters.push({
+                key: "prefLocationId._id",
+                value: locationID
+            })
+        });
+
+        return new Promise((resolve, reject) => {
+            try {
+                this.SettingService.getAtheletList(requestObject).subscribe(
+                    data => {
+                        resolve(data.result.data);
+                        console.log(isAthlete ? "Athletes Fetched" : "Staffs Fetched");
+                    }, error => {
+                        reject(JSON.parse(error._body));
+                        this.ErrorshowService.showRespMesg(JSON.parse(error._body));
+                    }
+                )
+            }
+            catch (e) {
+                console.log(isAthlete ? "Error fetching athletes " : "Error fetching staffs" + e);
+            }
+        });
     }
 
     uploadFile(file) {
@@ -1293,8 +1360,16 @@ export class Event_newComponent {
             else {
                 this.selectedTypeIsClass = false
                 this.eventData.isCasual = false
+                this.eventData.isOnlyCasualClass = false
             }
             if (findObj['name'] == 'Social Event' || findObj['name'] == 'Competitions') {
+
+                if (findObj['name'] == 'Social Event') {
+                    this.selectedTypeIsSocial = true
+                }
+                else {
+                    this.selectedTypeIsSocial = false
+                }
                 this.selectedTypeis = true;
                 if (this.param) {
                     setTimeout(() => {
@@ -1311,6 +1386,7 @@ export class Event_newComponent {
 
             } else {
                 this.selectedTypeis = false;
+                this.selectedTypeIsSocial = false
             }
             if (findObj['name'] == 'Social Event') {
                 this.selectedCapacityis = true;
@@ -1362,7 +1438,7 @@ export class Event_newComponent {
             this.CalenderService.deleteEvent(this.eventData.eventId).subscribe(
                 data => {
                     this.editLoader = false;
-                    this.ErrorshowService.showRespMesg(data);
+                    this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Successfuly Deleted the Event" });
                     this.eventCancel();
                 }, error => {
                     this.editLoader = false;
@@ -1379,29 +1455,35 @@ export class Event_newComponent {
             id: this.param,
             cancellingDate: ""
         }
-        res.forEach(activeDate => {
-            cancelRequest.cancellingDate = moment(activeDate).format("YYYY-MM-DD")
-            promises.push(
-                new Promise((resolve) => {
-                    try {
-                        this.CalenderService.cancelEvent(cancelRequest).subscribe(
-                            () => {
-                                resolve();
-                            }, error => {
-                                resolve(JSON.parse(error._body));
-                            }
-                        )
-                    }
-                    catch (e) {
-                        console.log("Athlete update error " + e);
-                    }
-                })
-            )
-        });
-        await Promise.all(promises)
-        this.editLoader = false
-        this.ErrorshowService.showRespMesg({ statusCode: '200', result: "The Event has been cancelled on the  given dates" });
-        this.getEventDetails()
+        if (res.isAllCancelled) {
+            this.deleteEvent()
+        }
+        else {
+            res.selectedActiveDates.forEach(activeDate => {
+                cancelRequest.cancellingDate = moment(activeDate).format("YYYY-MM-DD")
+                promises.push(
+                    new Promise((resolve) => {
+                        try {
+                            this.CalenderService.cancelEvent(cancelRequest).subscribe(
+                                () => {
+                                    resolve();
+                                }, error => {
+                                    resolve(JSON.parse(error._body));
+                                }
+                            )
+                        }
+                        catch (e) {
+                            console.log("Athlete update error " + e);
+                        }
+                    })
+                )
+            });
+            await Promise.all(promises)
+            this.editLoader = false
+            this.ErrorshowService.showRespMesg({ statusCode: '200', result: "The Event has been cancelled on the  given dates" });
+            this.getEventDetails()
+        }
+
     }
 
     openEventCancelModel() {

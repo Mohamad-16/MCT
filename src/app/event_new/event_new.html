@@ -11,9 +11,12 @@
                 <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3">Back</button></confirmBack>
             <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3" (click)="eventCancel($event)"
                 *ngIf="!publish">Back</button>
-            <button *ngIf="param && eventData.publishFlag"
+            <button *ngIf="param && eventData.publishFlag && !selectedTypeis"
                 class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3 pull-right"
                 (click)="gotoAttendanceView()">View Attendance</button>
+            <button *ngIf="param && eventData.publishFlag && selectedTypeis"
+                class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3 pull-right"
+                (click)="gotoAttendanceView()">View RSVP</button>
         </div>
         <div class="col-md-12 mtb15">
             <div class="row mlr0">
@@ -44,7 +47,7 @@
                 </div>
             </div>
             <div class="row mlr0 bg-fff-9 bottom-radius-15px">
-                <div class="col-md-8 brdr-right-black-1">
+                <div [ngClass]="selectedTypeIsSocial ? 'col-md-12' : 'col-md-8 brdr-right-black-1'">
                     <div class="row">
                         <div class="col-md-12 text-center height200px brdr-btm-black-1 dis-table plr0 bg-ededed">
                             <div class="width100 vAlign-middle dis-table-cell height250px" *ngIf="!coverImg">
@@ -78,18 +81,17 @@
                     <div class="row">
                         <div class="col-md-12 ptb15">
                             <span class="bar-before000">Basic Info </span>
-                            <!-- uncomment after inplementing casual classes -->
                             <md-checkbox *ngIf="selectedTypeIsClass" [(ngModel)]="eventData.isCasual" class="fr mlr10"
-                                [disabled]="param" (change)="checkAddToCasualClass()">
+                                (change)="checkAddToCasualClass()">
                                 Add to
                                 Casual Classes
                             </md-checkbox>
-                            <!-- <md-checkbox [(ngModel)]="eventData.isACasualOnly" class="fr mlr10" [disabled]="param"
-                                (change)="checkOnlyCasualClass()">
+                            <md-checkbox *ngIf="selectedTypeIsClass" [(ngModel)]="eventData.isACasualOnly"
+                                class="fr mlr10" (change)="checkOnlyCasualClass()">
                                 Available
                                 only as Casual Class
-                            </md-checkbox> -->
-                            <md-checkbox [(ngModel)]="eventData.isStaffOnly" class="fr mlr10" [disabled]="param">Staff
+                            </md-checkbox>
+                            <md-checkbox [disabled]="param" [(ngModel)]="eventData.isStaffOnly" class="fr mlr10">Staff
                                 only
                             </md-checkbox>
                         </div>
@@ -97,7 +99,7 @@
                             <div class="form-group">
                                 <label>Title</label>
                                 <input #EventTitle type="text" class="form-control" placeholder="Untitled Event"
-                                    maxlength="30" [(ngModel)]="eventData.title" (change)="onChangeValue()" />
+                                    maxlength="40" [(ngModel)]="eventData.title" (change)="onChangeValue()" />
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('titleError')!=null">{{errorMap.get('titleError')}}</span>
                             </div>
@@ -339,7 +341,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-4" *ngIf="!selectedTypeIsSocial">
 
                     <div class="row myAccordian-container plr15">
                         <div class="col-md-12">

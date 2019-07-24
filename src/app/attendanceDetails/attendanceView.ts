@@ -20,7 +20,6 @@ export class AttendanceView implements OnInit {
     currentPage: number;
     cIndex: string;
     totalCount: number = 0;
-    metaJsonfile: any = [];
     columnList: any;
     globalColumnList: any;
     viewValue: number = 0;
@@ -56,32 +55,14 @@ export class AttendanceView implements OnInit {
 
         }, 1000)
 
-
-        /*
-         This array of string are url of the Json files
-         */
-        this.metaJsonfile = [
-            'assets/data/attendance/attendanceAthlete.json',
-            'assets/data/attendance/attendanceCoach.json'
-        ]
-
         this.globalColumnList = [
             {
                 label: '#',
                 key: 'setindex',
-                //width : 30,
-                //dynamicClass : 'width60px'
             },
-            // {
-            //     label: 'ID',
-            //     key: 'id',
-            //     width: 150,
-            //     //dynamicClass : 'width60px'
-            // },
             {
                 label: 'Name',
                 key: 'name',
-                // Modified
                 width: 450
             },
             {
@@ -110,6 +91,23 @@ export class AttendanceView implements OnInit {
         this.athletes = []
         this.coaches = []
         this.eventData = JSON.parse(localStorage.getItem('currentEventData'));
+        if (this.eventData.type[0].name == "Social Event") {
+            this.globalColumnList = [
+                {
+                    label: '#',
+                    key: 'setindex',
+                },
+                {
+                    label: 'Name',
+                    key: 'name',
+                    width: 450
+                },
+                {
+                    label: 'Response',
+                    key: 'key1'
+                }
+            ]
+        }
         this.eventData.activeDays = this.eventData.activeDates.map((data) => { return moment(data).format("DD-MM-YYYY") })
         this.eventData.athletes.forEach(athlete => {
             var user = new UserAttendance()
@@ -145,19 +143,6 @@ export class AttendanceView implements OnInit {
       and set the footer page last number(show) of the in data
      */
     getInitialData(cb) {
-        // const req = new XMLHttpRequest();
-        // req.open('GET', this.metaJsonfile[this.selectedTabIndx]);
-        // req.onload = () => {
-        //     cb(JSON.parse(req.response));
-        //     /* Edited by Hareesh */
-        //     console.log(JSON.parse(req.response))
-        //     if (JSON.parse(req.response).length > 10) {
-        //         this.rowsNumber = 10;
-        //     } else {
-        //         this.rowsNumber = JSON.parse(req.response).length;
-        //     }
-        // };
-        // req.send();
         var data: any
         if (this.selectedTabIndx == 0) {
             cb(this.athletes)
@@ -190,12 +175,17 @@ export class AttendanceView implements OnInit {
                 this.rows.push(obj);
                 i++;
             }
+            // if (this.eventData.type[0].name == "Social Event") {
+
+            // }
+            // else {
             if (moment().isBetween(this.eventStartDate, this.eventEndDate)) {
                 this.goToToday()
             }
             else {
                 this.viewData(0);
             }
+            // }
             this.totalCount = this.rows.length;
 
         });
@@ -256,51 +246,59 @@ export class AttendanceView implements OnInit {
 
     viewData(viewNumber: number): void {
         this.viewValue = this.viewValue + viewNumber;
-        if (viewNumber >= 0) {
-            this.firstDate = this.eventStartDate.clone().add(this.viewValue, 'days')
+
+        if (this.eventData.type[0].name != "Social Event") {
+            if (viewNumber >= 0) {
+                this.firstDate = this.eventStartDate.clone().add(this.viewValue, 'days')
+            }
+            else {
+                this.firstDate = this.firstDate.subtract(7, "days")
+            }
+            this.lastDate = this.firstDate.clone().add(6, 'days')
+
+            if (this.viewValue == 0) {
+                this.leftIcon = true;
+            } else {
+                this.leftIcon = false;
+            }
+            if (this.lastDate.isSameOrBefore(this.eventEndDate)) {
+                this.rightIcon = false;
+            } else {
+                this.rightIcon = true;
+            }
+
+            // For Export
+            this.header = this.eventData.tittle + " - Attendance Report of " + (this.selectedTabIndx == 0 ? "Athletes" : "Coaches") + "\n"
+                + this.firstDate.format('DD MMM YYYY') + " - " + this.lastDate.format('DD MMM YYYY')
+            this.columns = []
+            this.columns.push({ header: 'Name', dataKey: 'name' })
+            for (let i = 0; i < this.globalColumnList.length - 2; i++) {
+                var dateColumn = this.firstDate.clone()
+                var columnDate = dateColumn.add(i, 'days')
+                this.globalColumnList[2 + i].label = columnDate.format('DD/MM (ddd)');
+                this.columns.push({ header: columnDate.format('DD MMM (ddd)'), dataKey: 'key' + (i + 1) })
+            }
+
+
+            this.resetAttendanceDetails()
+            this.getAttendanceDetails()
         }
         else {
-            this.firstDate = this.firstDate.subtract(7, "days")
+            this.processRSVPData()
         }
-        this.lastDate = this.firstDate.clone().add(6, 'days')
-
-        if (this.viewValue == 0) {
-            this.leftIcon = true;
-        } else {
-            this.leftIcon = false;
-        }
-        if (this.lastDate.isSameOrBefore(this.eventEndDate)) {
-            this.rightIcon = false;
-        } else {
-            this.rightIcon = true;
-        }
-
-        // For Export
-        this.header = this.eventData.tittle + " - Attendance Report of " + (this.selectedTabIndx == 0 ? "Athletes" : "Coaches") + "\n"
-            + this.firstDate.format('DD MMM YYYY') + " - " + this.lastDate.format('DD MMM YYYY')
-        this.columns = []
-        this.columns.push({ header: 'Name', dataKey: 'name' })
-        for (let i = 0; i < 7; i++) {
-            var dateColumn = this.firstDate.clone()
-            var columnDate = dateColumn.add(i, 'days')
-            this.globalColumnList[2 + i].label = columnDate.format('DD/MM (ddd)');
-            this.columns.push({ header: columnDate.format('DD MMM (ddd)'), dataKey: 'key' + (i + 1) })
-        }
-
         this.columnList = JSON.parse(JSON.stringify(this.globalColumnList));
-        this.resetAttendanceDetails()
-        this.getAttendanceDetails()
     }
 
     resetAttendanceDetails() {
+
         this.athletes.forEach(athlete => {
             for (let i = 1; i <= 7; i++) {
-                athlete["key" + i] = "Attendance Not Marked"
+                athlete["key" + i] = this.eventData.type[0].name == "Social Event" ? "" : "Attendance Not Marked"
             }
         });
         this.coaches.forEach(coach => {
             for (let i = 1; i <= 7; i++) {
-                coach["key" + i] = "Attendance Not Marked"
+                coach["key" + i] = this.eventData.type[0].name == "Social Event" ? "" : "Attendance Not Marked"
             }
         });
     }
@@ -515,6 +513,34 @@ export class AttendanceView implements OnInit {
                 user["key" + (difference + 1)] = status
             }
         });
+    }
+
+    processRSVPData() {
+
+        var users
+        if (this.selectedTabIndx == 0) {
+            users = this.athletes
+        }
+        else {
+            users = this.coaches
+        }
+
+        var yesUsers = this.eventData.acceptedUsers.map((user) => { return user._id })
+        var noUsers = this.eventData.rejectedUsers.map((user) => { return user._id })
+        var maybeUsers = this.eventData.mayBeUsers.map((user) => { return user._id })
+
+        users.forEach(user => {
+            if (yesUsers.includes(user.id)) {
+                user.key1 = "Yes"
+            }
+            if (noUsers.includes(user.id)) {
+                user.key1 = "No"
+            }
+            if (maybeUsers.includes(user.id)) {
+                user.key1 = "Maybe"
+            }
+        });
+
     }
 }
 

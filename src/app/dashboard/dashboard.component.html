@@ -585,6 +585,50 @@
                                 </div>
                             </div>
                         </div>
+                        <!-- <div class="row mtb15">
+                            <div class="col-md-12 pr0">
+                                <div class="row mlr0 brdr-rds-10 bg-fff">
+                                    <div class="col-md-12 primaryBg brdr-rds-top-10 ptb12 font-16 clr-fff">
+                                        Casual Class Bookings
+                                    </div>
+                                    <div *ngIf="upcomingEventListLoading" class="col-md-12">
+                                        <div class="rightloader-position-dashboard rightloader"></div>
+                                    </div>
+                                    <div *ngIf="!upcomingEventListLoading && data_dashboard.events.length == 0"
+                                        class="col-md-12">
+                                        <div class="rightloader-position-dashboard centerText font-18">No Casual Class
+                                            Bookings
+                                        </div>
+                                    </div>
+                                    <div *ngIf="!upcomingEventListLoading && data_dashboard.events.length > 0"
+                                        class="col-md-12 events">
+
+                                        <div class="row brdr-black-1  pt10" *ngFor="let item of data_dashboard.events">
+                                            <div class="col-md-12 " style="min-height: 55px;">
+                                                <div class="dis-table-cell pos-rel top-10 width50px">
+                                                    <img class="eventIcon"
+                                                        src="../../assets/cheerTribeImages/eventIcon.png">
+                                                </div>
+                                                <div class="dis-table-cell vAlign-top font-13">
+                                                    <p class="clr-blck-opcty087 font-13 mtb0"> <a class="blue-link pr5"
+                                                            (click)="upComingEvent(item.data)">{{item.name}}</a>
+                                                    </p>
+                                                    <p class="clr-00-Opcty4 font-13 mtb5" *ngIf="item.address">
+                                                        {{item.address}}</p>
+                                                    <p class="clr-00-Opcty4 font-13 mtb5">{{item.locations}}</p>
+                                                    <p class="clr-00-Opcty4 font-13 mtb5"
+                                                        *ngFor="let date of item.dates">{{date}}</p>
+                                                    <p class="tags">
+                                                        <span class="tagText"
+                                                            *ngFor="let team of item.teams">{{team}}</span>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
                     </div>
                 </div>
                 <!-- feed section -->

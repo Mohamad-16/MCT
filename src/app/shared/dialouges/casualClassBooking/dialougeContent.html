@@ -1,0 +1,111 @@
+<div class="row mlr0 table-container" *ngIf="listLoader">
+    <div class="overlay">
+        <div class="loaderImage"><img src="../../assets/images/star.png" /></div>
+    </div>
+</div>
+
+<div class="exportDialougeContainer cdk-overlay-pane-custom-height">
+    <div class="row mlr0 dialouge-header">
+        <div class="col-md-12 ptb10">
+            <span class="dialouge-title font-w-500">
+                Casual Class Booking Detail</span>
+            <span class="pull-right miconcloseX closeX pos-rel top5 cursorPt" (click)="cancel()"></span>
+        </div>
+    </div>
+
+    <div class="row mlr0 dialouge-body mtb15">
+        <div class="col-md-12">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="row" *ngIf="rowData.className">
+                        <div class="col-md-12 form-group">
+                            <!-- <label class="control-label col-sm-2">Name:</label> -->
+                            <label class="control-label font-16 clr-primary">{{rowData.className}}
+                                ({{rowData.classType}})</label>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 brdr-right-ccc-1">
+                            <div class="col-md-12 ptb15">
+                                <div class="col-md-6 nopadding">
+                                    <label class="">Athlete Name :&nbsp;</label>
+                                </div>
+                                <div class="col-md-6 nopadding">
+                                    <label class="control-label">{{name}}</label>
+                                </div>
+                            </div>
+                            <div class="col-md-12 ptb15">
+                                <div class="col-md-6 nopadding">
+                                    <label class="">Contact :&nbsp;</label>
+                                </div>
+                                <div class="col-md-6 nopadding">
+                                    <label class="control-label">{{rowData.contact}}</label>
+                                </div>
+                            </div>
+                            <div class="col-md-12 ptb15">
+                                <div class="col-md-6 nopadding">
+                                    <label class="">Emergency :&nbsp;</label>
+                                </div>
+                                <div class="col-md-6 nopadding">
+                                    <label class="control-label">{{rowData.emgContact}}</label>
+                                </div>
+                            </div>
+                            <div class="col-md-12 ptb15">
+                                <div class="col-md-6 nopadding">
+                                    <label class="">Booking Date :&nbsp;</label>
+                                </div>
+                                <div class="col-md-6 nopadding">
+                                    <label class="control-label">{{rowData.classDate}}</label>
+                                </div>
+                            </div>
+                            <div class="col-md-12 ptb15">
+                                <div class="col-md-6 nopadding">
+                                    <label class="">Booking Time :&nbsp;</label>
+                                </div>
+                                <div class="col-md-6 nopadding">
+                                    <label class="control-label">10 AM</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="col-md-12 allignCenterApproveReject">
+                                <div class="col-md-6 nopadding text-center">
+                                    <button class="btn-approve ptb5 plr25 color-W" [disabled]="isApproved"
+                                        (click)="approve()"
+                                        [ngClass]="isApproved ? 'buttonDisabled' : 'buttonApproveReject'">Approve</button>
+                                </div>
+                                <div class="col-md-6 nopadding text-center">
+                                    <button class="btn-deleteClr buttonApproveReject ptb5 plr25 mr15 color-W"
+                                        (click)="reject()"
+                                        [ngClass]="isRejected ? 'buttonDisabled' : 'buttonApproveReject'">Reject</button>
+                                </div>
+                            </div>
+                            <div class="col-md-12 ptb15 text-center" *ngIf="isApproved">
+                                <img src="../../../assets/cheerTribeImages/statusActive.png" />
+                                <label class="clr-primary">Click confirm to approve</label>
+                            </div>
+                            <div class="col-md-12 ptb15 text-center" *ngIf="isRejected">
+                                <img src="../../../assets/cheerTribeImages/inactive1.png" />
+                                <label class="clr-primary">Click confirm to reject</label>
+                            </div>
+                            <div class="col-md-12 pad7" *ngIf="isRejected">
+                                <label class="mb0">Reason for rejection</label>
+                                <textarea class="form-control height-75" name="notes"
+                                    [(ngModel)]="rejectNotes"></textarea>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mlr0 model-footer-custom" style="margin-top: -50px">
+        <div class="col-md-12 brdr-top-ccc-1 pad15 mlr0">
+            <button *ngIf="isApproved || isRejected" class="btn-myCheer-save ptb5 plr25 pull-right"
+                (click)="confirm()">Confirm</button>
+            <button class="btn-myCheer-undo ptb5 plr25 pull-right mr15" (click)="cancel()">Cancel</button>
+        </div>
+    </div>
+</div>

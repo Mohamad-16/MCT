@@ -9,7 +9,10 @@
         <div class="col-md-8 col-md-offset-2 greetin-row ptb15">
             <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3 mar-7"
                 (click)="eventBack(1)">Back</button>
-            <span class="ptb3 ml10">{{eventData.tittle + ' - Attendance'}}</span>
+            <span *ngIf="eventData.type[0].name != 'Social Event'"
+                class="ptb3 ml10">{{eventData.tittle + ' - Attendance'}}</span>
+            <span *ngIf="eventData.type[0].name == 'Social Event'"
+                class="ptb3 ml10">{{eventData.tittle + ' - RSVP'}}</span>
         </div>
         <div class="row col-md-8 col-md-offset-2 tab-container setTopBrdrRadius plr0 brdr-rds-10 brdr-black-1 mt15">
             <md-tab-group (selectChange)="onChangeTab()" [(selectedIndex)]="selectedTabIndx">
@@ -24,8 +27,8 @@
                     </ng-template>
                 </md-tab>
             </md-tab-group>
-            <div class="col-md-12 attendance-view-date-container">
-                <div class="row col-md-4 col-md-offset-4 btn-pro">
+            <div *ngIf="eventData.type[0].name != 'Social Event'" class="col-md-12 attendance-view-date-container">
+                <div *ngIf="eventData.type[0].name != 'Social Event'" class="row col-md-4 col-md-offset-4 btn-pro">
                     <button *ngIf="!leftIcon" class="glyphicon glyphicon-chevron-left btn-arrow" (click)="viewData(-7)"
                         [disabled]="leftIcon"></button>
                     <span>&nbsp;&nbsp;
@@ -34,7 +37,7 @@
                     <button *ngIf="!rightIcon" class="glyphicon glyphicon-chevron-right btn-arrow" (click)="viewData(7)"
                         [disabled]="rightIcon"></button>
                 </div>
-                <div class="row col-md-2 btn-pro">
+                <div *ngIf="eventData.type[0].name != 'Social Event'" class="row col-md-2 btn-pro">
                     <button class="brdr-black-1 brdr-rds-8 font-13 primaryBg clr-fff pull-left"
                         (click)="goToToday()">TODAY</button>
                 </div>
@@ -70,11 +73,11 @@
                             <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
                                 <span *ngIf="list.key != 'id' && row[list.key] != 'Not Active'">
                                     <img src="../../assets/cheerTribeImages/statusActive.png"
-                                        *ngIf="row[list.key]== 'Available' || row[list.key]== 'Present'">
+                                        *ngIf="row[list.key]== 'Yes' || row[list.key]== 'Present'">
                                     <img src="../../assets/cheerTribeImages/notApproved.png"
                                         *ngIf="row[list.key]== 'Absent (Unapproved)'">
                                     <img src="../../assets/cheerTribeImages/inactive1.png"
-                                        *ngIf="row[list.key] == 'Not Available' || row[list.key] == 'Absent (Approved)' || row[list.key] == 'Absent (Partially Approved)'">
+                                        *ngIf="row[list.key] == 'No' || row[list.key] == 'Absent (Approved)' || row[list.key] == 'Absent (Partially Approved)'">
                                     <img src="../../assets/cheerTribeImages/statusMaybe.png"
                                         *ngIf="row[list.key] == 'Maybe' || row[list.key] == 'Attendance Not Marked'">
                                 </span>

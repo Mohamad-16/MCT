@@ -79,6 +79,11 @@ export class CalenderView {
                                     "key": "publishFlag",
                                     "value": true
                                 }
+                                // ,
+                                // {
+                                //     "key": "isActive",
+                                //     "value": true
+                                // }
                             ]
                         }
                     };
@@ -92,6 +97,11 @@ export class CalenderView {
                                     "key": "publishFlag",
                                     "value": false
                                 }
+                                // ,
+                                // {
+                                //     "key": "isActive",
+                                //     "value": true
+                                // }
                             ]
                         }
                     };
@@ -110,7 +120,12 @@ export class CalenderView {
             reqObj = {
                 filters: {
                     type: "BOTH",
-                    valueFilters: [],
+                    valueFilters: [,
+                        // {
+                        //     "key": "isActive",
+                        //     "value": true
+                        // }
+                    ],
                     rangeFilter: []
                 }
             };
@@ -192,9 +207,17 @@ export class CalenderView {
                 data['result'].forEach((element, item, array) => {
                     element.activeDates.forEach(dateEvent => {
                         increaseCount++;
-                        if ((element.cancellationDate && moment(dateEvent).isSameOrAfter(element.cancellationDate)) || (element.cancelledActiveDates && element.cancelledActiveDates.includes(dateEvent))) {
+                        // If the event is cancelled for all the future events, the event should be displaed only upto cancelled date
+                        if (element.cancellationDate) {
+                            if (moment(dateEvent).isBefore(element.cancellationDate)) {
+                                this.formCalData(dateEvent, element, false)
+                            }
+                        }
+                        // The event should be displayed as cancelled on cancelled dates
+                        else if ((element.cancelledActiveDates && element.cancelledActiveDates.includes(dateEvent))) {
                             this.formCalData(dateEvent, element, true)
-                        } else {
+                        }
+                        else {
                             this.formCalData(dateEvent, element, false)
                         }
                         if (array.length == increaseCount) {
