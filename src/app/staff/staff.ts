@@ -452,6 +452,16 @@ export class StaffComponent {
         this.selected.splice(0, this.selected.length);
         this.selected.push(...selected);
     }
+
+    refresh() {
+        let init = {
+            offset: 0
+        };
+        setTimeout(() => {
+            this.getMoreRecords(init);
+        }, 2000);
+
+    }
     // getCellClass({ row, column, value }) {
     //     console.log(row, column, value);
     //     // return {

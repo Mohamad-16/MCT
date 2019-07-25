@@ -96,7 +96,7 @@ export class AthleteComponent {
             'getAtheletList',
             'getAtheletList',
             'getAtheletList',
-            'getAtheletList',
+            'getCasualClassBookingList',
             'getInjuryReport',
             'getAthletAbsentList',
             'getAllergiesList'
@@ -261,9 +261,16 @@ export class AthleteComponent {
                         data[i]['status'] = 'Pending';
                     }
                     if (this.selectedTabIndx == 5) {
-                        data[i]['className'] = 'Dance Class for Kids | August 2019 - October 2019';
-                        data[i]['classType'] = 'Dance';
-                        data[i]['classDate'] = '02 Aug 2019';
+                        let user = data[i].userId[0]
+                        let event = data[i].event[0]
+                        data[i]['name'] = user.firstName + " " + user.lastName
+                        data[i]['contact'] = user.contact
+                        data[i]['emgContact'] = user.emergencyContact.length > 0 ?
+                            user.emergencyContact.map((contact) => { return contact.phone }).join(", ") :
+                            (user.parentsContact.length > 0 ? user.parentsContact.map((contact) => { return contact.phone }).join(", ") : "No Contacts")
+                        data[i]['className'] = event.tittle
+                        data[i]['classType'] = event.subType.length > 0 ? event.subType[0].name : ""
+                        data[i]['classDate'] = moment(data[i].bookingDate).format("DD MMM YYYY")
                     }
                 }
             };
@@ -457,10 +464,6 @@ export class AthleteComponent {
                     key: 'emgContact'
                 },
                 {
-                    label: 'Location',
-                    key: 'prefLocationId'
-                },
-                {
                     label: 'Class Name',
                     key: 'className'
                 },
@@ -596,6 +599,14 @@ export class AthleteComponent {
         }
         else if (obj.athleteId) {
             let tempobj = obj.athleteId[0];
+            if (tempobj) {
+                return tempobj.firstName + ' ' + tempobj.lastName;
+            } else {
+                return '';
+            }
+        }
+        else if (obj.userId) {
+            let tempobj = obj.userId[0];
             if (tempobj) {
                 return tempobj.firstName + ' ' + tempobj.lastName;
             } else {
@@ -743,7 +754,23 @@ export class AthleteComponent {
         }
         console.log('this.listLoader', this.listLoader);
 
-        this.SettingService[this.metaJsonfile[this.selectedTabIndx]](this.filterQuery).subscribe(
+        var casualClassBookingFilter = null
+        if (this.selectedTabIndx == 5) {
+            casualClassBookingFilter = {
+                "sort": [
+                    "-createdAt"
+                ],
+                "pagination": {
+                    "page": 0,
+                    "limit": 0
+                }
+            }
+        }
+
+
+
+
+        this.SettingService[this.metaJsonfile[this.selectedTabIndx]](casualClassBookingFilter ? casualClassBookingFilter : this.filterQuery).subscribe(
             data => {
                 cb(data.result);
             },
@@ -828,6 +855,17 @@ export class AthleteComponent {
     viewBookingDetail(data) {
         console.log(this.casualClassBookingModel);
         this.casualClassBookingModel.openExportModel(data);
+        this.casualClassBookingModel.emitfun.subscribe(event => this.refresh());
+    }
+
+    refresh() {
+        let init = {
+            offset: 0
+        };
+        setTimeout(() => {
+            this.getMoreRecords(init);
+        }, 2000);
+
     }
 
     ngAfterViewInit() {

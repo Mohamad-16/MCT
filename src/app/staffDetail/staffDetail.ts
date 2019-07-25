@@ -1456,6 +1456,15 @@ export class StaffDetailComponent {
         this.getMoreRecords(init)
     }
 
+    refresh() {
+        var init = {
+            offset: 0
+        };
+        setTimeout(() => {
+            this.getMoreRecords(init);
+        }, 2000);
+    }
+
     resetPass() {
 
         let requestObject = {
