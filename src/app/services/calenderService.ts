@@ -38,6 +38,12 @@ export class CalenderService {
         var respData = CommonService.authReq('web/api/calendar/event/dates');
         return this.http.put(respData.url, data, { headers: respData.headers }).map(res => res.json());
     }
+
+    updateFloor(data) {
+        var respData = CommonService.authReq('web/api/calendar/event/floors');
+        return this.http.put(respData.url, data, { headers: respData.headers }).map(res => res.json());
+    }
+
     publishFile(data) {
         var respData = CommonService.authReq('web/api/calendar/event/staus');
         return this.http.put(respData.url, data, { headers: respData.headers }).map(res => res.json());

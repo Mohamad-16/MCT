@@ -310,6 +310,7 @@ export class Event_newComponent {
                         this.eventData.dateInfo.dates.push(obj);
                     });
                     this.eventData.venue = income_data.venue
+                    this.addFloorsList()
                     this.editLoader = false;
                 }
                 else {
@@ -557,7 +558,7 @@ export class Event_newComponent {
             return true;
         }
     }
-    checkFloor(list) {
+    checkFloor(list) {        
         let indx = _.indexOf(this.floorIds, list.id);
         if (indx != -1) {
             return false;
@@ -571,6 +572,15 @@ export class Event_newComponent {
     onTogglePickerTo() {
         if (this.showPickerTo === false) {
             this.showPickerTo = true;
+        }
+    }
+
+    //while editing event
+    addFloorsList() {
+        if (this.list_location) {
+            this.locationIds.forEach(eachLocId => {
+                this.list_floor = this.list_floor.concat(this.list_location.find(loc => eachLocId === loc.id).floors);
+            });
         }
     }
 
@@ -1057,8 +1067,21 @@ export class Event_newComponent {
 
             // if it is an edit
             if (this.param) {
+                let oldFloorIds = _.pluck(this.APIEventData.floors,  '_id');
+                let updateFloor;
+                console.log(this.APIEventData.floors, this.floorIds,  _.difference(oldFloorIds, this.floorIds));
+                
+                if (_.difference(oldFloorIds, this.floorIds).length>0 || _.difference(this.floorIds, oldFloorIds).length>0) {
+                    updateFloor = {
+                        addFloors: this.floorIds,
+                        remomveFloors: _.difference(oldFloorIds, this.floorIds)
+                    }
+                }
+                console.log('updateFloor', updateFloor);
+                
+                 
                 reqObj['eventId'] = this.eventData.eventId;
-                this.updateEvent(reqObj, newAddteam, newAddcoach, newAddathlet)
+                this.updateEvent(reqObj, newAddteam, newAddcoach, newAddathlet, updateFloor)
             }
             // if it is a new event 
             else {
@@ -1235,7 +1258,26 @@ export class Event_newComponent {
         });
     }
 
-    async updateEvent(reqObj, newAddteam, newAddcoach, newAddathlet) {
+    updateFloor(floorObj) {
+        return new Promise((resolve) => {
+            try {
+                this.CalenderService.updateFloor(floorObj).subscribe(
+                    () => {
+                        resolve();
+                    }, error => {
+                        this.editLoader = false;
+                        resolve(JSON.parse(error._body));
+                        this.ErrorshowService.showRespMesg(JSON.parse(error._body));
+                    }
+                )
+            }
+            catch (e) {
+                console.log("Athlete update error " + e);
+            }
+        });
+    }
+
+    async updateEvent(reqObj, newAddteam, newAddcoach, newAddathlet,  newFloor) {
 
         var promises = []
         if (newAddteam.length != 0 || this.tempRemoveteam.length != 0) {
@@ -1276,6 +1318,10 @@ export class Event_newComponent {
             "dates": this.eventData.dateInfo.dates,
         }
         promises.push(this.updateDate(dateObj))
+
+        if (newFloor) {
+            promises.push(this.updateFloor(newFloor))
+        }
 
         await Promise.all(promises)
         //await this.updateDate(dateObj)

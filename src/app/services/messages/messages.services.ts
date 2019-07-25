@@ -28,7 +28,7 @@ export const MESSAGES = {
         "ERR25": "Start date and time cannot be same as End date and time.",
         "ERR26": "Title Mandatory",
         "ERR27": "Link Mandatory",
-        "ERR28": "File size shouldn't greater than 30MB",
+        "ERR28": "File size shouldn't greater than 400MB",
         "ERR29": "From time and To time should be differe",
         "STARTTIME": "Please choose a time that is in the future ",
         "STARTMTS": "Please choose a time that is in the future ",
