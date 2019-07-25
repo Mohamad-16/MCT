@@ -271,6 +271,7 @@ export class AthleteComponent {
                         data[i]['className'] = event.tittle
                         data[i]['classType'] = event.subType.length > 0 ? event.subType[0].name : ""
                         data[i]['classDate'] = moment(data[i].bookingDate).format("DD MMM YYYY")
+                        data[i]['classTime'] = event.timeFrom
                     }
                 }
             };

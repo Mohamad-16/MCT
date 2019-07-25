@@ -83,14 +83,74 @@ export class CasualClassBookingComponent {
         return (moment(date.slice(0, -1)).format("DD MMM YYYY"))
     }
 
-    ngOnInit() {
+    async ngOnInit() {
         console.log('ngOnInit', this.rowData);
+
+        if (this.rowData.getBookingRequest) {
+            this.listLoader = true;
+            let bookingListRequest = {
+                "filters": {
+                    "type": "VALUE",
+                    "valueFilters": [
+                        {
+                            "key": "_id",
+                            "value": this.rowData.getBookingRequest
+                        }
+                    ],
+                    "rangeFilter": []
+                },
+                "sort": [],
+                "pagination": {
+                    "page": 0,
+                    "limit": 0
+                }
+            }
+
+            this.rowData = await this.getDetail(bookingListRequest)
+
+        }
+
         this.name = this.rowData.name
         this.isApproved = this.rowData.isApproved
         this.alreadyApproved = this.rowData.isApproved
         this.isRejected = this.rowData.isRejected
         this.alreadyRejected = this.rowData.isRejected
         this.rejectNotes = this.rowData.rejectedReason ? this.rowData.rejectedReason : ""
+
+    }
+
+    getDetail(coachAbsenceRequest) {
+        return new Promise((resolve, reject) => {
+            try {
+                this.SettingService.getCasualClassBookingList(coachAbsenceRequest).subscribe(
+                    data => {
+                        var bookingData = data.result.data[0]
+                        let user = bookingData.userId[0]
+                        let event = bookingData.event[0]
+                        bookingData['name'] = user.firstName + " " + user.lastName
+                        bookingData['contact'] = user.contact
+                        bookingData['emgContact'] = user.emergencyContact.length > 0 ?
+                            user.emergencyContact.map((contact) => { return contact.phone }).join(", ") :
+                            (user.parentsContact.length > 0 ? user.parentsContact.map((contact) => { return contact.phone }).join(", ") : "No Contacts")
+                        bookingData['className'] = event.tittle
+                        bookingData['classType'] = event.subType.length > 0 ? event.subType[0].name : ""
+                        bookingData['classDate'] = moment(bookingData.bookingDate).format("DD MMM YYYY")
+                        bookingData['classTime'] = event.timeFrom
+                        resolve(bookingData);
+                        this.listLoader = false;
+                    },
+                    err => {
+                        let showerror = JSON.parse(err._body);
+                        this.ErrorshowService.Showerror(showerror);
+                        this.listLoader = false;
+                    }
+                )
+            }
+            catch (e) {
+                console.log("Absence Request Error : " + e);
+            }
+        });
+
     }
 
     approve() {
