@@ -1073,12 +1073,10 @@ export class Event_newComponent {
                 
                 if (_.difference(oldFloorIds, this.floorIds).length>0 || _.difference(this.floorIds, oldFloorIds).length>0) {
                     updateFloor = {
-                        addFloors: this.floorIds,
-                        remomveFloors: _.difference(oldFloorIds, this.floorIds)
+                        floors: this.floorIds,
+                        eventId: this.eventData.eventId
                     }
-                }
-                console.log('updateFloor', updateFloor);
-                
+                }                
                  
                 reqObj['eventId'] = this.eventData.eventId;
                 this.updateEvent(reqObj, newAddteam, newAddcoach, newAddathlet, updateFloor)
