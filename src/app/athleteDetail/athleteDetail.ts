@@ -1217,6 +1217,15 @@ export class AthleteDetailComponent {
         console.log("Deleted from class");
     }
 
+    refresh() {
+        var init = {
+            offset: 0
+        };
+        setTimeout(() => {
+            this.getMoreRecords(init);
+        }, 2000);
+    }
+
     addOrRemoveAthletefromClass(athletObj) {
         return new Promise((resolve, reject) => {
             try {

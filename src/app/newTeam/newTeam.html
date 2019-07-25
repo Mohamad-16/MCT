@@ -19,11 +19,11 @@
                         <li class="dis-inline-blk pr15"><span
                                 class=" font-13 plr40 ptb5 clr-fff brdr-0 brdr-rds-15 btn-approve btn-copy-email"
                                 (click)="copyEmailId()" *ngIf="param.teamlId">Copy Team Emails</span></li>
-                        <li class="dis-inline-blk pr15" *ngIf="editOrNew=='edit'">
+                        <!-- <li class="dis-inline-blk pr15" *ngIf="editOrNew=='edit'">
                             <confirmDelete (emitFun)="deleteTeam($event, res)">
                                 <span class="font-13 btn-reject plr40 brdr-rds-15 clr-fff ptb5 brdr-0">Delete</span>
                             </confirmDelete>
-                        </li>
+                        </li> -->
                         <li class="dis-inline-blk pr15"><span
                                 class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9"
                                 (click)="cancelFun()">Cancel</span></li>
@@ -102,8 +102,6 @@
                             <div class="form-group">
                                 <label>Location</label>
                                 <select class="form-control" [(ngModel)]="teamdata.location">
-
-                                    <option value="''" selected>Select a location</option>
                                     <option *ngFor="let lList of locationListArr" [value]="lList.id">{{lList.name}}
                                     </option>
                                 </select>

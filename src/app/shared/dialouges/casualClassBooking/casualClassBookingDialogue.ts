@@ -20,6 +20,7 @@ import { ErrorshowService } from '../../../services/error_show.service';
 export class CasualClassBookingModel {
 
     dialogRef: MdDialogRef<CasualClassBookingComponent>;
+    @Output() emitfun = new EventEmitter()
     lastCloseResult: string;
     config: MdDialogConfig = {
         disableClose: false,
@@ -47,6 +48,9 @@ export class CasualClassBookingModel {
             this.lastCloseResult = result;
             this.dialogRef = null;
         });
+        this.dialogRef.componentInstance.emitParent.subscribe(() => {
+            this.emitfun.emit();
+        });
         console.log('triggerd model...')
     }
 }
@@ -63,8 +67,12 @@ export class CasualClassBookingComponent {
     isApproved: Boolean = false;
     isRejected: Boolean = false;
     @Input() rowData: any;
+    @Output() emitParent = new EventEmitter()
     name: string = ""
     rejectNotes: string = ""
+    request: any
+    alreadyApproved: any;
+    alreadyRejected: any;
 
 
     constructor(public dialogRef: MdDialogRef<CasualClassBookingComponent>, private SettingService: SettingService, private athleteService: AthleteService, private ErrorshowService: ErrorshowService) {
@@ -77,7 +85,12 @@ export class CasualClassBookingComponent {
 
     ngOnInit() {
         console.log('ngOnInit', this.rowData);
-        this.name = this.rowData.firstName + " " + this.rowData.lastName
+        this.name = this.rowData.name
+        this.isApproved = this.rowData.isApproved
+        this.alreadyApproved = this.rowData.isApproved
+        this.isRejected = this.rowData.isRejected
+        this.alreadyRejected = this.rowData.isRejected
+        this.rejectNotes = this.rowData.rejectedReason ? this.rowData.rejectedReason : ""
     }
 
     approve() {
@@ -92,9 +105,26 @@ export class CasualClassBookingComponent {
     }
 
     confirm() {
-        // this.listLoader = true;
-        // this.listLoader = false;
-        this.dialogRef.close();
+        this.listLoader = true;
+
+        this.request = {
+            "bookingId": this.rowData._id,
+            "approve": this.isApproved ? true : false,
+            "reason": this.rejectNotes
+        }
+
+        this.SettingService.approveOrRejectCasualClassBooking(this.request)
+            .subscribe(res => {
+                this.listLoader = false;
+                this.dialogRef.close();
+                this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Booking " + (this.isApproved ? "approved" : "rejected") + " successfully" });
+                this.emitParent.emit()
+            }, err => {
+                this.listLoader = false;
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+            })
+
+
 
     }
     cancel() {

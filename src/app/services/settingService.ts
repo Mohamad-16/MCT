@@ -230,5 +230,14 @@ export class SettingService {
         var respData = CommonService.noAuthReq('web/api/mct/settings');
         return this.http.get(respData.url, { headers: respData.headers }).map(res => res.json());
     }
+    getCasualClassBookingList(reqObj) {
+        var respData = CommonService.authReq('api/calendar/casual_class/booking/list');
+        return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
+    }
+
+    approveOrRejectCasualClassBooking(reqObj) {
+        var respData = CommonService.authReq('web/api/calendar/casual_class/booking/approve_or_reject');
+        return this.http.put(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
+    }
 
 }

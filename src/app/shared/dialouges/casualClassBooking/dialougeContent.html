@@ -70,22 +70,32 @@
                         </div>
                         <div class="col-md-6">
                             <div class="col-md-12 allignCenterApproveReject">
-                                <div class="col-md-6 nopadding text-center">
+                                <div class="col-md-6 nopadding text-center" *ngIf="!isApproved">
                                     <button class="btn-approve ptb5 plr25 color-W" [disabled]="isApproved"
                                         (click)="approve()"
                                         [ngClass]="isApproved ? 'buttonDisabled' : 'buttonApproveReject'">Approve</button>
                                 </div>
-                                <div class="col-md-6 nopadding text-center">
+                                <div class="col-md-6 nopadding text-center" *ngIf="isApproved">
+                                    <button class="btn-approve ptb5 plr25 color-W" [disabled]="isApproved"
+                                        (click)="approve()"
+                                        [ngClass]="isApproved ? 'buttonDisabled' : 'buttonApproveReject'">Approved</button>
+                                </div>
+                                <div class="col-md-6 nopadding text-center" *ngIf="!isRejected">
                                     <button class="btn-deleteClr buttonApproveReject ptb5 plr25 mr15 color-W"
                                         (click)="reject()"
                                         [ngClass]="isRejected ? 'buttonDisabled' : 'buttonApproveReject'">Reject</button>
                                 </div>
+                                <div class="col-md-6 nopadding text-center" *ngIf="isRejected">
+                                    <button class="btn-deleteClr buttonApproveReject ptb5 plr25 mr15 color-W"
+                                        (click)="reject()"
+                                        [ngClass]="isRejected ? 'buttonDisabled' : 'buttonApproveReject'">Rejected</button>
+                                </div>
                             </div>
-                            <div class="col-md-12 ptb15 text-center" *ngIf="isApproved">
+                            <div class="col-md-12 ptb15 text-center" *ngIf="isApproved && !alreadyApproved">
                                 <img src="../../../assets/cheerTribeImages/statusActive.png" />
                                 <label class="clr-primary">Click confirm to approve</label>
                             </div>
-                            <div class="col-md-12 ptb15 text-center" *ngIf="isRejected">
+                            <div class="col-md-12 ptb15 text-center" *ngIf="isRejected && !alreadyRejected">
                                 <img src="../../../assets/cheerTribeImages/inactive1.png" />
                                 <label class="clr-primary">Click confirm to reject</label>
                             </div>

@@ -20,6 +20,7 @@ import { ErrorshowService } from '../../../services/error_show.service';
 export class AbsenceReqModel {
 
     dialogRef: MdDialogRef<ApprovRejComponent>;
+    @Output() emitfun = new EventEmitter()
     lastCloseResult: string;
     config: MdDialogConfig = {
         disableClose: false,
@@ -55,6 +56,9 @@ export class AbsenceReqModel {
             this.lastCloseResult = result;
             this.dialogRef = null;
         });
+        this.dialogRef.componentInstance.emitParent.subscribe(() => {
+            this.emitfun.emit();
+        });
         console.log('triggerd model...')
     }
 }
@@ -84,6 +88,7 @@ export class ApprovRejComponent {
 
     @Output() dataObjChange = new EventEmitter();
     @Input() rowData: any;
+    @Output() emitParent = new EventEmitter()
 
 
     groups: Array<any> = [];
@@ -277,6 +282,7 @@ export class ApprovRejComponent {
                         this.listLoader = false;
                         this.ErrorshowService.showRespMesg(res);
                         this.cancel();
+                        this.emitParent.emit()
                     }
                 }, err => {
                     counter++
