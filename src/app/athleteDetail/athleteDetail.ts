@@ -4,6 +4,7 @@ import { MapService } from '../services/errMapServices/errMapService';
 import { MESSAGES } from "../services/messages/messages.services";
 import { REGEX } from "../services/regx.service";
 import { AbsenceReqModel, ApprovRejComponent } from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
+import { CasualClassBookingModel, CasualClassBookingComponent } from "../shared/dialouges/casualClassBooking/casualClassBookingDialogue";
 import { NewFamilyModel, NewFamilyModelDialoueComponet } from "../shared/newFamily/newFamilyDialouge";
 import { MdSnackBar, CdkMonitorFocus } from '@angular/material';
 import { Location } from '@angular/common';
@@ -56,8 +57,8 @@ export class AthleteDetailComponent {
             value: 'inactive'
         }
     ];
-    tabListArr: any = ['Family Unit', 'Teams', 'Classes', 'Attendance', 'Upcoming Events', 'Absence Requests', 'Injury Report'];
-    tabsDisabledForPendingAthlete: any = ['Family Unit', 'Attendance', 'Absence Requests', 'Injury Report'];
+    tabListArr: any = ['Family Unit', 'Teams', 'Classes', 'Attendance', 'Upcoming Events', 'Absence Requests', 'Injury Report', 'Casual Classes'];
+    tabsDisabledForPendingAthlete: any = ['Family Unit', 'Attendance', 'Absence Requests', 'Injury Report', 'Casual Classes'];
     athleteDetail: any;
     toEnableEditLink: any = [0, 4, 5, 6];
     expanded: any = {};
@@ -73,6 +74,7 @@ export class AthleteDetailComponent {
     tabsDisabled: boolean = false;
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
+    @ViewChild(CasualClassBookingModel) casualClassBookingModel: CasualClassBookingModel;
     dateFilterApplied: boolean;
     fromDate: any;
     toDate: any;
@@ -165,6 +167,7 @@ export class AthleteDetailComponent {
             'getCalenderList',
             'getAthletList',
             'getInjuryReport',
+            'getCasualClassBookingList'
         ];
 
         this.athleteDetail = {};
@@ -428,6 +431,41 @@ export class AthleteDetailComponent {
                         key: 'viewReport'
                     }
                 ]
+            },
+            {
+                mycolumn: [
+                    {
+                        key: "checkbox",
+                        width: 30,
+                        dynamicClass: 'width60px'
+                    },
+                    {
+                        label: '#',
+                        key: 'setindex',
+                        width: 30,
+                        dynamicClass: 'width60px'
+                    },
+                    {
+                        label: 'Class Name',
+                        key: 'className'
+                    },
+                    {
+                        label: 'Class Type',
+                        key: 'classType'
+                    },
+                    {
+                        label: 'Date',
+                        key: 'classDate'
+                    },
+                    {
+                        label: 'Attendance Status',
+                        key: 'attendance'
+                    },
+                    {
+                        label: '',
+                        key: 'action'
+                    }
+                ]
             }
         ];
         this.route.params.subscribe(params =>
@@ -605,7 +643,7 @@ export class AthleteDetailComponent {
                 "rangeFilter": []
             }
         };
-        if (this.selectedTabIndx == 4 || this.selectedTabIndx == 2) {
+        if (this.selectedTabIndx == 4 || this.selectedTabIndx == 2 || this.selectedTabIndx == 7) {
             var oneYearAfter = new Date();
             oneYearAfter.setMonth(oneYearAfter.getMonth() + 12);
             this.fromDate = new Date();
@@ -689,7 +727,30 @@ export class AthleteDetailComponent {
                         inc++;
                     }
                     rows = tempArr;
-                } else {
+                }
+                else if (this.selectedTabIndx == 7) {
+                    data.forEach(data => {
+                        if (data) {
+                            data['setindex'] = rows.length + 1;
+                            let user = data.userId[0]
+                            let event = data.event[0]
+                            data['name'] = user.firstName + " " + user.lastName
+                            data['contact'] = user.contact
+                            data['emgContact'] = user.emergencyContact.length > 0 ?
+                                user.emergencyContact.map((contact) => { return contact.phone }).join(", ") :
+                                (user.parentsContact.length > 0 ? user.parentsContact.map((contact) => { return contact.phone }).join(", ") : "No Contacts")
+                            data['className'] = event.tittle
+                            data['classType'] = event.subType.length > 0 ? event.subType[0].name : ""
+                            data['classDate'] = moment(data.bookingDate).format("DD MMM YYYY")
+                            data['classTime'] = event.timeFrom
+                            data['attendance'] = data.isPresent ? "Attended" : (data.isAttending ? (moment(data.bookingDate).isBefore(moment()) ? "Attended" : "Attending") :
+                                (moment(data.bookingDate).isBefore(moment()) ? "Didn't Attend" : "Not Attending"))
+                            rows.push(data);
+                        }
+
+                    });
+                }
+                else {
                     data.forEach(data => {
                         if (data) {
                             data['setindex'] = rows.length + 1;
@@ -799,6 +860,7 @@ export class AthleteDetailComponent {
                         this.filterQuery.filters.type = "BOTH";
                     }
                 }
+
                 if (this.selectedTabIndx == 3) {
                     this.filterQuery.filters.valueFilters = []
                     let filter = {
@@ -836,6 +898,31 @@ export class AthleteDetailComponent {
 
                     }
                     this.filterQuery.filters.type = "BOTH";
+                }
+
+                if (this.selectedTabIndx == 7) {
+                    this.filterQuery.filters.valueFilters = []
+                    this.filterQuery.filters.rangeFilter = [
+                        // {
+                        //     key: 'bookingDate',
+                        //     value: {
+                        //         from: moment(this.fromDate).format('YYYY-MM-DD'),
+                        //         to: moment(this.toDate).format('YYYY-MM-DD')
+                        //     }
+                        // }
+                    ];
+                    this.filterQuery.filters.valueFilters.push(
+                        {
+                            key: "userId._id",
+                            value: this.athleteDetail._id
+                        },
+                        {
+                            key: "isApproved",
+                            value: true
+                        }
+                    );
+                    this.filterQuery.filters.type = "BOTH";
+                    this.filterQuery.sort = ["-bookingDate"]
                 }
                 if (this.selectedTabIndx == 4) {
                     this.filterQuery.filters.valueFilters = []
@@ -1445,6 +1532,12 @@ export class AthleteDetailComponent {
         //this.setValueDialogue = obj;
         console.log(this.absenceReqModel);
         this.absenceReqModel.openExportModel('athlet', data);
+    }
+
+    viewBookingDetail(data) {
+        console.log(this.casualClassBookingModel);
+        this.casualClassBookingModel.openExportModel(data);
+        this.casualClassBookingModel.emitfun.subscribe(event => this.refresh());
     }
 
 

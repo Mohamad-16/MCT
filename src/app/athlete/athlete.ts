@@ -251,6 +251,11 @@ export class AthleteComponent {
 
         this.fetch((res) => {
             let data = res.data;
+            if (this.selectedTabIndx == 5) {
+                data = data.filter((data) => {
+                    return moment(data.bookingDate).isSameOrAfter(moment())
+                })
+            }
             for (let i = 0; i < data.length; i++) {
                 if (data[i]) {
                     data[i]['setindex'] = i + this.filterQuery.pagination.index + 1;
@@ -761,10 +766,7 @@ export class AthleteComponent {
                 "sort": [
                     "-createdAt"
                 ],
-                "pagination": {
-                    "page": 0,
-                    "limit": 0
-                }
+                "pagination": this.filterQuery.pagination
             }
         }
 
