@@ -903,13 +903,13 @@ export class AthleteDetailComponent {
                 if (this.selectedTabIndx == 7) {
                     this.filterQuery.filters.valueFilters = []
                     this.filterQuery.filters.rangeFilter = [
-                        // {
-                        //     key: 'bookingDate',
-                        //     value: {
-                        //         from: moment(this.fromDate).format('YYYY-MM-DD'),
-                        //         to: moment(this.toDate).format('YYYY-MM-DD')
-                        //     }
-                        // }
+                        {
+                            key: 'bookingDate',
+                            value: {
+                                from: moment(this.fromDate).format('YYYY-MM-DD'),
+                                to: moment(this.toDate).format('YYYY-MM-DD')
+                            }
+                        }
                     ];
                     this.filterQuery.filters.valueFilters.push(
                         {

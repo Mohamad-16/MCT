@@ -373,7 +373,7 @@
                                 </md-tab>
                             </ng-container>
                         </md-tab-group>
-                        <div class="col-md-12 tab-header plr0" *ngIf="selectedTabIndx != 6 && selectedTabIndx != 7">
+                        <div class="col-md-12 tab-header plr0" *ngIf="selectedTabIndx != 6">
 
                             <span *ngIf="tabListArr[selectedTabIndx] == 'Family Unit'">
                                 <newfamily2 (emitfun)="addNewFamily2($event, res)">
@@ -503,7 +503,7 @@
                                 </div>
                             </div>
                             <div class="row mlr0 "
-                                *ngIf="tabListArr[selectedTabIndx] == 'Upcoming Events' && athleteDetail.isRegisterd">
+                                *ngIf="tabListArr[selectedTabIndx] == 'Upcoming Events' || tabListArr[selectedTabIndx] == 'Casual Classes' && athleteDetail.isRegisterd">
                                 <div class="col-md-6 plr0">
                                     <div class="row mlr0">
                                         <div class="col-md-4">
