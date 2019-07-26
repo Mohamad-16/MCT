@@ -793,8 +793,8 @@ export class AthleteDetailComponent {
             if (this.selectedTabIndx == 4 && !this.athleteDetail.isRegisterd) {
                 this.alreadySelectedClass = this.rows;
             }
-            console.log('this.alreadySelectedClass',  this.alreadySelectedClass);
-            
+            console.log('this.alreadySelectedClass', this.alreadySelectedClass);
+
             this.drawAgain = true;
             this.tabsDisabled = false;
             this.loading = false;
@@ -1032,6 +1032,9 @@ export class AthleteDetailComponent {
         await this.updatePrefTeam();
         this.SettingService.approveorreject(req).subscribe(
             data => {
+                this.listLoader = false;
+                this.ErrorshowService.showRespMesg(data);
+                this.backFun();
                 //this.addOrRemoveAthleteFromTeamsOrClassesAfterApproval(data)
             },
             err => {
@@ -1425,11 +1428,11 @@ export class AthleteDetailComponent {
         this.getMoreRecords(init)
     }
 
-    
-    async updatePrefClass() {        
+
+    async updatePrefClass() {
         return new Promise((resolve, reject) => {
             try {
-                if ((this.classesToAdd && this.classesToAdd.length>0) || (this.classesToDelete && this.classesToDelete.length>0)) {
+                if ((this.classesToAdd && this.classesToAdd.length > 0) || (this.classesToDelete && this.classesToDelete.length > 0)) {
                     let reqObj = {
                         type: 'prefClassIds',
                         userId: this.athleteDetail._id,
@@ -1437,14 +1440,14 @@ export class AthleteDetailComponent {
                     }
 
                     this.AthleteService.updatePrefTeamOrClass(reqObj)
-                    .subscribe(res => {
-                        resolve(true)
-                    }, err => {
-                        let errorBody = JSON.parse(err._body);
-                        this.ErrorshowService.showRespMesg(errorBody);
-                        this.listLoader = false;
-                        reject(err)
-                    })
+                        .subscribe(res => {
+                            resolve(true)
+                        }, err => {
+                            let errorBody = JSON.parse(err._body);
+                            this.ErrorshowService.showRespMesg(errorBody);
+                            this.listLoader = false;
+                            reject(err)
+                        })
                 } else {
                     resolve()
                 }
@@ -1458,7 +1461,7 @@ export class AthleteDetailComponent {
     async updatePrefTeam() {
         return new Promise((resolve, reject) => {
             try {
-                if ((this.teamsToAdd && this.teamsToAdd.length>0) || (this.teamsToDelete && this.teamsToDelete.length>0)) {
+                if ((this.teamsToAdd && this.teamsToAdd.length > 0) || (this.teamsToDelete && this.teamsToDelete.length > 0)) {
                     let reqObj = {
                         type: 'prefTeamIds',
                         userId: this.athleteDetail._id,
@@ -1466,14 +1469,14 @@ export class AthleteDetailComponent {
                     }
 
                     this.AthleteService.updatePrefTeamOrClass(reqObj)
-                    .subscribe(res => {
-                        resolve(true)
-                    }, err => {
-                        let errorBody = JSON.parse(err._body);
-                        this.ErrorshowService.showRespMesg(errorBody);
-                        this.listLoader = false;
-                        reject(err)
-                    })
+                        .subscribe(res => {
+                            resolve(true)
+                        }, err => {
+                            let errorBody = JSON.parse(err._body);
+                            this.ErrorshowService.showRespMesg(errorBody);
+                            this.listLoader = false;
+                            reject(err)
+                        })
                 } else {
                     resolve()
                 }
