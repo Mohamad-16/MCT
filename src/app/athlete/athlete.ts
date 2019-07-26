@@ -700,9 +700,14 @@ export class AthleteComponent {
                 "key": "isDeleted",
                 "value": false
             }
+            let obj4 = {
+                "key": "isDeleted",
+                "value": false
+            }
             this.filterQuery.filters['valueFilters'].push(obj1);
             this.filterQuery.filters['valueFilters'].push(obj2);
             this.filterQuery.filters['valueFilters'].push(obj3);
+            this.filterQuery.filters['valueFilters'].push(obj4);
         } else if (this.selectedTabIndx == 1) {
             let obj = {
                 "key": "isRegisterd",
@@ -712,31 +717,51 @@ export class AthleteComponent {
                 "key": "isDeleted",
                 "value": false
             }
+            let obj2 = {
+                "key": "isActive",
+                "value": true
+            }
             this.filterQuery.filters['valueFilters'].push(obj);
             this.filterQuery.filters['valueFilters'].push(obj1);
+            this.filterQuery.filters['valueFilters'].push(obj2);
         } else if (this.selectedTabIndx == 2) {
             let obj = {
                 "key": "isDeleted",
-                "value": true
+                "value": false
             }
             let obj1 = {
                 "key": "isRegisterd",
                 "value": true
             }
-            this.filterQuery.filters['valueFilters'].push(obj);
+            let obj2 = {
+                "key": "isActive",
+                "value": false
+            }
+            this.filterQuery.filters['valueFilters'].push(obj2);
             this.filterQuery.filters['valueFilters'].push(obj1);
+            this.filterQuery.filters['valueFilters'].push(obj);
         } else if (this.selectedTabIndx == 3) {
             let obj = {
                 "key": "isRejected",
                 "value": true
             }
+            let obj1 = {
+                "key": "isDeleted",
+                "value": false
+            }
             this.filterQuery.filters['valueFilters'].push(obj);
+            this.filterQuery.filters['valueFilters'].push(obj1);
         } else if (this.selectedTabIndx == 4) {
             let obj = {
                 "key": "isDeactivetRequested",
                 "value": true
             }
+            let obj1 = {
+                "key": "isDeleted",
+                "value": false
+            }
             this.filterQuery.filters['valueFilters'].push(obj);
+            this.filterQuery.filters['valueFilters'].push(obj1);
         } else if (this.selectedTabIndx == 7) {
             this.filterQuery.filters.valueFilters = [];
             if (this.filterApplied && this.fromDate && this.toDate) {

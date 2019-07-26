@@ -553,11 +553,12 @@ export class AthleteDetailComponent {
             "isDeactivaeReq": false,
             "adminNotes": athleteDetail.adminNotes,
             "quickReason": "Cost",
-            "deactivateReason": "I would like to take a break",
+            "deactivateReason": athleteDetail.deactivationReason,
             // Temporary
             "filledAASCFParticipantWaiverForm": athleteDetail.filledAASCFParticipantWaiverForm,
             "filledAthleteMembershipForm": athleteDetail.filledAthleteMembershipForm,
-            "allergyPics": athleteDetail.illness ? athleteDetail.illness.pics : []
+            "allergyPics": athleteDetail.illness ? athleteDetail.illness.pics : [],
+            "isActive": athleteDetail.isActive
         };
 
         setTimeout(() => {
@@ -606,7 +607,7 @@ export class AthleteDetailComponent {
             this.selectedTabIndx = 1;
         }
 
-        this.athleteDetail.deactivateReason = this.athleteDetail.quickReason + " - " + this.athleteDetail.deactivateReason;
+        this.athleteDetail.deactivateReason = this.athleteDetail.deactivateReason;
         console.log(this.param)
         // if( this.param.status == 'unapproved'){
         //     this.athleteDetail.isRegisterd = false;
@@ -1040,6 +1041,42 @@ export class AthleteDetailComponent {
         }
         this.logAmplitudeEvent('ADMIN_ATHLET_REJECT');
         this.SettingService.approveorreject(req).subscribe(
+            data => {
+                this.listLoader = false;
+                this.ErrorshowService.showRespMesg(data);
+                this.backFun();
+            },
+            err => {
+                this.listLoader = false;
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+            });
+    }
+
+    respondToDeactivationRequest(activate) {
+        var request = {
+            isActive: activate,
+            userId: this.param.athleteId
+        }
+        this.listLoader = true;
+        this.SettingService.respondToDeactivationRequest(request).subscribe(
+            data => {
+                this.listLoader = false;
+                this.ErrorshowService.showRespMesg(data);
+                this.backFun();
+            },
+            err => {
+                this.listLoader = false;
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+            });
+    }
+
+    activateDeactivate(activate) {
+        var request = {
+            isActive: activate,
+            userId: this.param.athleteId
+        }
+        this.listLoader = true;
+        this.SettingService.activateDeactivateUser(request).subscribe(
             data => {
                 this.listLoader = false;
                 this.ErrorshowService.showRespMesg(data);
