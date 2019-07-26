@@ -574,6 +574,64 @@ export class StaffDetailComponent {
         this.onChangeValue();
     }
 
+    async updatePrefClass() {        
+        return new Promise((resolve, reject) => {
+            try {
+                if ((this.classesToAdd && this.classesToAdd.length>0) || (this.classesToDelete && this.classesToDelete.length>0)) {
+                    let reqObj = {
+                        type: 'prefClassIds',
+                        userId: this.staffDetail._id,
+                        prefClassIds: _.pluck(this.staffDetail.prefClasses, '_id')
+                    }
+
+                    this.AthleteService.updatePrefTeamOrClass(reqObj)
+                    .subscribe(res => {
+                        resolve(true)
+                    }, err => {
+                        let errorBody = JSON.parse(err._body);
+                        this.ErrorshowService.showRespMesg(errorBody);
+                        this.listLoader = false;
+                        reject(err)
+                    })
+                } else {
+                    resolve()
+                }
+            } catch (err) {
+                this.listLoader = false;
+                reject(err)
+            }
+        });
+    }
+
+    async updatePrefTeam() {
+        return new Promise((resolve, reject) => {
+            try {
+                if ((this.teamsToAdd && this.teamsToAdd.length>0) || (this.teamsToDelete && this.teamsToDelete.length>0)) {
+                    let reqObj = {
+                        type: 'prefTeamIds',
+                        userId: this.staffDetail._id,
+                        prefTeamIds: _.pluck(this.staffDetail.prefTeams, '_id')
+                    }
+
+                    this.AthleteService.updatePrefTeamOrClass(reqObj)
+                    .subscribe(res => {
+                        resolve(true)
+                    }, err => {
+                        let errorBody = JSON.parse(err._body);
+                        this.ErrorshowService.showRespMesg(errorBody);
+                        this.listLoader = false;
+                        reject(err)
+                    })
+                } else {
+                    resolve()
+                }
+            } catch (err) {
+                this.listLoader = false;
+                reject(err)
+            }
+        });
+    }
+
     async upadateBasicInfo(e, athlete) {
         console.log('this.dte_dob', this.dte_dob.jsdate);
 
@@ -1004,7 +1062,7 @@ export class StaffDetailComponent {
             });
     }
 
-    changeStatusTrue(event) {
+    async changeStatusTrue(event) {
         this.listLoader = true;
         console.log('event', event);
         let req = {
@@ -1012,14 +1070,17 @@ export class StaffDetailComponent {
             "isApprove": true
         }
         this.logAmplitudeEvent('ADMIN_STAFF_APPROVE');
-        this.SettingService.approveorreject(req).subscribe(
-            data => {
-                this.addOrRemoveCoachFromTeamsOrClassesAfterApproval(data)
-            },
-            err => {
+        await this.updatePrefClass();
+        await this.updatePrefTeam();
+        // this.SettingService.approveorreject(req).subscribe(
+        //     data => {
+        //         //this.addOrRemoveCoachFromTeamsOrClassesAfterApproval(data)
                 this.listLoader = false;
-                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
-            });
+        //     },
+        //     err => {
+        //         this.listLoader = false;
+        //         this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+        //     });
     }
     changeStatusFalse(event) {
         this.listLoader = true;
