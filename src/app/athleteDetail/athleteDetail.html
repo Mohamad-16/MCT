@@ -503,7 +503,7 @@
                                 </div>
                             </div>
                             <div class="row mlr0 "
-                                *ngIf="tabListArr[selectedTabIndx] == 'Upcoming Events' && athleteDetail.isRegisterd">
+                                *ngIf="tabListArr[selectedTabIndx] == 'Upcoming Events' || tabListArr[selectedTabIndx] == 'Casual Classes' && athleteDetail.isRegisterd">
                                 <div class="col-md-6 plr0">
                                     <div class="row mlr0">
                                         <div class="col-md-4">
@@ -539,7 +539,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-md-3" *ngIf="tabListArr[selectedTabIndx] != 'Casual Classes'">
                                     <div class="row">
                                         <div class="col-md-12">
                                             <div class="form-group">
@@ -757,8 +757,12 @@
                                     </ng-template>
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
                                         *ngIf="list?.key == 'action'">
-                                        <div>
+                                        <div *ngIf="selectedTabIndx == 5">
                                             <button (click)="viewMore(row)" class="view_more_btn">View request</button>
+                                        </div>
+                                        <div *ngIf="selectedTabIndx == 7">
+                                            <button (click)="viewBookingDetail(row)" class="view_more_btn">View
+                                                Detail</button>
                                         </div>
                                     </ng-template>
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
@@ -788,7 +792,7 @@
 
         <approveReject_absenceReq_c (emitfun)="refresh()">
         </approveReject_absenceReq_c>
-
+        <casualClassBooking></casualClassBooking>
         <!--<newfamily (emitfun)="updateContact($event , res)" [clist]="athleteDetail.contacts"></newfamily>-->
 
 

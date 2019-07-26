@@ -70,5 +70,9 @@ export class AthleteService {
         return this.http.put(respData.url, obj, { headers: respData.headers }).map(res => res.json())
     }
 
+    getCasualClassBookingList(reqObj) {
+        var respData = CommonService.authReq('api/calendar/casual_class/booking/list');
+        return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
+    }
 
 }

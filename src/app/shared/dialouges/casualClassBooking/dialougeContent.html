@@ -17,11 +17,14 @@
         <div class="col-md-12">
             <div class="row">
                 <div class="col-md-12">
-                    <div class="row" *ngIf="rowData.className">
+                    <div class="row">
                         <div class="col-md-12 form-group">
                             <!-- <label class="control-label col-sm-2">Name:</label> -->
-                            <label class="control-label font-16 clr-primary">{{rowData.className}}
+                            <label *ngIf="rowData.className"
+                                class="control-label font-16 clr-primary">{{rowData.className}}
                                 ({{rowData.classType}})</label>
+                            <label *ngIf="!rowData.className" class="control-label font-16 clr-primary">Getting
+                                Details...</label>
                         </div>
                     </div>
 
@@ -64,7 +67,7 @@
                                     <label class="">Booking Time :&nbsp;</label>
                                 </div>
                                 <div class="col-md-6 nopadding">
-                                    <label class="control-label">10 AM</label>
+                                    <label class="control-label">{{rowData.classTime}}</label>
                                 </div>
                             </div>
                         </div>

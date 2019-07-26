@@ -251,6 +251,11 @@ export class AthleteComponent {
 
         this.fetch((res) => {
             let data = res.data;
+            if (this.selectedTabIndx == 5) {
+                data = data.filter((data) => {
+                    return moment(data.bookingDate).isSameOrAfter(moment())
+                })
+            }
             for (let i = 0; i < data.length; i++) {
                 if (data[i]) {
                     data[i]['setindex'] = i + this.filterQuery.pagination.index + 1;
@@ -271,6 +276,7 @@ export class AthleteComponent {
                         data[i]['className'] = event.tittle
                         data[i]['classType'] = event.subType.length > 0 ? event.subType[0].name : ""
                         data[i]['classDate'] = moment(data[i].bookingDate).format("DD MMM YYYY")
+                        data[i]['classTime'] = event.timeFrom
                     }
                 }
             };
@@ -760,10 +766,7 @@ export class AthleteComponent {
                 "sort": [
                     "-createdAt"
                 ],
-                "pagination": {
-                    "page": 0,
-                    "limit": 0
-                }
+                "pagination": this.filterQuery.pagination
             }
         }
 
