@@ -725,7 +725,10 @@ export class AthleteDetailComponent {
             if (this.selectedTabIndx == 1) {
                 this.alreadySelectedTeam = this.rows;
             }
-            if (this.selectedTabIndx == 4) {
+            if (this.selectedTabIndx == 2) {
+                this.alreadySelectedClass = this.rows;
+            }
+            if (this.selectedTabIndx == 4 && !this.athleteDetail.isRegisterd) {
                 this.alreadySelectedClass = this.rows;
             }
             console.log('this.alreadySelectedClass',  this.alreadySelectedClass);
