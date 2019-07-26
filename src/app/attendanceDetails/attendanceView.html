@@ -26,9 +26,14 @@
                         Coach
                     </ng-template>
                 </md-tab>
+                <md-tab *ngIf="eventData.isCasual">
+                    <ng-template md-tab-label>
+                        Casual Athletes
+                    </ng-template>
+                </md-tab>
             </md-tab-group>
             <div *ngIf="eventData.type[0].name != 'Social Event'" class="col-md-12 attendance-view-date-container">
-                <div *ngIf="eventData.type[0].name != 'Social Event'" class="row col-md-4 col-md-offset-4 btn-pro">
+                <div *ngIf="selectedTabIndx != 2" class="row col-md-4 col-md-offset-4 btn-pro">
                     <button *ngIf="!leftIcon" class="glyphicon glyphicon-chevron-left btn-arrow" (click)="viewData(-7)"
                         [disabled]="leftIcon"></button>
                     <span>&nbsp;&nbsp;
@@ -37,11 +42,20 @@
                     <button *ngIf="!rightIcon" class="glyphicon glyphicon-chevron-right btn-arrow" (click)="viewData(7)"
                         [disabled]="rightIcon"></button>
                 </div>
-                <div *ngIf="eventData.type[0].name != 'Social Event'" class="row col-md-2 btn-pro">
+                <div *ngIf="selectedTabIndx == 2" class="row col-md-4 col-md-offset-4 btn-pro">
+                    <div class="dtePickAndIcon" style="text-align: center">
+                        <material-datepicker (onSelect)="getBookingsForDate()" [placeholder]="''" [(date)]="bookingDate"
+                            [accentColor]="'#9999ff'" [dateFormat]="'DD-MM-YYYY'" [rangeStart]='rangeStart'
+                            [rangeEnd]='rangeEnd'>
+                        </material-datepicker>
+                        <!--<span class="miconcalender1 datePickerIcon"></span>-->
+                    </div>
+                </div>
+                <div *ngIf="!eventData.isCasual" class="row col-md-2 btn-pro">
                     <button class="brdr-black-1 brdr-rds-8 font-13 primaryBg clr-fff pull-left"
                         (click)="goToToday()">TODAY</button>
                 </div>
-                <div class="row col-md-2 btn-pro">
+                <div class="row col-md-2 btn-pro" *ngIf="!eventData.isCasual">
                     <exportBtn [selectedRecords]="currentUsers" [menu]="'attendance'" [columns]="columns"
                         [header]="header">
                         <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 mar-7 pull-right">Export</button>
@@ -77,7 +91,7 @@
                                     <img src="../../assets/cheerTribeImages/notApproved.png"
                                         *ngIf="row[list.key]== 'Absent (Unapproved)'">
                                     <img src="../../assets/cheerTribeImages/inactive1.png"
-                                        *ngIf="row[list.key] == 'No' || row[list.key] == 'Absent (Approved)' || row[list.key] == 'Absent (Partially Approved)'">
+                                        *ngIf="row[list.key] == 'No' || row[list.key] == 'Not Attending' || row[list.key] == 'Absent (Approved)' || row[list.key] == 'Absent (Partially Approved)'">
                                     <img src="../../assets/cheerTribeImages/statusMaybe.png"
                                         *ngIf="row[list.key] == 'Maybe' || row[list.key] == 'Attendance Not Marked'">
                                 </span>

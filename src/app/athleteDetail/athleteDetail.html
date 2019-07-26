@@ -34,7 +34,16 @@
                 <div class="col-md-8 plr0 right-panel">
                     <ul class="li-inline plr0 mb0 pull-right">
                         <li *ngIf="athleteDetail.isDeactivaeReq">
-                            <button class="btn-deActivation font-13 ">Deactivation Request</button>
+                            <confirmDelete (emitFun)="respondToDeactivationRequest(false)" [arrIndex]="cIndex+1"
+                                *ngIf="!isNewDoc">
+                                <button class="btn-deActivation font-13 ">Deactivate</button>
+                            </confirmDelete>
+                        </li>
+                        <li *ngIf="athleteDetail.isDeactivaeReq">
+                            <confirmDelete (emitFun)="respondToDeactivationRequest(true)" [arrIndex]="cIndex+1"
+                                *ngIf="!isNewDoc">
+                                <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Reject</button>
+                            </confirmDelete>
                         </li>
                         <!-- <li class="resetPass cursorPt">
                             <confirmDelete (emitFun)="resetPass()"
@@ -61,13 +70,25 @@
                                 <button class="btn-gen font-13">Generate</button>
                             </generateBtn>
                         </li> -->
-                        <li *ngIf="athleteDetail.isRegisterd">
+                        <!-- <li *ngIf="athleteDetail.isRegisterd">
                             <button class="btn-cancel font-13 clr-000">Cancel</button>
-                        </li>
-                        <li *ngIf="athleteDetail.isRegisterd">
+                        </li> -->
+                        <li
+                            *ngIf="athleteDetail.isRegisterd && !athleteDetail.isDeactivaeReq && athleteDetail.isActive">
                             <confirmDelete (emitFun)="upadateBasicInfo($event, athleteDetail)" [arrIndex]="cIndex+1"
                                 *ngIf="!isNewDoc">
                                 <button class="btn-approve font-13">Save</button>
+                            </confirmDelete>
+                        </li>
+                        <li *ngIf="athleteDetail.isRegisterd && athleteDetail.isActive">
+                            <confirmDelete (emitFun)="activateDeactivate(false)" [arrIndex]="cIndex+1"
+                                *ngIf="!isNewDoc">
+                                <button class="btn-deActivation font-13 ">Deactivate</button>
+                            </confirmDelete>
+                        </li>
+                        <li *ngIf="athleteDetail.isRegisterd && !athleteDetail.isActive">
+                            <confirmDelete (emitFun)="activateDeactivate(true)" [arrIndex]="cIndex+1" *ngIf="!isNewDoc">
+                                <button class="btn-approve font-13">Activate</button>
                             </confirmDelete>
                         </li>
                     </ul>
@@ -503,7 +524,7 @@
                                 </div>
                             </div>
                             <div class="row mlr0 "
-                                *ngIf="tabListArr[selectedTabIndx] == 'Upcoming Events' && athleteDetail.isRegisterd">
+                                *ngIf="tabListArr[selectedTabIndx] == 'Upcoming Events' || tabListArr[selectedTabIndx] == 'Casual Classes' && athleteDetail.isRegisterd">
                                 <div class="col-md-6 plr0">
                                     <div class="row mlr0">
                                         <div class="col-md-4">
@@ -539,7 +560,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-md-3" *ngIf="tabListArr[selectedTabIndx] != 'Casual Classes'">
                                     <div class="row">
                                         <div class="col-md-12">
                                             <div class="form-group">
@@ -757,8 +778,12 @@
                                     </ng-template>
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
                                         *ngIf="list?.key == 'action'">
-                                        <div>
+                                        <div *ngIf="selectedTabIndx == 5">
                                             <button (click)="viewMore(row)" class="view_more_btn">View request</button>
+                                        </div>
+                                        <div *ngIf="selectedTabIndx == 7">
+                                            <button (click)="viewBookingDetail(row)" class="view_more_btn">View
+                                                Detail</button>
                                         </div>
                                     </ng-template>
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
@@ -788,7 +813,7 @@
 
         <approveReject_absenceReq_c (emitfun)="refresh()">
         </approveReject_absenceReq_c>
-
+        <casualClassBooking></casualClassBooking>
         <!--<newfamily (emitfun)="updateContact($event , res)" [clist]="athleteDetail.contacts"></newfamily>-->
 
 

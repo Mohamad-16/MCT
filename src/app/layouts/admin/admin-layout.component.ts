@@ -21,6 +21,7 @@ import * as moment from "moment"
 import 'rxjs/add/observable/interval';
 import { Observable } from 'rxjs';
 import { AbsenceReqModel, ApprovRejComponent } from "../../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
+import { CasualClassBookingModel, CasualClassBookingComponent } from "../../shared/dialouges/casualClassBooking/casualClassBookingDialogue";
 
 @Component({
   selector: 'app-layout',
@@ -71,6 +72,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   };
   teamListLoading: boolean;
   @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
+  @ViewChild(CasualClassBookingModel) casualClassBookingModel: CasualClassBookingModel;
   notificationSubscription: Subscription
 
   constructor(private TeamService: TeamService, private modalService: BsModalService, private router: Router, public menuItems: MenuItems, public location: Location, public translate: TranslateService,
@@ -304,8 +306,8 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
       case "ABS_REQ": {
         console.log("Absent request notification")
         if (notification.data.abId) {
-          var data = { getAbsenceRequest: notification.data.abId }
-          this.absenceReqModel.openExportModel('coah', data);
+          var absenceRequestdata = { getAbsenceRequest: notification.data.abId }
+          this.absenceReqModel.openExportModel('coah', absenceRequestdata);
         }
         break
       }
@@ -321,6 +323,14 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
         console.log("Injury report notification")
         if (notification.data.injId) {
           this.router.navigate(['/injuryReport/athlete/' + notification.data.injId]);
+        }
+        break
+      }
+      case "CASUALCLASS": {
+        console.log("Casual class notification")
+        if (notification.data.bookingId) {
+          var bookingData = { getBookingRequest: notification.data.bookingId }
+          this.casualClassBookingModel.openExportModel(bookingData);
         }
         break
       }

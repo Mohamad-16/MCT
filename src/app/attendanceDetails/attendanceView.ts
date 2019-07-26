@@ -35,17 +35,86 @@ export class AttendanceView implements OnInit {
     eventData: any;
     eventStartDate: moment.Moment;
     eventEndDate: moment.Moment;
+    casualAthletes: UserAttendance[];
     athletes: UserAttendance[];
     coaches: UserAttendance[];
     currentUsers: UserAttendance[];
     columns: any[];
     header: string;
     @ViewChild(NgxDatatableModule) datatable;
+    bookingDate: any;
+    rangeEnd: Date;
+    rangeStart: Date;
 
     constructor(private location: Location,
         private SettingService: SettingService,
         public ErrorshowService: ErrorshowService) {
     }
+
+    casualAthletesColumnList = [
+        {
+            label: '#',
+            key: 'setindex',
+        },
+        {
+            label: 'Name',
+            key: 'name',
+            width: 450
+        },
+        {
+            label: 'Attendance',
+            key: 'key1'
+        }
+    ]
+
+    socialEventColumnList = [
+        {
+            label: '#',
+            key: 'setindex',
+        },
+        {
+            label: 'Name',
+            key: 'name',
+            width: 450
+        },
+        {
+            label: 'Response',
+            key: 'key1'
+        }
+    ]
+
+    fullColumnList = [
+        {
+            label: '#',
+            key: 'setindex',
+        },
+        {
+            label: 'Name',
+            key: 'name',
+            width: 450
+        },
+        {
+            key: 'key1'
+        },
+        {
+            key: 'key2'
+        },
+        {
+            key: 'key3'
+        },
+        {
+            key: 'key4'
+        },
+        {
+            key: 'key5'
+        },
+        {
+            key: 'key6'
+        },
+        {
+            key: 'key7'
+        }
+    ]
 
     ngOnInit() {
 
@@ -55,59 +124,16 @@ export class AttendanceView implements OnInit {
 
         }, 1000)
 
-        this.globalColumnList = [
-            {
-                label: '#',
-                key: 'setindex',
-            },
-            {
-                label: 'Name',
-                key: 'name',
-                width: 450
-            },
-            {
-                key: 'key1'
-            },
-            {
-                key: 'key2'
-            },
-            {
-                key: 'key3'
-            },
-            {
-                key: 'key4'
-            },
-            {
-                key: 'key5'
-            },
-            {
-                key: 'key6'
-            },
-            {
-                key: 'key7'
-            }
-        ]
-
         this.athletes = []
         this.coaches = []
         this.eventData = JSON.parse(localStorage.getItem('currentEventData'));
         if (this.eventData.type[0].name == "Social Event") {
-            this.globalColumnList = [
-                {
-                    label: '#',
-                    key: 'setindex',
-                },
-                {
-                    label: 'Name',
-                    key: 'name',
-                    width: 450
-                },
-                {
-                    label: 'Response',
-                    key: 'key1'
-                }
-            ]
+            this.globalColumnList = this.socialEventColumnList
         }
+        else {
+            this.globalColumnList = this.fullColumnList
+        }
+
         this.eventData.activeDays = this.eventData.activeDates.map((data) => { return moment(data).format("DD-MM-YYYY") })
         this.eventData.athletes.forEach(athlete => {
             var user = new UserAttendance()
@@ -133,7 +159,10 @@ export class AttendanceView implements OnInit {
                 this.eventEndDate = moment(dateRange.to)
             }
         });
-
+        var oneMonthBefore = new Date(this.eventData.dates[0].from)
+        oneMonthBefore.setMonth(oneMonthBefore.getMonth() - 1);
+        this.rangeStart = oneMonthBefore
+        this.rangeEnd = new Date(this.eventData.dates[0].to)
 
         this.onChangeTab();
 
@@ -142,15 +171,20 @@ export class AttendanceView implements OnInit {
       This function get data form Json files
       and set the footer page last number(show) of the in data
      */
-    getInitialData(cb) {
+    async getInitialData(cb) {
         var data: any
         if (this.selectedTabIndx == 0) {
             cb(this.athletes)
             data = this.athletes
         }
-        else {
+        else if (this.selectedTabIndx == 1) {
             cb(this.coaches)
             data = this.coaches
+        }
+        else {
+            this.bookingDate = this.eventStartDate.toDate()
+            cb(await this.getBookingsForDate())
+            data = this.casualAthletes
         }
 
         if (data.length > 10) {
@@ -159,6 +193,72 @@ export class AttendanceView implements OnInit {
             this.rowsNumber = data.length;
         }
     }
+
+    getBookingsForDate() {
+        var request = {
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": [
+                    {
+                        "key": "event._id",
+                        "value": this.eventData._id
+                    },
+                    {
+                        "key": "bookingDate",
+                        "value": moment(this.bookingDate).format("YYYY-MM-DD")
+                    },
+                    {
+                        "key": "isApproved",
+                        "value": true
+                    }
+                ],
+                "rangeFilter": [
+
+                ]
+            },
+            "sort": [
+                "+createdAt"
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 0
+            }
+        }
+
+        return new Promise((resolve, reject) => {
+            try {
+                this.editLoader = true
+                this.SettingService.getCasualClassBookingList(request).subscribe(
+                    data => {
+                        this.casualAthletes = []
+                        var i = 1;
+                        data.result.data.forEach(bookingData => {
+                            let athlete = bookingData.userId[0]
+                            var user = new UserAttendance()
+                            user['setindex'] = i
+                            user.id = athlete._id
+                            user.name = athlete.firstName + " " + athlete.lastName
+                            user.key1 = bookingData.isPresent ? (bookingData.isPresent ? "Present" : "Absent") :
+                                (moment(bookingData.bookingDate).isBefore(moment()) ? "Attendance Not Marked" : (bookingData.isAttending ? "Attendance Not Marked" : "Not Attending"))
+                            this.casualAthletes.push(user)
+                        });
+                        this.rows = this.casualAthletes
+                        resolve(this.casualAthletes);
+                        this.editLoader = false;
+                    },
+                    err => {
+                        let showerror = JSON.parse(err._body);
+                        this.ErrorshowService.Showerror(showerror);
+                        this.editLoader = false;
+                    }
+                )
+            }
+            catch (e) {
+                console.log("Absence Request Error : " + e);
+            }
+        });
+    }
+
     onChangeTab(): void {
         this.selected = [];
         this.openRightContainer = false;
@@ -175,17 +275,24 @@ export class AttendanceView implements OnInit {
                 this.rows.push(obj);
                 i++;
             }
-            // if (this.eventData.type[0].name == "Social Event") {
-
-            // }
-            // else {
-            if (moment().isBetween(this.eventStartDate, this.eventEndDate)) {
-                this.goToToday()
-            }
-            else {
+            if (this.eventData.type[0].name == "Social Event" || this.selectedTabIndx == 2) {
+                if (this.selectedTabIndx == 2) {
+                    this.globalColumnList = this.casualAthletesColumnList
+                }
+                else {
+                    this.globalColumnList = this.socialEventColumnList
+                }
                 this.viewData(0);
             }
-            // }
+            else {
+                this.globalColumnList = this.fullColumnList
+                if (moment().isBetween(this.eventStartDate, this.eventEndDate)) {
+                    this.goToToday()
+                }
+                else {
+                    this.viewData(0);
+                }
+            }
             this.totalCount = this.rows.length;
 
         });
@@ -247,7 +354,7 @@ export class AttendanceView implements OnInit {
     viewData(viewNumber: number): void {
         this.viewValue = this.viewValue + viewNumber;
 
-        if (this.eventData.type[0].name != "Social Event") {
+        if (this.eventData.type[0].name != "Social Event" && this.selectedTabIndx != 2) {
             if (viewNumber >= 0) {
                 this.firstDate = this.eventStartDate.clone().add(this.viewValue, 'days')
             }
@@ -282,6 +389,9 @@ export class AttendanceView implements OnInit {
 
             this.resetAttendanceDetails()
             this.getAttendanceDetails()
+        }
+        else if (this.selectedTabIndx == 2) {
+
         }
         else {
             this.processRSVPData()
