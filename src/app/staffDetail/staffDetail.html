@@ -35,7 +35,16 @@
                 <div class="col-md-8 plr0 right-panel">
                     <ul class="li-inline plr0 mb0 pull-right">
                         <li *ngIf="staffDetail.isDeactivaeReq">
-                            <button class="btn-deActivation font-13 ">Deactivation Request</button>
+                            <confirmDelete (emitFun)="respondToDeactivationRequest(false)" [arrIndex]="cIndex+1"
+                                *ngIf="!isNewDoc">
+                                <button class="btn-deActivation font-13 ">Deactivate</button>
+                            </confirmDelete>
+                        </li>
+                        <li *ngIf="staffDetail.isDeactivaeReq">
+                            <confirmDelete (emitFun)="respondToDeactivationRequest(true)" [arrIndex]="cIndex+1"
+                                *ngIf="!isNewDoc">
+                                <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Reject</button>
+                            </confirmDelete>
                         </li>
                         <!-- <li class="resetPass cursorPt">
                             <confirmDelete (emitFun)="resetPass()">
@@ -58,13 +67,24 @@
                                 <button class="btn-gen font-13">Generate</button>
                             </generateBtn>
                         </li> -->
-                        <li *ngIf="staffDetail.isRegisterd">
+                        <!-- <li *ngIf="staffDetail.isRegisterd">
                             <button class="btn-cancel font-13 clr-000">Cancel</button>
-                        </li>
-                        <li *ngIf="staffDetail.isRegisterd">
+                        </li> -->
+                        <li *ngIf="staffDetail.isRegisterd && !staffDetail.isDeactivaeReq">
                             <confirmDelete (emitFun)="upadateBasicInfo($event, staffDetail)" [arrIndex]="cIndex+1"
                                 *ngIf="!isNewDoc">
                                 <button class="btn-approve font-13">Save</button>
+                            </confirmDelete>
+                        </li>
+                        <li *ngIf="staffDetail.isRegisterd && staffDetail.isActive">
+                            <confirmDelete (emitFun)="activateDeactivate(false)" [arrIndex]="cIndex+1"
+                                *ngIf="!isNewDoc">
+                                <button class="btn-deActivation font-13 ">Deactivate</button>
+                            </confirmDelete>
+                        </li>
+                        <li *ngIf="staffDetail.isRegisterd && !staffDetail.isActive">
+                            <confirmDelete (emitFun)="activateDeactivate(true)" [arrIndex]="cIndex+1" *ngIf="!isNewDoc">
+                                <button class="btn-approve font-13">Activate</button>
                             </confirmDelete>
                         </li>
                     </ul>

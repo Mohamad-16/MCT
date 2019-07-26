@@ -481,7 +481,7 @@ export class StaffDetailComponent {
             "illness": staffDet.illness ? staffDet.illness.illness : "",
             "injuries": staffDet.injuries,
             "isDeactivaeReq": false,
-            "deactivateReason": "I would like to take a break",
+            "deactivateReason": staffDet.deactivationReason,
             "isVerified": staffDet.isRegisterd,
             "WCCImageIds": staffDet.WCCImageIds,
             "WCCExpDate": staffDet.WCCExpDate,
@@ -496,7 +496,8 @@ export class StaffDetailComponent {
             "levelBuilding": staffDet.prefUSAFLevelBuildingSkills,
             "levelTumbling": staffDet.prefUSAFLevelTumbling,
             "adminNotes": staffDet.adminNotes,
-            "contractFile": staffDet.coachCotract
+            "contractFile": staffDet.coachCotract,
+            "isActive": staffDet.isActive
         };
 
         setTimeout(() => {
@@ -966,6 +967,42 @@ export class StaffDetailComponent {
         }
 
     };
+
+    respondToDeactivationRequest(activate) {
+        var request = {
+            isActive: activate,
+            userId: this.staffDetail._id
+        }
+        this.listLoader = true;
+        this.SettingService.respondToDeactivationRequest(request).subscribe(
+            data => {
+                this.listLoader = false;
+                this.ErrorshowService.showRespMesg(data);
+                this.backFun();
+            },
+            err => {
+                this.listLoader = false;
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+            });
+    }
+
+    activateDeactivate(activate) {
+        var request = {
+            isActive: activate,
+            userId: this.param.athleteId
+        }
+        this.listLoader = true;
+        this.SettingService.activateDeactivateUser(request).subscribe(
+            data => {
+                this.listLoader = false;
+                this.ErrorshowService.showRespMesg(data);
+                this.backFun();
+            },
+            err => {
+                this.listLoader = false;
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+            });
+    }
 
     changeStatusTrue(event) {
         this.listLoader = true;

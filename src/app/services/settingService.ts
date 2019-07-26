@@ -200,6 +200,16 @@ export class SettingService {
         var respData = CommonService.authReq('web/api/user/approve_or_reject');
         return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
     }
+    respondToDeactivationRequest(reqObj) {
+        var respData = CommonService.authReq('web/api/user/activate_deactivate');
+        return this.http.put(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
+    }
+
+    activateDeactivateUser(reqObj) {
+        var respData = CommonService.authReq('api/user/deactivation/approveOrReject');
+        return this.http.put(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
+    }
+
     getDashCountList(reqObj) {
         var respData = CommonService.authReq('web/api/dashboard/counts');
         return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
