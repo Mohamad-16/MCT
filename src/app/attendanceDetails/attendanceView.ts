@@ -238,8 +238,8 @@ export class AttendanceView implements OnInit {
                             user['setindex'] = i
                             user.id = athlete._id
                             user.name = athlete.firstName + " " + athlete.lastName
-                            user.key1 = bookingData.isPresent ? (bookingData.isPresent ? "Present" : "Absent") :
-                                (moment(bookingData.bookingDate).isBefore(moment()) ? "Attendance Not Marked" : (bookingData.isAttending ? "Attendance Not Marked" : "Not Attending"))
+                            user.key1 = bookingData.isPresent != null ? (bookingData.isPresent ? "Present" : (bookingData.isAttending ? "Absent (Absense Request Not Raised)" : "Absent (Absense Request Raised) | Reason : " + bookingData.absentReason)) :
+                                (moment(bookingData.bookingDate).isBefore(moment()) ? (bookingData.isAttending ? "Attendance Not Marked" : "Didn't Attend | Reason : " + bookingData.absentReason) : (bookingData.isAttending ? "Attendance Not Marked" : "Not Attending (Absense Request Raised) | Reason : " + bookingData.absentReason))
                             this.casualAthletes.push(user)
                         });
                         this.rows = this.casualAthletes
