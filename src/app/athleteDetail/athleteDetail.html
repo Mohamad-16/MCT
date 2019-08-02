@@ -428,8 +428,9 @@
                                     <button class="addBtn pull-right mtb13">+ New Family</button>
                                 </newfamily2>
                             </span>
-                            <newTeam [forAthletes]="true" *ngIf="tabListArr[selectedTabIndx] == 'Teams'"
-                                [alreadySelectedTeam]="rows" (emitfun)="addNewTeam($event, res)">
+                            <newTeam [dob]="athleteDetail.dob" [forAthletes]="true"
+                                *ngIf="tabListArr[selectedTabIndx] == 'Teams'" [alreadySelectedTeam]="rows"
+                                (emitfun)="addNewTeam($event, res)">
                                 <button class="addBtn pull-right mtb13">+ New Team</button>
                             </newTeam>
                             <newClass *ngIf="tabListArr[selectedTabIndx] == 'Upcoming Events'"

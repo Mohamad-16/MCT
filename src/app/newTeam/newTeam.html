@@ -62,7 +62,7 @@
                             <div class="form-group">
                                 <label>Minimum Age</label>
                                 <input type="text" [(ngModel)]="teamdata.minAthleteAge"
-                                    class="form-control dark_input width-100-px" />
+                                    class="form-control dark_input width-100-px" [disabled]="param.teamlId" />
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('minAge')!=null">{{errorMap.get('minAge')}}</span>
                             </div>
@@ -71,7 +71,7 @@
                             <div class="form-group">
                                 <label>Maximum Age</label>
                                 <input type="text" [(ngModel)]="teamdata.maxAthleteAge"
-                                    class="form-control dark_input width-100-px" />
+                                    class="form-control dark_input width-100-px" [disabled]="param.teamlId" />
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('maxAge')!=null">{{errorMap.get('maxAge')}}</span>
                             </div>
@@ -144,7 +144,8 @@
                 </md-tab-group>
             </div>
             <div class="row tab-header ptb6 plr10 bgf5f5f5">
-                <addAthlete *ngIf="selectedTabIndx == 0" [selectedAthletes]="athleteListArr"
+                <addAthlete *ngIf="selectedTabIndx == 0" [minAge]="teamdata.minAthleteAge"
+                    [maxAge]="teamdata.maxAthleteAge" [selectedAthletes]="athleteListArr"
                     [selectedLocation]="teamdata.location" (emitfun)="addNewAthlete($event,res)">
                     <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15">Add
                         Athlete</button>

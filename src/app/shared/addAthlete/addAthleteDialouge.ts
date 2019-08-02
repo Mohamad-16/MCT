@@ -1,6 +1,7 @@
 import { NgModule, Component, ViewChild, Output, ElementRef, Input, EventEmitter } from '@angular/core';
 import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
 import { MapService } from '../../services/errMapServices/errMapService';
+import { ErrorshowService } from '../../services/error_show.service';
 import { MESSAGES } from "../../services/messages/messages.services";
 import { REGEX } from "../../services/regx.service";
 import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
@@ -24,6 +25,8 @@ export class AddAthleteModel {
 
     @Input() myindex: any;
     @Input() selectedAthletes: any;
+    @Input() minAge: any;
+    @Input() maxAge: any;
     @Input() selectedLocation: any;
     config: MdDialogConfig = {
         disableClose: false,
@@ -50,7 +53,9 @@ export class AddAthleteModel {
         console.log('dtaa1', this.selectedAthletes, this.selectedLocation);
         this.config.data = {
             selectedAthletes: this.selectedAthletes,
-            selectedLocation: this.selectedLocation
+            selectedLocation: this.selectedLocation,
+            minAge: this.minAge,
+            maxAge: this.maxAge
         }
         this.dialogRef = this.dialog.open(AddAthleteModelDialoueComponet, this.config);
         if (this.myindex == 'new') {
@@ -108,13 +113,16 @@ export class AddAthleteModelDialoueComponet {
     selectedLocation: any;
     selectedAthletes: any = [];
     oldSelectedAthletes: any = [];
+    minAge: any
+    maxAge: any
     //******************************************
 
-    constructor(public dialogRef: MdDialogRef<AddAthleteModelDialoueComponet>, private _sanitizer: DomSanitizer,
+    constructor(public ErrorshowService: ErrorshowService, public dialogRef: MdDialogRef<AddAthleteModelDialoueComponet>, private _sanitizer: DomSanitizer,
         public snackBar: MdSnackBar, public SettingService: SettingService) {
 
         let parentData = this.dialogRef._containerInstance.dialogConfig.data;
-
+        this.minAge = parentData.minAge
+        this.maxAge = parentData.maxAge
         if (parentData.selectedLocation && Array.isArray(parentData.selectedLocation) && parentData.selectedLocation.length > 0) {
             this.locationsFilter = [];
             this.addLocFilter = false;
@@ -233,13 +241,26 @@ export class AddAthleteModelDialoueComponet {
     }
 
     addAthlete() {
+
         if (this.tempData) {
-            this.data.push(this.tempData);
-            this.removeAutoCompleteSource(this.tempData['_id'].toString());
-            this.tempData = '';
-            this.autoCompSelectedval = '';
-            this.test = '';
-            this.getMoreRecords({ offset: this.currentPage });
+            var validAthlete = true
+            if (this.minAge != '' && this.minAge != 0 && this.maxAge != '' && this.maxAge != 0) {
+                if (!(this.tempData.age <= this.maxAge && this.tempData.age >= this.minAge)) {
+                    validAthlete = false
+                }
+            }
+
+            if (validAthlete) {
+                this.data.push(this.tempData);
+                this.removeAutoCompleteSource(this.tempData['_id'].toString());
+                this.tempData = '';
+                this.autoCompSelectedval = '';
+                this.test = '';
+                this.getMoreRecords({ offset: this.currentPage });
+            }
+            else {
+                this.ErrorshowService.showRespMesg({ statusMessage: "This athlete is not the correct age for this team. To add this athlete, please adjust the age limit of the team" })
+            }
         }
         else {
             this.snackBar.open(MESSAGES.msg["sele_athlete"], '', {

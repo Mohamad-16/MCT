@@ -828,6 +828,23 @@ export class NewTeamComponent {
         this.router.navigate(["/newEvent"]);
     }
 
+    validateAgeForAthletes(): boolean {
+        var validAthletes = true
+        this.athleteListArr.forEach(athlete => {
+            if (this.teamdata.minAthleteAge != '' && this.teamdata.minAthleteAge != 0 && this.teamdata.maxAthleteAge != '' && this.teamdata.maxAthleteAge != 0) {
+                if (!(athlete.age <= this.teamdata.maxAthleteAge && athlete.age >= this.teamdata.minAthleteAge)) {
+                    validAthletes = false
+                }
+            }
+        });
+
+        if (!validAthletes) {
+            this.ErrorshowService.showRespMesg({ statusMessage: "There are some athlete(s) not satisfying the age criteria, Remove them or adjust the age limit accordingly" })
+            return false
+        }
+        return true
+    }
+
     validateCapacityForAthletes() {
         if (this.teamdata.maxAthelte != '' && this.athleteListArr && +this.teamdata.maxAthelte < this.athleteListArr.length) {
             this.errorMap.put("maxAthelte", MESSAGES.msg["maxAthleteError"].replace("{numberOfAthletes}", this.athleteListArr.length));
@@ -884,7 +901,7 @@ export class NewTeamComponent {
             this.errorMap.put("maxAge", MESSAGES.msg["teamMaxAgeInvalid"]);
         }
 
-        if (this.errorMap.isEmpty()) {
+        if (this.errorMap.isEmpty() && this.validateAgeForAthletes()) {
             return true;
         } else {
             return false;

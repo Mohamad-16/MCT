@@ -31,7 +31,7 @@ export class RespMsgComponent implements OnInit {
   }
 
   closeModel() {
-    this.dialog.closeAll();
+    this.dialogRef.close();
   }
 
 }

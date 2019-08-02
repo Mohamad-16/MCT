@@ -2,6 +2,8 @@ import { NgModule, Component, ViewChild, Output, ElementRef, EventEmitter, Input
 import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
 import * as _ from 'underscore';
 import { TeamService } from '../../services/team.service';
+import { ErrorshowService } from '../../services/error_show.service';
+import * as moment from 'moment'
 
 @Component({
     selector: "newTeam",
@@ -25,6 +27,7 @@ export class NewTeamModel {
     };
 
     @Input() alreadySelectedTeam: any = [];
+    @Input() dob: any;
     @Input() selectedLocation: any;
     @Input() forAthletes: boolean
     @Output() emitfun = new EventEmitter()
@@ -43,7 +46,8 @@ export class NewTeamModel {
         this.config.data = {
             deafultTeams: this.alreadySelectedTeam,
             selectedLocation: this.selectedLocation,
-            forAthletes: this.forAthletes ? this.forAthletes : false
+            forAthletes: this.forAthletes ? this.forAthletes : false,
+            dob: this.dob
         }
         this.dialogRef = this.dialog.open(NewTeamModelDialoueComponet, this.config);
 
@@ -71,6 +75,7 @@ export class NewTeamModelDialoueComponet {
     teamLoader = false;
     teamListArr: any;
     selectedTeams: any;
+    dob: any;
     forAthletes: boolean = false
     @Input() deafultTeams: any;
     @Output() emitParent = new EventEmitter();
@@ -84,12 +89,13 @@ export class NewTeamModelDialoueComponet {
 
 
     constructor(public dialogRef: MdDialogRef<NewTeamModelDialoueComponet>,
-        private TeamService: TeamService) {
+        private TeamService: TeamService, public ErrorshowService: ErrorshowService) {
         let parentData = this.dialogRef._containerInstance.dialogConfig.data;
         console.log('parentData', parentData);
         console.log('location', parentData.selectedLocation);
         this.selectedTeams = parentData.deafultTeams
         this.selectedLocation = parentData.selectedLocation
+        this.dob = parentData.dob
         this.forAthletes = parentData.forAthletes
         if (this.selectedLocation) {
             this.addLocFilter = false
@@ -128,6 +134,26 @@ export class NewTeamModelDialoueComponet {
         this.TeamService.getTeamList(filter).subscribe(
             data => {
                 this.teamListArr = data.result.data;
+
+                if (this.dob) {
+                    var dob = moment(this.dob)
+                    var lastDayOfCurrent = moment().endOf('year')
+                    var ageAtTheEndOfCurrentYear = lastDayOfCurrent.diff(dob, 'year', false)
+                }
+
+                this.teamListArr.forEach(team => {
+                    var minAge = team.minAthleteAge
+                    var maxAge = team.maxAthleteAge
+
+                    if (this.dob) {
+                        if (minAge != 0 && maxAge != 0) {
+                            if (!(ageAtTheEndOfCurrentYear <= maxAge && ageAtTheEndOfCurrentYear >= minAge)) {
+                                team['ageLimitError'] = true
+                            }
+                        }
+                    }
+
+                });
                 this.formUiData()
                 this.teamLoader = false;
             }, err => {
@@ -135,6 +161,10 @@ export class NewTeamModelDialoueComponet {
             }
         )
 
+    }
+
+    selectInvalidTeam() {
+        this.ErrorshowService.showRespMesg({ statusMessage: "This athlete is not the correct age for this team. To add this athlete, please adjust the age limit of the team, or select a different team. " });
     }
 
     //form  data for checkbox
