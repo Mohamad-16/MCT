@@ -11,10 +11,10 @@
                 <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3">Back</button></confirmBack>
             <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3" (click)="eventCancel($event)"
                 *ngIf="!publish">Back</button>
-            <button *ngIf="param && eventData.publishFlag && !selectedTypeis"
+            <button *ngIf="param && eventData.publishFlag && !selectedTypeIsSocial"
                 class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3 pull-right"
                 (click)="gotoAttendanceView()">View Attendance</button>
-            <button *ngIf="param && eventData.publishFlag && selectedTypeis"
+            <button *ngIf="param && eventData.publishFlag && selectedTypeIsSocial"
                 class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3 pull-right"
                 (click)="gotoAttendanceView()">View RSVP</button>
         </div>
@@ -410,7 +410,7 @@
                                                 </div>
                                                 <div
                                                     class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">
-                                                    {{list.firstName}}
+                                                    {{list.firstName}} {{list.lastName}}
                                                 </div>
                                                 <div
                                                     class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb10 text-center width50px">
@@ -452,7 +452,7 @@
                                                 </div>
                                                 <div
                                                     class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">
-                                                    {{list.firstName}}
+                                                    {{list.firstName}} {{list.lastName}}
                                                 </div>
                                                 <div
                                                     class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb10 text-center width50px">

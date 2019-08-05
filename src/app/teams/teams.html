@@ -71,16 +71,16 @@
                             </ng-template>
                         </ngx-datatable-column>
                         <ngx-datatable-footer>
-                            <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize"
+                            <ng-template ngx-datatable-footer-template let-rowCount="totalCount" let-pageSize="pageSize"
                                 let-selectedCount="selectedCount" let-curPage="curPage" let-offset="offsetValue">
                                 <div style="padding-left: 10px;" flex space_between>
                                     <div flex>
                                         <div class="lh-30">
                                             <div *ngIf="selected.length == 0">
-                                                Showing {{rowsNumber * curPage}} of {{totalCount}}
+                                                Showing {{rowsNumber}} of {{totalCount}}
                                             </div>
                                             <div *ngIf="selected.length != 0">
-                                                {{selected.length}} Selected/ {{rowCount}} Total
+                                                {{selected.length}} Selected/ {{totalCount}} Total
                                             </div>
                                             <div>
                                             </div>
@@ -90,7 +90,7 @@
                                 <datatable-pager class="pr10px" [pagerLeftArrowIcon]="'fa fa-angle-left'"
                                     [pagerRightArrowIcon]="'fa fa-angle-right'"
                                     [pagerPreviousIcon]="'fa fa-step-backward'" [pagerNextIcon]="'fa fa-step-forward'"
-                                    [size]="pageSize" [count]="totalCount" [page]="curPage" [hidden]="false"
+                                    [size]="10" [count]="totalCount" [page]="curPage" [hidden]="false"
                                     (change)="myTable.onFooterPage($event);onActivate($event)" (page)="onChange($event)"
                                     (activate)="onActivate($event)" *ngIf="totalCount > 10">
                                 </datatable-pager>

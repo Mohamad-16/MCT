@@ -8,7 +8,7 @@
     </div>
     <div class="row mlr0 tab-container ">
         <md-tab-group (selectChange)="onExprtTabChange()" [(selectedIndex)]="selectedTabIndx"
-            *ngIf="menu != 'team' && menu != 'attendance'">
+            *ngIf="menu != 'team' && menu != 'attendance' && menu != 'staff' && menu != 'athlet'">
             <md-tab>
                 <ng-template md-tab-label *ngIf="menu == 'staff'">
                     Staff Details
@@ -22,14 +22,14 @@
                         <span>
                             <i class="fa fa-file-pdf-o font-35" aria-hidden="true"></i>
                         </span>
-                        <span class="font-15 mt20"> PDF</span>
+                        <span class="font-15 mt20 text-center"> PDF</span>
                     </div>
                     <div class="col-md-3 col-md-offset-1 downloadOptions" (click)="selectedOption = 2"
                         [ngClass]="selectedOption == 2 ? 'active' : ''">
                         <span>
                             <i class="fa fa-file-excel-o font-35" aria-hidden="true"></i>
                         </span>
-                        <span class="font-15 mt20"> Ms Excel</span>
+                        <span class="font-15 mt20 text-center"> MS Excel (.xls)</span>
 
                     </div>
                     <div class="col-md-3 col-md-offset-1 downloadOptions " (click)="selectedOption = 3"
@@ -37,8 +37,8 @@
                         <span>
                             <i class="fa fa-line-chart font-35" aria-hidden="true"></i>
                         </span>
-                        <span class="font-15 mt20">
-                            Numbers
+                        <span class="font-15 mt20 text-center">
+                            Numbers & MS Excel (.csv)
                         </span>
                     </div>
                 </div>
@@ -67,20 +67,21 @@
                 <button class="btn-myCheer-cancel ptb5 plr25 pull-right mr15" (click)="closeModel()">Cancel</button>
             </div>
         </div>
-        <div class="row pl40 pt75" *ngIf="menu == 'team' || menu == 'attendance'">
+        <div class="row pl40 pt75"
+            *ngIf="menu == 'team' || menu == 'attendance' || menu == 'staff' ||  menu == 'athlet'">
             <div class="col-md-3  downloadOptions" (click)="selectedOption = 1"
                 [ngClass]="selectedOption == 1 ? 'active' : ''">
                 <span>
                     <i class="fa fa-file-pdf-o font-35" aria-hidden="true"></i>
                 </span>
-                <span class="font-15 mt20"> PDF</span>
+                <span class="font-15 mt20 text-center"> PDF</span>
             </div>
             <div class="col-md-3 col-md-offset-1 downloadOptions" (click)="selectedOption = 2"
                 [ngClass]="selectedOption == 2 ? 'active' : ''">
                 <span>
                     <i class="fa fa-file-excel-o font-35" aria-hidden="true"></i>
                 </span>
-                <span class="font-15 mt20"> Ms Excel</span>
+                <span class="font-15 mt20 text-center"> MS Excel (.xls)</span>
 
             </div>
             <div class="col-md-3 col-md-offset-1 downloadOptions " (click)="selectedOption = 3"
@@ -88,8 +89,8 @@
                 <span>
                     <i class="fa fa-line-chart font-35" aria-hidden="true"></i>
                 </span>
-                <span class="font-15 mt20">
-                    Numbers
+                <span class="font-15 mt20 text-center">
+                    Numbers & MS Excel (.csv)
                 </span>
             </div>
         </div>

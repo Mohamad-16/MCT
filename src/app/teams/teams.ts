@@ -249,34 +249,58 @@ export class TeamComponent {
         this.selected.splice(0, this.selected.length);
         this.selected.push(...selected);
     }
+    // onActivate(event) {
+    //     this.rowsNumber = 0;
+    //     console.log('Activate Event', event);
+    //     console.log(event);
+    //     event.page = event.page + 1;
+    //     console.log(1, this.totalCount);
+    //     if (event.page == 1 && this.totalCount >= 10) {
+    //         this.rowsNumber = 10;
+    //         console.log(2);
+    //     } else if (event.page == 1 && this.totalCount < 10) {
+    //         console.log(3)
+    //         this.rowsNumber = this.totalCount;
+    //     } else {
+    //         console.log(4);
+    //         console.log((this.totalCount - ((event.page - 1) * 10)));
+    //         if ((this.totalCount - ((event.page - 1) * 10)) >= 10 || (this.totalCount - (event.page * 10)) >= 0) {
+    //             this.rowsNumber = 10 * (Number(event.page))
+    //         } else {
+    //             this.rowsNumber = (10 * (Number(event.page) - 1)) + this.totalCount % 10;
+    //         }
+
+    //         console.log(this.rowsNumber);
+    //     }
+
+    // }
+
     onActivate(event) {
-        this.rowsNumber = 0;
-        console.log('Activate Event', event);
-        console.log(event);
-        event.page = event.page + 1;
-        console.log(1, this.totalCount);
-        if (event.page == 1 && this.totalCount >= 10) {
-            this.rowsNumber = 10;
-            console.log(2);
-        } else if (event.page == 1 && this.totalCount < 10) {
-            console.log(3)
-            this.rowsNumber = this.totalCount;
-        } else {
-            console.log(4);
-            console.log((this.totalCount - ((event.page - 1) * 10)));
-            if ((this.totalCount - ((event.page - 1) * 10)) >= 10 || (this.totalCount - (event.page * 10)) >= 0) {
-                this.rowsNumber = 10 * (Number(event.page))
+
+        if (event.page) {
+
+            console.log('Activate Event', event);
+            this.rowsNumber = 0;
+            if (event.page == 1 && this.totalCount >= 10) {
+                this.rowsNumber = 10;
+            } else if (event.page == 1 && this.totalCount < 10) {
+                this.rowsNumber = this.totalCount;
             } else {
-                this.rowsNumber = (10 * (Number(event.page) - 1)) + this.totalCount % 10;
+                console.log((this.totalCount - ((event.page - 1) * 10)));
+                if ((this.totalCount - ((event.page - 1) * 10)) >= 10 || (this.totalCount - (event.page * 10)) >= 0) {
+                    this.rowsNumber = 10 * (Number(event.page))
+                } else {
+                    this.rowsNumber = (10 * (Number(event.page) - 1)) + this.totalCount % 10;
+                }
             }
 
-            console.log(this.rowsNumber);
+            console.log(this.totalCount, this.rowsNumber, event);
+            console.log('this.totalCount', this.totalCount);
         }
-
     }
 
     onpageChange(event) {
-        console.log('event', event);
+        console.log('onpageChange', event);
         this.curPage = event.page;
         //alert(this.curPage);
         let page = event.page - 1;

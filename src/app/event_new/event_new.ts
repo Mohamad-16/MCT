@@ -558,7 +558,7 @@ export class Event_newComponent {
             return true;
         }
     }
-    checkFloor(list) {        
+    checkFloor(list) {
         let indx = _.indexOf(this.floorIds, list.id);
         if (indx != -1) {
             return false;
@@ -1067,17 +1067,17 @@ export class Event_newComponent {
 
             // if it is an edit
             if (this.param) {
-                let oldFloorIds = _.pluck(this.APIEventData.floors,  '_id');
+                let oldFloorIds = _.pluck(this.APIEventData.floors, '_id');
                 let updateFloor;
-                console.log(this.APIEventData.floors, this.floorIds,  _.difference(oldFloorIds, this.floorIds));
-                
-                if (_.difference(oldFloorIds, this.floorIds).length>0 || _.difference(this.floorIds, oldFloorIds).length>0) {
+                console.log(this.APIEventData.floors, this.floorIds, _.difference(oldFloorIds, this.floorIds));
+
+                if (_.difference(oldFloorIds, this.floorIds).length > 0 || _.difference(this.floorIds, oldFloorIds).length > 0) {
                     updateFloor = {
                         floors: this.floorIds,
                         eventId: this.eventData.eventId
                     }
-                }                
-                 
+                }
+
                 reqObj['eventId'] = this.eventData.eventId;
                 this.updateEvent(reqObj, newAddteam, newAddcoach, newAddathlet, updateFloor)
             }
@@ -1275,7 +1275,7 @@ export class Event_newComponent {
         });
     }
 
-    async updateEvent(reqObj, newAddteam, newAddcoach, newAddathlet,  newFloor) {
+    async updateEvent(reqObj, newAddteam, newAddcoach, newAddathlet, newFloor) {
 
         var promises = []
         if (newAddteam.length != 0 || this.tempRemoveteam.length != 0) {
@@ -1313,9 +1313,13 @@ export class Event_newComponent {
             "daysOfWeek": this.daysWeek,
             "timeFrom": moment(this.timeFrom, "HH:mm").format("hh:mm A"),
             "timeTo": moment(this.timeTo, "HH:mm").format("hh:mm A"),
-            "dates": this.eventData.dateInfo.dates,
         }
-        promises.push(this.updateDate(dateObj))
+        this.formatDates(this.eventData.dateInfo.dates, (err, res) => {
+            if (!err) {
+                dateObj['dates'] = res;
+                promises.push(this.updateDate(dateObj))
+            }
+        })
 
         if (newFloor) {
             promises.push(this.updateFloor(newFloor))

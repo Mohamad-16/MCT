@@ -682,7 +682,7 @@ export class StaffDetailComponent {
         removeNull(basicData)
         this.logAmplitudeEvent('ADMIN_STAFF_UPDATE');
         this.AthleteService.upadateBasicInfo(basicData).subscribe(res => {
-            this.ErrorshowService.showRespMesg(res)
+            this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Success", result: "Profile updated successfully" })
             this.getInitialData()
         }, err => {
             this.ErrorshowService.showRespMesg(JSON.parse(err._body))

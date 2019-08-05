@@ -68,7 +68,12 @@
         <div class="col-md-12" *ngIf="!teamLoader">
             <div class="row">
                 <div class="col-md-4 mb5" *ngFor="let list of teamListArr">
-                    <md-checkbox mdRipple="false" [(ngModel)]="list.status" [disableRipple]="true">{{list.name}}
+                    <md-checkbox *ngIf="list.ageLimitError" mdRipple="false" [(ngModel)]="list.status"
+                        [disabled]="list.ageLimitError" [disableRipple]="true" (click)="selectInvalidTeam()">
+                        {{list.name}}
+                    </md-checkbox>
+                    <md-checkbox *ngIf="!list.ageLimitError" mdRipple="false" [(ngModel)]="list.status"
+                        [disabled]="list.ageLimitError" [disableRipple]="true">{{list.name}}
                     </md-checkbox>
                 </div>
             </div>

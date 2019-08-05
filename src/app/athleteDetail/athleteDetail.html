@@ -306,10 +306,25 @@
                                             AASCF Waiver Form
                                         </span>
                                     </p>
-                                    <p class="mtb0 formStatus hidden-content text-center"
+
+                                    <!-- <p class="mtb0 formStatus hidden-content text-center"
                                         [ngClass]="athleteDetail.filledAASCFParticipantWaiverForm ? 'Downloaded' : ''">
                                         {{athleteDetail.filledAASCFParticipantWaiverForm ? "Submitted": "Not Submitted"}}
-                                    </p>
+                                    </p> -->
+
+                                    <select class="mtb0 hidden-content text-center"
+                                        [ngClass]="athleteDetail.filledAASCFParticipantWaiverForm ? 'greenText' : 'redText'"
+                                        [(ngModel)]="athleteDetail.filledAASCFParticipantWaiverForm">
+                                        <option [ngValue]='true'
+                                            [selected]="athleteDetail.filledAASCFParticipantWaiverForm">
+                                            Submitted
+                                        </option>
+                                        <option [ngValue]='false'
+                                            [selected]="!athleteDetail.filledAASCFParticipantWaiverForm">
+                                            Not Submitted
+                                        </option>
+                                    </select>
+
                                 </div>
                             </div>
                             <div class="col-md-6 pad15 height-130">
@@ -319,10 +334,22 @@
                                             AASCF Membership Form
                                         </span>
                                     </p>
-                                    <p class="mtb0 formStatus hidden-content text-center"
+                                    <!-- <p class="mtb0 formStatus hidden-content text-center"
                                         [ngClass]="athleteDetail.filledAthleteMembershipForm ? 'Downloaded' : ''">
                                         {{athleteDetail.filledAthleteMembershipForm ? "Submitted": "Not Submitted"}}
-                                    </p>
+                                    </p> -->
+
+                                    <select class="mtb0 hidden-content text-center"
+                                        [ngClass]="athleteDetail.filledAthleteMembershipForm ? 'greenText' : 'redText'"
+                                        [(ngModel)]="athleteDetail.filledAthleteMembershipForm">
+                                        <option [ngValue]='true' [selected]="athleteDetail.filledAthleteMembershipForm">
+                                            Submitted
+                                        </option>
+                                        <option [ngValue]='false'
+                                            [selected]="!athleteDetail.filledAthleteMembershipForm">
+                                            Not Submitted
+                                        </option>
+                                    </select>
                                 </div>
                             </div>
                         </div>
@@ -401,8 +428,9 @@
                                     <button class="addBtn pull-right mtb13">+ New Family</button>
                                 </newfamily2>
                             </span>
-                            <newTeam [forAthletes]="true" *ngIf="tabListArr[selectedTabIndx] == 'Teams'"
-                                [alreadySelectedTeam]="rows" (emitfun)="addNewTeam($event, res)">
+                            <newTeam [dob]="athleteDetail.dob" [forAthletes]="true"
+                                *ngIf="tabListArr[selectedTabIndx] == 'Teams'" [alreadySelectedTeam]="rows"
+                                (emitfun)="addNewTeam($event, res)">
                                 <button class="addBtn pull-right mtb13">+ New Team</button>
                             </newTeam>
                             <newClass *ngIf="tabListArr[selectedTabIndx] == 'Upcoming Events'"
