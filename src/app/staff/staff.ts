@@ -561,7 +561,10 @@ export class StaffComponent {
             this.filterQuery.filters['valueFilters'].push(obj);
             this.filterQuery.filters['valueFilters'].push(obj1);
         } else if (this.selectedTabIndx == 5) {
-            this.filterQuery.filters.valueFilters = [];
+            this.filterQuery.filters.valueFilters = [{
+                "key": "details.approvalDetails.isPending",
+                "value": true
+            }];
             if (this.filterApplied && this.fromDate && this.toDate) {
                 this.filterApplied = false;
                 this.filterQuery.filters.rangeFilter = [
@@ -655,6 +658,7 @@ export class StaffComponent {
         this.setValueDialogue = obj;
         console.log(this.absenceReqModel);
         this.absenceReqModel.openExportModel('coah', data);
+        this.absenceReqModel.emitfun.subscribe(event => this.refresh());
     }
     onActivate(event) {
         this.rowsNumber = 0;

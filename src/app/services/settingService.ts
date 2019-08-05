@@ -202,7 +202,7 @@ export class SettingService {
     }
     respondToDeactivationRequest(reqObj) {
         var respData = CommonService.authReq('web/api/user/activate_deactivate');
-        return this.http.put(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
+        return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
     }
 
     activateDeactivateUser(reqObj) {

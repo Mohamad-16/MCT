@@ -208,3 +208,12 @@
 .auto-adjust-font {
   font-size: 0.8vw;
 }
+
+.view_more_btn{
+  border-radius: 15px;
+  background-color: #9999ff;
+  border: 1px solid #9999ff;
+  color: #ffffff;
+  font-family: Roboto;
+  font-size: 13px;
+}

@@ -15,6 +15,7 @@ import { IDropdownItem, IMultiselectConfig } from 'ng2-dropdown-multiselect';
 import { FormControl } from '@angular/forms';
 import { FileReaderEvent } from "../interface/fileReader.interface";
 import { AbsenceReqModel, ApprovRejComponent } from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
+import { CasualClassBookingModel, CasualClassBookingComponent } from "../shared/dialouges/casualClassBooking/casualClassBookingDialogue";
 import { NewFamilyModel, NewFamilyModelDialoueComponet } from "../shared/newFamily/newFamilyDialouge";
 import { setValueOnPath } from "@angular/platform-browser/src/browser/browser_adapter";
 import index from "@angular/cli/lib/cli";
@@ -106,7 +107,8 @@ export class DashboardComponent {
         leaveReq: [],
         pendingApproval: [],
         events: [],
-        deactiveReq: []
+        deactiveReq: [],
+        casualClassBookings: []
     };
     loginUser: any;
     charactersWithDisabled: any = [
@@ -164,7 +166,10 @@ export class DashboardComponent {
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
     @ViewChild('emailRef') emailRef: ElementRef;
+    @ViewChild(CasualClassBookingModel) casualClassBookingModel: CasualClassBookingModel;
     locationChartisEmpty: boolean;
+    deactivateListLoading: boolean;
+    casualClassBookingListLoading: boolean;
 
 
     constructor(private atp: AmazingTimePickerService, public CalenderService: CalenderService, public TeamService: TeamService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private sharedDataService: SharedDataService, private router: Router, private cd: ChangeDetectorRef, public locationRefreshService: LocationRefreshService) {
@@ -494,36 +499,37 @@ export class DashboardComponent {
             }
         }
 
-        let coachAbsenceRequest = {
 
-            "sort": ["+firstName"],
+
+        let deactivationRequest = {
+            "sort": ["+firstName", "-createdAt"],
             "pagination": {
                 "page": 0,
-                "limit": 5
+                "limit": 5,
+                "index": 0
             },
             "filters": {
                 "type": "VALUE",
                 "valueFilters": [
                     {
-                        "key": "details.approvalDetails.isPending",
+                        "key": "isRegisterd",
+                        "value": true
+                    },
+                    {
+                        "key": "isDeleted",
+                        "value": false
+                    },
+                    {
+                        "key": "isDeactivetRequested",
                         "value": true
                     }
                 ]
             }
         }
 
-        this.staffLeaveListLoading = true;
-        this.SettingService.getCoachList(coachAbsenceRequest).subscribe(
-            data => {
-                this.data_dashboard.leaveReq = data.result.data;
-                this.staffLeaveListLoading = false;
-            },
-            err => {
-                let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror);
-                this.staffLeaveListLoading = false;
-            }
-        )
+        this.getBookingList()
+        this.getAbsenceRequestList()
+
         this.pendingApprovalListLoading = true;
         this.SettingService.getAtheletList(pendinReq).subscribe(
             data => {
@@ -534,6 +540,18 @@ export class DashboardComponent {
                 let showerror = JSON.parse(err._body);
                 this.ErrorshowService.Showerror(showerror);
                 this.pendingApprovalListLoading = false;
+            }
+        )
+        this.deactivateListLoading = true
+        this.SettingService.getAtheletList(deactivationRequest).subscribe(
+            data => {
+                this.data_dashboard.deactiveReq = data.result.data;
+                this.deactivateListLoading = false
+            },
+            err => {
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror);
+                this.deactivateListLoading = false
             }
         )
         this.upcomingEventListLoading = true;
@@ -557,6 +575,102 @@ export class DashboardComponent {
                 let showerror = JSON.parse(err._body);
                 this.ErrorshowService.Showerror(showerror);
                 this.upcomingEventListLoading = false;
+            }
+        )
+    }
+
+    getAbsenceRequestList() {
+        let coachAbsenceRequest = {
+
+            "sort": ["+firstName"],
+            "pagination": {
+                "page": 0,
+                "limit": 5
+            },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": [
+                    {
+                        "key": "details.approvalDetails.isPending",
+                        "value": true
+                    }
+                ]
+            }
+        }
+        this.staffLeaveListLoading = true;
+        this.SettingService.getCoachList(coachAbsenceRequest).subscribe(
+            data => {
+                this.data_dashboard.leaveReq = data.result.data;
+                this.staffLeaveListLoading = false;
+            },
+            err => {
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror);
+                this.staffLeaveListLoading = false;
+            }
+        )
+    }
+
+    getBookingList() {
+        let casualClassBookingFilter = {
+            "sort": [
+                "-createdAt"
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 5,
+                "index": 0
+            },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": [
+                    {
+                        "key": "isApproved",
+                        "value": false
+                    },
+                    {
+                        "key": "isRejected",
+                        "value": false
+                    }
+                ]
+            }
+        }
+
+        this.casualClassBookingListLoading = true;
+        this.SettingService.getCasualClassBookingList(casualClassBookingFilter).subscribe(
+            responseData => {
+                let data = responseData.result.data;
+                for (let i = 0; i < data.length; i++) {
+                    if (data[i]) {
+
+                        let user = data[i].userId[0]
+                        let event = data[i].event[0]
+                        data[i]['eventData'] = event
+                        data[i]['profilePicId'] = user.profilePicId
+                        data[i]['name'] = user.firstName + " " + user.lastName
+                        data[i]['firstName'] = user.firstName
+                        data[i]['lastName'] = user.lastName
+                        data[i]['contact'] = user.contact
+                        data[i]['emgContact'] = user.emergencyContact.length > 0 ?
+                            user.emergencyContact.map((contact) => { return contact.phone }).join(", ") :
+                            (user.parentsContact.length > 0 ? user.parentsContact.map((contact) => { return contact.phone }).join(", ") : "No Contacts")
+                        data[i]['className'] = event.tittle
+                        data[i]['classType'] = event.subType.length > 0 ? event.subType[0].name : ""
+                        data[i]['classDate'] = moment(data[i].bookingDate).format("DD MMM YYYY")
+                        data[i]['classTime'] = event.timeFrom
+                        data[i]['address'] = event.venue.addr
+                        data[i]['locations'] = event.locations.map((location) => { return location.name; }).join(" | ")
+                        data[i]['userID'] = user._id
+
+                    }
+                };
+                this.data_dashboard.casualClassBookings = data
+                this.casualClassBookingListLoading = false;
+            },
+            err => {
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror);
+                this.casualClassBookingListLoading = false;
             }
         )
     }
@@ -594,6 +708,12 @@ export class DashboardComponent {
     }
     getImageUrl(id) {
         return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
+    }
+
+    viewBookingDetail(data) {
+        console.log(this.casualClassBookingModel);
+        this.casualClassBookingModel.openExportModel(data);
+        this.casualClassBookingModel.emitfun.subscribe(event => this.getBookingList());
     }
 
 
@@ -1257,17 +1377,7 @@ export class DashboardComponent {
 
     userPendingRequest(objValue): void {
         console.log('obj', objValue);
-        // var url = '/atheleteDetail/' + objValue._id;
-        // localStorage.setItem('currentData', JSON.stringify(objValue));
-        // if (objValue.status == 'available') {
-        //     //  url = '/atheleteDetail/'+obj.id+'/approved';
-        //     url += '/approved';
-        // } else {
-        //     //url = '/atheleteDetail/'+obj.id+'/unapproved';
-        //     url += '/unapproved';
-        // }
         if (objValue.scopes.includes('COACH')) {
-            // if (objValue.scopes[0] == 'COACH') {
             let url = '/staffDetail/' + objValue._id + '/pending';
             this.router.navigate([url]);
         }
@@ -1278,8 +1388,26 @@ export class DashboardComponent {
 
     }
 
+    gotoToUserDeactivation(user): void {
+        console.log('obj', user);
+        if (user.scopes.includes('COACH')) {
+            let url = '/staffDetail/' + user._id + '/deReq';
+            this.router.navigate([url]);
+        }
+        else {
+            let url = '/atheleteDetail/' + user._id + '/deReq';
+            this.router.navigate(([url]));
+        }
+    }
+
+    goToAthleteProfile(userID): void {
+        let url = '/atheleteDetail/' + userID + '/approved';
+        this.router.navigate(([url]));
+    }
+
     viewAbsenceRequest(data) {
         this.absenceReqModel.openExportModel('coah', data);
+        this.absenceReqModel.emitfun.subscribe(event => this.getAbsenceRequestList());
     }
 
     deactivationRequest(objValue): void {

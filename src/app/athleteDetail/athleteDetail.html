@@ -80,7 +80,8 @@
                                 <button class="btn-approve font-13">Save</button>
                             </confirmDelete>
                         </li>
-                        <li *ngIf="athleteDetail.isRegisterd && athleteDetail.isActive">
+                        <li
+                            *ngIf="athleteDetail.isRegisterd && athleteDetail.isActive && !athleteDetail.isDeactivaeReq">
                             <confirmDelete (emitFun)="activateDeactivate(false)" [arrIndex]="cIndex+1"
                                 *ngIf="!isNewDoc">
                                 <button class="btn-deActivation font-13 ">Deactivate</button>

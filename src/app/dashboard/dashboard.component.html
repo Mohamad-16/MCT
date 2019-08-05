@@ -544,7 +544,7 @@
                                     <div *ngIf="!deactivateListLoading && data_dashboard.deactiveReq.length > 0"
                                         class="col-md-12 brdr-rds-btm-10 brdr-black-1 dashboard-height">
                                         <div class="row">
-                                            <div class="col-md-12 brdr-btm-black-1">
+                                            <!-- <div class="col-md-12 brdr-btm-black-1">
                                                 <ul class="li-inline ptb15 plr0 mtb0">
                                                     <li>
                                                         <span
@@ -554,29 +554,32 @@
                                                         </select>
                                                     </li>
                                                 </ul>
-                                            </div>
+                                            </div> -->
                                             <div class="col-md-12 pad10 brdr-btm-black-1 brdr-0-lastChild"
                                                 *ngFor="let list of data_dashboard.deactiveReq;let indexlist=index ">
                                                 <div class="dis-table width100">
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center "
-                                                        *ngIf="list.mediakey">
-                                                        <img class="userImg" [src]="list.mediakey">
+                                                        *ngIf="list.profilePicId">
+                                                        <img class="userImg" [src]="getImageUrl(list.profilePicId)"
+                                                            onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'">
                                                     </div>
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg"
-                                                        *ngIf="!list.mediakey">
+                                                        *ngIf="!list.profilePicId">
                                                         <span
-                                                            class="lineH-4 text-trans-upper clr-fff">{{list.name | substringText : 0 : 1}}
-                                                            {{list.lname | substringText : 0 : 1}}</span>
+                                                            class="lineH-4 text-trans-upper height50px clr-fff">{{list.firstName | substringText : 0 : 1}}
+                                                            {{list.lastName | substringText : 0 : 1}}</span>
                                                     </div>
                                                     <div class="dis-table-cell vAlign-middle pl10 font-13">
                                                         <p class="clr-blck-opcty087 font-13 mtb0"><a
                                                                 class="blue-link pr5"
-                                                                (click)="deactivationRequest(list)">{{list.id}} </a>
-                                                            {{list.name}} {{list.lname}} </p>
-                                                        <p class="clr-00-Opcty4 font-13 mtb0">{{list.role}} </p>
+                                                                (click)="gotoToUserDeactivation(list)">{{list.firstName}}
+                                                                {{list.lastName}} </a> </p>
+                                                        <p class="clr-00-Opcty4 font-13 mtb0">{{getScope(list)}}
+                                                        </p>
                                                     </div>
                                                     <div class="dis-table-cell pull-right">
-                                                        <p class="clr-00-Opcty4 font-13 mtb0">{{list.cDate}}</p>
+                                                        <p class="clr-00-Opcty4 font-13 mtb0">
+                                                            {{list.updatedAt | date:'dd/MM/yyyy, hh:mm a'}}</p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -585,6 +588,80 @@
                                 </div>
                             </div>
                         </div>
+
+                        <!-- 4th row -->
+                        <div class="row mtb15">
+                            <div class="col-md-6 pr0">
+                                <div class="row mlr0 brdr-rds-10 bg-fff">
+                                    <div class="col-md-12 cursorPt primaryBg brdr-rds-top-10 ptb12 font-16 clr-fff"
+                                        (click)="viewMore('athelete', '5')">
+                                        Casual Class Booking List
+                                        <span class="pull-right font-13 cursorPt">View more</span>
+                                    </div>
+                                    <div *ngIf="casualClassBookingListLoading" class="col-md-12">
+                                        <div class="rightloader-position-dashboard rightloader"></div>
+                                    </div>
+                                    <div *ngIf="!casualClassBookingListLoading && data_dashboard.casualClassBookings.length == 0"
+                                        class="col-md-12">
+                                        <div class="rightloader-position-dashboard centerText font-18">No Casual Class
+                                            Bookings
+                                        </div>
+                                    </div>
+                                    <div *ngIf="!casualClassBookingListLoading && data_dashboard.casualClassBookings.length > 0"
+                                        class="col-md-12 brdr-rds-btm-10 brdr-black-1 dashboard-height">
+                                        <div class="row">
+                                            <div class="col-md-12 pad10 brdr-btm-black-1 brdr-0-lastChild"
+                                                *ngFor="let list of data_dashboard.casualClassBookings; let setindex = index">
+                                                <div class="dis-table width100">
+                                                    <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center "
+                                                        *ngIf="list.profilePicId">
+                                                        <img class="userImg" [src]="getImageUrl(list.profilePicId)">
+                                                    </div>
+                                                    <div class="dis-table-cell width50px height50px"
+                                                        *ngIf="!list.profilePicId">
+                                                        <div
+                                                            class="vAlign-middle width50px height50px brdr-rds-50 font-12 text-center no-userImg">
+                                                            <span
+                                                                class="lineH-4 height50px text-trans-upper clr-fff">{{list.firstName | substringText : 0 : 1}}
+                                                                {{list.lastName | substringText : 0 : 1}}
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="dis-table-cell vAlign-middle pl10 font-13">
+                                                        <p class="clr-blck-opcty087 font-13 mtb0">
+                                                            <a class="blue-link pr5"
+                                                                (click)="goToAthleteProfile(list.userID)">
+                                                                {{list.name}}
+                                                            </a>
+                                                        </p>
+
+                                                        <p class="clr-blck-opcty087 font-13 mtb0"> <a
+                                                                class="blue-link pr5"
+                                                                (click)="upComingEvent(list.eventData)">
+                                                                {{list.className}}</a>
+                                                        </p>
+                                                        <p class="tags mtb0">
+                                                            <span class="tagText mlr0">{{list.classType}}</span>
+                                                        </p>
+                                                        <p class="clr-00-Opcty4 font-13">Booking Date :
+                                                            {{list.classDate}}&nbsp;&nbsp;<button
+                                                                (click)="viewBookingDetail(list)"
+                                                                class="view_more_btn">View Detail</button></p>
+                                                    </div>
+                                                    <div class="dis-table-cell pull-right">
+                                                        <p class="clr-00-Opcty4 font-13 mtb0">
+                                                            {{list.createdAt | date:'dd/MM/yyyy, hh:mm a'}} </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+
                         <!-- <div class="row mtb15">
                             <div class="col-md-12 pr0">
                                 <div class="row mlr0 brdr-rds-10 bg-fff">
@@ -1143,4 +1220,5 @@
                 </div>
             </div>
             <approveReject_absenceReq_c (emitfun)="getInitialData()"></approveReject_absenceReq_c>
+            <casualClassBooking></casualClassBooking>
         </div>

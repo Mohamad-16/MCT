@@ -763,7 +763,10 @@ export class AthleteComponent {
             this.filterQuery.filters['valueFilters'].push(obj);
             this.filterQuery.filters['valueFilters'].push(obj1);
         } else if (this.selectedTabIndx == 7) {
-            this.filterQuery.filters.valueFilters = [];
+            this.filterQuery.filters.valueFilters = [{
+                "key": "details.approvalDetails.isPending",
+                "value": true
+            }];
             if (this.filterApplied && this.fromDate && this.toDate) {
                 this.filterApplied = false;
                 this.filterQuery.filters.rangeFilter = [
@@ -791,7 +794,20 @@ export class AthleteComponent {
                 "sort": [
                     "-createdAt"
                 ],
-                "pagination": this.filterQuery.pagination
+                "pagination": this.filterQuery.pagination,
+                "filters": {
+                    "type": "VALUE",
+                    "valueFilters": [
+                        {
+                            "key": "isApproved",
+                            "value": false
+                        },
+                        {
+                            "key": "isRejected",
+                            "value": false
+                        }
+                    ]
+                }
             }
         }
 
@@ -878,6 +894,7 @@ export class AthleteComponent {
     viewMore(data) {
         console.log(this.absenceReqModel);
         this.absenceReqModel.openExportModel('athlet', data);
+        this.absenceReqModel.emitfun.subscribe(event => this.refresh());
     }
 
     viewBookingDetail(data) {
