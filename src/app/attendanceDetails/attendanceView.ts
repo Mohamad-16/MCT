@@ -391,7 +391,7 @@ export class AttendanceView implements OnInit {
             this.getAttendanceDetails()
         }
         else if (this.selectedTabIndx == 2) {
-
+            console.log("Casual Athletes")
         }
         else {
             this.processRSVPData()
@@ -403,12 +403,12 @@ export class AttendanceView implements OnInit {
 
         this.athletes.forEach(athlete => {
             for (let i = 1; i <= 7; i++) {
-                athlete["key" + i] = this.eventData.type[0].name == "Social Event" ? "" : "Attendance Not Marked"
+                athlete["key" + i] = this.eventData.type[0].name == "Social Event" ? "" : (this.eventData.type[0].name == "Competitions" ? "Present" : "Attendance Not Marked")
             }
         });
         this.coaches.forEach(coach => {
             for (let i = 1; i <= 7; i++) {
-                coach["key" + i] = this.eventData.type[0].name == "Social Event" ? "" : "Attendance Not Marked"
+                coach["key" + i] = this.eventData.type[0].name == "Social Event" ? "" : (this.eventData.type[0].name == "Competitions" ? "Present" : "Attendance Not Marked")
             }
         });
     }
@@ -547,7 +547,7 @@ export class AttendanceView implements OnInit {
                 else {
                     for (var date = fromDate; date.isSameOrBefore(toDate); date.add(1, 'days')) {
                         var difference = date.diff(this.firstDate, 'days')
-                        user["key" + (difference + 1)] = user["key" + (difference + 1)] == "Present" ? user["key" + (difference + 1)] : status
+                        user["key" + (difference + 1)] = user["key" + (difference + 1)] == "Present" ? (this.eventData.type[0].name == "Competitions" ? "Absent (Approved)" : user["key" + (difference + 1)]) : status
                     }
                 }
             }
