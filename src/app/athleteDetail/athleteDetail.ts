@@ -1064,7 +1064,7 @@ export class AthleteDetailComponent {
 
     respondToDeactivationRequest(activate) {
         var request = {
-            isActive: activate,
+            isActivate: activate,
             userId: this.param.athleteId
         }
         this.listLoader = true;
@@ -1634,11 +1634,9 @@ export class AthleteDetailComponent {
     }
 
     viewMore(data) {
-        //console.log(obj);
-        //this.setValueDialogue = {};
-        //this.setValueDialogue = obj;
         console.log(this.absenceReqModel);
         this.absenceReqModel.openExportModel('athlet', data);
+        this.absenceReqModel.emitfun.subscribe(event => this.refresh());
     }
 
     viewBookingDetail(data) {

@@ -1028,7 +1028,7 @@ export class StaffDetailComponent {
 
     respondToDeactivationRequest(activate) {
         var request = {
-            isActive: activate,
+            isActivate: activate,
             userId: this.staffDetail._id
         }
         this.listLoader = true;
@@ -1629,6 +1629,7 @@ export class StaffDetailComponent {
         //this.setValueDialogue = obj;
         console.log(this.absenceReqModel);
         this.absenceReqModel.openExportModel('coah', data);
+        this.absenceReqModel.emitfun.subscribe(event => this.refresh());
     }
 
     onDateChanged(event) {
