@@ -114,6 +114,11 @@ export class StaffComponent {
                         key: 'status',
                         width: 30,
                         dynamicClass: 'text-center'
+                    },
+                    {
+                        label: 'Type',
+                        key: 'type',
+                        dynamicClass: 'text-center'
                     }
                 ],
             },
@@ -213,6 +218,14 @@ export class StaffComponent {
                     data[i]['setindex'] = i + this.filterQuery.pagination.index + 1;
                     if (Array.isArray(data[i].emergencyContact) && data[i].emergencyContact.length > 0) {
                         data[i]['emgContact'] = data[i].emergencyContact[0].phone
+                    }
+                    if (Array.isArray(data[i].scopes)) {
+                        if (data[i].scopes.includes("COACH")) {
+                            data[i]['type'] = "Staff"
+                        }
+                        else {
+                            data[i]['type'] = "Receptionist"
+                        }
                     }
                     if (this.selectedTabIndx == 1) {
                         data[i]['status'] = 'Pending';
@@ -413,6 +426,11 @@ export class StaffComponent {
                     width: 30,
                     dynamicClass: 'text-center'
                 },
+                {
+                    label: 'Type',
+                    key: 'type',
+                    dynamicClass: 'text-center'
+                }
                 // {
                 //     label: 'Active/Inactive',
                 //     key:'activeInactive'
