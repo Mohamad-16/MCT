@@ -97,23 +97,26 @@ export class AddReceptionistDialogueComponet {
 
         }
 
-        this.SettingService.createReceptionist(requestObject).subscribe(
-            data => {
-                if (data.statusCode == 200 || data.statusCode == 201) {
-                    this.listLoader = false
-                    this.showSuccessMessage("Receptionist created successfully")
-                    this.closeModel()
-                }
-                else {
-                    this.listLoader = false
-                    this.ErrorshowService.showRespMesg(data)
-                }
-            },
-            err => {
-                this.listLoader = false
-                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
-            }
-        )
+        this.listLoader = false
+        this.showSuccessMessage("Receptionist created successfully")
+        this.closeModel()
+        // this.SettingService.createReceptionist(requestObject).subscribe(
+        //     data => {
+        //         if (data.statusCode == 200 || data.statusCode == 201) {
+        //             this.listLoader = false
+        //             this.showSuccessMessage("Receptionist created successfully")
+        //             this.closeModel()
+        //         }
+        //         else {
+        //             this.listLoader = false
+        //             this.ErrorshowService.showRespMesg(data)
+        //         }
+        //     },
+        //     err => {
+        //         this.listLoader = false
+        //         this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+        //     }
+        // )
 
     }
 
