@@ -1,0 +1,288 @@
+
+// For Hiding the second tab (As per client's request)
+:host /deep/ .mat-tab-label:nth-child(2) {
+  display: none;
+}
+
+.exportDialougeContainer {
+  background-color: #ffffff;
+  .athletedetailHeader {
+    background-color: #a3a3ff;
+    border-bottom: 1px solid rgba(0,0,0,.1);
+    .right-panel {
+      li:not(:last-child) {
+        padding-right: 10px;
+      }
+      .resetPass {
+        color: #ffffff;
+        font-family: Roboto;
+        font-size: 13px;
+        font-weight: 400;
+      }
+      button{
+        color: #ffffff;
+        border-radius: 15px;
+        border: 1px solid #e1e1e1;
+        padding: 5px 25px;
+        &.btn-reject {
+          background-color: rgb(247, 114, 125);
+        }
+        &.btn-approve{
+          background-color: rgb(96, 195, 110);
+        }
+        &.btn-gen {
+          background-color: rgb(96, 195, 110);
+          padding: 5px 31px;
+        }
+        &.btn-cancel {
+          background-color: rgba(0,0,0,0.1);
+          padding: 5px 38px
+        }
+        &.btn-save {
+          background-color: #9999ff;
+          padding: 5px 40px;
+        }
+        &.btn-deActivation {
+          border: 1px solid rgb(251, 57, 72) !important;
+          color: rgb(251, 57, 72);
+          background: #f5f5f5;
+        }
+      }
+    }
+  }
+  .dialouge-body {
+    .mapedLocation {
+      border-radius: 4px;
+      border: 1px solid #e1e1e1;
+      background-color: #ffffff;
+      min-height: 90px;
+      position: relative;
+      /*padding: 10px;*/
+      .tagText {
+        font-size: 13px;
+        border: 1px solid #ccc;
+        padding: 5px 10px;
+        margin-right: 10px;
+        border-radius: 4px;
+        text-transform: capitalize;
+        display: inline-block;
+        margin: 5px;
+        .close-icon {
+          i {
+            font-size: 10px;
+            color: rgba(0,0,0,0.5);
+          }
+        }
+      }
+    }
+    .mappedFiles {
+      &:not(:first-child){
+        margin-top: 10px;
+      }
+    }
+    .deactivation {
+      .form-control {
+        border-color: #fb3948;
+      }
+    }
+    .address-container {
+      .address-box , .address-add-box {
+        border-radius: 4px;
+        border: 1px solid #e1e1e1;
+        background-color: #ffffff;
+        min-height: 126px;
+        margin-right:24px;
+        margin-top: 15px;
+        cursor: pointer;
+      }
+      .address-add-box .plusIcon{
+        position: relative;
+        top: 30px;
+        text-align: center;
+      }
+    }
+    .tab-container {
+      .tab-header{
+        background-color: #f5f5f5;
+        padding: 6px 10px;
+        .addBtn {
+          border-radius: 15px;
+          border: 1px solid #e1e1e1;
+          background-color: #9999ff;
+          padding: 5px 25px;
+          margin-right: 15px;
+          color: #fff;
+        }
+      }
+    }
+  }
+}
+
+.radio-activInact {
+  padding-right: 15px !important;
+  .mat-radio-label {
+    color: rgba(0, 0, 0 , 0.54);
+    font-family: Roboto;
+    font-size: 13px;
+    font-weight: 400;
+  }
+}
+
+label  , .cus-label {
+  color: rgba(0, 0, 0 , 0.54);
+  //font-family: Roboto;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.form-control {
+  height: 25px;
+  padding: 1px 12px;
+  color: rgba(0, 0, 0, 0.87);
+  //font-family: Roboto;
+  font-size: 13px;
+  font-weight: 400;
+}
+.newLocation {
+  display: block;
+  margin-top: 15px;
+}
+
+.skillsList li{
+  // border-radius: 50%;
+  // padding: 8px 8px;
+  // height: 50px;
+  // width: 50px;
+  // border: 1px solid rgba(0,0,0,.4);
+  // margin-right: 5px;
+  // text-align: center;
+  // vertical-align: middle;
+  // line-height: 50px;
+  border-radius: 14px;
+  padding: 3px 3px;
+  border: 1px solid rgba(0,0,0,.4);
+  margin-right: 5px;
+  min-width: 47px;
+  text-align: center;
+  &.active {
+    border: 1px solid #9999ff;
+    color: #9999ff;
+  }
+  &.inActive {
+    border: 1px solid #9999ff;
+    color: #e3f2fd;
+    background-color: #9999ff;
+  }
+}
+
+.datepicker .datepicker__input{
+  height: 25px;
+  padding: 1px 12px;
+  color: rgba(0, 0, 0, 0.87);
+  font-family: Roboto;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.dlteIcon {
+  color: rgb(6, 23, 33);
+  opacity: 0.5;
+  font-size: 18px;
+  cursor: pointer;
+}
+.status-clr {
+  text-transform: capitalize;
+  opacity: 0.87;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: Roboto;
+  &.Leave , &.rejected {
+    color: rgb(251, 57, 72);
+  }
+  &.Absent , &.approved {
+    color: rgb(57, 181, 74);
+  }
+  &.pending {
+    color: rgb(255, 156, 0);
+  }
+}
+
+.link-more{
+  opacity: 0.87;
+  color: rgb(0, 174, 255);
+  font-family: Roboto;
+  font-size: 13px;
+  font-weight: 400;
+  text-decoration: underline;
+}
+
+.btn-stuts {
+  .pending {
+
+  }
+  .approved {
+
+  }
+}
+
+.hidden-content{
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.font-color-ffffff{
+  color: #ffffff !important;
+}
+.border-color-ffffff{
+  border-color: #ffffff !important;
+}
+.background-color-ffffff{
+  background-color: #ffffff !important;
+}
+.mar-left-129px{
+  margin-left: 129px !important;
+}
+.mar-right-75px{
+  margin-right: 75px !important;
+}
+
+.backgroud-col-a3a3ff{
+  background-color : #a3a3ff !important;
+}
+
+.rightloader-position {
+  margin-top: 145px;
+  margin-bottom: 145px;
+  margin-left: 47%;
+}
+
+.view_more_btn{
+  //padding-top: 7px;
+  //padding-bottom: 7px;
+  border-radius: 15px;
+  background-color: #9999ff;
+  border: 1px solid #9999ff;
+  color: #ffffff;
+  font-family: Roboto;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.profilePicture {
+  height: 75px;
+  width: 75px;
+  border-radius: 50%;
+  border: solid 2px #9999ff;
+}
+
+.signature {
+  height: 75px; 
+  width : 150px; 
+  border: 2px solid #9999ff;
+  border-radius: 5px;
+}
+
+.signatureLabel {
+  width : 150px;
+}

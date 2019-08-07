@@ -46,6 +46,7 @@
 }
 .miconcloseX:before {
   content: "\e908";
+  color: #fff
 }
 .miconselectDownArrow:before {
   content: "\e909";

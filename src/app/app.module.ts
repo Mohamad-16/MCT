@@ -38,6 +38,7 @@ import { FileServices } from './services/file.service';
 import { StaffService } from './services/staffService';
 import { ChatService } from './services/chat.service';
 import { DatepickerModule } from 'ngx-date-picker';
+import { NgxMyDatePickerModule } from 'ngx-mydatepicker';
 
 // import {MessagingService} from './services/me'
 
@@ -88,6 +89,7 @@ export class CustomOption extends ToastOptions {
     CoreModule.forRoot(),
     CalendarModule.forRoot(),
     ToastModule.forRoot(),
+    NgxMyDatePickerModule.forRoot(),
     DatepickerModule
     // AngularFireModule.initializeApp(environment.firebase),
     // AngularFireMessagingModule

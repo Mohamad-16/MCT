@@ -99,6 +99,7 @@ export class Event_newComponent {
     futureActiveDates: any = []
     eventDate: any;
     APIEventData: any;
+    floorsOccupied = []
     @ViewChild(NewTeamModel) newTeamModel: NewTeamModel;
     @ViewChild(NewlocationModel) newLocationModel: NewlocationModel;
     @ViewChild(AddAthleteModel) newAthleteModel: AddAthleteModel;
@@ -785,26 +786,59 @@ export class Event_newComponent {
         }
     }
 
-    saveAsDraft() {
+    async saveAsDraft() {
         this.publish = false;
         if (this.validationOnSave()) {
+
+            this.floorsOccupied = await this.checkForFloorUsage()
+
+            var infoText = []
+            if (this.floorsOccupied.length > 0) {
+                this.floorsOccupied.forEach(floor => {
+                    infoText.push("The Floor " + floor.name + " is already being used at " + floor.timeFrom + " - " + floor.timeTo)
+                });
+            }
+            this.eventSaveAsDraftConfirmModel.additionalInfo = infoText
+            this.eventSaveAsDraftConfirmModel.valueShowData = 1
             this.eventSaveAsDraftConfirmModel.openExportModel()
         }
     }
 
-    publishEvent() {
+    async publishEvent() {
         this.publish = true;
         this.canPublish = true;
         if (this.validationOnSave()) {
+
+            this.floorsOccupied = await this.checkForFloorUsage()
+
+            var infoText = []
+            if (this.floorsOccupied.length > 0) {
+                this.floorsOccupied.forEach(floor => {
+                    infoText.push("The Floor " + floor.name + " is already being used at " + floor.timeFrom + " - " + floor.timeTo)
+                });
+            }
+            this.eventPublishConfirmModel.additionalInfo = infoText
+            this.eventPublishConfirmModel.valueShowData = 2
             this.eventPublishConfirmModel.openExportModel()
         }
     }
 
-    updateEventDetails() {
+    async updateEventDetails() {
         if (this.eventData.publishFlag) {
             this.publish = true;
         }
         if (this.validationOnSave()) {
+
+            this.floorsOccupied = await this.checkForFloorUsage()
+
+            var infoText = []
+            if (this.floorsOccupied.length > 0) {
+                this.floorsOccupied.forEach(floor => {
+                    infoText.push("The Floor " + floor.name + " is already being used at " + floor.timeFrom + " - " + floor.timeTo)
+                });
+            }
+            this.eventUpdateConfirmModel.additionalInfo = infoText
+            this.eventUpdateConfirmModel.valueShowData = 1
             this.eventUpdateConfirmModel.openExportModel()
         }
     }
@@ -925,6 +959,127 @@ export class Event_newComponent {
         }
     }
 
+    // Checks if the selected floor are being used already
+    checkForFloorUsage(): Promise<any[]> {
+
+
+        return new Promise((resolve, reject) => {
+            try {
+
+                if (this.floorIds.length > 0) {
+                    var requestObject = {
+                        "filters": {
+                            "type": "BOTH",
+                            "valueFilters": [{
+                                key: "isActive",
+                                value: true
+                            }],
+                            "rangeFilter": []
+                        }
+
+                    }
+
+                    this.floorIds.forEach(floorID => {
+                        requestObject.filters.valueFilters.push({
+                            key: "floors._id",
+                            value: floorID
+                        })
+                    });
+
+                    var dates = []
+                    this.formatDates(this.eventData.dateInfo.dates, (err, res) => {
+                        if (!err) {
+                            dates = res
+                            res.forEach(date => {
+                                requestObject.filters.rangeFilter.push({
+                                    key: "activeDates",
+                                    value: date
+                                })
+                            });
+                        }
+                    })
+
+                    this.CalenderService.getCalenderList(requestObject).subscribe(
+                        data => {
+
+                            var floorIDsOccupied = []
+                            var events = data.result
+                            events.forEach(event => {
+                                if (!this.param || (this.param && event._id != this.param)) {
+                                    event.floors.forEach(floor => {
+                                        if (this.floorIds.includes(floor._id)) {
+                                            let floorOccupied = false
+                                            event.activeDates.forEach(activeDate => {
+                                                dates.forEach((dateRange) => {
+                                                    if (this.enumerateDaysBetweenDates(moment(dateRange.from),
+                                                        moment(dateRange.to),
+                                                        this.containsAllWeekDays(this.daysWeek) ? [] : this.daysWeek).indexOf(activeDate) >= 0) {
+
+                                                        if (this.dateRangeOverlaps(moment(this.timeFrom, "HH:mm").valueOf(),
+                                                            moment(this.timeTo, "HH:mm").valueOf(),
+                                                            moment(event.timeFrom, "hh:mm A").valueOf(),
+                                                            moment(event.timeTo, "hh:mm A").valueOf())) {
+                                                            floorOccupied = true
+                                                        }
+
+                                                    }
+                                                })
+                                            })
+                                            if (floorOccupied) {
+                                                floor['timeFrom'] = event.timeFrom
+                                                floor['timeTo'] = event.timeTo
+                                                floorIDsOccupied.push(floor)
+                                            }
+                                        }
+                                    });
+                                }
+                            });
+                            resolve(floorIDsOccupied);
+
+                        },
+                        error => {
+                            console.log(error);
+                            resolve([])
+                        }
+
+                    )
+                }
+                else {
+                    resolve([])
+                }
+            }
+            catch (e) {
+                console.log(e);
+                resolve([])
+            }
+        });
+    }
+
+    dateRangeOverlaps(a_start, a_end, b_start, b_end) {
+        if (moment(b_start).isBetween(moment(a_start), moment(a_end), 'seconds', '[]') ||
+            moment(b_end).isBetween(moment(a_start), moment(a_end), 'seconds', '[]') ||
+            moment(a_start).isBetween(moment(b_start), moment(b_end), 'seconds', '[]') ||
+            moment(a_end).isBetween(moment(b_start), moment(b_end), 'seconds', '[]')) {
+            return true
+        }
+        return false;
+    }
+
+    enumerateDaysBetweenDates(startDate, endDate, days) {
+        var dates = [];
+
+        var currDate = moment(startDate).startOf('day');
+        var lastDate = moment(endDate).startOf('day');
+
+        do {
+            if (days.length == 0 || (days.includes(currDate.clone().format('ddd').toUpperCase()))) {
+                dates.push(currDate.clone().format("YYYY-MM-DDT00:00:00.000") + "Z");
+            }
+        }
+        while (currDate.add(1, 'days').diff(lastDate) <= 0)
+        return dates;
+    };
+
     finalSave = async function () {
 
         if (this.validationOnSave()) {
@@ -990,7 +1145,7 @@ export class Event_newComponent {
                     "classCapacity": this.eventData.capacity,
                     "tittle": this.eventData.title
                 },
-                "daysOfWeek": this.daysWeek,
+                "daysOfWeek": this.containsAllWeekDays(this.daysWeek) ? [] : this.daysWeek,
                 "timeFrom": moment(this.timeFrom, "HH:mm").format("hh:mm A"),
                 "timeTo": moment(this.timeTo, "HH:mm").format("hh:mm A"),
                 "locationIds": this.locationIds,
@@ -1087,6 +1242,14 @@ export class Event_newComponent {
             }
 
         }
+    }
+
+    containsAllWeekDays(days): boolean {
+        if (days.includes('SUN') && days.includes('MON') && days.includes('TUE') &&
+            days.includes('WED') && days.includes('THU') && days.includes('FRI') && days.includes('SAT')) {
+            return true
+        }
+        return false
     }
 
     getUsersFromSelectedLocations(isAthlete) {
@@ -1310,7 +1473,7 @@ export class Event_newComponent {
 
         let dateObj = {
             "eventId": this.eventData.eventId,
-            "daysOfWeek": this.daysWeek,
+            "daysOfWeek": this.containsAllWeekDays(this.daysWeek) ? [] : this.daysWeek,
             "timeFrom": moment(this.timeFrom, "HH:mm").format("hh:mm A"),
             "timeTo": moment(this.timeTo, "HH:mm").format("hh:mm A"),
         }
