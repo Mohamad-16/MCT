@@ -518,7 +518,7 @@
     <eventCancel [activeDates]="futureActiveDates" [cancelledActiveDates]="eventData.cancelledActiveDates"
         [eventDate]="eventDate" (emitfun)="cancelEvent($event,res)">
     </eventCancel>
-    <confirmBack #EventPublish (emitFun)="finalSave()" [valueShowData]="'2'"></confirmBack>
+    <confirmBack #EventPublish (emitFun)="finalSave()"></confirmBack>
     <confirmBack #EventSaveAsDraft (emitFun)="finalSave()" [valueShowData]="'1'"></confirmBack>
     <confirmBack #EventUpdate (emitFun)="finalSave()" [valueShowData]="'1'"></confirmBack>
     <div class="row">&nbsp;</div>

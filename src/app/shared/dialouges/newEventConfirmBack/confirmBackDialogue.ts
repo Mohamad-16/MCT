@@ -1,18 +1,19 @@
-import { NgModule , Component , ViewChild , Output , ElementRef , Input , EventEmitter} from '@angular/core';
-import {CoreModule} from "../../../core.module";
+import { NgModule, Component, ViewChild, Output, ElementRef, Input, EventEmitter } from '@angular/core';
+import { CoreModule } from "../../../core.module";
 import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
 
 @Component({
     selector: "confirmBack",
-    templateUrl : "backConfirmDialogue.html"
+    templateUrl: "backConfirmDialogue.html"
 })
 export class ConfirmBackModel {
     dialogRef: MdDialogRef<ConfirmBackComponent>;
     lastCloseResult: string;
-    config: MdDialogConfig = {
+    config: any = {
         disableClose: false,
-        height: '200px',
         width: '600px',
+        height: '30%',
+        "min-height": '200px',
         position: {
             top: '',
             bottom: '',
@@ -21,19 +22,21 @@ export class ConfirmBackModel {
         }
     };
     @Output() emitFun = new EventEmitter();
-    @Input() arrIndex : any;
-    @Input() valueShowData : any;
-    constructor(public dialog: MdDialog){}
-    openExportModel(){
+    @Input() arrIndex: any;
+    @Input() valueShowData: any;
+    @Input() additionalInfo: any;
+    constructor(public dialog: MdDialog) { }
+    openExportModel() {
         this.dialogRef = this.dialog.open(ConfirmBackComponent, this.config);
         this.dialogRef.componentInstance.valueShowData = this.valueShowData;
+        this.dialogRef.componentInstance.additionalInfo = this.additionalInfo;
         //this.dialogRef.componentInstance.emitParent = this.emitFun;
         this.dialogRef.afterClosed().subscribe(result => {
             this.lastCloseResult = result;
             this.dialogRef = null;
         });
-        this.dialogRef.componentInstance.emitParent.subscribe(res =>{
-            console.log('res' , res);
+        this.dialogRef.componentInstance.emitParent.subscribe(res => {
+            console.log('res', res);
             this.emitFun.emit(this.arrIndex);
         });
 
@@ -45,27 +48,29 @@ export class ConfirmBackModel {
 })
 export class ConfirmBackComponent {
     @Output() emitParent = new EventEmitter();
-    @Input() valueShowData :any;
+    @Input() valueShowData: any;
+    @Input() additionalInfo: any;
     get finalLocation() {
         return this.valueShowData;
     }
-    constructor(public dialogRef: MdDialogRef <ConfirmBackComponent> ) {
+    constructor(public dialogRef: MdDialogRef<ConfirmBackComponent>) {
         // console.log(this.finalLocation);
         //console.log(this.emitParent);
 
         //this.valueShowData = this.dialogRef.componentInstance.valueShowData;
         //console.log(this.valueShowData);
     }
-    ngOnInit(){
+    ngOnInit() {
         //console.log(this.dialogRef.componentInstance.valueShowData);
         this.valueShowData = this.dialogRef.componentInstance.valueShowData;
+        this.additionalInfo = this.dialogRef.componentInstance.additionalInfo;
     }
-    confirmdelete(){
+    confirmdelete() {
         this.emitParent.emit();
         this.dialogRef.close();
     }
 
-    cancelFunc(){
+    cancelFunc() {
         this.dialogRef.close();
     }
 

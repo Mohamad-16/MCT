@@ -10,9 +10,11 @@
         <p class="plr15"> Confirm before leaving? </p>
     </div>
     <div class="row mlr0 dialouge-body" *ngIf="valueShowData == 1">
+        <p *ngFor="let info of additionalInfo" class="plr15">{{info}}</p>
         <p class="plr15"> Are you sure to save this event? </p>
     </div>
     <div class="row mlr0 dialouge-body" *ngIf="valueShowData == 2">
+        <p *ngFor="let info of additionalInfo" class="plr15">{{info}}</p>
         <p class="plr15"> Are you sure to publish this event? </p>
     </div>
     <div class="row mlr0 dialouge-body" *ngIf="valueShowData == 3">
