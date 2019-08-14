@@ -21,6 +21,7 @@ import { CalenderService } from '../services/calenderService';
 import { loginService } from '../services/login.service';
 import { INgxMyDpOptions } from 'ngx-mydatepicker';
 import { FileReaderEvent } from 'app/interface/fileReader.interface';
+import { DomSanitizer } from '@angular/platform-browser';
 
 
 @Component({
@@ -89,6 +90,8 @@ export class StaffDetailComponent {
         // other options...
         dateFormat: 'dd/mm/yyyy',
     };
+    pdfUrl;
+    pdfView: Boolean = false;
     @ViewChild('myTable') table: any;
     filterForAddingClass = {
         "searchKey": "",
@@ -142,7 +145,7 @@ export class StaffDetailComponent {
     classesToDelete = []
     classesToAdd = []
 
-    constructor(public loginService: loginService, private CalenderService: CalenderService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private SettingService: SettingService, private toastr: ToastsManager, private staffService: StaffService, private ErrorshowService: ErrorshowService, private AthleteService: AthleteService) {
+    constructor(public sanitizer: DomSanitizer,public loginService: loginService, private CalenderService: CalenderService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private SettingService: SettingService, private toastr: ToastsManager, private staffService: StaffService, private ErrorshowService: ErrorshowService, private AthleteService: AthleteService) {
         this.errorMap = new MapService();
 
     }
@@ -853,9 +856,26 @@ export class StaffDetailComponent {
         return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
     }
 
-    openDocument(id) {
-        console.log("ID : ", id)
-        let docWindow = window.open(id)
+    openDocument(list) {
+        console.log("ID : ", list.fileId)
+        if (list.isContract) {
+            this.listLoader = true;
+            this.viewDoc(list.fileId);
+        } else {
+            let docWindow = window.open(list.fileId)
+        }
+    }
+
+    viewDoc(id) {        
+        this.pdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(id);
+        setTimeout(() => {
+            this.pdfView =true;
+            this.listLoader = false;
+        }, 300);
+    }
+
+    closeDoc() {
+        this.pdfView =false;
     }
 
     fetch(cb) {
