@@ -147,12 +147,15 @@ export class TeamComponent {
             data => {
                 this.loading = false;
                 if (data.result.data && data.result.data.length > 0) {
-                    this.totalCount = data.result.pageInfo[0].count;
-                    if (data.result.pageInfo[0].count > 10) {
+                    this.totalCount = data.result.data.length;
+
+                    if (this.totalCount >= 10) {
                         this.rowsNumber = 10;
-                    } else {
-                        this.rowsNumber = data.result.pageInfo[0].count;
                     }
+                    else {
+                        this.rowsNumber = this.totalCount;
+                    }
+
                     if (data.result.pageInfo[0].page == 0) {
                         var i = 1;
                     } else {
@@ -169,7 +172,7 @@ export class TeamComponent {
                     this.myTable.onFooterPage({ page: 1 })
                     setTimeout(() => {
                         this.drawAgain = true;
-                        this.onActivate(data.result.pageInfo[0]);
+                        this.onActivate({ page: 1 });
                         this.myTable.onFooterPage({ page: 1 })
                     }, 2000);
                 }
@@ -277,7 +280,7 @@ export class TeamComponent {
 
     onActivate(event) {
 
-        if (event.page) {
+        if (typeof event.page == 'number') {
 
             console.log('Activate Event', event);
             this.rowsNumber = 0;
