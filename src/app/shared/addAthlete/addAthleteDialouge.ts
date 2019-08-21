@@ -244,7 +244,7 @@ export class AddAthleteModelDialoueComponet {
 
         if (this.tempData) {
             var validAthlete = true
-            if (this.minAge != '' && this.minAge != 0 && this.maxAge != '' && this.maxAge != 0) {
+            if (this.minAge && this.maxAge && this.minAge != '' && this.minAge != 0 && this.maxAge != '' && this.maxAge != 0) {
                 if (!(this.tempData.age <= this.maxAge && this.tempData.age >= this.minAge)) {
                     validAthlete = false
                 }
