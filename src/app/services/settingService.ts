@@ -250,6 +250,16 @@ export class SettingService {
         return this.http.put(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
     }
 
+    getScopeChangeRequests(reqObj) {
+        var respData = CommonService.authReq('web/api/user/scope_rquests');
+        return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
+    }
+
+    approveOrRejectScope(reqObj, requestID) {
+        var respData = CommonService.authReq('web/api/user/scope/approve_or_rej/' + requestID);
+        return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
+    }
+
     // Not implemented yet
     createReceptionist(reqObj) {
         var respData = CommonService.authReq('web/api/user');

@@ -99,7 +99,8 @@ export class AthleteComponent {
             'getCasualClassBookingList',
             'getInjuryReport',
             'getAthletAbsentList',
-            'getAllergiesList'
+            'getAllergiesList',
+            'getScopeChangeRequests'
         ]
         this.globalColumnList = [
             {
@@ -262,9 +263,6 @@ export class AthleteComponent {
                     if (Array.isArray(data[i].emergencyContact) && data[i].emergencyContact.length > 0) {
                         data[i]['emgContact'] = data[i].emergencyContact[0].phone
                     }
-                    if (this.selectedTabIndx == 1) {
-                        data[i]['status'] = 'Pending';
-                    }
                     if (this.selectedTabIndx == 5) {
                         let user = data[i].userId[0]
                         let event = data[i].event[0]
@@ -278,6 +276,15 @@ export class AthleteComponent {
                         data[i]['classDate'] = moment(data[i].bookingDate).format("DD MMM YYYY")
                         data[i]['classTime'] = event.timeFrom
                     }
+                    if (this.selectedTabIndx == 9) {
+                        let user = data[i].user[0]
+                        if (Array.isArray(user.emergencyContact) && user.emergencyContact.length > 0) {
+                            data[i]['emgContact'] = user.emergencyContact[0].phone
+                        }
+                        data[i]['contact'] = user.contact
+                        data[i]['userID'] = user._id
+                    }
+
                 }
             };
             this.rows = data;
@@ -619,6 +626,14 @@ export class AthleteComponent {
                 return '';
             }
         }
+        else if (obj.user) {
+            let tempobj = obj.user[0];
+            if (tempobj) {
+                return tempobj.firstName + ' ' + tempobj.lastName;
+            } else {
+                return '';
+            }
+        }
         else if (obj.firstName && obj.lastName) {
             return obj.firstName + ' ' + obj.lastName;
         }
@@ -657,6 +672,16 @@ export class AthleteComponent {
             obj.prefLocationId.forEach(obj => {
                 locationList.push(obj.name);
             });
+        }
+        else if (obj.user) {
+            let user = obj.user[0];
+            if (user) {
+                user.prefLocationId.forEach(obj => {
+                    locationList.push(obj.name);
+                });
+            } else {
+                return '';
+            }
         }
         return locationList.join(", ");
     }
@@ -782,6 +807,31 @@ export class AthleteComponent {
             else {
                 this.filterQuery.filters.rangeFilter = [];
             }
+        } else if (this.selectedTabIndx == 9) {
+            this.filterQuery.filters.valueFilters = [
+                {
+                    "key": "requestedScope",
+                    "value": "ATHLET"
+                },
+                {
+                    "key": "isApproved",
+                    "value": false
+                },
+                {
+                    "key": "isRejected",
+                    "value": false
+                },
+                {
+                    "key": "user.isActive",
+                    "value": true
+                },
+                {
+                    "key": "isRequestActive",
+                    "value": true
+                }];
+
+            this.filterQuery.filters.rangeFilter = [];
+
         }
         if (this.addLocFilter) {
             this.filterQuery.filters.valueFilters.push(this.locFilter)
@@ -837,9 +887,22 @@ export class AthleteComponent {
         this.selected.push(...selected);
     }
     viewDetail(obj) {
-        if (this.selectedTabIndx == 7) {
-            let url = '/atheleteDetail/' + obj.athlete[0]._id + '/approved';
-            this.router.navigate([url]);
+        var url = ""
+
+        if (this.selectedTabIndx == 4) {
+            url = '/atheleteDetail/' + obj._id + '/deReq';
+        }
+        else if (this.selectedTabIndx == 6) {
+            url = '/injuryReport/athlete/' + obj._id;
+        }
+        else if (this.selectedTabIndx == 7) {
+            url = '/atheleteDetail/' + obj.athlete[0]._id + '/approved';
+        }
+        else if (this.selectedTabIndx == 8) {
+            url = '/allergyReport/athlete/' + obj._id
+        }
+        else if (this.selectedTabIndx == 9) {
+            url = 'addAsAthlete/' + obj._id + '/pending'
         }
         else {
             var url = '/atheleteDetail/' + obj._id;
@@ -855,15 +918,8 @@ export class AthleteComponent {
             else {
                 url += '/pending';
             }
-            if (this.selectedTabIndx == 4) {
-                url = '/atheleteDetail/' + obj._id + '/deReq';
-            }
-            if (this.selectedTabIndx == 6) {
-                url = '/injuryReport/athlete/' + obj._id;
-            }
-            if (this.selectedTabIndx == 8) {
-                url = '/allergyReport/athlete/' + obj._id
-            }
+        }
+        if (url != "") {
             this.router.navigate([url]);
         }
     }

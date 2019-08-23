@@ -29,6 +29,11 @@
                             <li class="athlete-label font-w-500 font-15 clr-blck-opcty7 font-color-ffffff">
                                 {{headerLabel}}
                             </li>
+                            <li class="pl10"
+                                *ngIf="staffDetail.isRegisterd && !param.requestId && staffDetail.isAlsoAnAthlete">
+                                <span (click)="goToAthleteProfile()"
+                                    class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt">Athlete</span>
+                            </li>
                             <li class="danger-clr font-w-500 font-13 pl10" *ngIf="!staffDetail.isRegisterd">
                                 <!--<span class="miconstatusInactive"></span>-->
                                 <span>

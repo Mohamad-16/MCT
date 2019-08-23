@@ -145,7 +145,7 @@ export class StaffDetailComponent {
     classesToDelete = []
     classesToAdd = []
 
-    constructor(public sanitizer: DomSanitizer,public loginService: loginService, private CalenderService: CalenderService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private SettingService: SettingService, private toastr: ToastsManager, private staffService: StaffService, private ErrorshowService: ErrorshowService, private AthleteService: AthleteService) {
+    constructor(public sanitizer: DomSanitizer, public loginService: loginService, private CalenderService: CalenderService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private SettingService: SettingService, private toastr: ToastsManager, private staffService: StaffService, private ErrorshowService: ErrorshowService, private AthleteService: AthleteService) {
         this.errorMap = new MapService();
 
     }
@@ -466,6 +466,7 @@ export class StaffDetailComponent {
             "lastName": staffDet.lastName,
             "gender": staffDet.gender,
             "isRegisterd": staffDet.isRegisterd,
+            "isAlsoAnAthlete": staffDet.scopes.includes('ATHLET'),
             "userStatus": "active",
             "contact": staffDet.contact,
             "dob": staffDet.dob,
@@ -866,16 +867,16 @@ export class StaffDetailComponent {
         }
     }
 
-    viewDoc(id) {        
+    viewDoc(id) {
         this.pdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(id);
         setTimeout(() => {
-            this.pdfView =true;
+            this.pdfView = true;
             this.listLoader = false;
         }, 300);
     }
 
     closeDoc() {
-        this.pdfView =false;
+        this.pdfView = false;
     }
 
     fetch(cb) {
@@ -1609,6 +1610,11 @@ export class StaffDetailComponent {
         /*console.log('/////');
         this.router.navigate(['/Staff']);*/
         this._location.back();
+    }
+
+    goToAthleteProfile() {
+        var url = '/atheleteDetail/' + this.staffDetail._id + '/approved';
+        this.router.navigate([url]);
     }
 
 

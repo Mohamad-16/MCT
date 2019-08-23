@@ -14,6 +14,11 @@
                 <div class="col-md-4 plr0 left-panel">
                     <ul class="li-inline plr0 mb0 pos-rel top5">
                         <li class="athlete-label font-w-500 font-15 clr-blck-opcty7 font-color-ffffff">Athlete</li>
+                        <li class="pl10"
+                            *ngIf="athleteDetail.isRegisterd && !param.requestId && athleteDetail.isAlsoACoach">
+                            <span (click)="goToCoachProfile()"
+                                class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt">Coach</span>
+                        </li>
                         <li class="danger-clr font-w-500 font-13 pl10" *ngIf="!athleteDetail.isRegisterd">
                             <!--<span class="miconstatusInactive"></span>-->
                             <span>
@@ -29,19 +34,31 @@
                             </span>
                             <span class="font-w-500 font-color-ffffff">Verified</span>
                         </li>
+                        <li class="pl10" *ngIf="param.requestId">
+                            <span (click)="goToCoachProfile()"
+                                class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt">View Coach Profile</span>
+                        </li>
                     </ul>
                 </div>
                 <div class="col-md-8 plr0 right-panel">
                     <ul class="li-inline plr0 mb0 pull-right">
                         <li *ngIf="athleteDetail.isDeactivaeReq">
-                            <confirmDelete (emitFun)="respondToDeactivationRequest(false)" [arrIndex]="cIndex+1"
-                                *ngIf="!isNewDoc">
+                            <confirmDelete (emitFun)="respondToDeactivationRequest(false)" [arrIndex]="cIndex+1">
                                 <button class="btn-deActivation font-13 ">Deactivate</button>
                             </confirmDelete>
                         </li>
                         <li *ngIf="athleteDetail.isDeactivaeReq">
-                            <confirmDelete (emitFun)="respondToDeactivationRequest(true)" [arrIndex]="cIndex+1"
-                                *ngIf="!isNewDoc">
+                            <confirmDelete (emitFun)="respondToDeactivationRequest(true)" [arrIndex]="cIndex+1">
+                                <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Reject</button>
+                            </confirmDelete>
+                        </li>
+                        <li *ngIf="param.requestId">
+                            <confirmDelete (emitFun)="respondToScopeRequest(true)" [arrIndex]="cIndex+1">
+                                <button class="btn-approve font-13">Approve</button>
+                            </confirmDelete>
+                        </li>
+                        <li *ngIf="param.requestId">
+                            <confirmDelete (emitFun)="respondToScopeRequest(false)" [arrIndex]="cIndex+1">
                                 <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Reject</button>
                             </confirmDelete>
                         </li>
@@ -51,16 +68,14 @@
                                 Reset Password
                             </confirmDelete>
                         </li> -->
-                        <li *ngIf="!athleteDetail.isRegisterd">
-                            <confirmDelete (emitFun)="changeStatusFalse($event, list,false)" [arrIndex]="cIndex+1"
-                                *ngIf="!isNewDoc">
+                        <li *ngIf="!athleteDetail.isRegisterd && !param.requestId">
+                            <confirmDelete (emitFun)="changeStatusFalse($event, list,false)" [arrIndex]="cIndex+1">
                                 <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15"
                                     [disabled]="athleteDetail.isRegisterd">Reject</button>
                             </confirmDelete>
                         </li>
-                        <li *ngIf="!athleteDetail.isRegisterd">
-                            <confirmDelete (emitFun)="changeStatusTrue($event, list,true)" [arrIndex]="cIndex+1"
-                                *ngIf="!isNewDoc">
+                        <li *ngIf="!athleteDetail.isRegisterd && !param.requestId">
+                            <confirmDelete (emitFun)="changeStatusTrue($event, list,true)" [arrIndex]="cIndex+1">
                                 <button class="btn-approve font-13"
                                     [disabled]="athleteDetail.isRegisterd">Approve</button>
                             </confirmDelete>
@@ -75,20 +90,18 @@
                         </li> -->
                         <li
                             *ngIf="athleteDetail.isRegisterd && !athleteDetail.isDeactivaeReq && athleteDetail.isActive">
-                            <confirmDelete (emitFun)="upadateBasicInfo($event, athleteDetail)" [arrIndex]="cIndex+1"
-                                *ngIf="!isNewDoc">
+                            <confirmDelete (emitFun)="upadateBasicInfo($event, athleteDetail)" [arrIndex]="cIndex+1">
                                 <button class="btn-approve font-13">Save</button>
                             </confirmDelete>
                         </li>
                         <li
                             *ngIf="athleteDetail.isRegisterd && athleteDetail.isActive && !athleteDetail.isDeactivaeReq">
-                            <confirmDelete (emitFun)="activateDeactivate(false)" [arrIndex]="cIndex+1"
-                                *ngIf="!isNewDoc">
+                            <confirmDelete (emitFun)="activateDeactivate(false)" [arrIndex]="cIndex+1">
                                 <button class="btn-deActivation font-13 ">Deactivate</button>
                             </confirmDelete>
                         </li>
                         <li *ngIf="athleteDetail.isRegisterd && !athleteDetail.isActive">
-                            <confirmDelete (emitFun)="activateDeactivate(true)" [arrIndex]="cIndex+1" *ngIf="!isNewDoc">
+                            <confirmDelete (emitFun)="activateDeactivate(true)" [arrIndex]="cIndex+1">
                                 <button class="btn-approve font-13">Activate</button>
                             </confirmDelete>
                         </li>
@@ -368,7 +381,8 @@
                         <p class="clr-00-Opcty5 font-13 nomargin">Contacts</p>
                         <div class="col-md-2 address-box pad15"
                             *ngFor="let clist of athleteDetail.contacts; let ix = index">
-                            <newfamily (emitfun)="updateContact($event , res)" [myindex]="ix" [data]="clist">
+                            <newfamily (emitfun)="updateContact($event , res)" [myindex]="ix" [data]="clist"
+                                *ngIf="!param.requestId">
                                 <p class="width100 mb0 ptextColor">
                                     <span class="max-width90 ellipsis">
                                         {{clist?.name}} {{clist?.lastName}}
@@ -383,9 +397,24 @@
                                     <li>{{clist?.phone}}</li>
                                 </ul>
                             </newfamily>
+                            <div *ngIf="param.requestId">
+                                <p class="width100 mb0 ptextColor">
+                                    <span class="max-width90 ellipsis">
+                                        {{clist?.name}} {{clist?.lastName}}
+                                    </span>
+                                    <span class="pull-right" *ngIf="clist?.isPrimary">
+                                        <i class="fa fa-star" aria-hidden="true"></i>
+                                    </span>
+                                </p>
+                                <p class="clr-00-Opcty5">{{clist?.typeOfContact}}</p>
+                                <ul class="plr0 mb0">
+                                    <li class="ellipsis">{{clist?.email}}</li>
+                                    <li>{{clist?.phone}}</li>
+                                </ul>
+                            </div>
 
                         </div>
-                        <div class="col-md-2 address-add-box">
+                        <div class="col-md-2 address-add-box" *ngIf="!param.requestId">
                             <newfamily (emitfun)="updateContact($event , res)" [myindex]="'new'">
                                 <div class="row plusIcon">
                                     <p class="ptextColor">
@@ -422,10 +451,11 @@
                                 </md-tab>
                             </ng-container>
                         </md-tab-group>
-                        <div class="col-md-12 tab-header plr0" *ngIf="selectedTabIndx != 6">
+                        <div class="col-md-12 tab-header plr0"
+                            *ngIf="selectedTabIndx != 6 && !(tabListArr[selectedTabIndx] == 'Teams' && param.requestId) && !(tabListArr[selectedTabIndx] == 'Upcoming Events' && param.requestId)">
 
-                            <span *ngIf="tabListArr[selectedTabIndx] == 'Family Unit'">
-                                <newfamily2 (emitfun)="addNewFamily2($event, res)">
+                            <span *ngIf=" tabListArr[selectedTabIndx]=='Family Unit'">
+                                <newfamily2 (emitfun)=" addNewFamily2($event, res)">
                                     <button class="addBtn pull-right mtb13">+ New Family</button>
                                 </newfamily2>
                             </span>
@@ -553,7 +583,7 @@
                                 </div>
                             </div>
                             <div class="row mlr0 "
-                                *ngIf="tabListArr[selectedTabIndx] == 'Upcoming Events' || tabListArr[selectedTabIndx] == 'Casual Classes' && athleteDetail.isRegisterd">
+                                *ngIf="(tabListArr[selectedTabIndx] == 'Upcoming Events' || tabListArr[selectedTabIndx] == 'Casual Classes') && athleteDetail.isRegisterd">
                                 <div class="col-md-6 plr0">
                                     <div class="row mlr0">
                                         <div class="col-md-4">
