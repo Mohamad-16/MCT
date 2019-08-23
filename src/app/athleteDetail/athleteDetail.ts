@@ -60,6 +60,8 @@ export class AthleteDetailComponent {
     tabListArr: any = ['Family Unit', 'Teams', 'Classes', 'Attendance', 'Upcoming Events', 'Absence Requests', 'Injury Report', 'Casual Classes'];
     tabsDisabledForPendingAthlete: any = ['Family Unit', 'Attendance', 'Absence Requests', 'Injury Report', 'Casual Classes'];
     athleteDetail: any;
+    scopeChangeRequestDetail: any
+
     toEnableEditLink: any = [0, 4, 5, 6];
     expanded: any = {};
     back: boolean = false;
@@ -485,7 +487,12 @@ export class AthleteDetailComponent {
     };
 
     getInitialData() {
-        this.getAthletData(this.param.athleteId);
+        if (this.param.requestId) {
+            this.getScopeChangeRequestData(this.param.requestId)
+        }
+        else {
+            this.getAthletData(this.param.athleteId);
+        }
     }
 
     getAthletData(id, showLoader = true): void {
@@ -522,14 +529,63 @@ export class AthleteDetailComponent {
         })
     }
 
+    getScopeChangeRequestData(id, showLoader = true): void {
+
+        if (showLoader) {
+            this.listLoader = true;
+        }
+
+        let reqObj = {
+            "sort": [],
+            "pagination": {
+                "page": 0,
+                "limit": 0,
+                "index": 0
+            },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": []
+            }
+        };
+        reqObj.filters.valueFilters.push({
+            "key": "_id",
+            "value": id
+        });
+        this.SettingService.getScopeChangeRequests(reqObj).subscribe(res => {
+            if (res && res.result && res.result.data && res.result.data[0]) {
+                this.getAtheleteDetail(res.result.data[0].user[0]);
+                this.scopeChangeRequestDetail = res.result.data[0]
+                this.setupUIForScopeChangeRequest()
+            }
+        }, err => {
+            this.listLoader = false
+            this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+        })
+    }
+
+    setupUIForScopeChangeRequest() {
+        if (!this.scopeChangeRequestDetail.isApproved && !this.scopeChangeRequestDetail.isRejected) {
+            this.athleteDetail.isRegisterd = false
+            this.selectedTabIndx = 1;
+            this.athleteDetail.prefTeams = this.scopeChangeRequestDetail.prefTeamIds
+            this.athleteDetail.prefTeamsCopy = this.scopeChangeRequestDetail.prefTeamIds
+            this.athleteDetail.prefClasses = this.scopeChangeRequestDetail.prefClassIds
+            this.athleteDetail.prefClassesCopy = this.scopeChangeRequestDetail.prefClassIds
+            this.athleteDetailTabChange();
+        }
+        else {
+            this.athleteDetail.isRegisterd = this.scopeChangeRequestDetail.isApproved
+        }
+    }
+
     getAtheleteDetail(athleteDetail) {
-        // let athleteDetail = JSON.parse(localStorage.getItem('currentData'));
 
         this.athleteDetail = {
             "createdAt": athleteDetail.createdAt,
             "_id": athleteDetail._id,
             "firstName": athleteDetail.firstName,
             "lastName": athleteDetail.lastName,
+            "isAlsoACoach": athleteDetail.scopes.includes("COACH"),
             "gender": athleteDetail.gender,
             "isRegisterd": athleteDetail.isRegisterd,
             "profilePicId": athleteDetail.profilePicId,
@@ -554,7 +610,6 @@ export class AthleteDetailComponent {
             "adminNotes": athleteDetail.adminNotes,
             "quickReason": "Cost",
             "deactivateReason": athleteDetail.deactivationReason,
-            // Temporary
             "filledAASCFParticipantWaiverForm": athleteDetail.filledAASCFParticipantWaiverForm,
             "filledAthleteMembershipForm": athleteDetail.filledAthleteMembershipForm,
             "allergyPics": athleteDetail.illness ? athleteDetail.illness.pics : [],
@@ -1073,6 +1128,29 @@ export class AthleteDetailComponent {
                 this.listLoader = false;
                 this.ErrorshowService.showRespMesg(data);
                 this.backFun();
+            },
+            err => {
+                this.listLoader = false;
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+            });
+    }
+
+    respondToScopeRequest(response) {
+        var request = {
+            isApprove: response,
+        }
+        this.listLoader = true;
+        this.SettingService.approveOrRejectScope(request, this.scopeChangeRequestDetail._id).subscribe(
+            data => {
+                this.listLoader = false;
+
+                if (data.statusCode == 200) {
+                    this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Success", result: response ? "Successfully added the Coach as Athlete" : "Successfully rejected the request" });
+                    this.backFun();
+                }
+                else {
+                    this.ErrorshowService.showRespMesg(data);
+                }
             },
             err => {
                 this.listLoader = false;
@@ -1670,6 +1748,11 @@ export class AthleteDetailComponent {
     backFun() {
         /*this.router.navigate(['/athelete']);*/
         this._location.back();
+    }
+
+    goToCoachProfile() {
+        var url = '/staffDetail/' + this.athleteDetail._id + '/approved';
+        this.router.navigate([url]);
     }
 
     setDynamicClass(prm) {
