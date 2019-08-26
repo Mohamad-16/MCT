@@ -12,7 +12,7 @@
             <md-tab-group (selectChange)="onChangeTab()" [(selectedIndex)]="selectedTabIndx">
                 <md-tab>
                     <ng-template md-tab-label>
-                        Pending Request
+                        Pending Requests
                     </ng-template>
                 </md-tab>
                 <md-tab>
@@ -43,6 +43,11 @@
                 <md-tab>
                     <ng-template md-tab-label>
                         Absence Request
+                    </ng-template>
+                </md-tab>
+                <md-tab>
+                    <ng-template md-tab-label>
+                        Add as Coach Requests
                     </ng-template>
                 </md-tab>
             </md-tab-group>
@@ -195,21 +200,21 @@
                         <div *ngIf="selectedTabIndx != 5">
                             <span *ngIf="list.key != 'name' && list.key != 'location'">{{row[list.key]}}</span>
                             <span *ngIf="list.key == 'name' && list.key != 'location'" class="link-click"
-                                (click)="viewDetail(row)">{{getCouchName(row)}}</span>
-                            <span *ngIf="list.key == 'location'">{{row.prefLocationId[0].name}}</span>
+                                (click)="viewDetail(row)">{{getCoachName(row)}}</span>
+                            <span *ngIf="list.key == 'location'">{{getLocationList(row)}}</span>
                             <!-- <span *ngIf="list.key == 'firstName' && selectedIndex =='5'">{{row|json}}</span> -->
                         </div>
                         <div *ngIf="selectedTabIndx == 5">
                             <span
                                 *ngIf="list.key != 'name' && list.key != 'location' && list.key != 'from' && list.key != 'to' && list.key != 'createdAt'">{{row[list.key]}}</span>
                             <span *ngIf="list.key == 'name' && list.key != 'location'" class="link-click"
-                                (click)="viewDetail(row)">{{getCouchName(row)}}</span>
+                                (click)="viewDetail(row)">{{getCoachName(row)}}</span>
                             <span *ngIf="list.key == 'from'"
                                 (click)="viewMore(staffDetails, row)">{{getFormattedDate(row.from)}}</span>
                             <span *ngIf="list.key == 'to'"
                                 (click)="viewMore(staffDetails, row)">{{getFormattedDate(row.to)}}</span>
                             <span *ngIf="list.key == 'createdAt'">{{row.createdAt|date:'dd MMM y hh:mm a'}}</span>
-                            <span *ngIf="list.key == 'location'">{{row.prefLocationId[0].name}}</span>
+                            <span *ngIf="list.key == 'location'">{{getLocationList(row)}}</span>
                             <!-- <span *ngIf="list.key == 'firstName' && selectedIndex =='5'">{{row|json}}</span> -->
                         </div>
                     </ng-template>
