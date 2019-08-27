@@ -151,7 +151,9 @@ export class CalenderView {
 
     formCalData(dateEvent, element, type) {
         let reqObj = {
-            title: type ? element.tittle + " (Cancelled)" : element.tittle,
+            title: type ? element.tittle + " (Cancelled)" : element.tittle + "\n" + this.getEventFoors(element),
+            floors: this.getEventFoors(element),
+            titleCopy: type ? element.tittle + " (Cancelled)" : element.tittle,
             start: moment(dateEvent).format('YYYY-MM-DD') + 'T' + moment(element.timeFrom, "hh:mm A").format("HH:mm"),
             end: moment(dateEvent).format('YYYY-MM-DD') + 'T' + moment(element.timeTo, "hh:mm A").format("HH:mm"),
             id: element._id,
@@ -162,6 +164,16 @@ export class CalenderView {
         this.calenderEvents.push(reqObj);
         this.totalEvents.push(element);
     };
+
+    getEventFoors(eventData) {
+        if (eventData.floors) {
+            return eventData.floors.length > 0 ? "Floors : " + eventData.floors.map((floor) => {
+                return floor.name
+            }).join(", ") : ""
+        }
+        return ""
+    }
+
     callCategoryFilter(event) {
         console.log('event trigger heere', event);
         if (event.target.value != 'All') {
