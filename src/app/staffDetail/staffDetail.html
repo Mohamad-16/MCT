@@ -50,6 +50,11 @@
                                 </span>
                                 <span class="font-w-500 font-color-ffffff">Verified</span>
                             </li>
+                            <li class="pl10" *ngIf="param.requestId">
+                                <span (click)="goToAthleteProfile()"
+                                    class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt">View Athlete
+                                    Profile</span>
+                            </li>
                         </ul>
                     </div>
                     <div class="col-md-8 plr0 right-panel">
@@ -66,17 +71,27 @@
                                     <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Reject</button>
                                 </confirmDelete>
                             </li>
+                            <li *ngIf="param.requestId">
+                                <confirmDelete (emitFun)="respondToScopeRequest(true)" [arrIndex]="cIndex+1">
+                                    <button class="btn-approve font-13">Approve</button>
+                                </confirmDelete>
+                            </li>
+                            <li *ngIf="param.requestId">
+                                <confirmDelete (emitFun)="respondToScopeRequest(false)" [arrIndex]="cIndex+1">
+                                    <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Reject</button>
+                                </confirmDelete>
+                            </li>
                             <!-- <li class="resetPass cursorPt">
                                         <confirmDelete (emitFun)="resetPass()">
                                             Reset Password
                                         </confirmDelete>
                                     </li> -->
-                            <li *ngIf="!staffDetail.isRegisterd">
+                            <li *ngIf="!staffDetail.isRegisterd && !param.requestId">
                                 <confirmDelete (emitFun)="changeStatusFalse($event)">
                                     <button class="btn-reject font-13 ">Reject</button>
                                 </confirmDelete>
                             </li>
-                            <li *ngIf="!staffDetail.isRegisterd">
+                            <li *ngIf="!staffDetail.isRegisterd && !param.requestId">
                                 <confirmDelete (emitFun)="changeStatusTrue($event)">
                                     <button class="btn-approve font-13">Approve</button>
                                 </confirmDelete>
@@ -447,8 +462,8 @@
                             <p class="clr-00-Opcty5 font-13 nomargin">Contacts</p>
                             <div class="col-md-2 address-box pad15"
                                 *ngFor="let clist of staffDetail.contacts; let ix = index">
-                                <newfamily (emitfun)="updateContact($event , res)" [myindex]="ix" [data]="clist"
-                                    [type]="'coach'">
+                                <newfamily *ngIf="!param.requestId" (emitfun)="updateContact($event , res)"
+                                    [myindex]="ix" [data]="clist" [type]="'coach'">
                                     <p class="width100 mb0 ptextColor">
                                         <span class="max-width90 ellipsis">
                                             {{clist?.name}} {{clist?.fname}} {{clist?.lname}}
@@ -463,10 +478,25 @@
                                         <li>{{clist?.phone}} {{clist?.mNumber?.code}} {{clist.mNumber?.number}}</li>
                                     </ul>
                                 </newfamily>
+                                <div *ngIf="param.requestId">
+                                    <p class="width100 mb0 ptextColor">
+                                        <span class="max-width90 ellipsis">
+                                            {{clist?.name}} {{clist?.fname}} {{clist?.lname}}
+                                        </span>
+                                        <!-- <span class="pull-right" *ngIf="clist?.isPrimary">
+                                                                                    <i class="fa fa-star" aria-hidden="true"></i>
+                                                                                </span>-->
+                                    </p>
+                                    <p class="clr-00-Opcty5"></p>
+                                    <ul class="plr0 mb0">
+                                        <li class="ellipsis">{{clist?.email}}</li>
+                                        <li>{{clist?.phone}} {{clist?.mNumber?.code}} {{clist.mNumber?.number}}</li>
+                                    </ul>
+                                </div>
 
                             </div>
                             <!--*ngIf="param.type == 'Coach' || param.type == 'coach'"-->
-                            <div class="col-md-2 address-add-box">
+                            <div class="col-md-2 address-add-box" *ngIf="!param.requestId">
                                 <newfamily (emitfun)="updateContact($event , res)" [myindex]="'new'" [type]="'coach'">
                                     <div class="row plusIcon">
                                         <p class="ptextColor">
@@ -502,7 +532,8 @@
                                     </md-tab>
                                 </ng-container>
                             </md-tab-group>
-                            <div class="col-md-12 tab-header plr0">
+                            <div class="col-md-12 tab-header plr0"
+                                *ngIf="!(tabListArr[selectedTabIndx] == 'Teams' && param.requestId) && !(tabListArr[selectedTabIndx] == 'Upcoming Events' && param.requestId)">
 
                                 <span *ngIf="tabListArr[selectedTabIndx] == 'Family Unit'">
                                     <newfamily2 (emitfun)="addNewFamily2($event, res)">

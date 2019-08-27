@@ -81,7 +81,8 @@ export class StaffComponent {
             'getAtheletList',
             'getAtheletList',
             'getAtheletList',
-            'getCoachList'
+            'getCoachList',
+            'getScopeChangeRequests'
         ]
         this.globalColumnList = [
             {
@@ -219,16 +220,28 @@ export class StaffComponent {
                     if (Array.isArray(data[i].emergencyContact) && data[i].emergencyContact.length > 0) {
                         data[i]['emgContact'] = data[i].emergencyContact[0].phone
                     }
-                    if (Array.isArray(data[i].scopes)) {
-                        if (data[i].scopes.includes("COACH")) {
-                            data[i]['type'] = "Staff"
-                        }
-                        else {
-                            data[i]['type'] = "Receptionist"
-                        }
+                    var scopes = Array.isArray(data[i].scopes) ? data[i].scopes : (data[i].user[0].scopes ? data[i].user[0].scopes : [])
+
+                    if (scopes.includes("COACH")) {
+                        data[i]['type'] = "Staff"
                     }
+                    else if (scopes.includes("ATHLET")) {
+                        data[i]['type'] = "Athlete"
+                    }
+                    else {
+                        data[i]['type'] = "Receptionist"
+                    }
+
                     if (this.selectedTabIndx == 1) {
                         data[i]['status'] = 'Pending';
+                    }
+                    if (this.selectedTabIndx == 6) {
+                        let user = data[i].user[0]
+                        if (Array.isArray(user.emergencyContact) && user.emergencyContact.length > 0) {
+                            data[i]['emgContact'] = user.emergencyContact[0].phone
+                        }
+                        data[i]['contact'] = user.contact
+                        data[i]['userID'] = user._id
                     }
                 }
             };
@@ -449,9 +462,17 @@ export class StaffComponent {
         this.drawAgain = true;
         this.myTable.onFooterPage({ page: 1 })
     }
-    getCouchName(obj) {
+    getCoachName(obj) {
         if (obj.coach) {
             let tempobj = obj.coach[0];
+            if (tempobj) {
+                return tempobj.firstName + ' ' + tempobj.lastName;
+            } else {
+                return '';
+            }
+        }
+        else if (obj.user) {
+            let tempobj = obj.user[0];
             if (tempobj) {
                 return tempobj.firstName + ' ' + tempobj.lastName;
             } else {
@@ -464,6 +485,25 @@ export class StaffComponent {
         else {
             return '';
         }
+    }
+    getLocationList(obj) {
+        let locationList = [];
+        if (obj.prefLocationId) {
+            obj.prefLocationId.forEach(obj => {
+                locationList.push(obj.name);
+            });
+        }
+        else if (obj.user) {
+            let user = obj.user[0];
+            if (user) {
+                user.prefLocationId.forEach(obj => {
+                    locationList.push(obj.name);
+                });
+            } else {
+                return '';
+            }
+        }
+        return locationList.join(", ");
     }
     onSelect({ selected }) {
         console.log('Select Event', selected, this.selected);
@@ -599,6 +639,32 @@ export class StaffComponent {
                 this.filterQuery.filters.rangeFilter = [];
             }
         }
+        else if (this.selectedTabIndx == 6) {
+            this.filterQuery.filters.valueFilters = [
+                {
+                    "key": "requestedScope",
+                    "value": "COACH"
+                },
+                {
+                    "key": "isApproved",
+                    "value": false
+                },
+                {
+                    "key": "isRejected",
+                    "value": false
+                },
+                {
+                    "key": "user.isActive",
+                    "value": true
+                },
+                {
+                    "key": "isRequestActive",
+                    "value": true
+                }];
+
+            this.filterQuery.filters.rangeFilter = [];
+
+        }
         this.SettingService[this.metaJsonfile[this.selectedTabIndx]](this.filterQuery).subscribe(
             data => {
                 // if (data.result.length > 10) {
@@ -635,6 +701,10 @@ export class StaffComponent {
 
         if (this.selectedTabIndx == 5) {
             let url = '/staffDetail/' + obj.coach[0]._id + '/approved';
+            this.router.navigate([url]);
+        }
+        else if (this.selectedTabIndx == 6) {
+            let url = 'addAsCoach/' + obj._id + '/pending'
             this.router.navigate([url]);
         }
         else {

@@ -9,6 +9,7 @@ import { REGEX } from "../services/regx.service";
 import { SettingService } from '../services/settingService';
 import { TeamService } from '../services/team.service';
 import { ErrorshowService } from '../services/error_show.service';
+import { DomSanitizer } from '@angular/platform-browser';
 @Component({
     selector: "new_feed",
     templateUrl: "newFeedDialouge.html"
@@ -94,7 +95,7 @@ export class NewFeedComponent {
     feedLink: string = '';
     component: string;
     emptyCheck = false;
-    constructor(private SettingService: SettingService, public TeamService: TeamService, public dialogRef: MdDialogRef<NewFeedComponent>) {
+    constructor(private SettingService: SettingService, private sanitizer: DomSanitizer, public TeamService: TeamService, public dialogRef: MdDialogRef<NewFeedComponent>) {
 
     }
 

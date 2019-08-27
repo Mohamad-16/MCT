@@ -65,6 +65,7 @@ export class StaffDetailComponent {
     tabListArr: any = ['Teams', 'Classes', 'Upcoming Events', 'Absence Requests', 'Attendance', 'Family Unit'];
     tabsDisabledForPendingCoach: any = ['Absence Requests', 'Attendance', 'Family Unit'];
     staffDetail: any;
+    scopeChangeRequestDetail: any
     coachLevel: string = 'coach';
     headerLabel: string = 'Coach';
     toEnableEditLink: any = [0, 3];
@@ -419,7 +420,12 @@ export class StaffDetailComponent {
     };
 
     getInitialData() {
-        this.getStaffData(this.param.athleteId);
+        if (this.param.requestId) {
+            this.getScopeChangeRequestData(this.param.requestId)
+        }
+        else {
+            this.getStaffData(this.param.athleteId);
+        }
     }
 
     getStaffData(id, showLoader = true): void {
@@ -454,6 +460,54 @@ export class StaffDetailComponent {
             this.listLoader = false
             this.ErrorshowService.showRespMesg(JSON.parse(err._body))
         })
+    }
+
+    getScopeChangeRequestData(id, showLoader = true): void {
+
+        if (showLoader) {
+            this.listLoader = true;
+        }
+
+        let reqObj = {
+            "sort": [],
+            "pagination": {
+                "page": 0,
+                "limit": 0,
+                "index": 0
+            },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": []
+            }
+        };
+        reqObj.filters.valueFilters.push({
+            "key": "_id",
+            "value": id
+        });
+        this.SettingService.getScopeChangeRequests(reqObj).subscribe(res => {
+            if (res && res.result && res.result.data && res.result.data[0]) {
+                this.getStaffDetail(res.result.data[0].user[0]);
+                this.scopeChangeRequestDetail = res.result.data[0]
+                this.setupUIForScopeChangeRequest()
+            }
+        }, err => {
+            this.listLoader = false
+            this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+        })
+    }
+
+    setupUIForScopeChangeRequest() {
+        if (!this.scopeChangeRequestDetail.isApproved && !this.scopeChangeRequestDetail.isRejected) {
+            this.staffDetail.isRegisterd = false
+            this.staffDetail.prefTeams = this.scopeChangeRequestDetail.prefTeamIds
+            this.staffDetail.prefTeamsCopy = this.scopeChangeRequestDetail.prefTeamIds
+            this.staffDetail.prefClasses = this.scopeChangeRequestDetail.prefClassIds
+            this.staffDetail.prefClassesCopy = this.scopeChangeRequestDetail.prefClassIds
+            this.refresh()
+        }
+        else {
+            this.staffDetail.isRegisterd = this.scopeChangeRequestDetail.isApproved
+        }
     }
 
     getStaffDetail(staffDet) {
@@ -1058,6 +1112,29 @@ export class StaffDetailComponent {
                 this.listLoader = false;
                 this.ErrorshowService.showRespMesg(data);
                 this.backFun();
+            },
+            err => {
+                this.listLoader = false;
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+            });
+    }
+
+    respondToScopeRequest(response) {
+        var request = {
+            isApprove: response,
+        }
+        this.listLoader = true;
+        this.SettingService.approveOrRejectScope(request, this.scopeChangeRequestDetail._id).subscribe(
+            data => {
+                this.listLoader = false;
+
+                if (data.statusCode == 200) {
+                    this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Success", result: response ? "Successfully added the Athlete as Coach" : "Successfully rejected the request" });
+                    this.backFun();
+                }
+                else {
+                    this.ErrorshowService.showRespMesg(data);
+                }
             },
             err => {
                 this.listLoader = false;
