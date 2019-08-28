@@ -825,6 +825,9 @@ i.fa {
 .height-130 {
   height: 130px !important;
 }
+.height-200 {
+  height: 200px !important;
+}
 .width-60p {
   width: 60% !important;
 }
@@ -1769,6 +1772,8 @@ input.datepicker__input {
           font-size: 16px;
           font-weight: 400;
           color: rgba(255,255,255,0.7);
+          line-height: 20px;
+          height: 60px;
         }
         .mat-tab-label-active {
           opacity: 1 !important;
@@ -1794,6 +1799,8 @@ input.datepicker__input {
           font-size: 16px;
           font-weight: 400;
           color: rgba(255,255,255,0.7);
+          line-height: 20px;
+          height: 60px;
         }
         .mat-tab-label-active {
           opacity: 1 !important;

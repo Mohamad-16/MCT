@@ -13,7 +13,7 @@
         <div class="col-md-10 athletedetailContainerr box-shadow-details">
             <div class="row bg-header-detail brdr-btm-black-1 ptb15 brdr-rds-top-10">
                 <div class="col-md-6 athlete-label font-w-500 font-15 clr-blck-opcty7 font-color-ffffff">
-                    Allergy Report
+                    Allergies / Conditions / Past Injuries Report
                 </div>
                 <div class="col-md-6">
                     <ul class="pull-right pr15 mb0">
@@ -60,16 +60,15 @@
                             </div>
 
                         </div>
-                        <div class="col-xs-3" *ngIf="data.doa">
+                        <!-- <div class="col-xs-3" *ngIf="data.doa">
                             <div class="form-group datepicker-component">
                                 <label class="dis-blocklabel-datepicker pull-lef">Allergy Starting Date</label>
                                 <div class="dtePickAndIcon">
                                     <material-datepicker [dateFormat]="'DD-MM-YYYY'" [(date)]="data.doa"
                                         [accentColor]="'#9999ff'" [placeholder]="''"></material-datepicker>
-                                    <!-- <span class="miconcalender1 datePickerIcon rit-100"></span> -->
                                 </div>
                             </div>
-                        </div>
+                        </div> -->
                     </div>
                     <div class="row">
                         <div class="col-xs-3">
@@ -100,16 +99,10 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-12 brdr-btm-ccc-1 ptb10" *ngIf="data.createdBy">
+                <!-- <div class="col-md-12 brdr-btm-ccc-1 ptb10" *ngIf="data.createdBy">
                     <div class="row">
                         <p class="plr15"><label>Submited by</label></p>
                         <div class="col-md-3">
-                            <!--<div>
-                                <img  class="width66px height66px brdr-rds-50 dis-inline-blk" src="../../assets/cheerTribeImages/profImg2.png">
-                                <div class="dis-inline-blk">
-                                    test..
-                                </div>
-                            </div>-->
                             <div class="media">
                                 <div class="media-left">
                                     <img *ngIf="!data.createdBy.profilePicId"
@@ -120,51 +113,63 @@
                                         src="getImageUrl(data.createdBy.profilePicId)">
                                 </div>
                                 <div class="media-body">
-                                    <!-- <h4 class="media-heading">Media heading</h4>-->
                                     <p class="font-13 clr-blck-opcty087">{{data.createdBy.firstName}}
                                         {{data.createdBy.lastName}}</p>
-                                    <!-- <p class="link-viewProfile cursorPt">View Profile</p> -->
                                 </div>
                             </div>
                         </div>
-                        <!-- <div class="col-xs-3">
-                            <div class="form-group">
-                                <label>AASCF Membership Number</label>
-                                <input type="text" [(ngModel)]="data.membershipNumber"
-                                    class="form-control dark_input " />
+                    </div>
+                </div> -->
+                <div class="col-md-12 plr0">
+                    <div class="col-md-6">
+                        <div class="row mt20 mb20 brdr-right-ccc-1">
+                            <label class="clr-000 mb15 pl15">Allergies / Conditions</label>
+                            <div class="col-md-12">
+                                <div class="col-md-12 plr0">
+                                    <label class="mb15">Summary</label>
+                                    <textarea class="form-control height-75">{{data.report}}</textarea>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="col-md-12 plr0 pt10">
+                                    <label class="mb15">Description</label>
+                                    <textarea class="form-control height-200">{{data.report}}</textarea>
+                                </div>
+                            </div>
+                            <div class="col-md-12" *ngIf="data.pics.length > 0">
+                                <div class="col-md-12 plr0 pt10">
+                                    <label class="mb15">Attachments</label>
+                                    <div class="col-md-12 plr0">
+                                        <p>
+                                            <img [src]="getImageUrl(image)" *ngFor="let image of data.pics"
+                                                onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'"
+                                                class="profilePicture mar10">
+
+                                        </p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div class="col-xs-3">
-                            <div class="form-group">
-                                <label>ISAF Squad Level - Min Age</label>
-                                <input type="text" [(ngModel)]="data.minAge" class="form-control dark_input width50" />
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row mt20 mb20">
+                            <label class="clr-000 mb15 pl15">Past Injuries</label>
+                            <div class="col-md-12">
+                                <div class="col-md-12 plr0">
+                                    <label class="mb15">Summary</label>
+                                    <textarea class="form-control height-75 ">{{data.report}}</textarea>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="col-md-12 plr0 pt10">
+                                    <label class="mb15">Description</label>
+                                    <textarea class="form-control height-200">{{data.report}}</textarea>
+                                </div>
                             </div>
                         </div>
-                        <div class="col-xs-3">
-                            <div class="form-group">
-                                <label>ISAF Squad Level - Max Age</label>
-                                <input type="text" [(ngModel)]="data.maxAge" class="form-control dark_input width50" />
-                            </div>
-                        </div> -->
                     </div>
                 </div>
-                <div class="col-md-12">
-                    <!--<div class="row bg-header-detail brdr-btm-black-1 ptb15">-->
-                    <!--<p class="col-md-12 mtb0">Report Details</p>-->
-                    <!--</div>-->
-                    <div class="row pt20 pb20">
-                        <div class="col-md-6">
-                            <label class="mb15">Allergy Report</label>
-                            <textarea class="form-control height-90" disabled>{{data.report}}</textarea>
-
-                        </div>
-                    </div>
-
-                </div>
-                <div class="col-md-12" *ngIf="data.pics.length > 0">
-                    <!--<div class="row bg-header-detail brdr-btm-black-1 ptb15">-->
-                    <!--<p class="col-md-12 mtb0">Report Details</p>-->
-                    <!--</div>-->
+                <!-- <div class="col-md-12" *ngIf="data.pics.length > 0">
                     <div class="row pt20 pb20">
                         <div class="col-md-12">
                             <label class="mb15">Attachments</label>
@@ -179,7 +184,7 @@
                         </div>
                     </div>
 
-                </div>
+                </div> -->
             </div>
         </div>
     </div>

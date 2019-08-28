@@ -565,8 +565,16 @@ export class AthleteComponent {
                     key: 'name'
                 },
                 {
-                    label: 'Allergy',
+                    label: 'Emergency contact',
+                    key: 'contact'
+                },
+                {
+                    label: 'Allergy / Condition Summary ',
                     key: 'allergyReport'
+                },
+                {
+                    label: 'Past Injuries Summary ',
+                    key: 'injuryReport'
                 }
 
             ];
