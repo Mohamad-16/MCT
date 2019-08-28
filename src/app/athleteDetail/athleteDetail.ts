@@ -144,6 +144,7 @@ export class AthleteDetailComponent {
     teamsToAdd = []
     classesToDelete = []
     classesToAdd = []
+    subTypes: any;
 
     constructor(public loginService: loginService, private CalenderService: CalenderService, public FileServices: FileServices, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private AthleteService: AthleteService) {
         //window.scrollTo(0,0);
@@ -473,8 +474,22 @@ export class AthleteDetailComponent {
         this.route.params.subscribe(params =>
             this.param = params);
         this.getInitialData();
+        this.getEventTypes()
         this.logAmplitudeEvent('ADMIN_ATHLET_DETAIL_VISIT');
 
+    }
+
+    getEventTypes() {
+        this.SettingService.getCalenderSetting().subscribe(
+            data => {
+                console.log('calender list category', data.result);
+                this.subTypes = data.result;
+            },
+            err => {
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror);
+            }
+        )
     }
 
     //log amplitude event 

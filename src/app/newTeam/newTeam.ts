@@ -57,6 +57,7 @@ export class NewTeamComponent {
         "value": localStorage.getItem("locationName")
     };
     selectedLocation: any = this.addLocFilter;
+    subTypes: any;
     constructor(private CalenderService: CalenderService, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private TeamService: TeamService, public toastr: ToastsManager, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private location: Location) {
 
     }
@@ -195,6 +196,7 @@ export class NewTeamComponent {
 
         this.athleteDetailTabChange();
         this.locationList();
+        this.getEventTypes()
         this.logAmplitudeEvent('ADMIN_NEW_TEAM');
 
     }
@@ -207,6 +209,19 @@ export class NewTeamComponent {
         }
         this.ErrorshowService.logAmplitudeEvent(amplitudeData);
     };
+
+    getEventTypes() {
+        this.SettingService.getCalenderSetting().subscribe(
+            data => {
+                console.log('calender list category', data.result);
+                this.subTypes = data.result;
+            },
+            err => {
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror);
+            }
+        )
+    }
 
 
 

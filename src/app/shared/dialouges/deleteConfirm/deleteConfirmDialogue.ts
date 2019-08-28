@@ -1,14 +1,14 @@
-import { NgModule , Component , ViewChild , Output , ElementRef , Input , EventEmitter} from '@angular/core';
-import {CoreModule} from "../../../core.module";
+import { NgModule, Component, ViewChild, Output, ElementRef, Input, EventEmitter } from '@angular/core';
+import { CoreModule } from "../../../core.module";
 import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
 
 
 @Component({
-    selector : "confirmDelete",
-    templateUrl : "deleteConfirmDialogue.html"
+    selector: "confirmDelete",
+    templateUrl: "deleteConfirmDialogue.html"
 })
 
-export class ConfirmDeleteModel  {
+export class ConfirmDeleteModel {
 
     dialogRef: MdDialogRef<ConfirmDeleteComponent>;
     lastCloseResult: string;
@@ -23,21 +23,23 @@ export class ConfirmDeleteModel  {
             right: ''
         }
     };
-     @Output() emitFun = new EventEmitter();
-    @Input() arrIndex : any;
+    @Output() emitFun = new EventEmitter();
+    @Input() arrIndex: any;
+    @Input() message: any;
 
 
-    constructor(public dialog: MdDialog){}
+    constructor(public dialog: MdDialog) { }
 
-    openExportModel(){
-        this.dialogRef = this.dialog.open(ConfirmDeleteComponent, this.config);;
+    openExportModel() {
+        this.dialogRef = this.dialog.open(ConfirmDeleteComponent, this.config);
+        this.dialogRef.componentInstance.message = this.message;
         //this.dialogRef.componentInstance.emitParent = this.emitFun;
         this.dialogRef.afterClosed().subscribe(result => {
             this.lastCloseResult = result;
             this.dialogRef = null;
         });
-        this.dialogRef.componentInstance.emitParent.subscribe(res =>{
-            console.log('res' , res);
+        this.dialogRef.componentInstance.emitParent.subscribe(res => {
+            console.log('res', res);
             this.emitFun.emit(this.arrIndex);
         });
 
@@ -52,18 +54,19 @@ export class ConfirmDeleteModel  {
 export class ConfirmDeleteComponent {
 
     @Output() emitParent = new EventEmitter()
+    @Input() message: any
 
 
-    constructor(public dialogRef: MdDialogRef <ConfirmDeleteComponent> ) {
+    constructor(public dialogRef: MdDialogRef<ConfirmDeleteComponent>) {
 
     }
 
-    confirmdelete(){
+    confirmdelete() {
         this.emitParent.emit();
         this.dialogRef.close();
     }
 
-    cancelFunc(){
+    cancelFunc() {
         this.dialogRef.close();
     }
 

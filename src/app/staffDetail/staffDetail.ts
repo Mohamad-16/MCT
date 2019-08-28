@@ -145,6 +145,7 @@ export class StaffDetailComponent {
     teamsToAdd = []
     classesToDelete = []
     classesToAdd = []
+    subTypes: any;
 
     constructor(public sanitizer: DomSanitizer, public loginService: loginService, private CalenderService: CalenderService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private SettingService: SettingService, private toastr: ToastsManager, private staffService: StaffService, private ErrorshowService: ErrorshowService, private AthleteService: AthleteService) {
         this.errorMap = new MapService();
@@ -403,11 +404,25 @@ export class StaffDetailComponent {
             ];
 
         }
-        this.getInitialData();
+        this.getEventTypes()
+        this.getInitialData()
 
         console.log('this.selectedTabIndx ', this.selectedTabIndx);
         this.logAmplitudeEvent('ADMIN_STAFF_DETAIL_VISIT');
 
+    }
+
+    getEventTypes() {
+        this.SettingService.getCalenderSetting().subscribe(
+            data => {
+                console.log('calender list category', data.result);
+                this.subTypes = data.result;
+            },
+            err => {
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror);
+            }
+        )
     }
 
     //log amplitude event 
