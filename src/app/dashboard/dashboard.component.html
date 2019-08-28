@@ -1131,19 +1131,19 @@
                                                                 To
                                                                 Start</button>
                                                         </li>
-                                                        <li class="plr5" *ngIf="!isPollEnds(list.toDate)">
+                                                        <li class="plr5" *ngIf="!list.isClosed">
                                                             <button md-icon-button [mdMenuTriggerFor]="menu">
                                                                 <img
                                                                     src="../../assets/cheerTribeImages/more_horizontalDots.png">
                                                             </button>
                                                             <md-menu #menu="mdMenu">
-                                                                <p class="pad10 brdr-btm-black-1 cursorPt"
-                                                                    (click)="pollMarkClose(list)">Mark as Close</p>
-                                                                <!-- <new_poll (emitfun)="callbackUpdatePoll($event,res)" [editObj]="list" [isEdit]="true" [editIndex]="list">
-                                                                        <p class="pad10 mtb0 cursorPt brdr-btm-black-1">Edit</p>
-                                                                    </new_poll> -->
+                                                                <confirmDelete (emitFun)="pollMarkClose(list)"
+                                                                    [message]="'pollClose'" [arrIndex]="list">
+                                                                    <p class="pad10 brdr-btm-black-1 cursorPt">Mark as
+                                                                        Close</p>
+                                                                </confirmDelete>
                                                                 <confirmDelete (emitFun)="deletePoll($event, res)"
-                                                                    [arrIndex]="list">
+                                                                    [message]="'pollDelete'" [arrIndex]="list">
                                                                     <p class="pad10 mtb0 cursorPt">Remove</p>
                                                                 </confirmDelete>
                                                             </md-menu>

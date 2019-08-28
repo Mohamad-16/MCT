@@ -2,13 +2,20 @@
     <div class="row mlr0 dialouge-header">
         <div class="col-md-12 ptb10">
             <span class="dialouge-title font-w-500">
-            Confirmation</span>
+                Confirmation</span>
             <span class="pull-right miconcloseX closeX pos-rel top5 cursorPt" (click)="cancelFunc()"></span>
         </div>
     </div>
-    <div class="row mlr0 dialouge-body">
+    <div class="row mlr0 dialouge-body" *ngIf="!message">
         <p class="plr15"> Are you sure you want to perform this action? </p>
     </div>
+    <div class="row mlr0 dialouge-body" *ngIf="message=='pollClose'">
+        <p class="plr15"> Are you sure you want to close this poll? </p>
+    </div>
+    <div class="row mlr0 dialouge-body" *ngIf="message=='pollDelete'">
+        <p class="plr15"> Are you sure you want to permanently delete this poll & its data? </p>
+    </div>
+
     <div class="row mlr0 model-footer-custom">
         <div class="col-md-12 brdr-top-ccc-1 pad15 mlr0">
             <button class="btn-myCheer-save ptb5 plr25 pull-right" (click)="confirmdelete()">Confirm</button>
