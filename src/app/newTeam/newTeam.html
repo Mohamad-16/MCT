@@ -171,12 +171,14 @@
                     <select class="form-control" (ngModel)="selectedEventFilter"
                         (change)="onFilterSelect($event.target.value)">
                         <option value="false" [selected]="selectedEventFilter=='false'">All</option>
-                        <option value="Class" [selected]="selectedEventFilter=='Class'">Class</option>
+                        <option *ngFor="let subType of subTypes; let i = index;" [value]="subType.name"
+                            [selected]="selectedEventFilter==subType.name">{{subType.name}}</option>
+                        <!-- <option value="Class" [selected]="selectedEventFilter=='Class'">Class</option>
                         <option value="Team" [selected]="selectedEventFilter=='Team'">Team</option>
                         <option value="Social Event" [selected]="selectedEventFilter=='Social Event'">Social Event
                         </option>
                         <option value="Competitions" [selected]="selectedEventFilter=='Competitions'">Competitions
-                        </option>
+                        </option> -->
                     </select>
                 </div>
             </div>
