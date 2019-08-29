@@ -8,6 +8,8 @@ import { environment } from '../../environments/environment';
 import { SettingService } from '../services/settingService';
 import { AthleteService } from '../services/athleteService';
 import { ErrorshowService } from '../services/error_show.service';
+import { CalenderService } from '../services/calenderService';
+import { FileReaderEvent } from 'app/interface/fileReader.interface';
 
 @Component({
     selector: 'allergyReport',
@@ -18,9 +20,13 @@ export class AllergyReport {
     dte_dob: any = new Date();
     param: any;
     data: any;
+    errorMap: any;
     rootUrl: string = environment.apiHost;
     reqFilters: any;
-    constructor(private router: Router, private route: ActivatedRoute, private _location: Location, private SettingService: SettingService, private AthleteService: AthleteService, private ErrorshowService: ErrorshowService) {
+    docTypes: any = ['jpg', 'gif', 'bmp', 'png', 'jpeg'];
+    fileSizes: any = [10, 20];
+    listLoader: boolean = false
+    constructor(private CalenderService: CalenderService, private router: Router, private route: ActivatedRoute, private _location: Location, private SettingService: SettingService, private AthleteService: AthleteService, private ErrorshowService: ErrorshowService) {
         this.reqFilters = {
             "sort": [
                 "+firstName"
@@ -36,6 +42,7 @@ export class AllergyReport {
             }
         };
         this.logAmplitudeEvent('ADMIN_ALERGY_REPORT_VISIT');
+        this.errorMap = new MapService()
 
     }
 
@@ -89,14 +96,16 @@ export class AllergyReport {
             "key": "_id",
             "value": this.param.id
         });
+        this.listLoader = true
         this.SettingService.getAllergiesList(reqObj).subscribe(res => {
             if (res && res.result && res.result.data && res.result.data[0]) {
                 this.formAllegryDetails(res.result.data.filter((allergyReport) => {
                     return allergyReport._id == this.param.id
                 })[0]);
+                this.listLoader = false
             }
         }, err => {
-
+            this.listLoader = false
         })
     }
 
@@ -113,6 +122,7 @@ export class AllergyReport {
 
         let athleteData = allergyDetail.athleteId[0];
         this.data = {
+            athleteID: athleteData._id,
             fname: athleteData.firstName,
             lname: athleteData.lastName,
             dob: new Date(athleteData.dob),
@@ -121,11 +131,18 @@ export class AllergyReport {
             minAge: '20',
             maxAge: '35',
             sex: athleteData.gender,
+            allergySummary: "",
+            allergyDescription: allergyDetail.allergyReport,
+            injurySummary: "",
+            injuryDescription: "",
             report: allergyDetail.allergyReport,
             createdBy: allergyDetail.createdBy[0] ? allergyDetail.createdBy[0] : null,
             athleteId: athleteData._id,
-            pics: allergyDetail.pics ? allergyDetail.pics : []
+            attachments: allergyDetail.pics ? allergyDetail.pics.map((pic) => {
+                return { id: pic, isUploaded: true, isDeleted: false, fileData: null }
+            }) : []
         };
+        console.log(this.data)
         this.calculateAge();
     }
 
@@ -141,7 +158,103 @@ export class AllergyReport {
 
     }
 
+    validateReport() {
+
+        if (this.data.allergySummary != "" && this.data.allergyDescription == "") {
+            this.errorMap.put("allergyDescError", "Please enter the Allergy / Conditions description")
+        }
+        else {
+            this.errorMap.remove("allergyDescError")
+        }
+
+        if (this.data.injurySummary != "" && this.data.injuryDescription == "") {
+            this.errorMap.put("injuryDescError", "Please enter the Injury description")
+        }
+        else {
+            this.errorMap.remove("injuryDescError")
+        }
+
+        if (this.errorMap.isEmpty()) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    async saveAllergy() {
+
+
+        if (this.validateReport()) {
+            this.listLoader = true
+            var request = {
+                "athleteId": this.data.athleteID,
+                "allergySummary": this.data.allergySummary,
+                "allergyDescription": this.data.allergyDescription,
+                "injurySummary": this.data.injurySummary,
+                "injuryDescription": this.data.injuryDescription,
+                "pics": []
+            };
+            for (var attachment of this.data.attachments) {
+                if (!attachment.isUploaded) {
+                    request.pics.push(await this.uploadFile(attachment.fileData))
+                }
+                else {
+                    request.pics.push(attachment.id)
+                }
+            }
+
+            this.SettingService.updateAllergyReport(request).subscribe(
+                data => {
+                    this.ErrorshowService.showRespMesg(data);
+                    this.backFun()
+                    this.listLoader = false
+                },
+                err => {
+                    this.listLoader = false
+                    this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                }
+            )
+        }
+    }
+
+    fileUpload1(res) {
+        console.log('res 1 ', res);
+        var reader = new FileReader();
+        reader.onload = (e: FileReaderEvent) => {
+            console.log(e);
+            this.data.attachments.push({ id: e.target.result, isUploaded: false, isDeleted: false, fileData: res.target.files[0] })
+            //this.contractFiles.push({ doc: res.target.files[0], name: res.target.files[0].name, expiry: { jsdate: new Date() }, fileId: e.target.result, isContract: true, isUploaded: false });
+            //his.contractUploaded = true
+        };
+        reader.readAsDataURL(res.target.files[0]);
+    }
+
+    uploadFile(file) {
+        return new Promise((resolve, reject) => {
+            try {
+                this.CalenderService.saveFileUser(file).subscribe(
+                    data => {
+                        resolve(data.fileKey);
+                        console.log("File uploaded");
+                    }, err => {
+                        reject(JSON.parse(err._body));
+                        this.ErrorshowService.Showerror(JSON.parse(err._body));
+                    }
+                )
+            }
+            catch (e) {
+                console.log("File upload error " + e);
+            }
+        });
+
+    }
+
     getImageUrl(id) {
-        return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
+        if (id.includes('data:')) {
+            return id
+        }
+        else {
+            return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
+        }
     }
 }

@@ -1,6 +1,6 @@
 <div class="myChreesTribContainer">
 
-    <div class="row mlr0 table-container" *ngIf="!data">
+    <div class="row mlr0 table-container" *ngIf="listLoader">
         <div class="overlay">
             <div class="loaderImage"><img src="../../assets/images/star.png" /></div>
         </div>
@@ -15,14 +15,23 @@
                 <div class="col-md-6 athlete-label font-w-500 font-15 clr-blck-opcty7 font-color-ffffff">
                     Allergies / Conditions / Past Injuries Report
                 </div>
-                <div class="col-md-6">
+                <!-- <div class="col-md-6">
                     <ul class="pull-right pr15 mb0">
                         <li class="dis-inline-blk pr15"><button
                                 class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3 border-ffffff"
                                 (click)="printReport('printReport')">Print</button>
                         </li>
                     </ul>
+                </div> -->
+                <div class="col-md-6">
+                    <ul class="pull-right pr15 mb0">
+                        <li class="dis-inline-blk pr15"><button
+                                class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3 border-ffffff"
+                                (click)="saveAllergy()">Save</button>
+                        </li>
+                    </ul>
                 </div>
+
             </div>
             <div class="row body-container bg-fff" id="printReport">
                 <div class="col-md-12 brdr-btm-ccc-1 ptb10">
@@ -127,24 +136,47 @@
                             <div class="col-md-12">
                                 <div class="col-md-12 plr0">
                                     <label class="mb15">Summary</label>
-                                    <textarea class="form-control height-75">{{data.report}}</textarea>
+                                    <textarea class="form-control height-75"
+                                        [(ngModel)]="data.allergySummary"></textarea>
                                 </div>
                             </div>
                             <div class="col-md-12">
                                 <div class="col-md-12 plr0 pt10">
                                     <label class="mb15">Description</label>
-                                    <textarea class="form-control height-200">{{data.report}}</textarea>
+                                    <span class="text-danger"
+                                        *ngIf="errorMap.get('allergyDescError')!=null">{{errorMap.get('allergyDescError')}}</span>
+                                    <textarea class="form-control height-200 ptrauto"
+                                        [(ngModel)]="data.allergyDescription"></textarea>
                                 </div>
                             </div>
-                            <div class="col-md-12" *ngIf="data.pics.length > 0">
+                            <div class="col-md-12" *ngIf="data.attachments.length > 0">
                                 <div class="col-md-12 plr0 pt10">
                                     <label class="mb15">Attachments</label>
                                     <div class="col-md-12 plr0">
                                         <p>
-                                            <img [src]="getImageUrl(image)" *ngFor="let image of data.pics"
+                                            <img [src]="getImageUrl(image.id)" *ngFor="let image of data.attachments"
                                                 onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'"
                                                 class="profilePicture mar10">
+                                            <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="docTypes"
+                                                [fileSizes]="fileSizes">
+                                                <img class="addIcon mar10"
+                                                    src="../../assets/cheerTribeImages/roundPlus.png">
+                                            </fileUpload1>
 
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12" *ngIf="data.attachments.length == 0">
+                                <div class="col-md-12 plr0 pt10">
+                                    <label class="mb15">Attachments</label>
+                                    <div class="col-md-12 plr0">
+                                        <p>
+                                            <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="docTypes"
+                                                [fileSizes]="fileSizes">
+                                                <img class="addIcon mar10"
+                                                    src="../../assets/cheerTribeImages/roundPlus.png">
+                                            </fileUpload1>
                                         </p>
                                     </div>
                                 </div>
@@ -157,13 +189,17 @@
                             <div class="col-md-12">
                                 <div class="col-md-12 plr0">
                                     <label class="mb15">Summary</label>
-                                    <textarea class="form-control height-75 ">{{data.report}}</textarea>
+                                    <textarea class="form-control height-75"
+                                        [(ngModel)]="data.injurySummary"></textarea>
                                 </div>
                             </div>
                             <div class="col-md-12">
                                 <div class="col-md-12 plr0 pt10">
                                     <label class="mb15">Description</label>
-                                    <textarea class="form-control height-200">{{data.report}}</textarea>
+                                    <span class="text-danger"
+                                        *ngIf="errorMap.get('injuryDescError')!=null">{{errorMap.get('injuryDescError')}}</span>
+                                    <textarea class="form-control height-200 ptrauto"
+                                        [(ngModel)]="data.injuryDescription"></textarea>
                                 </div>
                             </div>
                         </div>

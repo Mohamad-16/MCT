@@ -772,6 +772,7 @@ export class Event_newComponent {
                         this.ErrorshowService.showRespMesg(data);
                         this.location.back();
                     }, err => {
+                        this.editLoader = false;
                         this.ErrorshowService.showRespMesg(JSON.parse(err._body));
                     }
                 )
