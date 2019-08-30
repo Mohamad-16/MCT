@@ -122,7 +122,6 @@ export class AllergyReport {
 
         let athleteData = allergyDetail.athleteId[0];
         this.data = {
-            athleteID: athleteData._id,
             fname: athleteData.firstName,
             lname: athleteData.lastName,
             dob: new Date(athleteData.dob),
@@ -131,17 +130,22 @@ export class AllergyReport {
             minAge: '20',
             maxAge: '35',
             sex: athleteData.gender,
-            allergySummary: "",
-            allergyDescription: allergyDetail.allergyReport,
-            injurySummary: "",
-            injuryDescription: "",
+            allergySummary: allergyDetail.details.illness.summery,
+            allergyDescription: allergyDetail.details.illness.desc,
+            injurySummary: allergyDetail.details.injury.summery,
+            injuryDescription: allergyDetail.details.injury.desc,
             report: allergyDetail.allergyReport,
             createdBy: allergyDetail.createdBy[0] ? allergyDetail.createdBy[0] : null,
             athleteId: athleteData._id,
-            attachments: allergyDetail.pics ? allergyDetail.pics.map((pic) => {
-                return { id: pic, isUploaded: true, isDeleted: false, fileData: null }
-            }) : []
+            attachments: []
         };
+        if (allergyDetail.details.illness) {
+            if (allergyDetail.details.illness.pics) {
+                this.data.attachments = allergyDetail.details.illness.pics.map((pic) => {
+                    return { id: pic, isUploaded: true, isDeleted: false, fileData: null }
+                })
+            }
+        }
         console.log(this.data)
         this.calculateAge();
     }
@@ -187,7 +191,7 @@ export class AllergyReport {
         if (this.validateReport()) {
             this.listLoader = true
             var request = {
-                "athleteId": this.data.athleteID,
+                "athleteId": this.data.athleteId,
                 "allergySummary": this.data.allergySummary,
                 "allergyDescription": this.data.allergyDescription,
                 "injurySummary": this.data.injurySummary,

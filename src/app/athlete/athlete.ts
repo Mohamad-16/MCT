@@ -284,6 +284,16 @@ export class AthleteComponent {
                         data[i]['contact'] = user.contact
                         data[i]['userID'] = user._id
                     }
+                    if (this.selectedTabIndx == 8) {
+                        let user = data[i].athleteId[0]
+                        if (Array.isArray(user.emergencyContact) && user.emergencyContact.length > 0) {
+                            data[i]['emgContact'] = user.emergencyContact[0].phone
+                        }
+                        if (data[i].details) {
+                            data[i]['allergySummary'] = data[i].details.illness.summery
+                            data[i]['injurySummary'] = data[i].details.injury.summery
+                        }
+                    }
 
                 }
             };
@@ -570,11 +580,11 @@ export class AthleteComponent {
                 },
                 {
                     label: 'Allergy / Condition Summary ',
-                    key: 'allergyReport'
+                    key: 'allergySummary'
                 },
                 {
                     label: 'Past Injuries Summary ',
-                    key: 'injuryReport'
+                    key: 'injurySummary'
                 }
 
             ];

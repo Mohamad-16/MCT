@@ -174,7 +174,23 @@ export class NewAllergyReport {
                 this.allergyData.pics.push(await this.uploadFile(attachment.fileData))
             }
 
-            this.SettingService.createAllergyReport(this.allergyData).subscribe(
+            var requestObject = {
+                athleteId: this.allergyData.athleteId,
+                details: {
+                    illness: {
+                        summery: this.allergyData.allergySummary,
+                        desc: this.allergyData.allergyDescription,
+                        pics: this.allergyData.pics
+                    },
+                    injury: {
+                        summery: this.allergyData.injurySummary,
+                        desc: this.allergyData.injuryDescription,
+                        pics: []
+                    }
+                }
+            }
+
+            this.SettingService.createAllergyReport(requestObject).subscribe(
                 data => {
                     this.ErrorshowService.showRespMesg(data);
                     this.backFun()
