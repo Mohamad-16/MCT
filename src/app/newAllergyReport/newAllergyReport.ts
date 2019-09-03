@@ -9,6 +9,9 @@ import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
 import { SettingService } from '../services/settingService';
 import { ErrorshowService } from '../services/error_show.service';
 import * as moment from 'moment';
+import { CalenderService } from '../services/calenderService';
+import { FileReaderEvent } from 'app/interface/fileReader.interface';
+import { async } from '@angular/core/testing';
 
 
 @Component({
@@ -31,14 +34,19 @@ export class NewAllergyReport {
     allergyDate: Date;
     listLoader: boolean = false
     athletList: any = [];
-    reqObj: any = {
+    allergyList: any = []
+    allergyData: any = {
         "athleteId": "",
-        "allergyReport": "",
-        "startDate": ""
+        "allergySummary": "",
+        "allergyDescription": "",
+        "injurySummary": "",
+        "injuryDescription": "",
+        "pics": []
     };
+    attachments: any = []
 
 
-    constructor(public ErrorshowService: ErrorshowService, private SettingService: SettingService, private _sanitizer: DomSanitizer, private router: Router, private route: ActivatedRoute, private _location: Location) {
+    constructor(private CalenderService: CalenderService, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private _sanitizer: DomSanitizer, private router: Router, private route: ActivatedRoute, private _location: Location) {
         this.getAthletList();
         this.errorMap = new MapService()
         this.allergyDate = new Date()
@@ -63,14 +71,16 @@ export class NewAllergyReport {
         let html = `${data.firstName + " " + data.lastName}`;
         return this._sanitizer.bypassSecurityTrustHtml(html);
     }
-    getAthletList() {
+    async getAthletList() {
+        this.listLoader = true
+        await this.getAllergyList()
         let reqObj = {
             "sort": [
                 "+firstName"
             ],
             "pagination": {
                 "page": 0,
-                "limit": 1000,
+                "limit": 0,
                 "index": 0
             },
             "filters": {
@@ -91,35 +101,114 @@ export class NewAllergyReport {
                 ]
             }
         }
+
         this.SettingService.getAtheletList(reqObj).subscribe(
             data => {
                 this.athletList = data.result.data;
-                this.athletList = this.athletList.map((athlete) => {
+                this.athletList = this.athletList.filter((athlete) => {
+                    return !this.allergyList.map((allergyReport) => {
+                        return allergyReport.athleteId[0]._id
+                    }).includes(athlete._id)
+                }).map((athlete) => {
                     athlete['name'] = athlete.firstName + " " + athlete.lastName
                     return athlete
                 })
+                this.listLoader = false
             },
             err => {
                 let showerror = JSON.parse(err._body);
                 this.ErrorshowService.Showerror(showerror);
+                this.listLoader = false
             }
         )
     }
 
+    getAllergyList() {
+        let reqObj = {
+            "sort": [
+                "+firstName"
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 0,
+                "index": 0
+            },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": []
+            }
+        };
+
+        return new Promise((resolve, reject) => {
+            try {
+                this.SettingService.getAllergiesList(reqObj).subscribe(res => {
+                    if (res && res.result && res.result.data) {
+                        this.allergyList = res.result.data
+                        resolve()
+                    }
+                    else {
+                        this.allergyList = []
+                        resolve()
+                    }
+                },
+                    err => {
+                        console.log(err)
+                        this.allergyList = []
+                        resolve()
+                    })
+            }
+            catch (e) {
+                console.log("allergy listerror " + e);
+                this.allergyList = []
+                resolve()
+            }
+        });
+    }
+
     validateReport() {
-        if (this.reqObj.athleteId == "") {
+        if (this.allergyData.athleteId == "") {
             this.errorMap.put("athleteError", "Please choose an athlete.")
         }
         else {
             this.errorMap.remove("athleteError")
         }
 
-        if (this.reqObj.allergyReport == "") {
-            this.errorMap.put("allergyReportError", "Please enter the allergy report")
+
+        if (this.allergyData.allergySummary != "" && this.allergyData.allergyDescription == "") {
+            this.errorMap.put("allergyDescError", "Please enter the Allergy / Conditions description")
         }
         else {
-            this.errorMap.remove("allergyReportError")
+            this.errorMap.remove("allergyDescError")
         }
+
+        if (this.allergyData.allergyDescription != "" && this.allergyData.allergySummary == "") {
+            this.errorMap.put("allergySummError", "Please enter a summary for Allergy / Conditions")
+        }
+        else {
+            this.errorMap.remove("allergySummError")
+        }
+
+        if (this.allergyData.injurySummary != "" && this.allergyData.injuryDescription == "") {
+            this.errorMap.put("injuryDescError", "Please enter the Injury description")
+        }
+        else {
+            this.errorMap.remove("injuryDescError")
+        }
+
+        if (this.allergyData.injuryDescription != "" && this.allergyData.injurySummary == "") {
+            this.errorMap.put("injurySummError", "Please enter a summary for Injury")
+        }
+        else {
+            this.errorMap.remove("injurySummError")
+        }
+
+        if (this.allergyData.injuryDescription == "" && this.allergyData.injurySummary == "" && this.allergyData.allergyDescription == "" && this.allergyData.allergySummary == "") {
+            this.errorMap.put("addDataAlert", "Please enter allergy or injury details")
+        }
+        else {
+            this.errorMap.remove("addDataAlert")
+        }
+
 
         if (this.errorMap.isEmpty()) {
             return true;
@@ -129,21 +218,39 @@ export class NewAllergyReport {
     }
 
 
-    saveAllergy() {
-
-        this.reqObj.startDate = moment(this.allergyDate).format('YYYY-MM-DD')
+    async saveAllergy() {
 
         if (this.validateReport()) {
             this.listLoader = true
-            this.SettingService.createAllergyReport(this.reqObj).subscribe(
+            for (var attachment of this.attachments) {
+                this.allergyData.pics.push(await this.uploadFile(attachment.fileData))
+            }
+
+            var requestObject = {
+                athleteId: this.allergyData.athleteId,
+                details: {
+                    illness: {
+                        summery: this.allergyData.allergySummary,
+                        desc: this.allergyData.allergyDescription,
+                        pics: this.allergyData.pics
+                    },
+                    injury: {
+                        summery: this.allergyData.injurySummary,
+                        desc: this.allergyData.injuryDescription,
+                        pics: []
+                    }
+                }
+            }
+
+            this.SettingService.createAllergyReport(requestObject).subscribe(
                 data => {
                     this.ErrorshowService.showRespMesg(data);
                     this.backFun()
                     this.listLoader = false
                 },
                 err => {
-                    this.ErrorshowService.showRespMesg(JSON.parse(err._body));
                     this.listLoader = false
+                    this.ErrorshowService.showRespMesg(JSON.parse(err._body));
                 }
             )
         }
@@ -158,6 +265,38 @@ export class NewAllergyReport {
         }
     }
 
+    fileUpload1(res) {
+        console.log('res 1 ', res);
+        var reader = new FileReader();
+        reader.onload = (e: FileReaderEvent) => {
+            console.log(e);
+            this.attachments.push({ id: e.target.result, isUploaded: false, isDeleted: false, fileData: res.target.files[0] })
+            //this.contractFiles.push({ doc: res.target.files[0], name: res.target.files[0].name, expiry: { jsdate: new Date() }, fileId: e.target.result, isContract: true, isUploaded: false });
+            //his.contractUploaded = true
+        };
+        reader.readAsDataURL(res.target.files[0]);
+    }
+
+    uploadFile(file) {
+        return new Promise((resolve, reject) => {
+            try {
+                this.CalenderService.saveFileUser(file).subscribe(
+                    data => {
+                        resolve(data.fileKey);
+                        console.log("File uploaded");
+                    }, err => {
+                        reject(JSON.parse(err._body));
+                        this.ErrorshowService.Showerror(JSON.parse(err._body));
+                    }
+                )
+            }
+            catch (e) {
+                console.log("File upload error " + e);
+            }
+        });
+
+    }
+
 
     backFun() {
         this._location.back();
@@ -165,6 +304,6 @@ export class NewAllergyReport {
 
     autoCompleteChanged(event) {
         console.log('event', event);
-        this.reqObj.athleteId = event._id;
+        this.allergyData.athleteId = event._id;
     }
 }

@@ -178,8 +178,9 @@ export class TeamComponent {
                 }
             },
             err => {
-                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
                 this.loading = false;
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+
             }
         )
     }
