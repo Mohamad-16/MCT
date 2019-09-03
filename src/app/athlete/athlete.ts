@@ -6,12 +6,14 @@ import { REGEX } from "../services/regx.service";
 import { JazzDialogComponent } from "../shared/export/exportDialogue";
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { AbsenceReqModel, ApprovRejComponent } from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
+import { ExportFile } from "../shared/export/exportDialogue"
 import { CasualClassBookingModel, CasualClassBookingComponent } from "../shared/dialouges/casualClassBooking/casualClassBookingDialogue";
 import { NewFamilyModel, NewFamilyModelDialoueComponet } from "../shared/newFamily/newFamilyDialouge";
 import { MdSnackBar } from '@angular/material';
 import * as $ from "jquery";
 import { SettingService } from '../services/settingService';
 import { ErrorshowService } from '../services/error_show.service';
+import { TeamService } from '../services/team.service';
 import { ToastsManager } from 'ng2-toastr';
 import { environment } from '../../environments/environment';
 import * as moment from "moment";
@@ -67,9 +69,10 @@ export class AthleteComponent {
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
     @ViewChild('myTable') myTable;
     @ViewChild('searchText') searchText: ElementRef;
+    @ViewChild('allergyExport') exportAllergyModel: ExportFile
     filterApplied: boolean;
 
-    constructor(public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private cd: ChangeDetectorRef, public snackBar: MdSnackBar) {
+    constructor(private TeamService: TeamService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private cd: ChangeDetectorRef, public snackBar: MdSnackBar) {
         this.errorMap = new MapService();
     }
 
@@ -250,13 +253,9 @@ export class AthleteComponent {
         this.filterQuery.pagination.index = (offsetValue - 1) * this.filterQuery.pagination.limit;
         this.filterQuery.pagination.page = event.offset;
 
-        this.fetch((res) => {
+        this.fetch(async (res) => {
             let data = res.data;
-            // if (this.selectedTabIndx == 5) {
-            //     data = data.filter((data) => {
-            //         return moment(data.bookingDate).isSameOrAfter(moment())
-            //     })
-            // }
+
             for (let i = 0; i < data.length; i++) {
                 if (data[i]) {
                     data[i]['setindex'] = i + this.filterQuery.pagination.index + 1;
@@ -283,6 +282,25 @@ export class AthleteComponent {
                         }
                         data[i]['contact'] = user.contact
                         data[i]['userID'] = user._id
+
+                    }
+                    if (this.selectedTabIndx == 8) {
+                        let user = data[i].athleteId[0]
+                        data[i]['firstName'] = user.firstName
+                        data[i]['lastName'] = user.lastName
+                        data[i]['dob'] = user.dob
+                        data[i]['prefLocationId'] = user.prefLocationId
+
+                        if (Array.isArray(user.emergencyContact) && user.emergencyContact.length > 0) {
+                            data[i]['emgContactName'] = user.emergencyContact[0].name
+                            data[i]['emgContact'] = user.emergencyContact[0].phone
+                        }
+                        if (data[i].details) {
+                            data[i]['allergySummary'] = data[i].details.illness ? data[i].details.illness.summery : ""
+                            data[i]['injurySummary'] = data[i].details.injury ? data[i].details.injury.summery : ""
+                            data[i]['allergyDesc'] = data[i].details.illness ? data[i].details.illness.desc : ""
+                            data[i]['injuryDesc'] = data[i].details.injury ? data[i].details.injury.desc : ""
+                        }
                     }
 
                 }
@@ -300,6 +318,51 @@ export class AthleteComponent {
             this.listLoader = false;
         })
     };
+
+    async exportAllergyList() {
+        this.selected.forEach(async (allergyData) => {
+            let user = allergyData.athleteId[0]
+            allergyData['prefTeamIds'] = await this.getTeamsOfUser(user._id)
+        });
+        this.exportAllergyModel.selectedRecords = this.selected
+        this.exportAllergyModel.openExportModel()
+    }
+
+    getTeamsOfUser(userID) {
+        let filter = {
+            sort: [
+                "+name"
+            ],
+            filters: {
+                type: "VALUE",
+                valueFilters: [{
+                    key: "athlets._id",
+                    value: userID
+                }]
+            }
+        };
+        return new Promise((resolve, reject) => {
+            try {
+                this.TeamService.getTeamList(filter).subscribe(
+                    data => {
+                        if (data.result.data && data.result.data.length > 0) {
+                            resolve(data.result.data)
+                        }
+                        else {
+                            resolve([])
+                        }
+                    },
+                    err => {
+                        resolve([])
+                    }
+                )
+            }
+            catch (e) {
+                resolve([])
+            }
+        });
+
+    }
 
     /*
       When ever the tab click this function in fired
@@ -565,8 +628,16 @@ export class AthleteComponent {
                     key: 'name'
                 },
                 {
-                    label: 'Allergy',
-                    key: 'allergyReport'
+                    label: 'Emergency contact',
+                    key: 'contact'
+                },
+                {
+                    label: 'Allergy / Condition Summary ',
+                    key: 'allergySummary'
+                },
+                {
+                    label: 'Past Injuries Summary ',
+                    key: 'injurySummary'
                 }
 
             ];
