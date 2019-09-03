@@ -359,6 +359,46 @@ export class JazzDialogComponent {
                 }
             });
         }
+        else if (this.selectedTabIndx == 0 && this.menu == 'allergy' && this.selectedOption == 1) {
+            let columns = [
+                { header: 'Name', dataKey: 'name' },
+                { header: 'Date Of Birth', dataKey: 'dob' },
+                { header: 'Teams', dataKey: 'teamData' },
+                { header: 'Location', dataKey: 'locationData' },
+                { header: 'Emergency Contact Name', dataKey: 'emgContactName' },
+                { header: 'Emergency Contact', dataKey: 'emgContact' },
+                { header: 'Allergy Title', dataKey: 'allergySummary' },
+                { header: 'Allergy Description', dataKey: 'allergyDesc' },
+                { header: 'Past Injuries Title', dataKey: 'injurySummary' },
+                { header: 'Past Injuries Description', dataKey: 'injuryDesc' },
+            ];
+            let pdfData = [];
+            this.selectedRecords.forEach((data, idx) => {
+                pdfData.push({
+                    name: data.firstName + ' ' + data.lastName,
+
+                    dob: moment(data.dob).format("DD MMM YYYY"),
+
+                    teamData: _.isArray(data.prefTeamIds) ? data.prefTeamIds.map(team => team.name).join(",\n") : '',
+
+                    locationData: _.isArray(data.prefLocationId) ? data.prefLocationId.map(location => location.name).join(",\n") : '',
+
+                    emgContactName: data.emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].name : '',
+
+                    emgContact: data.emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].phone + "\n" + data.emergencyContact[0].email : '',
+
+                    allergySummary: data.allergySummary,
+                    allergyDesc: data.allergyDesc,
+                    injurySummary: data.injurySummary,
+                    injuryDesc: data.injuryDesc
+
+
+                });
+                if (idx == this.selectedRecords.length - 1) {
+                    this.makePdf('Allergies / Conditions / Past Injuries Report', columns, pdfData, 1200, 600)
+                }
+            });
+        }
         if (this.selectedTabIndx == 0 && this.menu == 'team' && (this.selectedOption == 2 || 3)) {
 
             let formattedData = await this.formatPdfData();
@@ -445,6 +485,35 @@ export class JazzDialogComponent {
                 }
             });
         }
+        else if (this.selectedTabIndx == 0 && this.menu == 'allergy' && (this.selectedOption == 2 || 3)) {
+            let excelData = [];
+            this.selectedRecords.forEach((data, idx) => {
+                excelData.push({
+                    "Name": data.firstName + ' ' + data.lastName,
+
+                    "Date of Birth": moment(data.dob).format("DD MMM YYYY"),
+
+                    "Teams": _.isArray(data.prefTeamIds) ? data.prefTeamIds.map(team => team.name).join(",\n") : '',
+
+                    "Locations": _.isArray(data.prefLocationId) ? data.prefLocationId.map(location => location.name).join(",\n") : '',
+
+                    "Emergency Contact Name": data.emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].name : '',
+
+                    "Emergency Contact": data.emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].phone + "\n" + data.emergencyContact[0].email : '',
+
+                    "Allergy Title": data.allergySummary ? data.allergySummary : "",
+                    "Allergy Description": data.allergyDesc ? data.allergyDesc : "",
+                    "Injury Title": data.injurySummary ? data.injurySummary : "",
+                    "Injury Description": data.injuryDesc ? data.injuryDesc : ""
+                });
+                if (idx == this.selectedRecords.length - 1 && this.selectedOption == 2) {
+                    this.JSONToCSVConvertor(excelData, 'Allergies / Conditions / Past Injuries Report', true, 'xls')
+                }
+                if (idx == this.selectedRecords.length - 1 && this.selectedOption == 3) {
+                    this.JSONToCSVConvertor(excelData, 'Allergies / Conditions / Past Injuries Report', true, 'csv')
+                }
+            });
+        }
         this.snackBar.open('File will download soon', '', {
             duration: 3000
         });
@@ -477,15 +546,33 @@ export class JazzDialogComponent {
             })
         }
         else {
-            doc.autoTable({
-                body: data,
-                columns: columns,
-                theme: 'grid',
-                headerStyles: {
-                    fillColor: [153, 153, 255],
-                    fontSize: 9
-                },
-            })
+            if (this.menu == 'allergy') {
+                console.log("Allergy PDF")
+                doc.autoTable({
+                    body: data,
+                    columns: columns,
+                    theme: 'grid',
+                    headStyles: {
+                        fillColor: [153, 153, 255],
+                        fontSize: 9
+                    },
+                    columnStyles: {
+                        injuryDesc: { cellWidth: 40 },
+                        allergyDesc: { cellWidth: 40 },
+                    }
+                })
+            }
+            else {
+                doc.autoTable({
+                    body: data,
+                    columns: columns,
+                    theme: 'grid',
+                    headStyles: {
+                        fillColor: [153, 153, 255],
+                        fontSize: 9
+                    },
+                })
+            }
         }
 
         doc.save(name + '.pdf');

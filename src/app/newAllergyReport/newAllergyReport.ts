@@ -80,7 +80,7 @@ export class NewAllergyReport {
             ],
             "pagination": {
                 "page": 0,
-                "limit": 1000,
+                "limit": 0,
                 "index": 0
             },
             "filters": {

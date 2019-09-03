@@ -181,12 +181,28 @@
                 </div>
                 <ngx-datatable *ngIf="drawAgain" class="material" [rows]="rows" [columnMode]="'force'"
                     [headerHeight]="50" [footerHeight]="50" [rowHeight]="'auto'" [limit]="5"
-                    (activate)="onActivate($event)" (select)='onSelect($event)'>
+                    (activate)="onActivate($event)" [selectionType]="'checkbox'" (select)='onSelect($event)'>
 
                     <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100"
                         *ngFor="let list of columnList" [resizeable]="false"
                         [cellClass]="setDynamicClass(list.dynamicClass)"
                         [headerClass]="setDynamicClass(list.dynamicClass)">
+
+                        <ng-template ngx-datatable-header-template let-value="value"
+                            let-allRowsSelected="allRowsSelected" let-selectFn="selectFn"
+                            *ngIf=" list?.key == 'checkbox'">
+                            <!--list?.key != 'deleteAction' && list?.key != 'sharedStatus' && list?.key != 'cDate' && -->
+                            <md-checkbox class="example-margin" [checked]="allRowsSelected"
+                                (change)="selectFn(!allRowsSelected)"></md-checkbox>
+                            <!--<input type="checkbox" [checked]="allRowsSelected" (change)="selectFn(!allRowsSelected)"/>-->
+                        </ng-template>
+                        <ng-template ngx-datatable-cell-template let-value="value" let-isSelected="isSelected"
+                            let-onCheckboxChangeFn="onCheckboxChangeFn" *ngIf=" list?.key == 'checkbox'">
+                            <!--list?.key != 'deleteAction' && list?.key != 'sharedStatus' && list?.key != 'cDate' && -->
+                            <md-checkbox class="example-margin" [checked]="isSelected"
+                                (change)="onCheckboxChangeFn($event)"></md-checkbox>
+                            <!--<input type="checkbox" [checked]="isSelected" (change)="onCheckboxChangeFn($event)"/>-->
+                        </ng-template>
 
                         <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
                             *ngIf="list?.key != 'deleteAction' && list?.key != 'from' && list?.key != 'to' && list?.key !='firstName'">
@@ -220,8 +236,10 @@
                         </ng-template>
 
                     </ngx-datatable-column>
+
                 </ngx-datatable>
             </div>
         </div>
     </div>
+    <exportBtn #allergyExport [selectedRecords]="selected" [menu]="'allergy'"></exportBtn>
 </div>

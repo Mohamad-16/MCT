@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectorRef, ViewChild, ElementRef } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MdSnackBar } from '@angular/material';
 import { MapService } from '../services/errMapServices/errMapService';
@@ -13,6 +13,7 @@ import * as _ from 'underscore';
 import { Location } from '@angular/common';
 import { CalenderService } from '../services/calenderService';
 import * as ClipboardJS from 'clipboard'
+import { ExportFile } from "../shared/export/exportDialogue"
 import { from } from 'rxjs/observable/from';
 import * as moment from 'moment'
 
@@ -58,6 +59,8 @@ export class NewTeamComponent {
     };
     selectedLocation: any = this.addLocFilter;
     subTypes: any;
+    @ViewChild('allergyExport') exportAllergyModel: ExportFile
+
     constructor(private CalenderService: CalenderService, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private TeamService: TeamService, public toastr: ToastsManager, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private location: Location) {
 
     }
@@ -197,6 +200,11 @@ export class NewTeamComponent {
             },
             {
                 mycolumn: [
+                    {
+                        key: "checkbox",
+                        width: 30,
+                        dynamicClass: 'width60px'
+                    },
                     {
                         label: '#',
                         key: 'setindex',
@@ -542,12 +550,18 @@ export class NewTeamComponent {
                             return athlete._id
                         }).includes(athlete._id)) {
                             allergyData['setindex'] = this.rows.length + 1;
+                            allergyData['firstName'] = athlete.firstName
+                            allergyData['lastName'] = athlete.lastName
+                            allergyData['dob'] = athlete.dob
+                            allergyData['prefLocationId'] = athlete.prefLocationId
                             if (Array.isArray(athlete.emergencyContact) && athlete.emergencyContact.length > 0) {
                                 allergyData['emergencyContact'] = athlete.emergencyContact[0].phone
                             }
                             if (allergyData.details) {
-                                allergyData['allergySummary'] = allergyData.details.illness.summery
-                                allergyData['injurySummary'] = allergyData.details.injury.summery
+                                allergyData['allergySummary'] = allergyData.details.illness ? allergyData.details.illness.summery : ""
+                                allergyData['injurySummary'] = allergyData.details.injury ? allergyData.details.injury.summery : ""
+                                allergyData['allergyDesc'] = allergyData.details.illness ? allergyData.details.illness.desc : ""
+                                allergyData['injuryDesc'] = allergyData.details.injury ? allergyData.details.injury.desc : ""
                             }
                             this.rows.push(allergyData);
                         }
@@ -569,6 +583,51 @@ export class NewTeamComponent {
 
             this[this.allArrList[this.selectedTabIndx]] = JSON.parse(JSON.stringify(this.rows));
         });
+    }
+
+    async exportAllergyList() {
+        this.selected.forEach(async (allergyData) => {
+            let user = allergyData.athleteId[0]
+            allergyData['prefTeamIds'] = await this.getTeamsOfUser(user._id)
+        });
+        this.exportAllergyModel.selectedRecords = this.selected
+        this.exportAllergyModel.openExportModel()
+    }
+
+    getTeamsOfUser(userID) {
+        let filter = {
+            sort: [
+                "+name"
+            ],
+            filters: {
+                type: "VALUE",
+                valueFilters: [{
+                    key: "athlets._id",
+                    value: userID
+                }]
+            }
+        };
+        return new Promise((resolve, reject) => {
+            try {
+                this.TeamService.getTeamList(filter).subscribe(
+                    data => {
+                        if (data.result.data && data.result.data.length > 0) {
+                            resolve(data.result.data)
+                        }
+                        else {
+                            resolve([])
+                        }
+                    },
+                    err => {
+                        resolve([])
+                    }
+                )
+            }
+            catch (e) {
+                resolve([])
+            }
+        });
+
     }
 
     viewDetail(obj) {
