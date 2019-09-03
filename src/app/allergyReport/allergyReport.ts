@@ -56,6 +56,8 @@ export class AllergyReport {
     };
 
     ngOnInit() {
+        $('.mat-list-item').removeClass('open');  // remoce active class
+        $('.athelete_state').addClass('open');  // set active route class
         this.route.params.subscribe(params =>
             this.param = params);
         console.log('this.param', this.param);

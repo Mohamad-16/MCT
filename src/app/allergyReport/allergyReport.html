@@ -157,17 +157,19 @@
                                             <img [src]="getImageUrl(image.id)" *ngFor="let image of data.attachments"
                                                 onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'"
                                                 class="profilePicture mar10">
-                                            <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="docTypes"
+                                            <!-- Temporarily commented till edit is implemented -->
+                                            <!-- <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="docTypes"
                                                 [fileSizes]="fileSizes">
                                                 <img class="addIcon mar10"
                                                     src="../../assets/cheerTribeImages/roundPlus.png">
-                                            </fileUpload1>
+                                            </fileUpload1> -->
 
                                         </p>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-12" *ngIf="data.attachments.length == 0">
+                            <!-- Temporarily commented till edit is implemented -->
+                            <!-- <div class="col-md-12" *ngIf="data.attachments.length == 0">
                                 <div class="col-md-12 plr0 pt10">
                                     <label class="mb15">Attachments</label>
                                     <div class="col-md-12 plr0">
@@ -180,7 +182,7 @@
                                         </p>
                                     </div>
                                 </div>
-                            </div>
+                            </div> -->
                         </div>
                     </div>
                     <div class="col-md-6">

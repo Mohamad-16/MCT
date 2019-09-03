@@ -36,7 +36,7 @@ export class NewTeamComponent {
     rows = [];
     drawAgain: boolean = true;
     editLoader: boolean = false;
-    tabListArr: any = ['Athletes', 'Coaches', 'Events'/*, 'Allergies / Conditions / Past Injuries'*/];
+    tabListArr: any = ['Athletes', 'Coaches', 'Events', 'Allergies / Conditions / Past Injuries'];
     toEnableEditLink: any = [0, 1, 2];
     selectedTabIndx: number = 0;
     columnList: any;
@@ -80,6 +80,9 @@ export class NewTeamComponent {
         };
         if (this.param.teamlId) {
             this.getTeamDetail(this.param.teamlId);
+        }
+        else {
+            this.tabListArr = ['Athletes', 'Coaches', 'Events'];
         }
 
         this.filterQuery = {
@@ -207,19 +210,19 @@ export class NewTeamComponent {
                     // },
                     {
                         label: 'Name',
-                        key: 'name'
+                        key: 'firstName'
                     },
                     {
                         label: 'Emergency contact',
-                        key: 'contact'
+                        key: 'emergencyContact'
                     },
                     {
                         label: 'Allergy / Condition Summary ',
-                        key: 'allergyReport'
+                        key: 'allergySummary'
                     },
                     {
                         label: 'Past Injuries Summary ',
-                        key: 'injuryReport'
+                        key: 'injurySummary'
                     }
                 ]
             }
@@ -290,8 +293,48 @@ export class NewTeamComponent {
 
             }, err => {
                 console.log('err', err);
-
+                cb([])
             })
+        }
+        else if (this.selectedTabIndx == 3) {
+            let reqObj = {
+                "sort": [
+                    "+firstName"
+                ],
+                "pagination": {
+                    "page": 0,
+                    "limit": 0,
+                    "index": 0
+                },
+                "filters": {
+                    "type": "VALUE",
+                    "valueFilters": []
+                }
+            };
+
+            this.drawAgain = false
+            this.SettingService.getAllergiesList(reqObj).subscribe(
+                res => {
+                    if (res && res.result && res.result.data) {
+                        cb(res.result.data)
+                        this.drawAgain = true
+
+                    }
+                    else {
+                        cb([])
+                        this.drawAgain = true
+
+                    }
+                },
+
+                err => {
+                    console.log(err)
+                    cb([])
+                    this.drawAgain = true
+
+                })
+
+
         }
         else {
             cb(this[this.allArrList[this.selectedTabIndx]])
@@ -345,6 +388,12 @@ export class NewTeamComponent {
                     this.configureStaffOnly()
                 }
                 this.athleteDetailTabChange()
+
+                if (localStorage.getItem('teamSeletedTab')) {
+                    this.selectedTabIndx = +localStorage.getItem('teamSeletedTab')
+                    this.athleteDetailTabChange()
+                    localStorage.removeItem('teamSeletedTab')
+                }
             },
             err => {
                 this.editLoader = false
@@ -454,16 +503,8 @@ export class NewTeamComponent {
     getMoreRecords(event) {
         this.fetch((data) => {
 
-            if (this.selectedTabIndx != 2) {
-                var i = 1;
-                this.rows = [];
-                for (let obj of data) {
-                    obj['setindex'] = i;
-                    this.rows.push(obj);
-                    i++;
-                }
-            }
-            else {
+
+            if (this.selectedTabIndx == 2) {
                 this.rows = []
                 for (var eventData of data) {
                     if (eventData) {
@@ -491,10 +532,62 @@ export class NewTeamComponent {
 
                 }
             }
+            else if (this.selectedTabIndx == 3) {
+                this.rows = []
+                for (var allergyData of data) {
+                    if (allergyData) {
+                        let athlete = allergyData.athleteId[0]
+
+                        if (this.athleteListArr.map(athlete => {
+                            return athlete._id
+                        }).includes(athlete._id)) {
+                            allergyData['setindex'] = this.rows.length + 1;
+                            if (Array.isArray(athlete.emergencyContact) && athlete.emergencyContact.length > 0) {
+                                allergyData['emergencyContact'] = athlete.emergencyContact[0].phone
+                            }
+                            if (allergyData.details) {
+                                allergyData['allergySummary'] = allergyData.details.illness.summery
+                                allergyData['injurySummary'] = allergyData.details.injury.summery
+                            }
+                            this.rows.push(allergyData);
+                        }
+
+                    }
+
+                }
+            }
+            else {
+                var i = 1;
+                this.rows = [];
+                for (let obj of data) {
+                    obj['setindex'] = i;
+                    this.rows.push(obj);
+                    i++;
+                }
+            }
             console.log('this.rows', this.rows);
 
             this[this.allArrList[this.selectedTabIndx]] = JSON.parse(JSON.stringify(this.rows));
         });
+    }
+
+    viewDetail(obj) {
+        var url = ""
+
+        if (this.selectedTabIndx == 0) {
+            url = '/atheleteDetail/' + obj._id + '/approved'
+        }
+        else if (this.selectedTabIndx == 1) {
+            url = '/staffDetail/' + obj._id + '/approved'
+        }
+        else if (this.selectedTabIndx == 3) {
+            url = '/allergyReport/athlete/' + obj._id
+        }
+
+        if (url != "") {
+            localStorage.setItem('teamSeletedTab', this.selectedTabIndx.toString())
+            this.router.navigate([url]);
+        }
     }
 
 

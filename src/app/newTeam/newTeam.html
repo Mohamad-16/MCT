@@ -162,6 +162,8 @@
                     <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15">Add To Existing
                         Event</button>
                 </newClass>
+                <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15"
+                    (click)="exportAllergyList()" *ngIf="selectedTabIndx == 3">Export</button>
 
                 <div class="form-group pos-rel widtht-15p plr15" *ngIf="selectedTabIndx == 2">
                     <span class="pr10">Event Type</span>
@@ -200,7 +202,7 @@
                                 <span *ngIf="list?.key =='from' || list?.key=='to' || list?.key=='date'">
                                     {{row[list.key] | date: 'dd MMM y' }}
                                 </span>
-                                <span *ngIf="list?.key =='firstName'">
+                                <span *ngIf="list?.key =='firstName'" (click)="viewDetail(row)" class="link-click">
                                     {{getName(row)}}
                                 </span>
                             </div>

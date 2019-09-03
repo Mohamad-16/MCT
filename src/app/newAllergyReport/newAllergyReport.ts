@@ -34,6 +34,7 @@ export class NewAllergyReport {
     allergyDate: Date;
     listLoader: boolean = false
     athletList: any = [];
+    allergyList: any = []
     allergyData: any = {
         "athleteId": "",
         "allergySummary": "",
@@ -70,7 +71,9 @@ export class NewAllergyReport {
         let html = `${data.firstName + " " + data.lastName}`;
         return this._sanitizer.bypassSecurityTrustHtml(html);
     }
-    getAthletList() {
+    async getAthletList() {
+        this.listLoader = true
+        await this.getAllergyList()
         let reqObj = {
             "sort": [
                 "+firstName"
@@ -98,19 +101,68 @@ export class NewAllergyReport {
                 ]
             }
         }
+
         this.SettingService.getAtheletList(reqObj).subscribe(
             data => {
                 this.athletList = data.result.data;
-                this.athletList = this.athletList.map((athlete) => {
+                this.athletList = this.athletList.filter((athlete) => {
+                    return !this.allergyList.map((allergyReport) => {
+                        return allergyReport.athleteId[0]._id
+                    }).includes(athlete._id)
+                }).map((athlete) => {
                     athlete['name'] = athlete.firstName + " " + athlete.lastName
                     return athlete
                 })
+                this.listLoader = false
             },
             err => {
                 let showerror = JSON.parse(err._body);
                 this.ErrorshowService.Showerror(showerror);
+                this.listLoader = false
             }
         )
+    }
+
+    getAllergyList() {
+        let reqObj = {
+            "sort": [
+                "+firstName"
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 0,
+                "index": 0
+            },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": []
+            }
+        };
+
+        return new Promise((resolve, reject) => {
+            try {
+                this.SettingService.getAllergiesList(reqObj).subscribe(res => {
+                    if (res && res.result && res.result.data) {
+                        this.allergyList = res.result.data
+                        resolve()
+                    }
+                    else {
+                        this.allergyList = []
+                        resolve()
+                    }
+                },
+                    err => {
+                        console.log(err)
+                        this.allergyList = []
+                        resolve()
+                    })
+            }
+            catch (e) {
+                console.log("allergy listerror " + e);
+                this.allergyList = []
+                resolve()
+            }
+        });
     }
 
     validateReport() {
