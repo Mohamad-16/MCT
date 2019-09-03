@@ -49,7 +49,7 @@
                 </md-tab>
                 <md-tab>
                     <ng-template md-tab-label class="my-font-size">
-                        Allergies
+                        Allergies / Conditions / Past Injuries
                     </ng-template>
                 </md-tab>
                 <md-tab>
@@ -68,10 +68,10 @@
                                     Report</button>
                             </div>
                         </div>
-                        <div class="col-xs-2 mt15" *ngIf="selectedTabIndx == 8">
+                        <div class="col-xs-3 mt15" *ngIf="selectedTabIndx == 8">
                             <div class="row mlr0">
                                 <button class="exportBtn" [routerLink]="['/newAllergyReport', 'athelete']">+
-                                    Allergy</button>
+                                    Allergy / Condition / Past Injuries</button>
                             </div>
                         </div>
                         <div class="col-xs-3 mt15 srchText">
@@ -81,7 +81,7 @@
                                     placeholder="Search" />
                             </div>
                         </div>
-                        <div class="col-xs-6 mt15" *ngIf="selectedTabIndx == 7">
+                        <div class="col-xs-8 mt15" *ngIf="selectedTabIndx == 7">
                             <div class="row mlr0">
                                 <div class="col-xs-5 col-lg-5 col-md-5 plr0 text-center">
                                     <div class="form-group  datepicker-component">
@@ -133,13 +133,13 @@
                             <!--<button class="exportBtn">Export</button>-->
                             <!--</exportBtn_injury>-->
                         </div>
-                        <div class="col-xs-2 col-xs-offset-4 mt15 text-right export" *ngIf="selectedTabIndx == 6">
+                        <!-- <div class="col-xs-2 col-xs-offset-4 mt15 text-right export" *ngIf="selectedTabIndx == 6">
                             <exportBtn_injury [selectedRecords]="selected">
                                 <button class="exportBtn">Export</button>
                             </exportBtn_injury>
-                        </div>
+                        </div> -->
                         <div class="col-xs-4  col-xs-offset-2 mt15 text-right export" *ngIf="selectedTabIndx == 8">
-                            <button class="exportBtn" (click)="exportTeams()">Export</button>
+                            <button (click)='exportAllergyList()' class="exportBtn">Export</button>
                         </div>
                     </div>
                 </form>
@@ -320,4 +320,6 @@
     </div>
     <approveReject_absenceReq_c (emitfun)="refresh()"></approveReject_absenceReq_c>
     <casualClassBooking></casualClassBooking>
+    <exportBtn #allergyExport [selectedRecords]="selected" [menu]="'allergy'">
+    </exportBtn>
 </div>

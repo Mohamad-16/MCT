@@ -221,8 +221,8 @@ export class NewInjuryReportComponent {
                     this.listLoader = false
                 },
                 err => {
-                    this.ErrorshowService.showRespMesg(JSON.parse(err._body));
                     this.listLoader = false
+                    this.ErrorshowService.showRespMesg(JSON.parse(err._body));
                 }
             )
             console.log('request object', this.reqObj);

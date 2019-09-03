@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectorRef, ViewChild, ElementRef } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MdSnackBar } from '@angular/material';
 import { MapService } from '../services/errMapServices/errMapService';
@@ -13,6 +13,7 @@ import * as _ from 'underscore';
 import { Location } from '@angular/common';
 import { CalenderService } from '../services/calenderService';
 import * as ClipboardJS from 'clipboard'
+import { ExportFile } from "../shared/export/exportDialogue"
 import { from } from 'rxjs/observable/from';
 import * as moment from 'moment'
 
@@ -36,7 +37,7 @@ export class NewTeamComponent {
     rows = [];
     drawAgain: boolean = true;
     editLoader: boolean = false;
-    tabListArr: any = ['Athletes', 'Coaches', 'Events'];
+    tabListArr: any = ['Athletes', 'Coaches', 'Events', 'Allergies / Conditions / Past Injuries'];
     toEnableEditLink: any = [0, 1, 2];
     selectedTabIndx: number = 0;
     columnList: any;
@@ -58,6 +59,8 @@ export class NewTeamComponent {
     };
     selectedLocation: any = this.addLocFilter;
     subTypes: any;
+    @ViewChild('allergyExport') exportAllergyModel: ExportFile
+
     constructor(private CalenderService: CalenderService, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private TeamService: TeamService, public toastr: ToastsManager, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private location: Location) {
 
     }
@@ -80,6 +83,9 @@ export class NewTeamComponent {
         };
         if (this.param.teamlId) {
             this.getTeamDetail(this.param.teamlId);
+        }
+        else {
+            this.tabListArr = ['Athletes', 'Coaches', 'Events'];
         }
 
         this.filterQuery = {
@@ -191,6 +197,42 @@ export class NewTeamComponent {
                         key: 'type'
                     }
                 ]
+            },
+            {
+                mycolumn: [
+                    {
+                        key: "checkbox",
+                        width: 30,
+                        dynamicClass: 'width60px'
+                    },
+                    {
+                        label: '#',
+                        key: 'setindex',
+                        width: 30,
+                        dynamicClass: 'width60px'
+                    },
+                    // {
+                    //     label: 'ID',
+                    //     key: 'id',
+                    //     width: 40
+                    // },
+                    {
+                        label: 'Name',
+                        key: 'firstName'
+                    },
+                    {
+                        label: 'Emergency contact',
+                        key: 'emergencyContact'
+                    },
+                    {
+                        label: 'Allergy / Condition Summary ',
+                        key: 'allergySummary'
+                    },
+                    {
+                        label: 'Past Injuries Summary ',
+                        key: 'injurySummary'
+                    }
+                ]
             }
         ];
 
@@ -259,11 +301,51 @@ export class NewTeamComponent {
 
             }, err => {
                 console.log('err', err);
-
+                cb([])
             })
         }
+        else if (this.selectedTabIndx == 3) {
+            let reqObj = {
+                "sort": [
+                    "+firstName"
+                ],
+                "pagination": {
+                    "page": 0,
+                    "limit": 0,
+                    "index": 0
+                },
+                "filters": {
+                    "type": "VALUE",
+                    "valueFilters": []
+                }
+            };
+
+            this.drawAgain = false
+            this.SettingService.getAllergiesList(reqObj).subscribe(
+                res => {
+                    if (res && res.result && res.result.data) {
+                        cb(res.result.data)
+                        this.drawAgain = true
+
+                    }
+                    else {
+                        cb([])
+                        this.drawAgain = true
+
+                    }
+                },
+
+                err => {
+                    console.log(err)
+                    cb([])
+                    this.drawAgain = true
+
+                })
+
+
+        }
         else {
-            cb([])
+            cb(this[this.allArrList[this.selectedTabIndx]])
         }
     };
 
@@ -314,6 +396,12 @@ export class NewTeamComponent {
                     this.configureStaffOnly()
                 }
                 this.athleteDetailTabChange()
+
+                if (localStorage.getItem('teamSeletedTab')) {
+                    this.selectedTabIndx = +localStorage.getItem('teamSeletedTab')
+                    this.athleteDetailTabChange()
+                    localStorage.removeItem('teamSeletedTab')
+                }
             },
             err => {
                 this.editLoader = false
@@ -412,30 +500,7 @@ export class NewTeamComponent {
             "filters": []
         };
         this.getColumnList();
-        if (typeof this[this.allArrList[this.selectedTabIndx]] == 'undefined') {
-            if (this.editOrNew == 'edit') {
-                this.getMoreRecords(init);
-            }
-        } else if (this.editOrNew == 'edit') {
-            this.formForPagination(this[this.allArrList[this.selectedTabIndx]])
-        }
-        else {
-            console.log('in else partttt');
-            this.rows = this[this.allArrList[this.selectedTabIndx]]
-        }
-    }
-
-    formForPagination(data) {
-        var i = 1;
-        this.rows = [];
-        for (let obj of data) {
-            obj['setindex'] = i;
-            this.rows.push(obj);
-            i++;
-        }
-        console.log('this.rows', this.rows);
-
-        this[this.allArrList[this.selectedTabIndx]] = JSON.parse(JSON.stringify(this.rows));
+        this.getMoreRecords(init)
     }
 
     getColumnList() {
@@ -446,16 +511,8 @@ export class NewTeamComponent {
     getMoreRecords(event) {
         this.fetch((data) => {
 
-            if (this.selectedTabIndx != 2) {
-                var i = 1;
-                this.rows = [];
-                for (let obj of data) {
-                    obj['setindex'] = i;
-                    this.rows.push(obj);
-                    i++;
-                }
-            }
-            else {
+
+            if (this.selectedTabIndx == 2) {
                 this.rows = []
                 for (var eventData of data) {
                     if (eventData) {
@@ -483,10 +540,113 @@ export class NewTeamComponent {
 
                 }
             }
+            else if (this.selectedTabIndx == 3) {
+                this.rows = []
+                for (var allergyData of data) {
+                    if (allergyData) {
+                        let athlete = allergyData.athleteId[0]
+
+                        if (this.athleteListArr.map(athlete => {
+                            return athlete._id
+                        }).includes(athlete._id)) {
+                            allergyData['setindex'] = this.rows.length + 1;
+                            allergyData['firstName'] = athlete.firstName
+                            allergyData['lastName'] = athlete.lastName
+                            allergyData['dob'] = athlete.dob
+                            allergyData['prefLocationId'] = athlete.prefLocationId
+                            if (Array.isArray(athlete.emergencyContact) && athlete.emergencyContact.length > 0) {
+                                allergyData['emergencyContact'] = athlete.emergencyContact[0].phone
+                            }
+                            if (allergyData.details) {
+                                allergyData['allergySummary'] = allergyData.details.illness ? allergyData.details.illness.summery : ""
+                                allergyData['injurySummary'] = allergyData.details.injury ? allergyData.details.injury.summery : ""
+                                allergyData['allergyDesc'] = allergyData.details.illness ? allergyData.details.illness.desc : ""
+                                allergyData['injuryDesc'] = allergyData.details.injury ? allergyData.details.injury.desc : ""
+                            }
+                            this.rows.push(allergyData);
+                        }
+
+                    }
+
+                }
+            }
+            else {
+                var i = 1;
+                this.rows = [];
+                for (let obj of data) {
+                    obj['setindex'] = i;
+                    this.rows.push(obj);
+                    i++;
+                }
+            }
             console.log('this.rows', this.rows);
 
             this[this.allArrList[this.selectedTabIndx]] = JSON.parse(JSON.stringify(this.rows));
         });
+    }
+
+    async exportAllergyList() {
+        this.selected.forEach(async (allergyData) => {
+            let user = allergyData.athleteId[0]
+            allergyData['prefTeamIds'] = await this.getTeamsOfUser(user._id)
+        });
+        this.exportAllergyModel.selectedRecords = this.selected
+        this.exportAllergyModel.openExportModel()
+    }
+
+    getTeamsOfUser(userID) {
+        let filter = {
+            sort: [
+                "+name"
+            ],
+            filters: {
+                type: "VALUE",
+                valueFilters: [{
+                    key: "athlets._id",
+                    value: userID
+                }]
+            }
+        };
+        return new Promise((resolve, reject) => {
+            try {
+                this.TeamService.getTeamList(filter).subscribe(
+                    data => {
+                        if (data.result.data && data.result.data.length > 0) {
+                            resolve(data.result.data)
+                        }
+                        else {
+                            resolve([])
+                        }
+                    },
+                    err => {
+                        resolve([])
+                    }
+                )
+            }
+            catch (e) {
+                resolve([])
+            }
+        });
+
+    }
+
+    viewDetail(obj) {
+        var url = ""
+
+        if (this.selectedTabIndx == 0) {
+            url = '/atheleteDetail/' + obj._id + '/approved'
+        }
+        else if (this.selectedTabIndx == 1) {
+            url = '/staffDetail/' + obj._id + '/approved'
+        }
+        else if (this.selectedTabIndx == 3) {
+            url = '/allergyReport/athlete/' + obj._id
+        }
+
+        if (url != "") {
+            localStorage.setItem('teamSeletedTab', this.selectedTabIndx.toString())
+            this.router.navigate([url]);
+        }
     }
 
 
@@ -499,7 +659,6 @@ export class NewTeamComponent {
         }
         var afterDelete = JSON.parse(JSON.stringify(this.rows));
         afterDelete.splice(res - 1, 1);
-        // this.totalCount = afterDelete.length;
         this.rows = [];
         for (let i = 0; i < afterDelete.length; i++) {
             afterDelete[i]['setindex'] = i + 1;
@@ -520,49 +679,15 @@ export class NewTeamComponent {
     }
 
     locationList() {
-        // const req = new XMLHttpRequest();
-        // req.open('GET', 'assets/data/location/locationList1.json');
-
-        // req.onload = () => {
-        //     console.log('req.response',(JSON.parse(req.response)));
-        //     this.locationListArr = JSON.parse(req.response);
-        // };
-
-        // req.send();
         this.SettingService.getLocationList().subscribe(
             data => {
                 this.locationListArr = data.result;
-                // if(this.editOrNew == 'edit' && this.teamdata) {
-                //     this.floorList(this.teamdata.location);
-                // }
-
             },
             err => {
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body));
             }
         )
     }
-    // floorList(selectedLocation): void {
-    //     this.floorListArr = [];
-    //     console.log('this.locationListArr',  this.locationListArr);
-
-    //     for (var i = 0; i < this.locationListArr.length; i++) {
-    //         console.log('check', this.locationListArr[i].id == selectedLocation)
-    //         if (this.locationListArr[i].id == selectedLocation) {
-    //             this.floorBol = true;
-    //             this.floorListArr = this.locationListArr[i].floors;
-    //             console.log('floor list', this.floorListArr);
-    //             this.floorBol = true;
-    //             this.selectedLocation = selectedLocation;
-
-    //         } else {
-    //             this.floorBol = false;
-    //         }
-    //     }
-    // }
-
-
-
 
     addNewAthlete(res) {
         console.log('addNewAthlete emiteddd', res, this.athleteListArr, this[this.allArrList[this.selectedTabIndx]]);
@@ -581,22 +706,16 @@ export class NewTeamComponent {
         res = res.selectedData;
         this.rows = []
         for (let list of res) {
-
             list['setindex'] = this.rows.length + 1;
             this.rows.push(list);
-
         }
         console.log('this.rows', this.rows);
-
-        //this[this.allArrList[this.selectedTabIndx]] = JSON.parse(JSON.stringify(this.rows));
         console.log();
         this[this.allArrList[this.selectedTabIndx]] = this.rows;
-        // this.totalCount = this.rows.length;
         console.log('addAction..', this[this.allArrList[this.selectedTabIndx]], this.athleteListArr)
     }
 
     compareData(data) {
-        //this.editLoader = true;
         console.log('data', data);
 
         let newData = data.selectedData;
@@ -651,7 +770,6 @@ export class NewTeamComponent {
             let dataObj = {
                 "name": this.teamdata.name,
                 "locationId": this.teamdata.location,
-                //"floorId": this.teamdata.floor,
                 "maxAthlet": this.teamdata.isStaffOnly ? 0 : +this.teamdata.maxAthelte,
                 "maxCoach": +this.teamdata.maxCoach,
                 "minAthleteAge": +this.teamdata.minAthleteAge,
@@ -692,20 +810,17 @@ export class NewTeamComponent {
 
     //add athlete to selected teams
     addAthleteToTeam(selectedAthletes, teamId) {
-        // this.editLoader = true;
         this.drawAgain = false
         let reqObj = {
             "teamId": teamId,
             "athletsIds": _.pluck(selectedAthletes, '_id')
         }
         this.TeamService.addAthleteToTeam(reqObj).subscribe(res => {
-            // this.editLoader = false;
             this.drawAgain = true
             this.ErrorshowService.showRespMesg(res);
             this.getTeamDetail(this.param.teamlId);
         }, err => {
             console.log('add err', err);
-            // this.editLoader = false;
             this.drawAgain = true
             this.ErrorshowService.showRespMesg(JSON.parse(err._body));
             this.getTeamDetail(this.param.teamlId);
@@ -714,7 +829,6 @@ export class NewTeamComponent {
 
     //delete athlete from  selected teams
     deleteAthleteFromTeam(removedAthletes, teamId) {
-        //this.editLoader = true;
         this.drawAgain = false;
         console.log('removedTeams', removedAthletes);
         let reqObj = {
@@ -723,13 +837,11 @@ export class NewTeamComponent {
         }
         this.TeamService.deleteAthleteFromTeam(reqObj).subscribe(res => {
             console.log('remove res', res);
-            //this.editLoader = false;
             this.drawAgain = true;
             this.ErrorshowService.showRespMesg(res);
             this.getTeamDetail(this.param.teamlId);
         }, err => {
             this.drawAgain = true;
-            //this.editLoader = false;
             this.ErrorshowService.showRespMesg(JSON.parse(err._body));
             this.getTeamDetail(this.param.teamlId);
         })
@@ -737,30 +849,25 @@ export class NewTeamComponent {
 
     //add athlete to selected teams
     addStaffToTeam(selectedStaff, teamId) {
-        //this.editLoader = true;
         this.drawAgain = false;
         let reqObj = {
             "teamId": teamId,
             "coachesIds": _.pluck(selectedStaff, '_id')
         }
         this.TeamService.addStaffToTeam(reqObj).subscribe(res => {
-            // this.editLoader = false;
             this.drawAgain = true
             this.ErrorshowService.showRespMesg(res);
             this.getTeamDetail(this.param.teamlId);
         }, err => {
             console.log('add err', err);
-            // this.editLoader = false;
             this.drawAgain = true
             this.ErrorshowService.showRespMesg(JSON.parse(err._body));
             this.getTeamDetail(this.param.teamlId);
         })
-        //this.getTeamDetail(this.param.teamlId)
     }
 
     //delete athlete from  selected teams
     deleteStaffFromTeam(removedStaff, teamId) {
-        // this.editLoader = true;
         this.drawAgain = false
         console.log('removedTeams', removedStaff);
         let reqObj = {
@@ -769,7 +876,6 @@ export class NewTeamComponent {
         }
         this.TeamService.deleteStaffFromTeam(reqObj).subscribe(res => {
             console.log('remove res', res);
-            // this.editLoader = false;
             this.drawAgain = true
             this.ErrorshowService.showRespMesg(res);
             this.getTeamDetail(this.param.teamlId);
@@ -778,9 +884,7 @@ export class NewTeamComponent {
             this.drawAgain = true
             this.ErrorshowService.showRespMesg(JSON.parse(err._body));
             this.getTeamDetail(this.param.teamlId);
-            // this.editLoader = false;
         })
-        //this.getTeamDetail(this.param.teamlId)
     }
 
     async addToEvents(res) {
@@ -808,7 +912,6 @@ export class NewTeamComponent {
             promises.push(this.updateEvents(requestObject));
         }
         await Promise.all(promises);
-        //this.drawAgain = true
         var init = {
             offset: 0
         };
@@ -943,17 +1046,8 @@ export class NewTeamComponent {
         console.log('Activate Event', event);
     }
 
-    existingEvent() {
-        // this.router.navigate([])
-        this.router.navigate(['/eventDetail/' + 'E0092017112420171127']);
-    }
-    // addExistingEvent(){
-    //      this.router.navigate(['/newEvent']]);
-    // }
-
     configureStaffOnly() {
         if (this.teamdata.isStaffOnly) {
-
             this[this.allArrList[0]] = []
             this.tabListArr = ['Athletes', 'Staffs', 'Events'];
             if (this.selectedTabIndx == 0) {
