@@ -132,14 +132,15 @@ export class AllergyReport {
             minAge: '20',
             maxAge: '35',
             sex: athleteData.gender,
-            allergySummary: allergyDetail.details.illness.summery,
-            allergyDescription: allergyDetail.details.illness.desc,
-            injurySummary: allergyDetail.details.injury.summery,
-            injuryDescription: allergyDetail.details.injury.desc,
+            allergySummary: allergyDetail.details.illness ? allergyDetail.details.illness.summery : "",
+            allergyDescription: allergyDetail.details.illness ? allergyDetail.details.illness.desc : "",
+            injurySummary: allergyDetail.details.injury ? allergyDetail.details.injury.summery : "",
+            injuryDescription: allergyDetail.details.injury ? allergyDetail.details.injury.desc : "",
             report: allergyDetail.allergyReport,
             createdBy: allergyDetail.createdBy[0] ? allergyDetail.createdBy[0] : null,
             athleteId: athleteData._id,
             attachments: []
+
         };
         if (allergyDetail.details.illness) {
             if (allergyDetail.details.illness.pics) {

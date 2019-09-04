@@ -222,7 +222,7 @@ export class NewTeamComponent {
                     },
                     {
                         label: 'Emergency contact',
-                        key: 'emergencyContact'
+                        key: 'emgContact'
                     },
                     {
                         label: 'Allergy / Condition Summary ',
@@ -555,7 +555,9 @@ export class NewTeamComponent {
                             allergyData['dob'] = athlete.dob
                             allergyData['prefLocationId'] = athlete.prefLocationId
                             if (Array.isArray(athlete.emergencyContact) && athlete.emergencyContact.length > 0) {
-                                allergyData['emergencyContact'] = athlete.emergencyContact[0].phone
+                                allergyData['emgContact'] = athlete.emergencyContact[0].phone
+                                allergyData['emgContactName'] = athlete.emergencyContact[0].name
+                                allergyData['emgMail'] = athlete.emergencyContact[0].email
                             }
                             if (allergyData.details) {
                                 allergyData['allergySummary'] = allergyData.details.illness ? allergyData.details.illness.summery : ""

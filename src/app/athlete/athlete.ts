@@ -294,6 +294,7 @@ export class AthleteComponent {
                         if (Array.isArray(user.emergencyContact) && user.emergencyContact.length > 0) {
                             data[i]['emgContactName'] = user.emergencyContact[0].name
                             data[i]['emgContact'] = user.emergencyContact[0].phone
+                            data[i]['emgMail'] = user.emergencyContact[0].email
                         }
                         if (data[i].details) {
                             data[i]['allergySummary'] = data[i].details.illness ? data[i].details.illness.summery : ""
@@ -629,7 +630,7 @@ export class AthleteComponent {
                 },
                 {
                     label: 'Emergency contact',
-                    key: 'contact'
+                    key: 'emgContact'
                 },
                 {
                     label: 'Allergy / Condition Summary ',

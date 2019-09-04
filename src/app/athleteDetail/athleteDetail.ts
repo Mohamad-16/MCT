@@ -627,9 +627,52 @@ export class AthleteDetailComponent {
             "deactivateReason": athleteDetail.deactivationReason,
             "filledAASCFParticipantWaiverForm": athleteDetail.filledAASCFParticipantWaiverForm,
             "filledAthleteMembershipForm": athleteDetail.filledAthleteMembershipForm,
-            "allergyPics": athleteDetail.illness ? athleteDetail.illness.pics : [],
             "isActive": athleteDetail.isActive
         };
+
+        if (this.athleteDetail.isRegisterd) {
+            var filter = {
+                "pagination": {
+                    "page": 0,
+                    "limit": 0,
+                    "index": 0
+                },
+                "filters": {
+                    "type": "BOTH",
+                    "valueFilters": [{
+                        key: "athleteId._id",
+                        value: athleteDetail._id
+                    }],
+                    "rangeFilter": []
+                }
+            };
+
+            this.athleteDetail['allergyPics'] = []
+            this.SettingService.getAllergiesList(filter).subscribe(
+                data => {
+                    data.result.data.forEach(allergy => {
+
+                        if (allergy.athleteId[0]._id == athleteDetail._id) {
+                            this.athleteDetail['allergyPics'] = allergy.details.illness ? allergy.details.illness.pics : []
+                            this.athleteDetail['allergySummary'] = allergy.details.illness ? allergy.details.illness.summery : ""
+                            this.athleteDetail['allergyDescription'] = allergy.details.illness ? allergy.details.illness.desc : ""
+                            this.athleteDetail['injurySummary'] = allergy.details.injury ? allergy.details.injury.summery : ""
+                            this.athleteDetail['injuryDescription'] = allergy.details.injury ? allergy.details.injury.desc : ""
+                        }
+                    });
+                }
+            )
+
+        }
+        else {
+            if (athleteDetail.illness) {
+                this.athleteDetail['allergySummary'] = athleteDetail.illness.illness ? athleteDetail.illness.illness.summery : ""
+                this.athleteDetail['allergyDescription'] = athleteDetail.illness.illness ? athleteDetail.illness.illness.desc : ""
+                this.athleteDetail['injurySummary'] = athleteDetail.illness.injury ? athleteDetail.illness.injury.summery : ""
+                this.athleteDetail['injuryDescription'] = athleteDetail.illness.injury ? athleteDetail.illness.injury.desc : ""
+                this.athleteDetail['allergyPics'] = athleteDetail.illness.illness ? athleteDetail.illness.illness.pics : []
+            }
+        }
 
         setTimeout(() => {
             this.onTextAreaChange('illness', athleteDetail.illness ? athleteDetail.illness.illness : null);
@@ -637,40 +680,6 @@ export class AthleteDetailComponent {
             this.onTextAreaChange('adminNotes', athleteDetail.adminNotes);
         }, 500);
 
-        var filter = {
-            "pagination": {
-                "page": 0,
-                "limit": 0,
-                "index": 0
-            },
-            "filters": {
-                "type": "BOTH",
-                "valueFilters": [{
-                    key: "athleteId._id",
-                    value: athleteDetail._id
-                }],
-                "rangeFilter": []
-            }
-        };
-
-        // var allergyReport = ""
-        if (this.athleteDetail.isRegisterd) {
-            this.athleteDetail.allergyPics = []
-            this.SettingService.getAllergiesList(filter).subscribe(
-                data => {
-                    data.result.data.forEach(allergy => {
-
-                        if (allergy.athleteId[0]._id == athleteDetail._id) {
-                            this.athleteDetail.allergyPics = this.athleteDetail.allergyPics.concat(allergy.pics ? allergy.pics : [])
-                            console.log("Allergy Pics", this.athleteDetail.allergyPics)
-                            // allergyReport = allergyReport + allergy.allergyReport + "\n\n"
-                            // this.athleteDetail.illness = allergyReport
-                            // console.log("Allergies", allergyReport)
-                        }
-                    });
-                }
-            )
-        }
 
 
         if (!this.athleteDetail.isRegisterd) {

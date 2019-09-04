@@ -383,9 +383,9 @@ export class JazzDialogComponent {
 
                     locationData: _.isArray(data.prefLocationId) ? data.prefLocationId.map(location => location.name).join(",\n") : '',
 
-                    emgContactName: data.emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].name : '',
+                    emgContactName: data.emgContactName,//emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].name : '',
 
-                    emgContact: data.emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].phone + "\n" + data.emergencyContact[0].email : '',
+                    emgContact: data.emgContact + "\n" + data.emgMail,// && data.emergencyContact.length > 0 ? data.emergencyContact[0].phone + "\n" + data.emergencyContact[0].email : '',
 
                     allergySummary: data.allergySummary,
                     allergyDesc: data.allergyDesc,
@@ -497,10 +497,13 @@ export class JazzDialogComponent {
 
                     "Locations": _.isArray(data.prefLocationId) ? data.prefLocationId.map(location => location.name).join(",\n") : '',
 
-                    "Emergency Contact Name": data.emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].name : '',
+                    //"Emergency Contact Name": data.emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].name : '',
 
-                    "Emergency Contact": data.emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].phone + "\n" + data.emergencyContact[0].email : '',
+                    //"Emergency Contact": data.emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].phone + "\n" + data.emergencyContact[0].email : '',
 
+                    "Emergency Contact Name": data.emgContactName,//emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].name : '',
+
+                    "Emergency Contact": data.emgContact + "\n" + data.emgMail,
                     "Allergy Title": data.allergySummary ? data.allergySummary : "",
                     "Allergy Description": data.allergyDesc ? data.allergyDesc : "",
                     "Injury Title": data.injurySummary ? data.injurySummary : "",

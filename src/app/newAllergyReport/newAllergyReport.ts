@@ -242,6 +242,14 @@ export class NewAllergyReport {
                 }
             }
 
+            if (this.allergyData.allergySummary == "" && this.allergyData.allergyDescription == "") {
+                delete (requestObject.details.illness)
+            }
+
+            if (this.allergyData.injurySummary == "" && this.allergyData.injuryDescription == "") {
+                delete (requestObject.details.injury)
+            }
+
             this.SettingService.createAllergyReport(requestObject).subscribe(
                 data => {
                     this.ErrorshowService.showRespMesg(data);

@@ -285,7 +285,7 @@
                         </div>
                     </div>
                     <div class="row mlr0 ptb20 brdr-btm-ccc-1">
-                        <div class="col-md-4">
+                        <!-- <div class="col-md-4">
                             <div class="form-group">
                                 <label>Allergies / Illnesses</label>
                                 <textarea class="form-control height-90" [value]="athleteDetail.illness"
@@ -311,8 +311,8 @@
                                     (change)="onTextAreaChange('injuries', $event.target.value)"
                                     ([ngModel])="athleteDetail.injuries"></textarea>
                             </div>
-                        </div>
-                        <div class="col-md-4">
+                        </div> -->
+                        <div class="col-md-12">
                             <div class="col-md-6 pad15 height-130">
                                 <div class="centerText">
                                     <p class="width100 mb0 ptextColor text-center">
@@ -374,6 +374,88 @@
                                     [(ngModel)]="athleteDetail.deactivateReason">
 
                                 </textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mlr0 ptb20 brdr-btm-ccc-1">
+                        <div class="col-md-12 plr0">
+                            <div class="col-md-6">
+                                <div class="row mt20 mb20 brdr-right-ccc-1">
+                                    <label class="clr-000 mb15 pl15">Allergies / Conditions</label>
+                                    <div class="col-md-12">
+                                        <div class="col-md-12 plr0">
+                                            <label class="mb15">Summary</label>
+                                            <textarea class="form-control height-75"
+                                                [(ngModel)]="athleteDetail.allergySummary"></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="col-md-12 plr0 pt10">
+                                            <label class="mb15">Description</label>
+                                            <span class="text-danger"
+                                                *ngIf="errorMap.get('allergyDescError')!=null">{{errorMap.get('allergyDescError')}}</span>
+                                            <textarea class="form-control height-200 ptrauto"
+                                                [(ngModel)]="athleteDetail.allergyDescription"></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12"
+                                        *ngIf="athleteDetail.allergyPics && athleteDetail.allergyPics.length > 0">
+                                        <div class="col-md-12 plr0 pt10">
+                                            <label class="mb15">Attachments</label>
+                                            <div class="col-md-12 plr0">
+                                                <p>
+                                                    <img [src]="getImageUrl(image)"
+                                                        *ngFor="let image of athleteDetail.allergyPics"
+                                                        onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'"
+                                                        class="allergyPicture mar10">
+                                                    <!-- Temporarily commented till edit is implemented -->
+                                                    <!-- <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="docTypes"
+                                                                    [fileSizes]="fileSizes">
+                                                                    <img class="addIcon mar10"
+                                                                        src="../../assets/cheerTribeImages/roundPlus.png">
+                                                                </fileUpload1> -->
+
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Temporarily commented till edit is implemented -->
+                                    <!-- <div class="col-md-12" *ngIf="data.attachments.length == 0">
+                                                    <div class="col-md-12 plr0 pt10">
+                                                        <label class="mb15">Attachments</label>
+                                                        <div class="col-md-12 plr0">
+                                                            <p>
+                                                                <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="docTypes"
+                                                                    [fileSizes]="fileSizes">
+                                                                    <img class="addIcon mar10"
+                                                                        src="../../assets/cheerTribeImages/roundPlus.png">
+                                                                </fileUpload1>
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                </div> -->
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="row mt20 mb20">
+                                    <label class="clr-000 mb15 pl15">Past Injuries</label>
+                                    <div class="col-md-12">
+                                        <div class="col-md-12 plr0">
+                                            <label class="mb15">Summary</label>
+                                            <textarea class="form-control height-75"
+                                                [(ngModel)]="athleteDetail.injurySummary"></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="col-md-12 plr0 pt10">
+                                            <label class="mb15">Description</label>
+                                            <span class="text-danger"
+                                                *ngIf="errorMap.get('injuryDescError')!=null">{{errorMap.get('injuryDescError')}}</span>
+                                            <textarea class="form-control height-200 ptrauto"
+                                                [(ngModel)]="athleteDetail.injuryDescription"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -521,7 +603,8 @@
                                                     </option>
                                                     <option *ngFor="let subType of subTypes; let i = index;"
                                                         [value]="subType.name"
-                                                        [selected]="selectedFilter==subType.name">{{subType.name}}
+                                                        [selected]="selectedFilter==subType.name">
+                                                        {{subType.name}}
                                                     </option>
                                                 </select>
                                             </div>
@@ -630,7 +713,8 @@
                                                     </option>
                                                     <option *ngFor="let subType of subTypes; let i = index;"
                                                         [value]="subType.name"
-                                                        [selected]="selectedFilter==subType.name">{{subType.name}}
+                                                        [selected]="selectedFilter==subType.name">
+                                                        {{subType.name}}
                                                     </option>
                                                 </select>
                                             </div>
@@ -702,7 +786,8 @@
                                             <div class="form-group">
                                                 <span class="label-datepicker dis-block">From</span>
                                                 <material-datepicker (onSelect)="dateFilter('frmDte')"
-                                                    [placeholder]="''"></material-datepicker>
+                                                    [placeholder]="''">
+                                                </material-datepicker>
                                                 <!-- <input type="text"   class="form-control dark_input"  />-->
                                             </div>
                                         </div>
