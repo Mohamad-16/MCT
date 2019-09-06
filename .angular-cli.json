@@ -33,7 +33,8 @@
         "assets/mycheerTribeIcons/style.css",
         "../node_modules/font-awesome/css/font-awesome.css",
         "../node_modules/videogular2/fonts/videogular.css",
-        "../node_modules/ng2-toastr/bundles/ng2-toastr.min.css"
+        "../node_modules/ng2-toastr/bundles/ng2-toastr.min.css",
+        "../node_modules/angular2-lightbox/lightbox.css"
       ],
       "scripts": [
         "../node_modules/jquery/dist/jquery.min.js",
