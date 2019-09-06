@@ -1,25 +1,41 @@
-import { Component, OnInit, OnDestroy, ViewChild, HostListener } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild, HostListener, TemplateRef } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
 import { MenuItems } from '../../shared/menu-items/menu-items';
 import { Subscription } from 'rxjs/Subscription';
-import { Location} from '@angular/common';
+import { BsModalService } from 'ngx-bootstrap';
+import { BsModalRef } from 'ngx-bootstrap/modal/bs-modal-ref.service';
+import { Location } from '@angular/common';
 import * as $ from "jquery";
+import { FileReaderEvent } from "../../interface/fileReader.interface";
 
 import { TranslateService } from 'ng2-translate/ng2-translate';
 import * as Ps from 'perfect-scrollbar';
 import { LocationService } from "../../services/locationService";
+import { SettingService } from '../../services/settingService';
 import { LocationRefreshService } from "../../services/locationRefreshService";
 import { ChatRefreshService } from "../../services/chatRefreshService";
+import { environment } from '../../../environments/environment';
+import { TeamService } from '../../services/team.service';
+import { ChatService, Message } from "../../services/chat.service"
+import * as moment from "moment"
+import 'rxjs/add/observable/interval';
+import { Observable } from 'rxjs';
+import { AbsenceReqModel, ApprovRejComponent } from "../../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
+import { CasualClassBookingModel, CasualClassBookingComponent } from "../../shared/dialouges/casualClassBooking/casualClassBookingDialogue";
 
 @Component({
   selector: 'app-layout',
   templateUrl: './admin-layout.component.html',
-    styleUrls:["./admin-layout.component.scss"]
+  styleUrls: ["./admin-layout.component.scss"]
 })
 export class AdminLayoutComponent implements OnInit, OnDestroy {
+  rootUrl: string = environment.apiHost;
 
   private _router: Subscription;
-
+  locationId = 'All Club';
+  editProfilePhoto = false;
+  profileUrl = '';
+  modalRef: BsModalRef;
   today: number = Date.now();
   url: string;
   showSettings = false;
@@ -30,39 +46,118 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   currentLang = 'en';
   root = 'ltr';
   sideMenuItems: any;
-  tempMenuArr:any;
+  tempMenuArr: any;
   locations: any = [];
   locationName: string = "All Club";
   subscription: Subscription;
-  chatList : any;
+  teamlistRefreshSubscription: Subscription;
+  chatList: any = [];
   chatPersonValue: any;
-  chatBoolean:boolean = false;
+  chatBoolean: boolean = false;
   @ViewChild('sidemenu') sidemenu;
-  tabMode:string = 'chat';
+  tabMode: string = 'chat';
   notificationList: any = [];
-  constructor(private router: Router, public menuItems: MenuItems, public location: Location, public translate: TranslateService,
-              public locationService : LocationService, public locationRefreshService: LocationRefreshService, public chatRefreshService: ChatRefreshService) {
+  loginUser: any;
+  clubName: any;
+  profileImage: any;
+  filterQuery = {
+    "searchKey": "",
+    "sort": [
+      ""
+    ],
+    "pagination": {
+      "page": 0,
+      "limit": 0
+    }
+  };
+  teamListLoading: boolean;
+  @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
+  @ViewChild(CasualClassBookingModel) casualClassBookingModel: CasualClassBookingModel;
+  notificationSubscription: Subscription
 
+  constructor(private TeamService: TeamService, private modalService: BsModalService, private router: Router, public menuItems: MenuItems, public location: Location, public translate: TranslateService,
+    public locationService: LocationService, public locationRefreshService: LocationRefreshService, public chatRefreshService: ChatRefreshService, private SettingService: SettingService, public chatService: ChatService) {
+    this.loginUser = JSON.parse(localStorage.getItem('profile'));
+    this.clubName = localStorage.getItem('clubName');
+    this.getTeamList();
     const browserLang: string = translate.getBrowserLang();
-       this.tempMenuArr = [];
-       this.tempMenuArr = this.menuItems.getAll();
-      translate.use(browserLang.match(/en|fr/) ? browserLang : 'en');
-      router.events.subscribe((val) => {
-          //this.tempMenuArr = [];
-          //this.tempMenuArr = this.menuItems.getAll();
-          //console.log(val);
+    this.tempMenuArr = [];
+    this.tempMenuArr = this.menuItems.getAll();
+    translate.use(browserLang.match(/en|fr/) ? browserLang : 'en');
+    router.events.subscribe((val) => {
+      //this.tempMenuArr = [];
+      //this.tempMenuArr = this.menuItems.getAll();
+      //console.log(val);
 
-      });
-      if(!localStorage.getItem('locationName')) {
-          localStorage.setItem('locationName', this.locationName);
+    });
+    if (!localStorage.getItem('locationName')) {
+      localStorage.setItem('locationName', this.locationName);
+    }
+    this.subscription = this.locationService.getResult().subscribe(message => {
+      this.locationsModification(message)
+    })
+    this.teamlistRefreshSubscription = this.TeamService.refreshChatList().subscribe(refresh => {
+      this.getTeamList();
+    })
+    this.SettingService.getClubInformation().subscribe(
+      data => {
+        console.log('datatta', data.result.imageId);
+        this.profileImage = data.result.imageId;
+        localStorage.setItem('clubImage', this.profileImage);
+      }, err => {
+
       }
-      this.subscription = this.locationService.getResult().subscribe(message=>{
-          this.locationsModification(message)
-      })
+    )
+    this.SettingService.refreshClubNameInHeader().subscribe(refresh => {
+      this.clubName = localStorage.getItem('clubName');
+    })
+  }
+
+  navigateComponent(type) {
+    if (type == 'password') {
+      this.router.navigate(['./changePassword/', { type: 'changePassword' }]);
+
+    } else {
+      this.router.navigate(['./createTenant']);
+
+    }
+
+  }
+  getImageUrl(id) {
+    return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER';
+  }
+  openModal(template: TemplateRef<any>) {
+    this.modalRef = this.modalService.show(template);
+  }
+  getTeamList() {
+    this.teamListLoading = true
+    this.TeamService.getTeamList(this.filterQuery).subscribe(
+      data => {
+        this.chatList = data.result.data;
+        this.chatService.connect(this.chatList);
+        this.chatList.forEach(element => {
+          element['Fletter'] = element['name'].charAt(0);
+        });
+        this.teamListLoading = false
+      },
+      err => {
+
+      }
+    )
+    this.SettingService.getLocationList().subscribe(
+      data => {
+        console.log('data result', data.result)
+        this.locations = data.result;
+        console.log('locationsh', this.locations);
+      },
+      err => {
+
+      }
+    )
   }
 
   ngOnInit(): void {
-    if(localStorage.getItem('locationName')){
+    if (localStorage.getItem('locationName')) {
       this.locationName = localStorage.getItem('locationName');
     }
     console.log(this.locationName);
@@ -76,23 +171,6 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
 
     this._router = this.router.events.filter(event => event instanceof NavigationEnd).subscribe((event: NavigationEnd) => {
       this.url = event.url;
-        // if(this.url == 'newTeam'){
-        //     this.tempMenuArr[0].activeClass = false;
-        //     this.tempMenuArr[1].activeClass = false;
-        //     this.tempMenuArr[2].activeClass = false;
-        //     this.tempMenuArr[3].activeClass = false;
-        //     this.tempMenuArr[4].activeClass = true;
-        //     this.tempMenuArr[5].activeClass = false;
-        // }else{
-        // console.log(this.url);
-        // for(let i = 0; i < this.tempMenuArr.length; i++) {
-        //     if(this.url == this.tempMenuArr[i].state){
-        //         this.tempMenuArr[i].activeClass = true;
-        //     }else{
-        //         this.tempMenuArr[i].activeClass = false;
-        //     }
-        // }
-        //  }
 
       if (this.isOver()) {
         this.sidemenu.close();
@@ -102,96 +180,23 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
         Ps.update(elemContent);
       }
     });
-    this.locations = [
-        {
-            "id" : "L001",
-            "name" : "Mornington Club",
-            "cDate" : "12 Jan 2017"
-        },
-        {
-            "id" : "L002",
-            "name" : "Bayswater Club",
-            "cDate" : "23 Feb 2017"
-        }
+
+    this.notificationList = [
+
     ]
-      this.chatList = [
-          {
-              name : "Bullets",
-              id: "A001",
-              imgUrl : "../assets/cheerTribeImages/img.png",
-              status : "online"
-          },
-          {
-              name : "Sparks",
-              id: "A001",
-              imgUrl : '../assets/cheerTribeImages/profImg2.png',
-              status : "online"
-          },
-          {
-              name : "Jewells",
-              id: "A001",
-              imgUrl: "../assets/cheerTribeImages/progImg3.png",
-              status : "online"
-          }
-          // ,
-          // {
-          //     name : "Kareem Z",
-          //     id: "A001",
-          //     imgUrl: "../assets/cheerTribeImages/progImg4.png",
-          //     status : "offline"
-          // },
-          // {
-          //     name : "Joelle Booker",
-          //     id: "A001",
-          //     imgUrl: "../assets/cheerTribeImages/progImg5.png",
-          //     status : "online"
-          // }
-      ]
-      this.notificationList = [
-          {
-              "notification": "Dizzle Michle applied an abscence request on 14 JAN 2018",
-              "createdDate": "07 DEC 2017"
-          },
-          {
-              "notification": "Kathrina Paul injury report has been added",
-              "createdDate": "04 DEC 2017"
-          },
-          {
-              "notification": "Charlotte Mathew applied an absence request",
-              "createdDate": "03 DEC 2017"
-          },
-          {
-              "notification": "New Event - Spirit Festival - Connecticut’s 2-Day cheer & dance Nationals",
-              "createdDate": "29 NOV 2017"
-          },
-          {
-              "notification": "Hi there, we have an mega event at Malaysia. Hope we can make it. Check the below link...",
-              "createdDate": "28 NOV 2017"
-          },
-          {
-              "notification": "Who is the best coach of 2017?.. To Respond to the Poll. Click here...",
-              "createdDate": "27 NOV 2017"
-          },
-          {
-              "notification": "Beat It music has been uploaded",
-              "createdDate": "24 NOV 2017"
-          },
-          {
-              "notification":  "Outlaw's Edge terms and condition document has beed uploaded.",
-              "createdDate": "27 NOV 2017"
-          },
-          {
-              "notification": "Link Shared - Outlaws All Stars (Australia) - Kelly Girls [2016 International Open All Girl 5 Finals]",
-              "createdDate": "27 NOV 2017"
-          }
-      ]
+
+    this.getLocationList()
+    this.getNotificationList()
+    this.notificationSubscription = Observable.interval(1000 * 30)
+      .subscribe(() => { this.getNotificationList() });
+
   }
-chatPerson(chat){
-   // console.log(chat);
+  chatPerson(chat) {
+    // console.log(chat);
     this.chatPersonValue = chat;
     this.chatBoolean = true;
     this.chatRefreshService.sendMessage(chat);
-}
+  }
   @HostListener('click', ['$event'])
   onClick(e: any) {
     const elemSidebar = <HTMLElement>document.querySelector('.app-inner > .sidebar-panel');
@@ -208,12 +213,22 @@ chatPerson(chat){
   }
 
   isOver(): boolean {
-  /*  if (this.url === '/apps/messages' || this.url === '/apps/calendar' || this.url === '/apps/media' || this.url === '/maps/leaflet') {
-      return true;
-    } else {
-      return window.matchMedia(`(max-width: 960px)`).matches;
-    }*/
-  return true;
+    /*  if (this.url === '/apps/messages' || this.url === '/apps/calendar' || this.url === '/apps/media' || this.url === '/maps/leaflet') {
+        return true;
+      } else {
+        return window.matchMedia(`(max-width: 960px)`).matches;   
+      }*/
+    return true;
+  }
+  upload_Profile(event: any, res) {
+    console.log('res', res);
+    var reader = new FileReader();
+    reader.onload = (e: FileReaderEvent) => {
+      this.editProfilePhoto = true;
+      this.profileUrl = e.target.result;
+    };
+    reader.readAsDataURL(event.target.files[0]);
+    // this.coverImage = event.target.files[0];
   }
 
   isMac(): boolean {
@@ -236,71 +251,162 @@ chatPerson(chat){
     }
   }
 
-  signOut(){
+  signOut() {
+    this.notificationSubscription.unsubscribe()
     localStorage.clear();
     this.router.navigate(['']);
   }
-  changeLocation(changedLocactionName: any){
+
+  getLocationList(): void {
+    this.SettingService.getLocationList().subscribe(data => {
+      this.locations = data.result;
+    }, err => {
+      //handle error
+    })
+  }
+
+  getNotificationList() {
+    this.SettingService.getNotificationList().subscribe(data => {
+      this.notificationList = []
+      data.result = data.result.sort((notification1, notification2) => (moment(notification2.createdAt).valueOf() - moment(notification1.createdAt).valueOf()))
+      data.result.forEach(notification => {
+
+        var notificationDate = moment(notification.createdAt)
+        var formattedDate = ""
+        if (notificationDate.isSame(moment(), 'day')) {
+          formattedDate = 'Today ' + notificationDate.format('hh:mm A').toString();
+        }
+        else if (notificationDate.isSame(moment().subtract(1, 'days'), 'day')) {
+          formattedDate = 'Yesterday ' + notificationDate.format('hh:mm A').toString();
+        }
+        else {
+          formattedDate = notificationDate.format('DD MMM YYYY hh:mm A').toString();
+        }
+        this.notificationList.push({
+          notification: notification.notification.notification.title + " - " + notification.notification.notification.body,
+          createdDate: formattedDate,
+          data: notification.notification.data
+        })
+      });
+
+    }, err => {
+      //handle error
+    })
+  }
+
+  navigateTo(notification) {
+    switch (notification.data.flag) {
+      case "EVENT": {
+        console.log("Event notification")
+        if (notification.data.eventId) {
+          this.router.navigate(['eventDetail/' + notification.data.eventId]);
+        }
+        break
+      }
+      case "ABS_REQ": {
+        console.log("Absent request notification")
+        if (notification.data.abId) {
+          var absenceRequestdata = { getAbsenceRequest: notification.data.abId }
+          this.absenceReqModel.openExportModel('coah', absenceRequestdata);
+        }
+        break
+      }
+      case "FEED": {
+        console.log("Feed notification")
+        break
+      }
+      case "POLL": {
+        console.log("Poll notification")
+        break
+      }
+      case "INJ_RPT": {
+        console.log("Injury report notification")
+        if (notification.data.injId) {
+          this.router.navigate(['/injuryReport/athlete/' + notification.data.injId]);
+        }
+        break
+      }
+      case "CASUALCLASS": {
+        console.log("Casual class notification")
+        if (notification.data.bookingId) {
+          var bookingData = { getBookingRequest: notification.data.bookingId }
+          this.casualClassBookingModel.openExportModel(bookingData);
+        }
+        break
+      }
+
+    }
+  }
+
+  changeLocation(changedLocactionName: any) {
     //location.reload();
-      this.locationRefreshService.sendMessage({text:"Refresh"});
+    this.locationRefreshService.sendMessage({ text: "Refresh" });
     this.locationName = changedLocactionName;
-    localStorage.setItem('locationName',this.locationName);
+    this.locationId = this.locationName;
+    localStorage.setItem('locationName', this.locationName);
+
+    if (this.router.url === '/home') {
+      this.router.navigateByUrl('/home-refreshed');
+    }
+    else {
+      this.router.navigateByUrl('/home');
+    }
   }
   locationsModification(message): void {
-      if(message.action == "Save"){
-          this.locations.push(message);
-      }else if(message.action == "Edit"){
-        for(var i = 0; i< this.locations.length; i++){
-          if(message.id == this.locations[i].id){
-              this.locations[i].name =  message.name;
-              break;
-          }
+    if (message.action == "Save") {
+      this.locations.push(message);
+    } else if (message.action == "Edit") {
+      for (var i = 0; i < this.locations.length; i++) {
+        if (message.id == this.locations[i].id) {
+          this.locations[i].name = message.name;
+          break;
         }
-      }else if(message.action == "Delete"){
-        for(var j=0; j<this.locations.length; j++){
-            if(message[0].id == this.locations[j].id){
-                console.log(this.locations[j], message);
-                this.locations.splice(j,1);
-            }
-        }
-      }else if(message.action == "DeleteAll"){
-          console.log(message);
       }
+    } else if (message.action == "Delete") {
+      for (var j = 0; j < this.locations.length; j++) {
+        if (message[0].id == this.locations[j].id) {
+          console.log(this.locations[j], message);
+          this.locations.splice(j, 1);
+        }
+      }
+    } else if (message.action == "DeleteAll") {
+      console.log(message);
+    }
   }
-    deactiveClass(name: string) {
+  deactiveClass(name: string) {
 
   }
 
-    openNotifi(el){
-      console.log("el",el);
-      if(el._opened==true){
-          if(this.tabMode == 'chat'){
-              el.close();
+  openNotifi(el) {
+    console.log("el", el);
+    if (el._opened == true) {
+      if (this.tabMode == 'chat') {
+        el.close();
 
-              setTimeout(()=>{
-                  this.tabMode = 'notifi';
-                  el.open();
-              },500);
-          }
-      }else{
+        setTimeout(() => {
           this.tabMode = 'notifi';
           el.open();
+        }, 500);
       }
+    } else {
+      this.tabMode = 'notifi';
+      el.open();
     }
+  }
 
-    openChat(el){
-        if(el._opened==true){
-            if(this.tabMode == 'notifi'){
-                el.close();
+  openChat(el) {
+    if (el._opened == true) {
+      if (this.tabMode == 'notifi') {
+        el.close();
 
-                setTimeout(()=>{
-                    this.tabMode = 'chat';
-                    el.open();
-                },500);
-            }
-        }else{
-            this.tabMode = 'chat';
-            el.open();
-        }
+        setTimeout(() => {
+          this.tabMode = 'chat';
+          el.open();
+        }, 500);
+      }
+    } else {
+      this.tabMode = 'chat';
+      el.open();
     }
+  }
 }

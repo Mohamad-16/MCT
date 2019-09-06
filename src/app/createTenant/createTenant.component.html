@@ -1,0 +1,192 @@
+<div class="loginContainer">
+    <div class="session mat-indigo">
+        <div class="session-content" style="display: -webkit-box; background-color:rgb(148, 148, 247);">
+            <!-- <div class="session-wrapper"> -->
+            <!-- <loader [loaderStatus]="false"></loader> -->
+            <div class="left-form">
+                <div class="left-image">
+                    <img src="../../assets/cheerTribeImages/mctlogo.png">
+                </div>
+                <p class="font-20 justify">Welcome to the My Cheer Tribe Club sign up.</p>
+                <p class="font-20 justify">We're currently in the midst of our Beta Testing & Development phase, and all
+                    places
+                    have been
+                    filled.</p>
+                <p class="font-20 justify">Our next phase begins on July 31st, 2019 & we'll be welcoming 10 more clubs
+                    to
+                    join us
+                    in making this
+                    the best tool to help you run your club!</p>
+                <p class="font-20 justify"> If you'd like to be part of the next stage, please contact us at
+                    Hello@MyCheerTribe.com.au & we'll
+                    let you know when we're ready to onboard you!</p>
+                <p class="font-20 justify">Thank you, have a great day!</p>
+                <p class="txt-right font-20">The My Cheer Tribe Team.</p>
+            </div>
+
+            <div class="right-form">
+                <md-card *ngIf="!isTenentCreated">
+                    <md-card-content>
+                        <form (ngSubmit)="createNewTenant()" class="mt75" novalidate>
+                            <div class="text-xs-center pb-1">
+                                <img src="../../assets/cheerTribeImages/cheerTribeLogo2.png">
+                                <p class="logintext mtb15">Create Business Account
+                                </p>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12" style="text-align: center" *ngIf="clubLogo">
+                                    <img [src]="clubLogo" style="width:65px;height:65px;border-radius:50%;">
+                                </div>
+                                <div class="col-xs-12 pb-5">
+                                    <input type="file" name="file" id="file" class="inputfile"
+                                        (change)="changeListner($event)" />
+                                    <label class="btnLoginOut" for="file">Upload Logo</label>
+                                    <span class="business-cont-text text-danger"
+                                        *ngIf="errorMap.get('clubLogo')!=null">{{errorMap.get('clubLogo')}}</span>
+
+                                </div>
+
+                                <div class="col-xs-12">
+                                    <div class="form-group">
+                                        <input type="text" [(ngModel)]="createTenant.businessName" name="businessName"
+                                            class="form-control dark_input height45px" placeholder="Business Name" />
+                                        <span class="business-cont-text text-danger"
+                                            *ngIf="errorMap.get('businessName')!=null">{{errorMap.get('businessName')}}</span>
+                                    </div>
+                                </div>
+
+                                <div class="col-xs-12">
+                                    <div class="form-group">
+                                        <input type="text" [(ngModel)]="createTenant.ABN" name="ABN"
+                                            class="form-control dark_input height45px" placeholder="ABN" />
+                                        <span class="business-cont-text text-danger"
+                                            *ngIf="errorMap.get('ABN')!=null">{{errorMap.get('ABN')}}</span>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12">
+                                    <div class="form-group">
+                                        <input type="text" [(ngModel)]="createTenant.businessOwnerName"
+                                            name="businessOwnerName" class="form-control dark_input height45px"
+                                            placeholder="Business Owner Name" />
+                                        <span class="business-cont-text text-danger"
+                                            *ngIf="errorMap.get('businessOwnerName')!=null">{{errorMap.get('businessOwnerName')}}</span>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12">
+                                    <div class="form-group">
+                                        <input type="text" [textMask]="{mask: mobileNumberMask}"
+                                            [(ngModel)]="createTenant.adminContact" name="adminContact"
+                                            class="form-control dark_input height45px"
+                                            placeholder="Business Owner Contact No."
+                                            onfocus="this.placeholder ='+614 1234 5678'"
+                                            onblur="this.placeholder = 'Business Owner Contact No.'" />
+                                        <p class="business-cont-text">Verification code will be sent to admin mobile
+                                            number</p>
+                                        <span class="business-cont-text text-danger"
+                                            *ngIf="errorMap.get('adminContact')!=null">{{errorMap.get('adminContact')}}</span>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12">
+                                    <div class="form-group">
+                                        <input type="text" [(ngModel)]="createTenant.clubName" name="clubName"
+                                            class="form-control dark_input height45px" placeholder="Club Name" />
+                                        <span class="business-cont-text text-danger"
+                                            *ngIf="errorMap.get('clubName')!=null">{{errorMap.get('clubName')}}</span>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12">
+                                    <div class="form-group">
+                                        <input type="text" [(ngModel)]="createTenant.clubAddress" name="clubAddress"
+                                            class="form-control dark_input height45px" placeholder="Club Address" />
+                                        <span class="business-cont-text text-danger"
+                                            *ngIf="errorMap.get('clubAddress')!=null">{{errorMap.get('clubAddress')}}</span>
+                                    </div>
+                                </div>
+
+                                <div class="col-xs-12">
+                                    <div class="form-group">
+                                        <input type="text" [(ngModel)]="createTenant.clubContact" name="clubContact"
+                                            class="form-control dark_input height45px" placeholder="Club Phone Number"
+                                            [textMask]="{mask: phoneNumberMask}"
+                                            onfocus="this.placeholder ='+61X 1234 5678'"
+                                            onblur="this.placeholder = 'Club Phone Number'" />
+                                        <span class="business-cont-text text-danger"
+                                            *ngIf="errorMap.get('clubContact')!=null">{{errorMap.get('clubContact')}}</span>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12">
+                                    <div class="form-group">
+                                        <input type="text" [(ngModel)]="createTenant.adminEmail" name="adminEmail"
+                                            class="form-control dark_input height45px"
+                                            placeholder="Admin Email Address" />
+                                        <span class="business-cont-text text-danger"
+                                            *ngIf="errorMap.get('adminEmail')!=null">{{errorMap.get('adminEmail')}}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12" style="text-align: center;">
+                                    <!-- <p class="agreementText"> -->
+                                    <div class="form-group">
+                                        <md-checkbox [(ngModel)]="agreementAccepted" name="agreement">Agree to My Cheer
+                                            Tribe
+                                            <a class="link" (click)="clickLink($event)" style="pointer-events: all">
+                                                <termsAndConditions [content]="'Terms And Conditions'">Terms &
+                                                    Conditions
+                                                </termsAndConditions>
+                                            </a> and
+                                            <a class="link" (click)="clickLink($event)" style="pointer-events: all">
+                                                <termsAndConditions [content]="'Privacy Policy'">Privacy Policy
+                                                </termsAndConditions>
+                                            </a>
+                                        </md-checkbox>
+
+                                    </div>
+                                    <span class="business-cont-text text-danger"
+                                        *ngIf="errorMap.get('agreement')!=null">{{errorMap.get('agreement')}}</span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12 mt25">
+                                    <input type="submit" value="Sign Up"
+                                        class="btn btn-block btn-accent btnLoginOut ptb10" />
+                                </div>
+                            </div>
+                        </form>
+                    </md-card-content>
+                </md-card>
+                <md-card *ngIf="isTenentCreated" class="verifyOtp">
+                    <md-card-content>
+                        <form (ngSubmit)="verifyOtp(verfification.verificationCode)" class="mt75" novalidate>
+                            <div class="text-xs-center">
+                                <img src="../../assets/cheerTribeImages/cheerTribeLogo2.png">
+                                <p class="logintext mtb15">Verify Your Mobile Number</p>
+                            </div>
+                            <div class="col-xs-12">
+                                <div class="form-group">
+                                    <input type="text" [(ngModel)]="verfification.verificationCode"
+                                        name="verificationCode" class="form-control dark_input height45px"
+                                        placeholder="Enter OTP" required />
+                                    <span class="business-cont-text text-danger"
+                                        *ngIf="errorMap.get('verificationCode')!=null">{{errorMap.get('verificationCode')}}</span>
+                                </div>
+                            </div>
+                            <div class="row" style="text-align: center">
+                                <div class="col-xs-12">
+                                    <button type="button" (click)="skipOtp()" class="exportBtn">Skip</button>
+                                    <button type="submit" class="exportBtn">Verify OTP</button>
+                                </div>
+                            </div>
+                            <div class="row" style="margin: 10px">
+                                <p class="text-xs-center">Not received OTP? <a
+                                        [ngClass]="sendOtpProcessing? 'disable-otp': 'send-otp'"
+                                        (click)="!sendOtpProcessing && sendOtp()" disabled="true">Resend</a></p>
+                            </div>
+                        </form>
+                    </md-card-content>
+                </md-card>
+            </div>
+            <!-- </div> -->
+        </div>
+    </div>
+</div>

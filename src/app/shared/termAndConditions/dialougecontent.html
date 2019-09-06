@@ -1,0 +1,24 @@
+<div class="exportDialougeContainer">
+    <div class="row mlr0 dialouge-header">
+        <div class="col-md-12 ptb10">
+            <span class="dialouge-title font-w-500">
+                {{content}}</span>
+            <span class="pull-right miconcloseX closeX pos-rel top5 cursorPt" (click)="closeModel()"></span>
+        </div>
+    </div>
+    <div class="row mlr0 dialouge-body">
+        <div class="col-md-12" *ngIf="!classLoader">
+            <div class="row height558px over-y custom_scrol pad36 mb0" [innerHTML]="contentText">
+
+            </div>
+        </div>
+        <div class="col-md-12" *ngIf="classLoader" class="text-center">
+            <p class="circle">
+                <span class="ouro ouro3">
+                    <span class="left"><span class="anim"></span></span>
+                    <span class="right"><span class="anim"></span></span>
+                </span>
+            </p>
+        </div>
+    </div>
+</div>

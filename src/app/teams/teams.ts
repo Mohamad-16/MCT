@@ -1,10 +1,19 @@
-import { Component } from '@angular/core';
-import { Router , ActivatedRoute } from '@angular/router';
-import {MapService} from '../services/errMapServices/errMapService';
-import {MESSAGES} from "../services/messages/messages.services";
-import {SharedDataService} from "../services/sharedDataService";
-import {MdSnackBar} from '@angular/material';
-import {JazzDialogComponent} from "../shared/export/exportDialogue";
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Router, ActivatedRoute } from '@angular/router';
+import { MapService } from '../services/errMapServices/errMapService';
+import { MESSAGES } from "../services/messages/messages.services";
+import { SharedDataService } from "../services/sharedDataService";
+
+import { MdSnackBar } from '@angular/material';
+import { JazzDialogComponent } from "../shared/export/exportDialogue";
+import { TeamService } from '../services/team.service';
+import { SettingService } from '../services/settingService';
+import { Observable } from 'rxjs';
+import { Http } from '@angular/http';
+import { ErrorshowService } from '../services/error_show.service';
+import { ToastsManager } from 'ng2-toastr';
+import * as ClipboardJS from 'clipboard'
+import 'rxjs/Rx';
 @Component({
     selector: 'team',
     templateUrl: './teams.html',
@@ -13,110 +22,226 @@ import {JazzDialogComponent} from "../shared/export/exportDialogue";
 export class TeamComponent {
 
     rows = [];
-    columnList : any;
+    columnList: any;
     count = 0;
-    drawAgain : boolean  = false;
-    param : any;
-    totalCount : number = 10;
-    filterQuery:any;
-    currentPage : number = 0;
+    drawAgain: boolean = false;
+    param: any;
+    totalCount: number = 0;
+    filterQuery: any;
+    currentPage: number = 0;
     timeout: any;
     selected = [];
     rowsNumber: number = 0;
     offsetValue: number = 1;
     locations: any = [];
-    constructor(private router: Router , private route: ActivatedRoute,private sharedDataService: SharedDataService,public snackBar: MdSnackBar) {
+    offset = 0;
+    curPage: number = 1;
+    loading: boolean = false;
+    intialEvent: any = {
+        page: 1
+    }
+    page: any = {
+        size: 0,
+        totalElements: 0,
+        totalPages: 0,
+        pageNumber: 0
+    }
+    addLocFilter: any = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
+    locFilter: any = {
+        "key": "location._id",
+        "value": localStorage.getItem("locationName")
+    };
+    @ViewChild('searchText') searchText: ElementRef;
+    @ViewChild('myTable') myTable;
+    constructor(private SettingService: SettingService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private TeamService: TeamService, private router: Router, private route: ActivatedRoute, private sharedDataService: SharedDataService, public snackBar: MdSnackBar) {
         //this.fetch((data) => { this.rows = data; });
+        this.page.pageNumber = 0;
+        this.page.size = 10;
+
+        console.log(this.myTable, "table")
         this.newTeam();
+        let data = [{ "Vehicle": "BMW", "Date": "30, Jul 2013 09:24 AM", "Location": "Hauz Khas, Enclave, New Delhi, Delhi, India", "Speed": 42 }, { "Vehicle": "Honda CBR", "Date": "30, Jul 2013 12:00 AM", "Location": "Military Road,  West Bengal 734013,  India", "Speed": 0 }, { "Vehicle": "Supra", "Date": "30, Jul 2013 07:53 AM", "Location": "Sec-45, St. Angel's School, Gurgaon, Haryana, India", "Speed": 58 }, { "Vehicle": "Land Cruiser", "Date": "30, Jul 2013 09:35 AM", "Location": "DLF Phase I, Marble Market, Gurgaon, Haryana, India", "Speed": 83 }, { "Vehicle": "Suzuki Swift", "Date": "30, Jul 2013 12:02 AM", "Location": "Behind Central Bank RO, Ram Krishna Rd by-lane, Siliguri, West Bengal, India", "Speed": 0 }, { "Vehicle": "Honda Civic", "Date": "30, Jul 2013 12:00 AM", "Location": "Behind Central Bank RO, Ram Krishna Rd by-lane, Siliguri, West Bengal, India", "Speed": 0 }, { "Vehicle": "Honda Accord", "Date": "30, Jul 2013 11:05 AM", "Location": "DLF Phase IV, Super Mart 1, Gurgaon, Haryana, India", "Speed": 71 }]
+        this.logAmplitudeEvent('ADMIN_TEAMS_VISIT');
     }
 
-    ngOnInit(){
+    //log amplitude event 
+    logAmplitudeEvent(eventName): void {
+        let amplitudeData = {
+            eventName: eventName,
+            eventProperties: {}
+        }
+        this.ErrorshowService.logAmplitudeEvent(amplitudeData);
+    };
+    ngOnInit() {
+        Observable.fromEvent(this.searchText.nativeElement, 'keyup')
+            // get value
+            .map((evt: any) => evt.target.value)
+            // text length must be > 2 chars
+            //.filter(res => res.length > 2)
+            // emit after 1s of silence
+            .debounceTime(1000)
+            // emit only if data changes since the last emit       
+            .distinctUntilChanged()
+            // subscription
+            .subscribe((text: string) => this.callSearchFunc(text));
+
         $('.mat-list-item').removeClass('open');  // remoce active class
         $('.Teams_state').addClass('open'); // add active class
-        this.filterQuery= {
-            "index": 0,
-            "limit": 10,
-            "filters":[]
-        };
-        this.columnList = [
-
-                    {
-                        label: '#',
-                        key:'setindex',
-                        width : 10,
-                        dynamicClass : 'width60px'
-                    },
-                    {
-                        label: 'ID',
-                        key:'id',
-                        width : 30
-                    }, {
-                        label: 'Team Name',
-                        key:'name'
-                    },
-                    {
-                        label: 'Location',
-                        key:'location',
-                        width : 30
-                    }
-        ];
-        this.route.params.subscribe( params =>
-            this.param = params);
-
-        this.getInitialData((data) => {
-           // this.totalCount = data.length;
-            // external pagination.
-           /* for (let i = 0; i < this.filterQuery.limit; i++) {
-                if(data[i]){
-                    data[i]['setindex'] = i+1;
-                    this.rows.push(data[i]);
-                }
-            }*/
-          //  var updateRow = data.splice(0, this.filterQuery.limit);
-          /*  for(let obj of updateRow){
-                this.rows.push(obj);
-            }*/
-          var i = 1;
-            this.rows = [];
-          for(let obj of data){
-              obj['setindex'] = i;
-              this.rows.push(obj);
-              i++;
-          }
-        });
-
-        console.log('this.rows' , this.rows);
-
-    }
-
-
-    getInitialData(cb){
-        const req = new XMLHttpRequest();
-        req.open('GET', 'assets/data/teamLists/teamLists.json');
-        req.onload = () => {
-            cb(JSON.parse(req.response));
-            if (JSON.parse(req.response).length > 10) {
-                this.rowsNumber = 10;
-            } else {
-                this.rowsNumber = JSON.parse(req.response).length;
+        this.filterQuery = {
+            "sort": [
+                "+name"
+            ],
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": []
             }
         };
-        req.send();
+        if (this.addLocFilter) {
+            if (this.addLocFilter) {
+                if (this.locFilter.value != 'All Club') {
+                    //('add clueb')
+                    this.filterQuery.filters.valueFilters.push(this.locFilter)
+                }
+            }
+        }
+        this.columnList = [
+
+            {
+                label: '#',
+                key: 'setindex',
+                width: 10,
+                dynamicClass: 'width60px'
+            },
+            // {
+            //     label: 'ID',
+            //     key: '_id',
+            //     width: 30
+            // },
+            {
+                label: 'Team Name',
+                key: 'name'
+            },
+            {
+                label: 'Location',
+                key: 'location',
+                width: 30
+            },
+            {
+                key: 'deleteAction',
+                width: 30
+            },
+        ];
+        this.route.params.subscribe(params =>
+            this.param = params);
+        this.getInitialData(this.filterQuery);
+    }
+    callSearchFunc(text) {
+        this.filterQuery.searchKey = text;
+        this.getInitialData(this.filterQuery);
     }
 
-    viewDetail(data){
-        this.router.navigate(['editTeam/'+data.id]);
+
+    getInitialData(filters) {
+        this.loading = true;
+        this.TeamService.getTeamList(filters).subscribe(
+            data => {
+                this.loading = false;
+                if (data.result.data && data.result.data.length > 0) {
+                    this.totalCount = data.result.data.length;
+
+                    if (this.totalCount >= 10) {
+                        this.rowsNumber = 10;
+                    }
+                    else {
+                        this.rowsNumber = this.totalCount;
+                    }
+
+                    if (data.result.pageInfo[0].page == 0) {
+                        var i = 1;
+                    } else {
+                        var i = data.result.pageInfo[0].page * 10;
+                        i = i + 1;
+                    }
+
+                    this.rows = [];
+                    for (let obj of data.result.data) {
+                        obj['setindex'] = i;
+                        this.rows.push(obj);
+                        i++;
+                    }
+                    this.myTable.onFooterPage({ page: 1 })
+                    setTimeout(() => {
+                        this.drawAgain = true;
+                        this.onActivate({ page: 1 });
+                        this.myTable.onFooterPage({ page: 1 })
+                    }, 2000);
+                }
+            },
+            err => {
+                this.loading = false;
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+
+            }
+        )
+    }
+    viewDetail(data) {
+        this.router.navigate(['editTeam/' + data._id]);
         console.log(data);
     }
 
-    copyEmailId(){
-        this.snackBar.open(MESSAGES.msg["copyMailIds"],'', {
-            duration: 3000
+
+    copyEmailId() {
+        this.configureClipboard(this.selected)
+    }
+
+    configureClipboard(selectedTeams) {
+        var clipboard = new ClipboardJS('.btn-copy-email', {
+            text: (trigger) => {
+                var users = []
+
+                selectedTeams.forEach(team => {
+                    users = users.concat(team.athlets.concat(team.coaches))
+                });
+
+                return users.filter((user) => {
+                    return user.email || user.parents.length > 0
+                }).map((user) => {
+                    var parentsEmail = user.parents.map((parent) => { return parent.email })
+                    if (user.email) {
+                        parentsEmail.push(user.email)
+                        return parentsEmail.filter(onlyUnique).join(", ")
+                    }
+                    else {
+                        return parentsEmail.filter(onlyUnique).join(", ")
+                    }
+                }).filter(onlyUnique).join(", ").split(", ").filter(onlyUnique).join(", ")
+            }
+        });
+
+        function onlyUnique(value, index, self) {
+            return self.indexOf(value) === index;
+        }
+
+        clipboard.on('success', (e) => {
+            console.info('Action:', e.action);
+            console.info('Text:', e.text);
+            console.info('Trigger:', e.trigger);
+            this.snackBar.open('Team Email IDs copied to clipboard', '', {
+                duration: 3000
+            });
+            e.clearSelection();
+            clipboard.destroy()
+        });
+
+        clipboard.on('error', (e) => {
+            console.error('Action:', e.action);
+            console.error('Trigger:', e.trigger);
+            clipboard.destroy()
         });
     }
 
-    exportTeams(){
-        this.snackBar.open(MESSAGES.msg["export_teams"],'', {
+    exportTeams() {
+        this.snackBar.open(MESSAGES.msg["export_teams"], '', {
             duration: 3000
         });
     }
@@ -128,49 +253,113 @@ export class TeamComponent {
         this.selected.splice(0, this.selected.length);
         this.selected.push(...selected);
     }
+    // onActivate(event) {
+    //     this.rowsNumber = 0;
+    //     console.log('Activate Event', event);
+    //     console.log(event);
+    //     event.page = event.page + 1;
+    //     console.log(1, this.totalCount);
+    //     if (event.page == 1 && this.totalCount >= 10) {
+    //         this.rowsNumber = 10;
+    //         console.log(2);
+    //     } else if (event.page == 1 && this.totalCount < 10) {
+    //         console.log(3)
+    //         this.rowsNumber = this.totalCount;
+    //     } else {
+    //         console.log(4);
+    //         console.log((this.totalCount - ((event.page - 1) * 10)));
+    //         if ((this.totalCount - ((event.page - 1) * 10)) >= 10 || (this.totalCount - (event.page * 10)) >= 0) {
+    //             this.rowsNumber = 10 * (Number(event.page))
+    //         } else {
+    //             this.rowsNumber = (10 * (Number(event.page) - 1)) + this.totalCount % 10;
+    //         }
+
+    //         console.log(this.rowsNumber);
+    //     }
+
+    // }
 
     onActivate(event) {
-        console.log('Activate Event', event);
+
+        if (typeof event.page == 'number') {
 
             console.log('Activate Event', event);
-            console.log('Activate Event', event);
-            this.totalCount= this.rows.length;
-            if(event.page){
-                this.rowsNumber = 0;
-                this.offsetValue = event.page;
-                console.log(event.page);
-                if(event.page == 1 && this.totalCount >= 10){
-                    this.rowsNumber = 10;
-                }else if(event.page == 1 && this.totalCount < 10){
-                    this.rowsNumber = this.totalCount;
-                }else{
-                    console.log((this.totalCount-((event.page-1)*10)));
-                    if((this.totalCount-((event.page-1)*10)) >= 10 || (this.totalCount-(event.page*10)) >= 0){
-                        this.rowsNumber =  10*(Number(event.page))
-                    }else{
-                        this.rowsNumber = (10*(Number(event.page) - 1))+ this.totalCount%10;
-                    }
-
-                    console.log(this.rowsNumber);
+            this.rowsNumber = 0;
+            if (event.page == 1 && this.totalCount >= 10) {
+                this.rowsNumber = 10;
+            } else if (event.page == 1 && this.totalCount < 10) {
+                this.rowsNumber = this.totalCount;
+            } else {
+                console.log((this.totalCount - ((event.page - 1) * 10)));
+                if ((this.totalCount - ((event.page - 1) * 10)) >= 10 || (this.totalCount - (event.page * 10)) >= 0) {
+                    this.rowsNumber = 10 * (Number(event.page))
+                } else {
+                    this.rowsNumber = (10 * (Number(event.page) - 1)) + this.totalCount % 10;
                 }
-            }else {
-                console.log(this.offsetValue);
             }
 
-
-
+            console.log(this.totalCount, this.rowsNumber, event);
+            console.log('this.totalCount', this.totalCount);
+        }
     }
 
-    setDynamicClass(prm){
+    onpageChange(event) {
+        console.log('onpageChange', event);
+        this.curPage = event.page;
+        //alert(this.curPage);
+        let page = event.page - 1;
+        this.filterQuery = {
+            "searchKey": "",
+            "sort": [
+                ""
+            ],
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": []
+            },
+            "pagination": {
+                "page": page,
+                "limit": 10
+            }
+        };
+        if (this.addLocFilter) {
+            this.filterQuery.filters.valueFilters.push(this.locFilter)
+        }
+        this.getInitialData(this.filterQuery);
+        console.log(this.rowsNumber);
+    }
+    setDynamicClass(prm) {
         return prm;
     }
-    newTeam(){
+    newTeam() {
         //console.log('Fired');
         //setTimeout(()=>{
-            if (this.sharedDataService.get() == 1){
-                this.router.navigate(['newTeam']);
-            }
-            this.sharedDataService.set(0);
-       // },0);
+        if (this.sharedDataService.get() == 1) {
+            this.router.navigate(['newTeam']);
+        }
+        this.sharedDataService.set(0);
+        // },0);
+    }
+
+    deleteTeam(res, i) {
+        console.log('test', res, i);
+        var teamToDelete = this.rows[res - 1]
+        console.log(teamToDelete)
+        this.loading = true;
+        this.TeamService.deleteTeam(teamToDelete._id).subscribe(res => {
+            this.loading = false;
+            this.ErrorshowService.showRespMesg(res);
+            this.getInitialData(this.filterQuery);
+            this.TeamService.refreshTeamList();
+        }, err => {
+            console.log('remove err', err);
+            this.loading = false;
+            this.ErrorshowService.showRespMesg({
+                error: { message: "The team has associated Athlete(s) and Coach(es)", info: "" },
+                info: "",
+                message: "Team is associated with Coaches/Athlets",
+                statusCode: 400
+            });
+        })
     }
 }

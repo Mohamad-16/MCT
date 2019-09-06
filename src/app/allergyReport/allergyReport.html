@@ -1,35 +1,51 @@
 <div class="myChreesTribContainer">
 
+    <div class="row mlr0 table-container" *ngIf="listLoader">
+        <div class="overlay">
+            <div class="loaderImage"><img src="../../assets/images/star.png" /></div>
+        </div>
+    </div>
     <div class="row mlr15 mt15">
         <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3 " (click)="backFun()">Back</button>
     </div>
 
-    <div class="row mlr15 mtb15" >
+    <div class="row mlr15 mtb15" *ngIf="data">
         <div class="col-md-10 athletedetailContainerr box-shadow-details">
-            <div class="row bg-header-detail brdr-btm-black-1 ptb15 brdr-rds-top-10" >
+            <div class="row bg-header-detail brdr-btm-black-1 ptb15 brdr-rds-top-10">
                 <div class="col-md-6 athlete-label font-w-500 font-15 clr-blck-opcty7 font-color-ffffff">
-                    Allergie Report # AR54340
+                    Allergies / Conditions / Past Injuries Report
                 </div>
-                <div class="col-md-6">
+                <!-- <div class="col-md-6">
                     <ul class="pull-right pr15 mb0">
-                        <li class="dis-inline-blk pr15"><button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3 border-ffffff">Print</button></li>
-                        <li class="dis-inline-blk"><button class="btn-gen font-13 plr40 ptb3 btn-basic plr40 ptb3 btn-noclr bg-btn-ffffff">Close</button></li>
+                        <li class="dis-inline-blk pr15"><button
+                                class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3 border-ffffff"
+                                (click)="printReport('printReport')">Print</button>
+                        </li>
                     </ul>
-                </div>
+                </div> -->
+                <!-- <div class="col-md-6">
+                    <ul class="pull-right pr15 mb0">
+                        <li class="dis-inline-blk pr15"><button
+                                class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3 border-ffffff"
+                                (click)="saveAllergy()">Save</button>
+                        </li>
+                    </ul>
+                </div> -->
+
             </div>
-            <div class="row body-container bg-fff">
+            <div class="row body-container bg-fff" id="printReport">
                 <div class="col-md-12 brdr-btm-ccc-1 ptb10">
                     <div class="row">
                         <div class="col-xs-3">
                             <div class="form-group">
                                 <label>First Name</label>
-                                <input type="text" [(ngModel)]="data.fname"  class="form-control dark_input" />
+                                <input type="text" [(ngModel)]="data.fname" class="form-control dark_input" />
                             </div>
                         </div>
                         <div class="col-xs-3">
                             <div class="form-group">
                                 <label>Last Name</label>
-                                <input type="text"  [(ngModel)]="data.lanme" class="form-control dark_input" />
+                                <input type="text" [(ngModel)]="data.lname" class="form-control dark_input" />
                             </div>
                         </div>
                         <div class="col-xs-3">
@@ -37,10 +53,11 @@
                                 <div class="col-md-6">
                                     <div class="form-group mb0">
                                         <label></label>
-                                        <p class="link-viewProfile cursorPt">View Profile</p>
+                                        <p class="link-viewProfile cursorPt" (click)="viewAthleteProfile()">View Profile
+                                        </p>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
+                                <!-- <div class="col-md-6">
                                     <div class="form-group">
                                         <label class="cus-label">Athlete / Coach</label>
                                         <select class="form-control">
@@ -48,27 +65,27 @@
                                             <option>Coach</option>
                                         </select>
                                     </div>
-                                </div>
+                                </div> -->
                             </div>
 
                         </div>
-                        <div class="col-xs-3">
+                        <!-- <div class="col-xs-3" *ngIf="data.doa">
                             <div class="form-group datepicker-component">
                                 <label class="dis-blocklabel-datepicker pull-lef">Allergy Starting Date</label>
                                 <div class="dtePickAndIcon">
-                                    <material-datepicker [dateFormat]="'MM-DD-YYYY'" [(date)]="data.dob" (onSelect)="calculateAge()" [placeholder] = "''" ></material-datepicker>
-                                    <span class="miconcalender1 datePickerIcon rit-100"></span>
+                                    <material-datepicker [dateFormat]="'DD-MM-YYYY'" [(date)]="data.doa"
+                                        [accentColor]="'#9999ff'" [placeholder]="''"></material-datepicker>
                                 </div>
                             </div>
-                        </div>
+                        </div> -->
                     </div>
                     <div class="row">
                         <div class="col-xs-3">
                             <div class="form-group">
                                 <label>Sex</label>
                                 <select class="form-control">
-                                    <option value="male">Male</option>
-                                    <option value="female">Female</option>
+                                    <option value="male" [selected]="data.sex=='MALE'">Male</option>
+                                    <option value="female" [selected]="data.sex=='FEMALE'">Female</option>
                                 </select>
                             </div>
                         </div>
@@ -76,73 +93,136 @@
                             <div class="form-group datepicker-component">
                                 <label class="dis-blocklabel-datepicker pull-lef">DOB</label>
                                 <div class="dtePickAndIcon">
-                                    <material-datepicker [(date)]="data.dob" [dateFormat]="'MM-DD-YYYY'" (onSelect)="calculateAge()" [placeholder] = "''" ></material-datepicker>
-                                    <span class="miconcalender1 datePickerIcon rit-100"></span>
+                                    <material-datepicker [(date)]="data.dob" [dateFormat]="'DD-MM-YYYY'"
+                                        [accentColor]="'#9999ff'" (onSelect)="calculateAge()" [placeholder]="''">
+                                    </material-datepicker>
+                                    <!-- <span class="miconcalender1 datePickerIcon rit-100"></span> -->
                                 </div>
                             </div>
                         </div>
                         <div class="col-xs-3">
                             <div class="form-group">
                                 <label>Age</label>
-                                <input type="text" [(ngModel)]="data.age"  class="form-control dark_input width50" />
+                                <input type="text" [(ngModel)]="data.age" class="form-control dark_input width50" />
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="col-md-12 brdr-btm-ccc-1 ptb10">
+                <!-- <div class="col-md-12 brdr-btm-ccc-1 ptb10" *ngIf="data.createdBy">
                     <div class="row">
                         <p class="plr15"><label>Submited by</label></p>
                         <div class="col-md-3">
-                            <!--<div>
-                                <img  class="width66px height66px brdr-rds-50 dis-inline-blk" src="../../assets/cheerTribeImages/profImg2.png">
-                                <div class="dis-inline-blk">
-                                    test..
-                                </div>
-                            </div>-->
                             <div class="media">
                                 <div class="media-left">
-                                    <img class="media-object width66px height66px brdr-rds-50" src="../../assets/cheerTribeImages/profImg2.png" >
+                                    <img *ngIf="!data.createdBy.profilePicId"
+                                        class="media-object width66px height66px brdr-rds-50"
+                                        src="http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png">
+                                    <img *ngIf="data.createdBy.profilePicId"
+                                        class="media-object width66px height66px brdr-rds-50"
+                                        src="getImageUrl(data.createdBy.profilePicId)">
                                 </div>
                                 <div class="media-body">
-                                    <!-- <h4 class="media-heading">Media heading</h4>-->
-                                    <p class="font-13 clr-blck-opcty087">Jonathan S (C4564)</p>
-                                    <p class="link-viewProfile cursorPt">View Profile</p>
+                                    <p class="font-13 clr-blck-opcty087">{{data.createdBy.firstName}}
+                                        {{data.createdBy.lastName}}</p>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-xs-3">
-                            <div class="form-group">
-                                <label>AASCF Membership Number</label>
-                                <input type="text" [(ngModel)]="data.membershipNumber"  class="form-control dark_input " />
+                    </div>
+                </div> -->
+                <div class="col-md-12 plr0">
+                    <div class="col-md-6">
+                        <div class="row mt20 mb20 brdr-right-ccc-1">
+                            <label class="clr-000 mb15 pl15">Allergies / Conditions</label>
+                            <div class="col-md-12">
+                                <div class="col-md-12 plr0">
+                                    <label class="mb15">Summary</label>
+                                    <textarea class="form-control height-75"
+                                        [(ngModel)]="data.allergySummary"></textarea>
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-xs-3">
-                            <div class="form-group">
-                                <label>ISAF Squad Level - Min Age</label>
-                                <input type="text" [(ngModel)]="data.minAge"   class="form-control dark_input width50" />
+                            <div class="col-md-12">
+                                <div class="col-md-12 plr0 pt10">
+                                    <label class="mb15">Description</label>
+                                    <span class="text-danger"
+                                        *ngIf="errorMap.get('allergyDescError')!=null">{{errorMap.get('allergyDescError')}}</span>
+                                    <textarea class="form-control height-200 ptrauto"
+                                        [(ngModel)]="data.allergyDescription"></textarea>
+                                </div>
                             </div>
+                            <div class="col-md-12" *ngIf="data.attachments.length > 0">
+                                <div class="col-md-12 plr0 pt10">
+                                    <label class="mb15">Attachments</label>
+                                    <div class="col-md-12 plr0">
+                                        <p>
+                                            <img [src]="getImageUrl(image.id)" *ngFor="let image of data.attachments"
+                                                onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'"
+                                                class="profilePicture mar10">
+                                            <!-- Temporarily commented till edit is implemented -->
+                                            <!-- <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="docTypes"
+                                                [fileSizes]="fileSizes">
+                                                <img class="addIcon mar10"
+                                                    src="../../assets/cheerTribeImages/roundPlus.png">
+                                            </fileUpload1> -->
+
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Temporarily commented till edit is implemented -->
+                            <!-- <div class="col-md-12" *ngIf="data.attachments.length == 0">
+                                <div class="col-md-12 plr0 pt10">
+                                    <label class="mb15">Attachments</label>
+                                    <div class="col-md-12 plr0">
+                                        <p>
+                                            <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="docTypes"
+                                                [fileSizes]="fileSizes">
+                                                <img class="addIcon mar10"
+                                                    src="../../assets/cheerTribeImages/roundPlus.png">
+                                            </fileUpload1>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div> -->
                         </div>
-                        <div class="col-xs-3">
-                            <div class="form-group">
-                                <label>ISAF Squad Level - Max Age</label>
-                                <input type="text"  [(ngModel)]="data.maxAge" class="form-control dark_input width50" />
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row mt20 mb20">
+                            <label class="clr-000 mb15 pl15">Past Injuries</label>
+                            <div class="col-md-12">
+                                <div class="col-md-12 plr0">
+                                    <label class="mb15">Summary</label>
+                                    <textarea class="form-control height-75"
+                                        [(ngModel)]="data.injurySummary"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="col-md-12 plr0 pt10">
+                                    <label class="mb15">Description</label>
+                                    <span class="text-danger"
+                                        *ngIf="errorMap.get('injuryDescError')!=null">{{errorMap.get('injuryDescError')}}</span>
+                                    <textarea class="form-control height-200 ptrauto"
+                                        [(ngModel)]="data.injuryDescription"></textarea>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="col-md-12">
-                    <!--<div class="row bg-header-detail brdr-btm-black-1 ptb15">-->
-                        <!--<p class="col-md-12 mtb0">Report Details</p>-->
-                    <!--</div>-->
-                    <div class="row pt20 pb65">
-                        <div class="col-md-6">
-                            <label class="mb15">Allergy Report</label>
-                            <textarea class="form-control height-90" disabled>I have few allergy in my left knee</textarea>
+                <!-- <div class="col-md-12" *ngIf="data.pics.length > 0">
+                    <div class="row pt20 pb20">
+                        <div class="col-md-12">
+                            <label class="mb15">Attachments</label>
+                            <div class="col-md-12 plr0">
+                                <p>
+                                    <img [src]="getImageUrl(image)" *ngFor="let image of data.pics"
+                                        onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'"
+                                        class="profilePicture mar10">
 
+                                </p>
+                            </div>
                         </div>
                     </div>
 
-                </div>
+                </div> -->
             </div>
         </div>
     </div>

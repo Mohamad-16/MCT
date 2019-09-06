@@ -1,0 +1,106 @@
+import { Injectable, ViewContainerRef } from '@angular/core';
+import { Http } from '@angular/http';
+import { ToastsManager } from 'ng2-toastr/ng2-toastr';
+import { Router } from '@angular/router';
+import { loginService } from '../services/login.service';
+import { MdDialogRef, MdDialog } from '@angular/material';
+import { RespMsgComponent } from '../shared/dialouges/resp-msg/resp-msg';
+import { from } from 'rxjs/observable/from';
+
+@Injectable()
+export class ErrorshowService {
+    state: any;
+    showerror: any;
+    dialogRef: MdDialogRef<RespMsgComponent>;
+    modelConfig: any = {
+        disableClose: false,
+        height: '30%',
+        width: '30%',
+        "min-height": '200px',
+        position: {
+            top: '',
+            bottom: '',
+            left: '',
+            right: ''
+        }
+    }
+
+    constructor(private router: Router,
+        public http: Http,
+        public toastr: ToastsManager,
+        public loginService: loginService,
+        public dialog: MdDialog) { }
+
+    Showerror(errorObj) {
+        console.log('error mesage here', errorObj);
+        if (errorObj.statusCode == '400') {
+            this.toastr.error(errorObj.error.message, '');
+        } else if (errorObj.statusCode == '401') {
+            this.toastr.error(errorObj.error.message, '');
+            localStorage.clear();
+            this.router.navigate((['login']));
+        } else if (errorObj.statusCode == '400') {
+            this.toastr.error(errorObj.error.message, '');
+            this.router.navigate((['login']));
+        } else {
+            localStorage.clear();
+            this.toastr.error(errorObj.error, '');
+        }
+
+
+    }
+
+    //show response messages in  dialog
+    showRespMesg(resObj) {
+        this.dialogRef = this.dialog.open(RespMsgComponent, this.modelConfig)
+        this.dialogRef.componentInstance.data = this.formResponse(resObj);
+    }
+
+    //form  response dialog data
+    formResponse(data) {
+        console.log('data', data);
+
+        let resObj = {};
+        let amplitudeData = {};
+        if (data.statusCode == '200') {
+            resObj["header"] = "Success";
+            resObj["message"] = data.result ? data.result : (data.statusMessage ? data.statusMessage : 'Success');
+            amplitudeData['eventName'] = "SUCCESS_RES",
+                amplitudeData['eventProperties'] = data;
+        } else if (data.statusCode == '201') {
+            resObj["header"] = "Success";
+            resObj["message"] = data.result ? data.result : (data.statusMessage ? data.statusMessage : 'Success');
+            amplitudeData['eventName'] = "SUCCESS_RES",
+                amplitudeData['eventProperties'] = data;
+        } else if (data.statusCode == '401') {
+            resObj["header"] = "Error"
+            resObj["message"] = (data.error && data.error.message) ? data.error.message : "Authorization expired, please login again and retry";
+            amplitudeData['eventName'] = "ERROE_RES",
+                amplitudeData['eventProperties'] = data;
+            localStorage.clear();
+            setTimeout(() => { this.state.go('appHome.home') });
+        } else {
+            resObj["header"] = "Error"
+            resObj["message"] = (data.error && data.error.message) ? data.error.message : data.statusMessage;
+            amplitudeData['eventName'] = "ERROR_RES",
+                amplitudeData['eventProperties'] = data;
+        }
+        this.logAmplitudeEvent(amplitudeData)
+        return resObj;
+    }
+
+    logAmplitudeEvent(amplitudeData) {
+        amplitudeData['userProperties'] = {};
+        if (localStorage.getItem('profile')) {
+            amplitudeData['eventProperties']['userId'] = JSON.parse(localStorage.getItem('profile'))['id'];
+            amplitudeData['userProperties']['User ID'] = JSON.parse(localStorage.getItem('profile'))['id'];
+        }
+        if (localStorage.getItem('clubName')) {
+            amplitudeData['eventProperties']['clubName'] = localStorage.getItem('clubName');
+        }
+        console.log('amplitudeData', amplitudeData);
+
+        window['amplitude'].getInstance().logEvent(amplitudeData.eventName, amplitudeData.eventProperties)
+    };
+
+}

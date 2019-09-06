@@ -3,27 +3,32 @@
 }
 
 
+:host/deep/ .ngx-datatable.fixed-header .datatable-header .datatable-header-inner .datatable-header-cell:nth-child(3),
 :host/deep/ .ngx-datatable.fixed-header .datatable-header .datatable-header-inner .datatable-header-cell:nth-child(4),
 :host/deep/ .ngx-datatable.fixed-header .datatable-header .datatable-header-inner .datatable-header-cell:nth-child(5),
 :host/deep/ .ngx-datatable.fixed-header .datatable-header .datatable-header-inner .datatable-header-cell:nth-child(6),
 :host/deep/ .ngx-datatable.fixed-header .datatable-header .datatable-header-inner .datatable-header-cell:nth-child(7),
 :host/deep/ .ngx-datatable.fixed-header .datatable-header .datatable-header-inner .datatable-header-cell:nth-child(8),
-:host/deep/ .ngx-datatable.fixed-header .datatable-header .datatable-header-inner .datatable-header-cell:nth-child(9),
-:host/deep/ .ngx-datatable.fixed-header .datatable-header .datatable-header-inner .datatable-header-cell:nth-child(10)
+:host/deep/ .ngx-datatable.fixed-header .datatable-header .datatable-header-inner .datatable-header-cell:nth-child(9)
 {
    border-left: 1px solid rgba(0, 0, 0, 0.1);
    text-align: center;
  }
+:host/deep/ .ngx-datatable.material .datatable-body .datatable-body-row .datatable-body-cell:nth-child(3),
 :host/deep/ .ngx-datatable.material .datatable-body .datatable-body-row .datatable-body-cell:nth-child(4),
 :host/deep/ .ngx-datatable.material .datatable-body .datatable-body-row .datatable-body-cell:nth-child(5),
 :host/deep/ .ngx-datatable.material .datatable-body .datatable-body-row .datatable-body-cell:nth-child(6),
 :host/deep/ .ngx-datatable.material .datatable-body .datatable-body-row .datatable-body-cell:nth-child(7),
 :host/deep/ .ngx-datatable.material .datatable-body .datatable-body-row .datatable-body-cell:nth-child(8),
-:host/deep/ .ngx-datatable.material .datatable-body .datatable-body-row .datatable-body-cell:nth-child(9),
-:host/deep/ .ngx-datatable.material .datatable-body .datatable-body-row .datatable-body-cell:nth-child(10){
+:host/deep/ .ngx-datatable.material .datatable-body .datatable-body-row .datatable-body-cell:nth-child(9){
   border-left: 1px solid rgba(0, 0, 0, 0.1);
   text-align: center;
 }
+
+:host/deep/ .datepicker__input {
+  text-align: center;
+}
+
 .btn-arrow{
   color:#a3a3ff;
   border: none;
@@ -40,6 +45,12 @@
 .link-view{
  color : #a1a0fd;
 }
+:host /deep/ .datatable-footer-inner
+{
+  margin-top:-7px;
+}
+
+
 
 //@media screen and (max-width: 800px) {
 //  .desktop-hidden {

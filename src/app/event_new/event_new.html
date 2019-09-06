@@ -1,448 +1,524 @@
 <div class="myChreesTribContainer">
-        <div class="row mlr0">
-            <!--<div class="col-md-12 greetin-row mlr0 pt15" *ngIf="!param.id">-->
-                <!--New Event-->
-            <!--</div>-->
-            <!--<div class="col-md-12 greetin-row mlr0 pt15" *ngIf="param.id">-->
-                <!--Event Detail-->
-            <!--</div>-->
-            <div class="row mlr15 mt15">
-                <confirmBack (emitFun)="eventBack($event, res)" [valueShowData]="'0'" [arrIndex]="-1" *ngIf="publish"><button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3">Back</button></confirmBack>
-                <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3" (click)="eventBack()" *ngIf="!publish">Back</button>
-                <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3 pull-right" (click)="gotoAttendanceView()" *ngIf="attendanceViewAvialable">View Attendance</button>
-            </div>
-            <div class="col-md-12 mtb15">
-                <div class="row mlr0">
-                    <div class="col-md-12 clr-fff font-fam-monst-m primaryBg brdr-rds-top-10 ptb10">
-                        <span class="font-16">{{eventData.title}}</span>
-                        <ul class="li-inline nomargin pull-right">
-                            <li class="plr15">
-                                <!--<button class="btn ptb5 brdr-rds-8 font-13 bg-fff-9">SAVE AS DRAFT</button>-->
-                                <span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9" (click)="eventCancel()">CANCEL</span>
-                            </li>
-                            <li class="plr15">
-                                <!--<button class="btn ptb5 brdr-rds-8 font-13 bg-fff-9">SAVE AS DRAFT</button>-->
-                                <confirmBack (emitFun)="eventDraft()" [valueShowData]="'1'">
-                                <span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9">SAVE AS DRAFT</span>
-                                </confirmBack>
-                            </li>
-                            <li>
-                                <!--<button class="btn ptb5 brdr-rds-8 font-13 clr-fff">PUBLISH</button>-->
-                                <confirmBack (emitFun)="eventPublisg()" [valueShowData]="'2'"><span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt">PUBLISH</span></confirmBack>
-                                <!--<span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt" (click)="eventPublisg()">PUBLISH</span>-->
-                            </li>
-                        </ul>
-                    </div>
+
+    <div class="row mlr0" *ngIf="editLoader">
+        <div class="overlay">
+            <div class="loaderImage"><img src="../../assets/images/star.png" /></div>
+        </div>
+    </div>
+    <div class="row mlr0">
+        <div class="row mlr15 mt15">
+            <confirmBack (emitFun)="eventCancel($event)" [valueShowData]="'0'" [arrIndex]="-1" *ngIf="publish">
+                <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3">Back</button></confirmBack>
+            <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3" (click)="eventCancel($event)"
+                *ngIf="!publish">Back</button>
+            <button *ngIf="param && eventData.publishFlag && !selectedTypeIsSocial"
+                class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3 pull-right"
+                (click)="gotoAttendanceView()">View Attendance</button>
+            <button *ngIf="param && eventData.publishFlag && selectedTypeIsSocial"
+                class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3 pull-right"
+                (click)="gotoAttendanceView()">View RSVP</button>
+        </div>
+        <div class="col-md-12 mtb15">
+            <div class="row mlr0">
+                <div class="col-md-12 clr-fff font-fam-monst-m primaryBg brdr-rds-top-10 ptb10">
+                    <span class="font-16">{{eventData.title}}</span>
+                    <ul class="li-inline nomargin pull-right">
+                        <li class="plr15" *ngIf="!isCancelled">
+
+                            <span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9"
+                                (click)="openEventCancelModel()">Cancel
+                                Event</span>
+
+                        </li>
+                        <li class="plr15" *ngIf="!isCancelled">
+                            <!--<button class="btn ptb5 brdr-rds-8 font-13 bg-fff-9">SAVE AS DRAFT</button>-->
+                            <span (click)="saveAsDraft()"
+                                class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9"
+                                *ngIf="!param">Save as Draft</span>
+                            <span (click)="updateEventDetails()"
+                                class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9"
+                                *ngIf="param">UPDATE</span>
+                        </li>
+                        <li *ngIf="!isCancelled && !eventData.publishFlag">
+                            <span (click)="publishEvent()"
+                                class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt">Publish</span>
+                        </li>
+                    </ul>
                 </div>
-                <div class="row mlr0 bg-fff-9 bottom-radius-15px">
-                    <div class="col-md-8 brdr-right-black-1" >
-                        <div class="row">
-                            <div class="col-md-12 text-center height200px brdr-btm-black-1 dis-table plr0 bg-ededed">
-                                <div class="width100 vAlign-middle dis-table-cell" *ngIf="!coverImg">
-                                    <fileUpload1 (emitfun)="upload_coverImg($event ,res)" [filetypes]="coverImgTypes" [fileSizes]="fileSizes">
-                                        <p class="primaryBg brdr-rds-15 dis-inline-blk pad10">
-                                            <img src="../../assets/cheerTribeImages/plusIcon.png">
-                                        </p>
-                                        <p>
-                                            New Cover Image
-                                        </p>
-                                    </fileUpload1>
-
-                                </div>
-                                <div class="width100" *ngIf="coverImg">
-                                    <img class="obj-fit-cover width100 height200px"  [src]="coverImg">
-                                    <fileUpload1 (emitfun)="upload_coverImg($event ,res)" [filetypes]="coverImgTypes" [fileSizes]="fileSizes">
-                                        <p class="primaryBg brdr-rds-15 dis-inline-blk pad10">
-                                            <img src="../../assets/cheerTribeImages/plusIcon.png">
-                                        </p>
-                                        <p>
-                                            Replace Cover Image
-                                        </p>
-                                    </fileUpload1>
-                                </div>
+            </div>
+            <div class="row mlr0 bg-fff-9 bottom-radius-15px">
+                <div [ngClass]="selectedTypeIsSocial ? 'col-md-12' : 'col-md-8 brdr-right-black-1'">
+                    <div class="row">
+                        <div class="col-md-12 text-center height200px brdr-btm-black-1 dis-table plr0 bg-ededed">
+                            <div class="width100 vAlign-middle dis-table-cell height250px" *ngIf="!coverImg">
+                                <fileUpload1 (emitfun)="upload_coverImg($event ,res)" [filetypes]="coverImgTypes"
+                                    [fileSizes]="fileSizes">
+                                    <p class="primaryBg brdr-rds-15 dis-inline-blk pad10">
+                                        <img src="../../assets/cheerTribeImages/plusIcon.png">
+                                    </p>
+                                    <p *ngIf="!coverImg">
+                                        New Cover Image
+                                    </p>
+                                </fileUpload1>
+                            </div>
+                            <div class="width100 replace-image vAlign-middle dis-table-cell height250px"
+                                *ngIf="coverImg">
+                                <fileUpload1 (emitfun)="upload_coverImg($event ,res)" [filetypes]="coverImgTypes"
+                                    [fileSizes]="fileSizes">
+                                    <p class="primaryBg brdr-rds-15 dis-inline-blk pad10">
+                                        <img src="../../assets/cheerTribeImages/plusIcon.png">
+                                    </p>
+                                    <p *ngIf="coverImg">
+                                        Replace Cover Image
+                                    </p>
+                                </fileUpload1>
+                            </div>
+                            <div class="width100" *ngIf="coverImg">
+                                <img class="obj-fit-cover width100 height250px" [src]="coverImg">
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-md-12 ptb15">
-                                <p class="bar-before000">Basic Info </p>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label class="cus-label">Type</label>
-                                    <select class="form-control" [(ngModel)]="typeValue" (change)="onChangeValue();onTypeValue($event.target.value)">
-                                        <option>Team</option>
-                                        <option>Class</option>
-                                        <option>Social Event</option>
-                                        <option>Competetition</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label class="cus-label">Sub Type</label>
-                                    <select class="form-control">
-                                        <option *ngFor="let subType of subTypesValue; let i = index;">{{subType.name}}</option>
-                                    </select>
-                                    <!--<input type="text" class="form-control dark_input" (change)="onChangeValue()"/>-->
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label>Class Capacity</label>
-                                    <input type="text" class="form-control dark_input width50" (change)="onChangeValue()"/>
-                                </div>
-                            </div>
-                            <div class="col-md-8">
-                                <div class="form-group">
-                                    <label>Title</label>
-                                    <input type="text" class="form-control" [(ngModel)]="eventData.title" (change)="onChangeValue()"/>
-                                </div>
-                            </div>
-                            <div class="col-md-12">
-                                <hr>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 ptb15">
+                            <span class="bar-before000">Basic Info </span>
+                            <md-checkbox *ngIf="selectedTypeIsClass" [(ngModel)]="eventData.isCasual" class="fr mlr10"
+                                (change)="checkAddToCasualClass()">
+                                Add to
+                                Casual Classes
+                            </md-checkbox>
+                            <md-checkbox *ngIf="selectedTypeIsClass" [(ngModel)]="eventData.isACasualOnly"
+                                class="fr mlr10" (change)="checkOnlyCasualClass()">
+                                Available
+                                only as Casual Class
+                            </md-checkbox>
+                            <md-checkbox [disabled]="param" [(ngModel)]="eventData.isStaffOnly" class="fr mlr10">Staff
+                                only
+                            </md-checkbox>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label>Title</label>
+                                <input #EventTitle type="text" class="form-control" placeholder="Untitled Event"
+                                    maxlength="40" [(ngModel)]="eventData.title" (change)="onChangeValue()" />
+                                <span class="text-danger"
+                                    *ngIf="errorMap.get('titleError')!=null">{{errorMap.get('titleError')}}</span>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-md-12 ptb15">
-                                <p class="bar-before000">Date Info</p>
-                                <div class="dis-table">
-                                    <div class="dis-table-row">
-                                        <div class="dis-table-cell">
-                                            <p class="font-13 clr-00-Opcty54">Day</p>
-                                            <ul class="li-inline font-13 font-w-300 plr0 daysLi">
-                                                <li class="cursorPt" [ngClass]="list.active ? 'active' : 'inActive'" *ngFor="let list of list_day" (click)="list.active = !list.active; onChangeValue()">{{list.day}}</li>
-
-                                            </ul>
-                                        </div>
-                                       <!-- <div class="dis-table-cell bg-000 width1px height-100p">
-
-                                        </div>-->
-                                        <div class="dis-table-cell pad-left" >
-                                            <p class="font-13 clr-00-Opcty54">Time</p>
-                                            <ul class="li-inline font-13 font-w-300 plr0">
-                                             <!--   <li><input type="number" class="form-control" min="0" max="23" ></li>
-                                                &nbsp;to&nbsp;
-                                                <li><input type="number" class="form-control" min="0" max="59" ></li> -->
-                                                <li>
-                                                    <!--<timepicker [(ngModel)]="mytime" [showSpinners]="false" ></timepicker> -->
-                                                    <div class="row line-to-time">
-                                                        <div class="col-md-5">
-                                                    <input class="form-control" [(ngModel)]="myDate" (click)="onTogglePicker()" class="date-pick pad2"/>
-
-                                                    <datetime-popup [value]="myDate" (valueChange)="onValueChange($event)"
-                                                                    [(showPopup)]="showPicker"
-                                                                    [showDate]="showDate"
-                                                                    [showTime]="showTime"
-                                                                    [closeButton]="closeButton"
-                                                    ></datetime-popup>
-                                                    </div>
-                                                        <div class="col-lg-1 plr10 ptb10"> to </div>
-                                                    <div class="col-md-5">
-                                                    <input class="form-control" [(ngModel)]="myDateTo" (click)="onTogglePickerTo()" class="date-pick pad2"/>
-
-                                                    <datetime-popup [value]="myDateTo" (valueChange)="onValueChangeTo($event)"
-                                                                    [(showPopup)]="showPickerTo"
-                                                                    [showDate]="showDateTo"
-                                                                    [showTime]="showTimeTo"
-                                                                    [closeButton]="closeButton"
-                                                    ></datetime-popup>
-                                                    </div>
-                                                    </div>
-
-                                                </li>
-                                            </ul>
-                                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label class="cus-label">Type</label>
+                                <select #EventType class="form-control" [(ngModel)]="eventData.type"
+                                    (change)="onChangeValue();onTypeValue($event.target.value,'type')"
+                                    [disabled]="param">
+                                    <option *ngFor="let subObj of subTypes, let i = index" [value]="subObj.id">
+                                        {{subObj.name}}</option>
+                                </select>
+                                <span class="text-danger"
+                                    *ngIf="errorMap.get('typeError')!=null">{{errorMap.get('typeError')}}</span>
+                            </div>
+                        </div>
+                        <div class="col-md-4" *ngIf="subTypesValue?.length>0">
+                            <div class="form-group">
+                                <label class="cus-label">Sub Type</label>
+                                <select class="form-control" [(ngModel)]="eventData.subType" [disabled]="param">
+                                    <option *ngFor="let subTypeObj of subTypesValue; let i = index;"
+                                        [value]="subTypeObj.id">{{subTypeObj.name}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4" *ngIf="!selectedCapacityis">
+                            <div class="form-group">
+                                <label>Capacity</label>
+                                <input #EventCapacity type="number" [(ngModel)]="eventData.capacity"
+                                    class="form-control dark_input width50" (change)="onChangeValue()" />
+                                <span class="text-danger"
+                                    *ngIf="errorMap.get('capacityError')!=null">{{errorMap.get('capacityError')}}</span>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <hr>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 ptb15">
+                            <p class="bar-before000">Date Info</p>
+                            <div class="dis-table">
+                                <div class="dis-table-row">
+                                    <div class="dis-table-cell">
+                                        <p class="font-13 clr-00-Opcty54">Day</p>
+                                        <ul class="li-inline font-13 font-w-300 plr0 daysLi">
+                                            <li class="cursorPt"
+                                                [ngClass]="checkDays(list.value) ? 'active' : 'inActive'"
+                                                *ngFor="let list of list_day" (click)="addDays(list.value)">{{list.day}}
+                                            </li>
+                                        </ul>
                                     </div>
-                                    <div class="dis-table-row">
-                                        <p class="font-13 clr-00-Opcty54">Date</p>
-                                        <div class="dis-table">
-                                            <div class="dis-table-row" *ngFor="let dlist of eventData.dateInfo.dates; let i = index">
-                                                <div class="dis-table-cell ptb10">
-                                                    <material-datepicker  [placeholder] = "''" (onSelect)="onChangeValue()"></material-datepicker>
+                                    <!-- <div class="dis-table-cell bg-000 width1px height-100p">
+
+                                    </div>-->
+                                    <div class="dis-table-cell pad-left">
+                                        <p class="font-13 clr-00-Opcty54">Time</p>
+                                        <ul class="li-inline font-13 font-w-300 plr0">
+                                            <!--   <li><input type="number" class="form-control" min="0" max="23" ></li>
+                                            &nbsp;to&nbsp;
+                                            <li><input type="number" class="form-control" min="0" max="59" ></li> -->
+                                            <li>
+                                                <!--<timepicker [(ngModel)]="mytime" [showSpinners]="false" ></timepicker> -->
+                                                <div class="row line-to-time">
+                                                    <div class="col-md-5 dis-inline-blk custom-form-style pl15">
+                                                        <!-- <input class="form-control" [(ngModel)]="myDate"
+                                                            (click)="onTogglePicker()" class="date-pick pad2" />
+
+                                                        <datetime-popup [value]="myDate"
+                                                            (valueChange)="onValueChange($event)"
+                                                            [(showPopup)]="showPicker" [showDate]="showDate"
+                                                            [showTime]="showTime" [closeButton]="closeButton">
+                                                        </datetime-popup> -->
+                                                        <input (click)="openTimeFrom(timeFrom)" type="time"
+                                                            value="{{timeFrom}}" />
+                                                    </div>
+                                                    <div class="col-lg-1 plr10 pb10"> to </div>
+                                                    <div class="col-md-5 dis-inline-blk custom-form-style pl15">
+                                                        <!-- <input class="form-control" [(ngModel)]="myDateTo"
+                                                            (click)="onTogglePickerTo()" class="date-pick pad2" />
+
+                                                        <datetime-popup [value]="myDateTo"
+                                                            (valueChange)="onValueChangeTo($event)"
+                                                            [(showPopup)]="showPickerTo" [showDate]="showDateTo"
+                                                            [showTime]="showTimeTo" [closeButton]="closeButton">
+                                                        </datetime-popup> -->
+                                                        <input (click)="openTimeTo(timeTo)" type="time"
+                                                            value="{{timeTo}}" />
+                                                    </div>
                                                 </div>
-                                                <div class="dis-table-cell plr10 ptb10">
-                                                    to
-                                                </div>
-                                                <div class="dis-table-cell ptb10">
-                                                    <material-datepicker  [placeholder] = "''" (onSelect)="onChangeValue()"></material-datepicker>
-                                                </div>
-                                                <div class="dis-table-cell ptb10 plr10" *ngIf="dlist.optional">
-                                                    <span class="cursorPt" (click)="removeCustomDate(i)">
-                                                        <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"></i>
-                                                    </span>
-                                                </div>
+
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="dis-table-row">
+                                    <p class="font-13 clr-00-Opcty54">Date
+                                    </p>
+                                    <div class="dis-table">
+                                        <div class="dis-table-row"
+                                            *ngFor="let dlist of eventData.dateInfo.dates; let i = index">
+                                            <div class="dis-table-cell ptb10">
+                                                <material-datepicker [dateFormat]="dateFormat" [(date)]="dlist.from"
+                                                    [accentColor]="'#9999ff'" [placeholder]="''"
+                                                    (onSelect)="selectDateFrom($event,i)">
+                                                </material-datepicker>
+                                            </div>
+                                            <div class="dis-table-cell plr10 ptb10">
+                                                to
+                                            </div>
+                                            <div class="dis-table-cell ptb10">
+                                                <material-datepicker [dateFormat]="dateFormat" [(date)]="dlist.to"
+                                                    [accentColor]="'#9999ff'" [placeholder]="''"
+                                                    (onSelect)="selectDateTo($event,i)">
+                                                </material-datepicker>
+                                            </div>
+                                            <div class="dis-table-cell ptb10 plr10" *ngIf="dlist.optional">
+                                                <span class="cursorPt" (click)="removeCustomDate(i)">
+                                                    <i
+                                                        class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"></i>
+                                                </span>
                                             </div>
                                         </div>
-                                        <p class="font-14 clr-primary cursorPt pt15" (click)="newCustomDate()">+ New Custom Dates</p>
                                     </div>
+                                    <p class="font-14 clr-primary cursorPt pt15" (click)="newCustomDate()">+ New Custom
+                                        Dates</p>
                                 </div>
-                                <hr>
+                            </div>
+                            <hr>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div #EventLocation class="col-md-12 pt15">
+                            <p class="bar-before000">Location</p>
+                            <div class="locationList" [ngClass]="param ? 'pointerNone' : 'cursorPt'">
+                                <ul class="li-inline font-13 font-w-300 plr0 daysLi">
+                                    <li class="cursorPt mb10" [ngClass]="checkLocation(list) ? 'active' : 'inActive'"
+                                        *ngFor="let list of list_location; let i = index;"
+                                        (click)="addLocation(list,i)">{{list.name}}
+                                    </li>
+                                </ul>
+                            </div>
+                            <span class="text-danger"
+                                *ngIf="errorMap.get('locationError')!=null">{{errorMap.get('locationError')}}</span>
+                        </div>
+                        <div class="col-md-12 pt15" *ngIf="list_floor.length > 0 && !selectedTypeis">
+
+                            <p class="font-13 clr-00-Opcty54">Floor</p>
+                            <div class="locationList">
+                                <ul class="li-inline font-13 font-w-300 plr0 daysLi">
+                                    <li class="cursorPt mb10" [ngClass]="checkFloor(list) ? 'active' : 'inActive'"
+                                        *ngFor="let list of list_floor" (click)="addFloor(list)">{{list.name}}
+                                    </li>
+                                </ul>
+                            </div>
+                            <span *ngIf="floorError" class="error-text">Please select atleast one Floor</span>
+
+                        </div>
+                        <div class="col-md-12 pt15" *ngIf="selectedTypeis">
+                            <label class="font-13 clr-00-Opcty54">Address</label>
+                            <div>
+                                <input #EventAddress type="text" #addressText [(ngModel)]="eventData.venue.addr"
+                                    class="form-control dark_input" />
+                                <span class="text-danger"
+                                    *ngIf="errorMap.get('addressError')!=null">{{errorMap.get('addressError')}}</span>
+                            </div>
+
+                        </div>
+                        <div #EventMap class="col-md-12 mt25" *ngIf="selectedTypeis">
+                            <p class="bar-before000">Mark the location in Map</p>
+                            <span class="text-danger"
+                                *ngIf="errorMap.get('mapError')!=null">{{errorMap.get('mapError')}}</span>
+                            <div #gmap class="col-md-12" class="map">
+                                <div class="centerText font-18">
+                                    Loading Map...
+                                </div>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-md-12 pt15">
-                               <!-- <p class="bar-before000">Location & Descriptions</p> -->
-                                <p class="font-13 clr-00-Opcty54">Location</p>
-                                <div class="locationList">
-                                    <!--Modified
-                                    <span class="chips">Brisbane</span>
-                                    <span class="chips">Melbourne</span>
-                                    <span class="chips">Sydney</span> -->
-                                    <!---->
-
-                                    <span class="chips" [ngClass]="list.active ? 'active' : 'inActive'" *ngFor="let list of list_location; let i = index;" (click)=" list.active= !list.active;onChangeValue(); selectLocation(list, i);">{{list.name}}</span>
-                                </div>
-                            </div>
-                            <div class="col-md-12 pt15" *ngIf="list_floor.length > 0">
-
-                                <p class="font-13 clr-00-Opcty54">Floor</p>
-                                <div class="locationList">
-                                    <!--list.active= !list.active;-->
-                                    <span class="chips" [ngClass]="list.active ? 'active' : 'inActive'" *ngFor="let list of list_floor" (click)="list.active= !list.active; onChangeValue();">{{list.name}}</span>
-                                </div>
-                            </div>
-                            <div class="col-md-10 pt15">
-                                    <label class="font-13 clr-00-Opcty54">Description</label>
-                                    <textarea class="form-control height-90" (change)="onChangeValue()"></textarea>
-                            </div>
-                            <div class="col-md-10 pt15">
-                                <label class="font-13 clr-00-Opcty54">What to wear?</label>
-                                <textarea class="form-control height-90" (change)="onChangeValue()"></textarea>
-                            </div>
+                        <div class="col-md-12 mt25">
+                            <hr>
                         </div>
-                        <div class="row mt15 mrb15px">
-                            <div class="col-md-12 newDoc_header ptb10">
-                                <span class="pull-left ptb3 clr-fff">Attach Document</span>
-                                <!--<fileUpload1 (emitfun)="uploadDoc($event ,res)" [filetypes]="docTypes">-->
-                                    <!---->
-                                <!--</fileUpload1>-->
-                                <fileUpload2 (emitfunc)="uploadDoc($event, res)" [filetypes2]="docTypes" [indexValue]="0">
-                                    <span class="pull-right plr15 ptb3 brdr-rds-15 brdr-fff clr-fff cursorPt">NEW DOCUMENT</span>
-                                </fileUpload2>
+                        <div class="col-md-12 pt15">
+                            <label class="font-13 clr-00-Opcty54">Description</label>
+                            <textarea #EventDescription class="form-control height-90"
+                                [(ngModel)]="eventData.description"></textarea>
+                            <span class="text-danger"
+                                *ngIf="errorMap.get('descriptionError')!=null">{{errorMap.get('descriptionError')}}</span>
+                        </div>
+                        <div class="col-md-12 pt15">
+                            <label class="font-13 clr-00-Opcty54">What to wear?</label>
+                            <textarea #EventWear class="form-control height-90"
+                                [(ngModel)]="eventData.toWear"></textarea>
+                            <span class="text-danger"
+                                *ngIf="errorMap.get('wearError')!=null">{{errorMap.get('wearError')}}</span>
+                        </div>
+                    </div>
+                    <div class="row mt15 mrb15px">
+                        <div class="col-md-12 newDoc_header ptb10">
+                            <span class="pull-left ptb3 clr-fff">Attach Document</span>
+                            <!--<fileUpload1 (emitfun)="uploadDoc($event ,res)" [filetypes]="docTypes">-->
+                            <!---->
+                            <!--</fileUpload1>-->
+                            <fileUpload2 (emitfunc)="uploadDoc($event, res)" [filetypes2]="docTypes"
+                                [fileSizes2]="fileSizes2" [indexValue]="0">
+                                <span class="pull-right plr15 ptb3 brdr-rds-15 brdr-fff clr-fff cursorPt">NEW
+                                    DOCUMENT</span>
+                            </fileUpload2>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="row brdr-btm-ccc-1 ptb10"
+                                *ngFor="let list of eventData.documents; let i = index">
+                                <div class="col-md-10">
+                                    <span class="pr15"><img src="../../assets/cheerTribeImages/pdfImg.png"></span>
+                                    {{list.fileName}}
+                                </div>
+                                <div class="col-md-2 text-right">
+                                    <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"
+                                        (click)="removeDoc(i)"></i>
+                                </div>
                             </div>
-                            <div class="col-md-12">
-                                <div class="row brdr-btm-ccc-1 ptb10" *ngFor="let list of eventData.documents; let i = index">
+                            <div>
+
+                            </div>
+                            <div *ngIf="param">
+                                <div class="row brdr-btm-ccc-1 ptb10"
+                                    *ngFor="let list of eventData.documentAttachedIds; let i = index">
                                     <div class="col-md-10">
                                         <span class="pr15"><img src="../../assets/cheerTribeImages/pdfImg.png"></span>
-                                        {{list.fileName}}
+                                        <span>Event Document/Image {{i + 1}}</span>
                                     </div>
                                     <div class="col-md-2 text-right">
-                                        <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt" (click)="removeDoc(i)"></i>
+                                        <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"
+                                            (click)="removeDocSave(i)"></i>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-4">
+                </div>
+                <div class="col-md-4" *ngIf="!selectedTypeIsSocial">
 
-                        <div class="row myAccordian-container plr15">
-                            <div class="col-md-12">
-                                <div class="row brdr-black-1 mtb15 brdr-rds-10">
-                                    <div class="col-md-12 ptb15 bg-9999ff clr-fff font-16 brdr-rds-top-10">
-                                        <!--Mapping-->Fill Class
+                    <div class="row myAccordian-container plr15">
+                        <div class="col-md-12">
+                            <div class="row brdr-black-1 mtb15 brdr-rds-10">
+                                <div class="col-md-12 ptb15 bg-9999ff clr-fff font-16 brdr-rds-top-10">
+                                    <!--Mapping-->Fill Event
+                                </div>
+                                <div class="col-md-12 myAccordian-pannel">
+                                    <div class="width100 accord_header" (click)="accord_openClose(0)">
+                                        <span>
+                                            <i class="fa " aria-hidden="true"
+                                                [ngClass]="myaccord_status[0] ? 'fa-chevron-down' : 'fa-chevron-right'"></i>
+                                        </span> Team
+                                        <span
+                                            class="pull-right plr15 ptb2 brdr-rds-15 clr-fff cursorPt text-trans-upper bg-9999ff font-13"
+                                            (click)="accord_addTeam($event)">Add Team</span>
                                     </div>
-                                    <div class="col-md-12 myAccordian-pannel">
-                                        <div class="width100 accord_header" (click)="accord_openClose(0)">
-                                   <span>
-                                       <i class="fa " aria-hidden="true" [ngClass]="myaccord_status[0] ? 'fa-chevron-down' : 'fa-chevron-right'"></i>
-                                   </span> Team
-                                            <span class="pull-right plr15 ptb2 brdr-rds-15 clr-fff cursorPt text-trans-upper bg-9999ff font-13" (click)="accord_addTeam($event)" >Add Team</span>
+
+                                    <div class="width100 accord_body" [ngClass]="{'active' : myaccord_status[0]}">
+                                        <div class="dis-table width100">
+
+                                            <div class="dis-table-row width100"
+                                                *ngFor="let list of eventData.teams; let i = index">
+                                                <div class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10 pl-5"
+                                                    style="width: 50%;padding: 20px">
+                                                    {{list.name}}
+                                                </div>
+                                                <div
+                                                    class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb10 text-center width50px">
+                                                    <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"
+                                                        (click)="accordd_remoTeam(i)"></i>
+                                                </div>
+                                            </div>
+
+                                            <div class="dis-table-cell width100 brdr-btm-black-1 text-center ptb15"
+                                                *ngIf="eventData.teams.length == 0">
+                                                No Team added.
+                                            </div>
+
                                         </div>
-                                        <div class="width100 accord_body" [ngClass]="{'active' : myaccord_status[0]}">
-                                            <div class="dis-table width100">
-                                                <div class="dis-table-row width100" *ngFor="let list of eventData.teams; let i = index">
-                                                    <div class="dis-table-cell vAlign-top width50px brdr-btm-black-1 ptb10 text-center">
-                                                        <img class="userImg-40-40" src="../../assets/cheerTribeImages/progImg5.png">
-                                                    </div>
-                                                    <!--<div  class="brdr-btm-black-1" style="padding: 10px !important;" >-->
-                                                        <!--<div class="vAlign-top brdr-rds-50 font-12 text-center no-userImg" style="width: 40px !important;-->
-    <!--height: 40px !important;-->
-    <!--padding: 10px !important;"   *ngIf="!list.mediakey">-->
-                                                            <!--<span class="text-trans-upper clr-fff">{{list.name | substringText : 0 : 1}} {{list.lname | substringText : 0 : 1}}</span>-->
-                                                         <!--</div>-->
-                                                    <!--</div>-->
-
-                                                    <div class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10" style="width: 50%">
-                                                        {{list.name}}
-                                                    </div>
-                                                    <div class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">
-                                                        <button class="btn-st-view">{{list.statusView}}</button>
-                                                    </div>
-                                                    <div class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb10 text-center width50px">
-                                                        <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt" (click)="accordd_remoTeam(i)" ></i>
-                                                    </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 myAccordian-pannel" *ngIf="!eventData.isStaffOnly">
+                                    <div class="width100 accord_header" (click)="accord_openClose(1)">
+                                        <span>
+                                            <i class="fa " aria-hidden="true"
+                                                [ngClass]="myaccord_status[1] ? 'fa-chevron-down' : 'fa-chevron-right'"></i>
+                                        </span>
+                                        Athlete
+                                        <span
+                                            class="pull-right plr15 ptb2 brdr-rds-15  clr-fff cursorPt text-trans-upper bg-9999ff font-14"
+                                            (click)="accord_addAthlete($event)">Add Athlete</span>
+                                    </div>
+                                    <div class="width100 accord_body" [ngClass]="{'active' : myaccord_status[1]}">
+                                        <div class="dis-table width100">
+                                            <div class="dis-table-row width100"
+                                                *ngFor="let list of eventData.athletes; let i = index">
+                                                <div
+                                                    class="dis-table-cell vAlign-top width50px brdr-btm-black-1 ptb10 text-center">
+                                                    <!--<img class="userImg-32-32" src="../../assets/cheerTribeImages/progImg5.png"> -->
+                                                    <img class="userImg-40-40" [src]="formImageUrl(list.profilePicId)"
+                                                        *ngIf="list.profilePicId">
+                                                    <img class="userImg-40-40"
+                                                        src="../../assets/cheerTribeImages/cheerTribeLogo2.png"
+                                                        *ngIf="!list.profilePicId">
                                                 </div>
-                                                <div class="dis-table-cell width100 brdr-btm-black-1 text-center ptb15" *ngIf="eventData.teams.length == 0">
-                                                    No Team added.
+                                                <div
+                                                    class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">
+                                                    {{list.firstName}} {{list.lastName}}
                                                 </div>
+                                                <div
+                                                    class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb10 text-center width50px">
+                                                    <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"
+                                                        (click)="accordd_remoAthlete(i)"></i>
+                                                </div>
+                                            </div>
+                                            <div class="dis-table-cell width100 brdr-btm-black-1 text-center ptb15"
+                                                *ngIf="eventData.athletes.length == 0">
+                                                No Athlete added.
+                                            </div>
 
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 myAccordian-pannel">
+                                    <div class="width100 accord_header" (click)="accord_openClose(2)">
+                                        <span>
+                                            <i class="fa " aria-hidden="true"
+                                                [ngClass]="myaccord_status[2] ? 'fa-chevron-down' : 'fa-chevron-right'"></i>
+                                        </span>
+                                        <!--Coach --> Staff
+                                        <span
+                                            class="pull-right plr15 ptb2 brdr-rds-15 clr-fff cursorPt text-trans-upper bg-9999ff font-14"
+                                            (click)="accord_addStaff($event)">Add Staff</span>
+                                    </div>
+                                    <div class="width100 accord_body" [ngClass]="{'active' : myaccord_status[2]}">
+                                        <div class="dis-table width100 coachlist">
+                                            <div class="dis-table-row width100"
+                                                *ngFor="let list of eventData.staffs; let i = index">
+                                                <div
+                                                    class="dis-table-cell vAlign-top width50px brdr-btm-black-1 ptb10 text-center">
+                                                    <!--<img class="userImg-32-32" src="../../assets/cheerTribeImages/progImg5.png">-->
+                                                    <img class="userImg-40-40" [src]="formImageUrl(list.profilePicId)"
+                                                        *ngIf="list.profilePicId">
+                                                    <img class="userImg-40-40"
+                                                        src="../../assets/cheerTribeImages/cheerTribeLogo2.png"
+                                                        *ngIf="!list.profilePicId">
+                                                </div>
+                                                <div
+                                                    class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">
+                                                    {{list.firstName}} {{list.lastName}}
+                                                </div>
+                                                <div
+                                                    class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb10 text-center width50px">
+                                                    <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"
+                                                        (click)="accordd_remoStaff(i)"></i>
+                                                </div>
+                                            </div>
+                                            <div class="dis-table-cell width100 brdr-btm-black-1 text-center ptb15"
+                                                *ngIf="eventData.staffs.length == 0">
+                                                No Staff added.
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-12 myAccordian-pannel">
-                                        <div class="width100 accord_header" (click)="accord_openClose(1)">
-                                    <span>
-                                       <i class="fa " aria-hidden="true" [ngClass]="myaccord_status[1] ? 'fa-chevron-down' : 'fa-chevron-right'"></i>
-                                   </span>
-                                            Athlete
-                                            <span class="pull-right plr15 ptb2 brdr-rds-15  clr-fff cursorPt text-trans-upper bg-9999ff font-14" (click)="accord_addAthlete($event)" >Add Athlete</span>
-                                        </div>
-                                        <div class="width100 accord_body" [ngClass]="{'active' : myaccord_status[1]}">
-                                            <div class="dis-table width100">
-                                                <div class="dis-table-row width100" *ngFor="let list of eventData.athletes; let i = index">
-                                                    <div class="dis-table-cell vAlign-top width50px brdr-btm-black-1 ptb10 text-center" >
-                                                        <!--<img class="userImg-32-32" src="../../assets/cheerTribeImages/progImg5.png"> -->
-                                                        <img class="userImg-40-40" [src]="list.imageUrl" *ngIf="list.imageUrl">
-                                                        <img class="userImg-40-40" src="../../assets/cheerTribeImages/cheerTribeLogo2.png" *ngIf="!list.imageUrl">
-                                                    </div>
-                                                    <!--<div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg" *ngIf="!list.imageUrl">-->
-                                                        <!--<span class="lineH-4 text-trans-upper clr-fff">{{list.name | substringText : 0 : 1}} {{list.lname | substringText : 0 : 1}}</span>-->
-                                                    <!--</div>-->
-                                                    <div class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">
-                                                        {{list.name}}
-                                                    </div>
-                                                    <div class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">
-                                                    <button class="btn-st-view">{{list.statusView}}</button>
-                                                    </div>
-                                                    <div class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb10 text-center width50px">
-                                                        <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt" (click)="accordd_remoAthlete(i)" ></i>
-                                                    </div>
-                                                </div>
-                                                <div class="dis-table-cell width100 brdr-btm-black-1 text-center ptb15" *ngIf="eventData.athletes.length == 0">
-                                                    No Athlete added.
-                                                </div>
-
-                                            </div>
-                                        </div>
+                                </div>
+                                <div class="col-md-12 myAccordian-pannel" *ngIf="!param">
+                                    <div class="width100 accord_header" (click)="accord_openClose(3)"
+                                        [ngClass]="{'noborder' : !myaccord_status[3]}">
+                                        <span>
+                                            <i class="fa " aria-hidden="true"
+                                                [ngClass]="myaccord_status[3] ? 'fa-chevron-down' : 'fa-chevron-right'"></i>
+                                        </span>
+                                        Location
+                                        <span
+                                            class="pull-right plr15 ptb2 brdr-rds-15  clr-fff cursorPt text-trans-upper bg-9999ff font-14"
+                                            (click)="accord_addLocation($event)">Add location</span>
                                     </div>
-                                    <div class="col-md-12 myAccordian-pannel">
-                                        <div class="width100 accord_header" (click)="accord_openClose(2)" [ngClass]="{'noborder' : !myaccord_status[2]}">
-                                    <span>
-                                       <i class="fa " aria-hidden="true" [ngClass]="myaccord_status[2] ? 'fa-chevron-down' : 'fa-chevron-right'"></i>
-                                   </span>
-                                            <!--Coach --> Staff
-                                            <span class="pull-right plr15 ptb2 brdr-rds-15 clr-fff cursorPt text-trans-upper bg-9999ff font-14" (click)="accord_addStaff($event)" >Add Staff</span>
-                                        </div>
-                                        <div class="width100 accord_body" [ngClass]="{'active' : myaccord_status[2]}">
-                                            <div class="dis-table width100 coachlist">
-                                                <div class="dis-table-row width100" *ngFor="let list of eventData.staffs; let i = index">
-                                                    <div class="dis-table-cell vAlign-top width50px brdr-btm-black-1 ptb10 text-center" >
-                                                        <!--<img class="userImg-32-32" src="../../assets/cheerTribeImages/progImg5.png">-->
-                                                        <img class="userImg-40-40" [src]="list.imageUrl" *ngIf="list.imageUrl">
-                                                        <img class="userImg-40-40" src="../../assets/cheerTribeImages/cheerTribeLogo2.png" *ngIf="!list.imageUrl">
-                                                    </div>
-                                                    <!--<div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg" *ngIf="!list.imageUrl">-->
-                                                        <!--<span class="lineH-4 text-trans-upper clr-fff">{{list.name | substringText : 0 : 1}} {{list.lname | substringText : 0 : 1}}</span>-->
-                                                    <!--</div>-->
-                                                    <div class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">
-                                                        {{list.name}}
-                                                    </div>
-                                                    <div class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">
-                                                        <button class="btn-st-view">{{list.statusView}}</button>
-                                                    </div>
-                                                    <div class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb10 text-center width50px">
-                                                        <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt" (click)="accordd_remoStaff(i)" ></i>
-                                                    </div>
+                                    <div class="width100 accord_body" [ngClass]="{'active' : myaccord_status[3]}">
+                                        <div class="dis-table width100">
+                                            <div class="dis-table-row width100"
+                                                *ngFor="let list of eventData.athletLocations; let i = index">
+                                                <div
+                                                    class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">
+                                                    {{list.name}}
                                                 </div>
-                                                <div class="dis-table-cell width100 brdr-btm-black-1 text-center ptb15" *ngIf="eventData.staffs.length == 0">
-                                                    No Staff added.
+                                                <div
+                                                    class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb10 text-center width50px">
+                                                    <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"
+                                                        (click)="accordd_remoAthletLoc(i)"></i>
                                                 </div>
                                             </div>
+                                            <div class="dis-table-cell width100 brdr-btm-black-1 text-center ptb15"
+                                                *ngIf="!eventData.athletLocations || eventData.athletLocations.length == 0">
+                                                No Locations added.
+                                            </div>
+
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <!--<div class="row myAccordian-container plr15">-->
-                            <!--<div class="col-md-12">-->
-                                <!--<div class="row brdr-black-1 mtb15 brdr-rds-10">-->
-                                    <!--<div class="col-md-12 ptb15 bg-9999ff clr-fff font-16 brdr-rds-top-10">-->
-                                        <!--Attendance Details-->
-                                    <!--</div>-->
-                                    <!--<div class="col-md-12 myAccordian-pannel">-->
-                                        <!--<div class="width100 row accord_header" style="margin: 0!important;padding: 5px 0px;">-->
-                                    <!--<div (click)="accord_openClose(4)" class="col-md-6" style="padding: 5px 10px;">-->
-                                       <!--<i class="fa " aria-hidden="true" [ngClass]="myaccord_status[4] ? 'fa-chevron-down' : 'fa-chevron-right'"></i>Athlete-->
-                                   <!--</div>-->
-                                            <!--<div class="text-right col-md-6 ptb2 cursorPt marbt" style="padding: 0px 10px;">-->
-                                                <!--<material-datepicker  class="date-pick-pos" [placeholder] = "''"></material-datepicker>-->
-                                            <!--</div>-->
-                                        <!--</div>-->
-                                        <!--<div class="width100 accord_body" [ngClass]="{'active' : myaccord_status[4]}">-->
-                                            <!--<div class="dis-table width100">-->
-                                                <!--<div class="width100 accord_body" [ngClass]="{'active' : myaccord_status[4]}">-->
-                                                    <!--<div class="row  vAlign-top text-center brdr-btm-black-1 ptb10 bg-col-9999ff mar0px">-->
-                                                        <!--<div class="col-md-4 brdr-rgt-black brdr-rgt-black-l1 brdr-rgt-black-r1" (click)="absentListAthlet('present')">Present</div>-->
-                                                        <!--<div class="col-md-4 brdr-rgt-black brdr-rgt-black-l1 brdr-rgt-black-r2" (click)="absentListAthlet('absent')">Absent</div>-->
-                                                        <!--<div class="col-md-4 brdr-rgt-black brdr-rgt-black-l1 brdr-rgt-black-r3" (click)="absentListAthlet('maybe')">Maybe</div>-->
-                                                    <!--</div>-->
-                                                <!--<div class="dis-table-row width100 " *ngFor="let list of athletAttandanceView; let i = index">-->
-                                                    <!--<div class="dis-table-cell vAlign-top width50px brdr-btm-black-1 ptb10 text-center">-->
-                                                        <!--&lt;!&ndash;<img class="userImg-32-32" src="../../assets/cheerTribeImages/progImg5.png"> &ndash;&gt;-->
-                                                        <!--<img class="userImg-32-32" [src]="list.imageUrl">-->
-                                                    <!--</div>-->
-                                                    <!--<div class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10 width82P">-->
-                                                        <!--{{list.name}}-->
-                                                    <!--</div>-->
-                                                    <!--<div class="dis-table-cell font-13 vAlign-middle width50px brdr-btm-black-1 ptb10 text-center ">&nbsp;-->
-                                                    <!--</div>-->
-                                                    <!--&lt;!&ndash;<div class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb10 text-center width50px">&nbsp;&ndash;&gt;-->
-                                                        <!--&lt;!&ndash;&lt;!&ndash;<i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt" (click)="accordd_remoAthlete(i)" ></i>&ndash;&gt;&ndash;&gt;-->
-                                                    <!--&lt;!&ndash;</div>&ndash;&gt;-->
-                                                <!--</div>-->
-                                                <!--<div class="width100P brdr-btm-black-1 text-center ptb15" *ngIf="athletAttandanceView.length == 0">-->
-                                                    <!--No Records.-->
-                                                <!--</div>-->
-
-                                            <!--</div>-->
-                                        <!--</div>-->
-                                    <!--</div>-->
-                                    <!--<div class="col-md-12 myAccordian-pannel">-->
-                                        <!--<div class="width100 row accord_header"  [ngClass]="{'noborder' : !myaccord_status[5]}" style="margin: 0!important;padding: 5px 0px;">-->
-                                            <!--<div (click)="accord_openClose(5)" class="col-md-6" style="padding: 5px 10px;">-->
-                                               <!--<i class="fa " aria-hidden="true" [ngClass]="myaccord_status[5] ? 'fa-chevron-down' : 'fa-chevron-right'"></i>Staff-->
-                                           <!--</div>-->
-                                            <!--&lt;!&ndash;Coach &ndash;&gt;-->
-                                            <!--<div class="text-right ptb2 cursorPt marbt col-md-6" style="padding: 0px 10px;">-->
-                                                <!--<material-datepicker class="date-pick-pos"  [placeholder] = "''"></material-datepicker>-->
-                                            <!--</div>-->
-                                        <!--</div>-->
-                                        <!--<div class="width100 accord_body" [ngClass]="{'active' : myaccord_status[5]}">-->
-                                            <!--<div class="row  vAlign-top text-center brdr-btm-black-1 ptb10 bg-col-9999ff mar0px">-->
-                                            <!--<div class="col-md-4 brdr-rgt-black brdr-rgt-black-l2 brdr-rgt-black-r4 mar0px" (click)="absentListStaff('present')">Present</div>-->
-                                            <!--<div class="col-md-4 brdr-rgt-black brdr-rgt-black-l2 brdr-rgt-black-r5 mar0px" (click)="absentListStaff('absent')">Absent</div>-->
-                                            <!--<div class="col-md-4 brdr-rgt-black brdr-rgt-black-l2 brdr-rgt-black-r6 mar0px" (click)="absentListStaff('maybe')">Maybe</div>-->
-                                        <!--</div>-->
-                                            <!--<div class="dis-table width100 coachlist">-->
-
-                                                <!--<div class="dis-table-row width100" *ngFor="let list of staffAddanceView; let i = index">-->
-                                                    <!--<div class="dis-table-cell vAlign-top width50px brdr-btm-black-1 ptb10 text-center">-->
-                                                        <!--&lt;!&ndash;<img class="userImg-32-32" src="../../assets/cheerTribeImages/progImg5.png">&ndash;&gt;-->
-                                                        <!--<img class="userImg-32-32" [src]="list.imageUrl">-->
-                                                    <!--</div>-->
-                                                    <!--<div class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">-->
-                                                        <!--{{list.name}}-->
-                                                    <!--</div>-->
-                                                    <!--<div class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb10 text-center width50px">&nbsp;-->
-                                                    <!--</div>-->
-                                                <!--</div>-->
-                                                <!--<div class="dis-table-cell width100 brdr-btm-black-1 text-center ptb15" *ngIf="staffAddanceView.length == 0">-->
-                                                    <!--No Records.-->
-                                                <!--</div>-->
-                                            <!--</div>-->
-                                        <!--</div>-->
-                                    <!--</div>-->
-                                <!--</div>-->
-                            <!--</div>-->
-                        <!--</div>-->
-
-                    <!--</div>-->
-
+                    </div>
                 </div>
             </div>
         </div>
-    <newTeam  [alreadySelectedTeam]="eventData.teams" (emitfun)="addNewTeam($event, res)"> </newTeam>
-    <addAthlete (emitfun)="addNewAthlete($event,res)"></addAthlete>
-    <addCoach (emitfun)="addNewCoach($event,res)"></addCoach>
-    <div class="row">&nbsp;</div>
     </div>
+    <newTeam [alreadySelectedTeam]="eventData.teams" [selectedLocation]="locationIds"
+        (emitfun)="addNewTeam($event, res)"> </newTeam>
+    <new_location_c [selectedLocation]="eventData.athletLocations" [locationList]="selectedLocListArr"
+        (emitfun)="addNewLocation($event, res)"> </new_location_c>
+    <addAthlete [selectedAthletes]="eventData.athletes" [selectedLocation]="locationIds"
+        (emitfun)="addNewAthlete($event,res)"></addAthlete>
+    <addCoach (emitfun)="addNewCoach($event,res)" [selectedLocation]="locationIds"></addCoach>
+    <eventCancel [activeDates]="futureActiveDates" [cancelledActiveDates]="eventData.cancelledActiveDates"
+        [eventDate]="eventDate" (emitfun)="cancelEvent($event,res)">
+    </eventCancel>
+    <confirmBack #EventPublish (emitFun)="finalSave()"></confirmBack>
+    <confirmBack #EventSaveAsDraft (emitFun)="finalSave()" [valueShowData]="'1'"></confirmBack>
+    <confirmBack #EventUpdate (emitFun)="finalSave()" [valueShowData]="'1'"></confirmBack>
+    <div class="row">&nbsp;</div>
+</div>

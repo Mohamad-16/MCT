@@ -34,6 +34,24 @@ input , textarea , select , material-datepicker {
   pointer-events: none;
 }
 
+.ptrauto {
+  pointer-events: auto;
+}
+.profilePicture {
+  height: 75px;
+  width: 75px;
+  border-radius: 10px;
+  border: solid 2px #9999ff;
+}
+
+.addIcon {
+  height: 75px;
+  width: 75px;
+  padding: 22.5px;
+  border-radius: 10px;
+  border: solid 2px #a9a9ff;
+}
+
 .bg-header-detail{
   background-color: rgba(163,163,255, 0.9) !important;
 }

@@ -6,7 +6,7 @@ body{
 
 .loginContainer {
   .mat-indigo {
-    background: url("../../assets/cheerTribeImages/loginBckImg.png"), no-repeat;
+    background: url("../../assets/cheerTribeImages/bgImgBody.png"), no-repeat;
     -webkit-background-size: cover;
     background-size: cover;
     width: 100%;
@@ -747,11 +747,20 @@ i.fa {
 .height200px {
   height: 200px !important;
 }
+.height250px {
+  height: 250px !important;
+}
 .height272px {
   height: 272px !important;
 }
 .height482px {
   height: 482px !important;
+}
+.height500px {
+  height: 500px !important;
+}
+.height558px {
+  height: 558px !important;
 }
 .height100 {
   height : 100% !important;
@@ -812,6 +821,12 @@ i.fa {
 }
 .height-100p {
   height: 100% !important;
+}
+.height-130 {
+  height: 130px !important;
+}
+.height-200 {
+  height: 200px !important;
 }
 .width-60p {
   width: 60% !important;
@@ -1111,6 +1126,9 @@ a.noHover:hover {
 .brdr-top-ccc-1 {
   border-top: 1px solid #ccc;
 }
+.brdr-right-ccc-1 {
+  border-right: 1px solid #ccc;
+}
 .brdr-rds-11 {
   border-radius: 11px;
 }
@@ -1221,6 +1239,9 @@ a.noHover:hover {
 .bg-fff {
   background-color: #fff !important;
 }
+.no-min-h {
+  min-height: 0px;
+}
 .bg-fff-8 {
   background-color: rgba(255,255,255,.8) !important;
 }
@@ -1270,11 +1291,32 @@ a.noHover:hover {
 
 .custom_scrol::-webkit-scrollbar-track {
   -webkit-box-shadow: inset 0 0 6px #ffffff;
+  box-shadow: inset 0 0 6px #ffffff;
 }
 
 .custom_scrol::-webkit-scrollbar-thumb {
   background-color: $primary-text-pink;
   border-radius: 6px;
+}
+
+/* width */
+::-webkit-scrollbar {
+  width: 15px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: #ffffff; 
+}
+ 
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #9999ff; 
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #7979ce; 
 }
 
 /******************** scroll bar customise end********************/
@@ -1327,6 +1369,9 @@ a.noHover:hover {
 .clr-ccced0 {
   color: #ccced0 !important;
 }
+.clr-9999ff {
+  color: #9999ff;
+}
 
 
 
@@ -1342,6 +1387,8 @@ a.noHover:hover {
 .clr-000 {
   color: #000000 !important;
 }
+
+
 
 .primaryBg {
   background-color: $primarybg !important;
@@ -1416,7 +1463,7 @@ md-toolbar.main-header .search-bar .search-form {
 /*header search box ends..*/
 
 .myChreesTribContainer {
-  padding-left: 56px !important;
+  padding-left: 80px !important;
   //padding-left: 0 !important;
 }
 
@@ -1564,10 +1611,10 @@ md-toolbar.main-header .search-bar .search-form {
 }
 
 .dialouge-header {
-  background-color: #fafafa;
+  background-color: #9998fc;
   .dialouge-title {
-    opacity: 0.54;
-    color: #151515;
+    //opacity: 0.54;
+    color: #ffffff;
     font-family: Montserrat-medium;
     font-size: 15px;
     font-weight: 300;
@@ -1585,9 +1632,9 @@ md-toolbar.main-header .search-bar .search-form {
   .dialouge-body {
     .options {
       border:1px solid #ccc;
-      min-height: 100px;
-      max-height: 100px;
-      height: 100px;
+      // min-height: 100px;
+      // max-height: 100px;
+      // height: 100px;
       display: table-cell;
       vertical-align: middle;
       text-align: center;
@@ -1725,6 +1772,9 @@ input.datepicker__input {
           font-size: 16px;
           font-weight: 400;
           color: rgba(255,255,255,0.7);
+          line-height: 20px;
+          height: 60px;
+          min-width: 200px;
         }
         .mat-tab-label-active {
           opacity: 1 !important;
@@ -1736,6 +1786,32 @@ input.datepicker__input {
     .mat-ink-bar {
       height: 3px;
       background-color: #ffffff;
+    }
+  }
+
+  .tab-container-chat-noti {
+    md-tab-group md-tab-header
+    {
+      background-color: rgba(153, 153, 255, .23);
+      .mat-tab-label-container .mat-tab-list .mat-tab-labels {
+        background-color: #a3a3ff;
+        .mat-tab-label {
+          font-family: Montserrat-medium;
+          font-size: 16px;
+          font-weight: 400;
+          color: rgba(255,255,255,0.7);
+          line-height: 20px;
+          height: 60px;
+        }
+        .mat-tab-label-active {
+          opacity: 1 !important;
+          color: #ffffff;
+        }
+      }
+    }
+
+    .mat-ink-bar {
+      height: 0px;
     }
   }
 
@@ -1789,6 +1865,10 @@ input.datepicker__input {
   position: absolute !important;
   bottom: 0px !important;
   width: 100% !important;
+}
+
+.mat-dialog-container {
+  overflow-x: hidden !important;
 }
 
 .btn-myCheer-cancel {
@@ -1872,7 +1952,7 @@ input.datepicker__input {
 .radio-activInact {
   padding-right: 15px !important;
   .mat-radio-label {
-    color: rgba(0, 0, 0 , 0.54);
+    color: #9999FF;
     font-family: Montserrat-medium;
     font-size: 13px;
     font-weight: 400;
@@ -1937,6 +2017,7 @@ input.datepicker__input {
 .formStatus {
   font-family: Montserrat-medium;
   font-size: 13px;
+  color: rgb(255, 0, 0);
   &.Downloaded {
     color: rgb(57, 181, 74);
   }
@@ -2030,6 +2111,7 @@ md-option {
 
 .mat-autocomplete-panel::-webkit-scrollbar-track {
   -webkit-box-shadow: inset 0 0 6px #ffffff;
+  box-shadow: inset 0 0 6px #ffffff;
 }
 
 .mat-autocomplete-panel::-webkit-scrollbar-thumb {
@@ -2095,23 +2177,47 @@ select{
 .fc-view {
   background: #ffffff;
 }
+// .fc-head {
+//     // border-radius: 10px 10px 0 0;
+//     background-color: #a3a3ff;
+//   color: #ffffff;
+//   /* font-family: Montserrat; */
+//   font-size: 13px;
+//   font-weight: 300;
+//   border-width: 0px;
+//   thead {
+//     tr {
+//       border: #a3a3ff solid;
+//       height: 52px;
+//       th {
+//         vertical-align: top;
+//         font-family: Montserrat-light;
+//         border: #a3a3ff solid
+//       }
+//     }
+//   }
+// }
+
 .fc-head {
-    border-radius: 10px 10px 0 0;
+    // border-radius: 10px 10px 0 0;
     background-color: #a3a3ff;
   color: #ffffff;
   /* font-family: Montserrat; */
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 300;
-  thead {
+  border-width: 0px;
+  
     tr {
-      height: 52px;
+      border: #a3a3ff solid;
+      height: 25px;
       th {
-        vertical-align: bottom;
+        vertical-align: top;
         font-family: Montserrat-light;
+        border: #a3a3ff solid
       }
-    }
-  }
+    } 
 }
+
 
 /*Greeting text..*/
 .greetin-row {
@@ -2175,66 +2281,66 @@ material-datepicker.date-pick-pos .datepicker__calendar{
 //datatable-body-cell:nth-child(6) > div > md-checkbox > label > div{
 //   //background-color: red;
 //}
-datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Air-Force-Blue.mat-checkbox > label > div{
-  background-color: #00308F;
+datatable-body-cell:nth-child(1) > div > md-checkbox.example-margin.bgColor-Air-Force-Blue.mat-checkbox > label > div{
+  background-color: #ADD8E6;
 }
-datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Air-Force-Blue.mat-checkbox.mat-checkbox-checked > label > div{
-  background-color: #00308F;
+datatable-body-cell:nth-child(1) > div > md-checkbox.example-margin.bgColor-Air-Force-Blue.mat-checkbox.mat-checkbox-checked > label > div{
+  background-color: #ADD8E6;
 }
-datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Absolute-Zero.mat-checkbox > label > div{
-  background-color: #0048BA;
+datatable-body-cell:nth-child(1) > div > md-checkbox.example-margin.bgColor-Absolute-Zero.mat-checkbox > label > div{
+  background-color: #00008B;
 }
-datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Absolute-Zero.mat-checkbox.mat-checkbox-checked > label > div{
-  background-color: #0048BA;
+datatable-body-cell:nth-child(1) > div > md-checkbox.example-margin.bgColor-Absolute-Zero.mat-checkbox.mat-checkbox-checked > label > div{
+  background-color: #00008B;
 }
-datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Ball-Blue.mat-checkbox > label > div{
-  background-color:#21ABCD;
+datatable-body-cell:nth-child(1) > div > md-checkbox.example-margin.bgColor-Ball-Blue.mat-checkbox > label > div{
+  background-color:#39FF14;
 }
-datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Ball-Blue.mat-checkbox.mat-checkbox-checked > label > div{
-  background-color:#21ABCD;
+datatable-body-cell:nth-child(1) > div > md-checkbox.example-margin.bgColor-Ball-Blue.mat-checkbox.mat-checkbox-checked > label > div{
+  background-color:#39FF14;
 }
-datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Battery-Charged-Blue.mat-checkbox > label > div{
-  background-color:#1DACD6;
+datatable-body-cell:nth-child(1) > div > md-checkbox.example-margin.bgColor-Battery-Charged-Blue.mat-checkbox > label > div{
+  background-color:#228B22;
 }
-datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Battery-Charged-Blue.mat-checkbox.mat-checkbox-checked > label > div{
-  background-color:#1DACD6;
+datatable-body-cell:nth-child(1) > div > md-checkbox.example-margin.bgColor-Battery-Charged-Blue.mat-checkbox.mat-checkbox-checked > label > div{
+  background-color:#228B22;
 }
-datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Bright-Green.mat-checkbox > label > div{
-  background-color:#66FF00;
+datatable-body-cell:nth-child(1) > div > md-checkbox.example-margin.bgColor-Bright-Green.mat-checkbox > label > div{
+  background-color:#FFFF00;
 }
-datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Bright-Green.mat-checkbox.mat-checkbox-checked > label > div{
-  background-color:#66FF00;
+datatable-body-cell:nth-child(1) > div > md-checkbox.example-margin.bgColor-Bright-Green.mat-checkbox.mat-checkbox-checked > label > div{
+  background-color:#FFFF00;
 }
-datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Bright-Yellow.mat-checkbox > label > div{
-  background-color:#FFAA1D;
+datatable-body-cell:nth-child(1) > div > md-checkbox.example-margin.bgColor-Bright-Yellow.mat-checkbox > label > div{
+  background-color:#FFA500;
 }
-datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Bright-Yellow.mat-checkbox.mat-checkbox-checked > label > div{
-  background-color:#FFAA1D;
+datatable-body-cell:nth-child(1) > div > md-checkbox.example-margin.bgColor-Bright-Yellow.mat-checkbox.mat-checkbox-checked > label > div{
+  background-color:#FFA500;
 }
-datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Cedar-Chest.mat-checkbox > label > div{
-  background-color:#ED9121;
+datatable-body-cell:nth-child(1) > div > md-checkbox.example-margin.bgColor-Cedar-Chest.mat-checkbox > label > div{
+  background-color:#FF0000;
 }
-datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Cedar-Chest.mat-checkbox.mat-checkbox-checked > label > div{
-  background-color:#ED9121;
+datatable-body-cell:nth-child(1) > div > md-checkbox.example-margin.bgColor-Cedar-Chest.mat-checkbox.mat-checkbox-checked > label > div{
+  background-color:#FF0000;
 }
-datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Carnelian.mat-checkbox > label > div{
-  background-color:#B31B1B;
+datatable-body-cell:nth-child(1) > div > md-checkbox.example-margin.bgColor-Carnelian.mat-checkbox > label > div{
+  background-color:#FF69B4;
 }
-datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Carnelian.mat-checkbox.mat-checkbox-checked > label > div{
-  background-color:#B31B1B;
+datatable-body-cell:nth-child(1) > div > md-checkbox.example-margin.bgColor-Carnelian.mat-checkbox.mat-checkbox-checked > label > div{
+  background-color:#FF69B4;
 }
-datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Carmine-Red.mat-checkbox > label > div{
-  background-color:#FF0038;
+datatable-body-cell:nth-child(1) > div > md-checkbox.example-margin.bgColor-Carmine-Red.mat-checkbox > label > div{
+  background-color:#000000;
 }
-datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Carmine-Red.mat-checkbox.mat-checkbox-checked > label > div{
-  background-color:#FF0038;
+datatable-body-cell:nth-child(1) > div > md-checkbox.example-margin.bgColor-Carmine-Red.mat-checkbox.mat-checkbox-checked > label > div{
+  background-color:#000000;
 }
-datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Dim-Gray.mat-checkbox > label > div{
-  background-color:#696969;
+datatable-body-cell:nth-child(1) > div > md-checkbox.example-margin.bgColor-Dim-Gray.mat-checkbox > label > div{
+  background-color:#808080;
   border-color: #696969;
 }
-datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Dim-Gray.mat-checkbox.mat-checkbox-checked > label > div{
-  background-color:#696969;
+datatable-body-cell:nth-child(1) > div > md-checkbox.example-margin.bgColor-Dim-Gray.mat-checkbox.mat-checkbox-checked > label > div{
+  background-color:#808080;
 }
 .bgColor-Air-Force-Blue.mat-checkbox-disabled.mat-checkbox-checked .mat-checkbox-background, .mat-checkbox-disabled.mat-checkbox-indeterminate .mat-checkbox-background{
   background-color: #00308F;
@@ -2265,4 +2371,437 @@ datatable-body-cell:nth-child(5) > div > md-checkbox.example-margin.bgColor-Dim-
 }
 .bgColor-Dim-Gray.mat-checkbox-disabled.mat-checkbox-checked .mat-checkbox-background, .mat-checkbox-disabled.mat-checkbox-indeterminate .mat-checkbox-background{
   background-color: #696969;
+}
+
+/* Transparent Overlay */
+.overlay {
+  content: '';
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999999;
+  width: 100%;
+  height: 100%;
+    background: radial-gradient(rgba(20, 20, 20,.8), rgba(0, 0, 0, .8));
+
+  background: -webkit-radial-gradient(rgba(20, 20, 20,.8), rgba(0, 0, 0,.8));
+}
+
+.loaderImage {
+    display: block;
+    position: relative;
+    left: 47%;
+    top: 43%;
+    width: 100x;
+    height: 100px;
+    /*border-radius: 3em;
+    background: #9a95f1;*/
+}
+.loaderImage img {
+   display: block;
+   margin: 0px;
+   padding: 0px;
+   width: 100px;
+   height: 100px;
+   -webkit-animation: rotation 1.5s infinite linear;
+   -moz-animation: rotation 1.5s infinite linear;
+   -ms-animation: rotation 1.5s infinite linear;
+   -o-animation: rotation 1.5s infinite linear;
+   animation: rotation 1.5s infinite linear;
+}
+
+@-webkit-keyframes rotation {
+		from {
+        -webkit-transform: rotate(0deg);
+        -moz-transform: rotate(0deg);
+        -ms-transform: rotate(0deg);
+        -o-transform: rotate(0deg);
+        transform: rotate(0deg);
+		}
+		to {
+				-webkit-transform: rotate(359deg);
+        -moz-transform: rotate(359deg);
+        -ms-transform: rotate(359deg);
+        -o-transform: rotate(359deg);
+        transform: rotate(359deg);
+		}
+}
+
+@-moz-keyframes rotation {
+		from {
+        -webkit-transform: rotate(0deg);
+        -moz-transform: rotate(0deg);
+        -ms-transform: rotate(0deg);
+        -o-transform: rotate(0deg);
+        transform: rotate(0deg);
+		}
+		to {
+				-webkit-transform: rotate(359deg);
+        -moz-transform: rotate(359deg);
+        -ms-transform: rotate(359deg);
+        -o-transform: rotate(359deg);
+        transform: rotate(359deg);
+		}
+}
+
+@-o-keyframes rotation {
+		from {
+        -webkit-transform: rotate(0deg);
+        -moz-transform: rotate(0deg);
+        -ms-transform: rotate(0deg);
+        -o-transform: rotate(0deg);
+        transform: rotate(0deg);
+		}
+		to {
+				-webkit-transform: rotate(359deg);
+        -moz-transform: rotate(359deg);
+        -ms-transform: rotate(359deg);
+        -o-transform: rotate(359deg);
+        transform: rotate(359deg);
+		}
+}
+
+@keyframes rotation {
+		from {
+        -webkit-transform: rotate(0deg);
+        -moz-transform: rotate(0deg);
+        -ms-transform: rotate(0deg);
+        -o-transform: rotate(0deg);
+        transform: rotate(0deg);
+		}
+		to {
+				-webkit-transform: rotate(359deg);
+        -moz-transform: rotate(359deg);
+        -ms-transform: rotate(359deg);
+        -o-transform: rotate(359deg);
+        transform: rotate(359deg);
+		}
+}
+
+
+/* Animation */
+
+@-webkit-keyframes spinner {
+  0% {
+    -webkit-transform: rotate(0deg);
+    -moz-transform: rotate(0deg);
+    -ms-transform: rotate(0deg);
+    -o-transform: rotate(0deg);
+    transform: rotate(0deg);
+  }
+  100% {
+    -webkit-transform: rotate(360deg);
+    -moz-transform: rotate(360deg);
+    -ms-transform: rotate(360deg);
+    -o-transform: rotate(360deg);
+    transform: rotate(360deg);
+  }
+}
+@-moz-keyframes spinner {
+  0% {
+    -webkit-transform: rotate(0deg);
+    -moz-transform: rotate(0deg);
+    -ms-transform: rotate(0deg);
+    -o-transform: rotate(0deg);
+    transform: rotate(0deg);
+  }
+  100% {
+    -webkit-transform: rotate(360deg);
+    -moz-transform: rotate(360deg);
+    -ms-transform: rotate(360deg);
+    -o-transform: rotate(360deg);
+    transform: rotate(360deg);
+  }
+}
+@-o-keyframes spinner {
+  0% {
+    -webkit-transform: rotate(0deg);
+    -moz-transform: rotate(0deg);
+    -ms-transform: rotate(0deg);
+    -o-transform: rotate(0deg);
+    transform: rotate(0deg);
+  }
+  100% {
+    -webkit-transform: rotate(360deg);
+    -moz-transform: rotate(360deg);
+    -ms-transform: rotate(360deg);
+    -o-transform: rotate(360deg);
+    transform: rotate(360deg);
+  }
+}
+@keyframes spinner {
+  0% {
+    -webkit-transform: rotate(0deg);
+    -moz-transform: rotate(0deg);
+    -ms-transform: rotate(0deg);
+    -o-transform: rotate(0deg);
+    transform: rotate(0deg);
+  }
+  100% {
+    -webkit-transform: rotate(360deg);
+    -moz-transform: rotate(360deg);
+    -ms-transform: rotate(360deg);
+    -o-transform: rotate(360deg);
+    transform: rotate(360deg);
+  }
+}
+.ouro {
+  position: relative;
+  display: inline-block;
+  height: 46px;
+  width: 46px;
+  margin: 1em;
+  border-radius: 50%;
+  background: none repeat scroll 0 0 #dddddd;
+  overflow: hidden;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1) inset, 0 0 25px rgba(0, 0, 255, 0.075);
+}
+
+.ouro:after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  display: block;
+  height: 28px;
+  width: 28px;
+  background: none repeat scroll 0 0 #f2f2f2;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+.ouro > span {
+  position: absolute;
+  height: 100%;
+  width: 50%;
+  overflow: hidden;
+}
+.left {
+  left: 0;
+}
+.right {
+  left: 50%;
+}
+
+.anim {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: none repeat scroll 0 0 #508ec3;
+  opacity: 0.8;
+  -webkit-animation: ui-spinner-rotate-left 3s infinite;
+  animation: ui-spinner-rotate-left 3s infinite;
+  -webkit-transform-origin: 0 50% 0;
+  transform-origin: 0 50% 0;
+}
+.left .anim {
+  border-bottom-left-radius: 0;
+  border-top-left-radius: 0;
+}
+.right .anim {
+  border-bottom-right-radius: 0;
+  border-top-right-radius: 0;
+  left: -100%;
+  -webkit-transform-origin: 100% 50% 0;
+  transform-origin: 100% 50% 0;
+}
+
+/* v2 */
+.ouro2 .anim {
+  -webkit-animation-delay: 0;
+  animation-delay: 0;
+}
+.ouro2 .right .anim {
+  -webkit-animation-delay: 1.5s;
+  animation-delay: 1.5s;
+}
+
+/* v3 */
+.ouro3 .anim {
+  -webkit-animation-delay: 0s;
+  -webkit-animation-duration: 3s;
+  -webkit-animation-timing-function: linear;
+  animation-delay: 0s;
+  animation-duration: 3s;
+  animation-timing-function: linear;
+  background: none repeat scroll 0 0 #9999ff !important;
+}
+.ouro3 .right .anim {
+  -webkit-animation-name: ui-spinner-rotate-right;
+  -webkit-animation-delay: 0;
+  -webkit-animation-delay: 1.5s;
+  animation-name: ui-spinner-rotate-right;
+  animation-delay: 0;
+  animation-delay: 1.5s;
+}
+
+/* round variation */
+.round .ouro:after {
+  display: none;
+}
+
+/* double variation */
+.double .ouro:after {
+  height: 13px;
+  width: 13px;
+  left: 7px;
+  top: 7px;
+  border: 10px solid #ddd;
+  background: transparent;
+  box-shadow: none;
+}
+
+@keyframes ui-spinner-rotate-right {
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(180deg);
+  }
+  50% {
+    transform: rotate(180deg);
+  }
+  75% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ui-spinner-rotate-left {
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(180deg);
+  }
+  75% {
+    transform: rotate(180deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@-webkit-keyframes ui-spinner-rotate-right {
+  0% {
+    -webkit-transform: rotate(0deg);
+  }
+  25% {
+    -webkit-transform: rotate(180deg);
+  }
+  50% {
+    -webkit-transform: rotate(180deg);
+  }
+  75% {
+    -webkit-transform: rotate(360deg);
+  }
+  100% {
+    -webkit-transform: rotate(360deg);
+  }
+}
+@-webkit-keyframes ui-spinner-rotate-left {
+  0% {
+    -webkit-transform: rotate(0deg);
+  }
+  25% {
+    -webkit-transform: rotate(0deg);
+  }
+  50% {
+    -webkit-transform: rotate(180deg);
+  }
+  75% {
+    -webkit-transform: rotate(180deg);
+  }
+  100% {
+    -webkit-transform: rotate(360deg);
+  }
+}
+.bgColor-Air-Force-Blue{
+  .mat-checkbox-inner-container{
+    background-color: #ADD8E6 !important;
+  
+  }
+}
+.bgColor-Absolute-Zero{
+  .mat-checkbox-inner-container{
+    background-color: #00008B !important;
+  
+  }
+}
+.bgColor-Ball-Blue{
+  .mat-checkbox-inner-container{
+    background-color: #39FF14 !important;
+  
+  }
+}
+.bgColor-Battery-Charged-Blue{
+  .mat-checkbox-inner-container{
+    background-color: #228B22 !important;
+  
+  }
+}
+.bgColor-Bright-Green{
+  .mat-checkbox-inner-container{
+    background-color: #FFFF00 !important;
+  
+  }
+}
+.bgColor-Bright-Yellow{
+  .mat-checkbox-inner-container{
+    background-color: #FFA500 !important;
+  
+  }
+}
+.bgColor-Cedar-Chest{
+  .mat-checkbox-inner-container{
+    background-color: #FF0000 !important;
+  
+  }
+}
+.bgColor-Carnelian{
+  .mat-checkbox-inner-container{
+    background-color: #FF69B4 !important;
+  
+  }
+}
+.bgColor-Carmine-Red{
+  .mat-checkbox-inner-container{
+    background-color: #000000 !important;
+  
+  }
+}
+.bgColor-Dim-Gray{
+  .mat-checkbox-inner-container{
+    background-color: #808080 !important;
+  
+  }
+}
+
+.eventBorder {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.hide {
+  visibility: hidden
+}
+
+// Style md-slide-toggle
+.mat-slide-toggle.mat-checked:not(.mat-disabled) .mat-slide-toggle-thumb {
+    background-color: #9999ff  !important;
+}
+
+.mat-slide-toggle.mat-checked:not(.mat-disabled) .mat-slide-toggle-bar {
+    background-color: #c9caffeb !important;
+}
+
+textarea {
+  resize: none; 
 }

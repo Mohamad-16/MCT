@@ -1,13 +1,14 @@
-<div class="exportDialougeContainer">
+<div class="exportDialougeContainer" style="overflow: hidden;">
     <div class="row mlr0 dialouge-header">
         <div class="col-md-12 ptb10">
             <span class="dialouge-title font-w-500">
-            Export</span>
+                Export</span>
             <span class="pull-right miconcloseX closeX pos-rel top5 cursorPt" (click)="closeModel()"></span>
         </div>
     </div>
     <div class="row mlr0 tab-container ">
-        <md-tab-group (selectChange)="onExprtTabChange()" [(selectedIndex)]="selectedTabIndx" *ngIf="menu != 'team'">
+        <md-tab-group (selectChange)="onExprtTabChange()" [(selectedIndex)]="selectedTabIndx"
+            *ngIf="menu != 'team' && menu != 'attendance' && menu != 'staff' && menu != 'athlet' && menu != 'allergy'">
             <md-tab>
                 <ng-template md-tab-label *ngIf="menu == 'staff'">
                     Staff Details
@@ -15,26 +16,32 @@
                 <ng-template md-tab-label *ngIf="menu == 'athlet'">
                     Athlete Details
                 </ng-template>
+                <ng-template md-tab-label *ngIf="menu == 'allergy'">
+                    Allergies / Conditions / Past Injuries
+                </ng-template>
                 <div class="row pl48 pt75">
-                    <div class="col-md-3  downloadOptions" (click)="selectedOption = 1" [ngClass]="selectedOption == 1 ? 'active' : ''">
+                    <div class="col-md-3  downloadOptions" (click)="selectedOption = 1"
+                        [ngClass]="selectedOption == 1 ? 'active' : ''">
                         <span>
                             <i class="fa fa-file-pdf-o font-35" aria-hidden="true"></i>
                         </span>
-                            <span class="font-15 mt20">  PDF</span>
+                        <span class="font-15 mt20 text-center"> PDF</span>
                     </div>
-                    <div class="col-md-3 col-md-offset-1 downloadOptions" (click)="selectedOption = 2" [ngClass]="selectedOption == 2 ? 'active' : ''">
+                    <div class="col-md-3 col-md-offset-1 downloadOptions" (click)="selectedOption = 2"
+                        [ngClass]="selectedOption == 2 ? 'active' : ''">
                         <span>
                             <i class="fa fa-file-excel-o font-35" aria-hidden="true"></i>
                         </span>
-                        <span class="font-15 mt20"> Ms Excel</span>
+                        <span class="font-15 mt20 text-center"> MS Excel (.xls)</span>
 
                     </div>
-                    <div class="col-md-3 col-md-offset-1 downloadOptions " (click)="selectedOption = 3" [ngClass]="selectedOption == 3 ? 'active' : ''">
+                    <div class="col-md-3 col-md-offset-1 downloadOptions " (click)="selectedOption = 3"
+                        [ngClass]="selectedOption == 3 ? 'active' : ''">
                         <span>
                             <i class="fa fa-line-chart font-35" aria-hidden="true"></i>
                         </span>
-                        <span class="font-15 mt20">
-                            Numbers
+                        <span class="font-15 mt20 text-center">
+                            Numbers & MS Excel (.csv)
                         </span>
                     </div>
                 </div>
@@ -45,8 +52,10 @@
                 </ng-template>
                 <div class="row mlr0 checkBoxs">
                     <div class="col-md-12 pad15">
-                        <md-radio-group name="more_options" class="example-radio-group" [(ngModel)]="selectedForm"  fxLayout="column">
-                            <md-radio-button class="example-radio-button" *ngFor="let season of downloadOption" name="more_options" [value]="season.value">
+                        <md-radio-group name="more_options" class="example-radio-group" [(ngModel)]="selectedForm"
+                            fxLayout="column">
+                            <md-radio-button class="example-radio-button" *ngFor="let season of downloadOption"
+                                name="more_options" [value]="season.value">
                                 {{season.label}}
                             </md-radio-button>
 
@@ -61,27 +70,31 @@
                 <button class="btn-myCheer-cancel ptb5 plr25 pull-right mr15" (click)="closeModel()">Cancel</button>
             </div>
         </div>
-        <div class="row pl40 pt75" *ngIf="menu == 'team'">
-            <div class="col-md-3  downloadOptions" (click)="selectedOption = 1" [ngClass]="selectedOption == 1 ? 'active' : ''">
-                        <span>
-                            <i class="fa fa-file-pdf-o font-35" aria-hidden="true"></i>
-                        </span>
-                <span class="font-15 mt20">  PDF</span>
+        <div class="row pl40 pt75"
+            *ngIf="menu == 'team' || menu == 'attendance' || menu == 'staff' ||  menu == 'athlet' ||  menu == 'allergy'">
+            <div class="col-md-3  downloadOptions" (click)="selectedOption = 1"
+                [ngClass]="selectedOption == 1 ? 'active' : ''">
+                <span>
+                    <i class="fa fa-file-pdf-o font-35" aria-hidden="true"></i>
+                </span>
+                <span class="font-15 mt20 text-center"> PDF</span>
             </div>
-            <div class="col-md-3 col-md-offset-1 downloadOptions" (click)="selectedOption = 2" [ngClass]="selectedOption == 2 ? 'active' : ''">
-                        <span>
-                            <i class="fa fa-file-excel-o font-35" aria-hidden="true"></i>
-                        </span>
-                <span class="font-15 mt20"> Ms Excel</span>
+            <div class="col-md-3 col-md-offset-1 downloadOptions" (click)="selectedOption = 2"
+                [ngClass]="selectedOption == 2 ? 'active' : ''">
+                <span>
+                    <i class="fa fa-file-excel-o font-35" aria-hidden="true"></i>
+                </span>
+                <span class="font-15 mt20 text-center"> MS Excel (.xls)</span>
 
             </div>
-            <div class="col-md-3 col-md-offset-1 downloadOptions " (click)="selectedOption = 3" [ngClass]="selectedOption == 3 ? 'active' : ''">
-                        <span>
-                            <i class="fa fa-line-chart font-35" aria-hidden="true"></i>
-                        </span>
-                <span class="font-15 mt20">
-                            Numbers
-                        </span>
+            <div class="col-md-3 col-md-offset-1 downloadOptions " (click)="selectedOption = 3"
+                [ngClass]="selectedOption == 3 ? 'active' : ''">
+                <span>
+                    <i class="fa fa-line-chart font-35" aria-hidden="true"></i>
+                </span>
+                <span class="font-15 mt20 text-center">
+                    Numbers & MS Excel (.csv)
+                </span>
             </div>
         </div>
         <div class="row mlr0 model-footer-custom">

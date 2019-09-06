@@ -1,5 +1,5 @@
 :host/deep/ .btns-gr{
-  border-top:1px solid #dddddd !important;
+  //border-top:1px solid #dddddd !important;
   padding:5px !important;
 }
 
@@ -8,10 +8,19 @@
 }
 .accrodion-b{
   height: 339px;
-  overflow: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 .accrodion-a{
   border: 1px solid #fff;
   padding: 5px;
   border-radius: 3px
+}
+
+.border-btm {
+  border-bottom:1px solid #dddddd !important;
+}
+
+.floatLeft {
+  float : left;
 }

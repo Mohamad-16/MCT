@@ -2,14 +2,17 @@
     <div class="row mlr0 dialouge-header">
         <div class="col-md-12 ptb10">
             <span class="dialouge-title font-w-500 lineH-2p5">
-            New Poll</span>
+                New Poll</span>
             <ul class="pull-right li-inline pr15 mb0">
                 <li>
-                    <button class="btn-myCheer-cancel ptb5 plr25 pull-right mr15" (click)="closeModel()">Cancel</button>
+                    <button class="btn-myCheer-cancel ptb5 plr25 pull-right mr15 btn-dia-cancel"
+                        (click)="closeModel()">Cancel</button>
                 </li>
                 <li>
-                    <button class="btn-myCheer-save ptb5 plr25 pull-right" (click)="changeStepper(2)" *ngIf="activeStepper == 1">Next Step</button>
-                    <button class="btn-myCheer-save ptb5 plr25 pull-right" (click)="savePoll()" *ngIf="activeStepper == 2">Post Poll</button>
+                    <button class="btn-myCheer-save ptb5 plr25 pull-right btn-dia-save" (click)="changeStepper(2)"
+                        *ngIf="activeStepper == 1">Next Step</button>
+                    <button class="btn-myCheer-save ptb5 plr25 pull-right btn-dia-save" (click)="savePoll()"
+                        *ngIf="activeStepper == 2">Post Poll</button>
                 </li>
             </ul>
         </div>
@@ -22,15 +25,19 @@
         </div>-->
         <div class="col-md-12 mtb10 newPoll-setpper height40px">
             <div class="pos-absolute left-250 width200px">
-                <div class="brdr-rds-50 dis-inline-blk wizardLine1 pos-rel parent-circle cursorPt" [ngClass]="activeStepper == 1 ? 'active' : ''" (click)="changeStepper(1)" >
+                <div class="brdr-rds-50 dis-inline-blk wizardLine1 pos-rel parent-circle cursorPt"
+                    [ngClass]="activeStepper == 1 ? 'active' : ''" (click)="changeStepper(1)">
                     <div class="mycircle"></div>
                 </div>
-                <div class="brdr-rds-50 dis-inline-blk pos-rel left-100 parent-circle cursorPt" [ngClass]="activeStepper == 2 ? 'active' : ''" (click)="changeStepper(2)">
+                <div class="brdr-rds-50 dis-inline-blk pos-rel left-100 parent-circle cursorPt"
+                    [ngClass]="activeStepper == 2 ? 'active' : ''" (click)="changeStepper(2)">
                     <div class="mycircle"></div>
                 </div>
                 <div class="pos-rel">
-                    <div class="dis-inline-blk step1 pos-absolute font-13" [ngClass]="activeStepper == 1 ? 'clr-00-Opct1' : 'clr-00-Opcty4'">STEP 1</div>
-                    <div class="dis-inline-blk step2 pos-absolute font-13" [ngClass]="activeStepper == 2 ? 'clr-00-Opct1' : 'clr-00-Opcty4'">STEP 2</div>
+                    <div class="dis-inline-blk step1 pos-absolute font-13"
+                        [ngClass]="activeStepper == 1 ? 'clr-00-Opct1' : 'clr-00-Opcty4'">STEP 1</div>
+                    <div class="dis-inline-blk step2 pos-absolute font-13"
+                        [ngClass]="activeStepper == 2 ? 'clr-00-Opct1' : 'clr-00-Opcty4'">STEP 2</div>
                 </div>
             </div>
 
@@ -49,7 +56,8 @@
                             <div class="form-group">
                                 <label> What is your Question?</label>
                                 <input type="text" class="form-control" [(ngModel)]="polldata.question">
-                                <span class="text-danger" *ngIf="errorMap.get('question')!=null">{{errorMap.get('question')}}</span>
+                                <span class="text-danger"
+                                    *ngIf="errorMap.get('question')!=null">{{errorMap.get('question')}}</span>
                             </div>
                         </div>
                     </div>
@@ -59,7 +67,8 @@
                                 <div class="col-md-12">
                                     <div class="form-group">
                                         <label class="width100">Answer Choice {{i+1}}
-                                            <span class="pull-right pr15 cursorPt"  (click)="removeOption(i)" *ngIf="opList.removable"> X </span>
+                                            <span class="pull-right pr15 cursorPt" (click)="removeOption(i)"
+                                                *ngIf="opList.removable"> X </span>
                                         </label>
                                         <input type="text" class="form-control" [(ngModel)]="opList.name">
                                         <!--<span class="text-danger" *ngIf="errorMap.get('er_optons'+i)!=null">{{errorMap.get('er_optons'+i)}}</span>-->
@@ -74,7 +83,7 @@
                         </div>
                         <div class="col-md-12 brdr-btm-black-1">
                             <p class="font-14 clr-primary cursorPt" (click)="addMoreOption()">+ New Answer Choice</p>
-                           <!-- <div class="brdr-top-ccc-1 write-new plr0 bg-e8e4ff">
+                            <!-- <div class="brdr-top-ccc-1 write-new plr0 bg-e8e4ff">
                                 <p class="font-13 clr-blck-opcty6 mtb0 plr5 dis-inline-blk bg-f1efff ptb10 cursorPt" (click)="addMoreOption()">+ New Answer Choice</p>
                             </div>-->
                         </div>
@@ -82,11 +91,14 @@
                     <div class="row">
                         <div class="col-md-12 mt15">
                             <p class="">Response Type</p>
-                            <md-radio-group  name="more_options" class="example-radio-group" [(ngModel)]="polldata.responseType"  fxLayout="row">
-                                <md-radio-button class="example-radio-button dis-inline-blk" name="more_options" value="1">
+                            <md-radio-group name="more_options" class="example-radio-group"
+                                [(ngModel)]="polldata.responseType" fxLayout="row">
+                                <md-radio-button class="example-radio-button dis-inline-blk" name="more_options"
+                                    value="1">
                                     Single Response
                                 </md-radio-button>
-                                <md-radio-button class="example-radio-button dis-inline-blk" name="more_options" value="2">
+                                <md-radio-button class="example-radio-button dis-inline-blk" name="more_options"
+                                    value="2">
                                     Multiple Response
                                 </md-radio-button>
                             </md-radio-group>
@@ -107,50 +119,67 @@
                             <div class="datepicker-component dis-inline-blk">
                                 <p class="label-datepicker font-13 dis-inline-blk min-width45px">From</p>
                                 <div class="dtePickAndIcon dis-inline">
-                                    <material-datepicker [(date)]="pollStartDate"  [placeholder] = "''"></material-datepicker>
+                                    <material-datepicker [(date)]="pollStartDate" [placeholder]="''"
+                                        [accentColor]="'#9999ff'" [dateFormat]="'DD-MM-YYYY'">
+                                    </material-datepicker>
                                 </div>
                             </div>
                             <div class="dis-inline-blk custom-form-style pl15">
-                                <input type="number" class="form-control" min="0" max="23" [(ngModel)]="pollStartHour">
+                                <!-- <input type="number" class="form-control" min="0" max="23" [(ngModel)]="pollStartHour">
+                                <button >Time</button> -->
+                                <input (click)="open(pollStartHour)" type="time" value="{{pollStartHour}}" />
+
                             </div>
-                            <div class="dis-inline-blk">
+                            <!-- <div class="dis-inline-blk">
                                 :
                             </div>
                             <div class="dis-inline-blk custom-form-style">
                                 <input type="number" class="form-control" min="0" max="59" [(ngModel)]="pollStartMin">
-                            </div>
+                            </div> -->
                         </div>
                         <div class="col-md-12 mtb5">
                             <div class=" datepicker-component dis-inline-blk">
                                 <p class="label-datepicker font-13 dis-inline-blk min-width45px">To</p>
                                 <div class="dtePickAndIcon dis-inline">
-                                    <material-datepicker [(date)]="pollEndDate" [placeholder] = "''"></material-datepicker>
+                                    <material-datepicker [(date)]="pollEndDate" [placeholder]="''"
+                                        [accentColor]="'#9999ff'" [dateFormat]="'DD-MM-YYYY'">
+                                    </material-datepicker>
                                 </div>
                             </div>
                             <div class="dis-inline-blk custom-form-style pl15">
-                                <input type="number" class="form-control" min="0" max="23" [(ngModel)]="pollEndHour">
+                                <!-- <input type="number" class="form-control" min="0" max="23" [(ngModel)]="pollEndHour"> -->
+                                <input (click)="openend(pollEndHour)" type="time" atp-time-picker
+                                    value="{{pollEndHour}}" />
+
                             </div>
-                            <div class="dis-inline-blk">
+                            <!-- <div class="dis-inline-blk">
                                 :
                             </div>
                             <div class="dis-inline-blk custom-form-style">
                                 <input type="number" class="form-control" min="0" max="59" [(ngModel)]="pollEndMin">
-                            </div>
+                            </div> -->
                         </div>
                         <div class="col-md-12 mtb5">
-                            <p class="text-danger" *ngIf="errorMap.get('startDate')!=null">*{{errorMap.get('startDate')}}</p>
-                            <p class="text-danger" *ngIf="errorMap.get('endDate')!=null"> *{{errorMap.get('endDate')}}</p>
-                            <p class="text-danger" *ngIf="errorMap.get('sameTime')!=null">*{{errorMap.get('sameTime')}}</p>
+                            <p class="text-danger" *ngIf="errorMap.get('startDate')!=null">
+                                *{{errorMap.get('startDate')}}</p>
+                            <p class="text-danger" *ngIf="errorMap.get('endDate')!=null"> *{{errorMap.get('endDate')}}
+                            </p>
+                            <p class="text-danger" *ngIf="errorMap.get('sameTime')!=null">*{{errorMap.get('sameTime')}}
+                            </p>
+                            <p class="text-danger" *ngIf="errorMap.get('otherError')!=null">
+                                *{{errorMap.get('otherError')}}
+                            </p>
                         </div>
                     </div>
                     <div class="row mb15">
                         <div class="col-md-12">
                             <div class="form-group custom-form-style">
                                 <label>Post it to</label>
-                                <select class="form-control width30-pcnt" [(ngModel)]="polldata.pollOn" (change)="onChnageFeedOn()">
-                                    <option value="team">Teams</option>
-                                    <option value="coach">Staff</option>
-                                    <option value="club">Club</option>
+                                <select class="form-control width30-pcnt" [(ngModel)]="polldata.pollOn"
+                                    (change)="onChnageFeedOn()">
+                                    <option value="teams">Teams</option>
+                                    <option value="staff">Staff</option>
+                                    <option value="clubs">Club</option>
                                 </select>
                             </div>
                         </div>
@@ -158,19 +187,33 @@
                             <hr>
                         </div>
                         <div class="col-md-12">
-                            <p class="mtb15" *ngIf="polldata.pollOn == 'team'">Select teams</p>
-                           <!-- <p class="mtb15" *ngIf="pollOn == 'coach'">Select coaches</p>
-                            <!-- -->
-                            <p class="mtb15" *ngIf="pollOn == 'club'">Select clubs</p>
+                            <p class="mtb15" *ngIf="polldata.pollOn == 'teams'">Select teams</p>
+                            <p class="mtb15" *ngIf="polldata.pollOn == 'clubs'">Select clubs</p>
                         </div>
+                        <div class="text-center" *ngIf="this.emptyCheck && !apiLoader" style="color:red">Please select
+                            atleast one.</div>
 
                     </div>
-                    <div class="row height145px ok over-y custom_scrol brdr-btm-black-1 mb15" *ngIf="polldata.pollOn != 'coach'">
-                        <!-- {{locationListArr|json}}-->
-                        <div class="col-md-4 mb5" *ngFor="let list of listArr" mdTooltip="{{list.name}}" [mdTooltipPosition]="'above'">
-                            <md-checkbox mdRipple="false" [(ngModel)]="list.status" [disableRipple]="true" >{{list.name}}</md-checkbox>
+                    <div class="row height145px ok over-y custom_scrol brdr-btm-black-1 mb15"
+                        *ngIf="polldata.pollOn != 'staff'">
+                        <div *ngIf="!apiLoader && polldata.pollOn !='staff'">
+                            <div class="col-md-4 mb5" *ngFor="let list of listArr" mdTooltip="{{list.name}}"
+                                [mdTooltipPosition]="'above'">
+                                <md-checkbox mdRipple="false" [(ngModel)]="list.status" [disableRipple]="true">
+                                    {{list.name}}</md-checkbox>
+                            </div>
                         </div>
-                        <div class="text-center" *ngIf="listArr.length == 0">No records found.</div>
+
+                        <div class="text-center" *ngIf="listArr.length == 0 && !apiLoader && pollOn != ''">No records
+                            found.</div>
+                        <div class="text-center" *ngIf="apiLoader">
+                            <p class="circle">
+                                <span class="ouro ouro3">
+                                    <span class="left"><span class="anim"></span></span>
+                                    <span class="right"><span class="anim"></span></span>
+                                </span>
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>

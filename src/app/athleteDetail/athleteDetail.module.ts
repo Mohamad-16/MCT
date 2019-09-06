@@ -10,13 +10,16 @@ import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { DatepickerModule } from 'angular2-material-datepicker';
 import {CoreModule} from "../core.module";
 import { Ng2AutoCompleteModule } from 'ng2-auto-complete';
+import { NgxMyDatePickerModule } from 'ngx-mydatepicker';
+import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 @NgModule({
     imports : [
         RouterModule.forChild(AthleteDetailRoutes),
         FormsModule,
         MdInputModule , MdIconModule, MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule, MdMenuModule ,MdSelectModule , MdTabsModule
         ,CommonModule , NgxDatatableModule , DatepickerModule , MdDialogModule , MdRadioModule , MdTooltipModule , MdCheckboxModule, MdSnackBarModule ,
-        Ng2AutoCompleteModule ,CoreModule
+        Ng2AutoCompleteModule ,CoreModule,NgxMyDatePickerModule.forRoot(),
+        BsDatepickerModule.forRoot()
     ],
     declarations: [ AthleteDetailComponent],
     entryComponents: [],

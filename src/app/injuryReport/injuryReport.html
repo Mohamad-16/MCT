@@ -1,35 +1,43 @@
 <div class="myChreesTribContainer">
-
+    <div class="row mlr0 table-container" *ngIf="!data">
+        <div class="overlay">
+            <div class="loaderImage"><img src="../../assets/images/star.png" /></div>
+        </div>
+    </div>
     <div class="row mlr15 mt15">
         <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3 " (click)="backFun()">Back</button>
     </div>
 
-    <div class="row mlr15 mtb15" >
+    <div class="row mlr15 mtb15" *ngIf="data">
         <div class="col-md-10 athletedetailContainerr box-shadow-details">
-            <div class="row bg-header-detail brdr-btm-black-1 ptb15 brdr-rds-top-10" >
+            <div class="row bg-header-detail brdr-btm-black-1 ptb15 brdr-rds-top-10">
                 <div class="col-md-6 athlete-label font-w-500 font-15 clr-blck-opcty7 font-color-ffffff">
-                    Injury Report # IR4560
+                    Injury Report
                 </div>
                 <div class="col-md-6">
                     <ul class="pull-right pr15 mb0">
-                        <li class="dis-inline-blk pr15"><button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3 border-ffffff">Print</button></li>
-                        <li class="dis-inline-blk"><button class="btn-gen font-13 plr40 ptb3 btn-basic plr40 ptb3 btn-noclr bg-btn-ffffff">Close</button></li>
+                        <li class="dis-inline-blk pr15"><button
+                                class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3 border-ffffff"
+                                (click)="printReport('printReport')">Print</button></li>
+                        <!-- <li class="dis-inline-blk"><button
+                                class="btn-gen font-13 plr40 ptb3 btn-basic plr40 ptb3 btn-noclr bg-btn-ffffff">Close</button>
+                        </li> -->
                     </ul>
                 </div>
             </div>
-            <div class="row body-container bg-fff">
+            <div class="row body-container bg-fff" id="printReport">
                 <div class="col-md-12 brdr-btm-ccc-1 ptb10">
                     <div class="row">
                         <div class="col-xs-3">
                             <div class="form-group">
                                 <label>First Name</label>
-                                <input type="text" [(ngModel)]="data.fname"  class="form-control dark_input" />
+                                <input type="text" [(ngModel)]="data.fname" class="form-control dark_input" />
                             </div>
                         </div>
                         <div class="col-xs-3">
                             <div class="form-group">
                                 <label>Last Name</label>
-                                <input type="text"  [(ngModel)]="data.lanme" class="form-control dark_input" />
+                                <input type="text" [(ngModel)]="data.lname" class="form-control dark_input" />
                             </div>
                         </div>
                         <div class="col-xs-3">
@@ -37,10 +45,11 @@
                                 <div class="col-md-6">
                                     <div class="form-group mb0">
                                         <label></label>
-                                        <p class="link-viewProfile cursorPt">View Profile</p>
+                                        <p class="link-viewProfile cursorPt" (click)="viewAthleteProfile()">View Profile
+                                        </p>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
+                                <!-- <div class="col-md-6">
                                     <div class="form-group">
                                         <label class="cus-label">Athlete / Coach</label>
                                         <select class="form-control">
@@ -48,18 +57,19 @@
                                             <option>Coach</option>
                                         </select>
                                     </div>
-                                </div>
+                                </div> -->
                             </div>
 
                         </div>
                         <div class="col-xs-3">
-                                <div class="form-group datepicker-component">
-                                    <label class="dis-blocklabel-datepicker pull-lef">Date of Injury</label>
-                                    <div class="dtePickAndIcon">
-                                        <material-datepicker [dateFormat]="'MM-DD-YYYY'" [(date)]="data.dob" (onSelect)="calculateAge()" [placeholder] = "''" ></material-datepicker>
-                                        <span class="miconcalender1 datePickerIcon rit-100"></span>
-                                    </div>
+                            <div class="form-group datepicker-component">
+                                <label class="dis-blocklabel-datepicker pull-lef">Date of Injury</label>
+                                <div class="dtePickAndIcon">
+                                    <material-datepicker [dateFormat]="'DD-MM-YYYY'" [(date)]="data.doi"
+                                        [accentColor]="'#9999ff'" [placeholder]="''"></material-datepicker>
+                                    <!-- <span class="miconcalender1 datePickerIcon rit-100"></span> -->
                                 </div>
+                            </div>
                         </div>
                     </div>
                     <div class="row">
@@ -67,8 +77,8 @@
                             <div class="form-group">
                                 <label>Sex</label>
                                 <select class="form-control">
-                                    <option value="male">Male</option>
-                                    <option value="female">Female</option>
+                                    <option value="male" [selected]="data.sex=='MALE'">Male</option>
+                                    <option value="female" [selected]="data.sex=='FEMALE'">Female</option>
                                 </select>
                             </div>
                         </div>
@@ -76,15 +86,17 @@
                             <div class="form-group datepicker-component">
                                 <label class="dis-blocklabel-datepicker pull-lef">DOB</label>
                                 <div class="dtePickAndIcon">
-                                    <material-datepicker [(date)]="data.dob" [dateFormat]="'MM-DD-YYYY'" (onSelect)="calculateAge()" [placeholder] = "''" ></material-datepicker>
-                                    <span class="miconcalender1 datePickerIcon rit-100"></span>
+                                    <material-datepicker [(date)]="data.dob" [dateFormat]="'MM-DD-YYYY'"
+                                        [accentColor]="'#9999ff'" (onSelect)="calculateAge()" [placeholder]="''">
+                                    </material-datepicker>
+                                    <!-- <span class="miconcalender1 datePickerIcon rit-100"></span> -->
                                 </div>
                             </div>
                         </div>
                         <div class="col-xs-3">
                             <div class="form-group">
                                 <label>Age</label>
-                                <input type="text" [(ngModel)]="data.age"  class="form-control dark_input width50" />
+                                <input type="text" [(ngModel)]="data.age" class="form-control dark_input width50" />
                             </div>
                         </div>
                     </div>
@@ -101,90 +113,61 @@
                             </div>-->
                             <div class="media">
                                 <div class="media-left">
-                                        <img class="media-object width66px height66px brdr-rds-50" src="../../assets/cheerTribeImages/profImg2.png" >
+                                    <img *ngIf="!data.createdBy.profilePicId"
+                                        class="media-object width66px height66px brdr-rds-50"
+                                        src="http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png">
+                                    <img *ngIf="data.createdBy.profilePicId"
+                                        class="media-object width66px height66px brdr-rds-50"
+                                        src="getImageUrl(data.createdBy.profilePicId)">
                                 </div>
                                 <div class="media-body">
-                                   <!-- <h4 class="media-heading">Media heading</h4>-->
-                                    <p class="font-13 clr-blck-opcty087">Jonathan S (C4564)</p>
-                                    <p class="link-viewProfile cursorPt">View Profile</p>
+                                    <!-- <h4 class="media-heading">Media heading</h4>-->
+                                    <p class="font-13 clr-blck-opcty087">{{data.createdBy.firstName}}
+                                        {{data.createdBy.lastName}}</p>
+                                    <!-- <p class="link-viewProfile cursorPt">View Profile</p> -->
                                 </div>
                             </div>
                         </div>
-                        <div class="col-xs-3">
+                        <!-- <div class="col-xs-3">
                             <div class="form-group">
                                 <label>AASCF Membership Number</label>
-                                <input type="text" [(ngModel)]="data.membershipNumber"  class="form-control dark_input " />
+                                <input type="text" [(ngModel)]="data.membershipNumber"
+                                    class="form-control dark_input " />
                             </div>
                         </div>
                         <div class="col-xs-3">
                             <div class="form-group">
                                 <label>ISAF Squad Level - Min Age</label>
-                                <input type="text" [(ngModel)]="data.minAge"   class="form-control dark_input width50" />
+                                <input type="text" [(ngModel)]="data.minAge" class="form-control dark_input width50" />
                             </div>
                         </div>
                         <div class="col-xs-3">
                             <div class="form-group">
                                 <label>ISAF Squad Level - Max Age</label>
-                                <input type="text"  [(ngModel)]="data.maxAge" class="form-control dark_input width50" />
+                                <input type="text" [(ngModel)]="data.maxAge" class="form-control dark_input width50" />
                             </div>
-                        </div>
+                        </div> -->
                     </div>
                 </div>
                 <div class="col-md-12">
-                    <div class="row bg-header-detail brdr-btm-black-1 ptb15">
+                    <div class="row bg-header-detail brdr-btm-black-1 ptb15 font-color-ffffff">
                         <p class="col-md-12 mtb0">Report Details</p>
                     </div>
                     <div class="row">
-                        <div class="col-md-12 ptb15 brdr-btm-black-1">
-                            <label class="dis-block mb0">Type of Stunt / Tumbling pass at Injury </label>
-                            <span class="my-chips">Back roll</span>
-                            <span class="my-chips">Round off</span>
-                        </div>
-                        <div class="col-md-12 ptb15 brdr-btm-black-1">
-                            <label class="dis-block mb0">Activity while Injured </label>
-                            <span class="my-chips">Dancing</span>
-                        </div>
-                        <div class="col-md-12 ptb15 brdr-btm-black-1">
-                            <label class="dis-block mb0">Position being performed at time of injuiry </label>
-                            <span class="my-chips">Tumbler</span>
-                            <span class="my-chips">Left Side Base</span>
-                        </div>
-                        <div class="col-md-12 ptb15 brdr-btm-black-1">
-                            <label class="dis-block mb0">Injury Occured During</label>
-                            <span class="my-chips">Halftime Performance</span>
-                        </div>
-                        <div class="col-md-12 ptb15 brdr-btm-black-1">
-                            <label class="dis-block mb0">Type of Ground / Floor</label>
-                            <span class="my-chips">Concrete</span>
-                        </div>
-                        <div class="col-md-12 ptb15 brdr-btm-black-1">
-                            <label class="dis-block mb0">Location while Injury occured</label>
-                            <span class="my-chips">End Zone</span>
-                        </div>
-                        <div class="col-md-12 ptb15 brdr-btm-black-1">
-                            <label class="dis-block mb0">Situtation (Physical Cause of Injury)</label>
-                            <span class="my-chips">Contact with ground</span>
-                        </div>
-                        <div class="col-md-12 ptb15 brdr-btm-black-1">
-                            <label class="dis-block mb0">Principal Body Part Injured</label>
-                            <span class="my-chips">Cheek</span>
-                            <span class="my-chips">Back</span>
-                        </div>
-                        <div class="col-md-12 ptb15 brdr-btm-black-1">
-                            <label class="dis-block mb0">Principal Body Part Injured</label>
-                            <span class="my-chips">Fracture</span>
-                            <span class="my-chips">Dental</span>
+                        <div class="col-md-12 ptb15 brdr-btm-black-1" *ngFor="let report of this.data.reports">
+                            <label class="dis-block mb0">{{report.question}} </label>
+                            <span class="my-chips" *ngFor="let option of report.options">{{option}}</span>
                         </div>
                     </div>
                     <div class="row pt20 pb65">
                         <div class="col-md-6">
                             <label class="mb15">Describe How Injury Happened?</label>
-                            <textarea class="form-control height-90"></textarea>
+                            <textarea class="form-control height-90" [(ngModel)]="data.description"></textarea>
 
                         </div>
                         <div class="col-md-6">
                             <label class="mb15">Treatment Provided</label>
-                            <textarea class="form-control height-90"></textarea>
+                            <textarea class="form-control height-90" [(ngModel)]="data.treatment"></textarea>
                         </div>
                     </div>
 

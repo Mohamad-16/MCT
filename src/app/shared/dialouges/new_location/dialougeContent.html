@@ -2,16 +2,21 @@
     <div class="row mlr0 dialouge-header">
         <div class="col-md-12 ptb10">
             <span class="dialouge-title font-w-500">
-            Select Location</span>
+                Select Location</span>
         </div>
     </div>
     <div class="row mlr0 dialouge-body mtb15">
         <div class="col-md-12">
             <div class="row">
-               <!-- {{locationListArr|json}}-->
+                <!-- {{locationListArr|json}}-->
                 <div class="col-md-4 mb5" *ngFor="let list of locationListArr">
                     <md-checkbox [(ngModel)]="list.status">{{list.name}}</md-checkbox>
                 </div>
+            </div>
+            <div class="row no-records">
+                <span *ngIf="locationListArr && locationListArr.length==0">
+                    You have not selected any locations.
+                </span>
             </div>
         </div>
     </div>

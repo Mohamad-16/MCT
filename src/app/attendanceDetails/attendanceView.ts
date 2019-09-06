@@ -1,117 +1,264 @@
-import { Component,OnInit, ViewChild} from "@angular/core";
+import { Component, OnInit, ViewChild } from "@angular/core";
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { Location } from '@angular/common';
 import * as $ from "jquery";
 import * as moment from 'moment';
+import { SettingService } from '../services/settingService';
+import { ErrorshowService } from '../services/error_show.service';
 
 @Component({
     selector: 'AttendanceView',
-    templateUrl : 'attendanceView.html',
-    styleUrls : ['attendanceView.scss']
+    templateUrl: 'attendanceView.html',
+    styleUrls: ['attendanceView.scss']
 })
-export class AttendanceView implements OnInit{
+export class AttendanceView implements OnInit {
     selectedTabIndx: number = 0;
     rows: any = [];
-    selected : any;
+    selected: any;
     openRightContainer: boolean;
     visibility: string;
     currentPage: number;
     cIndex: string;
     totalCount: number = 0;
-    metaJsonfile: any = [];
     columnList: any;
     globalColumnList: any;
     viewValue: number = 0;
-    leftIcon: boolean = true;
+    leftIcon: boolean = false;
     rightIcon: boolean = false;
-    firstDate: any;
-    lastDate: any;
+    firstDate: moment.Moment;
+    lastDate: moment.Moment;
     rowsNumber: any = 0;
+    editLoader: boolean = false;
     initialEvent: any = {
-        page : 1
+        page: 1
     }
+    eventData: any;
+    eventStartDate: moment.Moment;
+    eventEndDate: moment.Moment;
+    casualAthletes: UserAttendance[];
+    athletes: UserAttendance[];
+    coaches: UserAttendance[];
+    currentUsers: UserAttendance[];
+    columns: any[];
+    header: string;
     @ViewChild(NgxDatatableModule) datatable;
+    bookingDate: any;
+    rangeEnd: Date;
+    rangeStart: Date;
 
-    constructor(private location: Location) {
-        console.log()
+    constructor(private location: Location,
+        private SettingService: SettingService,
+        public ErrorshowService: ErrorshowService) {
     }
-    ngOnInit(){
-        setTimeout(()=>{
+
+    casualAthletesColumnList = [
+        {
+            label: '#',
+            key: 'setindex',
+        },
+        {
+            label: 'Name',
+            key: 'name',
+            width: 450
+        },
+        {
+            label: 'Attendance',
+            key: 'key1'
+        }
+    ]
+
+    socialEventColumnList = [
+        {
+            label: '#',
+            key: 'setindex',
+        },
+        {
+            label: 'Name',
+            key: 'name',
+            width: 450
+        },
+        {
+            label: 'Response',
+            key: 'key1'
+        }
+    ]
+
+    fullColumnList = [
+        {
+            label: '#',
+            key: 'setindex',
+        },
+        {
+            label: 'Name',
+            key: 'name',
+            width: 450
+        },
+        {
+            key: 'key1'
+        },
+        {
+            key: 'key2'
+        },
+        {
+            key: 'key3'
+        },
+        {
+            key: 'key4'
+        },
+        {
+            key: 'key5'
+        },
+        {
+            key: 'key6'
+        },
+        {
+            key: 'key7'
+        }
+    ]
+
+    ngOnInit() {
+
+        setTimeout(() => {
             $('.mat-list-item').removeClass('open');  // remoce active class
             $('.Calendar_state').addClass('open');// add open class
 
-        },1000)
-        /*
-         This array of string are url of the Json files
-         */
-        this.metaJsonfile = [
-            'assets/data/attendance/attendanceAthlete.json',
-            'assets/data/attendance/attendanceCoach.json'
-        ]
-        this.onChangeTab();
-           this.globalColumnList = [
-                {
-                    label: '#',
-                    key:'setindex',
-                    //width : 30,
-                    //dynamicClass : 'width60px'
-                },
-                {
-                    label: 'ID',
-                    key:'id',
-                    width : 150,
-                    //dynamicClass : 'width60px'
-                },
-                {
-                    label: 'Name',
-                    key:'name',
-                    // Modified
-                    width : 250
-                },
-               {
-                   key:'key1'
-               },
-               {
-                   key:'key2'
-               },
-               {
+        }, 1000)
 
-                   key:'key3'
-               },
-               {
-                   key:'key4'
-               },
-               {
-                   key:'key5'
-               },
-               {
-                   key:'key6'
-               },
-               {
-                   key:'key7'
-               }
-               ]
+        this.athletes = []
+        this.coaches = []
+        this.eventData = JSON.parse(localStorage.getItem('currentEventData'));
+        if (this.eventData.type[0].name == "Social Event") {
+            this.globalColumnList = this.socialEventColumnList
+        }
+        else {
+            this.globalColumnList = this.fullColumnList
+        }
+
+        this.eventData.activeDays = this.eventData.activeDates.map((data) => { return moment(data).format("DD-MM-YYYY") })
+        this.eventData.athletes.forEach(athlete => {
+            var user = new UserAttendance()
+            user.id = athlete._id
+            user.name = athlete.firstName + " " + athlete.lastName
+            this.athletes.push(user)
+        });
+        this.eventData.staffs.forEach(coach => {
+            var user = new UserAttendance()
+            user.id = coach._id
+            user.name = coach.firstName + " " + coach.lastName
+            this.coaches.push(user)
+        });
+
+        this.eventStartDate = moment(this.eventData.dates[0].from).clone()
+        this.eventEndDate = moment(this.eventData.dates[0].to).clone()
+        this.eventData.dates.forEach(dateRange => {
+            if (moment(dateRange.from).isBefore(this.eventStartDate)) {
+                this.eventStartDate = moment(dateRange.from)
+            }
+
+            if (moment(dateRange.to).isAfter(this.eventEndDate)) {
+                this.eventEndDate = moment(dateRange.to)
+            }
+        });
+        var oneMonthBefore = new Date(this.eventData.dates[0].from)
+        oneMonthBefore.setMonth(oneMonthBefore.getMonth() - 1);
+        this.rangeStart = oneMonthBefore
+        this.rangeEnd = new Date(this.eventData.dates[0].to)
+
+        this.onChangeTab();
 
     }
     /*
       This function get data form Json files
       and set the footer page last number(show) of the in data
      */
-    getInitialData(cb) {
-        const req = new XMLHttpRequest();
-        req.open('GET', this.metaJsonfile[this.selectedTabIndx]);
-        req.onload = () => {
-            cb(JSON.parse(req.response));
-            /* Edited by Hareesh */
-            console.log(JSON.parse(req.response))
-            if(JSON.parse(req.response).length > 10){
-                this.rowsNumber = 10;
-            }else{
-                this.rowsNumber = JSON.parse(req.response).length;
-            }
-        };
-        req.send();
+    async getInitialData(cb) {
+        var data: any
+        if (this.selectedTabIndx == 0) {
+            cb(this.athletes)
+            data = this.athletes
+        }
+        else if (this.selectedTabIndx == 1) {
+            cb(this.coaches)
+            data = this.coaches
+        }
+        else {
+            this.bookingDate = this.eventStartDate.toDate()
+            cb(await this.getBookingsForDate())
+            data = this.casualAthletes
+        }
+
+        if (data.length > 10) {
+            this.rowsNumber = 10;
+        } else {
+            this.rowsNumber = data.length;
+        }
     }
+
+    getBookingsForDate() {
+        var request = {
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": [
+                    {
+                        "key": "event._id",
+                        "value": this.eventData._id
+                    },
+                    {
+                        "key": "bookingDate",
+                        "value": moment(this.bookingDate).format("YYYY-MM-DD")
+                    },
+                    {
+                        "key": "isApproved",
+                        "value": true
+                    }
+                ],
+                "rangeFilter": [
+
+                ]
+            },
+            "sort": [
+                "+createdAt"
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 0
+            }
+        }
+
+        return new Promise((resolve, reject) => {
+            try {
+                this.editLoader = true
+                this.SettingService.getCasualClassBookingList(request).subscribe(
+                    data => {
+                        this.casualAthletes = []
+                        var i = 1;
+                        data.result.data.forEach(bookingData => {
+                            let athlete = bookingData.userId[0]
+                            var user = new UserAttendance()
+                            user['setindex'] = i
+                            user.id = athlete._id
+                            user.name = athlete.firstName + " " + athlete.lastName
+                            user.key1 = bookingData.isPresent != null ? (bookingData.isPresent ? "Present" : (bookingData.isAttending ? "Absent (Absense Request Not Raised)" : "Absent (Absense Request Raised) | Reason : " + bookingData.absentReason)) :
+                                (moment(bookingData.bookingDate).isBefore(moment()) ? (bookingData.isAttending ? "Attendance Not Marked" : "Didn't Attend | Reason : " + bookingData.absentReason) : (bookingData.isAttending ? "Attendance Not Marked" : "Not Attending (Absense Request Raised) | Reason : " + bookingData.absentReason))
+                            this.casualAthletes.push(user)
+                        });
+                        this.rows = this.casualAthletes
+                        resolve(this.casualAthletes);
+                        this.editLoader = false;
+                    },
+                    err => {
+                        let showerror = JSON.parse(err._body);
+                        this.ErrorshowService.Showerror(showerror);
+                        this.editLoader = false;
+                    }
+                )
+            }
+            catch (e) {
+                console.log("Absence Request Error : " + e);
+            }
+        });
+    }
+
     onChangeTab(): void {
         this.selected = [];
         this.openRightContainer = false;
@@ -120,32 +267,57 @@ export class AttendanceView implements OnInit{
         this.cIndex = '';
         this.viewValue = 0;
         this.getInitialData((data) => {
-            console.log('data' , data)
+            console.log('data', data)
             var i = 1;
             this.rows = [];
-            for(let obj of data){
+            for (let obj of data) {
                 obj['setindex'] = i;
                 this.rows.push(obj);
                 i++;
             }
-            this.viewData(0);
+            if (this.eventData.type[0].name == "Social Event" || this.selectedTabIndx == 2) {
+                if (this.selectedTabIndx == 2) {
+                    this.globalColumnList = this.casualAthletesColumnList
+                }
+                else {
+                    this.globalColumnList = this.socialEventColumnList
+                }
+                this.viewData(0);
+            }
+            else {
+                this.globalColumnList = this.fullColumnList
+                if (moment().isBetween(this.eventStartDate, this.eventEndDate)) {
+                    this.goToToday()
+                }
+                else {
+                    this.viewData(0);
+                }
+            }
             this.totalCount = this.rows.length;
 
         });
 
-        setTimeout(()=>{
+        setTimeout(() => {
             $(".datatable-header-inner").css({
-                "background-color" : "#ffffff"
+                "background-color": "#ffffff"
             });
             $(".datatable-footer-inner").css({
-                "background-color" : "#ffffff"
+                "background-color": "#ffffff"
             });
         }, 100)
 
         this.onActivate(this.initialEvent);
     }
 
-    setDynamicClass(prm){
+    goToToday() {
+        var difference = moment().diff(this.eventStartDate, 'days')
+        if (this.viewValue != Math.trunc((difference / 7) * 7) || difference == 0) {
+            this.viewValue = 0;
+            this.viewData(Math.trunc(difference / 7) * 7)
+        }
+    }
+
+    setDynamicClass(prm) {
         return prm;
     }
     onChange(event: any): void {
@@ -154,26 +326,26 @@ export class AttendanceView implements OnInit{
     viewDetail(row): void {
         console.log(row);
     }
-    eventBack(res){
+    eventBack(res) {
         console.log(res);
         this.location.back();
     }
     onActivate(event) {
         console.log('Activate Event', event);
         console.log(this.rows.length);
-        if(event.page == 1 && this.rows.length >= 10){
+        if (event.page == 1 && this.rows.length >= 10) {
             this.rowsNumber = 10;
-        }else if(event.page == 1 && this.rows.length < 10){
+        } else if (event.page == 1 && this.rows.length < 10) {
             this.rowsNumber = this.rows.length;
-        }else if(event.page == 1){
+        } else if (event.page == 1) {
 
         }
-        else{
-            console.log(this.rows.length-((event.page-1)*10))
-            if((this.rows.length-((event.page-1)*10)) >= 10  || (this.rows.length-(event.page*10)) == 0){
-                this.rowsNumber =  10*(Number(event.page))
-            }else{
-                this.rowsNumber = (10*(Number(event.page) - 1))+ this.rows.length%10;
+        else {
+            console.log(this.rows.length - ((event.page - 1) * 10))
+            if ((this.rows.length - ((event.page - 1) * 10)) >= 10 || (this.rows.length - (event.page * 10)) == 0) {
+                this.rowsNumber = 10 * (Number(event.page))
+            } else {
+                this.rowsNumber = (10 * (Number(event.page) - 1)) + this.rows.length % 10;
             }
         }
 
@@ -181,65 +353,315 @@ export class AttendanceView implements OnInit{
 
     viewData(viewNumber: number): void {
         this.viewValue = this.viewValue + viewNumber;
-        if(this.viewValue  == 0){
-            this.leftIcon = true;
-        }else{
-            this.leftIcon = false;
+
+        if (this.eventData.type[0].name != "Social Event" && this.selectedTabIndx != 2) {
+            if (viewNumber >= 0) {
+                this.firstDate = this.eventStartDate.clone().add(this.viewValue, 'days')
+            }
+            else {
+                this.firstDate = this.firstDate.subtract(7, "days")
+            }
+            this.lastDate = this.firstDate.clone().add(6, 'days')
+
+            if (this.viewValue == 0) {
+                this.leftIcon = true;
+            } else {
+                this.leftIcon = false;
+            }
+            if (this.lastDate.isSameOrBefore(this.eventEndDate)) {
+                this.rightIcon = false;
+            } else {
+                this.rightIcon = true;
+            }
+
+            // For Export
+            this.header = this.eventData.tittle + " - Attendance Report of " + (this.selectedTabIndx == 0 ? "Athletes" : "Coaches") + "\n"
+                + this.firstDate.format('DD MMM YYYY') + " - " + this.lastDate.format('DD MMM YYYY')
+            this.columns = []
+            this.columns.push({ header: 'Name', dataKey: 'name' })
+            for (let i = 0; i < this.globalColumnList.length - 2; i++) {
+                var dateColumn = this.firstDate.clone()
+                var columnDate = dateColumn.add(i, 'days')
+                this.globalColumnList[2 + i].label = columnDate.format('DD/MM (ddd)');
+                this.columns.push({ header: columnDate.format('DD MMM (ddd)'), dataKey: 'key' + (i + 1) })
+            }
+
+
+            this.resetAttendanceDetails()
+            this.getAttendanceDetails()
         }
-        if((this.viewValue + 7) < this.rows[0].aryAttendanceList.length){
-            this.rightIcon = false;
-        }else{
-            this.rightIcon = true;
+        else if (this.selectedTabIndx == 2) {
+            console.log("Casual Athletes")
         }
-        var globalRows = [];
-        console.log(this.rows);
-         for(let j = 0 ; j < this.rows.length ; j++) {
-             if(this.rows[j].aryAttendanceList[this.viewValue + 0] && (this.rows[j].aryAttendanceList[this.viewValue + 0].date == '24/11/2017' || this.rows[j].aryAttendanceList[this.viewValue + 0].date == '01/12/2017')){
-                 this.rows[j].key1 = this.rows[j].aryAttendanceList[this.viewValue + 0].status;
-             }else{
-                 this.rows[j].key1 = "";
-             }
-             if( this.rows[j].aryAttendanceList[this.viewValue + 1] && (this.rows[j].aryAttendanceList[this.viewValue + 1].date == '25/11/2017' || this.rows[j].aryAttendanceList[this.viewValue + 1].date == '02/12/2017')){
-                 this.rows[j].key2 = this.rows[j].aryAttendanceList[this.viewValue + 1].status;
-             }else{
-                 this.rows[j].key2 = "";
-             }
-             if(this.rows[j].aryAttendanceList[this.viewValue + 2] && (this.rows[j].aryAttendanceList[this.viewValue + 2].date == '26/11/2017' || this.rows[j].aryAttendanceList[this.viewValue + 2].date == '03/12/2017')){
-                 this.rows[j].key3 = this.rows[j].aryAttendanceList[this.viewValue + 2].status;
-             }else{
-                 this.rows[j].key3 = "";
-             }
-             if(this.rows[j].aryAttendanceList[this.viewValue + 3]) {
-                 this.rows[j].key4 = this.rows[j].aryAttendanceList[this.viewValue + 3].status;
-             }else{
-                 this.rows[j].key4 = "";
-             }
-             if(this.rows[j].aryAttendanceList[this.viewValue + 4]){
-                 this.rows[j].key5 = this.rows[j].aryAttendanceList[this.viewValue + 4].status;
-             }else{
-                 this.rows[j].key5 = "";
-             }
-             if(this.rows[j].aryAttendanceList[this.viewValue + 5]){
-                 this.rows[j].key6 = this.rows[j].aryAttendanceList[this.viewValue + 5].status;
-             }else{
-                 this.rows[j].key6 = "";
-             }
-             if(this.rows[j].aryAttendanceList[this.viewValue + 6]){
-                 this.rows[j].key7 = this.rows[j].aryAttendanceList[this.viewValue + 6].status;
-             }else{
-                 this.rows[j].key7 = "";
-             }
-             globalRows.push(this.rows[j]);
-         }
-        this.rows = globalRows;
-        var date = this.rows[0].aryAttendanceList[this.viewValue + 0].date.slice(3,6) + this.rows[0].aryAttendanceList[this.viewValue + 0].date.slice(0,3)+this.rows[0].aryAttendanceList[this.viewValue + 0].date.slice(6);
-        this.firstDate = moment(new Date(date)).format('DD/MM/YYYY');
-        this.lastDate = moment(new Date(date)).add(6,'days').format('DD/MM/YYYY');
-        for(let i = 0; i < 7; i++){
-            var dateColumn = moment(new Date(date));
-            this.globalColumnList[3+i].label = dateColumn.add(i,'days').format('DD/MM');
-            //this.globalColumnList[3+i].width = 100;
+        else {
+            this.processRSVPData()
         }
         this.columnList = JSON.parse(JSON.stringify(this.globalColumnList));
     }
+
+    resetAttendanceDetails() {
+
+        this.athletes.forEach(athlete => {
+            for (let i = 1; i <= 7; i++) {
+                athlete["key" + i] = this.eventData.type[0].name == "Social Event" ? "" : (this.eventData.type[0].name == "Competitions" ? "Present" : "Attendance Not Marked")
+            }
+        });
+        this.coaches.forEach(coach => {
+            for (let i = 1; i <= 7; i++) {
+                coach["key" + i] = this.eventData.type[0].name == "Social Event" ? "" : (this.eventData.type[0].name == "Competitions" ? "Present" : "Attendance Not Marked")
+            }
+        });
+    }
+
+    async getAttendanceDetails() {
+
+        this.editLoader = true;
+        this.configureActiveDates()
+        await this.getAttendanceList()
+        await this.getAbsenceRequestList()
+        if (this.selectedTabIndx == 0) {
+            this.currentUsers = this.athletes
+        }
+        else {
+            this.currentUsers = this.coaches
+        }
+        this.editLoader = false;
+    }
+
+    configureActiveDates() {
+        var users: UserAttendance[]
+        for (let i = 0; i < 7; i++) {
+            var dateColumn = this.firstDate.clone()
+            var date = dateColumn.add(i, 'days').format("DD-MM-YYYY")
+
+            if (!this.eventData.activeDays.includes(date)) {
+
+                if (this.selectedTabIndx == 0) {
+                    users = this.athletes
+                }
+                else {
+                    users = this.coaches
+                }
+                var key = "key" + (i + 1)
+                console.log(key)
+                users.forEach(user => {
+                    user[key] = "Not Active"
+                });
+            }
+        }
+    }
+
+    getAbsenceRequestList() {
+        var absentRequestListRequest = {
+            "pagination": {
+                "page": 0,
+                "limit": 0
+            },
+            "filters": {
+                "type": "BOTH",
+                "valueFilters": [
+                    {
+                        "key": "details.approvalDetails.event._id",
+                        "value": this.eventData._id
+                    },
+                    {
+                        "key": "details.approvalDetails.isApproved",
+                        "value": true
+                    }
+                ],
+                "rangeFilter": [
+                    {
+                        "key": "date",
+                        "value": {
+                            "from": this.firstDate.format("YYYY-MM-DD"),
+                            "to": this.lastDate.format("YYYY-MM-DD")
+                        }
+                    }
+                ]
+            }
+        }
+        var ApiToHit = [
+            'getAthletAbsentList',
+            'getCoachAbsentList',
+        ]
+
+        return new Promise((resolve, reject) => {
+            try {
+                this.SettingService[ApiToHit[this.selectedTabIndx]](absentRequestListRequest).subscribe(
+                    data => {
+                        this.processAbsenceRequestData(data.result.data)
+                        resolve()
+                    }, err => {
+                        this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                        reject()
+                    }
+                )
+            }
+            catch (e) {
+                console.log("Attendance List Error " + e);
+            }
+        });
+    }
+
+    processAbsenceRequestData(absenceRequestData: any) {
+        absenceRequestData.forEach(absenceRequest => {
+            var fromDate = moment(absenceRequest.from)
+            var toDate = moment(absenceRequest.to)
+
+            if (!fromDate.isAfter(this.lastDate) && !toDate.isBefore(this.firstDate)) {
+                var approvalDetails = []
+
+                absenceRequest.details.forEach(detail => {
+                    detail.approvalDetails.forEach(approvalDetail => {
+                        if (approvalDetail.event[0]._id == this.eventData._id) {
+                            approvalDetails.push(approvalDetail)
+                        }
+                    });
+                });
+
+                var totalCount = approvalDetails.length
+                var approvedCount = 0
+                var rejectedOrPendingCount = 0
+                approvalDetails.forEach(approvalDetail => {
+                    if (approvalDetail.isApproved) {
+                        approvedCount++
+                    }
+                    else {
+                        rejectedOrPendingCount++
+                    }
+                });
+
+                var status = (approvedCount == totalCount) ? "Absent (Approved)" : ((rejectedOrPendingCount == totalCount) ? "Absent (Unapproved)" : "Absent (Partially Approved)")
+
+                var user: UserAttendance
+                if (this.selectedTabIndx == 0) {
+                    user = this.athletes.find(athlete => athlete.id == absenceRequest.athlete[0]._id)
+                }
+                else {
+                    user = this.coaches.find(coach => coach.id == absenceRequest.coach[0]._id)
+                }
+
+                if (!user) {
+                    console.log("No User Found")
+                }
+                else {
+                    for (var date = fromDate; date.isSameOrBefore(toDate); date.add(1, 'days')) {
+                        var difference = date.diff(this.firstDate, 'days')
+                        user["key" + (difference + 1)] = user["key" + (difference + 1)] == "Present" ? (this.eventData.type[0].name == "Competitions" ? "Absent (Approved)" : user["key" + (difference + 1)]) : status
+                    }
+                }
+            }
+        });
+    }
+
+    getAttendanceList() {
+        var attendanceListRequestObject = {
+            "pagination": {
+                "page": 0,
+                "limit": 0
+            },
+            "filters": {
+                "type": "BOTH",
+                "valueFilters": [
+                    {
+                        "key": "event._id",
+                        "value": this.eventData._id
+                    },
+                    {
+                        "key": "user.scopes",
+                        "value": this.selectedTabIndx == 0 ? "ATHLET" : "COACH"
+                    }
+                ],
+                "rangeFilter": [
+                    {
+                        "key": "date",
+                        "value": {
+                            "from": this.firstDate.format("YYYY-MM-DD"),
+                            "to": this.lastDate.format("YYYY-MM-DD")
+                        }
+                    }
+                ]
+            }
+        }
+        return new Promise((resolve, reject) => {
+            try {
+                this.SettingService.getAttendanceList(attendanceListRequestObject).subscribe(
+                    data => {
+                        this.processAttendanceData(data.result.data)
+                        resolve()
+                    }, err => {
+                        this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                        reject()
+                    }
+                )
+            }
+            catch (e) {
+                console.log("Attendance List Error " + e);
+            }
+        });
+    }
+
+    processAttendanceData(attendanceData: any) {
+        attendanceData.forEach(data => {
+            var userID = data.user[0]._id
+
+            var user: UserAttendance
+            if (this.selectedTabIndx == 0) {
+                user = this.athletes.find(athlete => athlete.id == userID)
+            }
+            else {
+                user = this.coaches.find(coach => coach.id == userID)
+            }
+
+            if (!user) {
+                console.log("No User Found")
+            }
+            else {
+                var attendanceDate = moment(data.date)
+                var difference = attendanceDate.diff(this.firstDate, 'days')
+                var status = data.isPresent ? "Present" : "Absent (Unapproved)"
+                user["key" + (difference + 1)] = status
+            }
+        });
+    }
+
+    processRSVPData() {
+
+        var users
+        if (this.selectedTabIndx == 0) {
+            users = this.athletes
+        }
+        else {
+            users = this.coaches
+        }
+
+        var yesUsers = this.eventData.acceptedUsers.map((user) => { return user._id })
+        var noUsers = this.eventData.rejectedUsers.map((user) => { return user._id })
+        var maybeUsers = this.eventData.mayBeUsers.map((user) => { return user._id })
+
+        users.forEach(user => {
+            if (yesUsers.includes(user.id)) {
+                user.key1 = "Yes"
+            }
+            if (noUsers.includes(user.id)) {
+                user.key1 = "No"
+            }
+            if (maybeUsers.includes(user.id)) {
+                user.key1 = "Maybe"
+            }
+        });
+
+    }
+}
+
+class UserAttendance {
+    id: string
+    name: string
+    key1: string = ""
+    key2: string = ""
+    key3: string = ""
+    key4: string = ""
+    key5: string = ""
+    key6: string = ""
+    key7: string = ""
 }

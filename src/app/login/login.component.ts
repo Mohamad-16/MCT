@@ -1,48 +1,54 @@
-import {Component} from '@angular/core';
+import { Component, ViewContainerRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { FormBuilder, FormGroup, Validators, FormControl, ReactiveFormsModule } from '@angular/forms';
-import {MapService} from '../services/errMapServices/errMapService';
-import {MESSAGES} from "../services/messages/messages.services";
-import {REGEX} from "../services/regx.service";
-
-
+import { MapService } from '../services/errMapServices/errMapService';
+import { loginService } from '../services/login.service';
+import { SettingService } from '../services/settingService';
+import { MESSAGES } from "../services/messages/messages.services";
+import { REGEX } from "../services/regx.service";
+import { ToastsManager } from 'ng2-toastr';
+import { ErrorshowService } from '../services/error_show.service';
 
 @Component({
-    selector : 'app-login',
-    templateUrl : './login.component.html',
-    styleUrls : ['./login.component.scss']
+    selector: 'app-login',
+    templateUrl: './login.component.html',
+    styleUrls: ['./login.component.scss']
 })
 
 export class LoginComponent {
-    login : any;
-    forgot : any;
-    showLogin : boolean = true;
-    errorMap : any;
-    pass_resetDone : boolean = false;
+    login: any;
+    forgot: any;
+    showLogin: boolean = true;
+    loginLoder = false;
+    errorMap: any;
+    pass_resetDone: boolean = false;
     public form: FormGroup;
-    rememberLogin = false ;
-    list :any = {
-        status : false
+    rememberLogin = false;
+    showLoader = false;
+    list: any = {
+        status: false
     }
 
-    constructor( private fb: FormBuilder, private router: Router){
+    constructor(public SettingService: SettingService, public ErrorshowService: ErrorshowService, public toastr: ToastsManager, vcr: ViewContainerRef, private fb: FormBuilder, private router: Router, public loginService: loginService) {
         this.errorMap = new MapService();
+        this.toastr.setRootViewContainerRef(vcr);
+        this.logAmplitudeEvent('ADMIN_LOGIN')
     }
 
-    ngOnInit(){
+    ngOnInit() {
         this.login = {
-            emailId : '',
-            pwd : '',
-            rememberLogin : false
+            emailId: '',
+            pwd: '',
+            rememberLogin: false
         };
 
         this.forgot = {
-            emailId : ''
+            emailId: ''
         }
 
-        this.form = this.fb.group ( {
-            uname: [null , Validators.compose ( [ Validators.required ] )] , password: [null , Validators.compose ( [ Validators.required ] )]
-        } );
+        this.form = this.fb.group({
+            uname: [null, Validators.compose([Validators.required])], password: [null, Validators.compose([Validators.required])]
+        });
 
         this.rememberLoginFunc();
 
@@ -51,68 +57,123 @@ export class LoginComponent {
          } );*/
     }
 
-    rememberLoginFunc(){
+    //log amplitude event 
+    logAmplitudeEvent(eventName): void {
+        let amplitudeData = {
+            eventName: eventName,
+            eventProperties: {}
+        }
+        this.ErrorshowService.logAmplitudeEvent(amplitudeData);
+    };
+
+    rememberLoginFunc() {
         console.log('rememberLoginFunc');
-        var userObj = JSON.parse(localStorage.getItem('myprofile'));
-        console.log('userObj' , userObj);
-        if(userObj && userObj.rememberLogin == 'yes'){
+        var userObj = JSON.parse(localStorage.getItem('profile'));
+        console.log('userObj', userObj);
+        if (userObj && userObj.rememberLogin == 'yes') {
             this.login = {
-                emailId : 'test@gmail.com',
-                pwd : '1234',
-                rememberLogin : true
+                emailId: this.login.emailId,
+                pwd: this.login.pwd,
+                rememberLogin: true
             };
             this.loginFn();
         }
     }
 
-    loginFn(){
-        if(this.validateLogin(0)){
-            console.log('login succrss');
-            this.errorMap = new MapService();
-            if(this.login.emailId == 'test@gmail.com' && this.login.pwd == '1234'){
-                localStorage.setItem('mct_auth', 'as584ndfrfm7esqxie013');
-                localStorage.setItem('mct_userName', 'test');
-                let userprofile = {
-                    name : "Kirsten",
-                    lname : "Hudson",
-                    mediakey : "../../assets/cheerTribeImages/progImg3.png",
-                    rememberLogin : this.login.rememberLogin ? "yes" : "no"
-                };
-
-                localStorage.setItem('myprofile', JSON.stringify(userprofile));
-                this.router.navigate(['/home']);
+    generateUniqId() {
+        let uuidLength = 32;
+        let uuid = '';
+        for (let i = 0; i < uuidLength; i++) {
+            uuid = uuid + String.fromCharCode(97 + Math.floor(Math.random() * i));
+            if (i == 7 || i == 15 || i == 23) {
+                uuid = uuid + '-'
             }
-            else {
-                this.errorMap.put("invalidCred",'Invalid credentials');
-            }
+        }
+        return uuid;
+    }
 
+    loginFn() {
+        this.loginLoder = true;
+        if (this.validateLogin(0)) {
+            let obj = {
+                "email": this.login.emailId,
+                "password": this.login.pwd,
+                "device": {
+                    "platform": "WEB",
+                    "deviceId": localStorage.getItem('pushToken')? localStorage.getItem('pushToken'): this.generateUniqId(),
+                    "pushToken": localStorage.getItem('pushToken')? localStorage.getItem('pushToken'): "UNKNOWN",
+                    "os": 'ubuntu',
+                    "version": 'unknown',
+                    "deviceName": 'unknown'
+                }
+            }
+            this.loginService.checkLogin(obj).subscribe(
+                data => {
+                    if (data.statusCode == '200') {
+                        localStorage.setItem('authorization', data.result.jwtToken);
+                        localStorage.setItem('profile', JSON.stringify(data.result));
+                        this.SettingService.getClubInformation().subscribe(
+                            datas => {
+                                localStorage.setItem('clubName', datas.result.clubName);
+                                this.SettingService.refreshClubName()
+                            },
+                            err => {
+
+                            }
+                        )
+                        if (data.result.needToChangePassword) {
+                            this.router.navigate(['/changePassword']);
+                        } else {
+                            this.router.navigate(['/home']);
+                        }
+                        this.loginLoder = false;
+                    }
+                },
+                err => {
+                    console.log('error', err._body);
+                    this.loginLoder = false;
+                    this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                },
+            );
         }
     }
 
-    forgotFn(){
-        console.log('pppp' , this.validateForgot(0));
-        if(this.validateForgot(0)){
-            console.log('forgotFn succrss');
+    forgotFn() {
+        console.log('pppp', this.validateForgot(0));
+        if (this.validateForgot(0)) {
             this.pass_resetDone = true;
+            let obj = {
+                "email": this.forgot.emailId
+            }
+            this.loginService.forgotPassword(obj).subscribe(
+                data => {
+                    if (data.statusCode == '200') {
+                        this.ErrorshowService.showRespMesg(data);
+                    }
+                },
+                err => {
+                    this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                },
+            );
         }
     }
 
 
 
-    validateLogin(validateCode:number) {
-        if (validateCode == 0){
+    validateLogin(validateCode: number) {
+        if (validateCode == 0) {
             this.errorMap = new MapService();
         }
         if (validateCode == 0 || validateCode == 1) {
             if (this.login.emailId == undefined
                 || this.login.emailId == null
                 || this.login.emailId == "") {
-                this.errorMap.put("emailId",MESSAGES.msg["ERR1"]);
-            } else{
+                this.errorMap.put("emailId", MESSAGES.msg["ERR1"]);
+            } else {
                 var regexp = new RegExp(REGEX.email);
                 if (!regexp.test(this.login.emailId)) {
-                    this.errorMap.put("emailId",MESSAGES.msg["ERR2"]);
-                }else{
+                    this.errorMap.put("emailId", MESSAGES.msg["ERR2"]);
+                } else {
                     this.errorMap.remove("emailId");
                 }
             }
@@ -121,52 +182,51 @@ export class LoginComponent {
             if (this.login.pwd == undefined
                 || this.login.pwd == null
                 || this.login.pwd == "") {
-                this.errorMap.put("pwd",MESSAGES.msg["ERR3"]);
-            }else{
+                this.errorMap.put("pwd", MESSAGES.msg["ERR3"]);
+            } else {
                 this.errorMap.remove("pwd");
             }
         }
 
-        if(this.errorMap.isEmpty()){
+        if (this.errorMap.isEmpty()) {
             return true;
-        }else{
+        } else {
             return false;
         }
     }
-    validateForgot(validateCode:number) {
-        if (validateCode == 0){
+    validateForgot(validateCode: number) {
+        if (validateCode == 0) {
             this.errorMap = new MapService();
         }
         if (validateCode == 0 || validateCode == 1) {
             if (this.forgot.emailId == undefined
                 || this.forgot.emailId == null
                 || this.forgot.emailId == "") {
-                this.errorMap.put("forgotEmail",MESSAGES.msg["ERR1"]);
-            } else{
+                this.errorMap.put("forgotEmail", MESSAGES.msg["ERR1"]);
+            } else {
                 var regexp = new RegExp(REGEX.email);
                 if (!regexp.test(this.forgot.emailId)) {
-                    this.errorMap.put("forgotEmail",MESSAGES.msg["ERR2"]);
-                }else{
+                    this.errorMap.put("forgotEmail", MESSAGES.msg["ERR2"]);
+                } else {
                     this.errorMap.remove("forgotEmail");
                 }
             }
         }
-
-        if(this.errorMap.isEmpty()){
+        if (this.errorMap.isEmpty()) {
             return true;
-        }else{
+        } else {
             return false;
         }
     }
 
-    toggleLoginForgot(){
+    toggleLoginForgot() {
         this.errorMap = new MapService();
         this.showLogin = !this.showLogin;
     }
 
-    donePassReset(){
-        this.showLogin=true;
-        this.pass_resetDone=false;
+    donePassReset() {
+        this.showLogin = true;
+        this.pass_resetDone = false;
     }
 }
 

@@ -1,16 +1,17 @@
-import { NgModule , Component , ViewChild , Output , ElementRef , Input , EventEmitter } from '@angular/core';
-import {CoreModule} from "../../../core.module";
+import { NgModule, Component, ViewChild, Output, ElementRef, Input, EventEmitter } from '@angular/core';
+import { CoreModule } from "../../../core.module";
 import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
 import * as _ from 'underscore';
+import { SettingService } from '../../../services/settingService';
 
 
 
 @Component({
-    selector : "new_location_c",
-    templateUrl : "newLocationDialouge.html"
+    selector: "new_location_c",
+    templateUrl: "newLocationDialouge.html"
 })
 
-export class NewlocationModel  {
+export class NewlocationModel {
 
     dialogRef: MdDialogRef<NewlocationComponent>;
     lastCloseResult: string;
@@ -27,25 +28,29 @@ export class NewlocationModel  {
     };
 
     @Input() selectedLocation: any;
+    @Input() locationList: any;
     @Output() emitfun = new EventEmitter()
 
 
-    ngOnInit(){
+    ngOnInit() {
 
     }
 
-    constructor(public dialog: MdDialog){}
+    constructor(public dialog: MdDialog) { }
 
-    openExportModel(){
+    openExportModel() {
         this.dialogRef = this.dialog.open(NewlocationComponent, this.config);
         this.dialogRef.componentInstance.deafultLocation = this.selectedLocation;
+        this.dialogRef.componentInstance.locationListArr = this.locationList ? this.locationList : false;
+        console.log('this.selectedLocation', this.selectedLocation);
+
         this.dialogRef.afterClosed().subscribe(result => {
             console.log('result', result);
             this.lastCloseResult = result;
             this.dialogRef = null;
         });
-        this.dialogRef.componentInstance.emitParent.subscribe(res =>{
-            console.log('res' , res);
+        this.dialogRef.componentInstance.emitParent.subscribe(res => {
+            console.log('res', res);
             this.emitfun.emit(res);
         });
         console.log('triggerd model...')
@@ -59,76 +64,68 @@ export class NewlocationModel  {
 
 export class NewlocationComponent {
 
-    @Input() deafultLocation : any;
+    @Input() deafultLocation: any;
+    @Input() locationListArr: any;
     @Output() finalLocationChange = new EventEmitter()
     @Output() emitParent = new EventEmitter()
-    silderOpt : any;
+    silderOpt: any;
     get finalLocation() {
-        console.log()
+        console.log('this.deafultLocatio', this.deafultLocation)
         return this.deafultLocation;
     }
-    set finalLocation(val){
-        this.silderOpt=val;
+    set finalLocation(val) {
+        this.silderOpt = val;
         this.finalLocationChange.emit(val)
     }
 
-    locationListArr = [
-        {"id" : 1, "name" : "sydney" , "status" : false} , {"id" : 2, "name" : "Melbourne", "status" : false}, {"id" : 3, "name" : "Brisbane", "status" : false},
-        {
-            name : 'Queensland',
-            id : 4,
-            status : false
-        },
-        {
-            name : 'Victoria',
-            id : 5,
-            status : false
-        },
-        {
-            name : 'NSW',
-            id : 6,
-            status : false
-        }, {
-            name : 'New South Wales',
-            id : 7,
-            status : false
-        }, {
-            name : 'QLD',
-            id : 8,
-            status : false
+    constructor(public dialogRef: MdDialogRef<NewlocationComponent>, private SettingService: SettingService) { }
+
+    ngOnInit() {
+        var dfltIds = this.locationListArr ? _.pluck(this.finalLocation, 'id') : _.pluck(this.deafultLocation, '_id');
+        console.log('dfltIds', dfltIds);
+        if (!this.locationListArr) {
+            this.SettingService.getLocationList().subscribe(
+                data => {
+                    this.locationListArr = data.result;
+                    this.locationListArr.filter(list => {
+                        if (dfltIds.indexOf(list.id) != -1) {
+                            list['status'] = true;
+                        }
+                    });
+                },
+                error => {
+                    let showerror = JSON.parse(error._body);
+                    //this.ErrorshowService.Showerror(showerror);
+                }
+
+            )
         }
-
-    ]
-    constructor(public dialogRef: MdDialogRef <NewlocationComponent> ) {}
-
-    ngOnInit(){
-       var dfltIds = _.pluck(this.finalLocation, 'id');
-       console.log('dfltIds' , dfltIds);
-
-        this.locationListArr.filter(list =>{
-            if(dfltIds.indexOf(list.id) != -1){
-                list['status'] = true;
-            }
-        });
-
-        console.log(this.locationListArr);
+        else {
+            this.locationListArr.filter(list => {                
+                if (dfltIds.indexOf(list.id) != -1) {
+                    list['status'] = true;
+                } else {
+                    delete list['status'];
+                }
+            });
+        }
     }
-    saveFun(){
+    saveFun() {
         this.finalLocation = [];
         var reslt = [];
-        this.locationListArr.filter(list =>{
-            if(list.status == true){
+        this.locationListArr.filter(list => {
+            if (list.status == true) {
                 //this.finalLocation.push(list);
                 reslt.push(list);
             }
 
         });
-        console.log('finalLocation',this.finalLocation);
+        console.log('finalLocation', this.finalLocation);
         this.emitParent.emit(reslt);
         this.dialogRef.close();
     }
 
-    downloadFun(){
+    downloadFun() {
         this.dialogRef.close();
     }
 }

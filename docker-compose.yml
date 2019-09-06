@@ -1,0 +1,14 @@
+version: '2'
+services:
+  mct:
+    build: .
+    image: portus.hakunamatata.io/mct/webapp:beta-latest
+    container_name: mct-webapp
+    ports:
+     - 3001:80
+    restart: on-failure
+    volumes:
+      - mct:/webapp
+volumes:
+  mct:
+    driver: local

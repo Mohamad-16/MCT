@@ -1,4 +1,12 @@
-
+body{
+  overflow: hidden !important;
+}
+.ps-scrollbar-y-rail{
+  display: none !important;
+}
+.ps-scrollbar-y-rail:hover {
+  display: none !important;
+}
 .calender-filters, .calender-btns  {
   button {
     background-color: rgba(255,255,255,0.9);
@@ -11,9 +19,15 @@
 
 }
 
+.calendarDiv {
+  background: #a3a3ff;
+  border-radius: 15px;
+}
+
 .btn-floating{
-  position: fixed;
-  bottom: 40px;
+  position: sticky;
+  float: right;
+  bottom: 10px;
   right: 45px;
   z-index: 999 !important;
   width: 60px;
@@ -62,3 +76,14 @@ md-card {
   float: left;
 }
 //, .fc-rtl .fc-list-heading-main
+.calendet-scroll{
+  height: 100% !important;
+  overflow-x: scroll !important;
+  padding-bottom: 50px !important; 
+}
+
+// overflow issue fix
+:host /deep/ .app-inner {
+  
+  height: calc(100vh - 64px) !important;
+}

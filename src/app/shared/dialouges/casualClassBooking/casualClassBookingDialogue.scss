@@ -1,0 +1,50 @@
+:host/deep/ .btns-gr{
+  //border-top:1px solid #dddddd !important;
+  padding:5px !important;
+}
+
+.font-size-12px{
+  font-size:12px;
+}
+.accrodion-b{
+  height: 339px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.accrodion-a{
+  border: 1px solid #fff;
+  padding: 5px;
+  border-radius: 3px
+}
+
+.border-btm {
+  border-bottom:1px solid #dddddd !important;
+}
+
+.floatLeft {
+  float : left;
+}
+
+.bold {
+  font-weight: bold !important;
+}
+
+.buttonApproveReject {
+  border-radius: 15px;
+  border: 1px solid #e1e1e1;
+  padding: 5px 25px;
+  width: 111px;
+}
+
+.buttonDisabled {
+  border-radius: 15px;
+  border: 1px solid #e1e1e1;
+  padding: 5px 25px;
+  width: 111px;
+  background-color: #ccc;
+  cursor: not-allowed !important;
+}
+
+.allignCenterApproveReject {
+  margin-top: 42%
+}

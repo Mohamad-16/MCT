@@ -1,21 +1,37 @@
 <div class="myChreesTribContainer">
+    <div class="row mlr0" *ngIf="editLoader">
+        <div class="overlay">
+            <div class="loaderImage"><img src="../../assets/images/star.png" /></div>
+        </div>
+    </div>
     <div class="row mlr15 mt15">
         <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb5" [routerLink]="['/Teams']">Back</button>
     </div>
-    <div class="row mlr15 mtb15" >
-        <div class="col-md-10 athletedetailContainerr box-shadow-details bg-fff-8">
-            <div class="row bg-header-detail brdr-btm-black-1 ptb15" >
-                <div class="col-md-12 athlete-label font-w-500 font-15 clr-blck-opcty7">
-                    <span>Team Detail</span>
-                    <ul class="pull-right mb0">
-                        <li class="dis-inline-blk pr15"><button class=" font-13 plr40 ptb5 clr-fff brdr-0 brdr-rds-15 btn-approve" (click)="copyEmailId()">Copy Team Emails</button></li>
-                        <li class="dis-inline-blk pr15" *ngIf="editOrNew=='edit'">
+    <div class="row mlr15 mtb15">
+        <div class="col-md-10 athletedetailContainerr ml0 box-shadow-details bg-fff-8 brdr-rds-top-10">
+            <div class="row bg-header-detail brdr-btm-black-1 ptb15 brdr-rds-top-10">
+                <div class="col-md-6 athlete-label font-w-500 font-15 clr-blck-opcty7 font-color-ffffff">
+                    Team Detail
+                </div>
+                <div class="col-md-6">
+                    <ul class="pull-right pr15 mb0">
+                        <!--Do not remove the class 'btn-copy-email' in the below button, it is used for copying to clipboard-->
+                        <li class="dis-inline-blk pr15"><span
+                                class=" font-13 plr40 ptb5 clr-fff brdr-0 brdr-rds-15 btn-approve btn-copy-email"
+                                (click)="copyEmailId()" *ngIf="param.teamlId">Copy Team Emails</span></li>
+                        <!-- <li class="dis-inline-blk pr15" *ngIf="editOrNew=='edit'">
                             <confirmDelete (emitFun)="deleteTeam($event, res)">
-                                <button class=" font-13 btn-reject plr40 brdr-rds-15 clr-fff ptb5 brdr-0">Delete</button>
+                                <span class="font-13 btn-reject plr40 brdr-rds-15 clr-fff ptb5 brdr-0">Delete</span>
                             </confirmDelete>
-                        </li>
-                        <li class="dis-inline-blk pr15"><button class="btn-gen font-13 plr40 ptb5 btn-basic brdr-rds-15 btn-noclr" (click)="cancelFun()">Cancel</button></li>
-                        <li class="dis-inline-blk"><button class=" font-13 btn-primaryClr btn-basic plr40 ptb5" (click)="saveTeam()">save</button></li>
+                        </li> -->
+                        <li class="dis-inline-blk pr15"><span
+                                class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9"
+                                (click)="cancelFun()">Cancel</span></li>
+                        <li class="dis-inline-blk"><span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt"
+                                (click)="saveTeam()" *ngIf="!param.teamlId">Save</span></li>
+                        <li class="dis-inline-blk"><span
+                                class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9"
+                                (click)=" updateTeam()" *ngIf="param.teamlId">Update</span></li>
                     </ul>
                 </div>
             </div>
@@ -25,22 +41,59 @@
                         <div class="col-md-4 ">
                             <div class="form-group">
                                 <label>Name</label>
-                                <input type="text" [(ngModel)]="teamdata.name"  class="form-control dark_input" />
-                                <span class="text-danger" *ngIf="errorMap.get('teamName')!=null">{{errorMap.get('teamName')}}</span>
+                                <input type="text" [(ngModel)]="teamdata.name" class="form-control dark_input" />
+                                <span class="text-danger"
+                                    *ngIf="errorMap.get('teamName')!=null">{{errorMap.get('teamName')}}</span>
                             </div>
                         </div>
-                        <div class="col-md-2 ">
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2 " *ngIf="!teamdata.isStaffOnly">
                             <div class="form-group">
-                                <label>Maximum athlete</label>
-                                <input type="text" [(ngModel)]="teamdata.maxAthelte"  class="form-control dark_input width-100-px" />
-                                <span class="text-danger" *ngIf="errorMap.get('maxAthelte')!=null">{{errorMap.get('maxAthelte')}}</span>
+                                <label>Maximum Athletes</label>
+                                <input type="text" [(ngModel)]="teamdata.maxAthelte"
+                                    class="form-control dark_input width-100-px"
+                                    (blur)="validateCapacityForAthletes()" />
+                                <span class="text-danger"
+                                    *ngIf="errorMap.get('maxAthelte')!=null">{{errorMap.get('maxAthelte')}}</span>
                             </div>
                         </div>
+                        <div class="col-md-2 " *ngIf="!teamdata.isStaffOnly">
+                            <div class="form-group">
+                                <label>Minimum Age</label>
+                                <input type="text" [(ngModel)]="teamdata.minAthleteAge"
+                                    class="form-control dark_input width-100-px" [disabled]="param.teamlId" />
+                                <span class="text-danger"
+                                    *ngIf="errorMap.get('minAge')!=null">{{errorMap.get('minAge')}}</span>
+                            </div>
+                        </div>
+                        <div class="col-md-2 " *ngIf="!teamdata.isStaffOnly">
+                            <div class="form-group">
+                                <label>Maximum Age</label>
+                                <input type="text" [(ngModel)]="teamdata.maxAthleteAge"
+                                    class="form-control dark_input width-100-px" [disabled]="param.teamlId" />
+                                <span class="text-danger"
+                                    *ngIf="errorMap.get('maxAge')!=null">{{errorMap.get('maxAge')}}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
                         <div class="col-md-2 ">
                             <div class="form-group">
-                                <label>Maximum coach</label>
-                                <input type="text" [(ngModel)]="teamdata.maxCoach"  class="form-control dark_input width-100-px" />
-                                <span class="text-danger" *ngIf="errorMap.get('maxCoach')!=null">{{errorMap.get('maxCoach')}}</span>
+                                <label *ngIf="!teamdata.isStaffOnly">Maximum Coaches</label>
+                                <label *ngIf="teamdata.isStaffOnly">Maximum Staffs</label>
+                                <input type="text" [(ngModel)]="teamdata.maxCoach"
+                                    class="form-control dark_input width-100-px"
+                                    (blur)="validateCapacityForCoaches()" />
+                                <span class="text-danger"
+                                    *ngIf="errorMap.get('maxCoach')!=null">{{errorMap.get('maxCoach')}}</span>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group mt25">
+                                <md-checkbox [(ngModel)]="teamdata.isStaffOnly" [disabled]="param.teamlId"
+                                    (change)="configureStaffOnly()">Staff only
+                                </md-checkbox>
                             </div>
                         </div>
                     </div>
@@ -48,87 +101,134 @@
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label>Location</label>
-                                <select class="form-control" [(ngModel)]="teamdata.location" (change)="floorList($event.target.value)">
-
-                                    <option value="''" selected>Select a location</option>
-                                    <option *ngFor="let lList of locationListArr" [value]="lList.id" >{{lList.name}}</option>
+                                <select class="form-control" [(ngModel)]="teamdata.location">
+                                    <option *ngFor="let lList of locationListArr" [value]="lList.id">{{lList.name}}
+                                    </option>
                                 </select>
-                                <span class="text-danger" *ngIf="errorMap.get('teamLocation')!=null">{{errorMap.get('teamLocation')}}</span>
+                                <span class="text-danger"
+                                    *ngIf="errorMap.get('teamLocation')!=null">{{errorMap.get('teamLocation')}}</span>
                             </div>
                         </div>
-                        <div class="col-md-4" *ngIf="floorBol">
+                        <!-- <div class="col-md-4" *ngIf="floorListArr.length>0">
                             <div class="form-group">
                                 <label>Floor</label>
                                 <select class="form-control" [(ngModel)]="teamdata.floor">
-                                    <!--<option value="''" selected>Select a floor</option>-->
-                                    <option *ngFor="let lFloor of floorListArr" [value]="lFloor.id">{{lFloor.floorName}}</option>
+                                    <option value="''" selected>Select a floor</option>
+                                    <option *ngFor="let lFloor of floorListArr" [value]="lFloor.id">{{lFloor.name}}
+                                    </option>
                                 </select>
-                                <!--<span class="text-danger" *ngIf="errorMap.get('teamLocation')!=null">{{errorMap.get('teamLocation')}}</span>-->
+                                <span class="text-danger" *ngIf="errorMap.get('teamLocation')!=null">{{errorMap.get('teamLocation')}}</span>
                             </div>
-                        </div>
+                        </div> -->
 
                     </div>
                 </div>
                 <div class="col-md-12">
                     <div class="row mlr0">
-                        <span class="text-danger" *ngIf="errorMap.get('athleteListLonger')!=null">{{errorMap.get('athleteListLonger')}}</span>
+                        <span class="text-danger"
+                            *ngIf="errorMap.get('athleteListLonger')!=null">{{errorMap.get('athleteListLonger')}}</span>
                         <br>
-                        <span class="text-danger" *ngIf="errorMap.get('coachlistLonger')!=null">{{errorMap.get('coachlistLonger')}}</span>
+                        <span class="text-danger"
+                            *ngIf="errorMap.get('coachlistLonger')!=null">{{errorMap.get('coachlistLonger')}}</span>
                     </div>
                 </div>
             </div>
-            <div class="row tab-container">
+            <div class="row tab-container" *ngIf="!editLoader">
                 <md-tab-group (selectChange)="athleteDetailTabChange()" [(selectedIndex)]="selectedTabIndx">
-                    <md-tab *ngFor="let tabName of tabListArr">
+                    <md-tab *ngFor="let tabName of tabListArr"
+                        [disabled]="(tabName == 'Athletes' && teamdata.isStaffOnly) || (tabName == 'Events' && !param.teamlId)">
                         <ng-template md-tab-label>
                             {{tabName}}
                         </ng-template>
                     </md-tab>
                 </md-tab-group>
             </div>
-            <div class="row tab-header ptb6 plr10 bg-header-detail">
-                <addAthlete *ngIf="selectedTabIndx == 0" (emitfun)="addNewAthlete($event,res)">
-                    <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15" >Add Athlete</button>
+            <div class="row tab-header ptb6 plr10 bgf5f5f5">
+                <addAthlete *ngIf="selectedTabIndx == 0" [minAge]="teamdata.minAthleteAge"
+                    [maxAge]="teamdata.maxAthleteAge" [selectedAthletes]="athleteListArr"
+                    [selectedLocation]="teamdata.location" (emitfun)="addNewAthlete($event,res)">
+                    <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15">Add
+                        Athlete</button>
                 </addAthlete>
-                <addCoach *ngIf="selectedTabIndx == 1" (emitfun)="addNewCoach($event,res)">
-                    <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15">Add Coach</button>
+                <addCoach *ngIf="selectedTabIndx == 1" [selectedCoaches]="coachListArr"
+                    [selectedLocation]="teamdata.location" (emitfun)="addNewCoach($event,res)">
+                    <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15">Add
+                        Coach</button>
                 </addCoach>
-                <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15" [routerLink]="['/newEvent']" *ngIf="selectedTabIndx == 2">New Event</button>
-                <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15" (click)="existingEvent()" *ngIf="selectedTabIndx == 2">Add To Existing Event</button>
+                <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15"
+                    (click)="createNewEvent()" *ngIf="selectedTabIndx == 2">New Event</button>
+                <newClass *ngIf="selectedTabIndx == 2" [alreadySelectedClass]="rows"
+                    (emitfun)="addToEvents($event, res)">
+                    <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15">Add To Existing
+                        Event</button>
+                </newClass>
+                <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15"
+                    (click)="exportAllergyList()" *ngIf="selectedTabIndx == 3">Export</button>
+
                 <div class="form-group pos-rel widtht-15p plr15" *ngIf="selectedTabIndx == 2">
                     <span class="pr10">Event Type</span>
-                    <select class="form-control">
-                        <option>All</option>
-                        <option>Competition</option>
-                        <option>Class</option>
-                        <option>Social Event</option>
+                    <select class="form-control" (ngModel)="selectedEventFilter"
+                        (change)="onFilterSelect($event.target.value)">
+                        <option value="false" [selected]="selectedEventFilter=='false'">All</option>
+                        <option *ngFor="let subType of subTypes; let i = index;" [value]="subType.name"
+                            [selected]="selectedEventFilter==subType.name">{{subType.name}}</option>
                     </select>
                 </div>
             </div>
             <div class="row tab-container">
-                <ngx-datatable
-                        class="material"
-                        [rows]="rows"
-                        [columnMode]="'force'"
-                        [headerHeight]="50"
-                        [footerHeight]="50"
-                        [rowHeight]="'auto'"
-                        [limit]="5"
-                        (activate)="onActivate($event)"
-                        (select)='onSelect($event)'>
+                <div *ngIf="!drawAgain">
+                    <div class="rightloader-position rightloader"></div>
+                </div>
+                <ngx-datatable *ngIf="drawAgain" class="material" [rows]="rows" [columnMode]="'force'"
+                    [headerHeight]="50" [footerHeight]="50" [rowHeight]="'auto'" [limit]="5"
+                    (activate)="onActivate($event)" [selectionType]="'checkbox'" (select)='onSelect($event)'>
 
-                    <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100" *ngFor="let list of columnList"  [resizeable]="false" [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)" >
+                    <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100"
+                        *ngFor="let list of columnList" [resizeable]="false"
+                        [cellClass]="setDynamicClass(list.dynamicClass)"
+                        [headerClass]="setDynamicClass(list.dynamicClass)">
 
-                        <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key != 'deleteAction'">
-                            <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
+                        <ng-template ngx-datatable-header-template let-value="value"
+                            let-allRowsSelected="allRowsSelected" let-selectFn="selectFn"
+                            *ngIf=" list?.key == 'checkbox'">
+                            <!--list?.key != 'deleteAction' && list?.key != 'sharedStatus' && list?.key != 'cDate' && -->
+                            <md-checkbox class="example-margin" [checked]="allRowsSelected"
+                                (change)="selectFn(!allRowsSelected)"></md-checkbox>
+                            <!--<input type="checkbox" [checked]="allRowsSelected" (change)="selectFn(!allRowsSelected)"/>-->
+                        </ng-template>
+                        <ng-template ngx-datatable-cell-template let-value="value" let-isSelected="isSelected"
+                            let-onCheckboxChangeFn="onCheckboxChangeFn" *ngIf=" list?.key == 'checkbox'">
+                            <!--list?.key != 'deleteAction' && list?.key != 'sharedStatus' && list?.key != 'cDate' && -->
+                            <md-checkbox class="example-margin" [checked]="isSelected"
+                                (change)="onCheckboxChangeFn($event)"></md-checkbox>
+                            <!--<input type="checkbox" [checked]="isSelected" (change)="onCheckboxChangeFn($event)"/>-->
+                        </ng-template>
+
+                        <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                            *ngIf="list?.key != 'deleteAction' && list?.key != 'from' && list?.key != 'to' && list?.key !='firstName'">
+                            <div>
                                 <span>{{row[list.key]}}</span>
-                               <!-- <span *ngIf="list.key == 'id'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>-->
+                                <!-- <span *ngIf="list.key == 'id'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>-->
                             </div>
                         </ng-template>
 
-                        <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'deleteAction'">
+                        <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                            *ngIf="list?.key != 'deleteAction'">
+                            <div>
+                                <span *ngIf="list?.key =='from' || list?.key=='to' || list?.key=='date'">
+                                    {{row[list.key] | date: 'dd MMM y' }}
+                                </span>
+                                <span *ngIf="list?.key =='firstName'" (click)="viewDetail(row)" class="link-click">
+                                    {{getName(row)}}
+                                </span>
+                            </div>
+                        </ng-template>
+
+                        <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                            *ngIf="list?.key == 'deleteAction'">
                             <div class="dlteIcon" aria-hidden="true">
-                                <confirmDelete (emitFun)="deleteAction_list($event, res)" [arrIndex]="row['setindex']">
+                                <confirmDelete (emitFun)="deleteAction_list($event, row['setindex'])"
+                                    [arrIndex]="row['setindex']">
                                     <span class="micondelete cursorPt"></span>
                                 </confirmDelete>
                             </div>
@@ -136,8 +236,10 @@
                         </ng-template>
 
                     </ngx-datatable-column>
+
                 </ngx-datatable>
             </div>
         </div>
     </div>
+    <exportBtn #allergyExport [selectedRecords]="selected" [menu]="'allergy'"></exportBtn>
 </div>

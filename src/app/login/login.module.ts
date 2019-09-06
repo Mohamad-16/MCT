@@ -7,7 +7,7 @@ import {MdInputModule , MdIconModule, MdCardModule, MdButtonModule, MdListModule
     MdMenuModule ,MdSelectModule , MdCheckboxModule ,
      MdTabsModule , MdDialogModule , MdRadioModule , MdTooltipModule  , MdSnackBarModule} from '@angular/material';
 import { CommonModule } from '@angular/common';
-
+import { LoaderComponent } from '../shared/loader/loader.component';
 
 @NgModule({
     imports : [
@@ -16,7 +16,7 @@ import { CommonModule } from '@angular/common';
         MdInputModule , MdIconModule, MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule, MdMenuModule ,MdSelectModule
         ,CommonModule , ReactiveFormsModule , MdCheckboxModule , MdTabsModule , MdDialogModule , MdRadioModule , MdTooltipModule  , MdSnackBarModule
     ],
-    declarations: [ LoginComponent ]
+    declarations: [ LoginComponent,LoaderComponent ]
 })
 
 export class LogindModule {}

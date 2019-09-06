@@ -1,15 +1,15 @@
-<span class="generate-dialouge">
+<span class="generate-dialouge" id="athlet-dialouge">
     <div class="row mlr0 dialouge-header">
-    <div class="col-md-12 ptb10">
-        <span class="dialouge-title font-w-500">Add Athlete</span>
-        <span class="pull-right miconcloseX closeX pos-rel top5 cursorPt" (click)="closeModel()"></span>
+        <div class="col-md-12 ptb10">
+            <span class="dialouge-title font-w-500">Add Athlete</span>
+            <span class="pull-right miconcloseX closeX pos-rel top5 cursorPt" (click)="closeModel()"></span>
 
+        </div>
     </div>
-</div>
-<div class="row mlr0 dialouge-body mtb15">
+    <div class="row mlr0 dialouge-body mtb15">
 
-    <div class="col-md-12 custom-form-style">
-        <!--<div class="row mlr0">
+        <div class="col-md-12 custom-form-style">
+            <!--<div class="row mlr0">
               <div class="col-md-4">
                 <div class="form-group">
                     <label>Athlete Name</label>
@@ -30,54 +30,59 @@
                 <button class="btn-myCheer-save ptb5 plr25 pos-rel top-25 " (click)="addAthlete()">Add</button>
             </div>
         </div>-->
-        <div class="row mlr0">
-             <div class="col-md-4">
-                <div class="form-group customAutoComplete">
-                     <label>Athlete Name</label>
-                     <i class="fa fa-caret-down pos-absolute top-30px rit-30px pointerNone" aria-hidden="true"></i>
-                       <md-input-container>
-   <input type="text" mdInput [formControl]="myControl" [mdAutocomplete]="auto" class="form-control">
-</md-input-container>
-               <md-autocomplete #auto="mdAutocomplete" [displayWith]="displayFn">
-   <md-option *ngFor="let option of filteredOptions | async" [value]="option" (onSelectionChange)="onSelectAutocomplete(option)">
-      {{ option.name }} ( {{option.id}} )
-   </md-option>
-</md-autocomplete>
+            <div class="row mlr0" *ngIf="!showLoader">
+                <div class="col-md-4" *ngIf="athleteLists.length >0">
+                    <div class="form-group customAutoComplete">
+                        <label>Athlete Name</label>
+                        <i class="fa fa-caret-down pos-absolute top-30px rit-30px pointerNone" aria-hidden="true"></i>
+                        <md-input-container>
+                            <input type="text" mdInput [formControl]="myControl" [(ngModel)]="test"
+                                [mdAutocomplete]="auto" class="form-control" id="athletInput">
+                        </md-input-container>
+                        <md-autocomplete #auto="mdAutocomplete" [displayWith]="displayFn">
+                            <md-option *ngFor="let option of filteredOptions | async" [value]="option"
+                                (onSelectionChange)="onSelectAutocomplete(option)">
+                                {{ option.firstName + ' ' + option.lastName }}
+                            </md-option>
+                        </md-autocomplete>
+                    </div>
+                </div>
+                <div class="col-md-6" *ngIf="athleteLists.length >0">
+                    <button class="btn-myCheer-save ptb5 plr25 pos-rel top-25 " (click)="addAthlete()">Add</button>
+                </div>
+                <div class="col-md-12" *ngIf="athleteLists.length == 0">
+                    No data available
                 </div>
             </div>
-             <div class="col-md-6">
-                <button class="btn-myCheer-save ptb5 plr25 pos-rel top-25 " (click)="addAthlete()">Add</button>
+            <div *ngIf="showLoader" style="margin-left: 42%;">
+                <span>Loading...</span>
+                <div class="rightloader"></div>
             </div>
-        </div>
-        <div class="row mlr0 mt15">
+            <div class="row mlr0 mt15">
 
-            <ngx-datatable
-                    class="material"
-                    [columnMode]="'force'"
-                    [headerHeight]="50"
-                    [footerHeight]="50"
-                    [rows]="records"
-                    [externalPaging]="true"
-                    [count]="totalCount"
-                    [limit]="filterQuery.limit"
-                    [loadingIndicator]="loading"
-                    (page)='getMoreRecords($event)'
-                    [offset]="currentPage"
+                <ngx-datatable class="material" [columnMode]="'force'" [headerHeight]="50" [footerHeight]="50"
+                    [rows]="records" [externalPaging]="true" [count]="totalCount" [limit]="filterQuery.limit"
+                    [loadingIndicator]="loading" (page)='getMoreRecords($event)' [offset]="currentPage"
                     [rowHeight]="'auto'">
 
-                    <ngx-datatable-column name="{{list.label}}"  *ngFor="let list of columnList"  [resizeable]="false"  >
+                    <ngx-datatable-column name="{{list.label}}" *ngFor="let list of columnList" [resizeable]="false">
 
-                         <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key != 'deleteAction'">
+                        <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                            *ngIf="list?.key != 'deleteAction'">
                             <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
-                                <span *ngIf="list.key != 'id'">{{row[list.key]}}</span>
-                                <span *ngIf="list.key == 'id'" class="link-click" (click)="viewDetail(row)">{{row[list.key]}}</span>
+                                <span *ngIf="list.key != 'id' && list.key != 'firstName'">{{row[list.key]}}</span>
+                                <span *ngIf="list.key == 'id'" class="link-click"
+                                    (click)="viewDetail(row)">{{row[list.key]}}</span>
+                                <span *ngIf="list.key == 'firstName'">{{getName(row)}}</span>
                             </div>
                         </ng-template>
 
-                        <ng-template let-row="row" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'deleteAction'">
+                        <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                            *ngIf="list?.key == 'deleteAction'">
                             <div class="dlteIcon" aria-hidden="true">
-                                <span class="micondelete cursorPt" (click)="deleteAction_list(row['setindex'], row)"></span>
-                               <!-- <confirmDelete (emitFun)="deleteAction_list($event, res)" [arrIndex]="row['setindex']">
+                                <span class="micondelete cursorPt"
+                                    (click)="deleteAction_list(row['setindex'], row)"></span>
+                                <!-- <confirmDelete (emitFun)="deleteAction_list($event, res)" [arrIndex]="row['setindex']">
                                     <span class="micondelete"></span>
                                 </confirmDelete>-->
                             </div>
@@ -86,12 +91,12 @@
 
                     </ngx-datatable-column>
                 </ngx-datatable>
+            </div>
         </div>
+
+
     </div>
-
-
-</div>
-      <div class="row mlr0 model-footer-custom">
+    <div class="row mlr0 model-footer-custom">
         <div class="col-md-12 brdr-top-ccc-1 pad15 mlr0">
             <button class="btn-myCheer-save ptb5 plr25 pull-right" (click)="saveFun()">Save</button>
             <button class="btn-myCheer-cancel ptb5 plr25 pull-right mr15" (click)="cancel()">Cancel</button>

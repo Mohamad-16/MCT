@@ -1,13 +1,16 @@
-import { NgModule , Component , ViewChild , Output , ElementRef , EventEmitter , Input} from '@angular/core';
+import { NgModule, Component, ViewChild, Output, ElementRef, EventEmitter, Input } from '@angular/core';
 import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
 import * as _ from 'underscore';
+import { TeamService } from '../../services/team.service';
+import { ErrorshowService } from '../../services/error_show.service';
+import * as moment from 'moment'
 
 @Component({
-    selector : "newTeam",
-    templateUrl : "newteamDialouge.html"
+    selector: "newTeam",
+    templateUrl: "newteamDialouge.html"
 })
 
-export class NewTeamModel  {
+export class NewTeamModel {
 
     dialogRef: MdDialogRef<NewTeamModelDialoueComponet>;
     lastCloseResult: string;
@@ -23,25 +26,40 @@ export class NewTeamModel  {
         }
     };
 
-    @Input() alreadySelectedTeam: any;
+    @Input() alreadySelectedTeam: any = [];
+    @Input() dob: any;
+    @Input() selectedLocation: any;
+    @Input() forAthletes: boolean
     @Output() emitfun = new EventEmitter()
 
-    ngOnInit(){
+    ngOnInit() {
 
     }
 
-    constructor(public dialog: MdDialog){}
+    constructor(public dialog: MdDialog, private TeamService: TeamService) { }
 
-    openExportModel(){
+    openExportModel() {
+        // this.config.data = {
+        //     alreadySelectedTeam: 
+        // };
+        console.log('alreadySelectedTeam', this.alreadySelectedTeam);
+        this.config.data = {
+            deafultTeams: this.alreadySelectedTeam,
+            selectedLocation: this.selectedLocation,
+            forAthletes: this.forAthletes ? this.forAthletes : false,
+            dob: this.dob
+        }
         this.dialogRef = this.dialog.open(NewTeamModelDialoueComponet, this.config);
-        console.log('alreadySelectedTeam' , this.alreadySelectedTeam);
-        this.dialogRef.componentInstance.deafultTeams = this.alreadySelectedTeam;
+
+        // this.dialogRef.componentInstance.deafultTeams = this.alreadySelectedTeam;
         this.dialogRef.afterClosed().subscribe(result => {
             this.lastCloseResult = result;
             this.dialogRef = null;
         });
-        this.dialogRef.componentInstance.emitParent.subscribe(res =>{
-            console.log('res' , res);
+        console.log('this.dialogRef', this.dialogRef);
+
+        this.dialogRef.componentInstance.emitParent.subscribe(res => {
+            console.log('res', res);
             this.emitfun.emit(res);
         });
         console.log('triggerd model...')
@@ -54,65 +72,127 @@ export class NewTeamModel  {
 })
 
 export class NewTeamModelDialoueComponet {
+    teamLoader = false;
+    teamListArr: any;
+    selectedTeams: any;
+    dob: any;
+    forAthletes: boolean = false
+    @Input() deafultTeams: any;
+    @Output() emitParent = new EventEmitter();
+    selectedLocation: any;
+    addLocFilter: any = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
+    locFilter: any = {
+        "key": "location._id",
+        "value": localStorage.getItem("locationName")
+    };
 
-    teamListArr : any;
-    selectedTeams : any;
-    @Input() deafultTeams : any;
-    @Output() emitParent = new EventEmitter()
 
-    constructor(public dialogRef: MdDialogRef <NewTeamModelDialoueComponet> ) {}
 
-    closeModel(){
+    constructor(public dialogRef: MdDialogRef<NewTeamModelDialoueComponet>,
+        private TeamService: TeamService, public ErrorshowService: ErrorshowService) {
+        let parentData = this.dialogRef._containerInstance.dialogConfig.data;
+        console.log('parentData', parentData);
+        console.log('location', parentData.selectedLocation);
+        this.selectedTeams = parentData.deafultTeams
+        this.selectedLocation = parentData.selectedLocation
+        this.dob = parentData.dob
+        this.forAthletes = parentData.forAthletes
+        if (this.selectedLocation) {
+            this.addLocFilter = false
+        }
+    }
+
+    closeModel() {
         this.dialogRef.close();
     }
 
-    ngOnInit(){
-        this.fetch((data) =>{
-            console.log('data' , data);
-            this.teamListArr = data;
-            this.setUpData();
-        });
-
-    }
-
-    setUpData(){
-        var dfltIds = _.pluck(this.deafultTeams, 'id');
-        console.log('dfltIds' , dfltIds);
-        this.teamListArr.filter(list =>{
-            if(dfltIds.indexOf(list.id) == -1){
-                list['status'] = false;
+    ngOnInit() {
+        this.teamLoader = true;
+        let filter = {
+            "searchKey": "",
+            "sort": [
+                ""
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 0
+            },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": []
             }
-            else {
-                list['status'] = true;
-            }
-        });
-
-        console.log(this.teamListArr);
-    }
-
-    fetch(cb) {
-        const req = new XMLHttpRequest();
-        req.open('GET', 'assets/data/teamLists/teamLists.json');
-
-        req.onload = () => {
-            cb(JSON.parse(req.response));
         };
+        if (this.forAthletes) {
+            filter.filters.valueFilters.push({
+                key: "isStaffOnly",
+                value: false
+            })
+        }
+        if (this.addLocFilter) {
+            filter.filters.valueFilters.push(this.locFilter)
+        }
+        this.TeamService.getTeamList(filter).subscribe(
+            data => {
+                this.teamListArr = data.result.data;
 
-        req.send();
+                if (this.dob) {
+                    var dob = moment(this.dob)
+                    var lastDayOfCurrent = moment().endOf('year')
+                    var ageAtTheEndOfCurrentYear = lastDayOfCurrent.diff(dob, 'year', false)
+                }
 
+                this.teamListArr.forEach(team => {
+                    var minAge = team.minAthleteAge
+                    var maxAge = team.maxAthleteAge
+
+                    if (this.dob) {
+                        if (minAge != 0 && maxAge != 0) {
+                            if (!(ageAtTheEndOfCurrentYear <= maxAge && ageAtTheEndOfCurrentYear >= minAge)) {
+                                team['ageLimitError'] = true
+                            }
+                        }
+                    }
+
+                });
+                this.formUiData()
+                this.teamLoader = false;
+            }, err => {
+                this.teamLoader = false;
+            }
+        )
+
+    }
+
+    selectInvalidTeam() {
+        this.ErrorshowService.showRespMesg({ statusMessage: "This athlete is not the correct age for this team. To add this athlete, please adjust the age limit of the team, or select a different team. " });
+    }
+
+    //form  data for checkbox
+    formUiData() {
+        if (this.selectedTeams && this.selectedTeams.length > 0) {
+            for (let i = 0; i < this.teamListArr.length; i++) {
+                if (this.selectedTeams.findIndex(t => t._id == this.teamListArr[i]._id) > -1) {
+                    this.teamListArr[i].status = true;
+                }
+            }
+        }
     };
 
-    saveFun(){
+    saveFun() {
         this.selectedTeams = [];
-        var reslt = [];
-        this.teamListArr.filter(list =>{
-            if(list.status == true){
-                reslt.push(list);
+        var finalTeam = {
+            selectedTeams: [],
+            removedTeams: []
+        };
+        this.teamListArr.filter(list => {
+            if (list.status == true) {
+                finalTeam.selectedTeams.push(list);
+            } else if (list.status == false) {
+                finalTeam.removedTeams.push(list)
             }
 
         });
-        console.log('selectedTeams',this.selectedTeams);
-        this.emitParent.emit(reslt);
+        this.emitParent.emit(finalTeam);
         this.dialogRef.close();
     }
 }

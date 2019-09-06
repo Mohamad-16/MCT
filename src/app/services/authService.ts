@@ -2,25 +2,24 @@ import {Injectable} from '@angular/core';
 import { CanActivate , Router , ActivatedRoute} from '@angular/router';
 import {MdSnackBar} from '@angular/material';
 import {MESSAGES} from "../services/messages/messages.services";
+import { ToastsManager } from 'ng2-toastr/ng2-toastr';
 
 @Injectable()
 
 export class AuthServiceCheck {
 
 
-    constructor(private route: ActivatedRoute , private router: Router , public snackBar: MdSnackBar){
+    constructor(public toastr: ToastsManager,private route: ActivatedRoute , private router: Router , public snackBar: MdSnackBar){
 
     }
 
     canActivate() {
-       let auth = localStorage.getItem('mct_auth');
+       let auth = localStorage.getItem('authorization');
        if(!auth){
-           this.snackBar.open(MESSAGES.msg["authFailed"],'', {
-               duration: 3000
-           });
+            this.toastr.error(MESSAGES.msg["authFailed"], '');
            setTimeout(()=>{
                localStorage.clear();
-               this.router.navigate(['']);
+               this.router.navigate(['/login']);
            }, 2000)
        }
        else {

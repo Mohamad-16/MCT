@@ -7,3 +7,4 @@ declare module 'quill';
 declare module 'leaflet';
 declare module 'perfect-scrollbar';
 declare module 'screenfull';
+declare module 'googlemaps';

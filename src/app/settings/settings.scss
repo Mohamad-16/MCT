@@ -77,7 +77,7 @@
   object-fit: cover;
   width: 100px;
   height: 100px;
-  border-radius: 3px;
+  border-radius: 52px;
 }
 
 
@@ -246,4 +246,30 @@
 .height-subcatageries{
   max-height: 170px;
   overflow: auto;
+}
+.bgColor-Air-Force-Blue{
+  .mat-checkbox-inner-container{
+    background-color: #ADD8E6 !important;
+  
+  }
+}
+datatable-body-cell:nth-child(1) > div > md-checkbox.example-margin.bgColor-Air-Force-Blue.mat-checkbox > label > div{
+  background-color: #ADD8E6 !important;
+}
+
+.view_more_btn{
+  //padding-top: 7px;
+  //padding-bottom: 7px;
+  border-radius: 15px;
+  background-color: #9999ff;
+  border: 1px solid #9999ff;
+  color: #ffffff;
+  font-family: Roboto;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.btn-deactivate {
+  border: 1px solid #f10962;
+  background-color: #f10962;
 }

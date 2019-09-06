@@ -1,13 +1,16 @@
-import { NgModule , Component , EventEmitter , Output , Input } from '@angular/core';
+import { NgModule, Component, EventEmitter, Output, Input } from '@angular/core';
 import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
 import * as _ from 'underscore';
+import { CalenderService } from '../../services/calenderService';
+import { SettingService } from '../../services/settingService';
+import * as moment from 'moment';
 
 @Component({
-    selector : "newClass",
-    templateUrl : "newClassDialouge.html"
+    selector: "newClass",
+    templateUrl: "newClassDialouge.html"
 })
 
-export class NewClassModel  {
+export class NewClassModel {
 
     dialogRef: MdDialogRef<NewClassModelDialoueComponet>;
     lastCloseResult: string;
@@ -24,23 +27,27 @@ export class NewClassModel  {
     };
 
     @Input() alreadySelectedClass: any;
+    @Input() filter: any;
     @Output() emitfun = new EventEmitter()
 
-    ngOnInit(){
+    ngOnInit() {
 
     }
 
-    constructor(public dialog: MdDialog){}
+    constructor(public dialog: MdDialog) { }
 
-    openExportModel(){
+    openExportModel() {
+        this.config.data = {
+            alreadySelectedClass: this.alreadySelectedClass,
+            filter: this.filter
+        }
         this.dialogRef = this.dialog.open(NewClassModelDialoueComponet, this.config);
-        this.dialogRef.componentInstance.deafultClass = this.alreadySelectedClass;
         this.dialogRef.afterClosed().subscribe(result => {
             this.lastCloseResult = result;
             this.dialogRef = null;
         });
-        this.dialogRef.componentInstance.emitParent.subscribe(res =>{
-            console.log('res' , res);
+        this.dialogRef.componentInstance.emitParent.subscribe(res => {
+            console.log('res', res);
             this.emitfun.emit(res);
         });
         console.log('triggerd model...')
@@ -53,64 +60,115 @@ export class NewClassModel  {
 })
 
 export class NewClassModelDialoueComponet {
-
-    classListArr : any;
-    selectedClass : any;
-    @Input() deafultClass : any;
+    classLoader = false;
+    eventListArray: any = []
+    eventTypes: any = []
+    selectedClass: any;
+    filter: any;
+    eventsEmpty: boolean = false
+    @Input() deafultClass: any;
     @Output() emitParent = new EventEmitter()
+    addLocFilter: any = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
+    locFilter: any = {
+        "key": "locations._id",
+        "value": localStorage.getItem("locationName")
+    };
 
-    constructor(public dialogRef: MdDialogRef <NewClassModelDialoueComponet> ) {}
+    constructor(public dialogRef: MdDialogRef<NewClassModelDialoueComponet>, public CalenderService: CalenderService, private SettingService: SettingService) {
+        let parentData = this.dialogRef._containerInstance.dialogConfig.data;
+        this.selectedClass = parentData.alreadySelectedClass ? parentData.alreadySelectedClass : []
+        this.filter = parentData.filter ? parentData.filter : {
+            filters: {
+                type: "BOTH",
+                valueFilters: [
+                    {
+                        key: "isActive",
+                        value: true
+                    }
+                ],
+                rangeFilter: []
+            }
+        }
+    }
 
-    closeModel(){
+    closeModel() {
         this.dialogRef.close();
     }
 
-    ngOnInit(){
-        this.fetch((data) =>{
-            console.log('data' , data);
-            this.classListArr = data;
-            this.setUpData();
-        });
+    ngOnInit() {
+        this.classLoader = true;
+        var oneMonthAfter = new Date();
+        oneMonthAfter.setMonth(oneMonthAfter.getMonth() + 1);
+        if (this.filter.filter) {
+            this.filter.filters.rangeFilter = [
+                {
+                    key: 'activeDates',
+                    value: {
+                        from: moment(new Date()).format('YYYY-MM-DD'),
+                        to: moment(oneMonthAfter).format('YYYY-MM-DD')
+                    }
+                }
+            ];
+        }
+
+        if (this.addLocFilter && this.filter.filter) {
+            this.filter.filters.valueFilters.push(this.locFilter)
+        }
+        this.SettingService.getCalenderSetting().subscribe(
+            data => {
+                this.eventTypes = data.result
+            },
+        )
+        this.CalenderService.getCalenderList(this.filter).subscribe(
+            data => {
+                this.eventListArray = data.result;
+                this.formUiData()
+                this.classLoader = false;
+                if (this.eventListArray.length == 0) {
+                    this.eventsEmpty = true
+                }
+            }, err => {
+                this.classLoader = false;
+                this.eventsEmpty = true
+            }
+        )
 
     }
-    setUpData(){
-        var dfltIds = _.pluck(this.deafultClass, 'id');
-        console.log('dfltIds' , dfltIds);
-        this.classListArr.filter(list =>{
-            if(dfltIds.indexOf(list.id) == -1){
-                list['status'] = false;
+
+    formUiData() {
+        console.log(this.selectedClass)
+        if (this.selectedClass && this.selectedClass.length > 0) {
+            for (let i = 0; i < this.eventListArray.length; i++) {
+                if (this.selectedClass.findIndex(t => t._id == this.eventListArray[i]._id) > -1) {
+                    this.eventListArray[i].status = true;
+                    console.log("True")
+                }
             }
-            else {
-                list['status'] = true;
-            }
-        });
-
-        console.log(this.classListArr);
-    }
-
-    fetch(cb) {
-        const req = new XMLHttpRequest();
-        req.open('GET', 'assets/data/classLists/classLists.json');
-
-        req.onload = () => {
-            cb(JSON.parse(req.response));
-        };
-
-        req.send();
-
+        }
     };
 
-    saveFun(){
+    getEventsOfType(type) {
+        var events = this.eventListArray.filter(list => {
+            return list.type[0]._id === type.id
+        });
+        return events
+    }
+
+    saveFun() {
         this.selectedClass = [];
-        var reslt = [];
-        this.classListArr.filter(list =>{
-            if(list.status == true){
-                reslt.push(list);
+        var finalClass = {
+            selectedClasses: [],
+            removedClasses: []
+        };
+        this.eventListArray.filter(list => {
+            if (list.status == true) {
+                finalClass.selectedClasses.push(list);
+            } else if (list.status == false) {
+                finalClass.removedClasses.push(list)
             }
 
         });
-        console.log('selectedTeams',this.selectedClass);
-        this.emitParent.emit(reslt);
+        this.emitParent.emit(finalClass);
         this.dialogRef.close();
     }
 }

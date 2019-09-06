@@ -1,164 +1,378 @@
-import {Component ,ChangeDetectorRef , ViewChild} from '@angular/core';
+import { Component, ChangeDetectorRef, ViewChild, ElementRef } from '@angular/core';
 import { Router } from '@angular/router';
-import {MapService} from '../services/errMapServices/errMapService';
-import {MESSAGES} from "../services/messages/messages.services";
-import {REGEX} from "../services/regx.service";
-import {JazzDialogComponent} from "../shared/export/exportDialogue";
+import { MapService } from '../services/errMapServices/errMapService';
+import { MESSAGES } from "../services/messages/messages.services";
+import { REGEX } from "../services/regx.service";
+import { JazzDialogComponent } from "../shared/export/exportDialogue";
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
-import { AbsenceReqModel, ApprovRejComponent} from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
+import { AbsenceReqModel, ApprovRejComponent } from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
+import { ExportFile } from "../shared/export/exportDialogue"
+import { CasualClassBookingModel, CasualClassBookingComponent } from "../shared/dialouges/casualClassBooking/casualClassBookingDialogue";
 import { NewFamilyModel, NewFamilyModelDialoueComponet } from "../shared/newFamily/newFamilyDialouge";
-import {MdSnackBar} from '@angular/material';
+import { MdSnackBar } from '@angular/material';
 import * as $ from "jquery";
-
+import { SettingService } from '../services/settingService';
+import { ErrorshowService } from '../services/error_show.service';
+import { TeamService } from '../services/team.service';
+import { ToastsManager } from 'ng2-toastr';
+import { environment } from '../../environments/environment';
+import * as moment from "moment";
+import _date = moment.unitOfTime._date;
+import 'rxjs/Rx';
+import { Observable } from 'rxjs';
+import { from } from 'rxjs/observable/from';
 
 @Component({
-    selector : 'athelete',
-    templateUrl : './athlete.html',
-    styleUrls : ['./athlete.scss']
+    selector: 'athelete',
+    templateUrl: './athlete.html',
+    styleUrls: ['./athlete.scss']
 })
 
 export class AthleteComponent {
-
-    errorMap : any;
-    selectedTabIndx : number = 0;
+    listLoader = false;
+    errorMap: any;
+    selectedTabIndx: number = 0;
     count = 0;
     rows = [];
-    globalColumnList : any;
-    columnList : any;
-    totalCount:number = 0;
-    filterQuery:any;
-    metaJsonfile : any;
-    drawAgain : boolean  = true;
+    globalColumnList: any;
+    columnList: any;
+    totalCount: number = 0;
+    filterQuery: any;
+    metaJsonfile: any;
+    drawAgain: boolean = true;
     loading: boolean = false;
-    currentPage : any = 0;
+    currentPage: any = 0;
     rowsNumber: number = 0;
     // curPage : number = 0;
     offset: number = 0;
     selected: any = [];
     setValueDialogue: any;
     filterData: any;
+    frmdte = moment(new Date()).format('LT');
+    todte = moment(new Date()).add(1000000, 'milliseconds').format('LT');
+    fromdateFilter: any;
+    todateFileter: any;
     intialEvent: any = {
         page: 1
     }
+    page: number = 1;
+    addLocFilter: any = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
+    locFilter: any = {
+        "key": "prefLocationId._id",
+        "value": localStorage.getItem("locationName")
+    };
+    fromDate: any;
+    toDate: any;
     @ViewChild(NgxDatatableModule) datatable;
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
+    @ViewChild(CasualClassBookingModel) casualClassBookingModel: CasualClassBookingModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
     @ViewChild('myTable') myTable;
+    @ViewChild('searchText') searchText: ElementRef;
+    @ViewChild('allergyExport') exportAllergyModel: ExportFile
+    filterApplied: boolean;
 
-    constructor( private router: Router , private cd: ChangeDetectorRef, public snackBar: MdSnackBar){
+    constructor(private TeamService: TeamService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private cd: ChangeDetectorRef, public snackBar: MdSnackBar) {
         this.errorMap = new MapService();
     }
 
-    ngOnInit(){
+    ngOnInit() {
+
+        Observable.fromEvent(this.searchText.nativeElement, 'keyup')
+            // get value
+            .map((evt: any) => evt.target.value)
+            // text length must be > 2 chars
+            //.filter(res => res.length > 2)
+            // emit after 1s of silence
+            .debounceTime(500)
+            // emit only if data changes since the last emit       
+            .distinctUntilChanged()
+            // subscription
+            .subscribe((text: string) => this.callSearchFunc(text));
+        setTimeout(() => {
+            $('.mat-list-item').removeClass('open');  // remoce active class
+            $('.athelete_state').addClass('open');// add open class
+        }, 1000)
         this.metaJsonfile = [
-            'assets/data/athlete/pending.json',
-            'assets/data/athlete/active.json',
-            'assets/data/athlete/inactive.json',
-            'assets/data/athlete/rejected.json',
-            'assets/data/athlete/deactivationReq.json',
-            'assets/data/athlete/injuryReport.json',
-            'assets/data/staff/leaveRequest.json',
-            'assets/data/athlete/allergy.json'
+            'getAtheletList',
+            'getAtheletList',
+            'getAtheletList',
+            'getAtheletList',
+            'getAtheletList',
+            'getCasualClassBookingList',
+            'getInjuryReport',
+            'getAthletAbsentList',
+            'getAllergiesList',
+            'getScopeChangeRequests'
         ]
-        this.globalColumnList=[
+        this.globalColumnList = [
             {
                 label: '#',
-                key:'setindex',
-                width : 30,
-                dynamicClass : 'width60px'
-            },
-            {
-                label: 'ID',
-                key:'id',
-                width : 40
-            },
-            {
-                label: 'Name',
-                key:'name'
-            },
-            {
-                label: 'Contact',
-                key:'contact'
-            },
-            {
-                label: 'Primary Parent',
-                key:'primaryParent'
-            },
-            {
-                label: 'Contact',
-                key:'pContact'
+                key: 'setindex',
+                width: 30,
+                dynamicClass: 'width60px'
             },
             // {
-            //     label: 'Emg Contact Name',
+            //     label: 'ID',
+            //     key: '_id',
+            //     width: 40
+            // },
+            {
+                label: 'Name',
+                key: 'name'
+            },
+            {
+                label: 'Contact',
+                key: 'contact'
+            },
+            // {
+            //     label: 'Primary Parent',
+            //     key:'primaryParent'
+            // },
+            {
+                label: 'Emergency Contact',
+                key: 'emgContact'
+            },
+            // {
+            //     label: 'Emergency Contact Name',
             //     key:'emergencyContactName'
             // },
             //
             // {
-            //     label: 'Emg Contact',
+            //     label: 'Emergency Contact',
             //     key:'emergencyContact'
             // },
             {
                 label: 'Location',
-                key:'location'
+                key: 'prefLocationId'
             },
             {
                 label: 'Status',
-                key:'status',
-                width : 30,
-                dynamicClass : 'text-center'
+                key: 'status',
+                width: 30,
+                dynamicClass: 'text-center'
+            },
+            // {
+            //     label: 'Active/Inactive',
+            //     key:'activeInactive'
+            // },
+            // {
+            //     label : 'Form status',
+            //     key:'formStatus'
+            // }
+            {
+                label: 'AASCF Waiver Form',
+                key: 'filledAASCFParticipantWaiverForm',
+                dynamicClass: 'text-center'
             },
             {
-                label: 'Active/Inactive',
-                key:'activeInactive'
-            },
-            {
-                label : 'Form status',
-                key:'formStatus'
+                label: 'AASCF Membership Form',
+                key: 'filledAthleteMembershipForm',
+                dynamicClass: 'text-center'
             }
         ];
-        this.columnList = this.globalColumnList
-        this.getInitialData();
-    }
+        this.filterQuery = {
 
-    getInitialData(){
+            "sort": ["+firstName", "-createdAt"],
+            "pagination": {
+                "page": 0,
+                "limit": 10
+            },
+            "filters": {
+                "type": "BOTH",
+                "valueFilters": [
+                    {
+                        "key": "scopes",
+                        "value": "ATHLET"
+                    }
+                ],
+                "rangeFilter": []
+            }
+
+        };
+        if (this.addLocFilter) {
+            if (this.locFilter.value != 'All Club') {
+                this.filterQuery.filters.valueFilters.push(this.locFilter)
+            }
+        }
+        this.columnList = this.globalColumnList;
+
+        if (localStorage.getItem('atheleteTabIdx')) {
+            this.selectedTabIndx = +localStorage.getItem('atheleteTabIdx');
+            this.onChangeTab();
+        }
+        else {
+            this.getInitialData();
+        }
+    }
+    /*  modified Hareesh */
+    showPicker = false;
+    showPickerTo = false
+    // myDate = moment(new Date()).format('LT');
+    showDate = false;
+    showDateTo = false
+    showTime = true;
+    showTimeTo = true;
+    showClear = false;
+    showNow = false;
+    closeButton: any = { show: false, label: 'Close Me!', cssClass: 'btn btn-sm btn-primary' };
+
+    onTogglePicker() {
+        if (this.showPicker === false) {
+            this.showPicker = true;
+        }
+    }
+    getInitialData() {
         this.onChangeTab();
     }
+    callSearchFunc(text) {
+        if (text != "") {
+            this.filterQuery.searchKey = text;
+        }
+        else {
+            delete this.filterQuery.searchKey
+        }
+        // this.getInitialData(this.filterQuery);
+        let init = {
+            offset: 0
+        };
+        this.getMoreRecords(init);
 
-
-
-    //pagination Event
-    getMoreRecords(event) {
-        // console.log(event);
-        // event.offset = event.offset+1;
-        var offsetValue = event.offset
-        offsetValue = offsetValue + 1
-        this.filterQuery.index =(offsetValue - 1)*this.filterQuery.limit;
-        this.fetch((data) => {
-            const start = this.filterQuery.index
-            const end = start + this.filterQuery.limit;
-            this.totalCount = data.length;
-            for (let i = start; i < end; i++) {
-                if(data[i]){
-                    data[i]['setindex'] = i+1;
-                }
-            }
-            this.rows = [];
-            var updateRow = data.splice(start, end);
-            console.log(updateRow);
-            if(this.drawAgain){
-                for(let obj of updateRow){
-                    this.rows.push(obj);
-                }
-            }
-            console.log('rowData',  this.rows);
-        });
     }
 
- /*
-   When ever the tab click this function in fired
-   that call server respective data is getted
-  */
-    onChangeTab(){
+    searchKey(event) {
+        console.log('event', event.target.value);
+    }
+
+    getMoreRecords(event): void {
+        this.listLoader = true;
+
+        var offsetValue = event.offset
+        offsetValue = offsetValue + 1
+
+        this.filterQuery.pagination.index = (offsetValue - 1) * this.filterQuery.pagination.limit;
+        this.filterQuery.pagination.page = event.offset;
+
+        this.fetch(async (res) => {
+            let data = res.data;
+
+            for (let i = 0; i < data.length; i++) {
+                if (data[i]) {
+                    data[i]['setindex'] = i + this.filterQuery.pagination.index + 1;
+                    if (Array.isArray(data[i].emergencyContact) && data[i].emergencyContact.length > 0) {
+                        data[i]['emgContact'] = data[i].emergencyContact[0].phone
+                    }
+                    if (this.selectedTabIndx == 5) {
+                        let user = data[i].userId[0]
+                        let event = data[i].event[0]
+                        data[i]['name'] = user.firstName + " " + user.lastName
+                        data[i]['contact'] = user.contact
+                        data[i]['emgContact'] = user.emergencyContact.length > 0 ?
+                            user.emergencyContact.map((contact) => { return contact.phone }).join(", ") :
+                            (user.parentsContact.length > 0 ? user.parentsContact.map((contact) => { return contact.phone }).join(", ") : "No Contacts")
+                        data[i]['className'] = event.tittle
+                        data[i]['classType'] = event.subType.length > 0 ? event.subType[0].name : ""
+                        data[i]['classDate'] = moment(data[i].bookingDate).format("DD MMM YYYY")
+                        data[i]['classTime'] = event.timeFrom
+                    }
+                    if (this.selectedTabIndx == 9) {
+                        let user = data[i].user[0]
+                        if (Array.isArray(user.emergencyContact) && user.emergencyContact.length > 0) {
+                            data[i]['emgContact'] = user.emergencyContact[0].phone
+                        }
+                        data[i]['contact'] = user.contact
+                        data[i]['userID'] = user._id
+
+                    }
+                    if (this.selectedTabIndx == 8) {
+                        let user = data[i].athleteId[0]
+                        data[i]['firstName'] = user.firstName
+                        data[i]['lastName'] = user.lastName
+                        data[i]['dob'] = user.dob
+                        data[i]['prefLocationId'] = user.prefLocationId
+
+                        if (Array.isArray(user.emergencyContact) && user.emergencyContact.length > 0) {
+                            data[i]['emgContactName'] = user.emergencyContact[0].name
+                            data[i]['emgContact'] = user.emergencyContact[0].phone
+                            data[i]['emgMail'] = user.emergencyContact[0].email
+                        }
+                        if (data[i].details) {
+                            data[i]['allergySummary'] = data[i].details.illness ? data[i].details.illness.summery : ""
+                            data[i]['injurySummary'] = data[i].details.injury ? data[i].details.injury.summery : ""
+                            data[i]['allergyDesc'] = data[i].details.illness ? data[i].details.illness.desc : ""
+                            data[i]['injuryDesc'] = data[i].details.injury ? data[i].details.injury.desc : ""
+                        }
+                    }
+
+                }
+            };
+            this.rows = data;
+
+            if (res.pageInfo && res.pageInfo[0]) {
+                this.totalCount = res.pageInfo[0].count;
+                this.rowsNumber = res.pageInfo[0].count;
+            } else {
+                this.totalCount = 0;
+            }
+
+            this.onActivate({ page: this.filterQuery.pagination.page + 1 });
+            this.listLoader = false;
+        })
+    };
+
+    async exportAllergyList() {
+        this.selected.forEach(async (allergyData) => {
+            let user = allergyData.athleteId[0]
+            allergyData['prefTeamIds'] = await this.getTeamsOfUser(user._id)
+        });
+        this.exportAllergyModel.selectedRecords = this.selected
+        this.exportAllergyModel.openExportModel()
+    }
+
+    getTeamsOfUser(userID) {
+        let filter = {
+            sort: [
+                "+name"
+            ],
+            filters: {
+                type: "VALUE",
+                valueFilters: [{
+                    key: "athlets._id",
+                    value: userID
+                }]
+            }
+        };
+        return new Promise((resolve, reject) => {
+            try {
+                this.TeamService.getTeamList(filter).subscribe(
+                    data => {
+                        if (data.result.data && data.result.data.length > 0) {
+                            resolve(data.result.data)
+                        }
+                        else {
+                            resolve([])
+                        }
+                    },
+                    err => {
+                        resolve([])
+                    }
+                )
+            }
+            catch (e) {
+                resolve([])
+            }
+        });
+
+    }
+
+    /*
+      When ever the tab click this function in fired
+      that call server respective data is getted
+     */
+    onChangeTab() {
+        this.logAmplitudeEvent()
+        localStorage.setItem('atheleteTabIdx', this.selectedTabIndx.toString())
+        this.listLoader = true;
         // console.log(this.selectedTabIndx);
         // console.log(this.offset);
         this.drawAgain = false;
@@ -166,195 +380,265 @@ export class AthleteComponent {
         this.offset = 0;
         this.selected = [];
         let init = {
-            offset : 0
+            offset: 0
         };
-        this.filterQuery= {
-            "index": 0,
-            "limit": 10,
-            "filters":[]
+        this.page = 1;
+        this.filterQuery = {
+
+            "sort": ["+firstName", "+createdAt"],
+            "pagination": {
+                "page": 0,
+                "limit": 10
+            },
+            "filters": {
+                "type": "BOTH",
+                "valueFilters": [
+                    {
+                        "key": "scopes",
+                        "value": "ATHLET"
+                    }
+                ],
+                "rangeFilter": []
+            }
         };
-        console.log('init' , init);
-        if(this.selectedTabIndx == 5){
+        console.log('init', init);
+        if (this.selectedTabIndx == 6) {
             this.columnList = [];
-            this.columnList=[
+            this.columnList = [
                 {
-                    key:"checkbox",
-                    width : 30,
-                    dynamicClass : 'width60px'
+                    key: "checkbox",
+                    width: 30,
+                    dynamicClass: 'width60px'
                 },
                 {
                     label: '#',
-                    key:'setindex',
-                    width : 10,
-                    dynamicClass : 'width60px'
+                    key: 'setindex',
+                    width: 10,
+                    dynamicClass: 'width60px'
                 },
-                {
-                    label: 'ID',
-                    key:'id',
-                    width : 20
-                },
+                // {
+                //     label: 'ID',
+                //     key: '_id',
+                //     width: 40
+                // },
                 {
                     label: 'Name',
-                    key:'name'
+                    key: 'name'
                 },
                 {
                     label: 'Date of Injury',
-                    key:'doi'
+                    key: 'date'
                 },
                 {
                     label: 'DOB',
-                    key:'dob'
+                    key: 'dob'
                 },
                 {
                     label: 'Age',
-                    key:'age',
-                    width : 10
+                    key: 'age',
+                    width: 10
                 },
                 {
                     label: 'Submitted By',
-                    key:'submittedBy'
+                    key: 'submittedBy'
                 }
             ];
         }
-        else if(this.selectedTabIndx == 1 || this.selectedTabIndx == 2){
+        else if (this.selectedTabIndx == 1 || this.selectedTabIndx == 2) {
             this.columnList = [];
-            this.columnList=[
+            this.columnList = [
                 {
-                    key:"checkbox",
-                    width : 30,
-                    dynamicClass : 'width60px'
+                    key: "checkbox",
+                    width: 30,
+                    dynamicClass: 'width60px'
                 },
                 {
                     label: '#',
-                    key:'setindex',
-                    width : 30,
-                    dynamicClass : 'width60px'
-                },
-                {
-                    label: 'ID',
-                    key:'id',
-                    width : 40
-                },
-                {
-                    label: 'Name',
-                    key:'name'
-                },
-                {
-                    label: 'Contact',
-                    key:'contact'
-                },
-                {
-                    label: 'Primary Parent',
-                    key:'primaryParent'
-                },
-                {
-                    label: 'Contact',
-                    key:'pContact'
+                    key: 'setindex',
+                    width: 30,
+                    dynamicClass: 'width60px'
                 },
                 // {
-                //     label: 'Emg Contact Name',
+                //     label: 'ID',
+                //     key: '_id',
+                //     width: 40
+                // },
+                {
+                    label: 'Name',
+                    key: 'name'
+                },
+                {
+                    label: 'Contact',
+                    key: 'contact'
+                },
+                // {
+                //     label: 'Primary Parent',
+                //     key:'primaryParent'
+                // },
+                {
+                    label: 'Emergency Contact',
+                    key: 'emgContact'
+                },
+                // {
+                //     label: 'Emergency Contact Name',
                 //     key:'emergencyContactName'
                 // },
                 //
                 // {
-                //     label: 'Emg Contact',
+                //     label: 'Emergency Contact',
                 //     key:'emergencyContact'
                 // },
                 {
                     label: 'Location',
-                    key:'location'
+                    key: 'prefLocationId'
                 },
                 {
                     label: 'Status',
-                    key:'status',
-                    width : 30,
-                    dynamicClass : 'text-center'
+                    key: 'status',
+                    width: 30,
+                    dynamicClass: 'text-center'
+                },
+                // {
+                //     label: 'Active/Inactive',
+                //     key:'activeInactive'
+                // },
+                {
+                    label: 'AASCF Waiver Form',
+                    key: 'filledAASCFParticipantWaiverForm',
+                    dynamicClass: 'text-center'
                 },
                 {
-                    label: 'Active/Inactive',
-                    key:'activeInactive'
-                },
-                {
-                    label : 'Form status',
-                    key:'formStatus'
+                    label: 'AASCF Membership Form',
+                    key: 'filledAthleteMembershipForm',
+                    dynamicClass: 'text-center'
                 }
             ];
-        }else if(this.selectedTabIndx == 6){
+        }
+        else if (this.selectedTabIndx == 5) {
+            this.columnList = [];
             this.columnList = [
-
                 {
-                    label: '#',
-                    key:'setindex',
-                    width : 30,
-                    dynamicClass : 'width60px'
+                    key: "checkbox",
+                    width: 30,
+                    dynamicClass: 'width60px'
                 },
                 {
-                    label: 'ID',
-                    key: 'id',
-                    width : 40
+                    label: '#',
+                    key: 'setindex',
+                    width: 30,
+                    dynamicClass: 'width60px'
                 },
                 {
                     label: 'Name',
-                    key: 'name',
-                    width: 250
+                    key: 'name'
                 },
                 {
-                    label: 'From Date',
-                    key: 'fDte',
-                    width: 150
+                    label: 'Contact',
+                    key: 'contact'
                 },
                 {
-                    label: 'To Date',
-                    key: 'toDte',
-                    width: 150
+                    label: 'Emergency Contact',
+                    key: 'emgContact'
                 },
                 {
-                    label: 'No of Classes',
-                    key: 'classes',
-                    width: 50
+                    label: 'Class Name',
+                    key: 'className'
                 },
                 {
-                    label: 'Applied',
-                    key: 'appliedDate',
-                    width: 150
+                    label: 'Class Type',
+                    key: 'classType'
+                },
+                {
+                    label: 'Date',
+                    key: 'classDate'
+                },
+                {
+                    label: '',
+                    key: 'action'
+                }
+
+
+            ];
+        }
+        else if (this.selectedTabIndx == 7) {
+            this.fromDate = undefined;
+            this.toDate = undefined;
+            this.columnList = [
+                {
+                    label: '#',
+                    key: 'setindex',
+                    width: 30,
+                    dynamicClass: 'width60px'
                 },
                 // {
-                //     label: 'Status',
-                //     key: 'status',
-                //     width: 150
+                //     label: 'ID',
+                //     key: '_id',
+                //     width: 40
                 // },
+                {
+                    label: 'Name',
+                    key: 'name'
+                },
+                {
+                    label: 'Description',
+                    key: 'desc'
+                },
+                // {
+                //     label: 'Refering',
+                //     key: 'refering'
+                // },
+                {
+                    label: 'From',
+                    key: 'from'
+                },
+                {
+                    label: 'To',
+                    key: 'to'
+                },
+                {
+                    label: 'Created At',
+                    key: 'createdAt'
+                },
                 {
                     label: '',
                     key: 'action'
                 }
             ];
-        }else if(this.selectedTabIndx == 7){
+        } else if (this.selectedTabIndx == 8) {
             this.columnList = [];
             this.columnList = [
 
                 {
-                    key:"checkbox",
-                    width : 30,
-                    dynamicClass : 'width60px'
+                    key: "checkbox",
+                    width: 30,
+                    dynamicClass: 'width60px'
                 },
                 {
                     label: '#',
-                    key:'setindex',
-                    width : 30,
-                    dynamicClass : 'width60px'
+                    key: 'setindex',
+                    width: 30,
+                    dynamicClass: 'width60px'
                 },
-                {
-                    label: 'ID',
-                    key:'id',
-                    width : 40
-                },
+                // {
+                //     label: 'ID',
+                //     key: 'id',
+                //     width: 40
+                // },
                 {
                     label: 'Name',
-                    key:'name'
+                    key: 'name'
                 },
                 {
-                    label: 'Allergy',
-                    key: 'allergy'
+                    label: 'Emergency contact',
+                    key: 'emgContact'
+                },
+                {
+                    label: 'Allergy / Condition Summary ',
+                    key: 'allergySummary'
+                },
+                {
+                    label: 'Past Injuries Summary ',
+                    key: 'injurySummary'
                 }
 
             ];
@@ -363,63 +647,310 @@ export class AthleteComponent {
             this.columnList = this.globalColumnList
         }
         this.onActivate(this.intialEvent);
-        this.getMoreRecords(init);
+        //this.getMoreRecords(init);
         this.drawAgain = true;
-        this.myTable.onFooterPage({page:1})
+        this.myTable.onFooterPage({ page: 1 })
+        // this.logAmplitudeEvent('ADMIN_ATHLET_LIST_VISIT');
+
     }
 
-    doFilter(){
+    //log amplitude event 
+    logAmplitudeEvent(): void {
+        let metaEvents = {
+            0: "ATHLET_PENDING_VISIT",
+            1: "ATHLET_ACTIVE_VISIT",
+            2: "ATHLET_INACTIVE_VISIT",
+            3: "ATHLET_REJECTED_VISIT",
+            4: "ATHLET_DEACTIVATION_REQ_VISIT",
+            5: "ATHLET_INURY_REP_VISIT",
+            6: "ATHLET_ABSENCE_REQ_VISIT",
+            7: "ATHLET_ALLERGIES_VISIT"
+        }
+        let amplitudeData = {
+            eventName: metaEvents[this.selectedTabIndx],
+            eventProperties: {}
+        }
+        this.ErrorshowService.logAmplitudeEvent(amplitudeData);
+    };
+    getNameAthlet(obj) {
+
+        if (obj.athlete) {
+            let tempobj = obj.athlete[0];
+            if (tempobj) {
+                return tempobj.firstName + ' ' + tempobj.lastName;
+            } else {
+                return '';
+            }
+        }
+        else if (obj.athleteId) {
+            let tempobj = obj.athleteId[0];
+            if (tempobj) {
+                return tempobj.firstName + ' ' + tempobj.lastName;
+            } else {
+                return '';
+            }
+        }
+        else if (obj.userId) {
+            let tempobj = obj.userId[0];
+            if (tempobj) {
+                return tempobj.firstName + ' ' + tempobj.lastName;
+            } else {
+                return '';
+            }
+        }
+        else if (obj.user) {
+            let tempobj = obj.user[0];
+            if (tempobj) {
+                return tempobj.firstName + ' ' + tempobj.lastName;
+            } else {
+                return '';
+            }
+        }
+        else if (obj.firstName && obj.lastName) {
+            return obj.firstName + ' ' + obj.lastName;
+        }
+        else {
+            return '';
+        }
+    }
+    getCreatedByname(obj) {
+
+        if (obj.createdBy) {
+            let tempobj = obj.createdBy[0];
+            if (tempobj) {
+                return tempobj.firstName + ' ' + (tempobj.lastName ? tempobj.lastName : "");
+            } else {
+                return '';
+            }
+        } else {
+            return '';
+        }
+    }
+    getAthletDob(obj) {
+        if (obj.athlete) {
+            let tempobj = obj.athlete[0];
+            if (tempobj) {
+                return tempobj.dob;
+            } else {
+                return '';
+            }
+        } else {
+            return '';
+        }
+    }
+    getLocationList(obj) {
+        let locationList = [];
+        if (obj.prefLocationId) {
+            obj.prefLocationId.forEach(obj => {
+                locationList.push(obj.name);
+            });
+        }
+        else if (obj.user) {
+            let user = obj.user[0];
+            if (user) {
+                user.prefLocationId.forEach(obj => {
+                    locationList.push(obj.name);
+                });
+            } else {
+                return '';
+            }
+        }
+        return locationList.join(", ");
+    }
+    getAthletAge(obj) {
+        if (obj.athlete) {
+            let tempobj = obj.athlete[0];
+            if (tempobj) {
+                let year;
+                var now = moment(new Date()); //todays date
+                var end = moment(tempobj.dob, 'YYYY-MM-DD'); // another date
+                var duration = moment.duration(now.diff(end));
+                year = duration.asYears();
+                return parseInt(year);
+            } else {
+                return '';
+            }
+        } else {
+            return '';
+        }
+    }
+    doFilter() {
+        this.filterApplied = true;
         var init = {
-            offset : 0
+            offset: 0
         };
-        this.filterQuery= {
-            "index": 0,
-            "limit": 10,
-            "filters":[]
-        };
-        //  this.currentPage = 0;
-
+        this.listLoader = true;
         this.getMoreRecords(init);
-        this.getAthleteList();
-    }
-
-    getAthleteList(){
-        console.log('responce..')
     }
 
     fetch(cb) {
-        const req = new XMLHttpRequest();
-        req.open('GET', this.metaJsonfile[this.selectedTabIndx]);
-
-        req.onload = () => {
-            cb(JSON.parse(req.response));
-            if(JSON.parse(req.response).length > 10){
-                this.rowsNumber = 10;
-            }else{
-                this.rowsNumber = JSON.parse(req.response).length;
+        if (this.selectedTabIndx == 0) {
+            let obj1 = {
+                "key": "isRegisterd",
+                "value": false
+            };
+            let obj2 = {
+                "key": "isRejected",
+                "value": false
+            };
+            let obj3 = {
+                "key": "isDeleted",
+                "value": false
             }
-            // if(this.selectedTabIndx == 6){
-            //     this.filterDataValue(JSON.parse(req.response));
-            // }
-        };
+            let obj4 = {
+                "key": "isDeleted",
+                "value": false
+            }
+            this.filterQuery.filters['valueFilters'].push(obj1);
+            this.filterQuery.filters['valueFilters'].push(obj2);
+            this.filterQuery.filters['valueFilters'].push(obj3);
+            this.filterQuery.filters['valueFilters'].push(obj4);
+        } else if (this.selectedTabIndx == 1) {
+            let obj = {
+                "key": "isRegisterd",
+                "value": true
+            }
+            let obj1 = {
+                "key": "isDeleted",
+                "value": false
+            }
+            let obj2 = {
+                "key": "isActive",
+                "value": true
+            }
+            this.filterQuery.filters['valueFilters'].push(obj);
+            this.filterQuery.filters['valueFilters'].push(obj1);
+            this.filterQuery.filters['valueFilters'].push(obj2);
+        } else if (this.selectedTabIndx == 2) {
+            let obj = {
+                "key": "isDeleted",
+                "value": false
+            }
+            let obj1 = {
+                "key": "isRegisterd",
+                "value": true
+            }
+            let obj2 = {
+                "key": "isActive",
+                "value": false
+            }
+            this.filterQuery.filters['valueFilters'].push(obj2);
+            this.filterQuery.filters['valueFilters'].push(obj1);
+            this.filterQuery.filters['valueFilters'].push(obj);
+        } else if (this.selectedTabIndx == 3) {
+            let obj = {
+                "key": "isRejected",
+                "value": true
+            }
+            let obj1 = {
+                "key": "isDeleted",
+                "value": false
+            }
+            this.filterQuery.filters['valueFilters'].push(obj);
+            this.filterQuery.filters['valueFilters'].push(obj1);
+        } else if (this.selectedTabIndx == 4) {
+            let obj = {
+                "key": "isDeactivetRequested",
+                "value": true
+            }
+            let obj1 = {
+                "key": "isDeleted",
+                "value": false
+            }
+            this.filterQuery.filters['valueFilters'].push(obj);
+            this.filterQuery.filters['valueFilters'].push(obj1);
+        } else if (this.selectedTabIndx == 7) {
+            this.filterQuery.filters.valueFilters = [{
+                "key": "details.approvalDetails.isPending",
+                "value": true
+            }];
+            if (this.filterApplied && this.fromDate && this.toDate) {
+                this.filterApplied = false;
+                this.filterQuery.filters.rangeFilter = [
+                    {
+                        "key": "createdAt",
+                        "value": {
+                            "from": moment(this.fromDate).format('YYYY-MM-DD'),
+                            "to": moment(this.toDate).add(1, 'days').format('YYYY-MM-DD')
+                        }
+                    }
+                ];
+            }
+            else {
+                this.filterQuery.filters.rangeFilter = [];
+            }
+        } else if (this.selectedTabIndx == 9) {
+            this.filterQuery.filters.valueFilters = [
+                {
+                    "key": "requestedScope",
+                    "value": "ATHLET"
+                },
+                {
+                    "key": "isApproved",
+                    "value": false
+                },
+                {
+                    "key": "isRejected",
+                    "value": false
+                },
+                {
+                    "key": "user.isActive",
+                    "value": true
+                },
+                {
+                    "key": "isRequestActive",
+                    "value": true
+                }];
 
-        req.send();
+            this.filterQuery.filters.rangeFilter = [];
+
+        }
+        if (this.addLocFilter) {
+            this.filterQuery.filters.valueFilters.push(this.locFilter)
+        }
+        console.log('this.listLoader', this.listLoader);
+
+        var casualClassBookingFilter = null
+        if (this.selectedTabIndx == 5) {
+            casualClassBookingFilter = {
+                "sort": [
+                    "-createdAt"
+                ],
+                "pagination": this.filterQuery.pagination,
+                "filters": {
+                    "type": "VALUE",
+                    "valueFilters": [
+                        {
+                            "key": "isApproved",
+                            "value": false
+                        },
+                        {
+                            "key": "isRejected",
+                            "value": false
+                        }
+                    ]
+                }
+            }
+        }
+
+
+
+
+        this.SettingService[this.metaJsonfile[this.selectedTabIndx]](casualClassBookingFilter ? casualClassBookingFilter : this.filterQuery).subscribe(
+            data => {
+                cb(data.result);
+            },
+            err => {
+                this.rows = [];
+                let data = [];
+                cb(data);
+            }
+        )
 
     };
 
 
-
-    dateFilter(prms){
-        if(prms == 'frmDte'){
-
-        }
-        else {
-
-        }
-        console.log('date chanfefd');
-    }
-
-    exportFun(){
+    exportFun() {
 
     }
     onSelect({ selected }) {
@@ -427,105 +958,104 @@ export class AthleteComponent {
         this.selected.splice(0, this.selected.length);
         this.selected.push(...selected);
     }
-    viewDetail(obj){
-        console.log('obj', obj);
-        var url = '/atheleteDetail/'+obj.id;
-        if(obj.status == 'available'){
-            //  url = '/atheleteDetail/'+obj.id+'/approved';
-            url += '/approved';
-        }else {
-            //url = '/atheleteDetail/'+obj.id+'/unapproved';
-            url += '/unapproved';
+    viewDetail(obj) {
+        var url = ""
+
+        if (this.selectedTabIndx == 4) {
+            url = '/atheleteDetail/' + obj._id + '/deReq';
         }
-        if(this.selectedTabIndx == 4){
-            url = '/atheleteDetail/'+obj.id+'/deReq';
-            // url += '/deReq';
+        else if (this.selectedTabIndx == 6) {
+            url = '/injuryReport/athlete/' + obj._id;
         }
-        if(this.selectedTabIndx == 5){
-            url = '/injuryReport/athlete/'+obj.id;
+        else if (this.selectedTabIndx == 7) {
+            url = '/atheleteDetail/' + obj.athlete[0]._id + '/approved';
         }
-        if(this.selectedTabIndx == 7){
-            url = '/allergyReport/athlete/'+obj.id
+        else if (this.selectedTabIndx == 8) {
+            url = '/allergyReport/athlete/' + obj._id
         }
-        this.router.navigate([url]);
-    }
-    onActivate(event) {
-        console.log('Activate Event', event);
-        this.rowsNumber = 0;
-        if(event.page == 1 && this.totalCount >= 10){
-            this.rowsNumber = 10;
-        }else if(event.page == 1 && this.totalCount < 10){
-            this.rowsNumber = this.totalCount;
-        }else{
-            console.log((this.totalCount-((event.page-1)*10)));
-            if((this.totalCount-((event.page-1)*10)) >= 10 || (this.totalCount-(event.page*10)) >= 0){
-                this.rowsNumber =  10*(Number(event.page))
-            }else{
-                this.rowsNumber = (10*(Number(event.page) - 1))+ this.totalCount%10;
+        else if (this.selectedTabIndx == 9) {
+            url = 'addAsAthlete/' + obj._id + '/pending'
+        }
+        else {
+            var url = '/atheleteDetail/' + obj._id;
+            if (obj.isRejected) {
+                url += '/rejected';
+            }
+            else if (obj.isDeleted) {
+                url += '/inactive';
+            }
+            else if (obj.isRegisterd) {
+                url += '/approved';
+            }
+            else {
+                url += '/pending';
             }
         }
+        if (url != "") {
+            this.router.navigate([url]);
+        }
     }
-    setDynamicClass(prm){
+    onActivate(event) {
+
+        console.log('Activate Event', event);
+        this.rowsNumber = 0;
+        if (event.page == 1 && this.totalCount >= 10) {
+            this.rowsNumber = 10;
+        } else if (event.page == 1 && this.totalCount < 10) {
+            this.rowsNumber = this.totalCount;
+        } else {
+            console.log((this.totalCount - ((event.page - 1) * 10)));
+            if ((this.totalCount - ((event.page - 1) * 10)) >= 10 || (this.totalCount - (event.page * 10)) >= 0) {
+                this.rowsNumber = 10 * (Number(event.page))
+            } else {
+                this.rowsNumber = (10 * (Number(event.page) - 1)) + this.totalCount % 10;
+            }
+        }
+
+        console.log(this.totalCount, this.rowsNumber, event);
+        console.log('this.totalCount', this.totalCount);
+    }
+    setDynamicClass(prm) {
         return prm;
     }
 
-    viewMore(obj) {
-        console.log(obj);
-        this.setValueDialogue = {};
-        this.setValueDialogue = obj;
+    viewMore(data) {
         console.log(this.absenceReqModel);
-        this.absenceReqModel.openExportModel(this.setValueDialogue);
+        this.absenceReqModel.openExportModel('athlet', data);
+        this.absenceReqModel.emitfun.subscribe(event => this.refresh());
     }
-    // filter(value: any): void {
-    //     this.rows = [];
-    //     if(value == 'All'){
-    //         this.onChangeTab();
-    //     }else if(value == 'Approved'){
-    //         this.rows = this.approvedAbsentArray;
-    //         this.totalCount = this.rows.length;
-    //     }else if(value == 'Pending'){
-    //         console.log(value);
-    //         this.rows = this.pendingAbsentArray;
-    //         this.totalCount = this.rows.length;
-    //     }else if(value == 'Rejected'){
-    //         this.rows = this.rejectedAbsentArray;
-    //         this.totalCount = this.rows.length;
-    //     }
-    // }
-    // approvedAbsentArray: any = [];
-    // rejectedAbsentArray: any = [];
-    // pendingAbsentArray: any = [];
-    //
-    // filterDataValue(data) : void{
-    //     this.approvedAbsentArray = [];
-    //     this.rejectedAbsentArray = [];
-    //     this.pendingAbsentArray = [];
-    //     var k = 1 , l = 1, m = 1;
-    //     for(let i = 0; i< this.totalCount; i++){
-    //         if(data[i].status == "approved"){
-    //             data[i].setindex = k;
-    //             this.approvedAbsentArray.push(data[i]);
-    //             k++;
-    //         }else if(data[i].status == "rejected"){
-    //             data[i].setindex = l;
-    //             this.rejectedAbsentArray.push(data[i]);
-    //             l++
-    //         }else{
-    //             data[i].setindex = m;
-    //             this.pendingAbsentArray.push(data[i]);
-    //             m++;
-    //         }
-    //     }
-    // }
-    ngAfterViewInit(){
+
+    viewBookingDetail(data) {
+        console.log(this.casualClassBookingModel);
+        this.casualClassBookingModel.openExportModel(data);
+        this.casualClassBookingModel.emitfun.subscribe(event => this.refresh());
+    }
+
+    refresh() {
+        let init = {
+            offset: 0
+        };
+        setTimeout(() => {
+            this.getMoreRecords(init);
+        }, 2000);
+
+    }
+
+    ngAfterViewInit() {
         $('.mat-list-item').removeClass('open');  // remoce active class
         $('.athelete_state').addClass('open');  // set active route class
         $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
     }
-    exportTeams(){
-        this.snackBar.open(MESSAGES.msg["export_teams"],'', {
+    exportTeams() {
+        this.snackBar.open(MESSAGES.msg["export_teams"], '', {
             duration: 3000
         });
+    }
+
+    getFormattedDate(date) {
+        if (date) {
+            return (moment(date.slice(0, -1)).format("DD MMM YYYY"))
+        }
     }
 }
 
