@@ -22,6 +22,7 @@ import { loginService } from '../services/login.service';
 import { INgxMyDpOptions } from 'ngx-mydatepicker';
 import { FileReaderEvent } from 'app/interface/fileReader.interface';
 import { DomSanitizer } from '@angular/platform-browser';
+import { ViewPDFandImageModel, ViewPDFandImageDialogueComponent } from '../shared/viewPDFandImage/viewPDFandImage'
 
 
 @Component({
@@ -77,6 +78,7 @@ export class StaffDetailComponent {
     selectedFilter2: any = "false";
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
+    @ViewChild(ViewPDFandImageModel) viewPDFModel: ViewPDFandImageModel;
     contractFiles: any = [];
     contractUploaded: boolean = false
     dateFilterApplied: boolean;
@@ -928,20 +930,22 @@ export class StaffDetailComponent {
 
     openDocument(list) {
         console.log("ID : ", list.fileId)
-        if (list.isContract) {
-            this.listLoader = true;
-            this.viewDoc(list.fileId);
-        } else {
-            let docWindow = window.open(list.fileId)
-        }
+        // if (list.isContract) {
+        //this.listLoader = true;
+        this.viewDoc(list.fileId);
+        // } else {
+        //     let docWindow = window.open(list.fileId)
+        // }
     }
 
     viewDoc(id) {
         this.pdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(id);
-        setTimeout(() => {
-            this.pdfView = true;
-            this.listLoader = false;
-        }, 300);
+        this.viewPDFModel.url = this.pdfUrl
+        this.viewPDFModel.openExportModel()
+        // setTimeout(() => {
+        //     this.pdfView = true;
+        //     this.listLoader = false;
+        // }, 300);
     }
 
     closeDoc() {

@@ -2,8 +2,8 @@
     <div class="row mlr15 mt15">
         <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3" (click)="closeDoc()">Back</button>
     </div>
-    <embed [src]="pdfUrl" style="padding: 15px !important;" width="100%" height="100%" webkitallowfullscreen
-        mozallowfullscreen allowfullscreen />
+    <object [data]="pdfUrl" style="padding: 15px !important;" width="100%" height="100%" webkitallowfullscreen
+        mozallowfullscreen allowfullscreen></object>
 </div>
 <div class="row mlr0 table-container" *ngIf="listLoader">
     <div class="overlay">
@@ -990,6 +990,7 @@
 
     <approveReject_absenceReq_c (emitfun)="refresh()">
     </approveReject_absenceReq_c>
+    <viewPDFandImage></viewPDFandImage>
 
     <!--<newfamily (emitfun)="updateContact($event , res)" [clist]="staffDetail.contacts"></newfamily>-->
 
