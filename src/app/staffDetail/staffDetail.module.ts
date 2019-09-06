@@ -3,28 +3,31 @@ import { RouterModule } from '@angular/router';
 import { StaffDetailRoutes } from './staffDetail.routing';
 import { StaffDetailComponent } from './staffDetail';
 import { FormsModule } from '@angular/forms';
-import {MdInputModule , MdIconModule, MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule, MdMenuModule
-    ,MdSelectModule , MdTabsModule , MdDialogModule , MdRadioModule , MdTooltipModule , MdCheckboxModule , MdSnackBarModule} from '@angular/material';
+import {
+    MdInputModule, MdIconModule, MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule, MdMenuModule
+    , MdSelectModule, MdTabsModule, MdDialogModule, MdRadioModule, MdTooltipModule, MdCheckboxModule, MdSnackBarModule
+} from '@angular/material';
 import { CommonModule } from '@angular/common';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { DatepickerModule } from 'angular2-material-datepicker';
-import {CoreModule} from "../core.module";
+import { CoreModule } from "../core.module";
 import { Ng2AutoCompleteModule } from 'ng2-auto-complete';
 import { NgxMyDatePickerModule } from 'ngx-mydatepicker';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
+import { LightboxModule } from 'angular2-lightbox';
 
 @NgModule({
-    imports : [
+    imports: [
         RouterModule.forChild(StaffDetailRoutes),
         FormsModule,
-        MdInputModule , MdIconModule, MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule, MdMenuModule ,MdSelectModule , MdTabsModule
-        ,CommonModule , NgxDatatableModule , DatepickerModule , MdDialogModule , MdRadioModule , MdTooltipModule , MdCheckboxModule, MdSnackBarModule ,
-        Ng2AutoCompleteModule , CoreModule,
+        MdInputModule, MdIconModule, MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule, MdMenuModule, MdSelectModule, MdTabsModule
+        , CommonModule, NgxDatatableModule, DatepickerModule, MdDialogModule, MdRadioModule, MdTooltipModule, MdCheckboxModule, MdSnackBarModule,
+        Ng2AutoCompleteModule, CoreModule, LightboxModule,
         NgxMyDatePickerModule.forRoot(),
         BsDatepickerModule.forRoot()
     ],
-    declarations: [ StaffDetailComponent],
+    declarations: [StaffDetailComponent],
     entryComponents: [],
 })
 
-export class StaffDetailModule {}
+export class StaffDetailModule { }

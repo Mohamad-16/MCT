@@ -762,6 +762,9 @@ i.fa {
 .height558px {
   height: 558px !important;
 }
+.height858px {
+  height : 658px !important
+}
 .height100 {
   height : 100% !important;
 }
@@ -2804,4 +2807,8 @@ datatable-body-cell:nth-child(1) > div > md-checkbox.example-margin.bgColor-Dim-
 
 textarea {
   resize: none; 
+}
+
+.lightbox .lb-image { 
+  border : 0px !important;
 }

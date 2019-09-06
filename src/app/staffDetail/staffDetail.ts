@@ -22,6 +22,8 @@ import { loginService } from '../services/login.service';
 import { INgxMyDpOptions } from 'ngx-mydatepicker';
 import { FileReaderEvent } from 'app/interface/fileReader.interface';
 import { DomSanitizer } from '@angular/platform-browser';
+import { ViewPDFandImageModel, ViewPDFandImageDialogueComponent } from '../shared/viewPDFandImage/viewPDFandImage'
+import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'angular2-lightbox';
 
 
 @Component({
@@ -77,6 +79,7 @@ export class StaffDetailComponent {
     selectedFilter2: any = "false";
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
+    @ViewChild(ViewPDFandImageModel) viewPDFModel: ViewPDFandImageModel;
     contractFiles: any = [];
     contractUploaded: boolean = false
     dateFilterApplied: boolean;
@@ -147,9 +150,12 @@ export class StaffDetailComponent {
     classesToAdd = []
     subTypes: any;
 
-    constructor(public sanitizer: DomSanitizer, public loginService: loginService, private CalenderService: CalenderService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private SettingService: SettingService, private toastr: ToastsManager, private staffService: StaffService, private ErrorshowService: ErrorshowService, private AthleteService: AthleteService) {
+    constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, public sanitizer: DomSanitizer, public loginService: loginService, private CalenderService: CalenderService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private SettingService: SettingService, private toastr: ToastsManager, private staffService: StaffService, private ErrorshowService: ErrorshowService, private AthleteService: AthleteService) {
         this.errorMap = new MapService();
-
+        _lighboxConfig.disableScrolling = true
+        _lighboxConfig.centerVertically = true
+        _lighboxConfig.fadeDuration = 0.5;
+        _lighboxConfig.resizeDuration = 0.2
     }
 
     ngOnInit() {
@@ -929,19 +935,29 @@ export class StaffDetailComponent {
     openDocument(list) {
         console.log("ID : ", list.fileId)
         if (list.isContract) {
-            this.listLoader = true;
+            //this.listLoader = true;
             this.viewDoc(list.fileId);
         } else {
-            let docWindow = window.open(list.fileId)
+            var albums: Array<IAlbum> = [];
+            const album = {
+                src: list.fileId,
+                thumb: '',
+                caption: ''
+            };
+            console.log("Image viewer")
+            albums.push(album)
+            this._lightbox.open(albums, 0, { wrapAround: true, showImageNumberLabel: true });
         }
     }
 
     viewDoc(id) {
         this.pdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(id);
-        setTimeout(() => {
-            this.pdfView = true;
-            this.listLoader = false;
-        }, 300);
+        this.viewPDFModel.url = this.pdfUrl
+        this.viewPDFModel.openExportModel()
+        // setTimeout(() => {
+        //     this.pdfView = true;
+        //     this.listLoader = false;
+        // }, 300);
     }
 
     closeDoc() {

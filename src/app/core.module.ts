@@ -38,6 +38,7 @@ import { AddAthleteModel, AddAthleteModelDialoueComponet } from './shared/addAth
 import { AddCoachModel, AddCoachModelDialoueComponet } from './shared/addCoach/addCoachDialouge';
 import { TermsAndConditionsModel, TermsAndConditionsDialoueComponet } from './shared/termAndConditions/termsAndConditions';
 import { AddReceptionistModel, AddReceptionistDialogueComponet } from './shared/addReceptionist/addReceptionist';
+import { ViewPDFandImageModel, ViewPDFandImageDialogueComponent } from './shared/viewPDFandImage/viewPDFandImage'
 import { fileUpload1 } from './shared/fileUpload/fileUplod';
 import { fileUpload2 } from './shared/fileUpload/fileUplod2';
 import { NewFeedModel, NewFeedComponent } from './newFeed/newFeedDialogue'
@@ -52,6 +53,7 @@ import { TimeFormatterPipe } from "./pipes/dateFormette.pipe";
 import { TimeAgoPipe } from "./pipes/timeAgo";
 import { SubstringPipe } from "./pipes/substring.pipe";
 import { NgxMyDatePickerModule } from 'ngx-mydatepicker';
+
 
 
 
@@ -83,19 +85,19 @@ import { NgxMyDatePickerModule } from 'ngx-mydatepicker';
         GenerateDialoueComponet, GenerateModel, NewFamilyModel, NewFamilyModelDialoueComponet, NewTeamModel, NewTeamModelDialoueComponet, EventCancelModel, EventCancelModelDialoueComponet,
         NewClassModel, NewClassModelDialoueComponet, NewFamily2Model, NewFamily2ModelDialoueComponet, AccordionIm, AccordionGroupIm, AbsenceReqModel, CasualClassBookingModel, ApprovRejComponent, CasualClassBookingComponent,
         NewlocationModel, NewlocationComponent, AddAthleteModel, AddAthleteModelDialoueComponet, AddCoachModel, AddCoachModelDialoueComponet,
-        fileUpload1, fileUpload2, TimeFormatterPipe, TimeAgoPipe, NewFeedModel, NewFeedComponent, NewPollModel, NewPollComponent, SubstringPipe, ContenteditableModel, TextareaComponent, ChatApp, TermsAndConditionsModel, TermsAndConditionsDialoueComponet, AddReceptionistModel, AddReceptionistDialogueComponet],
+        fileUpload1, fileUpload2, TimeFormatterPipe, TimeAgoPipe, NewFeedModel, NewFeedComponent, NewPollModel, NewPollComponent, SubstringPipe, ContenteditableModel, TextareaComponent, ChatApp, TermsAndConditionsModel, TermsAndConditionsDialoueComponet, AddReceptionistModel, ViewPDFandImageModel, ViewPDFandImageDialogueComponent, AddReceptionistDialogueComponet],
 
     declarations: [ExportFile, JazzDialogComponent, ExportinjuryComp, ExportFileInjury, ConfirmDeleteModel, ConfirmDeleteComponent, ConfirmBackModel, ConfirmBackComponent,
         GenerateDialoueComponet, GenerateModel, NewFamilyModel, NewFamilyModelDialoueComponet, NewTeamModel, NewTeamModelDialoueComponet, EventCancelModel, EventCancelModelDialoueComponet,
         NewClassModel, NewClassModelDialoueComponet, NewFamily2Model, NewFamily2ModelDialoueComponet, AccordionIm, AccordionGroupIm, AbsenceReqModel, ApprovRejComponent, CasualClassBookingModel, CasualClassBookingComponent,
         NewlocationModel, NewlocationComponent, AddAthleteModel, AddAthleteModelDialoueComponet, AddCoachModel, AddCoachModelDialoueComponet,
         fileUpload1, fileUpload2, TimeFormatterPipe, TimeAgoPipe, NewFeedModel, NewFeedComponent, NewPollModel, NewPollComponent, SubstringPipe, ContenteditableModel,
-        Autosize, TextareaComponent, ChatApp, TermsAndConditionsModel, AddReceptionistModel, TermsAndConditionsDialoueComponet, AddReceptionistDialogueComponet],
+        Autosize, TextareaComponent, ChatApp, TermsAndConditionsModel, AddReceptionistModel, ViewPDFandImageModel, TermsAndConditionsDialoueComponet, AddReceptionistDialogueComponet, ViewPDFandImageDialogueComponent],
 
 
     entryComponents: [JazzDialogComponent, ExportinjuryComp, ConfirmDeleteComponent, ConfirmBackComponent, GenerateDialoueComponet,
         NewFamilyModelDialoueComponet, NewTeamModelDialoueComponet, EventCancelModelDialoueComponet, NewClassModelDialoueComponet, NewFamily2ModelDialoueComponet,
-        ApprovRejComponent, CasualClassBookingComponent, NewlocationComponent, AddAthleteModelDialoueComponet, TermsAndConditionsDialoueComponet, AddReceptionistDialogueComponet, AddCoachModelDialoueComponet, fileUpload1, fileUpload2, NewFeedModel, NewFeedComponent,
+        ApprovRejComponent, CasualClassBookingComponent, NewlocationComponent, AddAthleteModelDialoueComponet, TermsAndConditionsDialoueComponet, AddReceptionistDialogueComponet, ViewPDFandImageDialogueComponent, AddCoachModelDialoueComponet, fileUpload1, fileUpload2, NewFeedModel, NewFeedComponent,
         NewPollComponent]
 })
 

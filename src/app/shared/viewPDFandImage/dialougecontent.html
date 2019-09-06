@@ -1,0 +1,21 @@
+<div class="row mlr0 table-container" *ngIf="listLoader">
+    <div class="overlay">
+        <div class="loaderImage"><img src="../../assets/images/star.png" /></div>
+    </div>
+</div>
+
+<div class="exportDialougeContainer">
+    <div class="row mlr0 dialouge-header">
+        <div class="col-md-12 ptb10">
+            <span class="dialouge-title font-w-500">
+                Document</span>
+            <span class="pull-right miconcloseX closeX pos-rel top5 cursorPt" (click)="closeModel()"></span>
+        </div>
+    </div>
+
+    <div class="col-md-12 row mlr0 dialouge-body overflow-hid plr0 pdf-container">
+
+        <embed class="custom_scrol pdf" [src]="url" width="100%" height="100%" />
+
+    </div>
+</div>
