@@ -74,7 +74,7 @@ export class NewTeamComponent {
         console.log('this.param', this.param);
         this.teamdata = {
             name: '',
-            location: this.addLocFilter ? localStorage.getItem("locationName") : '',
+            location: '',
             maxAthelte: '',
             maxCoach: '',
             minAthleteAge: 0,
@@ -684,6 +684,9 @@ export class NewTeamComponent {
         this.SettingService.getLocationList().subscribe(
             data => {
                 this.locationListArr = data.result;
+                if (!this.param.teamlId) {
+                    this.teamdata.location = data.result[0].id;
+                }
             },
             err => {
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body));
