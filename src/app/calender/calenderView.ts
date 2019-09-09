@@ -267,7 +267,6 @@ export class CalenderView {
             fixedWeekCount: false,
             defaultDate: defaultDate,
             editable: false,
-            eventLimit: 5, // allow "more" link when too many events
             header: true,
             events: this.calenderEvents,
             eventClick: ((eve) => {
@@ -279,7 +278,8 @@ export class CalenderView {
             views: {
                 week: {
                     columnFormat: "dddd D/MM",
-                    timeFormat: "hh:mm A"
+                    timeFormat: "hh:mm A",
+                    eventLimit: 15
                 },
                 day: {
                     titleFormat: "dddd d MMMM YYYY",
@@ -288,7 +288,8 @@ export class CalenderView {
                 },
                 month: {
                     columnFormat: "dddd",
-                    timeFormat: "hh:mm A"
+                    timeFormat: "hh:mm A",
+                    eventLimit: 8
                 }
             },
 
