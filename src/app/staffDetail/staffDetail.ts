@@ -606,6 +606,7 @@ export class StaffDetailComponent {
         }
 
         this.dte_dob = { jsdate: new Date(this.staffDetail.dob) };
+        this.calculateAge()
         this.usasf_exp = new Date(this.staffDetail.USASFExpDate);
         this.WCCExpDate = { jsdate: new Date(this.staffDetail.WCCExpDate) }
         this.FirstAidExpDate = { jsdate: new Date(this.staffDetail.FirstAidExpDate) }
@@ -743,7 +744,7 @@ export class StaffDetailComponent {
             lastName: this.staffDetail.lastName,
             email: this.staffDetail.email,
             contact: this.staffDetail.contact,
-            dob: moment(this.dte_dob.jsdate).format("YYYY-MM-DD"),//this.staffDetail.dob,
+            dob: moment(this.dte_dob.jsdate).format("YYYY-MM-DD"),
             gender: this.staffDetail.gender,
             address: {
                 addressLine1: this.staffDetail.addressLine1,
@@ -1250,28 +1251,12 @@ export class StaffDetailComponent {
     }
 
     calculateAge() {
-        console.log('dte_dob', this.dte_dob);
-        var dateOfBirth = new Date(this.dte_dob.jsdate);
-        var dateToCalculate = new Date();
-        var calculateYear = dateToCalculate.getFullYear();
-        var calculateMonth = dateToCalculate.getMonth();
-        var calculateDay = dateToCalculate.getDate();
 
-        var birthYear = dateOfBirth.getFullYear();
-        var birthMonth = dateOfBirth.getMonth();
-        var birthDay = dateOfBirth.getDate();
+        setTimeout(() => {
+            this.staffDetail.age = moment().diff(moment(this.dte_dob.jsdate).format('YYYY-MM-DD'), 'years');
+        }, 1000)
+        console.log("Age : " + this.staffDetail.age)
 
-        var age = calculateYear - birthYear;
-        var ageMonth = calculateMonth - birthMonth;
-        var ageDay = calculateDay - birthDay;
-        var gotAge;
-
-        if (ageMonth < 0 || (ageMonth == 0 && ageDay < 0)) {
-            age = age - 1;
-        }
-        console.log('calculateAge', age)
-        this.staffDetail.age = Math.floor(age);;
-        //this.onChangeValue();
     }
 
 
