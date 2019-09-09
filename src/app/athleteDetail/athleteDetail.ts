@@ -21,12 +21,13 @@ import * as _ from 'underscore';
 import * as moment from 'moment';
 import { loginService } from '../services/login.service';
 import { INgxMyDpOptions } from 'ngx-mydatepicker';
+import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'angular2-lightbox';
 
 
 @Component({
     selector: 'atheleteDetail',
     templateUrl: './athleteDetail.html',
-    styleUrls: ['./athleteDetail.scss'],
+    styleUrls: ['./athleteDetail.scss']
 })
 
 export class AthleteDetailComponent {
@@ -146,7 +147,7 @@ export class AthleteDetailComponent {
     classesToAdd = []
     subTypes: any;
 
-    constructor(public loginService: loginService, private CalenderService: CalenderService, public FileServices: FileServices, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private AthleteService: AthleteService) {
+    constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, public loginService: loginService, private CalenderService: CalenderService, public FileServices: FileServices, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private AthleteService: AthleteService) {
         //window.scrollTo(0,0);
         this.route.params.subscribe(params =>
             this.param = params.id);
@@ -155,6 +156,10 @@ export class AthleteDetailComponent {
             scrollTop: 0
         }, 600);
         this.errorMap = new MapService();
+        _lighboxConfig.disableScrolling = true
+        _lighboxConfig.centerVertically = true
+        _lighboxConfig.fadeDuration = 0.5;
+        _lighboxConfig.resizeDuration = 0.2
 
     }
 
@@ -696,6 +701,7 @@ export class AthleteDetailComponent {
         }
 
         this.dte_dob = { jsdate: new Date(this.athleteDetail.dob) };
+        this.calculateAge()
         this.startingDate = moment(this.athleteDetail.createdAt).format("DD/MM/YYYY")
         //this.getImageUrl(athleteDetail.profilePicId);
         this.listLoader = false
@@ -1096,6 +1102,22 @@ export class AthleteDetailComponent {
 
     };
 
+    openImageViewer(index) {
+        var albums: Array<IAlbum> = [];
+        if (this.athleteDetail.allergyPics) {
+            this.athleteDetail.allergyPics.forEach(pic => {
+                const album = {
+                    src: this.getImageUrl(pic),
+                    thumb: '',
+                    caption: ''
+                };
+                albums.push(album)
+            });
+        }
+
+        this._lightbox.open(albums, index, { wrapAround: true, showImageNumberLabel: true });
+    }
+
     formTeamList() {
 
     };
@@ -1224,28 +1246,11 @@ export class AthleteDetailComponent {
     }
 
     calculateAge() {
-        console.log('dte_dob', this.dte_dob);
-        var dateOfBirth = new Date(this.dte_dob.jsdate);
-        var dateToCalculate = new Date();
-        var calculateYear = dateToCalculate.getFullYear();
-        var calculateMonth = dateToCalculate.getMonth();
-        var calculateDay = dateToCalculate.getDate();
 
-        var birthYear = dateOfBirth.getFullYear();
-        var birthMonth = dateOfBirth.getMonth();
-        var birthDay = dateOfBirth.getDate();
-
-        var age = calculateYear - birthYear;
-        var ageMonth = calculateMonth - birthMonth;
-        var ageDay = calculateDay - birthDay;
-        var gotAge;
-
-        if (ageMonth < 0 || (ageMonth == 0 && ageDay < 0)) {
-            age = age - 1;
-            this.onChangeValue();
-        }
-        console.log('calculateAge', age)
-        this.athleteDetail.age = Math.floor(age);
+        setTimeout(() => {
+            this.athleteDetail.age = moment().diff(moment(this.dte_dob.jsdate).format('YYYY-MM-DD'), 'years');
+        }, 1000)
+        console.log("Age : " + this.athleteDetail.age)
 
     }
 
@@ -1296,7 +1301,7 @@ export class AthleteDetailComponent {
             lastName: this.athleteDetail.lastName,
             email: this.athleteDetail.email,
             contact: this.athleteDetail.contact,
-            dob: this.dte_dob.jsdate,
+            dob: moment(this.dte_dob.jsdate).format('YYYY-MM-DD'),
             gender: this.athleteDetail.gender,
             address: {
                 addressLine1: this.athleteDetail.addressLine1,

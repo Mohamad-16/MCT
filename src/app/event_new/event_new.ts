@@ -109,6 +109,7 @@ export class Event_newComponent {
     @ViewChild("EventSaveAsDraft") eventSaveAsDraftConfirmModel: ConfirmBackModel;
     @ViewChild("EventUpdate") eventUpdateConfirmModel: ConfirmBackModel;
     selectedTypeIsClass: boolean;
+    selectedTypeIsTeam: boolean;
 
     constructor(
         public toastr: ToastsManager,
@@ -526,29 +527,54 @@ export class Event_newComponent {
     addLocation(list, index) {
         // console.log('location list', list);
         let indx = _.indexOf(this.locationIds, list.id);
-        // console.log('loaction ids indx', indx);
-        if (indx != -1) {
-            this.locationIds.splice(indx, 1);
-            this.selectedLocListArr = this.selectedLocListArr.filter(location => location.id != list.id);
-            // console.log('this.list_location[index].floors', this.list_location[index].floors);
-            let curFloors = this.list_location[index].floors
-            curFloors.forEach(
-                floor =>
-                    this.list_floor = this.list_floor.filter(data => data.id != floor.id))
-        } else {
-            this.locationIds.push(list.id);
-            this.list_floor = this.list_floor.concat(this.list_location[index].floors);
-            this.selectedLocListArr.push(list)
+
+        if (this.selectedTypeIsClass) {
+            if (indx != -1) {
+                this.locationIds.splice(indx, 1);
+                this.selectedLocListArr = this.selectedLocListArr.filter(location => location.id != list.id);
+                let curFloors = this.list_location[index].floors
+                curFloors.forEach(
+                    floor =>
+                        this.list_floor = this.list_floor.filter(data => data.id != floor.id))
+            } else {
+                this.locationIds = [list.id];
+                this.list_floor = this.list_location[index].floors
+                this.selectedLocListArr = [list]
+                this.floorIds = []
+            }
+        }
+        else {
+            if (indx != -1) {
+                this.locationIds.splice(indx, 1);
+                this.selectedLocListArr = this.selectedLocListArr.filter(location => location.id != list.id);
+                let curFloors = this.list_location[index].floors
+                curFloors.forEach(
+                    floor =>
+                        this.list_floor = this.list_floor.filter(data => data.id != floor.id))
+            } else {
+                this.locationIds.push(list.id);
+                this.list_floor = this.list_floor.concat(this.list_location[index].floors);
+                this.selectedLocListArr.push(list)
+            }
         }
     }
     addFloor(list) {
-        // console.log('floor list', list,  this.floorIds);
+
         let indx = _.indexOf(this.floorIds, list.id);
-        // console.log('floor ids indx', indx);
-        if (indx != -1) {
-            this.floorIds = this.floorIds.filter(id => id != list.id);
-        } else {
-            this.floorIds.push(list.id);
+
+        if (this.selectedTypeIsClass) {
+            if (indx != -1) {
+                this.floorIds = this.floorIds.filter(id => id != list.id);
+            } else {
+                this.floorIds = [list.id]
+            }
+        }
+        else {
+            if (indx != -1) {
+                this.floorIds = this.floorIds.filter(id => id != list.id);
+            } else {
+                this.floorIds.push(list.id);
+            }
         }
     }
     checkLocation(list) {
@@ -1568,11 +1594,21 @@ export class Event_newComponent {
             console.log('objject', findObj);
             if (findObj['name'] == 'Class') {
                 this.selectedTypeIsClass = true
+                this.locationIds = []
+                this.floorIds = []
+                this.selectedLocListArr = []
             }
             else {
                 this.selectedTypeIsClass = false
                 this.eventData.isCasual = false
                 this.eventData.isOnlyCasualClass = false
+            }
+
+            if (findObj['name'] == 'Team') {
+                this.selectedTypeIsTeam = true
+            }
+            else {
+                this.selectedTypeIsTeam = false
             }
             if (findObj['name'] == 'Social Event' || findObj['name'] == 'Competitions') {
 
