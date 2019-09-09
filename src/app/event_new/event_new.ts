@@ -109,6 +109,7 @@ export class Event_newComponent {
     @ViewChild("EventSaveAsDraft") eventSaveAsDraftConfirmModel: ConfirmBackModel;
     @ViewChild("EventUpdate") eventUpdateConfirmModel: ConfirmBackModel;
     selectedTypeIsClass: boolean;
+    selectedTypeIsTeam: boolean;
 
     constructor(
         public toastr: ToastsManager,
@@ -1601,6 +1602,13 @@ export class Event_newComponent {
                 this.selectedTypeIsClass = false
                 this.eventData.isCasual = false
                 this.eventData.isOnlyCasualClass = false
+            }
+
+            if (findObj['name'] == 'Team') {
+                this.selectedTypeIsTeam = true
+            }
+            else {
+                this.selectedTypeIsTeam = false
             }
             if (findObj['name'] == 'Social Event' || findObj['name'] == 'Competitions') {
 

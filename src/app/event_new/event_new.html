@@ -346,9 +346,9 @@
                         <div class="col-md-12">
                             <div class="row brdr-black-1 mtb15 brdr-rds-10">
                                 <div class="col-md-12 ptb15 bg-9999ff clr-fff font-16 brdr-rds-top-10">
-                                    <!--Mapping-->Fill Event
+                                    <!--Mapping-->Add Participants
                                 </div>
-                                <div class="col-md-12 myAccordian-pannel">
+                                <div class="col-md-12 myAccordian-pannel" *ngIf="!selectedTypeIsClass">
                                     <div class="width100 accord_header" (click)="accord_openClose(0)">
                                         <span>
                                             <i class="fa " aria-hidden="true"
@@ -466,7 +466,8 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-12 myAccordian-pannel" *ngIf="!param">
+                                <div class="col-md-12 myAccordian-pannel"
+                                    *ngIf="!param && !selectedTypeIsClass && !selectedTypeIsTeam">
                                     <div class="width100 accord_header" (click)="accord_openClose(3)"
                                         [ngClass]="{'noborder' : !myaccord_status[3]}">
                                         <span>
