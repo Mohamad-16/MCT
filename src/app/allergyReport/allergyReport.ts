@@ -10,6 +10,7 @@ import { AthleteService } from '../services/athleteService';
 import { ErrorshowService } from '../services/error_show.service';
 import { CalenderService } from '../services/calenderService';
 import { FileReaderEvent } from 'app/interface/fileReader.interface';
+import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'angular2-lightbox';
 
 @Component({
     selector: 'allergyReport',
@@ -26,7 +27,7 @@ export class AllergyReport {
     docTypes: any = ['jpg', 'gif', 'bmp', 'png', 'jpeg'];
     fileSizes: any = [10, 20];
     listLoader: boolean = false
-    constructor(private CalenderService: CalenderService, private router: Router, private route: ActivatedRoute, private _location: Location, private SettingService: SettingService, private AthleteService: AthleteService, private ErrorshowService: ErrorshowService) {
+    constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, private CalenderService: CalenderService, private router: Router, private route: ActivatedRoute, private _location: Location, private SettingService: SettingService, private AthleteService: AthleteService, private ErrorshowService: ErrorshowService) {
         this.reqFilters = {
             "sort": [
                 "+firstName"
@@ -43,6 +44,10 @@ export class AllergyReport {
         };
         this.logAmplitudeEvent('ADMIN_ALERGY_REPORT_VISIT');
         this.errorMap = new MapService()
+        _lighboxConfig.disableScrolling = true
+        _lighboxConfig.centerVertically = true
+        _lighboxConfig.fadeDuration = 0.5;
+        _lighboxConfig.resizeDuration = 0.2
 
     }
 
@@ -163,6 +168,21 @@ export class AllergyReport {
 
         document.body.innerHTML = originalContents;
 
+    }
+
+    openImageViewer(index) {
+        var albums: Array<IAlbum> = [];
+
+        this.data.attachments.forEach(pic => {
+            const album = {
+                src: this.getImageUrl(pic.id),
+                thumb: '',
+                caption: ''
+            };
+            albums.push(album)
+        });
+
+        this._lightbox.open(albums, index, { wrapAround: true, showImageNumberLabel: true });
     }
 
     validateReport() {

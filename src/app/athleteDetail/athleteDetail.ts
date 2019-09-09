@@ -21,12 +21,13 @@ import * as _ from 'underscore';
 import * as moment from 'moment';
 import { loginService } from '../services/login.service';
 import { INgxMyDpOptions } from 'ngx-mydatepicker';
+import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'angular2-lightbox';
 
 
 @Component({
     selector: 'atheleteDetail',
     templateUrl: './athleteDetail.html',
-    styleUrls: ['./athleteDetail.scss'],
+    styleUrls: ['./athleteDetail.scss']
 })
 
 export class AthleteDetailComponent {
@@ -146,7 +147,7 @@ export class AthleteDetailComponent {
     classesToAdd = []
     subTypes: any;
 
-    constructor(public loginService: loginService, private CalenderService: CalenderService, public FileServices: FileServices, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private AthleteService: AthleteService) {
+    constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, public loginService: loginService, private CalenderService: CalenderService, public FileServices: FileServices, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private AthleteService: AthleteService) {
         //window.scrollTo(0,0);
         this.route.params.subscribe(params =>
             this.param = params.id);
@@ -155,6 +156,10 @@ export class AthleteDetailComponent {
             scrollTop: 0
         }, 600);
         this.errorMap = new MapService();
+        _lighboxConfig.disableScrolling = true
+        _lighboxConfig.centerVertically = true
+        _lighboxConfig.fadeDuration = 0.5;
+        _lighboxConfig.resizeDuration = 0.2
 
     }
 
@@ -1095,6 +1100,22 @@ export class AthleteDetailComponent {
         }
 
     };
+
+    openImageViewer(index) {
+        var albums: Array<IAlbum> = [];
+        if (this.athleteDetail.allergyPics) {
+            this.athleteDetail.allergyPics.forEach(pic => {
+                const album = {
+                    src: this.getImageUrl(pic),
+                    thumb: '',
+                    caption: ''
+                };
+                albums.push(album)
+            });
+        }
+
+        this._lightbox.open(albums, index, { wrapAround: true, showImageNumberLabel: true });
+    }
 
     formTeamList() {
 

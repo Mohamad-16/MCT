@@ -154,9 +154,10 @@
                                     <label class="mb15">Attachments</label>
                                     <div class="col-md-12 plr0">
                                         <p>
-                                            <img [src]="getImageUrl(image.id)" *ngFor="let image of data.attachments"
+                                            <img [src]="getImageUrl(image.id)"
+                                                *ngFor="let image of data.attachments; let i = index"
                                                 onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'"
-                                                class="profilePicture mar10">
+                                                class="profilePicture mar10" (click)='openImageViewer(i)'>
                                             <!-- Temporarily commented till edit is implemented -->
                                             <!-- <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="docTypes"
                                                 [fileSizes]="fileSizes">
