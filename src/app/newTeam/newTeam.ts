@@ -444,7 +444,8 @@ export class NewTeamComponent {
             console.info('Text:', e.text);
             console.info('Trigger:', e.trigger);
             this.snackBar.open('Team Email IDs copied to clipboard', '', {
-                duration: 3000
+                duration: 3000,
+                extraClasses: ['blue-snackbar']
             });
             e.clearSelection();
             clipboard.destroy()
@@ -475,7 +476,7 @@ export class NewTeamComponent {
             this.TeamService.updateDetail(dataObj).subscribe(
                 data => {
                     this.editLoader = false;
-                    this.ErrorshowService.showRespMesg(data);
+                    this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Successfully updated the Team Details" });
                     this.TeamService.refreshTeamList();
 
                 },
@@ -672,7 +673,8 @@ export class NewTeamComponent {
 
     deleteTeam(res) {
         this.snackBar.open(MESSAGES.msg["delete_success"], '', {
-            duration: 1500
+            duration: 1500,
+            extraClasses: ['blue-snackbar']
         });
 
         setTimeout(() => {
@@ -843,7 +845,7 @@ export class NewTeamComponent {
         this.TeamService.deleteAthleteFromTeam(reqObj).subscribe(res => {
             console.log('remove res', res);
             this.drawAgain = true;
-            this.ErrorshowService.showRespMesg(res);
+            this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Successfully removed the athlete/s" });
             this.getTeamDetail(this.param.teamlId);
         }, err => {
             this.drawAgain = true;
@@ -852,7 +854,7 @@ export class NewTeamComponent {
         })
     }
 
-    //add athlete to selected teams
+    //add staff to selected teams
     addStaffToTeam(selectedStaff, teamId) {
         this.drawAgain = false;
         let reqObj = {
@@ -871,7 +873,7 @@ export class NewTeamComponent {
         })
     }
 
-    //delete athlete from  selected teams
+    //delete staff from  selected teams
     deleteStaffFromTeam(removedStaff, teamId) {
         this.drawAgain = false
         console.log('removedTeams', removedStaff);
@@ -882,7 +884,7 @@ export class NewTeamComponent {
         this.TeamService.deleteStaffFromTeam(reqObj).subscribe(res => {
             console.log('remove res', res);
             this.drawAgain = true
-            this.ErrorshowService.showRespMesg(res);
+            this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Successfully removed the coach/es" });
             this.getTeamDetail(this.param.teamlId);
         }, err => {
             console.log('remove err', err);

@@ -227,7 +227,8 @@ export class TeamComponent {
             console.info('Text:', e.text);
             console.info('Trigger:', e.trigger);
             this.snackBar.open('Team Email IDs copied to clipboard', '', {
-                duration: 3000
+                duration: 3000,
+                extraClasses: ['blue-snackbar']
             });
             e.clearSelection();
             clipboard.destroy()
@@ -242,7 +243,8 @@ export class TeamComponent {
 
     exportTeams() {
         this.snackBar.open(MESSAGES.msg["export_teams"], '', {
-            duration: 3000
+            duration: 3000,
+            extraClasses: ['blue-snackbar']
         });
     }
 

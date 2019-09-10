@@ -8,6 +8,7 @@ import jsPDF from 'jspdf';
 import 'jspdf-autotable';
 import * as _ from 'underscore';
 import * as moment from 'moment';
+import { ErrorshowService } from '../../services/error_show.service';
 @Component({
     selector: "exportBtn",
     templateUrl: "exportDialouge.html",
@@ -38,7 +39,7 @@ export class ExportFile {
 
     }
 
-    constructor(public dialog: MdDialog) { }
+    constructor(public dialog: MdDialog, private ErrorshowService: ErrorshowService, ) { }
 
     openExportModel() {
         console.log('selected records,', this.selectedRecords);
@@ -54,7 +55,8 @@ export class ExportFile {
                 this.dialogRef = null;
             });
         } else {
-            alert('Please tick atleast one data for export')
+            this.ErrorshowService.showRespMesg({ statusCode: 400, statusMessage: "Please select at least one item to export" })
+            //alert('Please select at least one item to export')
         }
 
         console.log('triggerd model...')
@@ -64,6 +66,7 @@ export class ExportFile {
 @Component({
     selector: 'dialog-overview-example-dialog',
     templateUrl: 'dialougeContent.html',
+    styleUrls: ["exportDialouge.scss"]
 })
 
 export class JazzDialogComponent {
@@ -218,10 +221,10 @@ export class JazzDialogComponent {
                                     "DOB": '',
                                     "parents": ''
                                 }, {
-                                        "Parent Name": `${parent.firstName} ${parent.lastName}`,
-                                        "Parent Email": parent.email ? parent.email : '',
-                                        "Parent Contact": parent.contact,
-                                    }))
+                                    "Parent Name": `${parent.firstName} ${parent.lastName}`,
+                                    "Parent Email": parent.email ? parent.email : '',
+                                    "Parent Contact": parent.contact,
+                                }))
                             }
 
                             if ((idx == this.selectedRecords.length - 1) && (memberIdx == members.length - 1) && (parentIdx == member.parents.length - 1)) {
@@ -517,8 +520,9 @@ export class JazzDialogComponent {
                 }
             });
         }
-        this.snackBar.open('File will download soon', '', {
-            duration: 3000
+        this.snackBar.open('File is being downloaded.', '', {
+            duration: 3000,
+            extraClasses: ['blue-snackbar']
         });
         this.dialogRef.close();
     }

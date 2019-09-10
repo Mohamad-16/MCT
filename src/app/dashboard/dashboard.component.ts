@@ -27,6 +27,7 @@ import { TeamService } from '../services/team.service';
 import { CalenderService } from '../services/calenderService';
 import { Observable } from 'rxjs';
 import { Http } from '@angular/http'
+import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'angular2-lightbox';
 import 'rxjs/Rx';
 interface city {
     name: string,
@@ -172,7 +173,13 @@ export class DashboardComponent {
     casualClassBookingListLoading: boolean;
 
 
-    constructor(private atp: AmazingTimePickerService, public CalenderService: CalenderService, public TeamService: TeamService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private sharedDataService: SharedDataService, private router: Router, private cd: ChangeDetectorRef, public locationRefreshService: LocationRefreshService) {
+    constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, private atp: AmazingTimePickerService, public CalenderService: CalenderService, public TeamService: TeamService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private sharedDataService: SharedDataService, private router: Router, private cd: ChangeDetectorRef, public locationRefreshService: LocationRefreshService) {
+
+        _lighboxConfig.disableScrolling = true
+        _lighboxConfig.centerVertically = true
+        _lighboxConfig.fadeDuration = 0.5;
+        _lighboxConfig.resizeDuration = 0.2
+
         this.clubName = localStorage.getItem('clubName');
         this.errorMap = new MapService();
         var oneMonthBefore = new Date();
@@ -384,6 +391,22 @@ export class DashboardComponent {
             let showerror = JSON.parse(err._body);
             this.ErrorshowService.Showerror(showerror);
         });
+    }
+
+    viewImages(feed, index) {
+        var albums: Array<IAlbum> = [];
+        if (feed.photoIds) {
+            feed.photoIds.forEach(pic => {
+                const album = {
+                    src: this.getImageUrl(pic),
+                    thumb: '',
+                    caption: ''
+                };
+                albums.push(album)
+            });
+        }
+
+        this._lightbox.open(albums, index, { wrapAround: true, showImageNumberLabel: true });
     }
 
     getAppUserChartData() {
@@ -1127,7 +1150,13 @@ export class DashboardComponent {
         this.logAmplitudeEvent("ADMIN_FEED_CREATE")
         this.SettingService.saveFeed(reqObj).subscribe(
             data => {
-                this.ErrorshowService.showRespMesg(data);
+
+                if (data.statusCode == 201) {
+                    this.ErrorshowService.showRespMesg({ statusCode: 201, statusMessage: "Successfully posted" });
+                }
+                else {
+                    this.ErrorshowService.showRespMesg(data);
+                }
                 this.getFeedList(this.feedFilter);
             }, err => {
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body));

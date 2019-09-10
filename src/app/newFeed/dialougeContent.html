@@ -144,9 +144,9 @@
                                 <label>Post it to</label>
                                 <select class="form-control width30-pcnt" [(ngModel)]="feedOn"
                                     (change)="onChnageFeedOn()">
-                                    <option value="teams">Teams</option>
                                     <option value="staff">Staff</option>
-                                    <option value="clubs">Club</option>
+                                    <option value="teams">Teams</option>
+                                    <option value="clubs">Locations</option>
                                 </select>
                             </div>
                         </div>
@@ -155,9 +155,9 @@
                         </div>
                     </div>
                     <p class="mtb15" *ngIf="feedOn == 'teams'">Select teams</p>
-                    <p class="mtb15" *ngIf="feedOn == 'clubs'">Select clubs</p>
+                    <p class="mtb15" *ngIf="feedOn == 'clubs'">Select locations</p>
                     <div class="text-center" *ngIf="this.emptyCheck && !apiLoader" style="color:red">Please select
-                        atleast one.</div>
+                        at least one.</div>
 
                     <div class="row height180px over-y custom_scrol" *ngIf="feedOn != 'staff'">
                         <div *ngIf="!apiLoader">

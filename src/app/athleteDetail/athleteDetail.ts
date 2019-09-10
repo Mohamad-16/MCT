@@ -1134,7 +1134,7 @@ export class AthleteDetailComponent {
         this.SettingService.approveorreject(req).subscribe(
             data => {
                 this.listLoader = false;
-                this.ErrorshowService.showRespMesg(data);
+                this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "The Sign Up Request has been Approved" });
                 this.backFun();
                 //this.addOrRemoveAthleteFromTeamsOrClassesAfterApproval(data)
             },
@@ -1762,7 +1762,8 @@ export class AthleteDetailComponent {
             data => {
                 if (data.statusCode == '200') {
                     this.snackBar.open('Password has been successfully sent to the registered Email ID', '', {
-                        duration: 3000
+                        duration: 3000,
+                        extraClasses: ['blue-snackbar']
                     });
                 }
             },

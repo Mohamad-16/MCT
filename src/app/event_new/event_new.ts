@@ -921,7 +921,7 @@ export class Event_newComponent {
             }
         }
         else if (this.eventData.title.length < 3) {
-            this.errorMap.put("titleError", "Title must contain atleast 3 characters")
+            this.errorMap.put("titleError", "Title must contain at least 3 characters")
             if (!targetElement) {
                 targetElement = this.eventTitle.nativeElement
                 targetElement.focus()
@@ -944,7 +944,7 @@ export class Event_newComponent {
         }
         if (this.locationIds.length == 0) {
             //this.locationError = true;
-            this.errorMap.put("locationError", "Please select atleast one location.")
+            this.errorMap.put("locationError", "Please select at least one location.")
             if (!targetElement) {
                 targetElement = this.eventLocation.nativeElement
             }
@@ -1594,9 +1594,11 @@ export class Event_newComponent {
             console.log('objject', findObj);
             if (findObj['name'] == 'Class') {
                 this.selectedTypeIsClass = true
-                this.locationIds = []
-                this.floorIds = []
-                this.selectedLocListArr = []
+                if (!this.param) {
+                    this.locationIds = []
+                    this.floorIds = []
+                    this.selectedLocListArr = []
+                }
             }
             else {
                 this.selectedTypeIsClass = false
@@ -1728,7 +1730,7 @@ export class Event_newComponent {
             });
             await Promise.all(promises)
             this.editLoader = false
-            this.ErrorshowService.showRespMesg({ statusCode: '200', result: "The Event has been cancelled on the  given dates" });
+            this.ErrorshowService.showRespMesg({ statusCode: '200', result: "Successfully cancelled the event on selected dates." });
             this.getEventDetails()
         }
 

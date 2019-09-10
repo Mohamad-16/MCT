@@ -1156,7 +1156,8 @@ export class SettingComponent {
             } else {
                 this.ErrorshowService.showRespMesg({ error: 'Please upload file size below 20Mb' });
                 this.snackBar.open('File size exceeds the limit', '', {
-                    duration: 1500
+                    duration: 1500,
+                    extraClasses: ['blue-snackbar']
                 });
             }
 
@@ -1173,7 +1174,8 @@ export class SettingComponent {
             } else {
                 this.ErrorshowService.showRespMesg({ error: 'Please upload file size below 20Mb' });
                 this.snackBar.open('File size exceeds the limit', '', {
-                    duration: 1500
+                    duration: 1500,
+                    extraClasses: ['blue-snackbar']
                 });
             }
         }
