@@ -152,7 +152,7 @@ export class AddReceptionistDialogueComponet {
             return false
         }
         else if (this.receptionistDetail.contacts.length == 0) {
-            this.showErrorMessage("Please add atleast one emergency contact")
+            this.showErrorMessage("Please add at least one emergency contact")
             return false
         }
         return true

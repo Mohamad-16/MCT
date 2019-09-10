@@ -40,6 +40,16 @@
                         <option *ngFor="let list of categoryList" [value]="list.id">
                             {{list.label}}
                         </option>
+                        <option [value]="'isCasual'">
+                            All Casual Classes
+                        </option>
+                        <option [value]="'isOnlyCasualClass'">
+                            Available only as Casual
+                        </option>
+                        <option [value]="'isStaffOnly'">
+                            Staff Only
+                        </option>
+
                     </select>
                 </div>
                 <div class="dis-inline clr-fff font-13">

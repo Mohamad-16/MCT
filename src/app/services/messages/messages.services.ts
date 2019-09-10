@@ -58,7 +58,7 @@ export const MESSAGES = {
         "CONFIRM_PWD": "Confirm Password is Mandatory",
         "MISMATCH_PWD": "Password din't match",
         "InvalidPwd": "Password does not match our requirement",
-        "Floor_required": "Atleast one floor should be added",
+        "Floor_required": "At least one floor should be added",
 
         "clubName": "Club name is required",
         "clubABN": "ABN is required",

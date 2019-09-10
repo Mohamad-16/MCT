@@ -23,7 +23,7 @@
                 <div class="col-md-12 clr-fff font-fam-monst-m primaryBg brdr-rds-top-10 ptb10">
                     <span class="font-16">{{eventData.title}}</span>
                     <ul class="li-inline nomargin pull-right">
-                        <li class="plr15" *ngIf="!isCancelled">
+                        <li class="plr15" *ngIf="!isCancelled && eventData.publishFlag">
 
                             <span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9"
                                 (click)="openEventCancelModel()">Cancel
@@ -256,7 +256,7 @@
                                     </li>
                                 </ul>
                             </div>
-                            <span *ngIf="floorError" class="error-text">Please select atleast one Floor</span>
+                            <span *ngIf="floorError" class="error-text">Please select at least one Floor</span>
 
                         </div>
                         <div class="col-md-12 pt15" *ngIf="selectedTypeis">

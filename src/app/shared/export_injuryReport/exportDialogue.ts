@@ -1,18 +1,18 @@
-import { NgModule, Component , Input} from '@angular/core';
+import { NgModule, Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { MdTabsModule , MdIconModule , MdTooltipModule, MdDialogModule} from '@angular/material';
+import { MdTabsModule, MdIconModule, MdTooltipModule, MdDialogModule } from '@angular/material';
 import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
-import {MdSnackBar} from '@angular/material';
+import { MdSnackBar } from '@angular/material';
 
 
 @Component({
-    selector : "exportBtn_injury",
-    templateUrl : "exportDialouge.html",
-    styleUrls : ["exportDialouge.scss"]
+    selector: "exportBtn_injury",
+    templateUrl: "exportDialouge.html",
+    styleUrls: ["exportDialouge.scss"]
 })
 
-export class ExportFileInjury  {
+export class ExportFileInjury {
 
     dialogRef: MdDialogRef<ExportinjuryComp>;
     @Input() selectedRecords: any;
@@ -28,15 +28,15 @@ export class ExportFileInjury  {
             right: ''
         }
     };
-    selectedTabIndx : number = 0;
+    selectedTabIndx: number = 0;
 
-    ngOnInit(){
+    ngOnInit() {
 
     }
 
-    constructor(public dialog: MdDialog){}
+    constructor(public dialog: MdDialog) { }
 
-    openExportModel(){
+    openExportModel() {
         console.log(this.selectedRecords);
         this.dialogRef = this.dialog.open(ExportinjuryComp, this.config);
         this.dialogRef.componentInstance.selectedTabIndx = this.selectedTabIndx;
@@ -44,7 +44,7 @@ export class ExportFileInjury  {
             this.lastCloseResult = result;
             this.dialogRef = null;
         });
-       console.log('triggerd model...')
+        console.log('triggerd model...')
     }
 }
 
@@ -55,52 +55,53 @@ export class ExportFileInjury  {
 
 export class ExportinjuryComp {
     jazzMessage = 'Jazzy jazz jazz';
-    @Input() selectedTabIndx : number;
+    @Input() selectedTabIndx: number;
 
-    selectedForm : string;
-    selectedForm1 : string;
-    downloadOption : any = [
+    selectedForm: string;
+    selectedForm1: string;
+    downloadOption: any = [
         {
-        label : 'AASCF Waiver / Medical Release & Appearance Form',
-        value : 'appearanceForm'
-    },
-        {
-            label : 'AASCF Membership Registration Form',
-            value : 'registrationForm'
-        }
-    ];
-    formOption : any = [
-        {
-            label : 'PDF',
-            value : 'pdf'
+            label: 'AASCF Waiver / Medical Release & Appearance Form',
+            value: 'appearanceForm'
         },
         {
-            label : 'Ms Excel',
-            value : 'msExcel'
-        },
-        {
-            label : 'Numbers',
-            value : 'numbers'
+            label: 'AASCF Membership Registration Form',
+            value: 'registrationForm'
         }
     ];
-    selectedOption : number;
-    constructor(public dialogRef: MdDialogRef <ExportinjuryComp> ,  public snackBar: MdSnackBar ) {}
+    formOption: any = [
+        {
+            label: 'PDF',
+            value: 'pdf'
+        },
+        {
+            label: 'Ms Excel',
+            value: 'msExcel'
+        },
+        {
+            label: 'Numbers',
+            value: 'numbers'
+        }
+    ];
+    selectedOption: number;
+    constructor(public dialogRef: MdDialogRef<ExportinjuryComp>, public snackBar: MdSnackBar) { }
 
-    onExprtTabChange(){
+    onExprtTabChange() {
         console.log(this.selectedTabIndx);
         console.log()
     }
 
-    ngOnInit(){ }
+    ngOnInit() { }
 
-    downloadFun(){
-        this.snackBar.open('File will download soon','', {
-            duration: 3000
+    downloadFun() {
+        this.snackBar.open('File will download soon', '', {
+            duration: 3000,
+            extraClasses: ['blue-snackbar']
         });
         this.dialogRef.close();
     }
 
-    closeModel(){
+    closeModel() {
         this.dialogRef.close();
     }
 }

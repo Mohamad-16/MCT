@@ -184,7 +184,7 @@ export class NewInjuryReportComponent {
                 });
                 insObj.other = obj.others.value;
                 if (insObj.options.length == 0 && !insObj.other && insObj.other == "" && validateSub) {
-                    this.errorMap.put(obj.id, "Please choose atleast one under this category")
+                    this.errorMap.put(obj.id, "Please choose at least one under this category")
                 }
                 else {
                     if ((id && obj.id == id) || validateSub) {
@@ -199,7 +199,7 @@ export class NewInjuryReportComponent {
         });
 
         if (this.reqObj.injuiryReport.length == 0 && validateSub) {
-            this.errorMap.put("noInjuryReportError", "Please choose atleast one of the following")
+            this.errorMap.put("noInjuryReportError", "Please choose at least one of the following")
         }
         else {
             this.errorMap.remove("noInjuryReportError")

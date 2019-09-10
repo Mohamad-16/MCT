@@ -1150,7 +1150,13 @@ export class DashboardComponent {
         this.logAmplitudeEvent("ADMIN_FEED_CREATE")
         this.SettingService.saveFeed(reqObj).subscribe(
             data => {
-                this.ErrorshowService.showRespMesg(data);
+
+                if (data.statusCode == 201) {
+                    this.ErrorshowService.showRespMesg({ statusCode: 201, statusMessage: "Successfully posted" });
+                }
+                else {
+                    this.ErrorshowService.showRespMesg(data);
+                }
                 this.getFeedList(this.feedFilter);
             }, err => {
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body));

@@ -107,9 +107,20 @@ export class CalenderView {
                     };
             }
             if (localStorage.getItem('changeFilter')) {
-                let obj = {
-                    "key": "type._id",
-                    "value": localStorage.getItem('changeFilter')
+                let filter = localStorage.getItem('changeFilter')
+                console.log('Filter : ' + filter)
+                var obj: any
+                if (filter == 'isCasual' || filter == 'isOnlyCasualClass' || filter == 'isStaffOnly') {
+                    obj = {
+                        "key": filter,
+                        "value": true
+                    }
+                }
+                else {
+                    obj = {
+                        "key": "type._id",
+                        "value": filter
+                    }
                 }
                 console.log('value filtesr', reqObj.filters);
                 reqObj.filters.valueFilters.push(obj);
@@ -130,9 +141,20 @@ export class CalenderView {
                 }
             };
             if (localStorage.getItem('changeFilter')) {
-                let obj = {
-                    "key": "type._id",
-                    "value": localStorage.getItem('changeFilter')
+                let filter = localStorage.getItem('changeFilter')
+                console.log('Filter : ' + filter)
+                var obj: any
+                if (filter == 'isCasual' || filter == 'isOnlyCasualClass' || filter == 'isStaffOnly') {
+                    obj = {
+                        "key": filter,
+                        "value": true
+                    }
+                }
+                else {
+                    obj = {
+                        "key": "type._id",
+                        "value": filter
+                    }
                 }
                 console.log('value filtesr', reqObj.filters);
                 reqObj.filters.valueFilters.push(obj);

@@ -235,7 +235,8 @@ export class AddCoachModelDialoueComponet {
         }
         else {
             this.snackBar.open(MESSAGES.msg["sele_athlete"], '', {
-                duration: 3000
+                duration: 3000,
+                extraClasses: ['blue-snackbar']
             });
         }
     }
