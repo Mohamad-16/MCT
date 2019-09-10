@@ -766,7 +766,7 @@
                                         <div class="col-md-12">
                                             <div
                                                 class="brdr-black-1 pad18 brdr-bottom-0 bg-fff no-min-h brdr-rds-top-10">
-                                                <p class="font-13 clr-00-Opcty54"> Create a new Feed </p>
+                                                <p class="font-13 clr-00-Opcty54"> Post to Teams & Club </p>
                                             </div>
                                             <div class="brdr-black-1 write-new plr8 brdr-rds-btm-10 pad6">
                                                 <ul
@@ -858,12 +858,12 @@
                                                 <a *ngFor="let link of list.links" [href]="link" class="link-click"
                                                     target="_blank"> {{link}}</a>
                                             </p>
-                                            <div *ngFor="let image of list?.photoIds"
+                                            <div *ngFor="let image of list?.photoIds; let i = index"
                                                 style="width:100%;height:auto !important;margin: 5px 0px">
                                                 <img class="max-height-232px obj-fit-cover" [src]="getImageUrl(image)"
                                                     onError="this.src='../../assets/images/image-load.gif'"
                                                     src-fallback="../../assets/images/image-load.gif" onerror=""
-                                                    width="100%" height="auto">
+                                                    width="100%" height="auto" (click)=viewImages(list,i)>
                                                 <!--class="max-width522 max-height-232px obj-fit-cover"-->
 
                                             </div>
@@ -873,7 +873,7 @@
                                                     {{index}}
                                                     <div class="video-thumbnail video-thumnail-hidden video-thumbnail-{{feedIndex}}"
                                                         style="width:100% !important;height:400px !important;">
-                                                        <video #video alt="Video thumbnail" width="100%" height="auto"
+                                                        <video #video alt="Video thumbnail" width="100%" height="400px"
                                                             id="myvideo-{{feedIndex}}"
                                                             (click)="playPause(video,feedIndex)"
                                                             (mouseenter)="hover(video, 'enter',feedIndex)"
@@ -1139,12 +1139,12 @@
                                                             <md-menu #menu="mdMenu">
                                                                 <confirmDelete (emitFun)="pollMarkClose(list)"
                                                                     [message]="'pollClose'" [arrIndex]="list">
-                                                                    <p class="pad10 brdr-btm-black-1 cursorPt">Mark as
-                                                                        Close</p>
+                                                                    <p class="pad10 brdr-btm-black-1 cursorPt">End poll
+                                                                    </p>
                                                                 </confirmDelete>
                                                                 <confirmDelete (emitFun)="deletePoll($event, res)"
                                                                     [message]="'pollDelete'" [arrIndex]="list">
-                                                                    <p class="pad10 mtb0 cursorPt">Remove</p>
+                                                                    <p class="pad10 mtb0 cursorPt">Delete</p>
                                                                 </confirmDelete>
                                                             </md-menu>
                                                         </li>
