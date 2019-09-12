@@ -738,6 +738,9 @@ i.fa {
 .height76px {
   height: 76px !important;
 }
+.height179px {
+  height: 179px !important;
+}
 .height180px {
   height: 180px !important;
 }
@@ -1215,9 +1218,10 @@ a.noHover:hover {
   padding: 5px 20px;
 }
 .btn-feed{
-  background-color: #f7f8f9;
+  background-color: #9999ff;
   border-radius: 18px;
   padding: 6px 15px;
+  color: #ffffff;
 }
 .btn-primaryClr {
   border: 1px solid $primary-text-pink;
@@ -1271,6 +1275,9 @@ a.noHover:hover {
 }
 .bg-9999ff {
   background-color: #9999ff;
+}
+.bg-a3a3ff {
+  background-color: #a3a3ff !important;
 }
 .bg-f7f8f9{
   background-color: #f7f8f9;
@@ -2248,7 +2255,7 @@ select{
  icons color
  */
 .bgc-bt{
-  color: #9999ff;
+  color: #ffffff;
 }
 
 /*
@@ -2815,4 +2822,12 @@ textarea {
 
 .blue-snackbar {
   background: #9999ff !important;
+}
+
+.mat-menu-panel {
+  border-radius: 10px;
+}
+
+.ngx-datatable.material .datatable-footer .datatable-pager li.active a {
+  background: #9999ff;
 }

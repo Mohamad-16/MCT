@@ -21,9 +21,11 @@
                 <div class="col-md-12 ptb15">
                     <div class="row">
                         <div class="col-md-12">
-                            <div class="brdr-black-1 pad18 brdr-bottom-0 brdr-rds-top-10 ">
+                            <div class="brdr-black-1 pad0 brdr-bottom-0 brdr-rds-top-10 ">
                                 <!-- <div class="font-13 clr-00-Opcty54 " contenteditable="true" [textContent]="" (input)="feedDesc=$event.target.textContent"></div> -->
-                                <input type="text" placeholder="Write here !" [(ngModel)]="feedDesc" style="width:100%">
+                                <!-- <input type="text" placeholder="Write here !" [(ngModel)]="feedDesc" style="width:100%"> -->
+                                <textarea class="form-control feedDesc ptrauto brdr-rds-top-10"
+                                    placeholder="Write something" [(ngModel)]="feedDesc"></textarea>
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('feeddesc')!=null">{{errorMap.get('feeddesc')}}</span>
                                 <div class="mtb15 pos-rel width100" *ngIf="newFeedData.links.length > 0">
@@ -159,7 +161,7 @@
                     <div class="text-center" *ngIf="this.emptyCheck && !apiLoader" style="color:red">Please select
                         at least one.</div>
 
-                    <div class="row height180px over-y custom_scrol" *ngIf="feedOn != 'staff'">
+                    <div class="row height179px over-y custom_scrol" *ngIf="feedOn != 'staff'">
                         <div *ngIf="!apiLoader">
                             <div class="col-md-4 mb5" *ngFor="let list of listArr">
                                 <md-checkbox mdRipple="false" [(ngModel)]="list.status" [disableRipple]="true">

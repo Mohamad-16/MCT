@@ -25,11 +25,11 @@
         {{clubName}}
       </div>
       <div class="col-sm-4" style="text-align: right">
-        <button (click)="openNotifi(endTab)" md-icon-button class="ml-xs overflow-visible">
-          <md-icon>notifications</md-icon>
+        <button (click)="openNotifi(endTab)" md-icon-button class="ml-xs overflow-visible icons">
+          <md-icon class="icon">notifications</md-icon>
         </button>
-        <button md-icon-button (click)="openChat(endTab)" class="ml-xs overflow-visible">
-          <i class="fa fa-weixin font-24" aria-hidden="true"></i>
+        <button md-icon-button (click)="openChat(endTab)" class="ml-xs overflow-visible icons">
+          <md-icon style="line-height: 27px;" class="icon">chat</md-icon>
         </button>
         <button [md-menu-trigger-for]="user" md-icon-button class="ml-xs">
           <span class="headerProfileImg">
@@ -46,10 +46,10 @@
             <md-icon>settings</md-icon>
             Change Password
           </button>
-          <button md-menu-item>
+          <!-- <button md-menu-item>
             <md-icon>notifications_off</md-icon>
             Disable notifications
-          </button>
+          </button> -->
           <!-- <button md-menu-item (click)="navigateComponent('create')">
             <md-icon>account_box</md-icon>
             Create Tenant

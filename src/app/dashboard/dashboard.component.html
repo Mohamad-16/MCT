@@ -828,14 +828,17 @@
                                                 </p>
                                             </div>
                                             <div class="dis-table-cell font-13 pos-absolute rit-15px top-10">
-                                                <button class="btn-myCheer-cancel ptb3 plr15 bg-fff no-min-h "
-                                                    mdTooltip="{{list.toTooltip}}" [mdTooltipPosition]="'right'"
+                                                <button
+                                                    class="btn-myCheer-cancel ptb3 plr15 bg-a3a3ff clr-fff no-min-h brdr-0"
+                                                    mdTooltip="{{list.toolTipText}}" [mdTooltipPosition]="'right'"
                                                     *ngIf="list.postTo == 'teams'">Teams</button>
-                                                <button class="btn-myCheer-cancel ptb3 plr15 bg-fff no-min-h "
-                                                    mdTooltip="{{list.toTooltip}}" [mdTooltipPosition]="'right'"
+                                                <button
+                                                    class="btn-myCheer-cancel ptb3 plr15 bg-a3a3ff clr-fff no-min-h brdr-0"
+                                                    mdTooltip="{{list.toolTipText}}" [mdTooltipPosition]="'right'"
                                                     *ngIf="list.postTo == 'clubs'">Club</button>
-                                                <button class="btn-myCheer-cancel ptb3 plr15 bg-fff no-min-h "
-                                                    mdTooltip="{{list.toTooltip}}" [mdTooltipPosition]="'right'"
+                                                <button
+                                                    class="btn-myCheer-cancel ptb3 plr15 bg-a3a3ff clr-fff no-min-h brdr-0"
+                                                    mdTooltip="{{list.toolTipText}}" [mdTooltipPosition]="'right'"
                                                     *ngIf="list.postTo == 'staff'">Staff</button>
 
                                                 <!-- Drop Menu For Deleting a Feed (Uncomment after implementing delete Feed functionality) -->
@@ -852,7 +855,7 @@
                                         </div>
                                         <!-- feed content-->
                                         <div class="col-md-12 feedContent font-13 clr-blck-opcty087 mtb15">
-                                            <p class="text-trans-capatlize">{{list.desc}}
+                                            <p class="text-trans-capatlize feedDesc">{{list.desc}}
                                             </p>
                                             <p class="linkUrl">
                                                 <a *ngFor="let link of list.links" [href]="link" class="link-click"
@@ -1080,8 +1083,8 @@
                             <div class="col-md-8 col-md-offset-2">
                                 <div class="row">
                                     <new_poll (emitfun)="callbackNewPoll($event,res)" [isEdit]="false" class="cursorPt">
-                                        <div class="col-md-12 brdr-black-1 pad15 bg-fff no-min-h brdr-rds-10">
-                                            <p class="font-13 clr-00-Opcty54 mtb0"> Create a new Poll </p>
+                                        <div class="col-md-12 brdr-black-1 pad15 bg-a3a3ff no-min-h brdr-rds-10">
+                                            <p class="font-13 color-W mtb0"> Create a new Poll </p>
                                         </div>
                                     </new_poll>
                                 </div>

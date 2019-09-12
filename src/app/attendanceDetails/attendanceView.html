@@ -6,15 +6,14 @@
     </div>
     <div class="row mlr0">
         <!--<div class="row col-md-8 col-md-offset-2 mt15">-->
-        <div class="col-md-8 col-md-offset-2 greetin-row ptb15">
-            <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3 mar-7"
-                (click)="eventBack(1)">Back</button>
+        <div class="col-md-12 greetin-row ptb15 mt15 pl15">
+            <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3" (click)="eventBack(1)">Back</button>
             <span *ngIf="eventData.type[0].name != 'Social Event'"
                 class="ptb3 ml10">{{eventData.tittle + ' - Attendance'}}</span>
             <span *ngIf="eventData.type[0].name == 'Social Event'"
                 class="ptb3 ml10">{{eventData.tittle + ' - RSVP'}}</span>
         </div>
-        <div class="row col-md-8 col-md-offset-2 tab-container setTopBrdrRadius plr0 brdr-rds-10 brdr-black-1 mt15">
+        <div class="col-md-12 tab-container setTopBrdrRadius brdr-rds-10 brdr-black-1 mt15 pl15">
             <md-tab-group (selectChange)="onChangeTab()" [(selectedIndex)]="selectedTabIndx">
                 <md-tab>
                     <ng-template md-tab-label>
