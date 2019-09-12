@@ -217,3 +217,7 @@
   font-family: Roboto;
   font-size: 13px;
 }
+
+.feedDesc {
+  white-space: pre-wrap;
+}

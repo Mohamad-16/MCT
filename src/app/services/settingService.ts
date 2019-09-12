@@ -270,4 +270,9 @@ export class SettingService {
         return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
     }
 
+    logout() {
+        var respData = CommonService.authReq('api/user/logout');
+        return this.http.post(respData.url, null, { headers: respData.headers }).map(res => res.json());
+    }
+
 }

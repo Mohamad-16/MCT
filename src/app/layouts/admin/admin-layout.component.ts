@@ -252,9 +252,16 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   }
 
   signOut() {
-    this.notificationSubscription.unsubscribe()
-    localStorage.clear();
-    this.router.navigate(['']);
+    this.SettingService.logout().subscribe(data => {
+      this.notificationSubscription.unsubscribe()
+      localStorage.clear();
+      this.router.navigate(['']);
+    }, err => {
+      this.notificationSubscription.unsubscribe()
+      localStorage.clear();
+      this.router.navigate(['']);
+    })
+
   }
 
   getLocationList(): void {

@@ -65,8 +65,8 @@
             <form class="form-inline">
                 <div class="form-group">
                     <!-- Message text box -->
-                    <input type="text" class="form-control" [(ngModel)]="messageText" (keyup.enter)="sendMessage();"
-                        name="messageText">
+                    <input type="text" class="form-control" style="border: 0px;" [(ngModel)]="messageText"
+                        (keyup.enter)="sendMessage();" placeholder="Type a message" name="messageText">
                     <!-- Send Button -->
                     <button md-icon-button class="btn-chat" (click)="sendMessage()">
                         <md-icon>send</md-icon>

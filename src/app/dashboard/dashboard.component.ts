@@ -979,6 +979,18 @@ export class DashboardComponent {
                     dataObj['commentLimit'] = 2;
                     dataObj['comments'] = []
                     dataObj['viewMoreComments'] = false;
+                    if (dataObj.postTo) {
+                        if (dataObj.postTo == 'teams') {
+                            dataObj['toolTipText'] = dataObj.teams.map((team) => { return team.name }).join(", ")
+                        }
+                        else if (dataObj.postTo == 'clubs') {
+                            dataObj['toolTipText'] = dataObj.locations.map((location) => { return location.name }).join(", ")
+                        }
+                        else if (dataObj.postTo == 'staff') {
+                            dataObj['toolTipText'] = 'Staffs'
+                        }
+                    }
+
                 });
             },
             err => {
