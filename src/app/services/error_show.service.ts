@@ -39,9 +39,6 @@ export class ErrorshowService {
             this.toastr.error(errorObj.error.message, '');
             localStorage.clear();
             this.router.navigate((['login']));
-        } else if (errorObj.statusCode == '400') {
-            this.toastr.error(errorObj.error.message, '');
-            this.router.navigate((['login']));
         } else {
             localStorage.clear();
             this.toastr.error(errorObj.error, '');
