@@ -18,7 +18,8 @@
                         <!--Do not remove the class 'btn-copy-email' in the below button, it is used for copying to clipboard-->
                         <li class="dis-inline-blk pr15"><span
                                 class="font-13 plr40 ptb5 clr-fff brdr-0 brdr-rds-15 btn-approve btn-copy-email cursorPt"
-                                (click)="copyEmailId()" *ngIf="param.teamlId">Copy Team Emails</span></li>
+                                (click)="copyEmailId()" *ngIf="param.teamlId" mdTooltip="Includes Parent email"
+                                [mdTooltipPosition]="'below'">Copy Team Emails</span></li>
                         <!-- <li class="dis-inline-blk pr15" *ngIf="editOrNew=='edit'">
                             <confirmDelete (emitFun)="deleteTeam($event, res)">
                                 <span class="font-13 btn-reject plr40 brdr-rds-15 clr-fff ptb5 brdr-0">Delete</span>
@@ -59,22 +60,26 @@
                             </div>
                         </div>
                         <div class="col-md-2 " *ngIf="!teamdata.isStaffOnly">
-                            <div class="form-group">
-                                <label>Minimum Age</label>
-                                <input type="text" [(ngModel)]="teamdata.minAthleteAge"
-                                    class="form-control dark_input width-100-px" [disabled]="param.teamlId" />
-                                <span class="text-danger"
-                                    *ngIf="errorMap.get('minAge')!=null">{{errorMap.get('minAge')}}</span>
-                            </div>
+                            <span mdTooltip="Must be this age by Dec. 31" [mdTooltipPosition]="'below'">
+                                <div class="form-group">
+                                    <label>Minimum Age</label>
+                                    <input type="text" [(ngModel)]="teamdata.minAthleteAge"
+                                        class="form-control dark_input width-100-px" [disabled]="param.teamlId" />
+                                    <span class="text-danger"
+                                        *ngIf="errorMap.get('minAge')!=null">{{errorMap.get('minAge')}}</span>
+                                </div>
+                            </span>
                         </div>
                         <div class="col-md-2 " *ngIf="!teamdata.isStaffOnly">
-                            <div class="form-group">
-                                <label>Maximum Age</label>
-                                <input type="text" [(ngModel)]="teamdata.maxAthleteAge"
-                                    class="form-control dark_input width-100-px" [disabled]="param.teamlId" />
-                                <span class="text-danger"
-                                    *ngIf="errorMap.get('maxAge')!=null">{{errorMap.get('maxAge')}}</span>
-                            </div>
+                            <span mdTooltip="Must be no older than this on Dec. 31" [mdTooltipPosition]="'below'">
+                                <div class="form-group">
+                                    <label>Maximum Age</label>
+                                    <input type="text" [(ngModel)]="teamdata.maxAthleteAge"
+                                        class="form-control dark_input width-100-px" [disabled]="param.teamlId" />
+                                    <span class="text-danger"
+                                        *ngIf="errorMap.get('maxAge')!=null">{{errorMap.get('maxAge')}}</span>
+                                </div>
+                            </span>
                         </div>
                     </div>
                     <div class="row">
@@ -156,7 +161,12 @@
                         Coach</button>
                 </addCoach>
                 <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15"
-                    (click)="createNewEvent()" *ngIf="selectedTabIndx == 2">New Event</button>
+                    (click)="createNewEvent()" *ngIf="selectedTabIndx == 2">New Event <span *ngIf="selectedTabIndx == 2"
+                        mdTooltip="Create a ‘Team' event for your team, so they don’t have to select it in the sign up; they’ll be added to it, just by selecting their team."
+                        [mdTooltipPosition]="'below'">
+                        <i class="pl5 fa fa-info-circle blink"></i>
+                    </span></button>
+
                 <newClass *ngIf="selectedTabIndx == 2" [alreadySelectedClass]="rows"
                     (emitfun)="addToEvents($event, res)">
                     <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15">Add To Existing

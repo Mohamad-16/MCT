@@ -14,113 +14,120 @@ export interface ChildrenItems {
 export interface Menu {
   state: string;
   name: string;
+  info: string;
   type: string;
   icon: string;
-    activeClass: boolean;
+  activeClass: boolean;
   badge?: BadgeItem[];
   children?: ChildrenItems[];
 }
 let MENUITEMS = [
-// const MENUITEMS = [
+  // const MENUITEMS = [
   {
     state: 'home',
     name: 'Dashboard',
+    info: 'Dashboard',
     type: 'link',
     icon: 'micondashboard',
-      activeClass: true
+    activeClass: true
   },
- /* {
-    state: 'apps',
-    name: 'APPS',
-    type: 'sub',
-    icon: 'apps',
-    badge: [
-      {type: 'red', value: '5'}
-    ],
-    children: [
-      {state: 'calendar', name: 'CALENDAR'},
-      {state: 'media', name: 'MEDIA'},
-      {state: 'messages', name: 'MESSAGES'},
-      {state: 'social', name: 'SOCIAL'},
-      {state: 'chat', name: 'CHAT'}
-    ]
-  },*/
- /* {
-    state: 'widgets',
-    name: 'WIDGETS',
-    type: 'link',
-    icon: 'photo'
-  },*/
+  /* {
+     state: 'apps',
+     name: 'APPS',
+     type: 'sub',
+     icon: 'apps',
+     badge: [
+       {type: 'red', value: '5'}
+     ],
+     children: [
+       {state: 'calendar', name: 'CALENDAR'},
+       {state: 'media', name: 'MEDIA'},
+       {state: 'messages', name: 'MESSAGES'},
+       {state: 'social', name: 'SOCIAL'},
+       {state: 'chat', name: 'CHAT'}
+     ]
+   },*/
+  /* {
+     state: 'widgets',
+     name: 'WIDGETS',
+     type: 'link',
+     icon: 'photo'
+   },*/
   {
     state: 'Calendar',
     name: 'Calendar',
+    info: 'Calendar & Event Creation',
     type: 'link',
     icon: 'miconcalender1',
-      activeClass: false
+    activeClass: false
   },
   {
     state: 'athelete',
     name: 'Athlete',
+    info: 'Athletes',
     type: 'link',
     icon: 'miconathlete',
-      activeClass: false
+    activeClass: false
   },
 
   {
     state: 'Staff',
     name: 'Staff',
+    info: 'Staff',
     type: 'link',
     icon: 'miconStaff',
-      activeClass: false
+    activeClass: false
   },
   {
     state: 'Teams',
     name: 'Teams',
+    info: 'Teams',
     type: 'link',
     icon: 'miconTeams',
-      activeClass: false
+    activeClass: false
   },
   {
     state: 'Settings',
     name: 'Settings',
+    info: 'Club Set Up',
     type: 'link',
     icon: 'miconsettings',
-      activeClass: false,
-      children: [
-          {state: 'editor', name: 'EDITOR'}
-      ]
+    activeClass: false,
+    children: [
+      { state: 'editor', name: 'EDITOR' }
+    ]
   },
-/*  {
-    state: 'forms',
-    name: 'FORMS',
-    type: 'sub',
-    icon: 'looks_3',
-    children: [
-      {state: 'editor', name: 'EDITOR'},
-      {state: 'validation', name: 'VALIDATION'},
-      {state: 'upload', name: 'UPLOAD'},
-      {state: 'tree', name: 'TREE'},
-    ]
-  },*/
- /* {
-    state: 'tables',
-    name: 'TABLES',
-    type: 'sub',
-    icon: 'format_line_spacing',
-    badge: [
-      {type: 'blue-grey', value: '8'
-      }
-    ],
-    children: [
-      {state: 'fullscreen', name: 'FULLSCREEN'},
-      {state: 'editing', name: 'EDITING'},
-      {state: 'filter', name: 'FILTER'},
-      {state: 'paging', name: 'PAGING'},
-      {state: 'sorting', name: 'SORTING'},
-      {state: 'pinning', name: 'PINNING'},
-      {state: 'selection', name: 'SELECTION'},
-    ]
-  },*/
+  /*  {
+      state: 'forms',
+      name: 'FORMS',
+      type: 'sub',
+      icon: 'looks_3',
+      children: [
+        {state: 'editor', name: 'EDITOR'},
+        {state: 'validation', name: 'VALIDATION'},
+        {state: 'upload', name: 'UPLOAD'},
+        {state: 'tree', name: 'TREE'},
+      ]
+    },*/
+  /* {
+     state: 'tables',
+     name: 'TABLES',
+     type: 'sub',
+     icon: 'format_line_spacing',
+     badge: [
+       {type: 'blue-grey', value: '8'
+       }
+     ],
+     children: [
+       {state: 'fullscreen', name: 'FULLSCREEN'},
+       {state: 'editing', name: 'EDITING'},
+       {state: 'filter', name: 'FILTER'},
+       {state: 'paging', name: 'PAGING'},
+       {state: 'sorting', name: 'SORTING'},
+       {state: 'pinning', name: 'PINNING'},
+       {state: 'selection', name: 'SELECTION'},
+     ]
+   },*/
   /*{
     state: 'charts',
     name: 'CHARTS',

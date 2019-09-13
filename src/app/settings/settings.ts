@@ -739,6 +739,22 @@ export class SettingComponent {
                                 "checked": element.colorCoede == '#808080'
                             }]
                         element['color'] = this.colorList;
+
+                        if (element.name == 'Class') {
+                            element['toolTipText'] = "Casual &/or Regular Classes"
+                        }
+                        else if (element.name == 'Team') {
+                            element['toolTipText'] = "Events for your Teams"
+                        }
+                        else if (element.name == 'Social Event') {
+                            element['toolTipText'] = "Club Events"
+                        }
+                        else if (element.name == 'Competitions') {
+                            element['toolTipText'] = "Assign these to Teams"
+                        }
+                        else {
+                            element['toolTipText'] = "Regular Event Properties"
+                        }
                     });
                     setTimeout(() => {
                         // data.result.push(this)

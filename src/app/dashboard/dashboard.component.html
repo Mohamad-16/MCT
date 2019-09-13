@@ -213,7 +213,10 @@
                             <div class="col-md-6">
                                 <div class="row mlr0 brdr-rds-10 bg-fff">
                                     <div class="col-md-12 primaryBg brdr-rds-top-10 ptb12 font-16 clr-fff">
-                                        Club Report
+                                        Club Report <span mdTooltip="How many places do you have left?"
+                                            [mdTooltipPosition]="'right'">
+                                            <i class="fa fa-info-circle blink"></i>
+                                        </span>
                                     </div>
                                     <div class="col-md-12 brdr-rds-btm-10 brdr-black-1 dashboard-height">
                                         <div class="row">
@@ -405,7 +408,10 @@
                             <div class="col-md-6">
                                 <div class="row mlr0 brdr-rds-10 bg-fff">
                                     <div class="col-md-12 primaryBg brdr-rds-top-10 ptb12 font-16 clr-fff">
-                                        User Pending Approval
+                                        User Pending Approval <span
+                                            mdTooltip="Suggestion; Approve after the user has confirmed in person, so you know it’s a real account sign up. "
+                                            [mdTooltipPosition]="'right'">
+                                            <i class="fa fa-info-circle blink"></i></span>
                                         <!-- <span class="pull-right font-13 cursorPt">View more</span> -->
                                         <span class="pull-right font-13 cursorPt" (click)="viewMore('Staff', null)">
                                             View more Staff </span>
@@ -830,15 +836,15 @@
                                             <div class="dis-table-cell font-13 pos-absolute rit-15px top-10">
                                                 <button
                                                     class="btn-myCheer-cancel ptb3 plr15 bg-a3a3ff clr-fff no-min-h brdr-0"
-                                                    mdTooltip="{{list.toolTipText}}" [mdTooltipPosition]="'right'"
+                                                    mdTooltip="{{list.toolTipText}}" [mdTooltipPosition]="'below'"
                                                     *ngIf="list.postTo == 'teams'">Teams</button>
                                                 <button
                                                     class="btn-myCheer-cancel ptb3 plr15 bg-a3a3ff clr-fff no-min-h brdr-0"
-                                                    mdTooltip="{{list.toolTipText}}" [mdTooltipPosition]="'right'"
+                                                    mdTooltip="{{list.toolTipText}}" [mdTooltipPosition]="'below'"
                                                     *ngIf="list.postTo == 'clubs'">Club</button>
                                                 <button
                                                     class="btn-myCheer-cancel ptb3 plr15 bg-a3a3ff clr-fff no-min-h brdr-0"
-                                                    mdTooltip="{{list.toolTipText}}" [mdTooltipPosition]="'right'"
+                                                    mdTooltip="{{list.toolTipText}}" [mdTooltipPosition]="'below'"
                                                     *ngIf="list.postTo == 'staff'">Staff</button>
 
                                                 <!-- Drop Menu For Deleting a Feed (Uncomment after implementing delete Feed functionality) -->
@@ -1185,7 +1191,8 @@
                                                     <div class="dis-inline-blk brdr-right-black-1 pr20"> Response
                                                         <span class="pl10 clr-primary">{{list.responseCount}}</span>
                                                     </div>
-                                                    <div class="dis-inline-blk plr15">Total Audience <span
+                                                    <div class="dis-inline-blk plr15" mdTooltip="{{list.toolTipText}}"
+                                                        [mdTooltipPosition]="'below'">Total Audience <span
                                                             class="plr10 clr-primary">{{list.responseCountTotal}}</span>
                                                     </div>
                                                 </div>

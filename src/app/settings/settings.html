@@ -517,8 +517,7 @@
                     </md-tab>
                     <md-tab>
                         <ng-template md-tab-label>
-                            Club Info
-
+                            <span mdTooltip="Appears in App Main Menu">Club Info</span>
                         </ng-template>
                     </md-tab>
                     <md-tab>
@@ -692,7 +691,14 @@
                                     <span *ngIf="list.key != 'name'">{{row[list.key]}}</span>
                                     <!-- <span *ngIf="list.key != 'yourLink' && selectedTabIndx == '4'">{{row[list.key]}}</span> -->
                                     <span *ngIf="list.key == 'name'" class="link-click {{row[list.key]}}"
-                                        (click)="toShowRightContainer(row , row.id);trysetActive($event,row.id)">{{row.name}}</span>
+                                        (click)="toShowRightContainer(row , row.id);trysetActive($event,row.id)"
+                                        mdTooltip="{{row.toolTipText}}"
+                                        [mdTooltipPosition]="'right'">{{row.name}}</span>
+                                    <span *ngIf="list.key == 'name' && row.name == 'Team'"
+                                        mdTooltip="In the calendar, create events as a ‘Team Event’ so that athletes don’t need to figure out which classes are specifically for their team. Just create a 'Team' event & add the relevant team to it. On sign up, they simply select the Team they’re in, and the rest is taken care of. The only classes they need to select are extra 'classes’ they want to do e.g. Tumbling."
+                                        [mdTooltipPosition]="'right'">
+                                        <i class="pl5 fa fa-info-circle blink"></i>
+                                    </span>
                                     <!-- <span *ngIf="list.key == 'yourLink' && selectedTabIndx == '4'" class="link-click {{row[list.key]}}" (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row['id'])">{{row[list.key]}}</span> -->
                                 </div>
                                 <div *ngIf="selectedTabIndx == '3' || selectedTabIndx == '5'">
@@ -999,7 +1005,10 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12 brdr-top-ccc-1 mtb15">
-                                <p class="mtb15"> Code of Conduct</p>
+                                <p class="mtb15">
+                                    <span mdTooltip="Signed in Athlete Sign Up" [mdTooltipPosition]="'right'">Code of
+                                        Conduct</span></p>
+
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('clubPrivacy')!=null">{{errorMap.get('clubPrivacy')}}</span>
                                 <quill-editor [(ngModel)]="editor_privacyPolicy" [options]="editorOptions"
@@ -1011,7 +1020,8 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12 brdr-top-ccc-1 mtb15">
-                                <p class="mtb15">Attendance Policy</p>
+                                <p class="mtb15"><span mdTooltip="Signed in Athlete Sign Up"
+                                        [mdTooltipPosition]="'right'">Attendance Policy</span></p>
                                 <quill-editor [(ngModel)]="editor_absenceP" [options]="editorOptions"
                                     (blur)="onEditorBlured($event)" (focus)="onEditorFocused($event)"
                                     (ready)="onEditorCreated($event)" (change)="onContentChanged($event)">
