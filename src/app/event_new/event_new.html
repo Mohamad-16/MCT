@@ -53,7 +53,8 @@
                             <div class="width100 vAlign-middle dis-table-cell height250px" *ngIf="!coverImg">
                                 <fileUpload1 (emitfun)="upload_coverImg($event ,res)" [filetypes]="coverImgTypes"
                                     [fileSizes]="fileSizes">
-                                    <p class="primaryBg brdr-rds-15 dis-inline-blk pad10">
+                                    <p class="primaryBg brdr-rds-15 dis-inline-blk pad10"
+                                        mdTooltip="Whole image appears in App" [mdTooltipPosition]="'above'">
                                         <img src="../../assets/cheerTribeImages/plusIcon.png">
                                     </p>
                                     <p *ngIf="!coverImg">
@@ -81,13 +82,15 @@
                     <div class="row">
                         <div class="col-md-12 ptb15">
                             <span class="bar-before000">Basic Info </span>
-                            <md-checkbox *ngIf="selectedTypeIsClass" [(ngModel)]="eventData.isCasual" class="fr mlr10"
-                                (change)="checkAddToCasualClass()">
+                            <md-checkbox mdTooltip="Available in Sign Up & Casual Class Area"
+                                [mdTooltipPosition]="'below'" *ngIf="selectedTypeIsClass"
+                                [(ngModel)]="eventData.isCasual" class="fr mlr10" (change)="checkAddToCasualClass()">
                                 Add to
                                 Casual Classes
                             </md-checkbox>
-                            <md-checkbox *ngIf="selectedTypeIsClass" [(ngModel)]="eventData.isACasualOnly"
-                                class="fr mlr10" (change)="checkOnlyCasualClass()">
+                            <md-checkbox mdTooltip="In App, Casual Class Area" [mdTooltipPosition]="'cursor'"
+                                *ngIf="selectedTypeIsClass" [(ngModel)]="eventData.isACasualOnly" class="fr mlr10"
+                                (change)="checkOnlyCasualClass()">
                                 Available
                                 only as Casual Class
                             </md-checkbox>
@@ -96,13 +99,18 @@
                             </md-checkbox>
                         </div>
                         <div class="col-md-12">
+
                             <div class="form-group">
                                 <label>Title</label>
-                                <input #EventTitle type="text" class="form-control" placeholder="Untitled Event"
-                                    maxlength="40" [(ngModel)]="eventData.title" (change)="onChangeValue()" />
+                                <span mdTooltip="Suggestion: Include the Day, Time, Ability Level & Class Name"
+                                    [mdTooltipPosition]="'above'">
+                                    <input #EventTitle type="text" class="form-control" placeholder="Untitled Event"
+                                        maxlength="40" [(ngModel)]="eventData.title"
+                                        (change)="onChangeValue()" /></span>
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('titleError')!=null">{{errorMap.get('titleError')}}</span>
                             </div>
+
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
@@ -234,7 +242,8 @@
                     </div>
                     <div class="row">
                         <div #EventLocation class="col-md-12 pt15">
-                            <p class="bar-before000">Event Location</p>
+                            <p class="bar-before000"><span mdTooltip="Event created for the following locations"
+                                    [mdTooltipPosition]="'right'">Event Location</span></p>
                             <div class="locationList" [ngClass]="param ? 'pointerNone' : 'cursorPt'">
                                 <ul class="li-inline font-13 font-w-300 plr0 daysLi">
                                     <li class="cursorPt mb10" [ngClass]="checkLocation(list) ? 'active' : 'inActive'"
@@ -263,14 +272,18 @@
                             <label class="font-13 clr-00-Opcty54">Address</label>
                             <div>
                                 <input #EventAddress type="text" #addressText [(ngModel)]="eventData.venue.addr"
-                                    class="form-control dark_input" />
+                                    class="form-control dark_input"
+                                    placeholder="Type in the address, same will be marked on the map below" />
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('addressError')!=null">{{errorMap.get('addressError')}}</span>
                             </div>
 
                         </div>
                         <div #EventMap class="col-md-12 mt25" *ngIf="selectedTypeis">
-                            <p class="bar-before000">Mark the location in Map</p>
+                            <p class="bar-before000">Map</p>
+                            <p class="font-14 clr-primary" (click)="newCustomDate()">Location will be marked
+                                automatically based on the address you enter above, You can also adjust the marker for
+                                more accuracy.</p>
                             <span class="text-danger"
                                 *ngIf="errorMap.get('mapError')!=null">{{errorMap.get('mapError')}}</span>
                             <div #gmap class="col-md-12" class="map">
@@ -354,9 +367,11 @@
                                             <i class="fa " aria-hidden="true"
                                                 [ngClass]="myaccord_status[0] ? 'fa-chevron-down' : 'fa-chevron-right'"></i>
                                         </span> Team
-                                        <span
+                                        <span mdTooltip="Adds all members of a team to this event"
+                                            [mdTooltipPosition]="'left'"
                                             class="pull-right plr15 ptb2 brdr-rds-15 clr-fff cursorPt text-trans-upper bg-9999ff font-13"
                                             (click)="accord_addTeam($event)">Add Team</span>
+
                                     </div>
 
                                     <div class="width100 accord_body" [ngClass]="{'active' : myaccord_status[0]}">
@@ -475,7 +490,8 @@
                                                 [ngClass]="myaccord_status[3] ? 'fa-chevron-down' : 'fa-chevron-right'"></i>
                                         </span>
                                         Location
-                                        <span
+                                        <span mdTooltip="Adds all members at a location to this event"
+                                            [mdTooltipPosition]="'left'"
                                             class="pull-right plr15 ptb2 brdr-rds-15  clr-fff cursorPt text-trans-upper bg-9999ff font-14"
                                             (click)="accord_addLocation($event)">Add location</span>
                                     </div>

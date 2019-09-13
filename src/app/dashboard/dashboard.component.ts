@@ -1032,6 +1032,18 @@ export class DashboardComponent {
                     if (createdBy._id == this.loginUser.id) {
                         dataObj.createdBy[0].firstName = localStorage.getItem("clubName")
                     }
+
+                    if (dataObj.postTo) {
+                        if (dataObj.postTo == 'teams') {
+                            dataObj['toolTipText'] = "Teams : " + dataObj.teams.map((team) => { return team.name }).join(", ")
+                        }
+                        else if (dataObj.postTo == 'clubs') {
+                            dataObj['toolTipText'] = "Locations : " + dataObj.locations.map((location) => { return location.name }).join(", ")
+                        }
+                        else if (dataObj.postTo == 'staff') {
+                            dataObj['toolTipText'] = 'Staffs'
+                        }
+                    }
                 });
                 this.pollLoader = false;
                 if (this.pollListDate.length == 0) {

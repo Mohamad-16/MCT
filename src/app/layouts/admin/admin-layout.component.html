@@ -15,7 +15,8 @@
         </div>
         <div>
           <select [(ngModel)]="locationName" class="form-control-duplicate width160px"
-            (change)="changeLocation($event.target.value)">
+            (change)="changeLocation($event.target.value)" mdTooltip="Filter your admin area"
+            [mdTooltipPosition]="'below'">
             <option [selected]="locationId == 'All Club'">All Club</option>
             <option *ngFor="let location of locations" [value]="location.id">{{location.name}}</option>
           </select>
@@ -68,7 +69,7 @@
       [mode]="'over'">
       <md-nav-list appAccordion class="navigation">
         <md-list-item appAccordionLink *ngFor="let menuitem of tempMenuArr" group="{{menuitem.state}}"
-          [ngClass]="menuitem.state+'_state'" mdTooltip="{{menuitem.name | translate}}" [mdTooltipPosition]="'right'">
+          [ngClass]="menuitem.state+'_state'" mdTooltip="{{menuitem.info | translate}}" [mdTooltipPosition]="'right'">
           <!--[ngClass]="menuitem.activeClass? open:'inActive'"-->
           <a appAccordionToggle class="relative" md-ripple [routerLink]="['/', menuitem.state]"
             *ngIf="menuitem.type === 'link'">

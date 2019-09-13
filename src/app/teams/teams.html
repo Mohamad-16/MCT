@@ -24,7 +24,8 @@
                         <div class="col-xs-2 mt15">
                             <!--<button class="exportBtn" (click)="exportTeams()">Export</button>-->
                             <exportBtn [selectedRecords]="selected" [menu]="'team'">
-                                <button class="exportBtn">Export</button>
+                                <button mdTooltip="Team Data including Athlete Info" [mdTooltipPosition]="'below'"
+                                    class="exportBtn">Export</button>
                             </exportBtn>
                         </div>
                         <div class="col-xs-4 mt15 srchText">
