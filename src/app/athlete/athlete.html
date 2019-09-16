@@ -135,10 +135,14 @@
                             <!--</exportBtn_injury>-->
                         </div>
                         <div class="col-xs-2 col-xs-offset-4 mt15 text-right export" *ngIf="selectedTabIndx == 6">
-                            <exportBtn_injury [selectedRecords]="selected">
+                            <!-- <exportBtn_injury [selectedRecords]="selected">
                                 <button mdTooltip="Injury Reports" [mdTooltipPosition]="'below'"
                                     class="exportBtn">Export</button>
-                            </exportBtn_injury>
+                            </exportBtn_injury> -->
+                            <exportBtn [selectedRecords]="selected" [menu]="'injuryReport'">
+                                <button mdTooltip="Injury report of all athletes" [mdTooltipPosition]="'below'"
+                                    class="exportBtn">Export</button>
+                            </exportBtn>
                         </div>
                         <div class="col-xs-4  col-xs-offset-2 mt15 text-right export" *ngIf="selectedTabIndx == 8">
                             <button mdTooltip="Allergy/Condition List" [mdTooltipPosition]="'below'"
