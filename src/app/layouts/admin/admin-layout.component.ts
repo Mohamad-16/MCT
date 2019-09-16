@@ -124,7 +124,10 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
 
   }
   getImageUrl(id) {
-    return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER';
+    if (id) {
+      return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER';
+    }
+    return 'http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'
   }
   openModal(template: TemplateRef<any>) {
     this.modalRef = this.modalService.show(template);
