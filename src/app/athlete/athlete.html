@@ -135,10 +135,14 @@
                             <!--</exportBtn_injury>-->
                         </div>
                         <div class="col-xs-2 col-xs-offset-4 mt15 text-right export" *ngIf="selectedTabIndx == 6">
-                            <exportBtn_injury [selectedRecords]="selected">
+                            <!-- <exportBtn_injury [selectedRecords]="selected">
                                 <button mdTooltip="Injury Reports" [mdTooltipPosition]="'below'"
                                     class="exportBtn">Export</button>
-                            </exportBtn_injury>
+                            </exportBtn_injury> -->
+                            <exportBtn [selectedRecords]="selected" [menu]="'injuryReport'">
+                                <button mdTooltip="Injury report of all athletes" [mdTooltipPosition]="'below'"
+                                    class="exportBtn">Export</button>
+                            </exportBtn>
                         </div>
                         <div class="col-xs-4  col-xs-offset-2 mt15 text-right export" *ngIf="selectedTabIndx == 8">
                             <button mdTooltip="Allergy/Condition List" [mdTooltipPosition]="'below'"
@@ -296,7 +300,6 @@
                     <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize"
                         let-selectedCount="selectedCount" let-curPage="curPage" let-offset="offset">
                         <div class="pl10" flex space_between>
-                            <!--style="padding-left: 10px;"-->
                             <div flex>
                                 <div class="lh-30">
                                     <div *ngIf="selected.length == 0">
@@ -305,17 +308,35 @@
                                     <div *ngIf="selected.length != 0">
                                         {{selected.length}} Selected/ {{rowCount}} Total
                                     </div>
-                                    <div>
+                                </div>
+                            </div>
+                        </div>
+                        <datatable-pager class="plr10" [pagerLeftArrowIcon]="'fa fa-angle-left'"
+                            [pagerRightArrowIcon]="'fa fa-angle-right'" [pagerPreviousIcon]="'fa fa-step-backward'"
+                            [pagerNextIcon]="'fa fa-step-forward'" [page]="curPage" [size]="currentRowLimit"
+                            [count]="rowCount" [hidden]="false"
+                            (change)="myTable.onFooterPage($event);onActivate($event)" (activate)="onActivate($event)"
+                            (page)="onChange($event)">
+                        </datatable-pager>
+                        <div flex space_between class='pr15'>
+                            <div flex>
+                                <div class="lh-30">
+                                    <div class='pr15'>
+                                        <select class='form-control' name="limit" id="limit"
+                                            (change)="onRowLimitChange($event.target.value)" style="height: 24px;">
+                                            <option [selected]='currentRowLimit === 10' value="10">10 rows per page
+                                            </option>
+                                            <option [selected]='currentRowLimit === 20' value="20">20 rows per page
+                                            </option>
+                                            <option [selected]='currentRowLimit === 50' value="50">50 rows per page
+                                            </option>
+                                            <option [selected]='currentRowLimit === 100' value="100">100 rows per page
+                                            </option>
+                                        </select>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <datatable-pager class="pr10px" [pagerLeftArrowIcon]="'fa fa-angle-left'"
-                            [pagerRightArrowIcon]="'fa fa-angle-right'" [pagerPreviousIcon]="'fa fa-step-backward'"
-                            [pagerNextIcon]="'fa fa-step-forward'" [page]="curPage" [size]="10" [count]="rowCount"
-                            [hidden]="false" (change)="myTable.onFooterPage($event);onActivate($event)"
-                            (activate)="onActivate($event)" (page)="onChange($event)" *ngIf="totalCount > 10">
-                        </datatable-pager>
                     </ng-template>
                 </ngx-datatable-footer>
             </ngx-datatable>

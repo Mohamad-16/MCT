@@ -46,6 +46,7 @@ export class TeamComponent {
         totalPages: 0,
         pageNumber: 0
     }
+    currentRowLimit = 50 // Default number of rows per page as per client's requirement
     addLocFilter: any = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
     locFilter: any = {
         "key": "location._id",
@@ -149,8 +150,8 @@ export class TeamComponent {
                 if (data.result.data && data.result.data.length > 0) {
                     this.totalCount = data.result.data.length;
 
-                    if (this.totalCount >= 10) {
-                        this.rowsNumber = 10;
+                    if (this.totalCount >= this.currentRowLimit) {
+                        this.rowsNumber = this.currentRowLimit;
                     }
                     else {
                         this.rowsNumber = this.totalCount;
@@ -159,7 +160,7 @@ export class TeamComponent {
                     if (data.result.pageInfo[0].page == 0) {
                         var i = 1;
                     } else {
-                        var i = data.result.pageInfo[0].page * 10;
+                        var i = data.result.pageInfo[0].page * this.currentRowLimit;
                         i = i + 1;
                     }
 
@@ -281,22 +282,34 @@ export class TeamComponent {
 
     // }
 
+    onRowLimitChange(value) {
+        this.currentRowLimit = +value
+        this.myTable.limit = this.currentRowLimit
+        this.myTable.recalculate();
+
+        this.onActivate({ page: 1 });
+        this.myTable.limit = this.currentRowLimit
+        this.myTable.recalculate();
+        this.myTable.offset = 0;
+        //this.getInitialData(this.filterQuery);
+    }
+
     onActivate(event) {
 
         if (typeof event.page == 'number') {
 
             console.log('Activate Event', event);
             this.rowsNumber = 0;
-            if (event.page == 1 && this.totalCount >= 10) {
-                this.rowsNumber = 10;
-            } else if (event.page == 1 && this.totalCount < 10) {
+            if (event.page == 1 && this.totalCount >= this.currentRowLimit) {
+                this.rowsNumber = this.currentRowLimit;
+            } else if (event.page == 1 && this.totalCount < this.currentRowLimit) {
                 this.rowsNumber = this.totalCount;
             } else {
-                console.log((this.totalCount - ((event.page - 1) * 10)));
-                if ((this.totalCount - ((event.page - 1) * 10)) >= 10 || (this.totalCount - (event.page * 10)) >= 0) {
-                    this.rowsNumber = 10 * (Number(event.page))
+                console.log((this.totalCount - ((event.page - 1) * this.currentRowLimit)));
+                if ((this.totalCount - ((event.page - 1) * this.currentRowLimit)) >= this.currentRowLimit || (this.totalCount - (event.page * this.currentRowLimit)) >= 0) {
+                    this.rowsNumber = this.currentRowLimit * (Number(event.page))
                 } else {
-                    this.rowsNumber = (10 * (Number(event.page) - 1)) + this.totalCount % 10;
+                    this.rowsNumber = (this.currentRowLimit * (Number(event.page) - 1)) + this.totalCount % this.currentRowLimit;
                 }
             }
 

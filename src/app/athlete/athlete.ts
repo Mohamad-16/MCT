@@ -2,25 +2,21 @@ import { Component, ChangeDetectorRef, ViewChild, ElementRef } from '@angular/co
 import { Router } from '@angular/router';
 import { MapService } from '../services/errMapServices/errMapService';
 import { MESSAGES } from "../services/messages/messages.services";
-import { REGEX } from "../services/regx.service";
-import { JazzDialogComponent } from "../shared/export/exportDialogue";
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
-import { AbsenceReqModel, ApprovRejComponent } from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
+import { AbsenceReqModel } from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
 import { ExportFile } from "../shared/export/exportDialogue"
-import { CasualClassBookingModel, CasualClassBookingComponent } from "../shared/dialouges/casualClassBooking/casualClassBookingDialogue";
-import { NewFamilyModel, NewFamilyModelDialoueComponet } from "../shared/newFamily/newFamilyDialouge";
+import { CasualClassBookingModel } from "../shared/dialouges/casualClassBooking/casualClassBookingDialogue";
+import { NewFamilyModel } from "../shared/newFamily/newFamilyDialouge";
 import { MdSnackBar } from '@angular/material';
 import * as $ from "jquery";
 import { SettingService } from '../services/settingService';
 import { ErrorshowService } from '../services/error_show.service';
 import { TeamService } from '../services/team.service';
 import { ToastsManager } from 'ng2-toastr';
-import { environment } from '../../environments/environment';
 import * as moment from "moment";
-import _date = moment.unitOfTime._date;
 import 'rxjs/Rx';
 import { Observable } from 'rxjs';
-import { from } from 'rxjs/observable/from';
+
 
 @Component({
     selector: 'athelete',
@@ -71,8 +67,9 @@ export class AthleteComponent {
     @ViewChild('searchText') searchText: ElementRef;
     @ViewChild('allergyExport') exportAllergyModel: ExportFile
     filterApplied: boolean;
+    currentRowLimit = 50 // Default number of rows per page as per client's requirement
 
-    constructor(private TeamService: TeamService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private cd: ChangeDetectorRef, public snackBar: MdSnackBar) {
+    constructor(private TeamService: TeamService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, public snackBar: MdSnackBar) {
         this.errorMap = new MapService();
     }
 
@@ -176,7 +173,7 @@ export class AthleteComponent {
             "sort": ["+firstName", "-createdAt"],
             "pagination": {
                 "page": 0,
-                "limit": 10
+                "limit": this.currentRowLimit//10
             },
             "filters": {
                 "type": "BOTH",
@@ -242,6 +239,11 @@ export class AthleteComponent {
 
     searchKey(event) {
         console.log('event', event.target.value);
+    }
+
+    onRowLimitChange(value) {
+        this.currentRowLimit = +value
+        this.onChangeTab();
     }
 
     getMoreRecords(event): void {
@@ -342,7 +344,7 @@ export class AthleteComponent {
                 }]
             }
         };
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve) => {
             try {
                 this.TeamService.getTeamList(filter).subscribe(
                     data => {
@@ -353,7 +355,7 @@ export class AthleteComponent {
                             resolve([])
                         }
                     },
-                    err => {
+                    () => {
                         resolve([])
                     }
                 )
@@ -388,7 +390,7 @@ export class AthleteComponent {
             "sort": ["+firstName", "+createdAt"],
             "pagination": {
                 "page": 0,
-                "limit": 10
+                "limit": this.currentRowLimit//10
             },
             "filters": {
                 "type": "BOTH",
@@ -940,7 +942,7 @@ export class AthleteComponent {
             data => {
                 cb(data.result);
             },
-            err => {
+            () => {
                 this.rows = [];
                 let data = [];
                 cb(data);
@@ -999,16 +1001,16 @@ export class AthleteComponent {
 
         console.log('Activate Event', event);
         this.rowsNumber = 0;
-        if (event.page == 1 && this.totalCount >= 10) {
-            this.rowsNumber = 10;
-        } else if (event.page == 1 && this.totalCount < 10) {
+        if (event.page == 1 && this.totalCount >= this.currentRowLimit) {
+            this.rowsNumber = this.currentRowLimit;
+        } else if (event.page == 1 && this.totalCount < this.currentRowLimit) {
             this.rowsNumber = this.totalCount;
         } else {
-            console.log((this.totalCount - ((event.page - 1) * 10)));
-            if ((this.totalCount - ((event.page - 1) * 10)) >= 10 || (this.totalCount - (event.page * 10)) >= 0) {
-                this.rowsNumber = 10 * (Number(event.page))
+            console.log((this.totalCount - ((event.page - 1) * this.currentRowLimit)));
+            if ((this.totalCount - ((event.page - 1) * this.currentRowLimit)) >= this.currentRowLimit || (this.totalCount - (event.page * this.currentRowLimit)) >= 0) {
+                this.rowsNumber = this.currentRowLimit * (Number(event.page))
             } else {
-                this.rowsNumber = (10 * (Number(event.page) - 1)) + this.totalCount % 10;
+                this.rowsNumber = (this.currentRowLimit * (Number(event.page) - 1)) + this.totalCount % this.currentRowLimit;
             }
         }
 
@@ -1022,13 +1024,13 @@ export class AthleteComponent {
     viewMore(data) {
         console.log(this.absenceReqModel);
         this.absenceReqModel.openExportModel('athlet', data);
-        this.absenceReqModel.emitfun.subscribe(event => this.refresh());
+        this.absenceReqModel.emitfun.subscribe(() => this.refresh());
     }
 
     viewBookingDetail(data) {
         console.log(this.casualClassBookingModel);
         this.casualClassBookingModel.openExportModel(data);
-        this.casualClassBookingModel.emitfun.subscribe(event => this.refresh());
+        this.casualClassBookingModel.emitfun.subscribe(() => this.refresh());
     }
 
     refresh() {

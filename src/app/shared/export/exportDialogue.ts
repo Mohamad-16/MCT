@@ -56,7 +56,6 @@ export class ExportFile {
             });
         } else {
             this.ErrorshowService.showRespMesg({ statusCode: 400, statusMessage: "Please select at least one item to export" })
-            //alert('Please select at least one item to export')
         }
 
         console.log('triggerd model...')
@@ -99,7 +98,6 @@ export class JazzDialogComponent {
     constructor(public dialogRef: MdDialogRef<JazzDialogComponent>, public snackBar: MdSnackBar) { }
 
     onExprtTabChange() {
-        // console.log(this.selectedTabIndx)
         if (this.selectedTabIndx == 1) {
             this.buttonText = 'Download';
         }
@@ -109,7 +107,6 @@ export class JazzDialogComponent {
     }
 
     ngOnInit() {
-        // console.log(this.menu);
         if (this.menu == 'staff') {
             this.downloadOption = [
                 //     {
@@ -402,6 +399,77 @@ export class JazzDialogComponent {
                 }
             });
         }
+        else if (this.selectedTabIndx == 0 && this.menu == 'injuryReport' && this.selectedOption == 1) {
+
+            const req = new XMLHttpRequest();
+            req.open('GET', 'assets/data/injuryReport/newinjuryReport.json');
+
+            req.onload = () => {
+
+                let columns = [
+                    { header: 'Name', dataKey: 'name' },
+                    { header: 'Date Of Birth', dataKey: 'dob' },
+                    { header: 'Age', dataKey: 'age' },
+                    { header: 'Gender', dataKey: 'gender' },
+                    { header: 'Description', dataKey: 'desc' },
+                    { header: 'Treatment', dataKey: 'treatment' }//,
+                    //{ header: 'Teams', dataKey: 'teamData' }
+                ];
+
+                let reportList = JSON.parse(req.response).reportList
+                reportList.forEach(reportElement => {
+                    columns.push({ header: reportElement.name, dataKey: reportElement.id })
+                });
+
+                let pdfData = [];
+                this.selectedRecords.forEach((data, idx) => {
+                    let athleteData = data.athlete[0]
+                    let rowData = {
+                        name: athleteData.firstName + ' ' + athleteData.lastName,
+                        dob: moment(athleteData.dob).format("DD MMM YYYY"),
+                        age: moment().diff(moment(athleteData.dob), 'years', false),
+                        gender: athleteData.gender,
+                        desc: data.desc,
+                        treatment: data.treatment
+                        //teamData: _.isArray(athleteData.prefTeamIds) ? athleteData.prefTeamIds.map(team => team.name).join(",\n") : '',
+                    }
+                    let details = data.details
+                    reportList.forEach(reportElement => {
+                        let injuryDetail = details
+                            .filter((detail) => {
+                                return detail.question == reportElement.name
+                            })
+                            .map((detail) => {
+                                let options = detail.options.join(', ')
+                                if (detail.other && detail.other != '') {
+                                    options = options + ', ' + detail.other
+                                }
+                                return options
+                            })
+                        if (injuryDetail.length > 0) {
+                            rowData[reportElement.id] = injuryDetail[0]
+                        }
+                        else {
+                            rowData[reportElement.id] = ''
+                        }
+                    });
+
+                    pdfData.push(rowData);
+                    if (idx == this.selectedRecords.length - 1) {
+                        this.makePdf('Injuries Report', columns, pdfData, 1200, 600)
+                    }
+                });
+            };
+            req.send();
+
+
+        }
+
+
+
+
+
+
         if (this.selectedTabIndx == 0 && this.menu == 'team' && (this.selectedOption == 2 || 3)) {
 
             let formattedData = await this.formatPdfData();
@@ -520,6 +588,60 @@ export class JazzDialogComponent {
                 }
             });
         }
+        else if (this.selectedTabIndx == 0 && this.menu == 'injuryReport' && (this.selectedOption == 2 || 3)) {
+
+            const req = new XMLHttpRequest();
+            req.open('GET', 'assets/data/injuryReport/newinjuryReport.json');
+
+            req.onload = () => {
+
+                let reportList = JSON.parse(req.response).reportList
+
+                let excelData = [];
+                this.selectedRecords.forEach((data, idx) => {
+                    let athleteData = data.athlete[0]
+                    let rowData = {
+                        "Name": athleteData.firstName + ' ' + athleteData.lastName,
+                        "Date of Birth": moment(athleteData.dob).format("DD MMM YYYY"),
+                        "Age": moment().diff(moment(athleteData.dob), 'years', false),
+                        "Gender": athleteData.gender,
+                        "Description": data.desc,
+                        "Treatment": data.treatment
+                    }
+
+                    let details = data.details
+                    reportList.forEach(reportElement => {
+                        let injuryDetail = details
+                            .filter((detail) => {
+                                return detail.question == reportElement.name
+                            })
+                            .map((detail) => {
+                                let options = detail.options.join(', ')
+                                if (detail.other && detail.other != '') {
+                                    options = options + ', ' + detail.other
+                                }
+                                return options
+                            })
+                        if (injuryDetail.length > 0) {
+                            rowData[reportElement.name] = injuryDetail[0]
+                        }
+                        else {
+                            rowData[reportElement.name] = ''
+                        }
+                    });
+
+                    excelData.push(rowData)
+                    if (idx == this.selectedRecords.length - 1 && this.selectedOption == 2) {
+                        this.JSONToCSVConvertor(excelData, 'Injuries Report', true, 'xls')
+                    }
+                    if (idx == this.selectedRecords.length - 1 && this.selectedOption == 3) {
+                        this.JSONToCSVConvertor(excelData, 'Injuries Report', true, 'csv')
+                    }
+                });
+            }
+            req.send();
+        }
+
         this.snackBar.open('File is being downloaded.', '', {
             duration: 3000,
             extraClasses: ['blue-snackbar']
@@ -567,6 +689,30 @@ export class JazzDialogComponent {
                         injuryDesc: { cellWidth: 40 },
                         allergyDesc: { cellWidth: 40 },
                     }
+                })
+            }
+            else if (this.menu == 'injuryReport') {
+                console.log("Injury Report PDF")
+                doc.autoTable({
+                    body: data,
+                    columns: columns,
+                    theme: 'grid',
+                    headStyles: {
+                        fillColor: [153, 153, 255],
+                        fontSize: 9
+                    },
+                    columnStyles: {
+                        name: { cellWidth: 25 },
+                        dob: { cellWidth: 20 },
+                        age: { cellWidth: 10 },
+                        gender: { cellWidth: 18 },
+                        desc: { cellWidth: 35 },
+                        treatment: { cellWidth: 35 }
+
+                    },
+                    styles: {
+                        cellWidth: 25,
+                    },
                 })
             }
             else {

@@ -1,17 +1,13 @@
 import { Component, ChangeDetectorRef, ViewChild, ElementRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { MapService } from '../services/errMapServices/errMapService';
-import { MESSAGES } from "../services/messages/messages.services";
-import { REGEX } from "../services/regx.service";
-import { JazzDialogComponent } from "../shared/export/exportDialogue";
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import * as $ from "jquery";
-import { AbsenceReqModel, ApprovRejComponent } from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
-import { NewFamilyModel, NewFamilyModelDialoueComponet } from "../shared/newFamily/newFamilyDialouge";
+import { AbsenceReqModel } from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
+import { NewFamilyModel } from "../shared/newFamily/newFamilyDialouge";
 import { SettingService } from '../services/settingService';
 import { ErrorshowService } from '../services/error_show.service';
 import { ToastsManager } from 'ng2-toastr';
-import { environment } from '../../environments/environment';
 import * as moment from "moment";
 import 'rxjs/Rx';
 import { Observable } from 'rxjs';
@@ -54,8 +50,9 @@ export class StaffComponent {
     @ViewChild('myTable') myTable;
     @ViewChild('searchText') searchText: ElementRef;
     filterApplied: boolean;
+    currentRowLimit = 50 // Default number of rows per page as per client's requirement
 
-    constructor(public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private cd: ChangeDetectorRef) {
+    constructor(public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router) {
         // this.fetch((data) => { this.rows = data; });
         this.errorMap = new MapService();
 
@@ -202,6 +199,12 @@ export class StaffComponent {
         this.getMoreRecords(init);
 
     }
+
+    onRowLimitChange(value) {
+        this.currentRowLimit = +value
+        this.onChangeTab();
+    }
+
     getMoreRecords(event) {
         this.listLoader = true;
 
@@ -287,7 +290,7 @@ export class StaffComponent {
             "sort": ["+firstName", "-createdAt"],
             "pagination": {
                 "page": 0,
-                "limit": 10
+                "limit": this.currentRowLimit//10
             },
             "filters": {
                 "type": "BOTH",
@@ -674,7 +677,7 @@ export class StaffComponent {
                 // }
                 cb(data.result);
             },
-            err => {
+            () => {
                 this.rows = [];
                 this.listLoader = false;
                 // let showerror = JSON.parse(err._body);
@@ -746,26 +749,26 @@ export class StaffComponent {
         this.setValueDialogue = obj;
         console.log(this.absenceReqModel);
         this.absenceReqModel.openExportModel('coah', data);
-        this.absenceReqModel.emitfun.subscribe(event => this.refresh());
+        this.absenceReqModel.emitfun.subscribe(() => this.refresh());
     }
     onActivate(event) {
         this.rowsNumber = 0;
         console.log('Activate Event', event);
         console.log(event);
         console.log(1, this.totalCount);
-        if (event.page == 1 && this.totalCount >= 10) {
-            this.rowsNumber = 10;
+        if (event.page == 1 && this.totalCount >= this.currentRowLimit) {
+            this.rowsNumber = this.currentRowLimit;
             console.log(2);
-        } else if (event.page == 1 && this.totalCount < 10) {
+        } else if (event.page == 1 && this.totalCount < this.currentRowLimit) {
             console.log(3)
             this.rowsNumber = this.totalCount;
         } else {
             console.log(4);
-            console.log((this.totalCount - ((event.page - 1) * 10)));
-            if ((this.totalCount - ((event.page - 1) * 10)) >= 10 || (this.totalCount - (event.page * 10)) >= 0) {
-                this.rowsNumber = 10 * (Number(event.page))
+            console.log((this.totalCount - ((event.page - 1) * this.currentRowLimit)));
+            if ((this.totalCount - ((event.page - 1) * this.currentRowLimit)) >= this.currentRowLimit || (this.totalCount - (event.page * this.currentRowLimit)) >= 0) {
+                this.rowsNumber = this.currentRowLimit * (Number(event.page))
             } else {
-                this.rowsNumber = (10 * (Number(event.page) - 1)) + this.totalCount % 10;
+                this.rowsNumber = (this.currentRowLimit * (Number(event.page) - 1)) + this.totalCount % this.currentRowLimit;
             }
 
         }
