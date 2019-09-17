@@ -45,6 +45,8 @@ export class AttendanceView implements OnInit {
     bookingDate: any;
     rangeEnd: Date;
     rangeStart: Date;
+    currentRowLimit = 50;
+    @ViewChild('myTable') myTable;
 
     constructor(private location: Location,
         private SettingService: SettingService,
@@ -194,6 +196,18 @@ export class AttendanceView implements OnInit {
         }
     }
 
+    onRowLimitChange(value) {
+        this.currentRowLimit = +value
+        this.myTable.limit = this.currentRowLimit
+        this.myTable.recalculate();
+
+        this.onActivate(this.initialEvent);
+        this.myTable.limit = this.currentRowLimit
+        this.myTable.recalculate();
+        this.myTable.offset = 0;
+        //this.getInitialData(this.filterQuery);
+    }
+
     getBookingsForDate() {
         var request = {
             "filters": {
@@ -333,19 +347,19 @@ export class AttendanceView implements OnInit {
     onActivate(event) {
         console.log('Activate Event', event);
         console.log(this.rows.length);
-        if (event.page == 1 && this.rows.length >= 10) {
-            this.rowsNumber = 10;
-        } else if (event.page == 1 && this.rows.length < 10) {
+        if (event.page == 1 && this.rows.length >= this.currentRowLimit) {
+            this.rowsNumber = this.currentRowLimit;
+        } else if (event.page == 1 && this.rows.length < this.currentRowLimit) {
             this.rowsNumber = this.rows.length;
         } else if (event.page == 1) {
 
         }
         else {
-            console.log(this.rows.length - ((event.page - 1) * 10))
-            if ((this.rows.length - ((event.page - 1) * 10)) >= 10 || (this.rows.length - (event.page * 10)) == 0) {
-                this.rowsNumber = 10 * (Number(event.page))
+            console.log(this.rows.length - ((event.page - 1) * this.currentRowLimit))
+            if ((this.rows.length - ((event.page - 1) * this.currentRowLimit)) >= this.currentRowLimit || (this.rows.length - (event.page * this.currentRowLimit)) == 0) {
+                this.rowsNumber = this.currentRowLimit * (Number(event.page))
             } else {
-                this.rowsNumber = (10 * (Number(event.page) - 1)) + this.rows.length % 10;
+                this.rowsNumber = (this.currentRowLimit * (Number(event.page) - 1)) + this.rows.length % this.currentRowLimit;
             }
         }
 

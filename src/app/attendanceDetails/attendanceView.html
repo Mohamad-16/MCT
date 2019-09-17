@@ -13,7 +13,7 @@
             <span *ngIf="eventData.type[0].name == 'Social Event'"
                 class="ptb3 ml10">{{eventData.tittle + ' - RSVP'}}</span>
         </div>
-        <div class="col-md-12 tab-container setTopBrdrRadius brdr-rds-10 brdr-black-1 mt15 pl15">
+        <div class="col-md-12 tab-container setTopBrdrRadius brdr-rds-10 brdr-black-1 mtb15 pl15">
             <md-tab-group (selectChange)="onChangeTab()" [(selectedIndex)]="selectedTabIndx">
                 <md-tab>
                     <ng-template md-tab-label>
@@ -63,8 +63,8 @@
             </div>
             <div class="col-md-12 plr0">
                 <ngx-datatable #myTable class="material" [rows]="rows" [columnMode]="'force'" [headerHeight]="50"
-                    [footerHeight]="50" [count]="totalCount" [rowHeight]="'auto'" [limit]="10" [offset]="currentPage"
-                    (activate)="onActivate($event)" (page)="onChange($event)">
+                    [footerHeight]="50" [count]="totalCount" [rowHeight]="'auto'" [limit]="currentRowLimit"
+                    [offset]="currentPage" (activate)="onActivate($event)" (page)="onChange($event)">
                     <!-- (activate)="onActivate($event)"   (page)="onChange($event)"  (activate)="onActivate($event)"     -->
 
                     <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 150 "
@@ -107,7 +107,7 @@
                             <div style="padding-left: 10px;" flex space_between>
                                 <div flex>
                                     <div class="lh-30">
-                                        <div>
+                                        <div style="min-width: 150px;">
                                             Showing {{rowsNumber}} of {{rowCount}}
                                         </div>
                                         <div>
@@ -116,13 +116,37 @@
                                 </div>
                             </div>
                             <!--class="pr10px"-->
-                            <datatable-pager [pagerLeftArrowIcon]="'fa fa-angle-left'"
+                            <datatable-pager class="plr10" [pagerLeftArrowIcon]="'fa fa-angle-left'"
                                 [pagerRightArrowIcon]="'fa fa-angle-right'" [pagerPreviousIcon]="'fa fa-step-backward'"
-                                [pagerNextIcon]="'fa fa-step-forward'" [page]="curPage" [size]="pageSize"
+                                [pagerNextIcon]="'fa fa-step-forward'" [page]="curPage" [size]="currentRowLimit"
                                 [count]="rowCount" [hidden]="false"
                                 (change)="myTable.onFooterPage($event);onActivate($event)" (page)="onChange($event)"
                                 (activate)="onActivate($event)">
                             </datatable-pager>
+                            <div flex space_between class='pr15'>
+                                <div flex>
+                                    <div class="lh-30">
+                                        <div class='pr15'>
+                                            <select class='form-control' name="limit" id="limit"
+                                                (change)="onRowLimitChange($event.target.value)"
+                                                style="height: 24px; width: 143px;">
+                                                <option [selected]='currentRowLimit === 10' value="10">10 rows per
+                                                    page
+                                                </option>
+                                                <option [selected]='currentRowLimit === 20' value="20">20 rows per
+                                                    page
+                                                </option>
+                                                <option [selected]='currentRowLimit === 50' value="50">50 rows per
+                                                    page
+                                                </option>
+                                                <option [selected]='currentRowLimit === 100' value="100">100 rows
+                                                    per page
+                                                </option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </ng-template>
                     </ngx-datatable-footer>
                 </ngx-datatable>
