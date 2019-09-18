@@ -57,6 +57,7 @@ export class AttendanceView implements OnInit {
         {
             label: '#',
             key: 'setindex',
+            width: 50
         },
         {
             label: 'Name',
@@ -73,6 +74,7 @@ export class AttendanceView implements OnInit {
         {
             label: '#',
             key: 'setindex',
+            width: 50
         },
         {
             label: 'Name',
@@ -89,6 +91,7 @@ export class AttendanceView implements OnInit {
         {
             label: '#',
             key: 'setindex',
+            width: 50
         },
         {
             label: 'Name',
@@ -137,6 +140,8 @@ export class AttendanceView implements OnInit {
         }
 
         this.eventData.activeDays = this.eventData.activeDates.map((data) => { return moment(data).format("DD-MM-YYYY") })
+            .sort((date1, date2) => { return moment(date1, 'DD-MM-YYYY').unix() - moment(date2, 'DD-MM-YYYY').unix() })
+        console.log("Active Dates Sorted ", this.eventData.activeDays)
         this.eventData.athletes.forEach(athlete => {
             var user = new UserAttendance()
             user.id = athlete._id
@@ -389,15 +394,20 @@ export class AttendanceView implements OnInit {
             }
 
             // For Export
+            //======
             this.header = this.eventData.tittle + " - Attendance Report of " + (this.selectedTabIndx == 0 ? "Athletes" : "Coaches") + "\n"
                 + this.firstDate.format('DD MMM YYYY') + " - " + this.lastDate.format('DD MMM YYYY')
             this.columns = []
             this.columns.push({ header: 'Name', dataKey: 'name' })
+            //=======
             for (let i = 0; i < this.globalColumnList.length - 2; i++) {
                 var dateColumn = this.firstDate.clone()
                 var columnDate = dateColumn.add(i, 'days')
                 this.globalColumnList[2 + i].label = columnDate.format('DD/MM (ddd)');
+                // For Export
+                //=======
                 this.columns.push({ header: columnDate.format('DD MMM (ddd)'), dataKey: 'key' + (i + 1) })
+                //=======
             }
 
 
@@ -411,6 +421,20 @@ export class AttendanceView implements OnInit {
             this.processRSVPData()
         }
         this.columnList = JSON.parse(JSON.stringify(this.globalColumnList));
+
+        // For Competition Events Show only the active dates (as per client's request)
+        if (this.eventData.type[0].name == "Competitions") {
+            this.columnList = this.columnList.filter((column) => {
+                if (column.key != 'setindex' && column.key != 'name') {
+                    var columnDate = moment(column.label, 'DD/MM (ddd)').format("DD-MM-YYYY")
+                    if (!this.eventData.activeDays.includes(columnDate)) {
+                        return false
+                    }
+                    return true
+                }
+                return true
+            })
+        }
     }
 
     resetAttendanceDetails() {
