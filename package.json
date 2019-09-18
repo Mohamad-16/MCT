@@ -34,6 +34,7 @@
     "@xmpp/client": "^0.6.0",
     "amazing-time-picker": "^1.8.0",
     "angular-calendar": "0.13.0",
+    "angular-progress-http": "^1.0.0",
     "angular-select2-component": "^1.0.4",
     "angular-tree-component": "3.2.4",
     "angular2-autosize": "^1.0.2",

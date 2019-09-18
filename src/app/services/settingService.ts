@@ -1,15 +1,17 @@
 import { Injectable } from '@angular/core';
 import { Http, Response } from '@angular/http';
 import { Observable, Subject } from 'rxjs/Rx';
-import { CommonService } from './commonService'
+import { CommonService } from './commonService';
+import { ProgressHttp } from "angular-progress-http";
 
 @Injectable()
 
 export class SettingService {
 
-    constructor(private http: Http) { }
+    constructor(private http: Http, private httpWithProgress: ProgressHttp) { }
 
     private subject = new Subject();
+    private progressSubject = new Subject();
 
     refreshClubName(): void {
         this.subject.next("Refresh Club Name");
@@ -142,13 +144,29 @@ export class SettingService {
         return this.http.put(respData.url, data, { headers: respData.headers }).map(res => res.json())
 
     }
+
+    subscribeForProgress(): Observable<any> {
+        return this.progressSubject.asObservable();
+    }
     saveFile(fileDatas: File[]) {
         console.log('file datas', fileDatas);
         var respData = CommonService.uploadReq('file');
         var formData: any = new FormData();
         formData.append("file", fileDatas, fileDatas['name']);
-        return this.http.post(respData.url + '?docType=USER', formData, { headers: respData.headers }).map(res => res.json())
+        return this.httpWithProgress
+            .withUploadProgressListener(progress => {
+                console.log(`Uploading ${progress.percentage}%`);
+                this.progressSubject.next(progress.percentage)
+            })
+            .post(respData.url + '?docType=USER', formData, { headers: respData.headers }).map(res => res.json())
     }
+
+    // refreshClubName(): void {
+    //     this.subject.next("Refresh Club Name");
+    // }
+    // refreshClubNameInHeader(): Observable<any> {
+    //     return this.subject.asObservable();
+    // }
     saveFilebasic(fileDatas: File[]) {
         console.log('file datas', fileDatas);
         var respData = CommonService.uploadReqbasic('file');

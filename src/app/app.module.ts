@@ -18,6 +18,8 @@ import { AuthLayoutComponent } from './layouts/auth/auth-layout.component';
 import { SharedModule } from './shared/shared.module';
 import { TopNav } from './topNav/topNav';
 import { CalendarModule, CalendarDateFormatter } from 'angular-calendar';
+import { ProgressHttpModule } from "angular-progress-http";
+
 // services.
 import { AuthServiceCheck } from './services/authService';
 import { SharedDataService } from './services/sharedDataService';
@@ -90,7 +92,8 @@ export class CustomOption extends ToastOptions {
     CalendarModule.forRoot(),
     ToastModule.forRoot(),
     NgxMyDatePickerModule.forRoot(),
-    DatepickerModule
+    DatepickerModule,
+    ProgressHttpModule
     // AngularFireModule.initializeApp(environment.firebase),
     // AngularFireMessagingModule
   ],
