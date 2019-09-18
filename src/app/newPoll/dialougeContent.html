@@ -179,7 +179,7 @@
                                     (change)="onChnageFeedOn()">
                                     <option value="teams">Teams</option>
                                     <option value="staff">Staff</option>
-                                    <option value="clubs">Club</option>
+                                    <option value="clubs">Locations</option>
                                 </select>
                             </div>
                         </div>
@@ -188,7 +188,7 @@
                         </div>
                         <div class="col-md-12">
                             <p class="mtb15" *ngIf="polldata.pollOn == 'teams'">Select teams</p>
-                            <p class="mtb15" *ngIf="polldata.pollOn == 'clubs'">Select clubs</p>
+                            <p class="mtb15" *ngIf="polldata.pollOn == 'clubs'">Select locations</p>
                         </div>
                         <div class="text-center" *ngIf="this.emptyCheck && !apiLoader" style="color:red">Please select
                             at least one.</div>

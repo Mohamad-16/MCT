@@ -1,4 +1,13 @@
 <div class="loginContainer">
+    <div class="row mlr0 table-container" *ngIf="showLoader">
+        <div class="overlay">
+            <div class="loaderImageSignup" style="text-align: center">
+                <img src="../../assets/images/star.png" />
+                <p style="color:white;">{{progressText}}</p>
+            </div>
+
+        </div>
+    </div>
     <div class="session mat-indigo">
         <div class="session-content" style="display: -webkit-box; background-color:rgb(148, 148, 247);">
             <!-- <div class="session-wrapper"> -->
@@ -21,14 +30,21 @@
             <div class="right-form">
                 <md-card *ngIf="!isTenentCreated">
                     <md-card-content>
-                        <form (ngSubmit)="createNewTenant()" class="mt75" novalidate>
-                            <div class="text-xs-center pb-1">
+                        <!-- <div *ngIf="!showLoader" class="row" style="margin-top: 350px; margin-bottom: 350px;">
+                            <div style="height : 100px" class="col-md-6">
+                                Loading
+                            </div>
+                            <div class="rightloader loader col-md-6"></div>
+
+                        </div> -->
+                        <form (ngSubmit)="createNewTenant()" class="mt75" novalidate *ngIf="!showLoader">
+                            <div class="text-xs-center">
                                 <img src="../../assets/cheerTribeImages/cheerTribeLogo2.png">
                                 <p class="logintext mtb15">Create Business Account
                                 </p>
                             </div>
                             <div class="row">
-                                <div class="col-xs-12" style="text-align: center" *ngIf="clubLogo">
+                                <div class="col-xs-12 pb15" style="text-align: center" *ngIf="clubLogo">
                                     <img [src]="clubLogo" style="width:65px;height:65px;border-radius:50%;">
                                 </div>
                                 <div class="col-xs-12 pb-5">

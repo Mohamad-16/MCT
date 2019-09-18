@@ -87,6 +87,7 @@ export class SettingComponent {
     rootUrl: String = environment.apiHost;
     rowCount: number = 0;
     curIndex: number;
+    uploadProgressText = ''
 
     public editor;
     public editor_privacyPolicy = `<h3>I am Example content</h3>`;
@@ -1170,7 +1171,7 @@ export class SettingComponent {
                 this.rowList_musicDoc.push(obj)
 
             } else {
-                this.ErrorshowService.showRespMesg({ error: 'Please upload file size below 20Mb' });
+                this.ErrorshowService.showRespMesg({ statusCode: 400, statusMessage: "Please upload file size below 20Mb" });
                 this.snackBar.open('File size exceeds the limit', '', {
                     duration: 1500,
                     extraClasses: ['blue-snackbar']
@@ -1188,7 +1189,7 @@ export class SettingComponent {
                 }
                 this.rowList_musicDoc.push(obj)
             } else {
-                this.ErrorshowService.showRespMesg({ error: 'Please upload file size below 20Mb' });
+                this.ErrorshowService.showRespMesg({ statusCode: 400, statusMessage: 'Please upload file size below 20Mb' });
                 this.snackBar.open('File size exceeds the limit', '', {
                     duration: 1500,
                     extraClasses: ['blue-snackbar']
@@ -1561,8 +1562,15 @@ export class SettingComponent {
             var reqDoc = [];
             console.log('save doc', this.rowList_musicDoc);
 
+            var i = 1
             for (var document of this.rowList_musicDoc) {
+                let progressSubsription = this.SettingService.subscribeForProgress().subscribe((progress) => {
+                    this.uploadProgressText = this.rowList_musicDoc.length > 1 ? "Uploading document " + i + " of " + this.rowList_musicDoc.length + " - " + progress + "%"
+                        : "Uploading document - " + progress + "%"
+                })
                 var fileKey = await this.uploadFile(document.fileEvent);
+                progressSubsription.unsubscribe()
+                i++;
                 reqDoc.push({
                     "fileName": document.fileName,
                     "s3DocumentId": fileKey,
@@ -1578,7 +1586,8 @@ export class SettingComponent {
             this.SettingService.createDocument(req).subscribe(
                 data => {
                     this.uploadingDoc = false;
-                    this.ErrorshowService.showRespMesg(data);
+                    this.uploadProgressText = ''
+                    this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Document(s) added successfully" });
                     this.closeRightNav();
                     this.onChangeTab();
                 },
@@ -1614,10 +1623,17 @@ export class SettingComponent {
         this.uploadingDoc = true;
         if (typeof this.cIndex == 'string') {
             console.log('thisrowlistdocmusic', this.rowList_musicDoc);
+            var i = 1
             for (var music of this.rowList_musicDoc) {
+                let progressSubsription = this.SettingService.subscribeForProgress().subscribe((progress) => {
+                    this.uploadProgressText = this.rowList_musicDoc.length > 1 ? "Uploading music " + i + " of " + this.rowList_musicDoc.length + " - " + progress + "%"
+                        : "Uploading music - " + progress + "%"
+                })
                 music['s3DocumentId'] = await this.uploadFile(music.fileEvent);
                 music['isShared'] = music.sharedStatus;
                 music['isStaffOnly'] = this.music_datas.isStaffOnly
+                progressSubsription.unsubscribe()
+                i++;
             }
 
             let req = {
@@ -1627,7 +1643,8 @@ export class SettingComponent {
             this.SettingService.createMp3(req).subscribe(
                 data => {
                     this.uploadingDoc = false;
-                    this.ErrorshowService.showRespMesg(data);
+                    this.uploadProgressText = ''
+                    this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Music(s) added successfully" });
                     this.closeRightNav();
                     this.onChangeTab();
                 },
@@ -1667,6 +1684,7 @@ export class SettingComponent {
             try {
                 this.SettingService.saveFile(file).subscribe(
                     data => {
+                        console.log("")
                         resolve(data.fileKey);
                         console.log("File uploaded");
                     }, err => {
