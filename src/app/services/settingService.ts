@@ -161,18 +161,16 @@ export class SettingService {
             .post(respData.url + '?docType=USER', formData, { headers: respData.headers }).map(res => res.json())
     }
 
-    // refreshClubName(): void {
-    //     this.subject.next("Refresh Club Name");
-    // }
-    // refreshClubNameInHeader(): Observable<any> {
-    //     return this.subject.asObservable();
-    // }
     saveFilebasic(fileDatas: File[]) {
         console.log('file datas', fileDatas);
         var respData = CommonService.uploadReqbasic('file');
         var formData: any = new FormData();
         formData.append("file", fileDatas, fileDatas['name']);
-        return this.http.post(respData.url + '?docType=USER', formData, { headers: respData.headers }).map(res => res.json())
+        return this.httpWithProgress
+            .withUploadProgressListener(progress => {
+                console.log(`Uploading ${progress.percentage}%`);
+                this.progressSubject.next(progress.percentage)
+            }).post(respData.url + '?docType=USER', formData, { headers: respData.headers }).map(res => res.json())
     }
     deleteSettings(reqObj, url) {
         var respData = CommonService.authReq(url);
