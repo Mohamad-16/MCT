@@ -1165,7 +1165,7 @@ export class AthleteDetailComponent {
 
     respondToDeactivationRequest(activate) {
         var request = {
-            isActivate: activate,
+            isActive: activate,
             userId: this.param.athleteId
         }
         this.listLoader = true;
@@ -1206,7 +1206,7 @@ export class AthleteDetailComponent {
 
     activateDeactivate(activate) {
         var request = {
-            isActive: activate,
+            isActivate: activate,
             userId: this.param.athleteId
         }
         this.listLoader = true;
