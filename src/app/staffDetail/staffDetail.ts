@@ -713,8 +713,13 @@ export class StaffDetailComponent {
     }
 
     async upadateBasicInfo(e, athlete) {
-        console.log('this.dte_dob', this.dte_dob.jsdate);
+        await this.updateProfile()
+        this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Success", result: "Profile updated successfully" })
+        this.getInitialData()
 
+    };
+
+    async updateProfile() {
         var coachContract = { docId: [], expDate: new Date() }
         var contractDocs = this.contractFiles.filter((file) => { return file.isContract })
         if (contractDocs.length > 0) {
@@ -761,14 +766,28 @@ export class StaffDetailComponent {
         };
         removeNull(basicData)
         this.logAmplitudeEvent('ADMIN_STAFF_UPDATE');
-        this.AthleteService.upadateBasicInfo(basicData).subscribe(res => {
-            this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Success", result: "Profile updated successfully" })
-            this.getInitialData()
-        }, err => {
-            this.ErrorshowService.showRespMesg(JSON.parse(err._body))
-        })
 
-    };
+
+        this.listLoader = true
+        return new Promise((resolve, reject) => {
+            try {
+                this.AthleteService.upadateBasicInfo(basicData).subscribe(res => {
+                    this.listLoader = false
+                    resolve()
+                }, err => {
+                    this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+                    this.listLoader = false
+                    reject()
+                })
+            }
+            catch (e) {
+                console.log("Athlete update error " + e);
+                this.listLoader = false
+                reject()
+            }
+        });
+
+    }
 
 
     staffDetailTabChange() {
@@ -1200,6 +1219,8 @@ export class StaffDetailComponent {
             "isApprove": true
         }
         this.logAmplitudeEvent('ADMIN_STAFF_APPROVE');
+        await this.updateProfile();
+        this.getInitialData()
         await this.updatePrefClass();
         await this.updatePrefTeam();
         this.SettingService.approveorreject(req).subscribe(

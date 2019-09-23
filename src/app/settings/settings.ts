@@ -167,14 +167,6 @@ export class SettingComponent {
         $('.mat-list-item').removeClass('open');  // remoce active class
         $('.Settings_state').addClass('open'); // add Active class
 
-        setTimeout(() => {
-            this.editor_privacyPolicy = '';
-            this.editor_absenceP = '';
-            this.editor_aboutUs = '';
-
-            // this.editor.disable();
-
-        }, 2800)
         /*
          This function is fired to new location click in dashboard
          services - sharedDataService

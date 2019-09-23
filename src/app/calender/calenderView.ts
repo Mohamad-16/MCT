@@ -263,7 +263,7 @@ export class CalenderView {
                 });
             },
             err => {
-                this.showCalenderPage = true;
+                this.onInit()
             }
         );
     }

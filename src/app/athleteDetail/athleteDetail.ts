@@ -1129,6 +1129,8 @@ export class AthleteDetailComponent {
             "isApprove": true
         }
         this.logAmplitudeEvent('ADMIN_ATHLET_APPROVE');
+        await this.updateProfile();
+        this.getInitialData()
         await this.updatePrefClass();
         await this.updatePrefTeam();
         this.SettingService.approveorreject(req).subscribe(
@@ -1285,7 +1287,13 @@ export class AthleteDetailComponent {
         this.onChangeValue();
     }
 
-    upadateBasicInfo(e, athlete) {
+    async upadateBasicInfo(e, athlete) {
+        await this.updateProfile()
+        this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Success", result: "Profile updated successfully" })
+        this.getInitialData()
+    };
+
+    updateProfile() {
         //function to remove null or  undefined
         function removeNull(obj) {
             Object.keys(obj).forEach(key => (
@@ -1320,14 +1328,28 @@ export class AthleteDetailComponent {
         removeNull(basicData);
         console.log('basicData', basicData);
         this.logAmplitudeEvent('ADMIN_ATHLET_UPDATE');
-        this.AthleteService.upadateBasicInfo(basicData).subscribe(res => {
-            this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Success", result: "Profile updated successfully" })
-            this.getInitialData()
-        }, err => {
-            this.ErrorshowService.showRespMesg(JSON.parse(err._body))
-        })
 
-    };
+
+        this.listLoader = true
+        return new Promise((resolve, reject) => {
+            try {
+                this.AthleteService.upadateBasicInfo(basicData).subscribe(res => {
+                    this.listLoader = false
+                    resolve()
+                }, err => {
+                    this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+                    this.listLoader = false
+                    reject()
+                })
+            }
+            catch (e) {
+                console.log("Athlete update error " + e);
+                this.listLoader = false
+                reject()
+            }
+        });
+
+    }
 
     updateLocation(res) {
         console.log('arr', res);
