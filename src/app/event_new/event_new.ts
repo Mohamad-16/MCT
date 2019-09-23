@@ -317,12 +317,12 @@ export class Event_newComponent {
                 }
                 else {
                     this.editLoader = false;
-                    this.location.back()
+                    this.eventCancel()
                 }
             },
             () => {
                 this.editLoader = false;
-                this.location.back()
+                this.eventCancel()
             }
         );
     }
@@ -781,8 +781,9 @@ export class Event_newComponent {
         }, 10)
     }
     eventCancel() {
-        console.log("RES");
-        this.location.back();
+        console.log("Go Back Function");
+        this.router.navigate(['/Calendar'])
+        //this.location.back();
     }
     eventBack(res) {
         console.log(res);
@@ -796,7 +797,7 @@ export class Event_newComponent {
                         this.editLoader = false;
                         data.result = "Successfully Published the Event"
                         this.ErrorshowService.showRespMesg(data);
-                        this.location.back();
+                        this.eventCancel();
                     }, err => {
                         this.editLoader = false;
                         this.ErrorshowService.showRespMesg(JSON.parse(err._body));
@@ -805,11 +806,11 @@ export class Event_newComponent {
             } else {
                 this.editLoader = false;
                 // this.toastr.success(res.statusMessage);
-                this.location.back();
+                this.eventCancel();
             }
         } else {
             this.editLoader = false;
-            this.location.back();
+            this.eventCancel();
         }
     }
 
@@ -1523,7 +1524,7 @@ export class Event_newComponent {
         } else {
             this.editLoader = false;
             this.ErrorshowService.showRespMesg(data);
-            this.location.back();
+            this.eventCancel();
         }
 
     }
@@ -1645,6 +1646,7 @@ export class Event_newComponent {
             }
         }
         console.log(value);
+        this.eventData.subType = ''
         this.subTypesValue = [];
         var values = value.toLowerCase();
         console.log('subtype values', this.subTypes[values]);
