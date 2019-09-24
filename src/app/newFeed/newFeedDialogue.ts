@@ -337,8 +337,6 @@ export class NewFeedComponent {
                 $(this).addClass('video-thumnail-hidden');
             });
 
-
-
             event.play();
             $(eventClass).removeClass('video-thumnail-hidden');
         } else {

@@ -1344,47 +1344,56 @@ export class DashboardComponent {
          event properties modification below two function
          It's handles the all feed in play and pause
      */
-    playPause(event, feedInd): void {
-        var eventClass = ".video-thumbnail-" + feedInd;
-        console.log($(eventClass))
-        if (event.paused) {
-            $('video').each(function () {
-                console.log(this);
-                this.pause();
-                this.currentTime = 0;
-            });
+    // playPause(event, feedInd, videoInd): void {
+    //     var eventClass = ".video-thumbnail-" + feedInd + "-" + videoInd;
+    //     console.log($(eventClass))
+    //     if (event.paused) {
+    //         console.log("Play")
+    //         $('video.feedListVideo').each(function () {
+    //             console.log(this);
+    //             this.pause();
+    //             this.currentTime = 0;
+    //         });
 
-            event.play();
-            $(eventClass).removeClass('video-thumnail-hidden');
-        } else {
-            event.pause();
-            $(eventClass).addClass('video-thumnail-hidden');
-        }
-    }
+    //         $('div.feedListVideo').each(function () {
+    //             console.log(this);
+    //             $(this).addClass('video-thumnail-hidden');
+    //         });
 
-    hover(event, value, feedInd): void {
-        var eventClass = ".video-thumbnail-" + feedInd;
-        var eventId = "#myvideo-" + feedInd;
-        if (event.paused) {
-            $(eventClass).addClass('video-thumnail-hidden');
-        } else {
-            $(eventClass).removeClass('video-thumnail-hidden');
-        }
-        if (value == 'enter') {
-            $(eventId).prop("controls", true);
-        } else {
-            $(eventId).prop("controls", false);
-        }
-        event.addEventListener('ended', myHandler, false);
+    //         setTimeout(() => {
+    //             event.play();
+    //             $(eventClass).removeClass('video-thumnail-hidden');
+    //         }, 1000)
 
-        function myHandler(e) {
-            if ($(eventClass).hasClass('video-thumnail-hidden')) {
+    //     } else {
+    //         console.log("Pause")
+    //         event.pause();
+    //         $(eventClass).addClass('video-thumnail-hidden');
+    //     }
+    // }
 
-            } else {
-                $(eventClass).addClass('video-thumnail-hidden');
-            }
-        }
-    }
+    // hover(event, value, feedInd, videoInd): void {
+    //     var eventClass = ".video-thumbnail-" + feedInd + "-" + videoInd;
+    //     var eventId = "#myvideo-" + feedInd + "-" + videoInd;
+    //     // if (event.paused) {
+    //     //     $(eventClass).addClass('video-thumnail-hidden');
+    //     // } else {
+    //     //     $(eventClass).removeClass('video-thumnail-hidden');
+    //     // }
+    //     if (value == 'enter') {
+    //         $(eventId).prop("controls", true);
+    //     } else {
+    //         $(eventId).prop("controls", false);
+    //     }
+    //     event.addEventListener('ended', myHandler, false);
+    //     function myHandler(e) {
+    //         if ($(eventClass).hasClass('video-thumnail-hidden')) {
+
+    //         } else {
+    //             $(eventClass).addClass('video-thumnail-hidden');
+    //         }
+    //     }
+    // }
 
     optionSelected: any;
 
