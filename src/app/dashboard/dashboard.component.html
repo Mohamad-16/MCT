@@ -863,9 +863,9 @@
                                         <div class="col-md-12 feedContent font-13 clr-blck-opcty087 mtb15">
                                             <p class="text-trans-capatlize feedDesc">{{list.desc}}
                                             </p>
-                                            <p class="linkUrl">
-                                                <a *ngFor="let link of list.links" [href]="link" class="link-click"
-                                                    target="_blank"> {{link}}</a>
+                                            <p class="linkUrl" *ngFor="let link of list.links">
+                                                <a [href]="getCompleteLink(link)" class="link-click" target="_blank">
+                                                    {{link}}</a>
                                             </p>
                                             <div *ngFor="let image of list?.photoIds; let i = index"
                                                 style="width:100%;height:auto !important;margin: 5px 0px">

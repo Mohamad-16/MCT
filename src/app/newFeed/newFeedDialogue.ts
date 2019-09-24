@@ -22,7 +22,7 @@ export class NewFeedModel {
     config: MdDialogConfig = {
         disableClose: false,
         height: '600px',
-        width: '700px',
+        width: '900px',
         position: {
             top: '',
             bottom: '',
@@ -280,7 +280,7 @@ export class NewFeedComponent {
 
     addLink() {
         console.log('inside addLink');
-        this.newFeedData.links.push({ linkUrl: "URL here" });
+        this.newFeedData.links.push({ linkUrl: "" });
         console.log('this.newFeedData.links', this.newFeedData.links);
     }
     fileUpload1(event: any, res) {
@@ -302,23 +302,71 @@ export class NewFeedComponent {
     removeImg(idx) {
         this.newFeedData.images.splice(idx, 1);
     }
-    playPause(event): void {
-        if (event.paused) {
-            event.play();
-            $('.video-thumbnail').removeClass('video-thumnail-hidden');
-        } else {
-            event.pause();
-            $('.video-thumbnail').addClass('video-thumnail-hidden');
-        }
-    }
-    hover(event, value): void {
+    // playPause(event): void {
+    //     if (event.paused) {
+    //         event.play();
+    //         $('.video-thumbnail').removeClass('video-thumnail-hidden');
+    //     } else {
+    //         event.pause();
+    //         $('.video-thumbnail').addClass('video-thumnail-hidden');
+    //     }
+    // }
+    hover(event, value, index): void {
         event.addEventListener('ended', myHandler, false);
         function myHandler(e) {
-            if ($('#myvideo').hasClass('video-thumnail-hidden')) {
+            if ($('#nmyvideo' + index).hasClass('video-thumnail-hidden')) {
 
             } else {
-                $('#myvideo').addClass('video-thumnail-hidden');
+                $('#nmyvideo' + index).addClass('video-thumnail-hidden');
             }
         }
     }
+
+    playPause(event, index): void {
+        var eventClass = ".video-thumbnail-n" + index;
+        console.log($(eventClass))
+        if (event.paused) {
+            $('video.nvideo').each(function () {
+                console.log(this);
+                this.pause();
+                this.currentTime = 0;
+            });
+
+            $('div.nvideo').each(function () {
+                console.log(this);
+                $(this).addClass('video-thumnail-hidden');
+            });
+
+
+
+            event.play();
+            $(eventClass).removeClass('video-thumnail-hidden');
+        } else {
+            event.pause();
+            $(eventClass).addClass('video-thumnail-hidden');
+        }
+    }
+    // hover(event, value, index): void {
+    //     var eventClass = ".video-thumbnail-" + index;
+    //     var eventId = "#myvideo-" + index;
+    //     if (event.paused) {
+    //         $(eventClass).addClass('video-thumnail-hidden');
+    //     } else {
+    //         $(eventClass).removeClass('video-thumnail-hidden');
+    //     }
+    //     if (value == 'enter') {
+    //         $(eventId).prop("controls", true);
+    //     } else {
+    //         $(eventId).prop("controls", false);
+    //     }
+    //     event.addEventListener('ended', myHandler, false);
+
+    //     function myHandler(e) {
+    //         if ($(eventClass).hasClass('video-thumnail-hidden')) {
+
+    //         } else {
+    //             $(eventClass).addClass('video-thumnail-hidden');
+    //         }
+    //     }
+    // }
 }

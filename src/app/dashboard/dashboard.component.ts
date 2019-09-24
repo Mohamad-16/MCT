@@ -1002,6 +1002,10 @@ export class DashboardComponent {
         )
     }
 
+    getCompleteLink(link) {
+        return (link.includes('http://') || link.includes('https://')) ? link : 'http://' + link
+    }
+
     getComments(feed) {
         feed['showCommentsLoader'] = feed.comments.length == 0;
         this.SettingService.getCommentList(feed._id).subscribe(

@@ -762,6 +762,9 @@ i.fa {
 .height500px {
   height: 500px !important;
 }
+.height542px {
+  height: 542px !important;
+}
 .height558px {
   height: 558px !important;
 }
@@ -921,7 +924,7 @@ i.fa {
 .rit-0px {
   right: 0px !important;
 }
-.rit-0px{
+.rit-5px{
   right:5px !important;
 }
 .rit-10px {
@@ -1860,7 +1863,6 @@ input.datepicker__input {
 
 .link-click , .link-click:hover {
   color: rgb(153, 153, 255);
-  text-transform: capitalize;
   text-decoration: underline;
   cursor: pointer;
 }

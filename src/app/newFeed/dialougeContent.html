@@ -15,9 +15,9 @@
             </ul>
         </div>
     </div>
-    <div class="row mlr0 dialouge-body mtb15">
+    <div class="row mlr0 dialouge-body mtb0">
         <div class="col-md-12">
-            <div class="row mlr0">
+            <div class="row height542px over-y custom_scrol">
                 <div class="col-md-12 ptb15">
                     <div class="row">
                         <div class="col-md-12">
@@ -28,31 +28,34 @@
                                     placeholder="Write something" [(ngModel)]="feedDesc"></textarea>
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('feeddesc')!=null">{{errorMap.get('feeddesc')}}</span>
-                                <div class="mtb15 pos-rel width100" *ngIf="newFeedData.links.length > 0">
-                                    <div class="dis-block mtb10 pos-rel"
+                                <div class="ptb15 pos-rel width100" *ngIf="newFeedData.links.length > 0">
+                                    <div class="dis-block mtb10 mlr10 pos-rel"
                                         *ngFor="let link of newFeedData.links; let i = index">
-                                        <span class="pos-absolute rit-10px top7 cursorPt"
-                                            (click)="removeUrl(i)">X</span>
-                                        <input type="text" class="form-control" [(ngModel)]="link['linkUrl']">
+                                        <span class="pos-absolute deleteIcon cursorPt miconcloseX"
+                                            (click)="removeUrl(i)"></span>
+                                        <input type="text" class="form-control urlText"
+                                            placeholder="Enter your URL here" [(ngModel)]="link['linkUrl']">
                                         <span class="text-danger"
                                             *ngIf="errorMap.get('validUrl'+i)!=null">{{errorMap.get('validUrl'+i)}}</span>
                                     </div>
                                 </div>
-                                <div class="mtb15 pos-rel width100" *ngIf="newFeedData.images.length > 0">
-                                    <div class="dis-inline-blk pr15 pos-rel "
-                                        *ngFor="let img of newFeedData.images;  let i = index"
-                                        [ngClass]="i > 0 ? 'pl15' : ''">
-                                        <span class="pos-absolute rit-0px cursorPt miconcloseX"
+                                <div class="plr15 ptb15 pos-rel width100" *ngIf="newFeedData.images.length > 0">
+                                    <div class="dis-inline-blk pos-rel pl15"
+                                        *ngFor="let img of newFeedData.images;  let i = index">
+                                        <span class="pos-absolute deleteIcon cursorPt miconcloseX" style='z-index: 2'
                                             (click)="removeImg(i)"></span>
-                                        <img [src]="img" class="brdr-rds-5 obj-fit-cover "
-                                            *ngIf="img.slice(5,10) == 'image'" height="100" width="100">
+                                        <div *ngIf="img.slice(5,10) == 'image'">
+                                            <img [src]="img" class="brdr-rds-5 obj-fit-cover "
+                                                style="display: inline-block; vertical-align: baseline;" height="100"
+                                                width="100">
+                                        </div>
                                         <!--<img [src]="img" class="height76px width76px brdr-rds-5 obj-fit-cover brdr-rds-5 obj-fit-cover  (click)="playPause(video)" (mouseenter)="hover(video, 'enter')" (mouseleave)="hover(video, 'leave')"">-->
-                                        <div class="video-thumbnail video-thumnail-hidden"
+                                        <div class="video-thumbnail video-thumnail-hidden video-thumbnail-n{{i}} nvideo"
                                             *ngIf="img.slice(5,10) == 'video'">
-                                            <video class="brdr-rds-5 obj-fit-cover " #video alt="Video thumbnail"
-                                                width="100" height="100" id="myvideo" (click)="playPause(video)"
-                                                (mouseenter)="hover(video, 'enter')"
-                                                (mouseleave)="hover(video, 'leave')">
+                                            <video class="brdr-rds-5 obj-fit-cover nvideo" #nvideo alt="Video thumbnail"
+                                                width="100" height="100" id="nmyvideo-{{i}}"
+                                                (click)="playPause(nvideo,i)" (mouseenter)="hover(nvideo, 'enter', i)"
+                                                (mouseleave)="hover(nvideo, 'leave', i)">
                                                 <source [src]="img" type="video/mp4">
                                             </video>
                                         </div>
@@ -161,7 +164,7 @@
                     <div class="text-center" *ngIf="this.emptyCheck && !apiLoader" style="color:red">Please select
                         at least one.</div>
 
-                    <div class="row height179px over-y custom_scrol" *ngIf="feedOn != 'staff'">
+                    <div class="row" *ngIf="feedOn != 'staff'">
                         <div *ngIf="!apiLoader">
                             <div class="col-md-4 mb5" *ngFor="let list of listArr">
                                 <md-checkbox mdRipple="false" [(ngModel)]="list.status" [disableRipple]="true">
