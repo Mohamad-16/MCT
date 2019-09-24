@@ -5,6 +5,9 @@ import * as $ from "jquery";
 import * as moment from 'moment';
 import { SettingService } from '../services/settingService';
 import { ErrorshowService } from '../services/error_show.service';
+import { CalenderService } from '../services/calenderService';
+import { Router, ActivatedRoute } from '@angular/router';
+import { error } from "util";
 
 @Component({
     selector: 'AttendanceView',
@@ -47,10 +50,14 @@ export class AttendanceView implements OnInit {
     rangeStart: Date;
     currentRowLimit = 50;
     @ViewChild('myTable') myTable;
+    eventID: any;
+    eventDate: any;
 
     constructor(private location: Location,
         private SettingService: SettingService,
-        public ErrorshowService: ErrorshowService) {
+        public ErrorshowService: ErrorshowService,
+        private CalenderService: CalenderService,
+        private route: ActivatedRoute) {
     }
 
     casualAthletesColumnList = [
@@ -121,7 +128,7 @@ export class AttendanceView implements OnInit {
         }
     ]
 
-    ngOnInit() {
+    async ngOnInit() {
 
         setTimeout(() => {
             $('.mat-list-item').removeClass('open');  // remoce active class
@@ -131,7 +138,18 @@ export class AttendanceView implements OnInit {
 
         this.athletes = []
         this.coaches = []
-        this.eventData = JSON.parse(localStorage.getItem('currentEventData'));
+        this.route.params.subscribe(params => {
+            this.eventID = params.eventId
+        });
+        this.route.queryParams.subscribe(params => {
+            this.eventDate = params.date ? params.date : moment().startOf('day')
+        });
+
+        while (!this.eventData) {
+            this.eventData = await this.getEventDetails(this.eventID)
+        }
+        console.log("Event Details Done")
+
         if (this.eventData.type[0].name == "Social Event") {
             this.globalColumnList = this.socialEventColumnList
         }
@@ -155,15 +173,15 @@ export class AttendanceView implements OnInit {
             this.coaches.push(user)
         });
 
-        this.eventStartDate = moment(this.eventData.dates[0].from).clone()
-        this.eventEndDate = moment(this.eventData.dates[0].to).clone()
+        this.eventStartDate = moment(this.eventData.dates[0].from.slice(0, 19), 'YYYY-MM-DDTHH:mm:ss')//.clone()
+        this.eventEndDate = moment(this.eventData.dates[0].to.slice(0, 19), 'YYYY-MM-DDTHH:mm:ss')//.clone()
         this.eventData.dates.forEach(dateRange => {
-            if (moment(dateRange.from).isBefore(this.eventStartDate)) {
-                this.eventStartDate = moment(dateRange.from)
+            if (moment(dateRange.from.slice(0, 19), 'YYYY-MM-DDTHH:mm:ss').isBefore(this.eventStartDate)) {
+                this.eventStartDate = moment(dateRange.from.slice(0, 19), 'YYYY-MM-DDTHH:mm:ss')
             }
 
-            if (moment(dateRange.to).isAfter(this.eventEndDate)) {
-                this.eventEndDate = moment(dateRange.to)
+            if (moment(dateRange.to.slice(0, 19), 'YYYY-MM-DDTHH:mm:ss').isAfter(this.eventEndDate)) {
+                this.eventEndDate = moment(dateRange.to.slice(0, 19), 'YYYY-MM-DDTHH:mm:ss')
             }
         });
         var oneMonthBefore = new Date(this.eventData.dates[0].from)
@@ -173,6 +191,65 @@ export class AttendanceView implements OnInit {
 
         this.onChangeTab();
 
+    }
+
+    getEventDetails(id: number) {
+        this.editLoader = true
+        var eventDetailReqObj = {
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": [
+                    {
+                        "key": "_id",
+                        "value": id
+                    }
+                ]
+            }
+        };
+        this.CalenderService.getCalenderList(eventDetailReqObj).subscribe(
+            data => {
+                if (data && data.result.length > 0) {
+                    this.eventData = data.result[0]
+                    this.editLoader = false;
+                }
+                else {
+                    this.editLoader = false;
+                }
+            },
+            () => {
+                this.editLoader = false;
+            }
+        );
+
+        return new Promise((resolve, reject) => {
+            try {
+                this.CalenderService.getCalenderList(eventDetailReqObj).subscribe(
+                    data => {
+                        if (data && data.result.length > 0) {
+                            this.editLoader = false;
+                            console.log("Event Detail API Hit Success")
+                            resolve(data.result[0])
+                        }
+                        else {
+                            this.editLoader = false;
+                            reject(null)
+                        }
+                    },
+                    error => {
+                        this.editLoader = false;
+                        reject(null)
+                    },
+                    () => {
+                        this.editLoader = false;
+                        reject(null)
+                    }
+                );
+            }
+            catch (e) {
+                this.editLoader = false;
+                reject(null)
+            }
+        });
     }
     /*
       This function get data form Json files
@@ -189,7 +266,7 @@ export class AttendanceView implements OnInit {
             data = this.coaches
         }
         else {
-            this.bookingDate = this.eventStartDate.toDate()
+            this.bookingDate = moment(+this.eventDate).toDate()//this.eventStartDate.toDate()
             cb(await this.getBookingsForDate())
             data = this.casualAthletes
         }
@@ -329,7 +406,7 @@ export class AttendanceView implements OnInit {
     }
 
     goToToday() {
-        var difference = moment().diff(this.eventStartDate, 'days')
+        var difference = moment(+this.eventDate).diff(this.eventStartDate, 'days')
         if (this.viewValue != Math.trunc((difference / 7) * 7) || difference == 0) {
             this.viewValue = 0;
             this.viewData(Math.trunc(difference / 7) * 7)
@@ -375,22 +452,22 @@ export class AttendanceView implements OnInit {
 
         if (this.eventData.type[0].name != "Social Event" && this.selectedTabIndx != 2) {
             if (viewNumber >= 0) {
-                this.firstDate = this.eventStartDate.clone().add(this.viewValue, 'days')
+                this.firstDate = moment(this.eventStartDate).add(this.viewValue, 'days')//this.eventStartDate.clone().add(this.viewValue, 'days')
             }
             else {
                 this.firstDate = this.firstDate.subtract(7, "days")
             }
-            this.lastDate = this.firstDate.clone().add(6, 'days')
+            this.lastDate = moment(this.firstDate).add(6, 'days')//this.firstDate.clone().add(6, 'days')
 
             if (this.viewValue == 0) {
                 this.leftIcon = true;
             } else {
                 this.leftIcon = false;
             }
-            if (this.lastDate.isSameOrBefore(this.eventEndDate)) {
-                this.rightIcon = false;
-            } else {
+            if (this.lastDate.isSameOrAfter(this.eventEndDate)) {
                 this.rightIcon = true;
+            } else {
+                this.rightIcon = false;
             }
 
             // For Export
@@ -423,7 +500,8 @@ export class AttendanceView implements OnInit {
         this.columnList = JSON.parse(JSON.stringify(this.globalColumnList));
 
         // For Competition Events Show only the active dates (as per client's request)
-        if (this.eventData.type[0].name == "Competitions") {
+        // if (this.eventData.type[0].name == "Competitions") {
+        if (this.selectedTabIndx != 2) {
             this.columnList = this.columnList.filter((column) => {
                 if (column.key != 'setindex' && column.key != 'name') {
                     var columnDate = moment(column.label, 'DD/MM (ddd)').format("DD-MM-YYYY")
@@ -435,6 +513,7 @@ export class AttendanceView implements OnInit {
                 return true
             })
         }
+        // }
     }
 
     resetAttendanceDetails() {
@@ -469,10 +548,10 @@ export class AttendanceView implements OnInit {
     configureActiveDates() {
         var users: UserAttendance[]
         for (let i = 0; i < 7; i++) {
-            var dateColumn = this.firstDate.clone()
+            var dateColumn = moment(this.firstDate)//this.firstDate.clone()
             var date = dateColumn.add(i, 'days').format("DD-MM-YYYY")
 
-            if (!this.eventData.activeDays.includes(date)) {
+            if (this.eventData.activeDays && !this.eventData.activeDays.includes(date)) {
 
                 if (this.selectedTabIndx == 0) {
                     users = this.athletes
