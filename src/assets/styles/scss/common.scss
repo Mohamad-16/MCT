@@ -762,6 +762,9 @@ i.fa {
 .height500px {
   height: 500px !important;
 }
+.height542px {
+  height: 542px !important;
+}
 .height558px {
   height: 558px !important;
 }
@@ -809,6 +812,9 @@ i.fa {
 }
 .max-height-400px {
   max-height : 400px !important;
+}
+.max-height-500px {
+  max-height : 500px !important;
 }
 .height-1 {
   height: 1px !important;
@@ -921,7 +927,7 @@ i.fa {
 .rit-0px {
   right: 0px !important;
 }
-.rit-0px{
+.rit-5px{
   right:5px !important;
 }
 .rit-10px {
@@ -1860,7 +1866,6 @@ input.datepicker__input {
 
 .link-click , .link-click:hover {
   color: rgb(153, 153, 255);
-  text-transform: capitalize;
   text-decoration: underline;
   cursor: pointer;
 }

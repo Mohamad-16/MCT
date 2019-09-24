@@ -1569,7 +1569,7 @@ export class Event_newComponent {
     }
     gotoAttendanceView(): void {
         localStorage.setItem('currentEventData', JSON.stringify(this.APIEventData))
-        this.router.navigate(['/attendanceView/' + this.param])
+        this.router.navigate(['/attendanceView/' + this.param], { queryParams: { date: this.eventDate } })
     }
     getImageUrl(id) {
         this.coverImg = this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER';
