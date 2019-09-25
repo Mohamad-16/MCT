@@ -31,7 +31,7 @@
                     </ng-template>
                 </md-tab>
             </md-tab-group>
-            <div *ngIf="eventData.type[0].name != 'Social Event'" class="col-md-12 attendance-view-date-container">
+            <div class="col-md-12 attendance-view-date-container">
                 <div *ngIf="selectedTabIndx != 2 && firstDate && lastDate" class="row col-md-4 col-md-offset-4 btn-pro">
                     <button *ngIf="!leftIcon" class="glyphicon glyphicon-chevron-left btn-arrow" (click)="viewData(-7)"
                         [disabled]="leftIcon"></button>

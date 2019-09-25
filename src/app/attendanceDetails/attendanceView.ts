@@ -8,6 +8,7 @@ import { ErrorshowService } from '../services/error_show.service';
 import { CalenderService } from '../services/calenderService';
 import { Router, ActivatedRoute } from '@angular/router';
 import { error } from "util";
+import { async } from "@angular/core/testing";
 
 @Component({
     selector: 'AttendanceView',
@@ -150,12 +151,7 @@ export class AttendanceView implements OnInit {
         }
         console.log("Event Details Done")
 
-        if (this.eventData.type[0].name == "Social Event") {
-            this.globalColumnList = this.socialEventColumnList
-        }
-        else {
-            this.globalColumnList = this.fullColumnList
-        }
+        this.globalColumnList = this.fullColumnList
 
         this.eventData.activeDays = this.eventData.activeDates.map((data) => { return moment(data).format("DD-MM-YYYY") })
             .sort((date1, date2) => { return moment(date1, 'DD-MM-YYYY').unix() - moment(date2, 'DD-MM-YYYY').unix() })
@@ -173,8 +169,8 @@ export class AttendanceView implements OnInit {
             this.coaches.push(user)
         });
 
-        this.eventStartDate = moment(this.eventData.dates[0].from.slice(0, 19), 'YYYY-MM-DDTHH:mm:ss')//.clone()
-        this.eventEndDate = moment(this.eventData.dates[0].to.slice(0, 19), 'YYYY-MM-DDTHH:mm:ss')//.clone()
+        this.eventStartDate = moment(this.eventData.dates[0].from.slice(0, 19), 'YYYY-MM-DDTHH:mm:ss')
+        this.eventEndDate = moment(this.eventData.dates[0].to.slice(0, 19), 'YYYY-MM-DDTHH:mm:ss')
         this.eventData.dates.forEach(dateRange => {
             if (moment(dateRange.from.slice(0, 19), 'YYYY-MM-DDTHH:mm:ss').isBefore(this.eventStartDate)) {
                 this.eventStartDate = moment(dateRange.from.slice(0, 19), 'YYYY-MM-DDTHH:mm:ss')
@@ -206,20 +202,6 @@ export class AttendanceView implements OnInit {
                 ]
             }
         };
-        this.CalenderService.getCalenderList(eventDetailReqObj).subscribe(
-            data => {
-                if (data && data.result.length > 0) {
-                    this.eventData = data.result[0]
-                    this.editLoader = false;
-                }
-                else {
-                    this.editLoader = false;
-                }
-            },
-            () => {
-                this.editLoader = false;
-            }
-        );
 
         return new Promise((resolve, reject) => {
             try {
@@ -266,7 +248,7 @@ export class AttendanceView implements OnInit {
             data = this.coaches
         }
         else {
-            this.bookingDate = moment(+this.eventDate).toDate()//this.eventStartDate.toDate()
+            this.bookingDate = moment(+this.eventDate).toDate()
             cb(await this.getBookingsForDate())
             data = this.casualAthletes
         }
@@ -371,13 +353,8 @@ export class AttendanceView implements OnInit {
                 this.rows.push(obj);
                 i++;
             }
-            if (this.eventData.type[0].name == "Social Event" || this.selectedTabIndx == 2) {
-                if (this.selectedTabIndx == 2) {
-                    this.globalColumnList = this.casualAthletesColumnList
-                }
-                else {
-                    this.globalColumnList = this.socialEventColumnList
-                }
+            if (this.selectedTabIndx == 2) {
+                this.globalColumnList = this.casualAthletesColumnList
                 this.viewData(0);
             }
             else {
@@ -450,14 +427,14 @@ export class AttendanceView implements OnInit {
     viewData(viewNumber: number): void {
         this.viewValue = this.viewValue + viewNumber;
 
-        if (this.eventData.type[0].name != "Social Event" && this.selectedTabIndx != 2) {
+        if (this.selectedTabIndx != 2) {
             if (viewNumber >= 0) {
-                this.firstDate = moment(this.eventStartDate).add(this.viewValue, 'days')//this.eventStartDate.clone().add(this.viewValue, 'days')
+                this.firstDate = moment(this.eventStartDate).add(this.viewValue, 'days')
             }
             else {
                 this.firstDate = this.firstDate.subtract(7, "days")
             }
-            this.lastDate = moment(this.firstDate).add(6, 'days')//this.firstDate.clone().add(6, 'days')
+            this.lastDate = moment(this.firstDate).add(6, 'days')
 
             if (this.viewValue == 0) {
                 this.leftIcon = true;
@@ -489,23 +466,25 @@ export class AttendanceView implements OnInit {
 
 
             this.resetAttendanceDetails()
-            this.getAttendanceDetails()
+
+            if (this.eventData.type[0].name != "Social Event") {
+                this.getAttendanceDetails()
+            }
+            else {
+                this.processRSVPData()
+            }
         }
         else if (this.selectedTabIndx == 2) {
             console.log("Casual Athletes")
         }
-        else {
-            this.processRSVPData()
-        }
+
         this.columnList = JSON.parse(JSON.stringify(this.globalColumnList));
 
-        // For Competition Events Show only the active dates (as per client's request)
-        // if (this.eventData.type[0].name == "Competitions") {
-        if (this.selectedTabIndx != 2 && this.eventData.type[0].name != "Social Event") {
+        if (this.selectedTabIndx != 2) {
             this.columnList = this.columnList.filter((column) => {
                 if (column.key != 'setindex' && column.key != 'name') {
                     var columnDate = moment(column.label, 'DD/MM (ddd)').format("DD-MM-YYYY")
-                    if (!this.eventData.activeDays.includes(columnDate)) {
+                    if (this.eventData.activeDays && !this.eventData.activeDays.includes(columnDate)) {
                         return false
                     }
                     return true
@@ -513,7 +492,6 @@ export class AttendanceView implements OnInit {
                 return true
             })
         }
-        // }
     }
 
     resetAttendanceDetails() {
@@ -742,32 +720,55 @@ export class AttendanceView implements OnInit {
         });
     }
 
-    processRSVPData() {
-
-        var users
-        if (this.selectedTabIndx == 0) {
-            users = this.athletes
-        }
-        else {
-            users = this.coaches
-        }
-
-        var yesUsers = this.eventData.acceptedUsers.map((user) => { return user._id })
-        var noUsers = this.eventData.rejectedUsers.map((user) => { return user._id })
-        var maybeUsers = this.eventData.mayBeUsers.map((user) => { return user._id })
-
-        users.forEach(user => {
-            if (yesUsers.includes(user.id)) {
-                user.key1 = "Yes"
+    getRSVPFor(eventID: string, userID?: string): Promise<any> {
+        return new Promise((resolve, reject) => {
+            try {
+                this.CalenderService.getRSVPData(eventID, userID).subscribe(
+                    data => {
+                        if (data.result)
+                            resolve(data.result)
+                        else
+                            resolve([])
+                    },
+                    err => {
+                        console.log("RSVP Data Error " + err);
+                        resolve([])
+                    }
+                )
             }
-            if (noUsers.includes(user.id)) {
-                user.key1 = "No"
-            }
-            if (maybeUsers.includes(user.id)) {
-                user.key1 = "Maybe"
+            catch (e) {
+                console.log("RSVP Data Error " + e);
+                resolve([])
             }
         });
+    }
 
+    async processRSVPData() {
+        let rsvpDataForEvent = await this.getRSVPFor(this.eventID)
+        rsvpDataForEvent.forEach(data => {
+            var userID = data.user
+
+            var user: UserAttendance
+            if (this.selectedTabIndx == 0) {
+                user = this.athletes.find(athlete => athlete.id == userID)
+            }
+            else {
+                user = this.coaches.find(coach => coach.id == userID)
+            }
+
+            if (!user) {
+                console.log("No User Found")
+            }
+            else if (data.rsvp) {
+                data.rsvp.forEach(rsvp => {
+                    var rsvpDate = moment(rsvp.date)
+                    var difference = rsvpDate.diff(this.firstDate, 'days')
+                    var status = rsvp.rsvp == 'accepted' ? "Yes" : (rsvp.rsvp == 'rejected' ? "No" : "Maybe")
+                    user["key" + (difference + 1)] = status
+                });
+
+            }
+        });
     }
 }
 

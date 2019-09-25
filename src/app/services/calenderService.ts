@@ -4,6 +4,7 @@ import { ProgressHttp } from "angular-progress-http";
 import { Observable, Subject } from 'rxjs/Rx';
 import 'rxjs/add/observable/fromPromise'
 import { CommonService } from './commonService'
+import * as _ from "underscore"
 
 @Injectable()
 
@@ -93,8 +94,14 @@ export class CalenderService {
         var respData = CommonService.authReq('web/api/calendar/event/cancell');
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
     }
-    getRSVPData(eventID: string, userID: string) {
-        var respData = CommonService.authReq(`/web/api/calendar/rsvp/${eventID}/${userID}`);
+    getRSVPData(eventID: string, userID?: string) {
+        if (!_.isEmpty(userID)) {
+            var respData = CommonService.authReq(`web/api/calendar/rsvp/${eventID}/${userID}`);
+        }
+        else {
+            var respData = CommonService.authReq(`web/api/calendar/rsvp/${eventID}`);
+        }
+
         return this.http.get(respData.url, { headers: respData.headers }).map(res => res.json())
     }
 }
