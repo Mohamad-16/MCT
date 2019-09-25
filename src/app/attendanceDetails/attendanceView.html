@@ -31,7 +31,7 @@
                     </ng-template>
                 </md-tab>
             </md-tab-group>
-            <div *ngIf="eventData.type[0].name != 'Social Event'" class="col-md-12 attendance-view-date-container">
+            <div class="col-md-12 attendance-view-date-container">
                 <div *ngIf="selectedTabIndx != 2 && firstDate && lastDate" class="row col-md-4 col-md-offset-4 btn-pro">
                     <button *ngIf="!leftIcon" class="glyphicon glyphicon-chevron-left btn-arrow" (click)="viewData(-7)"
                         [disabled]="leftIcon"></button>
@@ -54,7 +54,7 @@
                     <button class="brdr-black-1 brdr-rds-8 font-13 primaryBg clr-fff pull-left"
                         (click)="goToToday()">TODAY</button>
                 </div>
-                <div class="row col-md-2 btn-pro" *ngIf="!eventData.isCasual">
+                <div class="row col-md-2 btn-pro" *ngIf="!(eventData.isCasual && selectedTabIndx == 2)">
                     <exportBtn [selectedRecords]="currentUsers" [menu]="'attendance'" [columns]="columns"
                         [header]="header">
                         <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 mar-7 pull-right">Export</button>
