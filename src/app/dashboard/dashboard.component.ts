@@ -1284,8 +1284,8 @@ export class DashboardComponent {
             "isAllTeam": false,
             "locations": [],
             "teamIds": [],
-            "fromDate": new Date(res.pollStarts),
-            "toDate": new Date(res.pollEnds)
+            "fromDate": moment(res.pollStarts),
+            "toDate": moment(res.pollEnds)
         }
         res.options.forEach(element => {
             element['vote'] = 0;

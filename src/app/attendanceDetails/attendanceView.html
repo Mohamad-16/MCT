@@ -54,7 +54,7 @@
                     <button class="brdr-black-1 brdr-rds-8 font-13 primaryBg clr-fff pull-left"
                         (click)="goToToday()">TODAY</button>
                 </div>
-                <div class="row col-md-2 btn-pro" *ngIf="!eventData.isCasual">
+                <div class="row col-md-2 btn-pro" *ngIf="!(eventData.isCasual && selectedTabIndx == 2)">
                     <exportBtn [selectedRecords]="currentUsers" [menu]="'attendance'" [columns]="columns"
                         [header]="header">
                         <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 mar-7 pull-right">Export</button>

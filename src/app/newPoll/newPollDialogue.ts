@@ -290,8 +290,8 @@ export class NewPollComponent {
                 this.errorMap.remove("endDate");
                 this.errorMap.remove("otherError");
                 console.log("Valid Start and End Date and Time")
-                this.polldata.pollStarts = new Date(startDate);
-                this.polldata.pollEnds = new Date(endDate);
+                this.polldata.pollStarts = moment(startDate);
+                this.polldata.pollEnds = moment(endDate);
             }
             else {
                 if (moment(startDate).isBefore(moment(), 'minutes') || moment(endDate).isBefore(moment(), 'minutes')) {

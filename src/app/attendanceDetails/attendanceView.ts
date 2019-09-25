@@ -449,8 +449,14 @@ export class AttendanceView implements OnInit {
 
             // For Export
             //======
-            this.header = this.eventData.tittle + " - Attendance Report of " + (this.selectedTabIndx == 0 ? "Athletes" : "Coaches") + "\n"
-                + this.firstDate.format('DD MMM YYYY') + " - " + this.lastDate.format('DD MMM YYYY')
+            if (this.eventData.type[0].name != "Social Event") {
+                this.header = this.eventData.tittle + " - Attendance Report of " + (this.selectedTabIndx == 0 ? "Athletes" : "Coaches") + "\n"
+                    + this.firstDate.format('DD MMM YYYY') + " - " + this.lastDate.format('DD MMM YYYY')
+            }
+            else {
+                this.header = this.eventData.tittle + " - RSVP Report of " + (this.selectedTabIndx == 0 ? "Athletes" : "Coaches") + "\n"
+                    + this.firstDate.format('DD MMM YYYY') + " - " + this.lastDate.format('DD MMM YYYY')
+            }
             this.columns = []
             this.columns.push({ header: 'Name', dataKey: 'name' })
             //=======
@@ -460,7 +466,9 @@ export class AttendanceView implements OnInit {
                 this.globalColumnList[2 + i].label = columnDate.format('DD/MM (ddd)');
                 // For Export
                 //=======
-                this.columns.push({ header: columnDate.format('DD MMM (ddd)'), dataKey: 'key' + (i + 1) })
+                if (this.eventData.activeDays && this.eventData.activeDays.includes(columnDate.format("DD-MM-YYYY"))) {
+                    this.columns.push({ header: columnDate.format('DD MMM (ddd)'), dataKey: 'key' + (i + 1) })
+                }
                 //=======
             }
 
@@ -769,6 +777,12 @@ export class AttendanceView implements OnInit {
 
             }
         });
+        if (this.selectedTabIndx == 0) {
+            this.currentUsers = this.athletes
+        }
+        else {
+            this.currentUsers = this.coaches
+        }
     }
 }
 
