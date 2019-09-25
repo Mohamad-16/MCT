@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Http, Response } from '@angular/http';
-import { Observable } from 'rxjs/Rx';
+import { ProgressHttp } from "angular-progress-http";
+import { Observable, Subject } from 'rxjs/Rx';
 import 'rxjs/add/observable/fromPromise'
 import { CommonService } from './commonService'
 
@@ -8,7 +9,9 @@ import { CommonService } from './commonService'
 
 export class CalenderService {
 
-    constructor(private http: Http) { }
+    constructor(private http: Http, private httpWithProgress: ProgressHttp) { }
+
+    private progressSubject = new Subject();
 
     getCalenderList(data) {
         var respData = CommonService.authReq('web/api/calendar/event/list');
@@ -54,19 +57,33 @@ export class CalenderService {
         var respData = CommonService.authReq('file/' + fileId);
         return respData.url + '?docType=USER&authorization=' + localStorage.getItem('authorization');
     }
+
+    subscribeForProgress(): Observable<any> {
+        return this.progressSubject.asObservable();
+    }
     saveFile(fileDatas: File[]) {
         console.log('file datas', fileDatas);
         var respData = CommonService.uploadReq('file');
         var formData: any = new FormData();
         formData.append("file", fileDatas, fileDatas['name']);
-        return this.http.post(respData.url, formData, { headers: respData.headers }).map(res => res.json())
+        return this.httpWithProgress
+            .withUploadProgressListener(progress => {
+                console.log(`Uploading ${progress.percentage}%`);
+                this.progressSubject.next(progress.percentage)
+            })
+            .post(respData.url, formData, { headers: respData.headers }).map(res => res.json())
     }
     saveFileUser(fileDatas: File[]) {
         console.log('file datas', fileDatas);
         var respData = CommonService.uploadReq('file');
         var formData: any = new FormData();
         formData.append("file", fileDatas, fileDatas['name']);
-        return this.http.post(respData.url + '?docType=USER', formData, { headers: respData.headers }).map(res => res.json());
+        return this.httpWithProgress
+            .withUploadProgressListener(progress => {
+                console.log(`Uploading ${progress.percentage}%`);
+                this.progressSubject.next(progress.percentage)
+            })
+            .post(respData.url + '?docType=USER', formData, { headers: respData.headers }).map(res => res.json());
     }
     deleteEvent(eventId) {
         var respData = CommonService.authReq('web/api/calendar/event/' + eventId);
@@ -75,5 +92,9 @@ export class CalenderService {
     cancelEvent(data) {
         var respData = CommonService.authReq('web/api/calendar/event/cancell');
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
+    }
+    getRSVPData(eventID: string, userID: string) {
+        var respData = CommonService.authReq(`/web/api/calendar/rsvp/${eventID}/${userID}`);
+        return this.http.get(respData.url, { headers: respData.headers }).map(res => res.json())
     }
 }

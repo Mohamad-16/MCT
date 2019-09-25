@@ -501,7 +501,7 @@ export class AttendanceView implements OnInit {
 
         // For Competition Events Show only the active dates (as per client's request)
         // if (this.eventData.type[0].name == "Competitions") {
-        if (this.selectedTabIndx != 2) {
+        if (this.selectedTabIndx != 2 && this.eventData.type[0].name != "Social Event") {
             this.columnList = this.columnList.filter((column) => {
                 if (column.key != 'setindex' && column.key != 'name') {
                     var columnDate = moment(column.label, 'DD/MM (ddd)').format("DD-MM-YYYY")

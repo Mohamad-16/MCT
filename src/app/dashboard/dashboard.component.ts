@@ -171,6 +171,8 @@ export class DashboardComponent {
     locationChartisEmpty: boolean;
     deactivateListLoading: boolean;
     casualClassBookingListLoading: boolean;
+    progressText: string = "";
+    showProgressText: boolean = false;
 
 
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, private atp: AmazingTimePickerService, public CalenderService: CalenderService, public TeamService: TeamService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private sharedDataService: SharedDataService, private router: Router, private cd: ChangeDetectorRef, public locationRefreshService: LocationRefreshService) {
@@ -1166,16 +1168,24 @@ export class DashboardComponent {
                 reqObj.staffs.push(res.sharedTo[k]._id)
             }
         }
+        this.showProgressText = true
         for (let i = 0; i < res.imagesEvent.length; i++) {
+            let progressSubsription = this.CalenderService.subscribeForProgress().subscribe((progress) => {
+                this.progressText = res.imagesEvent.length > 1 ? "Uploading media " + (i + 1) + " of " + res.imagesEvent.length + " - " + progress + "%"
+                    : "Uploading media - " + progress + "%"
+            })
             var fileKey = await this.uploadMedia(res.imagesEvent[i]);
+            progressSubsription.unsubscribe()
             if (res.imagesEvent[i].type === "image/jpeg" || res.imagesEvent[i].type === "image/png") {
                 reqObj.photoIds.push(fileKey);
             } else {
                 reqObj.videoIds.push(fileKey);
             }
         }
+
         console.log("All Files uploaded");
         this.logAmplitudeEvent("ADMIN_FEED_CREATE")
+        this.progressText = "Posting Feed..."
         this.SettingService.saveFeed(reqObj).subscribe(
             data => {
 
@@ -1186,8 +1196,12 @@ export class DashboardComponent {
                     this.ErrorshowService.showRespMesg(data);
                 }
                 this.getFeedList(this.feedFilter);
+                this.progressText = ""
+                this.showProgressText = false
             }, err => {
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                this.progressText = ""
+                this.showProgressText = false
             }
         )
     }
