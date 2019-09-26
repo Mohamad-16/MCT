@@ -288,3 +288,14 @@ label  , .cus-label {
 .signatureLabel {
   width : 150px;
 }
+
+.attendanceDates {
+  font-size: 13px;
+  border: 1px solid #ccc;
+  padding: 5px 10px;
+  margin-right: 10px;
+  border-radius: 4px;
+  text-transform: capitalize;
+  display: inline-block;
+  margin: 5px;
+}

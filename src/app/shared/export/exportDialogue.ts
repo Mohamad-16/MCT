@@ -39,7 +39,7 @@ export class ExportFile {
 
     }
 
-    constructor(public dialog: MdDialog, private ErrorshowService: ErrorshowService, ) { }
+    constructor(public dialog: MdDialog, private ErrorshowService: ErrorshowService) { }
 
     openExportModel() {
         console.log('selected records,', this.selectedRecords);
@@ -95,7 +95,7 @@ export class JazzDialogComponent {
     ];
     selectedOption: number;
     buttonText: string = 'Export';
-    constructor(public dialogRef: MdDialogRef<JazzDialogComponent>, public snackBar: MdSnackBar) { }
+    constructor(public dialogRef: MdDialogRef<JazzDialogComponent>, public snackBar: MdSnackBar, private ErrorshowService: ErrorshowService) { }
 
     onExprtTabChange() {
         if (this.selectedTabIndx == 1) {
@@ -642,11 +642,13 @@ export class JazzDialogComponent {
             req.send();
         }
 
-        this.snackBar.open('File is being downloaded.', '', {
-            duration: 3000,
-            extraClasses: ['blue-snackbar']
-        });
+        // Your file will begin downloading shortly.
+        // this.snackBar.open('File is being downloaded.', '', {
+        //     duration: 3000,
+        //     extraClasses: ['blue-snackbar']
+        // });
         this.dialogRef.close();
+        this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Your file will begin downloading shortly. " })
     }
 
 

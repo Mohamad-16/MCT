@@ -71,7 +71,7 @@ export class SettingComponent {
     fileTypes_music: any = ['mp3', 'm4a'];
     fileTypes_doc: any = ['pdf', 'doc'];
     fileType_logo: any = ["jpg", "gif", "bmp", "png", "jpeg"];
-    fileSizes: any = [5, 30];
+    fileSizes: any = [10, 30];
     clubInfo: any;
     rowsNumber: number = 0;
     selected = [];
@@ -1579,7 +1579,7 @@ export class SettingComponent {
                 data => {
                     this.uploadingDoc = false;
                     this.uploadProgressText = ''
-                    this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Document(s) added successfully" });
+                    this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Document(s) successfully added." });
                     this.closeRightNav();
                     this.onChangeTab();
                 },
@@ -1636,7 +1636,7 @@ export class SettingComponent {
                 data => {
                     this.uploadingDoc = false;
                     this.uploadProgressText = ''
-                    this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Music(s) added successfully" });
+                    this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Music(s) successfully added" });
                     this.closeRightNav();
                     this.onChangeTab();
                 },
@@ -1826,7 +1826,7 @@ export class SettingComponent {
             this.link_datas.linkAddress = this.link_datas.yourLink ? this.link_datas.yourLink : '';
             this.logAmplitudeEvent('ADMIN_SETTINGS_LINK_CREATE')
             this.SettingService.createLink(this.link_datas).subscribe(data => {
-                this.ErrorshowService.showRespMesg(data);
+                this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Link successfully added" });
                 //this.closeRightNav();
                 this.uploadingDoc = false;
                 this.onChangeTab();

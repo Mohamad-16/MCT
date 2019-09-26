@@ -866,7 +866,7 @@ export class Event_newComponent {
                 });
             }
             this.eventUpdateConfirmModel.additionalInfo = infoText
-            this.eventUpdateConfirmModel.valueShowData = 1
+            this.eventUpdateConfirmModel.valueShowData = 5
             this.eventUpdateConfirmModel.openExportModel()
         }
     }

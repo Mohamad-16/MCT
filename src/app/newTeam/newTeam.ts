@@ -792,7 +792,7 @@ export class NewTeamComponent {
                     console.log('data', data);
                     if (data.statusCode == 201) {
                         this.editLoader = false;
-                        this.ErrorshowService.showRespMesg(data);
+                        this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Team successfully created." });
                         this.location.back();
                         this.TeamService.refreshTeamList();
                         this.teamdata = {

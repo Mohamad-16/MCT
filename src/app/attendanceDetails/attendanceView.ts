@@ -649,8 +649,10 @@ export class AttendanceView implements OnInit {
                 }
                 else {
                     for (var date = fromDate; date.isSameOrBefore(toDate); date.add(1, 'days')) {
-                        var difference = date.diff(this.firstDate, 'days')
-                        user["key" + (difference + 1)] = user["key" + (difference + 1)] == "Present" ? (this.eventData.type[0].name == "Competitions" ? "Absent (Approved)" : user["key" + (difference + 1)]) : status
+                        if (approvalDetails.map(detail => { return detail.date }).includes(date.format("YYYY-MM-DDT00:00:00.000") + "Z")) {
+                            var difference = date.diff(this.firstDate, 'days')
+                            user["key" + (difference + 1)] = user["key" + (difference + 1)] == "Present" ? (this.eventData.type[0].name == "Competitions" ? "Absent (Approved)" : user["key" + (difference + 1)]) : status
+                        }
                     }
                 }
             }
