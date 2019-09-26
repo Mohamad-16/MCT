@@ -1003,11 +1003,10 @@ export class StaffDetailComponent {
                         }
                         let absenceDates: any = await this.getAbsenceRequestList(event)
                         event['presents'] = event.activeDates.filter((activeDate) => {
-                            return !absenceDates.includes(activeDate)
+                            return !absenceDates.includes(activeDate) && moment(activeDate).isSameOrBefore(moment())
                         });
                         event['absents'] = absenceDates;
                         return event
-                        //return new Promise(event)
                     })
                 var processedEvents = await Promise.all(eventsPromise)
                 resolve(processedEvents)
@@ -1077,7 +1076,7 @@ export class StaffDetailComponent {
                                 });
 
                                 for (var date = fromDate; date.isSameOrBefore(toDate); date.add(1, 'days')) {
-                                    if (approvalDetails.map(detail => { return detail.date }).includes(date.format("YYYY-MM-DDT00:00:00.000") + "Z")) {
+                                    if (approvalDetails.map(detail => { return detail.date }).includes(date.format("YYYY-MM-DDT00:00:00.000") + "Z") && date.isSameOrBefore(moment())) {
                                         absentDates.push(date.format("YYYY-MM-DDT00:00:00.000") + "Z")
                                     }
                                 }

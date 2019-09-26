@@ -898,8 +898,10 @@
                                                         *ngFor="let adte of row.absents">{{adte | date: 'dd/MM/yyyy'}}
                                                     </span> -->
 
-                                                    <span class="attendanceDates"
-                                                        *ngFor="let adte of row.absents">{{adte | date: 'dd/MM/yyyy'}}</span>
+                                                    <span class="attendanceDates text-center" style="width : 92px;"
+                                                        *ngFor="let adte of row.absents">
+                                                        {{adte | date: 'dd/MM/yyyy'}}
+                                                    </span>
 
                                                 </div>
                                             </div>
