@@ -854,10 +854,10 @@ export class StaffDetailComponent {
     }
 
     //pagination Event
-    getMoreRecords(event) {
+    async getMoreRecords(event) {
         this.drawAgain = false;
         this.tabsDisabled = true;
-        this.fetch((data) => {
+        this.fetch(async (data) => {
             var rows = [];
             this.totalCount = data.length;
             if (data && data.length > 0) {
@@ -887,7 +887,13 @@ export class StaffDetailComponent {
                         }
                         inc++;
                     }
-                    rows = tempArr;
+                    tempArr.push(...await this.getAttendanceForCompetitionEvents())
+                    let i = 1
+                    rows = tempArr.map((row) => {
+                        row['setindex'] = i
+                        i++
+                        return row
+                    });
                 }
                 else {
                     data.forEach(data => {
@@ -926,6 +932,170 @@ export class StaffDetailComponent {
 
         });
     }
+
+    async getAttendanceForCompetitionEvents(): Promise<any> {
+        let competitionsFilter = {
+            filters: {
+                type: 'BOTH',
+                valueFilters: [
+                    {
+                        key: 'staffs._id',
+                        value: '5d47cd2dd6b1420006d991ab'
+                    },
+                    {
+                        key: 'type.name',
+                        value: 'Competitions'
+                    }
+                ],
+                rangeFilter: []
+            }
+        }
+
+        return new Promise((resolve, reject) => {
+            try {
+                this.CalenderService.getCalenderList(competitionsFilter).subscribe(
+                    async data => {
+                        if (data.result && _.isArray(data.result)) {
+                            let events = await this.processCompetitionEventsForAttendance(data.result)
+                            resolve(events)
+                        }
+                        else {
+                            resolve()
+                        }
+                    },
+                    error => {
+                        resolve()
+                    }
+                )
+            }
+            catch (e) {
+                resolve()
+            }
+        });
+
+    }
+
+    processCompetitionEventsForAttendance(events): Promise<any> {
+
+        return new Promise(async (resolve, reject) => {
+            try {
+
+                let eventsPromise = events
+                    .filter(event => {
+                        // Only those events having active dates in the past
+                        return event.activeDates.filter(activeDate => moment(activeDate).isSameOrBefore(moment())).length > 0
+                    })
+                    .map(async (event) => {
+                        event['tittle'] = event['tittle'];
+                        event['from'] = event['dates'][0].from;
+                        event['to'] = event['dates'][0].to;
+                        if (this.dateFilterApplied && this.fromDate && this.toDate) {
+                            this.dateFilterApplied = false;
+                            this.filterQuery.filters.rangeFilter = [
+                                {
+                                    key: 'date',
+                                    value: {
+                                        from: moment(this.fromDate).format('YYYY-MM-DD'),
+                                        to: moment(this.toDate).format('YYYY-MM-DD')
+                                    }
+                                }
+                            ];
+                        }
+                        let absenceDates: any = await this.getAbsenceRequestList(event)
+                        event['presents'] = event.activeDates.filter((activeDate) => {
+                            return !absenceDates.includes(activeDate) && moment(activeDate).isSameOrBefore(moment())
+                        });
+                        event['absents'] = absenceDates;
+                        return event
+                    })
+                var processedEvents = await Promise.all(eventsPromise)
+                resolve(processedEvents)
+            }
+            catch (e) {
+                resolve([])
+            }
+        });
+
+    }
+
+    getAbsenceRequestList(event): Promise<any> {
+
+        var absentRequestListRequest = {
+            pagination: {
+                page: 0,
+                limit: 0
+            },
+            filters: {
+                type: 'BOTH',
+                valueFilters: [
+                    {
+                        key: 'details.approvalDetails.event._id',
+                        value: event._id
+                    },
+                    {
+                        key: 'details.approvalDetails.isApproved',
+                        value: true
+                    }
+                ],
+                rangeFilter: []
+            }
+        }
+
+
+        if (this.dateFilterApplied && this.fromDate && this.toDate) {
+            this.dateFilterApplied = false;
+            absentRequestListRequest.filters.rangeFilter = [
+                {
+                    key: 'date',
+                    value: {
+                        from: moment(this.fromDate).format('YYYY-MM-DD'),
+                        to: moment(this.toDate).format('YYYY-MM-DD')
+                    }
+                }
+            ];
+        }
+
+        return new Promise((resolve, reject) => {
+            try {
+                this.SettingService.getCoachAbsentList(absentRequestListRequest).subscribe(
+                    data => {
+                        var absentDates = []
+                        data.result.data.forEach(absenceRequest => {
+                            var fromDate = moment(absenceRequest.from)
+                            var toDate = moment(absenceRequest.to)
+
+                            if (!this.dateFilterApplied || (this.dateFilterApplied && !fromDate.isAfter(this.toDate) && !toDate.isBefore(this.fromDate))) {
+                                var approvalDetails = []
+
+                                absenceRequest.details.forEach(detail => {
+                                    detail.approvalDetails.forEach(approvalDetail => {
+                                        if (approvalDetail.event[0]._id == event._id) {
+                                            approvalDetails.push(approvalDetail)
+                                        }
+                                    });
+                                });
+
+                                for (var date = fromDate; date.isSameOrBefore(toDate); date.add(1, 'days')) {
+                                    if (approvalDetails.map(detail => { return detail.date }).includes(date.format("YYYY-MM-DDT00:00:00.000") + "Z") && date.isSameOrBefore(moment())) {
+                                        absentDates.push(date.format("YYYY-MM-DDT00:00:00.000") + "Z")
+                                    }
+                                }
+
+                            }
+                        });
+                        resolve(absentDates)
+                    }, err => {
+                        resolve([])
+                    }
+                )
+            }
+            catch (e) {
+                resolve([])
+            }
+        });
+    }
+
+
 
     doFilter() {
         if (this.fromDate && this.toDate) {

@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Output, Input } from '@angular/core';
 import { MESSAGES } from "../../services/messages/messages.services";
 import { MdSnackBar } from '@angular/material';
+import { ErrorshowService } from '../../services/error_show.service';
 import * as $ from 'jquery';
 
 @Component({
@@ -15,7 +16,7 @@ export class fileUpload1 {
     @Output() emitfun = new EventEmitter();
     @Input() filetypes?: any
     @Input() fileSizes?: any
-    constructor(public snackBar: MdSnackBar) {
+    constructor(public snackBar: MdSnackBar, public ErrorshowService: ErrorshowService, ) {
     }
 
     liestenclick() {
@@ -40,23 +41,23 @@ export class fileUpload1 {
             if (ext) {
                 if (this.filetypes.indexOf(ext.toLowerCase()) == -1) {
                     console.log(this.filetypes);
-                    console.log(1);
-                    this.snackBar.open(MESSAGES.msg["ERR14"], '', {
-                        duration: 3000,
-                        extraClasses: ['blue-snackbar']
-                    });
+                    this.ErrorshowService.showRespMesg({ statusCode: 400, statusMessage: MESSAGES.msg["ERR14"] })
+                    // this.snackBar.open(MESSAGES.msg["ERR14"], '', {
+                    //     duration: 3000,
+                    //     extraClasses: ['blue-snackbar']
+                    // });
                 } else if (fileType.slice(0, 5) == "image" && fileSize > this.fileSizes[0]) {
-                    console.log(2);
-                    this.snackBar.open(MESSAGES.msg["ERR16"], '', {
-                        duration: 3000,
-                        extraClasses: ['blue-snackbar']
-                    });
+                    this.ErrorshowService.showRespMesg({ statusCode: 400, statusMessage: MESSAGES.msg["ERR16"] })
+                    // this.snackBar.open(MESSAGES.msg["ERR16"], '', {
+                    //     duration: 3000,
+                    //     extraClasses: ['blue-snackbar']
+                    // });
                 } else if (fileType.slice(0, 5) == "video" && fileSize > this.fileSizes[1]) {
-                    console.log(3);
-                    this.snackBar.open(MESSAGES.msg["ERR28"], '', {
-                        duration: 3000,
-                        extraClasses: ['blue-snackbar']
-                    });
+                    this.ErrorshowService.showRespMesg({ statusCode: 400, statusMessage: MESSAGES.msg["ERR28"] })
+                    // this.snackBar.open(MESSAGES.msg["ERR28"], '', {
+                    //     duration: 3000,
+                    //     extraClasses: ['blue-snackbar']
+                    // });
                 }
                 else {
                     this.emitfun.emit(event);

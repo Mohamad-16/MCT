@@ -866,8 +866,7 @@
                                         (toggle)="onDetailToggle($event)">
                                         <ng-template let-row="row" let-expanded="expanded"
                                             ngx-datatable-row-detail-template>
-                                            <div class="row mar-left-129px mar-right-75px brdr-black-1 brdr-rds-15 "
-                                                style="border-radius: 8px">
+                                            <div class="row mlr30 brdr-black-1 brdr-rds-15 " style="border-radius: 8px">
                                                 <div class="col-md-12 bg-header-detail pad10 font-13 clr-blck-opcty087 backgroud-col-a3a3ff"
                                                     style="border-radius: 8px 8px 0px 0px">
                                                     <div
@@ -876,10 +875,16 @@
                                                     <div class="dis-inline-blk">Present ({{row.presents.length}})</div>
                                                 </div>
                                                 <div class="col-md-12 pad15">
-                                                    <span class="font-11 brdr-black-1 pad4 brdr-rds-10 mr10"
+                                                    <!-- <span class="font-11 brdr-black-1 pad4 brdr-rds-10 mr10 mb10"
                                                         *ngFor="let pdte of row.presents">{{pdte | date: 'dd/MM/yyyy'}}
+                                                    </span> -->
+                                                    <!-- <p class="text-center"> -->
+                                                    <span class="attendanceDates text-center" style="width : 92px;"
+                                                        *ngFor="let pdte of row.presents">
+                                                        {{pdte | date: 'dd/MM/yyyy'}}
                                                     </span>
-                                                    <!--<span class="font-11 brdr-black-1 pad4 brdr-rds-10 mr10">04/07/2017 </span>-->
+                                                    <!-- </p> -->
+
                                                 </div>
                                                 <div
                                                     class="col-md-12 bg-header-detail pad10 font-13 clr-blck-opcty087 backgroud-col-a3a3ff">
@@ -889,9 +894,15 @@
                                                     <div class="dis-inline-blk"> Absent ({{row.absents.length}})</div>
                                                 </div>
                                                 <div class="col-md-12 pad15">
-                                                    <span class="font-11 brdr-black-1 pad4 brdr-rds-10 mr10"
+                                                    <!-- <span class="font-11 brdr-black-1 pad4 brdr-rds-10 mr10 mb10"
                                                         *ngFor="let adte of row.absents">{{adte | date: 'dd/MM/yyyy'}}
+                                                    </span> -->
+
+                                                    <span class="attendanceDates text-center" style="width : 92px;"
+                                                        *ngFor="let adte of row.absents">
+                                                        {{adte | date: 'dd/MM/yyyy'}}
                                                     </span>
+
                                                 </div>
                                             </div>
                                         </ng-template>
