@@ -768,7 +768,7 @@
                         <div class="row pad15 clr-000 font-16">
                             <div class="col-md-8 col-md-offset-2">
                                 <div class="row">
-                                    <new_feed class="cursorPt" (emitfun)="upadateFeed($event ,res)">
+                                    <new_feed class="cursorPt" (emitfun)="postFeed($event ,res)">
                                         <div class="col-md-12">
                                             <div
                                                 class="brdr-black-1 pad18 brdr-bottom-0 bg-fff no-min-h brdr-rds-top-10">
@@ -816,7 +816,8 @@
                                                         </div>-->
                                             <div
                                                 class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center ">
-                                                <img class="userImg-47-47" [src]="clubImage"
+                                                <img class="userImg-47-47"
+                                                    [src]="getImageUrl(list.createdBy[0].profilePicId)"
                                                     onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'" />
                                             </div>
                                             <!-- <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg">
@@ -847,16 +848,20 @@
                                                     mdTooltip="{{list.toolTipText}}" [mdTooltipPosition]="'below'"
                                                     *ngIf="list.postTo == 'staff'">Staff</button>
 
-                                                <!-- Drop Menu For Deleting a Feed (Uncomment after implementing delete Feed functionality) -->
-                                                <!-- <button md-icon-button [mdMenuTriggerFor]="menu">
+                                                <!-- Drop Menu For Deleting or Editing a Feed  -->
+                                                <button md-icon-button [mdMenuTriggerFor]="menu">
                                                     <img src="../../assets/cheerTribeImages/more_horizontalDots.png">
                                                 </button>
                                                 <md-menu #menu="mdMenu">
-                                                    <confirmDelete (emitFun)="deleteFeed($event, res)"
-                                                        [arrIndex]="feedIndex">
-                                                        <p class="pad10 mtb0 cursorPt">Remove</p>
+                                                    <new_feed class="cursorPt" [isEdit]="true" [feedData]="list"
+                                                        (emitfun)="editFeed($event ,res)">
+                                                        <p *ngIf="list.canEdit"
+                                                            class="pad10 mtb0 brdr-btm-black-1  cursorPt">Edit</p>
+                                                    </new_feed>
+                                                    <confirmDelete (emitFun)="deleteFeed(list)" [arrIndex]="feedIndex">
+                                                        <p class="pad10 mtb0 cursorPt">Delete</p>
                                                     </confirmDelete>
-                                                </md-menu> -->
+                                                </md-menu>
                                             </div>
                                         </div>
                                         <!-- feed content-->
@@ -950,8 +955,14 @@
                                                 <!-- view comments-->
                                                 <div *ngIf="list.commentsCount > 0 && list.comments.length == 0"
                                                     class="col-md-12 pad10 bg-f9f9fe clr-primary font-13 bottom-lr-border-radius"
-                                                    (click)="getComments(list)">
+                                                    (click)="getComments(list, false)">
                                                     <span class="pull-right txt-dec-underline cursorPt">View
+                                                        comments</span>
+                                                </div>
+                                                <div *ngIf="list.commentsCount > 0 && list.comments.length > 0"
+                                                    class="col-md-12 pad10 bg-f9f9fe clr-primary font-13 bottom-lr-border-radius"
+                                                    (click)="getComments(list, true)">
+                                                    <span class="pull-right txt-dec-underline cursorPt">Refresh
                                                         comments</span>
                                                 </div>
                                                 <!-- Loader -->
@@ -970,25 +981,58 @@
                                                         <div
                                                             class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center">
                                                             <img class="userImg"
-                                                                [src]="getImageUrl(list?.createdBy[0]?.profilePicId)"
+                                                                [src]="getImageUrl(clist?.createdBy[0]?.profilePicId)"
                                                                 onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'" />
                                                         </div>
                                                         <!-- <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg" *ngIf="!clist.mediakey">
                                                                         <span class="lineH-4 text-trans-upper clr-fff">{{list.createdBy[0].firstName}}  {{list.createdBy[0].lastName}}</span>
                                                                     </div> -->
-                                                        <div class="dis-table-cell font-13 pl10 clr-blck-opcty087">
+                                                        <div
+                                                            class="dis-table-cell font-13 pl10 clr-blck-opcty087 width100">
                                                             <p class=" mb5 opacity-87 clr-primary text-trans-capatlize">
                                                                 {{clist.createdBy[0].firstName}}
-                                                                {{clist.createdBy[0].lastName}} </p>
-                                                            <p class="mb5" *ngIf="clist.commentText">
+                                                                {{clist.createdBy[0].lastName}}
+
+                                                                <button md-icon-button [mdMenuTriggerFor]="menu" style="width: 25px;
+                                                                height: 25px; line-height: 25px;"
+                                                                    *ngIf="!clist.isEditing">
+                                                                    <img class='more'
+                                                                        src="../../assets/cheerTribeImages/more_horizontalDots.png">
+                                                                </button>
+                                                                <md-menu #menu="mdMenu">
+
+                                                                    <p *ngIf="clist.canEdit"
+                                                                        class="pad10 mtb0 brdr-btm-black-1  cursorPt"
+                                                                        (click)="changeToEditMode(clist)">
+                                                                        Edit</p>
+
+                                                                    <confirmDelete
+                                                                        (emitFun)="deleteComment(list, clist)"
+                                                                        [arrIndex]="feedIndex">
+                                                                        <p class="pad10 mtb0 cursorPt">Delete</p>
+                                                                    </confirmDelete>
+                                                                </md-menu>
+                                                            </p>
+
+                                                            <p class="mb5"
+                                                                *ngIf="!clist.isEditing && clist.commentText">
                                                                 {{clist.commentText}} </p>
-                                                            <div *ngIf="clist.photoIds">
+                                                            <!-- <p class="mb5" *ngIf="clist.isEditing && clist.commentText"
+                                                                (click)="changeToViewMode(clist)">
+                                                                Editing {{clist.commentText}} </p> -->
+                                                            <text-area *ngIf="clist.isEditing && clist.commentText"
+                                                                [isEdit]="true" [commentData]="clist"
+                                                                (eventEmitText)="editMyComment($event, clist, list)"
+                                                                (eventCancelText)="changeToViewMode(clist)"></text-area>
+                                                            <div *ngIf="clist.photoIds" class="mt15 mb15">
                                                                 <img [src]="getImageUrl(photoObj)"
-                                                                    *ngFor="let photoObj of clist.photoIds"
-                                                                    class="max-min-prop-img">
+                                                                    *ngFor="let photoObj of clist.photoIds, let i = index"
+                                                                    class="max-min-prop-img"
+                                                                    (click)="viewImagesForComment(clist,i)">
                                                             </div>
-                                                            <p class="clr-00-Opcty4 mb5">
-                                                                {{clist.createdAt | date:'dd/MM/yyyy, hh:mm a'}}
+                                                            <p class="clr-00-Opcty4 mb5"
+                                                                *ngIf="!clist.isEditing && clist.commentText">
+                                                                {{clist.updatedAt | date:'dd/MM/yyyy, hh:mm a'}}
                                                             </p>
                                                         </div>
                                                     </div>
@@ -1161,7 +1205,8 @@
                                                             <md-menu #menu="mdMenu">
                                                                 <confirmDelete (emitFun)="pollMarkClose(list)"
                                                                     [message]="'pollClose'" [arrIndex]="list">
-                                                                    <p class="pad10 brdr-btm-black-1 cursorPt">End poll
+                                                                    <p class="pad10 mtb0 brdr-btm-black-1 cursorPt">End
+                                                                        poll
                                                                     </p>
                                                                 </confirmDelete>
                                                                 <confirmDelete (emitFun)="deletePoll($event, res)"

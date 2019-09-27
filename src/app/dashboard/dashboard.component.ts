@@ -411,6 +411,22 @@ export class DashboardComponent {
         this._lightbox.open(albums, index, { wrapAround: true, showImageNumberLabel: true });
     }
 
+    viewImagesForComment(comment, index) {
+        var albums: Array<IAlbum> = [];
+        if (comment.photoIds) {
+            comment.photoIds.forEach(pic => {
+                const album = {
+                    src: this.getImageUrl(pic),
+                    thumb: '',
+                    caption: ''
+                };
+                albums.push(album)
+            });
+        }
+
+        this._lightbox.open(albums, index, { wrapAround: true, showImageNumberLabel: true });
+    }
+
     getAppUserChartData() {
         let req = {
             "isAllLocation": this.selectedLocation == "All Club" ? true : false,
@@ -963,7 +979,6 @@ export class DashboardComponent {
     }
 
     getFeedList(feedFilter) {
-        //this.feedLoader = true;
         this.SettingService.getFeedList(feedFilter).subscribe(
             data => {
                 this.feedListDate = data.result.data;
@@ -977,6 +992,13 @@ export class DashboardComponent {
                     var createdBy = dataObj.createdBy[0]
                     if (createdBy._id == this.loginUser.id) {
                         dataObj.createdBy[0].firstName = localStorage.getItem("clubName")
+                        dataObj.createdBy[0].profilePicId = localStorage.getItem('clubImage')
+                        // Admins can edit only their own feeds
+                        dataObj['canEdit'] = true;
+                    }
+                    else {
+                        // Admins cannot edit other's feeds
+                        dataObj['canEdit'] = false;
                     }
                     dataObj['commentLimit'] = 2;
                     dataObj['comments'] = []
@@ -1008,16 +1030,47 @@ export class DashboardComponent {
         return (link.includes('http://') || link.includes('https://')) ? link : 'http://' + link
     }
 
-    getComments(feed) {
-        feed['showCommentsLoader'] = feed.comments.length == 0;
+    getComments(feed, refresh) {
+        if (!refresh) {
+            feed['showCommentsLoader'] = feed.comments.length == 0;
+        }
         this.SettingService.getCommentList(feed._id).subscribe(
             data => {
-                feed['commentLimit'] = 2;
-                feed['comments'] = data.result.data;
-                feed['viewMoreComments'] = false;
-                feed['showCommentsLoader'] = false;
+                if (!refresh) {
+                    feed['commentLimit'] = 2;
+                }
+
+                if (data.result.data) {
+                    data.result.data.forEach(comment => {
+                        var createdBy = comment.createdBy[0]
+                        if (createdBy._id == this.loginUser.id) {
+                            comment.createdBy[0].firstName = localStorage.getItem("clubName")
+                            comment.createdBy[0].profilePicId = localStorage.getItem('clubImage')
+                            // Admins can edit only their own comments
+                            comment['canEdit'] = true;
+                        }
+                        else {
+                            // Admins cannot edit other's comments
+                            comment['canEdit'] = false;
+                        }
+                    });
+                    feed['comments'] = data.result.data;
+                    if (refresh) {
+                        if (feed['viewMoreComments']) {
+                            feed['commentLimit'] = data.result.data.length
+                        }
+                        feed['commentsCount'] = data.result.data.length
+                    }
+                }
+
+                if (!refresh) {
+                    feed['viewMoreComments'] = false;
+                    feed['showCommentsLoader'] = false;
+                }
             }, err => {
-                feed['showCommentsLoader'] = false;
+                if (!refresh) {
+                    feed['showCommentsLoader'] = false;
+                }
             }
         )
     }
@@ -1088,6 +1141,22 @@ export class DashboardComponent {
             listObj.viewMoreComments = false;
         }
     }
+
+    editMyComment(modifiedComment: any, originalComment: any, feed: any) {
+        this.changeToViewMode(originalComment)
+        let reqObj = {
+            "commentText": modifiedComment.commentText
+        }
+        this.logAmplitudeEvent("ADMIN_POST_ADD_COMMENT")
+        this.SettingService.editComment(reqObj, modifiedComment._id).subscribe(
+            data => {
+                this.getComments(feed, true);
+            }, err => {
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror);
+            }
+        )
+    }
     addMyComment(ref: any) {
         if (ref.imageEvent) {
             this.CalenderService.saveFileUser(ref.imageEvent).subscribe(
@@ -1096,7 +1165,7 @@ export class DashboardComponent {
                         this.tempFileKey = data.fileKey;
                         let reqObj = {
                             "feedId": ref.list1._id,
-                            "commentText": ref.comment1,
+                            "commentText": ref.comment1.replace(/^\s+|\s+$/g, ''),
                             "photoIds": []
                         }
                         reqObj.photoIds.push(this.tempFileKey);
@@ -1105,7 +1174,7 @@ export class DashboardComponent {
                             data => {
                                 console.log("Comment Added");
                                 ref.list1.commentsCount++;
-                                this.getComments(ref.list1);
+                                this.getComments(ref.list1, true);
                             }, err => {
                                 let showerror = JSON.parse(err._body);
                                 this.ErrorshowService.showRespMesg(JSON.parse(err._body));
@@ -1122,14 +1191,14 @@ export class DashboardComponent {
         else {
             let reqObj = {
                 "feedId": ref.list1._id,
-                "commentText": ref.comment1
+                "commentText": ref.comment1.replace(/^\s+|\s+$/g, '')
             }
             this.logAmplitudeEvent("ADMIN_POST_ADD_COMMENT")
             this.SettingService.addComment(reqObj).subscribe(
                 data => {
                     console.log("Comment Added");
                     ref.list1.commentsCount++;
-                    this.getComments(ref.list1);
+                    this.getComments(ref.list1, true);
                 }, err => {
                     let showerror = JSON.parse(err._body);
                     this.ErrorshowService.Showerror(showerror);
@@ -1140,9 +1209,79 @@ export class DashboardComponent {
 
     }
 
-    async upadateFeed(res) {
+    changeToEditMode(comment) {
+        comment['isEditing'] = true
+    }
+
+    changeToViewMode(comment) {
+        comment['isEditing'] = false
+    }
+
+
+    deleteComment(feed, comment) {
+
+        this.logAmplitudeEvent("ADMIN_FEED_DELETE")
+        this.SettingService.deleteComment(comment._id).subscribe(
+            data => {
+
+                if (data.statusCode == 200) {
+                    //this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Successfully edited the feed" });
+                }
+                else {
+                    this.ErrorshowService.showRespMesg(data);
+                }
+                this.getComments(feed, true)
+
+            }, err => {
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+            }
+        )
+    }
+
+    deleteFeed(feed) {
+
+        this.logAmplitudeEvent("ADMIN_FEED_DELETE")
+        this.SettingService.deleteFeed(feed._id).subscribe(
+            data => {
+
+                if (data.statusCode == 200) {
+                    //this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Successfully edited the feed" });
+                }
+                else {
+                    this.ErrorshowService.showRespMesg(data);
+                }
+                this.getFeedList(this.feedFilter);
+            }, err => {
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+            }
+        )
+    }
+
+    editFeed(res) {
+        //this.feedLoader = true;
+        var reqObj = {
+            feedDesc: res.content
+        };
+
+        this.logAmplitudeEvent("ADMIN_FEED_EDIT")
+        this.SettingService.editFeed(reqObj, res.id).subscribe(
+            data => {
+
+                if (data.statusCode == 200) {
+                    //this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Successfully edited the feed" });
+                }
+                else {
+                    this.ErrorshowService.showRespMesg(data);
+                }
+                this.getFeedList(this.feedFilter);
+            }, err => {
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+            }
+        )
+    }
+
+    async postFeed(res) {
         this.feedLoader = true;
-        console.log('upadateFeed', res);
         var reqObj = {
             "feedDesc": res.content,
             "links": [],
@@ -1336,11 +1475,6 @@ export class DashboardComponent {
             }
         )
     }
-
-    deleteFeed(res) {
-        this.feedListDate.splice(res, 1);
-    }
-
 
     ngAfterViewInit() {
         $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');

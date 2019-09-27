@@ -1,14 +1,28 @@
-<div class="comment-input textarea-view">
+<div class="comment-input textarea-view" *ngIf="!isEdit">
     <textarea class="my-textarea textarea-format" autosize [(ngModel)]="userComment[feedIndex]" rows="1"
         (keyup.enter)="addMyComment1($event);false" placeholder="Write a comment...">
     </textarea>
     <fileUpload2 class="my-p file-view" (emitfunc)="uploadImage1($event, res)" [filetypes2]="FileType"
         [fileSizes2]="FileSize" [indexValue]="feedIndex">
-        <span class="glyphicon glyphicon-camera btn-lg text-icon">
+        <span class="glyphicon glyphicon-camera btn-lg text-icon plr15 pt0 pb0 pull-right"
+            style="line-height: 1.3333333;">
         </span>
     </fileUpload2>
 </div>
-<div class="image-view" *ngIf="this.listOfFeeds[feedIndex].preview">
+<div class="image-view" *ngIf="!isEdit && this.listOfFeeds[feedIndex].preview ">
     <img [src]="this.listOfFeeds[feedIndex].preview" height="100"><span
         class="pos-absolute rit-25px top-65 cursorPt miconcloseX" (click)="removeImage()"></span>
+</div>
+
+<div class="comment-input textarea-view" *ngIf="isEdit">
+    <textarea class="my-textarea textarea-format" autosize [(ngModel)]="comment" rows="1"
+        (keyup.enter)="saveMyComment($event);false" placeholder="Write a comment...">
+    </textarea>
+</div>
+<div class="col-md-12 mt10 mb10 plr0" *ngIf="isEdit">
+    <button class="btn-feed" (click)="saveMyComment($event)">
+        Save</button>
+    <button class="btn-feed" style="background: transparent; color: black" (click)="cancel()">
+        Cancel</button>
+    <!-- <button class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9"> Cancel </button> -->
 </div>

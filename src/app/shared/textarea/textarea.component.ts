@@ -12,14 +12,19 @@ import * as _ from 'underscore';
 })
 export class TextareaComponent implements OnInit {
     @Output() eventEmitText: EventEmitter<any> = new EventEmitter();
+    @Output() eventCancelText: EventEmitter<any> = new EventEmitter();
     // @Input() Comment: any;
     @Input() list: any;
     @Input() feedIndex: any;
     @Input() listIndex: any;
     @Input() listOfFeeds: any;
+
+    @Input() isEdit: boolean = false;
+    @Input() commentData: any
+
     FileType: any = ["jpg", "gif", "bmp", "png", "jpeg"];
     FileSize: any = [5, 20];
-    comment: any;
+    comment: string;
     userComment: any = [];
     uploadImages: any = [];
     imageDetails: any;
@@ -31,6 +36,9 @@ export class TextareaComponent implements OnInit {
     }
 
     ngOnInit() {
+        if (this.isEdit && this.commentData) {
+            this.comment = this.commentData.commentText
+        }
 
     }
     addMyComment1(event: any): void {
@@ -61,6 +69,15 @@ export class TextareaComponent implements OnInit {
             // this.imageDetails[this.feedIndex]
             this.userComment[this.feedIndex] = '';
         }
+    }
+
+    saveMyComment() {
+        this.commentData.commentText = this.comment.replace(/^\s+|\s+$/g, '')
+        this.eventEmitText.emit(this.commentData)
+    }
+
+    cancel() {
+        this.eventCancelText.emit()
     }
 
     uploadImage1(res: any): void {
