@@ -253,6 +253,10 @@ export class SettingService {
         var respData = CommonService.authReq('api/feed/comment');
         return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
     }
+    editComment(reqObj, commentId) {
+        var respData = CommonService.authReq(`api/feed/comment/${commentId}`);
+        return this.http.put(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
+    }
     saveFeed(reqObj) {
         var respData = CommonService.authReq('api/feed');
         return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
@@ -264,6 +268,10 @@ export class SettingService {
     }
     deleteFeed(feedId) {
         var respData = CommonService.authReq(`api/feed/${feedId}`);
+        return this.http.delete(respData.url, { headers: respData.headers }).map(res => res.json())
+    }
+    deleteComment(commentId) {
+        var respData = CommonService.authReq(`api/feed/comment/${commentId}`);
         return this.http.delete(respData.url, { headers: respData.headers }).map(res => res.json())
     }
     getMCTInfo() {

@@ -411,6 +411,22 @@ export class DashboardComponent {
         this._lightbox.open(albums, index, { wrapAround: true, showImageNumberLabel: true });
     }
 
+    viewImagesForComment(comment, index) {
+        var albums: Array<IAlbum> = [];
+        if (comment.photoIds) {
+            comment.photoIds.forEach(pic => {
+                const album = {
+                    src: this.getImageUrl(pic),
+                    thumb: '',
+                    caption: ''
+                };
+                albums.push(album)
+            });
+        }
+
+        this._lightbox.open(albums, index, { wrapAround: true, showImageNumberLabel: true });
+    }
+
     getAppUserChartData() {
         let req = {
             "isAllLocation": this.selectedLocation == "All Club" ? true : false,
@@ -1125,6 +1141,22 @@ export class DashboardComponent {
             listObj.viewMoreComments = false;
         }
     }
+
+    editMyComment(modifiedComment: any, originalComment: any, feed: any) {
+        this.changeToViewMode(originalComment)
+        let reqObj = {
+            "commentText": modifiedComment.commentText
+        }
+        this.logAmplitudeEvent("ADMIN_POST_ADD_COMMENT")
+        this.SettingService.editComment(reqObj, modifiedComment._id).subscribe(
+            data => {
+                this.getComments(feed, true);
+            }, err => {
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror);
+            }
+        )
+    }
     addMyComment(ref: any) {
         if (ref.imageEvent) {
             this.CalenderService.saveFileUser(ref.imageEvent).subscribe(
@@ -1133,7 +1165,7 @@ export class DashboardComponent {
                         this.tempFileKey = data.fileKey;
                         let reqObj = {
                             "feedId": ref.list1._id,
-                            "commentText": ref.comment1,
+                            "commentText": ref.comment1.replace(/^\s+|\s+$/g, ''),
                             "photoIds": []
                         }
                         reqObj.photoIds.push(this.tempFileKey);
@@ -1159,7 +1191,7 @@ export class DashboardComponent {
         else {
             let reqObj = {
                 "feedId": ref.list1._id,
-                "commentText": ref.comment1
+                "commentText": ref.comment1.replace(/^\s+|\s+$/g, '')
             }
             this.logAmplitudeEvent("ADMIN_POST_ADD_COMMENT")
             this.SettingService.addComment(reqObj).subscribe(
@@ -1177,6 +1209,34 @@ export class DashboardComponent {
 
     }
 
+    changeToEditMode(comment) {
+        comment['isEditing'] = true
+    }
+
+    changeToViewMode(comment) {
+        comment['isEditing'] = false
+    }
+
+
+    deleteComment(feed, comment) {
+
+        this.logAmplitudeEvent("ADMIN_FEED_DELETE")
+        this.SettingService.deleteComment(comment._id).subscribe(
+            data => {
+
+                if (data.statusCode == 200) {
+                    //this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Successfully edited the feed" });
+                }
+                else {
+                    this.ErrorshowService.showRespMesg(data);
+                }
+                this.getComments(feed, true)
+
+            }, err => {
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+            }
+        )
+    }
 
     deleteFeed(feed) {
 
