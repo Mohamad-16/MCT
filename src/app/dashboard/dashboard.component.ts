@@ -963,7 +963,6 @@ export class DashboardComponent {
     }
 
     getFeedList(feedFilter) {
-        //this.feedLoader = true;
         this.SettingService.getFeedList(feedFilter).subscribe(
             data => {
                 this.feedListDate = data.result.data;
@@ -977,6 +976,13 @@ export class DashboardComponent {
                     var createdBy = dataObj.createdBy[0]
                     if (createdBy._id == this.loginUser.id) {
                         dataObj.createdBy[0].firstName = localStorage.getItem("clubName")
+                        dataObj.createdBy[0].profilePicId = localStorage.getItem('clubImage')
+                        // Admins can edit only their own feeds
+                        dataObj['canEdit'] = true;
+                    }
+                    else {
+                        // Admins cannot edit other's feeds
+                        dataObj['canEdit'] = false;
                     }
                     dataObj['commentLimit'] = 2;
                     dataObj['comments'] = []
@@ -1008,16 +1014,47 @@ export class DashboardComponent {
         return (link.includes('http://') || link.includes('https://')) ? link : 'http://' + link
     }
 
-    getComments(feed) {
-        feed['showCommentsLoader'] = feed.comments.length == 0;
+    getComments(feed, refresh) {
+        if (!refresh) {
+            feed['showCommentsLoader'] = feed.comments.length == 0;
+        }
         this.SettingService.getCommentList(feed._id).subscribe(
             data => {
-                feed['commentLimit'] = 2;
-                feed['comments'] = data.result.data;
-                feed['viewMoreComments'] = false;
-                feed['showCommentsLoader'] = false;
+                if (!refresh) {
+                    feed['commentLimit'] = 2;
+                }
+
+                if (data.result.data) {
+                    data.result.data.forEach(comment => {
+                        var createdBy = comment.createdBy[0]
+                        if (createdBy._id == this.loginUser.id) {
+                            comment.createdBy[0].firstName = localStorage.getItem("clubName")
+                            comment.createdBy[0].profilePicId = localStorage.getItem('clubImage')
+                            // Admins can edit only their own comments
+                            comment['canEdit'] = true;
+                        }
+                        else {
+                            // Admins cannot edit other's comments
+                            comment['canEdit'] = false;
+                        }
+                    });
+                    feed['comments'] = data.result.data;
+                    if (refresh) {
+                        if (feed['viewMoreComments']) {
+                            feed['commentLimit'] = data.result.data.length
+                        }
+                        feed['commentsCount'] = data.result.data.length
+                    }
+                }
+
+                if (!refresh) {
+                    feed['viewMoreComments'] = false;
+                    feed['showCommentsLoader'] = false;
+                }
             }, err => {
-                feed['showCommentsLoader'] = false;
+                if (!refresh) {
+                    feed['showCommentsLoader'] = false;
+                }
             }
         )
     }
@@ -1105,7 +1142,7 @@ export class DashboardComponent {
                             data => {
                                 console.log("Comment Added");
                                 ref.list1.commentsCount++;
-                                this.getComments(ref.list1);
+                                this.getComments(ref.list1, true);
                             }, err => {
                                 let showerror = JSON.parse(err._body);
                                 this.ErrorshowService.showRespMesg(JSON.parse(err._body));
@@ -1129,7 +1166,7 @@ export class DashboardComponent {
                 data => {
                     console.log("Comment Added");
                     ref.list1.commentsCount++;
-                    this.getComments(ref.list1);
+                    this.getComments(ref.list1, true);
                 }, err => {
                     let showerror = JSON.parse(err._body);
                     this.ErrorshowService.Showerror(showerror);
@@ -1140,9 +1177,51 @@ export class DashboardComponent {
 
     }
 
-    async upadateFeed(res) {
+
+    deleteFeed(feed) {
+
+        this.logAmplitudeEvent("ADMIN_FEED_DELETE")
+        this.SettingService.deleteFeed(feed._id).subscribe(
+            data => {
+
+                if (data.statusCode == 200) {
+                    //this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Successfully edited the feed" });
+                }
+                else {
+                    this.ErrorshowService.showRespMesg(data);
+                }
+                this.getFeedList(this.feedFilter);
+            }, err => {
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+            }
+        )
+    }
+
+    editFeed(res) {
+        //this.feedLoader = true;
+        var reqObj = {
+            feedDesc: res.content
+        };
+
+        this.logAmplitudeEvent("ADMIN_FEED_EDIT")
+        this.SettingService.editFeed(reqObj, res.id).subscribe(
+            data => {
+
+                if (data.statusCode == 200) {
+                    //this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Successfully edited the feed" });
+                }
+                else {
+                    this.ErrorshowService.showRespMesg(data);
+                }
+                this.getFeedList(this.feedFilter);
+            }, err => {
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+            }
+        )
+    }
+
+    async postFeed(res) {
         this.feedLoader = true;
-        console.log('upadateFeed', res);
         var reqObj = {
             "feedDesc": res.content,
             "links": [],
@@ -1336,11 +1415,6 @@ export class DashboardComponent {
             }
         )
     }
-
-    deleteFeed(res) {
-        this.feedListDate.splice(res, 1);
-    }
-
 
     ngAfterViewInit() {
         $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');

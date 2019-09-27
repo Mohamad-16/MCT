@@ -10,6 +10,7 @@ import { SettingService } from '../services/settingService';
 import { TeamService } from '../services/team.service';
 import { ErrorshowService } from '../services/error_show.service';
 import { DomSanitizer } from '@angular/platform-browser';
+import { environment } from '../../environments/environment';
 @Component({
     selector: "new_feed",
     templateUrl: "newFeedDialouge.html"
@@ -33,7 +34,9 @@ export class NewFeedModel {
     apiLoader: any;
 
     @Input() selectedLocation?: any;
-    @Output() emitfun = new EventEmitter()
+    @Input() feedData?: any;
+    @Input() isEdit: boolean = false;
+    @Output() emitfun = new EventEmitter();
     ngOnInit() {
 
     }
@@ -52,6 +55,10 @@ export class NewFeedModel {
     };
 
     openExportModel() {
+        this.config.data = {
+            isEdit: this.isEdit,
+            feedData: this.feedData
+        }
         this.dialogRef = this.dialog.open(NewFeedComponent, this.config);
         this.dialogRef.componentInstance.deafultLocation = this.selectedLocation;
         this.dialogRef.afterClosed().subscribe(result => {
@@ -75,13 +82,14 @@ export class NewFeedModel {
 
 export class NewFeedComponent {
 
+    @Input() isEdit: boolean = false
+    @Input() feedData: any
     @Input() deafultLocation: any;
     @Output() finalLocationChange = new EventEmitter()
     @Output() emitParent = new EventEmitter()
 
     model: string = 'Write your description here.'
     apiLoader = false;
-    feedOn: string = '';
     listArr: any = [];
     alreadySelectedItems: any;
     urlArr: any;
@@ -91,45 +99,74 @@ export class NewFeedComponent {
     loginUser: any = JSON.parse(localStorage.getItem('myprofile'));
     newFeedData: any = {};
     errorMap: any;
-    feedDesc: string = '';
-    feedLink: string = '';
     component: string;
     emptyCheck = false;
+    rootUrl: string = environment.apiHost;
     constructor(private SettingService: SettingService, private sanitizer: DomSanitizer, public TeamService: TeamService, public dialogRef: MdDialogRef<NewFeedComponent>) {
-
+        let parentData = this.dialogRef._containerInstance.dialogConfig.data;
+        console.log('parentData', parentData);
+        this.isEdit = parentData.isEdit;
+        this.feedData = parentData.feedData;
     }
 
     ngOnInit() {
         this.errorMap = new MapService();
-        this.newFeedData = {
-            createrName: localStorage.getItem('mct_userName'),
-            // name : this.loginUser.name,
-            // lname : this.loginUser.lname,
-            // mediakey : this.loginUser.mediakey,
-            // feedOn : this.feedOn,
-            cDate: new Date(),
-            content: '',
-            comments: [],
-            links: [],
-            images: [],
-            imagesEvent: [],
-            sharedTo: []
+
+
+        if (this.isEdit && this.feedData) {
+            this.newFeedData = {
+                id: this.feedData._id,
+                content: this.feedData.desc,
+                links: this.feedData.links.map((link) => { return { linkUrl: link } }),
+                media: [],
+                sharedTo: [],
+                feedOn: this.feedData.postTo
+            }
+
+            if (this.feedData.postTo == 'teams') {
+                this.newFeedData.sharedTo = this.feedData.teams.map((team) => { return team._id })
+            }
+            else if (this.feedData.postTo == 'clubs') {
+                this.newFeedData.sharedTo = this.feedData.locations.map((location) => { return location._id })
+            }
+
+            if (this.feedData.photoIds) {
+                this.newFeedData.media.push(...this.feedData.photoIds.map((fileId) => { return { type: 'image', fileId: fileId } }))
+            }
+
+            if (this.feedData.videoIds) {
+                this.newFeedData.media.push(...this.feedData.videoIds.map((fileId) => { return { type: 'video', fileId: fileId } }))
+            }
         }
-        this.urlArr = {
-            team: "getTeamList",
-            coach: "",
-            club: "getLocationList"
-            //club:"assets/data/location/locationList1.json"
+        else {
+            this.newFeedData = {
+                createrName: localStorage.getItem('mct_userName'),
+                cDate: new Date(),
+                content: '',
+                links: [],
+                images: [],
+                imagesEvent: [],
+                sharedTo: [],
+                feedOn: 'staff'
+            }
+            this.onChnageFeedOn()
+            this.urlArr = {
+                team: "getTeamList",
+                coach: "",
+                club: "getLocationList"
+            }
+
         }
         this.getListArr();
-        //debugger;
+    }
+
+    getMediaUrl(id) {
+        return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
     }
 
     onChnageFeedOn() {
         this.emptyCheck = false;
-        console.log('onChnageFeedOn', this.feedOn);
-        this.newFeedData.feedOn = this.feedOn;
-        if (this.feedOn != 'staff') {
+        if (this.newFeedData.feedOn != 'staff') {
             this.getListArr();
         }
     }
@@ -142,11 +179,6 @@ export class NewFeedComponent {
         this.apiLoader = true;
         this.listArr = [];
         if (this.newFeedData.feedOn == 'teams') {
-            // this.fetchListArr((data) =>{
-            //     console.log('getListArr' , data);
-            //     this.listArr = data;
-            //     this.setUpData();
-            // });
             let filter = {
                 "sort": [
                     "+name"
@@ -155,6 +187,7 @@ export class NewFeedComponent {
             this.TeamService.getTeamList(filter).subscribe(
                 data => {
                     this.listArr = data.result.data;
+                    this.setUpData()
                     this.apiLoader = false;
                 },
                 err => {
@@ -167,6 +200,7 @@ export class NewFeedComponent {
             this.SettingService.getLocationList().subscribe(
                 data => {
                     this.listArr = data.result;
+                    this.setUpData()
                     this.apiLoader = false;
                 },
                 err => {
@@ -182,14 +216,13 @@ export class NewFeedComponent {
     }
 
     setUpData() {
-        var dfltIds = _.pluck(this.alreadySelectedItems, 'id');
-        console.log('dfltIds', dfltIds);
+
         this.listArr.filter(list => {
-            if (dfltIds.indexOf(list.id) == -1) {
-                list['status'] = false;
+            if (this.newFeedData.sharedTo.includes(list._id) || this.newFeedData.sharedTo.includes(list.id)) {
+                list['status'] = true;
             }
             else {
-                list['status'] = true;
+                list['status'] = false;
             }
         });
 
@@ -198,15 +231,6 @@ export class NewFeedComponent {
 
     saveFeed() {
         if (this.validations(0)) {
-            /* this.newFeedData ={
-                 createrName : localStorage.getItem('mct_userName'),
-                 feedOn : this.feedOn,
-                 cDate  : new Date(),
-                 content : '',
-                 comments : [],
-                 links : '',
-                 images : []
-             };*/
             console.log('new feed data', this.newFeedData);
             var selectedChxbox = [];
             this.listArr.filter(list => {
@@ -217,7 +241,6 @@ export class NewFeedComponent {
             });
             setTimeout(() => {
                 this.newFeedData.sharedTo = selectedChxbox;
-                this.newFeedData.content = this.feedDesc;
                 this.newFeedData.cDate = new Date();
                 if (this.newFeedData.feedOn != 'staff') {
                     if (this.newFeedData.sharedTo.length > 0) {
@@ -243,8 +266,8 @@ export class NewFeedComponent {
         var regexp_empty = new RegExp(REGEX.replaceEmpty);
         var regexp_url = new RegExp(REGEX.url);
         if (vCode == 0) {
-            this.feedDesc = this.feedDesc.replace(regexp_empty, '');
-            if (!this.feedDesc || this.feedDesc == '') {
+            this.newFeedData.content = this.newFeedData.content.replace(regexp_empty, '');
+            if (!this.newFeedData.content || this.newFeedData.content == '') {
                 this.errorMap.put("feeddesc", MESSAGES.msg["ERR18"]);
             }
             if (this.newFeedData.links.length > 0) {
@@ -266,17 +289,6 @@ export class NewFeedComponent {
         }
     }
 
-    fetch(cb) {
-        const req = new XMLHttpRequest();
-        req.open('GET', this.urlArr[this.feedOn]);
-
-        req.onload = () => {
-            cb(JSON.parse(req.response));
-        };
-
-        req.send();
-
-    };
 
     addLink() {
         console.log('inside addLink');

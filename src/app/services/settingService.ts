@@ -258,6 +258,14 @@ export class SettingService {
         return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
 
     }
+    editFeed(reqObj, feedId) {
+        var respData = CommonService.authReq(`api/feed/${feedId}`);
+        return this.http.put(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
+    }
+    deleteFeed(feedId) {
+        var respData = CommonService.authReq(`api/feed/${feedId}`);
+        return this.http.delete(respData.url, { headers: respData.headers }).map(res => res.json())
+    }
     getMCTInfo() {
         var respData = CommonService.noAuthReq('web/api/mct/settings');
         return this.http.get(respData.url, { headers: respData.headers }).map(res => res.json());
