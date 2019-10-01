@@ -21,6 +21,7 @@ export class ChatApp implements OnInit {
     teamName: string = "";
     subscription: Subscription;
     messageSubscription: Subscription;
+    chatRefreshSubscription: Subscription;
     showChat: boolean = false;
     initial = '';
     img: string;
@@ -28,14 +29,18 @@ export class ChatApp implements OnInit {
     chatImageTypes = ["jpg", "gif", "bmp", "png", "jpeg", "mp4", "avi", "m4v", "mov", "flv"];
     chatImageSizes: any = [10, 20];
 
-    constructor(public chatRefreshService: ChatRefreshService, public chatService: ChatService) {
+    constructor(public chatRefreshService: ChatRefreshService, public chatService: ChatService) { }
 
-        this.subscription = this.chatRefreshService.getRefresh().subscribe(team => {
+    ngOnInit() {
+        this.chatMessages = []
+        this.messageText = "";
+
+        this.subscription = this.chatRefreshService.getRefresh().subscribe(async team => {
             console.log("Team ID " + JSON.stringify(team));
             this.setChatObject(team);
             this.showChat = true;
             // Getting already stored messages of the current selected team
-            this.chatMessages = this.chatService.getStoredMessages(team);
+            this.chatMessages = await this.chatService.getStoredMessages(team);
             if (this.messageSubscription) {
                 this.messageSubscription.unsubscribe();
             }
@@ -43,13 +48,12 @@ export class ChatApp implements OnInit {
             this.messageSubscription = this.chatService.getMessage().subscribe(message => {
                 this.chatMessages.push(message);
             })
+
+            //Subscription for refreshing chat on receiving new presence
+            this.chatRefreshSubscription = this.chatService.getChatRefreshStatus().subscribe(async refresh => {
+                this.chatMessages = await this.chatService.getStoredMessages(team);
+            })
         })
-
-    }
-
-    ngOnInit() {
-        this.chatMessages = []
-        this.messageText = "";
     }
 
     setChatObject(team) {
@@ -84,15 +88,18 @@ export class ChatApp implements OnInit {
     }
 
     getTimeStampString(date: moment.Moment): string {
-        if (date.isSame(moment(), 'day')) {
-            return 'Today ' + date.format('hh:mm A').toString();
+        if (date) {
+            if (date.isSame(moment(), 'day')) {
+                return 'Today ' + date.format('hh:mm A').toString();
+            }
+            else if (date.isSame(moment().subtract(1, 'days'), 'day')) {
+                return 'Yesterday ' + date.format('hh:mm A').toString();
+            }
+            else {
+                return date.format('DD MMM YYYY hh:mm A').toString();
+            }
         }
-        else if (date.isSame(moment().subtract(1, 'days'), 'day')) {
-            return 'Yesterday ' + date.format('hh:mm A').toString();
-        }
-        else {
-            return date.format('DD MMM YYYY hh:mm A').toString();
-        }
+        return ""
     }
 
     navigateToChatImage(message: Message) {
@@ -121,6 +128,12 @@ export class ChatApp implements OnInit {
         };
         reader.readAsDataURL(event.target.files[0]);
         console.log("File type " + event.target.files[0].docType)
+    }
+
+    async deleteMessage(message: Message) {
+        //message =
+        await this.chatService.deleteMessage(message);
+        console.log("Delete ===")
     }
 
 }
