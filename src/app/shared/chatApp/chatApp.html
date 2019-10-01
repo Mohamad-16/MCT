@@ -23,8 +23,27 @@
 
             <div *ngFor="let chatMessage of chatMessages; let i = index;" class="row mar0px pad-5px-10px">
                 <div class="left-side-view  context-left pad10" *ngIf="!chatMessage.isSender">
+
+                    <span style="width: 100%; display: inline-block; text-align: right;"
+                        *ngIf="!chatMessage.isDeleted && chatMessage.id">
+                        <!-- <img [mdMenuTriggerFor]="menu" class='more' *ngIf="chatMessage.id && chatMessage.id!=''"
+                        src="../../assets/cheerTribeImages/more_horizontalDots.png"> -->
+                        <svg [mdMenuTriggerFor]="menu" style="width:15px;height:15px" viewBox="0 0 30 30"
+                            *ngIf="chatMessage.id && chatMessage.id!=''">
+                            <path fill="#9999FF"
+                                d="M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z" />
+                        </svg>
+                        <md-menu #menu="mdMenu">
+                            <confirmDelete (emitFun)="deleteMessage(chatMessage)" [message]="'messageDelete'"
+                                [arrIndex]="list">
+                                <p class="pad10 mtb0 cursorPt">Delete</p>
+                            </confirmDelete>
+                        </md-menu>
+                    </span>
+                    <br *ngIf="!chatMessage.isDeleted && chatMessage.id" />
                     <!-- Sender Name -->
-                    <span class="font-14 chat-sender">{{chatMessage.senderName}}</span><br />
+                    <span class="font-14 chat-sender">{{chatMessage.senderName}}</span>
+                    <br />
                     <!-- Image Sent by other users -->
                     <span *ngIf="chatMessage.hasImage"><img class="chatImage-left"
                             (click)="navigateToChatImage(chatMessage)"
@@ -36,12 +55,35 @@
                         </video><br />
                     </span>
                     <!-- Message Text Sent by other users -->
-                    <span class="font-14">{{chatMessage.message}}</span><br />
+                    <span class="font-14" [ngStyle]="{ 'font-style' :  chatMessage.isDeleted ? 'italic' : ''}">
+                        <svg *ngIf="chatMessage.isDeleted" style="width:15px;height:13px" viewBox="0 0 25 25">
+                            <path fill="#000000"
+                                d="M9,22A1,1 0 0,1 8,21V18H4A2,2 0 0,1 2,16V4C2,2.89 2.9,2 4,2H20A2,2 0 0,1 22,4V16A2,2 0 0,1 20,18H13.9L10.2,21.71C10,21.9 9.75,22 9.5,22V22H9M9.41,6L8,7.41L10.59,10L8,12.59L9.41,14L12,11.41L14.59,14L16,12.59L13.41,10L16,7.41L14.59,6L12,8.59L9.41,6Z" />
+                        </svg>
+                        {{chatMessage.message}}</span><br />
                     <!-- Time stamp of the message sent by other users -->
                     <span class="font-10 mb0 chat-date">{{getTimeStampString(chatMessage.date)}}</span>
                 </div>
 
                 <div class="right-side-view context-right pad10" *ngIf="chatMessage.isSender">
+                    <span style="width: 100%; display: inline-block; text-align: right;"
+                        *ngIf="!chatMessage.isDeleted && chatMessage.id">
+                        <!-- <img [mdMenuTriggerFor]="menu"
+                            class='more more-admin' *ngIf="chatMessage.id && chatMessage.id!=''"
+                            src="../../assets/cheerTribeImages/more_horizontalDots.png"> -->
+                        <svg [mdMenuTriggerFor]="menu"
+                            *ngIf="!chatMessage.isDeleted && chatMessage.id && chatMessage.id!=''"
+                            style="width:15px;height:15px" viewBox="0 0 30 30">
+                            <path fill="#FFFFFF"
+                                d="M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z" />
+                        </svg>
+                        <md-menu #menu="mdMenu">
+                            <confirmDelete (emitFun)="deleteMessage(chatMessage)" [message]="'messageDelete'"
+                                [arrIndex]="list">
+                                <p class="pad10 mtb0 cursorPt">Delete</p>
+                            </confirmDelete>
+                        </md-menu>
+                    </span><br *ngIf="!chatMessage.isDeleted && chatMessage.id" />
                     <!-- Image Sent by the admin user -->
                     <span *ngIf="chatMessage.hasImage"><img class="chatImage-right"
                             (click)="navigateToChatImage(chatMessage)"
@@ -53,7 +95,15 @@
                         </video><br />
                     </span>
                     <!-- Message Text Sent by the admin user -->
-                    <span class="font-14">{{chatMessage.message}}</span><br />
+                    <span class="font-14" [ngStyle]="{ 'font-style' :  chatMessage.isDeleted ? 'italic' : ''}">
+                        <svg *ngIf="chatMessage.isDeleted" style="width:15px;height:13px" viewBox="0 0 25 25">
+                            <path fill="#FFFFFF"
+                                d="M9,22A1,1 0 0,1 8,21V18H4A2,2 0 0,1 2,16V4C2,2.89 2.9,2 4,2H20A2,2 0 0,1 22,4V16A2,2 0 0,1 20,18H13.9L10.2,21.71C10,21.9 9.75,22 9.5,22V22H9M9.41,6L8,7.41L10.59,10L8,12.59L9.41,14L12,11.41L14.59,14L16,12.59L13.41,10L16,7.41L14.59,6L12,8.59L9.41,6Z" />
+                        </svg>
+                        {{chatMessage.message}}
+                    </span>
+
+                    <br />
                     <!-- Time stamp of the message sent by the admin user -->
                     <span class="font-10 mb0 chat-date">{{getTimeStampString(chatMessage.date)}}</span>
                 </div>

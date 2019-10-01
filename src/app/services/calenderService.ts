@@ -95,11 +95,12 @@ export class CalenderService {
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
     }
     getRSVPData(eventID: string, userID?: string) {
+        var respData: any
         if (!_.isEmpty(userID)) {
-            var respData = CommonService.authReq(`web/api/calendar/rsvp/${eventID}/${userID}`);
+            respData = CommonService.authReq(`web/api/calendar/rsvp/${eventID}/${userID}`);
         }
         else {
-            var respData = CommonService.authReq(`web/api/calendar/rsvp/${eventID}`);
+            respData = CommonService.authReq(`web/api/calendar/rsvp/${eventID}`);
         }
 
         return this.http.get(respData.url, { headers: respData.headers }).map(res => res.json())
