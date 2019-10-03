@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from "@angular/core";
+import { Component, OnInit, Input, OnDestroy } from "@angular/core";
 import { Subscription } from 'rxjs/Subscription';
 import * as moment from 'moment';
 import * as $ from 'jquery';
@@ -13,7 +13,7 @@ import { FileReaderEvent } from "../../interface/fileReader.interface";
     styleUrls: ['./chatApp.scss']
 })
 
-export class ChatApp implements OnInit {
+export class ChatApp implements OnInit, OnDestroy {
 
     chatMessages: Message[];
     messageText: string = "";
@@ -31,12 +31,28 @@ export class ChatApp implements OnInit {
 
     constructor(public chatRefreshService: ChatRefreshService, public chatService: ChatService) { }
 
+
+    ngOnDestroy() {
+        if (this.subscription) {
+            this.subscription.unsubscribe();
+        }
+
+        if (this.messageSubscription) {
+            this.messageSubscription.unsubscribe();
+        }
+
+        if (this.chatRefreshSubscription) {
+            this.chatRefreshSubscription.unsubscribe();
+        }
+    }
+
     ngOnInit() {
         this.chatMessages = []
         this.messageText = "";
 
         this.subscription = this.chatRefreshService.getRefresh().subscribe(async team => {
-            console.log("Team ID " + JSON.stringify(team));
+            // console.log("Team ID " + JSON.stringify(team));
+            this.chatMessages = []
             this.setChatObject(team);
             this.showChat = true;
             // Getting already stored messages of the current selected team
@@ -57,7 +73,7 @@ export class ChatApp implements OnInit {
     }
 
     setChatObject(team) {
-        console.log(team);
+        // console.log(team);
         this.teamName = team.name;
         this.initial = team.Fletter;
         this.img = team.imgUrl;
@@ -120,20 +136,20 @@ export class ChatApp implements OnInit {
     sendImageOrVideoMessage(event: any) {
         var reader = new FileReader();
         reader.onload = (e: FileReaderEvent) => {
-            console.log("Image/Video Chosen")
+            // console.log("Image/Video Chosen")
             // If the selected file content contains "date:image", we consider it as an image else a video.
             var isImage = e.target.result.includes("data:image");
-            console.log('Image ' + isImage);
+            // console.log('Image ' + isImage);
             this.chatService.sendImageOrVideoMessage(event.target.files[0], isImage);
         };
         reader.readAsDataURL(event.target.files[0]);
-        console.log("File type " + event.target.files[0].docType)
+        // console.log("File type " + event.target.files[0].docType)
     }
 
     async deleteMessage(message: Message) {
         //message =
         await this.chatService.deleteMessage(message);
-        console.log("Delete ===")
+        // console.log("Delete ===")
     }
 
 }

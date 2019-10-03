@@ -62,7 +62,8 @@
                         </svg>
                         {{chatMessage.message}}</span><br />
                     <!-- Time stamp of the message sent by other users -->
-                    <span class="font-10 mb0 chat-date">{{getTimeStampString(chatMessage.date)}}</span>
+                    <span class="font-10 mb0 chat-date"
+                        *ngIf="!chatMessage.isDeleted">{{getTimeStampString(chatMessage.date)}}</span>
                 </div>
 
                 <div class="right-side-view context-right pad10" *ngIf="chatMessage.isSender">
@@ -105,7 +106,8 @@
 
                     <br />
                     <!-- Time stamp of the message sent by the admin user -->
-                    <span class="font-10 mb0 chat-date">{{getTimeStampString(chatMessage.date)}}</span>
+                    <span class="font-10 mb0 chat-date"
+                        *ngIf="!chatMessage.isDeleted">{{getTimeStampString(chatMessage.date)}}</span>
                 </div>
             </div>
         </div>
