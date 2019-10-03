@@ -245,7 +245,7 @@
                                                 <!--<p-multiSelect [options]="locations" [(ngModel)]="selectedCities1"></p-multiSelect>-->
                                                 <!-- </li>
                                                     <li> -->
-                                                <div class=" datepicker-component col-md-4">
+                                                <div class=" datepicker-component col-md-6">
                                                     <div class="label-datepicker font-13 col-md-4 plr0 mtb0 ptb7"
                                                         style="text-align: right;">
                                                         Class/Team</div>
@@ -355,6 +355,139 @@
                         <div class="row mtb15">
                             <div class="col-md-6 pr0">
                                 <div class="row mlr0 brdr-rds-10 bg-fff">
+                                    <div class="col-md-12 primaryBg brdr-rds-top-10 ptb12 font-16 clr-fff">
+                                        User Pending Approval <span
+                                            mdTooltip="Suggestion; Approve after the user has confirmed in person, so you know it’s a real account sign up. "
+                                            [mdTooltipPosition]="'right'">
+                                            <i class="fa fa-info-circle blink"></i></span>
+                                        <!-- <span class="pull-right font-13 cursorPt">View more</span> -->
+                                        <span class="pull-right font-13 cursorPt" (click)="viewMore('Staff', 0)">
+                                            View more Staff </span>
+                                        <span class="pull-right font-13 setBar-bfore plr10"></span>
+                                        <span class="pull-right font-13 cursorPt" (click)="viewMore('athelete', 0)">
+                                            View more Athletes </span>
+                                        <!-- <div (mouseover)="changeText=true" (mouseout)="changeText=false" >
+                                            <span class="pull-right font-13 cursorPt">View more</span>
+                                            <div>
+                                                <span class="pull-right font-13 cursorPt">Hide</span>
+                                            </div>
+                                            <div>
+                                                <span class="pull-right font-13 cursorPt">Show</span>
+                                            </div>
+                                          </div> -->
+                                    </div>
+                                    <div *ngIf="pendingApprovalListLoading" class="col-md-12">
+                                        <div class="rightloader-position-dashboard rightloader"></div>
+                                    </div>
+                                    <div *ngIf="!pendingApprovalListLoading && data_dashboard.pendingApproval.length == 0"
+                                        class="col-md-12">
+                                        <div class="rightloader-position-dashboard centerText font-18">No Pending
+                                            Approvals
+                                        </div>
+                                    </div>
+                                    <div *ngIf="!pendingApprovalListLoading && data_dashboard.pendingApproval.length > 0"
+                                        class="col-md-12 brdr-rds-btm-10 brdr-black-1 dashboard-height">
+
+                                        <div class="row">
+                                            <div class="col-md-12 pad10 brdr-btm-black-1 brdr-0-lastChild"
+                                                *ngFor="let list of data_dashboard.pendingApproval">
+                                                <div class="dis-table width100">
+                                                    <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center "
+                                                        *ngIf="list.profilePicId">
+                                                        <img class="userImg" [src]="getImageUrl(list.profilePicId)"
+                                                            onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'">
+                                                    </div>
+                                                    <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg"
+                                                        *ngIf="!list.profilePicId">
+                                                        <span
+                                                            class="lineH-4 text-trans-upper clr-fff">{{list.firstName | substringText : 0 : 1}}
+                                                            {{list.lastName | substringText : 0 : 1}}</span>
+                                                    </div>
+
+                                                    <div class="dis-table-cell vAlign-middle pl10 font-13">
+                                                        <p class="clr-blck-opcty087 font-13 mtb0"><a
+                                                                class="blue-link pr5"
+                                                                (click)="userPendingRequest(list)">{{list.firstName}}
+                                                                {{list.lastName}} </a> </p>
+                                                        <p class="clr-00-Opcty4 font-13 mtb0">{{getScope(list)}}
+                                                        </p>
+                                                    </div>
+                                                    <div class="dis-table-cell pull-right">
+                                                        <p class="clr-00-Opcty4 font-13 mtb0">
+                                                            {{list.updatedAt | date:'dd/MM/yyyy, hh:mm a'}}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="row mlr0 brdr-rds-10 bg-fff">
+                                    <div class="col-md-12 cursorPt primaryBg brdr-rds-top-10 ptb12 font-16 clr-fff">
+                                        Pending Dual Account Approval
+                                        <span class="pull-right font-13 cursorPt" (click)="viewMore('Staff', 6)">
+                                            View more Staff </span>
+                                        <span class="pull-right font-13 setBar-bfore plr10"></span>
+                                        <span class="pull-right font-13 cursorPt" (click)="viewMore('athelete', 9)">
+                                            View more Athletes </span>
+                                    </div>
+                                    <div *ngIf="dualAccountApprovalListLoading" class="col-md-12">
+                                        <div class="rightloader-position-dashboard rightloader"></div>
+                                    </div>
+                                    <div *ngIf="!dualAccountApprovalListLoading && data_dashboard.pendingDualAccountApproval.length == 0"
+                                        class="col-md-12">
+                                        <div class="rightloader-position-dashboard centerText font-18">No Pending Dual
+                                            Account Approvals
+                                        </div>
+                                    </div>
+                                    <div *ngIf="!dualAccountApprovalListLoading && data_dashboard.pendingDualAccountApproval.length > 0"
+                                        class="col-md-12 brdr-rds-btm-10 brdr-black-1 dashboard-height">
+                                        <div class="row">
+                                            <div class="col-md-12 pad10 brdr-btm-black-1 brdr-0-lastChild"
+                                                *ngFor="let list of data_dashboard.pendingDualAccountApproval; let setindex = index">
+                                                <div class="dis-table width100">
+                                                    <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center "
+                                                        *ngIf="list.profilePicId">
+                                                        <img class="userImg" [src]="getImageUrl(list.profilePicId)"
+                                                            onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'">
+                                                    </div>
+                                                    <div class="dis-table-cell width50px">
+                                                        <div class="vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg"
+                                                            *ngIf="!list.profilePicId">
+                                                            <span
+                                                                class="lineH-4 text-trans-upper clr-fff">{{list.user[0].firstName | substringText : 0 : 1}}
+                                                                {{list.user[0].lastName | substringText : 0 : 1}}</span>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="dis-table-cell vAlign-middle pl10 font-13">
+                                                        <p class="clr-blck-opcty087 font-13 mtb0"><a
+                                                                class="blue-link pr5"
+                                                                (click)="userDualAccountPendingRequest(list)">{{list.user[0].firstName}}
+                                                                {{list.user[0].lastName}} </a> </p>
+                                                        <p class="clr-00-Opcty4 font-13 mtb0">{{getScope(list)}}
+                                                        </p>
+                                                        <p class="clr-00-Opcty4 font-13 mtb0">Requested to add as
+                                                            {{getScope(list.requestedScope)}}
+                                                        </p>
+                                                    </div>
+                                                    <div class="dis-table-cell pull-right">
+                                                        <p class="clr-00-Opcty4 font-13 mtb0">
+                                                            {{list.updatedAt | date:'dd/MM/yyyy, hh:mm a'}}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!--3rd row -->
+                        <div class="row mtb15">
+
+                            <div class="col-md-6 pr0">
+                                <div class="row mlr0 brdr-rds-10 bg-fff">
                                     <div class="col-md-12 cursorPt primaryBg brdr-rds-top-10 ptb12 font-16 clr-fff"
                                         (click)="viewMore('Staff', '5')">
                                         Staff Leave Request
@@ -405,133 +538,6 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-6">
-                                <div class="row mlr0 brdr-rds-10 bg-fff">
-                                    <div class="col-md-12 primaryBg brdr-rds-top-10 ptb12 font-16 clr-fff">
-                                        User Pending Approval <span
-                                            mdTooltip="Suggestion; Approve after the user has confirmed in person, so you know it’s a real account sign up. "
-                                            [mdTooltipPosition]="'right'">
-                                            <i class="fa fa-info-circle blink"></i></span>
-                                        <!-- <span class="pull-right font-13 cursorPt">View more</span> -->
-                                        <span class="pull-right font-13 cursorPt" (click)="viewMore('Staff', null)">
-                                            View more Staff </span>
-                                        <span class="pull-right font-13 setBar-bfore plr10"></span>
-                                        <span class="pull-right font-13 cursorPt" (click)="viewMore('athelete', null)">
-                                            View more Athletes </span>
-                                        <!-- <div (mouseover)="changeText=true" (mouseout)="changeText=false" >
-                                            <span class="pull-right font-13 cursorPt">View more</span>
-                                            <div>
-                                                <span class="pull-right font-13 cursorPt">Hide</span>
-                                            </div>
-                                            <div>
-                                                <span class="pull-right font-13 cursorPt">Show</span>
-                                            </div>
-                                          </div> -->
-                                    </div>
-                                    <div *ngIf="pendingApprovalListLoading" class="col-md-12">
-                                        <div class="rightloader-position-dashboard rightloader"></div>
-                                    </div>
-                                    <div *ngIf="!pendingApprovalListLoading && data_dashboard.pendingApproval.length == 0"
-                                        class="col-md-12">
-                                        <div class="rightloader-position-dashboard centerText font-18">No Pending
-                                            Approvals
-                                        </div>
-                                    </div>
-                                    <div *ngIf="!pendingApprovalListLoading && data_dashboard.pendingApproval.length > 0"
-                                        class="col-md-12 brdr-rds-btm-10 brdr-black-1 dashboard-height">
-
-                                        <div class="row">
-                                            <!-- <div class="col-md-12 brdr-btm-black-1">
-                                                <ul class="li-inline ptb15-21px plr0 mtb0">
-                                                    <li>
-                                                        <span class="label-datepicker pr15 dis-inline font-13">Show</span>
-                                                        <select class="form-control-duplicate dis-inline">
-                                                            <option>All</option>
-                                                            <option>Athlete</option>
-                                                            <option>Staff</option>
-                                                        </select>
-                                                    </li>
-                                                </ul>
-                                            </div> -->
-                                            <div class="col-md-12 pad10 brdr-btm-black-1 brdr-0-lastChild"
-                                                *ngFor="let list of data_dashboard.pendingApproval">
-                                                <div class="dis-table width100">
-                                                    <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center "
-                                                        *ngIf="list.profilePicId">
-                                                        <img class="userImg" [src]="getImageUrl(list.profilePicId)"
-                                                            onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'">
-                                                    </div>
-                                                    <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg"
-                                                        *ngIf="!list.profilePicId">
-                                                        <span
-                                                            class="lineH-4 text-trans-upper clr-fff">{{list.firstName | substringText : 0 : 1}}
-                                                            {{list.lastName | substringText : 0 : 1}}</span>
-                                                    </div>
-
-                                                    <div class="dis-table-cell vAlign-middle pl10 font-13">
-                                                        <p class="clr-blck-opcty087 font-13 mtb0"><a
-                                                                class="blue-link pr5"
-                                                                (click)="userPendingRequest(list)">{{list.firstName}}
-                                                                {{list.lastName}} </a> </p>
-                                                        <p class="clr-00-Opcty4 font-13 mtb0">{{getScope(list)}}
-                                                        </p>
-                                                    </div>
-                                                    <div class="dis-table-cell pull-right">
-                                                        <p class="clr-00-Opcty4 font-13 mtb0">
-                                                            {{list.updatedAt | date:'dd/MM/yyyy, hh:mm a'}}</p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!--3rd row -->
-                        <div class="row mtb15">
-                            <div class="col-md-6 pr0">
-                                <div class="row mlr0 brdr-rds-10 bg-fff">
-                                    <div class="col-md-12 primaryBg brdr-rds-top-10 ptb12 font-16 clr-fff">
-                                        Upcoming Events
-                                    </div>
-                                    <div *ngIf="upcomingEventListLoading" class="col-md-12">
-                                        <div class="rightloader-position-dashboard rightloader"></div>
-                                    </div>
-                                    <div *ngIf="!upcomingEventListLoading && data_dashboard.events.length == 0"
-                                        class="col-md-12">
-                                        <div class="rightloader-position-dashboard centerText font-18">No Upcoming
-                                            Events
-                                        </div>
-                                    </div>
-                                    <div *ngIf="!upcomingEventListLoading && data_dashboard.events.length > 0"
-                                        class="col-md-12 events">
-
-                                        <div class="row brdr-black-1  pt10" *ngFor="let item of data_dashboard.events">
-                                            <div class="col-md-12 " style="min-height: 55px;">
-                                                <div class="dis-table-cell pos-rel top-10 width50px">
-                                                    <img class="eventIcon"
-                                                        src="../../assets/cheerTribeImages/eventIcon.png">
-                                                </div>
-                                                <div class="dis-table-cell vAlign-top font-13">
-                                                    <p class="clr-blck-opcty087 font-13 mtb0"> <a class="blue-link pr5"
-                                                            (click)="upComingEvent(item.data)">{{item.name}}</a>
-                                                    </p>
-                                                    <p class="clr-00-Opcty4 font-13 mtb5" *ngIf="item.address">
-                                                        {{item.address}}</p>
-                                                    <p class="clr-00-Opcty4 font-13 mtb5">{{item.locations}}</p>
-                                                    <p class="clr-00-Opcty4 font-13 mtb5"
-                                                        *ngFor="let date of item.dates">{{date}}</p>
-                                                    <p class="tags">
-                                                        <span class="tagText"
-                                                            *ngFor="let team of item.teams">{{team}}</span>
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
                             <div class="col-md-6">
                                 <div class="row mlr0 brdr-rds-10 bg-fff">
                                     <div class="col-md-12 primaryBg brdr-rds-top-10 ptb12 font-16 clr-fff">
@@ -597,12 +603,56 @@
 
                         <!-- 4th row -->
                         <div class="row mtb15">
+
                             <div class="col-md-6 pr0">
                                 <div class="row mlr0 brdr-rds-10 bg-fff">
-                                    <div class="col-md-12 cursorPt primaryBg brdr-rds-top-10 ptb12 font-16 clr-fff"
-                                        (click)="viewMore('athelete', '5')">
+                                    <div class="col-md-12 primaryBg brdr-rds-top-10 ptb12 font-16 clr-fff">
+                                        Upcoming Events
+                                    </div>
+                                    <div *ngIf="upcomingEventListLoading" class="col-md-12">
+                                        <div class="rightloader-position-dashboard rightloader"></div>
+                                    </div>
+                                    <div *ngIf="!upcomingEventListLoading && data_dashboard.events.length == 0"
+                                        class="col-md-12">
+                                        <div class="rightloader-position-dashboard centerText font-18">No Upcoming
+                                            Events
+                                        </div>
+                                    </div>
+                                    <div *ngIf="!upcomingEventListLoading && data_dashboard.events.length > 0"
+                                        class="col-md-12 events">
+
+                                        <div class="row brdr-black-1  pt10" *ngFor="let item of data_dashboard.events">
+                                            <div class="col-md-12 " style="min-height: 55px;">
+                                                <div class="dis-table-cell pos-rel top-10 width50px">
+                                                    <img class="eventIcon"
+                                                        src="../../assets/cheerTribeImages/eventIcon.png">
+                                                </div>
+                                                <div class="dis-table-cell vAlign-top font-13">
+                                                    <p class="clr-blck-opcty087 font-13 mtb0"> <a class="blue-link pr5"
+                                                            (click)="upComingEvent(item.data)">{{item.name}}</a>
+                                                    </p>
+                                                    <p class="clr-00-Opcty4 font-13 mtb5" *ngIf="item.address">
+                                                        {{item.address}}</p>
+                                                    <p class="clr-00-Opcty4 font-13 mtb5">{{item.locations}}</p>
+                                                    <p class="clr-00-Opcty4 font-13 mtb5"
+                                                        *ngFor="let date of item.dates">{{date}}</p>
+                                                    <p class="tags">
+                                                        <span class="tagText"
+                                                            *ngFor="let team of item.teams">{{team}}</span>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="row mlr0 brdr-rds-10 bg-fff">
+                                    <div class="col-md-12 cursorPt primaryBg brdr-rds-top-10 ptb12 font-16 clr-fff">
                                         Casual Class Booking List
-                                        <span class="pull-right font-13 cursorPt">View more</span>
+                                        <span class="pull-right font-13 cursorPt"
+                                            (click)="viewMore('athelete', '5')">View more</span>
                                     </div>
                                     <div *ngIf="casualClassBookingListLoading" class="col-md-12">
                                         <div class="rightloader-position-dashboard rightloader"></div>
@@ -666,52 +716,10 @@
                             </div>
 
 
+
                         </div>
 
-                        <!-- <div class="row mtb15">
-                            <div class="col-md-12 pr0">
-                                <div class="row mlr0 brdr-rds-10 bg-fff">
-                                    <div class="col-md-12 primaryBg brdr-rds-top-10 ptb12 font-16 clr-fff">
-                                        Casual Class Bookings
-                                    </div>
-                                    <div *ngIf="upcomingEventListLoading" class="col-md-12">
-                                        <div class="rightloader-position-dashboard rightloader"></div>
-                                    </div>
-                                    <div *ngIf="!upcomingEventListLoading && data_dashboard.events.length == 0"
-                                        class="col-md-12">
-                                        <div class="rightloader-position-dashboard centerText font-18">No Casual Class
-                                            Bookings
-                                        </div>
-                                    </div>
-                                    <div *ngIf="!upcomingEventListLoading && data_dashboard.events.length > 0"
-                                        class="col-md-12 events">
 
-                                        <div class="row brdr-black-1  pt10" *ngFor="let item of data_dashboard.events">
-                                            <div class="col-md-12 " style="min-height: 55px;">
-                                                <div class="dis-table-cell pos-rel top-10 width50px">
-                                                    <img class="eventIcon"
-                                                        src="../../assets/cheerTribeImages/eventIcon.png">
-                                                </div>
-                                                <div class="dis-table-cell vAlign-top font-13">
-                                                    <p class="clr-blck-opcty087 font-13 mtb0"> <a class="blue-link pr5"
-                                                            (click)="upComingEvent(item.data)">{{item.name}}</a>
-                                                    </p>
-                                                    <p class="clr-00-Opcty4 font-13 mtb5" *ngIf="item.address">
-                                                        {{item.address}}</p>
-                                                    <p class="clr-00-Opcty4 font-13 mtb5">{{item.locations}}</p>
-                                                    <p class="clr-00-Opcty4 font-13 mtb5"
-                                                        *ngFor="let date of item.dates">{{date}}</p>
-                                                    <p class="tags">
-                                                        <span class="tagText"
-                                                            *ngFor="let team of item.teams">{{team}}</span>
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div> -->
                     </div>
                 </div>
                 <!-- feed section -->
