@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, OnDestroy } from "@angular/core";
+import { Component, OnInit, Input, OnDestroy, AfterViewChecked, ViewChild, ElementRef } from "@angular/core";
 import { Subscription } from 'rxjs/Subscription';
 import * as moment from 'moment';
 import * as $ from 'jquery';
@@ -13,8 +13,8 @@ import { FileReaderEvent } from "../../interface/fileReader.interface";
     styleUrls: ['./chatApp.scss']
 })
 
-export class ChatApp implements OnInit, OnDestroy {
-
+export class ChatApp implements OnInit, OnDestroy, AfterViewChecked {
+    @ViewChild('scrollMe') private myScrollContainer: ElementRef;
     chatMessages: Message[];
     messageText: string = "";
     showIcon: boolean = true;
@@ -28,6 +28,7 @@ export class ChatApp implements OnInit, OnDestroy {
     online: boolean = false;
     chatImageTypes = ["jpg", "gif", "bmp", "png", "jpeg", "mp4", "avi", "m4v", "mov", "flv"];
     chatImageSizes: any = [10, 20];
+    shouldScrollToBottom: boolean = false;
 
     constructor(public chatRefreshService: ChatRefreshService, public chatService: ChatService) { }
 
@@ -46,6 +47,20 @@ export class ChatApp implements OnInit, OnDestroy {
         }
     }
 
+    ngAfterViewChecked() {
+
+        if (this.shouldScrollToBottom) {
+            this.shouldScrollToBottom = false;
+            this.scrollToBottom();
+        }
+    }
+
+    scrollToBottom(): void {
+        try {
+            this.myScrollContainer.nativeElement.scrollTop = this.myScrollContainer.nativeElement.scrollHeight;
+        } catch (err) { }
+    }
+
     ngOnInit() {
         this.chatMessages = []
         this.messageText = "";
@@ -57,12 +72,14 @@ export class ChatApp implements OnInit, OnDestroy {
             this.showChat = true;
             // Getting already stored messages of the current selected team
             this.chatMessages = await this.chatService.getStoredMessages(team);
+            this.shouldScrollToBottom = true
             if (this.messageSubscription) {
                 this.messageSubscription.unsubscribe();
             }
             // Subscription for receiving future incoming messages
             this.messageSubscription = this.chatService.getMessage().subscribe(message => {
                 this.chatMessages.push(message);
+                this.shouldScrollToBottom = true;
             })
 
             //Subscription for refreshing chat on receiving new presence
@@ -99,6 +116,7 @@ export class ChatApp implements OnInit, OnDestroy {
     sendMessage() {
         if (this.messageText.trim().length != 0) {
             this.chatMessages.push(this.chatService.sendMessage(this.messageText))
+            this.shouldScrollToBottom = true;
         }
         this.messageText = "";
     }

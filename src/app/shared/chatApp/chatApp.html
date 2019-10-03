@@ -19,7 +19,7 @@
         </div>
 
         <!-- Chat Content -->
-        <div class="chat-body chat-body-height-300" #scrollMe [scrollTop]="scrollMe.scrollHeight">
+        <div class="chat-body chat-body-height-300" #scrollMe>
 
             <div *ngFor="let chatMessage of chatMessages; let i = index;" class="row mar0px pad-5px-10px">
                 <div class="left-side-view  context-left pad10" *ngIf="!chatMessage.isSender">
