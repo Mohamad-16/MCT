@@ -225,11 +225,14 @@ export class StaffComponent {
                     }
                     var scopes = Array.isArray(data[i].scopes) ? data[i].scopes : data[i].user ? (data[i].user[0].scopes ? data[i].user[0].scopes : []) : []
 
-                    if (scopes.includes("COACH")) {
-                        data[i]['type'] = "Staff"
+                    if (scopes.includes("ATHLET") && scopes.includes("COACH")) {
+                        data[i]['type'] = "Staff / Athlete"
                     }
                     else if (scopes.includes("ATHLET")) {
                         data[i]['type'] = "Athlete"
+                    }
+                    else if (scopes.includes("COACH")) {
+                        data[i]['type'] = "Staff"
                     }
                     else {
                         data[i]['type'] = "Receptionist"

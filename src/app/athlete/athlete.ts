@@ -166,6 +166,11 @@ export class AthleteComponent {
                 label: 'AASCF Membership Form',
                 key: 'filledAthleteMembershipForm',
                 dynamicClass: 'text-center'
+            },
+            {
+                label: 'Type',
+                key: 'type',
+                dynamicClass: 'text-center'
             }
         ];
         this.filterQuery = {
@@ -264,6 +269,24 @@ export class AthleteComponent {
                     if (Array.isArray(data[i].emergencyContact) && data[i].emergencyContact.length > 0) {
                         data[i]['emgContact'] = data[i].emergencyContact[0].phone
                     }
+
+                    if ([0, 1, 2, 3, 4, 9].includes(this.selectedTabIndx)) {
+                        var scopes = Array.isArray(data[i].scopes) ? data[i].scopes : data[i].user ? (data[i].user[0].scopes ? data[i].user[0].scopes : []) : []
+
+                        if (scopes.includes("ATHLET") && scopes.includes("COACH")) {
+                            data[i]['type'] = "Athlete / Staff"
+                        }
+                        else if (data[i].isChild) {
+                            data[i]['type'] = "Child Athlete"
+                        }
+                        else if (scopes.includes("COACH")) {
+                            data[i]['type'] = "Staff"
+                        }
+                        else {
+                            data[i]['type'] = "Athlete"
+                        }
+                    }
+
                     if (this.selectedTabIndx == 5) {
                         let user = data[i].userId[0]
                         let event = data[i].event[0]
@@ -512,6 +535,11 @@ export class AthleteComponent {
                 {
                     label: 'AASCF Membership Form',
                     key: 'filledAthleteMembershipForm',
+                    dynamicClass: 'text-center'
+                },
+                {
+                    label: 'Type',
+                    key: 'type',
                     dynamicClass: 'text-center'
                 }
             ];

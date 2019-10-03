@@ -29,6 +29,7 @@ import { Observable } from 'rxjs';
 import { Http } from '@angular/http'
 import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'angular2-lightbox';
 import 'rxjs/Rx';
+import { listLocales } from 'ngx-bootstrap';
 interface city {
     name: string,
     city: string
@@ -44,9 +45,7 @@ export class DashboardComponent {
     appChartLoading = true;
     ageChartLoading = true;
     locationChartLoading = true;
-    staffLeaveListLoading: boolean;
-    pendingApprovalListLoading: boolean;
-    upcomingEventListLoading: boolean;
+
     feedEmpty = false;
     pollEmpty = false;
     rootUrl: string = environment.apiHost;
@@ -107,6 +106,7 @@ export class DashboardComponent {
         userName: '',
         leaveReq: [],
         pendingApproval: [],
+        pendingDualAccountApproval: [],
         events: [],
         deactiveReq: [],
         casualClassBookings: []
@@ -171,6 +171,10 @@ export class DashboardComponent {
     locationChartisEmpty: boolean;
     deactivateListLoading: boolean;
     casualClassBookingListLoading: boolean;
+    staffLeaveListLoading: boolean;
+    pendingApprovalListLoading: boolean;
+    upcomingEventListLoading: boolean;
+    dualAccountApprovalListLoading: boolean;
     progressText: string = "";
     showProgressText: boolean = false;
 
@@ -540,6 +544,40 @@ export class DashboardComponent {
             }
         }
 
+        let dualAccountPendingRequest = {
+            "sort": [
+                "+firstName",
+                "+createdAt"
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 50,
+                "index": 0
+            },
+            "filters": {
+                "type": "BOTH",
+                "valueFilters": [
+                    {
+                        "key": "isApproved",
+                        "value": false
+                    },
+                    {
+                        "key": "isRejected",
+                        "value": false
+                    },
+                    {
+                        "key": "user.isActive",
+                        "value": true
+                    },
+                    {
+                        "key": "isRequestActive",
+                        "value": true
+                    }
+                ],
+                "rangeFilter": []
+            }
+        }
+
 
 
         let deactivationRequest = {
@@ -583,6 +621,21 @@ export class DashboardComponent {
                 this.pendingApprovalListLoading = false;
             }
         )
+
+        this.dualAccountApprovalListLoading = true;
+        this.SettingService.getScopeChangeRequests(dualAccountPendingRequest).subscribe(
+            data => {
+                this.data_dashboard.pendingDualAccountApproval = data.result.data;
+                this.dualAccountApprovalListLoading = false;
+            },
+            err => {
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror);
+                this.dualAccountApprovalListLoading = false;
+            }
+        )
+
+
         this.deactivateListLoading = true
         this.SettingService.getAtheletList(deactivationRequest).subscribe(
             data => {
@@ -906,9 +959,10 @@ export class DashboardComponent {
     viewMore(type, idx) {
         console.log('type,idx', type, idx);
 
-        if (idx) {
+        if (!_.isNull(idx) && !_.isUndefined(idx)) {
             localStorage.setItem(type + 'TabIdx', idx);
         }
+
         this.router.navigate((['/' + type]));
     }
 
@@ -1587,6 +1641,19 @@ export class DashboardComponent {
 
     }
 
+    userDualAccountPendingRequest(objValue): void {
+        console.log('obj', objValue);
+        if (objValue.requestedScope == 'ATHLET') {
+            let url = 'addAsAthlete/' + objValue._id + '/pending'
+            this.router.navigate([url]);
+        }
+        else {
+            let url = 'addAsCoach/' + objValue._id + '/pending'
+            this.router.navigate(([url]));
+        }
+
+    }
+
     gotoToUserDeactivation(user): void {
         console.log('obj', user);
         if (user.scopes.includes('COACH')) {
@@ -1621,14 +1688,31 @@ export class DashboardComponent {
         this.router.navigate(['eventDetail/' + objValue._id]);
     }
 
-    getScope(user) {
-        if (user) {
-            if (user.scopes[0].toLowerCase() == "COACH".toLowerCase()) {
+    getScope(row) {
+        if (row && row.scopes) {
+            if (row.scopes.includes('COACH') && row.scopes.includes('ATHLET')) {
+                return "COACH / ATHLETE"
+            }
+            else if (row.scopes.includes('COACH')) {
                 return "COACH"
             }
-            else if (user.scopes[0].toLowerCase() == "ATHLET".toLowerCase()) {
+            else if (row.scopes.includes('ATHLET')) {
                 return "ATHLETE"
             }
+        }
+        else if (_.isArray(row.user) && !_.isEmpty(row.user)) {
+            if (row.user[0].scopes.includes('COACH') && row.user[0].scopes.includes('ATHLET')) {
+                return "COACH / ATHLETE"
+            }
+            else if (row.user[0].scopes.includes('COACH')) {
+                return "COACH"
+            }
+            else if (row.user[0].scopes.includes('ATHLET')) {
+                return "ATHLETE"
+            }
+        }
+        else if (_.isString(row)) {
+            return row == 'COACH' ? 'COACH' : 'ATHLETE'
         }
         return ""
     }
