@@ -386,6 +386,9 @@ export class ChatService {
         this.transferReceivedMessage(message);
       }
     }
+    else if (senderJid == CommonService.getUserJid(this.currentUserID) && this.currentlyViewingTeam !== null && room === CommonService.getTeamJid(this.currentlyViewingTeam._id)) {
+      this.refreshChat.next();
+    }
   }
 
   sendMessage(_message: string, imageOrVideoFileKey: string = ""): Message {
