@@ -76,6 +76,10 @@ export class ChatApp implements OnInit, OnDestroy, AfterViewChecked {
             if (this.messageSubscription) {
                 this.messageSubscription.unsubscribe();
             }
+            if (this.chatRefreshSubscription) {
+                this.chatRefreshSubscription.unsubscribe();
+            }
+
             // Subscription for receiving future incoming messages
             this.messageSubscription = this.chatService.getMessage().subscribe(message => {
                 this.chatMessages.push(message);

@@ -40,8 +40,8 @@ export class ChatService {
   // Gets the stored messages of a particular team
   getStoredMessages(team: any): Promise<Message[]> {
     // console.log("Get Chat Messages")
+    this.currentlyViewingTeam = team;
     return new Promise(async (resolve, reject) => {
-      this.currentlyViewingTeam = team;
       let deletedMessage = await this.getDeletedMessageIds(team._id)
       resolve(this.allMessages
         .filter(message => message.teamJID == CommonService.getTeamJid(team._id))
