@@ -463,14 +463,14 @@ export class ChatService {
         this.deleteChatMessage(this.currentlyViewingTeam._id, message.id).subscribe(
           data => {
             if (data.statusCode == 201) {
-
+              console.log("Team ID : ", this.currentlyViewingTeam._id)
               // Send Presence to All other users indicating that a message has been been in this group
               this.connection.send(
                 $pres({
                   // The JID of the chat room to join and nick name
                   to: CommonService.getTeamJid(this.currentlyViewingTeam._id) + "/Admin",
 
-                }).c('extension', { type: 'message_deleted' }));
+                }).c('extension', { type: 'message_deleted', messageId: message.id }));
 
               resolve(message);
               //resolve(this.makeMessageAsDeleted(message));
