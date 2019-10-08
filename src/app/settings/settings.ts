@@ -784,8 +784,9 @@ export class SettingComponent {
         }
     }
     errFunc(err) {
+
         let showerror = JSON.parse(err._body);
-        this.ErrorshowService.showRespMesg(showerror);
+        this.ErrorshowService.Showerror(showerror);
     }
     /*
      Select the tab in location(in:0), Documents(in:1), Music(in:2), ClubInfo(in:3) in table view

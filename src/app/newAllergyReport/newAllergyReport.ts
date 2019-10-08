@@ -1,17 +1,13 @@
-import { Component, ViewChild } from '@angular/core';
-import { Router, ActivatedRoute } from '@angular/router';
+import { Component } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { MapService } from '../services/errMapServices/errMapService';
-import { MESSAGES } from "../services/messages/messages.services";
-import { REGEX } from "../services/regx.service";
 import { Location } from '@angular/common';
-import { Ng2AutoCompleteModule } from 'ng2-auto-complete';
-import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
+import { DomSanitizer } from "@angular/platform-browser";
 import { SettingService } from '../services/settingService';
 import { ErrorshowService } from '../services/error_show.service';
 import * as moment from 'moment';
 import { CalenderService } from '../services/calenderService';
 import { FileReaderEvent } from 'app/interface/fileReader.interface';
-import { async } from '@angular/core/testing';
 
 
 @Component({
@@ -47,7 +43,7 @@ export class NewAllergyReport {
     hasDeletedAttachments: boolean;
 
 
-    constructor(private CalenderService: CalenderService, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private _sanitizer: DomSanitizer, private router: Router, private route: ActivatedRoute, private _location: Location) {
+    constructor(private CalenderService: CalenderService, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private _sanitizer: DomSanitizer, private route: ActivatedRoute, private _location: Location) {
         this.getAthletList();
         this.errorMap = new MapService()
         this.allergyDate = new Date()
@@ -140,7 +136,7 @@ export class NewAllergyReport {
             }
         };
 
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve) => {
             try {
                 this.SettingService.getAllergiesList(reqObj).subscribe(res => {
                     if (res && res.result && res.result.data) {
