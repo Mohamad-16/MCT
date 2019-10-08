@@ -377,8 +377,13 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row mlr0 ptb20 brdr-btm-ccc-1">
+                    <div class="row mlr0 ptb20 brdr-btm-ccc-1" *ngIf="athleteDetail.allertReportId">
                         <div class="col-md-12 plr0">
+                            <p class="link-viewProfile cursorPt mlr15" (click)="editAllergy()"
+                                *ngIf="athleteDetail.isRegisterd && athleteDetail.allertReportId">Edit Allergies
+                                /
+                                Conditions / Past Injuries
+                            </p>
                             <div class="col-md-6">
                                 <div class="row mt20 mb20 brdr-right-ccc-1">
                                     <label class="clr-000 mb15 pl15">Allergies / Conditions</label>
@@ -386,7 +391,7 @@
                                         <div class="col-md-12 plr0">
                                             <label class="mb15">Summary</label>
                                             <textarea class="form-control height-75"
-                                                [(ngModel)]="athleteDetail.allergySummary"></textarea>
+                                                [(ngModel)]="athleteDetail.allergySummary" disabled></textarea>
                                         </div>
                                     </div>
                                     <div class="col-md-12">
@@ -395,7 +400,7 @@
                                             <span class="text-danger"
                                                 *ngIf="errorMap.get('allergyDescError')!=null">{{errorMap.get('allergyDescError')}}</span>
                                             <textarea class="form-control height-200 ptrauto"
-                                                [(ngModel)]="athleteDetail.allergyDescription"></textarea>
+                                                [(ngModel)]="athleteDetail.allergyDescription" disabled></textarea>
                                         </div>
                                     </div>
                                     <div class="col-md-12"
@@ -443,7 +448,7 @@
                                         <div class="col-md-12 plr0">
                                             <label class="mb15">Summary</label>
                                             <textarea class="form-control height-75"
-                                                [(ngModel)]="athleteDetail.injurySummary"></textarea>
+                                                [(ngModel)]="athleteDetail.injurySummary" disabled></textarea>
                                         </div>
                                     </div>
                                     <div class="col-md-12">
@@ -452,7 +457,7 @@
                                             <span class="text-danger"
                                                 *ngIf="errorMap.get('injuryDescError')!=null">{{errorMap.get('injuryDescError')}}</span>
                                             <textarea class="form-control height-200 ptrauto"
-                                                [(ngModel)]="athleteDetail.injuryDescription"></textarea>
+                                                [(ngModel)]="athleteDetail.injuryDescription" disabled></textarea>
                                         </div>
                                     </div>
                                 </div>

@@ -200,8 +200,8 @@ export class SettingService {
         var respData = CommonService.authReq('web/api/user/allergy');
         return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
     }
-    updateAllergyReport(reqObj) {
-        var respData = CommonService.authReq('web/api/user/allergy');
+    updateAllergyReport(reqObj, allergyReportId) {
+        var respData = CommonService.authReq(`api/user/allergy/${allergyReportId}`);
         return this.http.put(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
     }
     getAthletList(reqObj) {

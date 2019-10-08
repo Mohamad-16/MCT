@@ -23,14 +23,14 @@
                         </li>
                     </ul>
                 </div> -->
-                <!-- <div class="col-md-6">
+                <div class="col-md-6">
                     <ul class="pull-right pr15 mb0">
                         <li class="dis-inline-blk pr15"><button
                                 class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3 border-ffffff"
                                 (click)="saveAllergy()">Save</button>
                         </li>
                     </ul>
-                </div> -->
+                </div>
 
             </div>
             <div class="row body-container bg-fff" id="printReport">
@@ -136,7 +136,7 @@
                             <div class="col-md-12">
                                 <div class="col-md-12 plr0">
                                     <label class="mb15">Summary</label>
-                                    <textarea class="form-control height-75"
+                                    <textarea class="form-control height-75 ptrauto"
                                         [(ngModel)]="data.allergySummary"></textarea>
                                 </div>
                             </div>
@@ -152,25 +152,34 @@
                             <div class="col-md-12" *ngIf="data.attachments.length > 0">
                                 <div class="col-md-12 plr0 pt10">
                                     <label class="mb15">Attachments</label>
+                                    <p class="link-viewProfile cursorPt" *ngIf="hasDeletedAttachments"
+                                        (click)="undoDeleteAttachments()">Undo Delete
+                                    </p>
                                     <div class="col-md-12 plr0">
-                                        <p>
-                                            <img [src]="getImageUrl(image.id)"
-                                                *ngFor="let image of data.attachments; let i = index"
+                                        <!-- <p> -->
+                                        <div class="dis-inline-blk pos-rel"
+                                            *ngFor="let image of data.attachments; let i = index"
+                                            [ngClass]="image.isDeleted ? '' : 'mar10'">
+                                            <span class="pos-absolute deleteIcon cursorPt miconcloseX"
+                                                style='z-index: 2' (click)="removeImage(image)"
+                                                *ngIf="!image.isDeleted"></span>
+                                            <img [src]="getImageUrl(image.id)" *ngIf="!image.isDeleted"
                                                 onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'"
-                                                class="profilePicture mar10" (click)='openImageViewer(i)'>
-                                            <!-- Temporarily commented till edit is implemented -->
-                                            <!-- <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="docTypes"
+                                                class="profilePicture" (click)='openImageViewer(i)'>
+                                        </div>
+                                        <div class="dis-inline-blk pos-rel mar10">
+                                            <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="docTypes"
                                                 [fileSizes]="fileSizes">
-                                                <img class="addIcon mar10"
-                                                    src="../../assets/cheerTribeImages/roundPlus.png">
-                                            </fileUpload1> -->
+                                                <img class="addIcon" src="../../assets/cheerTribeImages/roundPlus.png">
+                                            </fileUpload1>
+                                        </div>
 
-                                        </p>
+
+                                        <!-- </p> -->
                                     </div>
                                 </div>
                             </div>
-                            <!-- Temporarily commented till edit is implemented -->
-                            <!-- <div class="col-md-12" *ngIf="data.attachments.length == 0">
+                            <div class="col-md-12" *ngIf="data.attachments.length == 0">
                                 <div class="col-md-12 plr0 pt10">
                                     <label class="mb15">Attachments</label>
                                     <div class="col-md-12 plr0">
@@ -183,7 +192,7 @@
                                         </p>
                                     </div>
                                 </div>
-                            </div> -->
+                            </div>
                         </div>
                     </div>
                     <div class="col-md-6">
@@ -192,7 +201,7 @@
                             <div class="col-md-12">
                                 <div class="col-md-12 plr0">
                                     <label class="mb15">Summary</label>
-                                    <textarea class="form-control height-75"
+                                    <textarea class="form-control height-75 ptrauto"
                                         [(ngModel)]="data.injurySummary"></textarea>
                                 </div>
                             </div>

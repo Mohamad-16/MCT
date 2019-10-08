@@ -44,6 +44,7 @@ export class NewAllergyReport {
         "pics": []
     };
     attachments: any = []
+    hasDeletedAttachments: boolean;
 
 
     constructor(private CalenderService: CalenderService, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private _sanitizer: DomSanitizer, private router: Router, private route: ActivatedRoute, private _location: Location) {
@@ -223,7 +224,10 @@ export class NewAllergyReport {
         if (this.validateReport()) {
             this.listLoader = true
             for (var attachment of this.attachments) {
-                this.allergyData.pics.push(await this.uploadFile(attachment.fileData))
+
+                if (!attachment.isDeleted) {
+                    this.allergyData.pics.push(await this.uploadFile(attachment.fileData))
+                }
             }
 
             var requestObject = {
@@ -283,6 +287,19 @@ export class NewAllergyReport {
             //his.contractUploaded = true
         };
         reader.readAsDataURL(res.target.files[0]);
+    }
+
+    removeImage(image) {
+        image.isDeleted = true
+        this.hasDeletedAttachments = true
+    }
+
+    undoDeleteAttachments() {
+        this.attachments = this.attachments.map((attachment) => {
+            attachment.isDeleted = false;
+            return attachment
+        })
+        this.hasDeletedAttachments = false
     }
 
     uploadFile(file) {
