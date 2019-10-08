@@ -680,11 +680,9 @@ export class StaffComponent {
                 // }
                 cb(data.result);
             },
-            () => {
-                this.rows = [];
-                this.listLoader = false;
-                // let showerror = JSON.parse(err._body);
-                // this.ErrorshowService.Showerror(showerror); 
+            error => {
+                let showerror = JSON.parse(error._body);
+                this.ErrorshowService.Showerror(showerror);
             }
         )
         // const req = new XMLHttpRequest();

@@ -68,16 +68,21 @@ export class LoginComponent {
 
     rememberLoginFunc() {
         console.log('rememberLoginFunc');
-        var userObj = JSON.parse(localStorage.getItem('profile'));
-        console.log('userObj', userObj);
-        if (userObj && userObj.rememberLogin == 'yes') {
-            this.login = {
-                emailId: this.login.emailId,
-                pwd: this.login.pwd,
-                rememberLogin: true
-            };
-            this.loginFn();
+        let auth = localStorage.getItem('authorization');
+
+        if (auth) {
+            this.router.navigate(['/home']);
         }
+        // var userObj = JSON.parse(localStorage.getItem('profile'));
+        // console.log('userObj', userObj);
+        // if (userObj && userObj.rememberLogin == 'yes') {
+        //     this.login = {
+        //         emailId: this.login.emailId,
+        //         pwd: this.login.pwd,
+        //         rememberLogin: true
+        //     };
+        //     this.loginFn();
+        // }
     }
 
     generateUniqId() {
@@ -100,8 +105,8 @@ export class LoginComponent {
                 "password": this.login.pwd,
                 "device": {
                     "platform": "WEB",
-                    "deviceId": localStorage.getItem('pushToken')? localStorage.getItem('pushToken'): this.generateUniqId(),
-                    "pushToken": localStorage.getItem('pushToken')? localStorage.getItem('pushToken'): "UNKNOWN",
+                    "deviceId": localStorage.getItem('pushToken') ? localStorage.getItem('pushToken') : this.generateUniqId(),
+                    "pushToken": localStorage.getItem('pushToken') ? localStorage.getItem('pushToken') : "UNKNOWN",
                     "os": 'ubuntu',
                     "version": 'unknown',
                     "deviceName": 'unknown'
@@ -131,8 +136,12 @@ export class LoginComponent {
                 },
                 err => {
                     console.log('error', err._body);
+                    let errorResponse = JSON.parse(err._body)
+                    if (errorResponse.statusCode == 401) {
+                        errorResponse.error.message = "Your club has been deactivated. Please contact Admin for more details"
+                    }
                     this.loginLoder = false;
-                    this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                    this.ErrorshowService.showRespMesg(errorResponse);
                 },
             );
         }

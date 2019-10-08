@@ -378,7 +378,7 @@ export class AthleteComponent {
                             resolve([])
                         }
                     },
-                    () => {
+                    error => {
                         resolve([])
                     }
                 )
@@ -970,10 +970,9 @@ export class AthleteComponent {
             data => {
                 cb(data.result);
             },
-            () => {
-                this.rows = [];
-                let data = [];
-                cb(data);
+            error => {
+                let showerror = JSON.parse(error._body);
+                this.ErrorshowService.Showerror(showerror);
             }
         )
 

@@ -432,8 +432,8 @@
                             </div>
                         </div>
                         <!--*ngIf="param.type == 'Coach' || param.type == 'coach'"-->
-                        <div class="row mlr0 ptb20 brdr-btm-ccc-1">
-                            <div class="col-md-4">
+                        <div class="row mlr0 ptb20 brdr-btm-ccc-1" *ngIf="staffDetail.isDeactivaeReq">
+                            <!-- <div class="col-md-4">
 
                                 <div class="form-group">
                                     <label>Allergies / Illnesses</label>
@@ -447,7 +447,7 @@
                                     <textarea class="form-control height-90" [(ngModel)]="staffDetail.injuries"
                                         (change)="onChangeValue()"></textarea>
                                 </div>
-                            </div>
+                            </div> -->
                             <div class="col-md-4 deactivation" *ngIf="staffDetail.isDeactivaeReq">
                                 <div class="form-group">
                                     <label class="danger-clr">Deactivation reason</label>

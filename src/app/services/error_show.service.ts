@@ -32,18 +32,8 @@ export class ErrorshowService {
         public dialog: MdDialog) { }
 
     Showerror(errorObj) {
-        console.log('error mesage here', errorObj);
-        if (errorObj.statusCode == '400') {
-            this.toastr.error(errorObj.error.message, '');
-        } else if (errorObj.statusCode == '401') {
-            this.toastr.error(errorObj.error.message, '');
-            localStorage.clear();
-            this.router.navigate((['login']));
-        } else {
-            localStorage.clear();
-            this.toastr.error(errorObj.error, '');
-        }
 
+        this.showRespMesg(errorObj)
 
     }
 
@@ -75,7 +65,7 @@ export class ErrorshowService {
             amplitudeData['eventName'] = "ERROE_RES",
                 amplitudeData['eventProperties'] = data;
             localStorage.clear();
-            setTimeout(() => { this.state.go('appHome.home') });
+            this.router.navigate((['login']));
         } else {
             resObj["header"] = "Error"
             resObj["message"] = (data.error && data.error.message) ? data.error.message : data.statusMessage;

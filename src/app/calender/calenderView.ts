@@ -55,6 +55,9 @@ export class CalenderView {
                 });
             }, err => {
 
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror);
+
             })
         this.logAmplitudeEvent('ADMIN_CALENDER_VIEW');
     }
@@ -263,7 +266,10 @@ export class CalenderView {
                 });
             },
             err => {
-                this.onInit()
+
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror);
+
             }
         );
     }
