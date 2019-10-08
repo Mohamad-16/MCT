@@ -27,6 +27,7 @@ export class AllergyReport {
     docTypes: any = ['jpg', 'gif', 'bmp', 'png', 'jpeg'];
     fileSizes: any = [10, 20];
     listLoader: boolean = false
+    hasDeletedAttachments: boolean;
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, private CalenderService: CalenderService, private router: Router, private route: ActivatedRoute, private _location: Location, private SettingService: SettingService, private AthleteService: AthleteService, private ErrorshowService: ErrorshowService) {
         this.reqFilters = {
             "sort": [
@@ -34,7 +35,7 @@ export class AllergyReport {
             ],
             "pagination": {
                 "page": 0,
-                "limit": 10,
+                "limit": 0,
                 "index": 0
             },
             "filters": {
@@ -129,6 +130,7 @@ export class AllergyReport {
 
         let athleteData = allergyDetail.athleteId[0];
         this.data = {
+            id: allergyDetail._id,
             fname: athleteData.firstName,
             lname: athleteData.lastName,
             dob: new Date(athleteData.dob),
@@ -208,33 +210,64 @@ export class AllergyReport {
         }
     }
 
+    getAllergyAttachments() {
+        return this.data.attachments.filter((attachment) => {
+            return !attachment.isDeleted
+        })
+    }
+
+    removeImage(image) {
+        image.isDeleted = true
+        this.hasDeletedAttachments = true
+    }
+
+    undoDeleteAttachments() {
+        this.data.attachments = this.data.attachments.map((attachment) => {
+            attachment.isDeleted = false;
+            return attachment
+        })
+        this.hasDeletedAttachments = false
+    }
+
     async saveAllergy() {
 
 
         if (this.validateReport()) {
             this.listLoader = true
+
             var request = {
-                "athleteId": this.data.athleteId,
-                "allergySummary": this.data.allergySummary,
-                "allergyDescription": this.data.allergyDescription,
-                "injurySummary": this.data.injurySummary,
-                "injuryDescription": this.data.injuryDescription,
-                "pics": []
-            };
-            for (var attachment of this.data.attachments) {
-                if (!attachment.isUploaded) {
-                    request.pics.push(await this.uploadFile(attachment.fileData))
+                details: {
+                    illness: {
+                        summery: this.data.allergySummary,
+                        desc: this.data.allergyDescription,
+                        pics: []
+                    },
+                    injury: {
+                        summery: this.data.injurySummary,
+                        desc: this.data.injuryDescription,
+                        pics: []
+                    }
                 }
-                else {
-                    request.pics.push(attachment.id)
+            };
+
+            for (var attachment of this.data.attachments) {
+
+                if (!attachment.isDeleted) {
+                    if (!attachment.isUploaded) {
+                        request.details.illness.pics.push(await this.uploadFile(attachment.fileData))
+                    }
+                    else {
+                        request.details.illness.pics.push(attachment.id)
+                    }
                 }
             }
 
-            this.SettingService.updateAllergyReport(request).subscribe(
+            this.SettingService.updateAllergyReport(request, this.data.id).subscribe(
                 data => {
-                    this.ErrorshowService.showRespMesg(data);
-                    this.backFun()
+                    this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: 'Successfully updated the report' });
                     this.listLoader = false
+                    this.hasDeletedAttachments = false
+                    this.getAllergyData();
                 },
                 err => {
                     this.listLoader = false

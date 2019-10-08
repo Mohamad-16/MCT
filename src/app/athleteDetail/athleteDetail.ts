@@ -658,6 +658,7 @@ export class AthleteDetailComponent {
                     data.result.data.forEach(allergy => {
 
                         if (allergy.athleteId[0]._id == athleteDetail._id) {
+                            this.athleteDetail['allertReportId'] = allergy._id
                             this.athleteDetail['allergyPics'] = allergy.details.illness ? allergy.details.illness.pics : []
                             this.athleteDetail['allergySummary'] = allergy.details.illness ? allergy.details.illness.summery : ""
                             this.athleteDetail['allergyDescription'] = allergy.details.illness ? allergy.details.illness.desc : ""
@@ -2021,6 +2022,11 @@ export class AthleteDetailComponent {
 
     viewInjuryReport(report) {
         var url = '/injuryReport/athlete/' + report._id;
+        this.router.navigate([url]);
+    }
+
+    editAllergy() {
+        let url = '/allergyReport/athlete/' + this.athleteDetail.allertReportId
         this.router.navigate([url]);
     }
 }
