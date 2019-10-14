@@ -33,6 +33,8 @@ export class fileUpload1 {
             console.log(ext);
             console.log(fileType);
             console.log("fileSize", fileSize);
+            console.log("MAxfileSize", this.fileSizes[0]);
+
             // console.log(ext);
             // console.log(fileSize);
             // console.log(fileType);

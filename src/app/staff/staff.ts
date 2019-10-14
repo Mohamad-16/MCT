@@ -681,6 +681,7 @@ export class StaffComponent {
                 cb(data.result);
             },
             error => {
+                this.listLoader = false;
                 let showerror = JSON.parse(error._body);
                 this.ErrorshowService.Showerror(showerror);
             }

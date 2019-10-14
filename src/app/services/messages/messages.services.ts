@@ -16,7 +16,7 @@ export const MESSAGES = {
         "ERR13": "* coach limit exceded, Please remove from cocah list or increase the maximum coach limit.",
         "ERR14": "Invalid file format.",
         "ERR15": "Successfully Updated.",
-        "ERR16": "The file size cannot exceed 5MB",
+        "ERR16": "The file size cannot exceed 20MB",
         "ERR17": "Comment is mandatory",
         "ERR18": "Description is mandatory",
         "ERR19": "URL is not vaild",

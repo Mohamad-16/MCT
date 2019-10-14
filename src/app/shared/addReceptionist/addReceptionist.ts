@@ -64,7 +64,7 @@ export class AddReceptionistDialogueComponet {
         dateFormat: 'dd/mm/yyyy',
     };
     uploadFileType: any = ["jpg", "gif", "bmp", "png", "jpeg"];
-    fileSizes: any = [10, 400];
+    fileSizes: any = [20, 400];
     profilePicture: any
     profilePictureData: any
     profilePictureSet = false
