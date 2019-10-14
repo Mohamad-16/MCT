@@ -71,7 +71,7 @@ export class SettingComponent {
     fileTypes_music: any = ['mp3', 'm4a'];
     fileTypes_doc: any = ['pdf', 'doc'];
     fileType_logo: any = ["jpg", "gif", "bmp", "png", "jpeg"];
-    fileSizes: any = [10, 30];
+    fileSizes: any = [20, 400];
     clubInfo: any;
     rowsNumber: number = 0;
     selected = [];

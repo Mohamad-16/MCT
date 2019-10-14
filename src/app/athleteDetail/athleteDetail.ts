@@ -688,9 +688,9 @@ export class AthleteDetailComponent {
 
 
 
-        if (!this.athleteDetail.isRegisterd) {
-            this.selectedTabIndx = 1;
-        }
+        // if (!this.athleteDetail.isRegisterd) {
+        this.selectedTabIndx = 1;
+        // }
 
         this.athleteDetail.deactivateReason = this.athleteDetail.deactivateReason;
         console.log(this.param)
@@ -1336,7 +1336,7 @@ export class AthleteDetailComponent {
 
     respondToDeactivationRequest(activate) {
         var request = {
-            isActive: activate,
+            isActive: !activate,
             userId: this.param.athleteId
         }
         this.listLoader = true;

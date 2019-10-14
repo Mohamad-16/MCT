@@ -197,7 +197,7 @@
                                 <div class="col-xs-2">
                                     <div class="form-group">
                                         <label>Age</label>
-                                        <input type="text" [(ngModel)]="athleteDetail.age"
+                                        <input type="text" disabled [(ngModel)]="athleteDetail.age"
                                             class="form-control dark_input" (change)="onChangeValue()" />
                                     </div>
                                 </div>
@@ -526,8 +526,9 @@
                     </div>
                     <div class="row mlr0 brdr-btm-ccc-1 tab-container plr0">
                         <md-tab-group (selectChange)="athleteDetailTabChange()" [(selectedIndex)]="selectedTabIndx">
-                            <!-- The third tab is hidden as per client's request through this component's css 
+                            <!-- The first & third tabs are hidden as per client's request through this component's css 
                             :host /deep/ .mat-tab-label:nth-child(3) { display: none; } 
+                            :host /deep/ .mat-tab-label:nth-child(1) { display: none; } 
                             -->
                             <ng-container *ngFor="let tabName of tabListArr">
                                 <md-tab [disabled]="tabsDisabled || (!athleteDetail.isRegisterd &&

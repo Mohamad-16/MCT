@@ -1,5 +1,10 @@
 // For Hiding the third tab (As per client's request) 
-:host /deep/ .mat-tab-label:nth-child(3) {
+:host /deep/ .mat-tab-label:nth-child(3)  {
+  display: none;
+}
+
+// For Hiding the first tab (As per client's request) 
+:host /deep/ .mat-tab-label:nth-child(1)  {
   display: none;
 }
 

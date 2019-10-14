@@ -95,7 +95,7 @@ export class NewFeedComponent {
     urlArr: any;
     uploadFileType: any = ["jpg", "gif", "bmp", "png", "jpeg", "mp4", "avi", "m4v", "mov"];
     //uploadFileTypevideo:any = ["mp4", "avi"]
-    fileSizes: any = [10, 400];
+    fileSizes: any = [20, 400];
     loginUser: any = JSON.parse(localStorage.getItem('myprofile'));
     newFeedData: any = {};
     errorMap: any;

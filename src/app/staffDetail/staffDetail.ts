@@ -52,7 +52,7 @@ export class StaffDetailComponent {
     setValToDialogue: any = {};
     ansRadio_1: string;
     docTypes: any = ['pdf', 'PDF'];
-    fileSizes: any = [10, 20];
+    fileSizes: any = [20, 20];
     radioBtn_1: any = [
         {
             label: 'Active',
