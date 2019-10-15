@@ -1454,7 +1454,7 @@ export class DashboardComponent {
         this.SettingService.pollClose(obj._id).subscribe(
             data => {
                 this.getPollList(this.pollFilter)
-                this.ErrorshowService.showRespMesg(data);
+                this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: 'Successfully ended the Poll' });
             }, err => {
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body));
             }

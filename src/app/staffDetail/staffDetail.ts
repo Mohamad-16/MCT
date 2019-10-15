@@ -1444,8 +1444,14 @@ export class StaffDetailComponent {
     calculateAge() {
 
         setTimeout(() => {
+            const previousAge = moment().diff(moment(this.staffDetail.dob).format('YYYY-MM-DD'), 'years');
+            const currentAge = moment().diff(moment(this.dte_dob.jsdate).format('YYYY-MM-DD'), 'years');
+
+            if ((previousAge < 18 && currentAge >= 18) || (previousAge >= 18 && currentAge < 18)) {
+                this.dte_dob = { jsdate: new Date(this.staffDetail.dob) };
+            }
             this.staffDetail.age = moment().diff(moment(this.dte_dob.jsdate).format('YYYY-MM-DD'), 'years');
-        }, 1000)
+        }, 500)
         console.log("Age : " + this.staffDetail.age)
 
     }

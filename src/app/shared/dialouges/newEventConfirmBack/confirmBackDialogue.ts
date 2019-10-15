@@ -22,14 +22,17 @@ export class ConfirmBackModel {
         }
     };
     @Output() emitFun = new EventEmitter();
+    @Output() cancel = new EventEmitter();
     @Input() arrIndex: any;
     @Input() valueShowData: any;
     @Input() additionalInfo: any;
+    @Input() cancelButtonText = "Cancel";
     constructor(public dialog: MdDialog) { }
     openExportModel() {
         this.dialogRef = this.dialog.open(ConfirmBackComponent, this.config);
         this.dialogRef.componentInstance.valueShowData = this.valueShowData;
         this.dialogRef.componentInstance.additionalInfo = this.additionalInfo;
+        this.dialogRef.componentInstance.cancelButtonText = this.cancelButtonText;
         //this.dialogRef.componentInstance.emitParent = this.emitFun;
         this.dialogRef.afterClosed().subscribe(result => {
             this.lastCloseResult = result;
@@ -38,6 +41,10 @@ export class ConfirmBackModel {
         this.dialogRef.componentInstance.emitParent.subscribe(res => {
             console.log('res', res);
             this.emitFun.emit(this.arrIndex);
+        });
+        this.dialogRef.componentInstance.cancel.subscribe(res => {
+            console.log('res', res);
+            this.cancel.emit(this.arrIndex);
         });
 
     }
@@ -48,8 +55,10 @@ export class ConfirmBackModel {
 })
 export class ConfirmBackComponent {
     @Output() emitParent = new EventEmitter();
+    @Output() cancel = new EventEmitter();
     @Input() valueShowData: any;
     @Input() additionalInfo: any;
+    @Input() cancelButtonText = "Cancel";
     get finalLocation() {
         return this.valueShowData;
     }
@@ -71,6 +80,7 @@ export class ConfirmBackComponent {
     }
 
     cancelFunc() {
+        this.cancel.emit();
         this.dialogRef.close();
     }
 

@@ -158,12 +158,12 @@ export class AthleteComponent {
             //     key:'formStatus'
             // }
             {
-                label: 'AASCF Waiver Form',
+                label: 'AASCF Waiver',
                 key: 'filledAASCFParticipantWaiverForm',
                 dynamicClass: 'text-center'
             },
             {
-                label: 'AASCF Membership Form',
+                label: 'AASCF Membership',
                 key: 'filledAthleteMembershipForm',
                 dynamicClass: 'text-center'
             },
@@ -528,12 +528,12 @@ export class AthleteComponent {
                 //     key:'activeInactive'
                 // },
                 {
-                    label: 'AASCF Waiver Form',
+                    label: 'AASCF Waiver',
                     key: 'filledAASCFParticipantWaiverForm',
                     dynamicClass: 'text-center'
                 },
                 {
-                    label: 'AASCF Membership Form',
+                    label: 'AASCF Membership',
                     key: 'filledAthleteMembershipForm',
                     dynamicClass: 'text-center'
                 },

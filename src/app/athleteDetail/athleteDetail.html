@@ -971,6 +971,7 @@
         <approveReject_absenceReq_c (emitfun)="refresh()">
         </approveReject_absenceReq_c>
         <casualClassBooking></casualClassBooking>
+        <confirmBack #ageChangeConfirm (cancel)="resetAge()" [cancelButtonText]="'Reset age'"></confirmBack>
         <!--<newfamily (emitfun)="updateContact($event , res)" [clist]="athleteDetail.contacts"></newfamily>-->
 
 
