@@ -291,7 +291,7 @@ export class SettingComponent {
                     {
                         label: 'Set Color',
                         key: 'color',
-                        width: 480
+                        width: 600
                     },
                     // {
                     //     label: 'Color',
@@ -745,9 +745,9 @@ export class SettingComponent {
                         else if (element.name == 'Competitions') {
                             element['toolTipText'] = "Assign these to Teams"
                         }
-                        else {
-                            element['toolTipText'] = "Regular Event Properties"
-                        }
+                        // else {
+                        //     element['toolTipText'] = "Regular Event Properties"
+                        // }
                     });
                     setTimeout(() => {
                         // data.result.push(this)

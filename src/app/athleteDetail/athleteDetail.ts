@@ -22,6 +22,7 @@ import * as moment from 'moment';
 import { loginService } from '../services/login.service';
 import { INgxMyDpOptions } from 'ngx-mydatepicker';
 import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'angular2-lightbox';
+import { ConfirmBackModel } from 'app/shared/dialouges/newEventConfirmBack/confirmBackDialogue';
 
 
 @Component({
@@ -75,6 +76,7 @@ export class AthleteDetailComponent {
     @ViewChild('myTable') table: any;
     listLoader: boolean = false;
     tabsDisabled: boolean = false;
+    currentUserTeams = []
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
     @ViewChild(CasualClassBookingModel) casualClassBookingModel: CasualClassBookingModel;
@@ -146,6 +148,7 @@ export class AthleteDetailComponent {
     classesToDelete = []
     classesToAdd = []
     subTypes: any;
+    @ViewChild("ageChangeConfirm") ageChangeConfirmModel: ConfirmBackModel;
 
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, public loginService: loginService, private CalenderService: CalenderService, public FileServices: FileServices, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private AthleteService: AthleteService) {
         //window.scrollTo(0,0);
@@ -702,11 +705,12 @@ export class AthleteDetailComponent {
         }
 
         this.dte_dob = { jsdate: new Date(this.athleteDetail.dob) };
-        this.calculateAge()
+        this.calculateAge(false)
         this.startingDate = moment(this.athleteDetail.createdAt).format("DD/MM/YYYY")
         //this.getImageUrl(athleteDetail.profilePicId);
         this.listLoader = false
         this.athleteDetailTabChange();
+        this.getTeamsForCurrentUser();
     }
     getImageUrl(id) {
         return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
@@ -1416,13 +1420,69 @@ export class AthleteDetailComponent {
         this.rows.splice(res, 1);
     }
 
-    calculateAge() {
+    calculateAge(checkViolation: boolean = true) {
 
         setTimeout(() => {
+            const previousAge = moment().diff(moment(this.athleteDetail.dob).format('YYYY-MM-DD'), 'years');
+            const currentAge = moment().diff(moment(this.dte_dob.jsdate).format('YYYY-MM-DD'), 'years');
+
+            if (checkViolation && (previousAge < 18 && currentAge >= 18) || (previousAge >= 18 && currentAge < 18)) {
+                this.dte_dob = { jsdate: new Date(this.athleteDetail.dob) };
+            }
             this.athleteDetail.age = moment().diff(moment(this.dte_dob.jsdate).format('YYYY-MM-DD'), 'years');
-        }, 1000)
+
+            if (checkViolation && this.hasAgeViolatingTeams().yes) {
+                this.ageChangeConfirmModel.additionalInfo = ["If you change the athlete's age, they may be removed from some teams. "]
+                this.ageChangeConfirmModel.valueShowData = 6
+                this.ageChangeConfirmModel.openExportModel()
+            }
+        }, 500)
         console.log("Age : " + this.athleteDetail.age)
 
+    }
+
+    hasAgeViolatingTeams(): { yes: boolean, violatingTeams: any[] } {
+        let violatingTeams = this.currentUserTeams.filter(team => {
+            if (+this.athleteDetail.age < +team.minAthleteAge || +this.athleteDetail.age > +team.maxAthleteAge) {
+                return true
+            }
+            return false
+        })
+
+        return { yes: violatingTeams.length > 0, violatingTeams: violatingTeams }
+    }
+
+    resetAge() {
+        this.dte_dob = { jsdate: new Date(this.athleteDetail.dob) };
+        this.athleteDetail.age = moment().diff(moment(this.dte_dob.jsdate).format('YYYY-MM-DD'), 'years');
+    }
+
+
+    getTeamsForCurrentUser() {
+        let requestObject = {
+            pagination: {
+                page: 0,
+                limit: 0,
+            },
+            filters: {
+                type: "VALUE",
+                valueFilters: [
+                    {
+                        key: "athlets._id",
+                        value: this.athleteDetail._id
+                    }
+                ],
+                rangeFilter: []
+            }
+        };
+
+        this.AthleteService.getTeamList(requestObject).subscribe(
+            res => {
+                this.currentUserTeams = res.result.data
+            },
+            err => {
+                console.log('Error Getting Teams', err);
+            });
     }
 
 
@@ -1457,6 +1517,22 @@ export class AthleteDetailComponent {
     }
 
     async upadateBasicInfo(e, athlete) {
+        const hasAgeViolatingTeams = this.hasAgeViolatingTeams()
+        if (hasAgeViolatingTeams.yes) {
+            var promises = []
+            for (const team of hasAgeViolatingTeams.violatingTeams) {
+                let reqObj = {
+                    "teamId": team._id,
+                    "athletsIds": [
+                        this.athleteDetail._id
+                    ]
+                }
+                promises.push(this.deleteAthleteFromTeams(reqObj));
+            }
+            this.listLoader = true
+            await Promise.all(promises);
+            this.listLoader = false
+        }
         await this.updateProfile()
         this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Success", result: "Profile updated successfully" })
         this.getInitialData()
@@ -1724,6 +1800,7 @@ export class AthleteDetailComponent {
         var init = {
             offset: 0
         };
+        this.getTeamsForCurrentUser();
         this.getMoreRecords(init)
     }
 
@@ -1929,6 +2006,7 @@ export class AthleteDetailComponent {
             offset: 0
         };
         this.getMoreRecords(init)
+        this.getTeamsForCurrentUser();
     }
 
     viewMore(data) {
