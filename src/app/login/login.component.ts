@@ -98,8 +98,9 @@ export class LoginComponent {
     }
 
     loginFn() {
-        this.loginLoder = true;
+        
         if (this.validateLogin(0)) {
+            this.loginLoder = true;
             let obj = {
                 "email": this.login.emailId,
                 "password": this.login.pwd,
