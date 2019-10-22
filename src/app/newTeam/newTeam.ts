@@ -58,7 +58,8 @@ export class NewTeamComponent {
         "value": localStorage.getItem("locationName")
     };
     selectedLocation: any = this.addLocFilter;
-    subTypes: any;
+    eventTypes: any;
+    types: any;
     @ViewChild('allergyExport') exportAllergyModel: ExportFile
 
     constructor(private CalenderService: CalenderService, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private TeamService: TeamService, public toastr: ToastsManager, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private location: Location) {
@@ -79,7 +80,8 @@ export class NewTeamComponent {
             maxCoach: '',
             minAthleteAge: 0,
             maxAthleteAge: 0,
-            isStaffOnly: false
+            isStaffOnly: false,
+            typeId: null
         };
         if (this.param.teamlId) {
             this.getTeamDetail(this.param.teamlId);
@@ -256,7 +258,8 @@ export class NewTeamComponent {
         this.SettingService.getCalenderSetting().subscribe(
             data => {
                 console.log('calender list category', data.result);
-                this.subTypes = data.result;
+                this.eventTypes = data.result;
+                this.types = this.eventTypes.filter((eventType) => eventType.name == 'Team')[0].subCategories
             },
             err => {
                 let showerror = JSON.parse(err._body);
@@ -471,7 +474,8 @@ export class NewTeamComponent {
                 "maxAthlet": this.teamdata.maxAthelte,
                 "maxCoach": this.teamdata.maxCoach,
                 "minAthleteAge": this.teamdata.minAthleteAge,
-                "maxAthleteAge": this.teamdata.maxAthleteAge
+                "maxAthleteAge": this.teamdata.maxAthleteAge,
+                "typeId": this.teamdata.typeId
             }
             this.TeamService.updateDetail(dataObj).subscribe(
                 data => {
@@ -783,7 +787,8 @@ export class NewTeamComponent {
                 "maxAthleteAge": +this.teamdata.maxAthleteAge,
                 "athlets": _.pluck(this.athleteListArr, '_id'),
                 "coaches": _.pluck(this.coachListArr, '_id'),
-                "isStaffOnly": this.teamdata.isStaffOnly
+                "isStaffOnly": this.teamdata.isStaffOnly,
+                "typeId": this.teamdata.typeId
             }
             this.drawAgain = false;
             this.TeamService.SaveTeam(dataObj).subscribe(

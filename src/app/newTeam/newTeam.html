@@ -47,6 +47,17 @@
                                     *ngIf="errorMap.get('teamName')!=null">{{errorMap.get('teamName')}}</span>
                             </div>
                         </div>
+                        <div class="col-md-4 ">
+                            <div class="form-group">
+                                <label>Type</label>
+                                <select class="form-control" [(ngModel)]="teamdata.typeId">
+                                    <option [value]="null" [selected]="!teamdata.typeId">N/A</option>
+                                    <option *ngFor="let type of types; let i = index;" [value]="type.id"
+                                        [selected]="teamdata.typeId === type.id">{{type.name}}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
                     </div>
                     <div class="row">
                         <div class="col-md-2 " *ngIf="!teamdata.isStaffOnly">
@@ -180,8 +191,8 @@
                     <select class="form-control" (ngModel)="selectedEventFilter"
                         (change)="onFilterSelect($event.target.value)">
                         <option value="false" [selected]="selectedEventFilter=='false'">All</option>
-                        <option *ngFor="let subType of subTypes; let i = index;" [value]="subType.name"
-                            [selected]="selectedEventFilter==subType.name">{{subType.name}}</option>
+                        <option *ngFor="let eventType of eventTypes; let i = index;" [value]="eventType.name"
+                            [selected]="selectedEventFilter==eventType.name">{{eventType.name}}</option>
                     </select>
                 </div>
             </div>
