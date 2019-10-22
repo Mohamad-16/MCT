@@ -189,3 +189,16 @@
   float: right;
   color: rgba(0, 0, 0, 0.87);
 }
+
+.deleteIcon {
+    z-index: 2;
+    background: #9999ff;
+    border-radius: 50%;
+    height: 15px;
+    width: 15px;
+    line-height: 15px;
+    font-size: 8px;
+    text-align: center;
+    top: -5px;
+    right: -5px;
+}

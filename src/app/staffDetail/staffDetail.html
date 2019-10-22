@@ -62,7 +62,7 @@
                             <li *ngIf="staffDetail.isDeactivaeReq">
                                 <confirmDelete (emitFun)="respondToDeactivationRequest(false)" [arrIndex]="cIndex+1"
                                     *ngIf="!isNewDoc">
-                                    <button class="btn-deActivation font-13 ">Deactivate</button>
+                                    <button class="btn-deActivation font-13 ">Cancel Membership</button>
                                 </confirmDelete>
                             </li>
                             <li *ngIf="staffDetail.isDeactivaeReq">
@@ -450,7 +450,7 @@
                             </div> -->
                             <div class="col-md-4 deactivation" *ngIf="staffDetail.isDeactivaeReq">
                                 <div class="form-group">
-                                    <label class="danger-clr">Deactivation reason</label>
+                                    <label class="danger-clr">Reason for cancelling membership </label>
                                     <textarea class="form-control height-90 danger-clr"
                                         [(ngModel)]="staffDetail.deactivateReason" (change)="onChangeValue()">
 

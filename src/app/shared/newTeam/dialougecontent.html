@@ -76,6 +76,7 @@
                         [disabled]="list.ageLimitError" [disableRipple]="true">{{list.name}}
                     </md-checkbox>
                 </div>
+                <div class="text-center" *ngIf="teamListArr.length == 0">No Teams Available</div>
             </div>
         </div>
         <div class="col-md-12" *ngIf="teamLoader" class="text-center">
