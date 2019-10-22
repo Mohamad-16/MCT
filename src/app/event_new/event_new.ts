@@ -704,6 +704,10 @@ export class Event_newComponent {
 
     accord_addTeam(e) {
         e.stopPropagation();
+        this.newTeamModel.filterByType = this.selectedTypeIsTeam && this.eventData.subType != "" ? true : false;
+        if (this.newTeamModel.filterByType) {
+            this.newTeamModel.typeId = this.eventData.subType;
+        }
         this.newTeamModel.openExportModel();
     }
     accord_addLocation(e) {
@@ -1589,6 +1593,22 @@ export class Event_newComponent {
             // subscription
             .subscribe((text: string) => this.codeAddress(text));
     }
+
+    onSubTypeSelect(typeId) {
+        if (this.selectedTypeIsTeam && this.eventData.teams.length > 0 && !this.param) {
+            this.eventData.teams = this.eventData.teams.filter((team) => {
+                if (!_.isEmpty(team.typeId)) {
+                    return team.typeId[0]._id === typeId
+                }
+                return false
+            })
+            setTimeout(() => {
+                this.ErrorshowService.showInformation("Alert", "Some teams you added before are removed as you changed the type. Add teams under the selected type.");
+            }, 500)
+
+        }
+    }
+
     onTypeValue(value, type?: any): void {
         if (type == 'type') {
             let findObj = _.findWhere(this.subTypes, { id: value });
@@ -1599,6 +1619,7 @@ export class Event_newComponent {
                     this.locationIds = []
                     this.floorIds = []
                     this.selectedLocListArr = []
+                    this.eventData.teams = []
                 }
             }
             else {

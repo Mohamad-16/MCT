@@ -16,6 +16,7 @@ import * as ClipboardJS from 'clipboard'
 import { ExportFile } from "../shared/export/exportDialogue"
 import { from } from 'rxjs/observable/from';
 import * as moment from 'moment'
+import { ConfirmBackModel } from 'app/shared/dialouges/newEventConfirmBack/confirmBackDialogue';
 
 @Component({
     //changeDetection: ChangeDetectionStrategy.OnPush,
@@ -61,6 +62,10 @@ export class NewTeamComponent {
     eventTypes: any;
     types: any;
     @ViewChild('allergyExport') exportAllergyModel: ExportFile
+    @ViewChild("typeChangeConfirm") typeChangeConfirmModel: ConfirmBackModel;
+
+    teamTypeIdBackup: any;
+    confirmedTeamTypeChange: boolean = false;
 
     constructor(private CalenderService: CalenderService, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private TeamService: TeamService, public toastr: ToastsManager, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private location: Location) {
 
@@ -391,6 +396,10 @@ export class NewTeamComponent {
                 this.teamdata.maxCoach = data.result.maxCoaches;
                 this.teamdata.location = data.result.location[0]._id;
                 this.teamdata.isStaffOnly = data.result.isStaffOnly;
+                if (!_.isEmpty(data.result.typeId)) {
+                    this.teamdata.typeId = data.result.typeId[0]._id
+                    this.teamTypeIdBackup = this.teamdata.typeId
+                }
                 this.athleteListArr = data.result.athlets.map((athlete) => { athlete['age'] = moment().diff(moment(athlete.dob), 'years', false); return athlete; });
                 this.coachListArr = data.result.coaches.map((coach) => { coach['age'] = moment().diff(moment(coach.dob), 'years', false); return coach; });
                 console.log('this.teamdata', this.teamdata);
@@ -462,8 +471,24 @@ export class NewTeamComponent {
     }
 
 
+    resetTeamType() {
+        this.teamdata.typeId = this.teamTypeIdBackup;
+    }
+
+    confirmTeamTypeChange() {
+        this.confirmedTeamTypeChange = true;
+        this.updateTeam()
+    }
+
 
     updateTeam() {
+
+        if (this.teamdata.typeId != this.teamTypeIdBackup && !this.confirmedTeamTypeChange) {
+            this.typeChangeConfirmModel.additionalInfo = ["If you change the type it may affect which team events this team is added to."]
+            this.typeChangeConfirmModel.valueShowData = 7
+            this.typeChangeConfirmModel.openExportModel()
+            return
+        }
 
         if (this.validation_saveTeam(0)) {
             this.editLoader = true;
@@ -481,6 +506,8 @@ export class NewTeamComponent {
                 data => {
                     this.editLoader = false;
                     this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Successfully updated the Team Details" });
+                    this.getTeamDetail(this.param.teamlId)
+                    this.confirmedTeamTypeChange = false;
                     this.TeamService.refreshTeamList();
 
                 },

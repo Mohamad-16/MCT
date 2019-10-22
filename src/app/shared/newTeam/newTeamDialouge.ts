@@ -29,7 +29,9 @@ export class NewTeamModel {
     @Input() alreadySelectedTeam: any = [];
     @Input() dob: any;
     @Input() selectedLocation: any;
-    @Input() forAthletes: boolean
+    @Input() forAthletes: boolean;
+    @Input() filterByType: boolean;
+    @Input() typeId: string;
     @Output() emitfun = new EventEmitter()
 
     ngOnInit() {
@@ -47,7 +49,9 @@ export class NewTeamModel {
             deafultTeams: this.alreadySelectedTeam,
             selectedLocation: this.selectedLocation,
             forAthletes: this.forAthletes ? this.forAthletes : false,
-            dob: this.dob
+            dob: this.dob,
+            filterByType: this.filterByType,
+            typeId: this.typeId
         }
         this.dialogRef = this.dialog.open(NewTeamModelDialoueComponet, this.config);
 
@@ -79,6 +83,8 @@ export class NewTeamModelDialoueComponet {
     forAthletes: boolean = false
     @Input() deafultTeams: any;
     @Output() emitParent = new EventEmitter();
+    @Input() filterByType: boolean = false;
+    @Input() typeId: string;
     selectedLocation: any;
     addLocFilter: any = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
     locFilter: any = {
@@ -95,8 +101,10 @@ export class NewTeamModelDialoueComponet {
         console.log('location', parentData.selectedLocation);
         this.selectedTeams = parentData.deafultTeams
         this.selectedLocation = parentData.selectedLocation
-        this.dob = parentData.dob
-        this.forAthletes = parentData.forAthletes
+        this.filterByType = parentData.filterByType;
+        this.typeId = parentData.typeId;
+        this.dob = parentData.dob;
+        this.forAthletes = parentData.forAthletes;
         if (this.selectedLocation) {
             this.addLocFilter = false
         }
@@ -122,6 +130,13 @@ export class NewTeamModelDialoueComponet {
                 "valueFilters": []
             }
         };
+
+        if (this.filterByType) {
+            filter.filters.valueFilters.push({
+                key: "typeId._id",
+                value: this.typeId
+            })
+        }
         if (this.forAthletes) {
             filter.filters.valueFilters.push({
                 key: "isStaffOnly",
