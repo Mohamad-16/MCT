@@ -128,7 +128,8 @@
                         <div class="col-md-4" *ngIf="subTypesValue?.length>0">
                             <div class="form-group">
                                 <label class="cus-label">Sub Type</label>
-                                <select class="form-control" [(ngModel)]="eventData.subType" [disabled]="param">
+                                <select (change)="onSubTypeSelect($event.target.value)" class="form-control"
+                                    [(ngModel)]="eventData.subType" [disabled]="param">
                                     <option *ngFor="let subTypeObj of subTypesValue; let i = index;"
                                         [value]="subTypeObj.id">{{subTypeObj.name}}</option>
                                 </select>
@@ -379,13 +380,13 @@
 
                                             <div class="dis-table-row width100"
                                                 *ngFor="let list of eventData.teams; let i = index">
-                                                <div class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10 pl-5"
-                                                    style="width: 50%;padding: 20px">
+                                                <div
+                                                    class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10 pl15">
                                                     {{list.name}}
                                                 </div>
                                                 <div
                                                     class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb10 text-center width50px">
-                                                    <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"
+                                                    <i class="deleteIcon cursorPt miconcloseX pad5"
                                                         (click)="accordd_remoTeam(i)"></i>
                                                 </div>
                                             </div>
@@ -428,7 +429,7 @@
                                                 </div>
                                                 <div
                                                     class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb10 text-center width50px">
-                                                    <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"
+                                                    <i class="deleteIcon cursorPt miconcloseX pad5"
                                                         (click)="accordd_remoAthlete(i)"></i>
                                                 </div>
                                             </div>
@@ -469,9 +470,9 @@
                                                     {{list.firstName}} {{list.lastName}}
                                                 </div>
                                                 <div
-                                                    class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb10 text-center width50px">
-                                                    <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"
-                                                        (click)="accordd_remoStaff(i)"></i>
+                                                    class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb0 text-center width50px">
+                                                    <span class="deleteIcon cursorPt miconcloseX pad5"
+                                                        (click)="accordd_remoStaff(i)"></span>
                                                 </div>
                                             </div>
                                             <div class="dis-table-cell width100 brdr-btm-black-1 text-center ptb15"
@@ -505,7 +506,7 @@
                                                 </div>
                                                 <div
                                                     class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb10 text-center width50px">
-                                                    <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"
+                                                    <i class="deleteIcon cursorPt miconcloseX pad5"
                                                         (click)="accordd_remoAthletLoc(i)"></i>
                                                 </div>
                                             </div>

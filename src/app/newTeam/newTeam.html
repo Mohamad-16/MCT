@@ -263,4 +263,6 @@
         </div>
     </div>
     <exportBtn #allergyExport [selectedRecords]="selected" [menu]="'allergy'"></exportBtn>
+    <confirmBack #typeChangeConfirm (cancel)="resetTeamType()" (emitFun)="confirmTeamTypeChange()"
+        [cancelButtonText]="'Reset Team Type'"></confirmBack>
 </div>

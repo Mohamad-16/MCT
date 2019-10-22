@@ -76,6 +76,13 @@ export class ErrorshowService {
         return resObj;
     }
 
+    showInformation(title, message) {
+        this.dialogRef = this.dialog.open(RespMsgComponent, this.modelConfig)
+        this.dialogRef.componentInstance.data = {
+            header: title, message: message
+        }
+    }
+
     logAmplitudeEvent(amplitudeData) {
         amplitudeData['userProperties'] = {};
         if (localStorage.getItem('profile')) {
