@@ -55,4 +55,8 @@ export class StaffService {
         return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
     }
 
+    getAttendancePercentage(userId, eventId) {
+        var respData = CommonService.authReq(`web/api/user/attendance/percentage/${eventId}/${userId}`);
+        return this.http.get(respData.url, { headers: respData.headers }).map(res => res.json());
+    }
 }
