@@ -1509,12 +1509,17 @@ export class Event_newComponent {
             "timeFrom": moment(this.timeFrom, "HH:mm").format("hh:mm A"),
             "timeTo": moment(this.timeTo, "HH:mm").format("hh:mm A"),
         }
-        this.formatDates(this.eventData.dateInfo.dates, (err, res) => {
-            if (!err) {
-                dateObj['dates'] = res;
-                promises.push(this.updateDate(dateObj))
-            }
-        })
+
+        //Update dates only if they are changed
+        if (!_.isEqual(dateObj.daysOfWeek.sort(), this.APIEventData.daysOfWeek.sort()) || dateObj.timeFrom != this.APIEventData.timeFrom || dateObj.timeTo != this.APIEventData.timeTo) {
+            this.formatDates(this.eventData.dateInfo.dates, (err, res) => {
+                if (!err) {
+                    dateObj['dates'] = res;
+                    promises.push(this.updateDate(dateObj))
+                }
+            })
+        }
+
 
         if (newFloor) {
             promises.push(this.updateFloor(newFloor))
