@@ -310,7 +310,7 @@ export class AthleteDetailComponent {
                     },
                     {
                         label: 'Attendance %',
-                        key: 'pcent',
+                        key: 'percent',
                         width: 50
                     },
                 ]
@@ -815,6 +815,9 @@ export class AthleteDetailComponent {
                                 tempArr[inc]['absents'].push(groupByValues[key][i]['date'])
                             }
                         }
+                        tempArr[inc]['presents'] = _.uniq(tempArr[inc]['presents'])
+                        tempArr[inc]['absents'] = _.uniq(tempArr[inc]['absents'])
+                        tempArr[inc]['percent'] = await this.getAttendancePercentage(groupByValues[key][0]['eventId'])
                         inc++;
                     }
                     tempArr.push(...await this.getAttendanceForCompetitionEvents())
@@ -894,6 +897,29 @@ export class AthleteDetailComponent {
             this.drawAgain = true;
             this.tabsDisabled = false;
             this.loading = false;
+        });
+    }
+
+    getAttendancePercentage(eventId) {
+        return new Promise((resolve, reject) => {
+            try {
+                this.AthleteService.getAttendancePercentage(this.athleteDetail._id, eventId).subscribe(
+                    data => {
+                        if (!_.isEmpty(data.result) && data.result.percentage) {
+                            resolve(+data.result.percentage)
+                        }
+                        else {
+                            resolve(0)
+                        }
+                    },
+                    error => {
+                        resolve(0)
+                    }
+                )
+            }
+            catch (e) {
+                resolve(0)
+            }
         });
     }
 
