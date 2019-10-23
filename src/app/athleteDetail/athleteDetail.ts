@@ -1179,10 +1179,6 @@ export class AthleteDetailComponent {
                         {
                             key: "userId._id",
                             value: this.athleteDetail._id
-                        },
-                        {
-                            key: "isApproved",
-                            value: true
                         }
                     );
                     this.filterQuery.filters.type = "BOTH";
