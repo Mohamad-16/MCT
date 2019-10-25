@@ -301,6 +301,10 @@ export class StaffComponent {
                     {
                         "key": "scopes",
                         "value": "COACH"
+                    },
+                    {
+                        "key": "scopes",
+                        "value": "STAFF"
                     }
                 ],
                 "rangeFilter": []

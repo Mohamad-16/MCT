@@ -762,6 +762,8 @@ export class StaffDetailComponent {
             adminNotes: this.staffDetail.adminNotes,
             filledAASCFParticipantWaiverForm: false,
             filledAthleteMembershipForm: false,
+            payment: false,
+            invoice: false,
             coachCotract: coachContract
         };
         removeNull(basicData)
