@@ -542,6 +542,7 @@ export class StaffDetailComponent {
             "gender": staffDet.gender,
             "isRegisterd": staffDet.isRegisterd,
             "isAlsoAnAthlete": staffDet.scopes.includes('ATHLET'),
+            "isAReceptionist": staffDet.scopes.includes('STAFF'),
             "userStatus": "active",
             "contact": staffDet.contact,
             "dob": staffDet.dob,
@@ -579,6 +580,9 @@ export class StaffDetailComponent {
             "isActive": staffDet.isActive
         };
 
+        if (this.staffDetail.isAReceptionist) {
+            this.headerLabel = "Receptionist"
+        }
         setTimeout(() => {
             this.onTextAreaChange('adminNotes', staffDet.adminNotes);
         }, 500);
@@ -752,10 +756,10 @@ export class StaffDetailComponent {
             dob: moment(this.dte_dob.jsdate).format("YYYY-MM-DD"),
             gender: this.staffDetail.gender,
             address: {
-                addressLine1: this.staffDetail.addressLine1,
-                addressLine2: this.staffDetail.addressLine2,
-                subUrbn: this.staffDetail.subUrbn,
-                postalCode: this.staffDetail.postalCode
+                addressLine1: !_.isEmpty(this.staffDetail.addressLine1) ? this.staffDetail.addressLine1 : 'No information',
+                addressLine2: !_.isEmpty(this.staffDetail.addressLine2) ? this.staffDetail.addressLine2 : 'No information',
+                subUrbn: !_.isEmpty(this.staffDetail.subUrbn) ? this.staffDetail.subUrbn : 'No information',
+                postalCode: !_.isEmpty(this.staffDetail.postalCode) ? this.staffDetail.postalCode : '0000',
             },
             illness: this.staffDetail.illness ? { illness: this.staffDetail.illness } : null,
             injuries: this.staffDetail.injuries,
