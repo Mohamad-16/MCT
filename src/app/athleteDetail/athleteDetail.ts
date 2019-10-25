@@ -635,6 +635,8 @@ export class AthleteDetailComponent {
             "deactivateReason": athleteDetail.deactivationReason,
             "filledAASCFParticipantWaiverForm": athleteDetail.filledAASCFParticipantWaiverForm,
             "filledAthleteMembershipForm": athleteDetail.filledAthleteMembershipForm,
+            "payment": !_.isUndefined(athleteDetail.payment) ? athleteDetail.payment : false,
+            "invoice": !_.isUndefined(athleteDetail.invoice) ? athleteDetail.invoice : false,
             "isActive": athleteDetail.isActive
         };
 
@@ -1588,7 +1590,9 @@ export class AthleteDetailComponent {
             injuries: this.athleteDetail.injuries,
             adminNotes: this.athleteDetail.adminNotes,
             filledAASCFParticipantWaiverForm: this.athleteDetail.filledAASCFParticipantWaiverForm,
-            filledAthleteMembershipForm: this.athleteDetail.filledAthleteMembershipForm
+            filledAthleteMembershipForm: this.athleteDetail.filledAthleteMembershipForm,
+            payment: this.athleteDetail.payment,
+            invoice: this.athleteDetail.invoice,
         };
         console.log('basicData', basicData);
 
