@@ -1065,7 +1065,7 @@ export class DashboardComponent {
                             dataObj['toolTipText'] = dataObj.locations.map((location) => { return location.name }).join(", ")
                         }
                         else if (dataObj.postTo == 'staff') {
-                            dataObj['toolTipText'] = 'Staffs'
+                            dataObj['toolTipText'] = 'Staff'
                         }
                     }
 
