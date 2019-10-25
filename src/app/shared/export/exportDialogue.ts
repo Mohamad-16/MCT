@@ -300,6 +300,8 @@ export class JazzDialogComponent {
                 { header: 'Address', dataKey: 'address' },
                 { header: 'Suburb', dataKey: 'subUrbn' },
                 { header: 'Postal Code', dataKey: 'postalCode' },
+                { header: 'Invoiced', dataKey: 'invoice' },
+                { header: 'Payment Set Up', dataKey: 'payment' },
             ];
             let pdfData = [];
             this.selectedRecords.forEach((data, idx) => {
@@ -316,7 +318,9 @@ export class JazzDialogComponent {
                     locationData: _.isArray(data.prefLocationId) ? data.prefLocationId.map(location => location.name).join(",\n") : '',
                     address: (data.addressLine1 ? data.addressLine1 : '') + ' ' + (data.addressLine2 ? data.addressLine2 : ''),
                     subUrbn: data.subUrbn ? data.subUrbn : '',
-                    postalCode: data.postalCode ? data.postalCode : ''
+                    postalCode: data.postalCode ? data.postalCode : '',
+                    payment: (!_.isUndefined(data.payment) ? data.payment : false) ? "Yes" : "No",
+                    invoice: (!_.isUndefined(data.invoice) ? data.invoice : false) ? "Yes" : "No"
                 });
                 if (idx == this.selectedRecords.length - 1) {
                     this.makePdf('Athletes Report', columns, pdfData, 1200, 600)
@@ -522,7 +526,10 @@ export class JazzDialogComponent {
                     "Location": _.isArray(data.prefLocationId) ? data.prefLocationId.map(location => location.name).join(",\n") : '',
                     "Address": (data.addressLine1 ? data.addressLine1 : '') + ' ' + (data.addressLine2 ? data.addressLine2 : ''),
                     "Suburb": data.subUrbn ? data.subUrbn : '',
-                    "Postal Code": data.postalCode ? data.postalCode : ''
+                    "Postal Code": data.postalCode ? data.postalCode : '',
+                    "Invoiced": (!_.isUndefined(data.invoice) ? data.invoice : false) ? "Yes" : "No",
+                    "Payment Set Up": (!_.isUndefined(data.payment) ? data.payment : false) ? "Yes" : "No"
+
                 });
                 if (idx == this.selectedRecords.length - 1 && this.selectedOption == 2) {
                     this.JSONToCSVConvertor(excelData, 'Athletes Report', true, 'xls')
