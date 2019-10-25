@@ -88,35 +88,44 @@ export class AddReceptionistDialogueComponet {
 
     async confirm() {
         this.listLoader = true
+        var profilePictureFileKey = null
         if (this.profilePictureSet) {
-            var profilePictureFileKey = await this.uploadMedia(this.profilePictureData);
+            profilePictureFileKey = await this.uploadMedia(this.profilePictureData);
         }
 
         // Form request object after implementation of api
         var requestObject = {
-
+            profile: {
+                profilePicId: profilePictureFileKey,
+                firstName: this.receptionistDetail.firstName,
+                lastName: this.receptionistDetail.lastName,
+                email: this.receptionistDetail.email,
+                contact: this.receptionistDetail.contact,
+                dob: moment(this.dataOfBirth.jsdate).format('YYYY-MM-DD'),
+                gender: this.receptionistDetail.gender,
+            },
+            contact: {
+                emergencyContacts: this.receptionistDetail.contacts
+            }
         }
 
-        this.listLoader = false
-        this.showSuccessMessage("Receptionist created successfully")
-        this.closeModel()
-        // this.SettingService.createReceptionist(requestObject).subscribe(
-        //     data => {
-        //         if (data.statusCode == 200 || data.statusCode == 201) {
-        //             this.listLoader = false
-        //             this.showSuccessMessage("Receptionist created successfully")
-        //             this.closeModel()
-        //         }
-        //         else {
-        //             this.listLoader = false
-        //             this.ErrorshowService.showRespMesg(data)
-        //         }
-        //     },
-        //     err => {
-        //         this.listLoader = false
-        //         this.ErrorshowService.showRespMesg(JSON.parse(err._body));
-        //     }
-        // )
+        this.SettingService.createReceptionist(requestObject).subscribe(
+            data => {
+                if (data.statusCode == 200 || data.statusCode == 201) {
+                    this.listLoader = false
+                    this.showSuccessMessage("Receptionist created successfully")
+                    this.closeModel()
+                }
+                else {
+                    this.listLoader = false
+                    this.ErrorshowService.showRespMesg(data)
+                }
+            },
+            err => {
+                this.listLoader = false
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+            }
+        )
 
     }
 
