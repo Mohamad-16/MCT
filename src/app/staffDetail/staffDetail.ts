@@ -1350,7 +1350,7 @@ export class StaffDetailComponent {
 
     respondToDeactivationRequest(activate) {
         var request = {
-            isActive: activate,
+            isActive: !activate,
             userId: this.staffDetail._id
         }
         this.listLoader = true;
