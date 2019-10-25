@@ -582,6 +582,7 @@ export class StaffDetailComponent {
 
         if (this.staffDetail.isAReceptionist) {
             this.headerLabel = "Receptionist"
+            this.coachOrRecp = "receptionist"
         }
         setTimeout(() => {
             this.onTextAreaChange('adminNotes', staffDet.adminNotes);
