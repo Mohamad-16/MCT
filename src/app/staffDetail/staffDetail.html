@@ -526,7 +526,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row mlr0 brdr-btm-ccc-1 tab-container plr0">
+                        <div class="row mlr0 brdr-btm-ccc-1 tab-container plr0" *ngIf="!staffDetail.isAReceptionist">
                             <md-tab-group (selectChange)="staffDetailTabChange()" [(selectedIndex)]="selectedTabIndx">
                                 <!-- The second & sixth tabs are hidden as per client's request through this component's css 
                                             :host /deep/ .mat-tab-label:nth-child(2) { display: none; } 
