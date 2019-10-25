@@ -507,8 +507,9 @@ export class StaffDetailComponent {
         });
         this.SettingService.getScopeChangeRequests(reqObj).subscribe(res => {
             if (res && res.result && res.result.data && res.result.data[0]) {
-                this.getStaffDetail(res.result.data[0].user[0]);
+
                 this.scopeChangeRequestDetail = res.result.data[0]
+                this.getStaffDetail(this.scopeChangeRequestDetail.user[0]);
                 this.setupUIForScopeChangeRequest()
             }
         }, err => {
@@ -524,6 +525,41 @@ export class StaffDetailComponent {
             this.staffDetail.prefTeamsCopy = this.scopeChangeRequestDetail.prefTeamIds
             this.staffDetail.prefClasses = this.scopeChangeRequestDetail.prefClassIds
             this.staffDetail.prefClassesCopy = this.scopeChangeRequestDetail.prefClassIds
+
+            this.scopeChangeRequestDetail.WCCImageIds = this.scopeChangeRequestDetail.WCCImageIds ? this.scopeChangeRequestDetail.WCCImageIds : [];
+            this.staffDetail.WCCImageIds = this.scopeChangeRequestDetail.WCCImageIds
+            this.staffDetail.WCCExpDate = this.scopeChangeRequestDetail.WCCExpDate
+            this.staffDetail.WCCId = this.scopeChangeRequestDetail.WCCId
+
+            this.scopeChangeRequestDetail.FirstAidImageIds = this.scopeChangeRequestDetail.FirstAidImageIds ? this.scopeChangeRequestDetail.FirstAidImageIds : [];
+            this.staffDetail.FirstAidImageIds = this.scopeChangeRequestDetail.FirstAidImageIds
+            this.staffDetail.FirstAidExpDate = this.scopeChangeRequestDetail.FirstAidExpDate
+            this.staffDetail.FirstAidId = this.scopeChangeRequestDetail.FirstAidId
+
+            this.staffDetail.levelBuilding = this.scopeChangeRequestDetail.prefUSAFLevelBuildingSkills
+            this.staffDetail.levelTumbling = this.scopeChangeRequestDetail.prefUSAFLevelTumbling
+
+
+            this.WCCExpDate = { jsdate: new Date(this.staffDetail.WCCExpDate) }
+            this.FirstAidExpDate = { jsdate: new Date(this.staffDetail.FirstAidExpDate) }
+            this.contractFiles = []
+            this.scopeChangeRequestDetail.WCCImageIds.forEach(wcc => {
+                this.contractFiles.push({ name: "WCC - " + this.scopeChangeRequestDetail.WCCId, expiry: this.WCCExpDate, fileId: this.getImageUrl(wcc), isContract: false })
+            });
+            this.scopeChangeRequestDetail.FirstAidImageIds.forEach(firstAid => {
+                this.contractFiles.push({ name: "First Aid - " + this.scopeChangeRequestDetail.FirstAidId, expiry: this.FirstAidExpDate, fileId: this.getImageUrl(firstAid), isContract: false })
+            });
+
+            if (this.staffDetail.contractFile) {
+                console.log(this.staffDetail.contractFile.docId)
+                this.staffDetail.contractFile.docId.forEach(doc => {
+                    console.log("Document IDs " + doc)
+                    this.contractUploaded = true
+                    var expDate = { jsdate: new Date(this.staffDetail.contractFile.expDate) }
+                    this.contractFiles.push({ name: "Contract Document", expiry: expDate, fileId: this.getImageUrl(doc), fileKey: doc, isContract: true, isUploaded: true })
+                });
+            }
+
             this.refresh()
         }
         else {
@@ -580,6 +616,10 @@ export class StaffDetailComponent {
             "isActive": staffDet.isActive
         };
 
+        console.log("===========================")
+        console.log(staffDet)
+        console.log(this.staffDetail)
+        console.log("===========================")
         if (this.staffDetail.isAReceptionist) {
             this.headerLabel = "Receptionist"
             this.coachOrRecp = "receptionist"
