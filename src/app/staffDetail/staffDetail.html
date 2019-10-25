@@ -111,16 +111,24 @@
                                     <button class="btn-approve font-13">Save</button>
                                 </confirmDelete>
                             </li>
-                            <li *ngIf="staffDetail.isRegisterd && staffDetail.isActive && !staffDetail.isDeactivaeReq">
+                            <li
+                                *ngIf="staffDetail.isRegisterd && staffDetail.isActive && !staffDetail.isDeactivaeReq && !staffDetail.isAReceptionist">
+                                <confirmDelete (emitFun)="respondToDeactivationRequest(false)" [arrIndex]="cIndex+1"
+                                    *ngIf="!isNewDoc">
+                                    <button class="btn-deActivation font-13 ">Cancel Membership</button>
+                                </confirmDelete>
+                            </li>
+                            <li
+                                *ngIf="staffDetail.isRegisterd && staffDetail.isActive && !staffDetail.isDeactivaeReq && staffDetail.isAReceptionist">
                                 <confirmDelete (emitFun)="activateDeactivate(false)" [arrIndex]="cIndex+1"
                                     *ngIf="!isNewDoc">
-                                    <button class="btn-deActivation font-13 ">Deactivate</button>
+                                    <button class="btn-deActivation font-13 ">Disable</button>
                                 </confirmDelete>
                             </li>
                             <li *ngIf="staffDetail.isRegisterd && !staffDetail.isActive">
                                 <confirmDelete (emitFun)="activateDeactivate(true)" [arrIndex]="cIndex+1"
                                     *ngIf="!isNewDoc">
-                                    <button class="btn-approve font-13">Activate</button>
+                                    <button class="btn-approve font-13">Enable</button>
                                 </confirmDelete>
                             </li>
                         </ul>
@@ -143,7 +151,7 @@
                                                 class="profilePicture">
 
                                         </div>
-                                        <div class="col-md-2">
+                                        <div class="col-md-2" *ngIf="!staffDetail.isAReceptionist">
                                             <div class="form-group">
                                                 <label class="signatureLabel pull-right txtCenter">Signature</label>
                                                 <img [src]="getImageUrl(staffDetail.signatureId)"
@@ -263,7 +271,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-12 plr0">
+                            <div class="col-md-12 plr0" *ngIf="!staffDetail.isAReceptionist">
                                 <div class="row">
                                     <div class="col-xs-2">
                                         <div class="form-group">
@@ -325,7 +333,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-xs-4">
+                            <div class="col-xs-4" *ngIf="!staffDetail.isAReceptionist">
                                 <div class="row ">
                                     <div class="col-xs-12 ">
                                         <p class="cus-label">Mapped Location</p>
@@ -351,7 +359,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-xs-8">
+                            <div class="col-xs-8" *ngIf="!staffDetail.isAReceptionist">
                                 <div class="row">
                                     <div class="col-xs-6">
                                         <div class="form-group">
@@ -518,7 +526,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row mlr0 brdr-btm-ccc-1 tab-container plr0">
+                        <div class="row mlr0 brdr-btm-ccc-1 tab-container plr0" *ngIf="!staffDetail.isAReceptionist">
                             <md-tab-group (selectChange)="staffDetailTabChange()" [(selectedIndex)]="selectedTabIndx">
                                 <!-- The second & sixth tabs are hidden as per client's request through this component's css 
                                             :host /deep/ .mat-tab-label:nth-child(2) { display: none; } 

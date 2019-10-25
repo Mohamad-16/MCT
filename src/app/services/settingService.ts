@@ -300,7 +300,7 @@ export class SettingService {
 
     // Not implemented yet
     createReceptionist(reqObj) {
-        var respData = CommonService.authReq('web/api/user');
+        var respData = CommonService.authReq('web/api/user/receptionist');
         return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
     }
 

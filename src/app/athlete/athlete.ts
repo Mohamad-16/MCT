@@ -168,6 +168,21 @@ export class AthleteComponent {
                 dynamicClass: 'text-center'
             },
             {
+                label: 'Invoiced',
+                key: 'invoice',
+                dynamicClass: 'text-center'
+            },
+            {
+                label: 'Payment Set Up',
+                key: 'payment',
+                dynamicClass: 'text-center'
+            },
+            {
+                label: 'Active On',
+                key: 'activatedDate',
+                dynamicClass: 'text-center'
+            },
+            {
                 label: 'Type',
                 key: 'type',
                 dynamicClass: 'text-center'
@@ -535,6 +550,21 @@ export class AthleteComponent {
                 {
                     label: 'AASCF Membership',
                     key: 'filledAthleteMembershipForm',
+                    dynamicClass: 'text-center'
+                },
+                {
+                    label: 'Invoiced',
+                    key: 'invoice',
+                    dynamicClass: 'text-center'
+                },
+                {
+                    label: 'Payment Set Up',
+                    key: 'payment',
+                    dynamicClass: 'text-center'
+                },
+                {
+                    label: 'Active On',
+                    key: 'activatedDate',
                     dynamicClass: 'text-center'
                 },
                 {
@@ -1082,9 +1112,9 @@ export class AthleteComponent {
         });
     }
 
-    getFormattedDate(date) {
+    getFormattedDate(date, format = "DD MMM YYYY") {
         if (date) {
-            return (moment(date.slice(0, -1)).format("DD MMM YYYY"))
+            return (moment(date.slice(0, -1)).format(format))
         }
     }
 }
