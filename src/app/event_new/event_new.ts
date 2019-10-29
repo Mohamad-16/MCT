@@ -108,6 +108,8 @@ export class Event_newComponent {
     @ViewChild("EventPublish") eventPublishConfirmModel: ConfirmBackModel;
     @ViewChild("EventSaveAsDraft") eventSaveAsDraftConfirmModel: ConfirmBackModel;
     @ViewChild("EventUpdate") eventUpdateConfirmModel: ConfirmBackModel;
+    @ViewChild("EventDelete") eventDeleteConfirmModel: ConfirmBackModel;
+    EventDelete
     selectedTypeIsClass: boolean;
     selectedTypeIsTeam: boolean;
 
@@ -1511,14 +1513,17 @@ export class Event_newComponent {
         }
 
         //Update dates only if they are changed
-        if (!_.isEqual(dateObj.daysOfWeek.sort(), this.APIEventData.daysOfWeek.sort()) || dateObj.timeFrom != this.APIEventData.timeFrom || dateObj.timeTo != this.APIEventData.timeTo) {
-            this.formatDates(this.eventData.dateInfo.dates, (err, res) => {
-                if (!err) {
-                    dateObj['dates'] = res;
+
+        this.formatDates(this.eventData.dateInfo.dates, (err, res) => {
+            if (!err) {
+                dateObj['dates'] = res;
+                var datesDiffer = !_.isEqual(this.APIEventData.dates, dateObj['dates'])
+                if (datesDiffer || !_.isEqual(dateObj.daysOfWeek.sort(), this.APIEventData.daysOfWeek.sort()) || dateObj.timeFrom != this.APIEventData.timeFrom || dateObj.timeTo != this.APIEventData.timeTo) {
                     promises.push(this.updateDate(dateObj))
                 }
-            })
-        }
+            }
+        })
+
 
 
         if (newFloor) {
@@ -1765,7 +1770,16 @@ export class Event_newComponent {
     }
 
     openEventCancelModel() {
-        this.eventCancelModel.openExportModel()
+
+        if(!this.eventData.publishFlag) {
+            this.eventDeleteConfirmModel.valueShowData = 8
+            this.eventDeleteConfirmModel.openExportModel()
+        }
+        else {
+            this.eventCancelModel.openExportModel()
+        }
+
+        
     }
 
     checkAddToCasualClass() {

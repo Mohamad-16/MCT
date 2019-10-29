@@ -51,7 +51,7 @@
                             <div class="form-group">
                                 <label>Type</label>
                                 <select class="form-control" [(ngModel)]="teamdata.typeId">
-                                    <option [value]="null" [selected]="!teamdata.typeId">N/A</option>
+                                    <option [value]="''" [selected]="!teamdata.typeId">N/A</option>
                                     <option *ngFor="let type of types; let i = index;" [value]="type.id"
                                         [selected]="teamdata.typeId === type.id">{{type.name}}
                                     </option>

@@ -86,7 +86,7 @@ export class NewTeamComponent {
             minAthleteAge: 0,
             maxAthleteAge: 0,
             isStaffOnly: false,
-            typeId: null
+            typeId: ''
         };
         if (this.param.teamlId) {
             this.getTeamDetail(this.param.teamlId);
@@ -399,6 +399,10 @@ export class NewTeamComponent {
                 if (!_.isEmpty(data.result.typeId)) {
                     this.teamdata.typeId = data.result.typeId[0]._id
                     this.teamTypeIdBackup = this.teamdata.typeId
+                }
+                else {
+                    this.teamdata.typeId = ''
+                    this.teamTypeIdBackup = ''
                 }
                 this.athleteListArr = data.result.athlets.map((athlete) => { athlete['age'] = moment().diff(moment(athlete.dob), 'years', false); return athlete; });
                 this.coachListArr = data.result.coaches.map((coach) => { coach['age'] = moment().diff(moment(coach.dob), 'years', false); return coach; });

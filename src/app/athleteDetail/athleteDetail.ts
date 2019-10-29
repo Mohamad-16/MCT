@@ -1327,7 +1327,6 @@ export class AthleteDetailComponent {
         }
         this.logAmplitudeEvent('ADMIN_ATHLET_APPROVE');
         await this.updateProfile();
-        this.getInitialData()
         await this.updatePrefClass();
         await this.updatePrefTeam();
         this.SettingService.approveorreject(req).subscribe(
@@ -1559,7 +1558,6 @@ export class AthleteDetailComponent {
         }
         await this.updateProfile()
         this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Success", result: "Profile updated successfully" })
-        this.getInitialData()
     };
 
     updateProfile() {
@@ -1610,6 +1608,7 @@ export class AthleteDetailComponent {
                 }, err => {
                     this.ErrorshowService.showRespMesg(JSON.parse(err._body))
                     this.listLoader = false
+                    this.getInitialData()
                     reject()
                 })
             }
