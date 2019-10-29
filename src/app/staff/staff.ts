@@ -223,6 +223,8 @@ export class StaffComponent {
                     if (Array.isArray(data[i].emergencyContact) && data[i].emergencyContact.length > 0) {
                         data[i]['emgContact'] = data[i].emergencyContact[0].phone
                     }
+
+                    data[i]['name'] = this.getCoachName(data[i])
                     var scopes = Array.isArray(data[i].scopes) ? data[i].scopes : data[i].user ? (data[i].user[0].scopes ? data[i].user[0].scopes : []) : []
 
                     if (scopes.includes("ATHLET") && scopes.includes("COACH")) {

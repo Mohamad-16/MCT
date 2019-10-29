@@ -23,7 +23,7 @@
                 <div class="col-md-12 clr-fff font-fam-monst-m primaryBg brdr-rds-top-10 ptb10">
                     <span class="font-16">{{eventData.title}}</span>
                     <ul class="li-inline nomargin pull-right">
-                        <li class="plr15" *ngIf="!isCancelled && eventData.publishFlag">
+                        <li class="plr15" *ngIf="!isCancelled">
 
                             <span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9"
                                 (click)="openEventCancelModel()">Cancel
@@ -130,6 +130,9 @@
                                 <label class="cus-label">Sub Type</label>
                                 <select (change)="onSubTypeSelect($event.target.value)" class="form-control"
                                     [(ngModel)]="eventData.subType" [disabled]="param">
+                                    <option [value]="''" *ngIf="selectedTypeIsTeam"
+                                        [selected]="!eventData.subType || eventData.subType == ''">
+                                        N/A</option>
                                     <option *ngFor="let subTypeObj of subTypesValue; let i = index;"
                                         [value]="subTypeObj.id">{{subTypeObj.name}}</option>
                                 </select>
@@ -331,8 +334,7 @@
                                     {{list.fileName}}
                                 </div>
                                 <div class="col-md-2 text-right">
-                                    <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"
-                                        (click)="removeDoc(i)"></i>
+                                    <i class="deleteIcon cursorPt miconcloseX pad5" (click)="removeDoc(i)"></i>
                                 </div>
                             </div>
                             <div>
@@ -538,5 +540,6 @@
     <confirmBack #EventPublish (emitFun)="finalSave()"></confirmBack>
     <confirmBack #EventSaveAsDraft (emitFun)="finalSave()" [valueShowData]="'1'"></confirmBack>
     <confirmBack #EventUpdate (emitFun)="finalSave()" [valueShowData]="'5'"></confirmBack>
+    <confirmBack #EventDelete (emitFun)="deleteEvent()" [valueShowData]="'8'"></confirmBack>
     <div class="row">&nbsp;</div>
 </div>
