@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy, ViewChild, HostListener, TemplateRef } from '@angular/core';
-import { Router, NavigationEnd } from '@angular/router';
+import { Router, NavigationEnd, ActivatedRoute } from '@angular/router';
 import { MenuItems } from '../../shared/menu-items/menu-items';
 import { Subscription } from 'rxjs/Subscription';
 import { BsModalService } from 'ngx-bootstrap';
@@ -70,6 +70,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
       "limit": 0
     }
   };
+  showLocationFilter = true;
   teamListLoading: boolean;
   @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
   @ViewChild(CasualClassBookingModel) casualClassBookingModel: CasualClassBookingModel;
@@ -111,6 +112,15 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     this.SettingService.refreshClubNameInHeader().subscribe(refresh => {
       this.clubName = localStorage.getItem('clubName');
     })
+
+    router.events.subscribe(val => {
+      console.log(location.path())
+      if (location.path() != "/Settings") {
+        this.showLocationFilter = true
+      } else {
+        this.showLocationFilter = false
+      }
+    });
   }
 
   navigateComponent(type) {

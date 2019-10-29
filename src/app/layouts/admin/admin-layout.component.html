@@ -13,7 +13,7 @@
         <div class="branding">
           MY CHEER TRIBE
         </div>
-        <div>
+        <div *ngIf="showLocationFilter">
           <select [(ngModel)]="locationName" class="form-control-duplicate width160px"
             (change)="changeLocation($event.target.value)" mdTooltip="Filter your admin area"
             [mdTooltipPosition]="'below'">

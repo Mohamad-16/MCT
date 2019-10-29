@@ -160,12 +160,14 @@ export class AthleteComponent {
             {
                 label: 'AASCF Waiver',
                 key: 'filledAASCFParticipantWaiverForm',
-                dynamicClass: 'text-center'
+                dynamicClass: 'text-center',
+                sortable: true
             },
             {
                 label: 'AASCF Membership',
                 key: 'filledAthleteMembershipForm',
-                dynamicClass: 'text-center'
+                dynamicClass: 'text-center',
+                sortable: true
             },
             {
                 label: 'Invoiced',
@@ -284,6 +286,10 @@ export class AthleteComponent {
                     if (Array.isArray(data[i].emergencyContact) && data[i].emergencyContact.length > 0) {
                         data[i]['emgContact'] = data[i].emergencyContact[0].phone
                     }
+
+                    data[i]['name'] = this.getNameAthlet(data[i])
+                    data[i]['filledAASCFParticipantWaiverForm'] = data[i]['filledAASCFParticipantWaiverForm'] ? "Submitted" : "Not Submitted"
+                    data[i]['filledAthleteMembershipForm'] = data[i]['filledAthleteMembershipForm'] ? "Submitted" : "Not Submitted"
 
                     if ([0, 1, 2, 3, 4, 9].includes(this.selectedTabIndx)) {
                         var scopes = Array.isArray(data[i].scopes) ? data[i].scopes : data[i].user ? (data[i].user[0].scopes ? data[i].user[0].scopes : []) : []
@@ -545,12 +551,14 @@ export class AthleteComponent {
                 {
                     label: 'AASCF Waiver',
                     key: 'filledAASCFParticipantWaiverForm',
-                    dynamicClass: 'text-center'
+                    dynamicClass: 'text-center',
+                    sortable: true
                 },
                 {
                     label: 'AASCF Membership',
                     key: 'filledAthleteMembershipForm',
-                    dynamicClass: 'text-center'
+                    dynamicClass: 'text-center',
+                    sortable: true
                 },
                 {
                     label: 'Invoiced',
@@ -1023,6 +1031,9 @@ export class AthleteComponent {
 
         if (this.selectedTabIndx == 4) {
             url = '/atheleteDetail/' + obj._id + '/deReq';
+        }
+        else if (this.selectedTabIndx == 5) {
+            url = '/atheleteDetail/' + obj.userId[0]._id + '/approved';
         }
         else if (this.selectedTabIndx == 6) {
             url = '/injuryReport/athlete/' + obj._id;

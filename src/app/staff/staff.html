@@ -200,7 +200,7 @@
                         <div *ngIf="selectedTabIndx != 5">
                             <span *ngIf="list.key != 'name' && list.key != 'location'">{{row[list.key]}}</span>
                             <span *ngIf="list.key == 'name' && list.key != 'location'" class="link-click"
-                                (click)="viewDetail(row)">{{getCoachName(row)}}</span>
+                                (click)="viewDetail(row)">{{row[list.key]}}</span>
                             <span *ngIf="list.key == 'location'">{{getLocationList(row)}}</span>
                             <!-- <span *ngIf="list.key == 'firstName' && selectedIndex =='5'">{{row|json}}</span> -->
                         </div>
@@ -208,7 +208,7 @@
                             <span
                                 *ngIf="list.key != 'name' && list.key != 'location' && list.key != 'from' && list.key != 'to' && list.key != 'createdAt'">{{row[list.key]}}</span>
                             <span *ngIf="list.key == 'name' && list.key != 'location'" class="link-click"
-                                (click)="viewDetail(row)">{{getCoachName(row)}}</span>
+                                (click)="viewDetail(row)">{{row[list.key]}}</span>
                             <span *ngIf="list.key == 'from'"
                                 (click)="viewMore(staffDetails, row)">{{getFormattedDate(row.from)}}</span>
                             <span *ngIf="list.key == 'to'"
