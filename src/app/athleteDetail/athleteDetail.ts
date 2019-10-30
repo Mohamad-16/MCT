@@ -847,6 +847,7 @@ export class AthleteDetailComponent {
                             data['classTime'] = event.timeFrom
                             data['attendance'] = data.isPresent ? "Attended" : (data.isAttending ? (moment(data.bookingDate).isBefore(moment()) ? "Attended" : "Attending") :
                                 (moment(data.bookingDate).isBefore(moment()) ? "Didn't Attend" : "Not Attending"))
+                            data['attendance'] = data.isApproved || data.isRejected ? data['attendance'] : "Approval Pending"
                             rows.push(data);
                         }
 
