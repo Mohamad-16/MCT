@@ -982,22 +982,22 @@ export class AthleteComponent {
         if (this.selectedTabIndx == 5) {
             casualClassBookingFilter = {
                 "sort": [
-                    "-createdAt"
+                    "+approvedDate", "+rejectedDate"
                 ],
                 "pagination": this.filterQuery.pagination,
-                "filters": {
-                    "type": "VALUE",
-                    "valueFilters": [
-                        {
-                            "key": "isApproved",
-                            "value": false
-                        },
-                        {
-                            "key": "isRejected",
-                            "value": false
-                        }
-                    ]
-                }
+                // "filters": {
+                //     "type": "VALUE",
+                //     "valueFilters": [
+                //         {
+                //             "key": "isApproved",
+                //             "value": false
+                //         },
+                //         {
+                //             "key": "isRejected",
+                //             "value": false
+                //         }
+                //     ]
+                // }
             }
         }
 

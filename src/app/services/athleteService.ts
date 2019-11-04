@@ -61,10 +61,10 @@ export class AthleteService {
         var respData = CommonService.authReq('api/user/contact');
         return this.http.put(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
     }
-    // deleteContact(reqObj) {
-    //     var respData = CommonService.authReq('api/user/contact');
-    //     return this.http.delete(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
-    // }
+    deleteContact(reqObj) {
+        var respData = CommonService.authReq('api/user/contact/delete');
+        return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
+    }
 
     approveOrRejectAbsentRequest(obj, type) {
         let url = 'api/user/' + type + '/absent_request/approve';

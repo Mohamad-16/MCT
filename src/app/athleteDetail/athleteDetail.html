@@ -516,6 +516,26 @@
                         <p class="clr-00-Opcty5 font-13 nomargin">Contacts</p>
                         <div class="col-md-2 address-box pad15"
                             *ngFor="let clist of athleteDetail.contacts; let ix = index">
+
+
+                            <span
+                                *ngIf="!param.requestId && clist.typeOfContact == 'PARENT' && getParentContactCount() == 1"
+                                (click)="deleteContact(clist)" class="pos-absolute deleteIcon cursorPt miconcloseX"
+                                style='z-index: 2'></span>
+                            <span
+                                *ngIf="!param.requestId && clist.typeOfContact == 'EMERGENCY' && getEmergencyContactCount() == 1"
+                                (click)="deleteContact(clist)" class="pos-absolute deleteIcon cursorPt miconcloseX"
+                                style='z-index: 2'></span>
+                            <confirmBack
+                                *ngIf="!param.requestId && clist.typeOfContact == 'PARENT' && getParentContactCount() > 1"
+                                (emitFun)="deleteContact(clist)" [valueShowData]="9">
+                                <span class="pos-absolute deleteIcon cursorPt miconcloseX" style='z-index: 2'></span>
+                            </confirmBack>
+                            <confirmBack
+                                *ngIf="!param.requestId && clist.typeOfContact != 'EMERGENCY' && getEmergencyContactCount() > 1"
+                                (emitFun)="deleteContact(clist)" [valueShowData]="10">
+                                <span class="pos-absolute deleteIcon cursorPt miconcloseX" style='z-index: 2'></span>
+                            </confirmBack>
                             <newfamily (emitfun)="updateContact($event , res)" [myindex]="ix" [data]="clist"
                                 *ngIf="!param.requestId">
                                 <p class="width100 mb0 ptextColor">
