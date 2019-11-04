@@ -149,7 +149,6 @@ export class AthleteDetailComponent {
     classesToAdd = []
     subTypes: any;
     @ViewChild("ageChangeConfirm") ageChangeConfirmModel: ConfirmBackModel;
-    @ViewChild("parentContactChangeConfirm") parentContactChangeConfirm: ConfirmBackModel;
 
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, public loginService: loginService, private CalenderService: CalenderService, public FileServices: FileServices, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private AthleteService: AthleteService) {
         //window.scrollTo(0,0);
