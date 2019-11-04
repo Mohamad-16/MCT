@@ -1625,11 +1625,12 @@ export class StaffDetailComponent {
             "isPrimary": contact.isPrimary,
             "typeOfContact": contact.typeOfContact
         }
-        this.logAmplitudeEvent('ADMIN_ATHLET_CONTACT_EDIT');
+        this.logAmplitudeEvent('ADMIN_STAFF_CONTACT_EDIT');
         this.AthleteService.editContact(req).subscribe(
             data => {
-                this.staffDetail.contacts[contact.uIndx] = contact;
-                this.getStaffData(this.param.athleteId, false);
+                setTimeout(() => {
+                    this.getStaffData(this.param.athleteId, false)
+                }, 1000)
             }, err => {
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body))
             }
@@ -1647,16 +1648,62 @@ export class StaffDetailComponent {
         } else {
             req.emergencyContacts.push(contact);
         }
-        this.logAmplitudeEvent('ADMIN_ATHLET_CONTACT_ADD');
+        this.logAmplitudeEvent('ADMIN_STAFF_CONTACT_ADD');
         this.AthleteService.addContact(req).subscribe(
             data => {
-                this.staffDetail.contacts.push(contact)
-                this.getStaffData(this.param.athleteId, false);
+                setTimeout(() => {
+                    this.getStaffData(this.param.athleteId, false)
+                }, 1000)
             }, err => {
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body))
             }
         )
     }
+
+    deleteContact(contact) {
+
+        let canDelete = false
+
+        if ((contact.typeOfContact === "PARENT" && this.getParentContactCount() > 1) || (contact.typeOfContact === "EMERGENCY" && this.getEmergencyContactCount() > 1)) {
+            canDelete = true
+        }
+
+        if (!canDelete) {
+            this.ErrorshowService.showInformation("Error", `Cannot delete contact, The user must contain atleast 1 ${contact.typeOfContact.toLowerCase()} contact`)
+        }
+        else {
+
+            var req = {
+                "userId": this.staffDetail._id,
+                "contactId": contact._id
+            }
+            console.log("Delete Called")
+
+            this.logAmplitudeEvent('ADMIN_STAFF_CONTACT_DELETE');
+            this.AthleteService.deleteContact(req).subscribe(
+                data => {
+                    setTimeout(() => {
+                        this.getStaffData(this.param.athleteId, false)
+                    }, 1000)
+                }, err => {
+                    this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+                }
+            )
+        }
+    }
+
+    getParentContactCount() {
+        return this.staffDetail.contacts.filter((contact) => {
+            return contact.typeOfContact === "PARENT"
+        }).length
+    }
+
+    getEmergencyContactCount() {
+        return this.staffDetail.contacts.filter((contact) => {
+            return contact.typeOfContact === "EMERGENCY"
+        }).length
+    }
+
     addNewFamily2(res) {
         var afterDelete = JSON.parse(JSON.stringify(this.rows));
         console.log('afterDelete', afterDelete);
