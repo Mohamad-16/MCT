@@ -39,11 +39,11 @@ export class ConfirmBackModel {
             this.dialogRef = null;
         });
         this.dialogRef.componentInstance.emitParent.subscribe(res => {
-            console.log('res', res);
+            console.log('Confirm res', res);
             this.emitFun.emit(this.arrIndex);
         });
         this.dialogRef.componentInstance.cancel.subscribe(res => {
-            console.log('res', res);
+            console.log('Cancel res', res);
             this.cancel.emit(this.arrIndex);
         });
 
