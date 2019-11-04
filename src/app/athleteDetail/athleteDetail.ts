@@ -1650,7 +1650,9 @@ export class AthleteDetailComponent {
         this.logAmplitudeEvent('ADMIN_ATHLET_CONTACT_EDIT');
         this.AthleteService.editContact(req).subscribe(
             data => {
-                this.getAthletData(this.param.athleteId, false)
+                setTimeout(() => {
+                    this.getAthletData(this.param.athleteId, false)
+                }, 1000)
             }, err => {
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body))
             }
@@ -1671,11 +1673,57 @@ export class AthleteDetailComponent {
         this.logAmplitudeEvent('ADMIN_ATHLET_CONTACT_ADD');
         this.AthleteService.addContact(req).subscribe(
             data => {
-                this.getAthletData(this.param.athleteId, false)
+                setTimeout(() => {
+                    this.getAthletData(this.param.athleteId, false)
+                }, 1000)
             }, err => {
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body))
             }
         )
+    }
+
+    deleteContact(contact) {
+
+        let canDelete = false
+
+        if ((contact.typeOfContact === "PARENT" && this.getParentContactCount() > 1) || (contact.typeOfContact === "EMERGENCY" && this.getEmergencyContactCount() > 1)) {
+            canDelete = true
+        }
+
+        if (!canDelete) {
+            this.ErrorshowService.showInformation("Error", `Cannot delete contact, The user must contain atleast 1 ${contact.typeOfContact.toLowerCase()} contact`)
+        }
+        else {
+
+            var req = {
+                "userId": this.athleteDetail._id,
+                "contactId": contact._id
+            }
+            console.log("Delete Called")
+
+            this.logAmplitudeEvent('ADMIN_ATHLET_CONTACT_DELETE');
+            this.AthleteService.deleteContact(req).subscribe(
+                data => {
+                    setTimeout(() => {
+                        this.getAthletData(this.param.athleteId, false)
+                    }, 1000)
+                }, err => {
+                    this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+                }
+            )
+        }
+    }
+
+    getParentContactCount() {
+        return this.athleteDetail.contacts.filter((contact) => {
+            return contact.typeOfContact === "PARENT"
+        }).length
+    }
+
+    getEmergencyContactCount() {
+        return this.athleteDetail.contacts.filter((contact) => {
+            return contact.typeOfContact === "EMERGENCY"
+        }).length
     }
 
     addNewFamily2(res) {

@@ -470,6 +470,27 @@
                             <p class="clr-00-Opcty5 font-13 nomargin">Contacts</p>
                             <div class="col-md-2 address-box pad15"
                                 *ngFor="let clist of staffDetail.contacts; let ix = index">
+
+                                <span
+                                    *ngIf="!param.requestId && clist.typeOfContact == 'PARENT' && getParentContactCount() == 1"
+                                    (click)="deleteContact(clist)" class="pos-absolute deleteIcon cursorPt miconcloseX"
+                                    style='z-index: 2'></span>
+                                <span
+                                    *ngIf="!param.requestId && clist.typeOfContact == 'EMERGENCY' && getEmergencyContactCount() == 1"
+                                    (click)="deleteContact(clist)" class="pos-absolute deleteIcon cursorPt miconcloseX"
+                                    style='z-index: 2'></span>
+                                <confirmBack
+                                    *ngIf="!param.requestId && clist.typeOfContact == 'PARENT' && getParentContactCount() > 1"
+                                    (emitFun)="deleteContact(clist)" [valueShowData]="9">
+                                    <span class="pos-absolute deleteIcon cursorPt miconcloseX"
+                                        style='z-index: 2'></span>
+                                </confirmBack>
+                                <confirmBack
+                                    *ngIf="!param.requestId && clist.typeOfContact == 'EMERGENCY' && getEmergencyContactCount() > 1"
+                                    (emitFun)="deleteContact(clist)" [valueShowData]="10">
+                                    <span class="pos-absolute deleteIcon cursorPt miconcloseX"
+                                        style='z-index: 2'></span>
+                                </confirmBack>
                                 <newfamily *ngIf="!param.requestId" (emitfun)="updateContact($event , res)"
                                     [myindex]="ix" [data]="clist" [type]="'coach'">
                                     <p class="width100 mb0 ptextColor">
@@ -480,7 +501,7 @@
                                                 <i class="fa fa-star" aria-hidden="true"></i>
                                             </span>-->
                                     </p>
-                                    <p class="clr-00-Opcty5"></p>
+                                    <p class="clr-00-Opcty5">{{clist?.typeOfContact}}</p>
                                     <ul class="plr0 mb0">
                                         <li class="ellipsis">{{clist?.email}}</li>
                                         <li>{{clist?.phone}} {{clist?.mNumber?.code}} {{clist.mNumber?.number}}</li>
@@ -495,7 +516,7 @@
                                                                                     <i class="fa fa-star" aria-hidden="true"></i>
                                                                                 </span>-->
                                     </p>
-                                    <p class="clr-00-Opcty5"></p>
+                                    <p class="clr-00-Opcty5">{{clist?.typeOfContact}}</p>
                                     <ul class="plr0 mb0">
                                         <li class="ellipsis">{{clist?.email}}</li>
                                         <li>{{clist?.phone}} {{clist?.mNumber?.code}} {{clist.mNumber?.number}}</li>

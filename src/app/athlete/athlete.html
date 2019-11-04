@@ -189,7 +189,10 @@
                         </div>
                         <div *ngIf="selectedTabIndx == 5">
                             <!--class="link-click-view"-->
-                            <button (click)="viewBookingDetail(row)" class="view_more_btn">View Detail</button>
+                            <button *ngIf="row.isApproved || row.isRejected" (click)="viewBookingDetail(row)"
+                                class="view_more_btn">View Detail</button>
+                            <button *ngIf="!row.isApproved && !row.isRejected" (click)="viewBookingDetail(row)"
+                                class="view_more_btn">Pending</button>
                         </div>
                     </ng-template>
 
