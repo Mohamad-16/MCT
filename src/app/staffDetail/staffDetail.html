@@ -68,7 +68,8 @@
                             <li *ngIf="staffDetail.isDeactivaeReq">
                                 <confirmDelete (emitFun)="respondToDeactivationRequest(true)" [arrIndex]="cIndex+1"
                                     *ngIf="!isNewDoc">
-                                    <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Reject</button>
+                                    <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Undo Cancel
+                                        Membership</button>
                                 </confirmDelete>
                             </li>
                             <li *ngIf="param.requestId">

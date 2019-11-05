@@ -613,6 +613,16 @@
                                         [mdTooltipPosition]="'right'">
                                         <i class="pl5 fa fa-info-circle blink"></i>
                                     </span>
+                                    <span *ngIf="list.key == 'name' && row.name == 'Social Event'"
+                                        mdTooltip="Create events for your whole club that people can RSVP to."
+                                        [mdTooltipPosition]="'right'">
+                                        <i class="pl5 fa fa-info-circle blink"></i>
+                                    </span>
+                                    <span *ngIf="list.key == 'name' && row.name == 'Competitions'"
+                                        mdTooltip="Add Teams to Competition Events in the Calendar, so they know when those important dates are coming up & have all the info they need!"
+                                        [mdTooltipPosition]="'right'">
+                                        <i class="pl5 fa fa-info-circle blink"></i>
+                                    </span>
                                     <!-- <span *ngIf="list.key == 'yourLink' && selectedTabIndx == '4'" class="link-click {{row[list.key]}}" (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row['id'])">{{row[list.key]}}</span> -->
                                 </div>
                                 <div *ngIf="selectedTabIndx == '3' || selectedTabIndx == '5'">

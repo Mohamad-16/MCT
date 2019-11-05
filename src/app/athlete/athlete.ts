@@ -16,6 +16,7 @@ import { ToastsManager } from 'ng2-toastr';
 import * as moment from "moment";
 import 'rxjs/Rx';
 import { Observable } from 'rxjs';
+import * as _ from 'underscore';
 
 
 @Component({
@@ -68,6 +69,7 @@ export class AthleteComponent {
     @ViewChild('allergyExport') exportAllergyModel: ExportFile
     filterApplied: boolean;
     currentRowLimit = 50 // Default number of rows per page as per client's requirement
+    casualClassSort: string[];
 
     constructor(private TeamService: TeamService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, public snackBar: MdSnackBar) {
         this.errorMap = new MapService();
@@ -116,11 +118,13 @@ export class AthleteComponent {
             // },
             {
                 label: 'Name',
-                key: 'name'
+                key: 'name',
+                prop: 'firstName'
             },
             {
                 label: 'Contact',
-                key: 'contact'
+                key: 'contact',
+                prop: 'contact'
             },
             // {
             //     label: 'Primary Parent',
@@ -159,35 +163,41 @@ export class AthleteComponent {
             // }
             {
                 label: 'AASCF Waiver',
-                key: 'filledAASCFParticipantWaiverForm',
+                key: 'aascfWaiver',
                 dynamicClass: 'text-center',
-                sortable: true
+                sortable: true,
+                prop: 'filledAASCFParticipantWaiverForm'
             },
             {
                 label: 'AASCF Membership',
-                key: 'filledAthleteMembershipForm',
+                key: 'aascfMembership',
                 dynamicClass: 'text-center',
-                sortable: true
+                sortable: true,
+                prop: 'filledAthleteMembershipForm'
             },
             {
                 label: 'Invoiced',
-                key: 'invoice',
-                dynamicClass: 'text-center'
+                key: 'invoiced',
+                dynamicClass: 'text-center',
+                prop: 'invoice'
             },
             {
                 label: 'Payment Set Up',
-                key: 'payment',
-                dynamicClass: 'text-center'
+                key: 'paymentSetUp',
+                dynamicClass: 'text-center',
+                prop: 'payment'
             },
             {
                 label: 'Active On',
                 key: 'activatedDate',
-                dynamicClass: 'text-center'
+                dynamicClass: 'text-center',
+                prop: 'activatedDate'
             },
             {
                 label: 'Type',
                 key: 'type',
-                dynamicClass: 'text-center'
+                dynamicClass: 'text-center',
+                prop: 'isChild'
             }
         ];
         this.filterQuery = {
@@ -288,9 +298,11 @@ export class AthleteComponent {
                     }
 
                     data[i]['name'] = this.getNameAthlet(data[i])
-                    data[i]['filledAASCFParticipantWaiverForm'] = data[i]['filledAASCFParticipantWaiverForm'] ? "Submitted" : "Not Submitted"
-                    data[i]['filledAthleteMembershipForm'] = data[i]['filledAthleteMembershipForm'] ? "Submitted" : "Not Submitted"
-
+                    data[i]['aascfWaiver'] = data[i]['filledAASCFParticipantWaiverForm'] ? "Submitted" : "Not Submitted"
+                    data[i]['aascfMembership'] = data[i]['filledAthleteMembershipForm'] ? "Submitted" : "Not Submitted"
+                    data[i]['invoiced'] = data[i]['invoice'] ? "Yes" : "No"
+                    data[i]['paymentSetUp'] = data[i]['payment'] ? "Yes" : "No"
+                    data[i]['activeOn'] = data[i]['activatedDate']
                     if ([0, 1, 2, 3, 4, 9].includes(this.selectedTabIndx)) {
                         var scopes = Array.isArray(data[i].scopes) ? data[i].scopes : data[i].user ? (data[i].user[0].scopes ? data[i].user[0].scopes : []) : []
 
@@ -365,6 +377,27 @@ export class AthleteComponent {
             this.listLoader = false;
         })
     };
+
+    sortCallback(sortInfo: { sorts: { dir: string, prop: string }[], column: {}, prevValue: string, newValue: string }) {
+
+        if (!_.isEmpty(sortInfo.sorts) && !_.isEmpty(sortInfo.sorts[0].prop)) {
+
+            let sortProperty = sortInfo.sorts[0].prop
+            if (_.isEmpty(sortInfo.prevValue) && (sortProperty === 'firstName' || sortProperty === 'activatedDate')) {
+                sortInfo.sorts[0].dir = 'desc'
+            }
+            let sortDirection = sortInfo.sorts[0].dir === 'asc' ? '+' : '-'
+
+            this.filterQuery["sort"] = [`${sortDirection}${sortProperty}`]
+            this.casualClassSort = [`${sortDirection}${sortProperty}`]
+            let page = {
+                offset: this.filterQuery.pagination.page
+            };
+            this.myTable.onFooterPage({ page: this.filterQuery.pagination.page + 1 })
+            this.getMoreRecords(page);
+            console.log("Sort Called", `${sortDirection}${sortProperty}`)
+        }
+    }
 
     async exportAllergyList() {
         this.selected.forEach(async (allergyData) => {
@@ -469,24 +502,29 @@ export class AthleteComponent {
                 // },
                 {
                     label: 'Name',
-                    key: 'name'
+                    key: 'name',
+                    prop: 'athlete.firstName'
                 },
                 {
                     label: 'Date of Injury',
-                    key: 'date'
+                    key: 'date',
+                    prop: 'date'
                 },
                 {
                     label: 'DOB',
-                    key: 'dob'
+                    key: 'dob',
+                    prop: 'athlete.dob'
                 },
                 {
                     label: 'Age',
                     key: 'age',
-                    width: 10
+                    width: 10,
+                    prop: 'athlete.dob'
                 },
                 {
                     label: 'Submitted By',
-                    key: 'submittedBy'
+                    key: 'submittedBy',
+                    prop: 'createdBy.firstName'
                 }
             ];
         }
@@ -511,11 +549,13 @@ export class AthleteComponent {
                 // },
                 {
                     label: 'Name',
-                    key: 'name'
+                    key: 'name',
+                    prop: 'firstName'
                 },
                 {
                     label: 'Contact',
-                    key: 'contact'
+                    key: 'contact',
+                    prop: 'contact'
                 },
                 // {
                 //     label: 'Primary Parent',
@@ -550,39 +590,221 @@ export class AthleteComponent {
                 // },
                 {
                     label: 'AASCF Waiver',
-                    key: 'filledAASCFParticipantWaiverForm',
+                    key: 'aascfWaiver',
                     dynamicClass: 'text-center',
-                    sortable: true
+                    sortable: true,
+                    prop: 'filledAASCFParticipantWaiverForm'
                 },
                 {
                     label: 'AASCF Membership',
-                    key: 'filledAthleteMembershipForm',
+                    key: 'aascfMembership',
                     dynamicClass: 'text-center',
-                    sortable: true
+                    sortable: true,
+                    prop: 'filledAthleteMembershipForm'
                 },
                 {
                     label: 'Invoiced',
-                    key: 'invoice',
-                    dynamicClass: 'text-center'
+                    key: 'invoiced',
+                    dynamicClass: 'text-center',
+                    prop: 'invoice'
                 },
                 {
                     label: 'Payment Set Up',
-                    key: 'payment',
-                    dynamicClass: 'text-center'
+                    key: 'paymentSetUp',
+                    dynamicClass: 'text-center',
+                    prop: 'payment'
                 },
                 {
                     label: 'Active On',
-                    key: 'activatedDate',
-                    dynamicClass: 'text-center'
+                    key: 'activeOn',
+                    dynamicClass: 'text-center',
+                    prop: 'activatedDate'
                 },
                 {
                     label: 'Type',
                     key: 'type',
+                    dynamicClass: 'text-center',
+                    prop: 'isChild'
+                }
+            ];
+        }
+        else if (this.selectedTabIndx == 9) {
+            this.columnList = [
+                {
+                    label: '#',
+                    key: 'setindex',
+                    width: 30,
+                    dynamicClass: 'width60px'
+                },
+                // {
+                //     label: 'ID',
+                //     key: '_id',
+                //     width: 40
+                // },
+                {
+                    label: 'Name',
+                    key: 'name',
+                    prop: 'user.firstName'
+                },
+                {
+                    label: 'Contact',
+                    key: 'contact',
+                    prop: 'user.contact'
+                },
+                // {
+                //     label: 'Primary Parent',
+                //     key:'primaryParent'
+                // },
+                {
+                    label: 'Emergency Contact',
+                    key: 'emgContact'
+                },
+                // {
+                //     label: 'Emergency Contact Name',
+                //     key:'emergencyContactName'
+                // },
+                //
+                // {
+                //     label: 'Emergency Contact',
+                //     key:'emergencyContact'
+                // },
+                {
+                    label: 'Location',
+                    key: 'prefLocationId'
+                },
+                {
+                    label: 'Status',
+                    key: 'status',
+                    width: 30,
                     dynamicClass: 'text-center'
+                },
+                // {
+                //     label: 'Active/Inactive',
+                //     key:'activeInactive'
+                // },
+                // {
+                //     label : 'Form status',
+                //     key:'formStatus'
+                // }
+                {
+                    label: 'AASCF Waiver',
+                    key: 'aascfWaiver',
+                    dynamicClass: 'text-center',
+                    sortable: true,
+                    prop: 'user.filledAASCFParticipantWaiverForm'
+                },
+                {
+                    label: 'AASCF Membership',
+                    key: 'aascfMembership',
+                    dynamicClass: 'text-center',
+                    sortable: true,
+                    prop: 'user.filledAthleteMembershipForm'
+                },
+                // {
+                //     label: 'Invoiced',
+                //     key: 'invoiced',
+                //     dynamicClass: 'text-center',
+                //     prop: 'user.invoice'
+                // },
+                // {
+                //     label: 'Payment Set Up',
+                //     key: 'paymentSetUp',
+                //     dynamicClass: 'text-center',
+                //     prop: 'user.payment'
+                // },
+                // {
+                //     label: 'Active On',
+                //     key: 'user.activatedDate',
+                //     dynamicClass: 'text-center',
+                //     prop: 'user.activatedDate'
+                // },
+                {
+                    label: 'Type',
+                    key: 'type',
+                    dynamicClass: 'text-center',
+                    prop: 'user.isChild'
+                }
+            ];
+        }
+        else if (this.selectedTabIndx == 0) {
+            this.columnList = [
+                {
+                    label: '#',
+                    key: 'setindex',
+                    width: 30,
+                    dynamicClass: 'width60px'
+                },
+                // {
+                //     label: 'ID',
+                //     key: '_id',
+                //     width: 40
+                // },
+                {
+                    label: 'Name',
+                    key: 'name',
+                    prop: 'firstName'
+                },
+                {
+                    label: 'Contact',
+                    key: 'contact',
+                    prop: 'contact'
+                },
+                {
+                    label: 'Emergency Contact',
+                    key: 'emgContact'
+                },
+                {
+                    label: 'Location',
+                    key: 'prefLocationId'
+                },
+                {
+                    label: 'Status',
+                    key: 'status',
+                    width: 30,
+                    dynamicClass: 'text-center'
+                },
+                {
+                    label: 'AASCF Waiver',
+                    key: 'aascfWaiver',
+                    dynamicClass: 'text-center',
+                    sortable: true,
+                    prop: 'filledAASCFParticipantWaiverForm'
+                },
+                {
+                    label: 'AASCF Membership',
+                    key: 'aascfMembership',
+                    dynamicClass: 'text-center',
+                    sortable: true,
+                    prop: 'filledAthleteMembershipForm'
+                },
+                // {
+                //     label: 'Invoiced',
+                //     key: 'invoiced',
+                //     dynamicClass: 'text-center',
+                //     prop: 'user.invoice'
+                // },
+                // {
+                //     label: 'Payment Set Up',
+                //     key: 'paymentSetUp',
+                //     dynamicClass: 'text-center',
+                //     prop: 'user.payment'
+                // },
+                // {
+                //     label: 'Active On',
+                //     key: 'user.activatedDate',
+                //     dynamicClass: 'text-center',
+                //     prop: 'user.activatedDate'
+                // },
+                {
+                    label: 'Type',
+                    key: 'type',
+                    dynamicClass: 'text-center',
+                    prop: 'isChild'
                 }
             ];
         }
         else if (this.selectedTabIndx == 5) {
+            this.casualClassSort = []
             this.columnList = [];
             this.columnList = [
                 {
@@ -598,11 +820,13 @@ export class AthleteComponent {
                 },
                 {
                     label: 'Name',
-                    key: 'name'
+                    key: 'name',
+                    prop: 'userId.firstName'
                 },
                 {
                     label: 'Contact',
-                    key: 'contact'
+                    key: 'contact',
+                    prop: 'userId.contact'
                 },
                 {
                     label: 'Emergency Contact',
@@ -610,15 +834,18 @@ export class AthleteComponent {
                 },
                 {
                     label: 'Class Name',
-                    key: 'className'
+                    key: 'className',
+                    prop: 'event.tittle'
                 },
                 {
                     label: 'Class Type',
-                    key: 'classType'
+                    key: 'classType',
+                    prop: 'event.subType.name'
                 },
                 {
                     label: 'Date',
-                    key: 'classDate'
+                    key: 'classDate',
+                    prop: 'bookingDate'
                 },
                 {
                     label: '',
@@ -645,11 +872,12 @@ export class AthleteComponent {
                 // },
                 {
                     label: 'Name',
-                    key: 'name'
+                    key: 'name',
+                    prop: 'athlete.firstName'
                 },
                 {
                     label: 'Description',
-                    key: 'desc'
+                    key: 'desc',
                 },
                 // {
                 //     label: 'Refering',
@@ -657,15 +885,18 @@ export class AthleteComponent {
                 // },
                 {
                     label: 'From',
-                    key: 'from'
+                    key: 'from',
+                    prop: 'from'
                 },
                 {
                     label: 'To',
-                    key: 'to'
+                    key: 'to',
+                    prop: 'to'
                 },
                 {
                     label: 'Created At',
-                    key: 'createdAt'
+                    key: 'createdAt',
+                    prop: 'createdAt'
                 },
                 {
                     label: '',
@@ -694,7 +925,8 @@ export class AthleteComponent {
                 // },
                 {
                     label: 'Name',
-                    key: 'name'
+                    key: 'name',
+                    prop: 'athleteId.firstName'
                 },
                 {
                     label: 'Emergency contact',
@@ -981,9 +1213,9 @@ export class AthleteComponent {
         var casualClassBookingFilter = null
         if (this.selectedTabIndx == 5) {
             casualClassBookingFilter = {
-                "sort": [
+                "sort": _.isEmpty(this.casualClassSort) ? [
                     "+approvedDate", "+rejectedDate"
-                ],
+                ] : this.casualClassSort,
                 "pagination": this.filterQuery.pagination,
                 // "filters": {
                 //     "type": "VALUE",
