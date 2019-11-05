@@ -123,12 +123,12 @@
         </div>
         <div class="row mlr0 table-container">
             <ngx-datatable #myTable class="material" [columnMode]="'force'" [headerHeight]="50" [offset]="currentPage"
-                [footerHeight]="50" [rowHeight]="'auto'" [rows]="rows" [externalPaging]="true" [count]="totalCount"
-                [limit]="filterQuery.limit" [loadingIndicator]="loading" [selected]="selected"
+                [footerHeight]="50" [rowHeight]="'auto'" [rows]="rows" [externalPaging]="true" [externalSorting]="true"
+                [count]="totalCount" [limit]="filterQuery.limit" [loadingIndicator]="loading" [selected]="selected"
                 [selectionType]="'checkbox'" (select)='onSelect($event)' [rowClass]="getRowClass"
-                (page)='getMoreRecords($event)'>
+                (page)='getMoreRecords($event)' (sort)="sortCallback($event)" [sortType]="'single'">
 
-                <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100"
+                <ngx-datatable-column name="{{list.label}}" prop="{{list.prop}}" [width]="list.width ? list.width : 100"
                     *ngFor="let list of columnList" [resizeable]="false"
                     [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)">
 

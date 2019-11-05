@@ -11,6 +11,7 @@ import { ToastsManager } from 'ng2-toastr';
 import * as moment from "moment";
 import 'rxjs/Rx';
 import { Observable } from 'rxjs';
+import * as _ from 'underscore';
 @Component({
     selector: 'staff',
     templateUrl: './staff.html',
@@ -97,11 +98,13 @@ export class StaffComponent {
                     // },
                     {
                         label: 'Name',
-                        key: 'name'
+                        key: 'name',
+                        prop: 'firstName'
                     },
                     {
                         label: 'Contact',
-                        key: 'contact'
+                        key: 'contact',
+                        prop: 'contact'
                     },
                     {
                         label: 'Emergency Contact',
@@ -116,7 +119,8 @@ export class StaffComponent {
                     {
                         label: 'Type',
                         key: 'type',
-                        dynamicClass: 'text-center'
+                        dynamicClass: 'text-center',
+                        prop: 'isChild'
                     }
                 ],
             },
@@ -271,6 +275,25 @@ export class StaffComponent {
         }
     }
 
+    sortCallback(sortInfo: { sorts: { dir: string, prop: string }[], column: {}, prevValue: string, newValue: string }) {
+        if (!_.isEmpty(sortInfo.sorts) && !_.isEmpty(sortInfo.sorts[0].prop)) {
+
+            let sortProperty = sortInfo.sorts[0].prop
+            if (_.isEmpty(sortInfo.prevValue) && (sortProperty === 'firstName' || sortProperty === 'activatedDate')) {
+                sortInfo.sorts[0].dir = 'desc'
+            }
+            let sortDirection = sortInfo.sorts[0].dir === 'asc' ? '+' : '-'
+
+            this.filterQuery["sort"] = [`${sortDirection}${sortProperty}`]
+            let page = {
+                offset: this.filterQuery.pagination.page
+            };
+            this.myTable.onFooterPage({ page: this.filterQuery.pagination.page + 1 })
+            this.getMoreRecords(page);
+            console.log("Sort Called", `${sortDirection}${sortProperty}`)
+        }
+    }
+
     onChangeTab() {
         this.logAmplitudeEvent()
         localStorage.setItem('coachTabIdx', this.selectedTabIndx.toString())
@@ -377,7 +400,8 @@ export class StaffComponent {
                 // },
                 {
                     label: 'Name',
-                    key: 'name'
+                    key: 'name',
+                    prop: 'coach.firstName'
                 },
                 {
                     label: 'Description',
@@ -389,15 +413,19 @@ export class StaffComponent {
                 },
                 {
                     label: 'From',
-                    key: 'from'
+                    key: 'from',
+                    prop: 'from'
                 },
                 {
                     label: 'To',
-                    key: 'to'
+                    key: 'to',
+                    prop: 'to'
                 },
                 {
                     label: 'Created At',
-                    key: 'createdAt'
+                    key: 'createdAt',
+                    prop: 'createdAt'
+
                 },
                 {
                     label: '',
@@ -426,7 +454,8 @@ export class StaffComponent {
                 // },
                 {
                     label: 'Name',
-                    key: 'name'
+                    key: 'name',
+                    prop: 'firstName'
                 },
                 // {
                 //     label: 'Staff / Receptionist',
@@ -434,7 +463,8 @@ export class StaffComponent {
                 // },
                 {
                     label: 'Contact',
-                    key: 'contact'
+                    key: 'contact',
+                    prop: 'contact'
                 },
                 // {
                 //     label: 'Emergency Contact Name',
@@ -454,7 +484,8 @@ export class StaffComponent {
                 {
                     label: 'Type',
                     key: 'type',
-                    dynamicClass: 'text-center'
+                    dynamicClass: 'text-center',
+                    prop: 'isChild'
                 }
                 // {
                 //     label: 'Active/Inactive',
@@ -464,6 +495,47 @@ export class StaffComponent {
                 //     label : 'Form status',
                 //     key:'formStatus'
                 // }
+            ]
+        }
+        else if (this.selectedTabIndx == 6) {
+            this.columnList = [
+                {
+                    label: '#',
+                    key: 'setindex',
+                    width: 30,
+                    dynamicClass: 'width60px'
+                },
+                // {
+                //     label: 'ID',
+                //     key: '_id',
+                //     width: 40
+                // },
+                {
+                    label: 'Name',
+                    key: 'name',
+                    prop: 'user.firstName'
+                },
+                {
+                    label: 'Contact',
+                    key: 'contact',
+                    prop: 'user.contact'
+                },
+                {
+                    label: 'Emergency Contact',
+                    key: 'emgContact'
+                },
+                {
+                    label: 'Status',
+                    key: 'status',
+                    width: 30,
+                    dynamicClass: 'text-center'
+                },
+                {
+                    label: 'Type',
+                    key: 'type',
+                    dynamicClass: 'text-center',
+                    prop: 'user.isChild'
+                }
             ]
         }
         else {
