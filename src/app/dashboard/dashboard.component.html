@@ -426,6 +426,9 @@
                                 <div class="row mlr0 brdr-rds-10 bg-fff">
                                     <div class="col-md-12 cursorPt primaryBg brdr-rds-top-10 ptb12 font-16 clr-fff">
                                         Pending Dual Account Approval
+                                        <span
+                                            mdTooltip="A Dual Account is a user that is a Coach & an Athlete. They can switch between accounts in their App. Any users that appear in here, already has one or the other.">
+                                            <i class="fa fa-info-circle blink"></i></span>
                                         <span class="pull-right font-13 cursorPt" (click)="viewMore('Staff', 6)">
                                             View more Staff </span>
                                         <span class="pull-right font-13 setBar-bfore plr10"></span>
@@ -541,7 +544,7 @@
                             <div class="col-md-6">
                                 <div class="row mlr0 brdr-rds-10 bg-fff">
                                     <div class="col-md-12 primaryBg brdr-rds-top-10 ptb12 font-16 clr-fff">
-                                        Deactivation Request
+                                        Cancel Membership Requests
                                     </div>
                                     <div *ngIf="deactivateListLoading" class="col-md-12">
                                         <div class="rightloader-position-dashboard rightloader"></div>

@@ -49,7 +49,8 @@
                         </li>
                         <li *ngIf="athleteDetail.isDeactivaeReq">
                             <confirmDelete (emitFun)="respondToDeactivationRequest(true)" [arrIndex]="cIndex+1">
-                                <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Reject</button>
+                                <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Undo Cancel Membership
+                                </button>
                             </confirmDelete>
                         </li>
                         <li *ngIf="param.requestId">
@@ -532,7 +533,7 @@
                                 <span class="pos-absolute deleteIcon cursorPt miconcloseX" style='z-index: 2'></span>
                             </confirmBack>
                             <confirmBack
-                                *ngIf="!param.requestId && clist.typeOfContact != 'EMERGENCY' && getEmergencyContactCount() > 1"
+                                *ngIf="!param.requestId && clist.typeOfContact == 'EMERGENCY' && getEmergencyContactCount() > 1"
                                 (emitFun)="deleteContact(clist)" [valueShowData]="10">
                                 <span class="pos-absolute deleteIcon cursorPt miconcloseX" style='z-index: 2'></span>
                             </confirmBack>

@@ -159,10 +159,11 @@
         </div>
         <div class="row mlr0 table-container">
             <ngx-datatable #myTable class="material" [offset]="offset" [columnMode]="'force'" [headerHeight]="50"
-                [footerHeight]="50" [rowHeight]="'auto'" [rows]="rows" [externalPaging]="true" [count]="totalCount"
-                [limit]="filterQuery.limit" [loadingIndicator]="loading" [selected]="selected"
-                [selectionType]="'checkbox'" (select)='onSelect($event)' (page)='getMoreRecords($event)'>
-                <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100"
+                [footerHeight]="50" [rowHeight]="'auto'" [rows]="rows" [externalPaging]="true" [externalSorting]="true"
+                [count]="totalCount" [limit]="filterQuery.limit" [loadingIndicator]="loading" [selected]="selected"
+                [selectionType]="'checkbox'" (select)='onSelect($event)' (page)='getMoreRecords($event)'
+                (sort)="sortCallback($event)" [sortType]="'single'">
+                <ngx-datatable-column name="{{list.label}}" prop="{{list.prop}}" [width]="list.width ? list.width : 100"
                     *ngFor="let list of columnList" [resizeable]="false" [sortable]="true"
                     [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)">
                     <!-- Modified -->
@@ -223,37 +224,8 @@
                             <li class="pl7">{{row[list.key]}}</li>
                         </ul>
                     </ng-template>
-                    <!-- <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                        *ngIf="list?.key == 'AASCFStatus'">
-                        <div>
-                            <span class="mtb0 formStatus hidden-content"
-                                [ngClass]="row?.filledAASCFParticipantWaiverForm ? 'Downloaded' : ''">
-                                {{row[list.key]}}
-                            </span>
-                        </div>
-
-                    </ng-template> -->
-                    <!-- <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                        *ngIf="list?.key == 'MembershipStatus'">
-                        <p class="mtb0 formStatus hidden-content"
-                            [ngClass]="row?.filledAthleteMembershipForm ? 'Downloaded' : ''">
-                            {{row[list.key]}}
-                        </p>
-                    </ng-template> -->
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                        *ngIf="list?.key == 'invoice'">
-                        <p class="mtb0 formStatus hidden-content" [ngClass]="row?.invoice ? 'Downloaded' : ''">
-                            {{row[list.key] ? "Yes": "No"}}
-                        </p>
-                    </ng-template>
-                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                        *ngIf="list?.key == 'payment'">
-                        <p class="mtb0 formStatus hidden-content" [ngClass]="row?.payment ? 'Downloaded' : ''">
-                            {{row[list.key] ? "Yes": "No"}}
-                        </p>
-                    </ng-template>
-                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                        *ngIf="list?.key == 'activatedDate'">
+                        *ngIf="list?.key == 'activeOn'">
                         <!-- <span>{{list.key | date: 'dd/MM/yy'}}</span> -->
                         <span>
                             {{row[list.key] | date: 'dd/MM/yy'}}
@@ -303,41 +275,53 @@
                     </ng-template>
 
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                        *ngIf="list.key != 'activeInactive' &&  list.key != 'status' &&  list.key != 'invoice' && list.key != 'activatedDate' &&  list.key != 'payment' && selectedTabIndx !=7 && selectedTabIndx!=8 && selectedTabIndx!=6 && selectedTabIndx!=0">
+                        *ngIf="list.key != 'activeInactive' &&  list.key != 'status' && list.key != 'activeOn' && selectedTabIndx !=7 && selectedTabIndx!=8 && selectedTabIndx!=6 && selectedTabIndx!=0">
                         <div>
                             <span
-                                *ngIf="list.key != 'name' && list.key != 'prefLocationId' && list.key != 'filledAASCFParticipantWaiverForm'  && list.key != 'filledAthleteMembershipForm'">{{row[list.key]}}</span>
-                            <span *ngIf="list.key == 'name'" class="link-click"
-                                (click)="viewDetail(row)">{{row[list.key]}}</span>
+                                *ngIf="list.key != 'name' && list.key != 'prefLocationId' && list.key != 'aascfWaiver'  && list.key != 'aascfMembership' && list.key != 'invoiced' && list.key != 'paymentSetUp'">{{row[list.key]}}</span>
+                            <span *ngIf="list.key == 'name'" class="link-click" (click)="viewDetail(row)">
+                                {{row[list.key]}}</span>
                             <span *ngIf="list.key == 'prefLocationId'">{{getLocationList(row)}}</span>
-                            <span class="mtb0 formStatus hidden-content"
-                                *ngIf="list.key =='filledAASCFParticipantWaiverForm'"
-                                [ngClass]="row?.filledAASCFParticipantWaiverForm == 'Submitted' ? 'Downloaded' : ''">
+                            <span class="mtb0 formStatus hidden-content" *ngIf="list.key =='aascfWaiver'"
+                                [ngClass]="row?.aascfWaiver == 'Submitted' ? 'Downloaded' : ''">
                                 {{row[list.key]}}
                             </span>
-                            <span class="mtb0 formStatus hidden-content"
-                                *ngIf="list.key =='filledAthleteMembershipForm'"
-                                [ngClass]="row?.filledAthleteMembershipForm == 'Submitted' ? 'Downloaded' : ''">
+                            <span class="mtb0 formStatus hidden-content" *ngIf="list.key =='aascfMembership'"
+                                [ngClass]="row?.aascfMembership == 'Submitted' ? 'Downloaded' : ''">
+                                {{row[list.key]}}
+                            </span>
+                            <span class="mtb0 formStatus hidden-content" *ngIf="list.key =='invoiced'"
+                                [ngClass]="row?.invoiced == 'Yes' ? 'Downloaded' : ''">
+                                {{row[list.key]}}
+                            </span>
+                            <span class="mtb0 formStatus hidden-content" *ngIf="list.key =='paymentSetUp'"
+                                [ngClass]="row?.paymentSetUp == 'Yes' ? 'Downloaded' : ''">
                                 {{row[list.key]}}
                             </span>
                         </div>
                     </ng-template>
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                        *ngIf="list.key != 'activeInactive' &&  list.key != 'status' &&  list.key != 'invoice' &&  list.key != 'activatedDate' && list.key != 'payment' && selectedTabIndx ==0">
+                        *ngIf="list.key != 'activeInactive' &&  list.key != 'status' &&  list.key != 'activeOn' && selectedTabIndx ==0">
                         <div>
                             <span
-                                *ngIf="list.key != 'name' && list.key != 'prefLocationId' && list.key != 'filledAASCFParticipantWaiverForm' && list.key != 'filledAthleteMembershipForm'">{{row[list.key]}}</span>
-                            <span *ngIf="list.key == 'name'" class="link-click"
-                                (click)="viewDetail(row)">{{row[list.key]}}</span>
+                                *ngIf="list.key != 'name' && list.key != 'prefLocationId' && list.key != 'aascfWaiver' && list.key != 'aascfMembership' && list.key != 'invoiced' && list.key != 'paymentSetUp'">{{row[list.key]}}</span>
+                            <span *ngIf="list.key == 'name'" class="link-click" (click)="viewDetail(row)">
+                                {{row[list.key]}}</span>
                             <span *ngIf="list.key == 'prefLocationId'">{{getLocationList(row)}}</span>
-                            <span class="mtb0 formStatus hidden-content"
-                                *ngIf="list.key =='filledAASCFParticipantWaiverForm'"
-                                [ngClass]="row?.filledAASCFParticipantWaiverForm == 'Submitted' ? 'Downloaded' : ''">
+                            <span class="mtb0 formStatus hidden-content" *ngIf="list.key =='aascfWaiver'"
+                                [ngClass]="row?.aascfWaiver == 'Submitted' ? 'Downloaded' : ''">
                                 {{row[list.key]}}
                             </span>
-                            <span class="mtb0 formStatus hidden-content"
-                                *ngIf="list.key =='filledAthleteMembershipForm'"
-                                [ngClass]="row?.filledAthleteMembershipForm == 'Submitted' ? 'Downloaded' : ''">
+                            <span class="mtb0 formStatus hidden-content" *ngIf="list.key =='aascfMembership'"
+                                [ngClass]="row?.aascfMembership == 'Submitted' ? 'Downloaded' : ''">
+                                {{row[list.key]}}
+                            </span>
+                            <span class="mtb0 formStatus hidden-content" *ngIf="list.key =='invoiced'"
+                                [ngClass]="row?.invoiced == 'Yes' ? 'Downloaded' : ''">
+                                {{row[list.key]}}
+                            </span>
+                            <span class="mtb0 formStatus hidden-content" *ngIf="list.key =='paymentSetUp'"
+                                [ngClass]="row?.paymentSetUp == 'Yes' ? 'Downloaded' : ''">
                                 {{row[list.key]}}
                             </span>
                         </div>
