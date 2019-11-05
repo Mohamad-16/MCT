@@ -532,7 +532,7 @@
                                 <span class="pos-absolute deleteIcon cursorPt miconcloseX" style='z-index: 2'></span>
                             </confirmBack>
                             <confirmBack
-                                *ngIf="!param.requestId && clist.typeOfContact != 'EMERGENCY' && getEmergencyContactCount() > 1"
+                                *ngIf="!param.requestId && clist.typeOfContact == 'EMERGENCY' && getEmergencyContactCount() > 1"
                                 (emitFun)="deleteContact(clist)" [valueShowData]="10">
                                 <span class="pos-absolute deleteIcon cursorPt miconcloseX" style='z-index: 2'></span>
                             </confirmBack>
