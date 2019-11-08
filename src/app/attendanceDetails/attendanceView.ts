@@ -7,8 +7,7 @@ import { SettingService } from '../services/settingService';
 import { ErrorshowService } from '../services/error_show.service';
 import { CalenderService } from '../services/calenderService';
 import { Router, ActivatedRoute } from '@angular/router';
-import { error } from "util";
-import { async } from "@angular/core/testing";
+import * as _ from 'underscore'
 
 @Component({
     selector: 'AttendanceView',
@@ -359,12 +358,12 @@ export class AttendanceView implements OnInit {
             }
             else {
                 this.globalColumnList = this.fullColumnList
-                if (moment().isBetween(this.eventStartDate, this.eventEndDate)) {
-                    this.goToToday()
-                }
-                else {
-                    this.viewData(0);
-                }
+                // if (moment().isBetween(this.eventStartDate, this.eventEndDate)) {
+                //     this.goToToday()
+                // }
+                // else {
+                this.viewData(0);
+                // }
             }
             this.totalCount = this.rows.length;
 
@@ -383,11 +382,11 @@ export class AttendanceView implements OnInit {
     }
 
     goToToday() {
-        var difference = moment(+this.eventDate).diff(this.eventStartDate, 'days')
-        if (this.viewValue != Math.trunc((difference / 7) * 7) || difference == 0) {
-            this.viewValue = 0;
-            this.viewData(Math.trunc(difference / 7) * 7)
-        }
+        // var difference = moment(+this.eventDate).diff(this.eventStartDate, 'days')
+        // if (this.viewValue != Math.trunc((difference / 7) * 7) || difference == 0) {
+        //     this.viewValue = 0;
+        //     this.viewData(Math.trunc(difference / 7) * 7)
+        // }
     }
 
     setDynamicClass(prm) {
@@ -424,24 +423,39 @@ export class AttendanceView implements OnInit {
 
     }
 
+    getFirstDateForViewValue(viewValue: number) {
+        if (viewValue < this.eventData.activeDays.length) {
+            return moment(this.eventData.activeDays[viewValue], 'DD-MM-YYYY')
+        }
+    }
+
+    getLastDateForViewValue(viewValue: number) {
+        if ((viewValue + 6) < this.eventData.activeDays.length) {
+            return moment(this.eventData.activeDays[viewValue + 6], 'DD-MM-YYYY')
+        }
+        else {
+            return moment(this.eventData.activeDays[this.eventData.activeDays.length - 1], 'DD-MM-YYYY')
+        }
+    }
+
     viewData(viewNumber: number): void {
         this.viewValue = this.viewValue + viewNumber;
 
         if (this.selectedTabIndx != 2) {
             if (viewNumber >= 0) {
-                this.firstDate = moment(this.eventStartDate).add(this.viewValue, 'days')
+                this.firstDate = this.getFirstDateForViewValue(this.viewValue)//moment(this.eventStartDate).add(this.viewValue, 'days')
             }
             else {
-                this.firstDate = this.firstDate.subtract(7, "days")
+                this.firstDate = this.getFirstDateForViewValue(this.viewValue)//this.firstDate.subtract(7, "days")
             }
-            this.lastDate = moment(this.firstDate).add(6, 'days')
+            this.lastDate = this.getLastDateForViewValue(this.viewValue)//moment(this.firstDate).add(6, 'days')
 
             if (this.viewValue == 0) {
                 this.leftIcon = true;
             } else {
                 this.leftIcon = false;
             }
-            if (this.lastDate.isSameOrAfter(this.eventEndDate)) {
+            if (this.lastDate.isSameOrAfter(this.eventEndDate) || this.lastDate.format('DD-MM-YYYY') === this.eventData.activeDays[this.eventData.activeDays.length - 1]) {
                 this.rightIcon = true;
             } else {
                 this.rightIcon = false;
@@ -460,16 +474,44 @@ export class AttendanceView implements OnInit {
             this.columns = []
             this.columns.push({ header: 'Name', dataKey: 'name' })
             //=======
+            // this.globalColumnList = [
+            //     {
+            //         label: '#',
+            //         key: 'setindex',
+            //         width: 50
+            //     },
+            //     {
+            //         label: 'Name',
+            //         key: 'name',
+            //         width: 450
+            //     }
+            // ]
+            // let diff = this.lastDate.diff(this.firstDate, 'days') + 1
+            // for (let i = 1; i <= diff; i++) {
+            //     this.globalColumnList.push({
+            //         key: `key${i}`
+            //     })
+            // }
+            let columnDates = []
             for (let i = 0; i < this.globalColumnList.length - 2; i++) {
                 var dateColumn = this.firstDate.clone()
-                var columnDate = dateColumn.add(i, 'days')
-                this.globalColumnList[2 + i].label = columnDate.format('DD/MM (ddd)');
-                // For Export
-                //=======
-                if (this.eventData.activeDays && this.eventData.activeDays.includes(columnDate.format("DD-MM-YYYY"))) {
-                    this.columns.push({ header: columnDate.format('DD MMM (ddd)'), dataKey: 'key' + (i + 1) })
+                var columnDate = dateColumn.clone()
+                while (!columnDate.isAfter(this.eventEndDate) &&
+                    (columnDates.includes(columnDate.format("DD-MM-YYYY")) ||
+                        !this.eventData.activeDays.includes(columnDate.format("DD-MM-YYYY")))) {
+                    console.log("On Loop")
+                    columnDate = dateColumn.add(1, 'days')
                 }
-                //=======
+                columnDates.push(columnDate.format('DD-MM-YYYY'))
+                if (!_.isEmpty(columnDate)) {
+                    this.globalColumnList[2 + i].label = columnDate.format('DD/MM (ddd)');
+                    // For Export
+                    //=======
+                    if (this.eventData.activeDays && this.eventData.activeDays.includes(columnDate.format("DD-MM-YYYY"))) {
+                        this.columns.push({ header: columnDate.format('DD MMM (ddd)'), dataKey: 'key' + (i + 1) })
+                    }
+                    //=======
+                }
             }
 
 
@@ -650,8 +692,13 @@ export class AttendanceView implements OnInit {
                 else {
                     for (var date = fromDate; date.isSameOrBefore(toDate); date.add(1, 'days')) {
                         if (approvalDetails.map(detail => { return detail.date }).includes(date.format("YYYY-MM-DDT00:00:00.000") + "Z")) {
-                            var difference = date.diff(this.firstDate, 'days')
-                            user["key" + (difference + 1)] = user["key" + (difference + 1)] == "Present" ? (this.eventData.type[0].name == "Competitions" ? "Absent (Approved)" : user["key" + (difference + 1)]) : status
+                            let firstDateIndex = this.eventData.activeDays.indexOf(this.firstDate.format('DD-MM-YYYY'))
+                            let dateIndex = this.eventData.activeDays.indexOf(date.format('DD-MM-YYYY'))
+
+                            if (dateIndex != -1) {
+                                var difference = dateIndex - firstDateIndex// date.diff(this.firstDate, 'days')
+                                user["key" + (difference + 1)] = user["key" + (difference + 1)] == "Present" ? (this.eventData.type[0].name == "Competitions" ? "Absent (Approved)" : user["key" + (difference + 1)]) : status
+                            }
                         }
                     }
                 }
@@ -723,9 +770,13 @@ export class AttendanceView implements OnInit {
             }
             else {
                 var attendanceDate = moment(data.date)
-                var difference = attendanceDate.diff(this.firstDate, 'days')
-                var status = data.isPresent ? "Present" : "Absent (Unapproved)"
-                user["key" + (difference + 1)] = status
+                let firstDateIndex = this.eventData.activeDays.indexOf(this.firstDate.format('DD-MM-YYYY'))
+                let attendanceDateIndex = this.eventData.activeDays.indexOf(attendanceDate.format('DD-MM-YYYY'))
+                if (attendanceDateIndex != -1) {
+                    var difference = attendanceDateIndex - firstDateIndex//attendanceDate.diff(this.firstDate, 'days')
+                    var status = data.isPresent ? "Present" : "Absent (Unapproved)"
+                    user["key" + (difference + 1)] = status
+                }
             }
         });
     }
@@ -772,9 +823,13 @@ export class AttendanceView implements OnInit {
             else if (data.rsvp) {
                 data.rsvp.forEach(rsvp => {
                     var rsvpDate = moment(rsvp.date)
-                    var difference = rsvpDate.diff(this.firstDate, 'days')
-                    var status = rsvp.rsvp == 'accepted' ? "Yes" : (rsvp.rsvp == 'rejected' ? "No" : "Maybe")
-                    user["key" + (difference + 1)] = status
+                    let firstDateIndex = this.eventData.activeDays.indexOf(this.firstDate.format('DD-MM-YYYY'))
+                    let rsvpDateIndex = this.eventData.activeDays.indexOf(rsvpDate.format('DD-MM-YYYY'))
+                    if (rsvpDateIndex != -1) {
+                        var difference = rsvpDateIndex - firstDateIndex//rsvpDate.diff(this.firstDate, 'days')
+                        var status = rsvp.rsvp == 'accepted' ? "Yes" : (rsvp.rsvp == 'rejected' ? "No" : "Maybe")
+                        user["key" + (difference + 1)] = status
+                    }
                 });
 
             }
