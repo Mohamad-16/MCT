@@ -74,6 +74,9 @@ export const MESSAGES = {
 
         "seasonStartDate": "Season start date is required",
         "seasonEndDate": "Season end date is required",
-        "regStartDate": "Registration start date is required"
+        "regStartDate": "Registration start date is required",
+        "seasonStartDateMin": "Season start date is invalid",
+        "seasonEndDateMin": "Season end date is invalid",
+        "regStartDateMin": "Registration start date is invalid"
     }
 }

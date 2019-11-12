@@ -98,9 +98,9 @@ export class SettingComponent {
     actualIndex = 0;
     dateFormat = "DD-MM-YYYY";
     seasonValid = {
-        startDate: new Date(),
-        endDate: new Date(),
-        regStartDate: new Date(),
+        startDate: new Date(new Date().setMonth(new Date().getMonth()-1)),
+        endDate: new Date(new Date().setMonth(new Date().getMonth()-1)),
+        regStartDate: new Date(new Date().setMonth(new Date().getMonth()-1)),
     }
     public editor;
     public editor_privacyPolicy = `<h3>I am Example content</h3>`;
@@ -2121,15 +2121,20 @@ export class SettingComponent {
         else if (this.selectedTabIndx == 8) {
             if (!this.seasonData['startDate'] || this.seasonData['startDate'] == '') {
                 this.errorMap.put("seasonStartDate", MESSAGES.msg["seasonStartDate"]);
+            } else if (!moment(this.seasonData['startDate']).isAfter(moment())) {
+                this.errorMap.put("seasonStartDateMin", MESSAGES.msg["seasonStartDateMin"]);
             }
 
             if (!this.seasonData['endDate'] || this.seasonData['endDate'] == '') {
                 this.errorMap.put("seasonEndDate", MESSAGES.msg["seasonEndDate"]);
+            } else if (moment(this.seasonData['startDate']).isAfter(this.seasonData['endDate'])) {
+                this.errorMap.put("seasonEndDateMin", MESSAGES.msg["seasonEndDateMin"]);
             }
-
             if (!this.seasonData['regStartDate'] || this.seasonData['regStartDate'] == '') {
                 this.errorMap.put("regStartDate", MESSAGES.msg["regStartDate"]);
-            }     
+            } else if (!moment(this.seasonData['startDate']).isAfter(this.seasonData['regStartDate'])) {
+                this.errorMap.put("regStartDateMin", MESSAGES.msg["regStartDateMin"]);
+            }
         }
         else if (this.selectedTabIndx == 2) {
             if (this.clubInfo.clubName.replace(regexp_empty, '') == '') {
@@ -2359,8 +2364,8 @@ export class SettingComponent {
     }
 
     onSeasStartDtSel() {
-        this.seasonValid.endDate = this.seasonData.startDate;
-        this.seasonValid.regStartDate = this.seasonData.startDate;
+        this.seasonValid.endDate = new Date(new Date(this.seasonData.startDate).setMonth(new Date(this.seasonData.startDate).getMonth()-1));
+        this.seasonValid.regStartDate = new Date(new Date(this.seasonData.startDate).setMonth(new Date(this.seasonData.startDate).getMonth()-1));
         console.log(this.seasonValid, this.seasonData);
         
     }
