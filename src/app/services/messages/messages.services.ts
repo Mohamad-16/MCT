@@ -70,6 +70,10 @@ export const MESSAGES = {
         "teamMinAgeInvalid": "Invalid minimum Age",
         "teamMaxAgeInvalid": "Invalid maximum Age",
         "maxAthleteError": "There are {numberOfAthletes} athlete(s), Please adjust maximum count accordingly",
-        "maxCoachError": "There are {numberOfCoaches} coach(es), Please adjust maximum count accordingly"
+        "maxCoachError": "There are {numberOfCoaches} coach(es), Please adjust maximum count accordingly",
+
+        "seasonStartDate": "Season start date is required",
+        "seasonEndDate": "Season end date is required",
+        "regStartDate": "Registration start date is required"
     }
 }

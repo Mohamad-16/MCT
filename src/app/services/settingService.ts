@@ -118,6 +118,19 @@ export class SettingService {
         var respData = CommonService.authReq('web/api/settings/music_file/list');
         return this.http.post(respData.url, obj, { headers: respData.headers }).map(res => res.json())
     }
+    getSeasonDatesList(obj) {
+        obj["sort"] = ["+startDate"];
+        var respData = CommonService.authReq('api/seasons/list');
+        return this.http.post(respData.url, obj, { headers: respData.headers }).map(res => res.json())
+    }
+    createSeasonDates(obj) {
+        var respData = CommonService.authReq('web/api/seasons');
+        return this.http.post(respData.url, obj, { headers: respData.headers }).map(res => res.json())
+    }
+    updateSeasonDates(obj, id) {
+        var respData = CommonService.authReq('web/api/seasons/'+id);
+        return this.http.post(respData.url, obj, { headers: respData.headers }).map(res => res.json())
+    }
     getClubInformation() {
         var respData = CommonService.authReq('web/api/settings/club_info');
         return this.http.get(respData.url, { headers: respData.headers }).map(res => res.json())

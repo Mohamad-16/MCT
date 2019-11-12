@@ -404,6 +404,91 @@
                             </ul>
                         </div>
                     </div>
+
+                    <div class="row  custom-height bg-fff" *ngIf="selectedTabIndx == 8 && !uploadingDoc">
+                        <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
+                            <span class="lineH-2"><span *ngIf="isNewDoc">New</span><span></span>span Season Dates<span
+                                    *ngIf="seasonData.id"></span></span>
+                        </div>
+                        <div class="col-md-12 ptb15 brdr-btm-black-1">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <span class="label-datepicker pull-left">Season Start Date </span>
+                                </div>
+                                <div class="col-md-12 custom_scrol">
+                                    <div class="form-group datepicker-component-levReq">
+
+                                        <div class="row pb5">
+                                            <div class="col-md-11">
+                                                <material-datepicker [dateFormat]="dateFormat" (onSelect)="onSeasStartDtSel()" 
+                                                    [rangeStart]='seasonValid.startDate'
+                                                    [rangeEnd]='rangeEnd'
+                                                    [(date)]="seasonData.startDate" [accentColor]="'#9999ff'"
+                                                    [placeholder]="''">
+                                                </material-datepicker>
+                                                <p class="text-danger"
+                                                    *ngIf="errorMap.get('seasonStartDate')!=null">{{errorMap.get('seasonStartDate')}}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <span class="label-datepicker pull-left">Season End Date </span>
+                                </div>
+                                <div class="col-md-12 custom_scrol">
+                                    <div class="form-group datepicker-component-levReq">
+                                        <div class="row pb5">
+                                            <div class="col-md-11">
+                                                <material-datepicker [dateFormat]="dateFormat"
+                                                    [rangeStart]='seasonValid.startDate'
+                                                    [(date)]="seasonData.endDate" [accentColor]="'#9999ff'"
+                                                    [placeholder]="''">
+                                                </material-datepicker>
+                                                <p class="text-danger"
+                                                    *ngIf="errorMap.get('seasonEndDate')!=null">{{errorMap.get('seasonEndDate')}}</p>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <span class="label-datepicker pull-left">Registration Open From </span>
+                                </div>
+                                <div class="col-md-12 custom_scrol">
+                                    <div class="form-group datepicker-component-levReq">
+                                        <div class="row pb5">
+                                            <div class="col-md-11">
+                                                <material-datepicker [dateFormat]="dateFormat"
+                                                    [rangeEnd]='seasonValid.startDate'
+                                                    [(date)]="seasonData.regStartDate" [accentColor]="'#9999ff'"
+                                                    [placeholder]="''">
+                                                </material-datepicker>
+                                                <p class="text-danger"
+                                                    *ngIf="errorMap.get('regStartDate')!=null">{{errorMap.get('regStartDate')}}</p>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 ptb15 brdr-btm-black-1">
+                            <ul class="li-inline pull-right mb0">
+                                <li>
+                                    <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25 "
+                                        (click)="cancelfun(); closeRightNav()">Cancel</button>
+                                </li>
+                                <li>
+                                    <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
+                                        (click)="savefun()">Save</button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -417,7 +502,12 @@
                 Settings
             </div>
             <div class="col-md-8 col-md-offset-2 tab-container setTopBrdrRadius plr0 brdr-rds-10 brdr-black-1">
-                <md-tab-group (selectChange)="onChangeTab()" [(selectedIndex)]="selectedTabIndx">
+                <md-tab-group (selectChange)="onChangeTab()" [(selectedIndex)]="actualIndex">
+                    <md-tab>
+                        <ng-template md-tab-label>
+                            Season Dates
+                        </ng-template>
+                    </md-tab>
                     <md-tab>
                         <ng-template md-tab-label>
                             Location
@@ -488,6 +578,8 @@
                                     (click)="toShowRightContainer('new')">New Link</button>
                                 <button class="exportBtn" *ngIf="selectedTabIndx == 1"
                                     (click)="toShowRightContainer('new')">New Event Type</button>
+                                <button class="exportBtn" *ngIf="selectedTabIndx == 8"
+                                    (click)="toShowRightContainer('new')">New Season Date</button>
                             </div>
                         </div>
                     </div>
