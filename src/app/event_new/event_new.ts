@@ -1245,7 +1245,11 @@ export class Event_newComponent {
             if (this.setDocument) {
                 for (const doc of this.eventData.documents) {
                     var documentKey = await this.uploadFile(doc.docFile)
-                    reqObj['documentAttachedIds'].push(documentKey);
+                    var document = {
+                        id : documentKey,
+                        fileName : doc.fileName
+                    }
+                    reqObj['documentAttachedIds'].push(document);
                 }
             }
 
