@@ -407,7 +407,7 @@
 
                     <div class="row  custom-height bg-fff" *ngIf="selectedTabIndx == 8 && !uploadingDoc">
                         <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
-                            <span class="lineH-2"><span *ngIf="isNewDoc">New</span><span></span>Season Dates<span
+                            <span class="lineH-2"><span *ngIf="isNewDoc">New</span><span *ngIf="!isNewDoc">Update</span><span></span> Season Dates<span
                                     *ngIf="seasonData.id"></span></span>
                         </div>
                         <div class="col-md-12 ptb15 brdr-btm-black-1">
@@ -553,7 +553,7 @@
                         </ng-template>
                     </md-tab>
                 </md-tab-group>
-                <div class=" col-md-12 search-container" *ngIf="selectedTabIndx != 2  && selectedTabIndx != 8">
+                <div class=" col-md-12 search-container" *ngIf="selectedTabIndx != 2 ">
                     <div class="row">
                         <div class="col-xs-7 mt15 srchText" *ngIf="selectedTabIndx != 2">
                             <!--<div class="form-group" *ngIf="selectedTabIndx != 4 ">-->
