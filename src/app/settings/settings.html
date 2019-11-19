@@ -490,14 +490,14 @@
                                     <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
                                         (click)="savefun()">{{!seasonData.id?'Save':'Update'}}</button>
                                 </li>
-                                <li *ngIf="seasonData.id">
+                                <!-- <li *ngIf="seasonData.id">
                                     <confirmDelete
                                         (emitFun)="changeSeasonStatus($event, seasonData)">
                                         <button
                                             [ngClass]="seasonData.isActive ? 'btn-deactivate font-13 btn-basic ptb5  plr25 mlr15' : 'btn-primaryClr font-13 btn-basic ptb5  plr25 mlr15'"
                                             class="font-13 btn-basic ptb5  plr25 mlr15">{{seasonData.isActive ? 'Deactivate' : 'Activate'}}</button>
                                     </confirmDelete>
-                                </li>
+                                </li> -->
                             </ul>
                         </div>
                     </div>

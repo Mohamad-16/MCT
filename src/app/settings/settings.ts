@@ -1424,7 +1424,7 @@ export class SettingComponent {
                     regStartDate: new Date(obj.regStartDate),
                     id: obj._id,
                     setindex: obj.setindex,
-                    isActive: obj.isActive
+                    //isActive: obj.isActive
                 }
             }
             console.log('this.seasonData', this.seasonData);
@@ -1804,7 +1804,7 @@ export class SettingComponent {
             startDate: moment(this.seasonData.startDate).set({hours: 0, minutes: 0, seconds: 0}).toISOString(),
             endDate     : moment(this.seasonData.endDate).set({hours: 23, minutes: 59, seconds: 59}).toISOString(),
             regStartDate: moment(this.seasonData.regStartDate).set({hours: 0, minutes: 0, seconds: 0}).toISOString(),
-            isActive: true
+            //isActive: true
         }
         if (typeof this.cIndex == 'string') {
             this.uploadingDoc = true;
@@ -1817,7 +1817,7 @@ export class SettingComponent {
                         startDate: '',
                         endDate     : '',
                         regStartDate: '',
-                        isActive: false
+                        //isActive: false
                     }
                     this.ErrorshowService.showRespMesg(data);
                     this.onChangeTab();
