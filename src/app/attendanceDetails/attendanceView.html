@@ -50,10 +50,10 @@
                         <!--<span class="miconcalender1 datePickerIcon"></span>-->
                     </div>
                 </div>
-                <div *ngIf="!eventData.isCasual" class="row col-md-2 btn-pro">
+                <!-- <div *ngIf="!eventData.isCasual" class="row col-md-2 btn-pro">
                     <button class="brdr-black-1 brdr-rds-8 font-13 primaryBg clr-fff pull-left"
                         (click)="goToToday()">TODAY</button>
-                </div>
+                </div> -->
                 <div class="row col-md-2 btn-pro" *ngIf="!(eventData.isCasual && selectedTabIndx == 2)">
                     <exportBtn [selectedRecords]="currentUsers" [menu]="'attendance'" [columns]="columns"
                         [header]="header">
@@ -128,8 +128,7 @@
                                     <div class="lh-30">
                                         <div class='pr15'>
                                             <select class='form-control' name="limit" id="limit"
-                                                (change)="onRowLimitChange($event.target.value)"
-                                                style="height: 24px; width: 143px;">
+                                                (change)="onRowLimitChange($event.target.value)" style="height: 35px;">
                                                 <option [selected]='currentRowLimit === 10' value="10">10 rows per
                                                     page
                                                 </option>

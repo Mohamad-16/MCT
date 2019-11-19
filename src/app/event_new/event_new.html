@@ -26,7 +26,7 @@
                         <li class="plr15" *ngIf="!isCancelled">
 
                             <span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9"
-                                (click)="openEventCancelModel()">Cancel
+                                *ngIf="param" (click)="openEventCancelModel()">Cancel
                                 Event</span>
 
                         </li>
@@ -360,10 +360,11 @@
                                     *ngFor="let list of eventData.documentAttachedIds; let i = index">
                                     <div class="col-md-10">
                                         <span class="pr15"><img src="../../assets/cheerTribeImages/pdfImg.png"></span>
-                                        <span>Event Document/Image {{i + 1}}</span>
+                                        <!-- <span>Event Document/Image {{i + 1}}</span> -->
+                                        <span>{{list.fileName}}</span>
                                     </div>
                                     <div class="col-md-2 text-right">
-                                        <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"
+                                        <i class="deleteIcon cursorPt miconcloseX pad5"
                                             (click)="removeDocSave(i)"></i>
                                     </div>
                                 </div>
