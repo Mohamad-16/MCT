@@ -2145,7 +2145,7 @@ export class SettingComponent {
             }
             if (!this.seasonData['regStartDate'] || this.seasonData['regStartDate'] == '') {
                 this.errorMap.put("regStartDate", MESSAGES.msg["regStartDate"]);
-            } else if (!moment(this.seasonData['startDate']).isAfter(this.seasonData['regStartDate'])) {
+            } else if (!moment(this.seasonData['startDate']).isSameOrAfter(this.seasonData['regStartDate'])) {
                 this.errorMap.put("regStartDateMin", MESSAGES.msg["regStartDateMin"]);
             }
         }
