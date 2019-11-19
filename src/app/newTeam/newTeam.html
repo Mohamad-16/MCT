@@ -58,6 +58,19 @@
                                 </select>
                             </div>
                         </div>
+                        <div class="col-md-4 ">
+                            <div class="form-group">
+                                <label>Season Dates</label>
+                                <select class="form-control" [(ngModel)]="teamdata.season">
+                                    <option [value]="''" [selected]="!teamdata.season">N/A</option>
+                                    <option *ngFor="let season of seasonData; let i = index;" [value]="season._id"
+                                        [selected]="teamdata.season === season._id">{{season.startDate| date: 'dd MMM y'}} - {{ season.endDate| date: 'dd MMM y'}}
+                                    </option>teamSeasonReq
+                                </select>
+                                <span class="text-danger"
+                                    *ngIf="errorMap.get('teamSeasonReq')!=null">{{errorMap.get('teamSeasonReq')}}</span>
+                            </div>
+                        </div>
                     </div>
                     <div class="row">
                         <div class="col-md-2 " *ngIf="!teamdata.isStaffOnly">
