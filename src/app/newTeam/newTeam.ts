@@ -66,7 +66,7 @@ export class NewTeamComponent {
 
     teamTypeIdBackup: any;
     confirmedTeamTypeChange: boolean = false;
-
+    seasonData: Array<any> = []
     constructor(private CalenderService: CalenderService, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private TeamService: TeamService, public toastr: ToastsManager, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private location: Location) {
 
     }
@@ -86,7 +86,8 @@ export class NewTeamComponent {
             minAthleteAge: 0,
             maxAthleteAge: 0,
             isStaffOnly: false,
-            typeId: ''
+            typeId: '',
+            season: ''
         };
         if (this.param.teamlId) {
             this.getTeamDetail(this.param.teamlId);
@@ -245,7 +246,8 @@ export class NewTeamComponent {
 
         this.athleteDetailTabChange();
         this.locationList();
-        this.getEventTypes()
+        this.getEventTypes();
+        this.getSeasonsList();
         this.logAmplitudeEvent('ADMIN_NEW_TEAM');
 
     }
@@ -396,6 +398,8 @@ export class NewTeamComponent {
                 this.teamdata.maxCoach = data.result.maxCoaches;
                 this.teamdata.location = data.result.location[0]._id;
                 this.teamdata.isStaffOnly = data.result.isStaffOnly;
+                this.teamdata.season = data.result.season;
+
                 if (!_.isEmpty(data.result.typeId)) {
                     this.teamdata.typeId = data.result.typeId[0]._id
                     this.teamTypeIdBackup = this.teamdata.typeId
@@ -504,7 +508,8 @@ export class NewTeamComponent {
                 "maxCoach": this.teamdata.maxCoach,
                 "minAthleteAge": this.teamdata.minAthleteAge,
                 "maxAthleteAge": this.teamdata.maxAthleteAge,
-                "typeId": this.teamdata.typeId
+                "typeId": this.teamdata.typeId,
+                "season": this.teamdata.season
             }
             this.TeamService.updateDetail(dataObj).subscribe(
                 data => {
@@ -819,7 +824,8 @@ export class NewTeamComponent {
                 "athlets": _.pluck(this.athleteListArr, '_id'),
                 "coaches": _.pluck(this.coachListArr, '_id'),
                 "isStaffOnly": this.teamdata.isStaffOnly,
-                "typeId": this.teamdata.typeId
+                "typeId": this.teamdata.typeId,
+                "season": this.teamdata.season
             }
             this.drawAgain = false;
             this.TeamService.SaveTeam(dataObj).subscribe(
@@ -1024,7 +1030,7 @@ export class NewTeamComponent {
         }
     }
 
-    validation_saveTeam(vCode) {
+    validation_saveTeam(vCode) {        
         this.errorMap = new MapService();
         var regexp_empty = new RegExp(REGEX.replaceEmpty);
         var regexp_number = new RegExp(REGEX.number);
@@ -1060,6 +1066,10 @@ export class NewTeamComponent {
 
         if (this.teamdata.maxAthleteAge != "" && this.teamdata.maxAthleteAge && !regexp_number.test(this.teamdata.maxAthleteAge)) {
             this.errorMap.put("maxAge", MESSAGES.msg["teamMaxAgeInvalid"]);
+        }
+
+        if (!this.teamdata.season ||  this.teamdata.season=="") {
+            this.errorMap.put("teamSeasonReq", MESSAGES.msg["teamSeasonReq"]);
         }
 
         if (this.errorMap.isEmpty() && this.validateAgeForAthletes()) {
@@ -1109,6 +1119,30 @@ export class NewTeamComponent {
             offset: 0
         };
         this.getMoreRecords(init);
+    }
+
+    getSeasonsList(): void {
+        const filters = {
+            "pagination": {
+              "page": 0,
+              "index": 0,
+              "limit": 0
+            },
+            "filters": {
+              "type": "VALUE",
+              "valueFilters": []
+            },
+            "sort": [
+              "+startDate"
+            ]
+          }
+        this.SettingService.getSeasonDatesList(filters).subscribe(res => {
+            if (res && res['result'] && res['result']['data']) {
+                this.seasonData = res['result']['data'];
+            }
+        }, err => {
+
+        });
     }
 
 }

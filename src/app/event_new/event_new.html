@@ -147,6 +147,19 @@
                                     *ngIf="errorMap.get('capacityError')!=null">{{errorMap.get('capacityError')}}</span>
                             </div>
                         </div>
+                        <div class="col-md-4 ">
+                            <div class="form-group">
+                                <label>Season Dates</label>
+                                <select class="form-control" [(ngModel)]="eventData.season" #EventSeason>
+                                    <option [value]="''" [selected]="!eventData.season">N/A</option>
+                                    <option *ngFor="let season of seasonData; let i = index;" [value]="season._id"
+                                        [selected]="eventData.season === season._id">{{season.startDate| date: 'dd MMM y'}} - {{ season.endDate| date: 'dd MMM y'}}
+                                    </option>
+                                </select>
+                                <span class="text-danger"
+                                    *ngIf="errorMap.get('eventSeasonReq')!=null">{{errorMap.get('eventSeasonReq')}}</span>
+                            </div>
+                        </div>
                         <div class="col-md-12">
                             <hr>
                         </div>
@@ -211,7 +224,7 @@
                                 <div class="dis-table-row">
                                     <p class="font-13 clr-00-Opcty54">Date
                                     </p>
-                                    <div class="dis-table">
+                                    <div class="dis-table" #EventDate>
                                         <div class="dis-table-row"
                                             *ngFor="let dlist of eventData.dateInfo.dates; let i = index">
                                             <div class="dis-table-cell ptb10">
@@ -237,6 +250,8 @@
                                             </div>
                                         </div>
                                     </div>
+                                    <span class="text-danger"
+                                    *ngIf="errorMap.get('eventDateNotBwSeason')!=null">{{errorMap.get('eventDateNotBwSeason')}}</span>
                                     <p class="font-14 clr-primary cursorPt pt15" (click)="newCustomDate()">+ New Custom
                                         Dates</p>
                                 </div>

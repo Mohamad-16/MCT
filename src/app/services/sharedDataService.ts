@@ -5,7 +5,7 @@ import {Injectable} from "@angular/core";
  */
 @Injectable()
 export class SharedDataService{
-    navigateValue: number = 0;
+    navigateValue: number = 8;
     get(): number {
         return this.navigateValue;
     }
