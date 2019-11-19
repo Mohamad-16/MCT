@@ -79,7 +79,7 @@
                                 <li *ngIf="location_datas.id">
 
                                     <confirmDelete
-                                        (emitFun)="changeLocationStatus(location_datas.id, !location_datas.isActive)">
+                                        (emitFun)="deleteAction(location_datas.id, !location_datas.isActive)">
                                         <button
                                             [ngClass]="location_datas.isActive ? 'btn-deactivate font-13 btn-basic ptb5  plr25 mlr15' : 'btn-primaryClr font-13 btn-basic ptb5  plr25 mlr15'"
                                             class="font-13 btn-basic ptb5  plr25 mlr15">{{location_datas.isActive ? 'Deactivate' : 'Activate'}}</button>
@@ -407,7 +407,7 @@
 
                     <div class="row  custom-height bg-fff" *ngIf="selectedTabIndx == 8 && !uploadingDoc">
                         <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
-                            <span class="lineH-2"><span *ngIf="isNewDoc">New</span><span></span>span Season Dates<span
+                            <span class="lineH-2"><span *ngIf="isNewDoc">New</span><span></span>Season Dates<span
                                     *ngIf="seasonData.id"></span></span>
                         </div>
                         <div class="col-md-12 ptb15 brdr-btm-black-1">
@@ -420,16 +420,15 @@
 
                                         <div class="row pb5">
                                             <div class="col-md-11">
-                                                <material-datepicker [dateFormat]="dateFormat" (onSelect)="onSeasStartDtSel()" 
-                                                    [rangeStart]='seasonValid.startDate'
-                                                    [rangeEnd]='rangeEnd'
-                                                    [(date)]="seasonData.startDate" [accentColor]="'#9999ff'"
-                                                    [placeholder]="''">
+                                                <material-datepicker [dateFormat]="dateFormat"
+                                                    (onSelect)="onSeasStartDtSel()" [rangeStart]='seasonValid.startDate'
+                                                    [rangeEnd]='rangeEnd' [(date)]="seasonData.startDate"
+                                                    [accentColor]="'#9999ff'" [placeholder]="''">
                                                 </material-datepicker>
-                                                <p class="text-danger"
-                                                    *ngIf="errorMap.get('seasonStartDate')!=null">{{errorMap.get('seasonStartDate')}}</p>
-                                                    <p class="text-danger"
-                                                    *ngIf="errorMap.get('seasonStartDateMin')!=null">{{errorMap.get('seasonStartDateMin')}}</p>
+                                                <p class="text-danger" *ngIf="errorMap.get('seasonStartDate')!=null">
+                                                    {{errorMap.get('seasonStartDate')}}</p>
+                                                <p class="text-danger" *ngIf="errorMap.get('seasonStartDateMin')!=null">
+                                                    {{errorMap.get('seasonStartDateMin')}}</p>
                                             </div>
                                         </div>
                                     </div>
@@ -444,14 +443,13 @@
                                         <div class="row pb5">
                                             <div class="col-md-11">
                                                 <material-datepicker [dateFormat]="dateFormat"
-                                                    [rangeStart]='seasonValid.startDate'
-                                                    [(date)]="seasonData.endDate" [accentColor]="'#9999ff'"
-                                                    [placeholder]="''">
+                                                    [rangeStart]='seasonValid.startDate' [(date)]="seasonData.endDate"
+                                                    [accentColor]="'#9999ff'" [placeholder]="''">
                                                 </material-datepicker>
-                                                <p class="text-danger"
-                                                    *ngIf="errorMap.get('seasonEndDate')!=null">{{errorMap.get('seasonEndDate')}}</p>
-                                                    <p class="text-danger"
-                                                    *ngIf="errorMap.get('seasonEndDateMin')!=null">{{errorMap.get('seasonEndDateMin')}}</p>
+                                                <p class="text-danger" *ngIf="errorMap.get('seasonEndDate')!=null">
+                                                    {{errorMap.get('seasonEndDate')}}</p>
+                                                <p class="text-danger" *ngIf="errorMap.get('seasonEndDateMin')!=null">
+                                                    {{errorMap.get('seasonEndDateMin')}}</p>
                                             </div>
 
                                         </div>
@@ -471,10 +469,10 @@
                                                     [(date)]="seasonData.regStartDate" [accentColor]="'#9999ff'"
                                                     [placeholder]="''">
                                                 </material-datepicker>
-                                                <p class="text-danger"
-                                                    *ngIf="errorMap.get('regStartDate')!=null">{{errorMap.get('regStartDate')}}</p>
-                                                    <p class="text-danger"
-                                                    *ngIf="errorMap.get('regStartDateMin')!=null">{{errorMap.get('regStartDateMin')}}</p>
+                                                <p class="text-danger" *ngIf="errorMap.get('regStartDate')!=null">
+                                                    {{errorMap.get('regStartDate')}}</p>
+                                                <p class="text-danger" *ngIf="errorMap.get('regStartDateMin')!=null">
+                                                    {{errorMap.get('regStartDateMin')}}</p>
                                             </div>
 
                                         </div>
@@ -482,15 +480,23 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-12 ptb15 brdr-btm-black-1">
-                            <ul class="li-inline pull-right mb0">
+                        <div class="col-md-12 ptb15 brdr-btm-black-1" *ngIf="!uploadingDoc">
+                            <ul class="li-inline pull-right mb0 plr0">
                                 <li>
                                     <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25 "
                                         (click)="cancelfun(); closeRightNav()">Cancel</button>
                                 </li>
                                 <li>
                                     <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
-                                        (click)="savefun()">Save</button>
+                                        (click)="savefun()">{{!seasonData.id?'Save':'Update'}}</button>
+                                </li>
+                                <li *ngIf="seasonData.id">
+                                    <confirmDelete
+                                        (emitFun)="changeSeasonStatus($event, seasonData)">
+                                        <button
+                                            [ngClass]="seasonData.isActive ? 'btn-deactivate font-13 btn-basic ptb5  plr25 mlr15' : 'btn-primaryClr font-13 btn-basic ptb5  plr25 mlr15'"
+                                            class="font-13 btn-basic ptb5  plr25 mlr15">{{seasonData.isActive ? 'Deactivate' : 'Activate'}}</button>
+                                    </confirmDelete>
                                 </li>
                             </ul>
                         </div>
@@ -570,7 +576,7 @@
                             <div class="row mlr0" align="right">
                                 <confirmDelete (emitFun)="deleteAll($event, row)" [arrIndex]="0+0">
                                     <button class="exportBtn"
-                                        *ngIf="selectedTabIndx != 0 && selectedTabIndx != 1">Delete All</button>
+                                        *ngIf="selectedTabIndx != 0 && selectedTabIndx != 1  && selectedTabIndx != 8">Delete All</button>
                                     <!--|| selectedTabIndx == 0 -->
                                 </confirmDelete>
                                 <!--<button class="exportBtn" *ngIf="selectedTabIndx == 4">DELETE ALL</button> &lt;!&ndash;(click)="toShowRightContainer('new')"&ndash;&gt;-->
@@ -721,36 +727,32 @@
                                         [mdTooltipPosition]="'right'">
                                         <i class="pl5 fa fa-info-circle blink"></i>
                                     </span>
-                                    <!-- <span *ngIf="list.key == 'yourLink' && selectedTabIndx == '4'" class="link-click {{row[list.key]}}" (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row['id'])">{{row[list.key]}}</span> -->
                                 </div>
                                 <div *ngIf="selectedTabIndx == '3' || selectedTabIndx == '5'">
                                     <span
                                         *ngIf="list.key != 'id' &&  list.key !='_id' && list.key != 'createdAt'">{{row[list.key]}}</span>
-                                    <!-- <span *ngIf="list.key != 'yourLink' && selectedTabIndx == '4'">{{row[list.key]}}</span> -->
                                     <span *ngIf="list.key == 'id' || list.key =='_id'"
                                         class="link-click {{row[list.key]}}"
                                         (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row[list.key])">{{row.fileName}}</span>
                                     <span
                                         *ngIf="list.key == 'createdAt' ">{{row.createdAt|date: 'dd/MM/yyyy, hh:mm a'}}</span>
 
-                                    <!-- <span *ngIf="list.key == 'yourLink' && selectedTabIndx == '4'" class="link-click {{row[list.key]}}" (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row['id'])">{{row[list.key]}}</span> -->
                                 </div>
-                                <div *ngIf="selectedTabIndx == '4'">
-                                    <span *ngIf="list.key != 'id' &&  list.key !='_id'">{{row[list.key]}}</span>
-                                    <!-- <span *ngIf="list.key != 'yourLink' && selectedTabIndx == '4'">{{row[list.key]}}</span> -->
-                                    <span *ngIf="list.key == 'id' || list.key =='_id'"
+                                <div *ngIf="selectedTabIndx == '4' ||  selectedTabIndx == '8'">
+                                    <span
+                                        *ngIf="list.key != 'id' && list.key != 'isActive' && list.key !='_id' && list.type !='date'">{{row[list.key]}}</span>
+                                    <span *ngIf="list.type =='date'"class="link-click {{row[list.key]}}"
+                                    (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row[list.key])">{{row[list.key]|date:'dd/MM/yyyy, hh:mm a'}}</span>
+                                    <div class="activInactivStatus" *ngIf="list?.key == 'isActive'"
+                                        [mdTooltipPosition]="'above'"
+                                        [mdTooltip]="row?.isActive ? 'Active': 'Inactive'">
+                                        <img src="../../assets/cheerTribeImages/statusActive.png" *ngIf="row?.isActive">
+                                        <img src="../../assets/cheerTribeImages/inactive1.png" *ngIf="!row?.isActive">
+                                    </div> <span *ngIf="list.type !='date' && list.key != 'isActive' && (list.key == 'id' || list.key =='_id')"
                                         class="link-click {{row[list.key]}}"
                                         (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row[list.key])">{{row.title}}</span>
-                                    <!-- <span *ngIf="list.key == 'yourLink' && selectedTabIndx == '4'" class="link-click {{row[list.key]}}" (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row['id'])">{{row[list.key]}}</span> -->
                                 </div>
                             </ng-template>
-
-                            <!--<ng-template let-row="row" let-i="index" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'yourLink'">-->
-                            <!--<div mdTooltip="{row[list.key]}" [mdTooltipPosition]="'above'">-->
-                            <!--<span *ngIf="list.key != 'yourLink'" style="color: red;">{{row[list.key]}}</span>-->
-                            <!--<span *ngIf="list.key == 'yourLink'" class="link-click {{row[list.key]}}" style="color:red;">{{row[list.key]}}</span>-->
-                            <!--</div>-->
-                            <!--</ng-template>-->
 
                             <!--glyphicon glyphicon-trash -->
                             <ng-template let-row="row" let-i="index" let-value="value" ngx-datatable-cell-template

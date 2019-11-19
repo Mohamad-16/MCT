@@ -477,16 +477,23 @@ export class SettingComponent {
                         dynamicClass: 'width60px'
                     },
                     {
-                        label: 'Season Dates',
-                        key: 'dates'
+                        label: 'Start Date',
+                        key: 'startDate',
+                        type: 'date'
+                    },
+                    {
+                        label: 'End Date',
+                        key: 'endDate',
+                        type: 'date'
                     },
                     {
                         label: 'Registration Open',
-                        key: 'createdAt'
+                        key: 'regStartDate',
+                        type: 'date'
                     },
                     {
                         label: 'Status',
-                        key: 'status',
+                        key: 'isActive',
                         dynamicClass: 'text-center'
                     },
                     {
@@ -1050,10 +1057,13 @@ export class SettingComponent {
         } else if (this.selectedTabIndx == 5) {
             this.logAmplitudeEvent('ADMIN_SETTINGS_MUSIC_DELETE')
             url = 'web/api/settings/music_file/delete';
+        } else if (this.selectedTabIndx == 8) {
+            this.logAmplitudeEvent('ADMIN_SETTINGS_SEASON_DELETE')
+            url = 'web/api/seasons/'+res._id;
         }
         this.uploadingDoc = true;
 
-        if (this.selectedTabIndx == 0) {
+        if (this.selectedTabIndx == 0 || this.selectedTabIndx == 8) {
             this.SettingService.deleteLocation(url).subscribe(
                 data => {
                     this.ErrorshowService.showRespMesg(data);
@@ -1413,7 +1423,8 @@ export class SettingComponent {
                     endDate: new Date(obj.endDate),
                     regStartDate: new Date(obj.regStartDate),
                     id: obj._id,
-                    setindex: obj.setindex
+                    setindex: obj.setindex,
+                    isActive: obj.isActive
                 }
             }
             console.log('this.seasonData', this.seasonData);
@@ -1792,7 +1803,8 @@ export class SettingComponent {
         let seasonObj = {
             startDate: moment(this.seasonData.startDate).set({hours: 0, minutes: 0, seconds: 0}).toISOString(),
             endDate     : moment(this.seasonData.endDate).set({hours: 23, minutes: 59, seconds: 59}).toISOString(),
-            regStartDate: moment(this.seasonData.regStartDate).set({hours: 0, minutes: 0, seconds: 0}).toISOString()
+            regStartDate: moment(this.seasonData.regStartDate).set({hours: 0, minutes: 0, seconds: 0}).toISOString(),
+            isActive: true
         }
         if (typeof this.cIndex == 'string') {
             this.uploadingDoc = true;
@@ -1804,7 +1816,8 @@ export class SettingComponent {
                     this.seasonData = {
                         startDate: '',
                         endDate     : '',
-                        regStartDate: ''
+                        regStartDate: '',
+                        isActive: false
                     }
                     this.ErrorshowService.showRespMesg(data);
                     this.onChangeTab();
@@ -2370,11 +2383,20 @@ export class SettingComponent {
         
     }
 
-    onSeasEndDtSel() {
-    }
+    changeSeasonStatus(e, data) {
+        const reqObj = {
+            isActive: data.isActive? false: data.isActive
+        };
 
-    onSeasRegDtSel() {
-
-    }
+        this.SettingService.changeSeasonStatus(reqObj, data.id).subscribe(res => {
+            this.ErrorshowService.showRespMesg(data);
+            this.uploadingDoc = false;
+            this.onChangeTab()
+        }, err => {
+            let showerror = JSON.parse(err._body);
+            this.uploadingDoc = false;
+            this.ErrorshowService.showRespMesg(showerror);
+        });
+    };
 
 }
