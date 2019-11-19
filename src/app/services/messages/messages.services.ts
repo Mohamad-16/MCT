@@ -59,6 +59,7 @@ export const MESSAGES = {
         "MISMATCH_PWD": "Password din't match",
         "InvalidPwd": "Password does not match our requirement",
         "Floor_required": "At least one floor should be added",
+        "eventDateNotBwSeason": "Event dates should be in between season dates.",
 
         "clubName": "Club name is required",
         "clubABN": "ABN is required",

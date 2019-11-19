@@ -65,7 +65,7 @@
                                     <option [value]="''" [selected]="!teamdata.season">N/A</option>
                                     <option *ngFor="let season of seasonData; let i = index;" [value]="season._id"
                                         [selected]="teamdata.season === season._id">{{season.startDate| date: 'dd MMM y'}} - {{ season.endDate| date: 'dd MMM y'}}
-                                    </option>teamSeasonReq
+                                    </option>
                                 </select>
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('teamSeasonReq')!=null">{{errorMap.get('teamSeasonReq')}}</span>

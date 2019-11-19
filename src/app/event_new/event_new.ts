@@ -38,6 +38,9 @@ export class Event_newComponent {
     @ViewChild('EventMap') eventMap: ElementRef;
     @ViewChild('EventDescription') eventDescription: ElementRef;
     @ViewChild('EventWear') eventWear: ElementRef;
+    @ViewChild('EventSeason') eventSeason: ElementRef;
+    @ViewChild('EventDate') eventDates: ElementRef;
+
     map: google.maps.Map;
     marker: google.maps.Marker
     geocoder: google.maps.Geocoder
@@ -112,7 +115,7 @@ export class Event_newComponent {
     EventDelete
     selectedTypeIsClass: boolean;
     selectedTypeIsTeam: boolean;
-
+    seasonData: Array<any> = [];
     constructor(
         public toastr: ToastsManager,
         public ErrorshowService: ErrorshowService,
@@ -156,7 +159,8 @@ export class Event_newComponent {
             },
             isStaffOnly: false,
             isACasualOnly: false,
-            isCasual: false
+            isCasual: false,
+            season: ''
         }
 
         this.SettingService.getCalenderSetting().subscribe(
@@ -278,7 +282,8 @@ export class Event_newComponent {
                         isCasual: income_data.isCasual ? (income_data.isOnlyCasualClass ? false : income_data.isCasual) : income_data.isCasual,
 
                         activeDates: income_data.activeDates,
-                        cancelledActiveDates: income_data.cancelledActiveDates
+                        cancelledActiveDates: income_data.cancelledActiveDates,
+                        season: income_data.season
                     }
                     this.futureActiveDates = income_data.activeDates.filter(activeDate => {
                         return moment(activeDate).isSameOrAfter(moment())
@@ -416,6 +421,7 @@ export class Event_newComponent {
 
 
         this.myaccord_status = [false, false, false, false];
+        this.getSeasonsList();
     }
     /*  modified Hareesh */
     showPicker = false;
@@ -919,6 +925,7 @@ export class Event_newComponent {
         this.errorMap = new MapService()
 
         var targetElement: any
+console.log(this.eventData);
 
         if (!this.eventData.title || this.eventData.title == "") {
             this.errorMap.put("titleError", "Please enter the event title.")
@@ -949,13 +956,26 @@ export class Event_newComponent {
                 targetElement.focus()
             }
         }
+        if (!this.eventData.season || this.eventData.season == "") {
+            this.errorMap.put("eventSeasonReq", "Please select season dates.")
+            if (!targetElement) {
+                targetElement = this.eventSeason.nativeElement
+                targetElement.focus()
+            }
+        }
         if (this.locationIds.length == 0) {
-            //this.locationError = true;
             this.errorMap.put("locationError", "Please select at least one location.")
             if (!targetElement) {
                 targetElement = this.eventLocation.nativeElement
             }
         }
+        if (this.validateEventDatesWithSeason()) {
+            this.errorMap.put("eventDateNotBwSeason", "Please select dates between season dates.")
+            if (!targetElement) {
+                targetElement = this.eventDates.nativeElement
+            }
+        }
+
         if (this.checkAddress()) {
             //this.addressError = true
             this.errorMap.put("addressError", "Please enter the address.")
@@ -1199,7 +1219,8 @@ export class Event_newComponent {
                 "isStaffOnly": this.eventData.isStaffOnly,
                 "isACasualOnly": this.eventData.isACasualOnly,
                 "isCasual": this.eventData.isCasual,
-                "isOnlyCasualClass": this.eventData.isACasualOnly
+                "isOnlyCasualClass": this.eventData.isACasualOnly,
+                "season": this.eventData.season
 
             };
             if (this.selectedCapacityis) {
@@ -1792,5 +1813,47 @@ export class Event_newComponent {
         if (this.eventData.isACasualOnly) {
             this.eventData.isCasual = false
         }
+    }
+
+    //Event dates should be selected between season dates
+    validateEventDatesWithSeason() {
+        let selectedSeason = this.seasonData.find(data => data._id==this.eventData.season);
+        if (selectedSeason && Array.isArray(this.eventData.dateInfo.dates) && this.eventData.dateInfo.dates.length>0) {
+            for(const date of this.eventData.dateInfo.dates) {
+                
+                if (date && date.from && date.to) {
+                    if (!moment(date.from).set({hour: 0, minutes: 0, seconds: 0})
+                    .isSameOrAfter(moment(selectedSeason.startDate).startOf('day')) || 
+                    !moment(date.to).set({hour: 23, minutes: 59, seconds: 59})
+                    .isSameOrBefore(moment(selectedSeason.endDate).endOf('day'))) {
+                        return true
+                    }
+                }
+            }
+        }
+    }
+
+    getSeasonsList(): void {
+        const filters = {
+            "pagination": {
+              "page": 0,
+              "index": 0,
+              "limit": 0
+            },
+            "filters": {
+              "type": "VALUE",
+              "valueFilters": []
+            },
+            "sort": [
+              "+startDate"
+            ]
+          }
+        this.SettingService.getSeasonDatesList(filters).subscribe(res => {
+            if (res && res['result'] && res['result']['data']) {
+                this.seasonData = res['result']['data'];
+            }
+        }, err => {
+
+        });
     }
 }
