@@ -61,7 +61,12 @@ export class ErrorshowService {
                 amplitudeData['eventProperties'] = data;
         } else if (data.statusCode == '401') {
             resObj["header"] = "Error"
-            resObj["message"] = (data.error && data.error.message) ? data.error.message : "Authorization expired, please login again and retry";
+            if (this.router.url !== '/login') {
+                resObj["message"] = "Session expired, Please login again"
+            }
+            else {
+                resObj["message"] = (data.error && data.error.message) ? data.error.message : "Authorization expired, please login again and retry";
+            }
             amplitudeData['eventName'] = "ERROE_RES",
                 amplitudeData['eventProperties'] = data;
             localStorage.clear();
