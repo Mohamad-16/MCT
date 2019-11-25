@@ -185,12 +185,14 @@ export class SettingComponent {
          services - sharedDataService
          callback - toShowRightContainer('new')
          */
-        setTimeout(() => {
+        // setTimeout(() => {
             if (this.sharedDataService.get() == 1) {
-                this.selectedTabIndx = 8;
-                this.toShowRightContainer('new');
+                this.actualIndex = 1;
+                setTimeout(() => {
+                    this.toShowRightContainer('new');
+                }, 100)
             }
-        }, 100)
+        // }, 100)
 
 
         this.clubInfo = {
