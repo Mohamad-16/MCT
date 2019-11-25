@@ -500,6 +500,9 @@ export class AthleteDetailComponent {
         )
     }
 
+    showErrorMessage(message: string) {
+        this.ErrorshowService.showRespMesg({ statusMessage: message })
+    }
     //log amplitude event 
     logAmplitudeEvent(eventName): void {
         let amplitudeData = {
@@ -1557,9 +1560,64 @@ export class AthleteDetailComponent {
             await Promise.all(promises);
             this.listLoader = false
         }
-        await this.updateProfile()
-        this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Success", result: "Profile updated successfully" })
+        if (this.isValidationSuccess()){
+            await this.updateProfile()
+            this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Success", result: "Profile updated successfully" })
+        }
+        
     };
+
+    isValidationSuccess(): Boolean {
+        let emailRegex = new RegExp(REGEX.email);
+        let phoneNumberRegex = new RegExp(REGEX.australianPhoneNumber);
+        if(!this.athleteDetail.firstName || this.athleteDetail.firstName ==""){
+            this.showErrorMessage("Please enter first name")
+            return false
+        }
+        else if(!this.athleteDetail.lastName || this.athleteDetail.lastName ==""){
+            this.showErrorMessage("Please enter last name")
+            return false
+        }
+        else if(!this.athleteDetail.contact || this.athleteDetail.contact ==""){
+            this.showErrorMessage("Please enter contact")
+            return false
+        }
+        else if(!this.athleteDetail.gender || this.athleteDetail.gender ==""){
+            this.showErrorMessage("Please choose gender")
+            return false
+        }
+        else if(!this.athleteDetail.addressLine1 || this.athleteDetail.addressLine1 ==""){
+            this.showErrorMessage("Please enter Address")
+            return false
+        }
+        else if(!this.athleteDetail.subUrbn || this.athleteDetail.subUrbn ==""){
+            this.showErrorMessage("Please enter subUrbn")
+            return false
+        }
+        else if(!this.athleteDetail.postalCode || this.athleteDetail.postalCode ==""){
+            this.showErrorMessage("Please enter subUrbn")
+            return false
+        }
+        else if(!this.athleteDetail.filledAASCFParticipantWaiverForm || this.athleteDetail.filledAASCFParticipantWaiverForm ==""){
+            this.showErrorMessage("Please choose AASCF Waiver")
+            return false
+        }
+        else if(!this.athleteDetail.filledAthleteMembershipForm || this.athleteDetail.filledAthleteMembershipForm ==""){
+            this.showErrorMessage("Please choose AASCF Membership")
+            return false
+        }
+        else if(!this.athleteDetail.invoice || this.athleteDetail.invoice ==""){
+            this.showErrorMessage("Please choose Invoice")
+            return false
+        }
+        else if(!this.athleteDetail.payment || this.athleteDetail.payment ==""){
+            this.showErrorMessage("Please choose Payment")
+            return false
+        }
+        
+        
+        return true
+    }
 
     updateProfile() {
         //function to remove null or  undefined

@@ -134,20 +134,20 @@
                                     <div class="form-group">
                                         <label>First Name</label>
                                         <input type="text" [(ngModel)]="athleteDetail.firstName"
-                                            class="form-control dark_input" (change)="onChangeValue()" />
+                                            class="form-control dark_input" (change)="onChangeValue()"  required>
                                     </div>
                                 </div>
                                 <div class="col-xs-2">
                                     <div class="form-group">
                                         <label>Last Name</label>
                                         <input type="text" [(ngModel)]="athleteDetail.lastName"
-                                            class="form-control dark_input" (change)="onChangeValue()" />
+                                            class="form-control dark_input" (change)="onChangeValue()" required/>
                                     </div>
                                 </div>
                                 <div class="col-xs-2">
                                     <div class="form-group">
                                         <label>Gender</label>
-                                        <select class="form-control" [(ngModel)]="athleteDetail.gender">
+                                        <select class="form-control" [(ngModel)]="athleteDetail.gender" required>
                                             <option value="MALE">Male</option>
                                             <option value="FEMALE">Female</option>
                                         </select>
@@ -205,14 +205,14 @@
                                 <div class="col-xs-2">
                                     <div class="form-group">
                                         <label>Billing Email ID</label>
-                                        <input type="text" [(ngModel)]="athleteDetail.email"
+                                        <input type="text" disabled [(ngModel)]="athleteDetail.email"
                                             class="form-control dark_input" (change)="onChangeValue()" />
                                     </div>
                                 </div>
                                 <div class="col-xs-2">
                                     <div class="form-group pointerNone">
                                         <label>Started From</label>
-                                        <input type="text" [(ngModel)]="startingDate" class="form-control dark_input"
+                                        <input type="text" disabled [(ngModel)]="startingDate" class="form-control dark_input"
                                             (change)="onChangeValue()" />
                                     </div>
                                 </div>
@@ -262,9 +262,9 @@
                             <div class="row ">
                                 <div class="col-xs-12 ">
                                     <p class="cus-label">Mapped Location</p>
-                                    <div class="form-group mapedLocation">
+                                    <div class="form-group mapedLocation" aria-disabled="true">
                                         <span class="tagText"
-                                            *ngFor="let lList of athleteDetail.prefLocationId; let i = index">
+                                            *ngFor="let lList of athleteDetail.prefLocationId; let i = index" >
                                             {{lList.name}}
                                             <!-- <span class="close-icon cursorPt pl10" (click)="removeLocation(i,lList.id)">
                                                 <i class="miconcloseX" aria-hidden="true"></i>
@@ -515,7 +515,7 @@
                     </div>
                     <div class="row mlr0 pt20 pb30 brdr-btm-ccc-1 address-container pl15">
                         <p class="clr-00-Opcty5 font-13 nomargin">Contacts</p>
-                        <div class="col-md-2 address-box pad15"
+                        <div class="col-md-2 address-box pad15" 
                             *ngFor="let clist of athleteDetail.contacts; let ix = index">
 
 
