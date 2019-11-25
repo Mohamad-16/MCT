@@ -499,7 +499,8 @@ export class AthleteDetailComponent {
             }
         )
     }
-
+    
+    //failure message
     showErrorMessage(message: string) {
         this.ErrorshowService.showRespMesg({ statusMessage: message })
     }

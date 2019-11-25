@@ -431,6 +431,10 @@ export class StaffDetailComponent {
         )
     }
 
+    //failure message
+    showErrorMessage(message: string) {
+        this.ErrorshowService.showRespMesg({ statusMessage: message })
+    }
     //log amplitude event 
     logAmplitudeEvent(eventName): void {
         let amplitudeData = {
@@ -758,11 +762,49 @@ export class StaffDetailComponent {
     }
 
     async upadateBasicInfo(e, athlete) {
-        await this.updateProfile()
+        if(this.isValidationSuccess()){
+            await this.updateProfile()
         this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Success", result: "Profile updated successfully" })
         this.getInitialData()
-
+        }
     };
+
+    isValidationSuccess(): Boolean {
+        let emailRegex = new RegExp(REGEX.email);
+        let phoneNumberRegex = new RegExp(REGEX.australianPhoneNumber);
+        if(!this.staffDetail.firstName || this.staffDetail.firstName ==""){
+            this.showErrorMessage("Please enter first name")
+            return false
+        }
+        else if(!this.staffDetail.lastName || this.staffDetail.lastName ==""){
+            this.showErrorMessage("Please enter last name")
+            return false
+        }
+        else if(!this.staffDetail.contact || this.staffDetail.contact ==""){
+            this.showErrorMessage("Please enter contact")
+            return false
+        }
+        else if(!this.staffDetail.gender || this.staffDetail.gender ==""){
+            this.showErrorMessage("Please choose gender")
+            return false
+        }
+        else if(!this.staffDetail.addressLine1 || this.staffDetail.addressLine1 ==""){
+            this.showErrorMessage("Please enter address")
+            return false
+        }
+        else if(!this.staffDetail.subUrbn || this.staffDetail.subUrbn ==""){
+            this.showErrorMessage("Please enter suburbn")
+            return false
+        }
+        else if(!this.staffDetail.postalCode || this.staffDetail.postalCode ==""){
+            this.showErrorMessage("Please enter postal code")
+            return false
+        }
+     
+       
+       
+        return true
+    }
 
     async updateProfile() {
         var coachContract = { docId: [], expDate: new Date() }
