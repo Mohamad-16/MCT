@@ -2134,7 +2134,7 @@ export class SettingComponent {
         else if (this.selectedTabIndx == 8) {
             if (!this.seasonData['startDate'] || this.seasonData['startDate'] == '') {
                 this.errorMap.put("seasonStartDate", MESSAGES.msg["seasonStartDate"]);
-            } else if (!moment(this.seasonData['startDate']).isAfter(moment())) {
+            } else if (!moment(this.seasonData['startDate']).isSameOrAfter(moment().startOf('day'))) {
                 this.errorMap.put("seasonStartDateMin", MESSAGES.msg["seasonStartDateMin"]);
             }
 
