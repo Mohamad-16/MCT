@@ -23,6 +23,7 @@ import { loginService } from '../services/login.service';
 import { INgxMyDpOptions } from 'ngx-mydatepicker';
 import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'angular2-lightbox';
 import { ConfirmBackModel } from 'app/shared/dialouges/newEventConfirmBack/confirmBackDialogue';
+import { _switch } from 'rxjs/operator/switch';
 
 
 @Component({
@@ -149,6 +150,7 @@ export class AthleteDetailComponent {
     classesToAdd = []
     subTypes: any;
     @ViewChild("ageChangeConfirm") ageChangeConfirmModel: ConfirmBackModel;
+    @ViewChild("saveConfirm") saveConfirmModel: ConfirmBackModel;
 
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, public loginService: loginService, private CalenderService: CalenderService, public FileServices: FileServices, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private AthleteService: AthleteService) {
         //window.scrollTo(0,0);
@@ -499,7 +501,11 @@ export class AthleteDetailComponent {
             }
         )
     }
-
+    
+    //failure message
+    showErrorMessage(message: string) {
+        this.ErrorshowService.showRespMesg({ statusMessage: message })
+    }
     //log amplitude event 
     logAmplitudeEvent(eventName): void {
         let amplitudeData = {
@@ -1540,7 +1546,8 @@ export class AthleteDetailComponent {
         this.onChangeValue();
     }
 
-    async upadateBasicInfo(e, athlete) {
+    async validateForSave() {
+        console.log("Validate Called")
         const hasAgeViolatingTeams = this.hasAgeViolatingTeams()
         if (hasAgeViolatingTeams.yes) {
             var promises = []
@@ -1557,9 +1564,71 @@ export class AthleteDetailComponent {
             await Promise.all(promises);
             this.listLoader = false
         }
+        if (this.isValidationSuccess()){
+           this.askForSaveConfirmation()
+        }
+    }
+
+    askForSaveConfirmation() {
+        this.saveConfirmModel.openExportModel()
+    }
+
+    async updateBasicInfo() {
         await this.updateProfile()
-        this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Success", result: "Profile updated successfully" })
+        this.ErrorshowService.showRespMesg({statusCode: 200, statusMessage: "Success", result: "Profile updated successfully"}) 
     };
+
+    isValidationSuccess(): Boolean {
+        let emailRegex = new RegExp(REGEX.email);
+        let phoneNumberRegex = new RegExp(REGEX.australianPhoneNumber);
+        if(!this.athleteDetail.firstName || this.athleteDetail.firstName ==""){
+            this.showErrorMessage("Please enter first name")
+            return false
+        }
+        else if(!this.athleteDetail.lastName || this.athleteDetail.lastName ==""){
+            this.showErrorMessage("Please enter last name")
+            return false
+        }
+        else if(!this.athleteDetail.contact || this.athleteDetail.contact ==""){
+            this.showErrorMessage("Please enter contact")
+            return false
+        }
+        else if(!this.athleteDetail.gender || this.athleteDetail.gender ==""){
+            this.showErrorMessage("Please choose gender")
+            return false
+        }
+        else if(!this.athleteDetail.addressLine1 || this.athleteDetail.addressLine1 ==""){
+            this.showErrorMessage("Please enter Address")
+            return false
+        }
+        else if(!this.athleteDetail.subUrbn || this.athleteDetail.subUrbn ==""){
+            this.showErrorMessage("Please enter subUrbn")
+            return false
+        }
+        else if(!this.athleteDetail.postalCode || this.athleteDetail.postalCode ==""){
+            this.showErrorMessage("Please enter subUrbn")
+            return false
+        }
+        else if(!_.isBoolean(this.athleteDetail.filledAASCFParticipantWaiverForm)){
+            this.showErrorMessage("Please choose AASCF Waiver")
+            return false
+        }
+        else if(!_.isBoolean(this.athleteDetail.filledAthleteMembershipForm)){
+            this.showErrorMessage("Please choose AASCF Membership")
+            return false
+        }
+        else if(!_.isBoolean(this.athleteDetail.invoice)){
+            this.showErrorMessage("Please choose Invoice")
+            return false
+        }
+        else if(!_.isBoolean(this.athleteDetail.payment)){
+            this.showErrorMessage("Please choose Payment")
+            return false
+        }
+        
+        
+        return true
+    }
 
     updateProfile() {
         //function to remove null or  undefined

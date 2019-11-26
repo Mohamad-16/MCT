@@ -24,6 +24,7 @@ import { FileReaderEvent } from 'app/interface/fileReader.interface';
 import { DomSanitizer } from '@angular/platform-browser';
 import { ViewPDFandImageModel, ViewPDFandImageDialogueComponent } from '../shared/viewPDFandImage/viewPDFandImage'
 import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'angular2-lightbox';
+import { ConfirmBackModel } from 'app/shared/dialouges/newEventConfirmBack/confirmBackDialogue';
 
 
 @Component({
@@ -149,7 +150,7 @@ export class StaffDetailComponent {
     classesToDelete = []
     classesToAdd = []
     subTypes: any;
-
+    @ViewChild("saveConfirm") saveConfirmModel: ConfirmBackModel;
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, public sanitizer: DomSanitizer, public loginService: loginService, private CalenderService: CalenderService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private SettingService: SettingService, private toastr: ToastsManager, private staffService: StaffService, private ErrorshowService: ErrorshowService, private AthleteService: AthleteService) {
         this.errorMap = new MapService();
         _lighboxConfig.disableScrolling = true
@@ -431,6 +432,10 @@ export class StaffDetailComponent {
         )
     }
 
+    //failure message
+    showErrorMessage(message: string) {
+        this.ErrorshowService.showRespMesg({ statusMessage: message })
+    }
     //log amplitude event 
     logAmplitudeEvent(eventName): void {
         let amplitudeData = {
@@ -756,13 +761,64 @@ export class StaffDetailComponent {
             }
         });
     }
+    async updateBasicInfo() {
+        await this.updateProfile()
+        this.ErrorshowService.showRespMesg({statusCode: 200, statusMessage: "Success", result: "Profile updated successfully"}) 
+    };
 
-    async upadateBasicInfo(e, athlete) {
+    async upadateBasicInfo() {
         await this.updateProfile()
         this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Success", result: "Profile updated successfully" })
         this.getInitialData()
-
+       
     };
+    async validateForSave() {
+        console.log("Validate Called")
+        if (this.isValidationSuccess()){
+           this.askForSaveConfirmation()
+        }
+    }
+
+    askForSaveConfirmation() {
+        this.saveConfirmModel.openExportModel()
+    }
+
+    isValidationSuccess(): Boolean {
+        let emailRegex = new RegExp(REGEX.email);
+        let phoneNumberRegex = new RegExp(REGEX.australianPhoneNumber);
+        if(!this.staffDetail.firstName || this.staffDetail.firstName ==""){
+            this.showErrorMessage("Please enter first name")
+            return false
+        }
+        else if(!this.staffDetail.lastName || this.staffDetail.lastName ==""){
+            this.showErrorMessage("Please enter last name")
+            return false
+        }
+        else if(!this.staffDetail.contact || this.staffDetail.contact ==""){
+            this.showErrorMessage("Please enter contact")
+            return false
+        }
+        else if(!this.staffDetail.gender || this.staffDetail.gender ==""){
+            this.showErrorMessage("Please choose gender")
+            return false
+        }
+        else if(!this.staffDetail.addressLine1 || this.staffDetail.addressLine1 ==""){
+            this.showErrorMessage("Please enter address")
+            return false
+        }
+        else if(!this.staffDetail.subUrbn || this.staffDetail.subUrbn ==""){
+            this.showErrorMessage("Please enter suburbn")
+            return false
+        }
+        else if(!this.staffDetail.postalCode || this.staffDetail.postalCode ==""){
+            this.showErrorMessage("Please enter postal code")
+            return false
+        }
+     
+       
+       
+        return true
+    }
 
     async updateProfile() {
         var coachContract = { docId: [], expDate: new Date() }
