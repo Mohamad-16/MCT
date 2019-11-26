@@ -91,9 +91,7 @@
                         </li> -->
                         <li
                             *ngIf="athleteDetail.isRegisterd && !athleteDetail.isDeactivaeReq && athleteDetail.isActive">
-                            <confirmDelete (emitFun)="upadateBasicInfo($event, athleteDetail)" [arrIndex]="cIndex+1">
-                                <button class="btn-approve font-13">Save</button>
-                            </confirmDelete>
+                            <button class="btn-approve font-13" (click)="validateForSave()">Save</button>
                         </li>
                         <li
                             *ngIf="athleteDetail.isRegisterd && athleteDetail.isActive && !athleteDetail.isDeactivaeReq">
@@ -1041,6 +1039,7 @@
         </approveReject_absenceReq_c>
         <casualClassBooking></casualClassBooking>
         <confirmBack #ageChangeConfirm (cancel)="resetAge()" [cancelButtonText]="'Reset age'"></confirmBack>
+        <confirmBack #saveConfirm (emitFun)="updateBasicInfo()"></confirmBack>
         <!--<newfamily (emitfun)="updateContact($event , res)" [clist]="athleteDetail.contacts"></newfamily>-->
 
 

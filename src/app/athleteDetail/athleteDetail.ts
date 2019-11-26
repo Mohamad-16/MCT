@@ -23,6 +23,7 @@ import { loginService } from '../services/login.service';
 import { INgxMyDpOptions } from 'ngx-mydatepicker';
 import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'angular2-lightbox';
 import { ConfirmBackModel } from 'app/shared/dialouges/newEventConfirmBack/confirmBackDialogue';
+import { _switch } from 'rxjs/operator/switch';
 
 
 @Component({
@@ -149,6 +150,7 @@ export class AthleteDetailComponent {
     classesToAdd = []
     subTypes: any;
     @ViewChild("ageChangeConfirm") ageChangeConfirmModel: ConfirmBackModel;
+    @ViewChild("saveConfirm") saveConfirmModel: ConfirmBackModel;
 
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, public loginService: loginService, private CalenderService: CalenderService, public FileServices: FileServices, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private AthleteService: AthleteService) {
         //window.scrollTo(0,0);
@@ -1544,7 +1546,8 @@ export class AthleteDetailComponent {
         this.onChangeValue();
     }
 
-    async upadateBasicInfo(e, athlete) {
+    async validateForSave() {
+        console.log("Validate Called")
         const hasAgeViolatingTeams = this.hasAgeViolatingTeams()
         if (hasAgeViolatingTeams.yes) {
             var promises = []
@@ -1562,10 +1565,17 @@ export class AthleteDetailComponent {
             this.listLoader = false
         }
         if (this.isValidationSuccess()){
-            await this.updateProfile()
-            this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Success", result: "Profile updated successfully" })
+           this.askForSaveConfirmation()
         }
-        
+    }
+
+    askForSaveConfirmation() {
+        this.saveConfirmModel.openExportModel()
+    }
+
+    async updateBasicInfo() {
+        await this.updateProfile()
+        this.ErrorshowService.showRespMesg({statusCode: 200, statusMessage: "Success", result: "Profile updated successfully"}) 
     };
 
     isValidationSuccess(): Boolean {
@@ -1599,19 +1609,19 @@ export class AthleteDetailComponent {
             this.showErrorMessage("Please enter subUrbn")
             return false
         }
-        else if(!this.athleteDetail.filledAASCFParticipantWaiverForm || this.athleteDetail.filledAASCFParticipantWaiverForm ==""){
+        else if(!_.isBoolean(this.athleteDetail.filledAASCFParticipantWaiverForm)){
             this.showErrorMessage("Please choose AASCF Waiver")
             return false
         }
-        else if(!this.athleteDetail.filledAthleteMembershipForm || this.athleteDetail.filledAthleteMembershipForm ==""){
+        else if(!_.isBoolean(this.athleteDetail.filledAthleteMembershipForm)){
             this.showErrorMessage("Please choose AASCF Membership")
             return false
         }
-        else if(!this.athleteDetail.invoice || this.athleteDetail.invoice ==""){
+        else if(!_.isBoolean(this.athleteDetail.invoice)){
             this.showErrorMessage("Please choose Invoice")
             return false
         }
-        else if(!this.athleteDetail.payment || this.athleteDetail.payment ==""){
+        else if(!_.isBoolean(this.athleteDetail.payment)){
             this.showErrorMessage("Please choose Payment")
             return false
         }
