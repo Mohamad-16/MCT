@@ -1804,7 +1804,9 @@ export class SettingComponent {
     async saveSeasonDates() {
         let seasonObj = {
             startDate: moment(this.seasonData.startDate).set({hours: 0, minutes: 0, seconds: 0}).toISOString(),
+            // startDate:    moment().add(2,'minutes').toISOString(),
             endDate     : moment(this.seasonData.endDate).set({hours: 23, minutes: 59, seconds: 59}).toISOString(),
+            // endDate:    moment().add(4,'minutes').toISOString(),
             regStartDate: moment(this.seasonData.regStartDate).set({hours: 0, minutes: 0, seconds: 0}).toISOString(),
             //isActive: true
         }
