@@ -2164,7 +2164,7 @@ export class SettingComponent {
                 this.errorMap.put("clubContact", MESSAGES.msg["clubContact"]);
             }
             if (!phoneNumberRegex.test(this.clubInfo.contact)) {
-                this.errorMap.put("clubContact", 'Contact number format +61* **** ****');
+                this.errorMap.put("clubContact", 'Please enter valid contact number');
             }
             if (this.clubInfo.web.replace(regexp_empty, '') == '') {
                 this.errorMap.put("clubWebsite", MESSAGES.msg["clubWebsite"]);

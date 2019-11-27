@@ -1594,7 +1594,7 @@ export class AthleteDetailComponent {
             return false
         }
         else if (!phoneNumberRegex.test(this.athleteDetail.clubContact)) {
-            this.errorMap.put("clubContact", 'Contact number format +61* **** ****');
+            this.errorMap.put("clubContact", 'Please enter valid contact number');
           }
         else if(!this.athleteDetail.gender || this.athleteDetail.gender ==""){
             this.showErrorMessage("Please choose gender")

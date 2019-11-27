@@ -214,7 +214,7 @@ export class CreateTenantComponent implements OnInit {
         || this.createTenant.clubContact == "") {
         this.errorMap.put("clubContact", 'Club Contact is Required');
       } else if (!contactRegex.test(this.createTenant.clubContact)) {
-        this.errorMap.put("clubContact", 'Contact number format +61* **** ****');
+        this.errorMap.put("clubContact", 'Please enter valid contact number');
       } else {
         this.errorMap.remove("clubContact");
       }
