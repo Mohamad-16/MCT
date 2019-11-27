@@ -79,7 +79,7 @@
                                 <li *ngIf="location_datas.id">
 
                                     <confirmDelete
-                                        (emitFun)="deleteAction(location_datas.id, !location_datas.isActive)">
+                                        (emitFun)="changeLocationStatus(location_datas.id, !location_datas.isActive)">
                                         <button
                                             [ngClass]="location_datas.isActive ? 'btn-deactivate font-13 btn-basic ptb5  plr25 mlr15' : 'btn-primaryClr font-13 btn-basic ptb5  plr25 mlr15'"
                                             class="font-13 btn-basic ptb5  plr25 mlr15">{{location_datas.isActive ? 'Deactivate' : 'Activate'}}</button>
