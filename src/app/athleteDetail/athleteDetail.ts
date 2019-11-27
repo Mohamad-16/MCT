@@ -1593,6 +1593,9 @@ export class AthleteDetailComponent {
             this.showErrorMessage("Please enter contact")
             return false
         }
+        else if (!phoneNumberRegex.test(this.athleteDetail.clubContact)) {
+            this.errorMap.put("clubContact", 'Please enter valid contact number');
+          }
         else if(!this.athleteDetail.gender || this.athleteDetail.gender ==""){
             this.showErrorMessage("Please choose gender")
             return false
@@ -1602,11 +1605,11 @@ export class AthleteDetailComponent {
             return false
         }
         else if(!this.athleteDetail.subUrbn || this.athleteDetail.subUrbn ==""){
-            this.showErrorMessage("Please enter subUrbn")
+            this.showErrorMessage("Please enter suburbn")
             return false
         }
         else if(!this.athleteDetail.postalCode || this.athleteDetail.postalCode ==""){
-            this.showErrorMessage("Please enter subUrbn")
+            this.showErrorMessage("Please enter postal code")
             return false
         }
         else if(!_.isBoolean(this.athleteDetail.filledAASCFParticipantWaiverForm)){

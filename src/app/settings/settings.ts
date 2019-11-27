@@ -2090,6 +2090,7 @@ export class SettingComponent {
         this.errorMap = new MapService();
         console.log('this.isNewDoc', this.isNewDoc);
         var regexp_empty = new RegExp(REGEX.replaceEmpty);
+        let phoneNumberRegex = new RegExp(REGEX.australianPhoneNumber);
         if (this.selectedTabIndx == 0) {
             this.location_datas.name = this.location_datas.name.replace(regexp_empty, '');
 
@@ -2154,6 +2155,7 @@ export class SettingComponent {
             }
         }
         else if (this.selectedTabIndx == 2) {
+            let phoneNumberRegex = new RegExp(REGEX.australianPhoneNumber);
             if (this.clubInfo.clubName.replace(regexp_empty, '') == '') {
                 this.errorMap.put("clubName", MESSAGES.msg["clubName"]);
             }
@@ -2162,6 +2164,9 @@ export class SettingComponent {
             }
             if (this.clubInfo.contact.replace(regexp_empty, '') == '') {
                 this.errorMap.put("clubContact", MESSAGES.msg["clubContact"]);
+            }
+            if (!phoneNumberRegex.test(this.clubInfo.contact)) {
+                this.errorMap.put("clubContact", 'Please enter valid contact number');
             }
             if (this.clubInfo.web.replace(regexp_empty, '') == '') {
                 this.errorMap.put("clubWebsite", MESSAGES.msg["clubWebsite"]);
@@ -2215,6 +2220,7 @@ export class SettingComponent {
 
         if (this.validations(2)) {
             this.showLoader = true;
+            let phoneNumberRegex = new RegExp(REGEX.australianPhoneNumber);
             let reqObj = {
                 "clubName": this.clubInfo.clubName,
                 "nameOfInsuerdOrg": this.clubInfo.clubName,

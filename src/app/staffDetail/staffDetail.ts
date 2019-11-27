@@ -798,6 +798,9 @@ export class StaffDetailComponent {
             this.showErrorMessage("Please enter contact")
             return false
         }
+        else if (!phoneNumberRegex.test(this.staffDetail.clubContact)) {
+            this.errorMap.put("clubContact", 'Please enter valid contact number');
+          }
         else if(!this.staffDetail.gender || this.staffDetail.gender ==""){
             this.showErrorMessage("Please choose gender")
             return false
