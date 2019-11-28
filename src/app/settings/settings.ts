@@ -230,11 +230,11 @@ export class SettingComponent {
         this.globalColumnList = [
             {
                 list: [
-                    {
-                        key: "checkbox",
-                        width: 30,
-                        dynamicClass: 'width60px'
-                    },
+                    // {
+                    //     key: "checkbox",
+                    //     width: 30,
+                    //     dynamicClass: 'width60px'
+                    // },
                     {
                         label: '#',
                         key: 'setindex',
@@ -329,11 +329,11 @@ export class SettingComponent {
             },
             {
                 list: [
-                    {
-                        key: "checkbox",
-                        // width : 30,
-                        dynamicClass: 'width60px'
-                    },
+                    // {
+                    //     key: "checkbox",
+                    //     // width : 30,
+                    //     dynamicClass: 'width60px'
+                    // },
                     {
                         label: '#',
                         key: 'setindex',
@@ -374,11 +374,11 @@ export class SettingComponent {
             },
             {
                 list: [
-                    {
-                        key: "checkbox",
-                        // width : 30,
-                        dynamicClass: 'width60px'
-                    },
+                    // {
+                    //     key: "checkbox",
+                    //     // width : 30,
+                    //     dynamicClass: 'width60px'
+                    // },
                     {
                         label: '#',
                         key: 'setindex',
@@ -418,11 +418,11 @@ export class SettingComponent {
             },
             {
                 list: [
-                    {
-                        key: "checkbox",
-                        // width : 30,
-                        dynamicClass: 'width60px'
-                    },
+                    // {
+                    //     key: "checkbox",
+                    //     // width : 30,
+                    //     dynamicClass: 'width60px'
+                    // },
                     {
                         label: '#',
                         key: 'setindex',
@@ -469,10 +469,10 @@ export class SettingComponent {
             },
             {
                 list: [
-                    {
-                        key: "checkbox",
-                        dynamicClass: 'width60px'
-                    },
+                    // {
+                    //     key: "checkbox",
+                    //     dynamicClass: 'width60px'
+                    // },
                     {
                         label: '#',
                         key: 'setindex',
@@ -2098,6 +2098,27 @@ export class SettingComponent {
             if (!this.location_datas.floors || this.location_datas.floors.length == 0 || (this.location_datas.floors.length >= 1 && this.location_datas.floors[0].name == '')) {
                 this.errorMap.put("floorName", MESSAGES.msg["Floor_required"]);
             }
+
+            var floorHasError = false
+            this.location_datas.floors = this.location_datas.floors.map((floor) => {
+                if (floor.name.length < 3) {
+                    floor['error'] = 'Floor name should be minimum 3 letter';
+                    floorHasError = true
+                } else if (floor.name.length > 20) {
+                    floor['error'] = 'Floor name should be maximum 20 letter'
+                    floorHasError = true
+                } else {
+                    delete floor.error;
+                }
+                return floor
+            })
+
+            if(floorHasError) {
+                this.errorMap.put("floorName", "");
+            }
+
+
+            
         }
         else if (this.selectedTabIndx == 3 && this.isNewDoc) {
             if (this.rowList_musicDoc.length == 0) {
@@ -2133,6 +2154,7 @@ export class SettingComponent {
                 (this.category_datas['subCategories'].length >= 1 && this.category_datas.subCategories[0].name == '')) {
                 this.errorMap.put("subcategory", MESSAGES.msg["Subcategory"]);
             }
+            
         }
         else if (this.selectedTabIndx == 8) {
             if (!this.seasonData['startDate'] || this.seasonData['startDate'] == '') {
@@ -2154,6 +2176,7 @@ export class SettingComponent {
         }
         else if (this.selectedTabIndx == 2) {
             let phoneNumberRegex = new RegExp(REGEX.australianPhoneNumber);
+            let websiteValidator = new RegExp(REGEX.url);
             if (this.clubInfo.clubName.replace(regexp_empty, '') == '') {
                 this.errorMap.put("clubName", MESSAGES.msg["clubName"]);
             }
@@ -2166,8 +2189,14 @@ export class SettingComponent {
             if (!phoneNumberRegex.test(this.clubInfo.contact)) {
                 this.errorMap.put("clubContact", 'Please enter valid contact number');
             }
+            else if (!phoneNumberRegex.test(this.clubInfo.clubContact)) {
+                this.errorMap.put("clubContact", 'Please enter valid contact number');
+              }
             if (this.clubInfo.web.replace(regexp_empty, '') == '') {
                 this.errorMap.put("clubWebsite", MESSAGES.msg["clubWebsite"]);
+            }
+            else if(!websiteValidator.test(this.clubInfo.clubWebsite)){
+                this.errorMap.put("clubWebsite", MESSAGES.msg["clubWebsite1"]);
             }
             if (this.clubInfo.address.replace(regexp_empty, '') == '') {
                 this.errorMap.put("clubAddress", MESSAGES.msg["clubAddress"]);

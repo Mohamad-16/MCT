@@ -44,25 +44,27 @@
                                                 <input type="text" [(ngModel)]="floor.name" class="form-control"
                                                     (blur)="checklength($event,floor)">
                                                 <span class="text-danger" *ngIf="floor.error">{{floor.error}}</span>
-                                                <span class="text-danger"
-                                                    *ngIf="errorMap.get('floorName')!=null">{{errorMap.get('floorName')}}</span>
+                                                
 
                                             </div>
                                             <div class="col-md-1 pt5 mar-left-22px">
                                                 <span class="cursorPt" (click)="removeFloor(floor,i)">
                                                     <i
-                                                        class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"></i>
+                                                        class="miconcloseX deleteIcon brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"></i>
                                                 </span>
                                             </div>
 
 
                                         </div>
+                                        <span class="text-danger"
+                                        *ngIf="errorMap.get('floorName')!=null">{{errorMap.get('floorName')}}</span>
+
 
                                     </div>
 
                                 </div>
                                 <div class="col-md-12">
-                                    <p class="font-14 clr-primary cursorPt" (click)="newFloor()">+ New Floor</p>
+                                    <p class="font-14 clr-primary  cursorPt" (click)="newFloor()">+ New Floor</p>
                                 </div>
                             </div>
                         </div>
@@ -102,7 +104,7 @@
                                             <div class="form-group">
                                                 <label>Name</label>
                                                 <input type="text" class="form-control"
-                                                    [(ngModel)]="document_datas.fileName">
+                                                    [(ngModel)]="document_datas.fileName" >
                                             </div>
                                         </div>
                                     </div>
@@ -353,9 +355,9 @@
                                             </div>
 
                                             <div class="col-md-1 pt5 mar-left-22px">
-                                                <span class="cursorPt" (click)="removeSubCategory(i,subClasses)">
+                                                <span class=" cursorPt" (click)="removeSubCategory(i,subClasses)">
                                                     <i
-                                                        class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"></i>
+                                                        class="miconcloseX deleteIcon brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"></i>
                                                 </span>
                                             </div>
 
@@ -683,8 +685,10 @@
                                     <span
                                         *ngIf="list.key != 'id' &&  list.key !='_id' && list.key!='createdAt' && list.key != 'isActive'">{{row[list.key]}}</span>
                                     <!-- <span *ngIf="list.key != 'yourLink' && selectedTabIndx == '4'">{{row[list.key]}}</span> -->
+                                   <!--add toolTipText-->
                                     <span *ngIf="list.key == 'id' || list.key =='_id'"
-                                        class="link-click {{row[list.key]}}"
+                                        class="link-click {{row[list.key]}}"   mdTooltip="link-click {{row.name}}"
+                                        [mdTooltipPosition]="'above'"
                                         (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row[list.key])">{{row.name}}</span>
                                     <span
                                         *ngIf="list.key == 'createdAt' ">{{row.createdAt|date:'dd/MM/yyyy, hh:mm a'}}</span>
