@@ -546,7 +546,7 @@ export class SettingComponent {
         this.music_datas = {
             fileName: '',
             cDate: new Date(),
-            isShared: true
+            isShared: true,
         };
         this.document_datas = {
             fileName: '',
@@ -1559,14 +1559,13 @@ export class SettingComponent {
                 console.log('savefunc success validation');
                 this.saveLink();
             }
-        } else if (this.selectedTabIndx == 5) {
-            console.log('selection music');
-
+        } 
+        else if (this.selectedTabIndx == 5) {
             if (this.validations(2)) {
                 console.log('savefunc success validation');
                 this.saveMusic();
             }
-        } else if (this.selectedTabIndx==8) {
+         } else if (this.selectedTabIndx==8) {
                 if (this.validations(8)) {
                     console.log('savefunc success validation');
                     this.saveSeasonDates();
@@ -1777,7 +1776,8 @@ export class SettingComponent {
                 }
             )
 
-        } else {
+        }
+         else {
             console.log('else');
             this.rows[this.cIndex] = this.music_datas;
             this.logAmplitudeEvent('ADMIN_SETTINGS_MUSIC_UPDATE')
@@ -2128,14 +2128,27 @@ export class SettingComponent {
                 this.errorMap.put("emptyArr", MESSAGES.msg["ERR10"]);
             }
         }
-        else if (this.selectedTabIndx == 5 && this.isNewDoc) {
-            console.log('errrr...')
-            if (this.rowList_musicDoc.length == 0) {
-                this.errorMap.put("emptyArr", MESSAGES.msg["ERR10"]);
+        else if (this.selectedTabIndx == 5) {
+            if(this.isNewDoc){
+                console.log('errrr...')
+                if (this.rowList_musicDoc.length == 0) {
+                    this.errorMap.put("emptyArr", MESSAGES.msg["ERR10"]);
+                }
+                else if (!this.music_datas.haveRights) {
+                    this.errorMap.put("noRights", "Please confirm that you have the rights to share");
+                }
             }
-            else if (!this.music_datas.haveRights) {
-                this.errorMap.put("noRights", "Please confirm that you have the rights to share");
+            else{
+                if (_.isEmpty(this.music_datas.fileName.trim())) {
+                    this.music_datas['error'] = "Filename cannot be empty"
+                    return false
+                }
+                else {
+                    delete  this.music_datas['error']
+                } 
             }
+           
+          
         }
         else if (this.selectedTabIndx == 4) {
             console.log('errr...');
@@ -2178,7 +2191,7 @@ export class SettingComponent {
         }
         else if (this.selectedTabIndx == 2) {
             let phoneNumberRegex = new RegExp(REGEX.australianPhoneNumber);
-            let websiteValidator = new RegExp(REGEX.url);
+            let regexp_url = new RegExp(REGEX.url);
             if (this.clubInfo.clubName.replace(regexp_empty, '') == '') {
                 this.errorMap.put("clubName", MESSAGES.msg["clubName"]);
             }
@@ -2191,14 +2204,14 @@ export class SettingComponent {
             if (!phoneNumberRegex.test(this.clubInfo.contact)) {
                 this.errorMap.put("clubContact", 'Please enter valid contact number');
             }
-            else if (!phoneNumberRegex.test(this.clubInfo.clubContact)) {
+            else if (!phoneNumberRegex.test(this.clubInfo.contact)) {
                 this.errorMap.put("clubContact", 'Please enter valid contact number');
               }
             if (this.clubInfo.web.replace(regexp_empty, '') == '') {
                 this.errorMap.put("clubWebsite", MESSAGES.msg["clubWebsite"]);
             }
-            else if(!websiteValidator.test(this.clubInfo.clubWebsite)){
-                this.errorMap.put("clubWebsite", MESSAGES.msg["clubWebsite1"]);
+            else if (!regexp_url.test(this.clubInfo.web)) {
+                this.errorMap.put("validUrl" , MESSAGES.msg["ERR19"]);
             }
             if (this.clubInfo.address.replace(regexp_empty, '') == '') {
                 this.errorMap.put("clubAddress", MESSAGES.msg["clubAddress"]);
