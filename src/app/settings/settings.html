@@ -105,6 +105,9 @@
                                                 <label>Name</label>
                                                 <input type="text" class="form-control" 
                                                     [(ngModel)]="document_datas.fileName"  >
+                                                    <p class="text-danger dis-block pl15 pt10"
+                                            *ngIf="document_datas.error">
+                                            {{document_datas.error}}</p>
                                             </div>
                                         </div>
                                     </div>
@@ -362,15 +365,16 @@
                                                         class="miconcloseX deleteIcon brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"></i>
                                                 </span>
                                             </div>
-
-
-
-                                        </div>
+                                    </div>
+                                    <!-- <span class="text-danger"
+                                    *ngIf="errorMap.get('subcategory')!=null">{{errorMap.get('subcategory')}}</span> -->
                                     </div>
                                 </div>
                                 <div class="col-md-12">
                                     <p class="font-14 clr-primary cursorPt" (click)="newSubCategory()">+ New Subcategory
                                     </p>
+                                    <!-- <span class="text-danger"
+                                    *ngIf="errorMap.get('subcategory')!=null">{{errorMap.get('subcategory')}}</span> -->
                                 </div>
                                 <!--<div class="dis-table-cell pt27 plr10">-->
                                 <!--<span class="cursorPt" (click)="removeCustomDate(i)">-->

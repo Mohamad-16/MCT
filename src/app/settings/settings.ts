@@ -2122,11 +2122,23 @@ export class SettingComponent {
 
             
         }
-        else if (this.selectedTabIndx == 3 && this.isNewDoc) {
-            if (this.rowList_musicDoc.length == 0) {
-                console.log('errrr found...')
-                this.errorMap.put("emptyArr", MESSAGES.msg["ERR10"]);
+        else if (this.selectedTabIndx == 3 ) {
+            if(this.isNewDoc){
+                if (this.rowList_musicDoc.length == 0) {
+                    console.log('errrr found...')
+                    this.errorMap.put("emptyArr", MESSAGES.msg["ERR10"]);
+                }
             }
+            else{
+                if(_.isEmpty(this.document_datas.fileName.trim())){
+                    this.document_datas['error'] = "Filename cannot be empty"
+                    return false
+                }
+                else{
+                    delete  this.document_datas['error']
+                }
+            }
+            
         }
         else if (this.selectedTabIndx == 5) {
             if(this.isNewDoc){
@@ -2152,11 +2164,15 @@ export class SettingComponent {
         }
         else if (this.selectedTabIndx == 4) {
             console.log('errr...');
+            let regexp_url = new RegExp(REGEX.url);
             if (!this.link_datas['title'] && this.link_datas['title'] == '') {
                 this.errorMap.put('linkTitle', MESSAGES.msg['ERR26']);
             }
             if (!this.link_datas['yourLink'] && this.link_datas['yourLink'] == '') {
                 this.errorMap.put('yourLink', MESSAGES.msg['ERR27']);
+            }
+            else if (!regexp_url.test(this.link_datas.yourLink)) {
+                this.errorMap.put("yourLink" , MESSAGES.msg["ERR19"]);
             }
         } else if (this.selectedTabIndx == 1) {
             this.category_datas.name = this.category_datas.name.replace(regexp_empty, '');
@@ -2164,13 +2180,18 @@ export class SettingComponent {
             if (!this.category_datas['name'] || this.category_datas['name'] == '') {
                 this.errorMap.put("locationName", MESSAGES.msg["ERR5"]);
             }
-
             if (this.category_datas['subCategories'].length == 0 ||
                 (this.category_datas['subCategories'].length >= 1 && this.category_datas.subCategories[0].name == '')) {
                 this.errorMap.put("subcategory", MESSAGES.msg["Subcategory"]);
             }
-            
-        }
+           
+            for (let item of this.category_datas.subCategories) {
+                if(item['name']==''){
+                    this.errorMap.put("subcategory", MESSAGES.msg["Subcategory"]);
+                }
+            }
+           
+}
         else if (this.selectedTabIndx == 8) {
             if (!this.seasonData['startDate'] || this.seasonData['startDate'] == '') {
                 this.errorMap.put("seasonStartDate", MESSAGES.msg["seasonStartDate"]);
@@ -2210,8 +2231,8 @@ export class SettingComponent {
             if (this.clubInfo.web.replace(regexp_empty, '') == '') {
                 this.errorMap.put("clubWebsite", MESSAGES.msg["clubWebsite"]);
             }
-            else if (!regexp_url.test(this.clubInfo.web)) {
-                this.errorMap.put("validUrl" , MESSAGES.msg["ERR19"]);
+            else if (!regexp_url.test(this.clubInfo.webSite)) {
+                this.errorMap.put("clubWebsite" , MESSAGES.msg["ERR19"]);
             }
             if (this.clubInfo.address.replace(regexp_empty, '') == '') {
                 this.errorMap.put("clubAddress", MESSAGES.msg["clubAddress"]);
