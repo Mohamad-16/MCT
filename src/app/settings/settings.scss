@@ -283,11 +283,13 @@ datatable-body-cell:nth-child(1) > div > md-checkbox.example-margin.bgColor-Air-
   animation: blink 2s steps(5, start) infinite;
   -webkit-animation: blink 1s steps(5, start) infinite;
 }
+
 @keyframes blink {
   to {
     visibility: hidden;
   }
 }
+
 @-webkit-keyframes blink {
   to {
     visibility: hidden;
@@ -305,4 +307,23 @@ datatable-body-cell:nth-child(1) > div > md-checkbox.example-margin.bgColor-Air-
   text-align: center;
   top: -5px;
   right: -5px;
+}
+
+.datepicker__calendar__cancel[_ngcontent-c16]{
+  color:white !important;
+  background-color: rgba(153,153,255,0.93)  !important;
+  
+}
+
+.datepicker__calendar__cancel[_ngcontent-c15]{
+  color:white !important;
+  background-color: rgba(153,153,255,0.93) !important;
+  
+}
+
+
+.datepicker__calendar__cancel[_ngcontent-c14]{
+  color:white !important;
+  background-color: rgba(153,153,255,0.93) !important;
+  
 }
