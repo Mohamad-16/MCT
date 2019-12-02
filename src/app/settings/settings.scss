@@ -279,6 +279,21 @@ datatable-body-cell:nth-child(1) > div > md-checkbox.example-margin.bgColor-Air-
   margin-right: 42%;
 }
 
+.blink {
+  animation: blink 2s steps(5, start) infinite;
+  -webkit-animation: blink 1s steps(5, start) infinite;
+}
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+@-webkit-keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
 .deleteIcon {
   z-index: 2;
   background: #9999ff;
