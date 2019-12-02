@@ -2272,6 +2272,7 @@ select{
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
 material-datepicker.date-pick-pos .datepicker__calendar{
   left: auto !important;
   right: 0px;
@@ -2279,6 +2280,11 @@ material-datepicker.date-pick-pos .datepicker__calendar{
 
 .chat-pos-321{
   position: fixed; bottom: 0px; right: 326px;
+}
+.datepicker__calendar__cancel[_ngcontent-c16]{
+  color:white;
+  background-color: rgba(153,153,255,0.93);
+  
 }
 
 
