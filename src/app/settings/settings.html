@@ -44,25 +44,27 @@
                                                 <input type="text" [(ngModel)]="floor.name" class="form-control"
                                                     (blur)="checklength($event,floor)">
                                                 <span class="text-danger" *ngIf="floor.error">{{floor.error}}</span>
-                                                <span class="text-danger"
-                                                    *ngIf="errorMap.get('floorName')!=null">{{errorMap.get('floorName')}}</span>
+                                                
 
                                             </div>
                                             <div class="col-md-1 pt5 mar-left-22px">
                                                 <span class="cursorPt" (click)="removeFloor(floor,i)">
                                                     <i
-                                                        class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"></i>
+                                                        class="miconcloseX deleteIcon brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"></i>
                                                 </span>
                                             </div>
 
 
                                         </div>
+                                        <span class="text-danger"
+                                        *ngIf="errorMap.get('floorName')!=null">{{errorMap.get('floorName')}}</span>
+
 
                                     </div>
 
                                 </div>
                                 <div class="col-md-12">
-                                    <p class="font-14 clr-primary cursorPt" (click)="newFloor()">+ New Floor</p>
+                                    <p class="font-14 clr-primary  cursorPt" (click)="newFloor()">+ New Floor</p>
                                 </div>
                             </div>
                         </div>
@@ -94,15 +96,18 @@
                         <div class="col-md-12" *ngIf="!isNewDoc && !uploadingDoc">
                             <div class="row">
                                 <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
-                                    <span class="lineH-2">Document <span *ngIf="document_datas.id"></span></span>
+                                    <span class="lineH-2">Document <span *ngIf="document_datas.id" ></span></span>
                                 </div>
                                 <div class="col-md-12 ptb35">
                                     <div class="row">
                                         <div class="col-md-12">
                                             <div class="form-group">
                                                 <label>Name</label>
-                                                <input type="text" class="form-control"
-                                                    [(ngModel)]="document_datas.fileName">
+                                                <input type="text" class="form-control" 
+                                                    [(ngModel)]="document_datas.fileName"  >
+                                                    <p class="text-danger dis-block pl15 pt10"
+                                            *ngIf="document_datas.error">
+                                            {{document_datas.error}}</p>
                                             </div>
                                         </div>
                                     </div>
@@ -185,8 +190,10 @@
                                         <div class="col-md-12">
                                             <div class="form-group">
                                                 <label>Name</label>
-                                                <input type="text" class="form-control"
-                                                    [(ngModel)]="music_datas.fileName">
+                                                <input type="text" class="form-control" [(ngModel)]="music_datas.fileName" >
+                                                <p class="text-danger dis-block pl15 pt10"
+                                            *ngIf="music_datas.error">
+                                            {{music_datas.error}}</p>
                                             </div>
                                         </div>
                                     </div>
@@ -353,26 +360,29 @@
                                             </div>
 
                                             <div class="col-md-1 pt5 mar-left-22px">
-                                                <span class="cursorPt" (click)="removeSubCategory(i,subClasses)">
+                                                <span class=" cursorPt" (click)="removeSubCategory(i,subClasses)">
                                                     <i
-                                                        class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"></i>
+                                                        class="miconcloseX deleteIcon brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"></i>
                                                 </span>
                                             </div>
-
-
-
-                                        </div>
+                                    </div>
+                                    <!-- <span class="text-danger"
+                                    *ngIf="errorMap.get('subcategory')!=null">{{errorMap.get('subcategory')}}</span> -->
                                     </div>
                                 </div>
                                 <div class="col-md-12">
                                     <p class="font-14 clr-primary cursorPt" (click)="newSubCategory()">+ New Subcategory
                                     </p>
+                                    <!-- <span class="text-danger"
+                                    *ngIf="errorMap.get('subcategory')!=null">{{errorMap.get('subcategory')}}</span> -->
                                 </div>
                                 <!--<div class="dis-table-cell pt27 plr10">-->
                                 <!--<span class="cursorPt" (click)="removeCustomDate(i)">-->
                                 <!--<i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"></i>-->
                                 <!--</span>-->
                                 <!--</div>-->
+
+                                
                             </div>
                             <!--<div class="row">-->
                             <!--<div class="col-md-6" *ngIf="!isNewDoc">-->
@@ -504,16 +514,20 @@
                 </div>
             </div>
         </div>
+
         <div class="row mlr0 table-container" *ngIf="showLoader">
             <div class="overlay">
                 <div class="loaderImage"><img src="../../assets/images/star.png" /></div>
             </div>
         </div>
+        
         <div class="row mlr0" *ngIf="!showLoader">
             <div class="col-md-8 col-md-offset-2 greetin-row ptb15">
                 Settings
             </div>
+            
             <div class="col-md-8 col-md-offset-2 tab-container setTopBrdrRadius plr0 brdr-rds-10 brdr-black-1">
+                <!--Season -->
                 <md-tab-group (selectChange)="onChangeTab()" [(selectedIndex)]="actualIndex">
                     <md-tab>
                         <ng-template md-tab-label>
@@ -553,6 +567,7 @@
                         </ng-template>
                     </md-tab>
                 </md-tab-group>
+                <!--search-->
                 <div class=" col-md-12 search-container" *ngIf="selectedTabIndx != 2 ">
                     <div class="row">
                         <div class="col-xs-7 mt15 srchText" *ngIf="selectedTabIndx != 2">
@@ -596,6 +611,7 @@
                         </div>
                     </div>
                 </div>
+
                 <div class="col-md-12 plr0"
                     *ngIf="selectedTabIndx != 2 && selectedTabIndx != 3 && selectedTabIndx != 4 && selectedTabIndx != 5">
                     <ngx-datatable #myTable class="material" [rows]="rows" [columnMode]="'force'" [headerHeight]="50"
@@ -683,8 +699,10 @@
                                     <span
                                         *ngIf="list.key != 'id' &&  list.key !='_id' && list.key!='createdAt' && list.key != 'isActive'">{{row[list.key]}}</span>
                                     <!-- <span *ngIf="list.key != 'yourLink' && selectedTabIndx == '4'">{{row[list.key]}}</span> -->
+                                   <!--add toolTipText-->
                                     <span *ngIf="list.key == 'id' || list.key =='_id'"
-                                        class="link-click {{row[list.key]}}"
+                                        class="link-click {{row[list.key]}}"   mdTooltip="{{row.name}}"
+                                        [mdTooltipPosition]="'above'"
                                         (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row[list.key])">{{row.name}}</span>
                                     <span
                                         *ngIf="list.key == 'createdAt' ">{{row.createdAt|date:'dd/MM/yyyy, hh:mm a'}}</span>
@@ -730,10 +748,11 @@
                                 </div>
                                 <div *ngIf="selectedTabIndx == '3' || selectedTabIndx == '5'">
                                     <span
-                                        *ngIf="list.key != 'id' &&  list.key !='_id' && list.key != 'createdAt'">{{row[list.key]}}</span>
+                                        *ngIf="list.key != 'id' &&  list.key !='_id' && list.key != 'createdAt'" >{{row[list.key]}}</span>
                                     <span *ngIf="list.key == 'id' || list.key =='_id'"
                                         class="link-click {{row[list.key]}}"
-                                        (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row[list.key])">{{row.fileName}}</span>
+                                        (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row[list.key])"    mdTooltip="{{row.fileName}}"
+                                        [mdTooltipPosition]="'above'">{{row.fileName}}</span>
                                     <span
                                         *ngIf="list.key == 'createdAt' ">{{row.createdAt|date: 'dd/MM/yyyy, hh:mm a'}}</span>
 
@@ -814,6 +833,7 @@
                         </ngx-datatable-footer>
                     </ngx-datatable>
                 </div>
+
                 <div class="col-md-12 plr0"
                     *ngIf="selectedTabIndx == 3 || selectedTabIndx == 4 || selectedTabIndx == 5">
                     <ngx-datatable #myTable class="material" [rows]="rows" [columnMode]="'force'" [headerHeight]="50"
@@ -850,7 +870,8 @@
                                     <!-- <span *ngIf="list.key != 'yourLink' && selectedTabIndx == '4'">{{row[list.key]}}</span> -->
                                     <span *ngIf="list.key == 'id' || list.key =='_id'"
                                         class="link-click {{row[list.key]}}"
-                                        (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row[list.key])">{{row.fileName}}</span>
+                                        (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row[list.key])"    mdTooltip="{{row.fileName}}"
+                                        [mdTooltipPosition]="'above'">{{row.fileName}}</span>
                                     <span
                                         *ngIf="list.key == 'createdAt' ">{{row.createdAt|date: 'dd/MM/yyyy, hh:mm a'}}</span>
 
@@ -940,6 +961,7 @@
                         </ngx-datatable-footer>
                     </ngx-datatable>
                 </div>
+                <!-- club info-->
                 <div class="col-md-12 plr0 custom-frm-control bg-fff-6" *ngIf="selectedTabIndx == 2">
                     <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
                         <!-- <span class="lineH-2">Club Info </span> -->
@@ -949,6 +971,7 @@
                                 (click)="updateClubInfo()">Update</button>
                         </span>
                     </div>
+
                     <div class="col-md-12 mtb15 ptb15">
                         <div class="row">
                             <div class="col-md-6 img-align">
