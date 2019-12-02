@@ -430,7 +430,7 @@
 
                                         <div class="row pb5">
                                             <div class="col-md-11">
-                                                <material-datepicker [dateFormat]="dateFormat"
+                                                <material-datepicker [dateFormat]="dateFormat" 
                                                     (onSelect)="onSeasStartDtSel()" [rangeStart]='seasonValid.startDate'
                                                     [rangeEnd]='rangeEnd' [(date)]="seasonData.startDate"
                                                     [accentColor]="'#9999ff'" [placeholder]="''">
@@ -452,7 +452,7 @@
                                     <div class="form-group datepicker-component-levReq">
                                         <div class="row pb5">
                                             <div class="col-md-11">
-                                                <material-datepicker [dateFormat]="dateFormat"
+                                                <material-datepicker [dateFormat]="dateFormat" 
                                                     [rangeStart]='seasonValid.startDate' [(date)]="seasonData.endDate"
                                                     [accentColor]="'#9999ff'" [placeholder]="''">
                                                 </material-datepicker>
@@ -474,7 +474,7 @@
                                     <div class="form-group datepicker-component-levReq">
                                         <div class="row pb5">
                                             <div class="col-md-11">
-                                                <material-datepicker [dateFormat]="dateFormat"
+                                                <material-datepicker [dateFormat]="dateFormat" 
                                                     
                                                     [(date)]="seasonData.regStartDate" [accentColor]="'#9999ff'"
                                                     [placeholder]="''">
@@ -607,6 +607,12 @@
                                     (click)="toShowRightContainer('new')">New Event Type</button>
                                 <button class="exportBtn" *ngIf="selectedTabIndx == 8"
                                     (click)="toShowRightContainer('new')">New Season Date</button>
+                                    <span *ngIf="selectedTabIndx == 8"
+                                    mdTooltip="Create your Season start & end dates here & set the date that your Registration for each Season Opens.
+                                    Once people have registered, they have access to the App from the start date of the Season."
+                                    [mdTooltipPosition]="'above'">
+                                    <i class="fa fa-info-circle blink"></i>
+                                </span>
                             </div>
                         </div>
                     </div>
