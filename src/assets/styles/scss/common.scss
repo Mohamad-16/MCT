@@ -2281,19 +2281,18 @@ material-datepicker.date-pick-pos .datepicker__calendar{
 .chat-pos-321{
   position: fixed; bottom: 0px; right: 326px;
 }
-.datepicker__calendar__cancel[_ngcontent-c16]{
+.datepicker__calendar__cancel{
   color:white !important;
   background-color: rgba(153,153,255,0.93)  !important;
-  
+  padding-top: 5px !important;
+  padding-bottom: 5px !important;
+  padding-left: 20px !important;
+  padding-right: 20px !important;
+  border-radius: 15px !important;
+  font-family: Montserrat-medium !important; 
+  font-size: 13px;
+  font-weight: 400;
 }
-
-.datepicker__calendar__cancel[_ngcontent-c15]{
-  color:white !important;
-  background-color: rgba(153,153,255,0.93) !important;
-  
-}
-
-
 
 .bgColor-Air-Force-Blue.mat-checkbox.mat-checkbox-checked.mat-accent .mat-checkbox-background {
   background-color: red;
