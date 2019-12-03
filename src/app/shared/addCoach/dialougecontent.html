@@ -38,15 +38,18 @@
                             <!--Coach-->Staff Name</label>
                         <i class="fa fa-caret-down pos-absolute top-30px rit-30px pointerNone" aria-hidden="true"></i>
                         <md-input-container>
-                            <input type="text" mdInput [formControl]="myControl" [(ngModel)]="test"
+                            <input type="text" placeholder="Select a staff" mdInput [formControl]="myControl" [(ngModel)]="test"
                                 [mdAutocomplete]="auto" class="form-control">
                         </md-input-container>
-                        <md-autocomplete #auto="mdAutocomplete" [displayWith]="displayFn">
+                        <md-autocomplete #auto="mdAutocomplete" [displayWith]="displayFn" >
+                           
                             <md-option *ngFor="let option of filteredOptions | async" [value]="option"
                                 (onSelectionChange)="onSelectAutocomplete(option)">
                                 {{ option.firstName + " " + option.lastName }}
                             </md-option>
+                        
                         </md-autocomplete>
+                        
                     </div>
                 </div>
                 <div class="col-md-6" *ngIf="coachLists.length>0">

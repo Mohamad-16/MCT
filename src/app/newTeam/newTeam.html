@@ -64,7 +64,8 @@
                                 <select class="form-control" [(ngModel)]="teamdata.season" [disabled]="param.teamlId">
                                     <!-- <option [value]="''" [selected]="!teamdata.season">N/A</option> -->
                                     <option *ngFor="let season of seasonData; let i = index;" [value]="season._id"
-                                        [selected]="teamdata.season === season._id">{{season.startDate| date: 'dd MMM y'}} - {{ season.endDate| date: 'dd MMM y'}}
+                                        [selected]="teamdata.season === season._id">
+                                        {{season.startDate| date: 'dd MMM y'}} - {{ season.endDate| date: 'dd MMM y'}}
                                     </option>
                                 </select>
                                 <span class="text-danger"
@@ -76,33 +77,43 @@
                         <div class="col-md-2 " *ngIf="!teamdata.isStaffOnly">
                             <div class="form-group">
                                 <label>Maximum Athletes</label>
-                                <input type="text" [(ngModel)]="teamdata.maxAthelte"
-                                    class="form-control dark_input width-100-px"
+                                <input type="number" 
+                                (keypress)="numberOnly($event)" type="text"
+                                    [(ngModel)]="teamdata.maxAthelte" class="form-control dark_input width-100-px"
                                     (blur)="validateCapacityForAthletes()" />
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('maxAthelte')!=null">{{errorMap.get('maxAthelte')}}</span>
                             </div>
                         </div>
+                      
                         <div class="col-md-2 " *ngIf="!teamdata.isStaffOnly">
                             <span mdTooltip="Must be this age by Dec. 31" [mdTooltipPosition]="'below'">
                                 <div class="form-group">
                                     <label>Minimum Age</label>
-                                    <input type="text" [(ngModel)]="teamdata.minAthleteAge"
-                                        class="form-control dark_input width-100-px" [disabled]="param.teamlId" />
+                                    <input type="text" maxlength="3"  [max]="teamdata.maxAthleteAge"
+                                    (keypress)="numberOnly($event)" type="text"
+                                        [(ngModel)]="teamdata.minAthleteAge"
+                                        class="form-control dark_input width-100-px" [disabled]="param.teamlId"/>
                                     <span class="text-danger"
                                         *ngIf="errorMap.get('minAge')!=null">{{errorMap.get('minAge')}}</span>
+                                    <!-- <span class="text-danger"
+                                        *ngIf="teamdata.minAthleteAge>teamdata.maxAthleteAge">min >max</span> -->
                                 </div>
                             </span>
                         </div>
+                        
                         <div class="col-md-2 " *ngIf="!teamdata.isStaffOnly">
                             <span mdTooltip="Must be no older than this on Dec. 31" [mdTooltipPosition]="'below'">
                                 <div class="form-group">
                                     <label>Maximum Age</label>
-                                    <input type="text" [(ngModel)]="teamdata.maxAthleteAge"
+                                    <input type="text" maxlength="3"    [min]="teamdata.minAthleteAge"
+                                 
+                                        (keypress)="numberOnly($event)" type="text"
+                                        [(ngModel)]="teamdata.maxAthleteAge"
                                         class="form-control dark_input width-100-px" [disabled]="param.teamlId" />
                                     <span class="text-danger"
                                         *ngIf="errorMap.get('maxAge')!=null">{{errorMap.get('maxAge')}}</span>
-                                </div>
+                                             </div>
                             </span>
                         </div>
                     </div>
@@ -111,8 +122,9 @@
                             <div class="form-group">
                                 <label *ngIf="!teamdata.isStaffOnly">Maximum Coaches</label>
                                 <label *ngIf="teamdata.isStaffOnly">Maximum Staffs</label>
-                                <input type="text" [(ngModel)]="teamdata.maxCoach"
-                                    class="form-control dark_input width-100-px"
+                                <input type="number" 
+                                (keypress)="numberOnly($event)" type="text"      
+                                    [(ngModel)]="teamdata.maxCoach" class="form-control dark_input width-100-px"
                                     (blur)="validateCapacityForCoaches()" />
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('maxCoach')!=null">{{errorMap.get('maxCoach')}}</span>

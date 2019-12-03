@@ -5,6 +5,7 @@ export const MESSAGES = {
         "ERR3": "Password is mandatory.",
         "ERR4": "Type is mandatory.",
         "ERR5": "Name is mandatory.",
+
         "Subcategory": "Add atlease one Sub Category",
         "ERR6": "Number is mandatory.",
         "ERR7": "Number is not valid.",
@@ -30,6 +31,8 @@ export const MESSAGES = {
         "ERR27": "Link Mandatory",
         "ERR28": "The file size cannot exceed 400MB",
         "ERR29": "From time and To time should be differe",
+        "ERR30": "Maximum age must be less than minimum age",
+        "ERR31": "Minimum age must be less than maximum age",
         "STARTTIME": "Please choose a time that is in the future ",
         "STARTMTS": "Please choose a time that is in the future ",
         "ENTTIME": "End Time Hour Should be Greater than Start time Hour",
