@@ -2282,8 +2282,14 @@ material-datepicker.date-pick-pos .datepicker__calendar{
   position: fixed; bottom: 0px; right: 326px;
 }
 .datepicker__calendar__cancel[_ngcontent-c16]{
-  color:white;
-  background-color: rgba(153,153,255,0.93);
+  color:white !important;
+  background-color: rgba(153,153,255,0.93)  !important;
+  
+}
+
+.datepicker__calendar__cancel[_ngcontent-c15]{
+  color:white !important;
+  background-color: rgba(153,153,255,0.93) !important;
   
 }
 

@@ -2471,7 +2471,4 @@ export class SettingComponent {
             this.ErrorshowService.showRespMesg(showerror);
         });
     };
-
- 
-
 }
