@@ -141,7 +141,7 @@
                         <div class="col-md-4" *ngIf="!selectedCapacityis">
                             <div class="form-group">
                                 <label>Capacity</label>
-                                <input #EventCapacity type="number" [(ngModel)]="eventData.capacity"
+                                <input #EventCapacity type="number" min=0 [(ngModel)]="eventData.capacity"
                                     class="form-control dark_input width50" (change)="onChangeValue()" />
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('capacityError')!=null">{{errorMap.get('capacityError')}}</span>
@@ -345,7 +345,7 @@
                             <div class="row brdr-btm-ccc-1 ptb10"
                                 *ngFor="let list of eventData.documents; let i = index">
                                 <div class="col-md-10">
-                                    <span class="pr15"><img src="../../assets/cheerTribeImages/pdfImg.png"></span>
+                                    <span class="pr15"><img src="../../assets/cheerTribeImages/file.png" height="25px"></span>
                                     {{list.fileName}}
                                 </div>
                                 <div class="col-md-2 text-right">

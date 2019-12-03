@@ -67,6 +67,8 @@ export class NewTeamComponent {
     teamTypeIdBackup: any;
     confirmedTeamTypeChange: boolean = false;
     seasonData: Array<any> = []
+    minValue:number
+    maxValue:number
     constructor(private CalenderService: CalenderService, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private TeamService: TeamService, public toastr: ToastsManager, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private location: Location) {
 
     }
@@ -77,18 +79,22 @@ export class NewTeamComponent {
 
         this.route.params.subscribe(params =>
             this.param = params);
-        console.log('this.param', this.param);
+        console.log('test console', this.param);
         this.teamdata = {
             name: '',
             location: '',
             maxAthelte: '',
             maxCoach: '',
             minAthleteAge: 0,
-            maxAthleteAge: 0,
+            maxAthleteAge:0,
             isStaffOnly: false,
             typeId: '',
             season: ''
         };
+        this.minValue = this.teamdata.minAthleteAge;
+        this.maxValue = this.teamdata.maxAthleteAge;
+        console.log("Team id ",this.param.teamlId);
+        
         if (this.param.teamlId) {
             this.getTeamDetail(this.param.teamlId);
         }
@@ -1040,7 +1046,15 @@ export class NewTeamComponent {
         if (!this.teamdata.name || this.teamdata.name == '') {
             this.errorMap.put("teamName", MESSAGES.msg["ERR5"]);
         }
-
+        //age validation
+        if (this.teamdata.maxAthleteAge < this.teamdata.minAthleteAge ) {
+            this.errorMap.put("maxAge", MESSAGES.msg["ERR30"]);
+        }
+        // if (this.teamdata.minAthleteAge > this.teamdata.maxAthleteAge ) {
+        //     this.errorMap.put("minAge", MESSAGES.msg["ERR31"]);
+        // }
+      
+        //--
         if (!this.teamdata.location || this.teamdata.location == '') {
             this.errorMap.put("teamLocation", MESSAGES.msg["ERR9"]);
         }
@@ -1144,5 +1158,13 @@ export class NewTeamComponent {
 
         });
     }
+    numberOnly(event): boolean {
+        const charCode = (event.which) ? event.which : event.keyCode;
+        if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+          return false;
+        }
+        return true;
+    
+      }
 
 }
