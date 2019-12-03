@@ -25,6 +25,7 @@
                         </ng-template>
                     </md-tab>
                 </md-tab-group>
+
                 <!-- Dashboard section -->
                 <div class="row mlr0" *ngIf="selectedTabIndx == 0">
                     <!-- Quick Access starts -->
@@ -725,6 +726,7 @@
 
                     </div>
                 </div>
+
                 <!-- feed section -->
                 <div class="row mlr0" *ngIf="selectedTabIndx == 1">
                     <div class="col-md-12 brdr-black-1 feedsTab">
@@ -1087,6 +1089,7 @@
                         </div>
                     </div>
                 </div>
+
                 <!--Poll section -->
                 <div class="row mlr0" *ngIf="selectedTabIndx == 2">
                     <div class="col-md-12 brdr-black-1 feedsTab">
@@ -1298,6 +1301,7 @@
                     </div>
                 </div>
             </div>
+            
             <approveReject_absenceReq_c (emitfun)="getInitialData()"></approveReject_absenceReq_c>
             <casualClassBooking></casualClassBooking>
         </div>

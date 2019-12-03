@@ -11,5 +11,6 @@ export const REGEX = {
     Cmobile: /^\\+(?:[0-9] ?){10}[0-9]$/,
     replaceEmpty: /^\s+|\s+$/gm,
     decimalNumber: /^\d+(?:\.\d{1,2})?$/,
+    websiteValidator: /^((ftp|http|https):\/\/)?(www.)?(?!.*(ftp|http|https|www.))[a-zA-Z0-9_-]+(\.[a-zA-Z]+)+((\/)[\w#]+)*(\/\w+\?[a-zA-Z0-9_]+=\w+(&[a-zA-Z0-9_]+=\w+)*)?$/,
     australianPhoneNumber: /^\({0,1}((0|\+61)(4)){0,1}\){0,1}(\ |-){0,1}[0-9]{2}(\ |-){0,1}[0-9]{2}(\ |-){0,1}[0-9]{1}(\ |-){0,1}[0-9]{3}$/
 };

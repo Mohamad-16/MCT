@@ -189,7 +189,7 @@ export class AthleteComponent {
             },
             {
                 label: 'Active On',
-                key: 'activatedDate',
+                key: 'activeOn',
                 dynamicClass: 'text-center',
                 prop: 'activatedDate'
             },

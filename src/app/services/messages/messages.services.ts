@@ -68,6 +68,7 @@ export const MESSAGES = {
         "clubABN": "ABN is required",
         "clubContact": "Contact is required",
         "clubWebsite": "Website is required",
+        "clubWebsite1":"Enter valid Website address",
         "clubAddress": "Club address is required",
         "clubPrivacy": "The Code of Conduct is required",
 

@@ -185,12 +185,14 @@ export class SettingComponent {
          services - sharedDataService
          callback - toShowRightContainer('new')
          */
-        setTimeout(() => {
+        // setTimeout(() => {
             if (this.sharedDataService.get() == 1) {
-                this.selectedTabIndx = 8;
-                this.toShowRightContainer('new');
+                this.actualIndex = 1;
+                setTimeout(() => {
+                    this.toShowRightContainer('new');
+                }, 100)
             }
-        }, 100)
+        // }, 100)
 
 
         this.clubInfo = {
@@ -228,11 +230,11 @@ export class SettingComponent {
         this.globalColumnList = [
             {
                 list: [
-                    {
-                        key: "checkbox",
-                        width: 30,
-                        dynamicClass: 'width60px'
-                    },
+                    // {
+                    //     key: "checkbox",
+                    //     width: 30,
+                    //     dynamicClass: 'width60px'
+                    // },
                     {
                         label: '#',
                         key: 'setindex',
@@ -327,11 +329,11 @@ export class SettingComponent {
             },
             {
                 list: [
-                    {
-                        key: "checkbox",
-                        // width : 30,
-                        dynamicClass: 'width60px'
-                    },
+                    // {
+                    //     key: "checkbox",
+                    //     // width : 30,
+                    //     dynamicClass: 'width60px'
+                    // },
                     {
                         label: '#',
                         key: 'setindex',
@@ -372,11 +374,11 @@ export class SettingComponent {
             },
             {
                 list: [
-                    {
-                        key: "checkbox",
-                        // width : 30,
-                        dynamicClass: 'width60px'
-                    },
+                    // {
+                    //     key: "checkbox",
+                    //     // width : 30,
+                    //     dynamicClass: 'width60px'
+                    // },
                     {
                         label: '#',
                         key: 'setindex',
@@ -416,11 +418,11 @@ export class SettingComponent {
             },
             {
                 list: [
-                    {
-                        key: "checkbox",
-                        // width : 30,
-                        dynamicClass: 'width60px'
-                    },
+                    // {
+                    //     key: "checkbox",
+                    //     // width : 30,
+                    //     dynamicClass: 'width60px'
+                    // },
                     {
                         label: '#',
                         key: 'setindex',
@@ -467,10 +469,10 @@ export class SettingComponent {
             },
             {
                 list: [
-                    {
-                        key: "checkbox",
-                        dynamicClass: 'width60px'
-                    },
+                    // {
+                    //     key: "checkbox",
+                    //     dynamicClass: 'width60px'
+                    // },
                     {
                         label: '#',
                         key: 'setindex',
@@ -544,7 +546,7 @@ export class SettingComponent {
         this.music_datas = {
             fileName: '',
             cDate: new Date(),
-            isShared: true
+            isShared: true,
         };
         this.document_datas = {
             fileName: '',
@@ -1557,14 +1559,13 @@ export class SettingComponent {
                 console.log('savefunc success validation');
                 this.saveLink();
             }
-        } else if (this.selectedTabIndx == 5) {
-            console.log('selection music');
-
+        } 
+        else if (this.selectedTabIndx == 5) {
             if (this.validations(2)) {
                 console.log('savefunc success validation');
                 this.saveMusic();
             }
-        } else if (this.selectedTabIndx==8) {
+         } else if (this.selectedTabIndx==8) {
                 if (this.validations(8)) {
                     console.log('savefunc success validation');
                     this.saveSeasonDates();
@@ -1775,7 +1776,8 @@ export class SettingComponent {
                 }
             )
 
-        } else {
+        }
+         else {
             console.log('else');
             this.rows[this.cIndex] = this.music_datas;
             this.logAmplitudeEvent('ADMIN_SETTINGS_MUSIC_UPDATE')
@@ -1802,7 +1804,9 @@ export class SettingComponent {
     async saveSeasonDates() {
         let seasonObj = {
             startDate: moment(this.seasonData.startDate).set({hours: 0, minutes: 0, seconds: 0}).toISOString(),
+            // startDate:    moment().add(2,'minutes').toISOString(),
             endDate     : moment(this.seasonData.endDate).set({hours: 23, minutes: 59, seconds: 59}).toISOString(),
+            // endDate:    moment().add(4,'minutes').toISOString(),
             regStartDate: moment(this.seasonData.regStartDate).set({hours: 0, minutes: 0, seconds: 0}).toISOString(),
             //isActive: true
         }
@@ -2086,6 +2090,7 @@ export class SettingComponent {
         this.errorMap = new MapService();
         console.log('this.isNewDoc', this.isNewDoc);
         var regexp_empty = new RegExp(REGEX.replaceEmpty);
+        let phoneNumberRegex = new RegExp(REGEX.australianPhoneNumber);
         if (this.selectedTabIndx == 0) {
             this.location_datas.name = this.location_datas.name.replace(regexp_empty, '');
 
@@ -2095,29 +2100,79 @@ export class SettingComponent {
             if (!this.location_datas.floors || this.location_datas.floors.length == 0 || (this.location_datas.floors.length >= 1 && this.location_datas.floors[0].name == '')) {
                 this.errorMap.put("floorName", MESSAGES.msg["Floor_required"]);
             }
+
+            var floorHasError = false
+            this.location_datas.floors = this.location_datas.floors.map((floor) => {
+                if (floor.name.length < 3) {
+                    floor['error'] = 'Floor name should be minimum 3 letter';
+                    floorHasError = true
+                } else if (floor.name.length > 20) {
+                    floor['error'] = 'Floor name should be maximum 20 letter'
+                    floorHasError = true
+                } else {
+                    delete floor.error;
+                }
+                return floor
+            })
+
+            if(floorHasError) {
+                this.errorMap.put("floorName", "");
+            }
+
+
+            
         }
-        else if (this.selectedTabIndx == 3 && this.isNewDoc) {
-            if (this.rowList_musicDoc.length == 0) {
-                console.log('errrr found...')
-                this.errorMap.put("emptyArr", MESSAGES.msg["ERR10"]);
+        else if (this.selectedTabIndx == 3 ) {
+            if(this.isNewDoc){
+                if (this.rowList_musicDoc.length == 0) {
+                    console.log('errrr found...')
+                    this.errorMap.put("emptyArr", MESSAGES.msg["ERR10"]);
+                }
             }
+            else{
+                if(_.isEmpty(this.document_datas.fileName.trim())){
+                    this.document_datas['error'] = "Filename cannot be empty"
+                    return false
+                }
+                else{
+                    delete  this.document_datas['error']
+                }
+            }
+            
         }
-        else if (this.selectedTabIndx == 5 && this.isNewDoc) {
-            console.log('errrr...')
-            if (this.rowList_musicDoc.length == 0) {
-                this.errorMap.put("emptyArr", MESSAGES.msg["ERR10"]);
+        else if (this.selectedTabIndx == 5) {
+            if(this.isNewDoc){
+                console.log('errrr...')
+                if (this.rowList_musicDoc.length == 0) {
+                    this.errorMap.put("emptyArr", MESSAGES.msg["ERR10"]);
+                }
+                else if (!this.music_datas.haveRights) {
+                    this.errorMap.put("noRights", "Please confirm that you have the rights to share");
+                }
             }
-            else if (!this.music_datas.haveRights) {
-                this.errorMap.put("noRights", "Please confirm that you have the rights to share");
+            else{
+                if (_.isEmpty(this.music_datas.fileName.trim())) {
+                    this.music_datas['error'] = "Filename cannot be empty"
+                    return false
+                }
+                else {
+                    delete  this.music_datas['error']
+                } 
             }
+           
+          
         }
         else if (this.selectedTabIndx == 4) {
             console.log('errr...');
+            let regexp_url = new RegExp(REGEX.url);
             if (!this.link_datas['title'] && this.link_datas['title'] == '') {
                 this.errorMap.put('linkTitle', MESSAGES.msg['ERR26']);
             }
             if (!this.link_datas['yourLink'] && this.link_datas['yourLink'] == '') {
                 this.errorMap.put('yourLink', MESSAGES.msg['ERR27']);
+            }
+            else if (!regexp_url.test(this.link_datas.yourLink)) {
+                this.errorMap.put("yourLink" , MESSAGES.msg["ERR19"]);
             }
         } else if (this.selectedTabIndx == 1) {
             this.category_datas.name = this.category_datas.name.replace(regexp_empty, '');
@@ -2125,16 +2180,22 @@ export class SettingComponent {
             if (!this.category_datas['name'] || this.category_datas['name'] == '') {
                 this.errorMap.put("locationName", MESSAGES.msg["ERR5"]);
             }
-
             if (this.category_datas['subCategories'].length == 0 ||
                 (this.category_datas['subCategories'].length >= 1 && this.category_datas.subCategories[0].name == '')) {
                 this.errorMap.put("subcategory", MESSAGES.msg["Subcategory"]);
             }
-        }
+           
+            for (let item of this.category_datas.subCategories) {
+                if(item['name']==''){
+                    this.errorMap.put("subcategory", MESSAGES.msg["Subcategory"]);
+                }
+            }
+           
+}
         else if (this.selectedTabIndx == 8) {
             if (!this.seasonData['startDate'] || this.seasonData['startDate'] == '') {
                 this.errorMap.put("seasonStartDate", MESSAGES.msg["seasonStartDate"]);
-            } else if (!moment(this.seasonData['startDate']).isAfter(moment())) {
+            } else if (!moment(this.seasonData['startDate']).isSameOrAfter(moment().startOf('day'))) {
                 this.errorMap.put("seasonStartDateMin", MESSAGES.msg["seasonStartDateMin"]);
             }
 
@@ -2150,6 +2211,8 @@ export class SettingComponent {
             }
         }
         else if (this.selectedTabIndx == 2) {
+            let phoneNumberRegex = new RegExp(REGEX.australianPhoneNumber);
+            let regexp_url = new RegExp(REGEX.url);
             if (this.clubInfo.clubName.replace(regexp_empty, '') == '') {
                 this.errorMap.put("clubName", MESSAGES.msg["clubName"]);
             }
@@ -2159,8 +2222,17 @@ export class SettingComponent {
             if (this.clubInfo.contact.replace(regexp_empty, '') == '') {
                 this.errorMap.put("clubContact", MESSAGES.msg["clubContact"]);
             }
+            if (!phoneNumberRegex.test(this.clubInfo.contact)) {
+                this.errorMap.put("clubContact", 'Please enter valid contact number');
+            }
+            else if (!phoneNumberRegex.test(this.clubInfo.contact)) {
+                this.errorMap.put("clubContact", 'Please enter valid contact number');
+              }
             if (this.clubInfo.web.replace(regexp_empty, '') == '') {
                 this.errorMap.put("clubWebsite", MESSAGES.msg["clubWebsite"]);
+            }
+            else if (!regexp_url.test(this.clubInfo.webSite)) {
+                this.errorMap.put("clubWebsite" , MESSAGES.msg["ERR19"]);
             }
             if (this.clubInfo.address.replace(regexp_empty, '') == '') {
                 this.errorMap.put("clubAddress", MESSAGES.msg["clubAddress"]);
@@ -2211,6 +2283,7 @@ export class SettingComponent {
 
         if (this.validations(2)) {
             this.showLoader = true;
+            let phoneNumberRegex = new RegExp(REGEX.australianPhoneNumber);
             let reqObj = {
                 "clubName": this.clubInfo.clubName,
                 "nameOfInsuerdOrg": this.clubInfo.clubName,
@@ -2398,5 +2471,4 @@ export class SettingComponent {
             this.ErrorshowService.showRespMesg(showerror);
         });
     };
-
 }
