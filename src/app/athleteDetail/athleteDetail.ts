@@ -518,8 +518,9 @@ export class AthleteDetailComponent {
     getInitialData() {
         if (this.param.requestId) {
             this.getScopeChangeRequestData(this.param.requestId)
-        }
-        else {
+        } else if (this.param.preApprovalReqId){
+            this.getPreApprovalReqData(this.param.preApprovalReqId);
+        } else {
             this.getAthletData(this.param.athleteId);
         }
     }
@@ -551,6 +552,49 @@ export class AthleteDetailComponent {
         this.SettingService.getAtheletList(reqObj).subscribe(res => {
             if (res && res.result && res.result.data && res.result.data[0]) {
                 this.getAtheleteDetail(res.result.data[0]);
+            }
+        }, err => {
+            this.listLoader = false
+            this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+        })
+    }
+
+    getPreApprovalReqData(id, showLoader = true): void {
+
+        if (showLoader) {
+            this.listLoader = true;
+        }
+
+        let reqObj = {
+            "sort": [
+                "+firstName"
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 0,
+                "index": 0
+            },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": []
+            }
+        };
+        reqObj.filters.valueFilters.push({
+            "key": "_id",
+            "value": id
+        });
+        this.SettingService.getPreApprovalList(reqObj).subscribe(res => {
+            if (res && res.result && res.result.data && res.result.data[0]) {
+               
+                const target = res.result.data[0];
+                const source = res.result.data[0].user[0];
+                const returnedTarget = Object.assign(target, source);
+                returnedTarget.isRegisterd = returnedTarget.isApproved;
+                returnedTarget.isPreApprovalReq = true;
+                console.log("-----------------returnedTarget",returnedTarget);
+                
+                this.getAtheleteDetail(returnedTarget);
+
             }
         }, err => {
             this.listLoader = false
@@ -630,7 +674,7 @@ export class AthleteDetailComponent {
             "state": athleteDetail.addressLine1,
             "postalCode": athleteDetail.postalCode,
             "prefLocationId": athleteDetail.prefLocationId,
-            "contacts": athleteDetail.parentsContact.concat(athleteDetail.emergencyContact),
+            "contacts": athleteDetail.parentsContact ? athleteDetail.parentsContact.concat(athleteDetail.emergencyContact) : '',
             "prefTeams": athleteDetail.prefTeamIds,
             "prefTeamsCopy": athleteDetail.prefTeamIds,
             "prefClasses": athleteDetail.prefClassIds,
@@ -639,8 +683,8 @@ export class AthleteDetailComponent {
             "adminNotes": athleteDetail.adminNotes,
             "quickReason": "Cost",
             "deactivateReason": athleteDetail.deactivationReason,
-            "filledAASCFParticipantWaiverForm": athleteDetail.filledAASCFParticipantWaiverForm,
-            "filledAthleteMembershipForm": athleteDetail.filledAthleteMembershipForm,
+            "filledAASCFParticipantWaiverForm": athleteDetail.filledAASCFParticipantWaiverForm ? athleteDetail.filledAASCFParticipantWaiverForm : false,
+            "filledAthleteMembershipForm": athleteDetail.filledAthleteMembershipForm ? athleteDetail.filledAthleteMembershipForm : false,
             "payment": !_.isUndefined(athleteDetail.payment) ? athleteDetail.payment : false,
             "invoice": !_.isUndefined(athleteDetail.invoice) ? athleteDetail.invoice : false,
             "isActive": athleteDetail.isActive
@@ -755,7 +799,7 @@ export class AthleteDetailComponent {
         this.selectedFilter = "false"
         this.selectedFilter2 = "false"
         this.getColumnList();
-        if (!this.athleteDetail.isRegisterd && this.selectedTabIndx == 2) {
+        if ((!this.athleteDetail.isRegisterd || this.param.preApprovalReqId) && (this.selectedTabIndx == 2  || this.selectedTabIndx == 4)) {
             this.columnList = [
                 {
                     label: '#',
@@ -1107,7 +1151,7 @@ export class AthleteDetailComponent {
 
     fetch(cb) {
 
-        if (!this.athleteDetail.isRegisterd) {
+        if (!this.athleteDetail.isRegisterd || this.param.preApprovalReqId) {
             if (this.selectedTabIndx == 1) {
                 cb(this.athleteDetail.prefTeams);
             }
@@ -1408,6 +1452,31 @@ export class AthleteDetailComponent {
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body));
             });
     }
+
+    respondToPreApprovalReqest(response) {
+        var request = {
+            id: this.param.preApprovalReqId,
+            approve: response,
+        }
+        this.listLoader = true;
+        this.SettingService.approveOrRejectSeasonPreApproval(request).subscribe(
+            data => {
+                this.listLoader = false;
+
+                if (data.statusCode == 200) {
+                    this.ErrorshowService.showRespMesg(data);
+                    this.backFun();
+                }
+                else {
+                    this.ErrorshowService.showRespMesg(data);
+                }
+            },
+            err => {
+                this.listLoader = false;
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+            });
+    }
+
 
     activateDeactivate(activate) {
         var request = {

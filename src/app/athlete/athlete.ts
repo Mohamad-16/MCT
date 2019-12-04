@@ -102,7 +102,8 @@ export class AthleteComponent {
             'getInjuryReport',
             'getAthletAbsentList',
             'getAllergiesList',
-            'getScopeChangeRequests'
+            'getScopeChangeRequests',
+            'getPreApprovalList'
         ]
         this.globalColumnList = [
             {
@@ -292,6 +293,14 @@ export class AthleteComponent {
 
             for (let i = 0; i < data.length; i++) {
                 if (data[i]) {
+                    
+
+                    if (this.selectedTabIndx == 10) {
+                        const target =  data[i].user[0];
+                        const source =  data[i]
+                        data[i] = Object.assign(target, source);
+                    }
+
                     data[i]['setindex'] = i + this.filterQuery.pagination.index + 1;
                     if (Array.isArray(data[i].emergencyContact) && data[i].emergencyContact.length > 0) {
                         data[i]['emgContact'] = data[i].emergencyContact[0].phone
@@ -303,7 +312,7 @@ export class AthleteComponent {
                     data[i]['invoiced'] = data[i]['invoice'] ? "Yes" : "No"
                     data[i]['paymentSetUp'] = data[i]['payment'] ? "Yes" : "No"
                     data[i]['activeOn'] = data[i]['activatedDate']
-                    if ([0, 1, 2, 3, 4, 9].includes(this.selectedTabIndx)) {
+                    if ([0, 1, 2, 3, 4, 9,10].includes(this.selectedTabIndx)) {
                         var scopes = Array.isArray(data[i].scopes) ? data[i].scopes : data[i].user ? (data[i].user[0].scopes ? data[i].user[0].scopes : []) : []
 
                         if (scopes.includes("ATHLET") && scopes.includes("COACH")) {
@@ -803,6 +812,79 @@ export class AthleteComponent {
                 }
             ];
         }
+        else if (this.selectedTabIndx == 10) {
+            this.columnList = [
+                {
+                    label: '#',
+                    key: 'setindex',
+                    width: 30,
+                    dynamicClass: 'width60px'
+                },
+                // {
+                //     label: 'ID',
+                //     key: '_id',
+                //     width: 40
+                // },
+                {
+                    label: 'Name',
+                    key: 'name',
+                    prop: 'firstName'
+                },
+                {
+                    label: 'Contact',
+                    key: 'contact',
+                    prop: 'contact'
+                },
+                {
+                    label: 'Location',
+                    key: 'prefLocationId'
+                },
+                {
+                    label: 'Status',
+                    key: 'status',
+                    width: 30,
+                    dynamicClass: 'text-center'
+                },
+                {
+                    label: 'AASCF Waiver',
+                    key: 'aascfWaiver',
+                    dynamicClass: 'text-center',
+                    sortable: true,
+                    prop: 'filledAASCFParticipantWaiverForm'
+                },
+                {
+                    label: 'AASCF Membership',
+                    key: 'aascfMembership',
+                    dynamicClass: 'text-center',
+                    sortable: true,
+                    prop: 'filledAthleteMembershipForm'
+                },
+                // {
+                //     label: 'Invoiced',
+                //     key: 'invoiced',
+                //     dynamicClass: 'text-center',
+                //     prop: 'user.invoice'
+                // },
+                // {
+                //     label: 'Payment Set Up',
+                //     key: 'paymentSetUp',
+                //     dynamicClass: 'text-center',
+                //     prop: 'user.payment'
+                // },
+                // {
+                //     label: 'Active On',
+                //     key: 'user.activatedDate',
+                //     dynamicClass: 'text-center',
+                //     prop: 'user.activatedDate'
+                // },
+                {
+                    label: 'Type',
+                    key: 'type',
+                    dynamicClass: 'text-center',
+                    prop: 'isChild'
+                }
+            ];
+        }
         else if (this.selectedTabIndx == 5) {
             this.casualClassSort = []
             this.columnList = [];
@@ -1204,6 +1286,16 @@ export class AthleteComponent {
 
             this.filterQuery.filters.rangeFilter = [];
 
+        }else if (this.selectedTabIndx == 10) {
+            let obj1 = {
+                "key": "isActive",
+                "value": true
+            };
+            let obj2 = {
+                "key": "isRejected",
+                "value": false
+            };
+            this.filterQuery.filters['valueFilters'].push(obj1);
         }
         if (this.addLocFilter) {
             this.filterQuery.filters.valueFilters.push(this.locFilter)
@@ -1278,6 +1370,15 @@ export class AthleteComponent {
         }
         else if (this.selectedTabIndx == 9) {
             url = 'addAsAthlete/' + obj._id + '/pending'
+        }
+        else if (this.selectedTabIndx == 10) {
+
+            if (obj.isApproved) {
+                url = 'atheleteDetail/preApproval/'+ obj._id + '/approved'
+            }
+            else {
+                url = 'atheleteDetail/preApproval/'+ obj._id + '/pending'
+            }
         }
         else {
             var url = '/atheleteDetail/' + obj._id;

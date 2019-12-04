@@ -57,6 +57,11 @@
                         Dual Account Approval
                     </ng-template>
                 </md-tab>
+                <md-tab>
+                    <ng-template md-tab-label class="my-font-size">
+                        Pre Approval Requests
+                    </ng-template>
+                </md-tab>
             </md-tab-group>
 
             <div class=" col-md-12 search-container">
@@ -275,7 +280,7 @@
                     </ng-template>
 
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                        *ngIf="list.key != 'activeInactive' &&  list.key != 'status' && list.key != 'activeOn' && selectedTabIndx !=7 && selectedTabIndx!=8 && selectedTabIndx!=6 && selectedTabIndx!=0">
+                        *ngIf="list.key != 'activeInactive' &&  list.key != 'status' && list.key != 'activeOn' && selectedTabIndx !=7 && selectedTabIndx!=8 && selectedTabIndx!=6 && selectedTabIndx != 0 && selectedTabIndx != 10">
                         <div>
                             <span
                                 *ngIf="list.key != 'name' && list.key != 'prefLocationId' && list.key != 'aascfWaiver'  && list.key != 'aascfMembership' && list.key != 'invoiced' && list.key != 'paymentSetUp'">{{row[list.key]}}</span>
@@ -301,7 +306,7 @@
                         </div>
                     </ng-template>
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                        *ngIf="list.key != 'activeInactive' &&  list.key != 'status' &&  list.key != 'activeOn' && selectedTabIndx ==0">
+                        *ngIf="list.key != 'activeInactive' &&  list.key != 'status' &&  list.key != 'activeOn' && (selectedTabIndx == 0 || selectedTabIndx == 10)">
                         <div>
                             <span
                                 *ngIf="list.key != 'name' && list.key != 'prefLocationId' && list.key != 'aascfWaiver' && list.key != 'aascfMembership' && list.key != 'invoiced' && list.key != 'paymentSetUp'">{{row[list.key]}}</span>
