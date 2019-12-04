@@ -622,7 +622,7 @@
                     *ngIf="selectedTabIndx != 2 && selectedTabIndx != 3 && selectedTabIndx != 4 && selectedTabIndx != 5">
                     <ngx-datatable #myTable class="material" [rows]="rows" [columnMode]="'force'" [headerHeight]="50"
                         [footerHeight]="50" [rowHeight]="'auto'" [limit]="10" [selected]="selected"
-                        [selectionType]="'checkbox'" [offset]="currentPage" (select)='onSelect($event)'
+                        [selectionType]="false" [offset]="currentPage" (select)='onSelect($event)'
                         (page)="onChange($event)">
                         <ngx-datatable-row-detail [rowHeight]="'auto'" #myDetailRow (toggle)="onDetailToggle($event)">
                             <ng-template let-row="row" let-expanded="expanded" ngx-datatable-row-detail-template>
@@ -810,11 +810,11 @@
                             </ng-template>
 
                         </ngx-datatable-column>
-                        <ngx-datatable-footer>
+                        <!-- <ngx-datatable-footer>
                             <ng-template ngx-datatable-footer-template let-rowCount="totalCount" let-pageSize="pageSize"
                                 let-selectedCount="selectedCount" let-curPage="curPage" let-offset="offset">
                                 <div class="pl10" flex space_between>
-                                    <!--style="padding-left: 10px;"-->
+                                    
                                     <div flex>
                                         <div class="lh-30">
                                             <div *ngIf="selected.length == 0">
@@ -836,15 +836,15 @@
                                 (page)="onChange($event)">
                             </datatable-pager>
                             </ng-template>
-                        </ngx-datatable-footer>
+                        </ngx-datatable-footer> -->
                     </ngx-datatable>
                 </div>
 
                 <div class="col-md-12 plr0"
                     *ngIf="selectedTabIndx == 3 || selectedTabIndx == 4 || selectedTabIndx == 5">
                     <ngx-datatable #myTable class="material" [rows]="rows" [columnMode]="'force'" [headerHeight]="50"
-                        [footerHeight]="50" [externalPaging]="true" [rowHeight]="'auto'" [limit]="10"
-                        [selected]="selected" [selectionType]="'checkbox'" [offset]="currentPage"
+                        [footerHeight]="50" [externalPaging]="false" [rowHeight]="'auto'" [limit]="10"
+                        [selected]="selected" [selectionType]="false" [offset]="currentPage"
                         (select)='onSelect($event)' (page)="onChange($event)" [count]="totalCount">
 
                         <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 200"
@@ -938,11 +938,11 @@
                                 </div>
                             </ng-template>
                         </ngx-datatable-column>
-                        <ngx-datatable-footer>
+                        <!-- <ngx-datatable-footer>
                             <ng-template ngx-datatable-footer-template let-rowCount="totalCount" let-pageSize="pageSize"
                                 let-selectedCount="selectedCount" let-curPage="curPage" let-offset="offset">
                                 <div class="pl10" flex space_between>
-                                    <!--style="padding-left: 10px;"-->
+                                    style="padding-left: 10px;"
                                     <div flex>
                                         <div class="lh-30">
                                             <div *ngIf="selected.length == 0">
@@ -964,7 +964,7 @@
                                 (page)="onChange($event)">
                             </datatable-pager>
                             </ng-template>
-                        </ngx-datatable-footer>
+                        </ngx-datatable-footer> -->
                     </ngx-datatable>
                 </div>
                 <!-- club info-->
