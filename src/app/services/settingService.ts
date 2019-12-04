@@ -325,5 +325,13 @@ export class SettingService {
         var respData = CommonService.authReq('api/user/logout');
         return this.http.post(respData.url, null, { headers: respData.headers }).map(res => res.json());
     }
+    getPreApprovalList(reqObj) {
+        var respData = CommonService.authReq('api/seasons/pre_approval_request/list');
+        return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
+    }
+    approveOrRejectSeasonPreApproval(reqObj) {
+        var respData = CommonService.authReq('api/seasons/pre_approval_request');
+        return this.http.put(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
+    }
 
 }

@@ -49,6 +49,11 @@ export const AppRoutes: Routes = [{
     canActivate: [AuthServiceCheck]
   },
   {
+    path: 'atheleteDetail/preApproval/:preApprovalReqId/:status',
+    loadChildren: './athleteDetail/athleteDetail.module#AthleteDetailModule',
+    canActivate: [AuthServiceCheck]
+  },
+  {
     path: 'addAsAthlete/:requestId/:status',
     loadChildren: './athleteDetail/athleteDetail.module#AthleteDetailModule',
     canActivate: [AuthServiceCheck]

@@ -57,6 +57,11 @@
                         Dual Account Approval
                     </ng-template>
                 </md-tab>
+                <md-tab>
+                    <ng-template md-tab-label class="my-font-size">
+                        Pre Approval Requests
+                    </ng-template>
+                </md-tab>
             </md-tab-group>
 
             <div class=" col-md-12 search-container">
@@ -199,12 +204,22 @@
 
 
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                        *ngIf="list?.key == 'status'&&  selectedTabIndx != 7">
+                        *ngIf="list?.key == 'status'&&  selectedTabIndx != 7 && selectedTabIndx != 10">
                         <!--[ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'"-->
                         <div class="activInactivStatus" [mdTooltipPosition]="'above'"
                             [mdTooltip]="row?.isRegisterd? (row?.isDeleted? 'Deleted' : 'Approved'): (row?.isRejected? 'Rejected': 'Pending')">
                             <img src="../../assets/cheerTribeImages/statusActive.png" *ngIf="row?.isRegisterd">
                             <img src="../../assets/cheerTribeImages/inactive1.png" *ngIf="!row?.isRegisterd">
+                        </div>
+                    </ng-template>
+
+                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                        *ngIf="list?.key == 'status' && selectedTabIndx == 10">
+                        <!--[ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'"-->
+                        <div class="activInactivStatus" [mdTooltipPosition]="'above'"
+                            [mdTooltip]="row?.isApproved? (row?.isDeleted? 'Deleted' : 'Approved'): (row?.isRejected? 'Rejected': 'Pending')">
+                            <img src="../../assets/cheerTribeImages/statusActive.png" *ngIf="row?.isApproved">
+                            <img src="../../assets/cheerTribeImages/inactive1.png" *ngIf="!row?.isApproved">
                         </div>
                     </ng-template>
 
@@ -275,7 +290,7 @@
                     </ng-template>
 
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                        *ngIf="list.key != 'activeInactive' &&  list.key != 'status' && list.key != 'activeOn' && selectedTabIndx !=7 && selectedTabIndx!=8 && selectedTabIndx!=6 && selectedTabIndx!=0">
+                        *ngIf="list.key != 'activeInactive' &&  list.key != 'status' && list.key != 'activeOn' && selectedTabIndx !=7 && selectedTabIndx!=8 && selectedTabIndx!=6 && selectedTabIndx != 0 && selectedTabIndx != 10">
                         <div>
                             <span
                                 *ngIf="list.key != 'name' && list.key != 'prefLocationId' && list.key != 'aascfWaiver'  && list.key != 'aascfMembership' && list.key != 'invoiced' && list.key != 'paymentSetUp'">{{row[list.key]}}</span>
@@ -301,7 +316,7 @@
                         </div>
                     </ng-template>
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                        *ngIf="list.key != 'activeInactive' &&  list.key != 'status' &&  list.key != 'activeOn' && selectedTabIndx ==0">
+                        *ngIf="list.key != 'activeInactive' &&  list.key != 'status' &&  list.key != 'activeOn' && (selectedTabIndx == 0 || selectedTabIndx == 10)">
                         <div>
                             <span
                                 *ngIf="list.key != 'name' && list.key != 'prefLocationId' && list.key != 'aascfWaiver' && list.key != 'aascfMembership' && list.key != 'invoiced' && list.key != 'paymentSetUp'">{{row[list.key]}}</span>
