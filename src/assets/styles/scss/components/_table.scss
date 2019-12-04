@@ -196,6 +196,23 @@
   }
 }
 
+.datatable-pager {
+  li {
+    vertical-align: middle;
+
+    &.disabled a{
+      color: rgba(0, 0, 0, 0.26) !important;
+      background-color: transparent !important;
+    }
+
+    &.active a{
+      background: mat-color($primary);
+      color: white;
+      font-weight: $font-weight-base;
+    }
+  }
+}
+
 .app-dark .ngx-datatable.material {
   background: mat-color($dark-background, card);
   color: mat-color($dark-foreground, base);

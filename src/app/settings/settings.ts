@@ -101,6 +101,7 @@ export class SettingComponent {
         startDate: new Date(new Date().setMonth(new Date().getMonth()-1)),
         endDate: new Date(new Date().setMonth(new Date().getMonth()-1)),
         regStartDate: new Date(new Date().setMonth(new Date().getMonth()-1)),
+        formattedDate: moment(new Date()).format("YYYY/MM/DD")
     }
     public editor;
     public editor_privacyPolicy = `<h3>I am Example content</h3>`;
@@ -218,7 +219,7 @@ export class SettingComponent {
         this.filterQuery = {
             "pagination": {
                 "page": 0,
-                "limit": 10,
+                "limit": 0,
                 "index": 0
             },
             "filters": {
@@ -642,7 +643,7 @@ export class SettingComponent {
     };
 
 
-
+    
 
 
     getInitialData(cb) {
@@ -918,7 +919,7 @@ export class SettingComponent {
                         this.temp.push(obj);
                         i++;
                     }
-                    this.totalCount = this.rows.length;
+                    //this.totalCount = this.rows.length;
                     this.onActivate({ page: this.filterQuery.pagination.page + 1 })
                 } else {
                     console.log('data', data, this.filterQuery.pagination)
@@ -1887,7 +1888,7 @@ export class SettingComponent {
             this.category_datas['cDate'] = moment().format('DD MMM YYYY');
             let subClasses = [];
             for (let i = 0; i < this.category_datas.subCategories.length; i++) {
-                subClasses.push(this.category_datas.subCategories[i]['name']);
+                subClasses.push(this.category_datas.subCategories[i]['name'].trim());
             }
             let reqObj = {
                 name: this.category_datas.name,
@@ -1999,7 +2000,7 @@ export class SettingComponent {
                     "checked": false
                 }]
         }
-        this.totalCount = this.rows.length;
+        //this.totalCount = this.rows.length;
         this.onActivate({ page: this.offsetValue });
     }
     /*
@@ -2471,4 +2472,11 @@ export class SettingComponent {
             this.ErrorshowService.showRespMesg(showerror);
         });
     };
+
+    
+     
+     
+     
+    
+
 }

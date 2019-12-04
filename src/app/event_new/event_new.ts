@@ -180,6 +180,7 @@ export class Event_newComponent {
                 });
 
                 if (this.param) {
+                    console.log("parameter"+this.param);
 
                     this.logAmplitudeEvent('ADMIN_EVENT_UPDATE');
                     this.getEventDetails()
@@ -793,9 +794,9 @@ export class Event_newComponent {
         }, 10)
     }
     eventCancel() {
-        console.log("Go Back Function");
-        this.router.navigate(['/Calendar'])
-        //this.location.back();
+        // console.log("Go Back Function");
+        // this.router.navigate(['/Calendar'])
+        this.location.back();
     }
     eventBack(res) {
         console.log(res);
@@ -1637,9 +1638,9 @@ console.log(this.eventData);
                 }
                 return false
             })
-            setTimeout(() => {
-                this.ErrorshowService.showInformation("Alert", "Some teams you added before are removed as you changed the type. Add teams under the selected type.");
-            }, 500)
+            // setTimeout(() => {
+            //     this.ErrorshowService.showInformation("Alert", "Some teams you added before are removed as you changed the type. Add teams under the selected type.");
+            // }, 500)
 
         }
     }
@@ -1647,7 +1648,7 @@ console.log(this.eventData);
     onTypeValue(value, type?: any): void {
         if (type == 'type') {
             let findObj = _.findWhere(this.subTypes, { id: value });
-            console.log('objject', findObj);
+            console.log('object', findObj);
             if (findObj['name'] == 'Class') {
                 this.selectedTypeIsClass = true
                 if (!this.param) {

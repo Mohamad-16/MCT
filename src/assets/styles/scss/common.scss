@@ -2284,10 +2284,7 @@ material-datepicker.date-pick-pos .datepicker__calendar{
 .datepicker__calendar__cancel{
   color:white !important;
   background-color: rgba(153,153,255,0.93)  !important;
-  padding-top: 5px !important;
-  padding-bottom: 5px !important;
-  padding-left: 20px !important;
-  padding-right: 20px !important;
+  padding :5px 20px 5px 20px !important;
   border-radius: 15px !important;
   font-family: Montserrat-medium !important; 
   font-size: 13px;
