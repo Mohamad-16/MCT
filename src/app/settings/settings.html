@@ -711,7 +711,7 @@
                                         [mdTooltipPosition]="'above'"
                                         (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row[list.key])">{{row.name}}</span>
                                     <span
-                                        *ngIf="list.key == 'createdAt' ">{{row.createdAt|date:'dd/MM/yyyy, hh:mm a'}}</span>
+                                        *ngIf="list.key == 'createdAt' ">{{row.createdAt|date:'dd/MM/yyyy ,hh:mm a'}}</span>
                                     <div class="activInactivStatus" *ngIf="list?.key == 'isActive'"
                                         [mdTooltipPosition]="'above'"
                                         [mdTooltip]="row?.isActive ? 'Active': 'Inactive'">
@@ -767,7 +767,7 @@
                                     <span
                                         *ngIf="list.key != 'id' && list.key != 'isActive' && list.key !='_id' && list.type !='date'">{{row[list.key]}}</span>
                                     <span *ngIf="list.type =='date'"class="link-click {{row[list.key]}}"
-                                    (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row[list.key])">{{row[list.key]|date:'dd/MM/yyyy, hh:mm a'}}</span>
+                                    (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row[list.key])">{{row[list.key]|date:'dd/MM/yyyy'}}</span>
                                     <div class="activInactivStatus" *ngIf="list?.key == 'isActive'"
                                         [mdTooltipPosition]="'above'"
                                         [mdTooltip]="row?.isActive ? 'Active': 'Inactive'">
@@ -828,13 +828,13 @@
                                         </div>
                                     </div>
                                 </div>
-                                <datatable-pager class="pr10px" [pagerLeftArrowIcon]="'fa fa-angle-left'"
-                                    [pagerRightArrowIcon]="'fa fa-angle-right'"
-                                    [pagerPreviousIcon]="'fa fa-step-backward'" [pagerNextIcon]="'fa fa-step-forward'"
-                                    [page]="curPage" [size]="pageSize" [count]="totalCount" [hidden]="false"
-                                    (change)="myTable.onFooterPage($event)" (page)="onChange($event)"
-                                    [count]="totalCount" *ngIf="totalCount > 10">
-                                </datatable-pager>
+                                <datatable-pager class="plr10" [pagerLeftArrowIcon]="'fa fa-angle-left'"
+                                [pagerRightArrowIcon]="'fa fa-angle-right'" [pagerPreviousIcon]="'fa fa-step-backward'"
+                                [pagerNextIcon]="'fa fa-step-forward'" [page]="curPage" [size]="currentRowLimit"
+                                [count]="rowCount" [hidden]="false"
+                                (change)="myTable.onFooterPage($event);onActivate($event)" (activate)="onActivate($event)"
+                                (page)="onChange($event)">
+                            </datatable-pager>
                             </ng-template>
                         </ngx-datatable-footer>
                     </ngx-datatable>
@@ -879,7 +879,7 @@
                                         (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row[list.key])"    mdTooltip="{{row.fileName}}"
                                         [mdTooltipPosition]="'above'">{{row.fileName}}</span>
                                     <span
-                                        *ngIf="list.key == 'createdAt' ">{{row.createdAt|date: 'dd/MM/yyyy, hh:mm a'}}</span>
+                                        *ngIf="list.key == 'createdAt' ">{{row.createdAt|date: 'dd/MM/yyyy,hh:mm a'}}</span>
 
                                     <!-- <span *ngIf="list.key == 'yourLink' && selectedTabIndx == '4'" class="link-click {{row[list.key]}}" (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row['id'])">{{row[list.key]}}</span> -->
                                 </div>
@@ -956,13 +956,13 @@
                                         </div>
                                     </div>
                                 </div>
-                                <datatable-pager class="pr10px" [pagerLeftArrowIcon]="'fa fa-angle-left'"
-                                    [pagerRightArrowIcon]="'fa fa-angle-right'"
-                                    [pagerPreviousIcon]="'fa fa-step-backward'" [pagerNextIcon]="'fa fa-step-forward'"
-                                    [page]="curPage" [size]="pageSize" [count]="totalCount" [hidden]="false"
-                                    (change)="myTable.onFooterPage($event)" (page)="onChange($event)"
-                                    *ngIf="totalCount > 10">
-                                </datatable-pager>
+                                <datatable-pager class="plr10" [pagerLeftArrowIcon]="'fa fa-angle-left'"
+                                [pagerRightArrowIcon]="'fa fa-angle-right'" [pagerPreviousIcon]="'fa fa-step-backward'"
+                                [pagerNextIcon]="'fa fa-step-forward'" [page]="curPage" [size]="currentRowLimit"
+                                [count]="rowCount" [hidden]="false"
+                                (change)="myTable.onFooterPage($event);onActivate($event)" (activate)="onActivate($event)"
+                                (page)="onChange($event)">
+                            </datatable-pager>
                             </ng-template>
                         </ngx-datatable-footer>
                     </ngx-datatable>
