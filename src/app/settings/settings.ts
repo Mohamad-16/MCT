@@ -2232,7 +2232,7 @@ export class SettingComponent {
             if (this.clubInfo.web.replace(regexp_empty, '') == '') {
                 this.errorMap.put("clubWebsite", MESSAGES.msg["clubWebsite"]);
             }
-            else if (!regexp_url.test(this.clubInfo.webSite)) {
+            else if (!regexp_url.test(this.clubInfo.web)) {
                 this.errorMap.put("clubWebsite" , MESSAGES.msg["ERR19"]);
             }
             if (this.clubInfo.address.replace(regexp_empty, '') == '') {
