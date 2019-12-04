@@ -218,7 +218,7 @@ export class SettingComponent {
         this.filterQuery = {
             "pagination": {
                 "page": 0,
-                "limit": 10,
+                "limit": 0,
                 "index": 0
             },
             "filters": {
@@ -918,7 +918,7 @@ export class SettingComponent {
                         this.temp.push(obj);
                         i++;
                     }
-                    this.totalCount = this.rows.length;
+                    //this.totalCount = this.rows.length;
                     this.onActivate({ page: this.filterQuery.pagination.page + 1 })
                 } else {
                     console.log('data', data, this.filterQuery.pagination)
@@ -1999,7 +1999,7 @@ export class SettingComponent {
                     "checked": false
                 }]
         }
-        this.totalCount = this.rows.length;
+        //this.totalCount = this.rows.length;
         this.onActivate({ page: this.offsetValue });
     }
     /*
