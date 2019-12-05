@@ -700,7 +700,7 @@
                                                                 (click)="upComingEvent(list.eventData)">
                                                                 {{list.className}}</a>
                                                         </p>
-                                                        <p class="tags mtb0">
+                                                        <p class="tags mtb0" *ngIf="list.classType && list.classType != ''">
                                                             <span class="tagText mlr0">{{list.classType}}</span>
                                                         </p>
                                                         <p class="clr-00-Opcty4 font-13">Booking Date :

@@ -18,6 +18,7 @@ export class MessagingService {
   }
 
   getPermission(): void {
+    console.log("Get Notification Permission")
     this.messaging.requestPermission()
       .then(() => {
         console.log('Notification permission granted.');
@@ -29,6 +30,7 @@ export class MessagingService {
 
         if (!localStorage.getItem('pushToken') || (localStorage.getItem('pushToken')!=token)) {
           localStorage.setItem('pushToken', token);
+          console.log('Push token obtained and stored');
           this.updateToken(token);
         }
       })
