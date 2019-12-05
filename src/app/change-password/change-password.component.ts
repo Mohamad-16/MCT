@@ -7,6 +7,7 @@ import { MESSAGES } from "../services/messages/messages.services";
 import { REGEX } from "../services/regx.service";
 import { ToastsManager } from 'ng2-toastr';
 import { ErrorshowService } from '../services/error_show.service';
+import { MessagingService } from 'app/services/message.service';
 
 @Component({
   selector: 'app-change-password',
@@ -19,7 +20,7 @@ export class ChangePasswordComponent implements OnInit {
   errorMap: any;
   showLoader = false;
   typePassword = '';
-  constructor(public ErrorshowService: ErrorshowService, public toastr: ToastsManager, vcr: ViewContainerRef, private fb: FormBuilder, private router: Router, private route: ActivatedRoute, public loginService: loginService) {
+  constructor(private messagingService : MessagingService, public ErrorshowService: ErrorshowService, public toastr: ToastsManager, vcr: ViewContainerRef, private fb: FormBuilder, private router: Router, private route: ActivatedRoute, public loginService: loginService) {
     this.errorMap = new MapService();
     this.toastr.setRootViewContainerRef(vcr);
     this.route.params.subscribe(params => { this.typePassword = params['type']; });
@@ -58,6 +59,7 @@ export class ChangePasswordComponent implements OnInit {
               this.router.navigate(['/home']);
             } else {
               localStorage.clear();
+              this.messagingService.getPermission()
               this.ErrorshowService.showRespMesg(data);
               this.router.navigate(['/login']);
             }

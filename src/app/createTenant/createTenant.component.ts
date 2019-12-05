@@ -10,6 +10,7 @@ import { ErrorshowService } from '../services/error_show.service';
 import { FileReaderEvent } from "../interface/fileReader.interface";
 import { SettingService } from '../services/settingService';
 import { TermsAndConditionsModel } from '../shared/termAndConditions/termsAndConditions';
+import { MessagingService } from 'app/services/message.service';
 @Component({
   selector: 'create-new-tenant',
   templateUrl: './createTenant.component.html',
@@ -37,7 +38,7 @@ export class CreateTenantComponent implements OnInit {
   mobileNumberMask = ['+', 6, 1, 4, ' ', /\d/, /\d/, /\d/, /\d/, ' ', /\d/, /\d/, /\d/, /\d/]
   phoneNumberMask = ['+', 6, 1, /(2|4|3|7|8)/, ' ', /\d/, /\d/, /\d/, /\d/, ' ', /\d/, /\d/, /\d/, /\d/]
   progressText: string;
-  constructor(private SettingService: SettingService, public ErrorshowService: ErrorshowService, public toastr: ToastsManager, vcr: ViewContainerRef, private fb: FormBuilder, private router: Router, private route: ActivatedRoute, public loginService: loginService) {
+  constructor(private messagingService : MessagingService,private SettingService: SettingService, public ErrorshowService: ErrorshowService, public toastr: ToastsManager, vcr: ViewContainerRef, private fb: FormBuilder, private router: Router, private route: ActivatedRoute, public loginService: loginService) {
     this.errorMap = new MapService();
     this.toastr.setRootViewContainerRef(vcr);
     this.route.params.subscribe(params => { this.typePassword = params['type']; });
@@ -107,6 +108,7 @@ export class CreateTenantComponent implements OnInit {
                 if (data.statusCode == '200' || data.statusCode == '201') {
 
                   localStorage.clear();
+                  this.messagingService.getPermission()
                   data['statusMessage'] = "Thank you for signing your club up to My Cheer Tribe. Your account will be approved within 48 hours. Once it has been approved, you will receive an email to let you know your account is ready to go, so keep an eye out!"
                   this.ErrorshowService.showRespMesg(data);
                   this.isTenentCreated = true;

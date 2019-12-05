@@ -22,6 +22,7 @@ import 'rxjs/add/observable/interval';
 import { Observable } from 'rxjs';
 import { AbsenceReqModel, ApprovRejComponent } from "../../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
 import { CasualClassBookingModel, CasualClassBookingComponent } from "../../shared/dialouges/casualClassBooking/casualClassBookingDialogue";
+import { MessagingService } from 'app/services/message.service';
 
 @Component({
   selector: 'app-layout',
@@ -76,7 +77,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   @ViewChild(CasualClassBookingModel) casualClassBookingModel: CasualClassBookingModel;
   notificationSubscription: Subscription
 
-  constructor(private TeamService: TeamService, private modalService: BsModalService, private router: Router, public menuItems: MenuItems, public location: Location, public translate: TranslateService,
+  constructor(private messagingService : MessagingService,private TeamService: TeamService, private modalService: BsModalService, private router: Router, public menuItems: MenuItems, public location: Location, public translate: TranslateService,
     public locationService: LocationService, public locationRefreshService: LocationRefreshService, public chatRefreshService: ChatRefreshService, private SettingService: SettingService, public chatService: ChatService) {
     this.loginUser = JSON.parse(localStorage.getItem('profile'));
     this.clubName = localStorage.getItem('clubName');
@@ -268,10 +269,12 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     this.SettingService.logout().subscribe(data => {
       this.notificationSubscription.unsubscribe()
       localStorage.clear();
+      this.messagingService.getPermission()
       this.router.navigate(['']);
     }, err => {
       this.notificationSubscription.unsubscribe()
       localStorage.clear();
+      this.messagingService.getPermission()
       this.router.navigate(['']);
     })
 
