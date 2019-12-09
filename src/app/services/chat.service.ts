@@ -510,17 +510,17 @@ export class ChatService {
       groupId: teamID,
       messageId: messageId
     }
-    var respData = CommonService.authReq('api/chat');
+    var respData = CommonService.authReq('api/v1/chat');
     return this.http.post(respData.url, requestObject, { headers: respData.headers }).map(res => res.json());
   }
 
   getDeletedMessageIds(teamID: string, messageId?: string): Promise<string[]> {
     var respData: any
     if (_.isEmpty(messageId)) {
-      respData = CommonService.authReq(`api/chat/${teamID}`);
+      respData = CommonService.authReq(`api/v1/chat/${teamID}`);
     }
     else {
-      respData = CommonService.authReq(`api/chat/${teamID}/${messageId}`);
+      respData = CommonService.authReq(`api/v1/chat/${teamID}/${messageId}`);
     }
 
     this.http.get(respData.url, { headers: respData.headers }).map(res => res.json()).subscribe(

@@ -10,33 +10,33 @@ import {CommonService} from './commonService'
 export class loginService {
     constructor(private http:Http) { }
     checkLogin(data) {
-        var respData = CommonService.noAuthReq('web/api/admin/login');
+        var respData = CommonService.noAuthReq('web/api/v1/admin/login');
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json());;
 
     }
     changePasswod(data) {
-        var respData = CommonService.authReq('api/user/change_password');
+        var respData = CommonService.authReq('api/v1/user/change_password');
         return this.http.post(respData.url, data, {headers: respData.headers}).map(res => res.json())
 
     }
     createTenant(data) {
-        var respData = CommonService.noAuthReq('web/api/admin/signup');
+        var respData = CommonService.noAuthReq('web/api/v1/admin/signup');
         return this.http.post(respData.url, data, {headers: respData.headers}).map(res => res.json())
     }
     forgotPassword(data) {
-        var respData = CommonService.noAuthReq('api/user/forgot_password');
+        var respData = CommonService.noAuthReq('api/v1/user/forgot_password');
         return this.http.post(respData.url, data, {headers: respData.headers}).map(res => res.json())
     }
     verfifyOtp(data) {
-        var respData = CommonService.noAuthReq('web/api/verify_admin_details');        
+        var respData = CommonService.noAuthReq('web/api/v1/verify_admin_details');        
         return this.http.post(respData.url, data, {headers: respData.headers}).map(res => res.json())
     }
     resendVerification(data) {
-        var respData = CommonService.noAuthReq('web/api/resend_verfication');        
+        var respData = CommonService.noAuthReq('web/api/v1/resend_verfication');        
         return this.http.post(respData.url, data, {headers: respData.headers}).map(res => res.json())
     }
     logoutService() {
-        // var respData = CommonService.noAuthReq('web/api/admin/login');
+        // var respData = CommonService.noAuthReq('web/api/v1/admin/login');
         // return this.http.post(respData.url, data, {headers: respData.headers}).map(res => res.json())
         // return ({'statusCode:200' , 'message':'LogoutSuccessfully'});
 

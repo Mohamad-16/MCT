@@ -15,41 +15,41 @@ export class CalenderService {
     private progressSubject = new Subject();
 
     getCalenderList(data) {
-        var respData = CommonService.authReq('web/api/calendar/event/list');
+        var respData = CommonService.authReq('web/api/v1/calendar/event/list');
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json());
     }
     createCalenderEvent(data) {
-        var respData = CommonService.authReq('web/api/calendar/event');
+        var respData = CommonService.authReq('web/api/v1/calendar/event');
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json());
     }
     updateCalenderEvent(data) {
-        var respData = CommonService.authReq('web/api/calendar/event');
+        var respData = CommonService.authReq('web/api/v1/calendar/event');
         return this.http.put(respData.url, data, { headers: respData.headers }).map(res => res.json());
     }
     updateTeam(data) {
-        var respData = CommonService.authReq('web/api/calendar/event/team');
+        var respData = CommonService.authReq('web/api/v1/calendar/event/team');
         return this.http.put(respData.url, data, { headers: respData.headers }).map(res => res.json());
     }
     updateCoach(data) {
-        var respData = CommonService.authReq('web/api/calendar/event/coachs');
+        var respData = CommonService.authReq('web/api/v1/calendar/event/coachs');
         return this.http.put(respData.url, data, { headers: respData.headers }).map(res => res.json());
     }
     updateAthlet(data) {
-        var respData = CommonService.authReq('web/api/calendar/event/athlete');
+        var respData = CommonService.authReq('web/api/v1/calendar/event/athlete');
         return this.http.put(respData.url, data, { headers: respData.headers }).map(res => res.json());
     }
     updateDate(data) {
-        var respData = CommonService.authReq('web/api/calendar/event/dates');
+        var respData = CommonService.authReq('web/api/v1/calendar/event/dates');
         return this.http.put(respData.url, data, { headers: respData.headers }).map(res => res.json());
     }
 
     updateFloor(data) {
-        var respData = CommonService.authReq('web/api/calendar/event/floors');
+        var respData = CommonService.authReq('web/api/v1/calendar/event/floors');
         return this.http.put(respData.url, data, { headers: respData.headers }).map(res => res.json());
     }
 
     publishFile(data) {
-        var respData = CommonService.authReq('web/api/calendar/event/staus');
+        var respData = CommonService.authReq('web/api/v1/calendar/event/staus');
         return this.http.put(respData.url, data, { headers: respData.headers }).map(res => res.json());
     }
 
@@ -87,20 +87,20 @@ export class CalenderService {
             .post(respData.url + '?docType=USER', formData, { headers: respData.headers }).map(res => res.json());
     }
     deleteEvent(eventId) {
-        var respData = CommonService.authReq('web/api/calendar/event/' + eventId);
+        var respData = CommonService.authReq('web/api/v1/calendar/event/' + eventId);
         return this.http.delete(respData.url, { headers: respData.headers }).map(res => res.json())
     }
     cancelEvent(data) {
-        var respData = CommonService.authReq('web/api/calendar/event/cancell');
+        var respData = CommonService.authReq('web/api/v1/calendar/event/cancell');
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
     }
     getRSVPData(eventID: string, userID?: string) {
         var respData: any
         if (!_.isEmpty(userID)) {
-            respData = CommonService.authReq(`web/api/calendar/rsvp/${eventID}/${userID}`);
+            respData = CommonService.authReq(`web/api/v1/calendar/rsvp/${eventID}/${userID}`);
         }
         else {
-            respData = CommonService.authReq(`web/api/calendar/rsvp/${eventID}`);
+            respData = CommonService.authReq(`web/api/v1/calendar/rsvp/${eventID}`);
         }
 
         return this.http.get(respData.url, { headers: respData.headers }).map(res => res.json())

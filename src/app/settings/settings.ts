@@ -1020,7 +1020,7 @@ export class SettingComponent {
      */
 
     changeLocationStatus(locationID, activate) {
-        var url = "web/api/settings/locations/" + locationID
+        var url = "web/api/v1/settings/locations/" + locationID
         var reqObject = {
             "isActivate": activate
         }
@@ -1046,23 +1046,23 @@ export class SettingComponent {
 
         if (this.selectedTabIndx == 0) {
             this.logAmplitudeEvent('ADMIN_SETTINGS_LOCATIONS_DELETE')
-            url = 'web/api/settings/locations/' + res.id;
+            url = 'web/api/v1/settings/locations/' + res.id;
         } else if (this.selectedTabIndx == 1) {
             url = '';
         } else if (this.selectedTabIndx == 3) {
             this.logAmplitudeEvent('ADMIN_SETTINGS_DOCUMENTS_DELETE')
-            url = 'web/api/settings/documents/delete';
+            url = 'web/api/v1/settings/documents/delete';
         } else if (this.selectedTabIndx == 2) {
             url = '';
         } else if (this.selectedTabIndx == 4) {
             this.logAmplitudeEvent('ADMIN_SETTINGS_LINK_DELETE')
-            url = 'web/api/settings/links/delete';
+            url = 'web/api/v1/settings/links/delete';
         } else if (this.selectedTabIndx == 5) {
             this.logAmplitudeEvent('ADMIN_SETTINGS_MUSIC_DELETE')
-            url = 'web/api/settings/music_file/delete';
+            url = 'web/api/v1/settings/music_file/delete';
         } else if (this.selectedTabIndx == 8) {
             this.logAmplitudeEvent('ADMIN_SETTINGS_SEASON_DELETE')
-            url = 'web/api/seasons/'+res._id;
+            url = 'web/api/v1/seasons/'+res._id;
         }
         this.uploadingDoc = true;
 
@@ -1205,11 +1205,11 @@ export class SettingComponent {
         } else if (this.selectedTabIndx == 2) {
             url = '';
         } else if (this.selectedTabIndx == 3) {
-            url = 'web/api/settings/documents/delete';
+            url = 'web/api/v1/settings/documents/delete';
         } else if (this.selectedTabIndx == 4) {
-            url = 'web/api/settings/links/delete';
+            url = 'web/api/v1/settings/links/delete';
         } else if (this.selectedTabIndx == 5) {
-            url = 'web/api/settings/music_file/delete';
+            url = 'web/api/v1/settings/music_file/delete';
         }
         let reqObj = {
             "isDeleteAll": true
@@ -2067,7 +2067,7 @@ export class SettingComponent {
         table
      */
     updateMainTable() {
-        // just to refresh table data, if we using api we can remove it.
+        // just to refresh table data, if we using api/v1 we can remove it.
         var copyRow = this.rows;
         this.rows = [];
         this.rows = copyRow;
