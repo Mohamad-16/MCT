@@ -50,6 +50,11 @@
                         Dual Account Approval
                     </ng-template>
                 </md-tab>
+                <md-tab>
+                    <ng-template md-tab-label class="my-font-size">
+                        Pre Approval Requests
+                    </ng-template>
+                </md-tab>
             </md-tab-group>
 
             <div class=" col-md-12 search-container">
@@ -149,7 +154,7 @@
                     </ng-template>
 
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                        *ngIf="list?.key == 'status'">
+                        *ngIf="list?.key == 'status' && selectedTabIndx != 7">
                         <!--[ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'"-->
                         <div class="activInactivStatus" [mdTooltipPosition]="'above'"
                             [mdTooltip]="row?.isRegisterd? (row?.isDeleted? 'Deleted' : 'Approved'): (row?.isRejected? 'Rejected': 'Pending')">
@@ -158,6 +163,17 @@
                         </div>
 
                     </ng-template>
+
+                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                        *ngIf="list?.key == 'status' && selectedTabIndx == 7">
+                        <!--[ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'"-->
+                        <div class="activInactivStatus" [mdTooltipPosition]="'above'"
+                            [mdTooltip]="row?.isApproved? (row?.isDeleted? 'Deleted' : 'Approved'): (row?.isRejected? 'Rejected': 'Pending')">
+                            <img src="../../assets/cheerTribeImages/statusActive.png" *ngIf="row?.isApproved">
+                            <img src="../../assets/cheerTribeImages/inactive1.png" *ngIf="!row?.isApproved">
+                        </div>
+                    </ng-template>
+
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
                         *ngIf="list?.key == 'classes'">
                         <!--[ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'"-->
@@ -201,7 +217,7 @@
                             <span *ngIf="list.key != 'name' && list.key != 'location'">{{row[list.key]}}</span>
                             <span *ngIf="list.key == 'name' && list.key != 'location'" class="link-click"
                                 (click)="viewDetail(row)">{{row[list.key]}}</span>
-                            <span *ngIf="list.key == 'location'">{{getLocationList(row)}}</span>
+                            <span *ngIf="list.key == 'location' || list.key == 'prefLocationId'">{{getLocationList(row)}}</span>
                             <!-- <span *ngIf="list.key == 'firstName' && selectedIndex =='5'">{{row|json}}</span> -->
                         </div>
                         <div *ngIf="selectedTabIndx == 5">

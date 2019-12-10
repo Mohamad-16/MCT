@@ -585,16 +585,12 @@ export class AthleteDetailComponent {
         });
         this.SettingService.getPreApprovalList(reqObj).subscribe(res => {
             if (res && res.result && res.result.data && res.result.data[0]) {
-               
-                const target = res.result.data[0];
-                const source = res.result.data[0].user[0];
+                const target = res.result.data[0].user[0];
+                const source = res.result.data[0];
                 const returnedTarget = Object.assign(target, source);
                 returnedTarget.isRegisterd = returnedTarget.isApproved;
                 returnedTarget.isPreApprovalReq = true;
-                console.log("-----------------returnedTarget",returnedTarget);
-                
                 this.getAtheleteDetail(returnedTarget);
-
             }
         }, err => {
             this.listLoader = false
