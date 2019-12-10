@@ -137,11 +137,11 @@
                                         [value]="subTypeObj.id">{{subTypeObj.name}}</option>
                                 </select>
                             </div>
-                        </div>
+                        </div>  
                         <div class="col-md-4" *ngIf="!selectedCapacityis">
                             <div class="form-group">
-                                <label>Capacity</label>
-                                <input #EventCapacity type="number" min=0 [(ngModel)]="eventData.capacity"
+                                <label>Capacity1</label>
+                                <input #EventCapacity type="number" min=0 (keypress)="numberOnly($event)" [(ngModel)]="eventData.capacity"
                                     class="form-control dark_input width50" (change)="onChangeValue()" />
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('capacityError')!=null">{{errorMap.get('capacityError')}}</span>
