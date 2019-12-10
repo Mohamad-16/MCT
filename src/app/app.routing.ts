@@ -64,6 +64,11 @@ export const AppRoutes: Routes = [{
     canActivate: [AuthServiceCheck]
   },
   {
+    path: 'staffDetail/preApproval/:preApprovalReqId/:status',
+    loadChildren: './staffDetail/staffDetail.module#StaffDetailModule',
+    canActivate: [AuthServiceCheck]
+  },
+  {
     path: 'addAsCoach/:requestId/:status',
     loadChildren: './staffDetail/staffDetail.module#StaffDetailModule',
     canActivate: [AuthServiceCheck]

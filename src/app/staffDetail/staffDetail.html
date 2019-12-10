@@ -30,7 +30,7 @@
                                 {{headerLabel}}
                             </li>
                             <li class="pl10"
-                                *ngIf="staffDetail.isRegisterd && !param.requestId && staffDetail.isAlsoAnAthlete">
+                                *ngIf="staffDetail.isRegisterd && !param.requestId && staffDetail.isAlsoAnAthlete && !param.preApprovalReqId">
                                 <span (click)="goToAthleteProfile()"
                                     class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt">Athlete</span>
                             </li>
@@ -82,17 +82,29 @@
                                     <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Reject</button>
                                 </confirmDelete>
                             </li>
+
+                            <li *ngIf="param.preApprovalReqId && !staffDetail.isRegisterd">
+                                <confirmDelete (emitFun)="respondToPreApprovalReqest(true)" [arrIndex]="cIndex+1">
+                                    <button class="btn-approve font-13">Approve</button>
+                                </confirmDelete>
+                            </li>
+                            <li *ngIf="param.preApprovalReqId && !staffDetail.isRegisterd">
+                                <confirmDelete (emitFun)="respondToPreApprovalReqest(false)" [arrIndex]="cIndex+1">
+                                    <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Reject</button>
+                                </confirmDelete>
+                            </li>
+
                             <!-- <li class="resetPass cursorPt">
                                         <confirmDelete (emitFun)="resetPass()">
                                             Reset Password
                                         </confirmDelete>
                                     </li> -->
-                            <li *ngIf="!staffDetail.isRegisterd && !param.requestId">
+                            <li *ngIf="!staffDetail.isRegisterd && !param.requestId && !param.preApprovalReqId">
                                 <confirmDelete (emitFun)="changeStatusFalse($event)">
                                     <button class="btn-reject font-13 ">Reject</button>
                                 </confirmDelete>
                             </li>
-                            <li *ngIf="!staffDetail.isRegisterd && !param.requestId">
+                            <li *ngIf="!staffDetail.isRegisterd && !param.requestId && !param.preApprovalReqId">
                                 <confirmDelete (emitFun)="changeStatusTrue($event)">
                                     <button class="btn-approve font-13">Approve</button>
                                 </confirmDelete>
@@ -106,24 +118,24 @@
                             <!-- <li *ngIf="staffDetail.isRegisterd">
                                         <button class="btn-cancel font-13 clr-000">Cancel</button>
                                     </li> -->
-                            <li *ngIf="staffDetail.isRegisterd && !staffDetail.isDeactivaeReq">
+                            <li *ngIf="staffDetail.isRegisterd && !staffDetail.isDeactivaeReq && !param.preApprovalReqId">
                                 <button class="btn-approve font-13" (click)="validateForSave()">Save</button>
                             </li>
                             <li
-                                *ngIf="staffDetail.isRegisterd && staffDetail.isActive && !staffDetail.isDeactivaeReq && !staffDetail.isAReceptionist">
+                                *ngIf="staffDetail.isRegisterd && staffDetail.isActive && !staffDetail.isDeactivaeReq && !staffDetail.isAReceptionist && !param.preApprovalReqId">
                                 <confirmDelete (emitFun)="respondToDeactivationRequest(false)" [arrIndex]="cIndex+1"
                                     *ngIf="!isNewDoc">
                                     <button class="btn-deActivation font-13 ">Cancel Membership</button>
                                 </confirmDelete>
                             </li>
                             <li
-                                *ngIf="staffDetail.isRegisterd && staffDetail.isActive && !staffDetail.isDeactivaeReq && staffDetail.isAReceptionist">
+                                *ngIf="staffDetail.isRegisterd && staffDetail.isActive && !staffDetail.isDeactivaeReq && staffDetail.isAReceptionist && !param.preApprovalReqId">
                                 <confirmDelete (emitFun)="activateDeactivate(false)" [arrIndex]="cIndex+1"
                                     *ngIf="!isNewDoc">
                                     <button class="btn-deActivation font-13 ">Disable</button>
                                 </confirmDelete>
                             </li>
-                            <li *ngIf="staffDetail.isRegisterd && !staffDetail.isActive">
+                            <li *ngIf="staffDetail.isRegisterd && !staffDetail.isActive && !param.preApprovalReqId">
                                 <confirmDelete (emitFun)="activateDeactivate(true)" [arrIndex]="cIndex+1"
                                     *ngIf="!isNewDoc">
                                     <button class="btn-approve font-13">Enable</button>
@@ -465,7 +477,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row mlr0 pt20 pb30 brdr-btm-ccc-1 address-container pl15">
+                        <div class="row mlr0 pt20 pb30 brdr-btm-ccc-1 address-container pl15" *ngIf="!param.preApprovalReqId">
                             <p class="clr-00-Opcty5 font-13 nomargin">Contacts</p>
                             <div class="col-md-2 address-box pad15"
                                 *ngFor="let clist of staffDetail.contacts; let ix = index">
@@ -562,7 +574,7 @@
                                 </ng-container>
                             </md-tab-group>
                             <div class="col-md-12 tab-header plr0"
-                                *ngIf="!(tabListArr[selectedTabIndx] == 'Teams' && param.requestId) && !(tabListArr[selectedTabIndx] == 'Upcoming Events' && param.requestId)">
+                                *ngIf="!param.preApprovalReqId && !(tabListArr[selectedTabIndx] == 'Teams' && param.requestId) && !(tabListArr[selectedTabIndx] == 'Upcoming Events' && param.requestId)">
 
                                 <span *ngIf="tabListArr[selectedTabIndx] == 'Family Unit'">
                                     <newfamily2 (emitfun)="addNewFamily2($event, res)">
@@ -942,7 +954,7 @@
                                         [cellClass]="setDynamicClass(list.dynamicClass)"
                                         [headerClass]="setDynamicClass(list.dynamicClass)">
                                         <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                                            *ngIf="list?.key == 'deleteAction' && tabListArr[selectedTabIndx] == 'Teams'">
+                                            *ngIf="list?.key == 'deleteAction' && tabListArr[selectedTabIndx] == 'Teams' && !param.preApprovalReqId">
                                             <div class="dlteIcon" aria-hidden="true">
                                                 <confirmDelete (emitFun)="deleteStaffFromTeam(row)"
                                                     [arrIndex]="row['setindex']">
@@ -952,7 +964,7 @@
                                             <!--<i class="micondelete dlteIcon" aria-hidden="true" (click)="deleteAction(list?.key , row['setindex'])"></i>-->
                                         </ng-template>
                                         <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                                            *ngIf="list?.key == 'deleteAction' && (tabListArr[selectedTabIndx] == 'Upcoming Events' || tabListArr[selectedTabIndx] == 'Classes')">
+                                            *ngIf="list?.key == 'deleteAction' && (tabListArr[selectedTabIndx] == 'Upcoming Events' || tabListArr[selectedTabIndx] == 'Classes') && !param.preApprovalReqId">
                                             <div class="dlteIcon" aria-hidden="true">
                                                 <confirmDelete (emitFun)="deleteCoachFromEvent(row)"
                                                     [arrIndex]="row['setindex']">

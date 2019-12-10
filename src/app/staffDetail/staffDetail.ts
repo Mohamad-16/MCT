@@ -448,10 +448,50 @@ export class StaffDetailComponent {
     getInitialData() {
         if (this.param.requestId) {
             this.getScopeChangeRequestData(this.param.requestId)
-        }
-        else {
+        } else if (this.param.preApprovalReqId){
+            this.getPreApprovalReqData(this.param.preApprovalReqId);
+        } else {
             this.getStaffData(this.param.athleteId);
         }
+    }
+
+    getPreApprovalReqData(id, showLoader = true): void {
+
+        if (showLoader) {
+            this.listLoader = true;
+        }
+
+        let reqObj = {
+            "sort": [
+                "+firstName"
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 0,
+                "index": 0
+            },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": []
+            }
+        };
+        reqObj.filters.valueFilters.push({
+            "key": "_id",
+            "value": id
+        });
+        this.SettingService.getPreApprovalList(reqObj).subscribe(res => {
+            if (res && res.result && res.result.data && res.result.data[0]) {
+                const target = res.result.data[0].user[0];
+                const source = res.result.data[0];
+                const returnedTarget = Object.assign(target, source);
+                returnedTarget.isRegisterd = returnedTarget.isApproved;
+                returnedTarget.isPreApprovalReq = true;
+                this.getStaffDetail(returnedTarget);
+            }
+        }, err => {
+            this.listLoader = false
+            this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+        })
     }
 
     getStaffData(id, showLoader = true): void {
@@ -1289,7 +1329,7 @@ export class StaffDetailComponent {
     fetch(cb) {
         console.log('this.selectedTabIndx', this.selectedTabIndx, this.filterQuery);
         this.drawAgain = false;
-        if (!this.staffDetail.isRegisterd) {
+        if (!this.staffDetail.isRegisterd || this.param.preApprovalReqId) {
             if (this.selectedTabIndx == 0) {
                 cb(this.staffDetail.prefTeams);
             }
@@ -1465,6 +1505,30 @@ export class StaffDetailComponent {
                 this.listLoader = false;
                 this.ErrorshowService.showRespMesg(data);
                 this.backFun();
+            },
+            err => {
+                this.listLoader = false;
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+            });
+    }
+
+    respondToPreApprovalReqest(response) {
+        var request = {
+            id: this.param.preApprovalReqId,
+            approve: response,
+        }
+        this.listLoader = true;
+        this.SettingService.approveOrRejectSeasonPreApproval(request).subscribe(
+            data => {
+                this.listLoader = false;
+
+                if (data.statusCode == 200) {
+                    this.ErrorshowService.showRespMesg(data);
+                    this.backFun();
+                }
+                else {
+                    this.ErrorshowService.showRespMesg(data);
+                }
             },
             err => {
                 this.listLoader = false;

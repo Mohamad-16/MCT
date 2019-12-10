@@ -225,7 +225,7 @@ export class StaffComponent {
             for (let i = 0; i < data.length; i++) {
                 if (data[i]) {
 
-                    if (this.selectedTabIndx == 10) {
+                    if (this.selectedTabIndx == 7) {
                         const target =  data[i].user[0];
                         const source =  data[i]
                         data[i] = Object.assign(target, source);
@@ -540,7 +540,7 @@ export class StaffComponent {
                     prop: 'user.isChild'
                 }
             ]
-        }else if (this.selectedTabIndx == 10) {
+        }else if (this.selectedTabIndx == 7) {
             this.columnList = [
                 {
                     label: '#',
@@ -567,20 +567,6 @@ export class StaffComponent {
                     key: 'status',
                     width: 30,
                     dynamicClass: 'text-center'
-                },
-                {
-                    label: 'AASCF Waiver',
-                    key: 'aascfWaiver',
-                    dynamicClass: 'text-center',
-                    sortable: true,
-                    prop: 'filledAASCFParticipantWaiverForm'
-                },
-                {
-                    label: 'AASCF Membership',
-                    key: 'aascfMembership',
-                    dynamicClass: 'text-center',
-                    sortable: true,
-                    prop: 'filledAthleteMembershipForm'
                 },
                 {
                     label: 'Type',
@@ -800,7 +786,7 @@ export class StaffComponent {
 
             this.filterQuery.filters.rangeFilter = [];
 
-        }else if (this.selectedTabIndx == 10) {
+        }else if (this.selectedTabIndx == 7) {
             let obj1 = {
                 "key": "isActive",
                 "value": true
@@ -852,14 +838,18 @@ export class StaffComponent {
             let url = 'addAsCoach/' + obj._id + '/pending'
             this.router.navigate([url]);
         }
-        else if (this.selectedTabIndx == 10) {
+        else if (this.selectedTabIndx == 7) {
 
+            console.log(obj);
+            
             if (obj.isApproved) {
-                url = 'atheleteDetail/preApproval/'+ obj._id + '/approved'
+                url = 'staffDetail/preApproval/'+ obj._id + '/approved'
             }
             else {
-                url = 'atheleteDetail/preApproval/'+ obj._id + '/pending'
+                url = 'staffDetail/preApproval/'+ obj._id + '/pending'
             }
+
+            this.router.navigate([url]);
         }
         else {
             var url = '/staffDetail/' + obj._id;
