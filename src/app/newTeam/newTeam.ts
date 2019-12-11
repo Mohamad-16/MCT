@@ -68,7 +68,11 @@ export class NewTeamComponent {
     confirmedTeamTypeChange: boolean = false;
     seasonData: Array<any> = []
     minValue:number
-    maxValue:number
+    maxValue:number;
+    filterForAddingEvents:any;
+
+    
+
     constructor(private CalenderService: CalenderService, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private TeamService: TeamService, public toastr: ToastsManager, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private location: Location) {
 
     }
@@ -406,6 +410,31 @@ export class NewTeamComponent {
                 this.teamdata.isStaffOnly = data.result.isStaffOnly;
                 this.teamdata.season = data.result.season;
 
+                this.filterForAddingEvents = {
+            
+                    "pagination": {
+                        "page": 0,
+                        "limit": 0
+                    },
+                    "filters": {
+                        "type": "BOTH",
+                        "valueFilters": [
+                            {
+                                "key": "isStaffOnly",
+                                "value": this.teamdata.isStaffOnly
+                            },
+                            {
+                                "key": "isActive",
+                                "value": true
+                            },
+                            {
+                                "key": "season",
+                                "value":  this.teamdata.season
+                            }
+                        ],
+                        "rangeFilter": []
+                    }
+                };
                 if (!_.isEmpty(data.result.typeId)) {
                     this.teamdata.typeId = data.result.typeId[0]._id
                     this.teamTypeIdBackup = this.teamdata.typeId
@@ -435,6 +464,7 @@ export class NewTeamComponent {
                 // this.ErrorshowService.Showerror(showerror); 
             }
         )
+
     }
 
     copyEmailId() {
@@ -1049,6 +1079,19 @@ export class NewTeamComponent {
         //age validation
         if (this.teamdata.maxAthleteAge < this.teamdata.minAthleteAge ) {
             this.errorMap.put("maxAge", MESSAGES.msg["ERR30"]);
+            this.errorMap.put("minAge", MESSAGES.msg["ERR31"]);
+        }
+        if (this.teamdata.maxAthleteAge == 0 && this.teamdata.minAthleteAge == 0) {
+            this.errorMap.put("maxAge", MESSAGES.msg["ERR32"]);
+            this.errorMap.put("minAge", MESSAGES.msg["ERR32"]);
+        }
+        if (this.teamdata.maxAthleteAge == 0 ) {
+            this.errorMap.put("maxAge", MESSAGES.msg["ERR32"]);
+            
+        }
+        if (this.teamdata.minAthleteAge == 0 ) {
+            this.errorMap.put("minAge", MESSAGES.msg["ERR32"]);
+            
         }
         // if (this.teamdata.minAthleteAge > this.teamdata.maxAthleteAge ) {
         //     this.errorMap.put("minAge", MESSAGES.msg["ERR31"]);
