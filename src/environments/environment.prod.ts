@@ -2,9 +2,9 @@ export const environment = {
   production: true,
   apiHost: 'https://api.mycheertribe.com.au/',
   cdnHost: '',
-  chatHost: 'https://api.mycheertribe.com.au:7443/http-bind/',
-  chatUserDomain: 'mct.com',
-  chatGroupDomain: 'mctgroupchatserivce.mct.com',
+  chatHost: 'https://chat.mycheertribe.com.au:7443/http-bind/',
+  chatUserDomain: 'chat.mycheertribe.com.au',
+  chatGroupDomain: 'mctgroupchatservice.chat.mycheertribe.com.au',
   firebase: {
     apiKey: "AIzaSyBXapTvoHnYO030UY5P5qQUqh2xJmjGinY",
     authDomain: "mycheertribe-a094c.firebaseapp.com",
