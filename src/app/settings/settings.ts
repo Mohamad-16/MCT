@@ -2212,7 +2212,7 @@ export class SettingComponent {
             }
         }
         else if (this.selectedTabIndx == 2) {
-            let phoneNumberRegex = new RegExp(REGEX.australianPhoneNumber);
+            let phoneNumberRegex = new RegExp(REGEX.contactRegex);
             let regexp_url = new RegExp(REGEX.url);
             if (this.clubInfo.clubName.replace(regexp_empty, '') == '') {
                 this.errorMap.put("clubName", MESSAGES.msg["clubName"]);
