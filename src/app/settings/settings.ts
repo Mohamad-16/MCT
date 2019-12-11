@@ -2185,6 +2185,21 @@ export class SettingComponent {
                 (this.category_datas['subCategories'].length >= 1 && this.category_datas.subCategories[0].name == '')) {
                 this.errorMap.put("subcategory", MESSAGES.msg["Subcategory"]);
             }
+            var subCategoriesHasError = false
+            this.category_datas.subCategories = this.category_datas.subCategories.map((subcat) => {
+                if (subcat.name.trim().length < 1) {
+                    subcat['error'] = '';
+                    floorHasError = true
+                }
+                else {
+                    delete subcat.error;
+                }
+                return subcat
+            })
+
+            if(subCategoriesHasError) {
+                this.errorMap.put("subcategory", "");
+            }
            
             for (let item of this.category_datas.subCategories) {
                 if(item['name']==''){
