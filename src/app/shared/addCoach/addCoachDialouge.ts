@@ -34,7 +34,7 @@ export class AddCoachModel {
     @Input() myindex: any;
     @Input() selectedCoaches: any;
     @Input() selectedLocation: any;
-
+    @Input() teamSeason:any;
     ngOnInit() {
 
     }
@@ -44,7 +44,8 @@ export class AddCoachModel {
     openExportModel(data?: any, index?: any) {
         this.config.data = {
             selectedCoaches: this.selectedCoaches,
-            selectedLocation: this.selectedLocation
+            selectedLocation: this.selectedLocation,
+            teamSeason:this.teamSeason
         }
         this.dialogRef = this.dialog.open(AddCoachModelDialoueComponet, this.config);
         if (this.myindex == 'new') {
@@ -90,7 +91,7 @@ export class AddCoachModelDialoueComponet {
     tempData: any;
     test: string;
     autoCompSelectedval: any;
-
+    teamSeason:any;
     //******************************************
     myControl = new FormControl();
     filteredOptions: any;
@@ -109,7 +110,7 @@ export class AddCoachModelDialoueComponet {
     constructor(public dialogRef: MdDialogRef<AddCoachModelDialoueComponet>, private _sanitizer: DomSanitizer,
         public snackBar: MdSnackBar, public SettingService: SettingService) {
         let parentData = this.dialogRef._containerInstance.dialogConfig.data;
-
+        this.teamSeason = parentData.teamSeason;
         if (parentData.selectedLocation && Array.isArray(parentData.selectedLocation) && parentData.selectedLocation.length > 0) {
             this.locationsFilter = [];
             this.addLocFilter = false;
@@ -327,6 +328,12 @@ export class AddCoachModelDialoueComponet {
                     }
                 ]
             }
+        }
+        if(this.teamSeason){
+            obj.filters.valueFilters.push( {
+                "key": "currentSeason",
+                "value":this.teamSeason
+            })
         }
         if (this.addLocFilter) {
             obj.filters.valueFilters.push(this.locFilter)

@@ -28,6 +28,7 @@ export class AddAthleteModel {
     @Input() minAge: any;
     @Input() maxAge: any;
     @Input() selectedLocation: any;
+    @Input() teamSeason:any;
     config: MdDialogConfig = {
         disableClose: false,
         height: '600px',
@@ -55,7 +56,8 @@ export class AddAthleteModel {
             selectedAthletes: this.selectedAthletes,
             selectedLocation: this.selectedLocation,
             minAge: this.minAge,
-            maxAge: this.maxAge
+            maxAge: this.maxAge,
+            teamSeason:this.teamSeason
         }
         this.dialogRef = this.dialog.open(AddAthleteModelDialoueComponet, this.config);
         if (this.myindex == 'new') {
@@ -113,6 +115,7 @@ export class AddAthleteModelDialoueComponet {
     selectedLocation: any;
     selectedAthletes: any = [];
     oldSelectedAthletes: any = [];
+    teamSeason:any;
     minAge: any
     maxAge: any
     //******************************************
@@ -123,6 +126,7 @@ export class AddAthleteModelDialoueComponet {
         let parentData = this.dialogRef._containerInstance.dialogConfig.data;
         this.minAge = parentData.minAge
         this.maxAge = parentData.maxAge
+        this.teamSeason = parentData.teamSeason
         if (parentData.selectedLocation && Array.isArray(parentData.selectedLocation) && parentData.selectedLocation.length > 0) {
             this.locationsFilter = [];
             this.addLocFilter = false;
@@ -353,8 +357,16 @@ export class AddAthleteModelDialoueComponet {
                         "key": "isDeleted",
                         "value": false
                     }
+                   
                 ]
             }
+        }
+        if(this.teamSeason){
+            obj.filters.valueFilters.push( {
+                "key": "currentSeason",
+             
+                "value":this.teamSeason
+            })
         }
         if (this.addLocFilter) {
             obj.filters.valueFilters.push(this.locFilter)

@@ -80,7 +80,7 @@
                                 <input type="number" 
                                 (keypress)="numberOnly($event)" type="text"
                                     [(ngModel)]="teamdata.maxAthelte" class="form-control dark_input width-100-px"
-                                    (blur)="validateCapacityForAthletes()" />
+                                    (blur)="validateCapacityForAthletes()"  />
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('maxAthelte')!=null">{{errorMap.get('maxAthelte')}}</span>
                             </div>
@@ -187,12 +187,12 @@
             <div class="row tab-header ptb6 plr10 bgf5f5f5">
                 <addAthlete *ngIf="selectedTabIndx == 0" [minAge]="teamdata.minAthleteAge"
                     [maxAge]="teamdata.maxAthleteAge" [selectedAthletes]="athleteListArr"
-                    [selectedLocation]="teamdata.location" (emitfun)="addNewAthlete($event,res)">
+                    [selectedLocation]="teamdata.location" [teamSeason]="teamdata.season" (emitfun)="addNewAthlete($event,res)" >
                     <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15">Add
                         Athlete</button>
                 </addAthlete>
                 <addCoach *ngIf="selectedTabIndx == 1" [selectedCoaches]="coachListArr"
-                    [selectedLocation]="teamdata.location" (emitfun)="addNewCoach($event,res)">
+                    [selectedLocation]="teamdata.location"  [teamSeason]="teamdata.season" (emitfun)="addNewCoach($event,res)">
                     <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15">Add
                         Coach</button>
                 </addCoach>
@@ -203,7 +203,7 @@
                         <i class="pl5 fa fa-info-circle blink"></i>
                     </span></button>
 
-                <newClass *ngIf="selectedTabIndx == 2" [alreadySelectedClass]="rows"
+                <newClass *ngIf="selectedTabIndx == 2" [alreadySelectedClass]="rows" [filter]="filterForAddingEvents" [teamSeason]="teamdata.season" 
                     (emitfun)="addToEvents($event, res)">
                     <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15">Add To Existing
                         Event</button>
