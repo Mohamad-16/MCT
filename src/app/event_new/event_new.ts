@@ -47,7 +47,7 @@ export class Event_newComponent {
     currentLocationSubscription: Subscription
     selectedTypeis = false;
     selectedTypeIsSocial = false;
-    seasonDisplay = false;
+    isParticipantDisplayed = false;
     selectedCapacityis = false;
     daysWeek: any = [];
     eventData: any;
@@ -1724,11 +1724,11 @@ console.log(this.eventData);
         console.log("selectedSeason.startDate",selectedSeason.startDate)
         if(selectedSeason.startDate != ""){
             console.log("in to if")
-            this.seasonDisplay = true
+            this.isParticipantDisplayed = true
         }
         else{
             console.log("in to else")
-            this.seasonDisplay = false
+            this.isParticipantDisplayed = false
         }
 
     }
