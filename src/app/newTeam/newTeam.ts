@@ -731,6 +731,7 @@ export class NewTeamComponent {
     locationList() {
         this.SettingService.getLocationList().subscribe(
             data => {
+                data.result = data.result.filter((location => location.isActive))
                 this.locationListArr = data.result;
                 if (!this.param.teamlId) {
                     this.teamdata.location = data.result[0].id;
@@ -1144,7 +1145,10 @@ export class NewTeamComponent {
             },
             "filters": {
               "type": "VALUE",
-              "valueFilters": []
+              "valueFilters": [{
+                  "key" : "isEnded",
+                  "value" : false
+              }]
             },
             "sort": [
               "+startDate"
