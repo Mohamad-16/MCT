@@ -76,7 +76,7 @@ export class SettingComponent {
     content: any;
     fileTypes_music: any = ['mp3', 'm4a'];
     fileTypes_doc: any = ['pdf', 'doc'];
-    fileType_logo: any = ["jpg", "gif", "bmp", "png", "jpeg"];
+    fileType_logo: any = ["jpg", "gif", "bmp", "png", "jpeg","tiff"];
     fileSizes: any = [20, 400];
     clubInfo: any;
     rowsNumber: number = 0;

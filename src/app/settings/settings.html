@@ -590,7 +590,7 @@
                         <div class="col-xs-5 mt15">
                             <div class="row mlr0" align="right">
                                 <confirmDelete (emitFun)="deleteAll($event, row)" [arrIndex]="0+0">
-                                    <button class="exportBtn"
+                                    <button class="exportBtn" 
                                         *ngIf="selectedTabIndx != 0 && selectedTabIndx != 1  && selectedTabIndx != 8">Delete All</button>
                                     <!--|| selectedTabIndx == 0 -->
                                 </confirmDelete>

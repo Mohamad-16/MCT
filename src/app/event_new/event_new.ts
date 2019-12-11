@@ -66,8 +66,8 @@ export class Event_newComponent {
     setDocument = false;
     docFile: any;
     coverImage: any;
-    docTypes: any = ['pdf', 'PDF', 'jpg', 'gif', 'bmp', 'png', 'jpeg'];
-    coverImgTypes: any = ["jpg", "gif", "bmp", "png", "jpeg"];
+    docTypes: any = ['pdf', 'PDF', 'jpg', 'gif', 'bmp', 'png', 'jpeg','tiff'];
+    coverImgTypes: any = ["jpg", "gif", "bmp", "png", "jpeg","tiff"];
     fileSizes: any = [20, 400];
     fileSizes2: any = [20, 400];
     myaccord_status: any;
@@ -1731,7 +1731,7 @@ console.log(this.eventData);
     coverImg1(img): void {
         // console.log(img)
         if (img == "img") {
-            this.coverImgTypes = ["jpg", "gif", "bmp", "png", "jpeg"];
+            this.coverImgTypes = ["jpg", "gif", "bmp", "png", "jpeg","tiff"];
         } else {
             this.coverImgTypes = ["pdf", "PDF"];
         }

@@ -63,7 +63,7 @@ export class AddReceptionistDialogueComponet {
     myOptions: INgxMyDpOptions = {
         dateFormat: 'dd/mm/yyyy',
     };
-    uploadFileType: any = ["jpg", "gif", "bmp", "png", "jpeg"];
+    uploadFileType: any = ["jpg", "gif", "bmp", "png", "jpeg","tiff"];
     fileSizes: any = [20, 400];
     profilePicture: any
     profilePictureData: any
