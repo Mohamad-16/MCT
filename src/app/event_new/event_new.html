@@ -150,7 +150,8 @@
                         <div class="col-md-4 ">
                             <div class="form-group">
                                 <label>Season Dates</label>
-                                <select class="form-control" [(ngModel)]="eventData.season" #EventSeason [disabled]="param">
+                                <select (change)="onTypeSeason($event.target.value,'data')"  class="form-control"
+                                 [(ngModel)]="eventData.season" #EventSeason [disabled]="param">
                                     <!-- <option [value]="''" [selected]="!eventData.season">N/A</option> -->
                                     <option *ngFor="let season of seasonData; let i = index;" [value]="season._id"
                                         [selected]="eventData.season === season._id">{{season.startDate| date: 'dd MMM y'}} - {{ season.endDate| date: 'dd MMM y'}}
@@ -372,9 +373,9 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4" *ngIf="!selectedTypeIsSocial">
+                <div class="col-md-4" *ngIf="!selectedTypeIsSocial" >
 
-                    <div class="row myAccordian-container plr15">
+                    <div class="row myAccordian-container plr15" *ngIf="seasonDisplay"  >
                         <div class="col-md-12">
                             <div class="row brdr-black-1 mtb15 brdr-rds-10">
                                 <div class="col-md-12 ptb15 bg-9999ff clr-fff font-16 brdr-rds-top-10">
@@ -537,6 +538,11 @@
                                     </div>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                    <div class="row myAccordian-container plr15" *ngIf="!seasonDisplay" >
+                        <div class="col-md-12">
+                            <p class="custom-error">Please select Season dates to add Participants</p>
                         </div>
                     </div>
                 </div>

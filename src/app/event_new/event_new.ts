@@ -46,7 +46,8 @@ export class Event_newComponent {
     geocoder: google.maps.Geocoder
     currentLocationSubscription: Subscription
     selectedTypeis = false;
-    selectedTypeIsSocial = false
+    selectedTypeIsSocial = false;
+    seasonDisplay = false;
     selectedCapacityis = false;
     daysWeek: any = [];
     eventData: any;
@@ -1716,6 +1717,20 @@ console.log(this.eventData);
         console.log('subtype values', this.subTypes[values]);
         let object = _.findWhere(this.subTypes, { id: value });
         this.subTypesValue = object['subCategories'];
+    }
+    onTypeSeason(value, data?: any): void{
+         let selectedSeason = this.seasonData.find(data => data._id==this.eventData.season);
+        // console.log("selectedSeason>>>>>>>>",selectedSeason)
+        console.log("selectedSeason.startDate",selectedSeason.startDate)
+        if(selectedSeason.startDate != ""){
+            console.log("in to if")
+            this.seasonDisplay = true
+        }
+        else{
+            console.log("in to else")
+            this.seasonDisplay = false
+        }
+
     }
     onChangeValue(): void {
         //this.publish = true;
