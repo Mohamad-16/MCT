@@ -1080,11 +1080,9 @@ export class NewTeamComponent {
         //age validation
         if(this.teamdata.isStaffOnly){
             console.log("into if")
-            this.teamdata.maxAthleteAge = 20;
-            console.log(this.teamdata.maxAthleteAge)
-            this.teamdata.minAthleteAge = 15
-            console.log(this.teamdata.minAthleteAge)
-        }
+            this.teamdata.maxAthleteAge = 2;
+            this.teamdata.minAthleteAge = 1
+         }
         else{
             if (this.teamdata.maxAthleteAge < this.teamdata.minAthleteAge ) {
                 this.errorMap.put("maxAge", MESSAGES.msg["ERR30"]);
