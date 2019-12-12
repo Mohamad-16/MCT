@@ -11,7 +11,7 @@ export const environment = {
     authDomain: "mycheertribe-a094c.firebaseapp.com",
     databaseURL: "https://mycheertribe-a094c.firebaseio.com",
     projectId: "mycheertribe-a094c",
-    storageBucket: "mycheertribe-a094c.appspot.com",
+    storageBucket: "mycheertriwbe-a094c.appspot.com",
     messagingSenderId: "533469556039",
     appId: "1:533469556039:web:463d3a6bf6ce97158d3062",
     measurementId: "G-JRYQN0V6H2"
