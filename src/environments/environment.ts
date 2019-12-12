@@ -8,7 +8,7 @@ export const environment = {
   apiHost: 'https://api.qa.mycheertribe.com.au/',
   //apiHost: "http://192.168.11.179:3000/",
   cdnHost: '',
-  chatHost: 'https://api.mycheertribe.com.au:7443/http-bind/',
+  chatHost: 'https://schat.mycheertribe.com.au:7443/http-bind/',
   chatUserDomain: 'mct.com',
   chatGroupDomain: 'testroom.mct.com',
 
@@ -25,8 +25,8 @@ export const environment = {
     projectId: "mycheertribe-a094c",
     storageBucket: "mycheertribe-a094c.appspot.com",
     messagingSenderId: "533469556039",
-    appId: "1:533469556039:web:3b853cb526c041cb8d3062",
-    measurementId: "G-5EYJ5E92ZT"
+    appId: "1:533469556039:web:463d3a6bf6ce97158d3062",
+    measurementId: "G-JRYQN0V6H2"
   }
 
   // {
