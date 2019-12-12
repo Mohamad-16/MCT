@@ -46,7 +46,8 @@ export class Event_newComponent {
     geocoder: google.maps.Geocoder
     currentLocationSubscription: Subscription
     selectedTypeis = false;
-    selectedTypeIsSocial = false
+    selectedTypeIsSocial = false;
+    isParticipantDisplayed = false;
     selectedCapacityis = false;
     daysWeek: any = [];
     eventData: any;
@@ -66,8 +67,8 @@ export class Event_newComponent {
     setDocument = false;
     docFile: any;
     coverImage: any;
-    docTypes: any = ['pdf', 'PDF', 'jpg', 'gif', 'bmp', 'png', 'jpeg'];
-    coverImgTypes: any = ["jpg", "gif", "bmp", "png", "jpeg"];
+    docTypes: any = ['pdf', 'PDF', 'jpg', 'gif', 'bmp', 'png', 'jpeg','tiff'];
+    coverImgTypes: any = ["jpg", "gif", "bmp", "png", "jpeg","tiff"];
     fileSizes: any = [20, 400];
     fileSizes2: any = [20, 400];
     myaccord_status: any;
@@ -1717,6 +1718,20 @@ console.log(this.eventData);
         let object = _.findWhere(this.subTypes, { id: value });
         this.subTypesValue = object['subCategories'];
     }
+    onTypeSeason(value, data?: any): void{
+         let selectedSeason = this.seasonData.find(data => data._id==this.eventData.season);
+        // console.log("selectedSeason>>>>>>>>",selectedSeason)
+        console.log("selectedSeason.startDate",selectedSeason.startDate)
+        if(selectedSeason.startDate != ""){
+            console.log("in to if")
+            this.isParticipantDisplayed = true
+        }
+        else{
+            console.log("in to else")
+            this.isParticipantDisplayed = false
+        }
+
+    }
     onChangeValue(): void {
         //this.publish = true;
     }
@@ -1731,7 +1746,7 @@ console.log(this.eventData);
     coverImg1(img): void {
         // console.log(img)
         if (img == "img") {
-            this.coverImgTypes = ["jpg", "gif", "bmp", "png", "jpeg"];
+            this.coverImgTypes = ["jpg", "gif", "bmp", "png", "jpeg","tiff"];
         } else {
             this.coverImgTypes = ["pdf", "PDF"];
         }

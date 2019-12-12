@@ -76,7 +76,7 @@ export class SettingComponent {
     content: any;
     fileTypes_music: any = ['mp3', 'm4a'];
     fileTypes_doc: any = ['pdf', 'doc'];
-    fileType_logo: any = ["jpg", "gif", "bmp", "png", "jpeg"];
+    fileType_logo: any = ["jpg", "gif", "bmp", "png", "jpeg","tiff"];
     fileSizes: any = [20, 400];
     clubInfo: any;
     rowsNumber: number = 0;
@@ -2185,6 +2185,21 @@ export class SettingComponent {
                 (this.category_datas['subCategories'].length >= 1 && this.category_datas.subCategories[0].name == '')) {
                 this.errorMap.put("subcategory", MESSAGES.msg["Subcategory"]);
             }
+            var subCategoriesHasError = false
+            this.category_datas.subCategories = this.category_datas.subCategories.map((subcat) => {
+                if (subcat.name.trim().length < 1) {
+                    subcat['error'] = '';
+                    floorHasError = true
+                }
+                else {
+                    delete subcat.error;
+                }
+                return subcat
+            })
+
+            if(subCategoriesHasError) {
+                this.errorMap.put("subcategory", "");
+            }
            
             for (let item of this.category_datas.subCategories) {
                 if(item['name']==''){
@@ -2212,7 +2227,7 @@ export class SettingComponent {
             }
         }
         else if (this.selectedTabIndx == 2) {
-            let phoneNumberRegex = new RegExp(REGEX.australianPhoneNumber);
+            let phoneNumberRegex = new RegExp(REGEX.contactRegex);
             let regexp_url = new RegExp(REGEX.url);
             if (this.clubInfo.clubName.replace(regexp_empty, '') == '') {
                 this.errorMap.put("clubName", MESSAGES.msg["clubName"]);

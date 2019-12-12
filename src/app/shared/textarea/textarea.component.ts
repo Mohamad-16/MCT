@@ -22,7 +22,7 @@ export class TextareaComponent implements OnInit {
     @Input() isEdit: boolean = false;
     @Input() commentData: any
 
-    FileType: any = ["jpg", "gif", "bmp", "png", "jpeg"];
+    FileType: any = ["jpg", "gif", "bmp", "png", "jpeg","tiff"];
     FileSize: any = [5, 20];
     comment: string;
     userComment: any = [];
