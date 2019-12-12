@@ -5,6 +5,7 @@ export const environment = {
   chatHost: 'https://chat.mycheertribe.com.au:7443/http-bind/',
   chatUserDomain: 'chat.mycheertribe.com.au',
   chatGroupDomain: 'mctgroupchatservice.chat.mycheertribe.com.au',
+  
   firebase: {
     apiKey: "AIzaSyBXapTvoHnYO030UY5P5qQUqh2xJmjGinY",
     authDomain: "mycheertribe-a094c.firebaseapp.com",
