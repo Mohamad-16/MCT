@@ -1,4 +1,4 @@
-import { Component, ChangeDetectorRef, ViewChild, ElementRef } from '@angular/core';
+import { Component, ChangeDetectorRef, ViewChild, ElementRef, Input } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MdSnackBar } from '@angular/material';
 import { MapService } from '../services/errMapServices/errMapService';
@@ -70,9 +70,9 @@ export class NewTeamComponent {
     minValue:number
     maxValue:number;
     filterForAddingEvents:any;
-
+    @Input() atheleteSeason:any;
+    // @Input() staffSeason:any;
     
-
     constructor(private CalenderService: CalenderService, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private TeamService: TeamService, public toastr: ToastsManager, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private location: Location) {
 
     }
@@ -430,11 +430,24 @@ export class NewTeamComponent {
                             {
                                 "key": "season",
                                 "value":  this.teamdata.season
-                            }
+                            },
+                            
                         ],
                         "rangeFilter": []
                     }
                 };
+                if(this.atheleteSeason){
+                    this.filterForAddingEvents.filters.valueFilters.push({
+                        "key": "season",
+                        "value":  this.atheleteSeason
+                    })
+                }
+                // if(this.staffSeason){
+                //     this.filterForAddingEvents.filters.valueFilters.push({
+                //         "key": "season",
+                //         "value":  this.staffSeason
+                //     })
+                // }
                 if (!_.isEmpty(data.result.typeId)) {
                     this.teamdata.typeId = data.result.typeId[0]._id
                     this.teamTypeIdBackup = this.teamdata.typeId

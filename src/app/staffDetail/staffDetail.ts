@@ -98,6 +98,8 @@ export class StaffDetailComponent {
     pdfUrl;
     pdfView: Boolean = false;
     @ViewChild('myTable') table: any;
+    staffSeason:any;
+    filterForAddingEvents = {};
     filterForAddingClass = {
         "searchKey": "",
         "sort": [
@@ -123,26 +125,7 @@ export class StaffDetailComponent {
         }
     };
 
-    filterForAddingEvents = {
-        "searchKey": "",
-        "sort": [
-            ""
-        ],
-        "pagination": {
-            "page": 0,
-            "limit": 0
-        },
-        "filters": {
-            "type": "BOTH",
-            "valueFilters": [
-                {
-                    "key": "isActive",
-                    "value": true
-                }
-            ],
-            "rangeFilter": []
-        }
-    };
+ 
 
     // After approval
     teamsToDelete = []
@@ -513,7 +496,8 @@ export class StaffDetailComponent {
         this.SettingService.getScopeChangeRequests(reqObj).subscribe(res => {
             if (res && res.result && res.result.data && res.result.data[0]) {
 
-                this.scopeChangeRequestDetail = res.result.data[0]
+                this.scopeChangeRequestDetail = res.result.data[0];
+               
                 this.getStaffDetail(this.scopeChangeRequestDetail.user[0]);
                 this.setupUIForScopeChangeRequest()
             }
@@ -620,7 +604,40 @@ export class StaffDetailComponent {
             "contractFile": staffDet.coachCotract,
             "isActive": staffDet.isActive
         };
-
+        this.staffSeason = staffDet.currentSeason;
+        this.filterForAddingEvents = {
+            "searchKey": "",
+            "sort": [
+                ""
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 0
+            },
+            "filters": {
+                "type": "BOTH",
+                "valueFilters": [
+                    {
+                        "key": "isActive",
+                        "value": true
+                    },
+                    {
+                        "key": "season",
+                        "value": this.staffSeason
+                    }
+    
+                ],
+                "rangeFilter": []
+            }
+        };
+        // if(this.staffSeason){
+        //     this.filterForAddingEvents.filters.valueFilters.push({
+        //         "key": "season",
+        //         "value": this.staffSeason
+        //     })
+            
+        // }
+        
         console.log("===========================")
         console.log(staffDet)
         console.log(this.staffDetail)

@@ -626,7 +626,7 @@
                                 </newfamily2>
                             </span>
                             <newTeam [dob]="athleteDetail.dob" [forAthletes]="true"
-                                *ngIf="tabListArr[selectedTabIndx] == 'Teams'" [alreadySelectedTeam]="rows"
+                                *ngIf="tabListArr[selectedTabIndx] == 'Teams'" [alreadySelectedTeam]="rows" [atheleteSeason] ="atheleteSeason"
                                 (emitfun)="addNewTeam($event, res)">
                                 <button class="addBtn pull-right mtb13">+ New Team</button>
                             </newTeam>
