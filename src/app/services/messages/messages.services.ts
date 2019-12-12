@@ -33,6 +33,7 @@ export const MESSAGES = {
         "ERR29": "From time and To time should be differe",
         "ERR30": "Maximum age must be less than minimum age",
         "ERR31": "Minimum age must be less than maximum age",
+        "ERR32": "age must be valid",
         "STARTTIME": "Please choose a time that is in the future ",
         "STARTMTS": "Please choose a time that is in the future ",
         "ENTTIME": "End Time Hour Should be Greater than Start time Hour",

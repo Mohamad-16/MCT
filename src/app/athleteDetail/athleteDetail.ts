@@ -137,7 +137,11 @@ export class AthleteDetailComponent {
                 {
                     "key": "isActive",
                     "value": true
-                }
+                },
+                // {
+                //     "key": "currentSeason",
+                //     "value": true
+                // }
             ],
             "rangeFilter": []
         }
