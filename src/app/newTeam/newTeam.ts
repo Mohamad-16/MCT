@@ -1078,22 +1078,32 @@ export class NewTeamComponent {
             this.errorMap.put("teamName", MESSAGES.msg["ERR5"]);
         }
         //age validation
-        if (this.teamdata.maxAthleteAge < this.teamdata.minAthleteAge ) {
-            this.errorMap.put("maxAge", MESSAGES.msg["ERR30"]);
-            this.errorMap.put("minAge", MESSAGES.msg["ERR31"]);
+        if(this.teamdata.isStaffOnly){
+            console.log("into if")
+            this.teamdata.maxAthleteAge = 20;
+            console.log(this.teamdata.maxAthleteAge)
+            this.teamdata.minAthleteAge = 15
+            console.log(this.teamdata.minAthleteAge)
         }
-        if (this.teamdata.maxAthleteAge == 0 && this.teamdata.minAthleteAge == 0) {
-            this.errorMap.put("maxAge", MESSAGES.msg["ERR32"]);
-            this.errorMap.put("minAge", MESSAGES.msg["ERR32"]);
+        else{
+            if (this.teamdata.maxAthleteAge < this.teamdata.minAthleteAge ) {
+                this.errorMap.put("maxAge", MESSAGES.msg["ERR30"]);
+                this.errorMap.put("minAge", MESSAGES.msg["ERR31"]);
+            }
+            if (this.teamdata.maxAthleteAge == 0 && this.teamdata.minAthleteAge == 0) {
+                this.errorMap.put("maxAge", MESSAGES.msg["ERR32"]);
+                this.errorMap.put("minAge", MESSAGES.msg["ERR32"]);
+            }
+            if (this.teamdata.maxAthleteAge == 0 ) {
+                this.errorMap.put("maxAge", MESSAGES.msg["ERR32"]);
+                
+            }
+            if (this.teamdata.minAthleteAge == 0 ) {
+                this.errorMap.put("minAge", MESSAGES.msg["ERR32"]);
+                
+            }
         }
-        if (this.teamdata.maxAthleteAge == 0 ) {
-            this.errorMap.put("maxAge", MESSAGES.msg["ERR32"]);
-            
-        }
-        if (this.teamdata.minAthleteAge == 0 ) {
-            this.errorMap.put("minAge", MESSAGES.msg["ERR32"]);
-            
-        }
+      
         // if (this.teamdata.minAthleteAge > this.teamdata.maxAthleteAge ) {
         //     this.errorMap.put("minAge", MESSAGES.msg["ERR31"]);
         // }
