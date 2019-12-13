@@ -184,7 +184,8 @@ export class TeamComponent {
                 this.seasonData = res['result']['data'];
                 let selectedSeasonId = localStorage.getItem('selectedSeasonId')
                 this.currentSeason = this.seasonData.filter(val => val.isActive == true)
-                if(this.currentSeason[0].isActive){
+                let lcoalSeasonValue = localStorage.getItem('selectedSeasonId')
+                if(!lcoalSeasonValue && this.currentSeason[0].isActive){
                     this.seasonId = this.currentSeason[0]._id
                     this.seasonName = this.currentSeason[0]._id
                     this.filterQuery.filters.valueFilters = [{
@@ -203,6 +204,7 @@ export class TeamComponent {
                     this.seasonId = 'All Season';
                     this.seasonName = 'All Season';
                 }
+                localStorage.setItem('selectedSeasonId',this.seasonId)
             }
             this.getInitialData(this.filterQuery);
         }, err => {
