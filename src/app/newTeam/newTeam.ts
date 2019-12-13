@@ -1188,7 +1188,7 @@ export class NewTeamComponent {
     }
 
     getSeasonsList(): void {
-        const filters = {
+        let filters = {
             "pagination": {
               "page": 0,
               "index": 0,
@@ -1196,15 +1196,19 @@ export class NewTeamComponent {
             },
             "filters": {
               "type": "VALUE",
-              "valueFilters": [{
-                  "key" : "isEnded",
-                  "value" : false
-              }]
+              "valueFilters": []
             },
             "sort": [
               "+startDate"
             ]
           }
+
+        if (!this.param.teamlId) {
+            filters.filters.valueFilters.push({
+                "key" : "isEnded",
+                "value" : false
+            })
+        }
         this.SettingService.getSeasonDatesList(filters).subscribe(res => {
             if (res && res['result'] && res['result']['data']) {
                 this.seasonData = res['result']['data'];

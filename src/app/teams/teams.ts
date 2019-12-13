@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild, Input } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MapService } from '../services/errMapServices/errMapService';
 import { MESSAGES } from "../services/messages/messages.services";
@@ -21,6 +21,9 @@ import 'rxjs/Rx';
 })
 export class TeamComponent {
 
+    seasonData: Array<any> = [];
+    seasonId:any;
+    seasonName: string = "All Season";
     rows = [];
     columnList: any;
     count = 0;
@@ -97,6 +100,18 @@ export class TeamComponent {
                 "valueFilters": []
             }
         };
+        let selectedSeasonId = localStorage.getItem('selectedSeasonId')
+        if(selectedSeasonId != 'All Season'){
+            this.seasonId = selectedSeasonId
+            this.seasonName = selectedSeasonId
+            this.filterQuery.filters.valueFilters = [{
+                'key': 'season',
+                'value': selectedSeasonId
+            }]
+        } else {
+            this.seasonId = 'All Season';
+            this.seasonName = 'All Season';
+        }
         if (this.addLocFilter) {
             if (this.addLocFilter) {
                 if (this.locFilter.value != 'All Club') {
@@ -135,12 +150,56 @@ export class TeamComponent {
         this.route.params.subscribe(params =>
             this.param = params);
         this.getInitialData(this.filterQuery);
+        this.getSeasonsList();
     }
     callSearchFunc(text) {
         this.filterQuery.searchKey = text;
         this.getInitialData(this.filterQuery);
     }
 
+    changeSeason(seasonIdVal){
+
+        localStorage.setItem('selectedSeasonId',seasonIdVal)
+        if(seasonIdVal != 'All Season'){
+            this.seasonId = seasonIdVal
+            this.filterQuery.filters.valueFilters = [{
+                'key': 'season',
+                'value': seasonIdVal
+            }]
+        } else {
+            this.filterQuery.filters.valueFilters = [];
+        }
+        if (this.addLocFilter) {
+            this.filterQuery.filters.valueFilters.push(this.locFilter)
+        }
+        this.getInitialData(this.filterQuery);
+    }
+
+    getSeasonsList(): void {
+        const filters = {
+            "pagination": {
+              "page": 0,
+              "index": 0,
+              "limit": 0
+            },
+            "filters": {
+              "type": "VALUE",
+              "valueFilters": []
+            },
+            "sort": [
+              "+startDate"
+            ]
+          }
+        this.SettingService.getSeasonDatesList(filters).subscribe(res => {
+            if (res && res['result'] && res['result']['data']) {
+                this.seasonData = res['result']['data'];
+            }
+        }, err => {
+            this.loading = false;
+            let showerror = JSON.parse(err._body);
+            this.ErrorshowService.Showerror(showerror);
+        });
+    }
 
     getInitialData(filters) {
         this.loading = true;
@@ -176,6 +235,8 @@ export class TeamComponent {
                         this.onActivate({ page: 1 });
                         this.myTable.onFooterPage({ page: 1 })
                     }, 2000);
+                } else {
+                    this.rows = [];
                 }
             },
             err => {
