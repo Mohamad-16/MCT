@@ -24,6 +24,7 @@ export class TeamComponent {
     seasonData: Array<any> = [];
     seasonId:any;
     seasonName: string = "All Season";
+    currentSeason:any;
     rows = [];
     columnList: any;
     count = 0;
@@ -100,18 +101,7 @@ export class TeamComponent {
                 "valueFilters": []
             }
         };
-        let selectedSeasonId = localStorage.getItem('selectedSeasonId')
-        if(selectedSeasonId != 'All Season'){
-            this.seasonId = selectedSeasonId
-            this.seasonName = selectedSeasonId
-            this.filterQuery.filters.valueFilters = [{
-                'key': 'season',
-                'value': selectedSeasonId
-            }]
-        } else {
-            this.seasonId = 'All Season';
-            this.seasonName = 'All Season';
-        }
+        
         if (this.addLocFilter) {
             if (this.addLocFilter) {
                 if (this.locFilter.value != 'All Club') {
@@ -149,7 +139,6 @@ export class TeamComponent {
         ];
         this.route.params.subscribe(params =>
             this.param = params);
-        this.getInitialData(this.filterQuery);
         this.getSeasonsList();
     }
     callSearchFunc(text) {
@@ -193,7 +182,29 @@ export class TeamComponent {
         this.SettingService.getSeasonDatesList(filters).subscribe(res => {
             if (res && res['result'] && res['result']['data']) {
                 this.seasonData = res['result']['data'];
+                let selectedSeasonId = localStorage.getItem('selectedSeasonId')
+                this.currentSeason = this.seasonData.filter(val => val.isActive == true)
+                if(this.currentSeason[0].isActive){
+                    this.seasonId = this.currentSeason[0]._id
+                    this.seasonName = this.currentSeason[0]._id
+                    this.filterQuery.filters.valueFilters = [{
+                        'key': 'season',
+                        'value': this.currentSeason[0]._id
+                    }]
+                }
+                else if(selectedSeasonId != 'All Season'){
+                    this.seasonId = selectedSeasonId
+                    this.seasonName = selectedSeasonId
+                    this.filterQuery.filters.valueFilters = [{
+                        'key': 'season',
+                        'value': selectedSeasonId
+                    }]
+                } else {
+                    this.seasonId = 'All Season';
+                    this.seasonName = 'All Season';
+                }
             }
+            this.getInitialData(this.filterQuery);
         }, err => {
             this.loading = false;
             let showerror = JSON.parse(err._body);
