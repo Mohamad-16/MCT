@@ -1650,35 +1650,41 @@ export class AthleteDetailComponent {
     isValidationSuccess(): Boolean {
         let emailRegex = new RegExp(REGEX.email);
         let phoneNumberRegex = new RegExp(REGEX.australianPhoneNumber);
-        if(!this.athleteDetail.firstName || this.athleteDetail.firstName ==""){
+        let pinRegex =new RegExp(REGEX.australianPinCode);
+        if(!this.athleteDetail.firstName.trim() || this.athleteDetail.firstName.trim() ==""){
             this.showErrorMessage("Please enter first name")
             return false
         }
-        else if(!this.athleteDetail.lastName || this.athleteDetail.lastName ==""){
+        else if(!this.athleteDetail.lastName.trim() || this.athleteDetail.lastName.trim() ==""){
             this.showErrorMessage("Please enter last name")
             return false
         }
-        else if(!this.athleteDetail.contact || this.athleteDetail.contact ==""){
+        else if(!this.athleteDetail.contact.trim() || this.athleteDetail.contact.trim() ==""){
             this.showErrorMessage("Please enter contact")
             return false
         }
-        else if (!phoneNumberRegex.test(this.athleteDetail.clubContact)) {
-            this.errorMap.put("clubContact", 'Please enter valid contact number');
+        else if (!phoneNumberRegex.test(this.athleteDetail.contact)) {
+            this.showErrorMessage('Please enter valid contact number');
+            return false
           }
         else if(!this.athleteDetail.gender || this.athleteDetail.gender ==""){
-            this.showErrorMessage("Please choose gender")
+            this.errorMap.put("gender", 'Please fill gender');
             return false
         }
-        else if(!this.athleteDetail.addressLine1 || this.athleteDetail.addressLine1 ==""){
-            this.showErrorMessage("Please enter Address")
+        else if(this.athleteDetail.addressLine1=="" || !this.athleteDetail.addressLine1.trim() || this.athleteDetail.addressLine1.trim() ==""){
+            this.showErrorMessage('Please fill address');
             return false
         }
-        else if(!this.athleteDetail.subUrbn || this.athleteDetail.subUrbn ==""){
-            this.showErrorMessage("Please enter suburbn")
+        else if(!this.athleteDetail.subUrbn.trim() || this.athleteDetail.subUrbn.trim() ==""){
+            this.showErrorMessage('Please fill suburb');
             return false
         }
-        else if(!this.athleteDetail.postalCode || this.athleteDetail.postalCode ==""){
-            this.showErrorMessage("Please enter postal code")
+        else if(!this.athleteDetail.postalCode.trim() || this.athleteDetail.postalCode.trim() ==""){
+            this.showErrorMessage('Please fill  postalCode');
+            return false
+        }
+        else if(!pinRegex.test(this.athleteDetail.postalCode)){
+            this.showErrorMessage('Please fill valid postalCode');
             return false
         }
         else if(!_.isBoolean(this.athleteDetail.filledAASCFParticipantWaiverForm)){
@@ -1724,7 +1730,7 @@ export class AthleteDetailComponent {
                 addressLine1: this.athleteDetail.addressLine1,
                 addressLine2: this.athleteDetail.addressLine2,
                 subUrbn: this.athleteDetail.subUrbn,
-                postalCode: this.athleteDetail.postalCode
+                postalCode: this.athleteDetail.postalCode,
             },
             illness: this.athleteDetail.illness ? { illness: this.athleteDetail.illness, pics: this.athleteDetail.allergyPics } : null,
             injuries: this.athleteDetail.injuries,
