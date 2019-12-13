@@ -826,6 +826,7 @@ export class StaffDetailComponent {
     isValidationSuccess(): Boolean {
         let emailRegex = new RegExp(REGEX.email);
         let phoneNumberRegex = new RegExp(REGEX.australianPhoneNumber);
+        let pinRegex =new RegExp(REGEX.pincodeRegex);
         if(!this.staffDetail.firstName || this.staffDetail.firstName ==""){
             this.showErrorMessage("Please enter first name")
             return false
@@ -838,8 +839,9 @@ export class StaffDetailComponent {
             this.showErrorMessage("Please enter contact")
             return false
         }
-        else if (!phoneNumberRegex.test(this.staffDetail.clubContact)) {
-            this.errorMap.put("clubContact", 'Please enter valid contact number');
+        else if (!phoneNumberRegex.test(this.staffDetail.contact)) {
+            this.showErrorMessage('Please enter valid contact number');
+            return false
           }
         else if(!this.staffDetail.gender || this.staffDetail.gender ==""){
             this.showErrorMessage("Please choose gender")
@@ -855,6 +857,10 @@ export class StaffDetailComponent {
         }
         else if(!this.staffDetail.postalCode || this.staffDetail.postalCode ==""){
             this.showErrorMessage("Please enter postal code")
+            return false
+        }
+        else if(!pinRegex.test(this.staffDetail.postalCode)){
+            this.showErrorMessage('Please fill valid postalCode');
             return false
         }
      

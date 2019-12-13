@@ -24,6 +24,7 @@ import { INgxMyDpOptions } from 'ngx-mydatepicker';
 import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'angular2-lightbox';
 import { ConfirmBackModel } from 'app/shared/dialouges/newEventConfirmBack/confirmBackDialogue';
 import { _switch } from 'rxjs/operator/switch';
+import { DISABLED } from '@angular/forms/src/model';
 
 
 @Component({
@@ -85,10 +86,7 @@ export class AthleteDetailComponent {
     fromDate: any;
     toDate: any;
     startingDate: string;
-    myOptions: INgxMyDpOptions = {
-        // other options...
-        dateFormat: 'dd/mm/yyyy',
-    };
+       
     filterForAddingClass = {
         "searchKey": "",
         "sort": [
@@ -1650,7 +1648,7 @@ export class AthleteDetailComponent {
     isValidationSuccess(): Boolean {
         let emailRegex = new RegExp(REGEX.email);
         let phoneNumberRegex = new RegExp(REGEX.australianPhoneNumber);
-        let pinRegex =new RegExp(REGEX.australianPinCode);
+        let pinRegex =new RegExp(REGEX.pincodeRegex);
         if(!this.athleteDetail.firstName.trim() || this.athleteDetail.firstName.trim() ==""){
             this.showErrorMessage("Please enter first name")
             return false
@@ -2328,5 +2326,15 @@ export class AthleteDetailComponent {
         let url = '/allergyReport/athlete/' + this.athleteDetail.allertReportId
         this.router.navigate([url]);
     }
+    today = new Date();
+    myOptions: INgxMyDpOptions = {
+        // other options...
+        dateFormat: 'dd/mm/yyyy',
+        showTodayBtn: false,
+        maxYear:9999,
+        disableDateRanges: [{begin:{year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1},end:{year:9999,month:12,day:31}}],
+    };
+    
+    
 }
 
