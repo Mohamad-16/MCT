@@ -118,34 +118,7 @@ export class AthleteDetailComponent {
         }
     };
 
-    filterForAddingEvents = {
-        "searchKey": "",
-        "sort": [
-            ""
-        ],
-        "pagination": {
-            "page": 0,
-            "limit": 0
-        },
-        "filters": {
-            "type": "BOTH",
-            "valueFilters": [
-                {
-                    "key": "isStaffOnly",
-                    "value": false
-                },
-                {
-                    "key": "isActive",
-                    "value": true
-                },
-                // {
-                //     "key": "currentSeason",
-                //     "value": true
-                // }
-            ],
-            "rangeFilter": []
-        }
-    };
+    
 
     // After approval
     teamsToDelete = []
@@ -153,6 +126,8 @@ export class AthleteDetailComponent {
     classesToDelete = []
     classesToAdd = []
     subTypes: any;
+    atheleteSeason:any;
+    filterForAddingEvents:any;
     @ViewChild("ageChangeConfirm") ageChangeConfirmModel: ConfirmBackModel;
     @ViewChild("saveConfirm") saveConfirmModel: ConfirmBackModel;
 
@@ -689,7 +664,37 @@ export class AthleteDetailComponent {
             "invoice": !_.isUndefined(athleteDetail.invoice) ? athleteDetail.invoice : false,
             "isActive": athleteDetail.isActive
         };
-
+        this.atheleteSeason = athleteDetail.currentSeason;
+        console.log("athleteDetail.season",athleteDetail.currentSeason);
+        
+        this.filterForAddingEvents = {
+            "searchKey": "",
+            "sort": [
+                ""
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 0
+            },
+            "filters": {
+                "type": "BOTH",
+                "valueFilters": [
+                    {
+                        "key": "isStaffOnly",
+                        "value": false
+                    },
+                    {
+                        "key": "isActive",
+                        "value": true
+                    },
+                    {
+                        "key": "season",
+                        "value": this.atheleteSeason
+                    }
+                ],
+                "rangeFilter": []
+            }
+        };
         if (this.athleteDetail.isRegisterd) {
             var filter = {
                 "pagination": {
