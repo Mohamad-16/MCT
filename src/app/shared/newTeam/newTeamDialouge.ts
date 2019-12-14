@@ -33,7 +33,8 @@ export class NewTeamModel {
     @Input() filterByType: boolean;
     @Input() typeId: string;
     @Output() emitfun = new EventEmitter()
-
+    @Input() atheleteSeason:any;
+    @Input() staffSeason:any;
     ngOnInit() {
 
     }
@@ -51,7 +52,9 @@ export class NewTeamModel {
             forAthletes: this.forAthletes ? this.forAthletes : false,
             dob: this.dob,
             filterByType: this.filterByType,
-            typeId: this.typeId
+            typeId: this.typeId,
+            atheleteSeason:this.atheleteSeason,
+            staffSeason:this.staffSeason,
         }
         this.dialogRef = this.dialog.open(NewTeamModelDialoueComponet, this.config);
 
@@ -86,6 +89,9 @@ export class NewTeamModelDialoueComponet {
     @Input() filterByType: boolean = false;
     @Input() typeId: string;
     selectedLocation: any;
+    atheleteSeason:any;
+    staffSeason:any;
+    filter:any;
     addLocFilter: any = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
     locFilter: any = {
         "key": "location._id",
@@ -105,6 +111,8 @@ export class NewTeamModelDialoueComponet {
         this.typeId = parentData.typeId;
         this.dob = parentData.dob;
         this.forAthletes = parentData.forAthletes;
+        this.atheleteSeason = parentData.atheleteSeason;
+        this.staffSeason = parentData.staffSeason;
         if (this.selectedLocation) {
             this.addLocFilter = false
         }
@@ -116,7 +124,7 @@ export class NewTeamModelDialoueComponet {
 
     ngOnInit() {
         this.teamLoader = true;
-        let filter = {
+        this.filter = {
             "searchKey": "",
             "sort": [
                 ""
@@ -130,23 +138,34 @@ export class NewTeamModelDialoueComponet {
                 "valueFilters": []
             }
         };
-
+        if(this.atheleteSeason){
+            this.filter.filters.valueFilters.push({
+                "key": "season",
+                "value":  this.atheleteSeason
+            })
+        }
+        if(this.staffSeason){
+            this.filter.filters.valueFilters.push({
+                "key": "season",
+                "value":  this.staffSeason
+            })
+        }
         if (this.filterByType) {
-            filter.filters.valueFilters.push({
+            this.filter.filters.valueFilters.push({
                 key: "typeId._id",
                 value: this.typeId
             })
         }
         if (this.forAthletes) {
-            filter.filters.valueFilters.push({
+            this.filter.filters.valueFilters.push({
                 key: "isStaffOnly",
                 value: false
             })
         }
         if (this.addLocFilter) {
-            filter.filters.valueFilters.push(this.locFilter)
+            this.filter.filters.valueFilters.push(this.locFilter)
         }
-        this.TeamService.getTeamList(filter).subscribe(
+        this.TeamService.getTeamList(this.filter).subscribe(
             data => {
                 this.teamListArr = data.result.data;
 
