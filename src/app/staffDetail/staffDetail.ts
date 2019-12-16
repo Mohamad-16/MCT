@@ -103,6 +103,8 @@ export class StaffDetailComponent {
     pdfUrl;
     pdfView: Boolean = false;
     @ViewChild('myTable') table: any;
+    staffSeason: any;
+    filterForAddingEvents = {};
     filterForAddingClass = {
         "searchKey": "",
         "sort": [
@@ -128,26 +130,7 @@ export class StaffDetailComponent {
         }
     };
 
-    filterForAddingEvents = {
-        "searchKey": "",
-        "sort": [
-            ""
-        ],
-        "pagination": {
-            "page": 0,
-            "limit": 0
-        },
-        "filters": {
-            "type": "BOTH",
-            "valueFilters": [
-                {
-                    "key": "isActive",
-                    "value": true
-                }
-            ],
-            "rangeFilter": []
-        }
-    };
+
 
     // After approval
     teamsToDelete = []
@@ -453,7 +436,7 @@ export class StaffDetailComponent {
     getInitialData() {
         if (this.param.requestId) {
             this.getScopeChangeRequestData(this.param.requestId)
-        } else if (this.param.preApprovalReqId){
+        } else if (this.param.preApprovalReqId) {
             this.getPreApprovalReqData(this.param.preApprovalReqId);
         } else {
             this.getStaffData(this.param.athleteId);
@@ -558,7 +541,8 @@ export class StaffDetailComponent {
         this.SettingService.getScopeChangeRequests(reqObj).subscribe(res => {
             if (res && res.result && res.result.data && res.result.data[0]) {
 
-                this.scopeChangeRequestDetail = res.result.data[0]
+                this.scopeChangeRequestDetail = res.result.data[0];
+
                 this.getStaffDetail(this.scopeChangeRequestDetail.user[0]);
                 this.setupUIForScopeChangeRequest()
             }
@@ -665,6 +649,39 @@ export class StaffDetailComponent {
             "contractFile": staffDet.coachCotract,
             "isActive": staffDet.isActive
         };
+        this.staffSeason = staffDet.currentSeason;
+        this.filterForAddingEvents = {
+            "searchKey": "",
+            "sort": [
+                ""
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 0
+            },
+            "filters": {
+                "type": "BOTH",
+                "valueFilters": [
+                    {
+                        "key": "isActive",
+                        "value": true
+                    },
+                    {
+                        "key": "season",
+                        "value": this.staffSeason
+                    }
+
+                ],
+                "rangeFilter": []
+            }
+        };
+        // if(this.staffSeason){
+        //     this.filterForAddingEvents.filters.valueFilters.push({
+        //         "key": "season",
+        //         "value": this.staffSeason
+        //     })
+
+        // }
 
         console.log("===========================")
         console.log(staffDet)
@@ -808,19 +825,19 @@ export class StaffDetailComponent {
     }
     async updateBasicInfo() {
         await this.updateProfile()
-        this.ErrorshowService.showRespMesg({statusCode: 200, statusMessage: "Success", result: "Profile updated successfully"}) 
+        this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Success", result: "Profile updated successfully" })
     };
 
     async upadateBasicInfo() {
         await this.updateProfile()
         this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Success", result: "Profile updated successfully" })
         this.getInitialData()
-       
+
     };
     async validateForSave() {
         console.log("Validate Called")
-        if (this.isValidationSuccess()){
-           this.askForSaveConfirmation()
+        if (this.isValidationSuccess()) {
+            this.askForSaveConfirmation()
         }
     }
 
@@ -836,11 +853,11 @@ export class StaffDetailComponent {
             this.showErrorMessage("Please enter first name")
             return false
         }
-        else if(!this.staffDetail.lastName || this.staffDetail.lastName ==""){
+        else if (!this.staffDetail.lastName || this.staffDetail.lastName == "") {
             this.showErrorMessage("Please enter last name")
             return false
         }
-        else if(!this.staffDetail.contact || this.staffDetail.contact ==""){
+        else if (!this.staffDetail.contact || this.staffDetail.contact == "") {
             this.showErrorMessage("Please enter contact")
             return false
         }
@@ -852,15 +869,15 @@ export class StaffDetailComponent {
             this.showErrorMessage("Please choose gender")
             return false
         }
-        else if(!this.staffDetail.addressLine1 || this.staffDetail.addressLine1 ==""){
+        else if (!this.staffDetail.addressLine1 || this.staffDetail.addressLine1 == "") {
             this.showErrorMessage("Please enter address")
             return false
         }
-        else if(!this.staffDetail.subUrbn || this.staffDetail.subUrbn ==""){
+        else if (!this.staffDetail.subUrbn || this.staffDetail.subUrbn == "") {
             this.showErrorMessage("Please enter suburbn")
             return false
         }
-        else if(!this.staffDetail.postalCode || this.staffDetail.postalCode ==""){
+        else if (!this.staffDetail.postalCode || this.staffDetail.postalCode == "") {
             this.showErrorMessage("Please enter postal code")
             return false
         }
@@ -1657,7 +1674,7 @@ export class StaffDetailComponent {
             if ((previousAge < 18 && currentAge >= 18) || (previousAge >= 18 && currentAge < 18)) {
                 this.dte_dob = { jsdate: new Date(this.staffDetail.dob) };
             }
-            this.staffDetail.age = moment().diff(moment(this.dte_dob.jsdate).format('YYYY-MM-DD'), 'years');
+            this.staffDetail.age = moment().startOf('day').diff(moment(this.dte_dob.jsdate).format('YYYY-MM-DD'), 'years');
         }, 500)
         console.log("Age : " + this.staffDetail.age)
 

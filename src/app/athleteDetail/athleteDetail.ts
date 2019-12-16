@@ -116,34 +116,7 @@ export class AthleteDetailComponent {
         }
     };
 
-    filterForAddingEvents = {
-        "searchKey": "",
-        "sort": [
-            ""
-        ],
-        "pagination": {
-            "page": 0,
-            "limit": 0
-        },
-        "filters": {
-            "type": "BOTH",
-            "valueFilters": [
-                {
-                    "key": "isStaffOnly",
-                    "value": false
-                },
-                {
-                    "key": "isActive",
-                    "value": true
-                },
-                // {
-                //     "key": "currentSeason",
-                //     "value": true
-                // }
-            ],
-            "rangeFilter": []
-        }
-    };
+
 
     // After approval
     teamsToDelete = []
@@ -151,6 +124,8 @@ export class AthleteDetailComponent {
     classesToDelete = []
     classesToAdd = []
     subTypes: any;
+    atheleteSeason: any;
+    filterForAddingEvents: any;
     @ViewChild("ageChangeConfirm") ageChangeConfirmModel: ConfirmBackModel;
     @ViewChild("saveConfirm") saveConfirmModel: ConfirmBackModel;
 
@@ -503,7 +478,7 @@ export class AthleteDetailComponent {
             }
         )
     }
-    
+
     //failure message
     showErrorMessage(message: string) {
         this.ErrorshowService.showRespMesg({ statusMessage: message })
@@ -520,7 +495,7 @@ export class AthleteDetailComponent {
     getInitialData() {
         if (this.param.requestId) {
             this.getScopeChangeRequestData(this.param.requestId)
-        } else if (this.param.preApprovalReqId){
+        } else if (this.param.preApprovalReqId) {
             this.getPreApprovalReqData(this.param.preApprovalReqId);
         } else {
             this.getAthletData(this.param.athleteId);
@@ -687,7 +662,37 @@ export class AthleteDetailComponent {
             "invoice": !_.isUndefined(athleteDetail.invoice) ? athleteDetail.invoice : false,
             "isActive": athleteDetail.isActive
         };
+        this.atheleteSeason = athleteDetail.currentSeason;
+        console.log("athleteDetail.season", athleteDetail.currentSeason);
 
+        this.filterForAddingEvents = {
+            "searchKey": "",
+            "sort": [
+                ""
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 0
+            },
+            "filters": {
+                "type": "BOTH",
+                "valueFilters": [
+                    {
+                        "key": "isStaffOnly",
+                        "value": false
+                    },
+                    {
+                        "key": "isActive",
+                        "value": true
+                    },
+                    {
+                        "key": "season",
+                        "value": this.atheleteSeason
+                    }
+                ],
+                "rangeFilter": []
+            }
+        };
         if (this.athleteDetail.isRegisterd) {
             var filter = {
                 "pagination": {
@@ -797,7 +802,7 @@ export class AthleteDetailComponent {
         this.selectedFilter = "false"
         this.selectedFilter2 = "false"
         this.getColumnList();
-        if ((!this.athleteDetail.isRegisterd || this.param.preApprovalReqId) && (this.selectedTabIndx == 2  || this.selectedTabIndx == 4)) {
+        if ((!this.athleteDetail.isRegisterd || this.param.preApprovalReqId) && (this.selectedTabIndx == 2 || this.selectedTabIndx == 4)) {
             this.columnList = [
                 {
                     label: '#',
@@ -1526,7 +1531,7 @@ export class AthleteDetailComponent {
             if (checkViolation && (previousAge < 18 && currentAge >= 18) || (previousAge >= 18 && currentAge < 18)) {
                 this.dte_dob = { jsdate: new Date(this.athleteDetail.dob) };
             }
-            this.athleteDetail.age = moment().diff(moment(this.dte_dob.jsdate).format('YYYY-MM-DD'), 'years');
+            this.athleteDetail.age = moment().startOf('day').diff(moment(this.dte_dob.jsdate).format('YYYY-MM-DD'), 'years');
 
             if (checkViolation && this.hasAgeViolatingTeams().yes) {
                 this.ageChangeConfirmModel.additionalInfo = ["If you change the athlete's age, they may be removed from some teams. "]
@@ -1631,8 +1636,8 @@ export class AthleteDetailComponent {
             await Promise.all(promises);
             this.listLoader = false
         }
-        if (this.isValidationSuccess()){
-           this.askForSaveConfirmation()
+        if (this.isValidationSuccess()) {
+            this.askForSaveConfirmation()
         }
     }
 
@@ -1642,7 +1647,7 @@ export class AthleteDetailComponent {
 
     async updateBasicInfo() {
         await this.updateProfile()
-        this.ErrorshowService.showRespMesg({statusCode: 200, statusMessage: "Success", result: "Profile updated successfully"}) 
+        this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Success", result: "Profile updated successfully" })
     };
 
     isValidationSuccess(): Boolean {
@@ -1685,24 +1690,24 @@ export class AthleteDetailComponent {
             this.showErrorMessage('Please fill valid postalCode');
             return false
         }
-        else if(!_.isBoolean(this.athleteDetail.filledAASCFParticipantWaiverForm)){
+        else if (!_.isBoolean(this.athleteDetail.filledAASCFParticipantWaiverForm)) {
             this.showErrorMessage("Please choose AASCF Waiver")
             return false
         }
-        else if(!_.isBoolean(this.athleteDetail.filledAthleteMembershipForm)){
+        else if (!_.isBoolean(this.athleteDetail.filledAthleteMembershipForm)) {
             this.showErrorMessage("Please choose AASCF Membership")
             return false
         }
-        else if(!_.isBoolean(this.athleteDetail.invoice)){
+        else if (!_.isBoolean(this.athleteDetail.invoice)) {
             this.showErrorMessage("Please choose Invoice")
             return false
         }
-        else if(!_.isBoolean(this.athleteDetail.payment)){
+        else if (!_.isBoolean(this.athleteDetail.payment)) {
             this.showErrorMessage("Please choose Payment")
             return false
         }
-        
-        
+
+
         return true
     }
 

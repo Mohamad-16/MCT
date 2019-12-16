@@ -68,8 +68,8 @@ export class Event_newComponent {
     setDocument = false;
     docFile: any;
     coverImage: any;
-    docTypes: any = ['pdf', 'PDF', 'jpg', 'gif', 'bmp', 'png', 'jpeg','tiff'];
-    coverImgTypes: any = ["jpg", "gif", "bmp", "png", "jpeg","tiff"];
+    docTypes: any = ['pdf', 'PDF', 'jpg', 'gif', 'bmp', 'png', 'jpeg', 'tiff'];
+    coverImgTypes: any = ["jpg", "gif", "bmp", "png", "jpeg", "tiff"];
     fileSizes: any = [20, 400];
     fileSizes2: any = [20, 400];
     myaccord_status: any;
@@ -191,7 +191,7 @@ export class Event_newComponent {
                 });
 
                 if (this.param) {
-                    console.log("parameter"+this.param);
+                    console.log("parameter" + this.param);
 
                     this.logAmplitudeEvent('ADMIN_EVENT_UPDATE');
                     this.getEventDetails()
@@ -355,10 +355,10 @@ export class Event_newComponent {
                 () => {
                     console.log('Position is not available');
                 },
-                {
-                    enableHighAccuracy: true,
-                    timeout: 10000
-                };
+            {
+                enableHighAccuracy: true,
+                timeout: 10000
+            };
         });
     }
 
@@ -937,7 +937,7 @@ export class Event_newComponent {
         this.errorMap = new MapService()
 
         var targetElement: any
-console.log(this.eventData);
+        console.log(this.eventData);
 
         if (!this.eventData.title || this.eventData.title == "") {
             this.errorMap.put("titleError", "Please enter the event title.")
@@ -1279,8 +1279,8 @@ console.log(this.eventData);
                 for (const doc of this.eventData.documents) {
                     var documentKey = await this.uploadFile(doc.docFile)
                     var document = {
-                        id : documentKey,
-                        fileName : doc.fileName
+                        id: documentKey,
+                        fileName: doc.fileName
                     }
                     reqObj['documentAttachedIds'].push(document);
                 }
@@ -1658,11 +1658,11 @@ console.log(this.eventData);
     numberOnly(event): boolean {
         const charCode = (event.which) ? event.which : event.keyCode;
         if (charCode > 31 && (charCode < 48 || charCode > 57)) {
-          return false;
+            return false;
         }
         return true;
-    
-      }
+
+    }
     onTypeValue(value, type?: any): void {
         if (type == 'type') {
             let findObj = _.findWhere(this.subTypes, { id: value });
@@ -1728,15 +1728,15 @@ console.log(this.eventData);
         let object = _.findWhere(this.subTypes, { id: value });
         this.subTypesValue = object['subCategories'];
     }
-    onTypeSeason(value, data?: any): void{
-         let selectedSeason = this.seasonData.find(data => data._id==this.eventData.season);
+    onSelectSeason(seasonId): void {
+        let selectedSeason = this.seasonData.find(data => data._id == this.eventData.season);
         // console.log("selectedSeason>>>>>>>>",selectedSeason)
-        console.log("selectedSeason.startDate",selectedSeason.startDate)
-        if(selectedSeason.startDate != ""){
+        console.log("selectedSeason.startDate", selectedSeason.startDate)
+        if (selectedSeason.startDate != "") {
             console.log("in to if")
             this.isParticipantDisplayed = true
         }
-        else{
+        else {
             console.log("in to else")
             this.isParticipantDisplayed = false
         }
@@ -1756,7 +1756,7 @@ console.log(this.eventData);
     coverImg1(img): void {
         // console.log(img)
         if (img == "img") {
-            this.coverImgTypes = ["jpg", "gif", "bmp", "png", "jpeg","tiff"];
+            this.coverImgTypes = ["jpg", "gif", "bmp", "png", "jpeg", "tiff"];
         } else {
             this.coverImgTypes = ["pdf", "PDF"];
         }
@@ -1829,7 +1829,7 @@ console.log(this.eventData);
 
     openEventCancelModel() {
 
-        if(!this.eventData.publishFlag) {
+        if (!this.eventData.publishFlag) {
             this.eventDeleteConfirmModel.valueShowData = 8
             this.eventDeleteConfirmModel.openExportModel()
         }
@@ -1837,7 +1837,7 @@ console.log(this.eventData);
             this.eventCancelModel.openExportModel()
         }
 
-        
+
     }
 
     checkAddToCasualClass() {
@@ -1854,15 +1854,15 @@ console.log(this.eventData);
 
     //Event dates should be selected between season dates
     validateEventDatesWithSeason() {
-        let selectedSeason = this.seasonData.find(data => data._id==this.eventData.season);
-        if (selectedSeason && Array.isArray(this.eventData.dateInfo.dates) && this.eventData.dateInfo.dates.length>0) {
-            for(const date of this.eventData.dateInfo.dates) {
-                
+        let selectedSeason = this.seasonData.find(data => data._id == this.eventData.season);
+        if (selectedSeason && Array.isArray(this.eventData.dateInfo.dates) && this.eventData.dateInfo.dates.length > 0) {
+            for (const date of this.eventData.dateInfo.dates) {
+
                 if (date && date.from && date.to) {
-                    if (!moment(date.from).set({hour: 0, minutes: 0, seconds: 0})
-                    .isSameOrAfter(moment(selectedSeason.startDate).startOf('day')) || 
-                    !moment(date.to).set({hour: 23, minutes: 59, seconds: 59})
-                    .isSameOrBefore(moment(selectedSeason.endDate).endOf('day'))) {
+                    if (!moment(date.from).set({ hour: 0, minutes: 0, seconds: 0 })
+                        .isSameOrAfter(moment(selectedSeason.startDate).startOf('day')) ||
+                        !moment(date.to).set({ hour: 23, minutes: 59, seconds: 59 })
+                            .isSameOrBefore(moment(selectedSeason.endDate).endOf('day'))) {
                         return true
                     }
                 }
@@ -1871,23 +1871,36 @@ console.log(this.eventData);
     }
 
     getSeasonsList(): void {
-        const filters = {
+
+        let filters = {
             "pagination": {
-              "page": 0,
-              "index": 0,
-              "limit": 0
+                "page": 0,
+                "index": 0,
+                "limit": 0
             },
             "filters": {
-              "type": "VALUE",
-              "valueFilters": []
+                "type": "VALUE",
+                "valueFilters": []
             },
             "sort": [
-              "+startDate"
+                "+startDate"
             ]
-          }
+        }
+
+        if (!this.param) {
+            filters.filters.valueFilters.push({
+                "key": "isEnded",
+                "value": false
+            })
+        }
         this.SettingService.getSeasonDatesList(filters).subscribe(res => {
             if (res && res['result'] && res['result']['data']) {
                 this.seasonData = res['result']['data'];
+
+                if (!this.param && this.seasonData.length > 0) {
+                    this.eventData.season = this.seasonData[0]._id
+                    this.onSelectSeason(this.seasonData[0]._id);
+                }
             }
         }, err => {
 
