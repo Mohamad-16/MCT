@@ -11,7 +11,7 @@ export const MESSAGES = {
         "ERR7": "Number is not valid.",
         "ERR8": "Invalid credentials.",
         "ERR9": "Location is mandatory.",
-        "UPDATELOCATION": "Please Create a Location in settings to create a team",
+        "UpdateLocation": "Please Create a Location in settings to create a team",
         "ERR10": "Need at least one file.",
         "ERR11": "Not a valid number.",
         "ERR12": "* Athlete limit exceded, Please remove from athlete list or increase the maximum athlete limit.",
