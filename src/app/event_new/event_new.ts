@@ -17,6 +17,7 @@ import { CalenderService } from '../services/calenderService';
 import { ErrorshowService } from '../services/error_show.service';
 import { ToastsManager } from 'ng2-toastr';
 import { environment } from '../../environments/environment';
+import { INgxMyDpOptions } from 'ngx-mydatepicker';
 import { AmazingTimePickerService } from 'amazing-time-picker';
 import { Observable } from 'rxjs/Observable';
 import { } from "googlemaps";
@@ -117,6 +118,15 @@ export class Event_newComponent {
     selectedTypeIsClass: boolean;
     selectedTypeIsTeam: boolean;
     seasonData: Array<any> = [];
+
+    today =new Date()
+    myOptions: INgxMyDpOptions = {
+        // other options...
+        dateFormat: 'dd-mm-yyyy',
+        showTodayBtn: false,
+        maxYear:9999,
+        disableDateRanges: [{begin:{year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1},end:{year:9999,month:12,day:31}}],
+    };
     constructor(
         public toastr: ToastsManager,
         public ErrorshowService: ErrorshowService,

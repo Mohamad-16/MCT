@@ -91,10 +91,15 @@ export class StaffDetailComponent {
     tumblingLevels: { level: string; value: string; active: boolean; }[];
     WCCExpDate: any;
     FirstAidExpDate: any;
+    today =new Date()
     myOptions: INgxMyDpOptions = {
         // other options...
         dateFormat: 'dd/mm/yyyy',
+        showTodayBtn: false,
+        maxYear:9999,
+        disableDateRanges: [{begin:{year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1},end:{year:9999,month:12,day:31}}],
     };
+
     pdfUrl;
     pdfView: Boolean = false;
     @ViewChild('myTable') table: any;
