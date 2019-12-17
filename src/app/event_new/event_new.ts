@@ -103,7 +103,8 @@ export class Event_newComponent {
     futureActiveDates: any = []
     eventDate: any;
     APIEventData: any;
-    floorsOccupied = []
+    floorsOccupied = [];
+    
     @ViewChild(NewTeamModel) newTeamModel: NewTeamModel;
     @ViewChild(NewlocationModel) newLocationModel: NewlocationModel;
     @ViewChild(AddAthleteModel) newAthleteModel: AddAthleteModel;
@@ -113,10 +114,12 @@ export class Event_newComponent {
     @ViewChild("EventSaveAsDraft") eventSaveAsDraftConfirmModel: ConfirmBackModel;
     @ViewChild("EventUpdate") eventUpdateConfirmModel: ConfirmBackModel;
     @ViewChild("EventDelete") eventDeleteConfirmModel: ConfirmBackModel;
+    
     EventDelete
     selectedTypeIsClass: boolean;
     selectedTypeIsTeam: boolean;
     seasonData: Array<any> = [];
+    
     constructor(
         public toastr: ToastsManager,
         public ErrorshowService: ErrorshowService,
@@ -737,6 +740,9 @@ export class Event_newComponent {
     }
     accord_addStaff(e) {    
         e.stopPropagation();
+        if(this.eventData.season){
+            this.newCoachModel.eventSeason = this.eventData.season
+        }
         this.newCoachModel.openExportModel()
     }
 
