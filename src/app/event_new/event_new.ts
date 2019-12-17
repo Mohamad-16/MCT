@@ -104,7 +104,8 @@ export class Event_newComponent {
     futureActiveDates: any = []
     eventDate: any;
     APIEventData: any;
-    floorsOccupied = []
+    floorsOccupied = [];
+    
     @ViewChild(NewTeamModel) newTeamModel: NewTeamModel;
     @ViewChild(NewlocationModel) newLocationModel: NewlocationModel;
     @ViewChild(AddAthleteModel) newAthleteModel: AddAthleteModel;
@@ -114,6 +115,7 @@ export class Event_newComponent {
     @ViewChild("EventSaveAsDraft") eventSaveAsDraftConfirmModel: ConfirmBackModel;
     @ViewChild("EventUpdate") eventUpdateConfirmModel: ConfirmBackModel;
     @ViewChild("EventDelete") eventDeleteConfirmModel: ConfirmBackModel;
+    
     EventDelete
     selectedTypeIsClass: boolean;
     selectedTypeIsTeam: boolean;
@@ -728,6 +730,10 @@ export class Event_newComponent {
         if (this.newTeamModel.filterByType) {
             this.newTeamModel.typeId = this.eventData.subType;
         }
+        if(this.eventData.season){
+            this.newTeamModel.eventSeason = this.eventData.season
+        }
+      
         this.newTeamModel.openExportModel();
     }
     accord_addLocation(e) {
@@ -736,10 +742,16 @@ export class Event_newComponent {
     }
     accord_addAthlete(e) {
         e.stopPropagation();
+        if(this.eventData.season){
+            this.newAthleteModel.eventSeason = this.eventData.season
+        }
         this.newAthleteModel.openExportModel()
     }
-    accord_addStaff(e) {
+    accord_addStaff(e) {    
         e.stopPropagation();
+        if(this.eventData.season){
+            this.newCoachModel.eventSeason = this.eventData.season
+        }
         this.newCoachModel.openExportModel()
     }
 
