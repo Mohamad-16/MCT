@@ -8,15 +8,9 @@ export const environment = {
   apiHost: 'https://api.qa.mycheertribe.com.au/',
   //apiHost: "http://192.168.11.179:3000/",
   cdnHost: '',
-  chatHost: 'https://api.mycheertribe.com.au:7443/http-bind/',
+  chatHost: 'https://schat.mycheertribe.com.au:7443/http-bind/',
   chatUserDomain: 'mct.com',
   chatGroupDomain: 'testroom.mct.com',
-
-  // apiHost: 'https://sapi.mycheertribe.com.au/',
-  // cdnHost: '',
-  // chatHost: 'https://schat.mycheertribe.com.au:7443/http-bind/',
-  // chatUserDomain: 'mct.com',
-  // chatGroupDomain: 'testroom.mct.com',
 
   firebase: {
     apiKey: "AIzaSyBXapTvoHnYO030UY5P5qQUqh2xJmjGinY",

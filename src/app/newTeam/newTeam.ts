@@ -1,4 +1,4 @@
-import { Component, ChangeDetectorRef, ViewChild, ElementRef } from '@angular/core';
+import { Component, ChangeDetectorRef, ViewChild, ElementRef, Input } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MdSnackBar } from '@angular/material';
 import { MapService } from '../services/errMapServices/errMapService';
@@ -67,11 +67,11 @@ export class NewTeamComponent {
     teamTypeIdBackup: any;
     confirmedTeamTypeChange: boolean = false;
     seasonData: Array<any> = []
-    minValue:number
-    maxValue:number;
-    filterForAddingEvents:any;
-
-    
+    minValue: number
+    maxValue: number;
+    filterForAddingEvents: any;
+    @Input() atheleteSeason: any;
+    // @Input() staffSeason:any;
 
     constructor(private CalenderService: CalenderService, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private TeamService: TeamService, public toastr: ToastsManager, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private location: Location) {
 
@@ -90,15 +90,15 @@ export class NewTeamComponent {
             maxAthelte: '',
             maxCoach: '',
             minAthleteAge: 0,
-            maxAthleteAge:0,
+            maxAthleteAge: 0,
             isStaffOnly: false,
             typeId: '',
             season: ''
         };
         this.minValue = this.teamdata.minAthleteAge;
         this.maxValue = this.teamdata.maxAthleteAge;
-        console.log("Team id ",this.param.teamlId);
-        
+        console.log("Team id ", this.param.teamlId);
+
         if (this.param.teamlId) {
             this.getTeamDetail(this.param.teamlId);
         }
@@ -411,7 +411,7 @@ export class NewTeamComponent {
                 this.teamdata.season = data.result.season;
 
                 this.filterForAddingEvents = {
-            
+
                     "pagination": {
                         "page": 0,
                         "limit": 0
@@ -429,12 +429,25 @@ export class NewTeamComponent {
                             },
                             {
                                 "key": "season",
-                                "value":  this.teamdata.season
-                            }
+                                "value": this.teamdata.season
+                            },
+
                         ],
                         "rangeFilter": []
                     }
                 };
+                if (this.atheleteSeason) {
+                    this.filterForAddingEvents.filters.valueFilters.push({
+                        "key": "season",
+                        "value": this.atheleteSeason
+                    })
+                }
+                // if(this.staffSeason){
+                //     this.filterForAddingEvents.filters.valueFilters.push({
+                //         "key": "season",
+                //         "value":  this.staffSeason
+                //     })
+                // }
                 if (!_.isEmpty(data.result.typeId)) {
                     this.teamdata.typeId = data.result.typeId[0]._id
                     this.teamTypeIdBackup = this.teamdata.typeId
@@ -1067,7 +1080,7 @@ export class NewTeamComponent {
         }
     }
 
-    validation_saveTeam(vCode) {        
+    validation_saveTeam(vCode) {
         this.errorMap = new MapService();
         var regexp_empty = new RegExp(REGEX.replaceEmpty);
         var regexp_number = new RegExp(REGEX.number);
@@ -1078,34 +1091,34 @@ export class NewTeamComponent {
             this.errorMap.put("teamName", MESSAGES.msg["ERR5"]);
         }
         //age validation
-        if(this.teamdata.isStaffOnly){
+        if (this.teamdata.isStaffOnly) {
             console.log("into if")
             this.teamdata.maxAthleteAge = 2;
             this.teamdata.minAthleteAge = 1
-         }
-        else{
-            if (this.teamdata.maxAthleteAge < this.teamdata.minAthleteAge ) {
+        }
+        else {
+            if (+this.teamdata.maxAthleteAge < +this.teamdata.minAthleteAge) {
                 this.errorMap.put("maxAge", MESSAGES.msg["ERR30"]);
                 this.errorMap.put("minAge", MESSAGES.msg["ERR31"]);
             }
-            if (this.teamdata.maxAthleteAge == 0 && this.teamdata.minAthleteAge == 0) {
+            if (+this.teamdata.maxAthleteAge === 0 && +this.teamdata.minAthleteAge === 0) {
                 this.errorMap.put("maxAge", MESSAGES.msg["ERR32"]);
                 this.errorMap.put("minAge", MESSAGES.msg["ERR32"]);
             }
-            if (this.teamdata.maxAthleteAge == 0 ) {
+            if (+this.teamdata.maxAthleteAge === 0) {
                 this.errorMap.put("maxAge", MESSAGES.msg["ERR32"]);
-                
+
             }
-            if (this.teamdata.minAthleteAge == 0 ) {
+            if (+this.teamdata.minAthleteAge === 0) {
                 this.errorMap.put("minAge", MESSAGES.msg["ERR32"]);
-                
+
             }
         }
-      
+
         // if (this.teamdata.minAthleteAge > this.teamdata.maxAthleteAge ) {
         //     this.errorMap.put("minAge", MESSAGES.msg["ERR31"]);
         // }
-      
+
         //--
         if (!this.teamdata.location || this.teamdata.location == '') {
             this.errorMap.put("teamLocation", MESSAGES.msg["ERR9"]);
@@ -1134,7 +1147,7 @@ export class NewTeamComponent {
             this.errorMap.put("maxAge", MESSAGES.msg["teamMaxAgeInvalid"]);
         }
 
-        if (!this.teamdata.season ||  this.teamdata.season=="") {
+        if (!this.teamdata.season || this.teamdata.season == "") {
             this.errorMap.put("teamSeasonReq", MESSAGES.msg["teamSeasonReq"]);
         }
 
@@ -1190,28 +1203,33 @@ export class NewTeamComponent {
     getSeasonsList(): void {
         let filters = {
             "pagination": {
-              "page": 0,
-              "index": 0,
-              "limit": 0
+                "page": 0,
+                "index": 0,
+                "limit": 0
             },
             "filters": {
-              "type": "VALUE",
-              "valueFilters": []
+                "type": "VALUE",
+                "valueFilters": []
             },
             "sort": [
-              "+startDate"
+                "+startDate"
             ]
-          }
+        }
 
         if (!this.param.teamlId) {
             filters.filters.valueFilters.push({
-                "key" : "isEnded",
-                "value" : false
+                "key": "isEnded",
+                "value": false
             })
         }
+
         this.SettingService.getSeasonDatesList(filters).subscribe(res => {
             if (res && res['result'] && res['result']['data']) {
                 this.seasonData = res['result']['data'];
+
+                if (!this.param.teamlId && this.seasonData.length > 0) {
+                    this.teamdata.season = this.seasonData[0]._id
+                }
             }
         }, err => {
 
@@ -1220,10 +1238,10 @@ export class NewTeamComponent {
     numberOnly(event): boolean {
         const charCode = (event.which) ? event.which : event.keyCode;
         if (charCode > 31 && (charCode < 48 || charCode > 57)) {
-          return false;
+            return false;
         }
         return true;
-    
-      }
+
+    }
 
 }
