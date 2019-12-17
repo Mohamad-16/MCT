@@ -91,10 +91,15 @@ export class StaffDetailComponent {
     tumblingLevels: { level: string; value: string; active: boolean; }[];
     WCCExpDate: any;
     FirstAidExpDate: any;
+    today =new Date()
     myOptions: INgxMyDpOptions = {
         // other options...
         dateFormat: 'dd/mm/yyyy',
+        showTodayBtn: false,
+        maxYear:9999,
+        disableDateRanges: [{begin:{year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1},end:{year:9999,month:12,day:31}}],
     };
+
     pdfUrl;
     pdfView: Boolean = false;
     @ViewChild('myTable') table: any;
@@ -843,7 +848,8 @@ export class StaffDetailComponent {
     isValidationSuccess(): Boolean {
         let emailRegex = new RegExp(REGEX.email);
         let phoneNumberRegex = new RegExp(REGEX.australianPhoneNumber);
-        if (!this.staffDetail.firstName || this.staffDetail.firstName == "") {
+        let pinRegex =new RegExp(REGEX.pincodeRegex);
+        if(!this.staffDetail.firstName || this.staffDetail.firstName ==""){
             this.showErrorMessage("Please enter first name")
             return false
         }
@@ -855,10 +861,11 @@ export class StaffDetailComponent {
             this.showErrorMessage("Please enter contact")
             return false
         }
-        else if (!phoneNumberRegex.test(this.staffDetail.clubContact)) {
-            this.errorMap.put("clubContact", 'Please enter valid contact number');
-        }
-        else if (!this.staffDetail.gender || this.staffDetail.gender == "") {
+        else if (!phoneNumberRegex.test(this.staffDetail.contact)) {
+            this.showErrorMessage('Please enter valid contact number');
+            return false
+          }
+        else if(!this.staffDetail.gender || this.staffDetail.gender ==""){
             this.showErrorMessage("Please choose gender")
             return false
         }
@@ -874,9 +881,13 @@ export class StaffDetailComponent {
             this.showErrorMessage("Please enter postal code")
             return false
         }
-
-
-
+        else if(!pinRegex.test(this.staffDetail.postalCode)){
+            this.showErrorMessage('Please fill valid postalCode');
+            return false
+        }
+     
+       
+       
         return true
     }
 
