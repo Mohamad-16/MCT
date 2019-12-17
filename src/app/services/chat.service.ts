@@ -39,7 +39,7 @@ export class ChatService {
 
   // Gets the stored messages of a particular team
   getStoredMessages(team: any): Promise<Message[]> {
-    console.log("Get Chat Messages")
+    // console.log("Get Chat Messages")
     this.currentlyViewingTeam = team;
     return new Promise(async (resolve, reject) => {
       let deletedMessage = await this.getDeletedMessageIds(team._id)
@@ -76,7 +76,7 @@ export class ChatService {
     this.teams = teams;
     if (this.connection === null) {
       this.connection = new Strophe.Connection(CommonService.getChatServerHost(), { keepalive: true });
-      console.log("Chat Service : Establishing connection to Chat Server...");
+      // console.log("Chat Service : Establishing connection to Chat Server...");
       this.connection.connect(CommonService.getUserJid(this.currentUserID), this.currentUserID, (status: Strophe.Status) => {
         this.onStatus(status);
       })
@@ -88,27 +88,27 @@ export class ChatService {
 
   onStatus(status: Strophe.Status) {
     if (status === Strophe.Status.CONNECTED) {
-      console.log('Chat Service : Connected.');
+      // console.log('Chat Service : Connected.');
       this.disconnectedNormally = false;
       this.onConnect();
     }
     else if (status === Strophe.Status.ERROR) {
-      console.log("Chat Service : Error.");
+      // console.log("Chat Service : Error.");
     }
     else if (status === Strophe.Status.CONNECTING) {
-      console.log("Chat Service : Connecting...");
+      // console.log("Chat Service : Connecting...");
     }
     else if (status === Strophe.Status.CONNFAIL) {
-      console.log("Chat Service : Connection failed.");
+      // console.log("Chat Service : Connection failed.");
     }
     else if (status === Strophe.Status.AUTHENTICATING) {
-      console.log("Chat Service : Authenticating...");
+      // console.log("Chat Service : Authenticating...");
     }
     else if (status === Strophe.Status.AUTHFAIL) {
-      console.log("Chat Service : Authentication Failed.");
+      // console.log("Chat Service : Authentication Failed.");
     }
     else if (status === Strophe.Status.DISCONNECTED) {
-      console.log("Chat Service : Disconnected.");
+      // console.log("Chat Service : Disconnected.");
       // Reconnect if not disconnected normally
       if (!this.disconnectedNormally) {
         this.connection.reset();
@@ -117,13 +117,13 @@ export class ChatService {
       }
     }
     else if (status === Strophe.Status.DISCONNECTING) {
-      console.log("Chat Service : Disconnecting...");
+      // console.log("Chat Service : Disconnecting...");
     }
     else if (status === Strophe.Status.ATTACHED) {
-      console.log("Chat Service : Attached...");
+      // console.log("Chat Service : Attached...");
     }
     else {
-      console.log("Chat Service : Something happened while connecting.");
+      // console.log("Chat Service : Something happened while connecting.");
     }
   }
 
@@ -149,8 +149,8 @@ export class ChatService {
     // For Each get the number of seconds since last message received and send presence for joining the team chat rooms
     for (let team of this.teams) {
       var secondsSinceLastMessage = this.getSecondsSinceLastMessage(team);
-      console.log("Seconds Since Last Message " + secondsSinceLastMessage)
-      console.log("Sending Presence for joining room - " + CommonService.getTeamJid(team._id));
+      // console.log("Seconds Since Last Message " + secondsSinceLastMessage)
+      // console.log("Sending Presence for joining room - " + CommonService.getTeamJid(team._id));
       // If there are no stored messages 
       if (secondsSinceLastMessage == -1) {
 
@@ -200,8 +200,8 @@ export class ChatService {
       .filter(message => message.teamJID == CommonService.getTeamJid(team._id))
       .sort((message1, message2) => (moment(message2.date).unix() - moment(message1.date).unix()));
     if (messages.length != 0) {
-      console.log("Last message in " + team.name + " " + messages[0].message);
-      console.log(messages);
+      // console.log("Last message in " + team.name + " " + messages[0].message);
+      // console.log(messages);
       return moment().unix() - (moment(messages[0].date).unix() + 1);
     }
     return -1;
@@ -217,16 +217,16 @@ export class ChatService {
   }
 
   onPresence(presence: any) {
-    console.log("Presence Received ", presence)
+    // console.log("Presence Received ", presence)
     var from = presence.attributes.from.value;
     var room = Strophe.getBareJidFromJid(from);
 
     if (presence.getElementsByTagName('extension').length != 0) {
-      console.log("Extension Presence Received")
+      // console.log("Extension Presence Received")
       let presenceType = presence.getElementsByTagName('extension').item(0).attributes.type.value
 
       if (presenceType === 'message_deleted') {
-        console.log("Delete Presence Received")
+        // console.log("Delete Presence Received")
         this.refreshChat.next();
       }
       return
@@ -251,21 +251,21 @@ export class ChatService {
 
     if (presence.attributes.type) {
       if (presence.attributes.type.value == 'error') {
-        console.log('Chat Service : Error joining room');
+        // console.log('Chat Service : Error joining room');
         this.connection.disconnect("Cannot Join Room");
       }
       else {
 
         // If the presence contains "status code='110'"
         if ($(presence).find("status[code='110']").length > 0) {
-          console.log('Chat Service : Room joined - ' + room);
+          // console.log('Chat Service : Room joined - ' + room);
         }
       }
     }
     else {
       // If the presence contains "status code='110'"
       if ($(presence).find("status[code='110']").length > 0) {
-        console.log('Chat Service : Room joined - ' + room);
+        // console.log('Chat Service : Room joined - ' + room);
       }
     }
 
@@ -273,8 +273,8 @@ export class ChatService {
 
   // handles incoming message
   async onMessage(_message: any) {
-    console.log("Chat Service : Message Received");
-    console.log(_message);
+    // console.log("Chat Service : Message Received");
+    // console.log(_message);
     var from = _message.attributes.from.value;
     var room = Strophe.getBareJidFromJid(from);
     var senderJid = _message.attributes.senderJID ? _message.attributes.senderJID.value : "";
@@ -320,7 +320,7 @@ export class ChatService {
     //      <image xmlns="jabber:client">729a880f43493fe81934</image>
     // </message>
     if (_message.getElementsByTagName('image').length != 0) {
-      console.log('Chat Service : Message contains image key')
+      // console.log('Chat Service : Message contains image key')
       message.imageOrVideoFileKey = _message.getElementsByTagName('image').item(0).innerHTML;
       message.hasImage = true;
       message.hasVideo = false;
@@ -341,7 +341,7 @@ export class ChatService {
     //      <video xmlns="jabber:client">a6e4031b00b61cdcffa5</video>
     // </message>
     else if (_message.getElementsByTagName('video').length != 0) {
-      console.log('Chat Service : Message contains video key')
+      // console.log('Chat Service : Message contains video key')
       message.imageOrVideoFileKey = _message.getElementsByTagName('video').item(0).innerHTML;
       message.hasImage = false;
       message.hasVideo = true;
@@ -418,7 +418,7 @@ export class ChatService {
     this.settingService.saveFile(imageOrVideo).subscribe(
       data => {
         var imageKey = data.fileKey;
-        console.log("Image file Key " + imageKey);
+        // console.log("Image file Key " + imageKey);
         this.connection.send(
           $msg({
             to: CommonService.getTeamJid(this.currentlyViewingTeam._id),
@@ -431,7 +431,7 @@ export class ChatService {
             .c('body').t(isImage ? "Image" : "Video").up().c(isImage ? 'image' : 'video').t(imageKey));
       },
       err => {
-        console.log("Error uploading chat image");
+        // console.log("Error uploading chat image");
         this.errorShowService.showRespMesg(JSON.parse(err._body));
       },
     )
@@ -463,7 +463,7 @@ export class ChatService {
         this.deleteChatMessage(this.currentlyViewingTeam._id, message.id).subscribe(
           data => {
             if (data.statusCode == 201) {
-              console.log("Team ID : ", this.currentlyViewingTeam._id)
+              // console.log("Team ID : ", this.currentlyViewingTeam._id)
               // Send Presence to All other users indicating that a message has been been in this group
               this.connection.send(
                 $pres({
@@ -474,20 +474,20 @@ export class ChatService {
 
               resolve(message);
               //resolve(this.makeMessageAsDeleted(message));
-              console.log("Message Deleted");
+              // console.log("Message Deleted");
             }
             else {
-              console.log("Error Deleting Message")
+              // console.log("Error Deleting Message")
               reject()
             }
 
           }, err => {
-            console.log("Error Deleting Message")
+            // console.log("Error Deleting Message")
             reject()
           }
         )
       } catch (e) {
-        console.log("Error Deleting Message")
+        // console.log("Error Deleting Message")
         reject()
       }
     });
@@ -538,13 +538,13 @@ export class ChatService {
               resolve(deletedMessageIds)
             }
             else {
-              console.log("Error Getting Deleted Status")
+              // console.log("Error Getting Deleted Status")
               resolve([])
             }
           }
         )
       } catch (e) {
-        console.log("Error Getting Deleted Status")
+        // console.log("Error Getting Deleted Status")
         resolve([])
       }
     });
