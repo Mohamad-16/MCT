@@ -57,7 +57,7 @@ pipeline {
         stage('Deliver for production') {
             steps {
                 script {
-                    sh 'ssh appzuser@api.mycheertribe.com.au bash /home/appzuser/apps/webapp/deploy.sh'
+                    sh 'ssh appzuser@sapi.mycheertribe.com.au bash /home/appzuser/apps/webapp/deploy.sh'
                     sh 'echo "done deployed in stage remote"'
                 }
             }

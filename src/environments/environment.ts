@@ -6,20 +6,26 @@
 export const environment = {
   production: false,
   apiHost: 'https://api.qa.mycheertribe.com.au/',
-  // apiHost: "http://192.168.11.68:3000/",
+  //apiHost: "http://192.168.11.179:3000/",
   cdnHost: '',
-  chatHost: 'https://api.mycheertribe.com.au:7443/http-bind/',
+  chatHost: 'https://schat.mycheertribe.com.au:7443/http-bind/',
   chatUserDomain: 'mct.com',
-  chatGroupDomain: 'testroom.mct.com', // for QA
-  //chatGroupDomain : 'mctgroupchatserivce.mct.com' // for production
+  chatGroupDomain: 'testroom.mct.com',
+
   firebase: {
-    apiKey: 'AIzaSyAOvx9Q4eVwBRsFIc-Z61fXAYC-2P9RgeU',
-    projectId: 'dev-my-cheer-tribe',
-    messagingSenderId: 'AAAAWc-iXZ8:APA91bFeV7yhq5MP5X9petdrUxA31g7rLSKIgwU305S3_2zgttkpwwm3l1U_mF5veFK5F8x1PQszM5SMV0gu9tmFT3ztCWsPcXJibGdbNAFQ_QWeXhiYxODPbAvioRG0OR3-2712URKa'
+    apiKey: "AIzaSyBXapTvoHnYO030UY5P5qQUqh2xJmjGinY",
+    authDomain: "mycheertribe-a094c.firebaseapp.com",
+    databaseURL: "https://mycheertribe-a094c.firebaseio.com",
+    projectId: "mycheertribe-a094c",
+    storageBucket: "mycheertribe-a094c.appspot.com",
+    messagingSenderId: "533469556039",
+    appId: "1:533469556039:web:3b853cb526c041cb8d3062",
+    measurementId: "G-5EYJ5E92ZT"
   }
-  // firebase: {
-  //   apiKey: 'AIzaSyBoCmo46fBiYoZLrAajf6hJGC8N19Brepg',
-  //   projectId: 'my-cheer-tribe',
-  //   messagingSenderId: 'AAAAWBzIyWo:APA91bFpHlYsCnARHXnbAW-jsX74WpUSf6ju4Gupr80B1kDOM_bukE-fhz6KJvolmIA-SXkrvejlbpKXMhqlPqnW9QUZb7VZZbs8fp-XKpGkchKEG4iP_ZGua47Jo1ghPxZJyfw4_Cev'
+
+  // {
+  //   apiKey: 'AIzaSyAOvx9Q4eVwBRsFIc-Z61fXAYC-2P9RgeU',
+  //   projectId: 'dev-my-cheer-tribe',
+  //   messagingSenderId: 'AAAAWc-iXZ8:APA91bFeV7yhq5MP5X9petdrUxA31g7rLSKIgwU305S3_2zgttkpwwm3l1U_mF5veFK5F8x1PQszM5SMV0gu9tmFT3ztCWsPcXJibGdbNAFQ_QWeXhiYxODPbAvioRG0OR3-2712URKa'
   // }
 };

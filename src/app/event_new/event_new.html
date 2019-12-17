@@ -151,8 +151,8 @@
                         <div class="col-md-4 ">
                             <div class="form-group">
                                 <label>Season Dates</label>
-                                <select class="form-control" [(ngModel)]="eventData.season" #EventSeason
-                                    [disabled]="param">
+                                <select (change)="onSelectSeason($event.target.value)" class="form-control"
+                                    [(ngModel)]="eventData.season" #EventSeason [disabled]="param">
                                     <!-- <option [value]="''" [selected]="!eventData.season">N/A</option> -->
                                     <option *ngFor="let season of seasonData; let i = index;" [value]="season._id"
                                         [selected]="eventData.season === season._id">
@@ -377,7 +377,7 @@
                 </div>
                 <div class="col-md-4" *ngIf="!selectedTypeIsSocial">
 
-                    <div class="row myAccordian-container plr15">
+                    <div class="row myAccordian-container plr15" *ngIf="(param || (isParticipantDisplayed && !param))">
                         <div class="col-md-12">
                             <div class="row brdr-black-1 mtb15 brdr-rds-10">
                                 <div class="col-md-12 ptb15 bg-9999ff clr-fff font-16 brdr-rds-top-10">
@@ -522,7 +522,7 @@
                                             <div class="dis-table-row width100"
                                                 *ngFor="let list of eventData.athletLocations; let i = index">
                                                 <div
-                                                    class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">
+                                                    class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10 pl15">
                                                     {{list.name}}
                                                 </div>
                                                 <div
@@ -540,6 +540,11 @@
                                     </div>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                    <div class="row myAccordian-container plr15" *ngIf="(!param && (!isParticipantDisplayed ||param)) ">
+                        <div class="col-md-12">
+                            <p class="custom-error">Please select Season date to add Participants</p>
                         </div>
                     </div>
                 </div>

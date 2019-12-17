@@ -98,7 +98,7 @@ export class StaffDetailComponent {
     pdfUrl;
     pdfView: Boolean = false;
     @ViewChild('myTable') table: any;
-    staffSeason:any;
+    staffSeason: any;
     filterForAddingEvents = {};
     filterForAddingClass = {
         "searchKey": "",
@@ -125,7 +125,7 @@ export class StaffDetailComponent {
         }
     };
 
- 
+
 
     // After approval
     teamsToDelete = []
@@ -431,10 +431,50 @@ export class StaffDetailComponent {
     getInitialData() {
         if (this.param.requestId) {
             this.getScopeChangeRequestData(this.param.requestId)
-        }
-        else {
+        } else if (this.param.preApprovalReqId) {
+            this.getPreApprovalReqData(this.param.preApprovalReqId);
+        } else {
             this.getStaffData(this.param.athleteId);
         }
+    }
+
+    getPreApprovalReqData(id, showLoader = true): void {
+
+        if (showLoader) {
+            this.listLoader = true;
+        }
+
+        let reqObj = {
+            "sort": [
+                "+firstName"
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 0,
+                "index": 0
+            },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": []
+            }
+        };
+        reqObj.filters.valueFilters.push({
+            "key": "_id",
+            "value": id
+        });
+        this.SettingService.getPreApprovalList(reqObj).subscribe(res => {
+            if (res && res.result && res.result.data && res.result.data[0]) {
+                const target = res.result.data[0].user[0];
+                const source = res.result.data[0];
+                const returnedTarget = Object.assign(target, source);
+                returnedTarget.isRegisterd = returnedTarget.isApproved;
+                returnedTarget.isPreApprovalReq = true;
+                this.getStaffDetail(returnedTarget);
+            }
+        }, err => {
+            this.listLoader = false
+            this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+        })
     }
 
     getStaffData(id, showLoader = true): void {
@@ -497,7 +537,7 @@ export class StaffDetailComponent {
             if (res && res.result && res.result.data && res.result.data[0]) {
 
                 this.scopeChangeRequestDetail = res.result.data[0];
-               
+
                 this.getStaffDetail(this.scopeChangeRequestDetail.user[0]);
                 this.setupUIForScopeChangeRequest()
             }
@@ -625,7 +665,7 @@ export class StaffDetailComponent {
                         "key": "season",
                         "value": this.staffSeason
                     }
-    
+
                 ],
                 "rangeFilter": []
             }
@@ -635,9 +675,9 @@ export class StaffDetailComponent {
         //         "key": "season",
         //         "value": this.staffSeason
         //     })
-            
+
         // }
-        
+
         console.log("===========================")
         console.log(staffDet)
         console.log(this.staffDetail)
@@ -780,19 +820,19 @@ export class StaffDetailComponent {
     }
     async updateBasicInfo() {
         await this.updateProfile()
-        this.ErrorshowService.showRespMesg({statusCode: 200, statusMessage: "Success", result: "Profile updated successfully"}) 
+        this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Success", result: "Profile updated successfully" })
     };
 
     async upadateBasicInfo() {
         await this.updateProfile()
         this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Success", result: "Profile updated successfully" })
         this.getInitialData()
-       
+
     };
     async validateForSave() {
         console.log("Validate Called")
-        if (this.isValidationSuccess()){
-           this.askForSaveConfirmation()
+        if (this.isValidationSuccess()) {
+            this.askForSaveConfirmation()
         }
     }
 
@@ -803,40 +843,40 @@ export class StaffDetailComponent {
     isValidationSuccess(): Boolean {
         let emailRegex = new RegExp(REGEX.email);
         let phoneNumberRegex = new RegExp(REGEX.australianPhoneNumber);
-        if(!this.staffDetail.firstName || this.staffDetail.firstName ==""){
+        if (!this.staffDetail.firstName || this.staffDetail.firstName == "") {
             this.showErrorMessage("Please enter first name")
             return false
         }
-        else if(!this.staffDetail.lastName || this.staffDetail.lastName ==""){
+        else if (!this.staffDetail.lastName || this.staffDetail.lastName == "") {
             this.showErrorMessage("Please enter last name")
             return false
         }
-        else if(!this.staffDetail.contact || this.staffDetail.contact ==""){
+        else if (!this.staffDetail.contact || this.staffDetail.contact == "") {
             this.showErrorMessage("Please enter contact")
             return false
         }
         else if (!phoneNumberRegex.test(this.staffDetail.clubContact)) {
             this.errorMap.put("clubContact", 'Please enter valid contact number');
-          }
-        else if(!this.staffDetail.gender || this.staffDetail.gender ==""){
+        }
+        else if (!this.staffDetail.gender || this.staffDetail.gender == "") {
             this.showErrorMessage("Please choose gender")
             return false
         }
-        else if(!this.staffDetail.addressLine1 || this.staffDetail.addressLine1 ==""){
+        else if (!this.staffDetail.addressLine1 || this.staffDetail.addressLine1 == "") {
             this.showErrorMessage("Please enter address")
             return false
         }
-        else if(!this.staffDetail.subUrbn || this.staffDetail.subUrbn ==""){
+        else if (!this.staffDetail.subUrbn || this.staffDetail.subUrbn == "") {
             this.showErrorMessage("Please enter suburbn")
             return false
         }
-        else if(!this.staffDetail.postalCode || this.staffDetail.postalCode ==""){
+        else if (!this.staffDetail.postalCode || this.staffDetail.postalCode == "") {
             this.showErrorMessage("Please enter postal code")
             return false
         }
-     
-       
-       
+
+
+
         return true
     }
 
@@ -1306,7 +1346,7 @@ export class StaffDetailComponent {
     fetch(cb) {
         console.log('this.selectedTabIndx', this.selectedTabIndx, this.filterQuery);
         this.drawAgain = false;
-        if (!this.staffDetail.isRegisterd) {
+        if (!this.staffDetail.isRegisterd || this.param.preApprovalReqId) {
             if (this.selectedTabIndx == 0) {
                 cb(this.staffDetail.prefTeams);
             }
@@ -1489,6 +1529,30 @@ export class StaffDetailComponent {
             });
     }
 
+    respondToPreApprovalReqest(response) {
+        var request = {
+            id: this.param.preApprovalReqId,
+            approve: response,
+        }
+        this.listLoader = true;
+        this.SettingService.approveOrRejectSeasonPreApproval(request).subscribe(
+            data => {
+                this.listLoader = false;
+
+                if (data.statusCode == 200) {
+                    this.ErrorshowService.showRespMesg(data);
+                    this.backFun();
+                }
+                else {
+                    this.ErrorshowService.showRespMesg(data);
+                }
+            },
+            err => {
+                this.listLoader = false;
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+            });
+    }
+
     respondToScopeRequest(response) {
         var request = {
             isApprove: response,
@@ -1599,7 +1663,7 @@ export class StaffDetailComponent {
             if ((previousAge < 18 && currentAge >= 18) || (previousAge >= 18 && currentAge < 18)) {
                 this.dte_dob = { jsdate: new Date(this.staffDetail.dob) };
             }
-            this.staffDetail.age = moment().diff(moment(this.dte_dob.jsdate).format('YYYY-MM-DD'), 'years');
+            this.staffDetail.age = moment().startOf('day').diff(moment(this.dte_dob.jsdate).format('YYYY-MM-DD'), 'years');
         }, 500)
         console.log("Age : " + this.staffDetail.age)
 

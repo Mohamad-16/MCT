@@ -80,7 +80,8 @@ export class StaffComponent {
             'getAtheletList',
             'getAtheletList',
             'getCoachList',
-            'getScopeChangeRequests'
+            'getScopeChangeRequests',
+            'getPreApprovalList'
         ]
         this.globalColumnList = [
             {
@@ -223,6 +224,13 @@ export class StaffComponent {
             let data = res.data;
             for (let i = 0; i < data.length; i++) {
                 if (data[i]) {
+
+                    if (this.selectedTabIndx == 7) {
+                        const target =  data[i].user[0];
+                        const source =  data[i]
+                        data[i] = Object.assign(target, source);
+                    }
+
                     data[i]['setindex'] = i + this.filterQuery.pagination.index + 1;
                     if (Array.isArray(data[i].emergencyContact) && data[i].emergencyContact.length > 0) {
                         data[i]['emgContact'] = data[i].emergencyContact[0].phone
@@ -532,6 +540,41 @@ export class StaffComponent {
                     prop: 'user.isChild'
                 }
             ]
+        }else if (this.selectedTabIndx == 7) {
+            this.columnList = [
+                {
+                    label: '#',
+                    key: 'setindex',
+                    width: 30,
+                    dynamicClass: 'width60px'
+                },
+                {
+                    label: 'Name',
+                    key: 'name',
+                    prop: 'firstName'
+                },
+                {
+                    label: 'Contact',
+                    key: 'contact',
+                    prop: 'contact'
+                },
+                {
+                    label: 'Location',
+                    key: 'prefLocationId'
+                },
+                {
+                    label: 'Status',
+                    key: 'status',
+                    width: 30,
+                    dynamicClass: 'text-center'
+                },
+                {
+                    label: 'Type',
+                    key: 'type',
+                    dynamicClass: 'text-center',
+                    prop: 'isChild'
+                }
+            ];
         }
         else {
             this.columnList = this.globalColumnList[0]['list'];
@@ -743,6 +786,16 @@ export class StaffComponent {
 
             this.filterQuery.filters.rangeFilter = [];
 
+        }else if (this.selectedTabIndx == 7) {
+            let obj1 = {
+                "key": "isActive",
+                "value": true
+            };
+            let obj2 = {
+                "key": "isRejected",
+                "value": false
+            };
+            this.filterQuery.filters['valueFilters'].push(obj1);
         }
         this.SettingService[this.metaJsonfile[this.selectedTabIndx]](this.filterQuery).subscribe(
             data => {
@@ -783,6 +836,19 @@ export class StaffComponent {
         }
         else if (this.selectedTabIndx == 6) {
             let url = 'addAsCoach/' + obj._id + '/pending'
+            this.router.navigate([url]);
+        }
+        else if (this.selectedTabIndx == 7) {
+
+            console.log(obj);
+            
+            if (obj.isApproved) {
+                url = 'staffDetail/preApproval/'+ obj._id + '/approved'
+            }
+            else {
+                url = 'staffDetail/preApproval/'+ obj._id + '/pending'
+            }
+
             this.router.navigate([url]);
         }
         else {
