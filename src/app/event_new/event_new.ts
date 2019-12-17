@@ -717,6 +717,10 @@ export class Event_newComponent {
         if (this.newTeamModel.filterByType) {
             this.newTeamModel.typeId = this.eventData.subType;
         }
+        if(this.eventData.season){
+            this.newTeamModel.eventSeason = this.eventData.season
+        }
+      
         this.newTeamModel.openExportModel();
     }
     accord_addLocation(e) {
@@ -725,9 +729,12 @@ export class Event_newComponent {
     }
     accord_addAthlete(e) {
         e.stopPropagation();
+        if(this.eventData.season){
+            this.newAthleteModel.eventSeason = this.eventData.season
+        }
         this.newAthleteModel.openExportModel()
     }
-    accord_addStaff(e) {
+    accord_addStaff(e) {    
         e.stopPropagation();
         this.newCoachModel.openExportModel()
     }

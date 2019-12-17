@@ -137,12 +137,13 @@
                                         [value]="subTypeObj.id">{{subTypeObj.name}}</option>
                                 </select>
                             </div>
-                        </div>  
+                        </div>
                         <div class="col-md-4" *ngIf="!selectedCapacityis">
                             <div class="form-group">
-                                <label>Capacity1</label>
-                                <input #EventCapacity type="number" min=0 (keypress)="numberOnly($event)" [(ngModel)]="eventData.capacity"
-                                    class="form-control dark_input width50" (change)="onChangeValue()" />
+                                <label>Capacity</label>
+                                <input #EventCapacity type="number" min=0 (keypress)="numberOnly($event)"
+                                    [(ngModel)]="eventData.capacity" class="form-control dark_input width50"
+                                    (change)="onChangeValue()" />
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('capacityError')!=null">{{errorMap.get('capacityError')}}</span>
                             </div>
@@ -150,10 +151,12 @@
                         <div class="col-md-4 ">
                             <div class="form-group">
                                 <label>Season Dates</label>
-                                <select class="form-control" [(ngModel)]="eventData.season" #EventSeason [disabled]="param">
+                                <select class="form-control" [(ngModel)]="eventData.season" #EventSeason
+                                    [disabled]="param">
                                     <!-- <option [value]="''" [selected]="!eventData.season">N/A</option> -->
                                     <option *ngFor="let season of seasonData; let i = index;" [value]="season._id"
-                                        [selected]="eventData.season === season._id">{{season.startDate| date: 'dd MMM y'}} - {{ season.endDate| date: 'dd MMM y'}}
+                                        [selected]="eventData.season === season._id">
+                                        {{season.startDate| date: 'dd MMM y'}} - {{ season.endDate| date: 'dd MMM y'}}
                                     </option>
                                 </select>
                                 <span class="text-danger"
@@ -251,7 +254,7 @@
                                         </div>
                                     </div>
                                     <span class="text-danger"
-                                    *ngIf="errorMap.get('eventDateNotBwSeason')!=null">{{errorMap.get('eventDateNotBwSeason')}}</span>
+                                        *ngIf="errorMap.get('eventDateNotBwSeason')!=null">{{errorMap.get('eventDateNotBwSeason')}}</span>
                                     <p class="font-14 clr-primary cursorPt pt15" (click)="newCustomDate()">+ New Custom
                                         Dates</p>
                                 </div>
@@ -345,7 +348,8 @@
                             <div class="row brdr-btm-ccc-1 ptb10"
                                 *ngFor="let list of eventData.documents; let i = index">
                                 <div class="col-md-10">
-                                    <span class="pr15"><img src="../../assets/cheerTribeImages/file.png" height="25px"></span>
+                                    <span class="pr15"><img src="../../assets/cheerTribeImages/file.png"
+                                            height="25px"></span>
                                     {{list.fileName}}
                                 </div>
                                 <div class="col-md-2 text-right">
@@ -364,8 +368,7 @@
                                         <span>{{list.fileName}}</span>
                                     </div>
                                     <div class="col-md-2 text-right">
-                                        <i class="deleteIcon cursorPt miconcloseX pad5"
-                                            (click)="removeDocSave(i)"></i>
+                                        <i class="deleteIcon cursorPt miconcloseX pad5" (click)="removeDocSave(i)"></i>
                                     </div>
                                 </div>
                             </div>
