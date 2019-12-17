@@ -19,8 +19,8 @@ export const environment = {
     projectId: "mycheertribe-a094c",
     storageBucket: "mycheertribe-a094c.appspot.com",
     messagingSenderId: "533469556039",
-    appId: "1:533469556039:web:463d3a6bf6ce97158d3062",
-    measurementId: "G-JRYQN0V6H2"
+    appId: "1:533469556039:web:3b853cb526c041cb8d3062",
+    measurementId: "G-5EYJ5E92ZT"
   }
 
   // {
