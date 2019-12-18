@@ -60,8 +60,12 @@ export class AddReceptionistDialogueComponet {
 
     receptionistDetail: any = {}
     dataOfBirth: any
+    today =new Date()
     myOptions: INgxMyDpOptions = {
         dateFormat: 'dd/mm/yyyy',
+        showTodayBtn: false,
+        maxYear:9999,
+        disableDateRanges: [{begin:{year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1},end:{year:9999,month:12,day:31}}],
     };
     uploadFileType: any = ["jpg", "gif", "bmp", "png", "jpeg","tiff"];
     fileSizes: any = [20, 400];

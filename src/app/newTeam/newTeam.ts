@@ -801,7 +801,12 @@ export class NewTeamComponent {
             data => {
                 data.result = data.result.filter((location => location.isActive))
                 this.locationListArr = data.result;
-                if (!this.param.teamlId) {
+                console.log("this.param.teamlId>>>>>>>>>>>>>>>>>",!this.param.teamlId)
+                console.log("this.locationListArr",this.locationListArr.length)
+                if(this.locationListArr.length == 0){
+                   this.errorMap.put("teamLocation", MESSAGES.msg["UpdateLocation"]);
+                }
+                else if (!this.param.teamlId) {
                     this.teamdata.location = data.result[0].id;
                 }
             },
