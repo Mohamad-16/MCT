@@ -30,10 +30,12 @@
                                 (click)="cancelFun()">Cancel</span></li>
                         <li class="dis-inline-blk"><span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt"
                                 (click)="saveTeam()" *ngIf="!param.teamlId">Save</span></li>
-                        <li class="dis-inline-blk"><span
-                                class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9"
-                                (click)=" updateTeam()" *ngIf="param.teamlId">Update</span></li>
+                        <li class="dis-inline-blk"><button
+                                class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9 "
+                                (click)=" updateTeam()" *ngIf="param.teamlId"[ngClass]="checkForDataChange() ? 'unblur':'blur'" [disabled]="!checkForDataChange()">Update</button></li>
                     </ul>
+                   
+                   
                 </div>
             </div>
             <div class="row athletedetailBody ptb15">
@@ -42,7 +44,8 @@
                         <div class="col-md-4 ">
                             <div class="form-group">
                                 <label>Name</label>
-                                <input type="text" [(ngModel)]="teamdata.name" class="form-control dark_input" />
+                                <!-- (keydown)="checkForDataChange()" -->
+                                <input type="text" [(ngModel)]="teamdata.name"  class="form-control dark_input" />
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('teamName')!=null">{{errorMap.get('teamName')}}</span>
                             </div>
@@ -131,7 +134,7 @@
                             </div>
                         </div>
                         <div class="col-md-2">
-                            <div class="form-group mt25">
+                            <div class="form-group mt25"  [ngClass]=" param.teamlId ? 'blur':'unblur'" >
                                 <md-checkbox [(ngModel)]="teamdata.isStaffOnly" [disabled]="param.teamlId"
                                     (change)="configureStaffOnly()">Staff only
                                 </md-checkbox>

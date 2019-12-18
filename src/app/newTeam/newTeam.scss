@@ -146,3 +146,11 @@ label  , .cus-label {
 .bgf5f5f5 {
   background-color: #f5f5f5;
 }
+.blur{
+  opacity: 0.3 !important;
+  cursor: not-allowed !important;
+}
+.unblur{
+  opacity: 1;
+  cursor:auto !important;
+}
