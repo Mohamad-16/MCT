@@ -167,6 +167,37 @@ export class StaffComponent {
 
         ];
 
+        this.filterQuery = {
+
+            "sort": ["+firstName", "-createdAt"],
+            "pagination": {
+                "page": 0,
+                "limit": this.currentRowLimit//10
+            },
+            "filters": {
+                "type": "BOTH",
+                "valueFilters": [
+                    {
+                        "key": "scopes",
+                        "value": "COACH"
+                    },
+                    {
+                        "key": "scopes",
+                        "value": "STAFF"
+                    }
+                ],
+                "rangeFilter": []
+            }
+
+        };
+        if (this.addLocFilter) {
+            if (this.addLocFilter) {
+                if (this.locFilter.value != 'All Club') {
+                    this.filterQuery.filters.valueFilters.push(this.locFilter)
+                }
+            }
+        }
+
         if (localStorage.getItem('coachTabIdx')) {
             this.selectedTabIndx = +localStorage.getItem('coachTabIdx');
             this.onChangeTab();
@@ -289,7 +320,36 @@ export class StaffComponent {
 
         var offsetValue = event.offset
         offsetValue = offsetValue + 1
+        this.filterQuery = {
 
+            "sort": ["+firstName", "-createdAt"],
+            "pagination": {
+                "page": 0,
+                "limit": this.currentRowLimit//10
+            },
+            "filters": {
+                "type": "BOTH",
+                "valueFilters": [
+                    {
+                        "key": "scopes",
+                        "value": "COACH"
+                    },
+                    {
+                        "key": "scopes",
+                        "value": "STAFF"
+                    }
+                ],
+                "rangeFilter": []
+            }
+
+        };
+        if (this.addLocFilter) {
+            if (this.addLocFilter) {
+                if (this.locFilter.value != 'All Club') {
+                    this.filterQuery.filters.valueFilters.push(this.locFilter)
+                }
+            }
+        }
         this.filterQuery.pagination.index = (offsetValue - 1) * this.filterQuery.pagination.limit;
         this.filterQuery.pagination.page = event.offset;
 
@@ -739,30 +799,6 @@ export class StaffComponent {
 
     fetch(cb) {
         // this.listLoader = true;
-        this.filterQuery = {
-
-            "sort": ["+firstName", "-createdAt"],
-            "pagination": {
-                "page": 0,
-                "limit": this.currentRowLimit//10
-            },
-            "filters": {
-                "type": "BOTH",
-                "valueFilters": [
-                    {
-                        "key": "scopes",
-                        "value": "COACH"
-                    },
-                    {
-                        "key": "scopes",
-                        "value": "STAFF"
-                    }
-                ],
-                "rangeFilter": []
-            }
-
-        };
-        
         if (this.selectedTabIndx == 0) {
             let obj = {
                 "key": "isRegisterd",

@@ -166,6 +166,7 @@ export class TeamComponent {
     }
 
     getSeasonsList(): void {
+        this.loading = true;
         const filters = {
             "pagination": {
               "page": 0,
