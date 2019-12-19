@@ -17,6 +17,7 @@ import { CalenderService } from '../services/calenderService';
 import { ErrorshowService } from '../services/error_show.service';
 import { ToastsManager } from 'ng2-toastr';
 import { environment } from '../../environments/environment';
+import { INgxMyDpOptions } from 'ngx-mydatepicker';
 import { AmazingTimePickerService } from 'amazing-time-picker';
 import { Observable } from 'rxjs/Observable';
 import { } from "googlemaps";
@@ -103,7 +104,8 @@ export class Event_newComponent {
     futureActiveDates: any = []
     eventDate: any;
     APIEventData: any;
-    floorsOccupied = []
+    floorsOccupied = [];
+    
     @ViewChild(NewTeamModel) newTeamModel: NewTeamModel;
     @ViewChild(NewlocationModel) newLocationModel: NewlocationModel;
     @ViewChild(AddAthleteModel) newAthleteModel: AddAthleteModel;
@@ -113,10 +115,20 @@ export class Event_newComponent {
     @ViewChild("EventSaveAsDraft") eventSaveAsDraftConfirmModel: ConfirmBackModel;
     @ViewChild("EventUpdate") eventUpdateConfirmModel: ConfirmBackModel;
     @ViewChild("EventDelete") eventDeleteConfirmModel: ConfirmBackModel;
+    
     EventDelete
     selectedTypeIsClass: boolean;
     selectedTypeIsTeam: boolean;
     seasonData: Array<any> = [];
+
+    today =new Date()
+    myOptions: INgxMyDpOptions = {
+        // other options...
+        dateFormat: 'dd-mm-yyyy',
+        showTodayBtn: false,
+        maxYear:9999,
+        disableDateRanges: [{begin:{year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1},end:{year:9999,month:12,day:31}}],
+    };
     constructor(
         public toastr: ToastsManager,
         public ErrorshowService: ErrorshowService,
@@ -718,6 +730,10 @@ export class Event_newComponent {
         if (this.newTeamModel.filterByType) {
             this.newTeamModel.typeId = this.eventData.subType;
         }
+        if(this.eventData.season){
+            this.newTeamModel.eventSeason = this.eventData.season
+        }
+      
         this.newTeamModel.openExportModel();
     }
     accord_addLocation(e) {
@@ -726,10 +742,16 @@ export class Event_newComponent {
     }
     accord_addAthlete(e) {
         e.stopPropagation();
+        if(this.eventData.season){
+            this.newAthleteModel.eventSeason = this.eventData.season
+        }
         this.newAthleteModel.openExportModel()
     }
-    accord_addStaff(e) {
+    accord_addStaff(e) {    
         e.stopPropagation();
+        if(this.eventData.season){
+            this.newCoachModel.eventSeason = this.eventData.season
+        }
         this.newCoachModel.openExportModel()
     }
 

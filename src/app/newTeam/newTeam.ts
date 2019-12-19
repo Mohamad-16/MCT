@@ -72,7 +72,9 @@ export class NewTeamComponent {
     filterForAddingEvents: any;
     @Input() atheleteSeason: any;
     // @Input() staffSeason:any;
-
+    teamdataCopy: any;
+    isDataChanged: boolean;
+    valueChange: boolean;
     constructor(private CalenderService: CalenderService, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private TeamService: TeamService, public toastr: ToastsManager, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private location: Location) {
 
     }
@@ -84,17 +86,27 @@ export class NewTeamComponent {
         this.route.params.subscribe(params =>
             this.param = params);
         console.log('test console', this.param);
-        this.teamdata = {
-            name: '',
-            location: '',
-            maxAthelte: '',
-            maxCoach: '',
-            minAthleteAge: 0,
-            maxAthleteAge: 0,
-            isStaffOnly: false,
-            typeId: '',
-            season: ''
-        };
+      
+
+        if(localStorage.getItem("teamDetails") !== null) {
+            this.teamdata = JSON.parse(localStorage.getItem('teamDetails'))
+            this.athleteListArr = this.teamdata.athleteListArr
+            this.coachListArr = this.teamdata.coachListArr
+            localStorage.removeItem('teamDetails')
+        }
+        else {
+            this.teamdata = {
+                name: '',
+                location: '',
+                maxAthelte: '',
+                maxCoach: '',
+                minAthleteAge: 0,
+                maxAthleteAge: 0,
+                isStaffOnly: false,
+                typeId: '',
+                season: ''
+            };
+        }
         this.minValue = this.teamdata.minAthleteAge;
         this.maxValue = this.teamdata.maxAthleteAge;
         console.log("Team id ", this.param.teamlId);
@@ -395,6 +407,15 @@ export class NewTeamComponent {
         }
     }
 
+    // checkForDataChange() {
+    //     this.isDataChanged = !_.isEqual(this.teamdata, this.teamdataCopy)
+    // }
+    checkForDataChange() {
+        if(!_.isEqual(this.teamdata, this.teamdataCopy)){
+            this.valueChange=true;
+        }
+        return !_.isEqual(this.teamdata, this.teamdataCopy)
+    }
     getTeamDetail(id) {
         this.editLoader = true
         this.TeamService.getTeamDetail(id).subscribe(
@@ -409,7 +430,7 @@ export class NewTeamComponent {
                 this.teamdata.location = data.result.location[0]._id;
                 this.teamdata.isStaffOnly = data.result.isStaffOnly;
                 this.teamdata.season = data.result.season;
-
+                this.teamdataCopy = JSON.parse(JSON.stringify(this.teamdata))
                 this.filterForAddingEvents = {
 
                     "pagination": {
@@ -723,6 +744,10 @@ export class NewTeamComponent {
     }
 
     viewDetail(obj) {
+
+        this.teamdata['athleteListArr']=this.athleteListArr
+        this.teamdata['coachListArr']=this.coachListArr
+        localStorage.setItem('teamDetails',JSON.stringify(this.teamdata))
         var url = ""
 
         if (this.selectedTabIndx == 0) {
@@ -776,7 +801,12 @@ export class NewTeamComponent {
             data => {
                 data.result = data.result.filter((location => location.isActive))
                 this.locationListArr = data.result;
-                if (!this.param.teamlId) {
+                console.log("this.param.teamlId>>>>>>>>>>>>>>>>>",!this.param.teamlId)
+                console.log("this.locationListArr",this.locationListArr.length)
+                if(this.locationListArr.length == 0){
+                   this.errorMap.put("teamLocation", MESSAGES.msg["UpdateLocation"]);
+                }
+                else if (!this.param.teamlId) {
                     this.teamdata.location = data.result[0].id;
                 }
             },
@@ -1244,4 +1274,5 @@ export class NewTeamComponent {
 
     }
 
+      
 }

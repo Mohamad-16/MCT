@@ -35,6 +35,7 @@ export class NewTeamModel {
     @Output() emitfun = new EventEmitter()
     @Input() atheleteSeason:any;
     @Input() staffSeason:any;
+    @Input() eventSeason:any;
     ngOnInit() {
 
     }
@@ -55,6 +56,7 @@ export class NewTeamModel {
             typeId: this.typeId,
             atheleteSeason:this.atheleteSeason,
             staffSeason:this.staffSeason,
+            eventSeason:this.eventSeason
         }
         this.dialogRef = this.dialog.open(NewTeamModelDialoueComponet, this.config);
 
@@ -92,6 +94,7 @@ export class NewTeamModelDialoueComponet {
     atheleteSeason:any;
     staffSeason:any;
     filter:any;
+    eventSeason:any;
     addLocFilter: any = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
     locFilter: any = {
         "key": "location._id",
@@ -113,6 +116,7 @@ export class NewTeamModelDialoueComponet {
         this.forAthletes = parentData.forAthletes;
         this.atheleteSeason = parentData.atheleteSeason;
         this.staffSeason = parentData.staffSeason;
+        this.eventSeason = parentData.eventSeason;
         if (this.selectedLocation) {
             this.addLocFilter = false
         }
@@ -148,6 +152,12 @@ export class NewTeamModelDialoueComponet {
             this.filter.filters.valueFilters.push({
                 "key": "season",
                 "value":  this.staffSeason
+            })
+        }
+        if(this.eventSeason){
+            this.filter.filters.valueFilters.push({
+                "key": "season",
+                "value":  this.eventSeason
             })
         }
         if (this.filterByType) {

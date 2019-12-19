@@ -14,6 +14,7 @@ import { ErrorshowService } from '../services/error_show.service';
 import { ToastsManager } from 'ng2-toastr';
 import * as ClipboardJS from 'clipboard'
 import 'rxjs/Rx';
+import { isEmpty } from 'underscore';
 @Component({
     selector: 'team',
     templateUrl: './teams.html',
@@ -250,6 +251,11 @@ export class TeamComponent {
                     }, 2000);
                 } else {
                     this.rows = [];
+                }
+                else if(isEmpty(data.result.data)){
+                    this.rows = [];
+                    console.log("dfd");
+                    
                 }
             },
             err => {
