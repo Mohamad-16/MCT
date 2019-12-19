@@ -249,8 +249,6 @@ export class TeamComponent {
                         this.onActivate({ page: 1 });
                         this.myTable.onFooterPage({ page: 1 })
                     }, 2000);
-                } else {
-                    this.rows = [];
                 }
                 else if(isEmpty(data.result.data)){
                     this.rows = [];
