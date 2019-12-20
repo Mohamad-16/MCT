@@ -140,6 +140,13 @@ export class TeamComponent {
         ];
         this.route.params.subscribe(params =>
             this.param = params);
+        let selectedSeasonId = localStorage.getItem('selectedSeasonId')
+        if(selectedSeasonId && selectedSeasonId != 'All Season'){
+            this.filterQuery.filters.valueFilters = [{
+                'key': 'season',
+                'value': selectedSeasonId
+            }]
+        }
         this.getSeasonsList();
     }
     callSearchFunc(text) {

@@ -352,6 +352,21 @@ export class StaffComponent {
                 }
             }
         }
+        let selectedSeasonId = localStorage.getItem('selectedSeasonId');
+        if([0, 1, 2, 3, 4].includes(this.selectedTabIndx) && selectedSeasonId && selectedSeasonId != 'All Season' && _.isEmpty(this.seasonId)){
+            let obj = {
+                'key': 'currentSeason',
+                'value': selectedSeasonId
+            }
+            this.filterQuery.filters['valueFilters'].push(obj);
+        }
+        if([6,7].includes(this.selectedTabIndx) && selectedSeasonId && selectedSeasonId != 'All Season'&& _.isEmpty(this.seasonId)){
+            let obj = {
+                'key': 'season',
+                'value': selectedSeasonId
+            }
+            this.filterQuery.filters['valueFilters'].push(obj);
+        }
         this.filterQuery.pagination.index = (offsetValue - 1) * this.filterQuery.pagination.limit;
         this.filterQuery.pagination.page = event.offset;
 
