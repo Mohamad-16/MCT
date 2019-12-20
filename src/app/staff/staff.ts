@@ -48,6 +48,7 @@ export class StaffComponent {
     currentSeason;
     seasonId;
     seasonName;
+    showSeasonFilter:boolean = false;
 
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
@@ -210,7 +211,7 @@ export class StaffComponent {
     }
 
     getSeasonsList(): void {
-
+        this.loading = true;
         const filters = {
             "pagination": {
               "page": 0,
@@ -226,6 +227,7 @@ export class StaffComponent {
             ]
           }
         this.SettingService.getSeasonDatesList(filters).subscribe(res => {
+            this.loading = false;
             if (res && res['result'] && res['result']['data']) {
                 this.seasonData = res['result']['data'];
                 let selectedSeasonId = localStorage.getItem('selectedSeasonId')
@@ -446,6 +448,7 @@ export class StaffComponent {
             this.columnList = this.globalColumnList[1]['list'];
         }
         this.listLoader = true;
+        this.showSeasonFilter = false;
         console.log(this.selectedTabIndx);
         this.drawAgain = false;
         this.currentPage = 0;
@@ -527,6 +530,7 @@ export class StaffComponent {
             console.log(this.selectedTabIndx);
             this.fromDate = undefined;
             this.toDate = undefined;
+            this.showSeasonFilter = true;
             this.columnList = [
 
                 {

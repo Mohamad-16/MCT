@@ -11,7 +11,7 @@
                             <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb5 pull-right">Add Receptionist</button>
                     </addReceptionist>
                </div>
-                <div>
+                <div [hidden]="showSeasonFilter">
                     <span class="season-lable">Season</span>
                     <select [(ngModel)]="seasonName" class="form-control-duplicate-season width220px form-control-duplicate-season mr10"
                     (change)="changeSeason($event.target.value)" mdTooltip="Filter your season"
