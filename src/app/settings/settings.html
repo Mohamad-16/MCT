@@ -170,9 +170,9 @@
                                         <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
                                             (click)="savefun()">Upload</button>
                                     </li>
-                                    <li *ngIf="document_datas.id">
+                                    <li *ngIf="document_datas.id" > 
                                         <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
-                                            (click)="savefun()">Update</button>
+                                            (click)="savefun()" [ngClass]="updateNotify() ? 'unblur':'blur'" >Update</button>
                                     </li>
                                 </ul>
                             </div>
@@ -573,7 +573,7 @@
                 <!--search-->
                 <div class=" col-md-12 search-container" *ngIf="selectedTabIndx != 2 ">
                     <div class="row">
-                        <div class="col-xs-7 mt15 srchText" *ngIf="selectedTabIndx != 2">
+                        <div class="col-xs-5 mt15 srchText" *ngIf="selectedTabIndx != 2">
                             <!--<div class="form-group" *ngIf="selectedTabIndx != 4 ">-->
                             <!--&lt;!&ndash; && selectedTabIndx != 0 &ndash;&gt;-->
                             <!--<md-icon role="img" class="material-icons mat-icon" aria-label="search">search</md-icon>-->
@@ -585,12 +585,13 @@
                                 <button class="exportBtn">Search</button>
                             </div> -->
                             <div class="form-inline form-group">
+                                <md-icon role="img" class="material-icons mat-icon" aria-label="search">search</md-icon>
                                 <input type="text" class="form-control search-width" (keyup)="updateFilter($event)"
                                     placeholder="Type to Search">
                                 <!-- <button class="exportBtn">Search</button> -->
                             </div>
                         </div>
-                        <div class="col-xs-5 mt15">
+                        <div class="col-xs-7 mt15">
                             <div class="row mlr0" align="right">
                                 <confirmDelete (emitFun)="deleteAll($event, row)" [arrIndex]="0+0">
                                     <button class="exportBtn" 

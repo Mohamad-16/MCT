@@ -1154,7 +1154,8 @@ export class NewTeamComponent {
         //     this.errorMap.put("minAge", MESSAGES.msg["ERR31"]);
         // }
 
-        //--
+        //--fh
+        
         if (!this.teamdata.location || this.teamdata.location == '') {
             this.errorMap.put("teamLocation", MESSAGES.msg["ERR9"]);
         }
