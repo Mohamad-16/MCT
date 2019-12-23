@@ -74,10 +74,10 @@
                                     <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25 "
                                         (click)="cancelfun(); closeRightNav()">Cancel</button>
                                 </li>
-                               <!-- hari    [ngClass]="updateNotify() ? 'unblur':'blur'" [disabled]="updateNotify()" -->
+                               <!-- hari    [ngClass]="updateLocationNotify() ? 'unblur':'blur'" [disabled]="updateLocationNotify()" -->
                                 <li>
                                     <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15 "
-                                    (click)="savefun()" [ngClass]="updateNotify() ? 'unblur':'blur'" [disabled]="!updateNotify()">{{!location_datas.id?'Save':'Update'}}</button>
+                                    (click)="savefun()" [ngClass]="updateLocationNotify() ? 'unblur':'blur'" [disabled]="!updateLocationNotify()">{{!location_datas.id?'Save':'Update'}}</button>
                                 </li>
                                 <li *ngIf="location_datas.id">
 
@@ -414,7 +414,7 @@
                                 <!-- hari changes-->
                                 <li>
                                     <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
-                                        (click)="savefun()">Save</button>
+                                        (click)="savefun()" [ngClass]="updateEventNotify() ? 'unblur':'blur'"  [disabled]="updateEventNotify()">Save</button>
                                 </li>
                             </ul>
                         </div>
@@ -979,8 +979,9 @@
                         <!-- <span class="lineH-2">Club Info </span> -->
                         <span class="pull-right">
                             <!--<button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25 " (click)="cancelfun()">Cancel</button>-->
+                            
                             <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
-                                (click)="updateClubInfo()">Update</button>
+                            [ngClass]="updateClubInfoNotify() ? 'unblur':'blur'" [disabled]="!updateClubInfoNotify()"  (click)="updateClubInfo()">Update</button>
                         </span>
                     </div>
 
