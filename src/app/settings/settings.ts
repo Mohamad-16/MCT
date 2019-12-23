@@ -1335,8 +1335,10 @@ export class SettingComponent {
 
     toShowRightContainer(obj, index?: any) {
         console.log(obj, index);
-        this.tempObj = obj;
-        // this.tempObj = Object.assign({}, this.location_datas);
+        // this.tempObj = obj;
+        
+        this.tempObj = JSON.parse(JSON.stringify(obj));
+        console.log(this.tempObj);
         this.sharedDataService.set(0);
         this.openRightContainer = true;
         this.visibility = 'visible';
@@ -1535,23 +1537,14 @@ export class SettingComponent {
         Create new
      */
     updateNotify(){
-        // console.log("*(_)*");
-        // console.log("this.tempObj",this.tempObj,"____","this.location_datas",this.location_datas)
-        if(this.tempObj.name != this.location_datas.name || this.tempObj.floors != this.location_datas.floors){
-            // console.log("this.tempObj",this.tempObj,"____","this.location_datas",this.location_datas)
-            console.log("*(_)*");
-            // return true;
+        if((this.tempObj) && (( !_.isEqual(this.tempObj.name, this.location_datas.name))||( !_.isEqual(this.tempObj.floors, this.location_datas.floors)))){
+            return true;
         }
-
-        // return true;
-        //  if(!_.isEqual(this.teamdata, this.teamdataCopy)){
-        //     this.valueChange=true;
-        // }
-        return !_.isEqual(this.tempObj.name, this.location_datas.name)
+        else
+            return false;
     }
     savefun() {
-       
-        this.updateNotify();
+        
         console.log('savefunc In');
         if (this.selectedTabIndx == 0) {
             console.log('selected location', this.location_datas);
@@ -1625,10 +1618,8 @@ export class SettingComponent {
         });
     }
     async saveLoaction() {
-        console.log("****");
-        
+
         console.log("****this.location_datas.floors****",this.location_datas);
-        console.log("****");
         let locationObj = Object.assign({}, this.location_datas);
         if (typeof this.cIndex == 'string') {
             this.uploadingDoc = true;

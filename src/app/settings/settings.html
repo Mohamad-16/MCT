@@ -74,9 +74,10 @@
                                     <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25 "
                                         (click)="cancelfun(); closeRightNav()">Cancel</button>
                                 </li>
+                               <!-- hari    [ngClass]="updateNotify() ? 'unblur':'blur'" [disabled]="updateNotify()" -->
                                 <li>
-                                    <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
-                                        (click)="savefun()">{{!location_datas.id?'Save':'Update'}}</button>
+                                    <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15 "
+                                    (click)="savefun()" [ngClass]="updateNotify() ? 'unblur':'blur'" [disabled]="!updateNotify()">{{!location_datas.id?'Save':'Update'}}</button>
                                 </li>
                                 <li *ngIf="location_datas.id">
 
@@ -167,12 +168,12 @@
                                             (click)="cancelfun(); closeRightNav()">Cancel</button>
                                     </li>
                                     <li *ngIf="!document_datas.id">
-                                        <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
+                                        <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15 def"
                                             (click)="savefun()">Upload</button>
                                     </li>
                                     <li *ngIf="document_datas.id" > 
                                         <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
-                                            (click)="savefun()" [ngClass]="updateNotify() ? 'unblur':'blur'" >Update</button>
+                                            (click)="savefun()">Update</button>
                                     </li>
                                 </ul>
                             </div>
@@ -410,6 +411,7 @@
                                     <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25 "
                                         (click)="cancelfun(); closeRightNav()">Cancel</button>
                                 </li>
+                                <!-- hari changes-->
                                 <li>
                                     <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
                                         (click)="savefun()">Save</button>
