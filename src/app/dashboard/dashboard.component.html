@@ -1,12 +1,24 @@
 <div class="myChreesTribContainer height-100p" style="height:hidden !important;">
     <!--<span class="comin-soon">Coming Soon...</span>-->
     <div class="row mlr0">
-        <div class="col-md-12">
-            <div class="row greetin-row mlr0 ptb15">
-                {{currentSession}}, {{clubName}}
-                <!--{{currentDateTime | timeForamter : 'dashboard'}}-->
-                <!-- <span class="pull-right font-14">Last Login : Thu 5 Oct, 08:50pm </span> -->
+            <div class="greetin-row mlr0 ptb15 col-md-6">
+                    {{currentSession}}, {{clubName}}
+                    <!--{{currentDateTime | timeForamter : 'dashboard'}}-->
+                    <!-- <span class="pull-right font-14">Last Login : Thu 5 Oct, 08:50pm </span> -->
             </div>
+            <div [hidden]="showSeasonFilter" class="col-md-6 greetin-row mlr0 ptb15 txt-right">
+                    <span class="season-lable">Season</span>
+                    <select [(ngModel)]="seasonName" class="form-control-duplicate-season width220px form-control-duplicate-season mr10"
+                    (change)="changeSeason($event.target.value)" mdTooltip="Filter your season"
+                    [mdTooltipPosition]="'below'">
+                    <option [selected]="seasonId == 'All Season'">All Season</option>
+                    <option *ngFor="let season of seasonData" [selected]="seasonId == season._id" [value]="season._id">{{season.startDate| date: 'dd MMM y'}} - {{ season.endDate| date: 'dd MMM y'}}</option>
+                    </select>
+            </div>
+    </div>
+    <div class="row mlr0">
+        <div class="col-md-12">
+            
             <div class="col-md-12 tab-container setTopBrdrRadius plr0 mb30 brdr-rds-10">
                 <md-tab-group (selectChange)="onChangeTab()" [(selectedIndex)]="selectedTabIndx">
                     <md-tab>
