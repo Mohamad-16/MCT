@@ -26,6 +26,7 @@
  }
 
 }
+
 .search-container {
   background-color: #f5f5f5;
   .srchText {
@@ -108,4 +109,9 @@
 
 .export {
   float : right;
+}
+.srchText{
+  .form-control{
+    padding: 7px 39px 7px 12px;
+  }
 }

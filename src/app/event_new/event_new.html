@@ -117,7 +117,7 @@
                                 <label class="cus-label">Type</label>
                                 <select #EventType class="form-control" [(ngModel)]="eventData.type"
                                     (change)="onChangeValue();onTypeValue($event.target.value,'type')"
-                                    [disabled]="param">
+                                    [disabled]="param || teamTypeAvailable">
                                     <option *ngFor="let subObj of subTypes, let i = index" [value]="subObj.id">
                                         {{subObj.name}}</option>
                                 </select>
@@ -152,7 +152,7 @@
                             <div class="form-group">
                                 <label>Season Dates</label>
                                 <select (change)="onSelectSeason($event.target.value)" class="form-control"
-                                    [(ngModel)]="eventData.season" #EventSeason [disabled]="param">
+                                    [(ngModel)]="eventData.season" #EventSeason [disabled]="param || teamSeason">
                                     <!-- <option [value]="''" [selected]="!eventData.season">N/A</option> -->
                                     <option *ngFor="let season of seasonData; let i = index;" [value]="season._id"
                                         [selected]="eventData.season === season._id">

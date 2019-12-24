@@ -187,7 +187,8 @@
                     </md-tab>
                 </md-tab-group>
             </div>
-            <div class="row tab-header ptb6 plr10 bgf5f5f5">
+            
+            <div class="row tab-header ptb6 plr10 bgf5f5f5" *ngIf="!endedSeason">
                 <addAthlete *ngIf="selectedTabIndx == 0" [minAge]="teamdata.minAthleteAge"
                     [maxAge]="teamdata.maxAthleteAge" [selectedAthletes]="athleteListArr"
                     [selectedLocation]="teamdata.location" [teamSeason]="teamdata.season" (emitfun)="addNewAthlete($event,res)" >

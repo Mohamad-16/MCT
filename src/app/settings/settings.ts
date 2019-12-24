@@ -139,6 +139,11 @@ export class SettingComponent {
     @ViewChild(NgxDatatableModule) datatable;
     @ViewChild('sidemenus') sidemenus;
     @ViewChild('myTable') myTable;
+    tempLoactionObj: any;
+    tempCategoryObj: any;
+    tempClubInfoObj: any;
+    ClubInfoObj: any;
+    tempDocObj: any;
     // @ViewChild('myTable') table: any;
     constructor(public toastr: ToastsManager,
         public ErrorshowService: ErrorshowService,
@@ -846,8 +851,8 @@ export class SettingComponent {
             this.SettingService[this.metaJsonfile[this.selectedTabIndx]]().subscribe(
                 data => {
                     console.log('data response clubinfo', data);
-
-
+                   
+                  
                     // if (data.result.length > 10) {
                     //     this.rowsNumber = 10;
                     // } else {
@@ -944,6 +949,7 @@ export class SettingComponent {
             this.SettingService[this.metaJsonfile[this.selectedTabIndx]]().subscribe(
                 data => {
                     console.log('data response', data);
+                    this.tempClubInfoObj = JSON.parse(JSON.stringify(data.result));
                     this.clubInfo.clubName = data.result.clubName;
                     this.clubInfo.abn = data.result.ABN;
                     this.clubInfo.contact = data.result.clubContact;
@@ -1334,6 +1340,10 @@ export class SettingComponent {
 
     toShowRightContainer(obj, index?: any) {
         console.log(obj, index);
+        // this.tempObj = obj;
+        
+        
+        console.log(this.tempLoactionObj);
         this.sharedDataService.set(0);
         this.openRightContainer = true;
         this.visibility = 'visible';
@@ -1354,6 +1364,7 @@ export class SettingComponent {
                 }
             }
             else {
+                this.tempLoactionObj = JSON.parse(JSON.stringify(obj));
                 this.location_datas = {
                     name: obj.name,
                     cDate: new Date(obj.cDate),
@@ -1384,6 +1395,7 @@ export class SettingComponent {
                     setindex: obj.setindex,
                     isStaffOnly: obj.isStaffOnly
                 }
+                this.tempDocObj = JSON.parse(JSON.stringify(this.document_datas))
             }
         }
         else if (this.selectedTabIndx == 5) {
@@ -1519,7 +1531,9 @@ export class SettingComponent {
                         }]
                 }
             } else {
+                this.tempCategoryObj = JSON.parse(JSON.stringify(obj));
                 this.category_datas = obj;
+
             }
         }
         else {
@@ -1531,7 +1545,47 @@ export class SettingComponent {
     /*
         Create new
      */
+    updateLocationNotify(){
+        if((this.tempLoactionObj) && (( !_.isEqual(this.tempLoactionObj.name, this.location_datas.name))||( !_.isEqual(this.tempLoactionObj.floors, this.location_datas.floors)))){
+            return true;
+        }
+        else
+            return false;
+    }
+    updateEventNotify(){
+        if((this.tempCategoryObj) && (( !_.isEqual(this.tempCategoryObj.name, this.category_datas.name))||( !_.isEqual(this.tempCategoryObj.subCategories, this.category_datas.subCategories)))){
+            return true;
+        }
+        else
+            return false;
+    }
+    updateClubInfoNotify(){
+
+  
+        console.log("------", this.tempClubInfoObj,this.clubInfo);
+
+        console.log("aaa--((this.tempClubInfoObj.ABN != this.clubInfo.abn) ||(this.tempClubInfoObj.clubAddress != this.clubInfo.address)||(this.tempClubInfoObj.clubName != this.clubInfo.clubName)||(this.tempClubInfoObj.clubContact != this.clubInfo.contact)||(this.tempClubInfoObj.imageId != this.clubInfo.imageId)||(this.tempClubInfoObj.webSite != this.clubInfo.web))")
+        if((this.tempClubInfoObj ) &&
+        ((!_.isEqual(this.tempClubInfoObj.ABN,this.clubInfo.abn)) ||
+        (!_.isEqual(this.tempClubInfoObj.clubAddress,this.clubInfo.address))||
+        (!_.isEqual(this.tempClubInfoObj.clubName , this.clubInfo.clubName))||
+        (!_.isEqual(this.tempClubInfoObj.clubContact, this.clubInfo.contact))||
+        (!_.isEqual(this.tempClubInfoObj.imageId , this.clubInfo.imageId))||
+        (!_.isEqual(this.tempClubInfoObj.webSite , this.clubInfo.web)) ) ) {
+            return true;
+        }
+        else
+        return false;
+    }
+    updateDocumentNotify(){
+        if((this.tempCategoryObj) && (( !_.isEqual(this.tempCategoryObj.name, this.category_datas.name))||( !_.isEqual(this.tempCategoryObj.subCategories, this.category_datas.subCategories)))){
+            return true;
+        }
+        else
+            return false;
+    }
     savefun() {
+        
         console.log('savefunc In');
         if (this.selectedTabIndx == 0) {
             console.log('selected location', this.location_datas);
@@ -1605,6 +1659,8 @@ export class SettingComponent {
         });
     }
     async saveLoaction() {
+
+        console.log("****this.location_datas.floors****",this.location_datas);
         let locationObj = Object.assign({}, this.location_datas);
         if (typeof this.cIndex == 'string') {
             this.uploadingDoc = true;
