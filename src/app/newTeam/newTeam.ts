@@ -75,6 +75,7 @@ export class NewTeamComponent {
     teamdataCopy: any;
     isDataChanged: boolean;
     valueChange: boolean;
+    endedSeason: boolean = false;
     constructor(private CalenderService: CalenderService, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private TeamService: TeamService, public toastr: ToastsManager, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private location: Location) {
 
     }
@@ -269,7 +270,10 @@ export class NewTeamComponent {
         this.athleteDetailTabChange();
         this.locationList();
         this.getEventTypes();
-        this.getSeasonsList();
+        if(!this.param.teamlId){
+            this.getSeasonsList();
+        }
+       
         this.logAmplitudeEvent('ADMIN_NEW_TEAM');
 
     }
@@ -491,6 +495,7 @@ export class NewTeamComponent {
                     this.athleteDetailTabChange()
                     localStorage.removeItem('teamSeletedTab')
                 }
+                this.getSeasonsList();
             },
             err => {
                 this.editLoader = false
@@ -1149,7 +1154,8 @@ export class NewTeamComponent {
         //     this.errorMap.put("minAge", MESSAGES.msg["ERR31"]);
         // }
 
-        //--
+        //--fh
+        
         if (!this.teamdata.location || this.teamdata.location == '') {
             this.errorMap.put("teamLocation", MESSAGES.msg["ERR9"]);
         }
@@ -1252,11 +1258,19 @@ export class NewTeamComponent {
                 "value": false
             })
         }
-
+//hari
         this.SettingService.getSeasonDatesList(filters).subscribe(res => {
             if (res && res['result'] && res['result']['data']) {
                 this.seasonData = res['result']['data'];
+                console.log("-------",this.seasonData);
+                console.log("-------",this.teamdata.season);
+                // let teamTypeID = this.seasonData.filter((type) => {
+                //     return type.name === "Team"
+                // }).map((team)=> team.id)[0]
 
+                this.endedSeason = this.seasonData.filter((val)=> val._id === this.teamdata.season).map((val)=>val.isEnded)[0]
+                console.log("this.endedSeason",this.endedSeason);
+                
                 if (!this.param.teamlId && this.seasonData.length > 0) {
                     this.teamdata.season = this.seasonData[0]._id
                 }
