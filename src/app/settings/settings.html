@@ -75,9 +75,13 @@
                                         (click)="cancelfun(); closeRightNav()">Cancel</button>
                                 </li>
                                <!-- hari    [ngClass]="updateLocationNotify() ? 'unblur':'blur'" [disabled]="updateLocationNotify()" -->
-                                <li>
+                                <li *ngIf = "!location_datas.id">
                                     <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15 "
-                                    (click)="savefun()" [ngClass]="updateLocationNotify() ? 'unblur':'blur'" [disabled]="!updateLocationNotify()">{{!location_datas.id?'Save':'Update'}}</button>
+                                    (click)="savefun()">Save</button>
+                                </li>
+                                <li *ngIf = "location_datas.id">
+                                    <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15 "
+                                    (click)="savefun()" [ngClass]="updateLocationNotify() ? 'unblur':'blur'" [disabled]="!updateLocationNotify()">UpDate</button>
                                 </li>
                                 <li *ngIf="location_datas.id">
 
@@ -171,9 +175,10 @@
                                         <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15 def"
                                             (click)="savefun()">Upload</button>
                                     </li>
+                                    <!-- hari -->
                                     <li *ngIf="document_datas.id" > 
                                         <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
-                                            (click)="savefun()">Update</button>
+                                        [ngClass]="updateDocumentNotify() ? 'unblur':'blur'"   [disabled]="updateDocumentNotify" (click)="savefun()">Update</button>
                                     </li>
                                 </ul>
                             </div>
@@ -271,7 +276,7 @@
                                     </li>
                                     <li *ngIf="music_datas.id">
                                         <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
-                                            (click)="savefun()">Update</button>
+                                            (click)="savefun()"  [ngClass]="updateMusicNotify() ? 'unblur':'blur'" [disabled]="updateMusicNotify()">Update</button>
                                     </li>
                                 </ul>
                             </div>
@@ -319,7 +324,7 @@
                                 </li>
                                 <li>
                                     <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
-                                        (click)="savefun()">Save</button>
+                                        (click)="savefun() "  [ngClass]="updateLinkNotify() ? 'unblur':'blur'"  [disabled]="updateLinkNotify()">Save</button>
                                 </li>
                             </ul>
                         </div>
@@ -412,9 +417,14 @@
                                         (click)="cancelfun(); closeRightNav()">Cancel</button>
                                 </li>
                                 <!-- hari changes-->
-                                <li>
+                               
+                                <li  *ngIf="isNewDoc">
                                     <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
-                                        (click)="savefun()" [ngClass]="updateEventNotify() ? 'unblur':'blur'"  [disabled]="updateEventNotify()">Save</button>
+                                        (click)="savefun()" >Save</button>
+                                </li>
+                                <li  *ngIf="!isNewDoc">
+                                    <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
+                                        (click)="savefun()"  [ngClass]="updateEventNotify() ? 'unblur':'blur'"  [disabled]="updateEventNotify()">Save</button>
                                 </li>
                             </ul>
                         </div>
@@ -501,9 +511,13 @@
                                     <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25 "
                                         (click)="cancelfun(); closeRightNav()">Cancel</button>
                                 </li>
-                                <li>
+                                <li *ngIf="!seasonData.id">
                                     <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
-                                        (click)="savefun()">{{!seasonData.id?'Save':'Update'}}</button>
+                                      (click)="savefun()">Save</button>
+                                </li>
+                                <li *ngIf="!isNewDoc">
+                                    <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
+                                    [ngClass]="updateSeasonNotify() ? 'blur':'unblur'" [disabled]="!updateSeasonNotify()"   (click)="savefun()">Update</button>
                                 </li>
                                 <!-- <li *ngIf="seasonData.id">
                                     <confirmDelete
