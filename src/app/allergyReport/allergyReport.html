@@ -138,6 +138,8 @@
                                     <label class="mb15">Summary</label>
                                     <textarea class="form-control height-75 ptrauto"
                                         [(ngModel)]="data.allergySummary"></textarea>
+                                        <span class="text-danger"
+                                        *ngIf="errorMap.get('allergySummaryError')!=null">{{errorMap.get('allergySummaryError')}}</span>
                                 </div>
                             </div>
                             <div class="col-md-12">
@@ -203,15 +205,18 @@
                                     <label class="mb15">Summary</label>
                                     <textarea class="form-control height-75 ptrauto"
                                         [(ngModel)]="data.injurySummary"></textarea>
+                                        <span class="text-danger"
+                                        *ngIf="errorMap.get('injurySummaryError')!=null">{{errorMap.get('injurySummaryError')}}</span>
                                 </div>
                             </div>
                             <div class="col-md-12">
                                 <div class="col-md-12 plr0 pt10">
                                     <label class="mb15">Description</label>
-                                    <span class="text-danger"
-                                        *ngIf="errorMap.get('injuryDescError')!=null">{{errorMap.get('injuryDescError')}}</span>
+                                   
                                     <textarea class="form-control height-200 ptrauto"
                                         [(ngModel)]="data.injuryDescription"></textarea>
+                                        <span class="text-danger"
+                                        *ngIf="errorMap.get('injuryDescError')!=null">{{errorMap.get('injuryDescError')}}</span>
                                 </div>
                             </div>
                         </div>

@@ -424,7 +424,7 @@
                                 </li>
                                 <li  *ngIf="!isNewDoc">
                                     <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
-                                        (click)="savefun()"  [ngClass]="updateEventNotify() ? 'unblur':'blur'"  [disabled]="updateEventNotify()">Save</button>
+                                        (click)="savefun()"  [ngClass]="updateEventNotify() ? 'unblur':'blur'"  [disabled]="!updateEventNotify()">Save</button>
                                 </li>
                             </ul>
                         </div>
@@ -515,9 +515,9 @@
                                     <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
                                       (click)="savefun()">Save</button>
                                 </li>
-                                <li *ngIf="!isNewDoc">
+                                <li *ngIf="seasonData.id">
                                     <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
-                                    [ngClass]="updateSeasonNotify() ? 'blur':'unblur'" [disabled]="!updateSeasonNotify()"   (click)="savefun()">Update</button>
+                                    [ngClass]="updateSeasonNotify() ? 'unblur':'blur'" [disabled]="!updateSeasonNotify()"   (click)="savefun()">Update</button>
                                 </li>
                                 <!-- <li *ngIf="seasonData.id">
                                     <confirmDelete

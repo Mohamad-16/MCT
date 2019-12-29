@@ -1611,11 +1611,14 @@ export class SettingComponent {
     }   
    
     updateSeasonNotify(){
-        console.log("updateSeasonNotify",this.tempSeasonobj,this.tempSeasonobj)
+        console.log("updateSeasonNotify",this.tempSeasonobj,this.seasonData)
+        var sd = moment(this.tempSeasonobj.startDate);
+        var ed = moment(this.tempSeasonobj.endDate);
+        var rd = moment(this.tempSeasonobj.regStartDate);
         if((this.tempSeasonobj) &&
-         (( !_.isEqual(this.tempSeasonobj.startDate, this.seasonData.startDate))||
-         ( !_.isEqual(this.tempSeasonobj.endDate,this.seasonData.endDate)) ||
-         ( !_.isEqual(this.tempSeasonobj.regStartDate,this.seasonData.regStartDate))
+         (( !_.isEqual(sd, this.seasonData.startDate))||
+         ( !_.isEqual(ed,this.seasonData.endDate)) ||
+         ( !_.isEqual(rd,this.seasonData.regStartDate))
          )){
             return true;
         }
