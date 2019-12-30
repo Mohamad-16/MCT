@@ -84,3 +84,9 @@
 .ngxmdp .daycell, .ngxmdp .monthcell, .ngxmdp .monthlabel, .ngxmdp .yearcell, .ngxmdp .yearlabel {
   cursor: pointer;
 }
+
+*,
+*:after,
+*:before {
+  box-sizing:border-box;
+}

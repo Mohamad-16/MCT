@@ -144,6 +144,9 @@ export class SettingComponent {
     tempClubInfoObj: any;
     ClubInfoObj: any;
     tempDocObj: any;
+    tempMusicObj: any;
+    tempLinkObj: any;
+    tempSeasonobj: any;
     // @ViewChild('myTable') table: any;
     constructor(public toastr: ToastsManager,
         public ErrorshowService: ErrorshowService,
@@ -1412,6 +1415,7 @@ export class SettingComponent {
                 }
             }
             else {
+                this.tempMusicObj = JSON.parse(JSON.stringify(obj))
                 this.music_datas = {
                     fileName: obj.fileName,
                     cDate: new Date(obj.cDate),
@@ -1433,6 +1437,7 @@ export class SettingComponent {
               }
             }
             else {
+                this.tempSeasonobj = JSON.parse(JSON.stringify(obj))
                 this.seasonData = {
                     startDate: new Date(obj.startDate),
                     endDate: new Date(obj.endDate),
@@ -1458,6 +1463,7 @@ export class SettingComponent {
                 }
             }
             else {
+                this.tempLinkObj = JSON.parse(JSON.stringify(obj));
                 this.link_datas = {
                     title: obj.title,
                     cDate: new Date(),
@@ -1577,13 +1583,50 @@ export class SettingComponent {
         else
         return false;
     }
+    
     updateDocumentNotify(){
-        if((this.tempCategoryObj) && (( !_.isEqual(this.tempCategoryObj.name, this.category_datas.name))||( !_.isEqual(this.tempCategoryObj.subCategories, this.category_datas.subCategories)))){
+      
+        if((this.tempDocObj) && (( !_.isEqual(this.tempDocObj.fileName, this.document_datas.fileName))||( !_.isEqual(this.tempDocObj.isStaffOnly, this.document_datas.isStaffOnly)))){
             return true;
         }
         else
             return false;
     }
+ 
+    updateLinkNotify(){
+      
+        if((this.tempLinkObj) && (( !_.isEqual(this.tempLinkObj.title, this.link_datas.title))||( !_.isEqual(this.tempLinkObj.isStaffOnly,this.link_datas.isStaffOnly)))){
+            return true;
+        }
+        else
+            return false;
+    }        
+    updateMusicNotify(){
+      
+        if((this.tempMusicObj) && (( !_.isEqual(this.tempMusicObj.fileName, this.music_datas.fileName))||( !_.isEqual(this.tempMusicObj.isStaffOnly,this.music_datas.isStaffOnly)))){
+            return true;
+        }
+        else
+            return false;
+    }   
+   
+    updateSeasonNotify(){
+        console.log("updateSeasonNotify",this.tempSeasonobj,this.seasonData)
+        var sd = moment(this.tempSeasonobj.startDate);
+        var ed = moment(this.tempSeasonobj.endDate);
+        var rd = moment(this.tempSeasonobj.regStartDate);
+        if((this.tempSeasonobj) &&
+         (( !_.isEqual(sd, this.seasonData.startDate))||
+         ( !_.isEqual(ed,this.seasonData.endDate)) ||
+         ( !_.isEqual(rd,this.seasonData.regStartDate))
+         )){
+            return true;
+        }
+        else{
+            return false;
+        }
+           
+    }  
     savefun() {
         
         console.log('savefunc In');
