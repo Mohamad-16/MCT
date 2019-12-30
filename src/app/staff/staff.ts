@@ -44,6 +44,11 @@ export class StaffComponent {
     };
     fromDate: any;
     toDate: any;
+    seasonData;
+    currentSeason;
+    seasonId;
+    seasonName;
+    showSeasonFilter: boolean = false;
 
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
@@ -163,6 +168,37 @@ export class StaffComponent {
 
         ];
 
+        this.filterQuery = {
+
+            "sort": ["+firstName", "-createdAt"],
+            "pagination": {
+                "page": 0,
+                "limit": this.currentRowLimit//10
+            },
+            "filters": {
+                "type": "BOTH",
+                "valueFilters": [
+                    {
+                        "key": "scopes",
+                        "value": "COACH"
+                    },
+                    {
+                        "key": "scopes",
+                        "value": "STAFF"
+                    }
+                ],
+                "rangeFilter": []
+            }
+
+        };
+        if (this.addLocFilter) {
+            if (this.addLocFilter) {
+                if (this.locFilter.value != 'All Club') {
+                    this.filterQuery.filters.valueFilters.push(this.locFilter)
+                }
+            }
+        }
+
         if (localStorage.getItem('coachTabIdx')) {
             this.selectedTabIndx = +localStorage.getItem('coachTabIdx');
             this.onChangeTab();
@@ -171,7 +207,78 @@ export class StaffComponent {
             this.getInitialData();
         }
         // this.logAmplitudeEvent('ADMIN_STAFF_VISIT');
+        this.getSeasonsList();
     }
+
+    getSeasonsList(): void {
+        this.loading = true;
+        const filters = {
+            "pagination": {
+                "page": 0,
+                "index": 0,
+                "limit": 0
+            },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": []
+            },
+            "sort": [
+                "+startDate"
+            ]
+        }
+        this.SettingService.getSeasonDatesList(filters).subscribe(res => {
+            this.loading = false;
+            if (res && res['result'] && res['result']['data']) {
+                this.seasonData = res['result']['data'];
+                let selectedSeasonId = localStorage.getItem('selectedSeasonId')
+                this.currentSeason = this.seasonData.filter(val => val.isActive == true)
+                let lcoalSeasonValue = localStorage.getItem('selectedSeasonId')
+                if (!lcoalSeasonValue && this.currentSeason[0].isActive) {
+                    this.seasonId = this.currentSeason[0]._id
+                    this.seasonName = this.currentSeason[0]._id
+                    this.filterQuery.filters.valueFilters = [{
+                        'key': 'season',
+                        'value': this.currentSeason[0]._id
+                    }]
+                }
+                else if (selectedSeasonId != 'All Season') {
+                    this.seasonId = selectedSeasonId
+                    this.seasonName = selectedSeasonId
+                    this.filterQuery.filters.valueFilters = [{
+                        'key': 'season',
+                        'value': selectedSeasonId
+                    }]
+                } else {
+                    this.seasonId = 'All Season';
+                    this.seasonName = 'All Season';
+                }
+                localStorage.setItem('selectedSeasonId', this.seasonId)
+            }
+        }, err => {
+            this.loading = false;
+            let showerror = JSON.parse(err._body);
+            this.ErrorshowService.Showerror(showerror);
+        });
+    }
+
+
+
+    changeSeason(seasonIdVal) {
+
+        localStorage.setItem('selectedSeasonId', seasonIdVal)
+        if (seasonIdVal != 'All Season') {
+            this.seasonId = seasonIdVal
+        } else {
+            this.seasonId = '';
+
+        }
+
+        let init = {
+            offset: 0
+        };
+        this.getMoreRecords(init);
+    }
+
 
     //log amplitude event 
     logAmplitudeEvent(): void {
@@ -215,19 +322,68 @@ export class StaffComponent {
 
         var offsetValue = event.offset
         offsetValue = offsetValue + 1
+        this.filterQuery = {
 
+            "sort": this.filterQuery.sort,
+            "pagination": {
+                "page": 0,
+                "limit": this.currentRowLimit//10
+            },
+            "filters": {
+                "type": "BOTH",
+                "valueFilters": [
+                    {
+                        "key": "scopes",
+                        "value": "COACH"
+                    },
+                    {
+                        "key": "scopes",
+                        "value": "STAFF"
+                    }
+                ],
+                "rangeFilter": []
+            }
+
+        };
+        if (this.addLocFilter) {
+            if (this.addLocFilter) {
+                if (this.locFilter.value != 'All Club') {
+                    this.filterQuery.filters.valueFilters.push(this.locFilter)
+                }
+            }
+        }
+        let selectedSeasonId = localStorage.getItem('selectedSeasonId');
+        if ([0, 1, 2, 3, 4].includes(this.selectedTabIndx) && selectedSeasonId && selectedSeasonId != 'All Season' && _.isEmpty(this.seasonId)) {
+            let obj = {
+                'key': 'currentSeason',
+                'value': selectedSeasonId
+            }
+            let obj2 = {
+                'key': 'currentSeason',
+                'value': null
+            }
+            this.filterQuery.filters['valueFilters'].push(obj);
+            this.filterQuery.filters['valueFilters'].push(obj2);
+        }
+        if ([6, 7].includes(this.selectedTabIndx) && selectedSeasonId && selectedSeasonId != 'All Season' && _.isEmpty(this.seasonId)) {
+            let obj = {
+                'key': 'season',
+                'value': selectedSeasonId
+            }
+            this.filterQuery.filters['valueFilters'].push(obj);
+        }
         this.filterQuery.pagination.index = (offsetValue - 1) * this.filterQuery.pagination.limit;
         this.filterQuery.pagination.page = event.offset;
 
         this.fetch((res) => {
-
+            this.rows = [];
             let data = res.data;
             for (let i = 0; i < data.length; i++) {
                 if (data[i]) {
 
                     if (this.selectedTabIndx == 7) {
-                        const target =  data[i].user[0];
-                        const source =  data[i]
+                        const target = data[i].user[0];
+                        const source = data[i]
                         data[i] = Object.assign(target, source);
                     }
 
@@ -296,7 +452,7 @@ export class StaffComponent {
             let page = {
                 offset: this.filterQuery.pagination.page
             };
-            this.myTable.onFooterPage({ page: this.filterQuery.pagination.page + 1 })
+            //this.myTable.onFooterPage({ page: this.filterQuery.pagination.page + 1 })
             this.getMoreRecords(page);
             console.log("Sort Called", `${sortDirection}${sortProperty}`)
         }
@@ -312,6 +468,7 @@ export class StaffComponent {
             this.columnList = this.globalColumnList[1]['list'];
         }
         this.listLoader = true;
+        this.showSeasonFilter = false;
         console.log(this.selectedTabIndx);
         this.drawAgain = false;
         this.currentPage = 0;
@@ -323,7 +480,7 @@ export class StaffComponent {
 
         this.filterQuery = {
 
-            "sort": ["+firstName", "-createdAt"],
+            "sort": this.filterQuery.sort,
             "pagination": {
                 "page": 0,
                 "limit": this.currentRowLimit//10
@@ -393,6 +550,7 @@ export class StaffComponent {
             console.log(this.selectedTabIndx);
             this.fromDate = undefined;
             this.toDate = undefined;
+            this.showSeasonFilter = true;
             this.columnList = [
 
                 {
@@ -540,7 +698,7 @@ export class StaffComponent {
                     prop: 'user.isChild'
                 }
             ]
-        }else if (this.selectedTabIndx == 7) {
+        } else if (this.selectedTabIndx == 7) {
             this.columnList = [
                 {
                     label: '#',
@@ -682,10 +840,17 @@ export class StaffComponent {
                 "key": "isDeleted",
                 "value": false
             }
+            let obj5 = {
+                "key": "currentSeason",
+                "value": this.seasonId
+            }
             this.filterQuery.filters['valueFilters'].push(obj);
             this.filterQuery.filters['valueFilters'].push(obj1);
             this.filterQuery.filters['valueFilters'].push(obj3);
             this.filterQuery.filters['valueFilters'].push(obj4);
+            if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+                this.filterQuery.filters['valueFilters'].push(obj5);
+            }
         } else if (this.selectedTabIndx == 1) {
             let obj = {
                 "key": "isRegisterd",
@@ -699,9 +864,16 @@ export class StaffComponent {
                 "key": "isActive",
                 "value": true
             }
+            let obj3 = {
+                "key": "currentSeason",
+                "value": this.seasonId
+            }
             this.filterQuery.filters['valueFilters'].push(obj);
             this.filterQuery.filters['valueFilters'].push(obj1);
             this.filterQuery.filters['valueFilters'].push(obj2);
+            if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+                this.filterQuery.filters['valueFilters'].push(obj3);
+            }
         } else if (this.selectedTabIndx == 2) {
             let obj = {
                 "key": "isDeleted",
@@ -715,9 +887,16 @@ export class StaffComponent {
                 "key": "isActive",
                 "value": false
             }
+            let obj3 = {
+                "key": "currentSeason",
+                "value": this.seasonId
+            }
             this.filterQuery.filters['valueFilters'].push(obj);
             this.filterQuery.filters['valueFilters'].push(obj1);
             this.filterQuery.filters['valueFilters'].push(obj2);
+            if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+                this.filterQuery.filters['valueFilters'].push(obj3);
+            }
         } else if (this.selectedTabIndx == 3) {
             let obj = {
                 "key": "isRejected",
@@ -727,8 +906,15 @@ export class StaffComponent {
                 "key": "isDeleted",
                 "value": false
             }
+            let obj2 = {
+                "key": "currentSeason",
+                "value": this.seasonId
+            }
             this.filterQuery.filters['valueFilters'].push(obj);
             this.filterQuery.filters['valueFilters'].push(obj1);
+            if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+                this.filterQuery.filters['valueFilters'].push(obj2);
+            }
         } else if (this.selectedTabIndx == 4) {
             let obj = {
                 "key": "isDeactivetRequested",
@@ -738,13 +924,28 @@ export class StaffComponent {
                 "key": "isDeleted",
                 "value": false
             }
+            let obj2 = {
+                "key": "currentSeason",
+                "value": this.seasonId
+            }
             this.filterQuery.filters['valueFilters'].push(obj);
             this.filterQuery.filters['valueFilters'].push(obj1);
+            if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+                this.filterQuery.filters['valueFilters'].push(obj2);
+            }
         } else if (this.selectedTabIndx == 5) {
+            let obj = {
+                "key": "season",
+                "value": this.seasonId
+            }
             this.filterQuery.filters.valueFilters = [{
                 "key": "details.approvalDetails.isPending",
                 "value": true
             }];
+
+            if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+                this.filterQuery.filters['valueFilters'].push(obj);
+            }
             if (this.filterApplied && this.fromDate && this.toDate) {
                 this.filterApplied = false;
                 this.filterQuery.filters.rangeFilter = [
@@ -762,6 +963,10 @@ export class StaffComponent {
             }
         }
         else if (this.selectedTabIndx == 6) {
+            let obj = {
+                "key": "season",
+                "value": this.seasonId
+            }
             this.filterQuery.filters.valueFilters = [
                 {
                     "key": "requestedScope",
@@ -784,9 +989,12 @@ export class StaffComponent {
                     "value": true
                 }];
 
+            if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+                this.filterQuery.filters['valueFilters'].push(obj);
+            }
             this.filterQuery.filters.rangeFilter = [];
 
-        }else if (this.selectedTabIndx == 7) {
+        } else if (this.selectedTabIndx == 7) {
             let obj1 = {
                 "key": "isActive",
                 "value": true
@@ -795,7 +1003,14 @@ export class StaffComponent {
                 "key": "isRejected",
                 "value": false
             };
+            let obj3 = {
+                "key": "season",
+                "value": this.seasonId
+            }
             this.filterQuery.filters['valueFilters'].push(obj1);
+            if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+                this.filterQuery.filters['valueFilters'].push(obj3);
+            }
         }
         this.SettingService[this.metaJsonfile[this.selectedTabIndx]](this.filterQuery).subscribe(
             data => {
@@ -841,12 +1056,12 @@ export class StaffComponent {
         else if (this.selectedTabIndx == 7) {
 
             console.log(obj);
-            
+
             if (obj.isApproved) {
-                url = 'staffDetail/preApproval/'+ obj._id + '/approved'
+                url = 'staffDetail/preApproval/' + obj._id + '/approved'
             }
             else {
-                url = 'staffDetail/preApproval/'+ obj._id + '/pending'
+                url = 'staffDetail/preApproval/' + obj._id + '/pending'
             }
 
             this.router.navigate([url]);

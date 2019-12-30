@@ -70,6 +70,11 @@ export class AthleteComponent {
     filterApplied: boolean;
     currentRowLimit = 50 // Default number of rows per page as per client's requirement
     casualClassSort: string[];
+    seasonId;
+    seasonName;
+    seasonData;
+    currentSeason;
+    showSeasonFilter: boolean = false;
 
     constructor(private TeamService: TeamService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, public snackBar: MdSnackBar) {
         this.errorMap = new MapService();
@@ -234,6 +239,7 @@ export class AthleteComponent {
         else {
             this.getInitialData();
         }
+        this.getSeasonsList();
     }
     /*  modified Hareesh */
     showPicker = false;
@@ -246,6 +252,79 @@ export class AthleteComponent {
     showClear = false;
     showNow = false;
     closeButton: any = { show: false, label: 'Close Me!', cssClass: 'btn btn-sm btn-primary' };
+
+
+
+    getSeasonsList(): void {
+        this.loading = true;
+        const filters = {
+            "pagination": {
+                "page": 0,
+                "index": 0,
+                "limit": 0
+            },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": []
+            },
+            "sort": [
+                "+startDate"
+            ]
+        }
+        this.SettingService.getSeasonDatesList(filters).subscribe(res => {
+            this.loading = false;
+            if (res && res['result'] && res['result']['data']) {
+                this.seasonData = res['result']['data'];
+                let selectedSeasonId = localStorage.getItem('selectedSeasonId')
+                this.currentSeason = this.seasonData.filter(val => val.isActive == true)
+                let lcoalSeasonValue = localStorage.getItem('selectedSeasonId')
+                if (!lcoalSeasonValue && this.currentSeason[0].isActive) {
+                    this.seasonId = this.currentSeason[0]._id
+                    this.seasonName = this.currentSeason[0]._id
+                    this.filterQuery.filters.valueFilters = [{
+                        'key': 'season',
+                        'value': this.currentSeason[0]._id
+                    }]
+                }
+                else if (selectedSeasonId != 'All Season') {
+                    this.seasonId = selectedSeasonId
+                    this.seasonName = selectedSeasonId
+                    this.filterQuery.filters.valueFilters = [{
+                        'key': 'season',
+                        'value': selectedSeasonId
+                    }]
+                } else {
+                    this.seasonId = 'All Season';
+                    this.seasonName = 'All Season';
+                }
+                localStorage.setItem('selectedSeasonId', this.seasonId)
+            }
+        }, err => {
+            this.loading = false;
+            let showerror = JSON.parse(err._body);
+            this.ErrorshowService.Showerror(showerror);
+        });
+    }
+
+
+
+    changeSeason(seasonIdVal) {
+
+        localStorage.setItem('selectedSeasonId', seasonIdVal)
+        if (seasonIdVal != 'All Season') {
+            this.seasonId = seasonIdVal
+        } else {
+            this.seasonId = '';
+
+        }
+
+        let init = {
+            offset: 0
+        };
+        this.getMoreRecords(init);
+    }
+
+
 
     onTogglePicker() {
         if (this.showPicker === false) {
@@ -284,7 +363,47 @@ export class AthleteComponent {
 
         var offsetValue = event.offset
         offsetValue = offsetValue + 1
+        this.filterQuery = {
 
+            "sort": this.filterQuery.sort,
+            "pagination": {
+                "page": 0,
+                "limit": this.currentRowLimit//10
+            },
+            "filters": {
+                "type": "BOTH",
+                "valueFilters": [
+                    {
+                        "key": "scopes",
+                        "value": "ATHLET"
+                    }
+                ],
+                "rangeFilter": []
+            }
+
+        };
+        if (this.addLocFilter) {
+            if (this.addLocFilter) {
+                if (this.locFilter.value != 'All Club') {
+                    this.filterQuery.filters.valueFilters.push(this.locFilter)
+                }
+            }
+        }
+        let selectedSeasonId = localStorage.getItem('selectedSeasonId');
+        if ([0, 1, 2, 3, 4].includes(this.selectedTabIndx) && selectedSeasonId && selectedSeasonId != 'All Season' && _.isEmpty(this.seasonId)) {
+            let obj = {
+                'key': 'currentSeason',
+                'value': selectedSeasonId
+            }
+            this.filterQuery.filters['valueFilters'].push(obj);
+        }
+        if ([6, 7].includes(this.selectedTabIndx) && selectedSeasonId && selectedSeasonId != 'All Season' && _.isEmpty(this.seasonId)) {
+            let obj = {
+                'key': 'season',
+                'value': selectedSeasonId
+            }
+            this.filterQuery.filters['valueFilters'].push(obj);
+        }
         this.filterQuery.pagination.index = (offsetValue - 1) * this.filterQuery.pagination.limit;
         this.filterQuery.pagination.page = event.offset;
 
@@ -293,11 +412,11 @@ export class AthleteComponent {
 
             for (let i = 0; i < data.length; i++) {
                 if (data[i]) {
-                    
+
 
                     if (this.selectedTabIndx == 10) {
-                        const target =  data[i].user[0];
-                        const source =  data[i]
+                        const target = data[i].user[0];
+                        const source = data[i]
                         data[i] = Object.assign(target, source);
                     }
 
@@ -312,7 +431,7 @@ export class AthleteComponent {
                     data[i]['invoiced'] = data[i]['invoice'] ? "Yes" : "No"
                     data[i]['paymentSetUp'] = data[i]['payment'] ? "Yes" : "No"
                     data[i]['activeOn'] = data[i]['activatedDate']
-                    if ([0, 1, 2, 3, 4, 9,10].includes(this.selectedTabIndx)) {
+                    if ([0, 1, 2, 3, 4, 9, 10].includes(this.selectedTabIndx)) {
                         var scopes = Array.isArray(data[i].scopes) ? data[i].scopes : data[i].user ? (data[i].user[0].scopes ? data[i].user[0].scopes : []) : []
 
                         if (scopes.includes("ATHLET") && scopes.includes("COACH")) {
@@ -402,7 +521,7 @@ export class AthleteComponent {
             let page = {
                 offset: this.filterQuery.pagination.page
             };
-            this.myTable.onFooterPage({ page: this.filterQuery.pagination.page + 1 })
+            //this.myTable.onFooterPage({ page: this.filterQuery.pagination.page + 1 })
             this.getMoreRecords(page);
             console.log("Sort Called", `${sortDirection}${sortProperty}`)
         }
@@ -458,6 +577,7 @@ export class AthleteComponent {
       that call server respective data is getted
      */
     onChangeTab() {
+        this.showSeasonFilter = false;
         this.logAmplitudeEvent()
         localStorage.setItem('atheleteTabIdx', this.selectedTabIndx.toString())
         this.listLoader = true;
@@ -473,7 +593,7 @@ export class AthleteComponent {
         this.page = 1;
         this.filterQuery = {
 
-            "sort": ["+firstName", "+createdAt"],
+            "sort": this.filterQuery.sort,
             "pagination": {
                 "page": 0,
                 "limit": this.currentRowLimit//10
@@ -491,6 +611,7 @@ export class AthleteComponent {
         };
         console.log('init', init);
         if (this.selectedTabIndx == 6) {
+            this.showSeasonFilter = true;
             this.columnList = [];
             this.columnList = [
                 {
@@ -886,6 +1007,7 @@ export class AthleteComponent {
             ];
         }
         else if (this.selectedTabIndx == 5) {
+            this.showSeasonFilter = true;
             this.casualClassSort = []
             this.columnList = [];
             this.columnList = [
@@ -938,6 +1060,7 @@ export class AthleteComponent {
             ];
         }
         else if (this.selectedTabIndx == 7) {
+            this.showSeasonFilter = true;
             this.fromDate = undefined;
             this.toDate = undefined;
             this.columnList = [
@@ -986,6 +1109,7 @@ export class AthleteComponent {
                 }
             ];
         } else if (this.selectedTabIndx == 8) {
+            this.showSeasonFilter = true;
             this.columnList = [];
             this.columnList = [
 
@@ -1183,10 +1307,17 @@ export class AthleteComponent {
                 "key": "isDeleted",
                 "value": false
             }
+            let obj5 = {
+                "key": "currentSeason",
+                "value": this.seasonId
+            }
             this.filterQuery.filters['valueFilters'].push(obj1);
             this.filterQuery.filters['valueFilters'].push(obj2);
             this.filterQuery.filters['valueFilters'].push(obj3);
             this.filterQuery.filters['valueFilters'].push(obj4);
+            if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+                this.filterQuery.filters['valueFilters'].push(obj5);
+            }
         } else if (this.selectedTabIndx == 1) {
             let obj = {
                 "key": "isRegisterd",
@@ -1200,9 +1331,16 @@ export class AthleteComponent {
                 "key": "isActive",
                 "value": true
             }
+            let obj3 = {
+                "key": "currentSeason",
+                "value": this.seasonId
+            }
             this.filterQuery.filters['valueFilters'].push(obj);
             this.filterQuery.filters['valueFilters'].push(obj1);
             this.filterQuery.filters['valueFilters'].push(obj2);
+            if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+                this.filterQuery.filters['valueFilters'].push(obj3);
+            }
         } else if (this.selectedTabIndx == 2) {
             let obj = {
                 "key": "isDeleted",
@@ -1216,9 +1354,16 @@ export class AthleteComponent {
                 "key": "isActive",
                 "value": false
             }
+            let obj3 = {
+                "key": "currentSeason",
+                "value": this.seasonId
+            }
             this.filterQuery.filters['valueFilters'].push(obj2);
             this.filterQuery.filters['valueFilters'].push(obj1);
             this.filterQuery.filters['valueFilters'].push(obj);
+            if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+                this.filterQuery.filters['valueFilters'].push(obj3);
+            }
         } else if (this.selectedTabIndx == 3) {
             let obj = {
                 "key": "isRejected",
@@ -1228,8 +1373,15 @@ export class AthleteComponent {
                 "key": "isDeleted",
                 "value": false
             }
+            let obj2 = {
+                "key": "currentSeason",
+                "value": this.seasonId
+            }
             this.filterQuery.filters['valueFilters'].push(obj);
             this.filterQuery.filters['valueFilters'].push(obj1);
+            if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+                this.filterQuery.filters['valueFilters'].push(obj2);
+            }
         } else if (this.selectedTabIndx == 4) {
             let obj = {
                 "key": "isDeactivetRequested",
@@ -1239,13 +1391,24 @@ export class AthleteComponent {
                 "key": "isDeleted",
                 "value": false
             }
+            let obj2 = {
+                "key": "currentSeason",
+                "value": this.seasonId
+            }
             this.filterQuery.filters['valueFilters'].push(obj);
             this.filterQuery.filters['valueFilters'].push(obj1);
+            if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+                this.filterQuery.filters['valueFilters'].push(obj2);
+            }
         } else if (this.selectedTabIndx == 7) {
             this.filterQuery.filters.valueFilters = [{
                 "key": "details.approvalDetails.isPending",
                 "value": true
             }];
+            let obj1 = {
+                "key": "season",
+                "value": this.seasonId
+            }
             if (this.filterApplied && this.fromDate && this.toDate) {
                 this.filterApplied = false;
                 this.filterQuery.filters.rangeFilter = [
@@ -1257,6 +1420,10 @@ export class AthleteComponent {
                         }
                     }
                 ];
+
+                if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+                    this.filterQuery.filters['valueFilters'].push(obj1);
+                }
             }
             else {
                 this.filterQuery.filters.rangeFilter = [];
@@ -1283,10 +1450,16 @@ export class AthleteComponent {
                     "key": "isRequestActive",
                     "value": true
                 }];
-
+            let obj1 = {
+                "key": "season",
+                "value": this.seasonId
+            }
+            if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+                this.filterQuery.filters['valueFilters'].push(obj1);
+            }
             this.filterQuery.filters.rangeFilter = [];
 
-        }else if (this.selectedTabIndx == 10) {
+        } else if (this.selectedTabIndx == 10) {
             let obj1 = {
                 "key": "isActive",
                 "value": true
@@ -1295,7 +1468,14 @@ export class AthleteComponent {
                 "key": "isRejected",
                 "value": false
             };
+            let obj3 = {
+                "key": "season",
+                "value": this.seasonId
+            }
             this.filterQuery.filters['valueFilters'].push(obj1);
+            if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+                this.filterQuery.filters['valueFilters'].push(obj3);
+            }
         }
         if (this.addLocFilter) {
             this.filterQuery.filters.valueFilters.push(this.locFilter)
@@ -1374,10 +1554,10 @@ export class AthleteComponent {
         else if (this.selectedTabIndx == 10) {
 
             if (obj.isApproved) {
-                url = 'atheleteDetail/preApproval/'+ obj._id + '/approved'
+                url = 'atheleteDetail/preApproval/' + obj._id + '/approved'
             }
             else {
-                url = 'atheleteDetail/preApproval/'+ obj._id + '/pending'
+                url = 'atheleteDetail/preApproval/' + obj._id + '/pending'
             }
         }
         else {

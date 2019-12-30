@@ -124,7 +124,7 @@ export class DashboardComponent {
     staffCount = '';
     eventCount = '';
     teamCount = '';
-    public locations: IDropdownItem[];
+    public locations: IDropdownItem[] = [];
     public options: any;
     public dropdownConfiguration: IMultiselectConfig;
     setValueDialogue: any;
@@ -177,70 +177,15 @@ export class DashboardComponent {
     dualAccountApprovalListLoading: boolean;
     progressText: string = "";
     showProgressText: boolean = false;
-
+    seasonId;
+    seasonName;
+    seasonData;
+    currentSeason;
 
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, private atp: AmazingTimePickerService, public CalenderService: CalenderService, public TeamService: TeamService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private sharedDataService: SharedDataService, private router: Router, private cd: ChangeDetectorRef, public locationRefreshService: LocationRefreshService) {
 
-        _lighboxConfig.disableScrolling = true
-        _lighboxConfig.centerVertically = true
-        _lighboxConfig.fadeDuration = 0.5;
-        _lighboxConfig.resizeDuration = 0.2
-
-        this.clubName = localStorage.getItem('clubName');
-        this.errorMap = new MapService();
-        var oneMonthBefore = new Date();
-        oneMonthBefore.setMonth(oneMonthBefore.getMonth() - 1);
-        this.frmdate = oneMonthBefore
-        this.todate = new Date();
-        this.locations = [];
-
-        this.getAppUserChartData();
-        this.SettingService.getLocationList().subscribe(
-            data => {
-                let i = 0;
-                data.result.forEach(locationObj => {
-                    let obj = {
-                        id: locationObj.id,
-                        label: locationObj.name,
-                        selected: i == 0 ? true : false,
-                        text: locationObj.name
-                    }
-                    if (i == 0) {
-                        obj.selected = true;
-                        this.getAthletesAvg(obj);
-                        this.onChange([obj])
-                    }
-                    this.locations.push(obj);
-                    i++;
-                });
-                console.log('location list', this.locations);
-            },
-            err => {
-                let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror);
-            }
-        )
-
-        let teamFilter = {
-            "sort": [
-                "+name"
-            ]
-        };
-        this.TeamService.getTeamList(teamFilter).subscribe(
-            data => {
-                this.teamList = data.result.data
-            },
-            err => {
-                let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror);
-            }
-        )
-
-
-        this.fetch((data) => {
-            this.rows = data;
-        });
-        this.getInitialData();
+        this.getSeasonsList();
+        
         /* modified Hareesh */
 
         /* modified Hareesh */
@@ -291,6 +236,13 @@ export class DashboardComponent {
                     }
                 ]
             }
+        }
+        let obj = {
+            "key": "season",
+            "value": this.seasonId
+        }
+        if(!_.isEmpty(this.seasonId) && this.seasonId != 'All Season'){
+            calReq.filters['valueFilters'].push(obj);
         }
         $event.forEach(obj => {
             if (obj.selected) {
@@ -482,6 +434,66 @@ export class DashboardComponent {
     }
     getInitialData() {
 
+        this._lighboxConfig.disableScrolling = true
+        this._lighboxConfig.centerVertically = true
+        this._lighboxConfig.fadeDuration = 0.5;
+        this._lighboxConfig.resizeDuration = 0.2
+
+        this.clubName = localStorage.getItem('clubName');
+        this.errorMap = new MapService();
+        var oneMonthBefore = new Date();
+        oneMonthBefore.setMonth(oneMonthBefore.getMonth() - 1);
+        this.frmdate = oneMonthBefore
+        this.todate = new Date();
+        this.locations = [];
+
+        this.getAppUserChartData();
+        this.SettingService.getLocationList().subscribe(
+            data => {
+                let i = 0;
+                data.result.forEach(locationObj => {
+                    let obj = {
+                        id: locationObj.id,
+                        label: locationObj.name,
+                        selected: i == 0 ? true : false,
+                        text: locationObj.name
+                    }
+                    if (i == 0) {
+                        obj.selected = true;
+                        this.getAthletesAvg(obj);
+                        this.onChange([obj])
+                    }
+                    this.locations.push(obj);
+                    i++;
+                });
+                console.log('location list', this.locations);
+            },
+            err => {
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror);
+            }
+        )
+
+        let teamFilter = {
+            "sort": [
+                "+name"
+            ]
+        };
+        this.TeamService.getTeamList(teamFilter).subscribe(
+            data => {
+                this.teamList = data.result.data
+            },
+            err => {
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror);
+            }
+        )
+
+
+        this.fetch((data) => {
+            this.rows = data;
+        });
+
         let req = {
             "isAllLocation": this.selectedLocation == "All Club" ? true : false,
             "location": this.selectedLocation
@@ -495,25 +507,22 @@ export class DashboardComponent {
             let showerror = JSON.parse(err._body);
             this.ErrorshowService.Showerror(showerror);
         });
-        var oneMonthAfter = new Date();
-        oneMonthAfter.setMonth(oneMonthAfter.getMonth() + 1);
-        console.log("One month after " + oneMonthAfter + Date());
         let reqObj = {
             "sort": [
                 "+firstName"
             ],
             "filters": {
-                "type": "RANGE",
-                "rangeFilter": [
-                    {
-                        "key": "activeDates",
-                        "value": {
-                            "from": moment(new Date()).format('YYYY-MM-DD'),
-                            "to": moment(oneMonthAfter).format('YYYY-MM-DD')
-                        }
-                    }
-                ]
+                "type": "BOTH",
+                "rangeFilter": [],
+                "valueFilters": []
             },
+        }
+        let obj = {
+            "key": "season",
+            "value": this.seasonId
+        }
+        if(!_.isEmpty(this.seasonId) && this.seasonId != 'All Season'){
+            reqObj.filters['valueFilters'].push(obj);
         }
 
         let pendinReq = {
@@ -546,6 +555,13 @@ export class DashboardComponent {
                     }
                 ]
             }
+        }
+        let obj1 = {
+            "key": "currentSeason",
+            "value": this.seasonId
+        }
+        if(!_.isEmpty(this.seasonId) && this.seasonId != 'All Season'){
+            pendinReq.filters['valueFilters'].push(obj1);
         }
 
         let dualAccountPendingRequest = {
@@ -581,7 +597,13 @@ export class DashboardComponent {
                 "rangeFilter": []
             }
         }
-
+        let obj2 = {
+            "key": "season",
+            "value": this.seasonId
+        }
+        if(!_.isEmpty(this.seasonId) && this.seasonId != 'All Season'){
+            dualAccountPendingRequest.filters['valueFilters'].push(obj2);
+        }
 
 
         let deactivationRequest = {
@@ -608,6 +630,13 @@ export class DashboardComponent {
                     }
                 ]
             }
+        }
+        let obj3 = {
+            "key": "currentSeason",
+            "value": this.seasonId
+        }
+        if(!_.isEmpty(this.seasonId) && this.seasonId != 'All Season'){
+            deactivationRequest.filters['valueFilters'].push(obj3);
         }
 
         this.getBookingList()
@@ -655,6 +684,7 @@ export class DashboardComponent {
         this.upcomingEventListLoading = true;
         this.CalenderService.getCalenderList(reqObj).subscribe(
             data => {
+                this.data_dashboard.events = [];
                 data['result'].forEach((element, item, array) => {
                     let obj = {
                         name: element.tittle,
@@ -675,6 +705,63 @@ export class DashboardComponent {
                 this.upcomingEventListLoading = false;
             }
         )
+    }
+
+
+
+    getSeasonsList(): void {
+        const filters = {
+            "pagination": {
+              "page": 0,
+              "index": 0,
+              "limit": 0
+            },
+            "filters": {
+              "type": "VALUE",
+              "valueFilters": []
+            },
+            "sort": [
+              "+startDate"
+            ]
+          }
+        this.SettingService.getSeasonDatesList(filters).subscribe(res => {
+            if (res && res['result'] && res['result']['data']) {
+                this.seasonData = res['result']['data'];
+                let selectedSeasonId = localStorage.getItem('selectedSeasonId')
+                this.currentSeason = this.seasonData.filter(val => val.isActive == true)
+                let lcoalSeasonValue = localStorage.getItem('selectedSeasonId')
+                if(!lcoalSeasonValue && this.currentSeason[0].isActive){
+                    this.seasonId = this.currentSeason[0]._id
+                    this.seasonName = this.currentSeason[0]._id
+                }
+                else if(selectedSeasonId != 'All Season'){
+                    this.seasonId = selectedSeasonId
+                    this.seasonName = selectedSeasonId
+                } else {
+                    this.seasonId = 'All Season';
+                    this.seasonName = 'All Season';
+                }
+                localStorage.setItem('selectedSeasonId',this.seasonId)
+                this.getInitialData();
+            }
+        }, err => {
+            let showerror = JSON.parse(err._body);
+            this.ErrorshowService.Showerror(showerror);
+        });
+    }
+
+
+
+    changeSeason(seasonIdVal){
+
+        localStorage.setItem('selectedSeasonId',seasonIdVal)
+        if(seasonIdVal != 'All Season'){
+            this.seasonId = seasonIdVal
+        } else {
+            this.seasonId = '';
+        }
+
+        this.getInitialData();
     }
 
     getAbsenceRequestList() {

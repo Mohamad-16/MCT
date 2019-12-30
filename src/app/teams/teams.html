@@ -1,12 +1,21 @@
 <div class="myChreesTribContainer height-100p">
     <div class="atheleteContainer">
         <div class="row mlr0">
-            <div class="col-md-12 greetin-row mlr0 ptb15">
+            <div class="col-md-6 greetin-row mlr0 ptb15">
                 Teams
+            </div>
+            <div class="col-md-6 greetin-row mlr0 ptb15 txt-right">
+                    <span class="season-lable">Season</span>
+                <select [(ngModel)]="seasonName" class="form-control-duplicate-season width220px form-control-duplicate-season"
+                (change)="changeSeason($event.target.value)" mdTooltip="Filter your season"
+                [mdTooltipPosition]="'below'">
+                <option [selected]="seasonId == 'All Season'">All Season</option>
+                <option *ngFor="let season of seasonData" [selected]="seasonId == season._id" [value]="season._id">{{season.startDate| date: 'dd MMM y'}} - {{ season.endDate| date: 'dd MMM y'}}</option>
+                </select>
             </div>
 
             <div class="tab-container setTopBrdrRadius">
-                <div class=" col-md-9 search-container">
+                <div class=" col-md-12 search-container">
                     <div class="row bg-header-detail brdr-btm-black-1 ptb15 brdr-rds-top-10">
                         <div class="col-md-6 athlete-label font-w-500 font-15 clr-blck-opcty7 font-color-ffffff">
                             Manage Teams
@@ -42,7 +51,7 @@
                         <div class="loaderImage"><img src="../../assets/images/star.png" /></div>
                     </div>
                 </div>
-                <div class="col-md-9 plr0">
+                <div class="col-md-12 plr0">
                     <ngx-datatable #myTable class="material" [rows]="rows" [columnMode]="'force'" [headerHeight]="50"
                         [footerHeight]="50" [rowHeight]="'auto'" [limit]="currentRowLimit" [selected]="selected"
                         [selectionType]="'checkbox'" (activate)="onActivate($event)" (select)='onSelect($event)'>

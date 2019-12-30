@@ -33,6 +33,10 @@ export class CalenderView {
     selectedValue: any;
     param: any;
     selectedCategory: any = 'All';
+    seasonId;
+    seasonName;
+    seasonData;
+    currentSeason;
     @ViewChild(CalendarComponent) myCalendar: CalendarComponent;
     addLocFilter: any = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
     locFilter: any = {
@@ -128,6 +132,13 @@ export class CalenderView {
                 console.log('value filtesr', reqObj.filters);
                 reqObj.filters.valueFilters.push(obj);
             }
+            let selectedSeasonId = localStorage.getItem('selectedSeasonId')
+            if(selectedSeasonId && selectedSeasonId != 'All Season'){
+                reqObj.filters.valueFilters = [{
+                    'key': 'season',
+                    'value': selectedSeasonId
+                }]
+            }
         } else {
             this.calenderFilterView = 'all';
 
@@ -162,9 +173,67 @@ export class CalenderView {
                 console.log('value filtesr', reqObj.filters);
                 reqObj.filters.valueFilters.push(obj);
             }
+            let selectedSeasonId = localStorage.getItem('selectedSeasonId')
+            if(selectedSeasonId && selectedSeasonId != 'All Season'){
+                reqObj.filters.valueFilters = [{
+                    'key': 'season',
+                    'value': selectedSeasonId
+                }]
+            }
         }
         this.getCalenderList(reqObj);
+        this.getSeasonsList();
     }
+
+
+    getSeasonsList(): void {
+        
+        const filters = {
+            "pagination": {
+              "page": 0,
+              "index": 0,
+              "limit": 0
+            },
+            "filters": {
+              "type": "VALUE",
+              "valueFilters": []
+            },
+            "sort": [
+              "+startDate"
+            ]
+          }
+        this.SettingService.getSeasonDatesList(filters).subscribe(res => {
+            if (res && res['result'] && res['result']['data']) {
+                this.seasonData = res['result']['data'];
+                let selectedSeasonId = localStorage.getItem('selectedSeasonId')
+                this.currentSeason = this.seasonData.filter(val => val.isActive == true)
+                let lcoalSeasonValue = localStorage.getItem('selectedSeasonId')
+                if(!lcoalSeasonValue && this.currentSeason[0].isActive){
+                    this.seasonId = this.currentSeason[0]._id
+                    this.seasonName = this.currentSeason[0]._id
+                }
+                else if(selectedSeasonId != 'All Season'){
+                    this.seasonId = selectedSeasonId
+                    this.seasonName = selectedSeasonId
+                } else {
+                    this.seasonId = 'All Season';
+                    this.seasonName = 'All Season';
+                }
+                localStorage.setItem('selectedSeasonId',this.seasonId)
+            }
+        }, err => {
+            let showerror = JSON.parse(err._body);
+            this.ErrorshowService.Showerror(showerror);
+        });
+    }
+
+
+
+    changeSeason(seasonIdVal){
+        localStorage.setItem('selectedSeasonId',seasonIdVal)
+        this.onInit();
+    }
+
     //log amplitude event 
     logAmplitudeEvent(eventName): void {
         let amplitudeData = {

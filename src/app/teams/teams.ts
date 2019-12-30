@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild, Input } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MapService } from '../services/errMapServices/errMapService';
 import { MESSAGES } from "../services/messages/messages.services";
@@ -22,6 +22,10 @@ import { isEmpty } from 'underscore';
 })
 export class TeamComponent {
 
+    seasonData: Array<any> = [];
+    seasonId:any;
+    seasonName: string = "All Season";
+    currentSeason:any;
     rows = [];
     columnList: any;
     count = 0;
@@ -98,6 +102,7 @@ export class TeamComponent {
                 "valueFilters": []
             }
         };
+        
         if (this.addLocFilter) {
             if (this.addLocFilter) {
                 if (this.locFilter.value != 'All Club') {
@@ -135,13 +140,88 @@ export class TeamComponent {
         ];
         this.route.params.subscribe(params =>
             this.param = params);
-        this.getInitialData(this.filterQuery);
+        let selectedSeasonId = localStorage.getItem('selectedSeasonId')
+        if(selectedSeasonId && selectedSeasonId != 'All Season'){
+            this.filterQuery.filters.valueFilters = [{
+                'key': 'season',
+                'value': selectedSeasonId
+            }]
+        }
+        this.getSeasonsList();
     }
     callSearchFunc(text) {
         this.filterQuery.searchKey = text;
         this.getInitialData(this.filterQuery);
     }
 
+    changeSeason(seasonIdVal){
+
+        localStorage.setItem('selectedSeasonId',seasonIdVal)
+        if(seasonIdVal != 'All Season'){
+            this.seasonId = seasonIdVal
+            this.filterQuery.filters.valueFilters = [{
+                'key': 'season',
+                'value': seasonIdVal
+            }]
+        } else {
+            this.filterQuery.filters.valueFilters = [];
+        }
+        if (this.addLocFilter) {
+            this.filterQuery.filters.valueFilters.push(this.locFilter)
+        }
+        this.getInitialData(this.filterQuery);
+    }
+
+    getSeasonsList(): void {
+        this.loading = true;
+        const filters = {
+            "pagination": {
+              "page": 0,
+              "index": 0,
+              "limit": 0
+            },
+            "filters": {
+              "type": "VALUE",
+              "valueFilters": []
+            },
+            "sort": [
+              "+startDate"
+            ]
+          }
+        this.SettingService.getSeasonDatesList(filters).subscribe(res => {
+            if (res && res['result'] && res['result']['data']) {
+                this.seasonData = res['result']['data'];
+                let selectedSeasonId = localStorage.getItem('selectedSeasonId')
+                this.currentSeason = this.seasonData.filter(val => val.isActive == true)
+                let lcoalSeasonValue = localStorage.getItem('selectedSeasonId')
+                if(!lcoalSeasonValue && this.currentSeason[0].isActive){
+                    this.seasonId = this.currentSeason[0]._id
+                    this.seasonName = this.currentSeason[0]._id
+                    this.filterQuery.filters.valueFilters = [{
+                        'key': 'season',
+                        'value': this.currentSeason[0]._id
+                    }]
+                }
+                else if(selectedSeasonId != 'All Season'){
+                    this.seasonId = selectedSeasonId
+                    this.seasonName = selectedSeasonId
+                    this.filterQuery.filters.valueFilters = [{
+                        'key': 'season',
+                        'value': selectedSeasonId
+                    }]
+                } else {
+                    this.seasonId = 'All Season';
+                    this.seasonName = 'All Season';
+                }
+                localStorage.setItem('selectedSeasonId',this.seasonId)
+            }
+            this.getInitialData(this.filterQuery);
+        }, err => {
+            this.loading = false;
+            let showerror = JSON.parse(err._body);
+            this.ErrorshowService.Showerror(showerror);
+        });
+    }
 
     getInitialData(filters) {
         this.loading = true;
