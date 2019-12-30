@@ -24,7 +24,7 @@ export class AllergyReport {
     errorMap: any;
     rootUrl: string = environment.apiHost;
     reqFilters: any;
-    docTypes: any = ['jpg', 'gif', 'bmp', 'png', 'jpeg','tiff','mp3','mp4','pdf'];
+    docTypes: any = ['jpg', 'gif', 'bmp', 'png', 'jpeg', 'tiff', 'mp3', 'mp4', 'pdf'];
     fileSizes: any = [20, 400];
     listLoader: boolean = false
     hasDeletedAttachments: boolean;
@@ -188,7 +188,7 @@ export class AllergyReport {
     }
 
     validateReport() {
-        if(_.isEmpty(this.data.allergySummary.trim()) && _.isEmpty(this.data.allergyDescription.trim()) && _.isEmpty(this.data.injurySummary.trim()) && _.isEmpty(this.data.injuryDescription.trim())){
+        if (_.isEmpty(this.data.allergySummary.trim()) && _.isEmpty(this.data.allergyDescription.trim()) && _.isEmpty(this.data.injurySummary.trim()) && _.isEmpty(this.data.injuryDescription.trim())) {
             this.errorMap.put("addDataAlert", "Please enter allergy or injury details");
         }
         else {
@@ -206,14 +206,14 @@ export class AllergyReport {
         else {
             this.errorMap.remove("allergySummaryError")
         }
-    
+
         if (!_.isEmpty(this.data.injurySummary.trim()) && _.isEmpty(this.data.injuryDescription.trim())) {
             this.errorMap.put("injuryDescError", "Please enter the Injury description")
         }
         else {
             this.errorMap.remove("injuryDescError")
         }
-        if (_.isEmpty(this.data.injurySummary.trim()) && !_.isEmpty(this.data.injuryDescription.trim()) ) {
+        if (_.isEmpty(this.data.injurySummary.trim()) && !_.isEmpty(this.data.injuryDescription.trim())) {
             this.errorMap.put("injurySummaryError", "Please enter the Injury summary")
         }
         else {
@@ -293,6 +293,14 @@ export class AllergyReport {
                         request.details.illness.pics.push(attachment.id)
                     }
                 }
+            }
+
+            if (_.isEmpty(this.data.allergySummary) && _.isEmpty(this.data.allergyDescription)) {
+                delete (request.details.illness)
+            }
+
+            if (_.isEmpty(this.data.injurySummary) && _.isEmpty(this.data.injuryDescription)) {
+                delete (request.details.injury)
             }
 
             this.SettingService.updateAllergyReport(request, this.data.id).subscribe(

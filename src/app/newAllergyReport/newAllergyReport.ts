@@ -42,7 +42,7 @@ export class NewAllergyReport {
 
     attachments: any = []
     hasDeletedAttachments: boolean;
-    docTypes: any = ['jpg', 'gif', 'bmp', 'png', 'jpeg','tiff','mp3','mp4','pdf'];
+    docTypes: any = ['jpg', 'gif', 'bmp', 'png', 'jpeg', 'tiff', 'mp3', 'mp4', 'pdf'];
 
     constructor(private CalenderService: CalenderService, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private _sanitizer: DomSanitizer, private route: ActivatedRoute, private _location: Location) {
         this.getAthletList();
@@ -170,8 +170,8 @@ export class NewAllergyReport {
         else {
             this.errorMap.remove("athleteError")
         }
-        
-        if (!_.isEmpty(this.allergyData.allergyDescription.trim()) && _.isEmpty(this.allergyData.allergySummary.trim())) {            
+
+        if (!_.isEmpty(this.allergyData.allergyDescription.trim()) && _.isEmpty(this.allergyData.allergySummary.trim())) {
             this.errorMap.put("allergySummError", "Please enter a summary for Allergy / Conditions")
         }
         else {
@@ -183,9 +183,9 @@ export class NewAllergyReport {
         }
         else {
             this.errorMap.remove("allergyDescError")
-        } 
-        
-        if (!_.isEmpty(this.allergyData.injurySummary.trim()) && _.isEmpty(this.allergyData.injuryDescription.trim()) ){
+        }
+
+        if (!_.isEmpty(this.allergyData.injurySummary.trim()) && _.isEmpty(this.allergyData.injuryDescription.trim())) {
             this.errorMap.put("injuryDescError", "Please enter the Injury description")
         }
         else {
@@ -199,8 +199,8 @@ export class NewAllergyReport {
             this.errorMap.remove("injurySummError")
         }
 
- 
-        if ( _.isEmpty(this.allergyData.injuryDescription.trim())  &&  _.isEmpty(this.allergyData.injurySummary.trim()) &&   _.isEmpty(this.allergyData.allergyDescription.trim()) && _.isEmpty(this.allergyData.allergySummary.trim())) {
+
+        if (_.isEmpty(this.allergyData.injuryDescription.trim()) && _.isEmpty(this.allergyData.injurySummary.trim()) && _.isEmpty(this.allergyData.allergyDescription.trim()) && _.isEmpty(this.allergyData.allergySummary.trim())) {
             this.errorMap.put("addDataAlert", "Please enter allergy or injury details")
         }
         else {
@@ -242,11 +242,11 @@ export class NewAllergyReport {
                 }
             }
 
-            if (this.allergyData.allergySummary == "" && this.allergyData.allergyDescription == "") {
+            if (_.isEmpty(this.allergyData.allergySummary) && _.isEmpty(this.allergyData.allergyDescription)) {
                 delete (requestObject.details.illness)
             }
 
-            if (this.allergyData.injurySummary == "" && this.allergyData.injuryDescription == "") {
+            if (_.isEmpty(this.allergyData.injurySummary) && _.isEmpty(this.allergyData.injuryDescription)) {
                 delete (requestObject.details.injury)
             }
 
