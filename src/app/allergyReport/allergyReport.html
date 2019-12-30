@@ -129,6 +129,10 @@
                         </div>
                     </div>
                 </div> -->
+                <div class="col-md-12 text-center">
+                    <span class="text-danger"
+                        *ngIf="errorMap.get('addDataAlert')!=null">{{errorMap.get('addDataAlert')}}</span>
+                </div>
                 <div class="col-md-12 plr0">
                     <div class="col-md-6">
                         <div class="row mt20 mb20 brdr-right-ccc-1">
@@ -138,15 +142,18 @@
                                     <label class="mb15">Summary</label>
                                     <textarea class="form-control height-75 ptrauto"
                                         [(ngModel)]="data.allergySummary"></textarea>
+                                        <span class="text-danger"
+                                        *ngIf="errorMap.get('allergySummaryError')!=null">{{errorMap.get('allergySummaryError')}}</span>
                                 </div>
                             </div>
                             <div class="col-md-12">
                                 <div class="col-md-12 plr0 pt10">
                                     <label class="mb15">Description</label>
-                                    <span class="text-danger"
-                                        *ngIf="errorMap.get('allergyDescError')!=null">{{errorMap.get('allergyDescError')}}</span>
+                                    
                                     <textarea class="form-control height-200 ptrauto"
                                         [(ngModel)]="data.allergyDescription"></textarea>
+                                        <span class="text-danger"
+                                        *ngIf="errorMap.get('allergyDescError')!=null">{{errorMap.get('allergyDescError')}}</span>
                                 </div>
                             </div>
                             <div class="col-md-12" *ngIf="data.attachments.length > 0">
@@ -203,15 +210,18 @@
                                     <label class="mb15">Summary</label>
                                     <textarea class="form-control height-75 ptrauto"
                                         [(ngModel)]="data.injurySummary"></textarea>
+                                        <span class="text-danger"
+                                        *ngIf="errorMap.get('injurySummaryError')!=null">{{errorMap.get('injurySummaryError')}}</span>
                                 </div>
                             </div>
                             <div class="col-md-12">
                                 <div class="col-md-12 plr0 pt10">
                                     <label class="mb15">Description</label>
-                                    <span class="text-danger"
-                                        *ngIf="errorMap.get('injuryDescError')!=null">{{errorMap.get('injuryDescError')}}</span>
+                                   
                                     <textarea class="form-control height-200 ptrauto"
                                         [(ngModel)]="data.injuryDescription"></textarea>
+                                        <span class="text-danger"
+                                        *ngIf="errorMap.get('injuryDescError')!=null">{{errorMap.get('injuryDescError')}}</span>
                                 </div>
                             </div>
                         </div>

@@ -1,4 +1,4 @@
-import { Component, ViewChild, group } from '@angular/core';
+import { Component, ViewChild, group, Input } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MapService } from '../services/errMapServices/errMapService';
 import { MESSAGES } from "../services/messages/messages.services";
@@ -34,6 +34,7 @@ import { DISABLED } from '@angular/forms/src/model';
 })
 
 export class AthleteDetailComponent {
+    @Input() pattern: RegExp;
     rootUrl: string = environment.apiHost;
     imgKeyValue: any;
     errorMap: any;
@@ -128,6 +129,7 @@ export class AthleteDetailComponent {
     filterForAddingEvents: any;
     @ViewChild("ageChangeConfirm") ageChangeConfirmModel: ConfirmBackModel;
     @ViewChild("saveConfirm") saveConfirmModel: ConfirmBackModel;
+    values: any;
 
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, public loginService: loginService, private CalenderService: CalenderService, public FileServices: FileServices, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private AthleteService: AthleteService) {
         //window.scrollTo(0,0);
@@ -1654,6 +1656,7 @@ export class AthleteDetailComponent {
         let emailRegex = new RegExp(REGEX.email);
         let phoneNumberRegex = new RegExp(REGEX.australianPhoneNumber);
         let pinRegex =new RegExp(REGEX.pincodeRegex);
+        let namePattern = new RegExp(REGEX.alpha);
         if(!this.athleteDetail.firstName.trim() || this.athleteDetail.firstName.trim() ==""){
             this.showErrorMessage("Please enter first name")
             return false
@@ -1666,8 +1669,12 @@ export class AthleteDetailComponent {
             this.showErrorMessage("Please enter contact")
             return false
         }
-        else if (!phoneNumberRegex.test(this.athleteDetail.contact)) {
-            this.showErrorMessage('Please enter valid contact number');
+        else if(!namePattern.test(this.athleteDetail.firstName)){
+            this.showErrorMessage('Please enter valid Name');
+            return false
+        }
+        else if (!namePattern.test(this.athleteDetail.lastName)) {
+            this.showErrorMessage('Please enter valid Name');
             return false
           }
         else if(!this.athleteDetail.gender || this.athleteDetail.gender ==""){
@@ -1675,7 +1682,11 @@ export class AthleteDetailComponent {
             return false
         }
         else if(this.athleteDetail.addressLine1=="" || !this.athleteDetail.addressLine1.trim() || this.athleteDetail.addressLine1.trim() ==""){
-            this.showErrorMessage('Please fill address');
+            this.showErrorMessage('Please fill address line 1');
+            return false
+        }
+        else if(this.athleteDetail.addressLine2=="" || !this.athleteDetail.addressLine2.trim() || this.athleteDetail.addressLine2.trim() ==""){
+            this.showErrorMessage('Please fill address line 2');
             return false
         }
         else if(!this.athleteDetail.subUrbn.trim() || this.athleteDetail.subUrbn.trim() ==""){
@@ -2339,7 +2350,11 @@ export class AthleteDetailComponent {
         maxYear:9999,
         disableDateRanges: [{begin:{year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1},end:{year:9999,month:12,day:31}}],
     };
-    
+    onKeyUp(event: any) {
+        event.target.value =event.target.value.replace(/[^a-zA-Z]/g, '');
+        this.values = event.target.value;
+        console.log(this.values);
+    };
     
 }
 

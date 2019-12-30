@@ -11,7 +11,7 @@ import { ErrorshowService } from '../services/error_show.service';
 import { CalenderService } from '../services/calenderService';
 import { FileReaderEvent } from 'app/interface/fileReader.interface';
 import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'angular2-lightbox';
-
+import * as _ from 'underscore';
 @Component({
     selector: 'allergyReport',
     templateUrl: './allergyReport.html',
@@ -24,7 +24,7 @@ export class AllergyReport {
     errorMap: any;
     rootUrl: string = environment.apiHost;
     reqFilters: any;
-    docTypes: any = ['jpg', 'gif', 'bmp', 'png', 'jpeg','tiff'];
+    docTypes: any = ['jpg', 'gif', 'bmp', 'png', 'jpeg','tiff','mp3','mp4','pdf'];
     fileSizes: any = [20, 400];
     listLoader: boolean = false
     hasDeletedAttachments: boolean;
@@ -188,19 +188,36 @@ export class AllergyReport {
     }
 
     validateReport() {
-
-        if (this.data.allergySummary != "" && this.data.allergyDescription == "") {
+        if(_.isEmpty(this.data.allergySummary.trim()) && _.isEmpty(this.data.allergyDescription.trim()) && _.isEmpty(this.data.injurySummary.trim()) && _.isEmpty(this.data.injuryDescription.trim())){
+            this.errorMap.put("addDataAlert", "Please enter allergy or injury details");
+        }
+        else {
+            this.errorMap.remove("addDataAlert");
+        }
+        if (!_.isEmpty(this.data.allergySummary.trim()) && _.isEmpty(this.data.allergyDescription.trim())) {
             this.errorMap.put("allergyDescError", "Please enter the Allergy / Conditions description")
         }
         else {
             this.errorMap.remove("allergyDescError")
         }
-
-        if (this.data.injurySummary != "" && this.data.injuryDescription == "") {
+        if (_.isEmpty(this.data.allergySummary.trim()) && !_.isEmpty(this.data.allergyDescription.trim())) {
+            this.errorMap.put("allergySummaryError", "Please enter the Allergy / Conditions Summary")
+        }
+        else {
+            this.errorMap.remove("allergySummaryError")
+        }
+    
+        if (!_.isEmpty(this.data.injurySummary.trim()) && _.isEmpty(this.data.injuryDescription.trim())) {
             this.errorMap.put("injuryDescError", "Please enter the Injury description")
         }
         else {
             this.errorMap.remove("injuryDescError")
+        }
+        if (_.isEmpty(this.data.injurySummary.trim()) && !_.isEmpty(this.data.injuryDescription.trim()) ) {
+            this.errorMap.put("injurySummaryError", "Please enter the Injury summary")
+        }
+        else {
+            this.errorMap.remove("injurySummaryError")
         }
 
         if (this.errorMap.isEmpty()) {
