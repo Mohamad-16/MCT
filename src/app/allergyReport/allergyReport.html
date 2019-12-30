@@ -130,6 +130,10 @@
                     </div>
                 </div> -->
                 <div class="col-md-12 plr0">
+                    <div class="col-md-12 text-center">
+                            <span class="text-danger"
+                                *ngIf="errorMap.get('addDataAlert')!=null">{{errorMap.get('addDataAlert')}}</span>
+                    </div>
                     <div class="col-md-6">
                         <div class="row mt20 mb20 brdr-right-ccc-1">
                             <label class="clr-000 mb15 pl15">Allergies / Conditions</label>

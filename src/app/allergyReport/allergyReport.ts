@@ -11,6 +11,7 @@ import { ErrorshowService } from '../services/error_show.service';
 import { CalenderService } from '../services/calenderService';
 import { FileReaderEvent } from 'app/interface/fileReader.interface';
 import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'angular2-lightbox';
+import * as _ from 'underscore';
 
 @Component({
     selector: 'allergyReport',
@@ -189,19 +190,50 @@ export class AllergyReport {
 
     validateReport() {
 
-        if (this.data.allergySummary != "" && this.data.allergyDescription == "") {
+        if (this.data.athleteId == "") {
+            this.errorMap.put("athleteError", "Please choose an athlete.")
+        }
+        else {
+            this.errorMap.remove("athleteError")
+        }
+
+
+        if (this.data.allergySummary.trim() != "" && this.data.allergyDescription.trim() == "") {
             this.errorMap.put("allergyDescError", "Please enter the Allergy / Conditions description")
         }
         else {
             this.errorMap.remove("allergyDescError")
         }
 
-        if (this.data.injurySummary != "" && this.data.injuryDescription == "") {
+        if (this.data.allergyDescription.trim() != "" && this.data.allergySummary.trim() == "") {
+            this.errorMap.put("allergySummError", "Please enter a summary for Allergy / Conditions")
+        }
+        else {
+            this.errorMap.remove("allergySummError")
+        }
+
+        if (this.data.injurySummary.trim() != "" && this.data.injuryDescription.trim() == "") {
             this.errorMap.put("injuryDescError", "Please enter the Injury description")
         }
         else {
             this.errorMap.remove("injuryDescError")
         }
+
+        if (this.data.injuryDescription.trim() != "" && this.data.injurySummary.trim() == "") {
+            this.errorMap.put("injurySummError", "Please enter a summary for Injury")
+        }
+        else {
+            this.errorMap.remove("injurySummError")
+        }
+
+        if (this.data.injuryDescription.trim() == "" && this.data.injurySummary.trim() == "" && this.data.allergyDescription.trim() == "" && this.data.allergySummary.trim() == "") {
+            this.errorMap.put("addDataAlert", "Please enter allergy or injury details")
+        }
+        else {
+            this.errorMap.remove("addDataAlert")
+        }
+
+
 
         if (this.errorMap.isEmpty()) {
             return true;
