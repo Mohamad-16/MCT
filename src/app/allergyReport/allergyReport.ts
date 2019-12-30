@@ -220,6 +220,22 @@ export class AllergyReport {
             this.errorMap.remove("injurySummaryError")
         }
 
+        if (this.data.injuryDescription.trim() != "" && this.data.injurySummary.trim() == "") {
+            this.errorMap.put("injurySummError", "Please enter a summary for Injury")
+        }
+        else {
+            this.errorMap.remove("injurySummError")
+        }
+
+        if (this.data.injuryDescription.trim() == "" && this.data.injurySummary.trim() == "" && this.data.allergyDescription.trim() == "" && this.data.allergySummary.trim() == "") {
+            this.errorMap.put("addDataAlert", "Please enter allergy or injury details")
+        }
+        else {
+            this.errorMap.remove("addDataAlert")
+        }
+
+
+
         if (this.errorMap.isEmpty()) {
             return true;
         } else {
