@@ -1,24 +1,26 @@
 <div class="myChreesTribContainer height-100p" style="height:hidden !important;">
     <!--<span class="comin-soon">Coming Soon...</span>-->
     <div class="row mlr0">
-            <div class="greetin-row mlr0 ptb15 col-md-6">
-                    {{currentSession}}, {{clubName}}
-                    <!--{{currentDateTime | timeForamter : 'dashboard'}}-->
-                    <!-- <span class="pull-right font-14">Last Login : Thu 5 Oct, 08:50pm </span> -->
-            </div>
-            <div [hidden]="showSeasonFilter" class="col-md-6 greetin-row mlr0 ptb15 txt-right">
-                    <span class="season-lable">Season</span>
-                    <select [(ngModel)]="seasonName" class="form-control-duplicate-season width220px form-control-duplicate-season mr10"
-                    (change)="changeSeason($event.target.value)" mdTooltip="Filter your season"
-                    [mdTooltipPosition]="'below'">
-                    <option [selected]="seasonId == 'All Season'">All Season</option>
-                    <option *ngFor="let season of seasonData" [selected]="seasonId == season._id" [value]="season._id">{{season.startDate| date: 'dd MMM y'}} - {{ season.endDate| date: 'dd MMM y'}}</option>
-                    </select>
-            </div>
+        <div class="greetin-row mlr0 ptb15 col-md-6">
+            {{currentSession}}, {{clubName}}
+            <!--{{currentDateTime | timeForamter : 'dashboard'}}-->
+            <!-- <span class="pull-right font-14">Last Login : Thu 5 Oct, 08:50pm </span> -->
+        </div>
+        <div [hidden]="showSeasonFilter" class="col-md-6 greetin-row mlr0 ptb15 txt-right">
+            <span class="season-lable">Season</span>
+            <select [(ngModel)]="seasonName"
+                class="form-control-duplicate-season width220px form-control-duplicate-season mr10"
+                (change)="changeSeason($event.target.value)" mdTooltip="Filter your season"
+                [mdTooltipPosition]="'below'">
+                <option [selected]="seasonId == 'All Season'">All Season</option>
+                <option *ngFor="let season of seasonData" [selected]="seasonId == season._id" [value]="season._id">
+                    {{season.startDate| date: 'dd MMM y'}} - {{ season.endDate| date: 'dd MMM y'}}</option>
+            </select>
+        </div>
     </div>
     <div class="row mlr0">
         <div class="col-md-12">
-            
+
             <div class="col-md-12 tab-container setTopBrdrRadius plr0 mb30 brdr-rds-10">
                 <md-tab-group (selectChange)="onChangeTab()" [(selectedIndex)]="selectedTabIndx">
                     <md-tab>
@@ -223,8 +225,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div 
-                                        class="col-md-12">
+                                    <div class="col-md-12">
                                         <div class="rightloader-position-dashboard centerText font-18">Coming Soon...
                                         </div>
                                     </div>
@@ -420,7 +421,7 @@
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center "
                                                         *ngIf="list.profilePicId">
                                                         <img class="userImg" [src]="getImageUrl(list.profilePicId)"
-                                                            onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'">
+                                                            onError="this.src='../../assets/images/avatar.png'">
                                                     </div>
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg"
                                                         *ngIf="!list.profilePicId">
@@ -478,7 +479,7 @@
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center "
                                                         *ngIf="list.profilePicId">
                                                         <img class="userImg" [src]="getImageUrl(list.profilePicId)"
-                                                            onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'">
+                                                            onError="this.src='../../assets/images/avatar.png'">
                                                     </div>
                                                     <div class="dis-table-cell width50px">
                                                         <div class="vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg"
@@ -601,7 +602,7 @@
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center "
                                                         *ngIf="list.profilePicId">
                                                         <img class="userImg" [src]="getImageUrl(list.profilePicId)"
-                                                            onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'">
+                                                            onError="this.src='../../assets/images/avatar.png'">
                                                     </div>
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg"
                                                         *ngIf="!list.profilePicId">
@@ -724,7 +725,8 @@
                                                                 (click)="upComingEvent(list.eventData)">
                                                                 {{list.className}}</a>
                                                         </p>
-                                                        <p class="tags mtb0" *ngIf="list.classType && list.classType != ''">
+                                                        <p class="tags mtb0"
+                                                            *ngIf="list.classType && list.classType != ''">
                                                             <span class="tagText mlr0">{{list.classType}}</span>
                                                         </p>
                                                         <p class="clr-00-Opcty4 font-13">Booking Date :
@@ -855,7 +857,7 @@
                                                 class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center ">
                                                 <img class="userImg-47-47"
                                                     [src]="getImageUrl(list.createdBy[0].profilePicId)"
-                                                    onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'" />
+                                                    onError="this.src='../../assets/images/avatar.png'" />
                                             </div>
                                             <!-- <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg">
                                                             <span class="lineH-4 text-trans-upper clr-fff">{{list.createdBy[0].firstName | substringText : 0 : 1}} {{list.createdBy[0].lastName | substringText : 0 : 1}}</span>
@@ -1019,7 +1021,7 @@
                                                             class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center">
                                                             <img class="userImg"
                                                                 [src]="getImageUrl(clist?.createdBy[0]?.profilePicId)"
-                                                                onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'" />
+                                                                onError="this.src='../../assets/images/avatar.png'" />
                                                         </div>
                                                         <!-- <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg" *ngIf="!clist.mediakey">
                                                                         <span class="lineH-4 text-trans-upper clr-fff">{{list.createdBy[0].firstName}}  {{list.createdBy[0].lastName}}</span>
@@ -1197,7 +1199,7 @@
                                             <div class="dis-table-cell vAlign-top">
                                                 <!-- <img class="userImg-47-47" [src]="list.mediakey" src-fallback="../../assets/cheerTribeImages/noImgIcon.png"> -->
                                                 <img class="userImg-47-47" [src]="clubImage"
-                                                    onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'" />
+                                                    onError="this.src='../../assets/images/avatar.png'" />
 
                                             </div>
                                             <div class="dis-table-cell font-13 pl10">
@@ -1325,7 +1327,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <approveReject_absenceReq_c (emitfun)="getInitialData()"></approveReject_absenceReq_c>
             <casualClassBooking></casualClassBooking>
         </div>

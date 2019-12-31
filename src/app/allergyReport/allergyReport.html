@@ -116,7 +116,7 @@
                                 <div class="media-left">
                                     <img *ngIf="!data.createdBy.profilePicId"
                                         class="media-object width66px height66px brdr-rds-50"
-                                        src="http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png">
+                                        src="/src/assets/images/avatar.png">
                                     <img *ngIf="data.createdBy.profilePicId"
                                         class="media-object width66px height66px brdr-rds-50"
                                         src="getImageUrl(data.createdBy.profilePicId)">
@@ -172,7 +172,7 @@
                                                 style='z-index: 2' (click)="removeImage(image)"
                                                 *ngIf="!image.isDeleted"></span>
                                             <img [src]="getImageUrl(image.id)" *ngIf="!image.isDeleted"
-                                                onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'"
+                                                onError="this.src='../../assets/images/avatar.png'"
                                                 class="profilePicture" (click)='openImageViewer(i)'>
                                         </div>
                                         <div class="dis-inline-blk pos-rel mar10">
@@ -235,7 +235,7 @@
                             <div class="col-md-12 plr0">
                                 <p>
                                     <img [src]="getImageUrl(image)" *ngFor="let image of data.pics"
-                                        onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'"
+                                        onError="this.src='/src/assets/images/avatar.png'"
                                         class="profilePicture mar10">
 
                                 </p>
