@@ -1615,17 +1615,20 @@ export class SettingComponent {
         var sd = moment(this.tempSeasonobj.startDate);
         var ed = moment(this.tempSeasonobj.endDate);
         var rd = moment(this.tempSeasonobj.regStartDate);
-        if((this.tempSeasonobj) &&
-         (( !_.isEqual(sd, this.seasonData.startDate))||
-         ( !_.isEqual(ed,this.seasonData.endDate)) ||
-         ( !_.isEqual(rd,this.seasonData.regStartDate))
-         )){
+        console.log(sd.isSame(moment(this.seasonData.startDate)),
+        ed.isSame(moment(this.seasonData.endDate)) ,
+        rd.isSame(moment(this.seasonData.regStartDate)));
+        
+        if(
+            !sd.isSame(moment(this.seasonData.startDate)) ||
+            !ed.isSame(moment(this.seasonData.endDate)) ||
+            !rd.isSame(moment(this.seasonData.regStartDate))
+        ){
             return true;
         }
         else{
             return false;
         }
-           
     }  
     savefun() {
         
