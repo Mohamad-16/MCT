@@ -118,7 +118,8 @@
                             <!-- <li *ngIf="staffDetail.isRegisterd">
                                         <button class="btn-cancel font-13 clr-000">Cancel</button>
                                     </li> -->
-                            <li *ngIf="staffDetail.isRegisterd && !staffDetail.isDeactivaeReq && !param.preApprovalReqId">
+                            <li
+                                *ngIf="staffDetail.isRegisterd && !staffDetail.isDeactivaeReq && !param.preApprovalReqId">
                                 <button class="btn-approve font-13" (click)="validateForSave()">Save</button>
                             </li>
                             <li
@@ -152,12 +153,12 @@
                                     <div class="col-md-12">
                                         <!-- <div class="form-group" style="height: 75px;">
                                                     <img [src]="getImageUrl(staffDetail?.profilePicId)"
-                                                        onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'"
+                                                        onError="this.src='/src/assets/images/avatar.png'"
                                                         style="height: 75px;border-radius: 50%">
                                                 </div> -->
                                         <div class="col-md-10 form-group">
                                             <img [src]="getImageUrl(staffDetail.profilePicId)"
-                                                onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'"
+                                                onError="this.src='../../assets/images/avatar.png'"
                                                 class="profilePicture">
 
                                         </div>
@@ -275,8 +276,7 @@
                                     <div class="col-xs-2">
                                         <div class="form-group">
                                             <label> Email ID</label>
-                                            <input type="text" 
-                                           disabled [(ngModel)]="staffDetail.email"
+                                            <input type="text" disabled [(ngModel)]="staffDetail.email"
                                                 class="form-control dark_input" (change)="onChangeValue()" />
                                         </div>
                                     </div>
@@ -477,7 +477,8 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row mlr0 pt20 pb30 brdr-btm-ccc-1 address-container pl15" *ngIf="!param.preApprovalReqId">
+                        <div class="row mlr0 pt20 pb30 brdr-btm-ccc-1 address-container pl15"
+                            *ngIf="!param.preApprovalReqId">
                             <p class="clr-00-Opcty5 font-13 nomargin">Contacts</p>
                             <div class="col-md-2 address-box pad15"
                                 *ngFor="let clist of staffDetail.contacts; let ix = index">
@@ -582,8 +583,8 @@
                                     </newfamily2>
                                 </span>
                                 <!-- [staffSeason]="staffSeason" -->
-                                <newTeam *ngIf="tabListArr[selectedTabIndx] == 'Teams'" [staffSeason]="staffSeason"  [alreadySelectedTeam]="rows"
-                                    (emitfun)="addNewTeam($event, res)">
+                                <newTeam *ngIf="tabListArr[selectedTabIndx] == 'Teams'" [staffSeason]="staffSeason"
+                                    [alreadySelectedTeam]="rows" (emitfun)="addNewTeam($event, res)">
                                     <button class="addBtn pull-right mtb13">+ New Team</button>
                                 </newTeam>
                                 <newClass *ngIf="tabListArr[selectedTabIndx] == 'Upcoming Events'"
