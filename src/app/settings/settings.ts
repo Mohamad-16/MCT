@@ -1321,6 +1321,10 @@ export class SettingComponent {
                 return d.fileName.toLowerCase().indexOf(val) !== -1 || !val;
 
             }
+            else if (d.title) {
+                return d.title.toLowerCase().indexOf(val) !== -1 || !val;
+
+            }
         });
 
         // update the rows

@@ -80,13 +80,13 @@
                                 Reset Password
                             </confirmDelete>
                         </li> -->
-                        <li *ngIf="!athleteDetail.isRegisterd && !param.requestId && !param.preApprovalReqId">
+                        <li *ngIf="!this.athleteDetail.isRejected && !athleteDetail.isRegisterd && !param.requestId && !param.preApprovalReqId">
                             <confirmDelete (emitFun)="changeStatusFalse($event, list,false)" [arrIndex]="cIndex+1">
                                 <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15"
                                     [disabled]="athleteDetail.isRegisterd">Reject</button>
                             </confirmDelete>
                         </li>
-                        <li *ngIf="!athleteDetail.isRegisterd && !param.requestId && !param.preApprovalReqId">
+                        <li *ngIf="!this.athleteDetail.isRejected && !athleteDetail.isRegisterd && !param.requestId && !param.preApprovalReqId">
                             <confirmDelete (emitFun)="changeStatusTrue($event, list,true)" [arrIndex]="cIndex+1">
                                 <button class="btn-approve font-13"
                                     [disabled]="athleteDetail.isRegisterd">Approve</button>

@@ -636,6 +636,7 @@ export class AthleteDetailComponent {
             "isAlsoACoach": athleteDetail.scopes.includes("COACH"),
             "gender": athleteDetail.gender,
             "isRegisterd": athleteDetail.isRegisterd,
+            "isRejected":athleteDetail.isRejected,
             "profilePicId": athleteDetail.profilePicId,
             "signatureId": athleteDetail.signatureId,
             "userStatus": "active",
@@ -664,6 +665,7 @@ export class AthleteDetailComponent {
             "invoice": !_.isUndefined(athleteDetail.invoice) ? athleteDetail.invoice : false,
             "isActive": athleteDetail.isActive
         };
+         console.log("---+--+--", this.athleteDetail.isRejected);
         this.atheleteSeason = athleteDetail.currentSeason;
         console.log("athleteDetail.season", athleteDetail.currentSeason);
 

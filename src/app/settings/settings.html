@@ -600,7 +600,7 @@
                                 <input type="text" class="form-control search-width" [placeholder]="placeholder[selectedTabIndx]" >
                                 <button class="exportBtn">Search</button>
                             </div> -->
-                            <div class="form-inline form-group">
+                            <div class="form-inline form-group" *ngIf ="selectedTabIndx != 8">
                                 <md-icon role="img" class="material-icons mat-icon" aria-label="search">search</md-icon>
                                 <input type="text" class="form-control search-width" (keyup)="updateFilter($event)"
                                     placeholder="Type to Search">
