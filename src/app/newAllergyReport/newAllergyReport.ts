@@ -8,7 +8,7 @@ import { ErrorshowService } from '../services/error_show.service';
 import * as moment from 'moment';
 import { CalenderService } from '../services/calenderService';
 import { FileReaderEvent } from 'app/interface/fileReader.interface';
-
+import * as _ from 'underscore';
 
 @Component({
     selector: 'newAllergyReport',
@@ -39,9 +39,10 @@ export class NewAllergyReport {
         "injuryDescription": "",
         "pics": []
     };
+
     attachments: any = []
     hasDeletedAttachments: boolean;
-
+    docTypes: any = ['jpg', 'gif', 'bmp', 'png', 'jpeg','tiff','mp3','mp4','pdf'];
 
     constructor(private CalenderService: CalenderService, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private _sanitizer: DomSanitizer, private route: ActivatedRoute, private _location: Location) {
         this.getAthletList();
@@ -169,43 +170,42 @@ export class NewAllergyReport {
         else {
             this.errorMap.remove("athleteError")
         }
-
-
-        if (this.allergyData.allergySummary != "" && this.allergyData.allergyDescription == "") {
-            this.errorMap.put("allergyDescError", "Please enter the Allergy / Conditions description")
-        }
-        else {
-            this.errorMap.remove("allergyDescError")
-        }
-
-        if (this.allergyData.allergyDescription != "" && this.allergyData.allergySummary == "") {
+        
+        if (!_.isEmpty(this.allergyData.allergyDescription.trim()) && _.isEmpty(this.allergyData.allergySummary.trim())) {            
             this.errorMap.put("allergySummError", "Please enter a summary for Allergy / Conditions")
         }
         else {
             this.errorMap.remove("allergySummError")
         }
 
-        if (this.allergyData.injurySummary != "" && this.allergyData.injuryDescription == "") {
+        if (!_.isEmpty(this.allergyData.allergySummary.trim()) && _.isEmpty(this.allergyData.allergyDescription.trim())) {
+            this.errorMap.put("allergyDescError", "Please enter the Allergy / Conditions description")
+        }
+        else {
+            this.errorMap.remove("allergyDescError")
+        } 
+        
+        if (!_.isEmpty(this.allergyData.injurySummary.trim()) && _.isEmpty(this.allergyData.injuryDescription.trim()) ){
             this.errorMap.put("injuryDescError", "Please enter the Injury description")
         }
         else {
             this.errorMap.remove("injuryDescError")
         }
 
-        if (this.allergyData.injuryDescription != "" && this.allergyData.injurySummary == "") {
+        if (!_.isEmpty(this.allergyData.injuryDescription.trim()) && _.isEmpty(this.allergyData.injurySummary.trim())) {
             this.errorMap.put("injurySummError", "Please enter a summary for Injury")
         }
         else {
             this.errorMap.remove("injurySummError")
         }
 
-        if (this.allergyData.injuryDescription == "" && this.allergyData.injurySummary == "" && this.allergyData.allergyDescription == "" && this.allergyData.allergySummary == "") {
+ 
+        if ( _.isEmpty(this.allergyData.injuryDescription.trim())  &&  _.isEmpty(this.allergyData.injurySummary.trim()) &&   _.isEmpty(this.allergyData.allergyDescription.trim()) && _.isEmpty(this.allergyData.allergySummary.trim())) {
             this.errorMap.put("addDataAlert", "Please enter allergy or injury details")
         }
         else {
             this.errorMap.remove("addDataAlert")
         }
-
 
         if (this.errorMap.isEmpty()) {
             return true;
@@ -274,7 +274,7 @@ export class NewAllergyReport {
     }
 
     fileUpload1(res) {
-        console.log('res 1 ', res);
+        console.log('res 1 s', res);
         var reader = new FileReader();
         reader.onload = (e: FileReaderEvent) => {
             console.log(e);
