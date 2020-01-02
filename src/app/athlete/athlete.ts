@@ -114,8 +114,8 @@ export class AthleteComponent {
             {
                 label: '#',
                 key: 'setindex',
-                width: 30,
-                dynamicClass: 'width60px'
+                // width: 30,
+                // dynamicClass: 'width60px'
             },
             // {
             //     label: 'ID',
@@ -156,7 +156,7 @@ export class AthleteComponent {
             {
                 label: 'Status',
                 key: 'status',
-                width: 30,
+                // width: 30,
                 dynamicClass: 'text-center'
             },
             // {
@@ -616,14 +616,14 @@ export class AthleteComponent {
             this.columnList = [
                 {
                     key: "checkbox",
-                    width: 30,
-                    dynamicClass: 'width60px'
+                    // width: 30,
+                    // dynamicClass: 'width60px'
                 },
                 {
                     label: '#',
                     key: 'setindex',
-                    width: 10,
-                    dynamicClass: 'width60px'
+                    // width: 10,
+                    // dynamicClass: 'width60px'
                 },
                 // {
                 //     label: 'ID',
@@ -648,7 +648,7 @@ export class AthleteComponent {
                 {
                     label: 'Age',
                     key: 'age',
-                    width: 10,
+                    // width: 10,
                     prop: 'athlete.dob'
                 },
                 {
@@ -663,14 +663,14 @@ export class AthleteComponent {
             this.columnList = [
                 {
                     key: "checkbox",
-                    width: 30,
-                    dynamicClass: 'width60px'
+                    // width: 30,
+                    // dynamicClass: 'width60px'
                 },
                 {
                     label: '#',
                     key: 'setindex',
-                    width: 30,
-                    dynamicClass: 'width60px'
+                    // width: 30,
+                    // dynamicClass: 'width60px'
                 },
                 // {
                 //     label: 'ID',
@@ -711,7 +711,7 @@ export class AthleteComponent {
                 {
                     label: 'Status',
                     key: 'status',
-                    width: 30,
+                    // width: 30,
                     dynamicClass: 'text-center'
                 },
                 // {
@@ -763,8 +763,8 @@ export class AthleteComponent {
                 {
                     label: '#',
                     key: 'setindex',
-                    width: 30,
-                    dynamicClass: 'width60px'
+                    // width: 30,
+                    // dynamicClass: 'width60px'
                 },
                 // {
                 //     label: 'ID',
@@ -805,7 +805,7 @@ export class AthleteComponent {
                 {
                     label: 'Status',
                     key: 'status',
-                    width: 30,
+                    // width: 30,
                     dynamicClass: 'text-center'
                 },
                 // {
@@ -861,8 +861,8 @@ export class AthleteComponent {
                 {
                     label: '#',
                     key: 'setindex',
-                    width: 30,
-                    dynamicClass: 'width60px'
+                    // width: 30,
+                    // dynamicClass: 'width60px'
                 },
                 // {
                 //     label: 'ID',
@@ -890,7 +890,7 @@ export class AthleteComponent {
                 {
                     label: 'Status',
                     key: 'status',
-                    width: 30,
+                    // width: 30,
                     dynamicClass: 'text-center'
                 },
                 {
@@ -938,8 +938,8 @@ export class AthleteComponent {
                 {
                     label: '#',
                     key: 'setindex',
-                    width: 30,
-                    dynamicClass: 'width60px'
+                    // width: 30,
+                    // dynamicClass: 'width60px'
                 },
                 // {
                 //     label: 'ID',
@@ -963,7 +963,7 @@ export class AthleteComponent {
                 {
                     label: 'Status',
                     key: 'status',
-                    width: 30,
+                    // width: 30,
                     dynamicClass: 'text-center'
                 },
                 {
@@ -1013,14 +1013,14 @@ export class AthleteComponent {
             this.columnList = [
                 {
                     key: "checkbox",
-                    width: 30,
-                    dynamicClass: 'width60px'
+                    // width: 30,
+                    // dynamicClass: 'width60px'
                 },
                 {
                     label: '#',
                     key: 'setindex',
-                    width: 30,
-                    dynamicClass: 'width60px'
+                    // width: 30,
+                    // dynamicClass: 'width60px'
                 },
                 {
                     label: 'Name',
@@ -1067,8 +1067,8 @@ export class AthleteComponent {
                 {
                     label: '#',
                     key: 'setindex',
-                    width: 30,
-                    dynamicClass: 'width60px'
+                    // width: 30,
+                    // dynamicClass: 'width60px'
                 },
                 // {
                 //     label: 'ID',
@@ -1115,14 +1115,14 @@ export class AthleteComponent {
 
                 {
                     key: "checkbox",
-                    width: 30,
-                    dynamicClass: 'width60px'
+                    // width: 30,
+                    // dynamicClass: 'width60px'
                 },
                 {
                     label: '#',
                     key: 'setindex',
-                    width: 30,
-                    dynamicClass: 'width60px'
+                    // width: 30,
+                    // dynamicClass: 'width60px'
                 },
                 // {
                 //     label: 'ID',

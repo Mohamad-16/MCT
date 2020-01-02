@@ -182,11 +182,12 @@ export class Event_newComponent {
             data => {
                 console.log('calender list category', data.result);
                 this.subTypes = data.result;
-
+                console.log("------------------subTypes",this.subTypes);
                 if (this.subTypes.length > 0) {
                     this.eventData.type = this.subTypes[0].id
                     this.onTypeValue(this.subTypes[0].id, 'type')
                 }
+
                 this.route.params.subscribe(params => {
                     this.param = params.id
                 });
@@ -206,7 +207,9 @@ export class Event_newComponent {
                     if (localStorage.getItem("TeamToAdd")) {
                         this.teamTypeAvailable = true;
                         let teamData = JSON.parse(localStorage.getItem('TeamToAdd'))
-                        this.eventData.teams = [teamData]
+                        this.eventData.teams = [teamData];
+                        console.log("------------------subTypes",this.subTypes);
+                        
                         let teamTypeID = this.subTypes.filter((type) => {
                             return type.name === "Team"
                         }).map((team)=> team.id)[0]

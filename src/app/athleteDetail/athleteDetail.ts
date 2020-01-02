@@ -636,6 +636,7 @@ export class AthleteDetailComponent {
             "isAlsoACoach": athleteDetail.scopes.includes("COACH"),
             "gender": athleteDetail.gender,
             "isRegisterd": athleteDetail.isRegisterd,
+            "isRejected":athleteDetail.isRejected,
             "profilePicId": athleteDetail.profilePicId,
             "signatureId": athleteDetail.signatureId,
             "userStatus": "active",
@@ -664,6 +665,7 @@ export class AthleteDetailComponent {
             "invoice": !_.isUndefined(athleteDetail.invoice) ? athleteDetail.invoice : false,
             "isActive": athleteDetail.isActive
         };
+         console.log("---+--+--", this.athleteDetail.isRejected);
         this.atheleteSeason = athleteDetail.currentSeason;
         console.log("athleteDetail.season", athleteDetail.currentSeason);
 
@@ -1665,8 +1667,12 @@ export class AthleteDetailComponent {
             this.showErrorMessage("Please enter last name")
             return false
         }
-        else if(!this.athleteDetail.contact.trim() || this.athleteDetail.contact.trim() ==""){
+        else if(!this.athleteDetail.contact.trim() || this.athleteDetail.contact.trim() =="" ){
             this.showErrorMessage("Please enter contact")
+            return false
+        }
+        else if(!phoneNumberRegex.test(this.athleteDetail.contact)){
+            this.showErrorMessage('Please enter valid contact');
             return false
         }
         else if(!namePattern.test(this.athleteDetail.firstName)){
@@ -1686,8 +1692,9 @@ export class AthleteDetailComponent {
             return false
         }
         else if(this.athleteDetail.addressLine2=="" || !this.athleteDetail.addressLine2.trim() || this.athleteDetail.addressLine2.trim() ==""){
-            this.showErrorMessage('Please fill address line 2');
-            return false
+            // this.showErrorMessage('Please fill address line 2');
+            // return false
+            delete this.athleteDetail.addressLine2;
         }
         else if(!this.athleteDetail.subUrbn.trim() || this.athleteDetail.subUrbn.trim() ==""){
             this.showErrorMessage('Please fill suburb');
@@ -1754,6 +1761,9 @@ export class AthleteDetailComponent {
             payment: this.athleteDetail.payment,
             invoice: this.athleteDetail.invoice,
         };
+        if(_.isEmpty(this.athleteDetail.addressLine2)){
+            delete basicData.address.addressLine2;
+        }
         console.log('basicData', basicData);
 
         removeNull(basicData);
