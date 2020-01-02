@@ -114,8 +114,8 @@ export class AthleteComponent {
             {
                 label: '#',
                 key: 'setindex',
-                // width: 30,
-                // dynamicClass: 'width60px'
+                width: 60,
+                //dynamicClass: 'width60px'
             },
             // {
             //     label: 'ID',
@@ -156,7 +156,7 @@ export class AthleteComponent {
             {
                 label: 'Status',
                 key: 'status',
-                // width: 30,
+                width: 120,
                 dynamicClass: 'text-center'
             },
             // {
@@ -616,14 +616,14 @@ export class AthleteComponent {
             this.columnList = [
                 {
                     key: "checkbox",
-                    // width: 30,
-                    // dynamicClass: 'width60px'
+                    width: 60,
+                    dynamicClass: 'width60px'
                 },
                 {
                     label: '#',
                     key: 'setindex',
-                    // width: 10,
-                    // dynamicClass: 'width60px'
+                    width: 60,
+                    dynamicClass: 'width60px'
                 },
                 // {
                 //     label: 'ID',
@@ -663,14 +663,14 @@ export class AthleteComponent {
             this.columnList = [
                 {
                     key: "checkbox",
-                    // width: 30,
-                    // dynamicClass: 'width60px'
+                    width: 60,
+                    //dynamicClass: 'width60px'
                 },
                 {
                     label: '#',
                     key: 'setindex',
-                    // width: 30,
-                    // dynamicClass: 'width60px'
+                    width: 60,
+                    //dynamicClass: 'width60px'
                 },
                 // {
                 //     label: 'ID',
@@ -711,7 +711,7 @@ export class AthleteComponent {
                 {
                     label: 'Status',
                     key: 'status',
-                    // width: 30,
+                    width: 120,
                     dynamicClass: 'text-center'
                 },
                 // {
@@ -763,7 +763,7 @@ export class AthleteComponent {
                 {
                     label: '#',
                     key: 'setindex',
-                    // width: 30,
+                    width: 60,
                     // dynamicClass: 'width60px'
                 },
                 // {
@@ -861,7 +861,7 @@ export class AthleteComponent {
                 {
                     label: '#',
                     key: 'setindex',
-                    // width: 30,
+                    width: 60,
                     // dynamicClass: 'width60px'
                 },
                 // {
@@ -890,7 +890,7 @@ export class AthleteComponent {
                 {
                     label: 'Status',
                     key: 'status',
-                    // width: 30,
+                    width: 120,
                     dynamicClass: 'text-center'
                 },
                 {
@@ -938,7 +938,7 @@ export class AthleteComponent {
                 {
                     label: '#',
                     key: 'setindex',
-                    // width: 30,
+                    width: 60,
                     // dynamicClass: 'width60px'
                 },
                 // {
@@ -1013,13 +1013,13 @@ export class AthleteComponent {
             this.columnList = [
                 {
                     key: "checkbox",
-                    // width: 30,
+                    width: 60,
                     // dynamicClass: 'width60px'
                 },
                 {
                     label: '#',
                     key: 'setindex',
-                    // width: 30,
+                    width: 60,
                     // dynamicClass: 'width60px'
                 },
                 {
@@ -1067,8 +1067,8 @@ export class AthleteComponent {
                 {
                     label: '#',
                     key: 'setindex',
-                    // width: 30,
-                    // dynamicClass: 'width60px'
+                    width: 60,
+                    dynamicClass: 'width60px'
                 },
                 // {
                 //     label: 'ID',
@@ -1115,14 +1115,14 @@ export class AthleteComponent {
 
                 {
                     key: "checkbox",
-                    // width: 30,
-                    // dynamicClass: 'width60px'
+                    width: 60,
+                    dynamicClass: 'width60px'
                 },
                 {
                     label: '#',
                     key: 'setindex',
-                    // width: 30,
-                    // dynamicClass: 'width60px'
+                    width: 60,
+                    dynamicClass: 'width60px'
                 },
                 // {
                 //     label: 'ID',
