@@ -1,16 +1,24 @@
+<div class="row strick-bar flex">
+    <div class="back-btn-box">
+        <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3" (click)="backFun()">Back</button>
+    </div>
+    <div class="save-btn-box">
+        <div
+            *ngIf="athleteDetail.isRegisterd && !athleteDetail.isDeactivaeReq && athleteDetail.isActive && !param.preApprovalReqId">
+            <button class="btn-approve font-13 btn-gen font-13 brdr-primary-btn btn-basic plr40 ptb3" (click)="validateForSave()">Save</button>
+        </div>
+    </div>
+</div>
 <div class="myChreesTribContainer">
     <div class="row mlr0 table-container" *ngIf="listLoader">
         <div class="overlay">
             <div class="loaderImage"><img src="../../assets/images/star.png" /></div>
         </div>
     </div>
-    <div class="row mlr15 mt15">
-        <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3" (click)="backFun()">Back</button>
-    </div>
-    <div class="row pad15 col-md-12">
+    <div class="row col-md-12">
 
         <div class=" plr0 athletedetailContainerr brdr-rds-top-10">
-            <div class="row mlr0 athletedetailHeader pad15 brdr-rds-top-10">
+            <div class="row mlr0 athletedetailHeader pad15">
                 <div class="col-md-4 plr0 left-panel">
                     <ul class="li-inline plr0 mb0 pos-rel top5">
                         <li class="athlete-label font-w-500 font-15 clr-blck-opcty7 font-color-ffffff">Athlete</li>
@@ -100,10 +108,10 @@
                         <!-- <li *ngIf="athleteDetail.isRegisterd">
                             <button class="btn-cancel font-13 clr-000">Cancel</button>
                         </li> -->
-                        <li
+                        <!-- <li
                             *ngIf="athleteDetail.isRegisterd && !athleteDetail.isDeactivaeReq && athleteDetail.isActive && !param.preApprovalReqId">
                             <button class="btn-approve font-13" (click)="validateForSave()">Save</button>
-                        </li>
+                        </li> -->
                         <li
                             *ngIf="athleteDetail.isRegisterd && athleteDetail.isActive && !athleteDetail.isDeactivaeReq && !param.preApprovalReqId">
                             <confirmDelete (emitFun)="respondToDeactivationRequest(false)" [arrIndex]="cIndex+1">
