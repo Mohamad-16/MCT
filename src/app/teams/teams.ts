@@ -57,8 +57,10 @@ export class TeamComponent {
         "key": "location._id",
         "value": localStorage.getItem("locationName")
     };
+   
     @ViewChild('searchText') searchText: ElementRef;
     @ViewChild('myTable') myTable;
+    selectedTeams1: any;
     constructor(private SettingService: SettingService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private TeamService: TeamService, private router: Router, private route: ActivatedRoute, private sharedDataService: SharedDataService, public snackBar: MdSnackBar) {
         //this.fetch((data) => { this.rows = data; });
         this.page.pageNumber = 0;
@@ -132,6 +134,17 @@ export class TeamComponent {
                 label: 'Location',
                 key: 'location',
                 width: 30
+            },
+            {
+                label: 'Number of Athletes',
+                key: 'athleteCount',
+                width: 100,
+                dynamicClass:'text-center'
+            },
+            {
+                label: 'Season Date',
+                key: 'dateRange',
+                width: 150
             },
             {
                 key: 'deleteAction',
@@ -247,6 +260,12 @@ export class TeamComponent {
 
                     this.rows = [];
                     for (let obj of data.result.data) {
+                        let teamSeason = this.seasonData.filter((season)  => {
+                            return season._id === obj.season
+                        })[0]
+                        obj['startDate'] = teamSeason.startDate
+                        obj['endDate'] = teamSeason.endDate
+                        obj['athleteCount'] = obj.athlets.length
                         obj['setindex'] = i;
                         this.rows.push(obj);
                         i++;
@@ -285,6 +304,7 @@ export class TeamComponent {
     }
 
     configureClipboard(selectedTeams) {
+        this.selectedTeams1 = selectedTeams
         var clipboard = new ClipboardJS('.btn-copy-email', {
             text: (trigger) => {
                 var users = []
