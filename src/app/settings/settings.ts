@@ -2311,6 +2311,9 @@ export class SettingComponent {
                 if(item['name']==''){
                     this.errorMap.put("subcategory", MESSAGES.msg["Subcategory"]);
                 }
+                if(item['name'].trim() ==''){
+                    this.errorMap.put("subcategory", MESSAGES.msg["Subcategorysp"]);
+                }
             }
            
 }

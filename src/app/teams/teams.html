@@ -2,15 +2,17 @@
     <div class="atheleteContainer">
         <div class="row mlr0">
             <div class="col-md-6 greetin-row mlr0 ptb15">
-                Teams
+                Teamss
             </div>
             <div class="col-md-6 greetin-row mlr0 ptb15 txt-right">
-                    <span class="season-lable">Season</span>
-                <select [(ngModel)]="seasonName" class="form-control-duplicate-season width220px form-control-duplicate-season"
-                (change)="changeSeason($event.target.value)" mdTooltip="Filter your season"
-                [mdTooltipPosition]="'below'">
-                <option [selected]="seasonId == 'All Season'">All Season</option>
-                <option *ngFor="let season of seasonData" [selected]="seasonId == season._id" [value]="season._id">{{season.startDate| date: 'dd MMM y'}} - {{ season.endDate| date: 'dd MMM y'}}</option>
+                <span class="season-lable">Season</span>
+                <select [(ngModel)]="seasonName"
+                    class="form-control-duplicate-season width220px form-control-duplicate-season"
+                    (change)="changeSeason($event.target.value)" mdTooltip="Filter your season"
+                    [mdTooltipPosition]="'below'">
+                    <option [selected]="seasonId == 'All Season'">All Season</option>
+                    <option *ngFor="let season of seasonData" [selected]="seasonId == season._id" [value]="season._id">
+                        {{season.startDate| date: 'dd MMM y'}} - {{ season.endDate| date: 'dd MMM y'}}</option>
                 </select>
             </div>
 
@@ -66,7 +68,7 @@
                             [cellClass]="setDynamicClass(list.dynamicClass)"
                             [headerClass]="setDynamicClass(list.dynamicClass)">
                             <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                                *ngIf="list?.key != 'deleteAction'">
+                                *ngIf="list?.key != 'deleteAction' && list?.key != 'dateRange' && list?.key != 'athleteCount'">
                                 <div>
                                     <span *ngIf="list.key != 'name' && list.key != 'location'">{{row[list.key]}}</span>
                                     <span
@@ -76,7 +78,26 @@
                                 </div>
                             </ng-template>
                             <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                                *ngIf="list?.key == 'deleteAction'">
+                                *ngIf="list?.key != 'deleteAction' && list?.key != 'dateRange' && list?.key == 'athleteCount'">
+                                <div>
+                                    <span *ngIf="list.key != 'name' && list.key != 'location'">{{row[list.key]}}</span>
+                                    <span
+                                        *ngIf="list.key != 'name' && list.key == 'location'">{{row[list.key][0].name}}</span>
+                                    <span *ngIf="list.key == 'name'" class="link-click"
+                                        (click)="viewDetail(row)">{{row[list.key]}}</span>
+                                </div>
+                            </ng-template>
+                            <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                                *ngIf="list?.key == 'dateRange' && list?.key != 'athleteCount' && list?.key != 'deleteAction'">
+                                <div style="display: flex;align-items:center;text-align: center">
+                                    <span *ngIf="list.key == 'dateRange'"> {{row.startDate| date: 'dd MMM y'}} -
+                                        {{ row.endDate| date: 'dd MMM y'}}</span>
+                                  
+                                </div>
+                            </ng-template>
+
+                            <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                                *ngIf="list?.key == 'deleteAction' && list?.key != 'dateRange' && list?.key != 'athleteCount'">
                                 <div class="dlteIcon" aria-hidden="true">
                                     <confirmDelete (emitFun)="deleteTeam($event, row['setindex'])"
                                         [arrIndex]="row['setindex']">

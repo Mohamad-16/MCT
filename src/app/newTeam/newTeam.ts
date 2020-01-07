@@ -209,7 +209,8 @@ export class NewTeamComponent {
                     // },
                     {
                         label: 'Event Name',
-                        key: 'tittle'
+                        key: 'tittle',
+                        width:200
                     },
                     {
                         label: 'From',
