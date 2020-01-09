@@ -171,6 +171,13 @@ export class NewAllergyReport {
             this.errorMap.remove("athleteError")
         }
 
+        if (_.isEmpty(this.allergyData.injuryDescription.trim()) && _.isEmpty(this.allergyData.injurySummary.trim()) && _.isEmpty(this.allergyData.allergyDescription.trim()) && _.isEmpty(this.allergyData.allergySummary.trim())) {
+            this.errorMap.put("addDataAlert", "Please enter allergy or injury details")
+        }
+        else {
+            this.errorMap.remove("addDataAlert")
+        }
+
         if (!_.isEmpty(this.allergyData.allergyDescription.trim()) && _.isEmpty(this.allergyData.allergySummary.trim())) {
             this.errorMap.put("allergySummError", "Please enter a summary for Allergy / Conditions")
         }
@@ -197,14 +204,6 @@ export class NewAllergyReport {
         }
         else {
             this.errorMap.remove("injurySummError")
-        }
-
-
-        if (_.isEmpty(this.allergyData.injuryDescription.trim()) && _.isEmpty(this.allergyData.injurySummary.trim()) && _.isEmpty(this.allergyData.allergyDescription.trim()) && _.isEmpty(this.allergyData.allergySummary.trim())) {
-            this.errorMap.put("addDataAlert", "Please enter allergy or injury details")
-        }
-        else {
-            this.errorMap.remove("addDataAlert")
         }
 
         if (this.errorMap.isEmpty()) {
@@ -242,11 +241,11 @@ export class NewAllergyReport {
                 }
             }
 
-            if (_.isEmpty(this.allergyData.allergySummary) && _.isEmpty(this.allergyData.allergyDescription)) {
+            if (_.isEmpty(this.allergyData.allergySummary.trim()) && _.isEmpty(this.allergyData.allergyDescription.trim())) {
                 delete (requestObject.details.illness)
             }
 
-            if (_.isEmpty(this.allergyData.injurySummary) && _.isEmpty(this.allergyData.injuryDescription)) {
+            if (_.isEmpty(this.allergyData.injurySummary.trim()) && _.isEmpty(this.allergyData.injuryDescription.trim())) {
                 delete (requestObject.details.injury)
             }
 

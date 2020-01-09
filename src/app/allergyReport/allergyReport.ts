@@ -220,14 +220,14 @@ export class AllergyReport {
             this.errorMap.remove("injurySummaryError")
         }
 
-        if (this.data.injuryDescription.trim() != "" && this.data.injurySummary.trim() == "") {
+        if (!_.isEmpty(this.data.injuryDescription.trim()) && _.isEmpty(this.data.injurySummary.trim())) {
             this.errorMap.put("injurySummError", "Please enter a summary for Injury")
         }
         else {
             this.errorMap.remove("injurySummError")
         }
 
-        if (this.data.injuryDescription.trim() == "" && this.data.injurySummary.trim() == "" && this.data.allergyDescription.trim() == "" && this.data.allergySummary.trim() == "") {
+        if (_.isEmpty(this.data.injuryDescription.trim()) && _.isEmpty(this.data.injurySummary.trim()) && _.isEmpty(this.data.allergyDescription.trim()) && _.isEmpty(this.data.allergySummary.trim())) {
             this.errorMap.put("addDataAlert", "Please enter allergy or injury details")
         }
         else {
@@ -295,11 +295,11 @@ export class AllergyReport {
                 }
             }
 
-            if (_.isEmpty(this.data.allergySummary) && _.isEmpty(this.data.allergyDescription)) {
+            if (_.isEmpty(this.data.allergySummary.trim()) && _.isEmpty(this.data.allergyDescription.trim())) {
                 delete (request.details.illness)
             }
 
-            if (_.isEmpty(this.data.injurySummary) && _.isEmpty(this.data.injuryDescription)) {
+            if (_.isEmpty(this.data.injurySummary.trim()) && _.isEmpty(this.data.injuryDescription.trim())) {
                 delete (request.details.injury)
             }
 
