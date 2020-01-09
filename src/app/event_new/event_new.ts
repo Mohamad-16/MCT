@@ -23,6 +23,7 @@ import { Observable } from 'rxjs/Observable';
 import { } from "googlemaps";
 import { Subscription } from 'rxjs';
 import { EventCancelModel } from 'app/shared/eventCancel/eventCancel';
+import {EventEmitter, Output } from '@angular/core';
 @Component({
     selector: 'app-dashboard',
     templateUrl: './event_new.html',
@@ -131,6 +132,10 @@ export class Event_newComponent {
     };
     teamSeason: boolean = false;
     teamTypeAvailable: boolean = false;
+    selectedAthleteData: any;
+    SimilarResult: any;
+    SimilarAthlete: any;
+    disSimilarAthlete: any;
     constructor(
         public toastr: ToastsManager,
         public ErrorshowService: ErrorshowService,
@@ -298,7 +303,9 @@ export class Event_newComponent {
                         documents: [],
                         teams: income_data.teams,
                         staffs: income_data.staffs,
+                        staffsCopy: income_data.staffs,
                         athletes: income_data.athletes,
+                        athletesCopy:income_data.athletes,
                         publishFlag: income_data.publishFlag,
                         eventId: income_data._id,
                         documentAttachedIds: income_data.documentAttachedIds,
@@ -759,6 +766,7 @@ export class Event_newComponent {
         if(this.eventData.season){
             this.newAthleteModel.eventSeason = this.eventData.season
         }
+        this.newAthleteModel.athleteCapacity= this.eventData.capacity
         this.newAthleteModel.openExportModel()
     }
     accord_addStaff(e) {    
@@ -774,18 +782,30 @@ export class Event_newComponent {
         this.onChangeValue();
     }
     addNewAthlete(res) {
+        // athletesCopy
         console.log('response athlet', res);
-
-        res.selectedData.forEach(element => {
-            this.eventData.athletes.push(element);
+        this.tempRemoveAthl = [];
+        this.eventData.athletes = res.selectedData
+        this.eventData.athletesCopy.forEach(element => {
+            if(res.selectedData.indexOf(element) < 0){
+                this.tempRemoveAthl.push(element._id)
+            }
+            
         });
         this.onChangeValue();
     }
     addNewCoach(res) {
         console.log('response coach', res);
-
-        res.selectedData.forEach(element => {
-            this.eventData.staffs.push(element);
+        this.tempREmoveStaf = [];
+        this.eventData.staffs = res.selectedData
+        // res.selectedData.forEach(element => {
+        //     this.eventData.staffs.push(element);
+        // });
+        this.eventData.staffsCopy.forEach(element => {
+            if(res.selectedData.indexOf(element) < 0){
+                this.tempREmoveStaf.push(element._id)
+            }
+            
         });
         this.onChangeValue();
     }
@@ -803,9 +823,11 @@ export class Event_newComponent {
     }
     accordd_remoAthlete(indx) {
         let findObj = this.eventData.athletes[indx];
+       
         console.log('find obb remove athlet', findObj);
         console.log('event data athlets', this.eventData.athletes);
         this.tempRemoveAthl.push(findObj._id);
+     
         this.eventData.athletes.splice(indx, 1);
         this.onChangeValue();
     }
@@ -1014,7 +1036,15 @@ export class Event_newComponent {
                 targetElement = this.eventDates.nativeElement
             }
         }
-
+        //  console.log(this.selectedAthleteData.length , this.eventData.capacity,this.selectedAthleteData.length > this.eventData.capacity);
+        // if(this.selectedAthleteData.length > this.eventData.capacity){
+           
+            
+        //     this.errorMap.put( "Athelete can't be added more than capacity ")
+        //     // if (!targetElement) {
+        //     //     targetElement = this.eventDates.nativeElement
+        //     // }
+        // }
         if (this.checkAddress()) {
             //this.addressError = true
             this.errorMap.put("addressError", "Please enter the address.")
@@ -1478,7 +1508,7 @@ export class Event_newComponent {
     }
 
     updateEventBasicDetails(reqObj) {
-        return new Promise((resolve) => {
+        return new Promise((resolve, reject) => {
             try {
                 this.CalenderService.updateCalenderEvent(reqObj).subscribe(
                     data => {
@@ -1486,7 +1516,7 @@ export class Event_newComponent {
                         resolve(data);
                         console.log("Event Basic Details Updated");
                     }, error => {
-                        resolve(JSON.parse(error._body));
+                        reject(JSON.parse(error._body));
                         this.editLoader = false;
                         this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                     }
