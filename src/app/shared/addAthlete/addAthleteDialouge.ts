@@ -11,6 +11,7 @@ import * as _ from 'underscore';
 import { Observable } from 'rxjs/Observable'
 import { SettingService } from '../../services/settingService';
 import * as moment from 'moment';
+import { validateBasis } from '@angular/flex-layout';
 
 @Component({
     selector: "addAthlete",
@@ -41,6 +42,8 @@ export class AddAthleteModel {
             right: ''
         }
     };
+    capacity: any;
+    athleteCapacity: any;
     ngOnInit() {
         console.log('data', this.selectedAthletes);
 
@@ -59,7 +62,8 @@ export class AddAthleteModel {
             minAge: this.minAge,
             maxAge: this.maxAge,
             teamSeason:this.teamSeason,
-            eventSeason:this.eventSeason
+            eventSeason:this.eventSeason,
+            athleteCapacity:this.athleteCapacity
         }
         this.dialogRef = this.dialog.open(AddAthleteModelDialoueComponet, this.config);
         if (this.myindex == 'new') {
@@ -77,6 +81,8 @@ export class AddAthleteModel {
             this.dialogRef = null;
         });
         this.dialogRef.componentInstance.emitParent.subscribe(res => {
+            console.log('-------+----------',res);
+            
             this.emitfun.emit(res);
         });
         console.log('dtaa2', this.selectedAthletes, this.selectedLocation);
@@ -121,6 +127,7 @@ export class AddAthleteModelDialoueComponet {
     eventSeason:any;
     minAge: any
     maxAge: any
+    athleteCapacity: any;
     //******************************************
 
     constructor(public ErrorshowService: ErrorshowService, public dialogRef: MdDialogRef<AddAthleteModelDialoueComponet>, private _sanitizer: DomSanitizer,
@@ -131,6 +138,7 @@ export class AddAthleteModelDialoueComponet {
         this.maxAge = parentData.maxAge
         this.teamSeason = parentData.teamSeason
         this.eventSeason = parentData.eventSeason
+        this.athleteCapacity = parentData.capacity
         if (parentData.selectedLocation && Array.isArray(parentData.selectedLocation) && parentData.selectedLocation.length > 0) {
             this.locationsFilter = [];
             this.addLocFilter = false;
@@ -281,9 +289,26 @@ export class AddAthleteModelDialoueComponet {
     }
 
     saveFun() {
-        this.emitParent.emit({ selectedData: this.data, alreadySelectedData: this.oldSelectedAthletes });
-        this.dialogRef.close();
+            console.log("this.oldSelectedAthletes",this.oldSelectedAthletes);
+            
+            this.emitParent.emit({ selectedData: this.data, alreadySelectedData: this.oldSelectedAthletes });
+            this.dialogRef.close();
+        
+       
     }
+    // validate(){alreadySelectedData
+    //     if (this.athleteCapacity) {
+    //         this.errorMap.put("athleteError", "Please choose an athlete.")
+    //     }
+    //     else {
+    //         this.errorMap.remove("athleteError")
+    //     }
+    //     if (this.errorMap.isEmpty()) {
+    //         return true;
+    //     } else {
+    //         return false;
+    //     } 
+    // }
 
     doValidation(vcode) {
         if (vcode == 0) {

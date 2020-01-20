@@ -64,3 +64,7 @@
 datatable-body-cell{
   text-align: center !important 
 }
+.ngx-datatable.material .datatable-header .datatable-header-cell {
+  width: 150px;
+  padding: 0px !important;
+}
