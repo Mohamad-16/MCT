@@ -10,7 +10,6 @@ import { trigger, state, style, transition, animate, keyframes } from '@angular/
 import { FileReaderEvent } from "../interface/fileReader.interface";
 import * as $ from "jquery";
 import * as moment from 'moment';
-import * as _ from 'underscore';
 import { MdSnackBar } from '@angular/material';
 import { SettingService } from '../services/settingService';
 import { ErrorshowService } from '../services/error_show.service';
@@ -19,7 +18,7 @@ import { environment } from '../../environments/environment';
 import { FileServices } from '../services/file.service';
 import { DomSanitizer } from '@angular/platform-browser';
 import { from } from 'rxjs/observable/from';
-
+import * as _ from 'underscore';
 //season data object
 export interface SeasonData {
     from: Date,
@@ -2272,10 +2271,10 @@ export class SettingComponent {
         else if (this.selectedTabIndx == 4) {
             console.log('errr...');
             let regexp_url = new RegExp(REGEX.url);
-            if (!this.link_datas['title'] && this.link_datas['title'] == '') {
+            if (!this.link_datas['title'] || this.link_datas['title'] == ''||_.isEmpty(this.link_datas['title'].trim())) {
                 this.errorMap.put('linkTitle', MESSAGES.msg['ERR26']);
             }
-            if (!this.link_datas['yourLink'] && this.link_datas['yourLink'] == '') {
+            if (!this.link_datas['yourLink'] || this.link_datas['yourLink'] == '' || _.isEmpty(this.link_datas['yourLink'].trim())) {
                 this.errorMap.put('yourLink', MESSAGES.msg['ERR27']);
             }
             else if (!regexp_url.test(this.link_datas.yourLink)) {
@@ -2597,10 +2596,20 @@ export class SettingComponent {
         });
     };
 
-    
-     
-     
-     
+
+
+
+
+
+
+
+
+
+
+
+
     
 
 }
+
+
