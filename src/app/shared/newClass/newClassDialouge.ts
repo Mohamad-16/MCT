@@ -28,7 +28,7 @@ export class NewClassModel {
 
     @Input() alreadySelectedClass: any;
     @Input() filter: any;
-    @Input() teamSeason:any;
+    @Input() teamSeason: any;
     @Output() emitfun = new EventEmitter()
 
     ngOnInit() {
@@ -41,7 +41,7 @@ export class NewClassModel {
         this.config.data = {
             alreadySelectedClass: this.alreadySelectedClass,
             filter: this.filter,
-            teamSeason:this.teamSeason
+            teamSeason: this.teamSeason
         }
         this.dialogRef = this.dialog.open(NewClassModelDialoueComponet, this.config);
         this.dialogRef.afterClosed().subscribe(result => {
@@ -70,8 +70,8 @@ export class NewClassModelDialoueComponet {
     eventsEmpty: boolean = false
     @Input() deafultClass: any;
     @Output() emitParent = new EventEmitter()
-    teamSeason:any;
-    
+    teamSeason: any;
+
     addLocFilter: any = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
     locFilter: any = {
         "key": "locations._id",
@@ -97,7 +97,7 @@ export class NewClassModelDialoueComponet {
         // if(this.teamSeason){
         //     obj.filters.valueFilters.push( {
         //         "key": "currentSeason",
-             
+
         //         "value":this.teamSeason
         //     })
         // }

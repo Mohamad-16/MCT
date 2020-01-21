@@ -6,20 +6,21 @@
             </div>
             
             <div class="col-md-6 greetin-row mlr0 ptb15 txt-right">
-               <div class="">
-                    <addReceptionist>
-                            <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb5 pull-right">Add Receptionist</button>
-                    </addReceptionist>
-               </div>
-                <div [hidden]="showSeasonFilter">
+                <div [hidden]="showSeasonFilter" class="pull-right">
                     <span class="season-lable">Season</span>
-                    <select [(ngModel)]="seasonName" class="form-control-duplicate-season width220px form-control-duplicate-season mr10"
+                    <select [(ngModel)]="seasonName" class="form-control-duplicate-season width220px form-control-duplicate-season"
                     (change)="changeSeason($event.target.value)" mdTooltip="Filter your season"
                     [mdTooltipPosition]="'below'">
                     <option [selected]="seasonId == 'All Season'">All Season</option>
                     <option *ngFor="let season of seasonData" [selected]="seasonId == season._id" [value]="season._id">{{season.startDate| date: 'dd MMM y'}} - {{ season.endDate| date: 'dd MMM y'}}</option>
                     </select>
                 </div>
+                <div class="">
+                        <addReceptionist>
+                                <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb5 mr15 pull-right">+ Add Receptionist</button>
+                        </addReceptionist>
+                </div>
+                
             </div>
         </div>
         <div class="row mlr0 tab-container setTopBrdrRadius">
