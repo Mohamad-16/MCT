@@ -77,7 +77,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   @ViewChild(CasualClassBookingModel) casualClassBookingModel: CasualClassBookingModel;
   notificationSubscription: Subscription
 
-  constructor(private messagingService : MessagingService,private TeamService: TeamService, private modalService: BsModalService, private router: Router, public menuItems: MenuItems, public location: Location, public translate: TranslateService,
+  constructor(private messagingService: MessagingService, private TeamService: TeamService, private modalService: BsModalService, private router: Router, public menuItems: MenuItems, public location: Location, public translate: TranslateService,
     public locationService: LocationService, public locationRefreshService: LocationRefreshService, public chatRefreshService: ChatRefreshService, private SettingService: SettingService, public chatService: ChatService) {
     this.loginUser = JSON.parse(localStorage.getItem('profile'));
     this.clubName = localStorage.getItem('clubName');
@@ -138,7 +138,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     if (id) {
       return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER';
     }
-    return 'http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'
+    return '../../../assets/images/avatar.png'
   }
   openModal(template: TemplateRef<any>) {
     this.modalRef = this.modalService.show(template);
@@ -200,9 +200,9 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     ]
 
     this.getLocationList()
-    this.getNotificationList()
-    this.notificationSubscription = Observable.interval(1000 * 30)
-      .subscribe(() => { this.getNotificationList() });
+    //this.getNotificationList()
+    //this.notificationSubscription = Observable.interval(1000 * 30)
+      //.subscribe(() => { this.getNotificationList() });
 
   }
   chatPerson(chat) {

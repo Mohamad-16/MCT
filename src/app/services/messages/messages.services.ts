@@ -5,8 +5,9 @@ export const MESSAGES = {
         "ERR3": "Password is mandatory.",
         "ERR4": "Type is mandatory.",
         "ERR5": "Name is mandatory.",
-
+        "invalidName": "Please enter valid name",
         "Subcategory": "Please fill Sub Category",
+        "Subcategorysp":"Please fill Valid Sub Category",
         "ERR6": "Number is mandatory.",
         "ERR7": "Number is not valid.",
         "ERR8": "Invalid credentials.",

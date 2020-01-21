@@ -88,13 +88,13 @@
                                 Reset Password
                             </confirmDelete>
                         </li> -->
-                        <li *ngIf="!athleteDetail.isRegisterd && !param.requestId && !param.preApprovalReqId">
+                        <li *ngIf="!this.athleteDetail.isRejected && !athleteDetail.isRegisterd && !param.requestId && !param.preApprovalReqId">
                             <confirmDelete (emitFun)="changeStatusFalse($event, list,false)" [arrIndex]="cIndex+1">
                                 <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15"
                                     [disabled]="athleteDetail.isRegisterd">Reject</button>
                             </confirmDelete>
                         </li>
-                        <li *ngIf="!athleteDetail.isRegisterd && !param.requestId && !param.preApprovalReqId">
+                        <li *ngIf="!this.athleteDetail.isRejected && !athleteDetail.isRegisterd && !param.requestId && !param.preApprovalReqId">
                             <confirmDelete (emitFun)="changeStatusTrue($event, list,true)" [arrIndex]="cIndex+1">
                                 <button class="btn-approve font-13"
                                     [disabled]="athleteDetail.isRegisterd">Approve</button>
@@ -135,8 +135,7 @@
                                 <div class="col-md-12">
                                     <div class="col-md-10 form-group">
                                         <img [src]="getImageUrl(athleteDetail.profilePicId)"
-                                            onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'"
-                                            class="profilePicture">
+                                            onError="this.src='../../assets/images/avatar.png'" class="profilePicture">
 
                                     </div>
                                     <div class="col-md-2">
@@ -151,14 +150,14 @@
                                     <div class="form-group">
                                         <label>First Name</label>
                                         <input type="text" [(ngModel)]="athleteDetail.firstName"
-                                            class="form-control dark_input" (change)="onChangeValue()"   required>
+                                            class="form-control dark_input" (change)="onChangeValue()" required>
                                     </div>
                                 </div>
                                 <div class="col-xs-2">
                                     <div class="form-group">
                                         <label>Last Name</label>
                                         <input type="text" [(ngModel)]="athleteDetail.lastName"
-                                            class="form-control dark_input" (change)="onChangeValue()" required/>
+                                            class="form-control dark_input" (change)="onChangeValue()" required />
                                     </div>
                                 </div>
                                 <div class="col-xs-2">
@@ -229,8 +228,8 @@
                                 <div class="col-xs-2">
                                     <div class="form-group pointerNone">
                                         <label>Started From</label>
-                                        <input type="text" disabled [(ngModel)]="startingDate" class="form-control dark_input"
-                                            (change)="onChangeValue()" />
+                                        <input type="text" disabled [(ngModel)]="startingDate"
+                                            class="form-control dark_input" (change)="onChangeValue()" />
                                     </div>
                                 </div>
                             </div>
@@ -281,7 +280,7 @@
                                     <p class="cus-label">Mapped Location</p>
                                     <div class="form-group mapedLocation" aria-disabled="true">
                                         <span class="tagText"
-                                            *ngFor="let lList of athleteDetail.prefLocationId; let i = index" >
+                                            *ngFor="let lList of athleteDetail.prefLocationId; let i = index">
                                             {{lList.name}}
                                             <!-- <span class="close-icon cursorPt pl10" (click)="removeLocation(i,lList.id)">
                                                 <i class="miconcloseX" aria-hidden="true"></i>
@@ -316,7 +315,7 @@
                             <div class="col-md-12 plr0">
                                 <p>
                                     <img [src]="getImageUrl(image)" *ngFor="let image of athleteDetail.allergyPics"
-                                        onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'"
+                                        onError="this.src='/src/assets/images/avatar.png'"
                                         class="allergyImage mar10">
 
                                 </p>
@@ -477,7 +476,7 @@
                                                 <p>
                                                     <img [src]="getImageUrl(image)"
                                                         *ngFor="let image of athleteDetail.allergyPics; let i = index"
-                                                        onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'"
+                                                        onError="this.src='../../assets/images/avatar.png'"
                                                         class="allergyPicture mar10" (click)='openImageViewer(i)'>
                                                     <!-- Temporarily commented till edit is implemented -->
                                                     <!-- <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="docTypes"
@@ -530,9 +529,10 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row mlr0 pt20 pb30 brdr-btm-ccc-1 address-container pl15" *ngIf="!param.preApprovalReqId">
+                    <div class="row mlr0 pt20 pb30 brdr-btm-ccc-1 address-container pl15"
+                        *ngIf="!param.preApprovalReqId">
                         <p class="clr-00-Opcty5 font-13 nomargin">Contacts</p>
-                        <div class="col-md-2 address-box pad15" 
+                        <div class="col-md-2 address-box pad15"
                             *ngFor="let clist of athleteDetail.contacts; let ix = index">
 
 
@@ -634,8 +634,8 @@
                                 </newfamily2>
                             </span>
                             <newTeam [dob]="athleteDetail.dob" [forAthletes]="true"
-                                *ngIf="tabListArr[selectedTabIndx] == 'Teams'" [alreadySelectedTeam]="rows" [atheleteSeason] ="atheleteSeason"
-                                (emitfun)="addNewTeam($event, res)">
+                                *ngIf="tabListArr[selectedTabIndx] == 'Teams'" [alreadySelectedTeam]="rows"
+                                [atheleteSeason]="atheleteSeason" (emitfun)="addNewTeam($event, res)">
                                 <button class="addBtn pull-right mtb13">+ New Team</button>
                             </newTeam>
                             <newClass *ngIf="tabListArr[selectedTabIndx] == 'Upcoming Events'"
@@ -1063,4 +1063,4 @@
 
 
     </div>
-</div>    
+</div>

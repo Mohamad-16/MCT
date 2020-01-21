@@ -335,7 +335,8 @@ export class StaffDetailComponent {
                         },
                         {
                             label: 'Event Name',
-                            key: 'tittle'
+                            key: 'tittle',
+                            width: 200,
                         },
                         {
                             label: 'From',
@@ -849,11 +850,12 @@ export class StaffDetailComponent {
         let emailRegex = new RegExp(REGEX.email);
         let phoneNumberRegex = new RegExp(REGEX.australianPhoneNumber);
         let pinRegex =new RegExp(REGEX.pincodeRegex);
-        if(!this.staffDetail.firstName || this.staffDetail.firstName ==""){
+        if(_.isEmpty(this.staffDetail.firstName.trim())){
             this.showErrorMessage("Please enter first name")
             return false
         }
-        else if (!this.staffDetail.lastName || this.staffDetail.lastName == "") {
+
+        else if (_.isEmpty(this.staffDetail.lastName.trim())) {
             this.showErrorMessage("Please enter last name")
             return false
         }
@@ -869,15 +871,15 @@ export class StaffDetailComponent {
             this.showErrorMessage("Please choose gender")
             return false
         }
-        else if (!this.staffDetail.addressLine1 || this.staffDetail.addressLine1 == "") {
+        else if (_.isEmpty(this.staffDetail.addressLine1)) {
             this.showErrorMessage("Please enter address")
             return false
         }
-        else if (!this.staffDetail.subUrbn || this.staffDetail.subUrbn == "") {
+        else if (_.isEmpty(this.staffDetail.subUrbn)) {
             this.showErrorMessage("Please enter suburbn")
             return false
         }
-        else if (!this.staffDetail.postalCode || this.staffDetail.postalCode == "") {
+        else if (_.isEmpty(this.staffDetail.postalCode) ){
             this.showErrorMessage("Please enter postal code")
             return false
         }
@@ -1554,6 +1556,7 @@ export class StaffDetailComponent {
                     this.ErrorshowService.showRespMesg(data);
                     this.backFun();
                 }
+               
                 else {
                     this.ErrorshowService.showRespMesg(data);
                 }
@@ -1577,6 +1580,7 @@ export class StaffDetailComponent {
                     this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Success", result: response ? "Successfully added the Athlete as Coach" : "Successfully rejected the request" });
                     this.backFun();
                 }
+        
                 else {
                     this.ErrorshowService.showRespMesg(data);
                 }

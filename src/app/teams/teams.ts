@@ -23,9 +23,9 @@ import { isEmpty } from 'underscore';
 export class TeamComponent {
 
     seasonData: Array<any> = [];
-    seasonId:any;
+    seasonId: any;
     seasonName: string = "All Season";
-    currentSeason:any;
+    currentSeason: any;
     rows = [];
     columnList: any;
     count = 0;
@@ -57,8 +57,10 @@ export class TeamComponent {
         "key": "location._id",
         "value": localStorage.getItem("locationName")
     };
+   
     @ViewChild('searchText') searchText: ElementRef;
     @ViewChild('myTable') myTable;
+    selectedTeams1: any;
     constructor(private SettingService: SettingService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private TeamService: TeamService, private router: Router, private route: ActivatedRoute, private sharedDataService: SharedDataService, public snackBar: MdSnackBar) {
         //this.fetch((data) => { this.rows = data; });
         this.page.pageNumber = 0;
@@ -102,7 +104,7 @@ export class TeamComponent {
                 "valueFilters": []
             }
         };
-        
+
         if (this.addLocFilter) {
             if (this.addLocFilter) {
                 if (this.locFilter.value != 'All Club') {
@@ -134,6 +136,17 @@ export class TeamComponent {
                 width: 30
             },
             {
+                label: 'Number of Athletes',
+                key: 'athleteCount',
+                width: 100,
+                dynamicClass:'text-center'
+            },
+            {
+                label: 'Season Date',
+                key: 'dateRange',
+                width: 150
+            },
+            {
                 key: 'deleteAction',
                 width: 30
             },
@@ -141,7 +154,7 @@ export class TeamComponent {
         this.route.params.subscribe(params =>
             this.param = params);
         let selectedSeasonId = localStorage.getItem('selectedSeasonId')
-        if(selectedSeasonId && selectedSeasonId != 'All Season'){
+        if (selectedSeasonId && selectedSeasonId != 'All Season') {
             this.filterQuery.filters.valueFilters = [{
                 'key': 'season',
                 'value': selectedSeasonId
@@ -154,10 +167,10 @@ export class TeamComponent {
         this.getInitialData(this.filterQuery);
     }
 
-    changeSeason(seasonIdVal){
+    changeSeason(seasonIdVal) {
 
-        localStorage.setItem('selectedSeasonId',seasonIdVal)
-        if(seasonIdVal != 'All Season'){
+        localStorage.setItem('selectedSeasonId', seasonIdVal)
+        if (seasonIdVal != 'All Season') {
             this.seasonId = seasonIdVal
             this.filterQuery.filters.valueFilters = [{
                 'key': 'season',
@@ -176,25 +189,26 @@ export class TeamComponent {
         this.loading = true;
         const filters = {
             "pagination": {
-              "page": 0,
-              "index": 0,
-              "limit": 0
+                "page": 0,
+                "index": 0,
+                "limit": 0
             },
             "filters": {
-              "type": "VALUE",
-              "valueFilters": []
+                "type": "VALUE",
+                "valueFilters": []
             },
             "sort": [
-              "+startDate"
+                "+startDate"
             ]
-          }
+        }
         this.SettingService.getSeasonDatesList(filters).subscribe(res => {
+            this.loading = false;
             if (res && res['result'] && res['result']['data']) {
                 this.seasonData = res['result']['data'];
                 let selectedSeasonId = localStorage.getItem('selectedSeasonId')
                 this.currentSeason = this.seasonData.filter(val => val.isActive == true)
                 let lcoalSeasonValue = localStorage.getItem('selectedSeasonId')
-                if(!lcoalSeasonValue && this.currentSeason[0].isActive){
+                if (!lcoalSeasonValue && this.currentSeason[0].isActive) {
                     this.seasonId = this.currentSeason[0]._id
                     this.seasonName = this.currentSeason[0]._id
                     this.filterQuery.filters.valueFilters = [{
@@ -202,7 +216,7 @@ export class TeamComponent {
                         'value': this.currentSeason[0]._id
                     }]
                 }
-                else if(selectedSeasonId != 'All Season'){
+                else if (selectedSeasonId != 'All Season') {
                     this.seasonId = selectedSeasonId
                     this.seasonName = selectedSeasonId
                     this.filterQuery.filters.valueFilters = [{
@@ -213,7 +227,7 @@ export class TeamComponent {
                     this.seasonId = 'All Season';
                     this.seasonName = 'All Season';
                 }
-                localStorage.setItem('selectedSeasonId',this.seasonId)
+                localStorage.setItem('selectedSeasonId', this.seasonId)
             }
             this.getInitialData(this.filterQuery);
         }, err => {
@@ -247,6 +261,12 @@ export class TeamComponent {
 
                     this.rows = [];
                     for (let obj of data.result.data) {
+                        let teamSeason = this.seasonData.filter((season)  => {
+                            return season._id === obj.season
+                        })[0]
+                        obj['startDate'] = teamSeason.startDate
+                        obj['endDate'] = teamSeason.endDate
+                        obj['athleteCount'] = obj.athlets.length
                         obj['setindex'] = i;
                         this.rows.push(obj);
                         i++;
@@ -258,10 +278,10 @@ export class TeamComponent {
                         this.myTable.onFooterPage({ page: 1 })
                     }, 2000);
                 }
-                else if(isEmpty(data.result.data)){
+                else if (isEmpty(data.result.data)) {
                     this.rows = [];
                     console.log("dfd");
-                    
+
                 }
             },
             err => {
@@ -285,6 +305,7 @@ export class TeamComponent {
     }
 
     configureClipboard(selectedTeams) {
+        this.selectedTeams1 = selectedTeams
         var clipboard = new ClipboardJS('.btn-copy-email', {
             text: (trigger) => {
                 var users = []

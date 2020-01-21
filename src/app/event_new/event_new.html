@@ -557,7 +557,7 @@
         (emitfun)="addNewLocation($event, res)"> </new_location_c>
     <addAthlete [selectedAthletes]="eventData.athletes" [selectedLocation]="locationIds"
         (emitfun)="addNewAthlete($event,res)"></addAthlete>
-    <addCoach (emitfun)="addNewCoach($event,res)" [selectedLocation]="locationIds"></addCoach>
+    <addCoach [selectedCoaches]="eventData.staffs" (emitfun)="addNewCoach($event,res)" [selectedLocation]="locationIds"></addCoach>
     <eventCancel [activeDates]="futureActiveDates" [cancelledActiveDates]="eventData.cancelledActiveDates"
         [eventDate]="eventDate" (emitfun)="cancelEvent($event,res)">
     </eventCancel>

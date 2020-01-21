@@ -116,7 +116,7 @@
                                 <div class="media-left">
                                     <img *ngIf="!data.createdBy.profilePicId"
                                         class="media-object width66px height66px brdr-rds-50"
-                                        src="http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png">
+                                        src="/src/assets/images/avatar.png">
                                     <img *ngIf="data.createdBy.profilePicId"
                                         class="media-object width66px height66px brdr-rds-50"
                                         src="getImageUrl(data.createdBy.profilePicId)">
@@ -129,14 +129,11 @@
                         </div>
                     </div>
                 </div> -->
-                <div class="col-md-12 text-center">
-                    <span class="text-danger"
-                        *ngIf="errorMap.get('addDataAlert')!=null">{{errorMap.get('addDataAlert')}}</span>
-                </div>
+
                 <div class="col-md-12 plr0">
                     <div class="col-md-12 text-center">
-                            <span class="text-danger"
-                                *ngIf="errorMap.get('addDataAlert')!=null">{{errorMap.get('addDataAlert')}}</span>
+                        <span class="text-danger"
+                            *ngIf="errorMap.get('addDataAlert')!=null">{{errorMap.get('addDataAlert')}}</span>
                     </div>
                     <div class="col-md-6">
                         <div class="row mt20 mb20 brdr-right-ccc-1">
@@ -146,17 +143,17 @@
                                     <label class="mb15">Summary</label>
                                     <textarea class="form-control height-75 ptrauto"
                                         [(ngModel)]="data.allergySummary"></textarea>
-                                        <span class="text-danger"
+                                    <span class="text-danger"
                                         *ngIf="errorMap.get('allergySummaryError')!=null">{{errorMap.get('allergySummaryError')}}</span>
                                 </div>
                             </div>
                             <div class="col-md-12">
                                 <div class="col-md-12 plr0 pt10">
                                     <label class="mb15">Description</label>
-                                    
+
                                     <textarea class="form-control height-200 ptrauto"
                                         [(ngModel)]="data.allergyDescription"></textarea>
-                                        <span class="text-danger"
+                                    <span class="text-danger"
                                         *ngIf="errorMap.get('allergyDescError')!=null">{{errorMap.get('allergyDescError')}}</span>
                                 </div>
                             </div>
@@ -175,7 +172,7 @@
                                                 style='z-index: 2' (click)="removeImage(image)"
                                                 *ngIf="!image.isDeleted"></span>
                                             <img [src]="getImageUrl(image.id)" *ngIf="!image.isDeleted"
-                                                onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'"
+                                                onError="this.src='../../assets/images/avatar.png'"
                                                 class="profilePicture" (click)='openImageViewer(i)'>
                                         </div>
                                         <div class="dis-inline-blk pos-rel mar10">
@@ -214,17 +211,17 @@
                                     <label class="mb15">Summary</label>
                                     <textarea class="form-control height-75 ptrauto"
                                         [(ngModel)]="data.injurySummary"></textarea>
-                                        <span class="text-danger"
+                                    <span class="text-danger"
                                         *ngIf="errorMap.get('injurySummaryError')!=null">{{errorMap.get('injurySummaryError')}}</span>
                                 </div>
                             </div>
                             <div class="col-md-12">
                                 <div class="col-md-12 plr0 pt10">
                                     <label class="mb15">Description</label>
-                                   
+
                                     <textarea class="form-control height-200 ptrauto"
                                         [(ngModel)]="data.injuryDescription"></textarea>
-                                        <span class="text-danger"
+                                    <span class="text-danger"
                                         *ngIf="errorMap.get('injuryDescError')!=null">{{errorMap.get('injuryDescError')}}</span>
                                 </div>
                             </div>
@@ -238,7 +235,7 @@
                             <div class="col-md-12 plr0">
                                 <p>
                                     <img [src]="getImageUrl(image)" *ngFor="let image of data.pics"
-                                        onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'"
+                                        onError="this.src='/src/assets/images/avatar.png'"
                                         class="profilePicture mar10">
 
                                 </p>

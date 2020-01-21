@@ -6,7 +6,6 @@
         <div class="pos-fixed height-100p top0 bg-fff brdr-black-1 rightNavSlider" [hidden]="visibility != 'visible'"
             [@visibilityChanged]="visibility">
             <div class="col-md-12">
-
                 <div *ngIf="!showLoader">
 
                     <div *ngIf="uploadingDoc" style="margin-top: 100%;">
@@ -44,7 +43,7 @@
                                                 <input type="text" [(ngModel)]="floor.name" class="form-control"
                                                     (blur)="checklength($event,floor)">
                                                 <span class="text-danger" *ngIf="floor.error">{{floor.error}}</span>
-                                                
+
 
                                             </div>
                                             <div class="col-md-1 pt5 mar-left-22px">
@@ -57,14 +56,14 @@
 
                                         </div>
                                         <span class="text-danger"
-                                        *ngIf="errorMap.get('floorName')!=null">{{errorMap.get('floorName')}}</span>
+                                            *ngIf="errorMap.get('floorName')!=null">{{errorMap.get('floorName')}}</span>
 
 
                                     </div>
 
                                 </div>
                                 <div class="col-md-12">
-                                    <p class="font-14 clr-primary  cursorPt" (click)="newFloor()">+ New Floor</p>
+                                    <p class="font-14 clr-primary  cursorPt newFloorWidth" (click)="newFloor()">+ New Floor</p>
                                 </div>
                             </div>
                         </div>
@@ -74,14 +73,15 @@
                                     <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25 "
                                         (click)="cancelfun(); closeRightNav()">Cancel</button>
                                 </li>
-                               <!-- hari    [ngClass]="updateLocationNotify() ? 'unblur':'blur'" [disabled]="updateLocationNotify()" -->
-                                <li *ngIf = "!location_datas.id">
+                                <!-- hari    [ngClass]="updateLocationNotify() ? 'unblur':'blur'" [disabled]="updateLocationNotify()" -->
+                                <li *ngIf="!location_datas.id">
                                     <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15 "
-                                    (click)="savefun()">Save</button>
+                                        (click)="savefun()">Save</button>
                                 </li>
-                                <li *ngIf = "location_datas.id">
+                                <li *ngIf="location_datas.id">
                                     <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15 "
-                                    (click)="savefun()" [ngClass]="updateLocationNotify() ? 'unblur':'blur'" [disabled]="!updateLocationNotify()">UpDate</button>
+                                        (click)="savefun()" [ngClass]="updateLocationNotify() ? 'unblur':'blur'"
+                                        [disabled]="!updateLocationNotify()">Update</button>
                                 </li>
                                 <li *ngIf="location_datas.id">
 
@@ -101,18 +101,17 @@
                         <div class="col-md-12" *ngIf="!isNewDoc && !uploadingDoc">
                             <div class="row">
                                 <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
-                                    <span class="lineH-2">Document <span *ngIf="document_datas.id" ></span></span>
+                                    <span class="lineH-2">Document <span *ngIf="document_datas.id"></span></span>
                                 </div>
                                 <div class="col-md-12 ptb35">
                                     <div class="row">
                                         <div class="col-md-12">
                                             <div class="form-group">
                                                 <label>Name</label>
-                                                <input type="text" class="form-control" 
-                                                    [(ngModel)]="document_datas.fileName"  >
-                                                    <p class="text-danger dis-block pl15 pt10"
-                                            *ngIf="document_datas.error">
-                                            {{document_datas.error}}</p>
+                                                <input type="text" class="form-control"
+                                                    [(ngModel)]="document_datas.fileName">
+                                                <p class="text-danger dis-block pl15 pt10" *ngIf="document_datas.error">
+                                                    {{document_datas.error}}</p>
                                             </div>
                                         </div>
                                     </div>
@@ -176,9 +175,10 @@
                                             (click)="savefun()">Upload</button>
                                     </li>
                                     <!-- hari -->
-                                    <li *ngIf="document_datas.id" > 
+                                    <li *ngIf="document_datas.id">
                                         <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
-                                        [ngClass]="updateDocumentNotify() ? 'unblur':'blur'"   [disabled]="updateDocumentNotify" (click)="savefun()">Update</button>
+                                            [ngClass]="updateDocumentNotify() ? 'unblur':'blur'"
+                                            [disabled]="updateDocumentNotify" (click)="savefun()">Update</button>
                                     </li>
                                 </ul>
                             </div>
@@ -196,10 +196,10 @@
                                         <div class="col-md-12">
                                             <div class="form-group">
                                                 <label>Name</label>
-                                                <input type="text" class="form-control" [(ngModel)]="music_datas.fileName" >
-                                                <p class="text-danger dis-block pl15 pt10"
-                                            *ngIf="music_datas.error">
-                                            {{music_datas.error}}</p>
+                                                <input type="text" class="form-control"
+                                                    [(ngModel)]="music_datas.fileName">
+                                                <p class="text-danger dis-block pl15 pt10" *ngIf="music_datas.error">
+                                                    {{music_datas.error}}</p>
                                             </div>
                                         </div>
                                     </div>
@@ -276,7 +276,8 @@
                                     </li>
                                     <li *ngIf="music_datas.id">
                                         <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
-                                            (click)="savefun()"  [ngClass]="updateMusicNotify() ? 'unblur':'blur'" [disabled]="updateMusicNotify()">Update</button>
+                                            (click)="savefun()" [ngClass]="updateMusicNotify() ? 'unblur':'blur'"
+                                            [disabled]="updateMusicNotify()">Update</button>
                                     </li>
                                 </ul>
                             </div>
@@ -324,7 +325,8 @@
                                 </li>
                                 <li>
                                     <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
-                                        (click)="savefun() "  [ngClass]="updateLinkNotify() ? 'unblur':'blur'"  [disabled]="updateLinkNotify()">Save</button>
+                                        (click)="savefun() " [ngClass]="updateLinkNotify() ? 'unblur':'blur'"
+                                        [disabled]="updateLinkNotify()">Save</button>
                                 </li>
                             </ul>
                         </div>
@@ -336,7 +338,7 @@
                                     *ngIf="category_datas.id"></span></span>
                         </div>
                         <div class="col-md-12 ptb15 brdr-btm-black-1">
-                            <div class="row ">
+                            <div class="row">
                                 <div class="col-md-12 ">
                                     <div class="form-group">
                                         <label>Name</label>
@@ -363,7 +365,8 @@
                                                 <input type="text" [(ngModel)]="subClasses.name" class="form-control">
                                                 <!-- <span class="text-danger"
                                                     *ngIf="errorMap.get('subcategory')!=null">{{errorMap.get('subcategory')}}</span> -->
-                                                    <span class="text-danger" *ngIf="subClasses.error">{{subClasses.error}}</span>
+                                                <span class="text-danger"
+                                                    *ngIf="subClasses.error">{{subClasses.error}}</span>
                                             </div>
 
                                             <div class="col-md-1 pt5 mar-left-22px">
@@ -372,10 +375,10 @@
                                                         class="miconcloseX deleteIcon brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"></i>
                                                 </span>
                                             </div>
-                                    </div>
-                                    <span class="text-danger"
-                                    *ngIf="errorMap.get('subcategory')!=null">{{errorMap.get('subcategory')}}</span>
-                                    <!-- <span class="text-danger"
+                                        </div>
+                                        <span class="text-danger"
+                                            *ngIf="errorMap.get('subcategory')!=null">{{errorMap.get('subcategory')}}</span>
+                                        <!-- <span class="text-danger"
                                     *ngIf="errorMap.get('subcategory')!=null">{{errorMap.get('subcategory')}}</span> -->
                                     </div>
                                 </div>
@@ -391,7 +394,7 @@
                                 <!--</span>-->
                                 <!--</div>-->
 
-                                
+
                             </div>
                             <!--<div class="row">-->
                             <!--<div class="col-md-6" *ngIf="!isNewDoc">-->
@@ -417,14 +420,15 @@
                                         (click)="cancelfun(); closeRightNav()">Cancel</button>
                                 </li>
                                 <!-- hari changes-->
-                               
-                                <li  *ngIf="isNewDoc">
+
+                                <li *ngIf="isNewDoc">
                                     <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
-                                        (click)="savefun()" >Save</button>
+                                        (click)="savefun()">Save</button>
                                 </li>
-                                <li  *ngIf="!isNewDoc">
+                                <li *ngIf="!isNewDoc">
                                     <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
-                                        (click)="savefun()"  [ngClass]="updateEventNotify() ? 'unblur':'blur'"  [disabled]="!updateEventNotify()">Save</button>
+                                        (click)="savefun()" [ngClass]="updateEventNotify() ? 'unblur':'blur'"
+                                        [disabled]="!updateEventNotify()">Save</button>
                                 </li>
                             </ul>
                         </div>
@@ -432,7 +436,8 @@
 
                     <div class="row  custom-height bg-fff" *ngIf="selectedTabIndx == 8 && !uploadingDoc">
                         <div class="col-md-12 bg-header-detail brdr-btm-black-1 ptb15">
-                            <span class="lineH-2"><span *ngIf="isNewDoc">New</span><span *ngIf="!isNewDoc">Update</span><span></span> Season Dates<span
+                            <span class="lineH-2"><span *ngIf="isNewDoc">New</span><span
+                                    *ngIf="!isNewDoc">Update</span><span></span> Season Dates<span
                                     *ngIf="seasonData.id"></span></span>
                         </div>
                         <div class="col-md-12 ptb15 brdr-btm-black-1">
@@ -445,7 +450,7 @@
 
                                         <div class="row pb5">
                                             <div class="col-md-11">
-                                                <material-datepicker [dateFormat]="dateFormat" 
+                                                <material-datepicker [dateFormat]="dateFormat"
                                                     (onSelect)="onSeasStartDtSel()" [rangeStart]='seasonValid.startDate'
                                                     [rangeEnd]='rangeEnd' [(date)]="seasonData.startDate"
                                                     [accentColor]="'#9999ff'" [placeholder]="''">
@@ -467,7 +472,7 @@
                                     <div class="form-group datepicker-component-levReq">
                                         <div class="row pb5">
                                             <div class="col-md-11">
-                                                <material-datepicker [dateFormat]="dateFormat" 
+                                                <material-datepicker [dateFormat]="dateFormat"
                                                     [rangeStart]='seasonValid.startDate' [(date)]="seasonData.endDate"
                                                     [accentColor]="'#9999ff'" [placeholder]="''">
                                                 </material-datepicker>
@@ -489,8 +494,7 @@
                                     <div class="form-group datepicker-component-levReq">
                                         <div class="row pb5">
                                             <div class="col-md-11">
-                                                <material-datepicker [dateFormat]="dateFormat" 
-                                                    
+                                                <material-datepicker [dateFormat]="dateFormat"
                                                     [(date)]="seasonData.regStartDate" [accentColor]="'#9999ff'"
                                                     [placeholder]="''">
                                                 </material-datepicker>
@@ -513,11 +517,12 @@
                                 </li>
                                 <li *ngIf="!seasonData.id">
                                     <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
-                                      (click)="savefun()">Save</button>
+                                        (click)="savefun()">Save</button>
                                 </li>
                                 <li *ngIf="seasonData.id">
                                     <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
-                                    [ngClass]="updateSeasonNotify() ? 'unblur':'blur'" [disabled]="!updateSeasonNotify()"   (click)="savefun()">Update</button>
+                                        [ngClass]="updateSeasonNotify() ? 'unblur':'blur'"
+                                        [disabled]="!updateSeasonNotify()" (click)="savefun()">Update</button>
                                 </li>
                                 <!-- <li *ngIf="seasonData.id">
                                     <confirmDelete
@@ -539,12 +544,12 @@
                 <div class="loaderImage"><img src="../../assets/images/star.png" /></div>
             </div>
         </div>
-        
+
         <div class="row mlr0" *ngIf="!showLoader">
             <div class="col-md-12 greetin-row ptb15">
                 Settings
             </div>
-            
+
             <div class="col-md-12 tab-container setTopBrdrRadius plr0 brdr-rds-10 brdr-black-1">
                 <!--Season -->
                 <md-tab-group (selectChange)="onChangeTab()" [(selectedIndex)]="actualIndex">
@@ -600,18 +605,19 @@
                                 <input type="text" class="form-control search-width" [placeholder]="placeholder[selectedTabIndx]" >
                                 <button class="exportBtn">Search</button>
                             </div> -->
-                            <div class="form-inline form-group">
+                            <div class="form-inline form-group" *ngIf="selectedTabIndx != 8">
                                 <md-icon role="img" class="material-icons mat-icon" aria-label="search">search</md-icon>
                                 <input type="text" class="form-control search-width" (keyup)="updateFilter($event)"
                                     placeholder="Type to Search">
                                 <!-- <button class="exportBtn">Search</button> -->
                             </div>
                         </div>
-                        <div class="col-xs-7 mt15">
+                        <div class="col-xs-7 mt15 mb15">
                             <div class="row mlr0" align="right">
                                 <confirmDelete (emitFun)="deleteAll($event, row)" [arrIndex]="0+0">
-                                    <button class="exportBtn" 
-                                        *ngIf="selectedTabIndx != 0 && selectedTabIndx != 1  && selectedTabIndx != 8">Delete All</button>
+                                    <button class="exportBtn"
+                                        *ngIf="selectedTabIndx != 0 && selectedTabIndx != 1  && selectedTabIndx != 8">Delete
+                                        All</button>
                                     <!--|| selectedTabIndx == 0 -->
                                 </confirmDelete>
                                 <!--<button class="exportBtn" *ngIf="selectedTabIndx == 4">DELETE ALL</button> &lt;!&ndash;(click)="toShowRightContainer('new')"&ndash;&gt;-->
@@ -627,10 +633,10 @@
                                     (click)="toShowRightContainer('new')">New Event Type</button>
                                 <button class="exportBtn" *ngIf="selectedTabIndx == 8"
                                     (click)="toShowRightContainer('new')">New Season Date</button>
-                                    <span *ngIf="selectedTabIndx == 8"
+                                <span *ngIf="selectedTabIndx == 8"
                                     mdTooltip="Create your Season start & end dates here & set the date that your Registration for each Season Opens.
                                     Once people have registered, they have access to the App from the start date of the Season."
-                                    [mdTooltipPosition]="'above'">
+                                    [mdTooltipPosition]="'below'">
                                     <i class="fa fa-info-circle blink"></i>
                                 </span>
                             </div>
@@ -725,9 +731,9 @@
                                     <span
                                         *ngIf="list.key != 'id' &&  list.key !='_id' && list.key!='createdAt' && list.key != 'isActive'">{{row[list.key]}}</span>
                                     <!-- <span *ngIf="list.key != 'yourLink' && selectedTabIndx == '4'">{{row[list.key]}}</span> -->
-                                   <!--add toolTipText-->
+                                    <!--add toolTipText-->
                                     <span *ngIf="list.key == 'id' || list.key =='_id'"
-                                        class="link-click {{row[list.key]}}"   mdTooltip="{{row.name}}"
+                                        class="link-click {{row[list.key]}}" mdTooltip="{{row.name}}"
                                         [mdTooltipPosition]="'above'"
                                         (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row[list.key])">{{row.name}}</span>
                                     <span
@@ -774,10 +780,11 @@
                                 </div>
                                 <div *ngIf="selectedTabIndx == '3' || selectedTabIndx == '5'">
                                     <span
-                                        *ngIf="list.key != 'id' &&  list.key !='_id' && list.key != 'createdAt'" >{{row[list.key]}}</span>
+                                        *ngIf="list.key != 'id' &&  list.key !='_id' && list.key != 'createdAt'">{{row[list.key]}}</span>
                                     <span *ngIf="list.key == 'id' || list.key =='_id'"
                                         class="link-click {{row[list.key]}}"
-                                        (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row[list.key])"    mdTooltip="{{row.fileName}}"
+                                        (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row[list.key])"
+                                        mdTooltip="{{row.fileName}}"
                                         [mdTooltipPosition]="'above'">{{row.fileName}}</span>
                                     <span
                                         *ngIf="list.key == 'createdAt' ">{{row.createdAt|date: 'dd/MM/yyyy, hh:mm a'}}</span>
@@ -786,14 +793,15 @@
                                 <div *ngIf="selectedTabIndx == '4' ||  selectedTabIndx == '8'">
                                     <span
                                         *ngIf="list.key != 'id' && list.key != 'isActive' && list.key !='_id' && list.type !='date'">{{row[list.key]}}</span>
-                                    <span *ngIf="list.type =='date'"class="link-click {{row[list.key]}}"
-                                    (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row[list.key])">{{row[list.key]|date:'dd/MM/yyyy'}}</span>
+                                    <span *ngIf="list.type =='date'" class="link-click {{row[list.key]}}"
+                                        (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row[list.key])">{{row[list.key]|date:'dd/MM/yyyy'}}</span>
                                     <div class="activInactivStatus" *ngIf="list?.key == 'isActive'"
                                         [mdTooltipPosition]="'above'"
                                         [mdTooltip]="row?.isActive ? 'Active': 'Inactive'">
                                         <img src="../../assets/cheerTribeImages/statusActive.png" *ngIf="row?.isActive">
                                         <img src="../../assets/cheerTribeImages/inactive1.png" *ngIf="!row?.isActive">
-                                    </div> <span *ngIf="list.type !='date' && list.key != 'isActive' && (list.key == 'id' || list.key =='_id')"
+                                    </div> <span
+                                        *ngIf="list.type !='date' && list.key != 'isActive' && (list.key == 'id' || list.key =='_id')"
                                         class="link-click {{row[list.key]}}"
                                         (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row[list.key])">{{row.title}}</span>
                                 </div>
@@ -864,8 +872,8 @@
                     *ngIf="selectedTabIndx == 3 || selectedTabIndx == 4 || selectedTabIndx == 5">
                     <ngx-datatable #myTable class="material" [rows]="rows" [columnMode]="'force'" [headerHeight]="50"
                         [footerHeight]="50" [externalPaging]="false" [rowHeight]="'auto'" [limit]="10"
-                        [selected]="selected" [selectionType]="false" [offset]="currentPage"
-                        (select)='onSelect($event)' (page)="onChange($event)" [count]="totalCount">
+                        [selected]="selected" [selectionType]="false" [offset]="currentPage" (select)='onSelect($event)'
+                        (page)="onChange($event)" [count]="totalCount">
 
                         <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 200"
                             [ngClass]="list.deleteAction? float-right : false" *ngFor="let list of columnList"
@@ -896,7 +904,8 @@
                                     <!-- <span *ngIf="list.key != 'yourLink' && selectedTabIndx == '4'">{{row[list.key]}}</span> -->
                                     <span *ngIf="list.key == 'id' || list.key =='_id'"
                                         class="link-click {{row[list.key]}}"
-                                        (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row[list.key])"    mdTooltip="{{row.fileName}}"
+                                        (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row[list.key])"
+                                        mdTooltip="{{row.fileName}}"
                                         [mdTooltipPosition]="'above'">{{row.fileName}}</span>
                                     <span
                                         *ngIf="list.key == 'createdAt' ">{{row.createdAt|date: 'dd/MM/yyyy,hh:mm a'}}</span>
@@ -993,9 +1002,10 @@
                         <!-- <span class="lineH-2">Club Info </span> -->
                         <span class="pull-right">
                             <!--<button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25 " (click)="cancelfun()">Cancel</button>-->
-                            
+
                             <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
-                            [ngClass]="updateClubInfoNotify() ? 'unblur':'blur'" [disabled]="!updateClubInfoNotify()"  (click)="updateClubInfo()">Update</button>
+                                [ngClass]="updateClubInfoNotify() ? 'unblur':'blur'"
+                                [disabled]="!updateClubInfoNotify()" (click)="updateClubInfo()">Update</button>
                         </span>
                     </div>
 

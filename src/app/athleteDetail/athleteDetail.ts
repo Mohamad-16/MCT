@@ -315,7 +315,8 @@ export class AthleteDetailComponent {
                     // },
                     {
                         label: 'Event Name',
-                        key: 'tittle'
+                        key: 'tittle',
+                        width: 200
                     },
                     {
                         label: 'From',
@@ -533,6 +534,7 @@ export class AthleteDetailComponent {
                 this.getAtheleteDetail(res.result.data[0]);
             }
         }, err => {
+          
             this.listLoader = false
             this.ErrorshowService.showRespMesg(JSON.parse(err._body))
         })
@@ -572,6 +574,8 @@ export class AthleteDetailComponent {
                 this.getAtheleteDetail(returnedTarget);
             }
         }, err => {
+            
+                
             this.listLoader = false
             this.ErrorshowService.showRespMesg(JSON.parse(err._body))
         })
@@ -606,6 +610,8 @@ export class AthleteDetailComponent {
                 this.setupUIForScopeChangeRequest()
             }
         }, err => {
+            
+               
             this.listLoader = false
             this.ErrorshowService.showRespMesg(JSON.parse(err._body))
         })
@@ -636,6 +642,7 @@ export class AthleteDetailComponent {
             "isAlsoACoach": athleteDetail.scopes.includes("COACH"),
             "gender": athleteDetail.gender,
             "isRegisterd": athleteDetail.isRegisterd,
+            "isRejected":athleteDetail.isRejected,
             "profilePicId": athleteDetail.profilePicId,
             "signatureId": athleteDetail.signatureId,
             "userStatus": "active",
@@ -664,6 +671,7 @@ export class AthleteDetailComponent {
             "invoice": !_.isUndefined(athleteDetail.invoice) ? athleteDetail.invoice : false,
             "isActive": athleteDetail.isActive
         };
+         console.log("---+--+--", this.athleteDetail.isRejected);
         this.atheleteSeason = athleteDetail.currentSeason;
         console.log("athleteDetail.season", athleteDetail.currentSeason);
 
@@ -1012,6 +1020,7 @@ export class AthleteDetailComponent {
                         }
                     },
                     error => {
+                        
                         resolve()
                     }
                 )
@@ -1133,6 +1142,7 @@ export class AthleteDetailComponent {
                         });
                         resolve(absentDates)
                     }, err => {
+                
                         resolve([])
                     }
                 )
@@ -1453,6 +1463,7 @@ export class AthleteDetailComponent {
                 }
             },
             err => {
+             
                 this.listLoader = false;
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body));
             });
@@ -1515,6 +1526,7 @@ export class AthleteDetailComponent {
 
             },
             err => {
+                 
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body));
             });
 
@@ -1585,6 +1597,7 @@ export class AthleteDetailComponent {
                 this.currentUserTeams = res.result.data
             },
             err => {
+                 
                 console.log('Error Getting Teams', err);
             });
     }
@@ -1665,8 +1678,12 @@ export class AthleteDetailComponent {
             this.showErrorMessage("Please enter last name")
             return false
         }
-        else if(!this.athleteDetail.contact.trim() || this.athleteDetail.contact.trim() ==""){
+        else if(!this.athleteDetail.contact.trim() || this.athleteDetail.contact.trim() =="" ){
             this.showErrorMessage("Please enter contact")
+            return false
+        }
+        else if(!phoneNumberRegex.test(this.athleteDetail.contact)){
+            this.showErrorMessage('Please enter valid contact');
             return false
         }
         else if(!namePattern.test(this.athleteDetail.firstName)){
@@ -1686,8 +1703,9 @@ export class AthleteDetailComponent {
             return false
         }
         else if(this.athleteDetail.addressLine2=="" || !this.athleteDetail.addressLine2.trim() || this.athleteDetail.addressLine2.trim() ==""){
-            this.showErrorMessage('Please fill address line 2');
-            return false
+            // this.showErrorMessage('Please fill address line 2');
+            // return false
+            delete this.athleteDetail.addressLine2;
         }
         else if(!this.athleteDetail.subUrbn.trim() || this.athleteDetail.subUrbn.trim() ==""){
             this.showErrorMessage('Please fill suburb');
@@ -1754,6 +1772,9 @@ export class AthleteDetailComponent {
             payment: this.athleteDetail.payment,
             invoice: this.athleteDetail.invoice,
         };
+        if(_.isEmpty(this.athleteDetail.addressLine2)){
+            delete basicData.address.addressLine2;
+        }
         console.log('basicData', basicData);
 
         removeNull(basicData);
@@ -1768,6 +1789,7 @@ export class AthleteDetailComponent {
                     this.listLoader = false
                     resolve()
                 }, err => {
+                    
                     this.ErrorshowService.showRespMesg(JSON.parse(err._body))
                     this.listLoader = false
                     this.getInitialData()
@@ -1814,7 +1836,7 @@ export class AthleteDetailComponent {
                 setTimeout(() => {
                     this.getAthletData(this.param.athleteId, false)
                 }, 1000)
-            }, err => {
+            }, err => { 
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body))
             }
         )
@@ -1978,6 +2000,7 @@ export class AthleteDetailComponent {
                         resolve();
                         console.log("Athletes Updated");
                     }, error => {
+            
                         resolve(JSON.parse(error._body));
                         this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                     }
@@ -2054,6 +2077,7 @@ export class AthleteDetailComponent {
                         .subscribe(res => {
                             resolve(true)
                         }, err => {
+                            
                             let errorBody = JSON.parse(err._body);
                             this.ErrorshowService.showRespMesg(errorBody);
                             this.listLoader = false;
@@ -2083,6 +2107,7 @@ export class AthleteDetailComponent {
                         .subscribe(res => {
                             resolve(true)
                         }, err => {
+                            
                             let errorBody = JSON.parse(err._body);
                             this.ErrorshowService.showRespMesg(errorBody);
                             this.listLoader = false;
@@ -2156,6 +2181,7 @@ export class AthleteDetailComponent {
                     resolve();
                     console.log("Athlete added to team");
                 }, err => {
+                    
                     resolve(JSON.parse(err._body));
                     var errorBody = JSON.parse(err._body);
                     var errorMessage = (errorBody.error && errorBody.error.message) ? errorBody.error.message : errorBody.statusMessage;
@@ -2182,6 +2208,7 @@ export class AthleteDetailComponent {
                     resolve();
                     console.log("Athlete removed to team");
                 }, err => {
+                   
                     resolve(JSON.parse(err._body));
                     //this.ErrorshowService.showRespMesg(JSON.parse(err._body));
                 })
@@ -2272,6 +2299,7 @@ export class AthleteDetailComponent {
                 }
             },
             err => {
+                
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body));
             },
         );

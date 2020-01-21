@@ -6,13 +6,15 @@
             </div>
             <div class="col-md-6 greetin-row mlr0 ptb15 txt-right" [hidden]="showSeasonFilter">
                 <span class="season-lable">Season</span>
-            <select [(ngModel)]="seasonName" class="form-control-duplicate-season width220px form-control-duplicate-season"
-            (change)="changeSeason($event.target.value)" mdTooltip="Filter your season"
-            [mdTooltipPosition]="'below'">
-            <option [selected]="seasonId == 'All Season'">All Season</option>
-            <option *ngFor="let season of seasonData" [selected]="seasonId == season._id" [value]="season._id">{{season.startDate| date: 'dd MMM y'}} - {{ season.endDate| date: 'dd MMM y'}}</option>
-            </select>
-        </div>
+                <select [(ngModel)]="seasonName"
+                    class="form-control-duplicate-season width220px form-control-duplicate-season"
+                    (change)="changeSeason($event.target.value)" mdTooltip="Filter your season"
+                    [mdTooltipPosition]="'below'">
+                    <option [selected]="seasonId == 'All Season'">All Season</option>
+                    <option *ngFor="let season of seasonData" [selected]="seasonId == season._id" [value]="season._id">
+                        {{season.startDate| date: 'dd MMM y'}} - {{ season.endDate| date: 'dd MMM y'}}</option>
+                </select>
+            </div>
         </div>
         <div class="row mlr0 tab-container setTopBrdrRadius ">
             <md-tab-group (selectChange)="onChangeTab()" [(selectedIndex)]="selectedTabIndx">
@@ -78,13 +80,14 @@
                     <div class="row">
                         <div class="col-xs-2 mt15" *ngIf="selectedTabIndx == 6">
                             <div class="row mlr0">
-                                <button class="exportBtn" [routerLink]="['/newInjuryReport', 'athelete']">+ New Injury
+                                <button class="exportBtn plr15" [routerLink]="['/newInjuryReport', 'athelete']">+ New
+                                    Injury
                                     Report</button>
                             </div>
                         </div>
                         <div class="col-xs-3 mt15" *ngIf="selectedTabIndx == 8">
                             <div class="row mlr0">
-                                <button class="exportBtn" [routerLink]="['/newAllergyReport', 'athelete']">+
+                                <button class="exportBtn plr15" [routerLink]="['/newAllergyReport', 'athelete']">+
                                     Allergy / Condition / Past Injuries</button>
                             </div>
                         </div>
@@ -171,14 +174,16 @@
                 <div class="loaderImage"><img src="../../assets/images/star.png" /></div>
             </div>
         </div>
+        <!-- [columnMode]="'flex'" -->
         <div class="row mlr0 table-container">
             <ngx-datatable #myTable class="material" [offset]="offset" [columnMode]="'force'" [headerHeight]="50"
                 [footerHeight]="50" [rowHeight]="'auto'" [rows]="rows" [externalPaging]="true" [externalSorting]="true"
                 [count]="totalCount" [limit]="filterQuery.limit" [loadingIndicator]="loading" [selected]="selected"
                 [selectionType]="'checkbox'" (select)='onSelect($event)' (page)='getMoreRecords($event)'
-                (sort)="sortCallback($event)" [sortType]="'single'">
-                <ngx-datatable-column name="{{list.label}}" prop="{{list.prop}}" [width]="list.width ? list.width : 100"
-                    *ngFor="let list of columnList" [resizeable]="false" [sortable]="true"
+                (sort)="sortCallback($event)" [sortType]="'single'" [scrollbarH]="true">
+                <!-- [width]="list.width ? list.width : 100" -->
+                <ngx-datatable-column name="{{list.label}}" prop="{{list.prop}}" *ngFor="let list of columnList"
+                    [resizeable]="false" [sortable]="true" [width]="list.width ? list.width : 150"
                     [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)">
                     <!-- Modified -->
                     <ng-template ngx-datatable-header-template let-value="value" let-allRowsSelected="allRowsSelected"

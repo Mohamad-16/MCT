@@ -3,6 +3,7 @@ import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
 import { MapService } from '../../services/errMapServices/errMapService';
 import { MESSAGES } from "../../services/messages/messages.services";
 import { REGEX } from "../../services/regx.service";
+import * as _ from 'underscore';
 
 @Component({
     selector: "newfamily",
@@ -106,10 +107,15 @@ export class NewFamilyModelDialoueComponet {
                 this.errorMap.put("contactType", MESSAGES.msg["ERR4"]);
             }
 
-            if (this.data.name == '' || typeof this.data.name == 'undefined' || this.data.name == null) {
+            if (_.isEmpty(this.data.name)|| typeof this.data.name == 'undefined' || this.data.name == null) {
                 this.errorMap.put("fname", MESSAGES.msg["ERR5"]);
             }
-
+            else{
+                if (_.isEmpty(this.data.name.trim())) {
+                    this.errorMap.put("fname", MESSAGES.msg["invalidName"]);
+                }
+            }
+            
             if (this.data.phone == '' || typeof this.data.phone == 'undefined' || this.data.phone == null) {
                 this.errorMap.put("number", MESSAGES.msg["ERR6"]);
             }
