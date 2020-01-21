@@ -1651,6 +1651,7 @@ export class Event_newComponent {
                     }
                     this.eventBack(data);
                 }
+               
                 else {
                     this.ErrorshowService.showRespMesg(data);
                 }

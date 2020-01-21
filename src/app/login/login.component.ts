@@ -142,6 +142,7 @@ export class LoginComponent {
                         errorResponse.error.message = "Your club has been deactivated. Please contact Admin for more details"
                     }
                     this.loginLoder = false;
+                    errorResponse.isLoginResponse = true
                     this.ErrorshowService.showRespMesg(errorResponse);
                 },
             );

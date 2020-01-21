@@ -255,9 +255,16 @@ export class StaffComponent {
                 localStorage.setItem('selectedSeasonId', this.seasonId)
             }
         }, err => {
-            this.loading = false;
             let showerror = JSON.parse(err._body);
-            this.ErrorshowService.Showerror(showerror);
+            console.log("season data => showerror,showerror.statuscode",showerror,showerror.statusCode)
+            
+                this.loading = false;
+              
+                this.ErrorshowService.Showerror(showerror);
+    
+          
+            
+           
         });
     }
 
@@ -1022,9 +1029,13 @@ export class StaffComponent {
                 cb(data.result);
             },
             error => {
-                this.listLoader = false;
+               
                 let showerror = JSON.parse(error._body);
-                this.ErrorshowService.Showerror(showerror);
+                // console.log("settings => showerror,showerror.statuscode",showerror,showerror.statusCode)
+                    this.listLoader = false;
+                    this.ErrorshowService.Showerror(showerror);
+                
+                
             }
         )
         // const req = new XMLHttpRequest();

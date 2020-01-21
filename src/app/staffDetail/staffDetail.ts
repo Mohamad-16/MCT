@@ -1556,6 +1556,7 @@ export class StaffDetailComponent {
                     this.ErrorshowService.showRespMesg(data);
                     this.backFun();
                 }
+               
                 else {
                     this.ErrorshowService.showRespMesg(data);
                 }
@@ -1579,6 +1580,7 @@ export class StaffDetailComponent {
                     this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Success", result: response ? "Successfully added the Athlete as Coach" : "Successfully rejected the request" });
                     this.backFun();
                 }
+        
                 else {
                     this.ErrorshowService.showRespMesg(data);
                 }
