@@ -41,6 +41,10 @@ export class ErrorshowService {
 
     //show response messages in  dialog
     showRespMesg(resObj) {
+
+        if (resObj.statusCode == '401' && this.router.url === '/login' && !resObj.isLoginResponse) {
+            return
+        }
         this.dialogRef = this.dialog.open(RespMsgComponent, this.modelConfig)
         this.dialogRef.componentInstance.data = this.formResponse(resObj);
     }
@@ -67,7 +71,7 @@ export class ErrorshowService {
                 resObj["message"] = "Session expired, Please login again"
             }
             else {
-                resObj["message"] = (data.error && data.error.message) ? data.error.message : "Authorization expired, please login again and retry";
+                  resObj["message"] = (data.error && data.error.message) ? data.error.message : "Authorization expired, please login again and retry";
             }
             amplitudeData['eventName'] = "ERROE_RES",
                 amplitudeData['eventProperties'] = data;

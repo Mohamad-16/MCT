@@ -300,6 +300,8 @@ export class AthleteComponent {
                 localStorage.setItem('selectedSeasonId', this.seasonId)
             }
         }, err => {
+           
+            console.log("err++", err)
             this.loading = false;
             let showerror = JSON.parse(err._body);
             this.ErrorshowService.Showerror(showerror);
@@ -561,6 +563,7 @@ export class AthleteComponent {
                         }
                     },
                     error => {
+                       
                         resolve([])
                     }
                 )
@@ -1513,6 +1516,7 @@ export class AthleteComponent {
                 cb(data.result);
             },
             error => {
+               
                 this.listLoader = false;
                 let showerror = JSON.parse(error._body);
                 this.ErrorshowService.Showerror(showerror);
