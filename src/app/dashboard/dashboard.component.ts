@@ -185,7 +185,7 @@ export class DashboardComponent {
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, private atp: AmazingTimePickerService, public CalenderService: CalenderService, public TeamService: TeamService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private sharedDataService: SharedDataService, private router: Router, private cd: ChangeDetectorRef, public locationRefreshService: LocationRefreshService) {
 
         this.getSeasonsList();
-        
+
         /* modified Hareesh */
 
         /* modified Hareesh */
@@ -233,6 +233,10 @@ export class DashboardComponent {
                     {
                         "key": "type.name",
                         "value": "Team"
+                    },
+                    {
+                        "key": "isActive",
+                        "value": true
                     }
                 ]
             }
@@ -241,7 +245,7 @@ export class DashboardComponent {
             "key": "season",
             "value": this.seasonId
         }
-        if(!_.isEmpty(this.seasonId) && this.seasonId != 'All Season'){
+        if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
             calReq.filters['valueFilters'].push(obj);
         }
         $event.forEach(obj => {
@@ -514,14 +518,27 @@ export class DashboardComponent {
             "filters": {
                 "type": "BOTH",
                 "rangeFilter": [],
-                "valueFilters": []
+                "valueFilters": [
+                    {
+                        "key": "isActive",
+                        "value": true
+                    },
+                    {
+                        "key": "type.name",
+                        "value": "Class"
+                    },
+                    {
+                        "key": "type.name",
+                        "value": "Team"
+                    }
+                ]
             },
         }
         let obj = {
             "key": "season",
             "value": this.seasonId
         }
-        if(!_.isEmpty(this.seasonId) && this.seasonId != 'All Season'){
+        if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
             reqObj.filters['valueFilters'].push(obj);
         }
 
@@ -560,7 +577,7 @@ export class DashboardComponent {
             "key": "currentSeason",
             "value": this.seasonId
         }
-        if(!_.isEmpty(this.seasonId) && this.seasonId != 'All Season'){
+        if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
             pendinReq.filters['valueFilters'].push(obj1);
         }
 
@@ -601,7 +618,7 @@ export class DashboardComponent {
             "key": "season",
             "value": this.seasonId
         }
-        if(!_.isEmpty(this.seasonId) && this.seasonId != 'All Season'){
+        if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
             dualAccountPendingRequest.filters['valueFilters'].push(obj2);
         }
 
@@ -635,7 +652,7 @@ export class DashboardComponent {
             "key": "currentSeason",
             "value": this.seasonId
         }
-        if(!_.isEmpty(this.seasonId) && this.seasonId != 'All Season'){
+        if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
             deactivationRequest.filters['valueFilters'].push(obj3);
         }
 
@@ -712,36 +729,36 @@ export class DashboardComponent {
     getSeasonsList(): void {
         const filters = {
             "pagination": {
-              "page": 0,
-              "index": 0,
-              "limit": 0
+                "page": 0,
+                "index": 0,
+                "limit": 0
             },
             "filters": {
-              "type": "VALUE",
-              "valueFilters": []
+                "type": "VALUE",
+                "valueFilters": []
             },
             "sort": [
-              "+startDate"
+                "+startDate"
             ]
-          }
+        }
         this.SettingService.getSeasonDatesList(filters).subscribe(res => {
             if (res && res['result'] && res['result']['data']) {
                 this.seasonData = res['result']['data'];
                 let selectedSeasonId = localStorage.getItem('selectedSeasonId')
                 this.currentSeason = this.seasonData.filter(val => val.isActive == true)
                 let lcoalSeasonValue = localStorage.getItem('selectedSeasonId')
-                if(!lcoalSeasonValue && this.currentSeason[0].isActive){
+                if (!lcoalSeasonValue && this.currentSeason[0].isActive) {
                     this.seasonId = this.currentSeason[0]._id
                     this.seasonName = this.currentSeason[0]._id
                 }
-                else if(selectedSeasonId != 'All Season'){
+                else if (selectedSeasonId != 'All Season') {
                     this.seasonId = selectedSeasonId
                     this.seasonName = selectedSeasonId
                 } else {
                     this.seasonId = 'All Season';
                     this.seasonName = 'All Season';
                 }
-                localStorage.setItem('selectedSeasonId',this.seasonId)
+                localStorage.setItem('selectedSeasonId', this.seasonId)
                 this.getInitialData();
             }
         }, err => {
@@ -752,10 +769,10 @@ export class DashboardComponent {
 
 
 
-    changeSeason(seasonIdVal){
+    changeSeason(seasonIdVal) {
 
-        localStorage.setItem('selectedSeasonId',seasonIdVal)
-        if(seasonIdVal != 'All Season'){
+        localStorage.setItem('selectedSeasonId', seasonIdVal)
+        if (seasonIdVal != 'All Season') {
             this.seasonId = seasonIdVal
         } else {
             this.seasonId = '';

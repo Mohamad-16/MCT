@@ -18,7 +18,7 @@
                     (click)="goToToday()">TODAY</button>
             </div>
             <div class="dis-inline pull-right font-fam-monst-m font-13">
-                    <div class="dis-inline clr-fff pr15">
+                <!-- <div class="dis-inline clr-fff pr15">
                             <span class="season-lable">Season</span>
                             <select [(ngModel)]="seasonName" class="form-control-duplicate-season width220px form-control-duplicate-season"
                             (change)="changeSeason($event.target.value)" mdTooltip="Filter your season"
@@ -26,7 +26,7 @@
                             <option [selected]="seasonId == 'All Season'">All Season</option>
                             <option *ngFor="let season of seasonData" [selected]="seasonId == season._id" [value]="season._id">{{season.startDate| date: 'dd MMM y'}} - {{ season.endDate| date: 'dd MMM y'}}</option>
                             </select>
-                        </div>
+                        </div> -->
                 <div class="dis-inline clr-fff pr15">
                     <span class="pr10">Event Status</span>
                     <span class="btn-group calender-filters">
@@ -75,6 +75,22 @@
                             [ngClass]="calenderActiveView == 'listMonth' ? 'activeView' : ''">
                             <!--Agenda-->List view</button>
                     </span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 pt10">
+            <div class="dis-inline pull-right font-fam-monst-m font-13">
+                <div class="dis-inline clr-fff">
+                    <span class="season-lable">Season</span>
+                    <select [(ngModel)]="seasonName"
+                        class="form-control-duplicate-season width220px form-control-duplicate-season"
+                        (change)="changeSeason($event.target.value)" mdTooltip="Filter your season"
+                        [mdTooltipPosition]="'below'">
+                        <option [selected]="seasonId == 'All Season'">All Season</option>
+                        <option *ngFor="let season of seasonData" [selected]="seasonId == season._id"
+                            [value]="season._id">{{season.startDate| date: 'dd MMM y'}} -
+                            {{ season.endDate| date: 'dd MMM y'}}</option>
+                    </select>
                 </div>
             </div>
         </div>

@@ -16,8 +16,8 @@ export class NewTeamModel {
     lastCloseResult: string;
     config: MdDialogConfig = {
         disableClose: false,
-        height: '500px',
-        width: '700px',
+        height: '600px',
+        width: '900px',
         position: {
             top: '',
             bottom: '',
@@ -33,9 +33,9 @@ export class NewTeamModel {
     @Input() filterByType: boolean;
     @Input() typeId: string;
     @Output() emitfun = new EventEmitter()
-    @Input() atheleteSeason:any;
-    @Input() staffSeason:any;
-    @Input() eventSeason:any;
+    @Input() atheleteSeason: any;
+    @Input() staffSeason: any;
+    @Input() eventSeason: any;
     ngOnInit() {
 
     }
@@ -54,9 +54,9 @@ export class NewTeamModel {
             dob: this.dob,
             filterByType: this.filterByType,
             typeId: this.typeId,
-            atheleteSeason:this.atheleteSeason,
-            staffSeason:this.staffSeason,
-            eventSeason:this.eventSeason
+            atheleteSeason: this.atheleteSeason,
+            staffSeason: this.staffSeason,
+            eventSeason: this.eventSeason
         }
         this.dialogRef = this.dialog.open(NewTeamModelDialoueComponet, this.config);
 
@@ -91,10 +91,10 @@ export class NewTeamModelDialoueComponet {
     @Input() filterByType: boolean = false;
     @Input() typeId: string;
     selectedLocation: any;
-    atheleteSeason:any;
-    staffSeason:any;
-    filter:any;
-    eventSeason:any;
+    atheleteSeason: any;
+    staffSeason: any;
+    filter: any;
+    eventSeason: any;
     addLocFilter: any = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
     locFilter: any = {
         "key": "location._id",
@@ -142,22 +142,22 @@ export class NewTeamModelDialoueComponet {
                 "valueFilters": []
             }
         };
-        if(this.atheleteSeason){
+        if (this.atheleteSeason) {
             this.filter.filters.valueFilters.push({
                 "key": "season",
-                "value":  this.atheleteSeason
+                "value": this.atheleteSeason
             })
         }
-        if(this.staffSeason){
+        if (this.staffSeason) {
             this.filter.filters.valueFilters.push({
                 "key": "season",
-                "value":  this.staffSeason
+                "value": this.staffSeason
             })
         }
-        if(this.eventSeason){
+        if (this.eventSeason) {
             this.filter.filters.valueFilters.push({
                 "key": "season",
-                "value":  this.eventSeason
+                "value": this.eventSeason
             })
         }
         if (this.filterByType) {

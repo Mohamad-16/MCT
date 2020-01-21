@@ -24,8 +24,8 @@ export class CasualClassBookingModel {
     lastCloseResult: string;
     config: MdDialogConfig = {
         disableClose: false,
-        height: '500px',
-        width: '700px',
+        height: '600px',
+        width: '900px',
         position: {
             top: '',
             bottom: '',
