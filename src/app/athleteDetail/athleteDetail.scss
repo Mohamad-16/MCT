@@ -7,6 +7,31 @@
 :host /deep/ .mat-tab-label:nth-child(1)  {
   display: none;
 }
+.strick-bar{
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  padding: 10px;
+  margin-left: 95px;
+  background-color: #cbcbff;
+  z-index: 1;
+  margin-right: 30px;
+  width: auto;
+}
+.flex{
+  display: flex;
+}
+
+.back-btn-box{
+  display: inline-block;
+  width: 50%;
+}
+.save-btn-box{
+  display: inline-block;
+  width: 50%;
+  text-align: right;
+  margin-right: 10px;
+}
 
 .toolTip {
     height: 35px !important;

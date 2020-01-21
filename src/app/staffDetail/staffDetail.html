@@ -1,7 +1,19 @@
-<div *ngIf="pdfView" style="height: 100vh; width: 100%; padding-left: 80px;">
-    <div class="row mlr15 mt15">
-        <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3" (click)="closeDoc()">Back</button>
+
+<div class="row strick-bar flex">
+    <div class="back-btn-box">
+        <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3" (click)="backFun()">Back</button>
     </div>
+    <div class="save-btn-box">
+        <div
+        *ngIf="staffDetail.isRegisterd && !staffDetail.isDeactivaeReq && !param.preApprovalReqId">
+            <button class="btn-approve font-13 btn-gen font-13 brdr-primary-btn btn-basic plr40 ptb3" (click)="validateForSave()">Save</button>
+        </div>
+    </div>
+</div>
+<div *ngIf="pdfView" style="height: 100vh; width: 100%; padding-left: 80px;">
+    <!-- <div class="row mlr15 mt15">
+        <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3" (click)="closeDoc()">Back</button>
+    </div> -->
     <object [data]="pdfUrl" style="padding: 15px !important;" width="100%" height="100%" webkitallowfullscreen
         mozallowfullscreen allowfullscreen></object>
 </div>
@@ -13,17 +25,17 @@
 <div class="myChreesTribContainer">
     <!-- <iframe src="https://api.qa.mycheertribe.com.au/file/2a066f7feefb56b37bd8?authorization=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjVkNDdjNDQxZDZiMTQyMDAwNmQ5OTE3NiIsImRldmljZUlkIjoiYWFhYWJhZGctZmVkamhnamItbGdkZmdrbHQtaGh1cXVzZn0iLCJ0SWQiOiI1ZDQ3YzQ0MWQ2YjE0MjAwMDZkOTkxNzUiLCJpYXQiOjE1NjU2ODc3ODN9.H59k3vCQm2kaVV9iTIQa_K_9p1rYcQnVhf4r6KmWcLo&docType=USER" style="width: 100%;height: 100%;border: none;"></iframe> -->
     <div *ngIf="!pdfView">
-        <div class="row mlr15 mt15">
+        <!-- <div class="row mlr15 mt15">
             <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3" (click)="backFun()">Back</button>
-        </div>
+        </div> -->
         <div class="row mlr0 table-container" *ngIf="listLoader">
             <div class="overlay">
                 <div class="loaderImage"><img src="../../assets/images/star.png" /></div>
             </div>
         </div>
-        <div class="row pad15 col-md-12" *ngIf="!listLoader">
+        <div class="row col-md-12" *ngIf="!listLoader">
             <div class=" plr0 athletedetailContainerr brdr-rds-top-10">
-                <div class="row mlr0 athletedetailHeader pad15 brdr-rds-top-10">
+                <div class="row mlr0 athletedetailHeader pad15">
                     <div class="col-md-4 plr0 left-panel">
                         <ul class="li-inline plr0 mb0 pos-rel top5">
                             <li class="athlete-label font-w-500 font-15 clr-blck-opcty7 font-color-ffffff">
@@ -121,7 +133,7 @@
                             <li
                                 *ngIf="staffDetail.isRegisterd && !staffDetail.isDeactivaeReq && !param.preApprovalReqId">
                                 <button class="btn-approve font-13" (click)="validateForSave()">Save</button>
-                            </li>
+                            </li> -->
                             <li
                                 *ngIf="staffDetail.isRegisterd && staffDetail.isActive && !staffDetail.isDeactivaeReq && !staffDetail.isAReceptionist && !param.preApprovalReqId">
                                 <confirmDelete (emitFun)="respondToDeactivationRequest(false)" [arrIndex]="cIndex+1"
