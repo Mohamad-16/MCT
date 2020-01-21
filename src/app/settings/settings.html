@@ -420,7 +420,7 @@
                                     <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Delete</button>
                                 </confirmDelete>
                             </li> -->
-                                <li>
+                                <li *ngIf="!isConfirmingEventTypeEdit">
                                     <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25 "
                                         (click)="cancelfun(); closeRightNav()">Cancel</button>
                                 </li>
@@ -430,11 +430,25 @@
                                     <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
                                         (click)="savefun()">Save</button>
                                 </li>
-                                <li *ngIf="!isNewDoc">
+                                <li *ngIf="!isNewDoc && !isConfirmingEventTypeEdit">
                                     <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
-                                        (click)="savefun()" [ngClass]="updateEventNotify() ? 'unblur':'blur'"
+                                        (click)="isConfirmingEventTypeEdit = true" [ngClass]="updateEventNotify() ? 'unblur':'blur'"
                                         [disabled]="!updateEventNotify()">Save</button>
                                 </li>
+
+                                <li *ngIf="!isNewDoc && isConfirmingEventTypeEdit">
+                                    <p>This change will apply to all existing items under this category also. Do you wish to confirm?</p>
+                                </li>
+                                <li *ngIf="!isNewDoc && isConfirmingEventTypeEdit" class="pull-left">
+                                    <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mr15"
+                                        (click)="isConfirmingEventTypeEdit = false; savefun()" [ngClass]="updateEventNotify() ? 'unblur':'blur'"
+                                        [disabled]="!updateEventNotify()">Confirm</button>
+                                </li>
+                                <li *ngIf="!isNewDoc && isConfirmingEventTypeEdit" class="pull-left">
+                                    <button class="font-13 btn-myCheer-cancel btn-basic ptb5 plr25"
+                                        (click)="isConfirmingEventTypeEdit = false">Cancel</button>
+                                </li>
+                                
                             </ul>
                         </div>
                     </div>

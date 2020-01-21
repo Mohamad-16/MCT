@@ -88,6 +88,7 @@ export class SettingComponent {
     newIds = [];
     clubEvent: any;
     uploadingDoc: boolean = false
+    isConfirmingEventTypeEdit: boolean = false
     image: any = false;
     rootUrl: String = environment.apiHost;
     rowCount: number = 0;
@@ -1541,7 +1542,7 @@ export class SettingComponent {
                 }
             } else {
                 this.tempCategoryObj = JSON.parse(JSON.stringify(obj));
-                this.category_datas = obj;
+                this.category_datas = JSON.parse(JSON.stringify(obj));
 
             }
         }
@@ -2037,7 +2038,7 @@ export class SettingComponent {
 
         }
 
-        this.category_datas = {
+        /*this.category_datas = {
             name: '',
             cDate: new Date(),
             id: '',
@@ -2104,7 +2105,7 @@ export class SettingComponent {
                     "colorCoede": "#808080",
                     "checked": false
                 }]
-        }
+        }*/
         //this.totalCount = this.rows.length;
         this.onActivate({ page: this.offsetValue });
     }
