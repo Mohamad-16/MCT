@@ -197,12 +197,12 @@ label  , .cus-label {
   text-align: center;
   &.active {
     border: 1px solid #9999ff;
-    color: #9999ff;
+    color: #e3f2fd;
+    background-color: #9999ff;
   }
   &.inActive {
     border: 1px solid #9999ff;
-    color: #e3f2fd;
-    background-color: #9999ff;
+    color: #9999ff;
   }
 }
 

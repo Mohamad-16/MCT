@@ -366,9 +366,9 @@
                                                     -->
                                             <new_location_c [selectedLocation]="staffDetail.prefLocationId"
                                                 (emitfun)="updateLocation($event ,res)">
-                                                <!-- <span class=" pl10 clr-primary font-13 cursorPt newLocation">
-                                                            + New Location
-                                                        </span> -->
+                                                <span class=" pl10 clr-primary font-13 cursorPt newLocation">
+                                                    + New Location
+                                                </span>
                                             </new_location_c>
 
                                         </div>
@@ -381,9 +381,9 @@
                                         <div class="form-group">
                                             <label>USASF Level - Building Skills</label>
                                             <ul class="li-inline font-13 font-w-300 plr0 skillsList">
-                                                <li class="pointerNone"
-                                                    [ngClass]="!checkLevelBuilding(list.value) ? 'active' : 'inActive'"
-                                                    *ngFor=" let list of buildingSkillLevels">{{list.level}}
+                                                <li class="cursorPt" (click)="updateBuildingSkillLevels(list)"
+                                                    [ngClass]="list.active ? 'active' : 'inActive'"
+                                                    *ngFor="let list of buildingSkillLevels">{{list.level}}
                                                 </li>
                                             </ul>
                                         </div>
@@ -392,8 +392,8 @@
                                         <div class="form-group">
                                             <label>USASF Level - Tumbling</label>
                                             <ul class="li-inline font-13 font-w-300 plr0 skillsList li">
-                                                <li class="pointerNone"
-                                                    [ngClass]="!checkLevelTumbling(list.value) ? 'active' : 'inActive'"
+                                                <li class="cursorPt" (click)="updateTumblingSkillLevels(list)"
+                                                    [ngClass]="list.active ? 'active' : 'inActive'"
                                                     *ngFor=" let list of tumblingLevels">{{list.level}}
                                                 </li>
                                             </ul>
