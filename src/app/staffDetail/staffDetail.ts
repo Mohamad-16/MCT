@@ -91,13 +91,21 @@ export class StaffDetailComponent {
     tumblingLevels: { level: string; value: string; active: boolean; }[];
     WCCExpDate: any;
     FirstAidExpDate: any;
-    today =new Date()
+    today = new Date()
     myOptions: INgxMyDpOptions = {
         // other options...
         dateFormat: 'dd/mm/yyyy',
-        showTodayBtn: false,
-        maxYear:9999,
-        disableDateRanges: [{begin:{year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1},end:{year:9999,month:12,day:31}}],
+        showTodayBtn: true,
+        maxYear: 9999,
+        disableDateRanges: [{ begin: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, end: { year: 9999, month: 12, day: 31 } }],
+    };
+
+    myOptionsExp: INgxMyDpOptions = {
+        // other options...
+        dateFormat: 'dd/mm/yyyy',
+        showTodayBtn: true,
+        maxYear: 9999,
+        disableDateRanges: [{ end: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, begin: { year: 1970, month: 1, day: 1 } }],
     };
 
     pdfUrl;
@@ -720,7 +728,7 @@ export class StaffDetailComponent {
 
         this.dte_dob = { jsdate: new Date(this.staffDetail.dob) };
         this.calculateAge()
-        this.usasf_exp = new Date(this.staffDetail.USASFExpDate);
+        this.usasf_exp = { jsdate: new Date(this.staffDetail.USASFExpDate) }
         this.WCCExpDate = { jsdate: new Date(this.staffDetail.WCCExpDate) }
         this.FirstAidExpDate = { jsdate: new Date(this.staffDetail.FirstAidExpDate) }
         this.contractFiles = []
@@ -849,8 +857,8 @@ export class StaffDetailComponent {
     isValidationSuccess(): Boolean {
         let emailRegex = new RegExp(REGEX.email);
         let phoneNumberRegex = new RegExp(REGEX.australianPhoneNumber);
-        let pinRegex =new RegExp(REGEX.pincodeRegex);
-        if(_.isEmpty(this.staffDetail.firstName.trim())){
+        let pinRegex = new RegExp(REGEX.pincodeRegex);
+        if (_.isEmpty(this.staffDetail.firstName.trim())) {
             this.showErrorMessage("Please enter first name")
             return false
         }
@@ -866,8 +874,8 @@ export class StaffDetailComponent {
         else if (!phoneNumberRegex.test(this.staffDetail.contact)) {
             this.showErrorMessage('Please enter valid contact number');
             return false
-          }
-        else if(!this.staffDetail.gender || this.staffDetail.gender ==""){
+        }
+        else if (!this.staffDetail.gender || this.staffDetail.gender == "") {
             this.showErrorMessage("Please choose gender")
             return false
         }
@@ -879,17 +887,27 @@ export class StaffDetailComponent {
             this.showErrorMessage("Please enter suburbn")
             return false
         }
-        else if (_.isEmpty(this.staffDetail.postalCode) ){
+        else if (_.isEmpty(this.staffDetail.postalCode)) {
             this.showErrorMessage("Please enter postal code")
             return false
         }
-        else if(!pinRegex.test(this.staffDetail.postalCode)){
+        else if (!pinRegex.test(this.staffDetail.postalCode)) {
             this.showErrorMessage('Please fill valid postalCode');
             return false
         }
-     
-       
-       
+        else if (+this.staffDetail.age >= 16) {
+            if (_.isEmpty(this.staffDetail.USASFno)) {
+                this.showErrorMessage('Please fill USASF Credentialling Number')
+                return false
+            }
+            else if (moment(this.usasf_exp.jsdate).isSameOrBefore(moment())) {
+                this.showErrorMessage('Invalid USASF Expiry Date')
+                return false
+            }
+        }
+
+
+
         return true
     }
 
@@ -938,9 +956,42 @@ export class StaffDetailComponent {
             filledAthleteMembershipForm: false,
             payment: false,
             invoice: false,
-            coachCotract: coachContract
+            coachCotract: coachContract,
+            usasf: {
+                credentialNo: _.isEmpty(this.staffDetail.USASFno) ? null : this.staffDetail.USASFno,
+                expDate: moment(this.usasf_exp.jsdate).isSameOrBefore(moment()) ? null : moment(this.usasf_exp.jsdate).format("YYYY-MM-DD")//this.staffDetail.USASFExpDate
+            },
+            skillsAndPref: {
+                USAFLevel: {
+                    USAFLevelBuildingSkills: this.staffDetail.levelBuilding,
+                    USAFLevelTumbling: this.staffDetail.levelTumbling
+                },
+                WCC: {
+                    id: this.staffDetail.WCCId,
+                    expDate: this.staffDetail.WCCExpDate,
+                    cretificateImageIds: this.staffDetail.WCCImageIds
+                },
+                firstAid: {
+                    id: this.staffDetail.FirstAidId,
+                    expDate: this.staffDetail.FirstAidExpDate,
+                    cretificateImageIds: this.staffDetail.FirstAidImageIds
+                }
+            }
+
         };
+
         removeNull(basicData)
+        if (_.isEmpty(basicData.skillsAndPref.WCC)) {
+            console.log("Empty")
+            delete basicData.skillsAndPref.WCC
+        }
+
+        if (_.isEmpty(basicData.skillsAndPref.firstAid)) {
+            console.log("Empty")
+            delete basicData.skillsAndPref.firstAid
+        }
+
+
         this.logAmplitudeEvent('ADMIN_STAFF_UPDATE');
 
 
@@ -1556,7 +1607,7 @@ export class StaffDetailComponent {
                     this.ErrorshowService.showRespMesg(data);
                     this.backFun();
                 }
-               
+
                 else {
                     this.ErrorshowService.showRespMesg(data);
                 }
@@ -1580,7 +1631,7 @@ export class StaffDetailComponent {
                     this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Success", result: response ? "Successfully added the Athlete as Coach" : "Successfully rejected the request" });
                     this.backFun();
                 }
-        
+
                 else {
                     this.ErrorshowService.showRespMesg(data);
                 }

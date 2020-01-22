@@ -1,12 +1,11 @@
-
 <div class="row strick-bar flex">
     <div class="back-btn-box">
         <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3" (click)="backFun()">Back</button>
     </div>
     <div class="save-btn-box">
-        <div
-        *ngIf="staffDetail.isRegisterd && !staffDetail.isDeactivaeReq && !param.preApprovalReqId">
-            <button class="btn-approve font-13 btn-gen font-13 brdr-primary-btn btn-basic plr40 ptb3" (click)="validateForSave()">Save</button>
+        <div *ngIf="staffDetail.isRegisterd && !staffDetail.isDeactivaeReq && !param.preApprovalReqId">
+            <button class="btn-approve font-13 btn-gen font-13 brdr-primary-btn btn-basic plr40 ptb3"
+                (click)="validateForSave()">Save</button>
         </div>
     </div>
 </div>
@@ -293,7 +292,7 @@
                                             <label>USASF Credentialling Number</label>
                                             <input type="text" [(ngModel)]="staffDetail.USASFno"
                                                 class="form-control dark_input" (change)="onChangeValue()"
-                                                [disabled]="true" />
+                                                [disabled]="false" />
                                         </div>
                                     </div>
                                     <div class="col-xs-2">
@@ -301,14 +300,16 @@
                                             <label class="dis-blocklabel-datepicker pull-lef">Expiry Date</label>
                                             <br>
                                             <div class="dtePickAndIcon">
-                                                <material-datepicker [(date)]="usasf_exp" [dateFormat]="'DD-MM-YYYY'"
-                                                    [accentColor]="'#9999ff'" [disabled]="true" [placeholder]="''">
-                                                </material-datepicker>
-                                                <!-- <span class="input-group-btn">
-                                                                <input class="form-control dash1" style="float:none" placeholder="Select a date" ngx-mydatepicker name="usasf_exp"
-                                                                [(ngModel)]="usasf_exp" [options]="myOptions" #dp="ngx-mydatepicker" (click)="dp.toggleCalendar()" (dateChanged)="onDateChanged($event)"/> 
-                                                        </span> -->
-                                                <!-- <span class="miconcalender1 datePickerIcon"></span>-->
+                                                <!-- <material-datepicker [(date)]="usasf_exp" [dateFormat]="'DD-MM-YYYY'"
+                                                    [accentColor]="'#9999ff'" [disabled]="false" [placeholder]="''">
+                                                </material-datepicker> -->
+
+                                                <span class="input-group-btn">
+                                                    <input class="form-control dash1" style="float:none"
+                                                        placeholder="Select a date" ngx-mydatepicker name="usasf_exp"
+                                                        [(ngModel)]="usasf_exp" [options]="myOptionsExp"
+                                                        #dp="ngx-mydatepicker" (click)="dp.toggleCalendar()" />
+                                                </span>
                                             </div>
                                         </div>
                                     </div>
@@ -424,7 +425,8 @@
                                                                             style="float:none"
                                                                             placeholder="Select a date" ngx-mydatepicker
                                                                             name="mydate" [(ngModel)]="list.expiry"
-                                                                            [options]="myOptions" #dp="ngx-mydatepicker"
+                                                                            [options]="myOptionsExp"
+                                                                            #dp="ngx-mydatepicker"
                                                                             (click)="dp.toggleCalendar()"
                                                                             (dateChanged)="onDateChanged($event)" />
                                                                     </span>
