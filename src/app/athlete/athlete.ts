@@ -75,7 +75,8 @@ export class AthleteComponent {
     seasonData;
     currentSeason;
     showSeasonFilter: boolean = false;
-
+    filterQuery1: { "searchKey": string; };
+   
     constructor(private TeamService: TeamService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, public snackBar: MdSnackBar) {
         this.errorMap = new MapService();
     }
@@ -207,7 +208,9 @@ export class AthleteComponent {
             }
         ];
         this.filterQuery = {
-
+         
+                "searchKey": "",
+        
             "sort": ["+firstName", "-createdAt"],
             "pagination": {
                 "page": 0,
@@ -337,15 +340,18 @@ export class AthleteComponent {
         this.onChangeTab();
     }
     callSearchFunc(text) {
-        if (text != "") {
+        
+        if (text != "") {     
             this.filterQuery.searchKey = text;
         }
         else {
             delete this.filterQuery.searchKey
         }
+        // this.getInitialData();
         // this.getInitialData(this.filterQuery);
         let init = {
-            offset: 0
+            offset: 0,
+            searchKey : text
         };
         this.getMoreRecords(init);
 
@@ -362,11 +368,11 @@ export class AthleteComponent {
 
     getMoreRecords(event): void {
         this.listLoader = true;
-
+        console.log(event.searchKey)
         var offsetValue = event.offset
         offsetValue = offsetValue + 1
         this.filterQuery = {
-
+            "searchKey" : event.searchKey,
             "sort": this.filterQuery.sort,
             "pagination": {
                 "page": 0,
@@ -1507,10 +1513,6 @@ export class AthleteComponent {
                 // }
             }
         }
-
-
-
-
         this.SettingService[this.metaJsonfile[this.selectedTabIndx]](casualClassBookingFilter ? casualClassBookingFilter : this.filterQuery).subscribe(
             data => {
                 cb(data.result);
@@ -1521,7 +1523,7 @@ export class AthleteComponent {
                 let showerror = JSON.parse(error._body);
                 this.ErrorshowService.Showerror(showerror);
             }
-        )
+            )
 
     };
 

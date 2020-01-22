@@ -26,7 +26,7 @@ export class ChatApp implements OnInit, OnDestroy, AfterViewChecked {
     initial = '';
     img: string;
     online: boolean = false;
-    chatImageTypes = ["jpg", "gif", "bmp", "png", "jpeg", "mp4", "avi", "m4v", "mov", "flv","tiff"];
+    chatImageTypes = [ 'jpg', 'jpeg', 'png', 'tif', 'tiff',  'gif',  'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2', "mp4", "avi", "m4v", "mov", "flv"];
     chatImageSizes: any = [10, 20];
     shouldScrollToBottom: boolean = false;
 

@@ -24,7 +24,8 @@ export class AllergyReport {
     errorMap: any;
     rootUrl: string = environment.apiHost;
     reqFilters: any;
-    docTypes: any = ['jpg', 'gif', 'bmp', 'png', 'jpeg', 'tiff', 'mp3', 'mp4', 'pdf'];
+
+    docTypes: any = [  'jpg', 'jpeg', 'png', 'tif', 'tiff',  'gif',  'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2'];
     fileSizes: any = [20, 400];
     listLoader: boolean = false
     hasDeletedAttachments: boolean;

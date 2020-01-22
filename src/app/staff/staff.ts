@@ -313,7 +313,8 @@ export class StaffComponent {
         this.filterQuery.searchKey = text;
         // this.getInitialData(this.filterQuery);
         let init = {
-            offset: 0
+            offset: 0,
+            searchKey:text
         };
         this.getMoreRecords(init);
 
@@ -330,7 +331,7 @@ export class StaffComponent {
         var offsetValue = event.offset
         offsetValue = offsetValue + 1
         this.filterQuery = {
-
+            "searchKey" : event.searchKey,
             "sort": this.filterQuery.sort,
             "pagination": {
                 "page": 0,

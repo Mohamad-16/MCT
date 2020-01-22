@@ -42,7 +42,7 @@ export class NewAllergyReport {
 
     attachments: any = []
     hasDeletedAttachments: boolean;
-    docTypes: any = ['jpg', 'gif', 'bmp', 'png', 'jpeg', 'tiff', 'mp3', 'mp4', 'pdf'];
+    docTypes: any = [ 'jpg', 'jpeg', 'png', 'tif', 'tiff',  'gif',  'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2'];
 
     constructor(private CalenderService: CalenderService, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private _sanitizer: DomSanitizer, private route: ActivatedRoute, private _location: Location) {
         this.getAthletList();

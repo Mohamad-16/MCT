@@ -170,15 +170,15 @@
                                         <button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25"
                                             (click)="cancelfun(); closeRightNav()">Cancel</button>
                                     </li>
-                                    <li *ngIf="!document_datas.id">
+                                    <li *ngIf="isNewDoc">
                                         <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15 def"
                                             (click)="savefun()">Upload</button>
                                     </li>
                                     <!-- hari -->
-                                    <li *ngIf="document_datas.id">
+                                    <li *ngIf="!isNewDoc">
                                         <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
                                             [ngClass]="updateDocumentNotify() ? 'unblur':'blur'"
-                                            [disabled]="!updateDocumentNotify" (click)="savefun()">Update</button>
+                                            [disabled]="!updateDocumentNotify()" (click)="savefun()">Update</button>
                                     </li>
                                 </ul>
                             </div>

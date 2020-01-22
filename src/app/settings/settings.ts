@@ -1599,6 +1599,8 @@ export class SettingComponent {
         }
         else
             return false;
+        
+            
     }
 
     updateLinkNotify() {
