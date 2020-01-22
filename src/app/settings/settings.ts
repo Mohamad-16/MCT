@@ -5,6 +5,7 @@ import { MESSAGES } from "../services/messages/messages.services";
 import { REGEX } from "../services/regx.service";
 import { SharedDataService } from '../services/sharedDataService';
 import { LocationService } from "../services/locationService";
+import { TeamService } from '../services/team.service';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { trigger, state, style, transition, animate, keyframes } from '@angular/animations';
 import { FileReaderEvent } from "../interface/fileReader.interface";
@@ -151,6 +152,7 @@ export class SettingComponent {
     constructor(public toastr: ToastsManager,
         public ErrorshowService: ErrorshowService,
         private SettingService: SettingService,
+        private TeamService: TeamService,
         private router: Router,
         private cd: ChangeDetectorRef,
         private sharedDataService: SharedDataService,
@@ -1730,6 +1732,7 @@ export class SettingComponent {
                         setindex: "",
                         floors: []
                     }
+                    this.TeamService.refreshTeamList();
                     this.ErrorshowService.showRespMesg(data);
                     this.onChangeTab();
                 },
@@ -1758,6 +1761,7 @@ export class SettingComponent {
                         setindex: "",
                         floors: []
                     }
+                    this.TeamService.refreshTeamList();
                     this.closeRightNav();
                     this.onChangeTab();
                 },
