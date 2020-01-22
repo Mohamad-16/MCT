@@ -32,10 +32,12 @@
                                 (click)="saveTeam()" *ngIf="!param.teamlId">Save</span></li>
                         <li class="dis-inline-blk"><button
                                 class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9 "
-                                (click)=" updateTeam()" *ngIf="param.teamlId"[ngClass]="checkForDataChange() ? 'unblur':'blur'" [disabled]="!checkForDataChange()">Update</button></li>
+                                (click)=" updateTeam()" *ngIf="param.teamlId"
+                                [ngClass]="checkForDataChange() ? 'unblur':'blur'"
+                                [disabled]="!checkForDataChange()">Update</button></li>
                     </ul>
-                   
-                   
+
+
                 </div>
             </div>
             <div class="row athletedetailBody ptb15">
@@ -45,7 +47,7 @@
                             <div class="form-group">
                                 <label>Name</label>
                                 <!-- (keydown)="checkForDataChange()" -->
-                                <input type="text" [(ngModel)]="teamdata.name"  class="form-control dark_input" />
+                                <input type="text" [(ngModel)]="teamdata.name" class="form-control dark_input" />
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('teamName')!=null">{{errorMap.get('teamName')}}</span>
                             </div>
@@ -80,23 +82,21 @@
                         <div class="col-md-2 " *ngIf="!teamdata.isStaffOnly">
                             <div class="form-group">
                                 <label>Maximum Athletes</label>
-                                <input type="number" 
-                                (keypress)="numberOnly($event)" type="text"
+                                <input type="number" (keypress)="numberOnly($event)" type="text"
                                     [(ngModel)]="teamdata.maxAthelte" class="form-control dark_input width-100-px"
-                                    (blur)="validateCapacityForAthletes()"  />
+                                    (blur)="validateCapacityForAthletes()" />
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('maxAthelte')!=null">{{errorMap.get('maxAthelte')}}</span>
                             </div>
                         </div>
-                      
+
                         <div class="col-md-2 " *ngIf="!teamdata.isStaffOnly">
                             <span mdTooltip="Must be this age by Dec. 31" [mdTooltipPosition]="'below'">
                                 <div class="form-group">
                                     <label>Minimum Age</label>
-                                    <input type="text" maxlength="3"  [max]="teamdata.maxAthleteAge"
-                                    (keypress)="numberOnly($event)" type="text"
-                                        [(ngModel)]="teamdata.minAthleteAge"
-                                        class="form-control dark_input width-100-px" [disabled]="param.teamlId"/>
+                                    <input type="text" maxlength="3" [max]="teamdata.maxAthleteAge"
+                                        (keypress)="numberOnly($event)" type="text" [(ngModel)]="teamdata.minAthleteAge"
+                                        class="form-control dark_input width-100-px" [disabled]="param.teamlId" />
                                     <span class="text-danger"
                                         *ngIf="errorMap.get('minAge')!=null">{{errorMap.get('minAge')}}</span>
                                     <!-- <span class="text-danger"
@@ -104,19 +104,17 @@
                                 </div>
                             </span>
                         </div>
-                        
+
                         <div class="col-md-2 " *ngIf="!teamdata.isStaffOnly">
                             <span mdTooltip="Must be no older than this on Dec. 31" [mdTooltipPosition]="'below'">
                                 <div class="form-group">
                                     <label>Maximum Age</label>
-                                    <input type="text" maxlength="3"    [min]="teamdata.minAthleteAge"
-                                 
-                                        (keypress)="numberOnly($event)" type="text"
-                                        [(ngModel)]="teamdata.maxAthleteAge"
+                                    <input type="text" maxlength="3" [min]="teamdata.minAthleteAge"
+                                        (keypress)="numberOnly($event)" type="text" [(ngModel)]="teamdata.maxAthleteAge"
                                         class="form-control dark_input width-100-px" [disabled]="param.teamlId" />
                                     <span class="text-danger"
                                         *ngIf="errorMap.get('maxAge')!=null">{{errorMap.get('maxAge')}}</span>
-                                             </div>
+                                </div>
                             </span>
                         </div>
                     </div>
@@ -125,8 +123,7 @@
                             <div class="form-group">
                                 <label *ngIf="!teamdata.isStaffOnly">Maximum Coaches</label>
                                 <label *ngIf="teamdata.isStaffOnly">Maximum Staffs</label>
-                                <input type="number" 
-                                (keypress)="numberOnly($event)" type="text"      
+                                <input type="number" (keypress)="numberOnly($event)" type="text"
                                     [(ngModel)]="teamdata.maxCoach" class="form-control dark_input width-100-px"
                                     (blur)="validateCapacityForCoaches()" />
                                 <span class="text-danger"
@@ -134,7 +131,7 @@
                             </div>
                         </div>
                         <div class="col-md-2">
-                            <div class="form-group mt25"  [ngClass]=" param.teamlId ? 'blur':'unblur'" >
+                            <div class="form-group mt25" [ngClass]=" param.teamlId ? 'blur':'unblur'">
                                 <md-checkbox [(ngModel)]="teamdata.isStaffOnly" [disabled]="param.teamlId"
                                     (change)="configureStaffOnly()">Staff only
                                 </md-checkbox>
@@ -187,16 +184,18 @@
                     </md-tab>
                 </md-tab-group>
             </div>
-            
-            <div class="row tab-header ptb6 plr10 bgf5f5f5" *ngIf="!endedSeason">
+
+            <div class="row tab-header ptb6 plr10 bgf5f5f5" *ngIf="!endedSeason"> 
                 <addAthlete *ngIf="selectedTabIndx == 0" [minAge]="teamdata.minAthleteAge"
                     [maxAge]="teamdata.maxAthleteAge" [selectedAthletes]="athleteListArr"
-                    [selectedLocation]="teamdata.location" [teamSeason]="teamdata.season" (emitfun)="addNewAthlete($event,res)" >
+                    [selectedLocation]="teamdata.location" [teamSeason]="teamdata.season"
+                    (emitfun)="addNewAthlete($event,res)">
                     <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15">Add
                         Athlete</button>
                 </addAthlete>
                 <addCoach *ngIf="selectedTabIndx == 1" [selectedCoaches]="coachListArr"
-                    [selectedLocation]="teamdata.location"  [teamSeason]="teamdata.season" (emitfun)="addNewCoach($event,res)">
+                    [selectedLocation]="teamdata.location" [teamSeason]="teamdata.season"
+                    (emitfun)="addNewCoach($event,res)">
                     <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15">Add
                         Coach</button>
                 </addCoach>
@@ -207,13 +206,22 @@
                         <i class="pl5 fa fa-info-circle blink"></i>
                     </span></button>
 
-                <newClass *ngIf="selectedTabIndx == 2" [alreadySelectedClass]="rows" [filter]="filterForAddingEvents" [teamSeason]="teamdata.season" 
-                    (emitfun)="addToEvents($event, res)">
+                <newClass *ngIf="selectedTabIndx == 2" [alreadySelectedClass]="rows" [filter]="filterForAddingEvents"
+                    [teamSeason]="teamdata.season" (emitfun)="addToEvents($event, res)">
                     <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15">Add To Existing
                         Event</button>
                 </newClass>
+                
                 <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15"
                     (click)="exportAllergyList()" *ngIf="selectedTabIndx == 3">Export</button>
+
+                <select class='form-control pull-right width160px height35px mtb13 mlr15' name="limit" id="limit"
+                    (change)="onRowLimitChange($event.target.value)" style="height: 35px;">
+                    <option [selected]='currentRowLimit === 10' value="10">10 rows per page</option>
+                    <option [selected]='currentRowLimit === 20' value="20">20 rows per page</option>
+                    <option [selected]='currentRowLimit === 50' value="50">50 rows per page</option>
+                    <option [selected]='currentRowLimit === 100' value="100">100 rows per page</option>
+                </select>
 
                 <div class="form-group pos-rel widtht-15p plr15" *ngIf="selectedTabIndx == 2">
                     <span class="pr10">Event Type</span>
@@ -224,13 +232,14 @@
                             [selected]="selectedEventFilter==eventType.name">{{eventType.name}}</option>
                     </select>
                 </div>
+                
             </div>
             <div class="row tab-container">
                 <div *ngIf="!drawAgain">
                     <div class="rightloader-position rightloader"></div>
                 </div>
                 <ngx-datatable *ngIf="drawAgain" class="material" [rows]="rows" [columnMode]="'force'"
-                    [headerHeight]="50" [footerHeight]="50" [rowHeight]="'auto'" [limit]="5"
+                    [headerHeight]="50" [footerHeight]="50" [rowHeight]="'auto'" [limit]="currentRowLimit"
                     (activate)="onActivate($event)" [selectionType]="'checkbox'" (select)='onSelect($event)'>
 
                     <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100"
