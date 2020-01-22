@@ -709,10 +709,20 @@ export class StaffDetailComponent {
             { level: '4', value: '4', active: false }, { level: '5', value: '5', active: false }
         ];
 
+        this.buildingSkillLevels = this.buildingSkillLevels.map(level => {
+            level.active = this.checkLevelBuilding(level.value)
+            return level
+        })
+
         this.tumblingLevels = [
             { level: '1', value: '1', active: false }, { level: '2', value: '2', active: false }, { level: '3', value: '3', active: false },
             { level: '4', value: '4', active: false }, { level: '5', value: '5', active: false }
         ];
+
+        this.tumblingLevels = this.tumblingLevels.map(level => {
+            level.active = this.checkLevelTumbling(level.value)
+            return level
+        })
 
         console.log('this.staffDetail', this.staffDetail.WCCImageIds);
         staffDet.parentsContact = staffDet.parentsContact ? staffDet.parentsContact : [];
@@ -750,6 +760,21 @@ export class StaffDetailComponent {
         }
         this.listLoader = false
         this.staffDetailTabChange();
+    }
+
+    updateBuildingSkillLevels(level) {
+        console.log("Update Level", level)
+        level.active = !level.active
+        this.buildingSkillLevels[(+level.value - 1)] = level
+
+        let levels = this.buildingSkillLevels.filter(level => level.active).map(level => level.value)
+        console.log(levels)
+    }
+
+    updateTumblingSkillLevels(level) {
+        console.log("Update Level", level)
+        level.active = !level.active
+        this.tumblingLevels[(+level.value - 1)] = level
     }
 
     checkLevelBuilding(level) {
@@ -963,8 +988,8 @@ export class StaffDetailComponent {
             },
             skillsAndPref: {
                 USAFLevel: {
-                    USAFLevelBuildingSkills: this.staffDetail.levelBuilding,
-                    USAFLevelTumbling: this.staffDetail.levelTumbling
+                    USAFLevelBuildingSkills: this.buildingSkillLevels.filter(level => level.active).map(level => level.value),
+                    USAFLevelTumbling: this.tumblingLevels.filter(level => level.active).map(level => level.value)
                 },
                 WCC: {
                     id: this.staffDetail.WCCId,
@@ -1766,9 +1791,21 @@ export class StaffDetailComponent {
     }
 
     updateLocation(res) {
-        console.log('arr', res);
-        this.staffDetail.mappedLocation = res;
-        //this.onChangeValue();
+        let req = {
+            locationIds: res.filter(location => !this.staffDetail.prefLocationId.includes(location.id)).map(location => location.id)
+        }
+        console.log(req)
+        this.listLoader = true
+        this.AthleteService.addLocation(req, this.staffDetail._id).subscribe(res => {
+            this.listLoader = false
+            this.getInitialData()
+        }, err => {
+
+            this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+            this.listLoader = false
+            this.getInitialData()
+
+        })
     }
 
     fileUpload1(res) {

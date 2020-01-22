@@ -1813,9 +1813,22 @@ export class AthleteDetailComponent {
     }
 
     updateLocation(res) {
-        console.log('arr', res);
-        this.athleteDetail.prefLocationId = res;
 
+        let req = {
+            locationIds: res.filter(location => !this.athleteDetail.prefLocationId.includes(location.id)).map(location => location.id)
+        }
+        console.log(req)
+        this.listLoader = true
+        this.AthleteService.addLocation(req, this.athleteDetail._id).subscribe(res => {
+            this.listLoader = false
+            this.getInitialData()
+        }, err => {
+
+            this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+            this.listLoader = false
+            this.getInitialData()
+
+        })
     }
 
     updateContact(res) {
