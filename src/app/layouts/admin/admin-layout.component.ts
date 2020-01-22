@@ -145,24 +145,26 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   }
   getTeamList() {
     this.teamListLoading = true
-    this.TeamService.getTeamList(this.filterQuery).subscribe(
-      data => {
-        this.chatList = data.result.data;
-        this.chatService.connect(this.chatList);
-        this.chatList.forEach(element => {
-          element['Fletter'] = element['name'].charAt(0);
-        });
-        this.teamListLoading = false
-      },
-      err => {
 
-      }
-    )
     this.SettingService.getLocationList().subscribe(
       data => {
-        console.log('data result', data.result)
         this.locations = data.result;
-        console.log('locationsh', this.locations);
+
+        this.TeamService.getTeamList(this.filterQuery).subscribe(
+          data => {
+            this.chatList = data.result.data;
+            let staffGroups = this.locations.map((location) => { return { _id: location.id, name: location.name + " Staff Group" } })
+            this.chatList = this.chatList.concat(staffGroups)
+            this.chatService.connect(this.chatList);
+            this.chatList.forEach(element => {
+              element['Fletter'] = element['name'].charAt(0);
+            });
+            this.teamListLoading = false
+          },
+          err => {
+
+          }
+        )
       },
       err => {
 
@@ -202,7 +204,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     this.getLocationList()
     //this.getNotificationList()
     //this.notificationSubscription = Observable.interval(1000 * 30)
-      //.subscribe(() => { this.getNotificationList() });
+    //.subscribe(() => { this.getNotificationList() });
 
   }
   chatPerson(chat) {

@@ -252,7 +252,7 @@ export class ChatService {
     if (presence.attributes.type) {
       if (presence.attributes.type.value == 'error') {
         // console.log('Chat Service : Error joining room');
-        this.connection.disconnect("Cannot Join Room");
+        //this.connection.disconnect("Cannot Join Room");
       }
       else {
 
