@@ -69,8 +69,8 @@ export class Event_newComponent {
     setDocument = false;
     docFile: any;
     coverImage: any;
-    docTypes: any = ['pdf', 'PDF', 'jpg', 'gif', 'bmp', 'png', 'jpeg', 'tiff'];
-    coverImgTypes: any = ["jpg", "gif", "bmp", "png", "jpeg", "tiff"];
+    docTypes: any = [ 'jpg', 'jpeg', 'png', 'tif', 'tiff',  'gif',  'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2'];
+    coverImgTypes: any = [ 'jpg', 'jpeg', 'png', 'tif', 'tiff',  'gif',  'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2'];
     fileSizes: any = [20, 400];
     fileSizes2: any = [20, 400];
     myaccord_status: any;
@@ -785,8 +785,8 @@ export class Event_newComponent {
         // athletesCopy
         console.log('response athlet', res);
         this.tempRemoveAthl = [];
-        this.eventData.athletes = res.selectedData
-        this.eventData.athletesCopy.forEach(element => {
+        this.eventData.athletes = res.selectedData;
+        this.eventData.athletes.forEach(element => {
             if(res.selectedData.indexOf(element) < 0){
                 this.tempRemoveAthl.push(element._id)
             }
@@ -1818,7 +1818,7 @@ export class Event_newComponent {
     coverImg1(img): void {
         // console.log(img)
         if (img == "img") {
-            this.coverImgTypes = ["jpg", "gif", "bmp", "png", "jpeg", "tiff"];
+            this.coverImgTypes = [ 'jpg', 'jpeg', 'png', 'tif', 'tiff',  'gif',  'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2'];
         } else {
             this.coverImgTypes = ["pdf", "PDF"];
         }

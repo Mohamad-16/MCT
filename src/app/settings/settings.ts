@@ -75,7 +75,7 @@ export class SettingComponent {
     content: any;
     fileTypes_music: any = ['mp3', 'm4a'];
     fileTypes_doc: any = ['pdf', 'doc'];
-    fileType_logo: any = ["jpg", "gif", "bmp", "png", "jpeg","tiff"];
+    fileType_logo: any = ['jpg', 'jpeg', 'png', 'tif', 'tiff',  'gif',  'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2', "mp4", "avi", "m4v", "mov", "flv"];
     fileSizes: any = [20, 400];
     clubInfo: any;
     rowsNumber: number = 0;
@@ -1589,12 +1589,14 @@ export class SettingComponent {
     }
     
     updateDocumentNotify(){
-      
+        console.log(this.tempDocObj,this.document_datas);
         if((this.tempDocObj) && (( !_.isEqual(this.tempDocObj.fileName, this.document_datas.fileName))||( !_.isEqual(this.tempDocObj.isStaffOnly, this.document_datas.isStaffOnly)))){
             return true;
         }
         else
             return false;
+        
+            
     }
  
     updateLinkNotify(){

@@ -23,7 +23,7 @@ export class CreateTenantComponent implements OnInit {
   errorMap: any;
   showLoader = false;
   typePassword = '';
-  fileType_logo: any = ["jpg", "gif", "bmp", "png", "jpeg","tiff"];
+  fileType_logo: any = [ 'jpg', 'jpeg', 'png', 'tif', 'tiff',  'gif',  'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2'];
   clubLogo: any;
   clubEvent: any;
   isTenentCreated: boolean = false;

@@ -102,7 +102,8 @@ export class TeamComponent {
             "filters": {
                 "type": "VALUE",
                 "valueFilters": []
-            }
+            },
+            "seachKey":""
         };
 
         if (this.addLocFilter) {
