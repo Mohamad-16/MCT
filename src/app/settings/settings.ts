@@ -1591,10 +1591,10 @@ export class SettingComponent {
         else
             return false;
     }
-
-    updateDocumentNotify() {
-
-        if ((this.tempDocObj) && ((!_.isEqual(this.tempDocObj.fileName, this.document_datas.fileName)) || (!_.isEqual(this.tempDocObj.isStaffOnly, this.document_datas.isStaffOnly)))) {
+    
+    updateDocumentNotify(){
+        
+        if((this.tempDocObj) && (( !_.isEqual(this.tempDocObj.fileName, this.document_datas.fileName))||( !_.isEqual(this.tempDocObj.isStaffOnly, this.document_datas.isStaffOnly)))){
             return true;
         }
         else
@@ -2286,8 +2286,9 @@ export class SettingComponent {
             if (!this.link_datas['yourLink'] || this.link_datas['yourLink'] == '' || _.isEmpty(this.link_datas['yourLink'].trim())) {
                 this.errorMap.put('yourLink', MESSAGES.msg['ERR27']);
             }
-            else if (!regexp_url.test(this.link_datas.yourLink)) {
-                this.errorMap.put("yourLink", MESSAGES.msg["ERR19"]);
+            
+            if (!regexp_url.test(this.link_datas.yourLink)) {
+                this.errorMap.put("yourLink" , MESSAGES.msg["ERR19"]);
             }
         } else if (this.selectedTabIndx == 1) {
             this.category_datas.name = this.category_datas.name.replace(regexp_empty, '');
@@ -2364,9 +2365,23 @@ export class SettingComponent {
             if (this.clubInfo.web.replace(regexp_empty, '') == '') {
                 this.errorMap.put("clubWebsite", MESSAGES.msg["clubWebsite"]);
             }
-            else if (!regexp_url.test(this.clubInfo.web)) {
-                this.errorMap.put("clubWebsite", MESSAGES.msg["ERR19"]);
+            console.log("----------",this.clubInfo.web);
+            var expression = /[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)?/gi;
+            
+            var regex = new RegExp(expression);
+            console.log("-----------=",this.clubInfo.web.match(regex))
+            if ((this.clubInfo.web.match(regex))) {
+               
             }
+            else{
+                console.log("err=============");
+                
+                this.errorMap.put("clubWebsite" , MESSAGES.msg["ERR19"]);
+            }
+            // if (!regexp_url.test(this.clubInfo.web)) {
+
+            //     this.errorMap.put("clubWebsite" , MESSAGES.msg["ERR19"]);
+            // }
             if (this.clubInfo.address.replace(regexp_empty, '') == '') {
                 this.errorMap.put("clubAddress", MESSAGES.msg["clubAddress"]);
             }

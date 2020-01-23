@@ -264,7 +264,8 @@
                                     <div class="form-group">
                                         <label>Post Code</label>
                                         <input type="text" class="form-control dark_input"
-                                            [(ngModel)]="athleteDetail.postalCode" (change)="onChangeValue()" />
+                                            [(ngModel)]="athleteDetail.postalCode" (change)="onChangeValue()" (keypress)="numberOnly($event)"
+                                            />
                                     </div>
                                 </div>
                             </div>
