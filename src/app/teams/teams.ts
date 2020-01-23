@@ -97,7 +97,7 @@ export class TeamComponent {
         $('.Teams_state').addClass('open'); // add active class
         this.filterQuery = {
             "sort": [
-                "+name"
+                "+name" 
             ],
             "filters": {
                 "type": "VALUE",

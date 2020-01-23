@@ -1572,9 +1572,9 @@ export class SettingComponent {
     updateClubInfoNotify(){
 
   
-        console.log("------", this.tempClubInfoObj,this.clubInfo);
-
-        console.log("aaa--((this.tempClubInfoObj.ABN != this.clubInfo.abn) ||(this.tempClubInfoObj.clubAddress != this.clubInfo.address)||(this.tempClubInfoObj.clubName != this.clubInfo.clubName)||(this.tempClubInfoObj.clubContact != this.clubInfo.contact)||(this.tempClubInfoObj.imageId != this.clubInfo.imageId)||(this.tempClubInfoObj.webSite != this.clubInfo.web))")
+        // console.log("------", this.tempClubInfoObj,this.clubInfo);
+        // console.log("aaa--((this.tempClubInfoObj.ABN != this.clubInfo.abn) ||(this.tempClubInfoObj.clubAddress != this.clubInfo.address)||(this.tempClubInfoObj.clubName != this.clubInfo.clubName)||(this.tempClubInfoObj.clubContact != this.clubInfo.contact)||(this.tempClubInfoObj.imageId != this.clubInfo.imageId)||(this.tempClubInfoObj.webSite != this.clubInfo.web))")
+        
         if((this.tempClubInfoObj ) &&
         ((!_.isEqual(this.tempClubInfoObj.ABN,this.clubInfo.abn)) ||
         (!_.isEqual(this.tempClubInfoObj.clubAddress,this.clubInfo.address))||
@@ -1589,7 +1589,7 @@ export class SettingComponent {
     }
     
     updateDocumentNotify(){
-        console.log(this.tempDocObj,this.document_datas);
+        
         if((this.tempDocObj) && (( !_.isEqual(this.tempDocObj.fileName, this.document_datas.fileName))||( !_.isEqual(this.tempDocObj.isStaffOnly, this.document_datas.isStaffOnly)))){
             return true;
         }
@@ -1617,13 +1617,13 @@ export class SettingComponent {
     }   
    
     updateSeasonNotify(){
-        console.log("updateSeasonNotify",this.tempSeasonobj,this.seasonData)
+        // console.log("updateSeasonNotify",this.tempSeasonobj,this.seasonData)
         var sd = moment(this.tempSeasonobj.startDate);
         var ed = moment(this.tempSeasonobj.endDate);
         var rd = moment(this.tempSeasonobj.regStartDate);
-        console.log(sd.isSame(moment(this.seasonData.startDate)),
+        // console.log(sd.isSame(moment(this.seasonData.startDate)),
         ed.isSame(moment(this.seasonData.endDate)) ,
-        rd.isSame(moment(this.seasonData.regStartDate)));
+        rd.isSame(moment(this.seasonData.regStartDate));
         
         if(
             !sd.isSame(moment(this.seasonData.startDate)) ||
@@ -2280,7 +2280,8 @@ export class SettingComponent {
             if (!this.link_datas['yourLink'] || this.link_datas['yourLink'] == '' || _.isEmpty(this.link_datas['yourLink'].trim())) {
                 this.errorMap.put('yourLink', MESSAGES.msg['ERR27']);
             }
-            else if (!regexp_url.test(this.link_datas.yourLink)) {
+            
+            if (!regexp_url.test(this.link_datas.yourLink)) {
                 this.errorMap.put("yourLink" , MESSAGES.msg["ERR19"]);
             }
         } else if (this.selectedTabIndx == 1) {
@@ -2358,9 +2359,23 @@ export class SettingComponent {
             if (this.clubInfo.web.replace(regexp_empty, '') == '') {
                 this.errorMap.put("clubWebsite", MESSAGES.msg["clubWebsite"]);
             }
-            else if (!regexp_url.test(this.clubInfo.web)) {
+            console.log("----------",this.clubInfo.web);
+            var expression = /[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)?/gi;
+            
+            var regex = new RegExp(expression);
+            console.log("-----------=",this.clubInfo.web.match(regex))
+            if ((this.clubInfo.web.match(regex))) {
+               
+            }
+            else{
+                console.log("err=============");
+                
                 this.errorMap.put("clubWebsite" , MESSAGES.msg["ERR19"]);
             }
+            // if (!regexp_url.test(this.clubInfo.web)) {
+
+            //     this.errorMap.put("clubWebsite" , MESSAGES.msg["ERR19"]);
+            // }
             if (this.clubInfo.address.replace(regexp_empty, '') == '') {
                 this.errorMap.put("clubAddress", MESSAGES.msg["clubAddress"]);
             }

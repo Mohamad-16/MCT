@@ -1674,6 +1674,10 @@ export class AthleteDetailComponent {
             this.showErrorMessage("Please enter first name")
             return false
         }
+        else if(this.athleteDetail.lastName.length < 3 || this.athleteDetail.lastName.trim() ==""){
+            this.showErrorMessage("Last name must be 3 characters long")
+            return false
+        }
         else if(!this.athleteDetail.lastName.trim() || this.athleteDetail.lastName.trim() ==""){
             this.showErrorMessage("Please enter last name")
             return false
@@ -2383,6 +2387,15 @@ export class AthleteDetailComponent {
         this.values = event.target.value;
         console.log(this.values);
     };
+    numberOnly(event): boolean {
+        const charCode = (event.which) ? event.which : event.keyCode;
+        if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+            return false;
+        }
+        return true;
+
+    }
+
     
 }
 
