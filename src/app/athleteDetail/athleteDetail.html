@@ -5,7 +5,8 @@
     <div class="save-btn-box">
         <div
             *ngIf="athleteDetail.isRegisterd && !athleteDetail.isDeactivaeReq && athleteDetail.isActive && !param.preApprovalReqId">
-            <button class="btn-approve font-13 btn-gen font-13 brdr-primary-btn btn-basic plr40 ptb3" (click)="validateForSave()">Save</button>
+            <button class="btn-approve font-13 btn-gen font-13 brdr-primary-btn btn-basic plr40 ptb3"
+                (click)="validateForSave()">Save</button>
         </div>
     </div>
 </div>
@@ -15,7 +16,7 @@
             <div class="loaderImage"><img src="../../assets/images/star.png" /></div>
         </div>
     </div>
-    <div class="row col-md-12">
+    <div class="row col-md-12 mb15">
 
         <div class=" plr0 athletedetailContainerr brdr-rds-top-10">
             <div class="row mlr0 athletedetailHeader pad15">
@@ -88,13 +89,15 @@
                                 Reset Password
                             </confirmDelete>
                         </li> -->
-                        <li *ngIf="!this.athleteDetail.isRejected && !athleteDetail.isRegisterd && !param.requestId && !param.preApprovalReqId">
+                        <li
+                            *ngIf="!this.athleteDetail.isRejected && !athleteDetail.isRegisterd && !param.requestId && !param.preApprovalReqId">
                             <confirmDelete (emitFun)="changeStatusFalse($event, list,false)" [arrIndex]="cIndex+1">
                                 <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15"
                                     [disabled]="athleteDetail.isRegisterd">Reject</button>
                             </confirmDelete>
                         </li>
-                        <li *ngIf="!this.athleteDetail.isRejected && !athleteDetail.isRegisterd && !param.requestId && !param.preApprovalReqId">
+                        <li
+                            *ngIf="!this.athleteDetail.isRejected && !athleteDetail.isRegisterd && !param.requestId && !param.preApprovalReqId">
                             <confirmDelete (emitFun)="changeStatusTrue($event, list,true)" [arrIndex]="cIndex+1">
                                 <button class="btn-approve font-13"
                                     [disabled]="athleteDetail.isRegisterd">Approve</button>
@@ -618,8 +621,11 @@
                                 </md-tab>
                             </ng-container>
                         </md-tab-group>
+
                         <div class="col-md-12 tab-header plr0"
                             *ngIf="!param.preApprovalReqId && selectedTabIndx != 6 && !(tabListArr[selectedTabIndx] == 'Teams' && param.requestId) && !(tabListArr[selectedTabIndx] == 'Upcoming Events' && param.requestId)">
+
+
 
                             <span *ngIf=" tabListArr[selectedTabIndx]=='Family Unit'">
                                 <newfamily2 (emitfun)=" addNewFamily2($event, res)">
@@ -912,7 +918,8 @@
                                 <div class="rightloader-position rightloader"></div>
                             </div>
                             <ngx-datatable *ngIf="drawAgain" #myTable class="material expandable" [columnMode]="'force'"
-                                [headerHeight]="50" [footerHeight]="50" [rowHeight]="'auto'" [rows]="rows" [limit]='5'>
+                                [headerHeight]="50" [footerHeight]="50" [rowHeight]="'auto'" [rows]="rows"
+                                [limit]='currentRowLimit'>
                                 <!-- Row Detail Template -->
                                 <ngx-datatable-row-detail [rowHeight]="'auto'" #myDetailRow
                                     (toggle)="onDetailToggle($event)">
@@ -1040,6 +1047,15 @@
                                 </ngx-datatable-column>
 
                             </ngx-datatable>
+                        </div>
+                        <div class="col-md-12 tab-header bg-col-ffffff plr0">
+                            <select class='form-control pull-right width160px height35px mb13 mlr15' name="limit"
+                                id="limit" (change)="onRowLimitChange($event.target.value)" style="height: 35px;">
+                                <option [selected]='currentRowLimit === 10' value="10">10 rows per page</option>
+                                <option [selected]='currentRowLimit === 20' value="20">20 rows per page</option>
+                                <option [selected]='currentRowLimit === 50' value="50">50 rows per page</option>
+                                <option [selected]='currentRowLimit === 100' value="100">100 rows per page</option>
+                            </select>
                         </div>
                     </div>
 

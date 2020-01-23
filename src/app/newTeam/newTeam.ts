@@ -35,6 +35,7 @@ export class NewTeamComponent {
     metaJsonfile: any;
     metaColumnList: any;
     count = 0;
+    currentRowLimit = 100
     rows = [];
     drawAgain: boolean = true;
     editLoader: boolean = false;
@@ -87,9 +88,9 @@ export class NewTeamComponent {
         this.route.params.subscribe(params =>
             this.param = params);
         console.log('test console', this.param);
-      
 
-        if(localStorage.getItem("teamDetails") !== null) {
+
+        if (localStorage.getItem("teamDetails") !== null) {
             this.teamdata = JSON.parse(localStorage.getItem('teamDetails'))
             this.athleteListArr = this.teamdata.athleteListArr
             this.coachListArr = this.teamdata.coachListArr
@@ -139,8 +140,7 @@ export class NewTeamComponent {
                     {
                         label: '#',
                         key: 'setindex',
-                        width: 10,
-                        dynamicClass: 'width60px'
+                        dynamicClass: 'width120px'
                     },
                     // {
                     //     label: 'ID',
@@ -167,8 +167,7 @@ export class NewTeamComponent {
                     {
                         label: '#',
                         key: 'setindex',
-                        width: 10,
-                        dynamicClass: 'width60px'
+                        dynamicClass: 'width120px'
                     },
                     // {
                     //     label: 'ID',
@@ -210,7 +209,7 @@ export class NewTeamComponent {
                     {
                         label: 'Event Name',
                         key: 'tittle',
-                        width:200
+                        width: 200
                     },
                     {
                         label: 'From',
@@ -271,10 +270,10 @@ export class NewTeamComponent {
         this.athleteDetailTabChange();
         this.locationList();
         this.getEventTypes();
-        if(!this.param.teamlId){
+        if (!this.param.teamlId) {
             this.getSeasonsList();
         }
-       
+
         this.logAmplitudeEvent('ADMIN_NEW_TEAM');
 
     }
@@ -416,8 +415,8 @@ export class NewTeamComponent {
     //     this.isDataChanged = !_.isEqual(this.teamdata, this.teamdataCopy)
     // }
     checkForDataChange() {
-        if(!_.isEqual(this.teamdata, this.teamdataCopy)){
-            this.valueChange=true;
+        if (!_.isEqual(this.teamdata, this.teamdataCopy)) {
+            this.valueChange = true;
         }
         return !_.isEqual(this.teamdata, this.teamdataCopy)
     }
@@ -509,6 +508,12 @@ export class NewTeamComponent {
 
     copyEmailId() {
         this.configureClipboard()
+    }
+
+    onRowLimitChange(value) {
+        console.log("Limit changed")
+        this.currentRowLimit = +value
+        this.athleteDetailTabChange()
     }
 
     configureClipboard() {
@@ -751,9 +756,9 @@ export class NewTeamComponent {
 
     viewDetail(obj) {
 
-        this.teamdata['athleteListArr']=this.athleteListArr
-        this.teamdata['coachListArr']=this.coachListArr
-        localStorage.setItem('teamDetails',JSON.stringify(this.teamdata))
+        this.teamdata['athleteListArr'] = this.athleteListArr
+        this.teamdata['coachListArr'] = this.coachListArr
+        localStorage.setItem('teamDetails', JSON.stringify(this.teamdata))
         var url = ""
 
         if (this.selectedTabIndx == 0) {
@@ -807,10 +812,10 @@ export class NewTeamComponent {
             data => {
                 data.result = data.result.filter((location => location.isActive))
                 this.locationListArr = data.result;
-                console.log("this.param.teamlId>>>>>>>>>>>>>>>>>",!this.param.teamlId)
-                console.log("this.locationListArr",this.locationListArr.length)
-                if(this.locationListArr.length == 0){
-                   this.errorMap.put("teamLocation", MESSAGES.msg["UpdateLocation"]);
+                console.log("this.param.teamlId>>>>>>>>>>>>>>>>>", !this.param.teamlId)
+                console.log("this.locationListArr", this.locationListArr.length)
+                if (this.locationListArr.length == 0) {
+                    this.errorMap.put("teamLocation", MESSAGES.msg["UpdateLocation"]);
                 }
                 else if (!this.param.teamlId) {
                     this.teamdata.location = data.result[0].id;
@@ -1156,7 +1161,7 @@ export class NewTeamComponent {
         // }
 
         //--fh
-        
+
         if (!this.teamdata.location || this.teamdata.location == '') {
             this.errorMap.put("teamLocation", MESSAGES.msg["ERR9"]);
         }
@@ -1259,19 +1264,19 @@ export class NewTeamComponent {
                 "value": false
             })
         }
-//hari
+        //hari
         this.SettingService.getSeasonDatesList(filters).subscribe(res => {
             if (res && res['result'] && res['result']['data']) {
                 this.seasonData = res['result']['data'];
-                console.log("-------",this.seasonData);
-                console.log("-------",this.teamdata.season);
+                console.log("-------", this.seasonData);
+                console.log("-------", this.teamdata.season);
                 // let teamTypeID = this.seasonData.filter((type) => {
                 //     return type.name === "Team"
                 // }).map((team)=> team.id)[0]
 
-                this.endedSeason = this.seasonData.filter((val)=> val._id === this.teamdata.season).map((val)=>val.isEnded)[0]
-                console.log("this.endedSeason",this.endedSeason);
-                
+                this.endedSeason = this.seasonData.filter((val) => val._id === this.teamdata.season).map((val) => val.isEnded)[0]
+                console.log("this.endedSeason", this.endedSeason);
+
                 if (!this.param.teamlId && this.seasonData.length > 0) {
                     this.teamdata.season = this.seasonData[0]._id
                 }
@@ -1289,5 +1294,5 @@ export class NewTeamComponent {
 
     }
 
-      
+
 }

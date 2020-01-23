@@ -23,7 +23,7 @@ import { Observable } from 'rxjs/Observable';
 import { } from "googlemaps";
 import { Subscription } from 'rxjs';
 import { EventCancelModel } from 'app/shared/eventCancel/eventCancel';
-import {EventEmitter, Output } from '@angular/core';
+import { EventEmitter, Output } from '@angular/core';
 @Component({
     selector: 'app-dashboard',
     templateUrl: './event_new.html',
@@ -106,7 +106,7 @@ export class Event_newComponent {
     eventDate: any;
     APIEventData: any;
     floorsOccupied = [];
-    
+
     @ViewChild(NewTeamModel) newTeamModel: NewTeamModel;
     @ViewChild(NewlocationModel) newLocationModel: NewlocationModel;
     @ViewChild(AddAthleteModel) newAthleteModel: AddAthleteModel;
@@ -116,19 +116,19 @@ export class Event_newComponent {
     @ViewChild("EventSaveAsDraft") eventSaveAsDraftConfirmModel: ConfirmBackModel;
     @ViewChild("EventUpdate") eventUpdateConfirmModel: ConfirmBackModel;
     @ViewChild("EventDelete") eventDeleteConfirmModel: ConfirmBackModel;
-    
+
     EventDelete
     selectedTypeIsClass: boolean;
     selectedTypeIsTeam: boolean;
     seasonData: Array<any> = [];
 
-    today =new Date()
+    today = new Date()
     myOptions: INgxMyDpOptions = {
         // other options...
         dateFormat: 'dd-mm-yyyy',
         showTodayBtn: false,
-        maxYear:9999,
-        disableDateRanges: [{begin:{year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1},end:{year:9999,month:12,day:31}}],
+        maxYear: 9999,
+        disableDateRanges: [{ begin: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, end: { year: 9999, month: 12, day: 31 } }],
     };
     teamSeason: boolean = false;
     teamTypeAvailable: boolean = false;
@@ -187,7 +187,7 @@ export class Event_newComponent {
             data => {
                 console.log('calender list category', data.result);
                 this.subTypes = data.result;
-                console.log("------------------subTypes",this.subTypes);
+                console.log("------------------subTypes", this.subTypes);
                 if (this.subTypes.length > 0) {
                     this.eventData.type = this.subTypes[0].id
                     this.onTypeValue(this.subTypes[0].id, 'type')
@@ -213,16 +213,16 @@ export class Event_newComponent {
                         this.teamTypeAvailable = true;
                         let teamData = JSON.parse(localStorage.getItem('TeamToAdd'))
                         this.eventData.teams = [teamData];
-                        console.log("------------------subTypes",this.subTypes);
-                        
+                        console.log("------------------subTypes", this.subTypes);
+
                         let teamTypeID = this.subTypes.filter((type) => {
                             return type.name === "Team"
-                        }).map((team)=> team.id)[0]
-                        console.log("teamTypeID----->",teamTypeID);
-                        
+                        }).map((team) => team.id)[0]
+                        console.log("teamTypeID----->", teamTypeID);
+
                         this.eventData.type = teamTypeID
                         this.onTypeValue(teamTypeID, 'type')
-                        console.log("***this.eventData.teams***",this.eventData.teams);
+                        console.log("***this.eventData.teams***", this.eventData.teams);
                     }
 
                     console.log('not param check');
@@ -305,7 +305,7 @@ export class Event_newComponent {
                         staffs: income_data.staffs,
                         staffsCopy: income_data.staffs,
                         athletes: income_data.athletes,
-                        athletesCopy:income_data.athletes,
+                        athletesCopy: income_data.athletes,
                         publishFlag: income_data.publishFlag,
                         eventId: income_data._id,
                         documentAttachedIds: income_data.documentAttachedIds,
@@ -751,10 +751,10 @@ export class Event_newComponent {
         if (this.newTeamModel.filterByType) {
             this.newTeamModel.typeId = this.eventData.subType;
         }
-        if(this.eventData.season){
+        if (this.eventData.season) {
             this.newTeamModel.eventSeason = this.eventData.season
         }
-      
+
         this.newTeamModel.openExportModel();
     }
     accord_addLocation(e) {
@@ -763,15 +763,15 @@ export class Event_newComponent {
     }
     accord_addAthlete(e) {
         e.stopPropagation();
-        if(this.eventData.season){
+        if (this.eventData.season) {
             this.newAthleteModel.eventSeason = this.eventData.season
         }
-        this.newAthleteModel.athleteCapacity= this.eventData.capacity
+        this.newAthleteModel.athleteCapacity = this.eventData.capacity
         this.newAthleteModel.openExportModel()
     }
-    accord_addStaff(e) {    
+    accord_addStaff(e) {
         e.stopPropagation();
-        if(this.eventData.season){
+        if (this.eventData.season) {
             this.newCoachModel.eventSeason = this.eventData.season
         }
         this.newCoachModel.openExportModel()
@@ -790,7 +790,7 @@ export class Event_newComponent {
             if(res.selectedData.indexOf(element) < 0){
                 this.tempRemoveAthl.push(element._id)
             }
-            
+
         });
         this.onChangeValue();
     }
@@ -802,10 +802,10 @@ export class Event_newComponent {
         //     this.eventData.staffs.push(element);
         // });
         this.eventData.staffsCopy.forEach(element => {
-            if(res.selectedData.indexOf(element) < 0){
+            if (res.selectedData.indexOf(element) < 0) {
                 this.tempREmoveStaf.push(element._id)
             }
-            
+
         });
         this.onChangeValue();
     }
@@ -823,11 +823,11 @@ export class Event_newComponent {
     }
     accordd_remoAthlete(indx) {
         let findObj = this.eventData.athletes[indx];
-       
+
         console.log('find obb remove athlet', findObj);
         console.log('event data athlets', this.eventData.athletes);
         this.tempRemoveAthl.push(findObj._id);
-     
+
         this.eventData.athletes.splice(indx, 1);
         this.onChangeValue();
     }
@@ -1038,8 +1038,8 @@ export class Event_newComponent {
         }
         //  console.log(this.selectedAthleteData.length , this.eventData.capacity,this.selectedAthleteData.length > this.eventData.capacity);
         // if(this.selectedAthleteData.length > this.eventData.capacity){
-           
-            
+
+
         //     this.errorMap.put( "Athelete can't be added more than capacity ")
         //     // if (!targetElement) {
         //     //     targetElement = this.eventDates.nativeElement
@@ -1512,7 +1512,7 @@ export class Event_newComponent {
             try {
                 this.CalenderService.updateCalenderEvent(reqObj).subscribe(
                     data => {
-                        data.result = "Successfully Updated the Event"
+                        data.result = "Successfully Updated the Event. Please allow a few seconds for your request to be completed."
                         resolve(data);
                         console.log("Event Basic Details Updated");
                     }, error => {
@@ -1644,14 +1644,15 @@ export class Event_newComponent {
                     localStorage.removeItem("TeamToAdd")
                     this.editLoader = false;
                     if (this.canPublish) {
+                        data.result = "Successfully created the event. Please allow a few seconds for your request to be completed."
                         this.ErrorshowService.showRespMesg(data);
                     } else {
-                        data.result = "Successfully Drafted the Event"
+                        data.result = "Successfully Drafted the Event. Please allow a few seconds for your request to be completed."
                         this.ErrorshowService.showRespMesg(data);
                     }
                     this.eventBack(data);
                 }
-               
+
                 else {
                     this.ErrorshowService.showRespMesg(data);
                 }
@@ -1964,17 +1965,17 @@ export class Event_newComponent {
                     if (localStorage.getItem("TeamToAdd")) {
                         this.teamSeason = true;
                         let teamData = JSON.parse(localStorage.getItem('TeamToAdd'))
-                        console.log("***teamData***",teamData.season);
-                            this.eventData.season = teamData.season;
-                            this.onSelectSeason(teamData.season);
+                        console.log("***teamData***", teamData.season);
+                        this.eventData.season = teamData.season;
+                        this.onSelectSeason(teamData.season);
                     }
                     else {
                         this.eventData.season = this.seasonData[0]._id
                         this.onSelectSeason(this.seasonData[0]._id);
                     }
-                    
+
                 }
-                
+
             }
         }, err => {
 

@@ -5,6 +5,7 @@ import { MESSAGES } from "../services/messages/messages.services";
 import { REGEX } from "../services/regx.service";
 import { SharedDataService } from '../services/sharedDataService';
 import { LocationService } from "../services/locationService";
+import { TeamService } from '../services/team.service';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { trigger, state, style, transition, animate, keyframes } from '@angular/animations';
 import { FileReaderEvent } from "../interface/fileReader.interface";
@@ -75,7 +76,7 @@ export class SettingComponent {
     content: any;
     fileTypes_music: any = ['mp3', 'm4a'];
     fileTypes_doc: any = ['pdf', 'doc'];
-    fileType_logo: any = ['jpg', 'jpeg', 'png', 'tif', 'tiff',  'gif',  'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2', "mp4", "avi", "m4v", "mov", "flv"];
+    fileType_logo: any = ["jpg", "gif", "bmp", "png", "jpeg", "tiff"];
     fileSizes: any = [20, 400];
     clubInfo: any;
     rowsNumber: number = 0;
@@ -98,9 +99,9 @@ export class SettingComponent {
     actualIndex = 0;
     dateFormat = "DD-MM-YYYY";
     seasonValid = {
-        startDate: new Date(new Date().setMonth(new Date().getMonth()-1)),
-        endDate: new Date(new Date().setMonth(new Date().getMonth()-1)),
-        regStartDate: new Date(new Date().setMonth(new Date().getMonth()-1)),
+        startDate: new Date(new Date().setMonth(new Date().getMonth() - 1)),
+        endDate: new Date(new Date().setMonth(new Date().getMonth() - 1)),
+        regStartDate: new Date(new Date().setMonth(new Date().getMonth() - 1)),
         formattedDate: moment(new Date()).format("YYYY/MM/DD")
     }
     public editor;
@@ -151,6 +152,7 @@ export class SettingComponent {
     constructor(public toastr: ToastsManager,
         public ErrorshowService: ErrorshowService,
         private SettingService: SettingService,
+        private TeamService: TeamService,
         private router: Router,
         private cd: ChangeDetectorRef,
         private sharedDataService: SharedDataService,
@@ -195,12 +197,12 @@ export class SettingComponent {
          callback - toShowRightContainer('new')
          */
         // setTimeout(() => {
-            if (this.sharedDataService.get() == 1) {
-                this.actualIndex = 1;
-                setTimeout(() => {
-                    this.toShowRightContainer('new');
-                }, 100)
-            }
+        if (this.sharedDataService.get() == 1) {
+            this.actualIndex = 1;
+            setTimeout(() => {
+                this.toShowRightContainer('new');
+            }, 100)
+        }
         // }, 100)
 
 
@@ -651,7 +653,7 @@ export class SettingComponent {
     };
 
 
-    
+
 
 
     getInitialData(cb) {
@@ -747,10 +749,10 @@ export class SettingComponent {
                     }
                     cb(data.result.data);
                 },
-                
-                err => { 
+
+                err => {
                     console.log('err', err);
-                    this.errFunc(err); 
+                    this.errFunc(err);
                 }
             )
         } else if (this.selectedTabIndx == 1) {
@@ -854,8 +856,8 @@ export class SettingComponent {
             this.SettingService[this.metaJsonfile[this.selectedTabIndx]]().subscribe(
                 data => {
                     console.log('data response clubinfo', data);
-                   
-                  
+
+
                     // if (data.result.length > 10) {
                     //     this.rowsNumber = 10;
                     // } else {
@@ -888,10 +890,10 @@ export class SettingComponent {
      */
     onChangeTab() {
         console.log('this.selectedTabIndx', this.actualIndex, this.selectedTabIndx);
-        if (this.actualIndex==0) {
-            this.selectedTabIndx=8;
+        if (this.actualIndex == 0) {
+            this.selectedTabIndx = 8;
         } else {
-            this.selectedTabIndx = this.actualIndex-1;
+            this.selectedTabIndx = this.actualIndex - 1;
         }
         console.log('this.selectedTabIndx', this.actualIndex, this.selectedTabIndx);
 
@@ -902,7 +904,7 @@ export class SettingComponent {
         this.visibility = 'hidden';
         this.cIndex = '';
         this.rowList_musicDoc = [];
-        
+
         if (this.curIndex != this.selectedTabIndx) {
             this.currentPage = 0;
             this.offsetValue = 1;
@@ -979,13 +981,14 @@ export class SettingComponent {
                     // },1500);
 
                 },
-                err => { 
+                err => {
                     console.log('test');
-                    
-                    this.errFunc(err); }
+
+                    this.errFunc(err);
+                }
             )
             console.log();
-            
+
             this.showLoader = false;
         }
 
@@ -1071,7 +1074,7 @@ export class SettingComponent {
             url = 'web/api/v1/settings/music_file/delete';
         } else if (this.selectedTabIndx == 8) {
             this.logAmplitudeEvent('ADMIN_SETTINGS_SEASON_DELETE')
-            url = 'web/api/v1/seasons/'+res._id;
+            url = 'web/api/v1/seasons/' + res._id;
         }
         this.uploadingDoc = true;
 
@@ -1348,8 +1351,8 @@ export class SettingComponent {
     toShowRightContainer(obj, index?: any) {
         console.log(obj, index);
         // this.tempObj = obj;
-        
-        
+
+
         console.log(this.tempLoactionObj);
         this.sharedDataService.set(0);
         this.openRightContainer = true;
@@ -1437,8 +1440,8 @@ export class SettingComponent {
             if (obj == 'new') {
                 delete this.seasonData;
                 this.seasonData = {
-                    
-              }
+
+                }
             }
             else {
                 this.tempSeasonobj = JSON.parse(JSON.stringify(obj))
@@ -1453,7 +1456,7 @@ export class SettingComponent {
             }
             console.log('this.seasonData', this.seasonData);
 
-        } 
+        }
         else if (this.selectedTabIndx == 4) {
             if (obj == 'new') {
                 this.link_datas = {
@@ -1541,6 +1544,7 @@ export class SettingComponent {
                         }]
                 }
             } else {
+                this.isConfirmingEventTypeEdit = false
                 this.tempCategoryObj = JSON.parse(JSON.stringify(obj));
                 this.category_datas = JSON.parse(JSON.stringify(obj));
 
@@ -1555,22 +1559,24 @@ export class SettingComponent {
     /*
         Create new
      */
-    updateLocationNotify(){
-        if((this.tempLoactionObj) && (( !_.isEqual(this.tempLoactionObj.name, this.location_datas.name))||( !_.isEqual(this.tempLoactionObj.floors, this.location_datas.floors)))){
+    updateLocationNotify() {
+        if ((this.tempLoactionObj) && ((!_.isEqual(this.tempLoactionObj.name, this.location_datas.name)) || (!_.isEqual(this.tempLoactionObj.floors, this.location_datas.floors)))) {
             return true;
         }
         else
             return false;
     }
-    updateEventNotify(){
-        if((this.tempCategoryObj) && (( !_.isEqual(this.tempCategoryObj.name, this.category_datas.name))||( !_.isEqual(this.tempCategoryObj.subCategories, this.category_datas.subCategories)))){
+    updateEventNotify() {
+        if ((this.tempCategoryObj) && ((!_.isEqual(this.tempCategoryObj.name, this.category_datas.name)) || (!_.isEqual(this.tempCategoryObj.subCategories, this.category_datas.subCategories)))) {
             return true;
         }
         else
             return false;
     }
-    updateClubInfoNotify(){
+    updateClubInfoNotify() {
 
+
+<<<<<<< HEAD
   
         // console.log("------", this.tempClubInfoObj,this.clubInfo);
         // console.log("aaa--((this.tempClubInfoObj.ABN != this.clubInfo.abn) ||(this.tempClubInfoObj.clubAddress != this.clubInfo.address)||(this.tempClubInfoObj.clubName != this.clubInfo.clubName)||(this.tempClubInfoObj.clubContact != this.clubInfo.contact)||(this.tempClubInfoObj.imageId != this.clubInfo.imageId)||(this.tempClubInfoObj.webSite != this.clubInfo.web))")
@@ -1582,15 +1588,34 @@ export class SettingComponent {
         (!_.isEqual(this.tempClubInfoObj.clubContact, this.clubInfo.contact))||
         (!_.isEqual(this.tempClubInfoObj.imageId , this.clubInfo.imageId))||
         (!_.isEqual(this.tempClubInfoObj.webSite , this.clubInfo.web)) ) ) {
+=======
+        console.log("------", this.tempClubInfoObj, this.clubInfo);
+
+        console.log("aaa--((this.tempClubInfoObj.ABN != this.clubInfo.abn) ||(this.tempClubInfoObj.clubAddress != this.clubInfo.address)||(this.tempClubInfoObj.clubName != this.clubInfo.clubName)||(this.tempClubInfoObj.clubContact != this.clubInfo.contact)||(this.tempClubInfoObj.imageId != this.clubInfo.imageId)||(this.tempClubInfoObj.webSite != this.clubInfo.web))")
+        if ((this.tempClubInfoObj) &&
+            ((!_.isEqual(this.tempClubInfoObj.ABN, this.clubInfo.abn)) ||
+                (!_.isEqual(this.tempClubInfoObj.clubAddress, this.clubInfo.address)) ||
+                (!_.isEqual(this.tempClubInfoObj.clubName, this.clubInfo.clubName)) ||
+                (!_.isEqual(this.tempClubInfoObj.clubContact, this.clubInfo.contact)) ||
+                (!_.isEqual(this.tempClubInfoObj.imageId, this.clubInfo.imageId)) ||
+                (!_.isEqual(this.tempClubInfoObj.webSite, this.clubInfo.web)))) {
+>>>>>>> 79875e7f54bef5fa11adb0bb6db87c4edf123f66
             return true;
         }
         else
-        return false;
+            return false;
     }
+<<<<<<< HEAD
     
     updateDocumentNotify(){
         
         if((this.tempDocObj) && (( !_.isEqual(this.tempDocObj.fileName, this.document_datas.fileName))||( !_.isEqual(this.tempDocObj.isStaffOnly, this.document_datas.isStaffOnly)))){
+=======
+
+    updateDocumentNotify() {
+
+        if ((this.tempDocObj) && ((!_.isEqual(this.tempDocObj.fileName, this.document_datas.fileName)) || (!_.isEqual(this.tempDocObj.isStaffOnly, this.document_datas.isStaffOnly)))) {
+>>>>>>> 79875e7f54bef5fa11adb0bb6db87c4edf123f66
             return true;
         }
         else
@@ -1598,22 +1623,23 @@ export class SettingComponent {
         
             
     }
- 
-    updateLinkNotify(){
-      
-        if((this.tempLinkObj) && (( !_.isEqual(this.tempLinkObj.title, this.link_datas.title))||( !_.isEqual(this.tempLinkObj.isStaffOnly,this.link_datas.isStaffOnly)))){
+
+    updateLinkNotify() {
+
+        if ((this.tempLinkObj) && ((!_.isEqual(this.tempLinkObj.title, this.link_datas.title)) || (!_.isEqual(this.tempLinkObj.isStaffOnly, this.link_datas.isStaffOnly)))) {
             return true;
         }
         else
             return false;
-    }        
-    updateMusicNotify(){
-      
-        if((this.tempMusicObj) && (( !_.isEqual(this.tempMusicObj.fileName, this.music_datas.fileName))||( !_.isEqual(this.tempMusicObj.isStaffOnly,this.music_datas.isStaffOnly)))){
+    }
+    updateMusicNotify() {
+
+        if ((this.tempMusicObj) && ((!_.isEqual(this.tempMusicObj.fileName, this.music_datas.fileName)) || (!_.isEqual(this.tempMusicObj.isStaffOnly, this.music_datas.isStaffOnly)))) {
             return true;
         }
         else
             return false;
+<<<<<<< HEAD
     }   
    
     updateSeasonNotify(){
@@ -1626,18 +1652,32 @@ export class SettingComponent {
         rd.isSame(moment(this.seasonData.regStartDate));
         
         if(
+=======
+    }
+
+    updateSeasonNotify() {
+        console.log("updateSeasonNotify", this.tempSeasonobj, this.seasonData)
+        var sd = moment(this.tempSeasonobj.startDate);
+        var ed = moment(this.tempSeasonobj.endDate);
+        var rd = moment(this.tempSeasonobj.regStartDate);
+        console.log(sd.isSame(moment(this.seasonData.startDate)),
+            ed.isSame(moment(this.seasonData.endDate)),
+            rd.isSame(moment(this.seasonData.regStartDate)));
+
+        if (
+>>>>>>> 79875e7f54bef5fa11adb0bb6db87c4edf123f66
             !sd.isSame(moment(this.seasonData.startDate)) ||
             !ed.isSame(moment(this.seasonData.endDate)) ||
             !rd.isSame(moment(this.seasonData.regStartDate))
-        ){
+        ) {
             return true;
         }
-        else{
+        else {
             return false;
         }
-    }  
+    }
     savefun() {
-        
+
         console.log('savefunc In');
         if (this.selectedTabIndx == 0) {
             console.log('selected location', this.location_datas);
@@ -1666,18 +1706,18 @@ export class SettingComponent {
                 console.log('savefunc success validation');
                 this.saveLink();
             }
-        } 
+        }
         else if (this.selectedTabIndx == 5) {
             if (this.validations(2)) {
                 console.log('savefunc success validation');
                 this.saveMusic();
             }
-         } else if (this.selectedTabIndx==8) {
-                if (this.validations(8)) {
-                    console.log('savefunc success validation');
-                    this.saveSeasonDates();
-                }
+        } else if (this.selectedTabIndx == 8) {
+            if (this.validations(8)) {
+                console.log('savefunc success validation');
+                this.saveSeasonDates();
             }
+        }
     }
     /*
      location dropdown it set the data
@@ -1712,7 +1752,7 @@ export class SettingComponent {
     }
     async saveLoaction() {
 
-        console.log("****this.location_datas.floors****",this.location_datas);
+        console.log("****this.location_datas.floors****", this.location_datas);
         let locationObj = Object.assign({}, this.location_datas);
         if (typeof this.cIndex == 'string') {
             this.uploadingDoc = true;
@@ -1730,6 +1770,7 @@ export class SettingComponent {
                         setindex: "",
                         floors: []
                     }
+                    this.TeamService.refreshTeamList();
                     this.ErrorshowService.showRespMesg(data);
                     this.onChangeTab();
                 },
@@ -1758,6 +1799,7 @@ export class SettingComponent {
                         setindex: "",
                         floors: []
                     }
+                    this.TeamService.refreshTeamList();
                     this.closeRightNav();
                     this.onChangeTab();
                 },
@@ -1886,7 +1928,7 @@ export class SettingComponent {
             )
 
         }
-         else {
+        else {
             console.log('else');
             this.rows[this.cIndex] = this.music_datas;
             this.logAmplitudeEvent('ADMIN_SETTINGS_MUSIC_UPDATE')
@@ -1912,11 +1954,11 @@ export class SettingComponent {
 
     async saveSeasonDates() {
         let seasonObj = {
-            startDate: moment(this.seasonData.startDate).set({hours: 0, minutes: 0, seconds: 0}).toISOString(),
+            startDate: moment(this.seasonData.startDate).set({ hours: 0, minutes: 0, seconds: 0 }).toISOString(),
             // startDate:    moment().add(2,'minutes').toISOString(),
-            endDate     : moment(this.seasonData.endDate).set({hours: 23, minutes: 59, seconds: 59}).toISOString(),
+            endDate: moment(this.seasonData.endDate).set({ hours: 23, minutes: 59, seconds: 59 }).toISOString(),
             // endDate:    moment().add(4,'minutes').toISOString(),
-            regStartDate: moment(this.seasonData.regStartDate).set({hours: 0, minutes: 0, seconds: 0}).toISOString(),
+            regStartDate: moment(this.seasonData.regStartDate).set({ hours: 0, minutes: 0, seconds: 0 }).toISOString(),
             //isActive: true
         }
         if (typeof this.cIndex == 'string') {
@@ -1928,7 +1970,7 @@ export class SettingComponent {
                     this.closeRightNav();
                     this.seasonData = {
                         startDate: '',
-                        endDate     : '',
+                        endDate: '',
                         regStartDate: '',
                         //isActive: false
                     }
@@ -1943,7 +1985,7 @@ export class SettingComponent {
             )
         }
         else {
-            
+
             this.uploadingDoc = true;
             this.logAmplitudeEvent('ADMIN_SETTINGS_SEASONN_UPDATE')
             this.SettingService.updateSeasonDates(seasonObj, this.seasonData.id).subscribe(
@@ -1952,7 +1994,7 @@ export class SettingComponent {
                     this.ErrorshowService.showRespMesg(data);
                     this.seasonData = {
                         startDate: '',
-                        endDate     : '',
+                        endDate: '',
                         regStartDate: ''
                     }
                     this.closeRightNav();
@@ -2224,33 +2266,33 @@ export class SettingComponent {
                 return floor
             })
 
-            if(floorHasError) {
+            if (floorHasError) {
                 this.errorMap.put("floorName", "");
             }
 
 
-            
+
         }
-        else if (this.selectedTabIndx == 3 ) {
-            if(this.isNewDoc){
+        else if (this.selectedTabIndx == 3) {
+            if (this.isNewDoc) {
                 if (this.rowList_musicDoc.length == 0) {
                     console.log('errrr found...')
                     this.errorMap.put("emptyArr", MESSAGES.msg["ERR10"]);
                 }
             }
-            else{
-                if(_.isEmpty(this.document_datas.fileName.trim())){
+            else {
+                if (_.isEmpty(this.document_datas.fileName.trim())) {
                     this.document_datas['error'] = "Filename cannot be empty"
                     return false
                 }
-                else{
-                    delete  this.document_datas['error']
+                else {
+                    delete this.document_datas['error']
                 }
             }
-            
+
         }
         else if (this.selectedTabIndx == 5) {
-            if(this.isNewDoc){
+            if (this.isNewDoc) {
                 console.log('errrr...')
                 if (this.rowList_musicDoc.length == 0) {
                     this.errorMap.put("emptyArr", MESSAGES.msg["ERR10"]);
@@ -2259,30 +2301,35 @@ export class SettingComponent {
                     this.errorMap.put("noRights", "Please confirm that you have the rights to share");
                 }
             }
-            else{
+            else {
                 if (_.isEmpty(this.music_datas.fileName.trim())) {
                     this.music_datas['error'] = "Filename cannot be empty"
                     return false
                 }
                 else {
-                    delete  this.music_datas['error']
-                } 
+                    delete this.music_datas['error']
+                }
             }
-           
-          
+
+
         }
         else if (this.selectedTabIndx == 4) {
             console.log('errr...');
             let regexp_url = new RegExp(REGEX.url);
-            if (!this.link_datas['title'] || this.link_datas['title'] == ''||_.isEmpty(this.link_datas['title'].trim())) {
+            if (!this.link_datas['title'] || this.link_datas['title'] == '' || _.isEmpty(this.link_datas['title'].trim())) {
                 this.errorMap.put('linkTitle', MESSAGES.msg['ERR26']);
             }
             if (!this.link_datas['yourLink'] || this.link_datas['yourLink'] == '' || _.isEmpty(this.link_datas['yourLink'].trim())) {
                 this.errorMap.put('yourLink', MESSAGES.msg['ERR27']);
             }
+<<<<<<< HEAD
             
             if (!regexp_url.test(this.link_datas.yourLink)) {
                 this.errorMap.put("yourLink" , MESSAGES.msg["ERR19"]);
+=======
+            else if (!regexp_url.test(this.link_datas.yourLink)) {
+                this.errorMap.put("yourLink", MESSAGES.msg["ERR19"]);
+>>>>>>> 79875e7f54bef5fa11adb0bb6db87c4edf123f66
             }
         } else if (this.selectedTabIndx == 1) {
             this.category_datas.name = this.category_datas.name.replace(regexp_empty, '');
@@ -2306,20 +2353,20 @@ export class SettingComponent {
                 return subcat
             })
 
-            if(subCategoriesHasError) {
+            if (subCategoriesHasError) {
                 this.errorMap.put("subcategory", "");
             }
-           
+
             for (let item of this.category_datas.subCategories) {
-                if(item['name']==''){
+                if (item['name'] == '') {
                     this.errorMap.put("subcategory", MESSAGES.msg["Subcategory"]);
                 }
-                if(item['name'].trim() ==''){
+                if (item['name'].trim() == '') {
                     this.errorMap.put("subcategory", MESSAGES.msg["Subcategorysp"]);
                 }
             }
-           
-}
+
+        }
         else if (this.selectedTabIndx == 8) {
             if (!this.seasonData['startDate'] || this.seasonData['startDate'] == '') {
                 this.errorMap.put("seasonStartDate", MESSAGES.msg["seasonStartDate"]);
@@ -2355,10 +2402,11 @@ export class SettingComponent {
             }
             else if (!phoneNumberRegex.test(this.clubInfo.contact)) {
                 this.errorMap.put("clubContact", 'Please enter valid contact number');
-              }
+            }
             if (this.clubInfo.web.replace(regexp_empty, '') == '') {
                 this.errorMap.put("clubWebsite", MESSAGES.msg["clubWebsite"]);
             }
+<<<<<<< HEAD
             console.log("----------",this.clubInfo.web);
             var expression = /[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)?/gi;
             
@@ -2371,6 +2419,10 @@ export class SettingComponent {
                 console.log("err=============");
                 
                 this.errorMap.put("clubWebsite" , MESSAGES.msg["ERR19"]);
+=======
+            else if (!regexp_url.test(this.clubInfo.web)) {
+                this.errorMap.put("clubWebsite", MESSAGES.msg["ERR19"]);
+>>>>>>> 79875e7f54bef5fa11adb0bb6db87c4edf123f66
             }
             // if (!regexp_url.test(this.clubInfo.web)) {
 
@@ -2592,15 +2644,15 @@ export class SettingComponent {
     }
 
     onSeasStartDtSel() {
-        this.seasonValid.endDate = new Date(new Date(this.seasonData.startDate).setMonth(new Date(this.seasonData.startDate).getMonth()-1));
-        this.seasonValid.regStartDate = new Date(new Date(this.seasonData.startDate).setMonth(new Date(this.seasonData.startDate).getMonth()-1));
+        this.seasonValid.endDate = new Date(new Date(this.seasonData.startDate).setMonth(new Date(this.seasonData.startDate).getMonth() - 1));
+        this.seasonValid.regStartDate = new Date(new Date(this.seasonData.startDate).setMonth(new Date(this.seasonData.startDate).getMonth() - 1));
         console.log(this.seasonValid, this.seasonData);
-        
+
     }
 
     changeSeasonStatus(e, data) {
         const reqObj = {
-            isActive: data.isActive? false: data.isActive
+            isActive: data.isActive ? false : data.isActive
         };
 
         this.SettingService.changeSeasonStatus(reqObj, data.id).subscribe(res => {
@@ -2626,7 +2678,7 @@ export class SettingComponent {
 
 
 
-    
+
 
 }
 

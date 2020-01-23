@@ -68,6 +68,7 @@ export class AthleteDetailComponent {
     scopeChangeRequestDetail: any
 
     toEnableEditLink: any = [0, 4, 5, 6];
+    currentRowLimit = 100
     expanded: any = {};
     back: boolean = false;
     formData: any;
@@ -87,7 +88,7 @@ export class AthleteDetailComponent {
     fromDate: any;
     toDate: any;
     startingDate: string;
-       
+
     filterForAddingClass = {
         "searchKey": "",
         "sort": [
@@ -534,7 +535,7 @@ export class AthleteDetailComponent {
                 this.getAtheleteDetail(res.result.data[0]);
             }
         }, err => {
-          
+
             this.listLoader = false
             this.ErrorshowService.showRespMesg(JSON.parse(err._body))
         })
@@ -574,8 +575,8 @@ export class AthleteDetailComponent {
                 this.getAtheleteDetail(returnedTarget);
             }
         }, err => {
-            
-                
+
+
             this.listLoader = false
             this.ErrorshowService.showRespMesg(JSON.parse(err._body))
         })
@@ -610,8 +611,8 @@ export class AthleteDetailComponent {
                 this.setupUIForScopeChangeRequest()
             }
         }, err => {
-            
-               
+
+
             this.listLoader = false
             this.ErrorshowService.showRespMesg(JSON.parse(err._body))
         })
@@ -642,7 +643,7 @@ export class AthleteDetailComponent {
             "isAlsoACoach": athleteDetail.scopes.includes("COACH"),
             "gender": athleteDetail.gender,
             "isRegisterd": athleteDetail.isRegisterd,
-            "isRejected":athleteDetail.isRejected,
+            "isRejected": athleteDetail.isRejected,
             "profilePicId": athleteDetail.profilePicId,
             "signatureId": athleteDetail.signatureId,
             "userStatus": "active",
@@ -671,7 +672,7 @@ export class AthleteDetailComponent {
             "invoice": !_.isUndefined(athleteDetail.invoice) ? athleteDetail.invoice : false,
             "isActive": athleteDetail.isActive
         };
-         console.log("---+--+--", this.athleteDetail.isRejected);
+        console.log("---+--+--", this.athleteDetail.isRejected);
         this.atheleteSeason = athleteDetail.currentSeason;
         console.log("athleteDetail.season", athleteDetail.currentSeason);
 
@@ -779,6 +780,12 @@ export class AthleteDetailComponent {
     }
     getImageUrl(id) {
         return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
+    }
+
+    onRowLimitChange(value) {
+        console.log("Limit changed")
+        this.currentRowLimit = +value
+        this.athleteDetailTabChange()
     }
 
 
@@ -1020,7 +1027,7 @@ export class AthleteDetailComponent {
                         }
                     },
                     error => {
-                        
+
                         resolve()
                     }
                 )
@@ -1142,7 +1149,7 @@ export class AthleteDetailComponent {
                         });
                         resolve(absentDates)
                     }, err => {
-                
+
                         resolve([])
                     }
                 )
@@ -1463,7 +1470,7 @@ export class AthleteDetailComponent {
                 }
             },
             err => {
-             
+
                 this.listLoader = false;
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body));
             });
@@ -1526,7 +1533,7 @@ export class AthleteDetailComponent {
 
             },
             err => {
-                 
+
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body));
             });
 
@@ -1597,7 +1604,7 @@ export class AthleteDetailComponent {
                 this.currentUserTeams = res.result.data
             },
             err => {
-                 
+
                 console.log('Error Getting Teams', err);
             });
     }
@@ -1668,58 +1675,62 @@ export class AthleteDetailComponent {
     isValidationSuccess(): Boolean {
         let emailRegex = new RegExp(REGEX.email);
         let phoneNumberRegex = new RegExp(REGEX.australianPhoneNumber);
-        let pinRegex =new RegExp(REGEX.pincodeRegex);
+        let pinRegex = new RegExp(REGEX.pincodeRegex);
         let namePattern = new RegExp(REGEX.alpha);
-        if(!this.athleteDetail.firstName.trim() || this.athleteDetail.firstName.trim() ==""){
+        if (!this.athleteDetail.firstName.trim() || this.athleteDetail.firstName.trim() == "") {
             this.showErrorMessage("Please enter first name")
             return false
         }
+<<<<<<< HEAD
         else if(this.athleteDetail.lastName.length < 3 || this.athleteDetail.lastName.trim() ==""){
             this.showErrorMessage("Last name must be 3 characters long")
             return false
         }
         else if(!this.athleteDetail.lastName.trim() || this.athleteDetail.lastName.trim() ==""){
+=======
+        else if (!this.athleteDetail.lastName.trim() || this.athleteDetail.lastName.trim() == "") {
+>>>>>>> 79875e7f54bef5fa11adb0bb6db87c4edf123f66
             this.showErrorMessage("Please enter last name")
             return false
         }
-        else if(!this.athleteDetail.contact.trim() || this.athleteDetail.contact.trim() =="" ){
+        else if (!this.athleteDetail.contact.trim() || this.athleteDetail.contact.trim() == "") {
             this.showErrorMessage("Please enter contact")
             return false
         }
-        else if(!phoneNumberRegex.test(this.athleteDetail.contact)){
+        else if (!phoneNumberRegex.test(this.athleteDetail.contact)) {
             this.showErrorMessage('Please enter valid contact');
             return false
         }
-        else if(!namePattern.test(this.athleteDetail.firstName)){
+        else if (!namePattern.test(this.athleteDetail.firstName)) {
             this.showErrorMessage('Please enter valid Name');
             return false
         }
         else if (!namePattern.test(this.athleteDetail.lastName)) {
             this.showErrorMessage('Please enter valid Name');
             return false
-          }
-        else if(!this.athleteDetail.gender || this.athleteDetail.gender ==""){
+        }
+        else if (!this.athleteDetail.gender || this.athleteDetail.gender == "") {
             this.errorMap.put("gender", 'Please fill gender');
             return false
         }
-        else if(this.athleteDetail.addressLine1=="" || !this.athleteDetail.addressLine1.trim() || this.athleteDetail.addressLine1.trim() ==""){
+        else if (this.athleteDetail.addressLine1 == "" || !this.athleteDetail.addressLine1.trim() || this.athleteDetail.addressLine1.trim() == "") {
             this.showErrorMessage('Please fill address line 1');
             return false
         }
-        else if(this.athleteDetail.addressLine2=="" || !this.athleteDetail.addressLine2.trim() || this.athleteDetail.addressLine2.trim() ==""){
+        else if (this.athleteDetail.addressLine2 == "" || !this.athleteDetail.addressLine2.trim() || this.athleteDetail.addressLine2.trim() == "") {
             // this.showErrorMessage('Please fill address line 2');
             // return false
             delete this.athleteDetail.addressLine2;
         }
-        else if(!this.athleteDetail.subUrbn.trim() || this.athleteDetail.subUrbn.trim() ==""){
+        else if (!this.athleteDetail.subUrbn.trim() || this.athleteDetail.subUrbn.trim() == "") {
             this.showErrorMessage('Please fill suburb');
             return false
         }
-        else if(!this.athleteDetail.postalCode.trim() || this.athleteDetail.postalCode.trim() ==""){
+        else if (!this.athleteDetail.postalCode.trim() || this.athleteDetail.postalCode.trim() == "") {
             this.showErrorMessage('Please fill  postalCode');
             return false
         }
-        else if(!pinRegex.test(this.athleteDetail.postalCode)){
+        else if (!pinRegex.test(this.athleteDetail.postalCode)) {
             this.showErrorMessage('Please fill valid postalCode');
             return false
         }
@@ -1776,7 +1787,7 @@ export class AthleteDetailComponent {
             payment: this.athleteDetail.payment,
             invoice: this.athleteDetail.invoice,
         };
-        if(_.isEmpty(this.athleteDetail.addressLine2)){
+        if (_.isEmpty(this.athleteDetail.addressLine2)) {
             delete basicData.address.addressLine2;
         }
         console.log('basicData', basicData);
@@ -1793,7 +1804,7 @@ export class AthleteDetailComponent {
                     this.listLoader = false
                     resolve()
                 }, err => {
-                    
+
                     this.ErrorshowService.showRespMesg(JSON.parse(err._body))
                     this.listLoader = false
                     this.getInitialData()
@@ -1840,7 +1851,7 @@ export class AthleteDetailComponent {
                 setTimeout(() => {
                     this.getAthletData(this.param.athleteId, false)
                 }, 1000)
-            }, err => { 
+            }, err => {
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body))
             }
         )
@@ -2004,7 +2015,7 @@ export class AthleteDetailComponent {
                         resolve();
                         console.log("Athletes Updated");
                     }, error => {
-            
+
                         resolve(JSON.parse(error._body));
                         this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                     }
@@ -2081,7 +2092,7 @@ export class AthleteDetailComponent {
                         .subscribe(res => {
                             resolve(true)
                         }, err => {
-                            
+
                             let errorBody = JSON.parse(err._body);
                             this.ErrorshowService.showRespMesg(errorBody);
                             this.listLoader = false;
@@ -2111,7 +2122,7 @@ export class AthleteDetailComponent {
                         .subscribe(res => {
                             resolve(true)
                         }, err => {
-                            
+
                             let errorBody = JSON.parse(err._body);
                             this.ErrorshowService.showRespMesg(errorBody);
                             this.listLoader = false;
@@ -2185,7 +2196,7 @@ export class AthleteDetailComponent {
                     resolve();
                     console.log("Athlete added to team");
                 }, err => {
-                    
+
                     resolve(JSON.parse(err._body));
                     var errorBody = JSON.parse(err._body);
                     var errorMessage = (errorBody.error && errorBody.error.message) ? errorBody.error.message : errorBody.statusMessage;
@@ -2212,7 +2223,7 @@ export class AthleteDetailComponent {
                     resolve();
                     console.log("Athlete removed to team");
                 }, err => {
-                   
+
                     resolve(JSON.parse(err._body));
                     //this.ErrorshowService.showRespMesg(JSON.parse(err._body));
                 })
@@ -2303,7 +2314,7 @@ export class AthleteDetailComponent {
                 }
             },
             err => {
-                
+
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body));
             },
         );
@@ -2379,14 +2390,15 @@ export class AthleteDetailComponent {
         // other options...
         dateFormat: 'dd/mm/yyyy',
         showTodayBtn: false,
-        maxYear:9999,
-        disableDateRanges: [{begin:{year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1},end:{year:9999,month:12,day:31}}],
+        maxYear: 9999,
+        disableDateRanges: [{ begin: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, end: { year: 9999, month: 12, day: 31 } }],
     };
     onKeyUp(event: any) {
-        event.target.value =event.target.value.replace(/[^a-zA-Z]/g, '');
+        event.target.value = event.target.value.replace(/[^a-zA-Z]/g, '');
         this.values = event.target.value;
         console.log(this.values);
     };
+<<<<<<< HEAD
     numberOnly(event): boolean {
         const charCode = (event.which) ? event.which : event.keyCode;
         if (charCode > 31 && (charCode < 48 || charCode > 57)) {
@@ -2397,5 +2409,8 @@ export class AthleteDetailComponent {
     }
 
     
+=======
+
+>>>>>>> 79875e7f54bef5fa11adb0bb6db87c4edf123f66
 }
 
