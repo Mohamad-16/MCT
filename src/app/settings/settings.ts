@@ -1576,19 +1576,6 @@ export class SettingComponent {
     updateClubInfoNotify() {
 
 
-<<<<<<< HEAD
-  
-        // console.log("------", this.tempClubInfoObj,this.clubInfo);
-        // console.log("aaa--((this.tempClubInfoObj.ABN != this.clubInfo.abn) ||(this.tempClubInfoObj.clubAddress != this.clubInfo.address)||(this.tempClubInfoObj.clubName != this.clubInfo.clubName)||(this.tempClubInfoObj.clubContact != this.clubInfo.contact)||(this.tempClubInfoObj.imageId != this.clubInfo.imageId)||(this.tempClubInfoObj.webSite != this.clubInfo.web))")
-        
-        if((this.tempClubInfoObj ) &&
-        ((!_.isEqual(this.tempClubInfoObj.ABN,this.clubInfo.abn)) ||
-        (!_.isEqual(this.tempClubInfoObj.clubAddress,this.clubInfo.address))||
-        (!_.isEqual(this.tempClubInfoObj.clubName , this.clubInfo.clubName))||
-        (!_.isEqual(this.tempClubInfoObj.clubContact, this.clubInfo.contact))||
-        (!_.isEqual(this.tempClubInfoObj.imageId , this.clubInfo.imageId))||
-        (!_.isEqual(this.tempClubInfoObj.webSite , this.clubInfo.web)) ) ) {
-=======
         console.log("------", this.tempClubInfoObj, this.clubInfo);
 
         console.log("aaa--((this.tempClubInfoObj.ABN != this.clubInfo.abn) ||(this.tempClubInfoObj.clubAddress != this.clubInfo.address)||(this.tempClubInfoObj.clubName != this.clubInfo.clubName)||(this.tempClubInfoObj.clubContact != this.clubInfo.contact)||(this.tempClubInfoObj.imageId != this.clubInfo.imageId)||(this.tempClubInfoObj.webSite != this.clubInfo.web))")
@@ -1599,23 +1586,15 @@ export class SettingComponent {
                 (!_.isEqual(this.tempClubInfoObj.clubContact, this.clubInfo.contact)) ||
                 (!_.isEqual(this.tempClubInfoObj.imageId, this.clubInfo.imageId)) ||
                 (!_.isEqual(this.tempClubInfoObj.webSite, this.clubInfo.web)))) {
->>>>>>> 79875e7f54bef5fa11adb0bb6db87c4edf123f66
             return true;
         }
         else
             return false;
     }
-<<<<<<< HEAD
     
     updateDocumentNotify(){
         
         if((this.tempDocObj) && (( !_.isEqual(this.tempDocObj.fileName, this.document_datas.fileName))||( !_.isEqual(this.tempDocObj.isStaffOnly, this.document_datas.isStaffOnly)))){
-=======
-
-    updateDocumentNotify() {
-
-        if ((this.tempDocObj) && ((!_.isEqual(this.tempDocObj.fileName, this.document_datas.fileName)) || (!_.isEqual(this.tempDocObj.isStaffOnly, this.document_datas.isStaffOnly)))) {
->>>>>>> 79875e7f54bef5fa11adb0bb6db87c4edf123f66
             return true;
         }
         else
@@ -1639,20 +1618,6 @@ export class SettingComponent {
         }
         else
             return false;
-<<<<<<< HEAD
-    }   
-   
-    updateSeasonNotify(){
-        // console.log("updateSeasonNotify",this.tempSeasonobj,this.seasonData)
-        var sd = moment(this.tempSeasonobj.startDate);
-        var ed = moment(this.tempSeasonobj.endDate);
-        var rd = moment(this.tempSeasonobj.regStartDate);
-        // console.log(sd.isSame(moment(this.seasonData.startDate)),
-        ed.isSame(moment(this.seasonData.endDate)) ,
-        rd.isSame(moment(this.seasonData.regStartDate));
-        
-        if(
-=======
     }
 
     updateSeasonNotify() {
@@ -1665,7 +1630,6 @@ export class SettingComponent {
             rd.isSame(moment(this.seasonData.regStartDate)));
 
         if (
->>>>>>> 79875e7f54bef5fa11adb0bb6db87c4edf123f66
             !sd.isSame(moment(this.seasonData.startDate)) ||
             !ed.isSame(moment(this.seasonData.endDate)) ||
             !rd.isSame(moment(this.seasonData.regStartDate))
@@ -2322,14 +2286,9 @@ export class SettingComponent {
             if (!this.link_datas['yourLink'] || this.link_datas['yourLink'] == '' || _.isEmpty(this.link_datas['yourLink'].trim())) {
                 this.errorMap.put('yourLink', MESSAGES.msg['ERR27']);
             }
-<<<<<<< HEAD
             
             if (!regexp_url.test(this.link_datas.yourLink)) {
                 this.errorMap.put("yourLink" , MESSAGES.msg["ERR19"]);
-=======
-            else if (!regexp_url.test(this.link_datas.yourLink)) {
-                this.errorMap.put("yourLink", MESSAGES.msg["ERR19"]);
->>>>>>> 79875e7f54bef5fa11adb0bb6db87c4edf123f66
             }
         } else if (this.selectedTabIndx == 1) {
             this.category_datas.name = this.category_datas.name.replace(regexp_empty, '');
@@ -2406,7 +2365,6 @@ export class SettingComponent {
             if (this.clubInfo.web.replace(regexp_empty, '') == '') {
                 this.errorMap.put("clubWebsite", MESSAGES.msg["clubWebsite"]);
             }
-<<<<<<< HEAD
             console.log("----------",this.clubInfo.web);
             var expression = /[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)?/gi;
             
@@ -2419,10 +2377,6 @@ export class SettingComponent {
                 console.log("err=============");
                 
                 this.errorMap.put("clubWebsite" , MESSAGES.msg["ERR19"]);
-=======
-            else if (!regexp_url.test(this.clubInfo.web)) {
-                this.errorMap.put("clubWebsite", MESSAGES.msg["ERR19"]);
->>>>>>> 79875e7f54bef5fa11adb0bb6db87c4edf123f66
             }
             // if (!regexp_url.test(this.clubInfo.web)) {
 
