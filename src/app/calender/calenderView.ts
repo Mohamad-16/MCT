@@ -134,10 +134,10 @@ export class CalenderView {
             }
             let selectedSeasonId = localStorage.getItem('selectedSeasonId')
             if (selectedSeasonId && selectedSeasonId != 'All Season') {
-                reqObj.filters.valueFilters = [{
+                reqObj.filters.valueFilters.push({
                     'key': 'season',
                     'value': selectedSeasonId
-                }]
+                })
             }
         } else {
             this.calenderFilterView = 'all';
@@ -175,10 +175,10 @@ export class CalenderView {
             }
             let selectedSeasonId = localStorage.getItem('selectedSeasonId')
             if (selectedSeasonId && selectedSeasonId != 'All Season') {
-                reqObj.filters.valueFilters = [{
+                reqObj.filters.valueFilters.push({
                     'key': 'season',
                     'value': selectedSeasonId
-                }]
+                })
             }
         }
         this.getCalenderList(reqObj);
@@ -230,6 +230,9 @@ export class CalenderView {
 
 
     changeSeason(seasonIdVal) {
+        var current = this.myCalendar.fullCalendar('getDate')
+        console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
+        localStorage.setItem("currentMonthViewing", moment(current).format('YYYY-MM-DD'))
         localStorage.setItem('selectedSeasonId', seasonIdVal)
         this.onInit();
     }
@@ -269,6 +272,9 @@ export class CalenderView {
     }
 
     callCategoryFilter(event) {
+        var current = this.myCalendar.fullCalendar('getDate')
+        console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
+        localStorage.setItem("currentMonthViewing", moment(current).format('YYYY-MM-DD'))
         console.log('event trigger heere', event);
         if (event.target.value != 'All') {
             localStorage.setItem('changeFilter', event.target.value);
@@ -358,8 +364,9 @@ export class CalenderView {
         var defaultDate = moment().format('YYYY-MM-DD')
         if (localStorage.getItem("currentMonthViewing")) {
             defaultDate = localStorage.getItem("currentMonthViewing")
-            localStorage.removeItem("currentMonthViewing")
+            //localStorage.removeItem("currentMonthViewing")
         }
+        console.log("Default date" + defaultDate)
         this.calendarOptions = {
             fixedWeekCount: false,
             defaultDate: defaultDate,
@@ -379,8 +386,8 @@ export class CalenderView {
                     eventLimit: 15
                 },
                 day: {
-                    titleFormat: "dddd d MMMM YYYY",
-                    columnFormat: "dddd d",
+                    titleFormat: "dddd D MMMM YYYY",
+                    columnFormat: "dddd D",
                     timeFormat: "hh:mm A"
                 },
                 month: {
@@ -443,6 +450,9 @@ export class CalenderView {
     and it set the view of the calender based on selecting button
      */
     changeCalendarView(view) {
+        var current = this.myCalendar.fullCalendar('getDate')
+        console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
+        localStorage.setItem("currentMonthViewing", moment(current).format('YYYY-MM-DD'))
         this.calenderActiveView = view;
         localStorage.setItem("calendarActiveView", view)
         this.myCalendar.fullCalendar('changeView', view);
@@ -453,6 +463,16 @@ export class CalenderView {
     goToToday() {
         this.myCalendar.fullCalendar('changeView', this.calenderActiveView, new Date())
         this.getTile();
+
+        var current = this.myCalendar.fullCalendar('getDate')
+        console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
+        localStorage.setItem("currentMonthViewing", moment(current).format('YYYY-MM-DD'))
+    }
+
+    newEventClicked() {
+        var current = this.myCalendar.fullCalendar('getDate')
+        console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
+        localStorage.setItem("currentMonthViewing", moment(current).format('YYYY-MM-DD'))
     }
     /*this function is set value title, calender date view,
       change next month, previous month nad call the getTitle().
@@ -484,6 +504,9 @@ export class CalenderView {
     changeFilter(param) {
         console.log(param);
         this.calenderFilterView = param;
+        var current = this.myCalendar.fullCalendar('getDate')
+        console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
+        localStorage.setItem("currentMonthViewing", moment(current).format('YYYY-MM-DD'))
         if (param == 'all') {
             this.router.navigate(['Calendar']);
         } else if (param == 'live') {
@@ -516,7 +539,7 @@ export class CalenderView {
         this.getTile()
         if (localStorage.getItem("calendarActiveView")) {
             this.changeCalendarView(localStorage.getItem("calendarActiveView"))
-            localStorage.removeItem("calendarActiveView")
+            //localStorage.removeItem("calendarActiveView")
         }
     }
 

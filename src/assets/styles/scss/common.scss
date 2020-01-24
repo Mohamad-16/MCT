@@ -456,6 +456,9 @@ i.fa {
 .pb18{
   padding-bottom:20px !important;
 }
+.pb20{
+  padding-bottom:23px !important;
+}
 .pb23{
   padding-bottom:23px !important;
 }
@@ -2879,4 +2882,16 @@ textarea {
 
 .ngx-datatable.material .datatable-footer .datatable-pager li.active a {
   background: #9999ff;
+}
+
+input[type="time"]::-webkit-clear-button {
+    display: none;
+}
+
+input[type=time]::-webkit-inner-spin-button, 
+input[type=time]::-webkit-outer-spin-button { 
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    margin: 0; 
 }

@@ -105,7 +105,8 @@
         </div>
     </div>
     <div class="btn-floating">
-        <button mdTooltip="New Event" [mdTooltipPosition]="'left'" [routerLink]="['/newEvent']">
+        <button mdTooltip="New Event" (click)="newEventClicked()" [mdTooltipPosition]="'left'"
+            [routerLink]="['/newEvent']">
             <img src="../../assets/cheerTribeImages/plusIcon.png">
         </button>
 

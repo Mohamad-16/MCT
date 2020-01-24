@@ -1,8 +1,9 @@
-import { Component, EventEmitter, Output, Input } from '@angular/core';
+import { Component, EventEmitter, Output, Input, OnInit } from '@angular/core';
 import { MESSAGES } from "../../services/messages/messages.services";
 import { MdSnackBar } from '@angular/material';
 import { ErrorshowService } from '../../services/error_show.service';
 import * as $ from 'jquery';
+import * as _ from 'underscore';
 
 @Component({
     selector: "fileUpload1",
@@ -10,17 +11,31 @@ import * as $ from 'jquery';
     styleUrls: ["fileUpload.scss"]
 })
 
-export class fileUpload1 {
+export class fileUpload1 implements OnInit {
+
+
 
     file1: any;
     @Output() emitfun = new EventEmitter();
     @Input() filetypes?: any
     @Input() fileSizes?: any
+    @Input() id?: string
+
+    identifier: string
+
     constructor(public snackBar: MdSnackBar, public ErrorshowService: ErrorshowService, ) {
     }
 
+    ngOnInit(): void {
+        this.identifier = !_.isEmpty(this.id) ? this.id : "file1Input"
+    }
+
+
+
+
     liestenclick() {
-        $('#file1Input').click();
+        console.log(this.identifier)
+        $(`#${this.identifier}`).click();
     }
 
     changeListner(event) {

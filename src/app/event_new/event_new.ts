@@ -42,6 +42,7 @@ export class Event_newComponent {
     @ViewChild('EventWear') eventWear: ElementRef;
     @ViewChild('EventSeason') eventSeason: ElementRef;
     @ViewChild('EventDate') eventDates: ElementRef;
+    @ViewChild('EventTime') eventTime: ElementRef;
 
     map: google.maps.Map;
     marker: google.maps.Marker
@@ -69,8 +70,8 @@ export class Event_newComponent {
     setDocument = false;
     docFile: any;
     coverImage: any;
-    docTypes: any = [ 'jpg', 'jpeg', 'png', 'tif', 'tiff',  'gif',  'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2'];
-    coverImgTypes: any = [ 'jpg', 'jpeg', 'png', 'tif', 'tiff',  'gif',  'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2'];
+    docTypes: any = ['jpg', 'jpeg', 'png', 'tif', 'tiff', 'gif', 'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2'];
+    coverImgTypes: any = ['jpg', 'jpeg', 'png', 'tif', 'tiff', 'gif', 'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2'];
     fileSizes: any = [20, 400];
     fileSizes2: any = [20, 400];
     myaccord_status: any;
@@ -136,6 +137,23 @@ export class Event_newComponent {
     SimilarResult: any;
     SimilarAthlete: any;
     disSimilarAthlete: any;
+
+    fromDateOptions: INgxMyDpOptions = {
+        // other options...
+        dateFormat: 'dd/mm/yyyy',
+        showTodayBtn: true,
+        maxYear: 9999,
+        //disableDateRanges: [{ end: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, begin: { year: 1970, month: 1, day: 1 } }],
+    };
+
+    toDateOptions: INgxMyDpOptions = {
+        // other options...
+        dateFormat: 'dd/mm/yyyy',
+        showTodayBtn: true,
+        maxYear: 9999,
+        //disableDateRanges: [{ end: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, begin: { year: 1970, month: 1, day: 1 } }],
+    };
+
     constructor(
         public toastr: ToastsManager,
         public ErrorshowService: ErrorshowService,
@@ -161,6 +179,8 @@ export class Event_newComponent {
                 dates: [{
                     from: new Date(),
                     to: new Date(),
+                    fromModel: { jsdate: new Date() },
+                    toModel: { jsdate: new Date() }
                 }],
                 days: []
             },
@@ -234,7 +254,7 @@ export class Event_newComponent {
                 this.ErrorshowService.Showerror(showerror);
             }
         )
-
+        this.getSeasonsList();
         this.SettingService.getLocationList().subscribe(
             data => {
                 this.list_location = data.result;
@@ -345,17 +365,23 @@ export class Event_newComponent {
                     this.eventData['dateInfo'] = {
                         dates: []
                     };
-                    income_data.dates.forEach(element => {
+                    income_data.dates.forEach((element, index) => {
                         let obj = {
                             from: new Date(element.from),
-                            to: new Date(element.to)
+                            to: new Date(element.to),
+                            fromModel: { jsdate: new Date(element.from) },
+                            toModel: { jsdate: new Date(element.to) },
+                            optional: index != 0
                         }
+
                         console.log('event data vhec', obj);
                         this.eventData.dateInfo.dates.push(obj);
                     });
+                    
                     this.eventData.venue = income_data.venue
                     this.addFloorsList()
                     this.editLoader = false;
+                    this.getSeasonsList();
                 }
                 else {
                     this.editLoader = false;
@@ -456,7 +482,6 @@ export class Event_newComponent {
 
 
         this.myaccord_status = [false, false, false, false];
-        this.getSeasonsList();
     }
     /*  modified Hareesh */
     showPicker = false;
@@ -536,6 +561,7 @@ export class Event_newComponent {
         const amazingTimePicker = this.atp.open({
             time: timeTo,
             changeToMinutes: true,
+
             arrowStyle: {
                 background: '#9999ff',
             }
@@ -689,9 +715,15 @@ export class Event_newComponent {
 
 
     newCustomDate() {
+        let dateRangeCount = this.eventData.dateInfo.dates.length
+
+        // Get end date from previous date range
+        let lastDate = (dateRangeCount > 0) ? { jsdate: this.eventData.dateInfo.dates[dateRangeCount - 1].to } : { jsdate: new Date() }
         this.eventData.dateInfo.dates.push({
-            from: new Date(),
-            to: new Date(),
+            from: lastDate.jsdate,
+            to: lastDate.jsdate,
+            fromModel: lastDate,
+            toModel: lastDate,
             optional: true
         });
 
@@ -787,7 +819,7 @@ export class Event_newComponent {
         this.tempRemoveAthl = [];
         this.eventData.athletes = res.selectedData;
         this.eventData.athletes.forEach(element => {
-            if(res.selectedData.indexOf(element) < 0){
+            if (res.selectedData.indexOf(element) < 0) {
                 this.tempRemoveAthl.push(element._id)
             }
 
@@ -1024,13 +1056,32 @@ export class Event_newComponent {
                 targetElement.focus()
             }
         }
+
+        if (moment(this.timeTo, "HH:mm").isSameOrBefore(moment(this.timeFrom, "hh:mm A"))) {
+            this.errorMap.put("timeError", "Please select valid time range")
+            if (!targetElement) {
+                targetElement = this.eventTime.nativeElement
+            }
+        }
+
+        for (var date of this.eventData.dateInfo.dates) {
+            if (moment(date.to).isBefore(moment(date.from))) {
+                this.errorMap.put("dateError", "Please select valid date range(s)")
+            }
+            if (!targetElement) {
+                targetElement = this.eventDates.nativeElement
+            }
+        }
+
+
+
         if (this.locationIds.length == 0) {
             this.errorMap.put("locationError", "Please select at least one location.")
             if (!targetElement) {
                 targetElement = this.eventLocation.nativeElement
             }
         }
-        if (this.validateEventDatesWithSeason()) {
+        if (!this.validateEventDatesWithSeason()) {
             this.errorMap.put("eventDateNotBwSeason", "Please select dates between season dates.")
             if (!targetElement) {
                 targetElement = this.eventDates.nativeElement
@@ -1792,10 +1843,40 @@ export class Event_newComponent {
         this.subTypesValue = object['subCategories'];
     }
     onSelectSeason(seasonId): void {
-        let selectedSeason = this.seasonData.find(data => data._id == this.eventData.season);
+        let selectedSeason = this.seasonData.find(data => data._id == seasonId);
         // console.log("selectedSeason>>>>>>>>",selectedSeason)
         console.log("selectedSeason.startDate", selectedSeason.startDate)
-        if (selectedSeason.startDate != "") {
+
+        let seasonStartDate = new Date(selectedSeason.startDate)
+        seasonStartDate.setDate(seasonStartDate.getDate() - 1)
+        let seasonEndDate = new Date(selectedSeason.endDate)
+        seasonEndDate.setDate(seasonEndDate.getDate() + 1)
+        this.fromDateOptions = this.toDateOptions = {
+            // other options...
+            dateFormat: 'dd/mm/yyyy',
+            showTodayBtn: true,
+            maxYear: 9999,
+            disableUntil: {
+                year: seasonStartDate.getFullYear(),
+                month: seasonStartDate.getMonth() + 1,
+                day: seasonStartDate.getDate()
+            },
+            disableSince: {
+                year: seasonEndDate.getFullYear(),
+                month: seasonEndDate.getMonth() + 1,
+                day: seasonEndDate.getDate(),
+            }
+            //disableDateRanges: [{ end: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, begin: { year: 1970, month: 1, day: 1 } }],
+        }
+
+
+        this.validateEventDatesWithSeason(true)
+        console.log(this.fromDateOptions)
+
+
+
+
+        if (!_.isEmpty(selectedSeason) && selectedSeason.startDate != "") {
             console.log("in to if")
             this.isParticipantDisplayed = true
         }
@@ -1810,16 +1891,38 @@ export class Event_newComponent {
     }
     selectDateFrom(event, i) {
 
-        this.eventData.dateInfo.dates[i].from = event;
+        setTimeout(() => {
+            // console.log("From Date", this.eventData.dateInfo.dates[i])
+            // console.log("From Date", this.eventData.dateInfo.dates[i].fromModel.jsdate)
+            this.eventData.dateInfo.dates[i].from = this.eventData.dateInfo.dates[i].fromModel.jsdate
+
+            if (moment(this.eventData.dateInfo.dates[i].to).isBefore(moment(this.eventData.dateInfo.dates[i].from))) {
+                this.eventData.dateInfo.dates[i].toModel = { jsdate: this.eventData.dateInfo.dates[i].fromModel.jsdate }
+                this.eventData.dateInfo.dates[i].to = this.eventData.dateInfo.dates[i].from
+            }
+            // console.log("From Date", this.eventData.dateInfo.dates[i].from)
+        }, 500);
+
     }
     selectDateTo(event, i) {
-        this.eventData.dateInfo.dates[i].to = event;
+
+        setTimeout(() => {
+            // console.log("To Date", this.eventData.dateInfo.dates[i])
+            // console.log("To Date", this.eventData.dateInfo.dates[i].toModel.jsdate)
+            this.eventData.dateInfo.dates[i].to = this.eventData.dateInfo.dates[i].toModel.jsdate;
+
+            if (moment(this.eventData.dateInfo.dates[i].from).isAfter(moment(this.eventData.dateInfo.dates[i].to))) {
+                this.eventData.dateInfo.dates[i].fromModel = { jsdate: this.eventData.dateInfo.dates[i].toModel.jsdate }
+                this.eventData.dateInfo.dates[i].from = this.eventData.dateInfo.dates[i].to
+            }
+            // console.log("To Date", this.eventData.dateInfo.dates[i].to)
+        }, 500);
     }
 
     coverImg1(img): void {
         // console.log(img)
         if (img == "img") {
-            this.coverImgTypes = [ 'jpg', 'jpeg', 'png', 'tif', 'tiff',  'gif',  'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2'];
+            this.coverImgTypes = ['jpg', 'jpeg', 'png', 'tif', 'tiff', 'gif', 'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2'];
         } else {
             this.coverImgTypes = ["pdf", "PDF"];
         }
@@ -1916,21 +2019,54 @@ export class Event_newComponent {
     }
 
     //Event dates should be selected between season dates
-    validateEventDatesWithSeason() {
+    validateEventDatesWithSeason(changeDates = false) {
+        let valid = true
         let selectedSeason = this.seasonData.find(data => data._id == this.eventData.season);
         if (selectedSeason && Array.isArray(this.eventData.dateInfo.dates) && this.eventData.dateInfo.dates.length > 0) {
+            let count = 0
             for (const date of this.eventData.dateInfo.dates) {
 
                 if (date && date.from && date.to) {
                     if (!moment(date.from).set({ hour: 0, minutes: 0, seconds: 0 })
-                        .isSameOrAfter(moment(selectedSeason.startDate).startOf('day')) ||
-                        !moment(date.to).set({ hour: 23, minutes: 59, seconds: 59 })
-                            .isSameOrBefore(moment(selectedSeason.endDate).endOf('day'))) {
-                        return true
+                        .isSameOrAfter(moment(selectedSeason.startDate).startOf('day'))) {
+
+                        if (changeDates) {
+                            this.eventData.dateInfo.dates[count].from = new Date(selectedSeason.startDate)
+                            this.eventData.dateInfo.dates[count].fromModel = { jsdate: new Date(selectedSeason.startDate) }
+                        }
+                        valid = false
+                    }
+                    else if (!moment(date.from).set({ hour: 23, minutes: 59, seconds: 59 })
+                        .isSameOrBefore(moment(selectedSeason.endDate).endOf('day'))) {
+                        if (changeDates) {
+                            this.eventData.dateInfo.dates[count].from = new Date(selectedSeason.endDate)
+                            this.eventData.dateInfo.dates[count].fromModel = { jsdate: new Date(selectedSeason.endDate) }
+                        }
+                        valid = false
+                    }
+
+                    if (!moment(date.to).set({ hour: 23, minutes: 59, seconds: 59 })
+                        .isSameOrBefore(moment(selectedSeason.endDate).endOf('day'))) {
+                        if (changeDates) {
+                            this.eventData.dateInfo.dates[count].to = new Date(selectedSeason.endDate)
+                            this.eventData.dateInfo.dates[count].toModel = { jsdate: new Date(selectedSeason.endDate) }
+                        }
+                        valid = false
+                    }
+                    else if (!moment(date.to).set({ hour: 0, minutes: 0, seconds: 0 })
+                        .isSameOrAfter(moment(selectedSeason.startDate).startOf('day'))) {
+                        if (changeDates) {
+                            this.eventData.dateInfo.dates[count].to = new Date(selectedSeason.startDate)
+                            this.eventData.dateInfo.dates[count].toModel = { jsdate: new Date(selectedSeason.startDate) }
+                        }
+                        valid = false
                     }
                 }
+                count++
             }
         }
+
+        return valid
     }
 
     getSeasonsList(): void {
@@ -1974,6 +2110,9 @@ export class Event_newComponent {
                         this.onSelectSeason(this.seasonData[0]._id);
                     }
 
+                }
+                else {
+                    this.onSelectSeason(this.eventData.season)
                 }
 
             }

@@ -13,6 +13,11 @@ export class AthleteService {
         return this.http.put(respData.url, obj, { headers: respData.headers }).map(res => res.json())
     }
 
+    addLocation(req, userId) {
+        var respData = CommonService.authReq(`web/api/v1/user/${userId}/locations`)
+        return this.http.patch(respData.url, req, { headers: respData.headers }).map(res => res.json())
+    }
+
     getTeamList(dataObj) {
         let proObj = JSON.parse(localStorage.getItem('profile'))
         dataObj['tId'] = proObj.tId;

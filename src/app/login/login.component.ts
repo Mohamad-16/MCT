@@ -162,6 +162,7 @@ export class LoginComponent {
                         this.pass_resetDone = true;
                         this.ErrorshowService.showRespMesg(data);
                     }
+                    this.pass_resetDone = true;
                 },
                 err => {
                     this.ErrorshowService.showRespMesg(JSON.parse(err._body));

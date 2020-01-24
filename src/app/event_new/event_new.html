@@ -184,7 +184,7 @@
                                     <!-- <div class="dis-table-cell bg-000 width1px height-100p">
 
                                     </div>-->
-                                    <div class="dis-table-cell pad-left">
+                                    <div class="dis-table-cell pad-left" #EventTime>
                                         <p class="font-13 clr-00-Opcty54">Time</p>
                                         <ul class="li-inline font-13 font-w-300 plr0">
                                             <!--   <li><input type="number" class="form-control" min="0" max="23" ></li>
@@ -205,7 +205,8 @@
                                                         <input (click)="openTimeFrom(timeFrom)" type="time"
                                                             value="{{timeFrom}}" />
                                                     </div>
-                                                    <div class="col-lg-1 plr10 pb10"> to </div>
+                                                    <div class="col-lg-1 plr10"
+                                                        style="line-height: 25px; padding: 0px;"> to </div>
                                                     <div class="col-md-5 dis-inline-blk custom-form-style pl15">
                                                         <!-- <input class="form-control" [(ngModel)]="myDateTo"
                                                             (click)="onTogglePickerTo()" class="date-pick pad2" />
@@ -222,30 +223,47 @@
 
                                             </li>
                                         </ul>
+                                        <span class="text-danger"
+                                            *ngIf="errorMap.get('timeError')!=null">{{errorMap.get('timeError')}}</span>
                                     </div>
                                 </div>
-                                <div class="dis-table-row">
+                                <div class="dis-table-row" #EventDate>
                                     <p class="font-13 clr-00-Opcty54">Date
                                     </p>
-                                    <div class="dis-table" #EventDate>
+                                    <div class="dis-table">
                                         <div class="dis-table-row"
                                             *ngFor="let dlist of eventData.dateInfo.dates; let i = index">
                                             <div class="dis-table-cell ptb10">
-                                                <material-datepicker [dateFormat]="dateFormat" [(date)]="dlist.from"
+                                                <!-- <material-datepicker [dateFormat]="dateFormat" [(date)]="dlist.from"
                                                     [accentColor]="'#9999ff'" [placeholder]="''"
                                                     (onSelect)="selectDateFrom($event,i)">
-                                                </material-datepicker>
+                                                </material-datepicker> -->
+                                                <span class="input-group-btn">
+                                                    <input class="form-control dash1" style="float:none"
+                                                        placeholder="Select a date" ngx-mydatepicker name="from"
+                                                        [(ngModel)]="dlist.fromModel" [options]="fromDateOptions"
+                                                        #dp1="ngx-mydatepicker" (click)="dp1.toggleCalendar()"
+                                                        (dateChanged)="selectDateFrom(dlist.fromModel, i)" />
+                                                </span>
                                             </div>
-                                            <div class="dis-table-cell plr10 ptb10">
+                                            <div class="dis-table-cell plr10 ptb10" style="vertical-align: middle;">
                                                 to
                                             </div>
                                             <div class="dis-table-cell ptb10">
-                                                <material-datepicker [dateFormat]="dateFormat" [(date)]="dlist.to"
+                                                <!-- <material-datepicker [dateFormat]="dateFormat" [(date)]="dlist.to"
                                                     [accentColor]="'#9999ff'" [placeholder]="''"
                                                     (onSelect)="selectDateTo($event,i)">
-                                                </material-datepicker>
+                                                </material-datepicker> -->
+                                                <span class="input-group-btn">
+                                                    <input class="form-control dash1" style="float:none"
+                                                        placeholder="Select a date" ngx-mydatepicker name="to"
+                                                        [(ngModel)]="dlist.toModel" [options]="toDateOptions"
+                                                        #dp="ngx-mydatepicker" (click)="dp.toggleCalendar()"
+                                                        (dateChanged)="selectDateTo(dlist.fromModel, i)" />
+                                                </span>
                                             </div>
-                                            <div class="dis-table-cell ptb10 plr10" *ngIf="dlist.optional">
+                                            <div class="dis-table-cell ptb10 plr10" *ngIf="dlist.optional"
+                                                style="vertical-align: middle;">
                                                 <span class="cursorPt" (click)="removeCustomDate(i)">
                                                     <i
                                                         class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"></i>
@@ -253,6 +271,8 @@
                                             </div>
                                         </div>
                                     </div>
+                                    <span class="text-danger"
+                                        *ngIf="errorMap.get('dateError')!=null">{{errorMap.get('dateError')}}</span>
                                     <span class="text-danger"
                                         *ngIf="errorMap.get('eventDateNotBwSeason')!=null">{{errorMap.get('eventDateNotBwSeason')}}</span>
                                     <p class="font-14 clr-primary cursorPt pt15" (click)="newCustomDate()">+ New Custom
@@ -557,7 +577,8 @@
         (emitfun)="addNewLocation($event, res)"> </new_location_c>
     <addAthlete [selectedAthletes]="eventData.athletes" [selectedLocation]="locationIds"
         (emitfun)="addNewAthlete($event,res)"></addAthlete>
-    <addCoach [selectedCoaches]="eventData.staffs" (emitfun)="addNewCoach($event,res)" [selectedLocation]="locationIds"></addCoach>
+    <addCoach [selectedCoaches]="eventData.staffs" (emitfun)="addNewCoach($event,res)" [selectedLocation]="locationIds">
+    </addCoach>
     <eventCancel [activeDates]="futureActiveDates" [cancelledActiveDates]="eventData.cancelledActiveDates"
         [eventDate]="eventDate" (emitfun)="cancelEvent($event,res)">
     </eventCancel>
