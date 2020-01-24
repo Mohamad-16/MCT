@@ -107,15 +107,18 @@ export class NewFamilyModelDialoueComponet {
                 this.errorMap.put("contactType", MESSAGES.msg["ERR4"]);
             }
 
-            if (_.isEmpty(this.data.name)|| typeof this.data.name == 'undefined' || this.data.name == null) {
+            if (_.isEmpty(this.data.name) || typeof this.data.name == 'undefined' || this.data.name == null) {
                 this.errorMap.put("fname", MESSAGES.msg["ERR5"]);
             }
-            else{
+            else {
                 if (_.isEmpty(this.data.name.trim())) {
                     this.errorMap.put("fname", MESSAGES.msg["invalidName"]);
                 }
+                else if (this.data.name.trim().length < 3 || this.data.name.trim().length > 25) {
+                    this.errorMap.put("fname", "Contact name must contain atleast 3 characters and atmost 25 characters");
+                }
             }
-            
+
             if (this.data.phone == '' || typeof this.data.phone == 'undefined' || this.data.phone == null) {
                 this.errorMap.put("number", MESSAGES.msg["ERR6"]);
             }
