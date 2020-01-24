@@ -104,6 +104,7 @@ export class SettingComponent {
         regStartDate: new Date(new Date().setMonth(new Date().getMonth() - 1)),
         formattedDate: moment(new Date()).format("YYYY/MM/DD")
     }
+    defaultEventType = ["Team","Class","Social Event","Competitions"]
     public editor;
     public editor_privacyPolicy = `<h3>I am Example content</h3>`;
     public editor_absenceP = `<h3>I am Example content</h3>`;
@@ -148,6 +149,7 @@ export class SettingComponent {
     tempMusicObj: any;
     tempLinkObj: any;
     tempSeasonobj: any;
+    isDefaultEvent: boolean;
     // @ViewChild('myTable') table: any;
     constructor(public toastr: ToastsManager,
         public ErrorshowService: ErrorshowService,
@@ -2025,11 +2027,18 @@ export class SettingComponent {
         else {
             this.rows[this.cIndex] = this.category_datas;
             // this.updateMainTable();
+            let subClasses = [];
+           
+            subClasses = this.category_datas.subCategories.map(category => {
+                category.name = category.name.trim()
+                return category
+            })
+            
             let reqObj = {
                 "catId": this.category_datas.id,
-                "name": this.category_datas.name,
+                "name": this.category_datas.name.trim(),
                 "subCategoriesIdsToDelete": this.removeCategoaryList,
-                "subCategoriesAddOrEdit": this.category_datas.subCategories
+                "subCategoriesAddOrEdit": subClasses
             };
             this.logAmplitudeEvent('ADMIN_SETTINGS_MUSIC_UPDATE')
             this.SettingService.updateCalenderSetting(reqObj).subscribe(
@@ -2620,13 +2629,15 @@ export class SettingComponent {
         });
     };
 
-
-
-
-
-
-
-
+    checkDefaultEvent(data){    
+        this.isDefaultEvent = this.defaultEventType.indexOf(data) > -1;
+        if(this.isDefaultEvent){
+            return true 
+        }           
+        else{
+            return false
+        }
+    }
 
 
 

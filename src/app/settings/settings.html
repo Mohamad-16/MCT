@@ -24,7 +24,7 @@
                                     <div class="form-group">
                                         <label>Name</label>
                                         <input type="text" class="form-control" [(ngModel)]="location_datas.name"
-                                            (blur)="checklength($event,location_datas)">
+                                            (blur)="checklength($event,location_datas)" >
                                         <span class="text-danger"
                                             *ngIf="errorMap.get('locationName')!=null">{{errorMap.get('locationName')}}</span>
                                         <span class="text-danger"
@@ -347,7 +347,7 @@
                                 <div class="col-md-12 ">
                                     <div class="form-group">
                                         <label>Name</label>
-                                        <input type="text" class="form-control" [(ngModel)]="category_datas.name">
+                                        <input type="text" class="form-control" [(ngModel)]="category_datas.name" [disabled]="checkDefaultEvent(category_datas.name)">
                                         <span class="text-danger"
                                             *ngIf="errorMap.get('locationName')!=null">{{errorMap.get('locationName')}}</span>
                                         <br />
