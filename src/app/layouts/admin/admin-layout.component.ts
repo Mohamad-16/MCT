@@ -202,9 +202,9 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     ]
 
     this.getLocationList()
-    //this.getNotificationList()
-    //this.notificationSubscription = Observable.interval(1000 * 30)
-    //.subscribe(() => { this.getNotificationList() });
+    this.getNotificationList()
+    this.notificationSubscription = Observable.interval(1000 * 30)
+      .subscribe(() => { this.getNotificationList() });
 
   }
   chatPerson(chat) {

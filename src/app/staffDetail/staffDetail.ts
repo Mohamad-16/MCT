@@ -25,6 +25,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { ViewPDFandImageModel, ViewPDFandImageDialogueComponent } from '../shared/viewPDFandImage/viewPDFandImage'
 import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'angular2-lightbox';
 import { ConfirmBackModel } from 'app/shared/dialouges/newEventConfirmBack/confirmBackDialogue';
+import { fileUpload1 } from 'app/shared/fileUpload/fileUplod';
 
 
 @Component({
@@ -53,6 +54,7 @@ export class StaffDetailComponent {
     setValToDialogue: any = {};
     ansRadio_1: string;
     docTypes: any = ['pdf', 'PDF'];
+    imageTypes: any = ["jpg", "gif", "bmp", "png", "jpeg", "tiff"]
     fileSizes: any = [20, 20];
     radioBtn_1: any = [
         {
@@ -82,7 +84,11 @@ export class StaffDetailComponent {
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
     @ViewChild(ViewPDFandImageModel) viewPDFModel: ViewPDFandImageModel;
     contractFiles: any = [];
+    WCCFiles: any = null
+    firstAidFiles: any = null
     contractUploaded: boolean = false
+    WCCUploaded: boolean = false
+    firstAidUploaded: boolean = false
     dateFilterApplied: boolean;
     fromDate: any;
     toDate: any;
@@ -586,12 +592,17 @@ export class StaffDetailComponent {
             this.WCCExpDate = { jsdate: new Date(this.staffDetail.WCCExpDate) }
             this.FirstAidExpDate = { jsdate: new Date(this.staffDetail.FirstAidExpDate) }
             this.contractFiles = []
-            this.scopeChangeRequestDetail.WCCImageIds.forEach(wcc => {
-                this.contractFiles.push({ name: "WCC - " + this.scopeChangeRequestDetail.WCCId, expiry: this.WCCExpDate, fileId: this.getImageUrl(wcc), isContract: false })
-            });
-            this.scopeChangeRequestDetail.FirstAidImageIds.forEach(firstAid => {
-                this.contractFiles.push({ name: "First Aid - " + this.scopeChangeRequestDetail.FirstAidId, expiry: this.FirstAidExpDate, fileId: this.getImageUrl(firstAid), isContract: false })
-            });
+            this.WCCFiles = null
+            this.firstAidFiles = null
+            if (this.scopeChangeRequestDetail.WCCImageIds.length > 0) {
+                this.WCCUploaded = true
+                this.WCCFiles = { name: this.scopeChangeRequestDetail.WCCId, id: this.scopeChangeRequestDetail.WCCId, expiry: this.WCCExpDate, fileId: this.getImageUrl(this.scopeChangeRequestDetail.WCCImageIds[0]), isContract: false, isUploaded: true }
+            }
+            if (this.scopeChangeRequestDetail.FirstAidImageIds.length > 0) {
+                this.firstAidUploaded = true
+                this.firstAidFiles = { name: this.scopeChangeRequestDetail.FirstAidId, id: this.scopeChangeRequestDetail.FirstAidId, expiry: this.FirstAidExpDate, fileId: this.getImageUrl(this.scopeChangeRequestDetail.FirstAidImageIds[0]), isContract: false, isUploaded: true }
+            }
+
 
             if (this.staffDetail.contractFile) {
                 console.log(this.staffDetail.contractFile.docId)
@@ -742,12 +753,17 @@ export class StaffDetailComponent {
         this.WCCExpDate = { jsdate: new Date(this.staffDetail.WCCExpDate) }
         this.FirstAidExpDate = { jsdate: new Date(this.staffDetail.FirstAidExpDate) }
         this.contractFiles = []
-        staffDet.WCCImageIds.forEach(wcc => {
-            this.contractFiles.push({ name: "WCC - " + staffDet.WCCId, expiry: this.WCCExpDate, fileId: this.getImageUrl(wcc), isContract: false })
-        });
-        staffDet.FirstAidImageIds.forEach(firstAid => {
-            this.contractFiles.push({ name: "First Aid - " + staffDet.FirstAidId, expiry: this.FirstAidExpDate, fileId: this.getImageUrl(firstAid), isContract: false })
-        });
+        this.WCCFiles = null
+        this.firstAidFiles = null
+        if (staffDet.WCCImageIds.length > 0) {
+            this.WCCUploaded = true
+            this.WCCFiles = { name: "WCC Document", id: staffDet.WCCId, expiry: this.WCCExpDate, fileId: this.getImageUrl(staffDet.WCCImageIds[0]), isContract: false, isUploaded: true }
+        }
+        if (staffDet.FirstAidImageIds.length > 0) {
+            this.firstAidUploaded = true
+            this.firstAidFiles = { name: "First Aid Document", id: staffDet.FirstAidId, expiry: this.FirstAidExpDate, fileId: this.getImageUrl(staffDet.FirstAidImageIds[0]), isContract: false, isUploaded: true }
+        }
+
 
         if (this.staffDetail.contractFile) {
             console.log(this.staffDetail.contractFile.docId)
@@ -860,12 +876,17 @@ export class StaffDetailComponent {
     async updateBasicInfo() {
         await this.updateProfile()
         this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Success", result: "Profile updated successfully" })
+        setTimeout(() => {
+            this.getInitialData()
+        }, 1000)
     };
 
     async upadateBasicInfo() {
         await this.updateProfile()
         this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Success", result: "Profile updated successfully" })
-        this.getInitialData()
+        setTimeout(() => {
+            this.getInitialData()
+        }, 1000)
 
     };
     async validateForSave() {
@@ -920,16 +941,44 @@ export class StaffDetailComponent {
             this.showErrorMessage('Please fill valid postalCode');
             return false
         }
-        else if (+this.staffDetail.age >= 16) {
-            if (_.isEmpty(this.staffDetail.USASFno)) {
-                this.showErrorMessage('Please fill USASF Credentialling Number')
-                return false
-            }
-            else if (moment(this.usasf_exp.jsdate).isSameOrBefore(moment())) {
-                this.showErrorMessage('Invalid USASF Expiry Date')
-                return false
-            }
+        else if (+this.staffDetail.age >= 16 && _.isEmpty(this.staffDetail.USASFno)) {
+
+            this.showErrorMessage('Please fill USASF Credentialling Number')
+            return false
         }
+        else if (+this.staffDetail.age >= 16 && moment(this.usasf_exp.jsdate).isSameOrBefore(moment())) {
+            this.showErrorMessage('Invalid USASF Expiry Date')
+            return false
+        }
+        else if (!_.isEmpty(this.WCCFiles) && _.isEmpty(this.WCCFiles.id)) {
+            this.showErrorMessage('Please enter WCC Document ID')
+            return false
+        }
+
+        else if (!_.isEmpty(this.WCCFiles) && _.isEmpty(this.WCCFiles.fileId)) {
+            this.showErrorMessage('Please upload a WCC Document Image')
+            return false
+        }
+
+        else if (!_.isEmpty(this.WCCFiles) && moment(this.WCCFiles.expiry.jsdate).isSameOrBefore(moment())) {
+            this.showErrorMessage('Invalid WCC Document Expiry Date')
+            return false
+        }
+        else if (!_.isEmpty(this.firstAidFiles) && _.isEmpty(this.firstAidFiles.id)) {
+            this.showErrorMessage('Please enter first Aid Document ID')
+            return false
+        }
+
+        else if (!_.isEmpty(this.firstAidFiles) && _.isEmpty(this.firstAidFiles.fileId)) {
+            this.showErrorMessage('Please upload a first Aid Document Image')
+            return false
+        }
+
+        else if (!_.isEmpty(this.firstAidFiles) && moment(this.firstAidFiles.expiry.jsdate).isSameOrBefore(moment())) {
+            this.showErrorMessage('Invalid first Aid Document Expiry Date')
+            return false
+        }
+
 
 
 
@@ -949,6 +998,34 @@ export class StaffDetailComponent {
                     coachContract.docId.push(doc.fileKey);
                 }
                 coachContract.expDate = doc.expiry.jsdate
+            }
+        }
+
+        var WCC = null
+        if (!_.isEmpty(this.WCCFiles)) {
+
+            if (!this.WCCFiles.isUploaded) {
+                var documentKey = await this.uploadFile(this.WCCFiles.doc)
+                this.staffDetail.WCCImageIds = [documentKey];
+            }
+            WCC = {
+                id: this.WCCFiles.id,
+                expDate: moment(this.WCCFiles.expiry.jsdate).isSameOrBefore(moment()) ? null : moment(this.WCCFiles.expiry.jsdate).format("YYYY-MM-DD"),//this.staffDetail.WCCExpDate,
+                cretificateImageIds: this.staffDetail.WCCImageIds
+            }
+        }
+
+        var firstAid = null
+        if (!_.isEmpty(this.firstAidFiles)) {
+
+            if (!this.firstAidFiles.isUploaded) {
+                var documentKey = await this.uploadFile(this.firstAidFiles.doc)
+                this.staffDetail.FirstAidImageIds = [documentKey];
+            }
+            firstAid = {
+                id: this.firstAidFiles.id,
+                expDate: moment(this.firstAidFiles.expiry.jsdate).isSameOrBefore(moment()) ? null : moment(this.firstAidFiles.expiry.jsdate).format("YYYY-MM-DD"),//this.staffDetail.FirstAidExpDate,
+                cretificateImageIds: this.staffDetail.FirstAidImageIds
             }
         }
 
@@ -991,16 +1068,8 @@ export class StaffDetailComponent {
                     USAFLevelBuildingSkills: this.buildingSkillLevels.filter(level => level.active).map(level => level.value),
                     USAFLevelTumbling: this.tumblingLevels.filter(level => level.active).map(level => level.value)
                 },
-                WCC: {
-                    id: this.staffDetail.WCCId,
-                    expDate: this.staffDetail.WCCExpDate,
-                    cretificateImageIds: this.staffDetail.WCCImageIds
-                },
-                firstAid: {
-                    id: this.staffDetail.FirstAidId,
-                    expDate: this.staffDetail.FirstAidExpDate,
-                    cretificateImageIds: this.staffDetail.FirstAidImageIds
-                }
+                WCC: WCC,
+                firstAid: firstAid
             }
 
         };
@@ -1694,7 +1763,9 @@ export class StaffDetailComponent {
         }
         this.logAmplitudeEvent('ADMIN_STAFF_APPROVE');
         await this.updateProfile();
-        this.getInitialData()
+        setTimeout(() => {
+            this.getInitialData()
+        }, 1000)
         await this.updatePrefClass();
         await this.updatePrefTeam();
         this.SettingService.approveorreject(req).subscribe(
@@ -1798,17 +1869,21 @@ export class StaffDetailComponent {
         this.listLoader = true
         this.AthleteService.addLocation(req, this.staffDetail._id).subscribe(res => {
             this.listLoader = false
-            this.getInitialData()
+            setTimeout(() => {
+                this.getInitialData()
+            }, 1000)
         }, err => {
 
             this.ErrorshowService.showRespMesg(JSON.parse(err._body))
             this.listLoader = false
-            this.getInitialData()
+            setTimeout(() => {
+                this.getInitialData()
+            }, 1000)
 
         })
     }
 
-    fileUpload1(res) {
+    uploadContractDocument(res) {
         console.log('res 1 ', res);
         var reader = new FileReader();
         reader.onload = (e: FileReaderEvent) => {
@@ -1817,6 +1892,38 @@ export class StaffDetailComponent {
             this.contractUploaded = true
         };
         reader.readAsDataURL(res.target.files[0]);
+    }
+
+    uploadWCCDocument(res) {
+        console.log('res 1 ', res);
+        var reader = new FileReader();
+        reader.onload = (e: FileReaderEvent) => {
+            console.log(e);
+            this.WCCFiles = { doc: res.target.files[0], id: "", name: res.target.files[0].name, expiry: { jsdate: new Date() }, fileId: e.target.result, isContract: false, isUploaded: false }
+            this.WCCUploaded = true
+        };
+        reader.readAsDataURL(res.target.files[0]);
+    }
+
+    uploadFirstAidDocument(res) {
+        console.log('res 1 ', res);
+        var reader = new FileReader();
+        reader.onload = (e: FileReaderEvent) => {
+            console.log(e);
+            this.firstAidFiles = { doc: res.target.files[0], id: "", name: res.target.files[0].name, expiry: { jsdate: new Date() }, fileId: e.target.result, isContract: false, isUploaded: false }
+            this.firstAidUploaded = true
+        };
+        reader.readAsDataURL(res.target.files[0]);
+    }
+
+    deleteFirstAidFile() {
+        this.firstAidFiles = null
+        this.firstAidUploaded = false
+    }
+
+    deleteWCCFile() {
+        this.WCCFiles = null
+        this.WCCUploaded = false
     }
 
     deleteContarctfile(i, file) {
