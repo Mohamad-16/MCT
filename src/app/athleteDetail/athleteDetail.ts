@@ -1720,7 +1720,12 @@ export class AthleteDetailComponent {
             this.showErrorMessage('Please fill address line 1');
             return false
         }
-        else if (this.athleteDetail.addressLine2 == "" || !this.athleteDetail.addressLine2.trim() || this.athleteDetail.addressLine2.trim() == "") {
+        else if (_.isEmpty(this.athleteDetail.addressLine2)) {
+            // this.showErrorMessage('Please fill address line 2');
+            // return false
+            delete this.athleteDetail.addressLine2;
+        }
+        else if (!_.isEmpty(this.athleteDetail.addressLine2) && _.isEmpty(this.athleteDetail.addressLine2.trim())) {
             // this.showErrorMessage('Please fill address line 2');
             // return false
             delete this.athleteDetail.addressLine2;
