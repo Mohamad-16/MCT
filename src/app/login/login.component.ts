@@ -152,13 +152,14 @@ export class LoginComponent {
     forgotFn() {
         console.log('pppp', this.validateForgot(0));
         if (this.validateForgot(0)) {
-            this.pass_resetDone = true;
+            
             let obj = {
                 "email": this.forgot.emailId
             }
             this.loginService.forgotPassword(obj).subscribe(
                 data => {
                     if (data.statusCode == '200') {
+                        this.pass_resetDone = true;
                         this.ErrorshowService.showRespMesg(data);
                     }
                 },

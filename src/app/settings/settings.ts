@@ -2288,7 +2288,9 @@ export class SettingComponent {
         }
         else if (this.selectedTabIndx == 4) {
             console.log('errr...');
-            let regexp_url = new RegExp(REGEX.url);
+            var UrlExp = /((([A-Za-z]{3,9}:(?:\/\/)?)(?:[-;:&=\+\$,\w]+@)?[A-Za-z0-9.-]+|(?:www.|[-;:&=\+\$,\w]+@)[A-Za-z0-9.-]+)((?:\/[\+~%\/.\w-_]*)?\??(?:[-\+=&;%@.\w_]*)#?(?:[\w]*))?)/
+            let regexp_url = new RegExp(UrlExp);
+            // let regexp_url = new RegExp(REGEX.url);
             if (!this.link_datas['title'] || this.link_datas['title'] == '' || _.isEmpty(this.link_datas['title'].trim())) {
                 this.errorMap.put('linkTitle', MESSAGES.msg['ERR26']);
             }
