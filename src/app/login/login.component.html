@@ -70,7 +70,7 @@
                         <form (ngSubmit)="forgotFn()" class="mt75" novalidate *ngIf="!showLogin && !pass_resetDone">
                             <div class="text-xs-center pb-1">
                                 <img src="../../assets/cheerTribeImages/cheerTribeLogo2.png">
-                                <p class="logintext mtb15">Enter your email and we'll send you
+                                <p class="logintext mtb15" >Enter your email and we'll send you
                                     instructions on how to reset your password.</p>
                             </div>
                             <div class="row">
@@ -102,7 +102,7 @@
                         <form (ngSubmit)="forgotFn()" class="mt75" novalidate *ngIf="pass_resetDone">
                             <div class="text-xs-center pb-1">
                                 <img src="../../assets/cheerTribeImages/cheerTribeLogo2.png">
-                                <p class="logintext mtb15">Your Password has been
+                                <p class="logintext mtb15" *ngIf="!invalidEmailError">Your Password has been
                                     successfully sent to your Email ID.</p>
                             </div>
 
