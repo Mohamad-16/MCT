@@ -134,10 +134,10 @@ export class CalenderView {
             }
             let selectedSeasonId = localStorage.getItem('selectedSeasonId')
             if (selectedSeasonId && selectedSeasonId != 'All Season') {
-                reqObj.filters.valueFilters = [{
+                reqObj.filters.valueFilters.push({
                     'key': 'season',
                     'value': selectedSeasonId
-                }]
+                })
             }
         } else {
             this.calenderFilterView = 'all';
@@ -175,10 +175,10 @@ export class CalenderView {
             }
             let selectedSeasonId = localStorage.getItem('selectedSeasonId')
             if (selectedSeasonId && selectedSeasonId != 'All Season') {
-                reqObj.filters.valueFilters = [{
+                reqObj.filters.valueFilters.push({
                     'key': 'season',
                     'value': selectedSeasonId
-                }]
+                })
             }
         }
         this.getCalenderList(reqObj);
