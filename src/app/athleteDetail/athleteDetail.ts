@@ -670,7 +670,18 @@ export class AthleteDetailComponent {
             "filledAthleteMembershipForm": athleteDetail.filledAthleteMembershipForm ? athleteDetail.filledAthleteMembershipForm : false,
             "payment": !_.isUndefined(athleteDetail.payment) ? athleteDetail.payment : false,
             "invoice": !_.isUndefined(athleteDetail.invoice) ? athleteDetail.invoice : false,
-            "isActive": athleteDetail.isActive
+            "isActive": athleteDetail.isActive,
+            "contractFile": athleteDetail.coachCotract,
+            "levelBuilding": athleteDetail.prefUSAFLevelBuildingSkills,
+            "levelTumbling": athleteDetail.prefUSAFLevelTumbling,
+            "WCCImageIds": athleteDetail.WCCImageIds,
+            "WCCExpDate": athleteDetail.WCCExpDate,
+            "WCCId": athleteDetail.WCCId,
+            "FirstAidImageIds": athleteDetail.FirstAidImageIds,
+            "FirstAidExpDate": athleteDetail.FirstAidExpDate,
+            "FirstAidId": athleteDetail.FirstAidId,
+            "USASFno": athleteDetail.USASFno,
+            "USASFExpDate": athleteDetail.USASFExpDate,
         };
         console.log("---+--+--", this.athleteDetail.isRejected);
         this.atheleteSeason = athleteDetail.currentSeason;
@@ -1756,6 +1767,35 @@ export class AthleteDetailComponent {
                 ))
         };
 
+        var WCC = null
+        if (!_.isEmpty(this.athleteDetail.WCCId) && !_.isEmpty(this.athleteDetail.WCCExpDate)) {
+
+            WCC = {
+                id: this.athleteDetail.WCCId,
+                expDate: this.athleteDetail.WCCExpDate,
+                cretificateImageIds: this.athleteDetail.WCCImageIds
+            }
+        }
+
+        var firstAid = null
+        if (!_.isEmpty(this.athleteDetail.FirstAidId) && !_.isEmpty(this.athleteDetail.FirstAidExpDate)) {
+
+            firstAid = {
+                id: this.athleteDetail.FirstAidId,
+                expDate: this.athleteDetail.FirstAidExpDate,
+                cretificateImageIds: this.athleteDetail.FirstAidImageIds
+            }
+        }
+
+        var usasf = null
+        if (!_.isEmpty(this.athleteDetail.USASFno) && !_.isEmpty(this.athleteDetail.USASFExpDate)) {
+
+            usasf = {
+                credentialNo: this.athleteDetail.USASFno,
+                expDate: this.athleteDetail.USASFExpDate
+            }
+        }
+
         let basicData = {
             userId: this.athleteDetail._id,
             profilePicId: this.athleteDetail.profilePicId,
@@ -1778,6 +1818,16 @@ export class AthleteDetailComponent {
             filledAthleteMembershipForm: this.athleteDetail.filledAthleteMembershipForm,
             payment: this.athleteDetail.payment,
             invoice: this.athleteDetail.invoice,
+            coachCotract: this.athleteDetail.contractFile,
+            usasf: usasf,
+            skillsAndPref: {
+                USAFLevel: {
+                    USAFLevelBuildingSkills: this.athleteDetail.levelBuilding,
+                    USAFLevelTumbling: this.athleteDetail.levelBuilding
+                },
+                WCC: WCC,
+                firstAid: firstAid
+            }
         };
         if (_.isEmpty(this.athleteDetail.addressLine2)) {
             delete basicData.address.addressLine2;
@@ -2412,6 +2462,6 @@ export class AthleteDetailComponent {
 
     }
 
-    
+
 }
 
