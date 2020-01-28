@@ -11,7 +11,7 @@ import { Location } from '@angular/common';
 import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
 import * as $ from 'jquery';
 import * as moment from 'moment';
-
+import * as _ from 'underscore';
 @Component({
     selector: 'newInjuryReport',
     templateUrl: './newInjuryReport.html',
@@ -146,14 +146,14 @@ export class NewInjuryReportComponent {
             this.errorMap.remove("athleteError")
         }
 
-        if (this.reqObj.desc == "") {
+        if (this.reqObj.desc == "" || _.isEmpty(this.reqObj.desc.trim())) {
             this.errorMap.put("descriptionError", "Please describe how the injury happened.")
         }
         else {
             this.errorMap.remove("descriptionError")
         }
 
-        if (this.reqObj.treatmentDone == "") {
+        if (this.reqObj.treatmentDone == "" || _.isEmpty(this.reqObj.treatmentDone.trim( ))) {
             this.errorMap.put("treatmentError", "Please enter the treatment provided.")
         }
         else {

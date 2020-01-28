@@ -33,8 +33,8 @@
                         <li class="dis-inline-blk"><button
                                 class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9 "
                                 (click)=" updateTeam()" *ngIf="param.teamlId"
-                                [ngClass]="checkForDataChange() ? 'unblur':'blur'"
-                                [disabled]="!checkForDataChange()">Update</button></li>
+                                [ngClass]="checkForDataChange() ? 'blur':'unblur'"
+                                [disabled]="checkForDataChange()">Update</button></li>
                     </ul>
 
 
