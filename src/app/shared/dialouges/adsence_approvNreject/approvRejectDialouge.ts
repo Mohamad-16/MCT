@@ -4,12 +4,14 @@ import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
 import { debug } from "util";
 import { AthleteService } from '../../../services/athleteService';
 import { SettingService } from '../../../services/settingService';
+import * as _ from 'underscore';
 
 //import { Accordion, AccordionGroup} from ''
 import { AccordionIm, AccordionGroupIm } from "../../expansion/expansion";
 import * as moment from 'moment';
 import { from } from 'rxjs/observable/from';
 import { ErrorshowService } from '../../../services/error_show.service';
+import { isEmpty } from 'rxjs/operator/isEmpty';
 
 @Component({
     selector: "approveReject_absenceReq_c",
@@ -205,10 +207,10 @@ export class ApprovRejComponent {
                         eventName: eventDet.tittle,
                         approvedBy: (approveDet.approvedOrRejectedBy && approveDet.approvedOrRejectedBy.length > 0) ? approveDet.approvedOrRejectedBy[0].firstName : '',
                         date: moment(eventDet.dates[0].from).format('DD MMM YYYY') + ' to ' + moment(eventDet.dates[0].to).format('DD MMM YYYY'),
-                        team: det.team[0].name,
+                        team: !_.isEmpty(det.team[0]) ? det.team[0].name : "",
                         status: approveDet.isPending ? "pending" : (approveDet.isApproved ? "approved" : "rejected"),
                         requestId: det.requestId,
-                        teamId: det.team[0]._id,
+                        teamId: !_.isEmpty(det.team[0]) ? det.team[0]._id : "",
                         eventId: eventDet._id,
                         absenceDate: moment(approveDet.date).format('DD MMM YYYY'),
                         notes: approveDet.note,
@@ -297,12 +299,16 @@ export class ApprovRejComponent {
             this.approvedData.forEach((absentReq, index) => {
                 let reqData = {
                     "requstId": absentReq.requestId,
-                    "teamId": absentReq.teamId,
+
                     "eventId": absentReq.eventId,
                     "approve": true,
                     "date": moment(absentReq.absenceDate, "DD MMM YYYY").format("YYYY-MM-DD"),
                     "note": absentReq.notes ? absentReq.notes : 'Approved'
                 };
+
+                if (!_.isEmpty(absentReq.teamId)) {
+                    reqData["teamId"] = absentReq.teamId
+                }
                 approveOrReject(reqData, this.type)
             })
         }
@@ -310,12 +316,15 @@ export class ApprovRejComponent {
             this.rejectedData.forEach((absentReq, index) => {
                 let reqData = {
                     "requstId": absentReq.requestId,
-                    "teamId": absentReq.teamId,
+
                     "eventId": absentReq.eventId,
                     "approve": false,
                     "date": moment(absentReq.absenceDate, "DD MMM YYYY").format("YYYY-MM-DD"),
                     "note": absentReq.notes ? absentReq.notes : 'Rejected'
                 };
+                if (!_.isEmpty(absentReq.teamId)) {
+                    reqData["teamId"] = absentReq.teamId
+                }
                 approveOrReject(reqData, this.type);
             })
         }
