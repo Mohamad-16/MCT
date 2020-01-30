@@ -151,6 +151,8 @@ export class SettingComponent {
     tempSeasonobj: any;
     isDefaultEvent: boolean;
     // @ViewChild('myTable') table: any;
+    isFloor:boolean;
+    
     constructor(public toastr: ToastsManager,
         public ErrorshowService: ErrorshowService,
         private SettingService: SettingService,
@@ -632,7 +634,7 @@ export class SettingComponent {
                     "checked": false
                 }]
         }
-
+        // this.isFloor = this.location_datas.floors.length > 0 ? true : false;
         this.onChangeTab();
     };
 

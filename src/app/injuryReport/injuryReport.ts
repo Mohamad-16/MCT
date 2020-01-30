@@ -9,6 +9,7 @@ import { SettingService } from '../services/settingService';
 import { AthleteService } from '../services/athleteService';
 import { from } from 'rxjs/observable/from';
 import { ErrorshowService } from '../services/error_show.service';
+import * as _ from 'underscore'
 
 @Component({
     selector: 'injuryReport',

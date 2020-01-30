@@ -535,7 +535,8 @@ export class AthleteDetailComponent {
                 this.getAtheleteDetail(res.result.data[0]);
             }
         }, err => {
-
+            console.log("====",JSON.parse(err._body));
+            
             this.listLoader = false
             this.ErrorshowService.showRespMesg(JSON.parse(err._body))
         })
@@ -1696,6 +1697,10 @@ export class AthleteDetailComponent {
             this.showErrorMessage("Please enter last name")
             return false
         }
+        else if (this.athleteDetail.lastName.length < 3) {
+            this.showErrorMessage("Last name must be more than three characters");
+            return false
+        }
         else if (!this.athleteDetail.contact.trim() || this.athleteDetail.contact.trim() == "") {
             this.showErrorMessage("Please enter contact")
             return false
@@ -1851,7 +1856,7 @@ export class AthleteDetailComponent {
                     this.listLoader = false
                     resolve()
                 }, err => {
-
+                    console.log("qqqqqq",JSON.parse(err._body));
                     this.ErrorshowService.showRespMesg(JSON.parse(err._body))
                     this.listLoader = false
                     this.getInitialData()

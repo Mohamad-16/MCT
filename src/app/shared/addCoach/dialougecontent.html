@@ -35,11 +35,11 @@
                 <div class="col-md-4" *ngIf="coachLists.length>0">
                     <div class="form-group customAutoComplete">
                         <label>
-                            <!--Coach-->Staff Name</label>
-                        <i class="fa fa-caret-down pos-absolute top-30px rit-30px pointerNone" style="margin-top:10px" aria-hidden="true"></i>
-                        <md-input-container class="inputContainer" style="margin-top:10px">
+                            <!--Coach-->Select a staff</label>
+                        <i class="fa fa-caret-down pos-absolute top-30px rit-30px pointerNone"  aria-hidden="true"></i>
+                        <md-input-container class="inputContainer">
                               
-                            <input type="text"  mdInput  placeholder="Select a staff" [formControl]="myControl" [(ngModel)]="test"
+                            <input type="text"  mdInput   [formControl]="myControl" [(ngModel)]="test"
                                 [mdAutocomplete]="auto" class="form-control">
                         </md-input-container>
                         <md-autocomplete #auto="mdAutocomplete"   [displayWith]="displayFn" >

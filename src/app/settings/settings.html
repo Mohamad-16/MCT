@@ -35,7 +35,7 @@
                             <div class="row">
                                 <div class="col-md-12 height-subcatageries custom_scrol">
                                     <div class="form-group datepicker-component-levReq">
-                                        <span class="label-datepicker pull-left">Floor</span>
+                                        <span class="label-datepicker pull-left" *ngIf="location_datas.floors && location_datas.floors.length > 0">Floor</span>
                                         <br>
                                         <div class="row pb5"
                                             *ngFor="let floor of location_datas.floors; let i = index;">
@@ -381,14 +381,14 @@
                                                 </span>
                                             </div>
                                         </div>
-                                        <span class="text-danger"
-                                            *ngIf="errorMap.get('subcategory')!=null">{{errorMap.get('subcategory')}}</span>
+                                        <!-- <span class="text-danger"
+                                            *ngIf="errorMap.get('subcategory')!=null">{{errorMap.get('subcategory')}}</span> -->
                                         <!-- <span class="text-danger"
                                     *ngIf="errorMap.get('subcategory')!=null">{{errorMap.get('subcategory')}}</span> -->
                                     </div>
                                 </div>
                                 <div class="col-md-12">
-                                    <p class="font-14 clr-primary cursorPt" (click)="newSubCategory()">+ New Subcategory
+                                    <p class="font-14 clr-primary cursorPt newSubCategory" style="width: 137px !important;" (click)="newSubCategory()">+ New Subcategory
                                     </p>
                                     <!-- <span class="text-danger"
                                     *ngIf="errorMap.get('subcategory')!=null">{{errorMap.get('subcategory')}}</span> -->

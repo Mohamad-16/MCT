@@ -62,7 +62,7 @@
                 </div>
             </div>
             <div class="col-md-12 plr0">
-                <ngx-datatable #myTable class="material" [rows]="rows" [columnMode]="'force'" [headerHeight]="50"
+                <ngx-datatable #myTable class="material" [rows]="rows" [columnMode]="'flex'" [headerHeight]="50"
                     [footerHeight]="50" [count]="totalCount" [rowHeight]="'auto'" [limit]="currentRowLimit"
                     [offset]="currentPage" (activate)="onActivate($event)" (page)="onChange($event)">
                     <!-- (activate)="onActivate($event)"   (page)="onChange($event)"  (activate)="onActivate($event)"     -->

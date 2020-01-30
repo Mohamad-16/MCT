@@ -415,10 +415,10 @@ export class NewTeamComponent {
     //     this.isDataChanged = !_.isEqual(this.teamdata, this.teamdataCopy)
     // }
     checkForDataChange() {
-        if (!_.isEqual(this.teamdata, this.teamdataCopy)) {
-            this.valueChange = true;
-        }
-        return !_.isEqual(this.teamdata, this.teamdataCopy)
+        // if (!_.isEqual(this.teamdata, this.teamdataCopy)) {
+        //     this.valueChange = true;
+        // }
+        return _.isEqual(this.teamdata, this.teamdataCopy)
     }
     getTeamDetail(id) {
         this.editLoader = true
@@ -434,7 +434,7 @@ export class NewTeamComponent {
                 this.teamdata.location = data.result.location[0]._id;
                 this.teamdata.isStaffOnly = data.result.isStaffOnly;
                 this.teamdata.season = data.result.season;
-                this.teamdataCopy = JSON.parse(JSON.stringify(this.teamdata))
+              
                 this.filterForAddingEvents = {
 
                     "pagination": {
@@ -496,6 +496,8 @@ export class NewTeamComponent {
                     localStorage.removeItem('teamSeletedTab')
                 }
                 this.getSeasonsList();
+                
+                this.teamdataCopy = JSON.parse(JSON.stringify(this.teamdata))
             },
             err => {
                 this.editLoader = false
