@@ -46,7 +46,7 @@ export class NewTeamModel {
         // this.config.data = {
         //     alreadySelectedTeam: 
         // };
-        console.log('alreadySelectedTeam', this.alreadySelectedTeam);
+        //console.log('alreadySelectedTeam', this.alreadySelectedTeam);
         this.config.data = {
             deafultTeams: this.alreadySelectedTeam,
             selectedLocation: this.selectedLocation,
@@ -65,13 +65,13 @@ export class NewTeamModel {
             this.lastCloseResult = result;
             this.dialogRef = null;
         });
-        console.log('this.dialogRef', this.dialogRef);
+        //console.log('this.dialogRef', this.dialogRef);
 
         this.dialogRef.componentInstance.emitParent.subscribe(res => {
-            console.log('res', res);
+            //console.log('res', res);
             this.emitfun.emit(res);
         });
-        console.log('triggerd model...')
+        //console.log('triggerd model...')
     }
 }
 
@@ -106,8 +106,8 @@ export class NewTeamModelDialoueComponet {
     constructor(public dialogRef: MdDialogRef<NewTeamModelDialoueComponet>,
         private TeamService: TeamService, public ErrorshowService: ErrorshowService) {
         let parentData = this.dialogRef._containerInstance.dialogConfig.data;
-        console.log('parentData', parentData);
-        console.log('location', parentData.selectedLocation);
+        //console.log('parentData', parentData);
+        //console.log('location', parentData.selectedLocation);
         this.selectedTeams = parentData.deafultTeams
         this.selectedLocation = parentData.selectedLocation
         this.filterByType = parentData.filterByType;

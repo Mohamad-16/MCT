@@ -41,11 +41,11 @@ export class fileUpload2 {
             var ext = this.getExtension(event.target.files[0].name);
             var fileType = event.target.files[0].type;
             var fileSize = event.target.files[0].size / 1048576;
-            console.log(ext);
-            console.log(fileType);
-            console.log("fileSize", fileSize)
+            //console.log(ext);
+            //console.log(fileType);
+            //console.log("fileSize", fileSize)
             if (ext) {
-                console.log(ext);
+                //console.log(ext);
                 if (this.filetypes2.indexOf(ext.toLowerCase()) == -1) {
                     this.ErrorshowService.showRespMesg({ statusCode: 400, statusMessage: MESSAGES.msg["ERR14"] })
                     // this.snackBar.open(MESSAGES.msg["ERR14"], '', {
@@ -66,7 +66,7 @@ export class fileUpload2 {
                     // });
                 }
                 else {
-                    console.log(4)
+                    //console.log(4)
                     this.emitfunc.emit({ event, index, });
                     this.localStore.removeItem("keyValue");
                 }

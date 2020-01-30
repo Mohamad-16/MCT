@@ -48,13 +48,13 @@ export class EventCancelModel {
             this.lastCloseResult = result;
             this.dialogRef = null;
         });
-        console.log('this.dialogRef', this.dialogRef);
+        //console.log('this.dialogRef', this.dialogRef);
 
         this.dialogRef.componentInstance.emitParent.subscribe(res => {
-            console.log('res', res);
+            //console.log('res', res);
             this.emitfun.emit(res);
         });
-        console.log('triggerd model...')
+        //console.log('triggerd model...')
     }
 }
 
@@ -77,7 +77,7 @@ export class EventCancelModelDialoueComponet {
 
     constructor(public dialogRef: MdDialogRef<EventCancelModelDialoueComponet>) {
         let parentData = this.dialogRef._containerInstance.dialogConfig.data;
-        console.log('parentData', parentData);
+        //console.log('parentData', parentData);
         this.activeDates = parentData.activeDates
         this.cancelledActiveDates = parentData.cancelledActiveDates ? parentData.cancelledActiveDates : []
         this.eventDate = moment(+parentData.eventDate)

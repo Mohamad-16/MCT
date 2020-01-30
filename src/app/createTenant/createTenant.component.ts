@@ -344,7 +344,6 @@ export class CreateTenantComponent implements OnInit {
         // alert('ins')
         var reader = new FileReader();
         reader.onload = (e: FileReaderEvent) => {
-          console.log(e.target)
           this.clubLogo = e.target.result;
         };
         reader.readAsDataURL(event.target.files[0]);

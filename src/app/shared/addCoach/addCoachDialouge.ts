@@ -65,11 +65,11 @@ export class AddCoachModel {
             this.dialogRef = null;
         });
         this.dialogRef.componentInstance.emitParent.subscribe(res => {
-            console.log('res', res);
+            //console.log('res', res);
             res['uIndx'] = this.myindex;
             this.emitfun.emit(res);
         });
-        console.log('triggerd model...')
+        //console.log('triggerd model...')
     }
 }
 
@@ -256,7 +256,7 @@ export class AddCoachModelDialoueComponet {
 
 
         }
-        console.log(this.data);
+        //console.log(this.data);
         if (this.errorMap.isEmpty()) {
             return true;
         } else {
@@ -273,7 +273,7 @@ export class AddCoachModelDialoueComponet {
     }
 
     getMoreRecords(event) {
-        console.log('this.data', this.data);
+        //console.log('this.data', this.data);
 
         if (this.data.length > 0) {
             event.offset = event.offset + 1;
@@ -289,7 +289,7 @@ export class AddCoachModelDialoueComponet {
             this.totalCount = this.data.length;
             var rec = JSON.parse(JSON.stringify(this.data));
             this.records = rec.splice(start, end);
-            console.log('this.records', this.records);
+            //console.log('this.records', this.records);
 
         }
         else {

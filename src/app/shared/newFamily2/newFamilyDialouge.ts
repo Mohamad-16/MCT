@@ -54,11 +54,11 @@ export class NewFamily2Model  {
             this.dialogRef = null;
         });
         this.dialogRef.componentInstance.emitParent.subscribe(res =>{
-            console.log('res' , res);
+            //console.log('res' , res);
             res['uIndx'] = this.myindex;
             this.emitfun.emit(res);
         });
-        console.log('triggerd model...')
+        //console.log('triggerd model...')
     }
 }
 
@@ -185,7 +185,7 @@ export class NewFamily2ModelDialoueComponet {
             }*/
 
         }
-        console.log(this.data);
+        //console.log(this.data);
         if(this.errorMap.isEmpty()){
             return true;
         }else{
@@ -196,12 +196,12 @@ export class NewFamily2ModelDialoueComponet {
   /*  valueChanged(newVal) {
         this.data = newVal;
         this.data.name = newVal.value;
-        console.log("Case 2: value is changed to ", newVal);
+        //console.log("Case 2: value is changed to ", newVal);
     }*/
     onSelectAutocomplete(obj){
         this.data = obj;
         this.data.name = obj.value;
-        console.log("Case 2: value is changed to ", obj);
+        //console.log("Case 2: value is changed to ", obj);
     }
 
     closeModel(){

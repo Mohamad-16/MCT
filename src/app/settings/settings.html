@@ -136,7 +136,7 @@
                                             <button class="font-13 btn-primaryClr btn-basic mtb13 ptb5  plr25 mlr15">+
                                                 Upload Files</button>
                                         </fileUpload1>
-                                        <p class="clr-00-Opcty5 font-13 pl15">Only in the format of PDF, DOC and less
+                                        <p class="clr-00-Opcty5 font-13 pl15">Only in the format of PDF and less
                                             than
                                             20mb.</p>
                                         <p class="text-danger dis-block pl15 pt10"
@@ -358,7 +358,7 @@
                             </div>
                             <div class="row">
                                 <div class="col-md-12">
-                                    <span class="label-datepicker pull-left">Subcategory</span>
+                                    <span class="label-datepicker pull-left" *ngIf="category_datas.subCategories && category_datas.subCategories.length > 0">Subcategory</span>
                                 </div>
                                 <div class="col-md-12 height-subcatageries custom_scrol">
                                     <div class="form-group datepicker-component-levReq">

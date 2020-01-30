@@ -85,7 +85,7 @@ export class AddReceptionistDialogueComponet {
 
     createReceptionist() {
         if (this.isValidationSuccess()) {
-            console.log(this.receptionistDetail)
+            //console.log(this.receptionistDetail)
             this.createReceptionistConfirmModel.openExportModel()
         }
     }
@@ -200,7 +200,7 @@ export class AddReceptionistDialogueComponet {
 
         var reader = new FileReader();
         reader.onload = (e: FileReaderEvent) => {
-            console.log(e);
+            //console.log(e);
             this.profilePicture = e.target.result
             this.profilePictureSet = true
         };
@@ -214,7 +214,7 @@ export class AddReceptionistDialogueComponet {
                 this.CalenderService.saveFileUser(media).subscribe(
                     data => {
                         resolve(data.fileKey);
-                        console.log("File uploaded");
+                        //console.log("File uploaded");
                     }, err => {
                         reject(JSON.parse(err._body));
                         this.ErrorshowService.Showerror(JSON.parse(err._body));

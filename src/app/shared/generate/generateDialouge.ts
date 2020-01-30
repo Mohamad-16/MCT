@@ -48,7 +48,7 @@ export class GenerateModel  {
             this.lastCloseResult = result;
             this.dialogRef = null;
         });
-        console.log('triggerd model...')
+        //console.log('triggerd model...')
     }
 }
 

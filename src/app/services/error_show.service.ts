@@ -51,7 +51,7 @@ export class ErrorshowService {
 
     //form  response dialog data
     formResponse(data) {
-        console.log('data', data);
+        //console.log('data', data);
 
         let resObj = {};
         let amplitudeData = {};
@@ -104,7 +104,7 @@ export class ErrorshowService {
         if (localStorage.getItem('clubName')) {
             amplitudeData['eventProperties']['clubName'] = localStorage.getItem('clubName');
         }
-        console.log('amplitudeData', amplitudeData);
+        //console.log('amplitudeData', amplitudeData);
 
         window['amplitude'].getInstance().logEvent(amplitudeData.eventName, amplitudeData.eventProperties)
     };

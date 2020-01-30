@@ -37,14 +37,14 @@ export class ExportFileInjury {
     constructor(public dialog: MdDialog) { }
 
     openExportModel() {
-        console.log(this.selectedRecords);
+        //console.log(this.selectedRecords);
         this.dialogRef = this.dialog.open(ExportinjuryComp, this.config);
         this.dialogRef.componentInstance.selectedTabIndx = this.selectedTabIndx;
         this.dialogRef.afterClosed().subscribe(result => {
             this.lastCloseResult = result;
             this.dialogRef = null;
         });
-        console.log('triggerd model...')
+        //console.log('triggerd model...')
     }
 }
 
@@ -87,8 +87,8 @@ export class ExportinjuryComp {
     constructor(public dialogRef: MdDialogRef<ExportinjuryComp>, public snackBar: MdSnackBar) { }
 
     onExprtTabChange() {
-        console.log(this.selectedTabIndx);
-        console.log()
+        //console.log(this.selectedTabIndx);
+        //console.log()
     }
 
     ngOnInit() { }

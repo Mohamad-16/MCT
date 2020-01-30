@@ -75,7 +75,7 @@ export class SettingComponent {
     clubUploadImg = false;
     content: any;
     fileTypes_music: any = ['mp3', 'm4a'];
-    fileTypes_doc: any = ['pdf', 'doc'];
+    fileTypes_doc: any = ['pdf'];
     fileType_logo: any = ["jpg", "gif", "bmp", "png", "jpeg", "tiff"];
     fileSizes: any = [20, 400];
     clubInfo: any;
@@ -637,7 +637,6 @@ export class SettingComponent {
         // this.isFloor = this.location_datas.floors.length > 0 ? true : false;
         this.onChangeTab();
     };
-
 
     //log amplitude event 
     logAmplitudeEvent(eventName): void {

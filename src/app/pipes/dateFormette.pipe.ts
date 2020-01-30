@@ -36,7 +36,7 @@ export class TimeFormatterPipe implements PipeTransform {
             // else if(format == 'dateTime'){
             //     return moment(obj).format('DD MMM YYYY HH : mm');
             // }
-            console.log('format' + format, obj, moment(obj).format('dd/MM/yyyy, hh:mm a'));
+            //console.log('format' + format, obj, moment(obj).format('dd/MM/yyyy, hh:mm a'));
 
             return moment(obj).format('dd/MM/yyyy, hh:mm a');
         }

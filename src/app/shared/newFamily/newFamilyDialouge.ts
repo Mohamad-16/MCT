@@ -56,11 +56,11 @@ export class NewFamilyModel {
             this.dialogRef = null;
         });
         this.dialogRef.componentInstance.emitParent.subscribe(res => {
-            console.log('res', res);
+            //console.log('res', res);
             res['uIndx'] = this.myindex;
             this.emitfun.emit(res);
         });
-        console.log('triggerd model...')
+        //console.log('triggerd model...')
     }
 }
 
@@ -82,7 +82,7 @@ export class NewFamilyModelDialoueComponet {
     }
 
     ngOnInit() {
-        console.log('datata type', this.data);
+        //console.log('datata type', this.data);
         this.errorMap = new MapService();
         if (this.type == 'coach') {
             this.data.typeOfContact = 'EMERGENCY';

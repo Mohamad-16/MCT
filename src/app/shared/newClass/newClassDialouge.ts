@@ -49,10 +49,10 @@ export class NewClassModel {
             this.dialogRef = null;
         });
         this.dialogRef.componentInstance.emitParent.subscribe(res => {
-            console.log('res', res);
+            //console.log('res', res);
             this.emitfun.emit(res);
         });
-        console.log('triggerd model...')
+        //console.log('triggerd model...')
     }
 }
 
@@ -148,12 +148,12 @@ export class NewClassModelDialoueComponet {
     }
 
     formUiData() {
-        console.log(this.selectedClass)
+        //console.log(this.selectedClass)
         if (this.selectedClass && this.selectedClass.length > 0) {
             for (let i = 0; i < this.eventListArray.length; i++) {
                 if (this.selectedClass.findIndex(t => t._id == this.eventListArray[i]._id) > -1) {
                     this.eventListArray[i].status = true;
-                    console.log("True")
+                    //console.log("True")
                 }
             }
         }
