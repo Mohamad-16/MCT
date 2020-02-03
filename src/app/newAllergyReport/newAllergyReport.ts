@@ -150,13 +150,13 @@ export class NewAllergyReport {
                     }
                 },
                     err => {
-                        console.log(err)
+                        //console.log(err)
                         this.allergyList = []
                         resolve()
                     })
             }
             catch (e) {
-                console.log("allergy listerror " + e);
+                //console.log("allergy listerror " + e);
                 this.allergyList = []
                 resolve()
             }
@@ -273,10 +273,10 @@ export class NewAllergyReport {
     }
 
     fileUpload1(res) {
-        console.log('res 1 s', res);
+        //console.log('res 1 s', res);
         var reader = new FileReader();
         reader.onload = (e: FileReaderEvent) => {
-            console.log(e);
+            //console.log(e);
             this.attachments.push({ id: e.target.result, isUploaded: false, isDeleted: false, fileData: res.target.files[0] })
             //this.contractFiles.push({ doc: res.target.files[0], name: res.target.files[0].name, expiry: { jsdate: new Date() }, fileId: e.target.result, isContract: true, isUploaded: false });
             //his.contractUploaded = true
@@ -303,7 +303,7 @@ export class NewAllergyReport {
                 this.CalenderService.saveFileUser(file).subscribe(
                     data => {
                         resolve(data.fileKey);
-                        console.log("File uploaded");
+                        //console.log("File uploaded");
                     }, err => {
                         reject(JSON.parse(err._body));
                         this.ErrorshowService.Showerror(JSON.parse(err._body));
@@ -311,7 +311,7 @@ export class NewAllergyReport {
                 )
             }
             catch (e) {
-                console.log("File upload error " + e);
+                //console.log("File upload error " + e);
             }
         });
 
@@ -323,7 +323,7 @@ export class NewAllergyReport {
     }
 
     autoCompleteChanged(event) {
-        console.log('event', event);
+        //console.log('event', event);
         this.allergyData.athleteId = event._id;
     }
 }

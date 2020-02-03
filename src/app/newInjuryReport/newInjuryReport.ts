@@ -63,7 +63,7 @@ export class NewInjuryReportComponent {
         }
 
         this.fetch((data) => {
-            console.log('data', data);
+            //console.log('data', data);
             this.reportObj = data;
             this.createDOM = true
         });
@@ -225,8 +225,8 @@ export class NewInjuryReportComponent {
                     this.ErrorshowService.showRespMesg(JSON.parse(err._body));
                 }
             )
-            console.log('request object', this.reqObj);
-            console.log('reportObj.reportList', this.reportObj.reportList);
+            //console.log('request object', this.reqObj);
+            //console.log('reportObj.reportList', this.reportObj.reportList);
         }
     }
 
@@ -246,7 +246,7 @@ export class NewInjuryReportComponent {
     }
 
     autoCompleteChanged(event) {
-        console.log('event', event);
+        //console.log('event', event);
         this.reqObj.athleteId = event._id;
         this.reqObj.locationId = event.prefLocationId[0]._id;
     }

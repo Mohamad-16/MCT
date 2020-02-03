@@ -45,7 +45,6 @@ export class InjuryReportComponent {
     ngOnInit() {
         this.route.params.subscribe(params =>
             this.param = params);
-        console.log('this.param', this.param);
         this.getInjuryData();
     }
 
@@ -65,7 +64,7 @@ export class InjuryReportComponent {
 
 
     calculateAge() {
-        console.log('dte_dob', this.data.dob);
+        
         var dateOfBirth = new Date(this.data.dob);
         var dateToCalculate = new Date();
         var calculateYear = dateToCalculate.getFullYear();
@@ -84,7 +83,7 @@ export class InjuryReportComponent {
             age = age - 1;
         }
         this.data.age = Math.ceil(age);
-        console.log('calculateAge', age)
+    
     }
 
     getInjuryData(): void {

@@ -67,7 +67,7 @@ export class LoginComponent {
     };
 
     rememberLoginFunc() {
-        console.log('rememberLoginFunc');
+        
         let auth = localStorage.getItem('authorization');
 
         if (auth) {
@@ -136,7 +136,7 @@ export class LoginComponent {
                     }
                 },
                 err => {
-                    console.log('error', err._body);
+                    // console.log('error', err._body);
                     let errorResponse = JSON.parse(err._body)
                     if (errorResponse.statusCode == 401 && errorResponse.error.message != "Invalid Credentials") {
                         errorResponse.error.message = "Your club has been deactivated. Please contact Admin for more details"
@@ -150,7 +150,7 @@ export class LoginComponent {
     }
 
     forgotFn() {
-        console.log('pppp', this.validateForgot(0));
+       
         if (this.validateForgot(0)) {
             
             let obj = {

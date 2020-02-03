@@ -67,7 +67,6 @@ export class AllergyReport {
         $('.athelete_state').addClass('open');  // set active route class
         this.route.params.subscribe(params =>
             this.param = params);
-        console.log('this.param', this.param);
         this.getAllergyData();
     }
 
@@ -77,7 +76,7 @@ export class AllergyReport {
     }
 
     calculateAge() {
-        console.log('dte_dob', this.data.dob);
+       
         var dateOfBirth = new Date(this.data.dob);
         var dateToCalculate = new Date();
         var calculateYear = dateToCalculate.getFullYear();
@@ -96,7 +95,7 @@ export class AllergyReport {
             age = age - 1;
         }
         this.data.age = age;
-        console.log('calculateAge', age)
+       
     }
 
     getAllergyData(): void {
@@ -157,7 +156,7 @@ export class AllergyReport {
                 })
             }
         }
-        console.log(this.data)
+       
         this.calculateAge();
     }
 
@@ -320,10 +319,9 @@ export class AllergyReport {
     }
 
     fileUpload1(res) {
-        console.log('res 1 ', res);
+        
         var reader = new FileReader();
         reader.onload = (e: FileReaderEvent) => {
-            console.log(e);
             this.data.attachments.push({ id: e.target.result, isUploaded: false, isDeleted: false, fileData: res.target.files[0] })
             //this.contractFiles.push({ doc: res.target.files[0], name: res.target.files[0].name, expiry: { jsdate: new Date() }, fileId: e.target.result, isContract: true, isUploaded: false });
             //his.contractUploaded = true
@@ -337,7 +335,7 @@ export class AllergyReport {
                 this.CalenderService.saveFileUser(file).subscribe(
                     data => {
                         resolve(data.fileKey);
-                        console.log("File uploaded");
+                     
                     }, err => {
                         reject(JSON.parse(err._body));
                         this.ErrorshowService.Showerror(JSON.parse(err._body));

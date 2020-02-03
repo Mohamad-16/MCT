@@ -42,7 +42,7 @@ export class ExportFile {
     constructor(public dialog: MdDialog, private ErrorshowService: ErrorshowService) { }
 
     openExportModel() {
-        console.log('selected records,', this.selectedRecords);
+        //console.log('selected records,', this.selectedRecords);
         if (this.selectedRecords.length != 0) {
             this.dialogRef = this.dialog.open(JazzDialogComponent, this.config);
             this.dialogRef.componentInstance.selectedTabIndx = this.selectedTabIndx;
@@ -58,7 +58,7 @@ export class ExportFile {
             this.ErrorshowService.showRespMesg({ statusCode: 400, statusMessage: "Please select at least one item to export" })
         }
 
-        console.log('triggerd model...')
+        //console.log('triggerd model...')
     }
 }
 
@@ -685,7 +685,7 @@ export class JazzDialogComponent {
         }
         else {
             if (this.menu == 'allergy') {
-                console.log("Allergy PDF")
+                //console.log("Allergy PDF")
                 doc.autoTable({
                     body: data,
                     columns: columns,
@@ -701,7 +701,7 @@ export class JazzDialogComponent {
                 })
             }
             else if (this.menu == 'injuryReport') {
-                console.log("Injury Report PDF")
+                //console.log("Injury Report PDF")
                 doc.autoTable({
                     body: data,
                     columns: columns,

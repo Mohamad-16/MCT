@@ -42,8 +42,8 @@ export class TextareaComponent implements OnInit {
 
     }
     addMyComment1(event: any): void {
-        console.log(this.list);
-        console.log(this.feedIndex);
+        //console.log(this.list);
+        //console.log(this.feedIndex);
         this.userComment[this.feedIndex] = this.userComment[this.feedIndex] ? this.userComment[this.feedIndex] : '';
         var imageDetails1 = this.imageDetails;
         var list1 = this.list;

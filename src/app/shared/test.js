@@ -3,7 +3,7 @@ let numbers = [1,2,3];
 waitingFunc = (num) => {
     return new Promise((res, rej) => {
         // setTimeout(() => {
-            console.log('num',num);
+            //console.log('num',num);
             res();
         // }, 1000);
     })
@@ -13,7 +13,7 @@ waitingFunc = (num) => {
     asynccallFunc= ()=> {
         numbers.forEach(async(num) => {
             await waitingFunc(num);
-            console.log('wait here'); 
+            //console.log('wait here'); 
         });
        
     }
@@ -21,4 +21,4 @@ waitingFunc = (num) => {
 asynccallFunc();
 
 
-console.log("finished");
+//console.log("finished");

@@ -5,7 +5,7 @@ import { Subject} from "rxjs/Subject";
 export class ChatRefreshService{
     private subject = new Subject<any>();
     sendMessage(message): void {
-        console.log(message);
+        //console.log(message);
         this.subject.next( message);
     }
     getRefresh(): Observable<any>{

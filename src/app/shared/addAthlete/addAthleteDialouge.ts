@@ -45,17 +45,17 @@ export class AddAthleteModel {
     capacity: any;
     athleteCapacity: any;
     ngOnInit() {
-        console.log('data', this.selectedAthletes);
+        //console.log('data', this.selectedAthletes);
 
     }
 
     constructor(public dialog: MdDialog) {
-        console.log('dtaa3', this.selectedAthletes, this.selectedLocation);
+        //console.log('dtaa3', this.selectedAthletes, this.selectedLocation);
 
     }
 
     openExportModel(selectedAthletes?: any, index?: any, selectedLocation?: any) {
-        console.log('dtaa1', this.selectedAthletes, this.selectedLocation);
+        //console.log('dtaa1', this.selectedAthletes, this.selectedLocation);
         this.config.data = {
             selectedAthletes: this.selectedAthletes,
             selectedLocation: this.selectedLocation,
@@ -81,11 +81,11 @@ export class AddAthleteModel {
             this.dialogRef = null;
         });
         this.dialogRef.componentInstance.emitParent.subscribe(res => {
-            console.log('-------+----------',res);
+            //console.log('-------+----------',res);
             
             this.emitfun.emit(res);
         });
-        console.log('dtaa2', this.selectedAthletes, this.selectedLocation);
+        //console.log('dtaa2', this.selectedAthletes, this.selectedLocation);
     }
 }
 
@@ -169,7 +169,7 @@ export class AddAthleteModelDialoueComponet {
             .startWith(null)
             .map(user => user && typeof user === 'object' ? user.firstName : user)
             .map(firstName => firstName ? this.filter(firstName) : this.athleteLists.slice());
-        console.log('this.filteredOptions', this.filteredOptions);
+        //console.log('this.filteredOptions', this.filteredOptions);
 
     }
     filter(name: string) {
@@ -289,7 +289,7 @@ export class AddAthleteModelDialoueComponet {
     }
 
     saveFun() {
-            console.log("this.oldSelectedAthletes",this.oldSelectedAthletes);
+            //console.log("this.oldSelectedAthletes",this.oldSelectedAthletes);
             
             this.emitParent.emit({ selectedData: this.data, alreadySelectedData: this.oldSelectedAthletes });
             this.dialogRef.close();
@@ -315,7 +315,7 @@ export class AddAthleteModelDialoueComponet {
 
 
         }
-        console.log(this.data);
+        //console.log(this.data);
         if (this.errorMap.isEmpty()) {
             return true;
         } else {

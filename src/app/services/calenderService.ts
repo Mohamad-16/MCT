@@ -63,25 +63,25 @@ export class CalenderService {
         return this.progressSubject.asObservable();
     }
     saveFile(fileDatas: File[]) {
-        console.log('file datas', fileDatas);
+        //console.log('file datas', fileDatas);
         var respData = CommonService.uploadReq('file');
         var formData: any = new FormData();
         formData.append("file", fileDatas, fileDatas['name']);
         return this.httpWithProgress
             .withUploadProgressListener(progress => {
-                console.log(`Uploading ${progress.percentage}%`);
+                //console.log(`Uploading ${progress.percentage}%`);
                 this.progressSubject.next(progress.percentage)
             })
             .post(respData.url, formData, { headers: respData.headers }).map(res => res.json())
     }
     saveFileUser(fileDatas: File[]) {
-        console.log('file datas', fileDatas);
+        //console.log('file datas', fileDatas);
         var respData = CommonService.uploadReq('file');
         var formData: any = new FormData();
         formData.append("file", fileDatas, fileDatas['name']);
         return this.httpWithProgress
             .withUploadProgressListener(progress => {
-                console.log(`Uploading ${progress.percentage}%`);
+                //console.log(`Uploading ${progress.percentage}%`);
                 this.progressSubject.next(progress.percentage)
             })
             .post(respData.url + '?docType=USER', formData, { headers: respData.headers }).map(res => res.json());
