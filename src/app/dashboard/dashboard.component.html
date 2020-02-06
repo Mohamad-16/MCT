@@ -1030,7 +1030,7 @@
                                                             class="dis-table-cell font-13 pl10 clr-blck-opcty087 width100">
                                                             <p class=" mb5 opacity-87 clr-primary text-trans-capatlize">
                                                                 {{clist.createdBy[0].firstName}}
-                                                                {{clist.createdBy[0].lastName}}
+                                                                {{clist.createdBy[0].lastName}} {{clist.isParent ? " (By Parent)" : ""}}
 
                                                                 <button md-icon-button [mdMenuTriggerFor]="menu" style="width: 25px;
                                                                 height: 25px; line-height: 25px;"
