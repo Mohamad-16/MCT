@@ -913,6 +913,37 @@
                                     </div>
                                 </div>
                             </div>
+                            <div class="row mlr0 "
+                                *ngIf="tabListArr[selectedTabIndx] == 'History' && athleteDetail.isRegisterd">
+                                
+                                <div class="col-md-3">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <span class="pr10">History Type</span>
+                                                <select class="form-control" (ngModel)="selectedHistoryType"
+                                                    (change)="onFilterSelect($event.target.value)">
+                                                    <option 
+                                                        [value]="Membership History"
+                                                        [selected]="selectedHistoryType==HistoryEnum.membership">
+                                                        Membership History
+                                                    </option>
+                                                    <option 
+                                                        [value]="Team History"
+                                                        [selected]="selectedHistoryType==HistoryEnum.team">
+                                                        Team History
+                                                    </option>
+                                                    <option 
+                                                        [value]="Event History"
+                                                        [selected]="selectedHistoryType==HistoryEnum.event">
+                                                        Event History
+                                                    </option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                         <div class="col-md-12 tab-content plr0">
                             <div *ngIf="!drawAgain">
