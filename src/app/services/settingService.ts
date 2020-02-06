@@ -128,11 +128,11 @@ export class SettingService {
         return this.http.post(respData.url, obj, { headers: respData.headers }).map(res => res.json())
     }
     updateSeasonDates(obj, id) {
-        var respData = CommonService.authReq('web/api/v1/seasons/'+id);
+        var respData = CommonService.authReq('web/api/v1/seasons/' + id);
         return this.http.put(respData.url, obj, { headers: respData.headers }).map(res => res.json())
     }
     changeSeasonStatus(reqObj, id) {
-        var respData = CommonService.authReq('web/api/v1/seasons/'+id);
+        var respData = CommonService.authReq('web/api/v1/seasons/' + id);
         return this.http.put(respData.url, reqObj, { headers: respData.headers }).map(res => res.json())
     }
     getClubInformation() {
@@ -193,7 +193,7 @@ export class SettingService {
         var respData = CommonService.authReq(url);
         return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
     }
-    deleteLocation(url) {
+    delete(url) {
         var respData = CommonService.authReq(url);
         return this.http.delete(respData.url, { headers: respData.headers }).map(res => res.json());
     }

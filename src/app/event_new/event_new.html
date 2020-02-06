@@ -26,7 +26,7 @@
                         <li class="plr15" *ngIf="!isCancelled">
 
                             <span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9"
-                                *ngIf="param" (click)="openEventCancelModel()">Cancel
+                                *ngIf="param && !checkPastDate()" (click)="openEventCancelModel()">Cancel
                                 Event</span>
 
                         </li>
@@ -383,7 +383,8 @@
                                 <div class="row brdr-btm-ccc-1 ptb10"
                                     *ngFor="let list of eventData.documentAttachedIds; let i = index">
                                     <div class="col-md-10">
-                                        <span class="pr15"><img src="../../assets/cheerTribeImages/pdfImg.png"></span>
+                                        <span class="pr15"><img src="../../assets/cheerTribeImages/file.png"
+                                                height="20px"></span>
                                         <!-- <span>Event Document/Image {{i + 1}}</span> -->
                                         <span>{{list.fileName}}</span>
                                     </div>
@@ -398,6 +399,11 @@
                 <div class="col-md-4" *ngIf="!selectedTypeIsSocial">
 
                     <div class="row myAccordian-container plr15" *ngIf="(param || (isParticipantDisplayed && !param))">
+                        <br>
+                        <span *ngIf="checkEventStarted()" style="color: rgb(163, 163, 254);">Participants can only be
+                            added
+                            after the season gets
+                            started</span>
                         <div class="col-md-12">
                             <div class="row brdr-black-1 mtb15 brdr-rds-10">
                                 <div class="col-md-12 ptb15 bg-9999ff clr-fff font-16 brdr-rds-top-10">
@@ -409,10 +415,12 @@
                                             <i class="fa " aria-hidden="true"
                                                 [ngClass]="myaccord_status[0] ? 'fa-chevron-down' : 'fa-chevron-right'"></i>
                                         </span> Team
-                                        <span mdTooltip="Adds all members of a team to this event"
+                                        <button mdTooltip="Adds all members of a team to this event"
                                             [mdTooltipPosition]="'left'"
                                             class="pull-right plr15 ptb2 brdr-rds-15 clr-fff cursorPt text-trans-upper bg-9999ff font-13"
-                                            (click)="accord_addTeam($event)">Add Team</span>
+                                            (click)="accord_addTeam($event)" [disabled]="checkEventStarted()"
+                                            [ngClass]="checkEventStarted()?'notAllowed':''">Add
+                                            Team</button>
 
                                     </div>
 
@@ -440,6 +448,7 @@
                                         </div>
                                     </div>
                                 </div>
+                                <!-- *ngIf="checkEventStarted()" -->
                                 <div class="col-md-12 myAccordian-pannel" *ngIf="!eventData.isStaffOnly">
                                     <div class="width100 accord_header" (click)="accord_openClose(1)">
                                         <span>
@@ -447,9 +456,11 @@
                                                 [ngClass]="myaccord_status[1] ? 'fa-chevron-down' : 'fa-chevron-right'"></i>
                                         </span>
                                         Athlete
-                                        <span
+                                        <button
                                             class="pull-right plr15 ptb2 brdr-rds-15  clr-fff cursorPt text-trans-upper bg-9999ff font-14"
-                                            (click)="accord_addAthlete($event)">Add Athlete</span>
+                                            (click)="accord_addAthlete($event)" [disabled]="checkEventStarted()"
+                                            [ngClass]="checkEventStarted()?'notAllowed':''">Add
+                                            Athlete</button>
                                     </div>
                                     <div class="width100 accord_body" [ngClass]="{'active' : myaccord_status[1]}">
                                         <div class="dis-table width100">
@@ -489,9 +500,11 @@
                                                 [ngClass]="myaccord_status[2] ? 'fa-chevron-down' : 'fa-chevron-right'"></i>
                                         </span>
                                         <!--Coach --> Staff
-                                        <span
+                                        <button
                                             class="pull-right plr15 ptb2 brdr-rds-15 clr-fff cursorPt text-trans-upper bg-9999ff font-14"
-                                            (click)="accord_addStaff($event)">Add Staff</span>
+                                            (click)="accord_addStaff($event)" [disabled]="checkEventStarted()"
+                                            [ngClass]="checkEventStarted()?'notAllowed':''">Add
+                                            Staff</button>
                                     </div>
                                     <div class="width100 accord_body" [ngClass]="{'active' : myaccord_status[2]}">
                                         <div class="dis-table width100 coachlist">

@@ -377,7 +377,7 @@ export class Event_newComponent {
                         console.log('event data vhec', obj);
                         this.eventData.dateInfo.dates.push(obj);
                     });
-                    
+
                     this.eventData.venue = income_data.venue
                     this.addFloorsList()
                     this.editLoader = false;
@@ -404,10 +404,10 @@ export class Event_newComponent {
                 () => {
                     console.log('Position is not available');
                 },
-            {
-                enableHighAccuracy: true,
-                timeout: 10000
-            };
+                {
+                    enableHighAccuracy: true,
+                    timeout: 10000
+                };
         });
     }
 
@@ -2119,5 +2119,18 @@ export class Event_newComponent {
         }, err => {
 
         });
+    }
+
+    //check past date
+    checkPastDate() {
+        if (moment(this.eventDate).isBefore(moment().startOf("day"))) {
+            console.log(moment(this.eventDate.isBefore(moment().startOf("day"))))
+            return true;
+        }
+    }
+    checkEventStarted() {
+        let selectedSeason = this.seasonData.find(data => data._id == this.eventData.season);
+        console.log("hari", selectedSeason)
+        return selectedSeason && moment(selectedSeason.startDate).isAfter(moment().startOf("day"))
     }
 }
