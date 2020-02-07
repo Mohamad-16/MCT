@@ -26,13 +26,6 @@ import { ConfirmBackModel } from 'app/shared/dialouges/newEventConfirmBack/confi
 import { _switch } from 'rxjs/operator/switch';
 import { DISABLED } from '@angular/forms/src/model';
 
-enum HistoryType {
-    membership = "Membership History",
-    team = "Team History",
-    event = "Event History"
-}
-
-
 @Component({
     selector: 'atheleteDetail',
     templateUrl: './athleteDetail.html',
@@ -84,9 +77,13 @@ export class AthleteDetailComponent {
     alreadySelectedClass: any = [];
     selectedFilter: any = "false";
     selectedFilter2: any = "false";
-    
-    HistoryEnum = HistoryType
-    selectedHistoryType : String = HistoryType.membership
+   
+    historyTypes = {
+        membershipHistory : "membershipHistory",
+        teamHistory : "teamHistory",
+        eventHistory : "eventHistory"
+    }
+    selectedHistoryType : String = this.historyTypes.membershipHistory
 
     @ViewChild('myTable') table: any;
     listLoader: boolean = false;
@@ -179,7 +176,7 @@ export class AthleteDetailComponent {
         this.athleteDetail = {};
 
         this.historyColumns = {
-            teamHistoryColumns: [
+            teamHistory: [
                 {
                     label: '#',
                     key: 'setindex',
@@ -195,7 +192,7 @@ export class AthleteDetailComponent {
                     key: 'date'
                 }
             ] ,
-            eventHistoryColumns: [
+            eventHistory: [
                 {
                     label: '#',
                     key: 'setindex',
@@ -211,7 +208,7 @@ export class AthleteDetailComponent {
                     key: 'date'
                 }
             ] ,
-            membershipHistoryColumns: [
+            membershipHistory: [
                 {
                     label: '#',
                     key: 'setindex',
@@ -526,7 +523,7 @@ export class AthleteDetailComponent {
                 ]
             },
             {
-                mycolumn :this.historyColumns.teamHistoryColumns
+                mycolumn :this.historyColumns.membershipHistory
             }
         ];
         this.route.params.subscribe(params =>
@@ -2508,8 +2505,12 @@ export class AthleteDetailComponent {
         this.getMoreRecords(init);
     }
 
-    onHistoryTypeSelect() {
-
+    onHistoryTypeSelect(e) {
+        console.log(e)
+        console.log(this.columnList)
+        this.columnList = this.historyColumns[e]
+        console.log(e)
+        console.log(this.columnList)
     }
 
     viewInjuryReport(report) {

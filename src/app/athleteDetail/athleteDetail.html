@@ -922,20 +922,20 @@
                                             <div class="form-group">
                                                 <span class="pr10">History Type</span>
                                                 <select class="form-control" (ngModel)="selectedHistoryType"
-                                                    (change)="onFilterSelect($event.target.value)">
+                                                    (change)="onHistoryTypeSelect($event.target.value)">
                                                     <option 
-                                                        [value]="Membership History"
-                                                        [selected]="selectedHistoryType==HistoryEnum.membership">
+                                                        [value]="historyTypes.membershipHistory"
+                                                        [selected]="selectedHistoryType==historyTypes.membershipHistory">
                                                         Membership History
                                                     </option>
                                                     <option 
-                                                        [value]="Team History"
-                                                        [selected]="selectedHistoryType==HistoryEnum.team">
+                                                        [value]="historyTypes.teamHistory"
+                                                        [selected]="selectedHistoryType==historyTypes.teamHistory">
                                                         Team History
                                                     </option>
                                                     <option 
-                                                        [value]="Event History"
-                                                        [selected]="selectedHistoryType==HistoryEnum.event">
+                                                        [value]="historyTypes.eventHistory"
+                                                        [selected]="selectedHistoryType==historyTypes.eventHistory">
                                                         Event History
                                                     </option>
                                                 </select>
