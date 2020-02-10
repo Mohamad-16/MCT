@@ -2,18 +2,20 @@
     <div class="row mlr0 dialouge-header">
         <div class="col-md-12 ptb10">
             <span class="dialouge-title font-w-500">
-            Export</span>
+                Export</span>
             <span class="pull-right miconcloseX closeX pos-rel top5 cursorPt" (click)="closeModel()"></span>
         </div>
     </div>
     <div class="row mlr0 tab-container ">
         <div class="row mlr0 checkBoxs">
             <div class="col-md-12 pad15">
-                <md-radio-group name="more_options" class="example-radio-group" [(ngModel)]="selectedForm"  fxLayout="column">
-                    <md-radio-button class="example-radio-button" *ngFor="let season of downloadOption" name="more_options" [value]="season.value">
+                <mat-radio-group name="more_options" class="example-radio-group" [(ngModel)]="selectedForm"
+                    fxLayout="column">
+                    <mat-radio-button class="example-radio-button" *ngFor="let season of downloadOption"
+                        name="more_options" [value]="season.value">
                         {{season.label}}
-                    </md-radio-button>
-                </md-radio-group>
+                    </mat-radio-button>
+                </mat-radio-group>
             </div>
         </div>
         <div class="row mlr0 model-footer-custom">

@@ -1,6 +1,6 @@
 import { NgModule, Component, ViewChild, Output, ElementRef, Input, EventEmitter } from '@angular/core';
 import { CoreModule } from "../../../core.module";
-import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
+import { MatDialog, MatDialogRef, MatDialogConfig } from '@angular/material';
 import { debug } from "util";
 import { AthleteService } from '../../../services/athleteService';
 import { SettingService } from '../../../services/settingService';
@@ -21,10 +21,10 @@ import { isEmpty } from 'rxjs/operator/isEmpty';
 
 export class AbsenceReqModel {
 
-    dialogRef: MdDialogRef<ApprovRejComponent>;
+    dialogRef: MatDialogRef<ApprovRejComponent>;
     @Output() emitfun = new EventEmitter()
     lastCloseResult: string;
-    config: MdDialogConfig = {
+    config: MatDialogConfig = {
         disableClose: false,
         height: '500px',
         width: '700px',
@@ -42,7 +42,7 @@ export class AbsenceReqModel {
 
     @ViewChild(AccordionIm) AccordionIm: AccordionIm;
     @ViewChild(AccordionGroupIm) AccordionGroupIm: AccordionGroupIm;
-    constructor(public dialog: MdDialog) {
+    constructor(public dialog: MatDialog) {
 
     }
 
@@ -148,7 +148,7 @@ export class ApprovRejComponent {
         this.silderOpt = val;
         this.dataObjChange.emit(val)
     }
-    constructor(public dialogRef: MdDialogRef<ApprovRejComponent>, private SettingService: SettingService, private athleteService: AthleteService, private ErrorshowService: ErrorshowService) {
+    constructor(public dialogRef: MatDialogRef<ApprovRejComponent>, private SettingService: SettingService, private athleteService: AthleteService, private ErrorshowService: ErrorshowService) {
 
     }
 
@@ -227,7 +227,7 @@ export class ApprovRejComponent {
             try {
                 this.SettingService.getCoachList(coachAbsenceRequest).subscribe(
                     data => {
-                        resolve(data.result.data[0]);
+                        resolve(data['result'].data[0]);
                         this.listLoader = false;
                     },
                     err => {

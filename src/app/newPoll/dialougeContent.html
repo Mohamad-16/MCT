@@ -91,17 +91,17 @@
                     <div class="row">
                         <div class="col-md-12 mt15">
                             <p class="">Response Type</p>
-                            <md-radio-group name="more_options" class="example-radio-group"
+                            <mat-radio-group name="more_options" class="example-radio-group"
                                 [(ngModel)]="polldata.responseType" fxLayout="row">
-                                <md-radio-button class="example-radio-button dis-inline-blk" name="more_options"
+                                <mat-radio-button class="example-radio-button dis-inline-blk" name="more_options"
                                     value="1">
                                     Single Response
-                                </md-radio-button>
-                                <md-radio-button class="example-radio-button dis-inline-blk" name="more_options"
+                                </mat-radio-button>
+                                <mat-radio-button class="example-radio-button dis-inline-blk" name="more_options"
                                     value="2">
                                     Multiple Response
-                                </md-radio-button>
-                            </md-radio-group>
+                                </mat-radio-button>
+                            </mat-radio-group>
                         </div>
                     </div>
                 </div>
@@ -151,7 +151,8 @@
                                 </div>
                             </div>
                             <div class="dis-inline-blk custom-form-style pl15">
-                                <input (click)="openend(pollEndHour)" type="time" atp-time-picker value="{{pollEndHour}}" />
+                                <input (click)="openend(pollEndHour)" type="time" atp-time-picker
+                                    value="{{pollEndHour}}" />
 
                             </div>
                             <!-- <div class="dis-inline-blk">
@@ -199,10 +200,10 @@
                     <div class="row height145px ok over-y custom_scrol brdr-btm-black-1 mb15"
                         *ngIf="polldata.pollOn != 'staff'">
                         <div *ngIf="!apiLoader && polldata.pollOn !='staff'">
-                            <div class="col-md-4 mb5" *ngFor="let list of listArr" mdTooltip="{{list.name}}"
-                                [mdTooltipPosition]="'above'">
-                                <md-checkbox mdRipple="false" [(ngModel)]="list.status" [disableRipple]="true">
-                                    {{list.name}}</md-checkbox>
+                            <div class="col-md-4 mb5" *ngFor="let list of listArr" matTooltip="{{list.name}}"
+                                [matTooltipPosition]="'above'">
+                                <mat-checkbox matRipple="false" [(ngModel)]="list.status" [disableRipple]="true">
+                                    {{list.name}}</mat-checkbox>
                             </div>
                         </div>
 

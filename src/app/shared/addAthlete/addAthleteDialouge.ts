@@ -1,11 +1,11 @@
-import { NgModule, Component, ViewChild, Output, ElementRef, Input, EventEmitter } from '@angular/core';
-import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
+import { NgModule, Component, ViewChild, Output, ElementRef, Input, EventEmitter, Inject } from '@angular/core';
+import { MatDialog, MatDialogRef, MatDialogConfig, MAT_DIALOG_DATA } from '@angular/material';
 import { MapService } from '../../services/errMapServices/errMapService';
 import { ErrorshowService } from '../../services/error_show.service';
 import { MESSAGES } from "../../services/messages/messages.services";
 import { REGEX } from "../../services/regx.service";
 import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
-import { MdSnackBar } from '@angular/material';
+import { MatSnackBar } from '@angular/material';
 import { FormControl } from '@angular/forms';
 import * as _ from 'underscore';
 import { Observable } from 'rxjs/Observable'
@@ -20,7 +20,7 @@ import { validateBasis } from '@angular/flex-layout';
 
 export class AddAthleteModel {
 
-    dialogRef: MdDialogRef<AddAthleteModelDialoueComponet>;
+    dialogRef: MatDialogRef<AddAthleteModelDialoueComponet>;
     lastCloseResult: string;
     @Output() emitfun = new EventEmitter()
 
@@ -29,9 +29,9 @@ export class AddAthleteModel {
     @Input() minAge: any;
     @Input() maxAge: any;
     @Input() selectedLocation: any;
-    @Input() teamSeason:any;
-    @Input() eventSeason:any;
-    config: MdDialogConfig = {
+    @Input() teamSeason: any;
+    @Input() eventSeason: any;
+    config: MatDialogConfig = {
         disableClose: false,
         height: '600px',
         width: '900px',
@@ -49,7 +49,7 @@ export class AddAthleteModel {
 
     }
 
-    constructor(public dialog: MdDialog) {
+    constructor(public dialog: MatDialog) {
         //console.log('dtaa3', this.selectedAthletes, this.selectedLocation);
 
     }
@@ -61,9 +61,9 @@ export class AddAthleteModel {
             selectedLocation: this.selectedLocation,
             minAge: this.minAge,
             maxAge: this.maxAge,
-            teamSeason:this.teamSeason,
-            eventSeason:this.eventSeason,
-            athleteCapacity:this.athleteCapacity
+            teamSeason: this.teamSeason,
+            eventSeason: this.eventSeason,
+            athleteCapacity: this.athleteCapacity
         }
         this.dialogRef = this.dialog.open(AddAthleteModelDialoueComponet, this.config);
         if (this.myindex == 'new') {
@@ -82,7 +82,7 @@ export class AddAthleteModel {
         });
         this.dialogRef.componentInstance.emitParent.subscribe(res => {
             //console.log('-------+----------',res);
-            
+
             this.emitfun.emit(res);
         });
         //console.log('dtaa2', this.selectedAthletes, this.selectedLocation);
@@ -123,17 +123,17 @@ export class AddAthleteModelDialoueComponet {
     selectedLocation: any;
     selectedAthletes: any = [];
     oldSelectedAthletes: any = [];
-    teamSeason:any;
-    eventSeason:any;
+    teamSeason: any;
+    eventSeason: any;
     minAge: any
     maxAge: any
     athleteCapacity: any;
     //******************************************
 
-    constructor(public ErrorshowService: ErrorshowService, public dialogRef: MdDialogRef<AddAthleteModelDialoueComponet>, private _sanitizer: DomSanitizer,
-        public snackBar: MdSnackBar, public SettingService: SettingService) {
+    constructor(public ErrorshowService: ErrorshowService, public dialogRef: MatDialogRef<AddAthleteModelDialoueComponet>, private _sanitizer: DomSanitizer,
+        public snackBar: MatSnackBar, public SettingService: SettingService, @Inject(MAT_DIALOG_DATA) public incomingData?: any) {
 
-        let parentData = this.dialogRef._containerInstance.dialogConfig.data;
+        let parentData = incomingData
         this.minAge = parentData.minAge
         this.maxAge = parentData.maxAge
         this.teamSeason = parentData.teamSeason
@@ -289,12 +289,12 @@ export class AddAthleteModelDialoueComponet {
     }
 
     saveFun() {
-            //console.log("this.oldSelectedAthletes",this.oldSelectedAthletes);
-            
-            this.emitParent.emit({ selectedData: this.data, alreadySelectedData: this.oldSelectedAthletes });
-            this.dialogRef.close();
-        
-       
+        //console.log("this.oldSelectedAthletes",this.oldSelectedAthletes);
+
+        this.emitParent.emit({ selectedData: this.data, alreadySelectedData: this.oldSelectedAthletes });
+        this.dialogRef.close();
+
+
     }
     // validate(){alreadySelectedData
     //     if (this.athleteCapacity) {
@@ -386,20 +386,20 @@ export class AddAthleteModelDialoueComponet {
                         "key": "isDeleted",
                         "value": false
                     }
-                   
+
                 ]
             }
         }
-        if(this.teamSeason){
-            obj.filters.valueFilters.push( {
+        if (this.teamSeason) {
+            obj.filters.valueFilters.push({
                 "key": "currentSeason",
-                "value":this.teamSeason
+                "value": this.teamSeason
             })
         }
-        if(this.eventSeason){
-            obj.filters.valueFilters.push( {
-                "key": "currentSeason",          
-                "value":this.eventSeason
+        if (this.eventSeason) {
+            obj.filters.valueFilters.push({
+                "key": "currentSeason",
+                "value": this.eventSeason
             })
         }
         if (this.addLocFilter) {
@@ -410,7 +410,7 @@ export class AddAthleteModelDialoueComponet {
         }
         this.SettingService.getAtheletList(obj).subscribe(
             data => {
-                this.athleteLists = data.result.data.map((athlete) => { athlete['age'] = moment().diff(moment(athlete.dob), 'years', false); return athlete; });;
+                this.athleteLists = data['result'].data.map((athlete) => { athlete['age'] = moment().diff(moment(athlete.dob), 'years', false); return athlete; });;
 
                 this.showLoader = false;
                 this.selectedAthletes.forEach(selAth => {

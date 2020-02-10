@@ -64,7 +64,7 @@ export class InjuryReportComponent {
 
 
     calculateAge() {
-        
+
         var dateOfBirth = new Date(this.data.dob);
         var dateToCalculate = new Date();
         var calculateYear = dateToCalculate.getFullYear();
@@ -83,7 +83,7 @@ export class InjuryReportComponent {
             age = age - 1;
         }
         this.data.age = Math.ceil(age);
-    
+
     }
 
     getInjuryData(): void {
@@ -93,8 +93,8 @@ export class InjuryReportComponent {
             "value": this.param.id
         });
         this.SettingService.getInjuryReport(reqObj).subscribe(res => {
-            if (res && res.result && res.result.data && res.result.data[0]) {
-                this.formInjuryDetails(res.result.data[0]);
+            if (res && res['result'] && res['result'].data && res['result'].data[0]) {
+                this.formInjuryDetails(res['result'].data[0]);
             }
         }, err => {
 

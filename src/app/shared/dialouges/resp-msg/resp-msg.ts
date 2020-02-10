@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core'
 import { from } from "rxjs/observable/from";
-import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
+import { MatDialog, MatDialogRef, MatDialogConfig } from '@angular/material';
 
 @Component({
   selector: 'app-resp-mesg',
@@ -12,7 +12,7 @@ export class RespMsgComponent implements OnInit {
   header: string;
   message: string;
   data: any;
-  constructor(public dialogRef: MdDialogRef<RespMsgComponent>, private dialog: MdDialog) {
+  constructor(public dialogRef: MatDialogRef<RespMsgComponent>, private dialog: MatDialog) {
     //console.log(this.dialogRef.componentInstance);
   }
 

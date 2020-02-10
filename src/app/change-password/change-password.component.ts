@@ -20,7 +20,7 @@ export class ChangePasswordComponent implements OnInit {
   errorMap: any;
   showLoader = false;
   typePassword = '';
-  constructor(private messagingService : MessagingService, public ErrorshowService: ErrorshowService, public toastr: ToastsManager, vcr: ViewContainerRef, private fb: FormBuilder, private router: Router, private route: ActivatedRoute, public loginService: loginService) {
+  constructor(private messagingService: MessagingService, public ErrorshowService: ErrorshowService, public toastr: ToastsManager, vcr: ViewContainerRef, private fb: FormBuilder, private router: Router, private route: ActivatedRoute, public loginService: loginService) {
     this.errorMap = new MapService();
     this.toastr.setRootViewContainerRef(vcr);
     this.route.params.subscribe(params => { this.typePassword = params['type']; });
@@ -53,7 +53,7 @@ export class ChangePasswordComponent implements OnInit {
       }
       this.loginService.changePasswod(obj).subscribe(
         data => {
-          if (data.statusCode == '200') {
+          if (data['statusCode'] == '200') {
             if (this.typePassword && this.typePassword == 'changePassword') {
               this.ErrorshowService.showRespMesg(data);
               this.router.navigate(['/home']);

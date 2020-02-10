@@ -125,7 +125,7 @@ export class NewInjuryReportComponent {
         }
         this.SettingService.getAtheletList(reqObj).subscribe(
             data => {
-                this.athletList = data.result.data;
+                this.athletList = data['result'].data;
                 this.athletList = this.athletList.map((athlete) => {
                     athlete['name'] = athlete.firstName + " " + athlete.lastName
                     return athlete
@@ -153,7 +153,7 @@ export class NewInjuryReportComponent {
             this.errorMap.remove("descriptionError")
         }
 
-        if (this.reqObj.treatmentDone == "" || _.isEmpty(this.reqObj.treatmentDone.trim( ))) {
+        if (this.reqObj.treatmentDone == "" || _.isEmpty(this.reqObj.treatmentDone.trim())) {
             this.errorMap.put("treatmentError", "Please enter the treatment provided.")
         }
         else {

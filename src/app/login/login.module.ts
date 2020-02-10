@@ -3,9 +3,9 @@ import { RouterModule } from '@angular/router';
 import { LoginRoutes } from './login.routing';
 import { LoginComponent } from './login.component';
 import { FormsModule , ReactiveFormsModule} from '@angular/forms';
-import {MdInputModule , MdIconModule, MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule,
-    MdMenuModule ,MdSelectModule , MdCheckboxModule ,
-     MdTabsModule , MdDialogModule , MdRadioModule , MdTooltipModule  , MdSnackBarModule} from '@angular/material';
+import {MatInputModule , MatIconModule, MatCardModule, MatButtonModule, MatListModule, MatProgressBarModule,
+    MatMenuModule ,MatSelectModule , MatCheckboxModule ,
+     MatTabsModule , MatDialogModule , MatRadioModule , MatTooltipModule  , MatSnackBarModule} from '@angular/material';
 import { CommonModule } from '@angular/common';
 import { LoaderComponent } from '../shared/loader/loader.component';
 
@@ -13,8 +13,8 @@ import { LoaderComponent } from '../shared/loader/loader.component';
     imports : [
         RouterModule.forChild(LoginRoutes),
         FormsModule,
-        MdInputModule , MdIconModule, MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule, MdMenuModule ,MdSelectModule
-        ,CommonModule , ReactiveFormsModule , MdCheckboxModule , MdTabsModule , MdDialogModule , MdRadioModule , MdTooltipModule  , MdSnackBarModule
+        MatInputModule , MatIconModule, MatCardModule, MatButtonModule, MatListModule, MatProgressBarModule, MatMenuModule ,MatSelectModule
+        ,CommonModule , ReactiveFormsModule , MatCheckboxModule , MatTabsModule , MatDialogModule , MatRadioModule , MatTooltipModule  , MatSnackBarModule
     ],
     declarations: [ LoginComponent,LoaderComponent ]
 })

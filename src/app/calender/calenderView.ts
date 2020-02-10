@@ -48,8 +48,8 @@ export class CalenderView {
         this.SettingService.getCalenderSetting().subscribe(
             data => {
                 this.categoryList = [];
-                console.log('gettting response date', data.result);
-                data.result.forEach(element => {
+                console.log('gettting response date', data['result']);
+                data['result'].forEach(element => {
                     let obj = {
                         label: element.name,
                         id: element.id

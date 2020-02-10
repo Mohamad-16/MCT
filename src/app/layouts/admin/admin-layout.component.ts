@@ -103,8 +103,8 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     })
     this.SettingService.getClubInformation().subscribe(
       data => {
-        console.log('datatta', data.result.imageId);
-        this.profileImage = data.result.imageId;
+        console.log('datatta', data['result'].imageId);
+        this.profileImage = data['result'].imageId;
         localStorage.setItem('clubImage', this.profileImage);
       }, err => {
 
@@ -148,11 +148,11 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
 
     this.SettingService.getLocationList().subscribe(
       data => {
-        this.locations = data.result;
+        this.locations = data['result'];
 
         this.TeamService.getTeamList(this.filterQuery).subscribe(
           data => {
-            this.chatList = data.result.data;
+            this.chatList = data['result'].data;
             let staffGroups = this.locations.map((location) => { return { _id: location.id, name: location.name + " Staff Group" } })
             this.chatList = this.chatList.concat(staffGroups)
             this.chatService.connect(this.chatList);
@@ -284,7 +284,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
 
   getLocationList(): void {
     this.SettingService.getLocationList().subscribe(data => {
-      this.locations = data.result;
+      this.locations = data['result'];
     }, err => {
       //handle error
     })
@@ -293,8 +293,8 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   getNotificationList() {
     this.SettingService.getNotificationList().subscribe(data => {
       this.notificationList = []
-      data.result = data.result.sort((notification1, notification2) => (moment(notification2.createdAt).valueOf() - moment(notification1.createdAt).valueOf()))
-      data.result.forEach(notification => {
+      data['result'] = data['result'].sort((notification1, notification2) => (moment(notification2.createdAt).valueOf() - moment(notification1.createdAt).valueOf()))
+      data['result'].forEach(notification => {
 
         var notificationDate = moment(notification.createdAt)
         var formattedDate = ""

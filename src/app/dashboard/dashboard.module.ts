@@ -2,8 +2,8 @@ import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import {
-  MdTabsModule, MdIconModule, MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule, MdMenuModule, MdTooltipModule
-  , MdCheckboxModule, MdDialogModule
+  MatTabsModule, MatIconModule, MatCardModule, MatButtonModule, MatListModule, MatProgressBarModule, MatMenuModule, MatTooltipModule
+  , MatCheckboxModule, MatDialogModule
 } from '@angular/material';
 import { FlexLayoutModule } from '@angular/flex-layout';
 import { CoreModule } from 'app/core.module';
@@ -15,10 +15,10 @@ import { DashboardComponent } from './dashboard.component';
 import { DashboardRoutes } from './dashboard.routing';
 import { MomentModule } from 'angular2-moment';
 import { DropdownMultiselectModule } from 'ng2-dropdown-multiselect';
-import { VgCoreModule } from 'videogular2/core';
-import { VgControlsModule } from 'videogular2/controls';
-import { VgOverlayPlayModule } from 'videogular2/overlay-play';
-import { VgBufferingModule } from 'videogular2/buffering';
+// import { VgCoreModule } from 'videogular2/compiled/src/core';
+// import { VgControlsModule } from 'videogular2/controls';
+// import { VgOverlayPlayModule } from 'videogular2/overlay-play';
+// import { VgBufferingModule } from 'videogular2/buffering';
 import { Select2Component } from 'angular-select2-component';
 import { LightboxModule } from 'angular2-lightbox';
 //import { Autosize } from 'angular2-autosize';
@@ -27,13 +27,13 @@ import { LightboxModule } from 'angular2-lightbox';
   imports: [
     CommonModule,
     RouterModule.forChild(DashboardRoutes),
-    MdIconModule,
-    MdCardModule, MdTabsModule, MdCheckboxModule, MdTooltipModule,
-    MdButtonModule,
-    MdListModule,
-    MdDialogModule,
-    MdProgressBarModule,
-    MdMenuModule,
+    MatIconModule,
+    MatCardModule, MatTabsModule, MatCheckboxModule, MatTooltipModule,
+    MatButtonModule,
+    MatListModule,
+    MatDialogModule,
+    MatProgressBarModule,
+    MatMenuModule,
     ChartsModule,
     NgxDatatableModule,
     FlexLayoutModule,
@@ -43,10 +43,10 @@ import { LightboxModule } from 'angular2-lightbox';
     FormsModule,
     ReactiveFormsModule,
     MomentModule,
-    VgCoreModule,
-    VgControlsModule,
-    VgOverlayPlayModule,
-    VgBufferingModule,
+    // VgCoreModule,
+    // VgControlsModule,
+    // VgOverlayPlayModule,
+    // VgBufferingModule,
     LightboxModule
   ],
   declarations: [DashboardComponent,

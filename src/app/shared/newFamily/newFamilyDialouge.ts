@@ -1,5 +1,5 @@
 import { NgModule, Component, ViewChild, Output, ElementRef, Input, EventEmitter } from '@angular/core';
-import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
+import { MatDialog, MatDialogRef, MatDialogConfig } from '@angular/material';
 import { MapService } from '../../services/errMapServices/errMapService';
 import { MESSAGES } from "../../services/messages/messages.services";
 import { REGEX } from "../../services/regx.service";
@@ -12,9 +12,9 @@ import * as _ from 'underscore';
 
 export class NewFamilyModel {
 
-    dialogRef: MdDialogRef<NewFamilyModelDialoueComponet>;
+    dialogRef: MatDialogRef<NewFamilyModelDialoueComponet>;
     lastCloseResult: string;
-    config: MdDialogConfig = {
+    config: MatDialogConfig = {
         disableClose: false,
         height: '400px',
         width: '700px',
@@ -36,7 +36,7 @@ export class NewFamilyModel {
 
     }
 
-    constructor(public dialog: MdDialog) { }
+    constructor(public dialog: MatDialog) { }
 
     openExportModel(data, index?: any) {
         this.dialogRef = this.dialog.open(NewFamilyModelDialoueComponet, this.config);
@@ -77,7 +77,7 @@ export class NewFamilyModelDialoueComponet {
     @Input() age: any;
     @Output() emitParent = new EventEmitter()
     errorMap: any;
-    constructor(public dialogRef: MdDialogRef<NewFamilyModelDialoueComponet>) {
+    constructor(public dialogRef: MatDialogRef<NewFamilyModelDialoueComponet>) {
 
     }
 

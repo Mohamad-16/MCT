@@ -5,7 +5,7 @@ import { MESSAGES } from "../services/messages/messages.services";
 import { REGEX } from "../services/regx.service";
 import { AbsenceReqModel, ApprovRejComponent } from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
 import { NewFamilyModel, NewFamilyModelDialoueComponet } from "../shared/newFamily/newFamilyDialouge";
-import { MdSnackBar } from '@angular/material';
+import { MatSnackBar } from '@angular/material';
 import * as $ from 'jquery';
 import { Location } from '@angular/common';
 import { SettingService } from '../services/settingService';
@@ -153,7 +153,7 @@ export class StaffDetailComponent {
     classesToAdd = []
     subTypes: any;
     @ViewChild("saveConfirm") saveConfirmModel: ConfirmBackModel;
-    constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, public sanitizer: DomSanitizer, public loginService: loginService, private CalenderService: CalenderService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private SettingService: SettingService, private toastr: ToastsManager, private staffService: StaffService, private ErrorshowService: ErrorshowService, private AthleteService: AthleteService) {
+    constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, public sanitizer: DomSanitizer, public loginService: loginService, private CalenderService: CalenderService, private router: Router, private route: ActivatedRoute, public snackBar: MatSnackBar, private _location: Location, private SettingService: SettingService, private toastr: ToastsManager, private staffService: StaffService, private ErrorshowService: ErrorshowService, private AthleteService: AthleteService) {
         this.errorMap = new MapService();
         _lighboxConfig.disableScrolling = true
         _lighboxConfig.centerVertically = true
@@ -425,8 +425,8 @@ export class StaffDetailComponent {
     getEventTypes() {
         this.SettingService.getCalenderSetting().subscribe(
             data => {
-                console.log('calender list category', data.result);
-                this.subTypes = data.result;
+                console.log('calender list category', data['result']);
+                this.subTypes = data['result'];
             },
             err => {
                 let showerror = JSON.parse(err._body);
@@ -483,9 +483,9 @@ export class StaffDetailComponent {
             "value": id
         });
         this.SettingService.getPreApprovalList(reqObj).subscribe(res => {
-            if (res && res.result && res.result.data && res.result.data[0]) {
-                const target = res.result.data[0].user[0];
-                const source = res.result.data[0];
+            if (res && res['result'] && res['result'].data && res['result'].data[0]) {
+                const target = res['result'].data[0].user[0];
+                const source = res['result'].data[0];
                 const returnedTarget = Object.assign(target, source);
                 returnedTarget.isRegisterd = returnedTarget.isApproved;
                 returnedTarget.isPreApprovalReq = true;
@@ -522,8 +522,8 @@ export class StaffDetailComponent {
             "value": id
         });
         this.SettingService.getAtheletList(reqObj).subscribe(res => {
-            if (res && res.result && res.result.data && res.result.data[0]) {
-                this.getStaffDetail(res.result.data[0]);
+            if (res && res['result'] && res['result'].data && res['result'].data[0]) {
+                this.getStaffDetail(res['result'].data[0]);
             }
         }, err => {
             this.listLoader = false
@@ -554,9 +554,9 @@ export class StaffDetailComponent {
             "value": id
         });
         this.SettingService.getScopeChangeRequests(reqObj).subscribe(res => {
-            if (res && res.result && res.result.data && res.result.data[0]) {
+            if (res && res['result'] && res['result'].data && res['result'].data[0]) {
 
-                this.scopeChangeRequestDetail = res.result.data[0];
+                this.scopeChangeRequestDetail = res['result'].data[0];
 
                 this.getStaffDetail(this.scopeChangeRequestDetail.user[0]);
                 this.setupUIForScopeChangeRequest()
@@ -995,7 +995,7 @@ export class StaffDetailComponent {
                     coachContract.docId.push(documentKey);
                 }
                 else {
-                    coachContract.docId.push(doc.fileKey);
+                    coachContract.docId.push(doc['fileKey']);
                 }
                 coachContract.expDate = doc.expiry.jsdate
             }
@@ -1262,8 +1262,8 @@ export class StaffDetailComponent {
             try {
                 this.staffService.getAttendancePercentage(this.staffDetail._id, eventId).subscribe(
                     data => {
-                        if (!_.isEmpty(data.result) && data.result.percentage) {
-                            resolve(+data.result.percentage)
+                        if (!_.isEmpty(data['result']) && data['result'].percentage) {
+                            resolve(+data['result'].percentage)
                         }
                         else {
                             resolve(0)
@@ -1302,8 +1302,8 @@ export class StaffDetailComponent {
             try {
                 this.CalenderService.getCalenderList(competitionsFilter).subscribe(
                     async data => {
-                        if (data.result && _.isArray(data.result)) {
-                            let events = await this.processCompetitionEventsForAttendance(data.result)
+                        if (data['result'] && _.isArray(data['result'])) {
+                            let events = await this.processCompetitionEventsForAttendance(data['result'])
                             resolve(events)
                         }
                         else {
@@ -1407,7 +1407,7 @@ export class StaffDetailComponent {
                 this.SettingService.getCoachAbsentList(absentRequestListRequest).subscribe(
                     data => {
                         var absentDates = []
-                        data.result.data.forEach(absenceRequest => {
+                        data['result'].data.forEach(absenceRequest => {
                             var fromDate = moment(absenceRequest.from)
                             var toDate = moment(absenceRequest.to)
 
@@ -1697,7 +1697,7 @@ export class StaffDetailComponent {
             data => {
                 this.listLoader = false;
 
-                if (data.statusCode == 200) {
+                if (data['statusCode'] == 200) {
                     this.ErrorshowService.showRespMesg(data);
                     this.backFun();
                 }
@@ -1721,7 +1721,7 @@ export class StaffDetailComponent {
             data => {
                 this.listLoader = false;
 
-                if (data.statusCode == 200) {
+                if (data['statusCode'] == 200) {
                     this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Success", result: response ? "Successfully added the Athlete as Coach" : "Successfully rejected the request" });
                     this.backFun();
                 }
@@ -1941,7 +1941,7 @@ export class StaffDetailComponent {
             try {
                 this.CalenderService.saveFileUser(file).subscribe(
                     data => {
-                        resolve(data.fileKey);
+                        resolve(data['fileKey']);
                         console.log("File uploaded");
                     }, err => {
                         reject(JSON.parse(err._body));
@@ -2353,7 +2353,7 @@ export class StaffDetailComponent {
         }
         this.loginService.forgotPassword(requestObject).subscribe(
             data => {
-                if (data.statusCode == '200') {
+                if (data['statusCode'] == '200') {
                     this.snackBar.open('Password has been successfully sent to the registered Email ID', '', {
                         duration: 3000,
                         extraClasses: ['blue-snackbar']

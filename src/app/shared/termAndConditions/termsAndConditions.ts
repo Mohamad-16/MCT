@@ -1,5 +1,5 @@
-import { NgModule, Component, EventEmitter, Output, Input } from '@angular/core';
-import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
+import { NgModule, Component, EventEmitter, Output, Input, Inject } from '@angular/core';
+import { MatDialog, MatDialogRef, MatDialogConfig, MAT_DIALOG_DATA } from '@angular/material';
 import * as _ from 'underscore';
 import { CalenderService } from '../../services/calenderService';
 import { SettingService } from '../../services/settingService';
@@ -12,9 +12,9 @@ import * as moment from 'moment';
 
 export class TermsAndConditionsModel {
 
-    dialogRef: MdDialogRef<TermsAndConditionsDialoueComponet>;
+    dialogRef: MatDialogRef<TermsAndConditionsDialoueComponet>;
     lastCloseResult: string;
-    config: MdDialogConfig = {
+    config: MatDialogConfig = {
         disableClose: false,
         height: '600px',
         width: '900px',
@@ -32,7 +32,7 @@ export class TermsAndConditionsModel {
 
     }
 
-    constructor(public dialog: MdDialog) { }
+    constructor(public dialog: MatDialog) { }
 
     openExportModel() {
         this.config.data = {
@@ -57,9 +57,8 @@ export class TermsAndConditionsDialoueComponet {
     classLoader: boolean;
     contentText: any;
     mctInfo: any
-    constructor(public dialogRef: MdDialogRef<TermsAndConditionsDialoueComponet>, public CalenderService: CalenderService, private SettingService: SettingService) {
-        let parentData = this.dialogRef._containerInstance.dialogConfig.data;
-        this.content = parentData.content
+    constructor(public dialogRef: MatDialogRef<TermsAndConditionsDialoueComponet>, public CalenderService: CalenderService, private SettingService: SettingService, @Inject(MAT_DIALOG_DATA) public incomingData?: any) {
+        this.content = incomingData.content
     }
 
     closeModel() {
@@ -71,13 +70,13 @@ export class TermsAndConditionsDialoueComponet {
 
         this.SettingService.getMCTInfo().subscribe(
             data => {
-                this.mctInfo = data.result
+                this.mctInfo = data['result']
                 console.log("Content :", this.content)
                 if (this.content == "Terms And Conditions") {
-                    this.contentText = data.result.tAc
+                    this.contentText = data['result'].tAc
                 }
                 else {
-                    this.contentText = data.result.privacyPolicy
+                    this.contentText = data['result'].privacyPolicy
                 }
 
                 this.classLoader = false;

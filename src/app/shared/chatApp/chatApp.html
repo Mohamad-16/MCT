@@ -28,17 +28,17 @@
                         *ngIf="!chatMessage.isDeleted && chatMessage.id">
                         <!-- <img [mdMenuTriggerFor]="menu" class='more' *ngIf="chatMessage.id && chatMessage.id!=''"
                         src="../../assets/cheerTribeImages/more_horizontalDots.png"> -->
-                        <svg [mdMenuTriggerFor]="menu" style="width:15px;height:15px" viewBox="0 0 30 30"
+                        <svg [matMenuTriggerFor]="menu" style="width:15px;height:15px" viewBox="0 0 30 30"
                             *ngIf="chatMessage.id && chatMessage.id!=''">
                             <path fill="#9999FF"
                                 d="M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z" />
                         </svg>
-                        <md-menu #menu="mdMenu">
+                        <mat-menu #menu="matMenu">
                             <confirmDelete (emitFun)="deleteMessage(chatMessage)" [message]="'messageDelete'"
                                 [arrIndex]="list">
                                 <p class="pad10 mtb0 cursorPt">Delete</p>
                             </confirmDelete>
-                        </md-menu>
+                        </mat-menu>
                     </span>
                     <br *ngIf="!chatMessage.isDeleted && chatMessage.id" />
                     <!-- Sender Name -->
@@ -72,18 +72,18 @@
                         <!-- <img [mdMenuTriggerFor]="menu"
                             class='more more-admin' *ngIf="chatMessage.id && chatMessage.id!=''"
                             src="../../assets/cheerTribeImages/more_horizontalDots.png"> -->
-                        <svg [mdMenuTriggerFor]="menu"
+                        <svg [matMenuTriggerFor]="menu"
                             *ngIf="!chatMessage.isDeleted && chatMessage.id && chatMessage.id!=''"
                             style="width:15px;height:15px" viewBox="0 0 30 30">
                             <path fill="#FFFFFF"
                                 d="M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z" />
                         </svg>
-                        <md-menu #menu="mdMenu">
+                        <mat-menu #menu="matMenu">
                             <confirmDelete (emitFun)="deleteMessage(chatMessage)" [message]="'messageDelete'"
                                 [arrIndex]="list">
                                 <p class="pad10 mtb0 cursorPt">Delete</p>
                             </confirmDelete>
-                        </md-menu>
+                        </mat-menu>
                     </span><br *ngIf="!chatMessage.isDeleted && chatMessage.id" />
                     <!-- Image Sent by the admin user -->
                     <span *ngIf="chatMessage.hasImage"><img class="chatImage-right"
@@ -120,14 +120,14 @@
                     <input type="text" class="form-control" style="border: 0px;" [(ngModel)]="messageText"
                         (keyup.enter)="sendMessage();" placeholder="Type a message" name="messageText">
                     <!-- Send Button -->
-                    <button md-icon-button class="btn-chat" (click)="sendMessage()">
-                        <md-icon>send</md-icon>
+                    <button mat-icon-button class="btn-chat" (click)="sendMessage()">
+                        <mat-icon>send</mat-icon>
                     </button>
                     <!-- Image / Video Upload Button -->
                     <fileUpload1 (emitfun)="sendImageOrVideoMessage($event)" [filetypes]="chatImageTypes"
                         [fileSizes]="chatImageSizes">
-                        <button md-icon-button class="btn-chat">
-                            <md-icon>image</md-icon>
+                        <button mat-icon-button class="btn-chat">
+                            <mat-icon>image</mat-icon>
                         </button>
                     </fileUpload1>
                 </div>

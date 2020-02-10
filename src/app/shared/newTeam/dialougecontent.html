@@ -68,13 +68,13 @@
         <div class="col-md-12" *ngIf="!teamLoader">
             <div class="row height498px over-y custom_scrol">
                 <div class="col-md-4" *ngFor="let list of teamListArr">
-                    <md-checkbox *ngIf="list.ageLimitError" mdRipple="false" [(ngModel)]="list.status"
+                    <mat-checkbox *ngIf="list.ageLimitError" matRipple="false" [(ngModel)]="list.status"
                         [disabled]="list.ageLimitError" [disableRipple]="true" (click)="selectInvalidTeam()">
                         {{list.name}}
-                    </md-checkbox>
-                    <md-checkbox *ngIf="!list.ageLimitError" mdRipple="false" [(ngModel)]="list.status"
+                    </mat-checkbox>
+                    <mat-checkbox *ngIf="!list.ageLimitError" matRipple="false" [(ngModel)]="list.status"
                         [disabled]="list.ageLimitError" [disableRipple]="true">{{list.name}}
-                    </md-checkbox>
+                    </mat-checkbox>
                 </div>
                 <div class="text-center" *ngIf="teamListArr.length == 0">No Teams Available</div>
             </div>

@@ -8,15 +8,15 @@ import {SharedModule} from '../share.module';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DatepickerModule } from 'angular2-material-datepicker';
-// import { MdTabsModule , MdIconModule , MdTooltipModule, MdDialogModule} from '@angular/material';
-import {MdTabsModule ,  MdIconModule, MdTooltipModule,MdDialogModule
-    , MdCheckboxModule} from '@angular/material';
+// import { MatTabsModule , MatIconModule , MatTooltipModule, MatDialogModule} from '@angular/material';
+import {MatTabsModule ,  MatIconModule, MatTooltipModule,MatDialogModule
+    , MatCheckboxModule} from '@angular/material';
 
 
 @NgModule({
     imports : [
-        RouterModule.forChild(AthleteRoutes),NgxDatatableModule , MdTabsModule ,MdIconModule , DatepickerModule, MdTooltipModule,
-        MdDialogModule, MdCheckboxModule, FormsModule , CommonModule , CoreModule],
+        RouterModule.forChild(AthleteRoutes),NgxDatatableModule , MatTabsModule ,MatIconModule , DatepickerModule, MatTooltipModule,
+        MatDialogModule, MatCheckboxModule, FormsModule , CommonModule , CoreModule],
     declarations: [ AthleteComponent ],
     entryComponents: []
 })

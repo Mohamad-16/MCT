@@ -1,5 +1,5 @@
-import { NgModule, Component, ViewChild, Output, ElementRef, Input, EventEmitter } from '@angular/core';
-import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
+import { NgModule, Component, ViewChild, Output, ElementRef, Input, EventEmitter, Inject } from '@angular/core';
+import { MatDialog, MatDialogRef, MatDialogConfig, MAT_DIALOG_DATA } from '@angular/material';
 import * as _ from 'underscore';
 import { FileReaderEvent } from "../interface/fileReader.interface";
 import { MapService } from '../services/errMapServices/errMapService';
@@ -17,10 +17,10 @@ import { environment } from '../../environments/environment';
 })
 
 export class NewFeedModel {
-    dialogRef: MdDialogRef<NewFeedComponent>;
+    dialogRef: MatDialogRef<NewFeedComponent>;
     lastCloseResult: string;
     component: string;
-    config: MdDialogConfig = {
+    config: MatDialogConfig = {
         disableClose: false,
         height: '600px',
         width: '900px',
@@ -41,7 +41,7 @@ export class NewFeedModel {
 
     }
 
-    constructor(public dialog: MdDialog, private ErrorshowService: ErrorshowService) {
+    constructor(public dialog: MatDialog, private ErrorshowService: ErrorshowService) {
         this.logAmplitudeEvent('ADMIN_NEWs_FEED_VISIT');
     }
 
@@ -93,8 +93,8 @@ export class NewFeedComponent {
     listArr: any = [];
     alreadySelectedItems: any;
     urlArr: any;
-    uploadFileType: any = [ 'jpg', 'jpeg', 'png', 'tif', 'tiff',  'gif',  'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2',
-    "mp4", "avi", "m4v", "mov"];
+    uploadFileType: any = ['jpg', 'jpeg', 'png', 'tif', 'tiff', 'gif', 'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2',
+        "mp4", "avi", "m4v", "mov"];
     //uploadFileTypevideo:any = ["mp4", "avi"]
     fileSizes: any = [20, 400];
     loginUser: any = JSON.parse(localStorage.getItem('myprofile'));
@@ -103,11 +103,14 @@ export class NewFeedComponent {
     component: string;
     emptyCheck = false;
     rootUrl: string = environment.apiHost;
-    constructor(private SettingService: SettingService, private sanitizer: DomSanitizer, public TeamService: TeamService, public dialogRef: MdDialogRef<NewFeedComponent>) {
-        let parentData = this.dialogRef._containerInstance.dialogConfig.data;
-        console.log('parentData', parentData);
-        this.isEdit = parentData.isEdit;
-        this.feedData = parentData.feedData;
+    constructor(
+        private SettingService: SettingService,
+        private sanitizer: DomSanitizer,
+        public TeamService: TeamService,
+        public dialogRef: MatDialogRef<NewFeedComponent>,
+        @Inject(MAT_DIALOG_DATA) public data?: any) {
+        this.isEdit = data.isEdit;
+        this.feedData = data.feedData;
     }
 
     ngOnInit() {
@@ -187,7 +190,7 @@ export class NewFeedComponent {
             };
             this.TeamService.getTeamList(filter).subscribe(
                 data => {
-                    this.listArr = data.result.data;
+                    this.listArr = data['result'].data;
                     this.setUpData()
                     this.apiLoader = false;
                 },
@@ -200,7 +203,7 @@ export class NewFeedComponent {
         } else if (this.newFeedData.feedOn == 'clubs') {
             this.SettingService.getLocationList().subscribe(
                 data => {
-                    this.listArr = data.result;
+                    this.listArr = data['result'];
                     this.setUpData()
                     this.apiLoader = false;
                 },

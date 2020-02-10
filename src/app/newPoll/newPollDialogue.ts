@@ -1,5 +1,5 @@
 import { NgModule, Component, ViewChild, Output, ElementRef, Input, EventEmitter } from '@angular/core';
-import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
+import { MatDialog, MatDialogRef, MatDialogConfig } from '@angular/material';
 import * as _ from 'underscore';
 import { FileReaderEvent } from "../interface/fileReader.interface";
 import { MapService } from '../services/errMapServices/errMapService';
@@ -21,9 +21,9 @@ import { INgxMyDpOptions } from 'ngx-mydatepicker';
 
 export class NewPollModel {
 
-    dialogRef: MdDialogRef<NewPollComponent>;
+    dialogRef: MatDialogRef<NewPollComponent>;
     lastCloseResult: string;
-    config: MdDialogConfig = {
+    config: MatDialogConfig = {
         disableClose: false,
         height: '600px',
         width: '700px',
@@ -45,7 +45,7 @@ export class NewPollModel {
 
     }
 
-    constructor(public dialog: MdDialog) { }
+    constructor(public dialog: MatDialog) { }
 
     openExportModel() {
         this.dialogRef = this.dialog.open(NewPollComponent, this.config);
@@ -98,15 +98,15 @@ export class NewPollComponent {
     pollEndMin: any = 0;
     // pollStartHour = '';
     // pollEndHour = '';
-    today =new Date()
+    today = new Date()
     myOptions: INgxMyDpOptions = {
         // other options...
         dateFormat: 'dd/mm/yyyy',
         showTodayBtn: true,
-        minYear:2019,
-        maxYear:9999,
+        minYear: 2019,
+        maxYear: 9999,
     };
-    constructor(private atp: AmazingTimePickerService, private SettingService: SettingService, public TeamService: TeamService, public dialogRef: MdDialogRef<NewPollComponent>, private _formBuilder: FormBuilder, private ErrorshowService: ErrorshowService) {
+    constructor(private atp: AmazingTimePickerService, private SettingService: SettingService, public TeamService: TeamService, public dialogRef: MatDialogRef<NewPollComponent>, private _formBuilder: FormBuilder, private ErrorshowService: ErrorshowService) {
 
     }
 
@@ -370,7 +370,7 @@ export class NewPollComponent {
             };
             this.TeamService.getTeamList(filter).subscribe(
                 data => {
-                    this.listArr = data.result.data;
+                    this.listArr = data['result'].data;
                     this.apiLoader = false;
                 },
                 err => {
@@ -382,7 +382,7 @@ export class NewPollComponent {
         } else if (this.polldata.pollOn == 'clubs') {
             this.SettingService.getLocationList().subscribe(
                 data => {
-                    this.listArr = data.result;
+                    this.listArr = data['result'];
                     this.apiLoader = false;
                 },
                 err => {

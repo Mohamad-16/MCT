@@ -1,4 +1,4 @@
-import { Headers } from '@angular/http';
+import { HttpHeaders } from '@angular/common/http';
 import { environment } from '../../environments/environment'
 
 export class CommonService {
@@ -7,7 +7,7 @@ export class CommonService {
 
 
     static noAuthReq(url: string) {
-        var headers = new Headers();
+        var headers = new HttpHeaders();
         headers.append('Content-Type', 'application/json');
         headers.append('authorization', 'Basic bWN0YmFzaWMxMjM0OjEyMzQ1QG1jdA==');
         return {
@@ -17,7 +17,7 @@ export class CommonService {
     }
 
     static queryAuthReq(url: string) {
-        var headers = new Headers();
+        var headers = new HttpHeaders();
         headers.append('Content-Type', 'application/json');
         return {
             url: this.rootUrl + url + "?authorization=" + localStorage.getItem('authorization'),
@@ -26,7 +26,7 @@ export class CommonService {
     }
 
     static authReq(url: string) {
-        var headers = new Headers();
+        var headers = new HttpHeaders();
         //headers.append('Content-Type', 'application/json');
         headers.append('authorization', localStorage.getItem('authorization'));
         return {
@@ -35,7 +35,7 @@ export class CommonService {
         }
     }
     static uploadReq(url: string) {
-        var headers = new Headers();
+        var headers = new HttpHeaders();
         headers.append('authorization', localStorage.getItem('authorization'));
         return {
             url: this.rootUrl + url,
@@ -43,7 +43,7 @@ export class CommonService {
         }
     }
     static uploadReqbasic(url: string) {
-        var headers = new Headers();
+        var headers = new HttpHeaders();
         headers.append('authorization', 'Basic bWN0YmFzaWMxMjM0OjEyMzQ1QG1jdA==');
         return {
             url: this.rootUrl + url,
@@ -51,7 +51,7 @@ export class CommonService {
         }
     }
     static downloadImage(url: string) {
-        var headers = new Headers();
+        var headers = new HttpHeaders();
         headers.append('authorization', localStorage.getItem('authorization'));
         return {
             url: this.rootUrl + url,

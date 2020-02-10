@@ -1,8 +1,8 @@
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import {MdTabsModule ,  MdIconModule, MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule, MdMenuModule, MdTooltipModule
-    , MdCheckboxModule } from '@angular/material';
+import {MatTabsModule ,  MatIconModule, MatCardModule, MatButtonModule, MatListModule, MatProgressBarModule, MatMenuModule, MatTooltipModule
+    , MatCheckboxModule } from '@angular/material';
 import { FlexLayoutModule } from '@angular/flex-layout';
 import {CoreModule} from 'app/core.module';
 import { ChartsModule } from 'ng2-charts/ng2-charts';
@@ -21,12 +21,12 @@ import { DatetimePopupModule } from 'ngx-bootstrap-datetime-popup';
   imports: [
     CommonModule,
     RouterModule.forChild(Event_newRoutes),
-    MdIconModule,
-    MdCardModule,MdTabsModule,MdCheckboxModule,MdTooltipModule,
-    MdButtonModule,
-    MdListModule,
-    MdProgressBarModule,
-    MdMenuModule,
+    MatIconModule,
+    MatCardModule,MatTabsModule,MatCheckboxModule,MatTooltipModule,
+    MatButtonModule,
+    MatListModule,
+    MatProgressBarModule,
+    MatMenuModule,
     ChartsModule,
     NgxDatatableModule,
     FlexLayoutModule,

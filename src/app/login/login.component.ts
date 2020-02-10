@@ -67,7 +67,7 @@ export class LoginComponent {
     };
 
     rememberLoginFunc() {
-        
+
         let auth = localStorage.getItem('authorization');
 
         if (auth) {
@@ -115,19 +115,19 @@ export class LoginComponent {
             }
             this.loginService.checkLogin(obj).subscribe(
                 data => {
-                    if (data.statusCode == '200') {
-                        localStorage.setItem('authorization', data.result.jwtToken);
-                        localStorage.setItem('profile', JSON.stringify(data.result));
+                    if (data['statusCode'] == '200') {
+                        localStorage.setItem('authorization', data['result'].jwtToken);
+                        localStorage.setItem('profile', JSON.stringify(data['result']));
                         this.SettingService.getClubInformation().subscribe(
                             datas => {
-                                localStorage.setItem('clubName', datas.result.clubName);
+                                localStorage.setItem('clubName', datas['result'].clubName);
                                 this.SettingService.refreshClubName()
                             },
                             err => {
 
                             }
                         )
-                        if (data.result.needToChangePassword) {
+                        if (data['result'].needToChangePassword) {
                             this.router.navigate(['/changePassword']);
                         } else {
                             this.router.navigate(['/home']);
@@ -138,7 +138,7 @@ export class LoginComponent {
                 err => {
                     // console.log('error', err._body);
                     let errorResponse = JSON.parse(err._body)
-                    if (errorResponse.statusCode == 401 && errorResponse.error.message != "Invalid Credentials") {
+                    if (errorResponse['statusCode'] == 401 && errorResponse.error.message != "Invalid Credentials") {
                         errorResponse.error.message = "Your club has been deactivated. Please contact Admin for more details"
                     }
                     this.loginLoder = false;
@@ -150,15 +150,15 @@ export class LoginComponent {
     }
 
     forgotFn() {
-       
+
         if (this.validateForgot(0)) {
-            
+
             let obj = {
                 "email": this.forgot.emailId
             }
             this.loginService.forgotPassword(obj).subscribe(
                 data => {
-                    if (data.statusCode == '200') {
+                    if (data['statusCode'] == '200') {
                         this.pass_resetDone = true;
                         this.ErrorshowService.showRespMesg(data);
                     }

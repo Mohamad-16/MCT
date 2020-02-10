@@ -168,9 +168,9 @@
                         [ngClass]="isEdit ? 'cursorNotAllowed' : ''">
                         <div *ngIf="!apiLoader">
                             <div class="col-md-4 mb5" *ngFor="let list of listArr">
-                                <md-checkbox mdRipple="false" [(ngModel)]="list.status" [disableRipple]="true"
+                                <mat-checkbox matRipple="false" [(ngModel)]="list.status" [disableRipple]="true"
                                     [disabled]="isEdit">
-                                    {{list.name}}</md-checkbox>
+                                    {{list.name}}</mat-checkbox>
                             </div>
                         </div>
                         <div class="text-center"

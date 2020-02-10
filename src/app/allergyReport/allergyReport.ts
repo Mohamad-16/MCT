@@ -25,7 +25,7 @@ export class AllergyReport {
     rootUrl: string = environment.apiHost;
     reqFilters: any;
 
-    docTypes: any = [  'jpg', 'jpeg', 'png', 'tif', 'tiff',  'gif',  'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2'];
+    docTypes: any = ['jpg', 'jpeg', 'png', 'tif', 'tiff', 'gif', 'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2'];
     fileSizes: any = [20, 400];
     listLoader: boolean = false
     hasDeletedAttachments: boolean;
@@ -76,7 +76,7 @@ export class AllergyReport {
     }
 
     calculateAge() {
-       
+
         var dateOfBirth = new Date(this.data.dob);
         var dateToCalculate = new Date();
         var calculateYear = dateToCalculate.getFullYear();
@@ -95,7 +95,7 @@ export class AllergyReport {
             age = age - 1;
         }
         this.data.age = age;
-       
+
     }
 
     getAllergyData(): void {
@@ -106,8 +106,8 @@ export class AllergyReport {
         });
         this.listLoader = true
         this.SettingService.getAllergiesList(reqObj).subscribe(res => {
-            if (res && res.result && res.result.data && res.result.data[0]) {
-                this.formAllegryDetails(res.result.data.filter((allergyReport) => {
+            if (res && res['result'] && res['result'].data && res['result'].data[0]) {
+                this.formAllegryDetails(res['result'].data.filter((allergyReport) => {
                     return allergyReport._id == this.param.id
                 })[0]);
                 this.listLoader = false
@@ -156,7 +156,7 @@ export class AllergyReport {
                 })
             }
         }
-       
+
         this.calculateAge();
     }
 
@@ -319,7 +319,7 @@ export class AllergyReport {
     }
 
     fileUpload1(res) {
-        
+
         var reader = new FileReader();
         reader.onload = (e: FileReaderEvent) => {
             this.data.attachments.push({ id: e.target.result, isUploaded: false, isDeleted: false, fileData: res.target.files[0] })
@@ -334,8 +334,8 @@ export class AllergyReport {
             try {
                 this.CalenderService.saveFileUser(file).subscribe(
                     data => {
-                        resolve(data.fileKey);
-                     
+                        resolve(data['fileKey']);
+
                     }, err => {
                         reject(JSON.parse(err._body));
                         this.ErrorshowService.Showerror(JSON.parse(err._body));

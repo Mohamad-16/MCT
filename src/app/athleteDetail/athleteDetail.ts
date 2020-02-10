@@ -6,7 +6,7 @@ import { REGEX } from "../services/regx.service";
 import { AbsenceReqModel, ApprovRejComponent } from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
 import { CasualClassBookingModel, CasualClassBookingComponent } from "../shared/dialouges/casualClassBooking/casualClassBookingDialogue";
 import { NewFamilyModel, NewFamilyModelDialoueComponet } from "../shared/newFamily/newFamilyDialouge";
-import { MdSnackBar, CdkMonitorFocus } from '@angular/material';
+import { MatSnackBar } from '@angular/material';
 import { Location } from '@angular/common';
 import { FileServices } from '../services/file.service';
 import * as $ from 'jquery';
@@ -62,8 +62,8 @@ export class AthleteDetailComponent {
             value: 'inactive'
         }
     ];
-    tabListArr: any = ['Family Unit', 'Teams', 'Classes', 'Attendance', 'Upcoming Events', 'Absence Requests', 'Injury Report', 'Casual Classes','History'];
-    tabsDisabledForPendingAthlete: any = ['Family Unit', 'Attendance', 'Absence Requests', 'Injury Report', 'Casual Classes','History'];
+    tabListArr: any = ['Family Unit', 'Teams', 'Classes', 'Attendance', 'Upcoming Events', 'Absence Requests', 'Injury Report', 'Casual Classes', 'History'];
+    tabsDisabledForPendingAthlete: any = ['Family Unit', 'Attendance', 'Absence Requests', 'Injury Report', 'Casual Classes', 'History'];
     athleteDetail: any;
     scopeChangeRequestDetail: any
 
@@ -77,13 +77,13 @@ export class AthleteDetailComponent {
     alreadySelectedClass: any = [];
     selectedFilter: any = "false";
     selectedFilter2: any = "false";
-   
+
     historyTypes = {
-        membershipHistory : "membershipHistory",
-        teamHistory : "teamHistory",
-        eventHistory : "eventHistory"
+        membershipHistory: "membershipHistory",
+        teamHistory: "teamHistory",
+        eventHistory: "eventHistory"
     }
-    selectedHistoryType : String = this.historyTypes.membershipHistory
+    selectedHistoryType: String = this.historyTypes.membershipHistory
 
     @ViewChild('myTable') table: any;
     listLoader: boolean = false;
@@ -140,7 +140,7 @@ export class AthleteDetailComponent {
     @ViewChild("saveConfirm") saveConfirmModel: ConfirmBackModel;
     values: any;
 
-    constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, public loginService: loginService, private CalenderService: CalenderService, public FileServices: FileServices, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private AthleteService: AthleteService) {
+    constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, public loginService: loginService, private CalenderService: CalenderService, public FileServices: FileServices, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private route: ActivatedRoute, public snackBar: MatSnackBar, private _location: Location, private AthleteService: AthleteService) {
         //window.scrollTo(0,0);
         this.route.params.subscribe(params =>
             this.param = params.id);
@@ -154,7 +154,7 @@ export class AthleteDetailComponent {
         _lighboxConfig.fadeDuration = 0.5;
         _lighboxConfig.resizeDuration = 0.2
 
-        
+
 
     }
 
@@ -191,7 +191,7 @@ export class AthleteDetailComponent {
                     label: 'Date Joined',
                     key: 'date'
                 }
-            ] ,
+            ],
             eventHistory: [
                 {
                     label: '#',
@@ -207,7 +207,7 @@ export class AthleteDetailComponent {
                     label: 'Date Range',
                     key: 'date'
                 }
-            ] ,
+            ],
             membershipHistory: [
                 {
                     label: '#',
@@ -523,7 +523,7 @@ export class AthleteDetailComponent {
                 ]
             },
             {
-                mycolumn :this.historyColumns.membershipHistory
+                mycolumn: this.historyColumns.membershipHistory
             }
         ];
         this.route.params.subscribe(params =>
@@ -537,8 +537,8 @@ export class AthleteDetailComponent {
     getEventTypes() {
         this.SettingService.getCalenderSetting().subscribe(
             data => {
-                console.log('calender list category', data.result);
-                this.subTypes = data.result;
+                console.log('calender list category', data['result']);
+                this.subTypes = data['result'];
             },
             err => {
                 let showerror = JSON.parse(err._body);
@@ -595,12 +595,12 @@ export class AthleteDetailComponent {
             "value": id
         });
         this.SettingService.getAtheletList(reqObj).subscribe(res => {
-            if (res && res.result && res.result.data && res.result.data[0]) {
-                this.getAtheleteDetail(res.result.data[0]);
+            if (res && res['result'] && res['result'].data && res['result'].data[0]) {
+                this.getAtheleteDetail(res['result'].data[0]);
             }
         }, err => {
-            console.log("====",JSON.parse(err._body));
-            
+            console.log("====", JSON.parse(err._body));
+
             this.listLoader = false
             this.ErrorshowService.showRespMesg(JSON.parse(err._body))
         })
@@ -631,9 +631,9 @@ export class AthleteDetailComponent {
             "value": id
         });
         this.SettingService.getPreApprovalList(reqObj).subscribe(res => {
-            if (res && res.result && res.result.data && res.result.data[0]) {
-                const target = res.result.data[0].user[0];
-                const source = res.result.data[0];
+            if (res && res['result'] && res['result'].data && res['result'].data[0]) {
+                const target = res['result'].data[0].user[0];
+                const source = res['result'].data[0];
                 const returnedTarget = Object.assign(target, source);
                 returnedTarget.isRegisterd = returnedTarget.isApproved;
                 returnedTarget.isPreApprovalReq = true;
@@ -670,9 +670,9 @@ export class AthleteDetailComponent {
             "value": id
         });
         this.SettingService.getScopeChangeRequests(reqObj).subscribe(res => {
-            if (res && res.result && res.result.data && res.result.data[0]) {
-                this.getAtheleteDetail(res.result.data[0].user[0]);
-                this.scopeChangeRequestDetail = res.result.data[0]
+            if (res && res['result'] && res['result'].data && res['result'].data[0]) {
+                this.getAtheleteDetail(res['result'].data[0].user[0]);
+                this.scopeChangeRequestDetail = res['result'].data[0]
                 this.setupUIForScopeChangeRequest()
             }
         }, err => {
@@ -800,7 +800,7 @@ export class AthleteDetailComponent {
             this.athleteDetail['allergyPics'] = []
             this.SettingService.getAllergiesList(filter).subscribe(
                 data => {
-                    data.result.data.forEach(allergy => {
+                    data['result'].data.forEach(allergy => {
 
                         if (allergy.athleteId[0]._id == athleteDetail._id) {
                             this.athleteDetail['allertReportId'] = allergy._id
@@ -1054,8 +1054,8 @@ export class AthleteDetailComponent {
             try {
                 this.AthleteService.getAttendancePercentage(this.athleteDetail._id, eventId).subscribe(
                     data => {
-                        if (!_.isEmpty(data.result) && data.result.percentage) {
-                            resolve(+data.result.percentage)
+                        if (!_.isEmpty(data['result']) && data['result'].percentage) {
+                            resolve(+data['result'].percentage)
                         }
                         else {
                             resolve(0)
@@ -1094,8 +1094,8 @@ export class AthleteDetailComponent {
             try {
                 this.CalenderService.getCalenderList(competitionsFilter).subscribe(
                     async data => {
-                        if (data.result && _.isArray(data.result)) {
-                            let events = await this.processCompetitionEventsForAttendance(data.result)
+                        if (data['result'] && _.isArray(data['result'])) {
+                            let events = await this.processCompetitionEventsForAttendance(data['result'])
                             resolve(events)
                         }
                         else {
@@ -1200,7 +1200,7 @@ export class AthleteDetailComponent {
                 this.SettingService.getAthletAbsentList(absentRequestListRequest).subscribe(
                     data => {
                         var absentDates = []
-                        data.result.data.forEach(absenceRequest => {
+                        data['result'].data.forEach(absenceRequest => {
                             var fromDate = moment(absenceRequest.from)
                             var toDate = moment(absenceRequest.to)
 
@@ -1537,7 +1537,7 @@ export class AthleteDetailComponent {
             data => {
                 this.listLoader = false;
 
-                if (data.statusCode == 200) {
+                if (data['statusCode'] == 200) {
                     this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Success", result: response ? "Successfully added the Coach as Athlete" : "Successfully rejected the request" });
                     this.backFun();
                 }
@@ -1562,7 +1562,7 @@ export class AthleteDetailComponent {
             data => {
                 this.listLoader = false;
 
-                if (data.statusCode == 200) {
+                if (data['statusCode'] == 200) {
                     this.ErrorshowService.showRespMesg(data);
                     this.backFun();
                 }
@@ -1677,7 +1677,7 @@ export class AthleteDetailComponent {
 
         this.AthleteService.getTeamList(requestObject).subscribe(
             res => {
-                this.currentUserTeams = res.result.data
+                this.currentUserTeams = res['result'].data
             },
             err => {
 
@@ -1920,7 +1920,7 @@ export class AthleteDetailComponent {
                     this.listLoader = false
                     resolve()
                 }, err => {
-                    console.log("qqqqqq",JSON.parse(err._body));
+                    console.log("qqqqqq", JSON.parse(err._body));
                     this.ErrorshowService.showRespMesg(JSON.parse(err._body))
                     this.listLoader = false
                     this.getInitialData()
@@ -2435,7 +2435,7 @@ export class AthleteDetailComponent {
         this.logAmplitudeEvent('ADMIN_ATHLET_RESET_PASSWORD');
         this.loginService.forgotPassword(requestObject).subscribe(
             data => {
-                if (data.statusCode == '200') {
+                if (data['statusCode'] == '200') {
                     this.snackBar.open('Password has been successfully sent to the registered Email ID', '', {
                         duration: 3000,
                         extraClasses: ['blue-snackbar']

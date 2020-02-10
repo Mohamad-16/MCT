@@ -1,9 +1,6 @@
-import { NgModule, Component, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { MdTabsModule, MdIconModule, MdTooltipModule, MdDialogModule } from '@angular/material';
-import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
-import { MdSnackBar } from '@angular/material';
+import { Component, Input } from '@angular/core';
+import { MatDialog, MatDialogRef, MatDialogConfig } from '@angular/material';
+import { MatSnackBar } from '@angular/material';
 import jsPDF from 'jspdf';
 import 'jspdf-autotable';
 import * as _ from 'underscore';
@@ -20,9 +17,9 @@ export class ExportFile {
     @Input() menu: any;
     @Input() columns: any;
     @Input() header: any;
-    dialogRef: MdDialogRef<JazzDialogComponent>;
+    dialogRef: MatDialogRef<JazzDialogComponent>;
     lastCloseResult: string;
-    config: MdDialogConfig = {
+    config: MatDialogConfig = {
         disableClose: false,
         height: '400px',
         width: '700px',
@@ -39,7 +36,7 @@ export class ExportFile {
 
     }
 
-    constructor(public dialog: MdDialog, private ErrorshowService: ErrorshowService) { }
+    constructor(public dialog: MatDialog, private ErrorshowService: ErrorshowService) { }
 
     openExportModel() {
         //console.log('selected records,', this.selectedRecords);
@@ -95,7 +92,7 @@ export class JazzDialogComponent {
     ];
     selectedOption: number;
     buttonText: string = 'Export';
-    constructor(public dialogRef: MdDialogRef<JazzDialogComponent>, public snackBar: MdSnackBar, private ErrorshowService: ErrorshowService) { }
+    constructor(public dialogRef: MatDialogRef<JazzDialogComponent>, public snackBar: MatSnackBar, private ErrorshowService: ErrorshowService) { }
 
     onExprtTabChange() {
         if (this.selectedTabIndx == 1) {
@@ -142,7 +139,7 @@ export class JazzDialogComponent {
     }
 
     formatPdfData(): any {
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve) => {
             let pdfData = [];
             this.selectedRecords.forEach((data, idx) => {
                 //athlete data

@@ -1,6 +1,6 @@
 import { Component, ChangeDetectorRef, ViewChild, ElementRef, Input } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-import { MdSnackBar } from '@angular/material';
+import { MatSnackBar } from '@angular/material';
 import { MapService } from '../services/errMapServices/errMapService';
 import { MESSAGES } from "../services/messages/messages.services";
 import { REGEX } from "../services/regx.service";
@@ -77,7 +77,7 @@ export class NewTeamComponent {
     isDataChanged: boolean;
     valueChange: boolean;
     endedSeason: boolean = false;
-    constructor(private CalenderService: CalenderService, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private TeamService: TeamService, public toastr: ToastsManager, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private location: Location) {
+    constructor(private CalenderService: CalenderService, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private TeamService: TeamService, public toastr: ToastsManager, private router: Router, private route: ActivatedRoute, public snackBar: MatSnackBar, private location: Location) {
 
     }
     ngOnInit() {
@@ -290,8 +290,8 @@ export class NewTeamComponent {
     getEventTypes() {
         this.SettingService.getCalenderSetting().subscribe(
             data => {
-                console.log('calender list category', data.result);
-                this.eventTypes = data.result;
+                console.log('calender list category', data['result']);
+                this.eventTypes = data['result'];
                 this.types = this.eventTypes.filter((eventType) => eventType.name == 'Team')[0].subCategories
             },
             err => {
@@ -331,7 +331,7 @@ export class NewTeamComponent {
             this.drawAgain = false
             this.CalenderService.getCalenderList(req).subscribe(res => {
                 console.log('err', res);
-                var data = _.isArray(res.result) ? res.result : res.result.data;
+                var data = _.isArray(res['result']) ? res['result'] : res['result'].data;
                 cb(data)
                 this.drawAgain = true
 
@@ -359,8 +359,8 @@ export class NewTeamComponent {
             this.drawAgain = false
             this.SettingService.getAllergiesList(reqObj).subscribe(
                 res => {
-                    if (res && res.result && res.result.data) {
-                        cb(res.result.data)
+                    if (res && res['result'] && res['result'].data) {
+                        cb(res['result'].data)
                         this.drawAgain = true
 
                     }
@@ -425,16 +425,16 @@ export class NewTeamComponent {
         this.TeamService.getTeamDetail(id).subscribe(
             data => {
                 this.editOrNew = 'edit';
-                this.originalTeamData = data.result
-                this.teamdata.name = data.result.name;
-                this.teamdata.maxAthelte = data.result.maxAthlets;
-                this.teamdata.minAthleteAge = data.result.minAthleteAge;
-                this.teamdata.maxAthleteAge = data.result.maxAthleteAge
-                this.teamdata.maxCoach = data.result.maxCoaches;
-                this.teamdata.location = data.result.location[0]._id;
-                this.teamdata.isStaffOnly = data.result.isStaffOnly;
-                this.teamdata.season = data.result.season;
-              
+                this.originalTeamData = data['result']
+                this.teamdata.name = data['result'].name;
+                this.teamdata.maxAthelte = data['result'].maxAthlets;
+                this.teamdata.minAthleteAge = data['result'].minAthleteAge;
+                this.teamdata.maxAthleteAge = data['result'].maxAthleteAge
+                this.teamdata.maxCoach = data['result'].maxCoaches;
+                this.teamdata.location = data['result'].location[0]._id;
+                this.teamdata.isStaffOnly = data['result'].isStaffOnly;
+                this.teamdata.season = data['result'].season;
+
                 this.filterForAddingEvents = {
 
                     "pagination": {
@@ -473,19 +473,19 @@ export class NewTeamComponent {
                 //         "value":  this.staffSeason
                 //     })
                 // }
-                if (!_.isEmpty(data.result.typeId)) {
-                    this.teamdata.typeId = data.result.typeId[0]._id
+                if (!_.isEmpty(data['result'].typeId)) {
+                    this.teamdata.typeId = data['result'].typeId[0]._id
                     this.teamTypeIdBackup = this.teamdata.typeId
                 }
                 else {
                     this.teamdata.typeId = ''
                     this.teamTypeIdBackup = ''
                 }
-                this.athleteListArr = data.result.athlets.map((athlete) => { athlete['age'] = moment().diff(moment(athlete.dob), 'years', false); return athlete; });
-                this.coachListArr = data.result.coaches.map((coach) => { coach['age'] = moment().diff(moment(coach.dob), 'years', false); return coach; });
+                this.athleteListArr = data['result'].athlets.map((athlete) => { athlete['age'] = moment().diff(moment(athlete.dob), 'years', false); return athlete; });
+                this.coachListArr = data['result'].coaches.map((coach) => { coach['age'] = moment().diff(moment(coach.dob), 'years', false); return coach; });
                 console.log('this.teamdata', this.teamdata);
                 this.editLoader = false
-                if (data.result.isStaffOnly) {
+                if (data['result'].isStaffOnly) {
                     this.configureStaffOnly()
                 }
                 this.athleteDetailTabChange()
@@ -496,7 +496,7 @@ export class NewTeamComponent {
                     localStorage.removeItem('teamSeletedTab')
                 }
                 this.getSeasonsList();
-                
+
                 this.teamdataCopy = JSON.parse(JSON.stringify(this.teamdata))
             },
             err => {
@@ -737,8 +737,8 @@ export class NewTeamComponent {
             try {
                 this.TeamService.getTeamList(filter).subscribe(
                     data => {
-                        if (data.result.data && data.result.data.length > 0) {
-                            resolve(data.result.data)
+                        if (data['result'].data && data['result'].data.length > 0) {
+                            resolve(data['result'].data)
                         }
                         else {
                             resolve([])
@@ -812,15 +812,15 @@ export class NewTeamComponent {
     locationList() {
         this.SettingService.getLocationList().subscribe(
             data => {
-                data.result = data.result.filter((location => location.isActive))
-                this.locationListArr = data.result;
+                data['result'] = data['result'].filter((location => location.isActive))
+                this.locationListArr = data['result'];
                 console.log("this.param.teamlId>>>>>>>>>>>>>>>>>", !this.param.teamlId)
                 console.log("this.locationListArr", this.locationListArr.length)
                 if (this.locationListArr.length == 0) {
                     this.errorMap.put("teamLocation", MESSAGES.msg["UpdateLocation"]);
                 }
                 else if (!this.param.teamlId) {
-                    this.teamdata.location = data.result[0].id;
+                    this.teamdata.location = data['result'][0].id;
                 }
             },
             err => {
@@ -925,7 +925,7 @@ export class NewTeamComponent {
                 data => {
                     this.drawAgain = true;
                     console.log('data', data);
-                    if (data.statusCode == 201) {
+                    if (data['statusCode'] == 201) {
                         this.editLoader = false;
                         this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Team successfully created." });
                         this.location.back();

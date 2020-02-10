@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Output, Input } from '@angular/core';
 import { MESSAGES } from "../../services/messages/messages.services";
-import { MdSnackBar } from '@angular/material';
+import { MatSnackBar } from '@angular/material';
 import { ErrorshowService } from '../../services/error_show.service';
 import * as $ from 'jquery';
 import * as _ from 'underscore';
@@ -24,7 +24,7 @@ export class fileUpload2 {
     indexOf: any;
     aryvalues: any = [];
     localStore: any = localStorage;
-    constructor(public snackBar: MdSnackBar, public ErrorshowService: ErrorshowService) {
+    constructor(public snackBar: MatSnackBar, public ErrorshowService: ErrorshowService) {
     }
     liestenclick() {
         $('#file2Input').click();

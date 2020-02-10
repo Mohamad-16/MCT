@@ -1,9 +1,6 @@
-import { NgModule, Component, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { MdTabsModule, MdIconModule, MdTooltipModule, MdDialogModule } from '@angular/material';
-import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
-import { MdSnackBar } from '@angular/material';
+import { Component, Input } from '@angular/core';
+import { MatDialog, MatDialogRef, MatDialogConfig } from '@angular/material';
+import { MatSnackBar } from '@angular/material';
 
 
 @Component({
@@ -14,10 +11,10 @@ import { MdSnackBar } from '@angular/material';
 
 export class ExportFileInjury {
 
-    dialogRef: MdDialogRef<ExportinjuryComp>;
+    dialogRef: MatDialogRef<ExportinjuryComp>;
     @Input() selectedRecords: any;
     lastCloseResult: string;
-    config: MdDialogConfig = {
+    config: MatDialogConfig = {
         disableClose: false,
         height: '400px',
         width: '700px',
@@ -34,7 +31,7 @@ export class ExportFileInjury {
 
     }
 
-    constructor(public dialog: MdDialog) { }
+    constructor(public dialog: MatDialog) { }
 
     openExportModel() {
         //console.log(this.selectedRecords);
@@ -84,7 +81,7 @@ export class ExportinjuryComp {
         }
     ];
     selectedOption: number;
-    constructor(public dialogRef: MdDialogRef<ExportinjuryComp>, public snackBar: MdSnackBar) { }
+    constructor(public dialogRef: MatDialogRef<ExportinjuryComp>, public snackBar: MatSnackBar) { }
 
     onExprtTabChange() {
         //console.log(this.selectedTabIndx);

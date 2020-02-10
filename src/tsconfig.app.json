@@ -9,5 +9,13 @@
   "exclude": [
     "test.ts",
     "**/*.spec.ts"
+  ],
+  "include": [
+    ".",
+    "../node_modules/angular-select2-component/index.ts",
+    "../node_modules/angular2-autosize/angular2-autosize.ts",
+    "../node_modules/angular2-material-datepicker/index.ts",
+    "../node_modules/ngx-bootstrap-datetime-popup/index.ts",
+    "../node_modules/ngx-quill-editor/index.ts"
   ]
 }

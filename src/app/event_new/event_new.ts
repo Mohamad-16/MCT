@@ -1,6 +1,6 @@
 import { Component, ViewChild, ElementRef } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-import { MdSnackBar } from '@angular/material';
+import { MatSnackBar } from '@angular/material';
 import { Location } from '@angular/common';
 import * as $ from "jquery";
 import * as moment from "moment";
@@ -162,7 +162,7 @@ export class Event_newComponent {
         private location: Location,
         private router: Router,
         private route: ActivatedRoute,
-        public snackBar: MdSnackBar,
+        public snackBar: MatSnackBar,
         private atp: AmazingTimePickerService
         // private newlocationModel: NewlocationModel
     ) {
@@ -205,8 +205,8 @@ export class Event_newComponent {
 
         this.SettingService.getCalenderSetting().subscribe(
             data => {
-                console.log('calender list category', data.result);
-                this.subTypes = data.result;
+                console.log('calender list category', data['result']);
+                this.subTypes = data['result'];
                 console.log("------------------subTypes", this.subTypes);
                 if (this.subTypes.length > 0) {
                     this.eventData.type = this.subTypes[0].id
@@ -257,7 +257,7 @@ export class Event_newComponent {
         this.getSeasonsList();
         this.SettingService.getLocationList().subscribe(
             data => {
-                this.list_location = data.result;
+                this.list_location = data['result'];
             },
             error => {
                 let showerror = JSON.parse(error._body);
@@ -288,9 +288,9 @@ export class Event_newComponent {
         };
         this.CalenderService.getCalenderList(eventDetailReqObj).subscribe(
             data => {
-                if (data && data.result.length > 0) {
-                    let income_data = data.result[0]
-                    this.APIEventData = data.result[0]
+                if (data && data['result'].length > 0) {
+                    let income_data = data['result'][0]
+                    this.APIEventData = data['result'][0]
                     console.log('locations list ffffff', this.list_location);
                     if (income_data.locations.length > 0) {
                     }
@@ -377,7 +377,7 @@ export class Event_newComponent {
                         console.log('event data vhec', obj);
                         this.eventData.dateInfo.dates.push(obj);
                     });
-                    
+
                     this.eventData.venue = income_data.venue
                     this.addFloorsList()
                     this.editLoader = false;
@@ -900,7 +900,7 @@ export class Event_newComponent {
                 this.CalenderService.publishFile(pubObj).subscribe(
                     data => {
                         this.editLoader = false;
-                        data.result = "Successfully Published the Event"
+                        data['result'] = "Successfully Published the Event"
                         this.ErrorshowService.showRespMesg(data);
                         this.eventCancel();
                     }, err => {
@@ -1177,7 +1177,7 @@ export class Event_newComponent {
                         data => {
 
                             var floorIDsOccupied = []
-                            var events = data.result
+                            var events = data['result']
                             events.forEach(event => {
                                 if (!this.param || (this.param && event._id != this.param)) {
                                     event.floors.forEach(floor => {
@@ -1463,7 +1463,7 @@ export class Event_newComponent {
             try {
                 this.SettingService.getAtheletList(requestObject).subscribe(
                     data => {
-                        resolve(data.result.data);
+                        resolve(data['result'].data);
                         console.log(isAthlete ? "Athletes Fetched" : "Staffs Fetched");
                     }, error => {
                         reject(JSON.parse(error._body));
@@ -1482,7 +1482,7 @@ export class Event_newComponent {
             try {
                 this.CalenderService.saveFileUser(file).subscribe(
                     data => {
-                        resolve(data.fileKey);
+                        resolve(data['fileKey']);
                         console.log("File uploaded");
                     }, err => {
                         reject(JSON.parse(err._body));
@@ -1563,7 +1563,7 @@ export class Event_newComponent {
             try {
                 this.CalenderService.updateCalenderEvent(reqObj).subscribe(
                     data => {
-                        data.result = "Successfully Updated the Event. Please allow a few seconds for your request to be completed."
+                        data['result'] = "Successfully Updated the Event. Please allow a few seconds for your request to be completed."
                         resolve(data);
                         console.log("Event Basic Details Updated");
                     }, error => {
@@ -1691,14 +1691,14 @@ export class Event_newComponent {
     createEvent(reqObj) {
         this.CalenderService.createCalenderEvent(reqObj).subscribe(
             data => {
-                if (data.statusCode == 201) {
+                if (data['statusCode'] == 201) {
                     localStorage.removeItem("TeamToAdd")
                     this.editLoader = false;
                     if (this.canPublish) {
-                        data.result = "Successfully created the event. Please allow a few seconds for your request to be completed."
+                        data['result'] = "Successfully created the event. Please allow a few seconds for your request to be completed."
                         this.ErrorshowService.showRespMesg(data);
                     } else {
-                        data.result = "Successfully Drafted the Event. Please allow a few seconds for your request to be completed."
+                        data['result'] = "Successfully Drafted the Event. Please allow a few seconds for your request to be completed."
                         this.ErrorshowService.showRespMesg(data);
                     }
                     this.eventBack(data);

@@ -5,8 +5,9 @@ import { CommonService } from './commonService'
 import * as moment from 'moment';
 import { SettingService } from './settingService'
 import { ErrorshowService } from '../services/error_show.service';
-import { Http } from '@angular/http';
+import { HttpClient } from '@angular/common/http';
 import * as _ from "underscore"
+import { map } from 'rxjs/operators';
 
 @Injectable()
 export class ChatService {
@@ -22,7 +23,7 @@ export class ChatService {
   constructor(
     public settingService: SettingService,
     public errorShowService: ErrorshowService,
-    public http: Http) {
+    public http: HttpClient) {
 
     this.currentUserID = JSON.parse(localStorage.getItem('profile')).id;
 
@@ -417,7 +418,7 @@ export class ChatService {
     let messageId = this.generateMessageID();
     this.settingService.saveFile(imageOrVideo).subscribe(
       data => {
-        var imageKey = data.fileKey;
+        var imageKey = data['fileKey'];
         // console.log("Image file Key " + imageKey);
         this.connection.send(
           $msg({
@@ -462,7 +463,7 @@ export class ChatService {
       try {
         this.deleteChatMessage(this.currentlyViewingTeam._id, message.id).subscribe(
           data => {
-            if (data.statusCode == 201) {
+            if (data['statusCode'] == 201) {
               // console.log("Team ID : ", this.currentlyViewingTeam._id)
               // Send Presence to All other users indicating that a message has been been in this group
               this.connection.send(
@@ -511,7 +512,7 @@ export class ChatService {
       messageId: messageId
     }
     var respData = CommonService.authReq('api/v1/chat');
-    return this.http.post(respData.url, requestObject, { headers: respData.headers }).map(res => res.json());
+    return this.http.post(respData.url, requestObject, { headers: respData.headers }).pipe(map(res => res));
   }
 
   getDeletedMessageIds(teamID: string, messageId?: string): Promise<string[]> {
@@ -523,7 +524,7 @@ export class ChatService {
       respData = CommonService.authReq(`api/v1/chat/${teamID}/${messageId}`);
     }
 
-    this.http.get(respData.url, { headers: respData.headers }).map(res => res.json()).subscribe(
+    this.http.get(respData.url, { headers: respData.headers }).pipe(map(res => res)).subscribe(
       data => {
 
       }
@@ -531,10 +532,10 @@ export class ChatService {
 
     return new Promise((resolve, reject) => {
       try {
-        this.http.get(respData.url, { headers: respData.headers }).map(res => res.json()).subscribe(
+        this.http.get(respData.url, { headers: respData.headers }).pipe(map(res => res)).subscribe(
           data => {
-            if (!_.isEmpty(data.result) && _.isArray(data.result)) {
-              let deletedMessageIds = data.result.map((detail) => { return detail.messageId })
+            if (!_.isEmpty(data['result']) && _.isArray(data['result'])) {
+              let deletedMessageIds = data['result'].map((detail) => { return detail.messageId })
               resolve(deletedMessageIds)
             }
             else {

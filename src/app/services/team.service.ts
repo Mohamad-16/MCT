@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
-import { Http, Response } from '@angular/http';
+import { HttpClient } from '@angular/common/http';
+import { map } from 'rxjs/operators';
 import { Observable, Subject } from 'rxjs/Rx';
 import { CommonService } from './commonService'
 
@@ -8,7 +9,7 @@ import { CommonService } from './commonService'
 export class TeamService {
 
     private subject = new Subject();
-    constructor(private http: Http) { }
+    constructor(private http: HttpClient) { }
 
     refreshTeamList(): void {
         this.subject.next("Refresh Chat");
@@ -22,44 +23,44 @@ export class TeamService {
         let proObj = JSON.parse(localStorage.getItem('profile'))
         dataObj['tId'] = proObj.tId;
         var respData = CommonService.authReq('web/api/v1/teams/list');
-        return this.http.post(respData.url, dataObj, { headers: respData.headers }).map(res => res.json())
+        return this.http.post(respData.url, dataObj, { headers: respData.headers }).pipe(map(res => res))
     }
     SaveTeam(dataObj) {
         var respData = CommonService.authReq('web/api/v1/teams');
-        return this.http.post(respData.url, dataObj, { headers: respData.headers }).map(res => res.json())
+        return this.http.post(respData.url, dataObj, { headers: respData.headers }).pipe(map(res => res))
     }
     getTeamDetail(id) {
         var respData = CommonService.authReq('web/api/v1/teams/' + id);
-        return this.http.get(respData.url, { headers: respData.headers }).map(res => res.json())
+        return this.http.get(respData.url, { headers: respData.headers }).pipe(map(res => res))
     }
     updateDetail(obj) {
         var respData = CommonService.authReq('web/api/v1/teams');
-        return this.http.put(respData.url, obj, { headers: respData.headers }).map(res => res.json())
+        return this.http.put(respData.url, obj, { headers: respData.headers }).pipe(map(res => res))
     }
 
     addAthleteToTeam(reqObj) {
         var respData = CommonService.authReq('web/api/v1/teams/athlets');
-        return this.http.patch(respData.url, reqObj, { headers: respData.headers }).map(res => res.json())
+        return this.http.patch(respData.url, reqObj, { headers: respData.headers }).pipe(map(res => res))
     }
 
     deleteAthleteFromTeam(reqObj) {
         var respData = CommonService.authReq('web/api/v1/teams/athlets/delete');
-        return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json())
+        return this.http.post(respData.url, reqObj, { headers: respData.headers }).pipe(map(res => res))
     }
 
     addStaffToTeam(reqObj) {
         var respData = CommonService.authReq('web/api/v1/teams/coachs');
-        return this.http.patch(respData.url, reqObj, { headers: respData.headers }).map(res => res.json())
+        return this.http.patch(respData.url, reqObj, { headers: respData.headers }).pipe(map(res => res))
     }
 
     deleteStaffFromTeam(reqObj) {
         var respData = CommonService.authReq('web/api/v1/teams/coachs/delete');
-        return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json())
+        return this.http.post(respData.url, reqObj, { headers: respData.headers }).pipe(map(res => res))
     }
 
     deleteTeam(teamId) {
         var respData = CommonService.authReq('web/api/v1/teams/' + teamId);
-        return this.http.delete(respData.url, { headers: respData.headers }).map(res => res.json())
+        return this.http.delete(respData.url, { headers: respData.headers }).pipe(map(res => res))
     }
 
 }

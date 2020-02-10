@@ -1,6 +1,6 @@
 import { NgModule, Component, ViewChild, Output, ElementRef, Input, EventEmitter } from '@angular/core';
 import { CoreModule } from "../../../core.module";
-import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
+import { MatDialog, MatDialogRef, MatDialogConfig } from '@angular/material';
 import { debug } from "util";
 import { AthleteService } from '../../../services/athleteService';
 import { SettingService } from '../../../services/settingService';
@@ -19,10 +19,10 @@ import { ErrorshowService } from '../../../services/error_show.service';
 
 export class CasualClassBookingModel {
 
-    dialogRef: MdDialogRef<CasualClassBookingComponent>;
+    dialogRef: MatDialogRef<CasualClassBookingComponent>;
     @Output() emitfun = new EventEmitter()
     lastCloseResult: string;
-    config: MdDialogConfig = {
+    config: MatDialogConfig = {
         disableClose: false,
         height: '600px',
         width: '900px',
@@ -34,7 +34,7 @@ export class CasualClassBookingModel {
         },
     };
 
-    constructor(public dialog: MdDialog) {
+    constructor(public dialog: MatDialog) {
 
     }
 
@@ -75,7 +75,7 @@ export class CasualClassBookingComponent {
     alreadyRejected: any;
 
 
-    constructor(public dialogRef: MdDialogRef<CasualClassBookingComponent>, private SettingService: SettingService, private athleteService: AthleteService, private ErrorshowService: ErrorshowService) {
+    constructor(public dialogRef: MatDialogRef<CasualClassBookingComponent>, private SettingService: SettingService, private athleteService: AthleteService, private ErrorshowService: ErrorshowService) {
 
     }
 
@@ -124,7 +124,7 @@ export class CasualClassBookingComponent {
             try {
                 this.SettingService.getCasualClassBookingList(coachAbsenceRequest).subscribe(
                     data => {
-                        var bookingData = data.result.data[0]
+                        var bookingData = data['result'].data[0]
                         let user = bookingData.userId[0]
                         let event = bookingData.event[0]
                         bookingData['name'] = user.firstName + " " + user.lastName

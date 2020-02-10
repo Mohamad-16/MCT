@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Output, Input, OnInit } from '@angular/core';
 import { MESSAGES } from "../../services/messages/messages.services";
-import { MdSnackBar } from '@angular/material';
+import { MatSnackBar } from '@angular/material';
 import { ErrorshowService } from '../../services/error_show.service';
 import * as $ from 'jquery';
 import * as _ from 'underscore';
@@ -23,7 +23,7 @@ export class fileUpload1 implements OnInit {
 
     identifier: string
 
-    constructor(public snackBar: MdSnackBar, public ErrorshowService: ErrorshowService, ) {
+    constructor(public snackBar: MatSnackBar, public ErrorshowService: ErrorshowService, ) {
     }
 
     ngOnInit(): void {

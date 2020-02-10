@@ -7,16 +7,16 @@
         </div>
     </div>
     <div class="row mlr0 tab-container ">
-        <md-tab-group (selectChange)="onExprtTabChange()" [(selectedIndex)]="selectedTabIndx"
+        <mat-tab-group (selectChange)="onExprtTabChange()" [(selectedIndex)]="selectedTabIndx"
             *ngIf="menu != 'team' && menu != 'attendance' && menu != 'staff' && menu != 'athlet' && menu != 'allergy' && menu != 'injuryReport'">
-            <md-tab>
-                <ng-template md-tab-label *ngIf="menu == 'staff'">
+            <mat-tab>
+                <ng-template mat-tab-label *ngIf="menu == 'staff'">
                     Staff Details
                 </ng-template>
-                <ng-template md-tab-label *ngIf="menu == 'athlet'">
+                <ng-template mat-tab-label *ngIf="menu == 'athlet'">
                     Athlete Details
                 </ng-template>
-                <ng-template md-tab-label *ngIf="menu == 'allergy'">
+                <ng-template mat-tab-label *ngIf="menu == 'allergy'">
                     Allergies / Conditions / Past Injuries
                 </ng-template>
                 <div class="row pl48 pt75">
@@ -45,25 +45,25 @@
                         </span>
                     </div>
                 </div>
-            </md-tab>
-            <md-tab>
-                <ng-template md-tab-label>
+            </mat-tab>
+            <mat-tab>
+                <ng-template mat-tab-label>
                     Forms
                 </ng-template>
                 <div class="row mlr0 checkBoxs">
                     <div class="col-md-12 pad15">
-                        <md-radio-group name="more_options" class="example-radio-group" [(ngModel)]="selectedForm"
+                        <mat-radio-group name="more_options" class="example-radio-group" [(ngModel)]="selectedForm"
                             fxLayout="column">
-                            <md-radio-button class="example-radio-button" *ngFor="let season of downloadOption"
+                            <mat-radio-button class="example-radio-button" *ngFor="let season of downloadOption"
                                 name="more_options" [value]="season.value">
                                 {{season.label}}
-                            </md-radio-button>
+                            </mat-radio-button>
 
-                        </md-radio-group>
+                        </mat-radio-group>
                     </div>
                 </div>
-            </md-tab>
-        </md-tab-group>
+            </mat-tab>
+        </mat-tab-group>
         <div class="row mlr0 model-footer-custom" *ngIf="menu != 'team'">
             <div class="col-md-12 brdr-top-ccc-1 pad15 mlr0">
                 <button class="btn-myCheer-save ptb5 plr25 pull-right" (click)="downloadFun()">{{buttonText}}</button>

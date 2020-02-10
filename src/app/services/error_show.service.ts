@@ -3,7 +3,7 @@ import { Http } from '@angular/http';
 import { ToastsManager } from 'ng2-toastr/ng2-toastr';
 import { Router } from '@angular/router';
 import { loginService } from '../services/login.service';
-import { MdDialogRef, MdDialog } from '@angular/material';
+import { MatDialogRef, MatDialog } from '@angular/material';
 import { RespMsgComponent } from '../shared/dialouges/resp-msg/resp-msg';
 import { from } from 'rxjs/observable/from';
 import { MessagingService } from './message.service';
@@ -12,7 +12,7 @@ import { MessagingService } from './message.service';
 export class ErrorshowService {
     state: any;
     showerror: any;
-    dialogRef: MdDialogRef<RespMsgComponent>;
+    dialogRef: MatDialogRef<RespMsgComponent>;
     modelConfig: any = {
         disableClose: false,
         height: '30%',
@@ -30,7 +30,7 @@ export class ErrorshowService {
         public http: Http,
         public toastr: ToastsManager,
         public loginService: loginService,
-        public dialog: MdDialog,
+        public dialog: MatDialog,
         public messagingService: MessagingService) { }
 
     Showerror(errorObj) {
@@ -71,7 +71,7 @@ export class ErrorshowService {
                 resObj["message"] = "Session expired, Please login again"
             }
             else {
-                  resObj["message"] = (data.error && data.error.message) ? data.error.message : "Authorization expired, please login again and retry";
+                resObj["message"] = (data.error && data.error.message) ? data.error.message : "Authorization expired, please login again and retry";
             }
             amplitudeData['eventName'] = "ERROE_RES",
                 amplitudeData['eventProperties'] = data;

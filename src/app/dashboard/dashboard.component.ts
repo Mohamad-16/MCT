@@ -17,16 +17,12 @@ import { FileReaderEvent } from "../interface/fileReader.interface";
 import { AbsenceReqModel, ApprovRejComponent } from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
 import { CasualClassBookingModel, CasualClassBookingComponent } from "../shared/dialouges/casualClassBooking/casualClassBookingDialogue";
 import { NewFamilyModel, NewFamilyModelDialoueComponet } from "../shared/newFamily/newFamilyDialouge";
-import { setValueOnPath } from "@angular/platform-browser/src/browser/browser_adapter";
-import index from "@angular/cli/lib/cli";
 import { SettingService } from '../services/settingService';
 import { ErrorshowService } from '../services/error_show.service';
 import { ToastsManager } from 'ng2-toastr';
 import { environment } from '../../environments/environment';
 import { TeamService } from '../services/team.service';
 import { CalenderService } from '../services/calenderService';
-import { Observable } from 'rxjs';
-import { Http } from '@angular/http'
 import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'angular2-lightbox';
 import 'rxjs/Rx';
 import { listLocales } from 'ngx-bootstrap';
@@ -263,7 +259,7 @@ export class DashboardComponent {
             this.classList = [];
             this.classEventList = []
             this.teamEventList = []
-            data.result.forEach((element, idx) => {
+            data['result'].forEach((element, idx) => {
                 let Obj = {
                     "_id": element._id,
                     "tittle": element.tittle,
@@ -325,7 +321,7 @@ export class DashboardComponent {
         //   }
         this.SettingService.getAvgcount(reqObjsend).subscribe(
             data => {
-                this.avgCountshow = data.result.avg;
+                this.avgCountshow = data['result'].avg;
             }, err => {
 
             }
@@ -338,11 +334,11 @@ export class DashboardComponent {
         this.locationChartLoading = true;
         this.locationChartisEmpty = false;
         this.SettingService.getLocationWiseChart(reqobj).subscribe(data => {
-            // this.locationWiseChartData.push(data.result.enrolled);
-            // this.locationWiseChartData.push(data.result.seatLeft);
+            // this.locationWiseChartData.push(data['result'].enrolled);
+            // this.locationWiseChartData.push(data['result'].seatLeft);
             let dataVal = [];
-            dataVal.push(data.result.enrolled ? data.result.enrolled : 0);
-            dataVal.push(data.result.seatLeft ? data.result.seatLeft : 0);
+            dataVal.push(data['result'].enrolled ? data['result'].enrolled : 0);
+            dataVal.push(data['result'].seatLeft ? data['result'].seatLeft : 0);
             console.log('this.locationWiseChartData', this.locationWiseChartData);
 
             this.locationWiseChartData = dataVal;
@@ -399,10 +395,10 @@ export class DashboardComponent {
         this.SettingService.getAppUserChart(req).subscribe(
             data => {
                 this.appUsersChartLabels = ["Athletes", "Coaches"];
-                this.appUsersChartData = data.result.counts;
-                console.log('appuse rcount', data.result.counts);
-                console.log('check count', data.result.counts[0]);
-                if (data.result.counts[0] == 0 && data.result.counts[1] == 0) {
+                this.appUsersChartData = data['result'].counts;
+                console.log('appuse rcount', data['result'].counts);
+                console.log('check count', data['result'].counts[0]);
+                if (data['result'].counts[0] == 0 && data['result'].counts[1] == 0) {
                     this.appChartisEmpty = true;
                 } else {
                     this.appChartisEmpty = false
@@ -419,8 +415,8 @@ export class DashboardComponent {
         this.SettingService.getAthletAgeChart(req).subscribe(
             data => {
                 this.activNInactivChartLabels = ["Age 2-7", "Age 8-12", "Age 13-17", "Age 18+"];
-                this.activNInactivChartData = data.result.counts;
-                if (data.result.counts[0] == 0 && data.result.counts[1] == 0 && data.result.counts[2] == 0 && data.result.counts[3] == 0) {
+                this.activNInactivChartData = data['result'].counts;
+                if (data['result'].counts[0] == 0 && data['result'].counts[1] == 0 && data['result'].counts[2] == 0 && data['result'].counts[3] == 0) {
                     this.ageChartisEmpty = true;
                 } else {
                     this.ageChartisEmpty = false;
@@ -455,7 +451,7 @@ export class DashboardComponent {
         this.SettingService.getLocationList().subscribe(
             data => {
                 let i = 0;
-                data.result.forEach(locationObj => {
+                data['result'].forEach(locationObj => {
                     let obj = {
                         id: locationObj.id,
                         label: locationObj.name,
@@ -485,7 +481,7 @@ export class DashboardComponent {
         };
         this.TeamService.getTeamList(teamFilter).subscribe(
             data => {
-                this.teamList = data.result.data
+                this.teamList = data['result'].data
             },
             err => {
                 let showerror = JSON.parse(err._body);
@@ -503,10 +499,10 @@ export class DashboardComponent {
             "location": this.selectedLocation
         };
         this.SettingService.getDashCountList(req).subscribe(data => {
-            this.locationCount = data.result.locationCount;
-            this.staffCount = data.result.staffCount;
-            this.eventCount = data.result.eventCount;
-            this.teamCount = data.result.teamCount;
+            this.locationCount = data['result'].locationCount;
+            this.staffCount = data['result'].staffCount;
+            this.eventCount = data['result'].eventCount;
+            this.teamCount = data['result'].teamCount;
         }, err => {
             let showerror = JSON.parse(err._body);
             this.ErrorshowService.Showerror(showerror);
@@ -662,7 +658,7 @@ export class DashboardComponent {
         this.pendingApprovalListLoading = true;
         this.SettingService.getAtheletList(pendinReq).subscribe(
             data => {
-                this.data_dashboard.pendingApproval = data.result.data;
+                this.data_dashboard.pendingApproval = data['result'].data;
                 this.pendingApprovalListLoading = false;
             },
             err => {
@@ -675,7 +671,7 @@ export class DashboardComponent {
         this.dualAccountApprovalListLoading = true;
         this.SettingService.getScopeChangeRequests(dualAccountPendingRequest).subscribe(
             data => {
-                this.data_dashboard.pendingDualAccountApproval = data.result.data;
+                this.data_dashboard.pendingDualAccountApproval = data['result'].data;
                 this.dualAccountApprovalListLoading = false;
             },
             err => {
@@ -689,7 +685,7 @@ export class DashboardComponent {
         this.deactivateListLoading = true
         this.SettingService.getAtheletList(deactivationRequest).subscribe(
             data => {
-                this.data_dashboard.deactiveReq = data.result.data;
+                this.data_dashboard.deactiveReq = data['result'].data;
                 this.deactivateListLoading = false
             },
             err => {
@@ -802,7 +798,7 @@ export class DashboardComponent {
         this.staffLeaveListLoading = true;
         this.SettingService.getCoachList(coachAbsenceRequest).subscribe(
             data => {
-                this.data_dashboard.leaveReq = data.result.data;
+                this.data_dashboard.leaveReq = data['result'].data;
                 this.staffLeaveListLoading = false;
             },
             err => {
@@ -841,7 +837,7 @@ export class DashboardComponent {
         this.casualClassBookingListLoading = true;
         this.SettingService.getCasualClassBookingList(casualClassBookingFilter).subscribe(
             responseData => {
-                let data = responseData.result.data;
+                let data = responseData['result'].data;
                 for (let i = 0; i < data.length; i++) {
                     if (data[i]) {
 
@@ -1143,7 +1139,7 @@ export class DashboardComponent {
     getFeedList(feedFilter) {
         this.SettingService.getFeedList(feedFilter).subscribe(
             data => {
-                this.feedListDate = data.result.data;
+                this.feedListDate = data['result'].data;
 
                 this.feedLoader = false;
                 if (this.feedListDate.length == 0) {
@@ -1202,8 +1198,8 @@ export class DashboardComponent {
                     feed['commentLimit'] = 2;
                 }
 
-                if (data.result.data) {
-                    data.result.data.forEach(comment => {
+                if (data['result'].data) {
+                    data['result'].data.forEach(comment => {
                         var createdBy = comment.createdBy[0]
                         if (createdBy._id == this.loginUser.id) {
                             comment.createdBy[0].firstName = localStorage.getItem("clubName")
@@ -1216,12 +1212,12 @@ export class DashboardComponent {
                             comment['canEdit'] = false;
                         }
                     });
-                    feed['comments'] = data.result.data;
+                    feed['comments'] = data['result'].data;
                     if (refresh) {
                         if (feed['viewMoreComments']) {
-                            feed['commentLimit'] = data.result.data.length
+                            feed['commentLimit'] = data['result'].data.length
                         }
-                        feed['commentsCount'] = data.result.data.length
+                        feed['commentsCount'] = data['result'].data.length
                     }
                 }
 
@@ -1247,7 +1243,7 @@ export class DashboardComponent {
         this.SettingService.getPollList(pollFilter).subscribe(
             data => {
 
-                this.pollListDate = data.result.data;
+                this.pollListDate = data['result'].data;
                 this.pollListDate.forEach(dataObj => {
                     var createdBy = dataObj.createdBy[0]
                     if (createdBy._id == this.loginUser.id) {
@@ -1323,8 +1319,8 @@ export class DashboardComponent {
         if (ref.imageEvent) {
             this.CalenderService.saveFileUser(ref.imageEvent).subscribe(
                 data => {
-                    if (data.statusCode == 200) {
-                        this.tempFileKey = data.fileKey;
+                    if (data['statusCode'] == 200) {
+                        this.tempFileKey = data['fileKey'];
                         let reqObj = {
                             "feedId": ref.list1._id,
                             "commentText": ref.comment1.replace(/^\s+|\s+$/g, ''),
@@ -1386,7 +1382,7 @@ export class DashboardComponent {
         this.SettingService.deleteComment(comment._id).subscribe(
             data => {
 
-                if (data.statusCode == 200) {
+                if (data['statusCode'] == 200) {
                     //this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Successfully edited the feed" });
                 }
                 else {
@@ -1406,7 +1402,7 @@ export class DashboardComponent {
         this.SettingService.deleteFeed(feed._id).subscribe(
             data => {
 
-                if (data.statusCode == 200) {
+                if (data['statusCode'] == 200) {
                     //this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Successfully edited the feed" });
                 }
                 else {
@@ -1429,7 +1425,7 @@ export class DashboardComponent {
         this.SettingService.editFeed(reqObj, res.id).subscribe(
             data => {
 
-                if (data.statusCode == 200) {
+                if (data['statusCode'] == 200) {
                     //this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Successfully edited the feed" });
                 }
                 else {
@@ -1490,7 +1486,7 @@ export class DashboardComponent {
         this.SettingService.saveFeed(reqObj).subscribe(
             data => {
 
-                if (data.statusCode == 201) {
+                if (data['statusCode'] == 201) {
                     this.ErrorshowService.showRespMesg({ statusCode: 201, statusMessage: "Successfully posted" });
                 }
                 else {
@@ -1512,7 +1508,7 @@ export class DashboardComponent {
             try {
                 this.CalenderService.saveFileUser(media).subscribe(
                     data => {
-                        resolve(data.fileKey);
+                        resolve(data['fileKey']);
                         console.log("File uploaded");
                     }, err => {
                         reject(JSON.parse(err._body));

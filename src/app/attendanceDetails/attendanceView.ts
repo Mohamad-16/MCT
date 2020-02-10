@@ -206,10 +206,10 @@ export class AttendanceView implements OnInit {
             try {
                 this.CalenderService.getCalenderList(eventDetailReqObj).subscribe(
                     data => {
-                        if (data && data.result.length > 0) {
+                        if (data && data['result'].length > 0) {
                             this.editLoader = false;
                             console.log("Event Detail API Hit Success")
-                            resolve(data.result[0])
+                            resolve(data['result'][0])
                         }
                         else {
                             this.editLoader = false;
@@ -309,7 +309,7 @@ export class AttendanceView implements OnInit {
                     data => {
                         this.casualAthletes = []
                         var i = 1;
-                        data.result.data.forEach(bookingData => {
+                        data['result'].data.forEach(bookingData => {
                             let athlete = bookingData.userId[0]
                             var user = new UserAttendance()
                             user['setindex'] = i
@@ -739,7 +739,7 @@ export class AttendanceView implements OnInit {
             try {
                 this.SettingService.getAttendanceList(attendanceListRequestObject).subscribe(
                     data => {
-                        this.processAttendanceData(data.result.data)
+                        this.processAttendanceData(data['result'].data)
                         resolve()
                     }, err => {
                         this.ErrorshowService.showRespMesg(JSON.parse(err._body));
@@ -786,8 +786,8 @@ export class AttendanceView implements OnInit {
             try {
                 this.CalenderService.getRSVPData(eventID, userID).subscribe(
                     data => {
-                        if (data.result)
-                            resolve(data.result)
+                        if (data['result'])
+                            resolve(data['result'])
                         else
                             resolve([])
                     },

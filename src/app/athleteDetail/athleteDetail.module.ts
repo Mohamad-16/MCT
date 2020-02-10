@@ -4,8 +4,8 @@ import { AthleteDetailRoutes } from './athleteDetail.routing';
 import { AthleteDetailComponent } from './athleteDetail';
 import { FormsModule } from '@angular/forms';
 import {
-    MdInputModule, MdIconModule, MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule, MdMenuModule
-    , MdSelectModule, MdTabsModule, MdDialogModule, MdRadioModule, MdTooltipModule, MdCheckboxModule, MdSnackBarModule
+    MatInputModule, MatIconModule, MatCardModule, MatButtonModule, MatListModule, MatProgressBarModule, MatMenuModule
+    , MatSelectModule, MatTabsModule, MatDialogModule, MatRadioModule, MatTooltipModule, MatCheckboxModule, MatSnackBarModule
 } from '@angular/material';
 import { CommonModule } from '@angular/common';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
@@ -19,8 +19,8 @@ import { LightboxModule } from 'angular2-lightbox';
     imports: [
         RouterModule.forChild(AthleteDetailRoutes),
         FormsModule,
-        MdInputModule, MdIconModule, MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule, MdMenuModule, MdSelectModule, MdTabsModule
-        , CommonModule, NgxDatatableModule, DatepickerModule, MdDialogModule, MdRadioModule, MdTooltipModule, MdCheckboxModule, MdSnackBarModule,
+        MatInputModule, MatIconModule, MatCardModule, MatButtonModule, MatListModule, MatProgressBarModule, MatMenuModule, MatSelectModule, MatTabsModule
+        , CommonModule, NgxDatatableModule, DatepickerModule, MatDialogModule, MatRadioModule, MatTooltipModule, MatCheckboxModule, MatSnackBarModule,
         Ng2AutoCompleteModule, CoreModule, NgxMyDatePickerModule.forRoot(), LightboxModule,
         BsDatepickerModule.forRoot()
     ],

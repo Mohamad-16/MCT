@@ -1,13 +1,13 @@
 import { NgModule, Component, ViewChild, Output, ElementRef, Input, EventEmitter } from '@angular/core';
 import { CoreModule } from "../../../core.module";
-import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
+import { MatDialog, MatDialogRef, MatDialogConfig } from '@angular/material';
 
 @Component({
     selector: "confirmBack",
     templateUrl: "backConfirmDialogue.html"
 })
 export class ConfirmBackModel {
-    dialogRef: MdDialogRef<ConfirmBackComponent>;
+    dialogRef: MatDialogRef<ConfirmBackComponent>;
     lastCloseResult: string;
     config: any = {
         disableClose: false,
@@ -27,7 +27,7 @@ export class ConfirmBackModel {
     @Input() valueShowData: any;
     @Input() additionalInfo: any;
     @Input() cancelButtonText = "Cancel";
-    constructor(public dialog: MdDialog) { }
+    constructor(public dialog: MatDialog) { }
     openExportModel() {
         this.dialogRef = this.dialog.open(ConfirmBackComponent, this.config);
         this.dialogRef.componentInstance.valueShowData = this.valueShowData;
@@ -62,7 +62,7 @@ export class ConfirmBackComponent {
     get finalLocation() {
         return this.valueShowData;
     }
-    constructor(public dialogRef: MdDialogRef<ConfirmBackComponent>) {
+    constructor(public dialogRef: MatDialogRef<ConfirmBackComponent>) {
         // console.log(this.finalLocation);
         //console.log(this.emitParent);
 

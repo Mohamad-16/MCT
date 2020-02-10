@@ -7,7 +7,7 @@ import { AbsenceReqModel } from "../shared/dialouges/adsence_approvNreject/appro
 import { ExportFile } from "../shared/export/exportDialogue"
 import { CasualClassBookingModel } from "../shared/dialouges/casualClassBooking/casualClassBookingDialogue";
 import { NewFamilyModel } from "../shared/newFamily/newFamilyDialouge";
-import { MdSnackBar } from '@angular/material';
+import { MatSnackBar } from '@angular/material';
 import * as $ from "jquery";
 import { SettingService } from '../services/settingService';
 import { ErrorshowService } from '../services/error_show.service';
@@ -76,8 +76,8 @@ export class AthleteComponent {
     currentSeason;
     showSeasonFilter: boolean = false;
     filterQuery1: { "searchKey": string; };
-   
-    constructor(private TeamService: TeamService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, public snackBar: MdSnackBar) {
+
+    constructor(private TeamService: TeamService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, public snackBar: MatSnackBar) {
         this.errorMap = new MapService();
     }
 
@@ -208,9 +208,9 @@ export class AthleteComponent {
             }
         ];
         this.filterQuery = {
-         
-                "searchKey": "",
-        
+
+            "searchKey": "",
+
             "sort": ["+firstName", "-createdAt"],
             "pagination": {
                 "page": 0,
@@ -303,7 +303,7 @@ export class AthleteComponent {
                 localStorage.setItem('selectedSeasonId', this.seasonId)
             }
         }, err => {
-           
+
             console.log("err++", err)
             this.loading = false;
             let showerror = JSON.parse(err._body);
@@ -340,8 +340,8 @@ export class AthleteComponent {
         this.onChangeTab();
     }
     callSearchFunc(text) {
-        
-        if (text != "") {     
+
+        if (text != "") {
             this.filterQuery.searchKey = text;
         }
         else {
@@ -351,7 +351,7 @@ export class AthleteComponent {
         // this.getInitialData(this.filterQuery);
         let init = {
             offset: 0,
-            searchKey : text
+            searchKey: text
         };
         this.getMoreRecords(init);
 
@@ -372,7 +372,7 @@ export class AthleteComponent {
         var offsetValue = event.offset
         offsetValue = offsetValue + 1
         this.filterQuery = {
-            "searchKey" : event.searchKey,
+            "searchKey": event.searchKey,
             "sort": this.filterQuery.sort,
             "pagination": {
                 "page": 0,
@@ -561,15 +561,15 @@ export class AthleteComponent {
             try {
                 this.TeamService.getTeamList(filter).subscribe(
                     data => {
-                        if (data.result.data && data.result.data.length > 0) {
-                            resolve(data.result.data)
+                        if (data['result'].data && data['result'].data.length > 0) {
+                            resolve(data['result'].data)
                         }
                         else {
                             resolve([])
                         }
                     },
                     error => {
-                       
+
                         resolve([])
                     }
                 )
@@ -1526,12 +1526,12 @@ export class AthleteComponent {
                 cb(data.result);
             },
             error => {
-               
+
                 this.listLoader = false;
                 let showerror = JSON.parse(error._body);
                 this.ErrorshowService.Showerror(showerror);
             }
-            )
+        )
 
     };
 

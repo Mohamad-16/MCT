@@ -10,7 +10,7 @@
             <div class="row">
                 <!-- {{locationListArr|json}}-->
                 <div class="col-md-4 mb5" *ngFor="let list of locationListArr">
-                    <md-checkbox [(ngModel)]="list.status">{{list.name}}</md-checkbox>
+                    <mat-checkbox [(ngModel)]="list.status">{{list.name}}</mat-checkbox>
                 </div>
             </div>
             <div class="row no-records">

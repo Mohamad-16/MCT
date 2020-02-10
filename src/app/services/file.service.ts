@@ -1,13 +1,12 @@
 import { Injectable } from '@angular/core';
-import { Http, Response } from '@angular/http';
-import { Observable } from 'rxjs/Rx';
+import { HttpClient } from '@angular/common/http';
 import { CommonService } from './commonService'
 
 @Injectable()
 
 export class FileServices {
 
-    constructor(private http: Http) {}
+    constructor(private http: HttpClient) {}
     getFile(key,type) {
         var respData = CommonService.downloadImage('file/'+key+'?docType='+type);
         console.log('respData.url', respData.url);

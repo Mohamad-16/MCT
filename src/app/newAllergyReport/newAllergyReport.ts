@@ -42,7 +42,7 @@ export class NewAllergyReport {
 
     attachments: any = []
     hasDeletedAttachments: boolean;
-    docTypes: any = [ 'jpg', 'jpeg', 'png', 'tif', 'tiff',  'gif',  'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2'];
+    docTypes: any = ['jpg', 'jpeg', 'png', 'tif', 'tiff', 'gif', 'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2'];
     fileSizes: any = [20, 400];
     constructor(private CalenderService: CalenderService, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private _sanitizer: DomSanitizer, private route: ActivatedRoute, private _location: Location) {
         this.getAthletList();
@@ -102,7 +102,7 @@ export class NewAllergyReport {
 
         this.SettingService.getAtheletList(reqObj).subscribe(
             data => {
-                this.athletList = data.result.data;
+                this.athletList = data['result'].data;
                 this.athletList = this.athletList.filter((athlete) => {
                     return !this.allergyList.map((allergyReport) => {
                         return allergyReport.athleteId[0]._id
@@ -140,8 +140,8 @@ export class NewAllergyReport {
         return new Promise((resolve) => {
             try {
                 this.SettingService.getAllergiesList(reqObj).subscribe(res => {
-                    if (res && res.result && res.result.data) {
-                        this.allergyList = res.result.data
+                    if (res && res['result'] && res['result'].data) {
+                        this.allergyList = res['result'].data
                         resolve()
                     }
                     else {
@@ -302,7 +302,7 @@ export class NewAllergyReport {
             try {
                 this.CalenderService.saveFileUser(file).subscribe(
                     data => {
-                        resolve(data.fileKey);
+                        resolve(data['fileKey']);
                         //console.log("File uploaded");
                     }, err => {
                         reject(JSON.parse(err._body));

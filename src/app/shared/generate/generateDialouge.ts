@@ -1,18 +1,18 @@
-import { NgModule , Component , ViewChild , Output , ElementRef } from '@angular/core';
-import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
+import { NgModule, Component, ViewChild, Output, ElementRef } from '@angular/core';
+import { MatDialog, MatDialogRef, MatDialogConfig } from '@angular/material';
 
 
 @Component({
-    selector : "generateBtn",
-    templateUrl : "generateDialouge.html",
-    styleUrls : ["generateDialouge.scss"]
+    selector: "generateBtn",
+    templateUrl: "generateDialouge.html",
+    styleUrls: ["generateDialouge.scss"]
 })
 
-export class GenerateModel  {
+export class GenerateModel {
 
-    dialogRef: MdDialogRef<GenerateDialoueComponet>;
+    dialogRef: MatDialogRef<GenerateDialoueComponet>;
     lastCloseResult: string;
-    config: MdDialogConfig = {
+    config: MatDialogConfig = {
         disableClose: false,
         height: '200px',
         width: '472px',
@@ -23,24 +23,24 @@ export class GenerateModel  {
             right: ''
         }
     };
-    downloadOption : any = [
+    downloadOption: any = [
         {
-            label : 'AASCF Waiver / Medical Release & Appearance Form',
-            value : 'appearanceForm'
+            label: 'AASCF Waiver / Medical Release & Appearance Form',
+            value: 'appearanceForm'
         },
         {
-            label : 'AASCF Membership Registration Form',
-            value : 'registrationForm'
+            label: 'AASCF Membership Registration Form',
+            value: 'registrationForm'
         }
     ];
 
-    ngOnInit(){
+    ngOnInit() {
 
     }
 
-    constructor(public dialog: MdDialog){}
+    constructor(public dialog: MatDialog) { }
 
-    openExportModel(){
+    openExportModel() {
         this.dialogRef = this.dialog.open(GenerateDialoueComponet, {
             width: '600px',
         });
@@ -58,21 +58,21 @@ export class GenerateModel  {
 })
 
 export class GenerateDialoueComponet {
-    selectedForm : number;
-    downloadOption : any = [
+    selectedForm: number;
+    downloadOption: any = [
         {
-            label : 'AASCF waiver / medical release & appearance form',
-            value : 'appearanceForm'
+            label: 'AASCF waiver / medical release & appearance form',
+            value: 'appearanceForm'
         },
         {
-            label : 'AASCF membership registration form',
-            value : 'registrationForm'
+            label: 'AASCF membership registration form',
+            value: 'registrationForm'
         }
     ];
 
-    constructor(public dialogRef: MdDialogRef <GenerateDialoueComponet> ) {}
+    constructor(public dialogRef: MatDialogRef<GenerateDialoueComponet>) { }
 
-    downloadFun(){
+    downloadFun() {
         this.dialogRef.close();
     }
 

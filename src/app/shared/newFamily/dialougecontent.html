@@ -29,7 +29,7 @@
                     <p class="font-13 markPrimary-dialouge cursorPt">Mark as Primary</p>
 -->
                         <p></p>
-                        <md-checkbox [(ngModel)]="data.isPrimary">Mark as Primary</md-checkbox>
+                        <mat-checkbox [(ngModel)]="data.isPrimary">Mark as Primary</mat-checkbox>
                     </div>
                 </div>
             </div>
@@ -60,7 +60,7 @@
                 </div>
                 <div class="col-md-6" *ngIf="myindex == 'new' && data.typeOfContact == 'PARENT' && age >= 18">
                     <div class="form-group">
-                        <md-checkbox [(ngModel)]="data.isAddAsParent">Create Parent Account</md-checkbox>
+                        <mat-checkbox [(ngModel)]="data.isAddAsParent">Create Parent Account</mat-checkbox>
                     </div>
                 </div>
             </div>

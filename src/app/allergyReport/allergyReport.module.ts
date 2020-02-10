@@ -5,8 +5,8 @@ import { AllergyReport } from "./allergyReport";
 import { AllergyReportRouting } from "./allergyReport.routing";
 import { FormsModule } from '@angular/forms';
 import {
-    MdInputModule, MdIconModule, MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule, MdMenuModule
-    , MdSelectModule, MdTabsModule, MdDialogModule, MdRadioModule, MdTooltipModule, MdCheckboxModule, MdSnackBarModule
+    MatInputModule, MatIconModule, MatCardModule, MatButtonModule, MatListModule, MatProgressBarModule, MatMenuModule
+    , MatSelectModule, MatTabsModule, MatDialogModule, MatRadioModule, MatTooltipModule, MatCheckboxModule, MatSnackBarModule
 } from '@angular/material';
 import { CommonModule } from '@angular/common';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
@@ -17,8 +17,8 @@ import { LightboxModule } from 'angular2-lightbox';
     imports: [
         RouterModule.forChild(AllergyReportRouting),
         FormsModule,
-        MdInputModule, MdIconModule, MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule, MdMenuModule, MdSelectModule, MdTabsModule
-        , CommonModule, NgxDatatableModule, DatepickerModule, MdDialogModule, MdRadioModule, MdTooltipModule, MdCheckboxModule, MdSnackBarModule, CoreModule, LightboxModule
+        , CommonModule, NgxDatatableModule, DatepickerModule, CoreModule, LightboxModule, MatInputModule, MatIconModule, MatCardModule, MatButtonModule, MatListModule, MatProgressBarModule, MatMenuModule
+        , MatSelectModule, MatTabsModule, MatDialogModule, MatRadioModule, MatTooltipModule, MatCheckboxModule, MatSnackBarModule
     ],
     declarations: [AllergyReport],
     entryComponents: []

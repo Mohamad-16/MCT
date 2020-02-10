@@ -1,5 +1,5 @@
-import { NgModule, Component, ViewChild, Output, ElementRef, EventEmitter, Input } from '@angular/core';
-import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
+import { NgModule, Component, ViewChild, Output, ElementRef, EventEmitter, Input, Inject } from '@angular/core';
+import { MatDialog, MatDialogRef, MatDialogConfig, MAT_DIALOG_DATA } from '@angular/material';
 import * as _ from 'underscore';
 import { TeamService } from '../../services/team.service';
 import { ErrorshowService } from '../../services/error_show.service';
@@ -12,9 +12,9 @@ import * as moment from 'moment'
 
 export class NewTeamModel {
 
-    dialogRef: MdDialogRef<NewTeamModelDialoueComponet>;
+    dialogRef: MatDialogRef<NewTeamModelDialoueComponet>;
     lastCloseResult: string;
-    config: MdDialogConfig = {
+    config: MatDialogConfig = {
         disableClose: false,
         height: '600px',
         width: '900px',
@@ -40,7 +40,7 @@ export class NewTeamModel {
 
     }
 
-    constructor(public dialog: MdDialog, private TeamService: TeamService) { }
+    constructor(public dialog: MatDialog, private TeamService: TeamService) { }
 
     openExportModel() {
         // this.config.data = {
@@ -103,9 +103,9 @@ export class NewTeamModelDialoueComponet {
 
 
 
-    constructor(public dialogRef: MdDialogRef<NewTeamModelDialoueComponet>,
-        private TeamService: TeamService, public ErrorshowService: ErrorshowService) {
-        let parentData = this.dialogRef._containerInstance.dialogConfig.data;
+    constructor(public dialogRef: MatDialogRef<NewTeamModelDialoueComponet>,
+        private TeamService: TeamService, public ErrorshowService: ErrorshowService, @Inject(MAT_DIALOG_DATA) public incomingData?: any) {
+        let parentData = incomingData
         //console.log('parentData', parentData);
         //console.log('location', parentData.selectedLocation);
         this.selectedTeams = parentData.deafultTeams
@@ -177,7 +177,7 @@ export class NewTeamModelDialoueComponet {
         }
         this.TeamService.getTeamList(this.filter).subscribe(
             data => {
-                this.teamListArr = data.result.data;
+                this.teamListArr = data['result'].data;
 
                 if (this.dob) {
                     var dob = moment(this.dob)

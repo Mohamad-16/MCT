@@ -16,7 +16,7 @@
                         *ngIf="getEventsOfType(eventType).length > 0">{{eventType.name}}</span>
                     <div class="col-md-4 ptb5 plr5" *ngFor="let list of getEventsOfType(eventType)">
                         <div class="mlr10 mtb10 eventBorder pad15">
-                            <md-checkbox mdRipple="false" [(ngModel)]="list.status" [disableRipple]="true">
+                            <mat-checkbox matRipple="false" [(ngModel)]="list.status" [disableRipple]="true">
                                 <p class="font-14 mtb5 clr-9999ff">{{list.tittle}}</p>
                                 <p class="clr-00-Opcty5 font-13 mtb5">
                                     {{list.dates[0].from | date:'dd MMM yyyy'}}{{ "- " }}{{list.dates[0].to | date:'dd MMM yyyy'}}
@@ -24,7 +24,7 @@
                                 <p class="clr-00-Opcty5 font-13 mtb5">
                                     {{list.timeFrom}}{{ "- " }}{{list.timeTo}}
                                 </p>
-                            </md-checkbox>
+                            </mat-checkbox>
                         </div>
                     </div>
                 </div>

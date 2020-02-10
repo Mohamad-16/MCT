@@ -1,6 +1,6 @@
 import { NgModule, Component, ViewChild, Output, ElementRef, Input, EventEmitter } from '@angular/core';
 import { CoreModule } from "../../../core.module";
-import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
+import { MatDialog, MatDialogRef, MatDialogConfig } from '@angular/material';
 
 
 @Component({
@@ -10,9 +10,9 @@ import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
 
 export class ConfirmDeleteModel {
 
-    dialogRef: MdDialogRef<ConfirmDeleteComponent>;
+    dialogRef: MatDialogRef<ConfirmDeleteComponent>;
     lastCloseResult: string;
-    config: MdDialogConfig = {
+    config: MatDialogConfig = {
         disableClose: false,
         height: '200px',
         width: '600px',
@@ -28,7 +28,7 @@ export class ConfirmDeleteModel {
     @Input() message: any;
 
 
-    constructor(public dialog: MdDialog) { }
+    constructor(public dialog: MatDialog) { }
 
     openExportModel() {
         this.dialogRef = this.dialog.open(ConfirmDeleteComponent, this.config);
@@ -57,7 +57,7 @@ export class ConfirmDeleteComponent {
     @Input() message: any
 
 
-    constructor(public dialogRef: MdDialogRef<ConfirmDeleteComponent>) {
+    constructor(public dialogRef: MatDialogRef<ConfirmDeleteComponent>) {
 
     }
 

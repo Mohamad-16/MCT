@@ -1,10 +1,10 @@
-import { NgModule, Component, ChangeDetectionStrategy, ViewChild, Output, ElementRef, Input, EventEmitter } from '@angular/core';
-import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
+import { NgModule, Component, ChangeDetectionStrategy, ViewChild, Output, ElementRef, Input, EventEmitter, Inject } from '@angular/core';
+import { MatDialog, MatDialogRef, MatDialogConfig, MAT_DIALOG_DATA } from '@angular/material';
 import { MapService } from '../../services/errMapServices/errMapService';
 import { MESSAGES } from "../../services/messages/messages.services";
 import { REGEX } from "../../services/regx.service";
 import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
-import { MdSnackBar } from '@angular/material';
+import { MatSnackBar } from '@angular/material';
 import { FormControl } from '@angular/forms';
 import { SettingService } from '../../services/settingService';
 import * as _ from 'underscore';
@@ -16,9 +16,9 @@ import * as _ from 'underscore';
 
 export class AddCoachModel {
 
-    dialogRef: MdDialogRef<AddCoachModelDialoueComponet>;
+    dialogRef: MatDialogRef<AddCoachModelDialoueComponet>;
     lastCloseResult: string;
-    config: MdDialogConfig = {
+    config: MatDialogConfig = {
         disableClose: false,
         height: '600px',
         width: '900px',
@@ -34,20 +34,20 @@ export class AddCoachModel {
     @Input() myindex: any;
     @Input() selectedCoaches: any;
     @Input() selectedLocation: any;
-    @Input() teamSeason:any;
-    @Input() eventSeason:any;
+    @Input() teamSeason: any;
+    @Input() eventSeason: any;
     ngOnInit() {
 
     }
 
-    constructor(public dialog: MdDialog) { }
+    constructor(public dialog: MatDialog) { }
 
     openExportModel(data?: any, index?: any) {
         this.config.data = {
             selectedCoaches: this.selectedCoaches,
             selectedLocation: this.selectedLocation,
-            teamSeason:this.teamSeason,
-            eventSeason:this.eventSeason
+            teamSeason: this.teamSeason,
+            eventSeason: this.eventSeason
         }
         this.dialogRef = this.dialog.open(AddCoachModelDialoueComponet, this.config);
         if (this.myindex == 'new') {
@@ -93,8 +93,8 @@ export class AddCoachModelDialoueComponet {
     tempData: any;
     test: string;
     autoCompSelectedval: any;
-    teamSeason:any;
-    eventSeason:any;
+    teamSeason: any;
+    eventSeason: any;
     //******************************************
     myControl = new FormControl();
     filteredOptions: any;
@@ -110,9 +110,9 @@ export class AddCoachModelDialoueComponet {
 
     //******************************************
 
-    constructor(public dialogRef: MdDialogRef<AddCoachModelDialoueComponet>, private _sanitizer: DomSanitizer,
-        public snackBar: MdSnackBar, public SettingService: SettingService) {
-        let parentData = this.dialogRef._containerInstance.dialogConfig.data;
+    constructor(public dialogRef: MatDialogRef<AddCoachModelDialoueComponet>, private _sanitizer: DomSanitizer,
+        public snackBar: MatSnackBar, public SettingService: SettingService, @Inject(MAT_DIALOG_DATA) public incomingData?: any) {
+        let parentData = incomingData
         this.teamSeason = parentData.teamSeason;
         this.eventSeason = parentData.eventSeason;
         if (parentData.selectedLocation && Array.isArray(parentData.selectedLocation) && parentData.selectedLocation.length > 0) {
@@ -333,16 +333,16 @@ export class AddCoachModelDialoueComponet {
                 ]
             }
         }
-        if(this.teamSeason){
-            obj.filters.valueFilters.push( {
+        if (this.teamSeason) {
+            obj.filters.valueFilters.push({
                 "key": "currentSeason",
-                "value":this.teamSeason
+                "value": this.teamSeason
             })
         }
-        if(this.eventSeason){
-            obj.filters.valueFilters.push( {
+        if (this.eventSeason) {
+            obj.filters.valueFilters.push({
                 "key": "currentSeason",
-                "value":this.eventSeason    
+                "value": this.eventSeason
             })
         }
         if (this.addLocFilter) {
@@ -353,7 +353,7 @@ export class AddCoachModelDialoueComponet {
         }
         this.SettingService.getAtheletList(obj).subscribe(
             data => {
-                this.coachLists = data.result.data;
+                this.coachLists = data['result'].data;
                 this.showLoader = false;
                 if (this.selectedCoaches.length > 0) {
                     this.selectedCoaches.forEach(selAth => {

@@ -1,5 +1,5 @@
-import { NgModule, Component, ViewChild, Output, ElementRef, EventEmitter, Input } from '@angular/core';
-import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
+import { NgModule, Component, ViewChild, Output, ElementRef, EventEmitter, Input, Inject } from '@angular/core';
+import { MatDialog, MatDialogRef, MatDialogConfig, MAT_DIALOG_DATA } from '@angular/material';
 import * as _ from 'underscore';
 import * as moment from "moment";
 
@@ -10,9 +10,9 @@ import * as moment from "moment";
 
 export class EventCancelModel {
 
-    dialogRef: MdDialogRef<EventCancelModelDialoueComponet>;
+    dialogRef: MatDialogRef<EventCancelModelDialoueComponet>;
     lastCloseResult: string;
-    config: MdDialogConfig = {
+    config: MatDialogConfig = {
         disableClose: false,
         height: '600px',
         width: '900px',
@@ -33,7 +33,7 @@ export class EventCancelModel {
 
     }
 
-    constructor(public dialog: MdDialog) { }
+    constructor(public dialog: MatDialog) { }
 
     openExportModel() {
 
@@ -75,8 +75,8 @@ export class EventCancelModelDialoueComponet {
     selectedActiveDates = []
     selectedAll = false
 
-    constructor(public dialogRef: MdDialogRef<EventCancelModelDialoueComponet>) {
-        let parentData = this.dialogRef._containerInstance.dialogConfig.data;
+    constructor(public dialogRef: MatDialogRef<EventCancelModelDialoueComponet>, @Inject(MAT_DIALOG_DATA) public incomingData?: any) {
+        let parentData = incomingData
         //console.log('parentData', parentData);
         this.activeDates = parentData.activeDates
         this.cancelledActiveDates = parentData.cancelledActiveDates ? parentData.cancelledActiveDates : []

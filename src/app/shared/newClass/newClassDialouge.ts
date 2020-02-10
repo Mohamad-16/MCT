@@ -1,5 +1,5 @@
-import { NgModule, Component, EventEmitter, Output, Input } from '@angular/core';
-import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
+import { NgModule, Component, EventEmitter, Output, Input, Inject } from '@angular/core';
+import { MatDialog, MatDialogRef, MatDialogConfig, MAT_DIALOG_DATA } from '@angular/material';
 import * as _ from 'underscore';
 import { CalenderService } from '../../services/calenderService';
 import { SettingService } from '../../services/settingService';
@@ -12,9 +12,9 @@ import * as moment from 'moment';
 
 export class NewClassModel {
 
-    dialogRef: MdDialogRef<NewClassModelDialoueComponet>;
+    dialogRef: MatDialogRef<NewClassModelDialoueComponet>;
     lastCloseResult: string;
-    config: MdDialogConfig = {
+    config: MatDialogConfig = {
         disableClose: false,
         height: '600px',
         width: '900px',
@@ -35,7 +35,7 @@ export class NewClassModel {
 
     }
 
-    constructor(public dialog: MdDialog) { }
+    constructor(public dialog: MatDialog) { }
 
     openExportModel() {
         this.config.data = {
@@ -78,8 +78,8 @@ export class NewClassModelDialoueComponet {
         "value": localStorage.getItem("locationName")
     };
 
-    constructor(public dialogRef: MdDialogRef<NewClassModelDialoueComponet>, public CalenderService: CalenderService, private SettingService: SettingService) {
-        let parentData = this.dialogRef._containerInstance.dialogConfig.data;
+    constructor(public dialogRef: MatDialogRef<NewClassModelDialoueComponet>, public CalenderService: CalenderService, private SettingService: SettingService, @Inject(MAT_DIALOG_DATA) public incomingData?: any) {
+        let parentData = incomingData
         this.teamSeason = parentData.teamSeason;
         this.selectedClass = parentData.alreadySelectedClass ? parentData.alreadySelectedClass : []
         this.filter = parentData.filter ? parentData.filter : {
@@ -128,12 +128,12 @@ export class NewClassModelDialoueComponet {
         }
         this.SettingService.getCalenderSetting().subscribe(
             data => {
-                this.eventTypes = data.result
+                this.eventTypes = data['result']
             },
         )
         this.CalenderService.getCalenderList(this.filter).subscribe(
             data => {
-                this.eventListArray = data.result;
+                this.eventListArray = data['result'];
                 this.formUiData()
                 this.classLoader = false;
                 if (this.eventListArray.length == 0) {

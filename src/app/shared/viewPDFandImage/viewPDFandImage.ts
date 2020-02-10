@@ -1,5 +1,5 @@
-import { NgModule, Component, EventEmitter, Output, Input, ViewChild } from '@angular/core';
-import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
+import { NgModule, Component, EventEmitter, Output, Input, ViewChild, Inject } from '@angular/core';
+import { MatDialog, MatDialogRef, MatDialogConfig, MAT_DIALOG_DATA } from '@angular/material';
 import * as _ from 'underscore';
 import { CalenderService } from '../../services/calenderService';
 import { SettingService } from '../../services/settingService';
@@ -18,9 +18,9 @@ import * as moment from 'moment';
 
 export class ViewPDFandImageModel {
 
-    dialogRef: MdDialogRef<ViewPDFandImageDialogueComponent>;
+    dialogRef: MatDialogRef<ViewPDFandImageDialogueComponent>;
     lastCloseResult: string;
-    config: MdDialogConfig = {
+    config: MatDialogConfig = {
         disableClose: false,
         height: '90%',
         width: '80%',
@@ -38,7 +38,7 @@ export class ViewPDFandImageModel {
 
     }
 
-    constructor(public dialog: MdDialog) { }
+    constructor(public dialog: MatDialog) { }
 
     openExportModel() {
         this.config.data = {
@@ -61,8 +61,8 @@ export class ViewPDFandImageModel {
 export class ViewPDFandImageDialogueComponent {
 
     url: any
-    constructor(public dialogRef: MdDialogRef<ViewPDFandImageDialogueComponent>, public ErrorshowService: ErrorshowService, public CalenderService: CalenderService, private SettingService: SettingService) {
-        let parentData = this.dialogRef._containerInstance.dialogConfig.data;
+    constructor(public dialogRef: MatDialogRef<ViewPDFandImageDialogueComponent>, public ErrorshowService: ErrorshowService, public CalenderService: CalenderService, private SettingService: SettingService, @Inject(MAT_DIALOG_DATA) public incomingData?: any) {
+        let parentData = incomingData
         this.url = parentData.url
 
 

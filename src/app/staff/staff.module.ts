@@ -4,7 +4,7 @@ import { StaffComponent } from './staff';
 import { StaffRoutes } from './staff.routing';
 import {CoreModule} from 'app/core.module';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
-import { MdTabsModule , MdIconModule , MdTooltipModule, MdDialogModule,  MdCheckboxModule} from '@angular/material';
+import { MatTabsModule , MatIconModule , MatTooltipModule, MatDialogModule,  MatCheckboxModule} from '@angular/material';
 import { DatepickerModule } from 'angular2-material-datepicker';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -12,8 +12,8 @@ import { FormsModule } from '@angular/forms';
     imports: [
         RouterModule.forChild(StaffRoutes),
         CommonModule,
-       NgxDatatableModule , MdTabsModule ,MdIconModule , DatepickerModule, MdTooltipModule,
-        MdDialogModule, MdCheckboxModule, FormsModule , CoreModule
+       NgxDatatableModule , MatTabsModule ,MatIconModule , DatepickerModule, MatTooltipModule,
+        MatDialogModule, MatCheckboxModule, FormsModule , CoreModule
     ],
     declarations: [ StaffComponent],
     entryComponents: [StaffComponent]

@@ -1,8 +1,8 @@
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import {MdTabsModule ,  MdIconModule, MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule, MdMenuModule, MdTooltipModule
-, MdCheckboxModule} from '@angular/material';
+import {MatTabsModule ,  MatIconModule, MatCardModule, MatButtonModule, MatListModule, MatProgressBarModule, MatMenuModule, MatTooltipModule
+, MatCheckboxModule} from '@angular/material';
 import {CoreModule} from 'app/core.module';
 import { DatepickerModule } from 'angular2-material-datepicker';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
@@ -18,19 +18,19 @@ import { FilterPipe} from '../pipes/search-filter.pipe'
     imports: [
         CommonModule,
         RouterModule.forChild(SettingRoutes),
-        MdIconModule,
-        MdCardModule,
-        MdButtonModule,
-        MdListModule,
-        MdProgressBarModule,
-        MdMenuModule,
+        MatIconModule,
+        MatCardModule,
+        MatButtonModule,
+        MatListModule,
+        MatProgressBarModule,
+        MatMenuModule,
         NgxDatatableModule,
-        MdTabsModule,
+        MatTabsModule,
         CoreModule,
         FormsModule,
-        MdTooltipModule,
+        MatTooltipModule,
         DatepickerModule,
-        MdCheckboxModule,
+        MatCheckboxModule,
         QuillEditorModule
     ],
     declarations: [ SettingComponent,FilterPipe ]

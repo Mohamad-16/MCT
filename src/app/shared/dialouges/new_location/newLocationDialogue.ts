@@ -1,6 +1,6 @@
 import { NgModule, Component, ViewChild, Output, ElementRef, Input, EventEmitter } from '@angular/core';
 import { CoreModule } from "../../../core.module";
-import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
+import { MatDialog, MatDialogRef, MatDialogConfig } from '@angular/material';
 import * as _ from 'underscore';
 import { SettingService } from '../../../services/settingService';
 
@@ -13,9 +13,9 @@ import { SettingService } from '../../../services/settingService';
 
 export class NewlocationModel {
 
-    dialogRef: MdDialogRef<NewlocationComponent>;
+    dialogRef: MatDialogRef<NewlocationComponent>;
     lastCloseResult: string;
-    config: MdDialogConfig = {
+    config: MatDialogConfig = {
         disableClose: false,
         height: '500px',
         width: '700px',
@@ -36,7 +36,7 @@ export class NewlocationModel {
 
     }
 
-    constructor(public dialog: MdDialog) { }
+    constructor(public dialog: MatDialog) { }
 
     openExportModel() {
         this.dialogRef = this.dialog.open(NewlocationComponent, this.config);
@@ -78,7 +78,7 @@ export class NewlocationComponent {
         this.finalLocationChange.emit(val)
     }
 
-    constructor(public dialogRef: MdDialogRef<NewlocationComponent>, private SettingService: SettingService) { }
+    constructor(public dialogRef: MatDialogRef<NewlocationComponent>, private SettingService: SettingService) { }
 
     ngOnInit() {
         var dfltIds = this.locationListArr ? _.pluck(this.finalLocation, 'id') : _.pluck(this.deafultLocation, '_id');
@@ -86,7 +86,7 @@ export class NewlocationComponent {
         if (!this.locationListArr) {
             this.SettingService.getLocationList().subscribe(
                 data => {
-                    this.locationListArr = data.result;
+                    this.locationListArr = data['result'];
                     this.locationListArr.filter(list => {
                         if (dfltIds.indexOf(list.id) != -1) {
                             list['status'] = true;
@@ -101,7 +101,7 @@ export class NewlocationComponent {
             )
         }
         else {
-            this.locationListArr.filter(list => {                
+            this.locationListArr.filter(list => {
                 if (dfltIds.indexOf(list.id) != -1) {
                     list['status'] = true;
                 } else {

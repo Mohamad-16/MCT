@@ -11,7 +11,7 @@ import { trigger, state, style, transition, animate, keyframes } from '@angular/
 import { FileReaderEvent } from "../interface/fileReader.interface";
 import * as $ from "jquery";
 import * as moment from 'moment';
-import { MdSnackBar } from '@angular/material';
+import { MatSnackBar } from '@angular/material';
 import { SettingService } from '../services/settingService';
 import { ErrorshowService } from '../services/error_show.service';
 import { ToastsManager } from 'ng2-toastr';
@@ -104,7 +104,7 @@ export class SettingComponent {
         regStartDate: new Date(new Date().setMonth(new Date().getMonth() - 1)),
         formattedDate: moment(new Date()).format("YYYY/MM/DD")
     }
-    defaultEventType = ["Team","Class","Social Event","Competitions"]
+    defaultEventType = ["Team", "Class", "Social Event", "Competitions"]
     public editor;
     public editor_privacyPolicy = `<h3>I am Example content</h3>`;
     public editor_absenceP = `<h3>I am Example content</h3>`;
@@ -151,8 +151,8 @@ export class SettingComponent {
     tempSeasonobj: any;
     isDefaultEvent: boolean;
     // @ViewChild('myTable') table: any;
-    isFloor:boolean;
-    
+    isFloor: boolean;
+
     constructor(public toastr: ToastsManager,
         public ErrorshowService: ErrorshowService,
         private SettingService: SettingService,
@@ -160,7 +160,7 @@ export class SettingComponent {
         private router: Router,
         private cd: ChangeDetectorRef,
         private sharedDataService: SharedDataService,
-        public snackBar: MdSnackBar,
+        public snackBar: MatSnackBar,
         public locationService: LocationService,
         private fileServices: FileServices,
         private domSanitizer: DomSanitizer) {
@@ -1134,13 +1134,13 @@ export class SettingComponent {
         this.logAmplitudeEvent('ADMIN_SETTINGS_SUBCAT_DELETE')
         this.SettingService.updateCalenderSetting(reqObj).subscribe(
             data => {
-                if (data.statusCode == 200) {
+                if (data['statusCode'] == 200) {
                     row.subCategories.splice(indx, 1);
                     this.rows[event - 1] = row;
                     this.ErrorshowService.showRespMesg(data);
                     this.onChangeTab();
                 }
-                if (data.statusCode == 207) {
+                if (data['statusCode'] == 207) {
                     this.onChangeTab();
                     this.ErrorshowService.showRespMesg(data);
                 }
@@ -1594,16 +1594,16 @@ export class SettingComponent {
         else
             return false;
     }
-    
-    updateDocumentNotify(){
-        
-        if((this.tempDocObj) && (( !_.isEqual(this.tempDocObj.fileName, this.document_datas.fileName))||( !_.isEqual(this.tempDocObj.isStaffOnly, this.document_datas.isStaffOnly)))){
+
+    updateDocumentNotify() {
+
+        if ((this.tempDocObj) && ((!_.isEqual(this.tempDocObj.fileName, this.document_datas.fileName)) || (!_.isEqual(this.tempDocObj.isStaffOnly, this.document_datas.isStaffOnly)))) {
             return true;
         }
         else
             return false;
-        
-            
+
+
     }
 
     updateLinkNotify() {
@@ -1983,7 +1983,7 @@ export class SettingComponent {
                 this.SettingService.saveFile(file).subscribe(
                     data => {
                         console.log("")
-                        resolve(data.fileKey);
+                        resolve(data['fileKey']);
                         console.log("File uploaded");
                     }, err => {
                         reject(JSON.parse(err._body));
@@ -2029,12 +2029,12 @@ export class SettingComponent {
             this.rows[this.cIndex] = this.category_datas;
             // this.updateMainTable();
             let subClasses = [];
-           
+
             subClasses = this.category_datas.subCategories.map(category => {
                 category.name = category.name.trim()
                 return category
             })
-            
+
             let reqObj = {
                 "catId": this.category_datas.id,
                 "name": this.category_datas.name.trim(),
@@ -2298,9 +2298,9 @@ export class SettingComponent {
             if (!this.link_datas['yourLink'] || this.link_datas['yourLink'] == '' || _.isEmpty(this.link_datas['yourLink'].trim())) {
                 this.errorMap.put('yourLink', MESSAGES.msg['ERR27']);
             }
-            
+
             if (!regexp_url.test(this.link_datas.yourLink)) {
-                this.errorMap.put("yourLink" , MESSAGES.msg["ERR19"]);
+                this.errorMap.put("yourLink", MESSAGES.msg["ERR19"]);
             }
         } else if (this.selectedTabIndx == 1) {
             this.category_datas.name = this.category_datas.name.replace(regexp_empty, '');
@@ -2377,18 +2377,18 @@ export class SettingComponent {
             if (this.clubInfo.web.replace(regexp_empty, '') == '') {
                 this.errorMap.put("clubWebsite", MESSAGES.msg["clubWebsite"]);
             }
-            console.log("----------",this.clubInfo.web);
+            console.log("----------", this.clubInfo.web);
             var expression = /[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)?/gi;
-            
+
             var regex = new RegExp(expression);
-            console.log("-----------=",this.clubInfo.web.match(regex))
+            console.log("-----------=", this.clubInfo.web.match(regex))
             if ((this.clubInfo.web.match(regex))) {
-               
+
             }
-            else{
+            else {
                 console.log("err=============");
-                
-                this.errorMap.put("clubWebsite" , MESSAGES.msg["ERR19"]);
+
+                this.errorMap.put("clubWebsite", MESSAGES.msg["ERR19"]);
             }
             // if (!regexp_url.test(this.clubInfo.web)) {
 
@@ -2464,12 +2464,12 @@ export class SettingComponent {
             this.SettingService.UpdateClubInfo(reqObj).subscribe(
                 data => {
                     this.showLoader = false;
-                    if (data.statusCode == 200) {
+                    if (data['statusCode'] == 200) {
                         localStorage.setItem('clubName', this.clubInfo.clubName)
                         this.SettingService.refreshClubName();
                         this.ErrorshowService.showRespMesg(data);
                     }
-                    if (data.statusCode == 207) {
+                    if (data['statusCode'] == 207) {
                         this.onChangeTab();
                         this.ErrorshowService.showRespMesg(data);
                     }
@@ -2632,12 +2632,12 @@ export class SettingComponent {
         });
     };
 
-    checkDefaultEvent(data){    
+    checkDefaultEvent(data) {
         this.isDefaultEvent = this.defaultEventType.indexOf(data) > -1;
-        if(this.isDefaultEvent){
-            return true 
-        }           
-        else{
+        if (this.isDefaultEvent) {
+            return true
+        }
+        else {
             return false
         }
     }

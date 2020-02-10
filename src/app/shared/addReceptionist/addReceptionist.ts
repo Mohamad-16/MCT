@@ -1,5 +1,5 @@
 import { NgModule, Component, EventEmitter, Output, Input, ViewChild } from '@angular/core';
-import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
+import { MatDialog, MatDialogRef, MatDialogConfig } from '@angular/material';
 import * as _ from 'underscore';
 import { CalenderService } from '../../services/calenderService';
 import { SettingService } from '../../services/settingService';
@@ -18,9 +18,9 @@ import * as moment from 'moment';
 
 export class AddReceptionistModel {
 
-    dialogRef: MdDialogRef<AddReceptionistDialogueComponet>;
+    dialogRef: MatDialogRef<AddReceptionistDialogueComponet>;
     lastCloseResult: string;
-    config: MdDialogConfig = {
+    config: MatDialogConfig = {
         disableClose: false,
         height: '600px',
         width: '900px',
@@ -36,7 +36,7 @@ export class AddReceptionistModel {
 
     }
 
-    constructor(public dialog: MdDialog) { }
+    constructor(public dialog: MatDialog) { }
 
     openExportModel() {
         this.config.data = {
@@ -60,21 +60,21 @@ export class AddReceptionistDialogueComponet {
 
     receptionistDetail: any = {}
     dataOfBirth: any
-    today =new Date()
+    today = new Date()
     myOptions: INgxMyDpOptions = {
         dateFormat: 'dd/mm/yyyy',
         showTodayBtn: false,
-        maxYear:9999,
-        disableDateRanges: [{begin:{year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1},end:{year:9999,month:12,day:31}}],
+        maxYear: 9999,
+        disableDateRanges: [{ begin: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, end: { year: 9999, month: 12, day: 31 } }],
     };
-    uploadFileType: any = [ 'jpg', 'jpeg', 'png', 'tif', 'tiff',  'gif',  'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2'];
+    uploadFileType: any = ['jpg', 'jpeg', 'png', 'tif', 'tiff', 'gif', 'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2'];
     fileSizes: any = [20, 400];
     profilePicture: any
     profilePictureData: any
     profilePictureSet = false
     @ViewChild("CREATE") createReceptionistConfirmModel: ConfirmBackModel;
     listLoader = false
-    constructor(public dialogRef: MdDialogRef<AddReceptionistDialogueComponet>, public ErrorshowService: ErrorshowService, public CalenderService: CalenderService, private SettingService: SettingService) {
+    constructor(public dialogRef: MatDialogRef<AddReceptionistDialogueComponet>, public ErrorshowService: ErrorshowService, public CalenderService: CalenderService, private SettingService: SettingService) {
         this.dataOfBirth = { jsdate: new Date() };
         this.receptionistDetail.contacts = []
     }
@@ -115,7 +115,7 @@ export class AddReceptionistDialogueComponet {
 
         this.SettingService.createReceptionist(requestObject).subscribe(
             data => {
-                if (data.statusCode == 200 || data.statusCode == 201) {
+                if (data['statusCode'] == 200 || data['statusCode'] == 201) {
                     this.listLoader = false
                     this.showSuccessMessage("Receptionist created successfully")
                     this.closeModel()
@@ -213,7 +213,7 @@ export class AddReceptionistDialogueComponet {
             try {
                 this.CalenderService.saveFileUser(media).subscribe(
                     data => {
-                        resolve(data.fileKey);
+                        resolve(data['fileKey']);
                         //console.log("File uploaded");
                     }, err => {
                         reject(JSON.parse(err._body));

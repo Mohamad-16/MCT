@@ -2,8 +2,8 @@ import { NgModule, ModuleWithProviders } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import {
-    MdIconModule, MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule, MdMenuModule, MdSelectModule, MdDialogModule, MdChipsModule,
-    MdInputModule, MdRadioModule, MdTooltipModule, MdTabsModule, MdCheckboxModule, MdAutocompleteModule, MdSlideToggleModule
+    MatIconModule, MatCardModule, MatButtonModule, MatListModule, MatProgressBarModule, MatMenuModule, MatSelectModule, MatDialogModule, MatChipsModule,
+    MatInputModule, MatRadioModule, MatTooltipModule, MatTabsModule, MatCheckboxModule, MatAutocompleteModule, MatSlideToggleModule, MatDatepickerModule
 } from '@angular/material';
 import { FlexLayoutModule } from '@angular/flex-layout';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -60,26 +60,27 @@ import { NgxMyDatePickerModule } from 'ngx-mydatepicker';
 @NgModule({
     imports: [
         CommonModule,
-        MdIconModule,
-        MdCardModule,
-        MdButtonModule,
-        MdListModule,
-        MdProgressBarModule,
-        MdMenuModule,
+        MatIconModule,
+        MatCardModule,
+        MatButtonModule,
+        MatListModule,
+        MatProgressBarModule,
+        MatMenuModule,
         FlexLayoutModule,
-        MdSelectModule,
+        MatSelectModule,
         FormsModule,
         DatepickerModule,
-        MdDialogModule,
-        MdChipsModule,
-        MdInputModule, MdDialogModule, MdRadioModule, MdTabsModule, MdAutocompleteModule,
-        MdTooltipModule,
+        MatDialogModule,
+        MatChipsModule,
+        MatInputModule, MatDialogModule, MatRadioModule, MatTabsModule, MatAutocompleteModule,
+        MatTooltipModule,
         FormsModule, ReactiveFormsModule,
-        MdCheckboxModule,
+        MatCheckboxModule,
         Ng2AutoCompleteModule,
         NgxDatatableModule,
-        MdSlideToggleModule,
-        NgxMyDatePickerModule.forRoot()
+        MatSlideToggleModule,
+        NgxMyDatePickerModule.forRoot(),
+        MatDatepickerModule
     ],
     exports: [ExportFile, JazzDialogComponent, ExportinjuryComp, ExportFileInjury, ConfirmDeleteModel, ConfirmDeleteComponent, ConfirmBackModel, ConfirmBackComponent,
         GenerateDialoueComponet, GenerateModel, NewFamilyModel, NewFamilyModelDialoueComponet, NewTeamModel, NewTeamModelDialoueComponet, EventCancelModel, EventCancelModelDialoueComponet,

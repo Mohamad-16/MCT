@@ -4,7 +4,7 @@ import { MapService } from '../services/errMapServices/errMapService';
 import { MESSAGES } from "../services/messages/messages.services";
 import { SharedDataService } from "../services/sharedDataService";
 
-import { MdSnackBar } from '@angular/material';
+import { MatSnackBar } from '@angular/material';
 import { JazzDialogComponent } from "../shared/export/exportDialogue";
 import { TeamService } from '../services/team.service';
 import { SettingService } from '../services/settingService';
@@ -57,11 +57,11 @@ export class TeamComponent {
         "key": "location._id",
         "value": localStorage.getItem("locationName")
     };
-   
+
     @ViewChild('searchText') searchText: ElementRef;
     @ViewChild('myTable') myTable;
     selectedTeams1: any;
-    constructor(private SettingService: SettingService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private TeamService: TeamService, private router: Router, private route: ActivatedRoute, private sharedDataService: SharedDataService, public snackBar: MdSnackBar) {
+    constructor(private SettingService: SettingService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private TeamService: TeamService, private router: Router, private route: ActivatedRoute, private sharedDataService: SharedDataService, public snackBar: MatSnackBar) {
         //this.fetch((data) => { this.rows = data; });
         this.page.pageNumber = 0;
         this.page.size = 10;
@@ -97,13 +97,13 @@ export class TeamComponent {
         $('.Teams_state').addClass('open'); // add active class
         this.filterQuery = {
             "sort": [
-                "+name" 
+                "+name"
             ],
             "filters": {
                 "type": "VALUE",
                 "valueFilters": []
             },
-            "seachKey":""
+            "seachKey": ""
         };
 
         if (this.addLocFilter) {
@@ -140,7 +140,7 @@ export class TeamComponent {
                 label: 'Number of Athletes',
                 key: 'athleteCount',
                 width: 100,
-                dynamicClass:'text-center'
+                dynamicClass: 'text-center'
             },
             {
                 label: 'Season Date',
@@ -243,8 +243,8 @@ export class TeamComponent {
         this.TeamService.getTeamList(filters).subscribe(
             data => {
                 this.loading = false;
-                if (data.result.data && data.result.data.length > 0) {
-                    this.totalCount = data.result.data.length;
+                if (data['result'].data && data['result'].data.length > 0) {
+                    this.totalCount = data['result'].data.length;
 
                     if (this.totalCount >= this.currentRowLimit) {
                         this.rowsNumber = this.currentRowLimit;
@@ -253,16 +253,16 @@ export class TeamComponent {
                         this.rowsNumber = this.totalCount;
                     }
 
-                    if (data.result.pageInfo[0].page == 0) {
+                    if (data['result'].pageInfo[0].page == 0) {
                         var i = 1;
                     } else {
-                        var i = data.result.pageInfo[0].page * this.currentRowLimit;
+                        var i = data['result'].pageInfo[0].page * this.currentRowLimit;
                         i = i + 1;
                     }
 
                     this.rows = [];
-                    for (let obj of data.result.data) {
-                        let teamSeason = this.seasonData.filter((season)  => {
+                    for (let obj of data['result'].data) {
+                        let teamSeason = this.seasonData.filter((season) => {
                             return season._id === obj.season
                         })[0]
                         obj['startDate'] = teamSeason.startDate
@@ -279,7 +279,7 @@ export class TeamComponent {
                         this.myTable.onFooterPage({ page: 1 })
                     }, 2000);
                 }
-                else if (isEmpty(data.result.data)) {
+                else if (isEmpty(data['result'].data)) {
                     this.rows = [];
                     console.log("dfd");
 

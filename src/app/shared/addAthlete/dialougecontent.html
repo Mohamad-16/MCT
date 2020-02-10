@@ -35,16 +35,16 @@
                     <div class="form-group customAutoComplete">
                         <label>Athlete Name</label>
                         <i class="fa fa-caret-down pos-absolute top-30px rit-30px pointerNone" aria-hidden="true"></i>
-                        <md-input-container>
-                            <input type="text" mdInput [formControl]="myControl" [(ngModel)]="test"
-                                [mdAutocomplete]="auto" class="form-control" id="athletInput">
-                        </md-input-container>
-                        <md-autocomplete #auto="mdAutocomplete" [displayWith]="displayFn">
-                            <md-option *ngFor="let option of filteredOptions | async" [value]="option"
+                        <mat-input-container>
+                            <input type="text" matInput [formControl]="myControl" [(ngModel)]="test"
+                                [matAutocomplete]="auto" class="form-control" id="athletInput">
+                        </mat-input-container>
+                        <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn">
+                            <mat-option *ngFor="let option of filteredOptions | async" [value]="option"
                                 (onSelectionChange)="onSelectAutocomplete(option)">
                                 {{ option.firstName + ' ' + option.lastName }}
-                            </md-option>
-                        </md-autocomplete>
+                            </mat-option>
+                        </mat-autocomplete>
                     </div>
                 </div>
                 <div class="col-md-6" *ngIf="athleteLists.length >0">
@@ -69,7 +69,7 @@
 
                         <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
                             *ngIf="list?.key != 'deleteAction'">
-                            <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
+                            <div matTooltip="{{row[list.key]}}" [matTooltipPosition]="'above'">
                                 <span *ngIf="list.key != 'id' && list.key != 'firstName'">{{row[list.key]}}</span>
                                 <span *ngIf="list.key == 'id'" class="link-click"
                                     (click)="viewDetail(row)">{{row[list.key]}}</span>

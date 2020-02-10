@@ -11,6 +11,7 @@ import { FileReaderEvent } from "../interface/fileReader.interface";
 import { SettingService } from '../services/settingService';
 import { TermsAndConditionsModel } from '../shared/termAndConditions/termsAndConditions';
 import { MessagingService } from 'app/services/message.service';
+import { HttpEventType, HttpResponse } from '@angular/common/http';
 @Component({
   selector: 'create-new-tenant',
   templateUrl: './createTenant.component.html',
@@ -23,7 +24,7 @@ export class CreateTenantComponent implements OnInit {
   errorMap: any;
   showLoader = false;
   typePassword = '';
-  fileType_logo: any = [ 'jpg', 'jpeg', 'png', 'tif', 'tiff',  'gif',  'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2'];
+  fileType_logo: any = ['jpg', 'jpeg', 'png', 'tif', 'tiff', 'gif', 'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2'];
   clubLogo: any;
   clubEvent: any;
   isTenentCreated: boolean = false;
@@ -38,7 +39,7 @@ export class CreateTenantComponent implements OnInit {
   mobileNumberMask = ['+', 6, 1, 4, ' ', /\d/, /\d/, /\d/, /\d/, ' ', /\d/, /\d/, /\d/, /\d/]
   phoneNumberMask = ['+', 6, 1, /(2|4|3|7|8)/, ' ', /\d/, /\d/, /\d/, /\d/, ' ', /\d/, /\d/, /\d/, /\d/]
   progressText: string;
-  constructor(private messagingService : MessagingService,private SettingService: SettingService, public ErrorshowService: ErrorshowService, public toastr: ToastsManager, vcr: ViewContainerRef, private fb: FormBuilder, private router: Router, private route: ActivatedRoute, public loginService: loginService) {
+  constructor(private messagingService: MessagingService, private SettingService: SettingService, public ErrorshowService: ErrorshowService, public toastr: ToastsManager, vcr: ViewContainerRef, private fb: FormBuilder, private router: Router, private route: ActivatedRoute, public loginService: loginService) {
     this.errorMap = new MapService();
     this.toastr.setRootViewContainerRef(vcr);
     this.route.params.subscribe(params => { this.typePassword = params['type']; });
@@ -92,44 +93,52 @@ export class CreateTenantComponent implements OnInit {
   createNewTenant() {
     if (this.validateLogout(0)) {
       this.showLoader = true
-      let progressSubsription = this.SettingService.subscribeForProgress().subscribe((progress) => {
-        this.progressText = "Uploading logo image - " + progress + "%"
-      })
+      // let progressSubsription = this.SettingService.subscribeForProgress().subscribe((progress) => {
+      //   this.progressText = "Uploading logo image - " + progress + "%"
+      // })
       this.SettingService.saveFilebasic(this.clubEvent).subscribe(
         data => {
-          if (data.statusCode == '200') {
-            progressSubsription.unsubscribe();
-            this.progressText = "Signing up with My Cheer Tribe..."
-            this.createTenant['clubLogoS3Id'] = data.fileKey;
-            delete this.createTenant.pword;
-            delete this.createTenant.Cpword;
-            this.loginService.createTenant(this.createTenant).subscribe(
-              data => {
-                if (data.statusCode == '200' || data.statusCode == '201') {
 
-                  localStorage.clear();
-                  this.messagingService.getPermission()
-                  data['statusMessage'] = "Thank you for signing your club up to My Cheer Tribe. Your account will be approved within 48 hours. Once it has been approved, you will receive an email to let you know your account is ready to go, so keep an eye out!"
-                  this.ErrorshowService.showRespMesg(data);
-                  this.isTenentCreated = true;
-                  this.adminContact = this.createTenant.adminContact;
+          if (data.type === HttpEventType.UploadProgress) {
+            const percentDone = Math.round(100 * data.loaded / data.total)
+            this.progressText = "Uploading logo image - " + percentDone + "%"
+          }
+          else if (data instanceof HttpResponse) {
+            if (data['statusCode'] == '200') {
+              // progressSubsription.unsubscribe();
+              this.progressText = "Signing up with My Cheer Tribe..."
+              this.createTenant['clubLogoS3Id'] = data['fileKey'];
+              delete this.createTenant.pword;
+              delete this.createTenant.Cpword;
+              this.loginService.createTenant(this.createTenant).subscribe(
+                data => {
+                  if (data['statusCode'] == '200' || data['statusCode'] == '201') {
+
+                    localStorage.clear();
+                    this.messagingService.getPermission()
+                    data['statusMessage'] = "Thank you for signing your club up to My Cheer Tribe. Your account will be approved within 48 hours. Once it has been approved, you will receive an email to let you know your account is ready to go, so keep an eye out!"
+                    this.ErrorshowService.showRespMesg(data);
+                    this.isTenentCreated = true;
+                    this.adminContact = this.createTenant.adminContact;
+                    this.showLoader = false
+                    this.progressText = ''
+                    //this.router.navigate(['/home']);
+                  }
+                },
+                err => {
+                  this.ErrorshowService.showRespMesg(JSON.parse(err._body));
                   this.showLoader = false
                   this.progressText = ''
-                  //this.router.navigate(['/home']);
-                }
-              },
-              err => {
-                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
-                this.showLoader = false
-                this.progressText = ''
-              },
-            );
+                },
+              );
+            }
+            else {
+              this.showLoader = false
+              this.progressText = ''
+              this.ErrorshowService.showRespMesg(data);
+            }
           }
-          else {
-            this.showLoader = false
-            this.progressText = ''
-            this.ErrorshowService.showRespMesg(data);
-          }
+
         }, err => {
           this.showLoader = false
           this.progressText = ''

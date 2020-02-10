@@ -12,25 +12,25 @@
             <div class="row height498px over-y custom_scrol">
                 <span class="col-md-12 dialouge-title font-16 ptb15 text-center" *ngIf="isSelectedDateCancelable">
                     This date ({{getFormattedDate(eventDate)}})
-                    <md-slide-toggle ngDefaultControl [(ngModel)]="cancelSelection"
-                        [disabled]="!isSelectedDateCancelable"></md-slide-toggle>
+                    <mat-slide-toggle ngDefaultControl [(ngModel)]="cancelSelection"
+                        [disabled]="!isSelectedDateCancelable"></mat-slide-toggle>
                     This and Future dates
                 </span>
                 <div *ngIf="cancelSelection">
                     <div class="col-md-12 ptb5 plr5 text-center">
 
-                        <md-checkbox mdRipple="false" [(ngModel)]="selectedAll" [disableRipple]="true"
+                        <mat-checkbox matRipple="false" [(ngModel)]="selectedAll" [disableRipple]="true"
                             (change)="selectAll()">
                             Select All
-                        </md-checkbox>
+                        </mat-checkbox>
 
                     </div>
                     <div class="col-md-4 ptb5 plr5" *ngFor="let list of activeDatesArray">
                         <div class="mlr10 mtb10 eventBorder pad15">
-                            <md-checkbox mdRipple="false" [(ngModel)]="list.status" [disableRipple]="true"
+                            <mat-checkbox matRipple="false" [(ngModel)]="list.status" [disableRipple]="true"
                                 (change)="validateSelectAll()" [disabled]="list.alreadyCancelled">
                                 {{getFormattedDate(list.activeDate)}}
-                            </md-checkbox>
+                            </mat-checkbox>
                         </div>
                     </div>
                 </div>
