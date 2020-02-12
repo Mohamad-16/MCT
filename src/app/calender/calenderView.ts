@@ -78,40 +78,40 @@ export class CalenderView {
             this.calenderFilterView = this.param;
             if (this.param == 'live') {
                 reqObj =
-                {
-                    "filters": {
-                        "type": "VALUE",
-                        "valueFilters": [
-                            {
-                                "key": "publishFlag",
-                                "value": true
-                            }
-                            // ,
-                            // {
-                            //     "key": "isActive",
-                            //     "value": true
-                            // }
-                        ]
-                    }
-                };
+                    {
+                        "filters": {
+                            "type": "VALUE",
+                            "valueFilters": [
+                                {
+                                    "key": "publishFlag",
+                                    "value": true
+                                }
+                                // ,
+                                // {
+                                //     "key": "isActive",
+                                //     "value": true
+                                // }
+                            ]
+                        }
+                    };
             } else {
                 reqObj =
-                {
-                    "filters": {
-                        "type": "VALUE",
-                        "valueFilters": [
-                            {
-                                "key": "publishFlag",
-                                "value": false
-                            }
-                            // ,
-                            // {
-                            //     "key": "isActive",
-                            //     "value": true
-                            // }
-                        ]
-                    }
-                };
+                    {
+                        "filters": {
+                            "type": "VALUE",
+                            "valueFilters": [
+                                {
+                                    "key": "publishFlag",
+                                    "value": false
+                                }
+                                // ,
+                                // {
+                                //     "key": "isActive",
+                                //     "value": true
+                                // }
+                            ]
+                        }
+                    };
             }
             if (localStorage.getItem('changeFilter')) {
                 let filter = localStorage.getItem('changeFilter')

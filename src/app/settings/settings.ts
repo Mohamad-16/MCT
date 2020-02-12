@@ -2232,7 +2232,7 @@ export class SettingComponent {
 
             var floorHasError = false
             this.location_datas.floors = this.location_datas.floors.map((floor) => {
-                if (floor.name.length < 3) {
+                if (floor.name.length < 3 || floor.name.trim() == "") {
                     floor['error'] = 'Floor name should be minimum 3 letter';
                     floorHasError = true
                 } else if (floor.name.length > 20) {

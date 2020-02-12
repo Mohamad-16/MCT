@@ -26,7 +26,6 @@ import { ConfirmBackModel } from 'app/shared/dialouges/newEventConfirmBack/confi
 import { _switch } from 'rxjs/operator/switch';
 import { DISABLED } from '@angular/forms/src/model';
 
-
 @Component({
     selector: 'atheleteDetail',
     templateUrl: './athleteDetail.html',
@@ -44,6 +43,7 @@ export class AthleteDetailComponent {
     filterQuery: any;
     metaJsonfile: any;
     metaColumnList: any;
+    historyColumns: any;
     dte_dob: any;
     count = 0;
     rows = [];
@@ -62,8 +62,8 @@ export class AthleteDetailComponent {
             value: 'inactive'
         }
     ];
-    tabListArr: any = ['Family Unit', 'Teams', 'Classes', 'Attendance', 'Upcoming Events', 'Absence Requests', 'Injury Report', 'Casual Classes'];
-    tabsDisabledForPendingAthlete: any = ['Family Unit', 'Attendance', 'Absence Requests', 'Injury Report', 'Casual Classes'];
+    tabListArr: any = ['Family Unit', 'Teams', 'Classes', 'Attendance', 'Upcoming Events', 'Absence Requests', 'Injury Report', 'Casual Classes','History'];
+    tabsDisabledForPendingAthlete: any = ['Family Unit', 'Attendance', 'Absence Requests', 'Injury Report', 'Casual Classes','History'];
     athleteDetail: any;
     scopeChangeRequestDetail: any
 
@@ -77,6 +77,14 @@ export class AthleteDetailComponent {
     alreadySelectedClass: any = [];
     selectedFilter: any = "false";
     selectedFilter2: any = "false";
+   
+    historyTypes = {
+        membershipHistory : "membershipHistory",
+        teamHistory : "teamHistory",
+        eventHistory : "eventHistory"
+    }
+    selectedHistoryType : String = this.historyTypes.membershipHistory
+
     @ViewChild('myTable') table: any;
     listLoader: boolean = false;
     tabsDisabled: boolean = false;
@@ -146,6 +154,8 @@ export class AthleteDetailComponent {
         _lighboxConfig.fadeDuration = 0.5;
         _lighboxConfig.resizeDuration = 0.2
 
+        
+
     }
 
     ngOnInit() {
@@ -164,6 +174,57 @@ export class AthleteDetailComponent {
         ];
 
         this.athleteDetail = {};
+
+        this.historyColumns = {
+            teamHistory: [
+                {
+                    label: '#',
+                    key: 'setindex',
+                    width: 10,
+                    dynamicClass: 'width60px'
+                },
+                {
+                    label: 'Team name',
+                    key: 'name'
+                },
+                {
+                    label: 'Date Joined',
+                    key: 'date'
+                }
+            ] ,
+            eventHistory: [
+                {
+                    label: '#',
+                    key: 'setindex',
+                    width: 10,
+                    dynamicClass: 'width60px'
+                },
+                {
+                    label: 'Event name',
+                    key: 'name'
+                },
+                {
+                    label: 'Date Range',
+                    key: 'date'
+                }
+            ] ,
+            membershipHistory: [
+                {
+                    label: '#',
+                    key: 'setindex',
+                    width: 10,
+                    dynamicClass: 'width60px'
+                },
+                {
+                    label: 'Action',
+                    key: 'action'
+                },
+                {
+                    label: 'Date',
+                    key: 'date'
+                }
+            ]
+        }
         this.metaColumnList = [
             {
                 mycolumn: [
@@ -460,6 +521,9 @@ export class AthleteDetailComponent {
                         key: 'action'
                     }
                 ]
+            },
+            {
+                mycolumn :this.historyColumns.membershipHistory
             }
         ];
         this.route.params.subscribe(params =>
@@ -2439,6 +2503,14 @@ export class AthleteDetailComponent {
             offset: 0
         };
         this.getMoreRecords(init);
+    }
+
+    onHistoryTypeSelect(e) {
+        console.log(e)
+        console.log(this.columnList)
+        this.columnList = this.historyColumns[e]
+        console.log(e)
+        console.log(this.columnList)
     }
 
     viewInjuryReport(report) {
