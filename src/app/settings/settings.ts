@@ -104,7 +104,7 @@ export class SettingComponent {
         regStartDate: new Date(new Date().setMonth(new Date().getMonth() - 1)),
         formattedDate: moment(new Date()).format("YYYY/MM/DD")
     }
-    defaultEventType = ["Team","Class","Social Event","Competitions"]
+    defaultEventType = ["Team", "Class", "Social Event", "Competitions"]
     public editor;
     public editor_privacyPolicy = `<h3>I am Example content</h3>`;
     public editor_absenceP = `<h3>I am Example content</h3>`;
@@ -151,8 +151,8 @@ export class SettingComponent {
     tempSeasonobj: any;
     isDefaultEvent: boolean;
     // @ViewChild('myTable') table: any;
-    isFloor:boolean;
-    
+    isFloor: boolean;
+
     constructor(public toastr: ToastsManager,
         public ErrorshowService: ErrorshowService,
         private SettingService: SettingService,
@@ -1082,10 +1082,14 @@ export class SettingComponent {
         this.uploadingDoc = true;
 
         if (this.selectedTabIndx == 0 || this.selectedTabIndx == 8) {
-            this.SettingService.deleteLocation(url).subscribe(
+            this.SettingService.delete(url).subscribe(
                 data => {
                     this.ErrorshowService.showRespMesg(data);
                     this.uploadingDoc = false;
+                    if (this.currentPage > 0) {
+                        this.currentPage = (this.rows.length % 10 == 1) ? this.currentPage - 1 : this.currentPage
+                    }
+
                     this.onChangeTab()
                 },
                 err => {
@@ -1594,16 +1598,16 @@ export class SettingComponent {
         else
             return false;
     }
-    
-    updateDocumentNotify(){
-        
-        if((this.tempDocObj) && (( !_.isEqual(this.tempDocObj.fileName, this.document_datas.fileName))||( !_.isEqual(this.tempDocObj.isStaffOnly, this.document_datas.isStaffOnly)))){
+
+    updateDocumentNotify() {
+
+        if ((this.tempDocObj) && ((!_.isEqual(this.tempDocObj.fileName, this.document_datas.fileName)) || (!_.isEqual(this.tempDocObj.isStaffOnly, this.document_datas.isStaffOnly)))) {
             return true;
         }
         else
             return false;
-        
-            
+
+
     }
 
     updateLinkNotify() {
@@ -2029,12 +2033,12 @@ export class SettingComponent {
             this.rows[this.cIndex] = this.category_datas;
             // this.updateMainTable();
             let subClasses = [];
-           
+
             subClasses = this.category_datas.subCategories.map(category => {
                 category.name = category.name.trim()
                 return category
             })
-            
+
             let reqObj = {
                 "catId": this.category_datas.id,
                 "name": this.category_datas.name.trim(),
@@ -2228,7 +2232,7 @@ export class SettingComponent {
 
             var floorHasError = false
             this.location_datas.floors = this.location_datas.floors.map((floor) => {
-                if (floor.name.length < 3) {
+                if (floor.name.length < 3 || floor.name.trim() == "") {
                     floor['error'] = 'Floor name should be minimum 3 letter';
                     floorHasError = true
                 } else if (floor.name.length > 20) {
@@ -2289,18 +2293,18 @@ export class SettingComponent {
         }
         else if (this.selectedTabIndx == 4) {
             console.log('errr...');
-            var UrlExp = /((([A-Za-z]{3,9}:(?:\/\/)?)(?:[-;:&=\+\$,\w]+@)?[A-Za-z0-9.-]+|(?:www.|[-;:&=\+\$,\w]+@)[A-Za-z0-9.-]+)((?:\/[\+~%\/.\w-_]*)?\??(?:[-\+=&;%@.\w_]*)#?(?:[\w]*))?)/
-            let regexp_url = new RegExp(UrlExp);
-            // let regexp_url = new RegExp(REGEX.url);
+            // var UrlExp = /((([A-Za-z]{3,9}:(?:\/\/)?)(?:[-;:&=\+\$,\w]+@)?[A-Za-z0-9.-]+|(?:www.|[-;:&=\+\$,\w]+@)[A-Za-z0-9.-]+)((?:\/[\+~%\/.\w-_]*)?\??(?:[-\+=&;%@.\w_]*)#?(?:[\w]*))?)/
+            // let regexp_url = new RegExp(UrlExp);
+            let regexp_url = new RegExp(REGEX.url);
             if (!this.link_datas['title'] || this.link_datas['title'] == '' || _.isEmpty(this.link_datas['title'].trim())) {
                 this.errorMap.put('linkTitle', MESSAGES.msg['ERR26']);
             }
             if (!this.link_datas['yourLink'] || this.link_datas['yourLink'] == '' || _.isEmpty(this.link_datas['yourLink'].trim())) {
                 this.errorMap.put('yourLink', MESSAGES.msg['ERR27']);
             }
-            
+
             if (!regexp_url.test(this.link_datas.yourLink)) {
-                this.errorMap.put("yourLink" , MESSAGES.msg["ERR19"]);
+                this.errorMap.put("yourLink", MESSAGES.msg["ERR19"]);
             }
         } else if (this.selectedTabIndx == 1) {
             this.category_datas.name = this.category_datas.name.replace(regexp_empty, '');
@@ -2359,6 +2363,7 @@ export class SettingComponent {
         else if (this.selectedTabIndx == 2) {
             let phoneNumberRegex = new RegExp(REGEX.contactRegex);
             let regexp_url = new RegExp(REGEX.url);
+            let regExpUrl = new RegExp(REGEX.websiteValidator);
             if (this.clubInfo.clubName.replace(regexp_empty, '') == '') {
                 this.errorMap.put("clubName", MESSAGES.msg["clubName"]);
             }
@@ -2377,18 +2382,22 @@ export class SettingComponent {
             if (this.clubInfo.web.replace(regexp_empty, '') == '') {
                 this.errorMap.put("clubWebsite", MESSAGES.msg["clubWebsite"]);
             }
-            console.log("----------",this.clubInfo.web);
-            var expression = /[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)?/gi;
-            
-            var regex = new RegExp(expression);
-            console.log("-----------=",this.clubInfo.web.match(regex))
-            if ((this.clubInfo.web.match(regex))) {
-               
+            else if (!regExpUrl.test(this.clubInfo.web)) {
+                this.errorMap.put("clubWebsite", 'Please enter valid URL');
             }
-            else{
+
+            console.log("----------", this.clubInfo.web);
+            var expression = /[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)?/gi;
+
+            var regex = new RegExp(expression);
+            console.log("-----------=", this.clubInfo.web.match(regex))
+            if ((this.clubInfo.web.match(regex))) {
+
+            }
+            else {
                 console.log("err=============");
-                
-                this.errorMap.put("clubWebsite" , MESSAGES.msg["ERR19"]);
+
+                this.errorMap.put("clubWebsite", MESSAGES.msg["ERR19"]);
             }
             // if (!regexp_url.test(this.clubInfo.web)) {
 
@@ -2632,12 +2641,12 @@ export class SettingComponent {
         });
     };
 
-    checkDefaultEvent(data){    
+    checkDefaultEvent(data) {
         this.isDefaultEvent = this.defaultEventType.indexOf(data) > -1;
-        if(this.isDefaultEvent){
-            return true 
-        }           
-        else{
+        if (this.isDefaultEvent) {
+            return true
+        }
+        else {
             return false
         }
     }
