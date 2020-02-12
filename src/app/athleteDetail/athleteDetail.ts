@@ -20,7 +20,7 @@ import { CalenderService } from '../services/calenderService';
 import * as _ from 'underscore';
 import * as moment from 'moment';
 import { loginService } from '../services/login.service';
-import { INgxMyDpOptions } from 'ngx-mydatepicker';
+// import { INgxMyDpOptions } from 'ngx-mydatepicker';
 import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'angular2-lightbox';
 import { ConfirmBackModel } from 'app/shared/dialouges/newEventConfirmBack/confirmBackDialogue';
 import { _switch } from 'rxjs/operator/switch';
@@ -2523,13 +2523,13 @@ export class AthleteDetailComponent {
         this.router.navigate([url]);
     }
     today = new Date();
-    myOptions: INgxMyDpOptions = {
-        // other options...
-        dateFormat: 'dd/mm/yyyy',
-        showTodayBtn: false,
-        maxYear: 9999,
-        disableDateRanges: [{ begin: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, end: { year: 9999, month: 12, day: 31 } }],
-    };
+    // myOptions: INgxMyDpOptions = {
+    //     // other options...
+    //     dateFormat: 'dd/mm/yyyy',
+    //     showTodayBtn: false,
+    //     maxYear: 9999,
+    //     disableDateRanges: [{ begin: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, end: { year: 9999, month: 12, day: 31 } }],
+    // };
     onKeyUp(event: any) {
         event.target.value = event.target.value.replace(/[^a-zA-Z]/g, '');
         this.values = event.target.value;

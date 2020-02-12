@@ -10,14 +10,14 @@ import {
 } from '@angular/material';
 import { CommonModule } from '@angular/common';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
-import { DatepickerModule } from 'angular2-material-datepicker';
+// import { DatepickerModule } from 'angular2-material-datepicker';
 import { CoreModule } from "../core.module";
 import { LightboxModule } from 'angular2-lightbox';
 @NgModule({
     imports: [
         RouterModule.forChild(AllergyReportRouting),
         FormsModule,
-        , CommonModule, NgxDatatableModule, DatepickerModule, CoreModule, LightboxModule, MatInputModule, MatIconModule, MatCardModule, MatButtonModule, MatListModule, MatProgressBarModule, MatMenuModule
+        , CommonModule, NgxDatatableModule, /*DatepickerModule*/, CoreModule, LightboxModule, MatInputModule, MatIconModule, MatCardModule, MatButtonModule, MatListModule, MatProgressBarModule, MatMenuModule
         , MatSelectModule, MatTabsModule, MatDialogModule, MatRadioModule, MatTooltipModule, MatCheckboxModule, MatSnackBarModule
     ],
     declarations: [AllergyReport],

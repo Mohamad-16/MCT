@@ -7,7 +7,7 @@ import {
 } from '@angular/material';
 import { FlexLayoutModule } from '@angular/flex-layout';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { DatepickerModule } from 'angular2-material-datepicker';
+// import { DatepickerModule } from 'angular2-material-datepicker';
 import { Ng2AutoCompleteModule } from 'ng2-auto-complete';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { Autosize } from 'angular2-autosize';
@@ -52,7 +52,7 @@ import { ChatApp } from "./shared/chatApp/chatApp";
 import { TimeFormatterPipe } from "./pipes/dateFormette.pipe";
 import { TimeAgoPipe } from "./pipes/timeAgo";
 import { SubstringPipe } from "./pipes/substring.pipe";
-import { NgxMyDatePickerModule } from 'ngx-mydatepicker';
+// import { NgxMyDatePickerModule } from 'ngx-mydatepicker';
 
 
 
@@ -69,7 +69,7 @@ import { NgxMyDatePickerModule } from 'ngx-mydatepicker';
         FlexLayoutModule,
         MatSelectModule,
         FormsModule,
-        DatepickerModule,
+        // DatepickerModule,
         MatDialogModule,
         MatChipsModule,
         MatInputModule, MatDialogModule, MatRadioModule, MatTabsModule, MatAutocompleteModule,
@@ -79,7 +79,7 @@ import { NgxMyDatePickerModule } from 'ngx-mydatepicker';
         Ng2AutoCompleteModule,
         NgxDatatableModule,
         MatSlideToggleModule,
-        NgxMyDatePickerModule.forRoot(),
+        // NgxMyDatePickerModule.forRoot(),
         MatDatepickerModule
     ],
     exports: [ExportFile, JazzDialogComponent, ExportinjuryComp, ExportFileInjury, ConfirmDeleteModel, ConfirmDeleteComponent, ConfirmBackModel, ConfirmBackComponent,
