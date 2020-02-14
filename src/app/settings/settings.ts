@@ -1583,16 +1583,18 @@ export class SettingComponent {
     updateClubInfoNotify() {
 
 
-        console.log("------", this.tempClubInfoObj, this.clubInfo);
+        // console.log("------", this.tempClubInfoObj, this.clubInfo);
 
-        console.log("aaa--((this.tempClubInfoObj.ABN != this.clubInfo.abn) ||(this.tempClubInfoObj.clubAddress != this.clubInfo.address)||(this.tempClubInfoObj.clubName != this.clubInfo.clubName)||(this.tempClubInfoObj.clubContact != this.clubInfo.contact)||(this.tempClubInfoObj.imageId != this.clubInfo.imageId)||(this.tempClubInfoObj.webSite != this.clubInfo.web))")
         if ((this.tempClubInfoObj) &&
             ((!_.isEqual(this.tempClubInfoObj.ABN, this.clubInfo.abn)) ||
                 (!_.isEqual(this.tempClubInfoObj.clubAddress, this.clubInfo.address)) ||
                 (!_.isEqual(this.tempClubInfoObj.clubName, this.clubInfo.clubName)) ||
                 (!_.isEqual(this.tempClubInfoObj.clubContact, this.clubInfo.contact)) ||
                 (!_.isEqual(this.tempClubInfoObj.imageId, this.clubInfo.imageId)) ||
-                (!_.isEqual(this.tempClubInfoObj.webSite, this.clubInfo.web)))) {
+                (!_.isEqual(this.tempClubInfoObj.webSite, this.clubInfo.web)) ||
+                (!_.isEqual(this.tempClubInfoObj.privacyPolicy, this.editor_privacyPolicy)) ||
+                (!_.isEqual(this.tempClubInfoObj.absencePolicy, this.editor_absenceP) ||
+                    (!_.isEqual(this.tempClubInfoObj.aboutUs, this.editor_aboutUs))))) {
             return true;
         }
         else
