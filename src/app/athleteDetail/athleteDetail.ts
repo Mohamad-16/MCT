@@ -62,8 +62,8 @@ export class AthleteDetailComponent {
             value: 'inactive'
         }
     ];
-    tabListArr: any = ['Family Unit', 'Teams', 'Classes', 'Attendance', 'Upcoming Events', 'Absence Requests', 'Injury Report', 'Casual Classes','History'];
-    tabsDisabledForPendingAthlete: any = ['Family Unit', 'Attendance', 'Absence Requests', 'Injury Report', 'Casual Classes','History'];
+    tabListArr: any = ['Family Unit', 'Teams', 'Classes', 'Attendance', 'Upcoming Events', 'Absence Requests', 'Injury Report', 'Casual Classes', 'History'];
+    tabsDisabledForPendingAthlete: any = ['Family Unit', 'Attendance', 'Absence Requests', 'Injury Report', 'Casual Classes', 'History'];
     athleteDetail: any;
     scopeChangeRequestDetail: any
 
@@ -77,13 +77,13 @@ export class AthleteDetailComponent {
     alreadySelectedClass: any = [];
     selectedFilter: any = "false";
     selectedFilter2: any = "false";
-   
+
     historyTypes = {
-        membershipHistory : "membershipHistory",
-        teamHistory : "teamHistory",
-        eventHistory : "eventHistory"
+        membershipHistory: "membershipHistory",
+        teamHistory: "teamHistory",
+        eventHistory: "eventHistory"
     }
-    selectedHistoryType : String = this.historyTypes.membershipHistory
+    selectedHistoryType: String = this.historyTypes.membershipHistory
 
     @ViewChild('myTable') table: any;
     listLoader: boolean = false;
@@ -100,7 +100,7 @@ export class AthleteDetailComponent {
     filterForAddingClass = {
         "searchKey": "",
         "sort": [
-            ""
+
         ],
         "pagination": {
             "page": 0,
@@ -154,7 +154,7 @@ export class AthleteDetailComponent {
         _lighboxConfig.fadeDuration = 0.5;
         _lighboxConfig.resizeDuration = 0.2
 
-        
+
 
     }
 
@@ -191,7 +191,7 @@ export class AthleteDetailComponent {
                     label: 'Date Joined',
                     key: 'date'
                 }
-            ] ,
+            ],
             eventHistory: [
                 {
                     label: '#',
@@ -207,7 +207,7 @@ export class AthleteDetailComponent {
                     label: 'Date Range',
                     key: 'date'
                 }
-            ] ,
+            ],
             membershipHistory: [
                 {
                     label: '#',
@@ -523,7 +523,7 @@ export class AthleteDetailComponent {
                 ]
             },
             {
-                mycolumn :this.historyColumns.membershipHistory
+                mycolumn: this.historyColumns.membershipHistory
             }
         ];
         this.route.params.subscribe(params =>
@@ -599,8 +599,8 @@ export class AthleteDetailComponent {
                 this.getAtheleteDetail(res.result.data[0]);
             }
         }, err => {
-            console.log("====",JSON.parse(err._body));
-            
+            console.log("====", JSON.parse(err._body));
+
             this.listLoader = false
             this.ErrorshowService.showRespMesg(JSON.parse(err._body))
         })
@@ -755,7 +755,7 @@ export class AthleteDetailComponent {
         this.filterForAddingEvents = {
             "searchKey": "",
             "sort": [
-                ""
+                "+tittle"
             ],
             "pagination": {
                 "page": 0,
@@ -775,11 +775,20 @@ export class AthleteDetailComponent {
                     {
                         "key": "season",
                         "value": this.atheleteSeason
-                    }
+                    },
+
+
                 ],
                 "rangeFilter": []
             }
         };
+
+        this.athleteDetail.prefLocationId.forEach(location => {
+            this.filterForAddingEvents.filters.valueFilters.push({
+                "key": "locations._id",
+                "value": location._id
+            })
+        });
         if (this.athleteDetail.isRegisterd) {
             var filter = {
                 "pagination": {
@@ -1678,6 +1687,7 @@ export class AthleteDetailComponent {
         this.AthleteService.getTeamList(requestObject).subscribe(
             res => {
                 this.currentUserTeams = res.result.data
+
             },
             err => {
 
@@ -1920,7 +1930,7 @@ export class AthleteDetailComponent {
                     this.listLoader = false
                     resolve()
                 }, err => {
-                    console.log("qqqqqq",JSON.parse(err._body));
+                    console.log("qqqqqq", JSON.parse(err._body));
                     this.ErrorshowService.showRespMesg(JSON.parse(err._body))
                     this.listLoader = false
                     this.getInitialData()
@@ -2098,6 +2108,8 @@ export class AthleteDetailComponent {
                 promises.push(this.addOrRemoveAthletefromClass(athleteObj));
             }
             await Promise.all(promises);
+
+            this.ErrorshowService.showRespMesg({ statusMessage: "Please allow a few seconds for this to update" });
         }
         var init = {
             offset: 0

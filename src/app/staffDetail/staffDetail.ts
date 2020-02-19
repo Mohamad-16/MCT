@@ -118,15 +118,14 @@ export class StaffDetailComponent {
     pdfView: Boolean = false;
     @ViewChild('myTable') table: any;
     staffSeason: any;
-    filterForAddingEvents = {};
+    filterForAddingEvents: any;
     filterForAddingClass = {
         "searchKey": "",
         "sort": [
-            ""
+            "+tittle"
         ],
         "pagination": {
             "page": 0,
-            "limit": 0
         },
         "filters": {
             "type": "BOTH",
@@ -143,7 +142,6 @@ export class StaffDetailComponent {
             "rangeFilter": []
         }
     };
-
 
 
     // After approval
@@ -673,7 +671,7 @@ export class StaffDetailComponent {
         this.filterForAddingEvents = {
             "searchKey": "",
             "sort": [
-                ""
+                "+tittle"
             ],
             "pagination": {
                 "page": 0,
@@ -695,6 +693,13 @@ export class StaffDetailComponent {
                 "rangeFilter": []
             }
         };
+
+        this.staffDetail.prefLocationId.forEach(location => {
+            this.filterForAddingEvents.filters.valueFilters.push({
+                "key": "locations._id",
+                "value": location._id
+            })
+        });
         // if(this.staffSeason){
         //     this.filterForAddingEvents.filters.valueFilters.push({
         //         "key": "season",
@@ -2096,6 +2101,7 @@ export class StaffDetailComponent {
                 promises.push(this.addOrRemoveCoachfromClass(coachObj));
             }
             await Promise.all(promises);
+            this.ErrorshowService.showRespMesg({ statusMessage: "Please allow a few seconds for this to update" });
         }
         var init = {
             offset: 0

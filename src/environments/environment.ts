@@ -6,7 +6,7 @@
 export const environment = {
   production: false,
   apiHost: 'https://qaapi.mycheertribe.com.au/',
-  //apiHost: "http://192.168.14.87:3000/",
+  // apiHost: "http://192.168.11.179:3000/",
   cdnHost: '',
   chatHost: 'https://schat.mycheertribe.com.au:7443/http-bind/',
   chatUserDomain: 'mct.com',

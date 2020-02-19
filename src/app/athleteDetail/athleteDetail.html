@@ -1,15 +1,3 @@
-<div class="row strick-bar flex">
-    <div class="back-btn-box">
-        <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3" (click)="backFun()">Back</button>
-    </div>
-    <div class="save-btn-box">
-        <div
-            *ngIf="athleteDetail.isRegisterd && !athleteDetail.isDeactivaeReq && athleteDetail.isActive && !param.preApprovalReqId">
-            <button class="btn-approve font-13 btn-gen font-13 brdr-primary-btn btn-basic plr40 ptb3"
-                (click)="validateForSave()">Save</button>
-        </div>
-    </div>
-</div>
 <div class="myChreesTribContainer">
     <div class="row mlr0 table-container" *ngIf="listLoader">
         <div class="overlay">
@@ -17,7 +5,18 @@
         </div>
     </div>
     <div class="row col-md-12 mb15">
-
+        <div class="row strick-bar flex">
+            <div class="back-btn-box">
+                <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3" (click)="backFun()">Back</button>
+            </div>
+            <div class="save-btn-box">
+                <div
+                    *ngIf="athleteDetail.isRegisterd && !athleteDetail.isDeactivaeReq && athleteDetail.isActive && !param.preApprovalReqId">
+                    <button class="btn-approve font-13 btn-gen font-13 brdr-primary-btn btn-basic plr40 ptb3"
+                        (click)="validateForSave()">Save</button>
+                </div>
+            </div>
+        </div>
         <div class=" plr0 athletedetailContainerr brdr-rds-top-10">
             <div class="row mlr0 athletedetailHeader pad15">
                 <div class="col-md-4 plr0 left-panel">
@@ -915,7 +914,7 @@
                             </div>
                             <div class="row mlr0 "
                                 *ngIf="tabListArr[selectedTabIndx] == 'History' && athleteDetail.isRegisterd">
-                                
+
                                 <div class="col-md-3">
                                     <div class="row">
                                         <div class="col-md-12">
@@ -923,18 +922,15 @@
                                                 <span class="pr10">History Type</span>
                                                 <select class="form-control" (ngModel)="selectedHistoryType"
                                                     (change)="onHistoryTypeSelect($event.target.value)">
-                                                    <option 
-                                                        [value]="historyTypes.membershipHistory"
+                                                    <option [value]="historyTypes.membershipHistory"
                                                         [selected]="selectedHistoryType==historyTypes.membershipHistory">
                                                         Membership History
                                                     </option>
-                                                    <option 
-                                                        [value]="historyTypes.teamHistory"
+                                                    <option [value]="historyTypes.teamHistory"
                                                         [selected]="selectedHistoryType==historyTypes.teamHistory">
                                                         Team History
                                                     </option>
-                                                    <option 
-                                                        [value]="historyTypes.eventHistory"
+                                                    <option [value]="historyTypes.eventHistory"
                                                         [selected]="selectedHistoryType==historyTypes.eventHistory">
                                                         Event History
                                                     </option>
