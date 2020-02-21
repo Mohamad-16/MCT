@@ -40,6 +40,15 @@
     border-radius: 5px;
 }
 .athletedetailContainerr {
+    bottom: 0;
+    top: 47px;
+    position: fixed;
+    margin-right: 25px;
+    width: calc(100vw - 115px);
+
+  overflow-y: auto;
+    // height: calc(100vh - 19vh);
+      // height: calc(100vh - 129px);
   box-shadow: 0 0 7px rgba(0, 0, 0, 0.2);
   background-color: #ffffff;
   margin-left: 15px;
@@ -347,3 +356,9 @@ label  , .cus-label {
 
 
 
+:host /deep/.ps-scrollbar-y-rail{
+  display: none !important;
+}
+.ps-scrollbar-y-rail:hover {
+  display: none !important;
+}

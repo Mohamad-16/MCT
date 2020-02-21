@@ -34,6 +34,14 @@
 }
 
 .athletedetailContainerr {
+  // style for scroll
+  bottom: 0;
+  top: 47px;
+  position: fixed;
+  margin-right: 25px;
+  width: calc(100vw - 115px);
+  overflow-y: auto;
+
   box-shadow: 0 0 7px rgba(0, 0, 0, 0.2);
   background-color: #ffffff;
   margin-left: 15px;
