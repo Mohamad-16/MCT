@@ -10,14 +10,12 @@ import {
     MatTabsModule, MatIconModule, MatCardModule, MatButtonModule, MatListModule, MatProgressBarModule, MatMenuModule, MatTooltipModule
     , MatCheckboxModule
 } from '@angular/material'
-// import { DatepickerModule } from 'angular2-material-datepicker';
-// import { NgxMyDatePickerModule } from 'ngx-mydatepicker';
+import { DatepickerModule } from 'angular2-material-datepicker';
+import { NgxMyDatePickerModule } from 'ngx-mydatepicker';
 
 @NgModule({
     imports: [RouterModule.forChild(AttendanceViewRoutes), CoreModule, CommonModule, MatTabsModule, NgxDatatableModule, MatIconModule, MatCardModule, MatButtonModule, MatListModule, MatProgressBarModule, MatMenuModule, MatTooltipModule
-        , MatCheckboxModule,
-        // DatepickerModule, NgxMyDatePickerModule
-    ],
+        , MatCheckboxModule, DatepickerModule, NgxMyDatePickerModule,],
     declarations: [AttendanceView]
 })
 export class AttendanceViewModule {

@@ -9,7 +9,7 @@ import {
 } from '@angular/material';
 import { CommonModule } from '@angular/common';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
-// import { DatepickerModule } from 'angular2-material-datepicker';
+import { DatepickerModule } from 'angular2-material-datepicker';
 import { Ng2AutoCompleteModule } from 'ng2-auto-complete';
 import { CoreModule } from "../core.module";
 @NgModule({
@@ -17,9 +17,7 @@ import { CoreModule } from "../core.module";
         RouterModule.forChild(NewAllergyReportRouter),
         FormsModule,
         MatInputModule, MatIconModule, MatCardModule, MatButtonModule, MatListModule, MatProgressBarModule, MatMenuModule, MatSelectModule, MatTabsModule
-        , CommonModule, NgxDatatableModule,
-        // DatepickerModule,
-        MatDialogModule, CoreModule, MatRadioModule, MatTooltipModule, MatCheckboxModule, MatSnackBarModule, Ng2AutoCompleteModule
+        , CommonModule, NgxDatatableModule, DatepickerModule, MatDialogModule, CoreModule, MatRadioModule, MatTooltipModule, MatCheckboxModule, MatSnackBarModule, Ng2AutoCompleteModule
     ],
     declarations: [NewAllergyReport],
     entryComponents: []

@@ -19,7 +19,7 @@ import * as moment from 'moment';
 import { AthleteService } from '../services/athleteService';
 import { CalenderService } from '../services/calenderService';
 import { loginService } from '../services/login.service';
-// import { INgxMyDpOptions } from 'ngx-mydatepicker';
+import { INgxMyDpOptions } from 'ngx-mydatepicker';
 import { FileReaderEvent } from 'app/interface/fileReader.interface';
 import { DomSanitizer } from '@angular/platform-browser';
 import { ViewPDFandImageModel, ViewPDFandImageDialogueComponent } from '../shared/viewPDFandImage/viewPDFandImage'
@@ -98,21 +98,21 @@ export class StaffDetailComponent {
     WCCExpDate: any;
     FirstAidExpDate: any;
     today = new Date()
-    // myOptions: INgxMyDpOptions = {
-    //     // other options...
-    //     dateFormat: 'dd/mm/yyyy',
-    //     showTodayBtn: true,
-    //     maxYear: 9999,
-    //     disableDateRanges: [{ begin: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, end: { year: 9999, month: 12, day: 31 } }],
-    // };
+    myOptions: INgxMyDpOptions = {
+        // other options...
+        dateFormat: 'dd/mm/yyyy',
+        showTodayBtn: true,
+        maxYear: 9999,
+        disableDateRanges: [{ begin: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, end: { year: 9999, month: 12, day: 31 } }],
+    };
 
-    // myOptionsExp: INgxMyDpOptions = {
-    //     // other options...
-    //     dateFormat: 'dd/mm/yyyy',
-    //     showTodayBtn: true,
-    //     maxYear: 9999,
-    //     disableDateRanges: [{ end: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, begin: { year: 1970, month: 1, day: 1 } }],
-    // };
+    myOptionsExp: INgxMyDpOptions = {
+        // other options...
+        dateFormat: 'dd/mm/yyyy',
+        showTodayBtn: true,
+        maxYear: 9999,
+        disableDateRanges: [{ end: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, begin: { year: 1970, month: 1, day: 1 } }],
+    };
 
     pdfUrl;
     pdfView: Boolean = false;

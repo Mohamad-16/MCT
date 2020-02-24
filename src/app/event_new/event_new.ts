@@ -17,7 +17,7 @@ import { CalenderService } from '../services/calenderService';
 import { ErrorshowService } from '../services/error_show.service';
 import { ToastsManager } from 'ng2-toastr';
 import { environment } from '../../environments/environment';
-// import { INgxMyDpOptions } from 'ngx-mydatepicker';
+import { INgxMyDpOptions } from 'ngx-mydatepicker';
 import { AmazingTimePickerService } from 'amazing-time-picker';
 import { Observable } from 'rxjs/Observable';
 import { } from "googlemaps";
@@ -124,13 +124,13 @@ export class Event_newComponent {
     seasonData: Array<any> = [];
 
     today = new Date()
-    // myOptions: INgxMyDpOptions = {
-    //     // other options...
-    //     dateFormat: 'dd-mm-yyyy',
-    //     showTodayBtn: false,
-    //     maxYear: 9999,
-    //     disableDateRanges: [{ begin: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, end: { year: 9999, month: 12, day: 31 } }],
-    // };
+    myOptions: INgxMyDpOptions = {
+        // other options...
+        dateFormat: 'dd-mm-yyyy',
+        showTodayBtn: false,
+        maxYear: 9999,
+        disableDateRanges: [{ begin: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, end: { year: 9999, month: 12, day: 31 } }],
+    };
     teamSeason: boolean = false;
     teamTypeAvailable: boolean = false;
     selectedAthleteData: any;
@@ -138,21 +138,21 @@ export class Event_newComponent {
     SimilarAthlete: any;
     disSimilarAthlete: any;
 
-    // fromDateOptions: INgxMyDpOptions = {
-    //     // other options...
-    //     dateFormat: 'dd/mm/yyyy',
-    //     showTodayBtn: true,
-    //     maxYear: 9999,
-    //     //disableDateRanges: [{ end: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, begin: { year: 1970, month: 1, day: 1 } }],
-    // };
+    fromDateOptions: INgxMyDpOptions = {
+        // other options...
+        dateFormat: 'dd/mm/yyyy',
+        showTodayBtn: true,
+        maxYear: 9999,
+        //disableDateRanges: [{ end: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, begin: { year: 1970, month: 1, day: 1 } }],
+    };
 
-    // toDateOptions: INgxMyDpOptions = {
-    //     // other options...
-    //     dateFormat: 'dd/mm/yyyy',
-    //     showTodayBtn: true,
-    //     maxYear: 9999,
-    //     //disableDateRanges: [{ end: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, begin: { year: 1970, month: 1, day: 1 } }],
-    // };
+    toDateOptions: INgxMyDpOptions = {
+        // other options...
+        dateFormat: 'dd/mm/yyyy',
+        showTodayBtn: true,
+        maxYear: 9999,
+        //disableDateRanges: [{ end: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, begin: { year: 1970, month: 1, day: 1 } }],
+    };
 
     constructor(
         public toastr: ToastsManager,
@@ -1851,27 +1851,27 @@ export class Event_newComponent {
         seasonStartDate.setDate(seasonStartDate.getDate() - 1)
         let seasonEndDate = new Date(selectedSeason.endDate)
         seasonEndDate.setDate(seasonEndDate.getDate() + 1)
-        // this.fromDateOptions = this.toDateOptions = {
-        //     // other options...
-        //     dateFormat: 'dd/mm/yyyy',
-        //     showTodayBtn: true,
-        //     maxYear: 9999,
-        //     disableUntil: {
-        //         year: seasonStartDate.getFullYear(),
-        //         month: seasonStartDate.getMonth() + 1,
-        //         day: seasonStartDate.getDate()
-        //     },
-        //     disableSince: {
-        //         year: seasonEndDate.getFullYear(),
-        //         month: seasonEndDate.getMonth() + 1,
-        //         day: seasonEndDate.getDate(),
-        //     }
-        //     //disableDateRanges: [{ end: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, begin: { year: 1970, month: 1, day: 1 } }],
-        // }
+        this.fromDateOptions = this.toDateOptions = {
+            // other options...
+            dateFormat: 'dd/mm/yyyy',
+            showTodayBtn: true,
+            maxYear: 9999,
+            disableUntil: {
+                year: seasonStartDate.getFullYear(),
+                month: seasonStartDate.getMonth() + 1,
+                day: seasonStartDate.getDate()
+            },
+            disableSince: {
+                year: seasonEndDate.getFullYear(),
+                month: seasonEndDate.getMonth() + 1,
+                day: seasonEndDate.getDate(),
+            }
+            //disableDateRanges: [{ end: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, begin: { year: 1970, month: 1, day: 1 } }],
+        }
 
 
         this.validateEventDatesWithSeason(true)
-        // console.log(this.fromDateOptions)
+        console.log(this.fromDateOptions)
 
 
 

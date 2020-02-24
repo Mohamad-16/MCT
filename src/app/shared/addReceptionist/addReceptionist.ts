@@ -5,7 +5,7 @@ import { CalenderService } from '../../services/calenderService';
 import { SettingService } from '../../services/settingService';
 import { ErrorshowService } from '../../services/error_show.service';
 import { ConfirmBackModel } from '../dialouges/newEventConfirmBack/confirmBackDialogue';
-// import { INgxMyDpOptions } from 'ngx-mydatepicker';
+import { INgxMyDpOptions } from 'ngx-mydatepicker';
 import { REGEX } from "../../services/regx.service";
 import { FileReaderEvent } from "../../interface/fileReader.interface";
 
@@ -61,12 +61,12 @@ export class AddReceptionistDialogueComponet {
     receptionistDetail: any = {}
     dataOfBirth: any
     today = new Date()
-    // myOptions: INgxMyDpOptions = {
-    //     dateFormat: 'dd/mm/yyyy',
-    //     showTodayBtn: false,
-    //     maxYear: 9999,
-    //     disableDateRanges: [{ begin: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, end: { year: 9999, month: 12, day: 31 } }],
-    // };
+    myOptions: INgxMyDpOptions = {
+        dateFormat: 'dd/mm/yyyy',
+        showTodayBtn: false,
+        maxYear: 9999,
+        disableDateRanges: [{ begin: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, end: { year: 9999, month: 12, day: 31 } }],
+    };
     uploadFileType: any = ['jpg', 'jpeg', 'png', 'tif', 'tiff', 'gif', 'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2'];
     fileSizes: any = [20, 400];
     profilePicture: any

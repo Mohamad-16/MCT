@@ -29,19 +29,12 @@
                                 <!--<span class="label-datepicker pull-left">From</span>-->
                                 <label class="">From</label>
                                 <div class="dtePickAndIcon pointerNone">
-                                    <!-- <material-datepicker [(date)]="fDte" (onSelect)="dateFilter('frmDte')"
+                                    <material-datepicker [(date)]="fDte" (onSelect)="dateFilter('frmDte')"
                                         [accentColor]="'#9999ff'" [dateFormat]="'DD-MM-YYYY'" [placeholder]="''"
                                         [disabled]="disabled">
-                                    </material-datepicker> -->
-
-                                    <mat-form-field>
-                                        <input matInput [matDatepicker]="picker1" placeholder="From date"
-                                            [formControl]="date">
-                                        <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
-                                        <mat-datepicker #picker1></mat-datepicker>
-                                    </mat-form-field>
-
-                                    <!-- <span class="miconcalender1 datePickerIcon"></span> -->
+                                    </material-datepicker>
+                                    <!-- <input type="text"   class="form-control dark_input"  />-->
+                                    <span class="miconcalender1 datePickerIcon"></span>
                                 </div>
                             </div>
                         </div>
@@ -50,18 +43,10 @@
                                 <!--<span class="label-datepicker pull-left">To</span>-->
                                 <label class="">To</label>
                                 <div class="dtePickAndIcon pointerNone">
-                                    <!-- <material-datepicker [(date)]="toDte" (onSelect)="dateFilter('toDte')"
+                                    <material-datepicker [(date)]="toDte" (onSelect)="dateFilter('toDte')"
                                         [accentColor]="'#9999ff'" [dateFormat]="'DD-MM-YYYY'" [placeholder]="''">
-                                    </material-datepicker> -->
-
-                                    <mat-form-field>
-                                        <input matInput [matDatepicker]="picker1" placeholder="To date"
-                                            [formControl]="date">
-                                        <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
-                                        <mat-datepicker #picker2></mat-datepicker>
-                                    </mat-form-field>
-
-                                    <!-- <span class="miconcalender1 datePickerIcon"></span> -->
+                                    </material-datepicker>
+                                    <span class="miconcalender1 datePickerIcon"></span>
                                 </div>
                             </div>
                         </div>

@@ -8,7 +8,7 @@ import {
 import { FlexLayoutModule } from '@angular/flex-layout';
 import { CoreModule } from 'app/core.module';
 import { ChartsModule } from 'ng2-charts/ng2-charts';
-// import { DatepickerModule } from 'angular2-material-datepicker';
+import { DatepickerModule } from 'angular2-material-datepicker';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DashboardComponent } from './dashboard.component';
@@ -39,7 +39,7 @@ import { LightboxModule } from 'angular2-lightbox';
     FlexLayoutModule,
     CoreModule,
     DropdownMultiselectModule,
-    // DatepickerModule,
+    DatepickerModule,
     FormsModule,
     ReactiveFormsModule,
     MomentModule,

@@ -5,7 +5,7 @@ import { CalenderService } from '../../services/calenderService';
 import { SettingService } from '../../services/settingService';
 import { ErrorshowService } from '../../services/error_show.service';
 import { ConfirmBackModel } from '../dialouges/newEventConfirmBack/confirmBackDialogue';
-// import { INgxMyDpOptions } from 'ngx-mydatepicker';
+import { INgxMyDpOptions } from 'ngx-mydatepicker';
 import { REGEX } from "../../services/regx.service";
 import { FileReaderEvent } from "../../interface/fileReader.interface";
 
