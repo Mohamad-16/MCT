@@ -1,14 +1,3 @@
-<div class="row strick-bar flex">
-    <div class="back-btn-box">
-        <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3" (click)="backFun()">Back</button>
-    </div>
-    <div class="save-btn-box">
-        <div *ngIf="staffDetail.isRegisterd && !staffDetail.isDeactivaeReq && !param.preApprovalReqId">
-            <button class="btn-approve font-13 btn-gen font-13 brdr-primary-btn btn-basic plr40 ptb3"
-                (click)="validateForSave()">Save</button>
-        </div>
-    </div>
-</div>
 <div *ngIf="pdfView" style="height: 100vh; width: 100%; padding-left: 80px;">
     <!-- <div class="row mlr15 mt15">
         <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3" (click)="closeDoc()">Back</button>
@@ -33,6 +22,18 @@
             </div>
         </div>
         <div class="row col-md-12" *ngIf="!listLoader">
+            <div class="row strick-bar flex">
+                <div class="back-btn-box">
+                    <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3"
+                        (click)="backFun()">Back</button>
+                </div>
+                <div class="save-btn-box">
+                    <div *ngIf="staffDetail.isRegisterd && !staffDetail.isDeactivaeReq && !param.preApprovalReqId">
+                        <button class="btn-approve font-13 btn-gen font-13 brdr-primary-btn btn-basic plr40 ptb3"
+                            (click)="validateForSave()">Save</button>
+                    </div>
+                </div>
+            </div>
             <div class=" plr0 athletedetailContainerr brdr-rds-top-10">
                 <div class="row mlr0 athletedetailHeader pad15">
                     <div class="col-md-4 plr0 left-panel">

@@ -818,27 +818,33 @@ export class Event_newComponent {
         console.log('response athlet', res);
         this.tempRemoveAthl = [];
         this.eventData.athletes = res.selectedData;
-        this.eventData.athletes.forEach(element => {
-            if (res.selectedData.indexOf(element) < 0) {
-                this.tempRemoveAthl.push(element._id)
-            }
+        if (this.eventData.athletesCopy) {
+            this.eventData.athletesCopy.forEach(element => {
+                if (res.selectedData.indexOf(element) < 0) {
+                    this.tempRemoveAthl.push(element._id)
+                }
 
-        });
+            });
+        }
+
         this.onChangeValue();
     }
     addNewCoach(res) {
         console.log('response coach', res);
         this.tempREmoveStaf = [];
-        this.eventData.staffs = res.selectedData
+        this.eventData.staffs = res.selectedData;
         // res.selectedData.forEach(element => {
         //     this.eventData.staffs.push(element);
         // });
-        this.eventData.staffsCopy.forEach(element => {
-            if (res.selectedData.indexOf(element) < 0) {
-                this.tempREmoveStaf.push(element._id)
-            }
+        if (this.eventData.staffsCopy) {
+            this.eventData.staffsCopy.forEach(element => {
+                if (res.selectedData.indexOf(element) < 0) {
+                    this.tempREmoveStaf.push(element._id)
+                }
 
-        });
+            });
+        }
+
         this.onChangeValue();
     }
 
@@ -2130,7 +2136,6 @@ export class Event_newComponent {
     }
     checkEventStarted() {
         let selectedSeason = this.seasonData.find(data => data._id == this.eventData.season);
-        console.log("hari", selectedSeason)
         return selectedSeason && moment(selectedSeason.startDate).isAfter(moment().startOf("day"))
     }
 }
