@@ -1,12 +1,12 @@
 /* $listgroup
  ------------------------------------------*/
-md-list, md-nav-list {
-  md-list-item, a[md-list-item] {
+md-list, mat-nav-list {
+  mat-list-item, a[mat-list-item] {
     color: rgba(mat-color($foreground, base), 0.87);
   }
 }
-md-list-item, .mat-list-item {
-  md-icon {
+mat-list-item, .mat-list-item {
+  mat-icon {
     &[md-list-avatar] {
       -webkit-align-items: center;
       -ms-flex-align: center;
@@ -24,15 +24,15 @@ md-list-item, .mat-list-item {
 md-divider {
   border-top: 1px solid mat-color($foreground, divider)!important;
 }
-md-list md-list-item [md-list-avatar], md-list a[md-list-item] [md-list-avatar], md-nav-list md-list-item [md-list-avatar], md-nav-list a[md-list-item] [md-list-avatar] {
+md-list mat-list-item [md-list-avatar], md-list a[mat-list-item] [md-list-avatar], mat-nav-list mat-list-item [md-list-avatar], mat-nav-list a[mat-list-item] [md-list-avatar] {
   min-width: 40px;
 }
-md-list-item.active > .mat-list-item-content {
+mat-list-item.active > .mat-list-item-content {
   background: mat-color($background, 'hover');
 }
-md-list md-list-item .mat-list-item-content,
-md-list a[md-list-item] .mat-list-item-content,
-md-nav-list md-list-item .mat-list-item-content,
-md-nav-list a[md-list-item] .mat-list-item-content{
+md-list mat-list-item .mat-list-item-content,
+md-list a[mat-list-item] .mat-list-item-content,
+mat-nav-list mat-list-item .mat-list-item-content,
+mat-nav-list a[mat-list-item] .mat-list-item-content{
   font-size: $font-size-base!important;
 }

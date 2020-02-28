@@ -175,14 +175,14 @@
                 </div>
             </div>
             <div class="row tab-container" *ngIf="!editLoader">
-                <md-tab-group (selectChange)="athleteDetailTabChange()" [(selectedIndex)]="selectedTabIndx">
-                    <md-tab *ngFor="let tabName of tabListArr"
+                <mat-tab-group (selectChange)="athleteDetailTabChange()" [(selectedIndex)]="selectedTabIndx">
+                    <mat-tab *ngFor="let tabName of tabListArr"
                         [disabled]="(tabName == 'Athletes' && teamdata.isStaffOnly) || (tabName == 'Events' && !param.teamlId)">
-                        <ng-template md-tab-label>
+                        <ng-template mat-tab-label>
                             {{tabName}}
                         </ng-template>
-                    </md-tab>
-                </md-tab-group>
+                    </mat-tab>
+                </mat-tab-group>
             </div>
 
             <div class="row tab-header ptb6 plr10 bgf5f5f5" *ngIf="!endedSeason"> 

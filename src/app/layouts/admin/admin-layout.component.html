@@ -1,10 +1,10 @@
 <div class="app" #root="$implicit" dir="ltr"
   [ngClass]="{'app-dark': dark, 'boxed': boxed, 'collapsed-sidebar': collapseSidebar, 'compact-sidebar': compactSidebar}">
-  <md-toolbar class="main-header">
+  <mat-toolbar class="main-header">
     <!-- (click)="sidemenu.toggle()" -->
     <div class="col-sm-12" style="display: flex;align-items: center">
       <div class="col-sm-4" style="display: flex;align-items: center">
-        <!-- <button md-icon-button>
+        <!-- <button mat-icon-button>
               <img class="width30px" src="../../../assets/cheerTribeImages/meniIcon_outlaws.png">
             </button> -->
         <div style="padding-bottom: 7px">
@@ -15,8 +15,8 @@
         </div>
         <div *ngIf="showLocationFilter">
           <select [(ngModel)]="locationName" class="form-control-duplicate width160px"
-            (change)="changeLocation($event.target.value)" mdTooltip="Filter your admin area"
-            [mdTooltipPosition]="'below'">
+            (change)="changeLocation($event.target.value)" matTooltip="Filter your admin area"
+            [matTooltipPosition]="'below'">
             <option [selected]="locationId == 'All Club'">All Club</option>
             <option *ngFor="let location of locations" [value]="location.id">{{location.name}}</option>
           </select>
@@ -26,111 +26,111 @@
         {{clubName}}
       </div>
       <div class="col-sm-4" style="text-align: right">
-        <button (click)="openNotifi(endTab)" md-icon-button class="ml-xs overflow-visible icons">
-          <md-icon class="icon">notifications</md-icon>
+        <button (click)="openNotifi(endTab)" mat-icon-button class="ml-xs overflow-visible icons">
+          <mat-icon class="icon">notifications</mat-icon>
         </button>
-        <button md-icon-button (click)="openChat(endTab)" class="ml-xs overflow-visible icons">
-          <md-icon style="line-height: 27px;" class="icon">chat</md-icon>
+        <button mat-icon-button (click)="openChat(endTab)" class="ml-xs overflow-visible icons">
+          <mat-icon style="line-height: 27px;" class="icon">chat</mat-icon>
         </button>
-        <button [md-menu-trigger-for]="user" md-icon-button class="ml-xs">
+        <button [matMenuTriggerFor]="user" mat-icon-button class="ml-xs">
           <span class="headerProfileImg">
             <img [src]="getImageUrl(profileImage)" onError="this.src='../../../assets/images/avatar.png'">
           </span>
         </button>
-        <md-menu #user="mdMenu" x-position="before">
-          <button md-menu-item (click)="openModal(template)">
-            <md-icon>account_box</md-icon>
+        <mat-menu #user="matMenu" x-position="before">
+          <button mat-menu-item (click)="openModal(template)">
+            <mat-icon>account_box</mat-icon>
             Profile
           </button>
-          <button md-menu-item (click)="navigateComponent('password')">
-            <md-icon>settings</md-icon>
+          <button mat-menu-item (click)="navigateComponent('password')">
+            <mat-icon>settings</mat-icon>
             Change Password
           </button>
-          <!-- <button md-menu-item>
-            <md-icon>notifications_off</md-icon>
+          <!-- <button mat-menu-item>
+            <mat-icon>notifications_off</mat-icon>
             Disable notifications
           </button> -->
-          <!-- <button md-menu-item (click)="navigateComponent('create')">
-            <md-icon>account_box</md-icon>
+          <!-- <button mat-menu-item (click)="navigateComponent('create')">
+            <mat-icon>account_box</mat-icon>
             Create Tenant
           </button> -->
-          <button md-menu-item (click)="signOut()">
-            <md-icon>exit_to_app</md-icon>
+          <button mat-menu-item (click)="signOut()">
+            <mat-icon>exit_to_app</mat-icon>
             Sign Out
           </button>
-        </md-menu>
+        </mat-menu>
       </div>
     </div>
-  </md-toolbar>
+  </mat-toolbar>
 
-  <md-sidenav-container class="app-inner app-leftmenu">
-    <md-sidenav #sidemenu class="sidebar-panel customeSideMenu" style="background : rgba(0,0,0,0)" id="sidebar-panel"
+  <mat-sidenav-container class="app-inner app-leftmenu">
+    <mat-sidenav #sidemenu class="sidebar-panel customeSideMenu" style="background : rgba(0,0,0,0)" id="sidebar-panel"
       [mode]="'over'">
-      <md-nav-list appAccordion class="navigation">
-        <md-list-item appAccordionLink *ngFor="let menuitem of tempMenuArr" group="{{menuitem.state}}"
-          [ngClass]="menuitem.state+'_state'" mdTooltip="{{menuitem.info | translate}}" [mdTooltipPosition]="'right'">
+      <mat-nav-list appAccordion class="navigation">
+        <mat-list-item appAccordionLink *ngFor="let menuitem of tempMenuArr" group="{{menuitem.state}}"
+          [ngClass]="menuitem.state+'_state'" matTooltip="{{menuitem.info | translate}}" [matTooltipPosition]="'right'">
           <!--[ngClass]="menuitem.activeClass? open:'inActive'"-->
           <a appAccordionToggle class="relative" md-ripple [routerLink]="['/', menuitem.state]"
             *ngIf="menuitem.type === 'link'">
-            <!--<md-icon>{{ menuitem.icon }}</md-icon>-->
+            <!--<mat-icon>{{ menuitem.icon }}</mat-icon>-->
             <span class="{{ menuitem.icon }}"> </span>
             <!--<span class="menuTile">{{ menuitem.name | translate }}</span>-->
             <span fxFlex></span>
             <span class="menu-badge mat-{{ badge.type }}" *ngFor="let badge of menuitem.badge">{{ badge.value }}</span>
           </a>
           <!-- <a appAccordionToggle class="relative" md-ripple href="{{menuitem.state}}" *ngIf="menuitem.type === 'extLink'">
-            <md-icon>{{ menuitem.icon }}</md-icon>
+            <mat-icon>{{ menuitem.icon }}</mat-icon>
             <span>{{ menuitem.name | translate }}</span>
             <span fxFlex></span>
             <span class="menu-badge mat-{{ badge.type }}" *ngFor="let badge of menuitem.badge">{{ badge.value }}</span>
           </a>-->
           <!--<a appAccordionToggle class="relative" md-ripple href="{{menuitem.state}}" target="_blank" *ngIf="menuitem.type === 'extTabLink'">
-            <md-icon>{{ menuitem.icon }}</md-icon>
+            <mat-icon>{{ menuitem.icon }}</mat-icon>
             <span>{{ menuitem.name | translate }}</span>
             <span fxFlex></span>
             <span class="menu-badge mat-{{ badge.type }}" *ngFor="let badge of menuitem.badge">{{ badge.value }}</span>
           </a>-->
           <!--<a appAccordionToggle class="relative" md-ripple href="javascript:;" *ngIf="menuitem.type === 'sub'">
-            <md-icon>{{ menuitem.icon }}</md-icon>
+            <mat-icon>{{ menuitem.icon }}</mat-icon>
             <span>{{ menuitem.name | translate }}</span>
             <span fxFlex></span>
             <span class="menu-badge mat-{{ badge.type }}" *ngFor="let badge of menuitem.badge">{{ badge.value }}</span>
-            <md-icon class="menu-caret">arrow_drop_down</md-icon>
+            <mat-icon class="menu-caret">arrow_drop_down</mat-icon>
           </a>-->
-          <!--<md-nav-list class="sub-menu" *ngIf="menuitem.type === 'sub'">
-            <md-list-item *ngFor="let childitem of menuitem.children" routerLinkActive="open" >
+          <!--<mat-nav-list class="sub-menu" *ngIf="menuitem.type === 'sub'">
+            <mat-list-item *ngFor="let childitem of menuitem.children" routerLinkActive="open" >
               <a [routerLink]="['/', menuitem.state, childitem.state ]" class="relative" md-ripple>{{ childitem.name | translate }}</a>
-            </md-list-item>
-          </md-nav-list>-->
-        </md-list-item>
+            </mat-list-item>
+          </mat-nav-list>-->
+        </mat-list-item>
         <!-- <md-divider></md-divider>
-        <md-list-item>
+        <mat-list-item>
           <a (click)="addMenuItem()">
-            <md-icon>add</md-icon>
+            <mat-icon>add</mat-icon>
             <span>Add</span>
           </a>
-        </md-list-item>-->
-      </md-nav-list>
-    </md-sidenav>
+        </mat-list-item>-->
+      </mat-nav-list>
+    </mat-sidenav>
 
-    <!--<md-sidenav #end align="end" class="chat-panel" mode="over" opened="false">-->
-    <!--<md-tab-group [selectedIndex]="1" md-stretch-tabs>-->
-    <!--<md-tab>-->
-    <!--<ng-template md-tab-label>Notifications</ng-template>-->
+    <!--<mat-sidenav #end align="end" class="chat-panel" mode="over" opened="false">-->
+    <!--<mat-tab-group [selectedIndex]="1" md-stretch-tabs>-->
+    <!--<mat-tab>-->
+    <!--<ng-template mat-tab-label>Notifications</ng-template>-->
     <!--<div class="scroll text-center pos-rel top-50">-->
     <!--coming soon...-->
     <!--</div>-->
-    <!--</md-tab>-->
-    <!--</md-tab-group>-->
-    <!--</md-sidenav>-->
+    <!--</mat-tab>-->
+    <!--</mat-tab-group>-->
+    <!--</mat-sidenav>-->
 
-    <md-sidenav #endTab align="end" class="chat-panel right-side-nav-br-radius" mode="over" opened="false">
+    <mat-sidenav #endTab align="end" class="chat-panel right-side-nav-br-radius" mode="over" opened="false">
       <div *ngIf="tabMode == 'notifi'" class="tab-container-chat-noti">
-        <md-tab-group [selectedIndex]="1" md-stretch-tabs>
-          <md-tab>
-            <ng-template md-tab-label>Notifications</ng-template>
-          </md-tab>
-        </md-tab-group>
+        <mat-tab-group [selectedIndex]="1" md-stretch-tabs>
+          <mat-tab>
+            <ng-template mat-tab-label>Notifications</ng-template>
+          </mat-tab>
+        </mat-tab-group>
         <div class="scroll pos-rel">
           <div *ngFor="let notification of notificationList; let i = index" class="notification-de"
             (click)="navigateTo(notification)">
@@ -145,11 +145,11 @@
         </div>
       </div>
       <div *ngIf="tabMode=='chat'" class="tab-container-chat-noti">
-        <md-tab-group [selectedIndex]="1" md-stretch-tabs>
-          <md-tab>
-            <ng-template md-tab-label>Chat</ng-template>
-          </md-tab>
-        </md-tab-group>
+        <mat-tab-group [selectedIndex]="1" md-stretch-tabs>
+          <mat-tab>
+            <ng-template mat-tab-label>Chat</ng-template>
+          </mat-tab>
+        </mat-tab-group>
         <div class="scroll pos-rel">
           <!--coming soon...-->
           <div class="chat-list-width" *ngFor="let chat of chatList; let i = index" (click)="chatPerson(chat)">
@@ -166,9 +166,9 @@
 
         </div>
       </div>
-    </md-sidenav>
+    </mat-sidenav>
     <router-outlet></router-outlet>
-  </md-sidenav-container>
+  </mat-sidenav-container>
 
   <div class="leftMenuContainer">
     <span class="micon-athlete"> </span>

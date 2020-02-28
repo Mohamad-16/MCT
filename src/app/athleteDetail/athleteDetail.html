@@ -608,20 +608,20 @@
                         </div>
                     </div>
                     <div class="row mlr0 brdr-btm-ccc-1 tab-container plr0">
-                        <md-tab-group (selectChange)="athleteDetailTabChange()" [(selectedIndex)]="selectedTabIndx">
+                        <mat-tab-group (selectChange)="athleteDetailTabChange()" [(selectedIndex)]="selectedTabIndx">
                             <!-- The first & third tabs are hidden as per client's request through this component's css 
                             :host /deep/ .mat-tab-label:nth-child(3) { display: none; } 
                             :host /deep/ .mat-tab-label:nth-child(1) { display: none; } 
                             -->
                             <ng-container *ngFor="let tabName of tabListArr">
-                                <md-tab [disabled]="tabsDisabled || (!athleteDetail.isRegisterd &&
+                                <mat-tab [disabled]="tabsDisabled || (!athleteDetail.isRegisterd &&
                                 tabsDisabledForPendingAthlete.indexOf(tabName)> -1)">
-                                    <ng-template md-tab-label>
+                                    <ng-template mat-tab-label>
                                         {{tabName}}
                                     </ng-template>
-                                </md-tab>
+                                </mat-tab>
                             </ng-container>
-                        </md-tab-group>
+                        </mat-tab-group>
 
                         <div class="col-md-12 tab-header plr0"
                             *ngIf="!param.preApprovalReqId && selectedTabIndx != 6 && !(tabListArr[selectedTabIndx] == 'Teams' && param.requestId) && !(tabListArr[selectedTabIndx] == 'Upcoming Events' && param.requestId)">
