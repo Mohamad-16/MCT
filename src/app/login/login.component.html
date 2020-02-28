@@ -6,8 +6,8 @@
             <div class="session-wrapper">
                 <loader [loaderStatus]="showLoader"></loader>
 
-                <md-card *ngIf="!showLoader">
-                    <md-card-content>
+                <mat-card *ngIf="!showLoader">
+                    <mat-card-content>
                         <form (ngSubmit)="loginFn()" class="mt75" novalidate *ngIf="showLogin && !pass_resetDone">
                             <div class="text-xs-center">
                                 <img class="logo" src="../../assets/cheerTribeImages/mctlogo.png">
@@ -114,8 +114,8 @@
                                 </div>
                             </div>
                         </form>
-                    </md-card-content>
-                </md-card>
+                    </mat-card-content>
+                </mat-card>
             </div>
         </div>
     </div>

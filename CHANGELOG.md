@@ -25,6 +25,7 @@
 ##### Misc
 * change deprecated <template> to <ng-template>
 * change deprecated mdTooltipPosition to matTooltipPosition
+* change deprecated md-card to mat-card
 * change deprecated mdTooltip to matTooltip
 * change deprecated md-icon to mat-icon
 * change deprecated mat-menu-trigger-for to matMenuTriggerFor

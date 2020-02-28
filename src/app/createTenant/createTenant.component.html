@@ -28,8 +28,8 @@
             </div>
 
             <div class="right-form">
-                <md-card *ngIf="!isTenentCreated">
-                    <md-card-content>
+                <mat-card *ngIf="!isTenentCreated">
+                    <mat-card-content>
                         <!-- <div *ngIf="!showLoader" class="row" style="margin-top: 350px; margin-bottom: 350px;">
                             <div style="height : 100px" class="col-md-6">
                                 Loading
@@ -162,10 +162,10 @@
                                 </div>
                             </div>
                         </form>
-                    </md-card-content>
-                </md-card>
-                <md-card *ngIf="isTenentCreated" class="verifyOtp">
-                    <md-card-content>
+                    </mat-card-content>
+                </mat-card>
+                <mat-card *ngIf="isTenentCreated" class="verifyOtp">
+                    <mat-card-content>
                         <form (ngSubmit)="verifyOtp(verfification.verificationCode)" class="mt75" novalidate>
                             <div class="text-xs-center">
                                 <img src="../../assets/cheerTribeImages/cheerTribeLogo2.png">
@@ -193,8 +193,8 @@
                                         (click)="!sendOtpProcessing && sendOtp()" disabled="true">Resend</a></p>
                             </div> -->
                         </form>
-                    </md-card-content>
-                </md-card>
+                    </mat-card-content>
+                </mat-card>
             </div>
             <!-- </div> -->
         </div>
