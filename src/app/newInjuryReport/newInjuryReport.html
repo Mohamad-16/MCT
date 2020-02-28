@@ -123,8 +123,8 @@
                 <div class="col-md-12" *ngIf="createDOM">
                     <div class="row" *ngFor="let list of reportObj.reportList;let ind = index">
                         <div class="col-md-12 brdr-btm-ccc-1 ptb20">
-                            <md-checkbox class="example-margin" [(ngModel)]="list.status"
-                                (change)="validateChildReport(list.id,false)">{{list.name}}</md-checkbox>
+                            <mat-checkbox class="example-margin" [(ngModel)]="list.status"
+                                (change)="validateChildReport(list.id,false)">{{list.name}}</mat-checkbox>
                             <br />
                             <span class="text-danger"
                                 *ngIf="errorMap.get(list.id)!=null && list.status">{{errorMap.get(list.id)}}</span>
@@ -135,18 +135,18 @@
                                 <div class="col-xs-12">
                                     <div class="row">
                                         <div class="col-md-3 ptb15" *ngFor="let clist of list.childReport">
-                                            <md-checkbox class="example-margin" matTooltip="{{clist.name}}"
+                                            <mat-checkbox class="example-margin" matTooltip="{{clist.name}}"
                                                 [matTooltipPosition]="'above'"
                                                 (change)="validateChildReport(list.id,false)"
                                                 [(ngModel)]="clist.status">{{clist.name}}
-                                            </md-checkbox>
+                                            </mat-checkbox>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col-xs-4">
                                     <div class="row">
                                         <div class="col-md-12">
-                                            <md-checkbox class="example-margin">Other</md-checkbox>
+                                            <mat-checkbox class="example-margin">Other</mat-checkbox>
                                         </div>
                                         <div class="col-md-12 pt20">
                                             <textarea class="form-control height-90"
@@ -162,57 +162,57 @@
                 <!-- Intrgration end -->
 
                 <!--   <div class="col-md-12 brdr-btm-ccc-1 ptb20">
-                    <md-checkbox class="example-margin">Type of Stunt / Tumbling Pass at Injuiry</md-checkbox>
+                    <mat-checkbox class="example-margin">Type of Stunt / Tumbling Pass at Injuiry</mat-checkbox>
                 </div>
                 <div class="col-md-12 brdr-btm-ccc-1 ptb20">
-                    <md-checkbox class="example-margin">Activity While Injured</md-checkbox>
+                    <mat-checkbox class="example-margin">Activity While Injured</mat-checkbox>
                 </div>
                 <div class="col-md-12 brdr-btm-ccc-1 ptb20">
-                    <md-checkbox class="example-margin" [(ngModel)]="list.status">Position Being Performed at time of Injuiry</md-checkbox>
+                    <mat-checkbox class="example-margin" [(ngModel)]="list.status">Position Being Performed at time of Injuiry</mat-checkbox>
                 </div>
                 <div class="col-md-12 brdr-btm-ccc-1 bg-header-detail ptb20 openCloseChild" [ngClass]="list.status ? 'open' : 'close'">
                     <div class="row">
                         <div class="col-xs-8">
                             <div class="row">
                                 <div class="col-md-4 ptb15">
-                                    <md-checkbox class="example-margin">Right Side Base</md-checkbox>
+                                    <mat-checkbox class="example-margin">Right Side Base</mat-checkbox>
 
                                 </div>
                                 <div class="col-md-4 ptb15">
-                                    <md-checkbox class="example-margin">Back Spotter</md-checkbox>
+                                    <mat-checkbox class="example-margin">Back Spotter</mat-checkbox>
 
                                 </div>
                                 <div class="col-md-4 ptb15">
-                                    <md-checkbox class="example-margin">Tumbling</md-checkbox>
+                                    <mat-checkbox class="example-margin">Tumbling</mat-checkbox>
                                 </div>
                                 <div class="col-md-4 ptb15">
-                                    <md-checkbox class="example-margin">Left Side Base</md-checkbox>
+                                    <mat-checkbox class="example-margin">Left Side Base</mat-checkbox>
 
                                 </div>
                                 <div class="col-md-4 ptb15">
-                                    <md-checkbox class="example-margin">Extra Spotter</md-checkbox>
+                                    <mat-checkbox class="example-margin">Extra Spotter</mat-checkbox>
 
                                 </div>
                                 <div class="col-md-4 ptb15">
-                                    <md-checkbox class="example-margin">Dancer</md-checkbox>
+                                    <mat-checkbox class="example-margin">Dancer</mat-checkbox>
                                 </div>
                                 <div class="col-md-4 ptb15">
-                                    <md-checkbox class="example-margin">Front Spotter</md-checkbox>
+                                    <mat-checkbox class="example-margin">Front Spotter</mat-checkbox>
 
                                 </div>
                                 <div class="col-md-4 ptb15">
-                                    <md-checkbox class="example-margin">Flyer</md-checkbox>
+                                    <mat-checkbox class="example-margin">Flyer</mat-checkbox>
 
                                 </div>
                                 <div class="col-md-4 ptb15">
-                                    <md-checkbox class="example-margin">Standing In Cheer Line</md-checkbox>
+                                    <mat-checkbox class="example-margin">Standing In Cheer Line</mat-checkbox>
                                 </div>
                             </div>
                         </div>
                         <div class="col-xs-4">
                             <div class="row">
                                 <div class="col-md-12 ptb15">
-                                    <md-checkbox class="example-margin">Other</md-checkbox>
+                                    <mat-checkbox class="example-margin">Other</mat-checkbox>
                                 </div>
                                 <div class="col-md-12 ptb15">
                                     <textarea class="form-control height-90">Food allergy, Asthma</textarea>
@@ -222,29 +222,29 @@
                     </div>
                 </div>
                 <div class="col-md-12 brdr-btm-ccc-1 ptb20">
-                    <md-checkbox class="example-margin">Injuiry occured during</md-checkbox>
+                    <mat-checkbox class="example-margin">Injuiry occured during</mat-checkbox>
                 </div>
                 <div class="col-md-12 brdr-btm-ccc-1 ptb20">
-                    <md-checkbox class="example-margin">Type of Ground / Floor</md-checkbox>
+                    <mat-checkbox class="example-margin">Type of Ground / Floor</mat-checkbox>
                 </div>
                 <div class="col-md-12 brdr-btm-ccc-1 ptb20">
-                    <md-checkbox class="example-margin">Location while Injuiry occured</md-checkbox>
+                    <mat-checkbox class="example-margin">Location while Injuiry occured</mat-checkbox>
                 </div>
                 <div class="col-md-12 brdr-btm-ccc-1 ptb20">
-                    <md-checkbox class="example-margin">Situtation (Physical cause of Injuiry)</md-checkbox>
+                    <mat-checkbox class="example-margin">Situtation (Physical cause of Injuiry)</mat-checkbox>
                 </div>
                 <div class="col-md-12 brdr-btm-ccc-1 ptb20">
-                    <md-checkbox class="example-margin">Physical body part Injuired</md-checkbox>
+                    <mat-checkbox class="example-margin">Physical body part Injuired</mat-checkbox>
                 </div>
                 <div class="col-md-12 brdr-btm-ccc-1 ptb20">
-                    <md-checkbox class="example-margin">Primary Type of Injuired</md-checkbox>
+                    <mat-checkbox class="example-margin">Primary Type of Injuired</mat-checkbox>
                 </div>  -->
                 <div class="col-md-12 pt20 pb65" *ngIf="createDOM">
                     <div class="row">
                         <div class="col-md-6">
                             <div class="row">
                                 <!--<div class="col-md-12 pb15">
-                                    <md-checkbox class="example-margin" [(ngModel)]="reportObj.injuryHappened.status">Describe How Injuiry Happened?</md-checkbox>
+                                    <mat-checkbox class="example-margin" [(ngModel)]="reportObj.injuryHappened.status">Describe How Injuiry Happened?</mat-checkbox>
                                 </div>-->
                                 <div class="col-md-12">
                                     <label>Describe How Injury Happened?</label>
@@ -257,7 +257,7 @@
                         <div class="col-md-6">
                             <div class="row">
                                 <!-- <div class="col-md-12 pb15">
-                                    <md-checkbox class="example-margin" [(ngModel)]="reportObj.treatment.status">Treatment Provided</md-checkbox>
+                                    <mat-checkbox class="example-margin" [(ngModel)]="reportObj.treatment.status">Treatment Provided</mat-checkbox>
                                 </div>-->
 
                                 <div class="col-md-12">

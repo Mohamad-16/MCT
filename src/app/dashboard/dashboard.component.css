@@ -133,13 +133,13 @@
 .remainingTime {
   color: #00a651; }
 
-:host /deep/ dropdown-multiselect > div > button {
+:host /deep/ angular2-multiselect > div > button {
   color: rgba(0, 0, 0, 0.5);
   font-size: 13px !important; }
-  :host /deep/ dropdown-multiselect > div > button:focus {
+  :host /deep/ angular2-multiselect > div > button:focus {
     color: rgba(0, 0, 0, 0.5) !important;
     background-color: #FFFFFF !important; }
-  :host /deep/ dropdown-multiselect > div > button:active {
+  :host /deep/ angular2-multiselect > div > button:active {
     color: rgba(0, 0, 0, 0.5) !important;
     background-color: #FFFFFF !important;
     display: inline !important; }

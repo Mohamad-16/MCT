@@ -27,6 +27,7 @@
 * change deprecated mdTooltipPosition to matTooltipPosition
 * change deprecated md-card to mat-card
 * change deprecated mdTooltip to matTooltip
+* change deprecated md-checkbox to mat-checkbox
 * change deprecated md-icon to mat-icon
 * change deprecated mat-menu-trigger-for to matMenuTriggerFor
 * change deprecated md-menu to mat-menu

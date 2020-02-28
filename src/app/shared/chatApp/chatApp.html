@@ -26,7 +26,7 @@
 
                     <span style="width: 100%; display: inline-block; text-align: right;"
                         *ngIf="!chatMessage.isDeleted && chatMessage.id">
-                        <!-- <img [mdMenuTriggerFor]="menu" class='more' *ngIf="chatMessage.id && chatMessage.id!=''"
+                        <!-- <img [matMenuTriggerFor]="menu" class='more' *ngIf="chatMessage.id && chatMessage.id!=''"
                         src="../../assets/cheerTribeImages/more_horizontalDots.png"> -->
                         <svg [matMenuTriggerFor]="menu" style="width:15px;height:15px" viewBox="0 0 30 30"
                             *ngIf="chatMessage.id && chatMessage.id!=''">
@@ -69,7 +69,7 @@
                 <div class="right-side-view context-right pad10" *ngIf="chatMessage.isSender">
                     <span style="width: 100%; display: inline-block; text-align: right;"
                         *ngIf="!chatMessage.isDeleted && chatMessage.id">
-                        <!-- <img [mdMenuTriggerFor]="menu"
+                        <!-- <img [matMenuTriggerFor]="menu"
                             class='more more-admin' *ngIf="chatMessage.id && chatMessage.id!=''"
                             src="../../assets/cheerTribeImages/more_horizontalDots.png"> -->
                         <svg [matMenuTriggerFor]="menu"

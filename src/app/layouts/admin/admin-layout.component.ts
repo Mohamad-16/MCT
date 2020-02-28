@@ -85,6 +85,8 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     const browserLang: string = translate.getBrowserLang();
     this.tempMenuArr = [];
     this.tempMenuArr = this.menuItems.getAll();
+    console.log(this.tempMenuArr,"=============================");
+    
     translate.use(browserLang.match(/en|fr/) ? browserLang : 'en');
     router.events.subscribe((val) => {
       //this.tempMenuArr = [];

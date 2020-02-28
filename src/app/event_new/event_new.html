@@ -82,21 +82,21 @@
                     <div class="row">
                         <div class="col-md-12 ptb15">
                             <span class="bar-before000">Basic Info </span>
-                            <md-checkbox matTooltip="Available in Sign Up & Casual Class Area"
+                            <mat-checkbox matTooltip="Available in Sign Up & Casual Class Area"
                                 [matTooltipPosition]="'below'" *ngIf="selectedTypeIsClass"
                                 [(ngModel)]="eventData.isCasual" class="fr mlr10" (change)="checkAddToCasualClass()">
                                 Add to
                                 Casual Classes
-                            </md-checkbox>
-                            <md-checkbox matTooltip="In App, Casual Class Area" [matTooltipPosition]="'below'"
+                            </mat-checkbox>
+                            <mat-checkbox matTooltip="In App, Casual Class Area" [matTooltipPosition]="'below'"
                                 *ngIf="selectedTypeIsClass" [(ngModel)]="eventData.isACasualOnly" class="fr mlr10"
                                 (change)="checkOnlyCasualClass()">
                                 Available
                                 only as Casual Class
-                            </md-checkbox>
-                            <md-checkbox [disabled]="param" [(ngModel)]="eventData.isStaffOnly" class="fr mlr10">Staff
+                            </mat-checkbox>
+                            <mat-checkbox [disabled]="param" [(ngModel)]="eventData.isStaffOnly" class="fr mlr10">Staff
                                 only
-                            </md-checkbox>
+                            </mat-checkbox>
                         </div>
                         <div class="col-md-12">
 

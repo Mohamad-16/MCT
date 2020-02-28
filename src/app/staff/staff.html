@@ -156,15 +156,15 @@
                     <ng-template ngx-datatable-header-template let-value="value" let-allRowsSelected="allRowsSelected"
                         let-selectFn="selectFn" *ngIf=" list?.key == 'checkbox'">
                         <!--list?.key != 'deleteAction' && list?.key != 'sharedStatus' && list?.key != 'cDate' && -->
-                        <md-checkbox class="example-margin" [checked]="allRowsSelected"
-                            (change)="selectFn(!allRowsSelected)"></md-checkbox>
+                        <mat-checkbox class="example-margin" [checked]="allRowsSelected"
+                            (change)="selectFn(!allRowsSelected)"></mat-checkbox>
                         <!--<input type="checkbox" [checked]="allRowsSelected" (change)="selectFn(!allRowsSelected)"/>-->
                     </ng-template>
                     <ng-template ngx-datatable-cell-template let-value="value" let-isSelected="isSelected"
                         let-onCheckboxChangeFn="onCheckboxChangeFn" *ngIf=" list?.key == 'checkbox'">
                         <!--list?.key != 'deleteAction' && list?.key != 'sharedStatus' && list?.key != 'cDate' && -->
-                        <md-checkbox class="example-margin" [checked]="isSelected"
-                            (change)="onCheckboxChangeFn($event)"></md-checkbox>
+                        <mat-checkbox class="example-margin" [checked]="isSelected"
+                            (change)="onCheckboxChangeFn($event)"></mat-checkbox>
                         <!--<input type="checkbox" [checked]="isSelected" (change)="onCheckboxChangeFn($event)"/>-->
                     </ng-template>
 

@@ -76,7 +76,7 @@
     "ng2-translate": "5.0.0",
     "ng2-validation": "3.9.1",
     "ngx-accordion": "0.0.17",
-    "ngx-bootstrap": "^3.3.0",
+    "ngx-bootstrap": "^2.0.5",
     "ngx-bootstrap-datetime-popup": "^1.2.1",
     "ngx-date-picker": "0.0.24",
     "ngx-lightbox": "^2.1.2",

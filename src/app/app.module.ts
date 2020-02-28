@@ -10,7 +10,7 @@ import { ModalModule } from 'ngx-bootstrap/modal';
 import { TranslateModule, TranslateLoader, TranslateStaticLoader } from 'ng2-translate/ng2-translate';
 import { 
   MatRippleModule, MatSelectModule, MatRadioModule, MatCheckboxModule, MatTooltipModule, MatIconModule,
-  MatMenuModule, MatToolbarModule, MatSidenavModule, MatListModule, MatTabsModule
+  MatMenuModule, MatToolbarModule, MatSidenavModule, MatListModule, MatTabsModule, MatSnackBarModule,
 } from '@angular/material';
 import { FlexLayoutModule } from '@angular/flex-layout';
 import { ToastModule } from 'ng2-toastr/ng2-toastr';
@@ -101,6 +101,8 @@ export class CustomOption extends ToastOptions {
     MatSidenavModule,
     MatListModule,
     MatTabsModule,
+    MatSnackBarModule,
+    MatCheckboxModule,
     CoreModule.forRoot(),
     CalendarModule.forRoot(),
     ToastModule.forRoot(),

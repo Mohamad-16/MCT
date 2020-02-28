@@ -65,7 +65,7 @@
 
   <mat-sidenav-container class="app-inner app-leftmenu">
     <mat-sidenav #sidemenu class="sidebar-panel customeSideMenu" style="background : rgba(0,0,0,0)" id="sidebar-panel"
-      [mode]="'over'">
+      opened=true disableClose>
       <mat-nav-list appAccordion class="navigation">
         <mat-list-item appAccordionLink *ngFor="let menuitem of tempMenuArr" group="{{menuitem.state}}"
           [ngClass]="menuitem.state+'_state'" matTooltip="{{menuitem.info | translate}}" [matTooltipPosition]="'right'">

@@ -255,10 +255,9 @@
                                                             <option>Sydney</option>
                                                         </select> -->
                                                     <div class="dis-inline col-md-8">
-                                                        <dropdown-multiselect [(ngModel)]="locations"
-                                                            [dropdownConfig]="options"
-                                                            (ngModelChange)="onChange($event)" [autoClose]=true>
-                                                        </dropdown-multiselect>
+                                                        <!-- <angular2-multiselect [(ngModel)]="locations"
+                                                            (ngModelChange)="onChange($event)">
+                                                        </angular2-multiselect> -->
                                                     </div>
                                                 </div>
 
@@ -888,7 +887,7 @@
                                                     *ngIf="list.postTo == 'staff'">Staff</button>
 
                                                 <!-- Drop Menu For Deleting or Editing a Feed  -->
-                                                <button mat-icon-button [mdMenuTriggerFor]="menu">
+                                                <button mat-icon-button [matMenuTriggerFor]="menu">
                                                     <img src="../../assets/cheerTribeImages/more_horizontalDots.png">
                                                 </button>
                                                 <mat-menu #menu="matMenu">
@@ -1032,7 +1031,7 @@
                                                                 {{clist.createdBy[0].firstName}}
                                                                 {{clist.createdBy[0].lastName}}
 
-                                                                <button mat-icon-button [mdMenuTriggerFor]="menu" style="width: 25px;
+                                                                <button mat-icon-button [matMenuTriggerFor]="menu" style="width: 25px;
                                                                 height: 25px; line-height: 25px;"
                                                                     *ngIf="!clist.isEditing">
                                                                     <img class='more'
@@ -1238,7 +1237,7 @@
                                                                 Start</button>
                                                         </li>
                                                         <li class="plr5" *ngIf="!list.isClosed">
-                                                            <button mat-icon-button [mdMenuTriggerFor]="menu">
+                                                            <button mat-icon-button [matMenuTriggerFor]="menu">
                                                                 <img
                                                                     src="../../assets/cheerTribeImages/more_horizontalDots.png">
                                                             </button>

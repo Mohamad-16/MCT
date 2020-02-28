@@ -14,7 +14,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DashboardComponent } from './dashboard.component';
 import { DashboardRoutes } from './dashboard.routing';
 import { MomentModule } from 'angular2-moment';
-import { DropdownMultiselectModule } from 'ng2-dropdown-multiselect';
+import { AngularMultiSelectModule } from 'angular2-multiselect-dropdown';
 // import { VgCoreModule } from 'videogular2/compiled/src/core';
 // import { VgControlsModule } from 'videogular2/controls';
 // import { VgOverlayPlayModule } from 'videogular2/overlay-play';
@@ -38,7 +38,7 @@ import { LightboxModule } from 'ngx-lightbox';
     NgxDatatableModule,
     FlexLayoutModule,
     CoreModule,
-    DropdownMultiselectModule,
+    AngularMultiSelectModule,
     DatepickerModule,
     FormsModule,
     ReactiveFormsModule,
