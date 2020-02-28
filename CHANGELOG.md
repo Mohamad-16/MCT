@@ -11,16 +11,16 @@
 * datatable vertical scroll height
 * datatable fullscreen width
 * Auth layout z-index issue
-* Minor angular 4 fixes
-* css theming imports fix (angular material 2 beta.3)
+* Minor angular 5 fixes
+* css theming imports fix (angular material 2.0.5 )
 * perfect-scrollbar layout fix (angular material 2 beta.3)
 
 ##### Features
 * Update to angular-cli v1
 * Update to angular 4
-* Update to angular material 2 beta.3
+* Update to angular material 2.0.5
 * Add chips demo
-
+* ngx-lightbox used instead of angular2-lightbox
 
 ##### Misc
 * change deprecated <template> to <ng-template>
@@ -46,8 +46,8 @@
 
 #### Minimum Requirements After Update
 * angular-cli v1
-* angular 4
-* angular material 2 beta.3
+* angular 5
+* angular material 2.0.5
 
 
 
@@ -185,5 +185,10 @@ Only scss changes in this update so you can go ahead and replace your assets/scs
 
 #### `1.0` (2017-01-03)
 ***
+
+#### Needed To Fix
+* MultiSelect DropDown
+* Error Handler In HttpRequest
+* ExportFile Component is missed to import in some module
 
 Initial release
