@@ -136,8 +136,8 @@ export class LoginComponent {
                     }
                 },
                 err => {
-                    // console.log('error', err._body);
-                    let errorResponse = JSON.parse(err._body)
+                    console.log('error', err);
+                    let errorResponse = err
                     if (errorResponse['statusCode'] == 401 && errorResponse.error.message != "Invalid Credentials") {
                         errorResponse.error.message = "Your club has been deactivated. Please contact Admin for more details"
                     }

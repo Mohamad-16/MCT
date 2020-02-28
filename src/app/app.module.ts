@@ -43,6 +43,7 @@ import { AthleteService } from './services/athleteService';
 import { FileServices } from './services/file.service';
 import { StaffService } from './services/staffService';
 import { ChatService } from './services/chat.service';
+import { AuthInterceptorService } from './services/auth-interceptor.service';
 // import { DatepickerModule } from 'ngx-date-picker';
 import { NgxMyDatePickerModule } from 'ngx-mydatepicker';
 
@@ -127,6 +128,7 @@ export class CustomOption extends ToastOptions {
     StaffService,
     FileServices,
     { provide: ToastOptions, useClass: CustomOption },
+    { provide: HTTP_INTERCEPTORS ,useClass: AuthInterceptorService,multi:true}
   ],
   entryComponents: [],
   bootstrap: [AppComponent]
