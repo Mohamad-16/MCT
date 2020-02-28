@@ -2,6 +2,7 @@ import { Component, ViewChild, group, Input } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MapService } from '../services/errMapServices/errMapService';
 import { MESSAGES } from "../services/messages/messages.services";
+import { historyMsg } from "../services/history.service";
 import { REGEX } from "../services/regx.service";
 import { AbsenceReqModel, ApprovRejComponent } from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
 import { CasualClassBookingModel, CasualClassBookingComponent } from "../shared/dialouges/casualClassBooking/casualClassBookingDialogue";
@@ -83,6 +84,7 @@ export class AthleteDetailComponent {
         teamHistory: "teamHistory",
         eventHistory: "eventHistory"
     }
+
     selectedHistoryType: String = this.historyTypes.membershipHistory
 
     @ViewChild('myTable') table: any;
@@ -96,7 +98,7 @@ export class AthleteDetailComponent {
     fromDate: any;
     toDate: any;
     startingDate: string;
-
+    mainType: string
     filterForAddingClass = {
         "searchKey": "",
         "sort": [
@@ -139,6 +141,7 @@ export class AthleteDetailComponent {
     @ViewChild("ageChangeConfirm") ageChangeConfirmModel: ConfirmBackModel;
     @ViewChild("saveConfirm") saveConfirmModel: ConfirmBackModel;
     values: any;
+    historyData: any;
 
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, public loginService: loginService, private CalenderService: CalenderService, public FileServices: FileServices, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private AthleteService: AthleteService) {
         //window.scrollTo(0,0);
@@ -184,12 +187,16 @@ export class AthleteDetailComponent {
                     dynamicClass: 'width60px'
                 },
                 {
-                    label: 'Team name',
+                    label: 'Team name.',
                     key: 'name'
                 },
                 {
                     label: 'Date Joined',
-                    key: 'date'
+                    key: 'createdAt'
+                },
+                {
+                    label: 'Season',
+                    key: 'season'
                 }
             ],
             eventHistory: [
@@ -205,7 +212,11 @@ export class AthleteDetailComponent {
                 },
                 {
                     label: 'Date Range',
-                    key: 'date'
+                    key: 'createdAt'
+                },
+                {
+                    label: 'Season',
+                    key: 'season'
                 }
             ],
             membershipHistory: [
@@ -217,11 +228,15 @@ export class AthleteDetailComponent {
                 },
                 {
                     label: 'Action',
-                    key: 'action'
+                    key: 'Action'
                 },
                 {
-                    label: 'Date',
-                    key: 'date'
+                    label: 'createdAt',
+                    key: 'createdAt'
+                },
+                {
+                    label: 'Season',
+                    key: 'season'
                 }
             ]
         }
@@ -923,7 +938,16 @@ export class AthleteDetailComponent {
 
             ];
         }
-        this.getMoreRecords(init);
+        console.log("this.selectedTabIndx------>", this.selectedTabIndx);
+
+        if (this.selectedTabIndx == 8) {
+            this.mainType = "";
+            this.getHistory(this.mainType);
+        }
+        else {
+            this.getMoreRecords(init);
+
+        }
 
         var myDom = $('.tab-header material-datepicker .datepicker');
 
@@ -2521,8 +2545,23 @@ export class AthleteDetailComponent {
         console.log(e)
         console.log(this.columnList)
         this.columnList = this.historyColumns[e]
-        console.log(e)
+        console.log("history--->" + e)
         console.log(this.columnList)
+        // membershipHistory: "membershipHistory",
+        //     teamHistory: "teamHistory",
+        //         eventHistory: "eventHistory"
+        if (e == "membershipHistory") {
+            this.mainType = "USERS"
+            this.getHistory(this.mainType)
+        }
+        else if (e == "teamHistory") {
+            this.mainType = "TEAM"
+            this.getHistory(this.mainType)
+        }
+        else {
+            this.mainType = "CALENDER"
+            this.getHistory(this.mainType)
+        }
     }
 
     viewInjuryReport(report) {
@@ -2556,6 +2595,94 @@ export class AthleteDetailComponent {
 
     }
 
+    getHistory(mainType) {
+
+        mainType = (mainType == "") ? "USERS" : mainType
+        let requestObject = {
+            "searchKey": "",
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": [
+                    {
+                        "key": "mainType",
+                        "value": mainType
+                    },
+                    {
+                        "key": "user._id",
+                        "value": this.athleteDetail._id
+                    }
+                ],
+                "rangeFilter": [
+                    {
+                        // "key": "createdAt",
+                        // "value": {
+                        //     "from": "string",
+                        //     "to": "string"
+                        // }
+                    }
+                ]
+            },
+            "sort": [
+
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 10
+            }
+        }
+        // if (mainType == "TEAM") {
+        //     requestObject.filters.valueFilters.push({
+        //         "key": "team.athlets._id",
+        //         "value": this.athleteDetail._id
+        //     })
+        // }
+        this.AthleteService.getHistoryList(requestObject).subscribe(
+            res => {
+                this.historyData = res.result.data;
+                var rows = [];
+                this.totalCount = res.result.data.length;
+                var data: any;
+                res.result.data.forEach(historyData => {
+                    if (mainType == "TEAM") {
+                        data = {}
+                        data['createdAt'] = historyData.createdAt
+                        data['name'] = historyData.team[0].name;
+                        data['season'] = moment(historyData.season[0].startDate).format("DD MMM YYYY") + " - " + moment(historyData.season[0].endDate).format("DD MMM YYYY");
+                        console.log("data", data);
+                        rows.push(data);
+                    } else if (mainType == "USERS") {
+                        data = {};
+                        data['Action'] = historyMsg.user[historyData.subType];
+                        data['createdAt'] = historyData.createdAt;
+                        data['season'] = moment(historyData.season[0].startDate).format("DD MMM YYYY") + " - " + moment(historyData.season[0].endDate).format("DD MMM YYYY");
+                        console.log("data", data);
+                        rows.push(data);
+                    }
+                    else {
+                        data = {};
+                        data['name'] = historyData.event[0].tittle;
+                        data['createdAt'] = historyData.createdAt;
+                        data['season'] = moment(historyData.season[0].startDate).format("DD MMM YYYY") + " - " + moment(historyData.season[0].endDate).format("DD MMM YYYY");
+                        console.log("data", data);
+                        rows.push(data);
+                    }
+
+                })
+                let i = 1
+                rows = rows.map((row) => {
+                    row['setindex'] = i
+                    i++
+                    return row
+                });
+
+                this.rows = rows
+
+            },
+            err => {
+
+                console.log('Error Getting history', err);
+            });
+    }
 
 }
 

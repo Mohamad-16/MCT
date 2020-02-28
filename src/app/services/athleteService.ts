@@ -24,6 +24,12 @@ export class AthleteService {
         var respData = CommonService.authReq('web/api/v1/teams/list');
         return this.http.post(respData.url, dataObj, { headers: respData.headers }).map(res => res.json())
     }
+    // history
+    getHistoryList(dataObj) {
+
+        var respData = CommonService.authReq('api/v1/history/list');
+        return this.http.post(respData.url, dataObj, { headers: respData.headers }).map(res => res.json())
+    }
 
     getCalenderList(data) {
         var respData = CommonService.authReq('web/api/v1/calendar/event/list');

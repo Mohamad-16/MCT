@@ -1044,11 +1044,40 @@
                                         </div>
                                     </div>
                                 </div>
+                                <div class="row mlr0 "
+                                    *ngIf="tabListArr[selectedTabIndx] == 'History' && staffDetail.isRegisterd">
+
+                                    <div class="col-md-3">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="form-group">
+                                                    <span class="pr10">History Type</span>
+                                                    <select class="form-control" (ngModel)="selectedHistoryType"
+                                                        (change)="onHistoryTypeSelect($event.target.value)">
+                                                        <option [value]="historyTypes.membershipHistory"
+                                                            [selected]="selectedHistoryType==historyTypes.membershipHistory">
+                                                            Membership History
+                                                        </option>
+                                                        <option [value]="historyTypes.teamHistory"
+                                                            [selected]="selectedHistoryType==historyTypes.teamHistory">
+                                                            Team History
+                                                        </option>
+                                                        <option [value]="historyTypes.eventHistory"
+                                                            [selected]="selectedHistoryType==historyTypes.eventHistory">
+                                                            Event History
+                                                        </option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                             <div class="col-md-12 tab-content plr0">
                                 <div *ngIf="!drawAgain">
                                     <div class="rightloader rightloader-position"></div>
                                 </div>
+
                                 <ngx-datatable #myTable *ngIf="drawAgain" class="material expandable"
                                     [columnMode]="'force'" [headerHeight]="50" [footerHeight]="50" [rowHeight]="'auto'"
                                     [rows]="rows" [limit]="5">
@@ -1179,6 +1208,7 @@
                                 </ngx-datatable>
                             </div>
                         </div>
+
                     </div>
 
                 </div>

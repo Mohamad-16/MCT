@@ -26,6 +26,7 @@ import { ViewPDFandImageModel, ViewPDFandImageDialogueComponent } from '../share
 import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'angular2-lightbox';
 import { ConfirmBackModel } from 'app/shared/dialouges/newEventConfirmBack/confirmBackDialogue';
 import { fileUpload1 } from 'app/shared/fileUpload/fileUplod';
+import { historyMsg } from 'app/services/history.service';
 
 
 @Component({
@@ -67,7 +68,7 @@ export class StaffDetailComponent {
         }
     ];
     coachOrRecp: string = 'coach';
-    tabListArr: any = ['Teams', 'Classes', 'Upcoming Events', 'Absence Requests', 'Attendance', 'Family Unit'];
+    tabListArr: any = ['Teams', 'Classes', 'Upcoming Events', 'Absence Requests', 'Attendance', 'Family Unit', 'History'];
     tabsDisabledForPendingCoach: any = ['Absence Requests', 'Attendance', 'Family Unit'];
     staffDetail: any;
     scopeChangeRequestDetail: any
@@ -150,7 +151,16 @@ export class StaffDetailComponent {
     classesToDelete = []
     classesToAdd = []
     subTypes: any;
+    historyColumns: any;
+    historyTypes = {
+        membershipHistory: "membershipHistory",
+        teamHistory: "teamHistory",
+        eventHistory: "eventHistory"
+    }
+    historyData: any;
+    selectedHistoryType: String = this.historyTypes.membershipHistory
     @ViewChild("saveConfirm") saveConfirmModel: ConfirmBackModel;
+    mainType: string;
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, public sanitizer: DomSanitizer, public loginService: loginService, private CalenderService: CalenderService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private SettingService: SettingService, private toastr: ToastsManager, private staffService: StaffService, private ErrorshowService: ErrorshowService, private AthleteService: AthleteService) {
         this.errorMap = new MapService();
         _lighboxConfig.disableScrolling = true
@@ -167,6 +177,68 @@ export class StaffDetailComponent {
         this.staffDetail = {};
         this.route.params.subscribe(params =>
             this.param = params);
+        this.historyColumns = {
+            teamHistory: [
+                {
+                    label: '#',
+                    key: 'setindex',
+                    width: 10,
+                    dynamicClass: 'width60px'
+                },
+                {
+                    label: 'Team name',
+                    key: 'name'
+                },
+                {
+                    label: 'Date Joined',
+                    key: 'createdAt'
+                },
+                {
+                    label: 'Season',
+                    key: 'season'
+                }
+            ],
+            eventHistory: [
+                {
+                    label: '#',
+                    key: 'setindex',
+                    width: 10,
+                    dynamicClass: 'width60px'
+                },
+                {
+                    label: 'Event name',
+                    key: 'name'
+                },
+                {
+                    label: 'Date Range',
+                    key: 'createdAt'
+                },
+                {
+                    label: 'Season',
+                    key: 'season'
+                }
+            ],
+            membershipHistory: [
+                {
+                    label: '#',
+                    key: 'setindex',
+                    width: 10,
+                    dynamicClass: 'width60px'
+                },
+                {
+                    label: 'Action',
+                    key: 'Action'
+                },
+                {
+                    label: 'createdAt',
+                    key: 'createdAt'
+                },
+                {
+                    label: 'Season',
+                    key: 'season'
+                }
+            ]
+        }
         console.log('this.param', this.param.type)
         if (this.param.type == 'Receptionist') {
             this.headerLabel = 'Receptionist ID';
@@ -400,6 +472,9 @@ export class StaffDetailComponent {
                             width: 30
                         },
                     ]
+                },
+                {
+                    mycolumn: this.historyColumns.membershipHistory
                 }
             ];
             this.metaJsonfile = [
@@ -412,6 +487,7 @@ export class StaffDetailComponent {
             ];
 
         }
+
         this.getEventTypes()
         this.getInitialData()
 
@@ -1164,7 +1240,14 @@ export class StaffDetailComponent {
                 }
             ];
         }
-        this.getMoreRecords(init);
+        if (this.selectedTabIndx == 6) {
+            this.mainType = "";
+            this.getHistory(this.mainType);
+        }
+        else {
+            this.getMoreRecords(init);
+        }
+
 
         var myDom = $('.tab-header material-datepicker .datepicker');
 
@@ -2428,6 +2511,128 @@ export class StaffDetailComponent {
     onDateChanged(event) {
         console.log('event', event);
 
+    }
+    onHistoryTypeSelect(e) {
+        console.log(e)
+        console.log(this.columnList)
+        this.columnList = this.historyColumns[e]
+        console.log("history--->" + e)
+        console.log(this.columnList)
+        // membershipHistory: "membershipHistory",
+        //     teamHistory: "teamHistory",
+        //         eventHistory: "eventHistory"
+        if (e == "membershipHistory") {
+            this.mainType = "USERS"
+            this.getHistory(this.mainType)
+        }
+        else if (e == "teamHistory") {
+            this.mainType = "TEAM"
+            this.getHistory(this.mainType)
+        }
+        else {
+            this.mainType = "CALENDER"
+            this.getHistory(this.mainType)
+        }
+    }
+
+    getHistory(mainType) {
+
+        mainType = (mainType == "") ? "USERS" : mainType
+        let requestObject = {
+            "searchKey": "",
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": [
+                    {
+                        "key": "mainType",
+                        "value": mainType
+                    },
+                    {
+                        "key": "user._id",
+                        "value": this.staffDetail._id
+                    }
+                ],
+                "rangeFilter": [
+                    {
+                        // "key": "createdAt",
+                        // "value": {
+                        //     "from": "string",
+                        //     "to": "string"
+                        // }
+                    }
+                ]
+            },
+            "sort": [
+
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 10
+            }
+        }
+        // if (mainType == "TEAM") {
+        //     requestObject.filters.valueFilters.push({
+        //         "key": "team.athlets._id",
+        //         "value": this.athleteDetail._id
+        //     })
+        // }
+
+        this.staffService.getHistoryList(requestObject).subscribe(
+            res => {
+                this.historyData = res.result.data;
+                var rows = [];
+                this.totalCount = res.result.data.length;
+                var data: any;
+                res.result.data.forEach(historyData => {
+                    if (mainType == "TEAM") {
+                        data = {}
+                        data['createdAt'] = historyData.createdAt
+                        data['name'] = historyData.team[0].name;
+                        data['season'] = moment(historyData.season[0].startDate).format("DD MMM YYYY") + " - " + moment(historyData.season[0].endDate).format("DD MMM YYYY");
+                        // console.log("data", data);
+                        rows.push(data);
+                    } else if (mainType == "USERS") {
+                        data = {};
+
+                        // console.log("--->", historyData.miscellaneous.oldScope);
+                        if (historyData.miscellaneous.newScope) {
+                            let uniqueScope = historyData.miscellaneous.newScope.filter((o) => historyData.miscellaneous.oldScope.indexOf(o) === -1);
+                            // console.log(uniqueScope);
+                            uniqueScope = uniqueScope[0].toLowerCase()
+                            data['Action'] = historyMsg.user[historyData.subType] + " " + uniqueScope;
+                        }
+                        else {
+                            data['Action'] = historyMsg.user[historyData.subType];
+                        }
+                        data['createdAt'] = historyData.createdAt;
+                        data['season'] = moment(historyData.season[0].startDate).format("DD MMM YYYY") + " - " + moment(historyData.season[0].endDate).format("DD MMM YYYY");
+                        // console.log("data", data);
+                        rows.push(data);
+                    }
+                    else {
+                        data = {};
+                        data['name'] = historyData.event[0].tittle;
+                        data['createdAt'] = historyData.createdAt;
+                        data['season'] = moment(historyData.season[0].startDate).format("DD MMM YYYY") + " - " + moment(historyData.season[0].endDate).format("DD MMM YYYY");
+                        // console.log("data", data);
+                        rows.push(data);
+                    }
+
+                })
+                let i = 1
+                rows = rows.map((row) => {
+                    row['setindex'] = i
+                    i++
+                    return row
+                });
+
+                this.rows = rows
+
+            },
+            err => {
+
+                console.log('Error Getting history', err);
+            });
     }
 }
 
