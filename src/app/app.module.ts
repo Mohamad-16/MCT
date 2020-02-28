@@ -8,7 +8,10 @@ import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { CoreModule } from 'app/core.module';
 import { ModalModule } from 'ngx-bootstrap/modal';
 import { TranslateModule, TranslateLoader, TranslateStaticLoader } from 'ng2-translate/ng2-translate';
-import { MatRippleModule, MatSelectModule, MatRadioModule, MatCheckboxModule } from '@angular/material';
+import { 
+  MatRippleModule, MatSelectModule, MatRadioModule, MatCheckboxModule, MatTooltipModule, MatIconModule,
+  MatMenuModule, MatToolbarModule, MatSidenavModule, MatListModule
+} from '@angular/material';
 import { FlexLayoutModule } from '@angular/flex-layout';
 import { ToastModule } from 'ng2-toastr/ng2-toastr';
 import { ToastOptions } from 'ng2-toastr';
@@ -40,7 +43,7 @@ import { AthleteService } from './services/athleteService';
 import { FileServices } from './services/file.service';
 import { StaffService } from './services/staffService';
 import { ChatService } from './services/chat.service';
-import { DatepickerModule } from 'ngx-date-picker';
+// import { DatepickerModule } from 'ngx-date-picker';
 import { NgxMyDatePickerModule } from 'ngx-mydatepicker';
 
 // import {MessagingService} from './services/me'
@@ -90,11 +93,17 @@ export class CustomOption extends ToastOptions {
     MatSelectModule, 
     MatRadioModule, 
     MatCheckboxModule,
+    MatTooltipModule,
+    MatIconModule,
+    MatMenuModule,
+    MatToolbarModule,
+    MatSidenavModule,
+    MatListModule,
     CoreModule.forRoot(),
     CalendarModule.forRoot(),
     ToastModule.forRoot(),
     NgxMyDatePickerModule.forRoot(),
-    DatepickerModule,
+    // DatepickerModule,
     ProgressHttpModule
     // AngularFireModule.initializeApp(environment.firebase),
     // AngularFireMessagingModule

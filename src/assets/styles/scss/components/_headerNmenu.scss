@@ -1,7 +1,7 @@
 /*header abd side  nav*/
 
-md-sidenav-container.app-leftmenu {
-  .mat-sidenav.mat-sidenav-closed.customeSideMenu , md-sidenav.md-closed.customeSideMenu {
+mat-sidenav-container.app-leftmenu {
+  .mat-sidenav.mat-sidenav-closed.customeSideMenu , mat-sidenav.md-closed.customeSideMenu {
     min-width: 80px !important;
     max-width: 80px !important;
     width: 80px !important;
@@ -10,7 +10,7 @@ md-sidenav-container.app-leftmenu {
   }
 
 }
-md-toolbar.main-header {
+mat-toolbar.main-header {
   color: #fff;
   background: #9999ff url("./../../assets/cheerTribeImages/headerBanner.png");
 }
@@ -28,7 +28,7 @@ md-toolbar.main-header {
   padding: 2px;
 }
 
-md-list-item.open.mat-list-item {
+mat-list-item.open.mat-list-item {
   //color : #9999FF !important;
   //background-color:#9999FF;
   pointer-events: none;
@@ -45,7 +45,7 @@ md-list-item.open.mat-list-item {
   }
 }
 
-md-list-item {
+mat-list-item {
   a {
     span {
       &[class^="micon"], [class*=" micon"]{
@@ -68,8 +68,8 @@ md-list-item {
   }
 }
 
-md-toolbar-row .search-bar {
-  md-icon {
+mat-toolbar-row .search-bar {
+  mat-icon {
     left: inherit !important;
     right: 15px !important;
     color: #ccced0 !important;

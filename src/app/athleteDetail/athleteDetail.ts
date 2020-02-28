@@ -21,7 +21,7 @@ import * as _ from 'underscore';
 import * as moment from 'moment';
 import { loginService } from '../services/login.service';
 import { INgxMyDpOptions } from 'ngx-mydatepicker';
-import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'angular2-lightbox';
+import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'ngx-lightbox';
 import { ConfirmBackModel } from 'app/shared/dialouges/newEventConfirmBack/confirmBackDialogue';
 import { _switch } from 'rxjs/operator/switch';
 import { DISABLED } from '@angular/forms/src/model';

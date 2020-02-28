@@ -1,4 +1,4 @@
-
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { NgModule } from "@angular/core";
 import { RouterModule } from '@angular/router';
 import { AllergyReport } from "./allergyReport";
@@ -12,9 +12,10 @@ import { CommonModule } from '@angular/common';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { DatepickerModule } from 'angular2-material-datepicker';
 import { CoreModule } from "../core.module";
-import { LightboxModule } from 'angular2-lightbox';
+import { LightboxModule } from 'ngx-lightbox';
 @NgModule({
     imports: [
+        BrowserAnimationsModule,
         RouterModule.forChild(AllergyReportRouting),
         FormsModule,
         , CommonModule, NgxDatatableModule, DatepickerModule, CoreModule, LightboxModule, MatInputModule, MatIconModule, MatCardModule, MatButtonModule, MatListModule, MatProgressBarModule, MatMenuModule

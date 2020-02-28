@@ -9,8 +9,8 @@
                 <div [hidden]="showSeasonFilter" class="pull-right">
                     <span class="season-lable">Season</span>
                     <select [(ngModel)]="seasonName" class="form-control-duplicate-season width220px form-control-duplicate-season"
-                    (change)="changeSeason($event.target.value)" mdTooltip="Filter your season"
-                    [mdTooltipPosition]="'below'">
+                    (change)="changeSeason($event.target.value)" matTooltip="Filter your season"
+                    [matTooltipPosition]="'below'">
                     <option [selected]="seasonId == 'All Season'">All Season</option>
                     <option *ngFor="let season of seasonData" [selected]="seasonId == season._id" [value]="season._id">{{season.startDate| date: 'dd MMM y'}} - {{ season.endDate| date: 'dd MMM y'}}</option>
                     </select>
@@ -82,7 +82,7 @@
                         <!--</div>-->
                         <div class="col-xs-3 mt15 srchText">
                             <div class="form-group">
-                                <md-icon role="img" class="material-icons mat-icon" aria-label="search">search</md-icon>
+                                <mat-icon role="img" class="material-icons mat-icon" aria-label="search">search</mat-icon>
                                 <input type="text" #searchText name="searchText" class="form-control dark_input"
                                     placeholder="Search" />
                             </div>
@@ -171,8 +171,8 @@
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
                         *ngIf="list?.key == 'status' && selectedTabIndx != 7">
                         <!--[ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'"-->
-                        <div class="activInactivStatus" [mdTooltipPosition]="'above'"
-                            [mdTooltip]="row?.isRegisterd? (row?.isDeleted? 'Deleted' : 'Approved'): (row?.isRejected? 'Rejected': 'Pending')">
+                        <div class="activInactivStatus" [matTooltipPosition]="'above'"
+                            [matTooltip]="row?.isRegisterd? (row?.isDeleted? 'Deleted' : 'Approved'): (row?.isRejected? 'Rejected': 'Pending')">
                             <img src="../../assets/cheerTribeImages/statusActive.png" *ngIf="row?.isRegisterd">
                             <img src="../../assets/cheerTribeImages/inactive1.png" *ngIf="!row?.isRegisterd">
                         </div>
@@ -182,8 +182,8 @@
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
                         *ngIf="list?.key == 'status' && selectedTabIndx == 7">
                         <!--[ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'"-->
-                        <div class="activInactivStatus" [mdTooltipPosition]="'above'"
-                            [mdTooltip]="row?.isApproved? (row?.isDeleted? 'Deleted' : 'Approved'): (row?.isRejected? 'Rejected': 'Pending')">
+                        <div class="activInactivStatus" [matTooltipPosition]="'above'"
+                            [matTooltip]="row?.isApproved? (row?.isDeleted? 'Deleted' : 'Approved'): (row?.isRejected? 'Rejected': 'Pending')">
                             <img src="../../assets/cheerTribeImages/statusActive.png" *ngIf="row?.isApproved">
                             <img src="../../assets/cheerTribeImages/inactive1.png" *ngIf="!row?.isApproved">
                         </div>

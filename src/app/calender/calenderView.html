@@ -21,8 +21,8 @@
                 <!-- <div class="dis-inline clr-fff pr15">
                             <span class="season-lable">Season</span>
                             <select [(ngModel)]="seasonName" class="form-control-duplicate-season width220px form-control-duplicate-season"
-                            (change)="changeSeason($event.target.value)" mdTooltip="Filter your season"
-                            [mdTooltipPosition]="'below'">
+                            (change)="changeSeason($event.target.value)" matTooltip="Filter your season"
+                            [matTooltipPosition]="'below'">
                             <option [selected]="seasonId == 'All Season'">All Season</option>
                             <option *ngFor="let season of seasonData" [selected]="seasonId == season._id" [value]="season._id">{{season.startDate| date: 'dd MMM y'}} - {{ season.endDate| date: 'dd MMM y'}}</option>
                             </select>
@@ -84,8 +84,8 @@
                     <span class="season-lable">Season</span>
                     <select [(ngModel)]="seasonName"
                         class="form-control-duplicate-season width220px form-control-duplicate-season"
-                        (change)="changeSeason($event.target.value)" mdTooltip="Filter your season"
-                        [mdTooltipPosition]="'below'">
+                        (change)="changeSeason($event.target.value)" matTooltip="Filter your season"
+                        [matTooltipPosition]="'below'">
                         <option [selected]="seasonId == 'All Season'">All Season</option>
                         <option *ngFor="let season of seasonData" [selected]="seasonId == season._id"
                             [value]="season._id">{{season.startDate| date: 'dd MMM y'}} -
@@ -105,7 +105,7 @@
         </div>
     </div>
     <div class="btn-floating">
-        <button mdTooltip="New Event" (click)="newEventClicked()" [mdTooltipPosition]="'left'"
+        <button matTooltip="New Event" (click)="newEventClicked()" [matTooltipPosition]="'left'"
             [routerLink]="['/newEvent']">
             <img src="../../assets/cheerTribeImages/plusIcon.png">
         </button>

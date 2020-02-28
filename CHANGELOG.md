@@ -24,6 +24,17 @@
 
 ##### Misc
 * change deprecated <template> to <ng-template>
+* change deprecated mdTooltipPosition to matTooltipPosition
+* change deprecated mdTooltip to matTooltip
+* change deprecated md-icon to mat-icon
+* change deprecated mat-menu-trigger-for to matMenuTriggerFor
+* change deprecated md-menu to mat-menu
+* change deprecated md-sidenav to mat-sidenav
+* change deprecated mdMenu to matMenu
+* change deprecated md-list to mat-list
+* change deprecated md-nav-list to mat-list-item
+* change deprecated md-toolbar to mat-toolbar
+* change deprecated angular2-lightbox to ngx-lightbox
 * change deprecated <md-progress-circle> to <md-progress-spinner>
 
 

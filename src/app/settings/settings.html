@@ -590,7 +590,7 @@
                     </md-tab>
                     <md-tab>
                         <ng-template md-tab-label>
-                            <span mdTooltip="Appears in App Main Menu">Club Info</span>
+                            <span matTooltip="Appears in App Main Menu">Club Info</span>
                         </ng-template>
                     </md-tab>
                     <md-tab>
@@ -616,7 +616,7 @@
                         <div class="col-xs-5 mt15 srchText" *ngIf="selectedTabIndx != 2">
                             <!--<div class="form-group" *ngIf="selectedTabIndx != 4 ">-->
                             <!--&lt;!&ndash; && selectedTabIndx != 0 &ndash;&gt;-->
-                            <!--<md-icon role="img" class="material-icons mat-icon" aria-label="search">search</md-icon>-->
+                            <!--<mat-icon role="img" class="material-icons mat-icon" aria-label="search">search</mat-icon>-->
                             <!--<input type="text"   class="form-control dark_input" placeholder="Search" />-->
                             <!--</div>-->
                             <!--Modified  Inputbox and add search button-->
@@ -625,7 +625,7 @@
                                 <button class="exportBtn">Search</button>
                             </div> -->
                             <div class="form-inline form-group" *ngIf="selectedTabIndx != 8">
-                                <md-icon role="img" class="material-icons mat-icon" aria-label="search">search</md-icon>
+                                <mat-icon role="img" class="material-icons mat-icon" aria-label="search">search</mat-icon>
                                 <input type="text" class="form-control search-width" (keyup)="updateFilter($event)"
                                     placeholder="Type to Search">
                                 <!-- <button class="exportBtn">Search</button> -->
@@ -653,9 +653,9 @@
                                 <button class="exportBtn" *ngIf="selectedTabIndx == 8"
                                     (click)="toShowRightContainer('new')">New Season Date</button>
                                 <span *ngIf="selectedTabIndx == 8"
-                                    mdTooltip="Create your Season start & end dates here & set the date that your Registration for each Season Opens.
+                                    matTooltip="Create your Season start & end dates here & set the date that your Registration for each Season Opens.
                                     Once people have registered, they have access to the App from the start date of the Season."
-                                    [mdTooltipPosition]="'below'">
+                                    [matTooltipPosition]="'below'">
                                     <i class="fa fa-info-circle blink"></i>
                                 </span>
                             </div>
@@ -752,14 +752,14 @@
                                     <!-- <span *ngIf="list.key != 'yourLink' && selectedTabIndx == '4'">{{row[list.key]}}</span> -->
                                     <!--add toolTipText-->
                                     <span *ngIf="list.key == 'id' || list.key =='_id'"
-                                        class="link-click {{row[list.key]}}" mdTooltip="{{row.name}}"
-                                        [mdTooltipPosition]="'above'"
+                                        class="link-click {{row[list.key]}}" matTooltip="{{row.name}}"
+                                        [matTooltipPosition]="'above'"
                                         (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row[list.key])">{{row.name}}</span>
                                     <span
                                         *ngIf="list.key == 'createdAt' ">{{row.createdAt|date:'dd/MM/yyyy ,hh:mm a'}}</span>
                                     <div class="activInactivStatus" *ngIf="list?.key == 'isActive'"
-                                        [mdTooltipPosition]="'above'"
-                                        [mdTooltip]="row?.isActive ? 'Active': 'Inactive'">
+                                        [matTooltipPosition]="'above'"
+                                        [matTooltip]="row?.isActive ? 'Active': 'Inactive'">
                                         <img src="../../assets/cheerTribeImages/statusActive.png" *ngIf="row?.isActive">
                                         <img src="../../assets/cheerTribeImages/inactive1.png" *ngIf="!row?.isActive">
                                     </div>
@@ -779,21 +779,21 @@
                                     <!-- <span *ngIf="list.key != 'yourLink' && selectedTabIndx == '4'">{{row[list.key]}}</span> -->
                                     <span *ngIf="list.key == 'name'" class="link-click {{row[list.key]}}"
                                         (click)="toShowRightContainer(row , row.id);trysetActive($event,row.id)"
-                                        mdTooltip="{{row.toolTipText}}"
-                                        [mdTooltipPosition]="'right'">{{row.name}}</span>
+                                        matTooltip="{{row.toolTipText}}"
+                                        [matTooltipPosition]="'right'">{{row.name}}</span>
                                     <span *ngIf="list.key == 'name' && row.name == 'Team'"
-                                        mdTooltip="In the calendar, create events as a ‘Team Event’ so that athletes don’t need to figure out which classes are specifically for their team. Just create a 'Team' event & add the relevant team to it. On sign up, they simply select the Team they’re in, and the rest is taken care of. The only classes they need to select are extra 'classes’ they want to do e.g. Tumbling."
-                                        [mdTooltipPosition]="'right'">
+                                        matTooltip="In the calendar, create events as a ‘Team Event’ so that athletes don’t need to figure out which classes are specifically for their team. Just create a 'Team' event & add the relevant team to it. On sign up, they simply select the Team they’re in, and the rest is taken care of. The only classes they need to select are extra 'classes’ they want to do e.g. Tumbling."
+                                        [matTooltipPosition]="'right'">
                                         <i class="pl5 fa fa-info-circle blink"></i>
                                     </span>
                                     <span *ngIf="list.key == 'name' && row.name == 'Social Event'"
-                                        mdTooltip="Create events for your whole club that people can RSVP to."
-                                        [mdTooltipPosition]="'right'">
+                                        matTooltip="Create events for your whole club that people can RSVP to."
+                                        [matTooltipPosition]="'right'">
                                         <i class="pl5 fa fa-info-circle blink"></i>
                                     </span>
                                     <span *ngIf="list.key == 'name' && row.name == 'Competitions'"
-                                        mdTooltip="Add Teams to Competition Events in the Calendar, so they know when those important dates are coming up & have all the info they need!"
-                                        [mdTooltipPosition]="'right'">
+                                        matTooltip="Add Teams to Competition Events in the Calendar, so they know when those important dates are coming up & have all the info they need!"
+                                        [matTooltipPosition]="'right'">
                                         <i class="pl5 fa fa-info-circle blink"></i>
                                     </span>
                                 </div>
@@ -803,8 +803,8 @@
                                     <span *ngIf="list.key == 'id' || list.key =='_id'"
                                         class="link-click {{row[list.key]}}"
                                         (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row[list.key])"
-                                        mdTooltip="{{row.fileName}}"
-                                        [mdTooltipPosition]="'above'">{{row.fileName}}</span>
+                                        matTooltip="{{row.fileName}}"
+                                        [matTooltipPosition]="'above'">{{row.fileName}}</span>
                                     <span
                                         *ngIf="list.key == 'createdAt' ">{{row.createdAt|date: 'dd/MM/yyyy, hh:mm a'}}</span>
 
@@ -815,8 +815,8 @@
                                     <span *ngIf="list.type =='date'" class="link-click {{row[list.key]}}"
                                         (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row[list.key])">{{row[list.key]|date:'dd/MM/yyyy'}}</span>
                                     <div class="activInactivStatus" *ngIf="list?.key == 'isActive'"
-                                        [mdTooltipPosition]="'above'"
-                                        [mdTooltip]="row?.isActive ? 'Active': 'Inactive'">
+                                        [matTooltipPosition]="'above'"
+                                        [matTooltip]="row?.isActive ? 'Active': 'Inactive'">
                                         <img src="../../assets/cheerTribeImages/statusActive.png" *ngIf="row?.isActive">
                                         <img src="../../assets/cheerTribeImages/inactive1.png" *ngIf="!row?.isActive">
                                     </div> <span
@@ -829,15 +829,15 @@
                             <!--glyphicon glyphicon-trash -->
                             <ng-template let-row="row" let-i="index" let-value="value" ngx-datatable-cell-template
                                 *ngIf="list?.key == 'cDate'">
-                                <div mdTooltip="{{row[list.key] | timeForamter : 'customDate1'}}"
-                                    [mdTooltipPosition]="'above'">
+                                <div matTooltip="{{row[list.key] | timeForamter : 'customDate1'}}"
+                                    [matTooltipPosition]="'above'">
                                     <span>{{row[list.key] | timeForamter : 'customDate1'}}</span>
                                 </div>
                             </ng-template>
 
                             <ng-template let-row="row" let-i="index" let-value="value" ngx-datatable-cell-template
                                 *ngIf="list?.key == 'sharedStatus'">
-                                <div [mdTooltip]="row[list.key]?'Shared' : 'Private'" [mdTooltipPosition]="'above'">
+                                <div [matTooltip]="row[list.key]?'Shared' : 'Private'" [matTooltipPosition]="'above'">
                                     <span *ngIf="row[list.key]">
                                         Shared
                                     </span>
@@ -924,8 +924,8 @@
                                     <span *ngIf="list.key == 'id' || list.key =='_id'"
                                         class="link-click {{row[list.key]}}"
                                         (click)="toShowRightContainer(row , row['setindex']);trysetActive($event,row[list.key])"
-                                        mdTooltip="{{row.fileName}}"
-                                        [mdTooltipPosition]="'above'">{{row.fileName}}</span>
+                                        matTooltip="{{row.fileName}}"
+                                        [matTooltipPosition]="'above'">{{row.fileName}}</span>
                                     <span
                                         *ngIf="list.key == 'createdAt' ">{{row.createdAt|date: 'dd/MM/yyyy,hh:mm a'}}</span>
 
@@ -942,7 +942,7 @@
                             </ng-template>
 
                             <!--<ng-template let-row="row" let-i="index" let-value="value" ngx-datatable-cell-template *ngIf="list?.key == 'yourLink'">-->
-                            <!--<div mdTooltip="{row[list.key]}" [mdTooltipPosition]="'above'">-->
+                            <!--<div matTooltip="{row[list.key]}" [matTooltipPosition]="'above'">-->
                             <!--<span *ngIf="list.key != 'yourLink'" style="color: red;">{{row[list.key]}}</span>-->
                             <!--<span *ngIf="list.key == 'yourLink'" class="link-click {{row[list.key]}}" style="color:red;">{{row[list.key]}}</span>-->
                             <!--</div>-->
@@ -951,15 +951,15 @@
                             <!--glyphicon glyphicon-trash -->
                             <ng-template let-row="row" let-i="index" let-value="value" ngx-datatable-cell-template
                                 *ngIf="list?.key == 'cDate'">
-                                <div mdTooltip="{{row[list.key] | timeForamter : 'customDate1'}}"
-                                    [mdTooltipPosition]="'above'">
+                                <div matTooltip="{{row[list.key] | timeForamter : 'customDate1'}}"
+                                    [matTooltipPosition]="'above'">
                                     <span>{{row[list.key] | timeForamter : 'customDate1'}}</span>
                                 </div>
                             </ng-template>
 
                             <ng-template let-row="row" let-i="index" let-value="value" ngx-datatable-cell-template
                                 *ngIf="list?.key == 'sharedStatus'">
-                                <div [mdTooltip]="row[list.key]?'Shared' : 'Private'" [mdTooltipPosition]="'above'">
+                                <div [matTooltip]="row[list.key]?'Shared' : 'Private'" [matTooltipPosition]="'above'">
                                     <span *ngIf="row[list.key]">
                                         Shared
                                     </span>
@@ -1109,8 +1109,8 @@
                         <div class="row">
                             <div class="col-md-12 brdr-top-ccc-1 mtb15">
                                 <p class="mtb15">
-                                    <span mdTooltip="This Info appears in the App Main Menu"
-                                        [mdTooltipPosition]="'right'">Code of
+                                    <span matTooltip="This Info appears in the App Main Menu"
+                                        [matTooltipPosition]="'right'">Code of
                                         Conduct</span></p>
 
                                 <span class="text-danger"
@@ -1124,8 +1124,8 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12 brdr-top-ccc-1 mtb15">
-                                <p class="mtb15"><span mdTooltip="This Info appears in the App Main Menu"
-                                        [mdTooltipPosition]="'right'">Attendance Policy</span></p>
+                                <p class="mtb15"><span matTooltip="This Info appears in the App Main Menu"
+                                        [matTooltipPosition]="'right'">Attendance Policy</span></p>
                                 <quill-editor [(ngModel)]="editor_absenceP" [options]="editorOptions"
                                     (blur)="onEditorBlured($event)" (focus)="onEditorFocused($event)"
                                     (ready)="onEditorCreated($event)" (change)="onContentChanged($event)">
@@ -1134,8 +1134,8 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12 brdr-top-ccc-1 mtb15">
-                                <p class="mtb15"><span mdTooltip="This Info appears in the App Main Menu"
-                                        [mdTooltipPosition]="'right'">About Us</span></p>
+                                <p class="mtb15"><span matTooltip="This Info appears in the App Main Menu"
+                                        [matTooltipPosition]="'right'">About Us</span></p>
                                 <quill-editor [(ngModel)]="editor_aboutUs" [options]="editorOptions"
                                     (blur)="onEditorBlured($event)" (focus)="onEditorFocused($event)"
                                     (ready)="onEditorCreated($event)" (change)="onContentChanged($event)">

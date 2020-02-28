@@ -23,7 +23,7 @@ import { ToastsManager } from 'ng2-toastr';
 import { environment } from '../../environments/environment';
 import { TeamService } from '../services/team.service';
 import { CalenderService } from '../services/calenderService';
-import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'angular2-lightbox';
+import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'ngx-lightbox';
 import 'rxjs/Rx';
 import { listLocales } from 'ngx-bootstrap';
 interface city {

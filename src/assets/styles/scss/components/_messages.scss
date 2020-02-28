@@ -47,7 +47,7 @@
     }
   }
   .messages-nav {
-    md-icon {
+    mat-icon {
       margin-right: 16px;
     }
   }
@@ -75,7 +75,7 @@
 }
 [dir="rtl"] :host /deep/ {
   .messages-nav {
-    md-icon {
+    mat-icon {
       margin-right: 0;
       margin-left: 16px;
     }

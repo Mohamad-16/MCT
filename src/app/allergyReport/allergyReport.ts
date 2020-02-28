@@ -10,7 +10,7 @@ import { AthleteService } from '../services/athleteService';
 import { ErrorshowService } from '../services/error_show.service';
 import { CalenderService } from '../services/calenderService';
 import { FileReaderEvent } from 'app/interface/fileReader.interface';
-import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'angular2-lightbox';
+import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'ngx-lightbox';
 import * as _ from 'underscore';
 @Component({
     selector: 'allergyReport',

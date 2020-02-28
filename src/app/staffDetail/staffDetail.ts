@@ -23,7 +23,7 @@ import { INgxMyDpOptions } from 'ngx-mydatepicker';
 import { FileReaderEvent } from 'app/interface/fileReader.interface';
 import { DomSanitizer } from '@angular/platform-browser';
 import { ViewPDFandImageModel, ViewPDFandImageDialogueComponent } from '../shared/viewPDFandImage/viewPDFandImage'
-import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'angular2-lightbox';
+import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'ngx-lightbox';
 import { ConfirmBackModel } from 'app/shared/dialouges/newEventConfirmBack/confirmBackDialogue';
 import { fileUpload1 } from 'app/shared/fileUpload/fileUplod';
 

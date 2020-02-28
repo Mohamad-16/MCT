@@ -74,7 +74,7 @@
 
                         <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
                             *ngIf="list.key == 'setindex' || list.key == 'name' || list.key == 'id'">
-                            <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
+                            <div matTooltip="{{row[list.key]}}" [matTooltipPosition]="'above'">
                                 <span *ngIf="list.key != 'id'">{{row[list.key]}}{{row[list.width]}}</span>
                                 <span *ngIf="list.key == 'id'" class="link-view"
                                     (click)="viewDetail(row)">{{row[list.key]}}</span>
@@ -83,7 +83,7 @@
                         </ng-template>
                         <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
                             *ngIf="list.key != 'setindex' || list.key != 'name' || list.key != 'id'">
-                            <div mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'">
+                            <div matTooltip="{{row[list.key]}}" [matTooltipPosition]="'above'">
                                 <span *ngIf="list.key != 'id' && row[list.key] != 'Not Active'">
                                     <img src="../../assets/cheerTribeImages/statusActive.png"
                                         *ngIf="row[list.key]== 'Yes' || row[list.key]== 'Present'">

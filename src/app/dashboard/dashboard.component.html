@@ -10,8 +10,8 @@
             <span class="season-lable">Season</span>
             <select [(ngModel)]="seasonName"
                 class="form-control-duplicate-season width220px form-control-duplicate-season mr10"
-                (change)="changeSeason($event.target.value)" mdTooltip="Filter your season"
-                [mdTooltipPosition]="'below'">
+                (change)="changeSeason($event.target.value)" matTooltip="Filter your season"
+                [matTooltipPosition]="'below'">
                 <option [selected]="seasonId == 'All Season'">All Season</option>
                 <option *ngFor="let season of seasonData" [selected]="seasonId == season._id" [value]="season._id">
                     {{season.startDate| date: 'dd MMM y'}} - {{ season.endDate| date: 'dd MMM y'}}</option>
@@ -234,8 +234,8 @@
                             <div class="col-md-6">
                                 <div class="row mlr0 brdr-rds-10 bg-fff">
                                     <div class="col-md-12 primaryBg brdr-rds-top-10 ptb12 font-16 clr-fff">
-                                        Club Report <span mdTooltip="How many places do you have left?"
-                                            [mdTooltipPosition]="'right'">
+                                        Club Report <span matTooltip="How many places do you have left?"
+                                            [matTooltipPosition]="'right'">
                                             <i class="fa fa-info-circle blink"></i>
                                         </span>
                                     </div>
@@ -383,8 +383,8 @@
                                 <div class="row mlr0 brdr-rds-10 bg-fff">
                                     <div class="col-md-12 primaryBg brdr-rds-top-10 ptb12 font-16 clr-fff">
                                         User Pending Approval <span
-                                            mdTooltip="Suggestion; Approve after the user has confirmed in person, so you know it’s a real account sign up. "
-                                            [mdTooltipPosition]="'right'">
+                                            matTooltip="Suggestion; Approve after the user has confirmed in person, so you know it’s a real account sign up. "
+                                            [matTooltipPosition]="'right'">
                                             <i class="fa fa-info-circle blink"></i></span>
                                         <!-- <span class="pull-right font-13 cursorPt">View more</span> -->
                                         <span class="pull-right font-13 cursorPt" (click)="viewMore('Staff', 0)">
@@ -453,7 +453,7 @@
                                     <div class="col-md-12 cursorPt primaryBg brdr-rds-top-10 ptb12 font-16 clr-fff">
                                         Pending Dual Account Approval
                                         <span
-                                            mdTooltip="A Dual Account is a user that is a Coach & an Athlete. They can switch between accounts in their App. Any users that appear in here, already has one or the other.">
+                                            matTooltip="A Dual Account is a user that is a Coach & an Athlete. They can switch between accounts in their App. Any users that appear in here, already has one or the other.">
                                             <i class="fa fa-info-circle blink"></i></span>
                                         <span class="pull-right font-13 cursorPt" (click)="viewMore('Staff', 6)">
                                             View more Staff </span>
@@ -876,22 +876,22 @@
                                             <div class="dis-table-cell font-13 pos-absolute rit-15px top-10">
                                                 <button
                                                     class="btn-myCheer-cancel ptb3 plr15 bg-a3a3ff clr-fff no-min-h brdr-0"
-                                                    mdTooltip="{{list.toolTipText}}" [mdTooltipPosition]="'below'"
+                                                    matTooltip="{{list.toolTipText}}" [matTooltipPosition]="'below'"
                                                     *ngIf="list.postTo == 'teams'">Teams</button>
                                                 <button
                                                     class="btn-myCheer-cancel ptb3 plr15 bg-a3a3ff clr-fff no-min-h brdr-0"
-                                                    mdTooltip="{{list.toolTipText}}" [mdTooltipPosition]="'below'"
+                                                    matTooltip="{{list.toolTipText}}" [matTooltipPosition]="'below'"
                                                     *ngIf="list.postTo == 'clubs'">Club</button>
                                                 <button
                                                     class="btn-myCheer-cancel ptb3 plr15 bg-a3a3ff clr-fff no-min-h brdr-0"
-                                                    mdTooltip="{{list.toolTipText}}" [mdTooltipPosition]="'below'"
+                                                    matTooltip="{{list.toolTipText}}" [matTooltipPosition]="'below'"
                                                     *ngIf="list.postTo == 'staff'">Staff</button>
 
                                                 <!-- Drop Menu For Deleting or Editing a Feed  -->
-                                                <button md-icon-button [mdMenuTriggerFor]="menu">
+                                                <button mat-icon-button [mdMenuTriggerFor]="menu">
                                                     <img src="../../assets/cheerTribeImages/more_horizontalDots.png">
                                                 </button>
-                                                <md-menu #menu="mdMenu">
+                                                <mat-menu #menu="matMenu">
                                                     <new_feed class="cursorPt" [isEdit]="true" [feedData]="list"
                                                         (emitfun)="editFeed($event ,res)">
                                                         <p *ngIf="list.canEdit"
@@ -900,7 +900,7 @@
                                                     <confirmDelete (emitFun)="deleteFeed(list)" [arrIndex]="feedIndex">
                                                         <p class="pad10 mtb0 cursorPt">Delete</p>
                                                     </confirmDelete>
-                                                </md-menu>
+                                                </mat-menu>
                                             </div>
                                         </div>
                                         <!-- feed content-->
@@ -1032,13 +1032,13 @@
                                                                 {{clist.createdBy[0].firstName}}
                                                                 {{clist.createdBy[0].lastName}}
 
-                                                                <button md-icon-button [mdMenuTriggerFor]="menu" style="width: 25px;
+                                                                <button mat-icon-button [mdMenuTriggerFor]="menu" style="width: 25px;
                                                                 height: 25px; line-height: 25px;"
                                                                     *ngIf="!clist.isEditing">
                                                                     <img class='more'
                                                                         src="../../assets/cheerTribeImages/more_horizontalDots.png">
                                                                 </button>
-                                                                <md-menu #menu="mdMenu">
+                                                                <mat-menu #menu="matMenu">
 
                                                                     <p *ngIf="clist.canEdit"
                                                                         class="pad10 mtb0 brdr-btm-black-1  cursorPt"
@@ -1050,7 +1050,7 @@
                                                                         [arrIndex]="feedIndex">
                                                                         <p class="pad10 mtb0 cursorPt">Delete</p>
                                                                     </confirmDelete>
-                                                                </md-menu>
+                                                                </mat-menu>
                                                             </p>
 
                                                             <p class="mb5"
@@ -1238,11 +1238,11 @@
                                                                 Start</button>
                                                         </li>
                                                         <li class="plr5" *ngIf="!list.isClosed">
-                                                            <button md-icon-button [mdMenuTriggerFor]="menu">
+                                                            <button mat-icon-button [mdMenuTriggerFor]="menu">
                                                                 <img
                                                                     src="../../assets/cheerTribeImages/more_horizontalDots.png">
                                                             </button>
-                                                            <md-menu #menu="mdMenu">
+                                                            <mat-menu #menu="matMenu">
                                                                 <confirmDelete (emitFun)="pollMarkClose(list)"
                                                                     [message]="'pollClose'" [arrIndex]="list">
                                                                     <p class="pad10 mtb0 brdr-btm-black-1 cursorPt">End
@@ -1253,7 +1253,7 @@
                                                                     [message]="'pollDelete'" [arrIndex]="list">
                                                                     <p class="pad10 mtb0 cursorPt">Delete</p>
                                                                 </confirmDelete>
-                                                            </md-menu>
+                                                            </mat-menu>
                                                         </li>
                                                     </ul>
                                                 </div>
@@ -1268,8 +1268,8 @@
                                                 <div class="col-md-6">
                                                     {{option.choice!='---'?option.choice:option.name}}
                                                 </div>
-                                                <div class="col-md-4" mdTooltip="{{option.percentage_calc}}"
-                                                    [mdTooltipPosition]="'above'">
+                                                <div class="col-md-4" matTooltip="{{option.percentage_calc}}"
+                                                    [matTooltipPosition]="'above'">
                                                     <div class="height16px width100 bg-000 pos-absolute brdr-rds-8">
                                                     </div>
                                                     <div class="height16px primaryBg pos-absolute brdr-rds-8"
@@ -1289,8 +1289,8 @@
                                                     <div class="dis-inline-blk brdr-right-black-1 pr20"> Response
                                                         <span class="pl10 clr-primary">{{list.responseCount}}</span>
                                                     </div>
-                                                    <div class="dis-inline-blk plr15" mdTooltip="{{list.toolTipText}}"
-                                                        [mdTooltipPosition]="'below'">Total Audience <span
+                                                    <div class="dis-inline-blk plr15" matTooltip="{{list.toolTipText}}"
+                                                        [matTooltipPosition]="'below'">Total Audience <span
                                                             class="plr10 clr-primary">{{list.responseCountTotal}}</span>
                                                     </div>
                                                 </div>

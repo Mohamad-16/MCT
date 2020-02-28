@@ -1,7 +1,7 @@
 $md-fab-size: 56px !default;
 $md-fab-padding: 16px !default;
 
-[md-raised-button], [md-fab], [md-mini-fab], [md-button], [md-icon-button] {
+[md-raised-button], [md-fab], [md-mini-fab], [md-button], [mat-icon-button] {
   border-radius: $border-radius-base;
   font-weight: $font-weight-base;
   &[md-button-sm] {
@@ -11,12 +11,12 @@ $md-fab-padding: 16px !default;
   }
 }
 
-[md-icon-button] {
+[mat-icon-button] {
   &[md-button-sm] {
     padding: 0;
     width: 30px;
     height: 30px;
-    md-icon {
+    mat-icon {
       font-size: 20px;
       line-height: 20px;
     }

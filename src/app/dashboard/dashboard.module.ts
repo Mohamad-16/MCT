@@ -20,7 +20,7 @@ import { DropdownMultiselectModule } from 'ng2-dropdown-multiselect';
 // import { VgOverlayPlayModule } from 'videogular2/overlay-play';
 // import { VgBufferingModule } from 'videogular2/buffering';
 import { Select2Component } from 'angular-select2-component';
-import { LightboxModule } from 'angular2-lightbox';
+import { LightboxModule } from 'ngx-lightbox';
 //import { Autosize } from 'angular2-autosize';
 
 @NgModule({

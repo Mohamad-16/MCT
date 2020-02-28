@@ -1037,7 +1037,7 @@
                                                     {{row[list.key]}}
                                                 </span>
                                             </span>
-                                            <span mdTooltip="{{row[list.key]}}" [mdTooltipPosition]="'above'"
+                                            <span matTooltip="{{row[list.key]}}" [matTooltipPosition]="'above'"
                                                 *ngIf="list?.key && list?.key != 'id' && list?.key !='from' && list?.key!='to' && list?.key!='createdAt' && list?.key!='date' && list?.key!='createdBy'">
                                                 {{row[list.key]}}
                                             </span>
@@ -1070,8 +1070,8 @@
                                     </ng-template>
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
                                         *ngIf="list?.key == 'status'">
-                                        <div class="status-clr {{row[list?.key]}}" mdTooltip="{{row[list.key]}}"
-                                            [mdTooltipPosition]="'above'">
+                                        <div class="status-clr {{row[list?.key]}}" matTooltip="{{row[list.key]}}"
+                                            [matTooltipPosition]="'above'">
                                             {{row[list.key]}}
                                         </div>
                                     </ng-template>

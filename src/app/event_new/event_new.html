@@ -54,7 +54,7 @@
                                 <fileUpload1 (emitfun)="upload_coverImg($event ,res)" [filetypes]="coverImgTypes"
                                     [fileSizes]="fileSizes">
                                     <p class="primaryBg brdr-rds-15 dis-inline-blk pad10"
-                                        mdTooltip="Whole image appears in App" [mdTooltipPosition]="'above'">
+                                        matTooltip="Whole image appears in App" [matTooltipPosition]="'above'">
                                         <img src="../../assets/cheerTribeImages/plusIcon.png">
                                     </p>
                                     <p *ngIf="!coverImg">
@@ -82,13 +82,13 @@
                     <div class="row">
                         <div class="col-md-12 ptb15">
                             <span class="bar-before000">Basic Info </span>
-                            <md-checkbox mdTooltip="Available in Sign Up & Casual Class Area"
-                                [mdTooltipPosition]="'below'" *ngIf="selectedTypeIsClass"
+                            <md-checkbox matTooltip="Available in Sign Up & Casual Class Area"
+                                [matTooltipPosition]="'below'" *ngIf="selectedTypeIsClass"
                                 [(ngModel)]="eventData.isCasual" class="fr mlr10" (change)="checkAddToCasualClass()">
                                 Add to
                                 Casual Classes
                             </md-checkbox>
-                            <md-checkbox mdTooltip="In App, Casual Class Area" [mdTooltipPosition]="'below'"
+                            <md-checkbox matTooltip="In App, Casual Class Area" [matTooltipPosition]="'below'"
                                 *ngIf="selectedTypeIsClass" [(ngModel)]="eventData.isACasualOnly" class="fr mlr10"
                                 (change)="checkOnlyCasualClass()">
                                 Available
@@ -102,8 +102,8 @@
 
                             <div class="form-group">
                                 <label>Title</label>
-                                <span mdTooltip="Suggestion: Include the Day, Time, Ability Level & Class Name"
-                                    [mdTooltipPosition]="'above'">
+                                <span matTooltip="Suggestion: Include the Day, Time, Ability Level & Class Name"
+                                    [matTooltipPosition]="'above'">
                                     <input #EventTitle type="text" class="form-control" placeholder="Untitled Event"
                                         maxlength="40" [(ngModel)]="eventData.title"
                                         (change)="onChangeValue()" /></span>
@@ -284,8 +284,8 @@
                     </div>
                     <div class="row">
                         <div #EventLocation class="col-md-12 pt15">
-                            <p class="bar-before000"><span mdTooltip="Event created for the following locations"
-                                    [mdTooltipPosition]="'right'">Event Location</span></p>
+                            <p class="bar-before000"><span matTooltip="Event created for the following locations"
+                                    [matTooltipPosition]="'right'">Event Location</span></p>
                             <div class="locationList" [ngClass]="param ? 'pointerNone' : 'cursorPt'">
                                 <ul class="li-inline font-13 font-w-300 plr0 daysLi">
                                     <li class="cursorPt mb10" [ngClass]="checkLocation(list) ? 'active' : 'inActive'"
@@ -409,8 +409,8 @@
                                             <i class="fa " aria-hidden="true"
                                                 [ngClass]="myaccord_status[0] ? 'fa-chevron-down' : 'fa-chevron-right'"></i>
                                         </span> Team
-                                        <span mdTooltip="Adds all members of a team to this event"
-                                            [mdTooltipPosition]="'left'"
+                                        <span matTooltip="Adds all members of a team to this event"
+                                            [matTooltipPosition]="'left'"
                                             class="pull-right plr15 ptb2 brdr-rds-15 clr-fff cursorPt text-trans-upper bg-9999ff font-13"
                                             (click)="accord_addTeam($event)">Add Team</span>
 
@@ -532,8 +532,8 @@
                                                 [ngClass]="myaccord_status[3] ? 'fa-chevron-down' : 'fa-chevron-right'"></i>
                                         </span>
                                         Location
-                                        <span mdTooltip="Adds all members at a location to this event"
-                                            [mdTooltipPosition]="'left'"
+                                        <span matTooltip="Adds all members at a location to this event"
+                                            [matTooltipPosition]="'left'"
                                             class="pull-right plr15 ptb2 brdr-rds-15  clr-fff cursorPt text-trans-upper bg-9999ff font-14"
                                             (click)="accord_addLocation($event)">Add location</span>
                                     </div>
