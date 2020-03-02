@@ -1071,7 +1071,31 @@
                                             {{row[list.key]}}
                                         </div>
                                     </ng-template>
+                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                                        *ngIf="list?.key == 'season'">
 
+                                        <div *ngIf="selectedTabIndx == 8">
+                                            {{fgs}} {{row[list.key]}}
+                                        </div>
+
+                                    </ng-template>
+                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                                        *ngIf="list?.key == 'Action'">
+
+                                        <div *ngIf="selectedTabIndx == 8">
+                                            {{row[list.key]}}
+                                        </div>
+
+                                    </ng-template>
+                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                                        *ngIf="list?.key == 'name'">
+
+                                        <div *ngIf="selectedTabIndx == 8">
+                                            {{row[list.key]}}
+                                        </div>
+
+                                    </ng-template>
+                                    <!-- {{season.startDate| date: 'dd MMM y'}} - {{ season.endDate| date: 'dd MMM y'}} -->
                                 </ngx-datatable-column>
 
                             </ngx-datatable>
