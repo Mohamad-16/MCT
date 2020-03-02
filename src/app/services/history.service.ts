@@ -15,7 +15,7 @@ export const historyMsg = {
     "TEAM_CREATE": "Team created"
   },
   user: {
-    "USER_ACTIVATION": "User signup activated",
+    "USER_ACTIVATION": "User activated",
     "USER_RAISED_DEACTIVATION": "User raised deactivation",
     "REJECTED": "User rejected",
     "SCOPE_CHANGE": "Scope changed to",
@@ -24,7 +24,8 @@ export const historyMsg = {
     "CLUB_SIGNUP": "Done signup",
     "SUSPENEDED": "Deactivated by super admin",
     "RECALLED": "Activated by super admin",
-    "DELETED": "Deleted"
+    "DELETED": "Deleted",
+    "USER_DEACTIVATION": "User deactivated"
 
   },
   event: {
