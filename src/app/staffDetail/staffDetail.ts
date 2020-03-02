@@ -161,6 +161,7 @@ export class StaffDetailComponent {
     selectedHistoryType: String = this.historyTypes.membershipHistory
     @ViewChild("saveConfirm") saveConfirmModel: ConfirmBackModel;
     mainType: string;
+    currentRowLimit = 100;
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, public sanitizer: DomSanitizer, public loginService: loginService, private CalenderService: CalenderService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private SettingService: SettingService, private toastr: ToastsManager, private staffService: StaffService, private ErrorshowService: ErrorshowService, private AthleteService: AthleteService) {
         this.errorMap = new MapService();
         _lighboxConfig.disableScrolling = true
@@ -230,7 +231,7 @@ export class StaffDetailComponent {
                     key: 'Action'
                 },
                 {
-                    label: 'createdAt',
+                    label: 'Date',
                     key: 'createdAt'
                 },
                 {
@@ -2536,7 +2537,9 @@ export class StaffDetailComponent {
     }
 
     getHistory(mainType) {
-
+        this.loading = true;
+        this.drawAgain = false;
+        this.tabsDisabled = true;
         mainType = (mainType == "") ? "USERS" : mainType
         let requestObject = {
             "searchKey": "",
@@ -2609,9 +2612,13 @@ export class StaffDetailComponent {
                         // console.log("data", data);
                         rows.push(data);
                     }
-                    else {
+                    else if (mainType == "CALENDER") {
                         data = {};
-                        data['name'] = historyData.event[0].tittle;
+                        if (historyData.event[0]) {
+                            data['name'] = historyData.event[0].tittle;
+                        }
+
+                        console.log("-->", historyData.event[0].tittle)
                         data['createdAt'] = historyData.createdAt;
                         data['season'] = moment(historyData.season[0].startDate).format("DD MMM YYYY") + " - " + moment(historyData.season[0].endDate).format("DD MMM YYYY");
                         // console.log("data", data);
@@ -2627,12 +2634,25 @@ export class StaffDetailComponent {
                 });
 
                 this.rows = rows
-
+                this.drawAgain = true;
+                this.tabsDisabled = false;
+                this.loading = false;
             },
             err => {
 
                 console.log('Error Getting history', err);
             });
     }
+    onRowLimitChange(value) {
+        console.log("Limit changed")
+        this.currentRowLimit = +value
+        if (this.selectedTabIndx == 8) {
+            this.getHistory(this.mainType);
+        }
+        else {
+            this.staffDetailTabChange();
+        }
+    }
+
 }
 

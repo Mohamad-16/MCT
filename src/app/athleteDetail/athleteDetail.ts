@@ -142,6 +142,7 @@ export class AthleteDetailComponent {
     @ViewChild("saveConfirm") saveConfirmModel: ConfirmBackModel;
     values: any;
     historyData: any;
+    tableOffset: number;
 
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, public loginService: loginService, private CalenderService: CalenderService, public FileServices: FileServices, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private AthleteService: AthleteService) {
         //window.scrollTo(0,0);
@@ -187,7 +188,7 @@ export class AthleteDetailComponent {
                     dynamicClass: 'width60px'
                 },
                 {
-                    label: 'Team name.',
+                    label: 'Team name',
                     key: 'name'
                 },
                 {
@@ -231,7 +232,7 @@ export class AthleteDetailComponent {
                     key: 'Action'
                 },
                 {
-                    label: 'createdAt',
+                    label: 'Date',
                     key: 'createdAt'
                 },
                 {
@@ -885,7 +886,13 @@ export class AthleteDetailComponent {
     onRowLimitChange(value) {
         console.log("Limit changed")
         this.currentRowLimit = +value
-        this.athleteDetailTabChange()
+        if (this.selectedTabIndx == 8) {
+
+            this.getHistory(this.mainType);
+        }
+        else {
+            this.athleteDetailTabChange()
+        }
     }
 
 
@@ -2542,6 +2549,7 @@ export class AthleteDetailComponent {
     }
 
     onHistoryTypeSelect(e) {
+
         console.log(e)
         console.log(this.columnList)
         this.columnList = this.historyColumns[e]
@@ -2596,7 +2604,9 @@ export class AthleteDetailComponent {
     }
 
     getHistory(mainType) {
-
+        this.loading = true;
+        this.drawAgain = false;
+        this.tabsDisabled = true;
         mainType = (mainType == "") ? "USERS" : mainType
         let requestObject = {
             "searchKey": "",
@@ -2646,21 +2656,35 @@ export class AthleteDetailComponent {
                     if (mainType == "TEAM") {
                         data = {}
                         data['createdAt'] = historyData.createdAt
-                        data['name'] = historyData.team[0].name;
+                        if (historyData.team[0]) {
+                            data['name'] = historyData.team[0].name;
+                        }
+
                         data['season'] = moment(historyData.season[0].startDate).format("DD MMM YYYY") + " - " + moment(historyData.season[0].endDate).format("DD MMM YYYY");
                         console.log("data", data);
                         rows.push(data);
                     } else if (mainType == "USERS") {
                         data = {};
-                        data['Action'] = historyMsg.user[historyData.subType];
+                        if (historyData.miscellaneous.newScope) {
+                            let uniqueScope = historyData.miscellaneous.newScope.filter((o) => historyData.miscellaneous.oldScope.indexOf(o) === -1);
+                            // console.log(uniqueScope);
+                            uniqueScope = uniqueScope[0].toLowerCase()
+                            data['Action'] = historyMsg.user[historyData.subType] + " " + uniqueScope;
+                        }
+                        else {
+                            data['Action'] = historyMsg.user[historyData.subType];
+                        }
+                        // data['Action'] = historyMsg.user[historyData.subType];
                         data['createdAt'] = historyData.createdAt;
                         data['season'] = moment(historyData.season[0].startDate).format("DD MMM YYYY") + " - " + moment(historyData.season[0].endDate).format("DD MMM YYYY");
                         console.log("data", data);
                         rows.push(data);
                     }
-                    else {
+                    else if (mainType == "CALENDER") {
                         data = {};
-                        data['name'] = historyData.event[0].tittle;
+                        if (historyData.event[0]) {
+                            data['name'] = historyData.event[0].tittle;
+                        }
                         data['createdAt'] = historyData.createdAt;
                         data['season'] = moment(historyData.season[0].startDate).format("DD MMM YYYY") + " - " + moment(historyData.season[0].endDate).format("DD MMM YYYY");
                         console.log("data", data);
@@ -2677,6 +2701,9 @@ export class AthleteDetailComponent {
 
                 this.rows = rows
 
+                this.drawAgain = true;
+                this.tabsDisabled = false;
+                this.loading = false;
             },
             err => {
 
