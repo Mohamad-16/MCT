@@ -76,7 +76,7 @@ export class AthleteComponent {
     currentSeason;
     showSeasonFilter: boolean = false;
     filterQuery1: { "searchKey": string; };
-
+    historyFilter: any;
     constructor(private TeamService: TeamService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, public snackBar: MdSnackBar, private AthleteService: AthleteService) {
         this.errorMap = new MapService();
     }
@@ -101,7 +101,7 @@ export class AthleteComponent {
         this.metaJsonfile = [
             'getAtheletList',
             'getAtheletList',
-            'getAtheletList',
+            'getHistoryList',
             'getAtheletList',
             'getAtheletList',
             'getCasualClassBookingList',
@@ -729,38 +729,38 @@ export class AthleteComponent {
                 //     label: 'Active/Inactive',
                 //     key:'activeInactive'
                 // },
-                {
-                    label: 'AASCF Waiver',
-                    key: 'aascfWaiver',
-                    dynamicClass: 'text-center',
-                    sortable: true,
-                    prop: 'filledAASCFParticipantWaiverForm'
-                },
-                {
-                    label: 'AASCF Membership',
-                    key: 'aascfMembership',
-                    dynamicClass: 'text-center',
-                    sortable: true,
-                    prop: 'filledAthleteMembershipForm'
-                },
-                {
-                    label: 'Invoiced',
-                    key: 'invoiced',
-                    dynamicClass: 'text-center',
-                    prop: 'invoice'
-                },
-                {
-                    label: 'Payment Set Up',
-                    key: 'paymentSetUp',
-                    dynamicClass: 'text-center',
-                    prop: 'payment'
-                },
-                {
-                    label: 'Active On',
-                    key: 'activeOn',
-                    dynamicClass: 'text-center',
-                    prop: 'activatedDate'
-                },
+                // {
+                //     label: 'AASCF Waiver',
+                //     key: 'aascfWaiver',
+                //     dynamicClass: 'text-center',
+                //     sortable: true,
+                //     prop: 'filledAASCFParticipantWaiverForm'
+                // },
+                // {
+                //     label: 'AASCF Membership',
+                //     key: 'aascfMembership',
+                //     dynamicClass: 'text-center',
+                //     sortable: true,
+                //     prop: 'filledAthleteMembershipForm'
+                // },
+                // {
+                //     label: 'Invoiced',
+                //     key: 'invoiced',
+                //     dynamicClass: 'text-center',
+                //     prop: 'invoice'
+                // },
+                // {
+                //     label: 'Payment Set Up',
+                //     key: 'paymentSetUp',
+                //     dynamicClass: 'text-center',
+                //     prop: 'payment'
+                // },
+                // {
+                //     label: 'Active On',
+                //     key: 'activeOn',
+                //     dynamicClass: 'text-center',
+                //     prop: 'activatedDate'
+                // },
                 {
                     label: 'Type',
                     key: 'type',
@@ -1359,28 +1359,67 @@ export class AthleteComponent {
                 this.filterQuery.filters['valueFilters'].push(obj3);
             }
         } else if (this.selectedTabIndx == 2) {
-            let obj = {
-                "key": "isDeleted",
-                "value": false
+            // let obj = {
+            //     "key": "isDeleted",
+            //     "value": false
+            // }
+            // let obj1 = {
+            //     "key": "isRegisterd",
+            //     "value": true
+            // }
+            // let obj2 = {
+            //     "key": "isActive",
+            //     "value": false
+            // }
+            // let obj3 = {
+            //     "key": "currentSeason",
+            //     "value": this.seasonId
+            // }
+            // this.filterQuery.filters['valueFilters'].push(obj2);
+            // this.filterQuery.filters['valueFilters'].push(obj1);
+            // this.filterQuery.filters['valueFilters'].push(obj);
+            // if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+            //     this.filterQuery.filters['valueFilters'].push(obj3);
+            // }
+            // this.getHistory();
+            this.historyFilter = {
+                "searchKey": "",
+                "filters": {
+                    "type": "VALUE",
+                    "valueFilters": [
+                        {
+                            "key": "subType",
+                            "value": "USER_DEACTIVATION"
+                        },
+                        {
+                            "key": "seasonId",
+                            "value": this.seasonId
+                        },
+                        {
+                            "key": "miscellaneous.isReactivated",
+                            "value": false
+                        }
+
+                    ],
+                    "rangeFilter": [
+                        {
+                            // "key": "createdAt",
+                            // "value": {
+                            //     "from": "string",
+                            //     "to": "string"
+                            // }
+                        }
+                    ]
+                },
+                "sort": [
+
+                ],
+                "pagination": {
+                    "page": 0,
+                    "limit": 10
+                }
             }
-            let obj1 = {
-                "key": "isRegisterd",
-                "value": true
-            }
-            let obj2 = {
-                "key": "isActive",
-                "value": false
-            }
-            let obj3 = {
-                "key": "currentSeason",
-                "value": this.seasonId
-            }
-            this.filterQuery.filters['valueFilters'].push(obj2);
-            this.filterQuery.filters['valueFilters'].push(obj1);
-            this.filterQuery.filters['valueFilters'].push(obj);
-            if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
-                this.filterQuery.filters['valueFilters'].push(obj3);
-            }
+
         } else if (this.selectedTabIndx == 3) {
             let obj = {
                 "key": "isRejected",
@@ -1521,7 +1560,11 @@ export class AthleteComponent {
                 // }
             }
         }
-        this.SettingService[this.metaJsonfile[this.selectedTabIndx]](casualClassBookingFilter ? casualClassBookingFilter : this.filterQuery).subscribe(
+        // if (this.selectedTabIndx == 2) {
+        //     this.filterQuery = [];
+        //     this.filterQuery = this.historyFilter;
+        // }
+        this.SettingService[this.metaJsonfile[this.selectedTabIndx]](casualClassBookingFilter ? casualClassBookingFilter : this.historyFilter ? this.historyFilter : this.filterQuery).subscribe(
             data => {
                 cb(data.result);
             },
@@ -1549,6 +1592,9 @@ export class AthleteComponent {
 
         if (this.selectedTabIndx == 4) {
             url = '/atheleteDetail/' + obj._id + '/deReq';
+        }
+        if (this.selectedTabIndx == 2) {
+            url = '/atheleteDetail/' + obj.user[0]._id + '/inactive';
         }
         else if (this.selectedTabIndx == 5) {
             url = '/atheleteDetail/' + obj.userId[0]._id + '/approved';
@@ -1657,26 +1703,24 @@ export class AthleteComponent {
     }
     getHistory() {
         this.loading = true;
-        // this.drawAgain = false;
-
+        this.drawAgain = false;
         let requestObject = {
             "searchKey": "",
             "filters": {
                 "type": "VALUE",
                 "valueFilters": [
                     {
-                        "key": "mainType",
+                        "key": "subType",
                         "value": "USER_DEACTIVATION"
                     },
                     {
-                        "key": "currentSeason",
+                        "key": "seasonId",
                         "value": this.seasonId
                     },
                     {
-                        "key": "isDeactivated",
+                        "key": "miscellaneous.isReactivated",
                         "value": false
-                    },
-
+                    }
 
                 ],
                 "rangeFilter": [
@@ -1700,11 +1744,27 @@ export class AthleteComponent {
 
         this.AthleteService.getHistoryList(requestObject).subscribe(
             res => {
-                this.loading = false;
                 var historyData = res.result.data;
                 console.log(historyData);
 
+                var rows = [];
+                this.totalCount = res.result.data.length;
+                var data: any;
+                res.result.data.forEach(historyData => {
 
+
+                })
+                let i = 1
+                rows = rows.map((row) => {
+                    row['setindex'] = i
+                    i++
+                    return row
+                });
+
+                this.rows = rows
+
+                this.drawAgain = true;
+                this.loading = false;
             },
             err => {
 

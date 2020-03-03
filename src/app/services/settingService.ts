@@ -333,5 +333,10 @@ export class SettingService {
         var respData = CommonService.authReq('api/v1/seasons/pre_approval_request');
         return this.http.put(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
     }
+    getHistoryList(dataObj) {
+
+        var respData = CommonService.authReq('api/v1/history/list');
+        return this.http.post(respData.url, dataObj, { headers: respData.headers }).map(res => res.json())
+    }
 
 }
