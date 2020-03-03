@@ -19,7 +19,7 @@ export const historyMsg = {
     "USER_RAISED_DEACTIVATION": "User raised deactivation",
     "REJECTED": "User rejected",
     "SCOPE_CHANGE": "Scope changed to",
-    "ADDED_AS_PARENT": "",
+    "ADDED_AS_PARENT": "User added as Parent",
     "COMMUNITY_SIGNUP": "Done community signup",
     "CLUB_SIGNUP": "Done signup",
     "SUSPENEDED": "Deactivated by super admin",

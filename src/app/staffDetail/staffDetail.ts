@@ -2602,7 +2602,13 @@ export class StaffDetailComponent {
                             let uniqueScope = historyData.miscellaneous.newScope.filter((o) => historyData.miscellaneous.oldScope.indexOf(o) === -1);
                             // console.log(uniqueScope);
                             uniqueScope = uniqueScope[0].toLowerCase()
-                            data['Action'] = historyMsg.user[historyData.subType] + " " + uniqueScope;
+                            if (uniqueScope == "athlet") {
+                                data['Action'] = historyMsg.user[historyData.subType] + " " + uniqueScope + "e";
+                            }
+                            else {
+                                data['Action'] = historyMsg.user[historyData.subType] + " " + uniqueScope;
+
+                            }
                         }
                         else {
                             data['Action'] = historyMsg.user[historyData.subType];
@@ -2614,11 +2620,11 @@ export class StaffDetailComponent {
                     }
                     else if (mainType == "CALENDER") {
                         data = {};
-                        if (historyData.event[0]) {
+                        if (historyData.event[0] && historyData.event[0].hasOwnProperty('tittle') && !_.isEmpty(historyData.event)) {
                             data['name'] = historyData.event[0].tittle;
                         }
 
-                        console.log("-->", historyData.event[0].tittle)
+                        // console.log("-->", historyData.event[0].tittle)
                         data['createdAt'] = historyData.createdAt;
                         data['season'] = moment(historyData.season[0].startDate).format("DD MMM YYYY") + " - " + moment(historyData.season[0].endDate).format("DD MMM YYYY");
                         // console.log("data", data);
