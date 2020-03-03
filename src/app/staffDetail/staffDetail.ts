@@ -2573,12 +2573,12 @@ export class StaffDetailComponent {
                 "limit": 10
             }
         }
-        // if (mainType == "TEAM") {
-        //     requestObject.filters.valueFilters.push({
-        //         "key": "team.athlets._id",
-        //         "value": this.athleteDetail._id
-        //     })
-        // }
+        if (mainType == "TEAM" || mainType == "CALENDER") {
+            requestObject.filters.valueFilters.push({
+                "key": "subType",
+                "value": "USER_ADD"
+            })
+        }
 
         this.staffService.getHistoryList(requestObject).subscribe(
             res => {
