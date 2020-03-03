@@ -17,7 +17,7 @@ import * as moment from "moment";
 import 'rxjs/Rx';
 import { Observable } from 'rxjs';
 import * as _ from 'underscore';
-
+import { AthleteService } from '../services/athleteService';
 
 @Component({
     selector: 'athelete',
@@ -76,8 +76,8 @@ export class AthleteComponent {
     currentSeason;
     showSeasonFilter: boolean = false;
     filterQuery1: { "searchKey": string; };
-   
-    constructor(private TeamService: TeamService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, public snackBar: MdSnackBar) {
+
+    constructor(private TeamService: TeamService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, public snackBar: MdSnackBar, private AthleteService: AthleteService) {
         this.errorMap = new MapService();
     }
 
@@ -208,9 +208,9 @@ export class AthleteComponent {
             }
         ];
         this.filterQuery = {
-         
-                "searchKey": "",
-        
+
+            "searchKey": "",
+
             "sort": ["+firstName", "-createdAt"],
             "pagination": {
                 "page": 0,
@@ -303,7 +303,7 @@ export class AthleteComponent {
                 localStorage.setItem('selectedSeasonId', this.seasonId)
             }
         }, err => {
-           
+
             console.log("err++", err)
             this.loading = false;
             let showerror = JSON.parse(err._body);
@@ -340,8 +340,8 @@ export class AthleteComponent {
         this.onChangeTab();
     }
     callSearchFunc(text) {
-        
-        if (text != "") {     
+
+        if (text != "") {
             this.filterQuery.searchKey = text;
         }
         else {
@@ -351,7 +351,7 @@ export class AthleteComponent {
         // this.getInitialData(this.filterQuery);
         let init = {
             offset: 0,
-            searchKey : text
+            searchKey: text
         };
         this.getMoreRecords(init);
 
@@ -372,7 +372,7 @@ export class AthleteComponent {
         var offsetValue = event.offset
         offsetValue = offsetValue + 1
         this.filterQuery = {
-            "searchKey" : event.searchKey,
+            "searchKey": event.searchKey,
             "sort": this.filterQuery.sort,
             "pagination": {
                 "page": 0,
@@ -569,7 +569,7 @@ export class AthleteComponent {
                         }
                     },
                     error => {
-                       
+
                         resolve([])
                     }
                 )
@@ -1526,12 +1526,12 @@ export class AthleteComponent {
                 cb(data.result);
             },
             error => {
-               
+
                 this.listLoader = false;
                 let showerror = JSON.parse(error._body);
                 this.ErrorshowService.Showerror(showerror);
             }
-            )
+        )
 
     };
 
@@ -1654,6 +1654,62 @@ export class AthleteComponent {
         if (date) {
             return (moment(date.slice(0, -1)).format(format))
         }
+    }
+    getHistory() {
+        this.loading = true;
+        // this.drawAgain = false;
+
+        let requestObject = {
+            "searchKey": "",
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": [
+                    {
+                        "key": "mainType",
+                        "value": "USER_DEACTIVATION"
+                    },
+                    {
+                        "key": "currentSeason",
+                        "value": this.seasonId
+                    },
+                    {
+                        "key": "isDeactivated",
+                        "value": false
+                    },
+
+
+                ],
+                "rangeFilter": [
+                    {
+                        // "key": "createdAt",
+                        // "value": {
+                        //     "from": "string",
+                        //     "to": "string"
+                        // }
+                    }
+                ]
+            },
+            "sort": [
+
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 10
+            }
+        }
+
+        this.AthleteService.getHistoryList(requestObject).subscribe(
+            res => {
+                this.loading = false;
+                var historyData = res.result.data;
+                console.log(historyData);
+
+
+            },
+            err => {
+
+                console.log('Error Getting history', err);
+            });
     }
 }
 

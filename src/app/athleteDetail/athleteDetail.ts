@@ -1043,7 +1043,8 @@ export class AthleteDetailComponent {
                     data.forEach(data => {
                         if (data) {
                             data['setindex'] = rows.length + 1;
-                            if (this.selectedTabIndx == 4 || this.selectedTabIndx == 2) {
+                            if (this.selectedTabIndx == 4) {
+                                // if (this.selectedTabIndx == 4 || this.selectedTabIndx == 2) {
                                 if (data.type) {
                                     data.type = data.type[0] ? data.type[0].name : '';
                                 }
@@ -2640,12 +2641,12 @@ export class AthleteDetailComponent {
                 "limit": 10
             }
         }
-        // if (mainType == "TEAM") {
-        //     requestObject.filters.valueFilters.push({
-        //         "key": "team.athlets._id",
-        //         "value": this.athleteDetail._id
-        //     })
-        // }
+        if (mainType == "TEAM" || mainType == "CALENDER") {
+            requestObject.filters.valueFilters.push({
+                "key": "subType",
+                "value": "USER_ADD"
+            })
+        }
         this.AthleteService.getHistoryList(requestObject).subscribe(
             res => {
                 this.historyData = res.result.data;
@@ -2654,6 +2655,10 @@ export class AthleteDetailComponent {
                 var data: any;
                 res.result.data.forEach(historyData => {
                     if (mainType == "TEAM") {
+                        requestObject.filters.valueFilters.push({
+                            "key": "subType",
+                            "value": "USER_ADD"
+                        })
                         data = {}
                         data['createdAt'] = historyData.createdAt
                         if (historyData.team[0]) {
@@ -2682,7 +2687,7 @@ export class AthleteDetailComponent {
                     }
                     else if (mainType == "CALENDER") {
                         data = {};
-                        if (historyData.event[0]) {
+                        if (historyData.event[0] || !_.isEmpty(historyData.event)) {
                             data['name'] = historyData.event[0].tittle;
                         }
                         data['createdAt'] = historyData.createdAt;
