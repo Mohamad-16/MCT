@@ -1352,6 +1352,7 @@ export class AthleteComponent {
                 "key": "currentSeason",
                 "value": this.seasonId
             }
+            this.filterQuery.pagination.limit = 1
             this.filterQuery.filters['valueFilters'].push(obj);
             this.filterQuery.filters['valueFilters'].push(obj1);
             this.filterQuery.filters['valueFilters'].push(obj2);
@@ -1378,9 +1379,7 @@ export class AthleteComponent {
             // this.filterQuery.filters['valueFilters'].push(obj2);
             // this.filterQuery.filters['valueFilters'].push(obj1);
             // this.filterQuery.filters['valueFilters'].push(obj);
-            // if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
-            //     this.filterQuery.filters['valueFilters'].push(obj3);
-            // }
+
             // this.getHistory();
             this.historyFilter = {
                 "searchKey": "",
@@ -1391,10 +1390,7 @@ export class AthleteComponent {
                             "key": "subType",
                             "value": "USER_DEACTIVATION"
                         },
-                        {
-                            "key": "seasonId",
-                            "value": this.seasonId
-                        },
+
                         {
                             "key": "miscellaneous.isReactivated",
                             "value": false
@@ -1418,6 +1414,13 @@ export class AthleteComponent {
                     "page": 0,
                     "limit": 10
                 }
+            }
+            let obj3 = {
+                "key": "currentSeason",
+                "value": this.seasonId
+            }
+            if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+                this.historyFilter.filters['valueFilters'].push(obj3);
             }
 
         } else if (this.selectedTabIndx == 3) {
@@ -1560,10 +1563,10 @@ export class AthleteComponent {
                 // }
             }
         }
-        // if (this.selectedTabIndx == 2) {
-        //     this.filterQuery = [];
-        //     this.filterQuery = this.historyFilter;
-        // }
+        if (this.selectedTabIndx != 2) {
+            this.historyFilter = this.filterQuery;
+
+        }
         this.SettingService[this.metaJsonfile[this.selectedTabIndx]](casualClassBookingFilter ? casualClassBookingFilter : this.historyFilter ? this.historyFilter : this.filterQuery).subscribe(
             data => {
                 cb(data.result);

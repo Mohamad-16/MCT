@@ -89,14 +89,14 @@
                             </confirmDelete>
                         </li> -->
                         <li
-                            *ngIf="!this.athleteDetail.isRejected && !athleteDetail.isRegisterd && !param.requestId && !param.preApprovalReqId">
+                            *ngIf="!this.athleteDetail.isRejected && !athleteDetail.isRegisterd && !param.requestId && !param.preApprovalReqId && !isInactive">
                             <confirmDelete (emitFun)="changeStatusFalse($event, list,false)" [arrIndex]="cIndex+1">
                                 <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15"
                                     [disabled]="athleteDetail.isRegisterd">Reject</button>
                             </confirmDelete>
                         </li>
                         <li
-                            *ngIf="!this.athleteDetail.isRejected && !athleteDetail.isRegisterd && !param.requestId && !param.preApprovalReqId">
+                            *ngIf="!this.athleteDetail.isRejected && !athleteDetail.isRegisterd && !param.requestId && !param.preApprovalReqId && !isInactive">
                             <confirmDelete (emitFun)="changeStatusTrue($event, list,true)" [arrIndex]="cIndex+1">
                                 <button class="btn-approve font-13"
                                     [disabled]="athleteDetail.isRegisterd">Approve</button>
@@ -613,7 +613,8 @@
                             :host /deep/ .mat-tab-label:nth-child(1) { display: none; } 
                             -->
                             <ng-container *ngFor="let tabName of tabListArr">
-                                <md-tab [disabled]="tabsDisabled || (!athleteDetail.isRegisterd &&
+
+                                <md-tab [disabled]="tabsDisabled || ((isInactive)&&(tabDisabledForInactiveUser.indexOf(tabName) >-1)) || (!athleteDetail.isRegisterd &&
                                 tabsDisabledForPendingAthlete.indexOf(tabName)> -1)">
                                     <ng-template md-tab-label>
                                         {{tabName}}
@@ -913,7 +914,7 @@
                                 </div>
                             </div>
                             <div class="row mlr0 "
-                                *ngIf="tabListArr[selectedTabIndx] == 'History' && athleteDetail.isRegisterd">
+                                *ngIf="(tabListArr[selectedTabIndx] == 'History' && athleteDetail.isRegisterd) || selectedTabIndx == 8">
 
                                 <div class="col-md-3">
                                     <div class="row">
@@ -947,7 +948,7 @@
                             </div>
                             <ngx-datatable *ngIf="drawAgain" #myTable class="material expandable" [columnMode]="'force'"
                                 [headerHeight]="50" [footerHeight]="50" [rowHeight]="'auto'" [rows]="rows"
-                                [limit]='currentRowLimit'>
+                                [limit]='currentRowLimit' (page)="page($event)">
                                 <!-- Row Detail Template -->
                                 <ngx-datatable-row-detail [rowHeight]="'auto'" #myDetailRow
                                     (toggle)="onDetailToggle($event)">
