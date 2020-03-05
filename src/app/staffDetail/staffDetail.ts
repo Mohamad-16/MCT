@@ -1303,8 +1303,8 @@ export class StaffDetailComponent {
                     tempArr.push(...await this.getAttendanceForCompetitionEvents())
                     let i = 1
                     rows = tempArr.map((row) => {
-                        row['setindex'] = i
-                        i++
+                        row['setindex'] = i;
+                        i++;
                         return row
                     });
                 }

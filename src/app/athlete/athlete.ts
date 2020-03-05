@@ -301,6 +301,7 @@ export class AthleteComponent {
                     this.seasonName = 'All Season';
                 }
                 localStorage.setItem('selectedSeasonId', this.seasonId)
+                this.refreshList()
             }
         }, err => {
 
@@ -1352,7 +1353,7 @@ export class AthleteComponent {
                 "key": "currentSeason",
                 "value": this.seasonId
             }
-            this.filterQuery.pagination.limit = 1
+
             this.filterQuery.filters['valueFilters'].push(obj);
             this.filterQuery.filters['valueFilters'].push(obj1);
             this.filterQuery.filters['valueFilters'].push(obj2);
@@ -1416,7 +1417,7 @@ export class AthleteComponent {
                 }
             }
             let obj3 = {
-                "key": "currentSeason",
+                "key": "seasonId",
                 "value": this.seasonId
             }
             if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
@@ -1686,6 +1687,12 @@ export class AthleteComponent {
             this.getMoreRecords(init);
         }, 2000);
 
+    }
+    refreshList() {
+        let init = {
+            offset: 0
+        };
+        this.getMoreRecords(init);
     }
 
     ngAfterViewInit() {
