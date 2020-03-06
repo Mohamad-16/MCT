@@ -70,6 +70,7 @@ export class StaffDetailComponent {
     coachOrRecp: string = 'coach';
     tabListArr: any = ['Teams', 'Classes', 'Upcoming Events', 'Absence Requests', 'Attendance', 'Family Unit', 'History'];
     tabsDisabledForPendingCoach: any = ['Absence Requests', 'Attendance', 'Family Unit'];
+    tabDisabledForInactiveUser: any = ['Teams', 'Classes', 'Upcoming Events', 'Absence Requests', 'Attendance', 'Family Unit'];
     staffDetail: any;
     scopeChangeRequestDetail: any
     coachLevel: string = 'coach';
@@ -162,6 +163,8 @@ export class StaffDetailComponent {
     @ViewChild("saveConfirm") saveConfirmModel: ConfirmBackModel;
     mainType: string;
     currentRowLimit = 100;
+    paramStatus: any;
+    isInactive: boolean = false;
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, public sanitizer: DomSanitizer, public loginService: loginService, private CalenderService: CalenderService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private SettingService: SettingService, private toastr: ToastsManager, private staffService: StaffService, private ErrorshowService: ErrorshowService, private AthleteService: AthleteService) {
         this.errorMap = new MapService();
         _lighboxConfig.disableScrolling = true
@@ -176,8 +179,16 @@ export class StaffDetailComponent {
         $('.Staff_state').addClass('open');  // set active route class
 
         this.staffDetail = {};
-        this.route.params.subscribe(params =>
-            this.param = params);
+        this.route.params.subscribe(params => { this.param = params; this.paramStatus = this.param.status }
+
+        );
+        console.log("this.paramStatus", this.param, this.paramStatus);
+        if (this.paramStatus == "inactive") {
+            console.log("ngOnint - >this.paramStatus", this.paramStatus);
+
+            this.isInactive = true;
+            this.selectedTabIndx = 6;
+        }
         this.historyColumns = {
             teamHistory: [
                 {
@@ -528,6 +539,11 @@ export class StaffDetailComponent {
             this.getScopeChangeRequestData(this.param.requestId)
         } else if (this.param.preApprovalReqId) {
             this.getPreApprovalReqData(this.param.preApprovalReqId);
+        }
+        else if (this.paramStatus == "inactive") {
+            console.log("1 ->getInitialData ->inactive athelee ");
+
+            this.getInActiveStaffData(this.param.athleteId);
         } else {
             this.getStaffData(this.param.athleteId);
         }
@@ -1242,6 +1258,10 @@ export class StaffDetailComponent {
             ];
         }
         if (this.selectedTabIndx == 6) {
+            this.mainType = "";
+            this.getHistory(this.mainType);
+        }
+        else if (this.paramStatus == "inactive") {
             this.mainType = "";
             this.getHistory(this.mainType);
         }
@@ -2659,6 +2679,204 @@ export class StaffDetailComponent {
             this.staffDetailTabChange();
         }
     }
+    getInActiveStaffData(id, showLoader = true) {
+        console.log("(getInActiveStaffData)");
 
+        if (showLoader) {
+            this.listLoader = true;
+        }
+
+        let reqObj = {
+            "sort": [
+                "+firstName"
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 50,
+                "index": 0
+            },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": []
+            }
+        };
+        reqObj.filters.valueFilters.push({
+            "key": "_id",
+            "value": id
+        });
+        this.SettingService.getHistoryList(reqObj).subscribe(res => {
+            if (res && res.result && res.result.data && res.result.data[0]) {
+                this.listLoader = false
+                console.log("response == >", res.result.data[0]);
+
+                this.getInactiveStaffDetail(res.result.data[0]);
+            }
+        }, err => {
+            console.log("====", JSON.parse(err._body));
+
+            this.listLoader = false
+            this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+        })
+
+    }
+    getInactiveStaffDetail(staffDet) {
+        console.log("(getInactiveStaffDetail)");
+
+        // let staffDet = JSON.parse(localStorage.getItem('currentData'));
+        // console.log('staffDet', staffDet, this.param);
+
+        this.staffDetail = {
+            "_id": staffDet.user[0]._id,
+            "firstName": staffDet.user[0].firstName,
+            "lastName": staffDet.user[0].lastName,
+            "gender": staffDet.user[0].gender,
+            "isRegisterd": staffDet.user[0].isRegisterd,
+            "isAlsoAnAthlete": staffDet.user[0].scopes.includes('ATHLET'),
+            "isAReceptionist": staffDet.user[0].scopes.includes('STAFF'),
+            "userStatus": "active",
+            "contact": staffDet.user[0].contact,
+            "dob": staffDet.user[0].dob,
+            "age": Math.floor(staffDet.user[0].age),
+            "email": staffDet.user[0].email,
+            "USASFno": staffDet.user[0].USASFno,
+            "USASFExpDate": staffDet.user[0].USASFExpDate,
+            "addressLine1": staffDet.user[0].addressLine1,
+            "addressLine2": staffDet.user[0].addressLine2,
+            "subUrbn": staffDet.user[0].subUrbn,
+            "state": staffDet.user[0].addressLine1,
+            "postalCode": staffDet.user[0].postalCode,
+            "prefLocationId": staffDet.user[0].prefLocationId,
+            "profilePicId": staffDet.user[0].profilePicId,
+            "signatureId": staffDet.user[0].signatureId,
+            "illness": staffDet.user[0].illness ? staffDet.user[0].illness.illness : "",
+            "injuries": staffDet.user[0].injuries,
+            "isDeactivaeReq": false,
+            "deactivateReason": staffDet.user[0].deactivationReason,
+            "isVerified": staffDet.user[0].isRegisterd,
+            "WCCImageIds": staffDet.user[0].WCCImageIds,
+            "WCCExpDate": staffDet.user[0].WCCExpDate,
+            "WCCId": staffDet.user[0].WCCId,
+            "FirstAidImageIds": staffDet.user[0].FirstAidImageIds,
+            "FirstAidExpDate": staffDet.user[0].FirstAidExpDate,
+            "FirstAidId": staffDet.user[0].FirstAidId,
+            "prefTeams": staffDet.user[0].prefTeamIds,
+            "prefTeamsCopy": staffDet.user[0].prefTeamIds,
+            "prefClasses": staffDet.user[0].prefClassIds,
+            "prefClassesCopy": staffDet.user[0].prefClassIds,
+            "levelBuilding": staffDet.user[0].prefUSAFLevelBuildingSkills,
+            "levelTumbling": staffDet.user[0].prefUSAFLevelTumbling,
+            "adminNotes": staffDet.user[0].adminNotes,
+            "contractFile": staffDet.user[0].coachCotract,
+            "isActive": staffDet.user[0].isActive
+        };
+        this.staffSeason = staffDet.currentSeason;
+        this.filterForAddingEvents = {
+            "searchKey": "",
+            "sort": [
+                "+tittle"
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 0
+            },
+            "filters": {
+                "type": "BOTH",
+                "valueFilters": [
+                    {
+                        "key": "isActive",
+                        "value": true
+                    },
+                    {
+                        "key": "season",
+                        "value": this.staffSeason
+                    }
+
+                ],
+                "rangeFilter": []
+            }
+        };
+
+        this.staffDetail.prefLocationId.forEach(location => {
+            this.filterForAddingEvents.filters.valueFilters.push({
+                "key": "locations._id",
+                "value": location._id
+            })
+        });
+
+
+        console.log("===========================")
+        console.log(staffDet)
+        console.log(this.staffDetail)
+        console.log("===========================")
+        if (this.staffDetail.isAReceptionist) {
+            this.headerLabel = "Receptionist"
+            this.coachOrRecp = "receptionist"
+        }
+        setTimeout(() => {
+            this.onTextAreaChange('adminNotes', staffDet.adminNotes);
+        }, 500);
+
+        this.buildingSkillLevels = [
+            { level: '1', value: '1', active: false }, { level: '2', value: '2', active: false }, { level: '3', value: '3', active: false },
+            { level: '4', value: '4', active: false }, { level: '5', value: '5', active: false }
+        ];
+
+        this.buildingSkillLevels = this.buildingSkillLevels.map(level => {
+            level.active = this.checkLevelBuilding(level.value)
+            return level
+        })
+
+        this.tumblingLevels = [
+            { level: '1', value: '1', active: false }, { level: '2', value: '2', active: false }, { level: '3', value: '3', active: false },
+            { level: '4', value: '4', active: false }, { level: '5', value: '5', active: false }
+        ];
+
+        this.tumblingLevels = this.tumblingLevels.map(level => {
+            level.active = this.checkLevelTumbling(level.value)
+            return level
+        })
+
+        console.log('this.staffDetail', this.staffDetail.WCCImageIds);
+        staffDet.parentsContact = staffDet.parentsContact ? staffDet.parentsContact : [];
+        staffDet.emergencyContact = staffDet.emergencyContact ? staffDet.emergencyContact : [];
+        this.staffDetail.contacts = staffDet.parentsContact.concat(staffDet.emergencyContact),
+
+            staffDet.WCCImageIds = staffDet.WCCImageIds ? staffDet.WCCImageIds : [];
+        staffDet.FirstAidImageIds = staffDet.FirstAidImageIds ? staffDet.FirstAidImageIds : [];
+
+        if (this.param.status == 'deReq') {
+            this.staffDetail.isDeactivaeReq = true;
+        }
+
+        this.dte_dob = { jsdate: new Date(this.staffDetail.dob) };
+        this.calculateAge()
+        this.usasf_exp = { jsdate: new Date(this.staffDetail.USASFExpDate) }
+        this.WCCExpDate = { jsdate: new Date(this.staffDetail.WCCExpDate) }
+        this.FirstAidExpDate = { jsdate: new Date(this.staffDetail.FirstAidExpDate) }
+        this.contractFiles = []
+        this.WCCFiles = null
+        this.firstAidFiles = null
+        if (staffDet.WCCImageIds.length > 0) {
+            this.WCCUploaded = true
+            this.WCCFiles = { name: "WCC Document", id: staffDet.WCCId, expiry: this.WCCExpDate, fileId: this.getImageUrl(staffDet.WCCImageIds[0]), isContract: false, isUploaded: true }
+        }
+        if (staffDet.FirstAidImageIds.length > 0) {
+            this.firstAidUploaded = true
+            this.firstAidFiles = { name: "First Aid Document", id: staffDet.FirstAidId, expiry: this.FirstAidExpDate, fileId: this.getImageUrl(staffDet.FirstAidImageIds[0]), isContract: false, isUploaded: true }
+        }
+
+
+        if (this.staffDetail.contractFile) {
+            console.log(this.staffDetail.contractFile.docId)
+            this.staffDetail.contractFile.docId.forEach(doc => {
+                console.log("Document IDs " + doc)
+                this.contractUploaded = true
+                var expDate = { jsdate: new Date(this.staffDetail.contractFile.expDate) }
+                this.contractFiles.push({ name: "Contract Document", expiry: expDate, fileId: this.getImageUrl(doc), fileKey: doc, isContract: true, isUploaded: true })
+            });
+        }
+        this.listLoader = false
+        this.staffDetailTabChange();
+    }
 }
 

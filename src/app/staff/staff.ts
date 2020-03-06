@@ -427,7 +427,7 @@ export class StaffComponent {
                     if (this.selectedTabIndx == 1) {
                         data[i]['status'] = 'Pending';
                     }
-                    if (this.selectedTabIndx == 6) {
+                    if (this.selectedTabIndx == 6 || this.selectedTabIndx == 2) {
                         let user = data[i].user[0]
                         if (Array.isArray(user.emergencyContact) && user.emergencyContact.length > 0) {
                             data[i]['emgContact'] = user.emergencyContact[0].phone

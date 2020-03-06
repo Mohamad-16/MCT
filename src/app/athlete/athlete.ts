@@ -456,7 +456,12 @@ export class AthleteComponent {
                             data[i]['type'] = "Athlete"
                         }
                     }
-
+                    if (this.selectedTabIndx == 2) {
+                        if (Array.isArray(data[i].user[0].emergencyContact) && data[i].user[0].emergencyContact.length > 0) {
+                            data[i]['emgContact'] = data[i].user[0].emergencyContact[0].phone
+                        }
+                        data[i]['contact'] = data[i].user[0].contact
+                    }
                     if (this.selectedTabIndx == 5) {
                         let user = data[i].userId[0]
                         let event = data[i].event[0]
