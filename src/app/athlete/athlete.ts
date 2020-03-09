@@ -1605,6 +1605,9 @@ export class AthleteComponent {
         else if (this.selectedTabIndx == 5) {
             url = '/atheleteDetail/' + obj.userId[0]._id + '/approved';
         }
+        else if (this.selectedTabIndx == 2) {
+            url = '/atheleteDetail/' + obj._id + '/inactive';
+        }
         else if (this.selectedTabIndx == 6) {
             url = '/injuryReport/athlete/' + obj._id;
         }
