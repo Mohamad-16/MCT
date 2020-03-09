@@ -301,6 +301,7 @@ export class AthleteComponent {
                     this.seasonName = 'All Season';
                 }
                 localStorage.setItem('selectedSeasonId', this.seasonId)
+                this.refreshList()
             }
         }, err => {
 
@@ -455,7 +456,12 @@ export class AthleteComponent {
                             data[i]['type'] = "Athlete"
                         }
                     }
-
+                    if (this.selectedTabIndx == 2) {
+                        if (Array.isArray(data[i].user[0].emergencyContact) && data[i].user[0].emergencyContact.length > 0) {
+                            data[i]['emgContact'] = data[i].user[0].emergencyContact[0].phone
+                        }
+                        data[i]['contact'] = data[i].user[0].contact
+                    }
                     if (this.selectedTabIndx == 5) {
                         let user = data[i].userId[0]
                         let event = data[i].event[0]
@@ -1352,6 +1358,7 @@ export class AthleteComponent {
                 "key": "currentSeason",
                 "value": this.seasonId
             }
+
             this.filterQuery.filters['valueFilters'].push(obj);
             this.filterQuery.filters['valueFilters'].push(obj1);
             this.filterQuery.filters['valueFilters'].push(obj2);
@@ -1359,28 +1366,69 @@ export class AthleteComponent {
                 this.filterQuery.filters['valueFilters'].push(obj3);
             }
         } else if (this.selectedTabIndx == 2) {
-            let obj = {
-                "key": "isDeleted",
-                "value": false
-            }
-            let obj1 = {
-                "key": "isRegisterd",
-                "value": true
-            }
-            let obj2 = {
-                "key": "isActive",
-                "value": false
+            // let obj = {
+            //     "key": "isDeleted",
+            //     "value": false
+            // }
+            // let obj1 = {
+            //     "key": "isRegisterd",
+            //     "value": true
+            // }
+            // let obj2 = {
+            //     "key": "isActive",
+            //     "value": false
+            // }
+            // let obj3 = {
+            //     "key": "currentSeason",
+            //     "value": this.seasonId
+            // }
+            // this.filterQuery.filters['valueFilters'].push(obj2);
+            // this.filterQuery.filters['valueFilters'].push(obj1);
+            // this.filterQuery.filters['valueFilters'].push(obj);
+
+            // this.getHistory();
+            this.historyFilter = {
+                "searchKey": "",
+                "filters": {
+                    "type": "VALUE",
+                    "valueFilters": [
+                        {
+                            "key": "subType",
+                            "value": "USER_DEACTIVATION"
+                        },
+
+                        {
+                            "key": "miscellaneous.isReactivated",
+                            "value": false
+                        }
+
+                    ],
+                    "rangeFilter": [
+                        {
+                            // "key": "createdAt",
+                            // "value": {
+                            //     "from": "string",
+                            //     "to": "string"
+                            // }
+                        }
+                    ]
+                },
+                "sort": [
+
+                ],
+                "pagination": {
+                    "page": 0,
+                    "limit": 10
+                }
             }
             let obj3 = {
-                "key": "currentSeason",
+                "key": "seasonId",
                 "value": this.seasonId
             }
-            this.filterQuery.filters['valueFilters'].push(obj2);
-            this.filterQuery.filters['valueFilters'].push(obj1);
-            this.filterQuery.filters['valueFilters'].push(obj);
             if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
-                this.filterQuery.filters['valueFilters'].push(obj3);
+                this.historyFilter.filters['valueFilters'].push(obj3);
             }
+
         } else if (this.selectedTabIndx == 3) {
             let obj = {
                 "key": "isRejected",
@@ -1521,8 +1569,11 @@ export class AthleteComponent {
                 // }
             }
         }
- 
-        this.SettingService[this.metaJsonfile[this.selectedTabIndx]](casualClassBookingFilter ? casualClassBookingFilter : this.filterQuery).subscribe(
+        if (this.selectedTabIndx != 2) {
+            this.historyFilter = this.filterQuery;
+
+        }
+        this.SettingService[this.metaJsonfile[this.selectedTabIndx]](casualClassBookingFilter ? casualClassBookingFilter : this.historyFilter ? this.historyFilter : this.filterQuery).subscribe(
             data => {
                 cb(data.result);
             },
@@ -1638,6 +1689,12 @@ export class AthleteComponent {
             this.getMoreRecords(init);
         }, 2000);
 
+    }
+    refreshList() {
+        let init = {
+            offset: 0
+        };
+        this.getMoreRecords(init);
     }
 
     ngAfterViewInit() {

@@ -24,7 +24,7 @@
                                     <div class="form-group">
                                         <label>Name</label>
                                         <input type="text" class="form-control" [(ngModel)]="location_datas.name"
-                                            (blur)="checklength($event,location_datas)" >
+                                            (blur)="checklength($event,location_datas)">
                                         <span class="text-danger"
                                             *ngIf="errorMap.get('locationName')!=null">{{errorMap.get('locationName')}}</span>
                                         <span class="text-danger"
@@ -35,7 +35,8 @@
                             <div class="row">
                                 <div class="col-md-12 height-subcatageries custom_scrol">
                                     <div class="form-group datepicker-component-levReq">
-                                        <span class="label-datepicker pull-left" *ngIf="location_datas.floors && location_datas.floors.length > 0">Floor</span>
+                                        <span class="label-datepicker pull-left"
+                                            *ngIf="location_datas.floors && location_datas.floors.length > 0">Floor</span>
                                         <br>
                                         <div class="row pb5"
                                             *ngFor="let floor of location_datas.floors; let i = index;">
@@ -63,7 +64,8 @@
 
                                 </div>
                                 <div class="col-md-12">
-                                    <p class="font-14 clr-primary  cursorPt newFloorWidth" (click)="newFloor()">+ New Floor</p>
+                                    <p class="font-14 clr-primary  cursorPt newFloorWidth" (click)="newFloor()">+ New
+                                        Floor</p>
                                 </div>
                             </div>
                         </div>
@@ -325,9 +327,9 @@
                                 </li>
                                 <li *ngIf="isNewDoc">
                                     <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15 "
-                                        (click)="savefun() " >Save</button>
+                                        (click)="savefun() ">Save</button>
                                 </li>
-                                
+
                                 <li *ngIf="!isNewDoc">
                                     <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15 "
                                         (click)="savefun() " [ngClass]="updateLinkNotify() ? 'unblur':'blur'"
@@ -347,7 +349,8 @@
                                 <div class="col-md-12 ">
                                     <div class="form-group">
                                         <label>Name</label>
-                                        <input type="text" class="form-control" [(ngModel)]="category_datas.name" [disabled]="checkDefaultEvent(category_datas.name)">
+                                        <input type="text" class="form-control" [(ngModel)]="category_datas.name"
+                                            [disabled]="checkDefaultEvent(category_datas.name)">
                                         <span class="text-danger"
                                             *ngIf="errorMap.get('locationName')!=null">{{errorMap.get('locationName')}}</span>
                                         <br />
@@ -358,7 +361,8 @@
                             </div>
                             <div class="row">
                                 <div class="col-md-12">
-                                    <span class="label-datepicker pull-left" *ngIf="category_datas.subCategories && category_datas.subCategories.length > 0">Subcategory</span>
+                                    <span class="label-datepicker pull-left"
+                                        *ngIf="category_datas.subCategories && category_datas.subCategories.length > 0">Subcategory</span>
                                 </div>
                                 <div class="col-md-12 height-subcatageries custom_scrol">
                                     <div class="form-group datepicker-component-levReq">
@@ -388,7 +392,8 @@
                                     </div>
                                 </div>
                                 <div class="col-md-12">
-                                    <p class="font-14 clr-primary cursorPt newSubCategory" style="width: 137px !important;" (click)="newSubCategory()">+ New Subcategory
+                                    <p class="font-14 clr-primary cursorPt newSubCategory"
+                                        style="width: 137px !important;" (click)="newSubCategory()">+ New Subcategory
                                     </p>
                                     <!-- <span class="text-danger"
                                     *ngIf="errorMap.get('subcategory')!=null">{{errorMap.get('subcategory')}}</span> -->
@@ -432,23 +437,26 @@
                                 </li>
                                 <li *ngIf="!isNewDoc && !isConfirmingEventTypeEdit">
                                     <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
-                                        (click)="isConfirmingEventTypeEdit = true" [ngClass]="updateEventNotify() ? 'unblur':'blur'"
+                                        (click)="isConfirmingEventTypeEdit = true"
+                                        [ngClass]="updateEventNotify() ? 'unblur':'blur'"
                                         [disabled]="!updateEventNotify()">Save</button>
                                 </li>
 
                                 <li *ngIf="!isNewDoc && isConfirmingEventTypeEdit">
-                                    <p>This change will apply to all existing items under this category also. Do you wish to confirm?</p>
+                                    <p>This change will apply to all existing items under this category also. Do you
+                                        wish to confirm?</p>
                                 </li>
                                 <li *ngIf="!isNewDoc && isConfirmingEventTypeEdit" class="pull-left">
                                     <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mr15"
-                                        (click)="isConfirmingEventTypeEdit = false; savefun()" [ngClass]="updateEventNotify() ? 'unblur':'blur'"
+                                        (click)="isConfirmingEventTypeEdit = false; savefun()"
+                                        [ngClass]="updateEventNotify() ? 'unblur':'blur'"
                                         [disabled]="!updateEventNotify()">Confirm</button>
                                 </li>
                                 <li *ngIf="!isNewDoc && isConfirmingEventTypeEdit" class="pull-left">
                                     <button class="font-13 btn-myCheer-cancel btn-basic ptb5 plr25"
                                         (click)="isConfirmingEventTypeEdit = false">Cancel</button>
                                 </li>
-                                
+
                             </ul>
                         </div>
                     </div>
@@ -472,7 +480,7 @@
                                                 <material-datepicker [dateFormat]="dateFormat"
                                                     (onSelect)="onSeasStartDtSel()" [rangeStart]='seasonValid.startDate'
                                                     [rangeEnd]='rangeEnd' [(date)]="seasonData.startDate"
-                                                    [accentColor]="'#9999ff'" [placeholder]="''">
+                                                    [accentColor]="'#9999ff'" minDate={today} [placeholder]="''">
                                                 </material-datepicker>
                                                 <p class="text-danger" *ngIf="errorMap.get('seasonStartDate')!=null">
                                                     {{errorMap.get('seasonStartDate')}}</p>
@@ -635,7 +643,9 @@
                             <div class="row mlr0" align="right">
                                 <confirmDelete (emitFun)="deleteAll($event, row)" [arrIndex]="0+0">
                                     <button class="exportBtn sd"
-                                        *ngIf="selectedTabIndx != 0 && selectedTabIndx != 1  && selectedTabIndx != 8 " [ngClass]="rowsNumber > 0  ? 'unblur':'blur'" [disabled] = "rowsNumber == 0">Delete
+                                        *ngIf="selectedTabIndx != 0 && selectedTabIndx != 1  && selectedTabIndx != 8 "
+                                        [ngClass]="rowsNumber > 0  ? 'unblur':'blur'"
+                                        [disabled]="rowsNumber == 0">Delete
                                         All</button>
                                     <!--|| selectedTabIndx == 0 -->
                                 </confirmDelete>

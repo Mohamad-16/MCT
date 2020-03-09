@@ -152,7 +152,7 @@ export class SettingComponent {
     isDefaultEvent: boolean;
     // @ViewChild('myTable') table: any;
     isFloor: boolean;
-
+    today = new Date();
     constructor(public toastr: ToastsManager,
         public ErrorshowService: ErrorshowService,
         private SettingService: SettingService,

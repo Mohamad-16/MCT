@@ -20,7 +20,7 @@ export class SettingService {
         return this.subject.asObservable();
     }
     getNotificationList() {
-        var respData = CommonService.authReq('api/v1/user/notifications');
+        var respData = CommonService.authReq('api/v1/user/notifications/0/50');
         return this.http.get(respData.url, { headers: respData.headers }).map(res => res.json())
     }
     getLocationList() {

@@ -111,12 +111,14 @@
                                             Reset Password
                                         </confirmDelete>
                                     </li> -->
-                            <li *ngIf="!staffDetail.isRegisterd && !param.requestId && !param.preApprovalReqId">
+                            <li
+                                *ngIf="!staffDetail.isRegisterd && !param.requestId && !param.preApprovalReqId&& !isInactive">
                                 <confirmDelete (emitFun)="changeStatusFalse($event)">
                                     <button class="btn-reject font-13 ">Reject</button>
                                 </confirmDelete>
                             </li>
-                            <li *ngIf="!staffDetail.isRegisterd && !param.requestId && !param.preApprovalReqId">
+                            <li
+                                *ngIf="!staffDetail.isRegisterd && !param.requestId && !param.preApprovalReqId &&!isInactive">
                                 <confirmDelete (emitFun)="changeStatusTrue($event)">
                                     <button class="btn-approve font-13">Approve</button>
                                 </confirmDelete>
@@ -717,7 +719,7 @@
                                         -->
                                 <ng-container *ngFor="let tabName of tabListArr">
                                     <md-tab
-                                        [disabled]="tabsDisabled || (!staffDetail.isRegisterd && tabsDisabledForPendingCoach.indexOf(tabName) > -1)">
+                                        [disabled]="tabsDisabled || (!staffDetail.isRegisterd && tabsDisabledForPendingCoach.indexOf(tabName) > -1) ||(isInactive && tabDisabledForInactiveUser.indexOf(tabName) > -1)">
                                         <ng-template md-tab-label>
                                             {{tabName}}
                                         </ng-template>
@@ -1045,7 +1047,7 @@
                                     </div>
                                 </div>
                                 <div class="row mlr0 "
-                                    *ngIf="tabListArr[selectedTabIndx] == 'History' && staffDetail.isRegisterd">
+                                    *ngIf="(tabListArr[selectedTabIndx] == 'History' && staffDetail.isRegisterd ) ||(isInactive)">
 
                                     <div class="col-md-3">
                                         <div class="row">

@@ -57,7 +57,7 @@ export class StaffComponent {
     @ViewChild('searchText') searchText: ElementRef;
     filterApplied: boolean;
     currentRowLimit = 50 // Default number of rows per page as per client's requirement
-
+    historyFilter: any;
     constructor(public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router) {
         // this.fetch((data) => { this.rows = data; });
         this.errorMap = new MapService();
@@ -81,7 +81,7 @@ export class StaffComponent {
         this.metaJsonfile = [
             'getAtheletList',
             'getAtheletList',
-            'getAtheletList',
+            'getHistoryList',
             'getAtheletList',
             'getAtheletList',
             'getCoachList',
@@ -253,18 +253,19 @@ export class StaffComponent {
                     this.seasonName = 'All Season';
                 }
                 localStorage.setItem('selectedSeasonId', this.seasonId)
+                this.refreshList()
             }
         }, err => {
             let showerror = JSON.parse(err._body);
-            console.log("season data => showerror,showerror.statuscode",showerror,showerror.statusCode)
-            
-                this.loading = false;
-              
-                this.ErrorshowService.Showerror(showerror);
-    
-          
-            
-           
+            console.log("season data => showerror,showerror.statuscode", showerror, showerror.statusCode)
+
+            this.loading = false;
+
+            this.ErrorshowService.Showerror(showerror);
+
+
+
+
         });
     }
 
@@ -283,6 +284,8 @@ export class StaffComponent {
         let init = {
             offset: 0
         };
+        console.log("changeSeason");
+
         this.getMoreRecords(init);
     }
 
@@ -314,8 +317,10 @@ export class StaffComponent {
         // this.getInitialData(this.filterQuery);
         let init = {
             offset: 0,
-            searchKey:text
+            searchKey: text
         };
+        console.log("callSearchFunc");
+
         this.getMoreRecords(init);
 
     }
@@ -326,12 +331,14 @@ export class StaffComponent {
     }
 
     getMoreRecords(event) {
+        console.log("get more records");
+
         this.listLoader = true;
 
         var offsetValue = event.offset
         offsetValue = offsetValue + 1
         this.filterQuery = {
-            "searchKey" : event.searchKey,
+            "searchKey": event.searchKey,
             "sort": this.filterQuery.sort,
             "pagination": {
                 "page": 0,
@@ -382,6 +389,7 @@ export class StaffComponent {
         }
         this.filterQuery.pagination.index = (offsetValue - 1) * this.filterQuery.pagination.limit;
         this.filterQuery.pagination.page = event.offset;
+        console.log("fetch,fetch,out");
 
         this.fetch((res) => {
             this.rows = [];
@@ -419,7 +427,7 @@ export class StaffComponent {
                     if (this.selectedTabIndx == 1) {
                         data[i]['status'] = 'Pending';
                     }
-                    if (this.selectedTabIndx == 6) {
+                    if (this.selectedTabIndx == 6 || this.selectedTabIndx == 2) {
                         let user = data[i].user[0]
                         if (Array.isArray(user.emergencyContact) && user.emergencyContact.length > 0) {
                             data[i]['emgContact'] = user.emergencyContact[0].phone
@@ -461,6 +469,8 @@ export class StaffComponent {
                 offset: this.filterQuery.pagination.page
             };
             //this.myTable.onFooterPage({ page: this.filterQuery.pagination.page + 1 })
+            console.log("sortCallback");
+
             this.getMoreRecords(page);
             console.log("Sort Called", `${sortDirection}${sortProperty}`)
         }
@@ -804,8 +814,18 @@ export class StaffComponent {
             offset: 0
         };
         setTimeout(() => {
+            console.log("refresh");
             this.getMoreRecords(init);
         }, 2000);
+
+    }
+    refreshList() {
+        let init = {
+            offset: 0
+        };
+
+        this.getMoreRecords(init);
+
 
     }
     // getCellClass({ row, column, value }) {
@@ -826,10 +846,14 @@ export class StaffComponent {
             offset: 0
         };
         this.listLoader = true;
+        console.log("doFilter");
         this.getMoreRecords(init);
+
     }
 
     fetch(cb) {
+        console.log("fetch");
+
         // this.listLoader = true;
         if (this.selectedTabIndx == 0) {
             let obj = {
@@ -883,28 +907,68 @@ export class StaffComponent {
                 this.filterQuery.filters['valueFilters'].push(obj3);
             }
         } else if (this.selectedTabIndx == 2) {
-            let obj = {
-                "key": "isDeleted",
-                "value": false
-            }
-            let obj1 = {
-                "key": "isRegisterd",
-                "value": true
-            }
-            let obj2 = {
-                "key": "isActive",
-                "value": false
+            // let obj = {
+            //     "key": "isDeleted",
+            //     "value": false
+            // }
+            // let obj1 = {
+            //     "key": "isRegisterd",
+            //     "value": true
+            // }
+            // let obj2 = {
+            //     "key": "isActive",
+            //     "value": false
+            // }
+            // let obj3 = {
+            //     "key": "currentSeason",
+            //     "value": this.seasonId
+            // }
+            // this.filterQuery.filters['valueFilters'].push(obj);
+            // this.filterQuery.filters['valueFilters'].push(obj1);
+            // this.filterQuery.filters['valueFilters'].push(obj2);
+            // if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+            //     this.filterQuery.filters['valueFilters'].push(obj3);
+            // }
+            this.historyFilter = {
+                "searchKey": "",
+                "filters": {
+                    "type": "VALUE",
+                    "valueFilters": [
+                        {
+                            "key": "subType",
+                            "value": "USER_DEACTIVATION"
+                        },
+
+                        {
+                            "key": "miscellaneous.isReactivated",
+                            "value": false
+                        }
+
+                    ],
+                    "rangeFilter": [
+                        {
+                            // "key": "createdAt",
+                            // "value": {
+                            //     "from": "string",
+                            //     "to": "string"
+                            // }
+                        }
+                    ]
+                },
+                "sort": [
+
+                ],
+                "pagination": this.filterQuery.pagination
             }
             let obj3 = {
-                "key": "currentSeason",
+                "key": "seasonId",
                 "value": this.seasonId
             }
-            this.filterQuery.filters['valueFilters'].push(obj);
-            this.filterQuery.filters['valueFilters'].push(obj1);
-            this.filterQuery.filters['valueFilters'].push(obj2);
+            // this.historyFilter.filters['valueFilters'].push(obj3);
             if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
-                this.filterQuery.filters['valueFilters'].push(obj3);
+                this.historyFilter.filters['valueFilters'].push(obj3);
             }
+            this.filterQuery = this.historyFilter;
         } else if (this.selectedTabIndx == 3) {
             let obj = {
                 "key": "isRejected",
@@ -1030,13 +1094,13 @@ export class StaffComponent {
                 cb(data.result);
             },
             error => {
-               
+
                 let showerror = JSON.parse(error._body);
                 // console.log("settings => showerror,showerror.statuscode",showerror,showerror.statusCode)
-                    this.listLoader = false;
-                    this.ErrorshowService.Showerror(showerror);
-                
-                
+                this.listLoader = false;
+                this.ErrorshowService.Showerror(showerror);
+
+
             }
         )
         // const req = new XMLHttpRequest();
@@ -1063,6 +1127,10 @@ export class StaffComponent {
         }
         else if (this.selectedTabIndx == 6) {
             let url = 'addAsCoach/' + obj._id + '/pending'
+            this.router.navigate([url]);
+        }
+        else if (this.selectedTabIndx == 2) {
+            let url = 'staffDetail/' + obj._id + '/inactive'
             this.router.navigate([url]);
         }
         else if (this.selectedTabIndx == 7) {

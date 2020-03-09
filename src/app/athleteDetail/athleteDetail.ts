@@ -65,6 +65,7 @@ export class AthleteDetailComponent {
     ];
     tabListArr: any = ['Family Unit', 'Teams', 'Classes', 'Attendance', 'Upcoming Events', 'Absence Requests', 'Injury Report', 'Casual Classes', 'History'];
     tabsDisabledForPendingAthlete: any = ['Family Unit', 'Attendance', 'Absence Requests', 'Injury Report', 'Casual Classes', 'History'];
+    tabDisabledForInactiveUser: any = ['Family Unit', 'Teams', 'Classes', 'Attendance', 'Upcoming Events', 'Absence Requests', 'Injury Report', 'Casual Classes'];
     athleteDetail: any;
     scopeChangeRequestDetail: any
 
@@ -106,7 +107,7 @@ export class AthleteDetailComponent {
         ],
         "pagination": {
             "page": 0,
-            "limit": 0
+            "limit": 50
         },
         "filters": {
             "type": "BOTH",
@@ -138,16 +139,17 @@ export class AthleteDetailComponent {
     subTypes: any;
     atheleteSeason: any;
     filterForAddingEvents: any;
+    paramStatus: any;
     @ViewChild("ageChangeConfirm") ageChangeConfirmModel: ConfirmBackModel;
     @ViewChild("saveConfirm") saveConfirmModel: ConfirmBackModel;
     values: any;
     historyData: any;
     tableOffset: number;
+    isInactive: boolean = false;
 
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, public loginService: loginService, private CalenderService: CalenderService, public FileServices: FileServices, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private AthleteService: AthleteService) {
         //window.scrollTo(0,0);
-        this.route.params.subscribe(params =>
-            this.param = params.id);
+        this.route.params.subscribe(params => { this.param = params.id; this.paramStatus = params.status });
 
         $("html, body").animate({
             scrollTop: 0
@@ -163,6 +165,14 @@ export class AthleteDetailComponent {
     }
 
     ngOnInit() {
+
+        if (this.paramStatus == "inactive") {
+            console.log("ngOnint - >this.paramStatus", this.paramStatus);
+
+            this.isInactive = true;
+            this.selectedTabIndx = 8;
+        }
+        console.log("Location", this._location["_platformStrategy"]._platformLocation._location.pathname)
         $('.mat-list-item').removeClass('open');  // remoce active class
         $('.athelete_state').addClass('open');  // set active route class
 
@@ -581,7 +591,12 @@ export class AthleteDetailComponent {
             this.getScopeChangeRequestData(this.param.requestId)
         } else if (this.param.preApprovalReqId) {
             this.getPreApprovalReqData(this.param.preApprovalReqId);
-        } else {
+        } else if (this.paramStatus == "inactive") {
+            console.log("inactive athelee ");
+
+            this.getInActiveAthletData(this.param.athleteId);
+        }
+        else {
             this.getAthletData(this.param.athleteId);
         }
     }
@@ -598,7 +613,7 @@ export class AthleteDetailComponent {
             ],
             "pagination": {
                 "page": 0,
-                "limit": 0,
+                "limit": 1,
                 "index": 0
             },
             "filters": {
@@ -634,7 +649,7 @@ export class AthleteDetailComponent {
             ],
             "pagination": {
                 "page": 0,
-                "limit": 0,
+                "limit": 50,
                 "index": 0
             },
             "filters": {
@@ -673,7 +688,7 @@ export class AthleteDetailComponent {
             "sort": [],
             "pagination": {
                 "page": 0,
-                "limit": 0,
+                "limit": 50,
                 "index": 0
             },
             "filters": {
@@ -775,7 +790,7 @@ export class AthleteDetailComponent {
             ],
             "pagination": {
                 "page": 0,
-                "limit": 0
+                "limit": 50
             },
             "filters": {
                 "type": "BOTH",
@@ -809,7 +824,7 @@ export class AthleteDetailComponent {
             var filter = {
                 "pagination": {
                     "page": 0,
-                    "limit": 0,
+                    "limit": 50,
                     "index": 0
                 },
                 "filters": {
@@ -904,7 +919,7 @@ export class AthleteDetailComponent {
         this.filterQuery = {
             "pagination": {
                 "page": 0,
-                "limit": 0,
+                "limit": 50,
                 "index": 0
             },
             "filters": {
@@ -951,6 +966,10 @@ export class AthleteDetailComponent {
             this.mainType = "";
             this.getHistory(this.mainType);
         }
+        else if (this.paramStatus == "inactive") {
+            this.mainType = "";
+            this.getHistory(this.mainType);
+        }
         else {
             this.getMoreRecords(init);
 
@@ -970,12 +989,13 @@ export class AthleteDetailComponent {
 
     //pagination Event
     async getMoreRecords(event) {
+
         this.loading = true;
         this.drawAgain = false;
         this.tabsDisabled = true;
         this.fetch(async (data) => {
             var rows = [];
-            this.totalCount = data.length;;
+            this.totalCount = data.length;
             if (data && data.length > 0) {
                 let tempArr = [];
 
@@ -1204,7 +1224,7 @@ export class AthleteDetailComponent {
         var absentRequestListRequest = {
             pagination: {
                 page: 0,
-                limit: 0
+                limit: 50
             },
             filters: {
                 type: 'BOTH',
@@ -1702,7 +1722,7 @@ export class AthleteDetailComponent {
         let requestObject = {
             pagination: {
                 page: 0,
-                limit: 0,
+                limit: 50,
             },
             filters: {
                 type: "VALUE",
@@ -2638,7 +2658,7 @@ export class AthleteDetailComponent {
             ],
             "pagination": {
                 "page": 0,
-                "limit": 10
+                "limit": 50
             }
         }
         if (mainType == "TEAM" || mainType == "CALENDER") {
@@ -2715,7 +2735,209 @@ export class AthleteDetailComponent {
                 console.log('Error Getting history', err);
             });
     }
+    getInActiveAthletData(id, showLoader = true) {
+        if (showLoader) {
+            this.listLoader = true;
+        }
 
+        let reqObj = {
+            "sort": [
+                "+firstName"
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 50,
+                "index": 0
+            },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": []
+            }
+        };
+        reqObj.filters.valueFilters.push({
+            "key": "user._id",
+            "value": id
+        });
+        this.SettingService.getHistoryList(reqObj).subscribe(res => {
+            if (res && res.result && res.result.data && res.result.data[0]) {
+                this.listLoader = false
+                console.log("response == >", res.result.data[0]);
+
+                this.getInActiveAtheleteDetail(res.result.data[0]);
+            }
+        }, err => {
+            console.log("====", JSON.parse(err._body));
+
+            this.listLoader = false
+            this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+        })
+
+    }
+    getInActiveAtheleteDetail(athleteDetail) {
+        console.log("athleteDetail=>", athleteDetail);
+
+        this.athleteDetail = {
+            "createdAt": athleteDetail.user[0].activatedDate,
+            "_id": athleteDetail.user[0]._id,
+            "firstName": athleteDetail.user[0].firstName,
+            "lastName": athleteDetail.user[0].lastName,
+            //  "isAlsoACoach": athleteDetail.scopes.includes("COACH"),
+            "gender": athleteDetail.user[0].gender,
+            // "isRegisterd": athleteDetail.isRegisterd,
+            // "isRejected": athleteDetail.isRejected,
+            // "profilePicId": athleteDetail.profilePicId,
+            // "signatureId": athleteDetail.signatureId,
+            // "userStatus": "active",
+            "contact": athleteDetail.user[0].contact,
+            "dob": athleteDetail.user[0].dob,
+            // "age": Math.floor(athleteDetail.age),
+            "email": athleteDetail.user[0].email,
+            "addressLine1": athleteDetail.user[0].addressLine1,
+            "addressLine2": athleteDetail.user[0].addressLine2,
+            "subUrbn": athleteDetail.user[0].subUrbn,
+            // "state": athleteDetail.addressLine1,
+            "postalCode": athleteDetail.user[0].postalCode,
+            //    
+            "prefLocationId": athleteDetail.user[0].prefLocationId,
+            "contacts": athleteDetail.user[0].parentsContact ? athleteDetail.user[0].parentsContact.concat(athleteDetail.user[0].emergencyContact) : '',
+            "prefTeams": athleteDetail.user[0].prefTeamIds,
+            "prefTeamsCopy": athleteDetail.user[0].prefTeamIds,
+            "prefClasses": athleteDetail.user[0].prefClassIds,
+            "prefClassesCopy": athleteDetail.user[0].prefClassIds,
+            "isDeactivaeReq": false,
+            "adminNotes": athleteDetail.user[0].adminNotes,
+            "quickReason": "Cost",
+            "deactivateReason": athleteDetail.user[0].deactivationReason,
+            "filledAASCFParticipantWaiverForm": athleteDetail.user[0].filledAASCFParticipantWaiverForm ? athleteDetail.user[0].filledAASCFParticipantWaiverForm : false,
+            "filledAthleteMembershipForm": athleteDetail.user[0].filledAthleteMembershipForm ? athleteDetail.user[0].filledAthleteMembershipForm : false,
+            "payment": !_.isUndefined(athleteDetail.user[0].payment) ? athleteDetail.user[0].payment : false,
+            "invoice": !_.isUndefined(athleteDetail.user[0].invoice) ? athleteDetail.user[0].invoice : false,
+            "isActive": athleteDetail.user[0].isActive,
+            "contractFile": athleteDetail.user[0].coachCotract,
+            "levelBuilding": athleteDetail.user[0].prefUSAFLevelBuildingSkills,
+            "levelTumbling": athleteDetail.user[0].prefUSAFLevelTumbling,
+            "WCCImageIds": athleteDetail.user[0].WCCImageIds,
+            "WCCExpDate": athleteDetail.user[0].WCCExpDate,
+            "WCCId": athleteDetail.user[0].WCCId,
+            "FirstAidImageIds": athleteDetail.user[0].FirstAidImageIds,
+            "FirstAidExpDate": athleteDetail.user[0].FirstAidExpDate,
+            "FirstAidId": athleteDetail.user[0].FirstAidId,
+            "USASFno": athleteDetail.user[0].USASFno,
+            "USASFExpDate": athleteDetail.user[0].USASFExpDate,
+        };
+        console.log("---+--+--", this.athleteDetail.isRejected);
+        this.atheleteSeason = athleteDetail.currentSeason;
+        console.log("athleteDetail.season", athleteDetail.currentSeason);
+
+        this.filterForAddingEvents = {
+            "searchKey": "",
+            "sort": [
+                "+tittle"
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 50
+            },
+            "filters": {
+                "type": "BOTH",
+                "valueFilters": [
+                    {
+                        "key": "isStaffOnly",
+                        "value": false
+                    },
+                    {
+                        "key": "isActive",
+                        "value": true
+                    },
+                    {
+                        "key": "season",
+                        "value": this.atheleteSeason
+                    },
+
+
+                ],
+                "rangeFilter": []
+            }
+        };
+
+        // this.athleteDetail.prefLocationId.forEach(location => {
+        //     this.filterForAddingEvents.filters.valueFilters.push({
+        //         "key": "locations._id",
+        //         "value": location._id
+        //     })
+        // });
+        if (this.athleteDetail.isRegisterd) {
+            var filter = {
+                "pagination": {
+                    "page": 0,
+                    "limit": 50,
+                    "index": 0
+                },
+                "filters": {
+                    "type": "BOTH",
+                    "valueFilters": [{
+                        key: "athleteId._id",
+                        value: athleteDetail._id
+                    }],
+                    "rangeFilter": []
+                }
+            };
+
+            this.athleteDetail['allergyPics'] = []
+            this.SettingService.getAllergiesList(filter).subscribe(
+                data => {
+                    data.result.data.forEach(allergy => {
+
+                        if (allergy.athleteId[0]._id == athleteDetail._id) {
+                            this.athleteDetail['allertReportId'] = allergy._id
+                            this.athleteDetail['allergyPics'] = allergy.details.illness ? allergy.details.illness.pics : []
+                            this.athleteDetail['allergySummary'] = allergy.details.illness ? allergy.details.illness.summery : ""
+                            this.athleteDetail['allergyDescription'] = allergy.details.illness ? allergy.details.illness.desc : ""
+                            this.athleteDetail['injurySummary'] = allergy.details.injury ? allergy.details.injury.summery : ""
+                            this.athleteDetail['injuryDescription'] = allergy.details.injury ? allergy.details.injury.desc : ""
+                        }
+                    });
+                }
+            )
+
+        }
+        else {
+            if (athleteDetail.illness) {
+                this.athleteDetail['allergySummary'] = athleteDetail.illness.illness ? athleteDetail.illness.illness.summery : ""
+                this.athleteDetail['allergyDescription'] = athleteDetail.illness.illness ? athleteDetail.illness.illness.desc : ""
+                this.athleteDetail['injurySummary'] = athleteDetail.illness.injury ? athleteDetail.illness.injury.summery : ""
+                this.athleteDetail['injuryDescription'] = athleteDetail.illness.injury ? athleteDetail.illness.injury.desc : ""
+                this.athleteDetail['allergyPics'] = athleteDetail.illness.illness ? athleteDetail.illness.illness.pics : []
+            }
+        }
+
+        setTimeout(() => {
+            this.onTextAreaChange('illness', athleteDetail.illness ? athleteDetail.illness.illness : null);
+            this.onTextAreaChange('injuries', athleteDetail.injuries);
+            this.onTextAreaChange('adminNotes', athleteDetail.adminNotes);
+        }, 500);
+
+        this.athleteDetail.deactivateReason = this.athleteDetail.deactivateReason;
+        console.log(this.param)
+        // if( this.param.status == 'unapproved'){
+        //     this.athleteDetail.isRegisterd = false;
+        // }
+        if (this.param.status == 'deReq') {
+            this.athleteDetail.isDeactivaeReq = true;
+        }
+
+        this.dte_dob = { jsdate: new Date(this.athleteDetail.dob) };
+        this.calculateAge(false)
+        this.startingDate = moment(this.athleteDetail.createdAt).format("DD/MM/YYYY")
+        //this.getImageUrl(athleteDetail.profilePicId);
+        this.listLoader = false
+        this.athleteDetailTabChange();
+        this.getTeamsForCurrentUser();
+    }
+    page(event) {
+        console.log("event = >", event);
+
+    }
 }
 
 
