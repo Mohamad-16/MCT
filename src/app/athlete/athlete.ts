@@ -101,7 +101,7 @@ export class AthleteComponent {
         this.metaJsonfile = [
             'getAtheletList',
             'getAtheletList',
-            'getAtheletList',
+            'getHistoryList',
             'getAtheletList',
             'getAtheletList',
             'getCasualClassBookingList',
