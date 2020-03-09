@@ -2755,7 +2755,7 @@ export class AthleteDetailComponent {
             }
         };
         reqObj.filters.valueFilters.push({
-            "key": "user._id",
+            "key": "_id",
             "value": id
         });
         this.SettingService.getHistoryList(reqObj).subscribe(res => {
