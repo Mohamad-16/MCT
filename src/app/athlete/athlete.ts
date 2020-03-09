@@ -101,7 +101,7 @@ export class AthleteComponent {
         this.metaJsonfile = [
             'getAtheletList',
             'getAtheletList',
-            'getHistoryList',
+            'getAtheletList',
             'getAtheletList',
             'getAtheletList',
             'getCasualClassBookingList',
@@ -1602,9 +1602,6 @@ export class AthleteComponent {
         if (this.selectedTabIndx == 4) {
             url = '/atheleteDetail/' + obj._id + '/deReq';
         }
-        if (this.selectedTabIndx == 2) {
-            url = '/atheleteDetail/' + obj.user[0]._id + '/inactive';
-        }
         else if (this.selectedTabIndx == 5) {
             url = '/atheleteDetail/' + obj.userId[0]._id + '/approved';
         }
@@ -1715,76 +1712,6 @@ export class AthleteComponent {
         if (date) {
             return (moment(date.slice(0, -1)).format(format))
         }
-    }
-    getHistory() {
-        this.loading = true;
-        this.drawAgain = false;
-        let requestObject = {
-            "searchKey": "",
-            "filters": {
-                "type": "VALUE",
-                "valueFilters": [
-                    {
-                        "key": "subType",
-                        "value": "USER_DEACTIVATION"
-                    },
-                    {
-                        "key": "seasonId",
-                        "value": this.seasonId
-                    },
-                    {
-                        "key": "miscellaneous.isReactivated",
-                        "value": false
-                    }
-
-                ],
-                "rangeFilter": [
-                    {
-                        // "key": "createdAt",
-                        // "value": {
-                        //     "from": "string",
-                        //     "to": "string"
-                        // }
-                    }
-                ]
-            },
-            "sort": [
-
-            ],
-            "pagination": {
-                "page": 0,
-                "limit": 10
-            }
-        }
-
-        this.AthleteService.getHistoryList(requestObject).subscribe(
-            res => {
-                var historyData = res.result.data;
-                console.log(historyData);
-
-                var rows = [];
-                this.totalCount = res.result.data.length;
-                var data: any;
-                res.result.data.forEach(historyData => {
-
-
-                })
-                let i = 1
-                rows = rows.map((row) => {
-                    row['setindex'] = i
-                    i++
-                    return row
-                });
-
-                this.rows = rows
-
-                this.drawAgain = true;
-                this.loading = false;
-            },
-            err => {
-
-                console.log('Error Getting history', err);
-            });
     }
 }
 
