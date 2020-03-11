@@ -13,7 +13,6 @@ import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DashboardComponent } from './dashboard.component';
 import { DashboardRoutes } from './dashboard.routing';
-import { MomentModule } from 'angular2-moment';
 import { DropdownMultiselectModule } from 'ng2-dropdown-multiselect';
 import { VgCoreModule } from 'videogular2/core';
 import { VgControlsModule } from 'videogular2/controls';
@@ -42,7 +41,6 @@ import { LightboxModule } from 'angular2-lightbox';
     DatepickerModule,
     FormsModule,
     ReactiveFormsModule,
-    MomentModule,
     VgCoreModule,
     VgControlsModule,
     VgOverlayPlayModule,
