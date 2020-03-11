@@ -10,7 +10,6 @@ import * as moment from "moment";
 import { SettingService } from '../services/settingService';
 import { TeamService } from '../services/team.service';
 import { AmazingTimePickerService } from 'amazing-time-picker';
-import { MomentModule } from 'angular2-moment';
 import { ErrorshowService } from '../services/error_show.service';
 import { INgxMyDpOptions } from 'ngx-mydatepicker';
 
@@ -98,13 +97,13 @@ export class NewPollComponent {
     pollEndMin: any = 0;
     // pollStartHour = '';
     // pollEndHour = '';
-    today =new Date()
+    today = new Date()
     myOptions: INgxMyDpOptions = {
         // other options...
         dateFormat: 'dd/mm/yyyy',
         showTodayBtn: true,
-        minYear:2019,
-        maxYear:9999,
+        minYear: 2019,
+        maxYear: 9999,
     };
     constructor(private atp: AmazingTimePickerService, private SettingService: SettingService, public TeamService: TeamService, public dialogRef: MdDialogRef<NewPollComponent>, private _formBuilder: FormBuilder, private ErrorshowService: ErrorshowService) {
 
