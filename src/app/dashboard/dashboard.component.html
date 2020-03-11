@@ -759,7 +759,8 @@
                         <div class="row bg-header-detail pad15 clr-000 font-16 text-center">
                             <ul class="li-inline">
                                 <li class="pos-rel">
-                                    <input type="text" #searchText style="padding: 7px 33px 7px 5px !important;" class="searchInput" name="searchText" class="form-control dark_input"
+                                    <input type="text" #searchText style="padding: 7px 33px 7px 5px !important;"
+                                        class="searchInput" name="searchText" class="form-control dark_input"
                                         placeholder="Search Feeds" (keyup)="callSearchFunc($event)" />
                                     <i class="fa fa-search pos-absolute rit-15px btm-10 clr-ccced0"
                                         aria-hidden="true"></i>
@@ -905,7 +906,7 @@
                                         </div>
                                         <!-- feed content-->
                                         <div class="col-md-12 feedContent font-13 clr-blck-opcty087 mtb15">
-                                            <p class="text-trans-capatlize feedDesc">{{list.desc}}
+                                            <p class="text-trans-capatlize feedDesc" [innerHTML]="list.desc">
                                             </p>
                                             <p class="linkUrl" *ngFor="let link of list.links">
                                                 <a [href]="getCompleteLink(link)" class="link-click" target="_blank">
@@ -1030,7 +1031,8 @@
                                                             class="dis-table-cell font-13 pl10 clr-blck-opcty087 width100">
                                                             <p class=" mb5 opacity-87 clr-primary text-trans-capatlize">
                                                                 {{clist.createdBy[0].firstName}}
-                                                                {{clist.createdBy[0].lastName}} {{clist.isParent ? " (By Parent)" : ""}}
+                                                                {{clist.createdBy[0].lastName}}
+                                                                {{clist.isParent ? " (By Parent)" : ""}}
 
                                                                 <button md-icon-button [mdMenuTriggerFor]="menu" style="width: 25px;
                                                                 height: 25px; line-height: 25px;"

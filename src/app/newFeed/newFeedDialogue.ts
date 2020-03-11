@@ -37,6 +37,25 @@ export class NewFeedModel {
     @Input() feedData?: any;
     @Input() isEdit: boolean = false;
     @Output() emitfun = new EventEmitter();
+
+    /*
+       Options for editor
+     */
+    public editorOptions = {
+        placeholder: "insert content...",
+        modules: {
+            // toolbar: [
+            //     ['bold', 'italic', 'underline', 'strike'],
+            //     [{ 'list': 'ordered' }, { 'list': 'bullet' }],
+            //     [{ 'color': [] }, { 'background': [] }],
+            //     [{ 'script': 'sub' }, { 'script': 'super' }],
+            //     [{ 'font': [] }],
+            //     [{ 'align': [] }],
+            //     ['link', 'image'],
+            //     ['clean']
+            // ]
+        }
+    };
     ngOnInit() {
 
     }
@@ -93,8 +112,8 @@ export class NewFeedComponent {
     listArr: any = [];
     alreadySelectedItems: any;
     urlArr: any;
-    uploadFileType: any = [ 'jpg', 'jpeg', 'png', 'tif', 'tiff',  'gif',  'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2',
-    "mp4", "avi", "m4v", "mov"];
+    uploadFileType: any = ['jpg', 'jpeg', 'png', 'tif', 'tiff', 'gif', 'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2',
+        "mp4", "avi", "m4v", "mov"];
     //uploadFileTypevideo:any = ["mp4", "avi"]
     fileSizes: any = [20, 400];
     loginUser: any = JSON.parse(localStorage.getItem('myprofile'));
@@ -109,6 +128,24 @@ export class NewFeedComponent {
         this.isEdit = parentData.isEdit;
         this.feedData = parentData.feedData;
     }
+    /*
+       Options for editor
+     */
+    public editorOptions = {
+        placeholder: "insert content...",
+        modules: {
+            // toolbar: [
+            //     ['bold', 'italic', 'underline', 'strike'],
+            //     [{ 'list': 'ordered' }, { 'list': 'bullet' }],
+            //     [{ 'color': [] }, { 'background': [] }],
+            //     [{ 'script': 'sub' }, { 'script': 'super' }],
+            //     [{ 'font': [] }],
+            //     [{ 'align': [] }],
+            //     ['link', 'image'],
+            //     ['clean']
+            // ]
+        }
+    };
 
     ngOnInit() {
         this.errorMap = new MapService();
