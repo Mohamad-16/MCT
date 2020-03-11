@@ -11,7 +11,7 @@ import { DatepickerModule } from 'angular2-material-datepicker';
 import { Ng2AutoCompleteModule } from 'ng2-auto-complete';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { Autosize } from 'angular2-autosize';
-
+import { QuillEditorModule } from 'ngx-quill-editor';
 //import { ModalModule,BsDropdownModule,TooltipModule ,TimepickerModule,AlertModule,AccordionModule } from 'ng2-bootstrap';
 //import { QuillEditorModule } from 'ngx-quill-editor';
 //import { CKEditorModule } from 'ng2-ckeditor';
@@ -79,6 +79,7 @@ import { NgxMyDatePickerModule } from 'ngx-mydatepicker';
         Ng2AutoCompleteModule,
         NgxDatatableModule,
         MdSlideToggleModule,
+        QuillEditorModule,
         NgxMyDatePickerModule.forRoot()
     ],
     exports: [ExportFile, JazzDialogComponent, ExportinjuryComp, ExportFileInjury, ConfirmDeleteModel, ConfirmDeleteComponent, ConfirmBackModel, ConfirmBackComponent,
