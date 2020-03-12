@@ -185,7 +185,7 @@
                 </md-tab-group>
             </div>
 
-            <div class="row tab-header ptb6 plr10 bgf5f5f5" *ngIf="!endedSeason"> 
+            <div class="row tab-header ptb6 plr10 bgf5f5f5" *ngIf="!endedSeason">
                 <addAthlete *ngIf="selectedTabIndx == 0" [minAge]="teamdata.minAthleteAge"
                     [maxAge]="teamdata.maxAthleteAge" [selectedAthletes]="athleteListArr"
                     [selectedLocation]="teamdata.location" [teamSeason]="teamdata.season"
@@ -211,7 +211,7 @@
                     <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15">Add To Existing
                         Event</button>
                 </newClass>
-                
+
                 <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15"
                     (click)="exportAllergyList()" *ngIf="selectedTabIndx == 3">Export</button>
 
@@ -232,7 +232,7 @@
                             [selected]="selectedEventFilter==eventType.name">{{eventType.name}}</option>
                     </select>
                 </div>
-                
+
             </div>
             <div class="row tab-container">
                 <div *ngIf="!drawAgain">
@@ -245,7 +245,7 @@
                     <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100"
                         *ngFor="let list of columnList" [resizeable]="false"
                         [cellClass]="setDynamicClass(list.dynamicClass)"
-                        [headerClass]="setDynamicClass(list.dynamicClass)">
+                        [headerClass]="setDynamicClass(list.dynamicClass)" [sortable]="true" prop="firstName">
 
                         <ng-template ngx-datatable-header-template let-value="value"
                             let-allRowsSelected="allRowsSelected" let-selectFn="selectFn"
