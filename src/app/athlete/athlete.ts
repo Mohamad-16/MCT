@@ -673,7 +673,7 @@ export class AthleteComponent {
                 }
             ];
         }
-        else if (this.selectedTabIndx == 1 || this.selectedTabIndx == 2) {
+        else if (this.selectedTabIndx == 1) {
             this.columnList = [];
             this.columnList = [
                 {
@@ -696,6 +696,108 @@ export class AthleteComponent {
                     label: 'Name',
                     key: 'name',
                     prop: 'firstName',
+                    dynamicClass: 'width200px',
+                    width: 200
+                },
+                {
+                    label: 'Contact',
+                    key: 'contact',
+                    prop: 'contact'
+                },
+                // {
+                //     label: 'Primary Parent',
+                //     key:'primaryParent'
+                // },
+                {
+                    label: 'Emergency Contact',
+                    key: 'emgContact'
+                },
+                // {
+                //     label: 'Emergency Contact Name',
+                //     key:'emergencyContactName'
+                // },
+                //
+                // {
+                //     label: 'Emergency Contact',
+                //     key:'emergencyContact'
+                // },
+                {
+                    label: 'Location',
+                    key: 'prefLocationId'
+                },
+                {
+                    label: 'Status',
+                    key: 'status',
+                    width: 120,
+                    dynamicClass: 'text-center'
+                },
+                {
+                    label: 'Active/Inactive',
+                    key: 'activeInactive'
+                },
+                {
+                    label: 'AASCF Waiver',
+                    key: 'aascfWaiver',
+                    dynamicClass: 'text-center',
+                    sortable: true,
+                    prop: 'filledAASCFParticipantWaiverForm'
+                },
+                {
+                    label: 'AASCF Membership',
+                    key: 'aascfMembership',
+                    dynamicClass: 'text-center',
+                    sortable: true,
+                    prop: 'filledAthleteMembershipForm'
+                },
+                {
+                    label: 'Invoiced',
+                    key: 'invoiced',
+                    dynamicClass: 'text-center',
+                    prop: 'invoice'
+                },
+                {
+                    label: 'Payment Set Up',
+                    key: 'paymentSetUp',
+                    dynamicClass: 'text-center',
+                    prop: 'payment'
+                },
+                {
+                    label: 'Active On',
+                    key: 'activeOn',
+                    dynamicClass: 'text-center',
+                    prop: 'activatedDate'
+                },
+                {
+                    label: 'Type',
+                    key: 'type',
+                    dynamicClass: 'text-center',
+                    prop: 'isChild'
+                }
+            ];
+        }
+        else if (this.selectedTabIndx == 2) {
+            this.columnList = [];
+            this.columnList = [
+                {
+                    key: "checkbox",
+                    width: 60,
+                    dynamicClass: 'width60px'
+                },
+                {
+                    label: '#',
+                    key: 'setindex',
+                    width: 60,
+                    dynamicClass: 'width60px'
+                },
+                // {
+                //     label: 'ID',
+                //     key: '_id',
+                //     width: 40
+                // },
+                {
+                    label: 'Name',
+                    key: 'name',
+                    prop: 'user.firstName',
                     dynamicClass: 'width200px',
                     width: 200
                 },
@@ -1413,13 +1515,8 @@ export class AthleteComponent {
                         }
                     ]
                 },
-                "sort": [
-
-                ],
-                "pagination": {
-                    "page": 0,
-                    "limit": 10
-                }
+                "sort": this.filterQuery.sort,
+                "pagination": this.filterQuery.pagination
             }
             let obj3 = {
                 "key": "seasonId",

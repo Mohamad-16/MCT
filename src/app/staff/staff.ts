@@ -639,7 +639,7 @@ export class StaffComponent {
                 {
                     label: 'Name',
                     key: 'name',
-                    prop: 'firstName'
+                    prop: 'user.firstName'
                 },
                 // {
                 //     label: 'Staff / Receptionist',
@@ -955,9 +955,7 @@ export class StaffComponent {
                         }
                     ]
                 },
-                "sort": [
-
-                ],
+                "sort": this.filterQuery.sort,
                 "pagination": this.filterQuery.pagination
             }
             let obj3 = {

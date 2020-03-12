@@ -1,6 +1,6 @@
 <div class="comment-input textarea-view" *ngIf="!isEdit">
     <textarea class="my-textarea textarea-format" autosize [(ngModel)]="userComment[feedIndex]" rows="1"
-        (keyup.enter)="addMyComment1($event);false" placeholder="Write a comment...">
+        (keyup.enter)="addMyComment1($event);false" placeholder="Write a comment1...">
     </textarea>
     <fileUpload2 class="my-p file-view" (emitfunc)="uploadImage1($event, res)" [filetypes2]="FileType"
         [fileSizes2]="FileSize" [indexValue]="feedIndex">
@@ -16,7 +16,7 @@
 
 <div class="comment-input textarea-view" *ngIf="isEdit">
     <textarea class="my-textarea textarea-format" autosize [(ngModel)]="comment" rows="1"
-        (keyup.enter)="saveMyComment($event);false" placeholder="Write a comment...">
+        (keyup.enter)="saveMyComment($event);false" placeholder="Write a comment2...">
     </textarea>
 </div>
 <div class="col-md-12 mt10 mb10 plr0" *ngIf="isEdit">
