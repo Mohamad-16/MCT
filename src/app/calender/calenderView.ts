@@ -222,8 +222,9 @@ export class CalenderView {
                 localStorage.setItem('selectedSeasonId', this.seasonId)
             }
         }, err => {
+            this.logAmplitudeEvent('Failed Loading Season List')
             let showerror = JSON.parse(err._body);
-            this.ErrorshowService.Showerror(showerror);
+            this.ErrorshowService.Showerror({statusCode:500,message:'Failed Loading Season List'})//(showerror);
         });
     }
 
@@ -341,9 +342,9 @@ export class CalenderView {
                 });
             },
             err => {
-
+                this.logAmplitudeEvent('Failed Loading Calednder list')
                 let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror);
+                this.ErrorshowService.Showerror({statusCode:500,'message':'Failed Loading Calednder list'})//(showerror);
 
             }
         );

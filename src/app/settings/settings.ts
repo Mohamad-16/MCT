@@ -1042,6 +1042,7 @@ export class SettingComponent {
         this.uploadingDoc = true;
         this.SettingService.changeLocationStatus(reqObject, url).subscribe(
             data => {
+                this.logAmplitudeEvent('Change Location Status')
                 this.ErrorshowService.showRespMesg(data);
                 this.uploadingDoc = false;
                 this.onChangeTab()
@@ -1049,7 +1050,8 @@ export class SettingComponent {
             err => {
                 let showerror = JSON.parse(err._body);
                 this.uploadingDoc = false;
-                this.ErrorshowService.showRespMesg(showerror);
+                this.logAmplitudeEvent('Failed Change Location Status')
+                this.ErrorshowService.showRespMesg({statusCode:500,message:'Failed Change Location Status'})//(showerror);
             }
         )
     }
@@ -1151,6 +1153,7 @@ export class SettingComponent {
             },
             err => {
                 let showerror = JSON.parse(err._body);
+                this.logAmplitudeEvent('Failed Deleting SubCategory ')
                 // console.log('error recieved',showerror);
                 this.ErrorshowService.showRespMesg(showerror);
             }

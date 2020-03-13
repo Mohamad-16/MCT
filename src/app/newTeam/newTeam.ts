@@ -290,13 +290,15 @@ export class NewTeamComponent {
     getEventTypes() {
         this.SettingService.getCalenderSetting().subscribe(
             data => {
+                this.logAmplitudeEvent('Get Calender Settings')
                 console.log('calender list category', data.result);
                 this.eventTypes = data.result;
                 this.types = this.eventTypes.filter((eventType) => eventType.name == 'Team')[0].subCategories
             },
             err => {
+                this.logAmplitudeEvent('Failed Loading Calender Settings')
                 let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror);
+                this.ErrorshowService.Showerror({statusCode:500,message:'Failed Loading Calender Settings'})//(showerror);
             }
         )
     }
@@ -359,6 +361,7 @@ export class NewTeamComponent {
             this.drawAgain = false
             this.SettingService.getAllergiesList(reqObj).subscribe(
                 res => {
+                    this.logAmplitudeEvent('Allergy List')
                     if (res && res.result && res.result.data) {
                         cb(res.result.data)
                         this.drawAgain = true
@@ -372,6 +375,7 @@ export class NewTeamComponent {
                 },
 
                 err => {
+                    this.logAmplitudeEvent('Failed Allergy List')
                     console.log(err)
                     cb([])
                     this.drawAgain = true
@@ -596,6 +600,7 @@ export class NewTeamComponent {
             }
             this.TeamService.updateDetail(dataObj).subscribe(
                 data => {
+                    this.logAmplitudeEvent('Team Update')
                     this.editLoader = false;
                     this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Successfully updated the Team Details" });
                     this.getTeamDetail(this.param.teamlId)
@@ -604,6 +609,7 @@ export class NewTeamComponent {
 
                 },
                 err => {
+                    this.logAmplitudeEvent('Failed Team Update')
                     this.editLoader = false;
                     this.ErrorshowService.showRespMesg(JSON.parse(err._body));
                 }
@@ -812,6 +818,7 @@ export class NewTeamComponent {
     locationList() {
         this.SettingService.getLocationList().subscribe(
             data => {
+                this.logAmplitudeEvent('Location List')
                 data.result = data.result.filter((location => location.isActive))
                 this.locationListArr = data.result;
                 console.log("this.param.teamlId>>>>>>>>>>>>>>>>>", !this.param.teamlId)
@@ -824,7 +831,8 @@ export class NewTeamComponent {
                 }
             },
             err => {
-                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                this.logAmplitudeEvent('Failed Loading Location List')
+                this.ErrorshowService.showRespMesg({statusCode:500,message:'Server Failed loading Loaction list'})//(JSON.parse(err._body));
             }
         )
     }
@@ -992,6 +1000,7 @@ export class NewTeamComponent {
     //add staff to selected teams
     addStaffToTeam(selectedStaff, teamId) {
         this.drawAgain = false;
+        this.logAmplitudeEvent('Add Staff To Team')
         let reqObj = {
             "teamId": teamId,
             "coachesIds": _.pluck(selectedStaff, '_id')
@@ -1002,6 +1011,7 @@ export class NewTeamComponent {
             this.getTeamDetail(this.param.teamlId);
         }, err => {
             console.log('add err', err);
+            this.logAmplitudeEvent('Failed Adding Staff to Team')
             this.drawAgain = true
             this.ErrorshowService.showRespMesg(JSON.parse(err._body));
             this.getTeamDetail(this.param.teamlId);
@@ -1011,6 +1021,7 @@ export class NewTeamComponent {
     //delete staff from  selected teams
     deleteStaffFromTeam(removedStaff, teamId) {
         this.drawAgain = false
+        this.logAmplitudeEvent('Delete Staff From Team')
         console.log('removedTeams', removedStaff);
         let reqObj = {
             "teamId": teamId,
@@ -1024,7 +1035,8 @@ export class NewTeamComponent {
         }, err => {
             console.log('remove err', err);
             this.drawAgain = true
-            this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+            this.logAmplitudeEvent('Failed Deleting Staff From Team')
+            this.ErrorshowService.showRespMesg({statusCode:500,message:'Failed Deleting Staff From Team'})//(JSON.parse(err._body));
             this.getTeamDetail(this.param.teamlId);
         })
     }
@@ -1068,12 +1080,14 @@ export class NewTeamComponent {
             try {
                 this.CalenderService.updateTeam(teamObj).subscribe(
                     data => {
+                        this.logAmplitudeEvent('Update Team in Events')
                         resolve();
                         console.log("Teams updated");
                     }, error => {
                         resolve(JSON.parse(error._body));
                         this.editLoader = false;
-                        this.ErrorshowService.showRespMesg(JSON.parse(error._body));
+                        this.logAmplitudeEvent('Update Team In Events Failed')
+                        this.ErrorshowService.showRespMesg({statusCode:500,message:'Update Team In Events Failed'})//(JSON.parse(error._body));
                     }
                 )
             }

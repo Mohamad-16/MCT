@@ -128,6 +128,15 @@ export class AttendanceView implements OnInit {
         }
     ]
 
+    //amplitude event 
+    logAmplitudeEvent(eventName): void {
+        let amplitudeData = {
+            eventName: eventName,
+            eventProperties: {}
+        }
+        this.ErrorshowService.logAmplitudeEvent(amplitudeData);
+     };
+     
     async ngOnInit() {
 
         setTimeout(() => {
@@ -324,8 +333,9 @@ export class AttendanceView implements OnInit {
                         this.editLoader = false;
                     },
                     err => {
+                        this.logAmplitudeEvent('Failed Getting casual class booking')
                         let showerror = JSON.parse(err._body);
-                        this.ErrorshowService.Showerror(showerror);
+                        this.ErrorshowService.Showerror({statusCode:500,message:'Failed Getting casual class booking'})//(showerror);
                         this.editLoader = false;
                     }
                 )
@@ -742,12 +752,14 @@ export class AttendanceView implements OnInit {
                         this.processAttendanceData(data.result.data)
                         resolve()
                     }, err => {
+                        this.logAmplitudeEvent('Failed Loading Attendence List')
                         this.ErrorshowService.showRespMesg(JSON.parse(err._body));
                         reject()
                     }
                 )
             }
             catch (e) {
+                this.logAmplitudeEvent('Failed Loading Attendence List')
                 console.log("Attendance List Error " + e);
             }
         });
@@ -798,6 +810,7 @@ export class AttendanceView implements OnInit {
                 )
             }
             catch (e) {
+                this.logAmplitudeEvent('Failed to load Rsvp Data')
                 console.log("RSVP Data Error " + e);
                 resolve([])
             }

@@ -250,18 +250,21 @@ export class Event_newComponent {
             },
             err => {
                 this.editLoader = false;
+                this.logAmplitudeEvent('Failed To Create New Event')
                 let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror);
+                this.ErrorshowService.Showerror({statusCode:500,message:'Server Failed To Create New Event'})//(showerror);
             }
         )
         this.getSeasonsList();
         this.SettingService.getLocationList().subscribe(
             data => {
+                this.logAmplitudeEvent('Season LIst')
                 this.list_location = data.result;
             },
             error => {
                 let showerror = JSON.parse(error._body);
-                this.ErrorshowService.Showerror(showerror);
+                this.logAmplitudeEvent('Season List Failed')
+                this.ErrorshowService.Showerror({statusCode:500,message:'Season List Failed'})//(showerror);
             }
 
         )
@@ -288,6 +291,7 @@ export class Event_newComponent {
         };
         this.CalenderService.getCalenderList(eventDetailReqObj).subscribe(
             data => {
+                this.logAmplitudeEvent('Calender List')
                 if (data && data.result.length > 0) {
                     let income_data = data.result[0]
                     this.APIEventData = data.result[0]
@@ -1950,12 +1954,14 @@ export class Event_newComponent {
             this.editLoader = true;
             this.CalenderService.deleteEvent(this.eventData.eventId).subscribe(
                 data => {
+                    this.logAmplitudeEvent('Delete Event')
                     this.editLoader = false;
                     this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Successfuly Deleted the Event" });
                     this.eventCancel();
                 }, error => {
                     this.editLoader = false;
-                    this.ErrorshowService.showRespMesg(JSON.parse(error._body));
+                    this.logAmplitudeEvent('Failed Delete Event')
+                    this.ErrorshowService.showRespMesg({statusCode:500,message:'Sever Failed to Delete Event'})//(JSON.parse(error._body));
                 })
         }
     };

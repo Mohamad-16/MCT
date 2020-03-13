@@ -568,7 +568,8 @@ export class AthleteDetailComponent {
             },
             err => {
                 let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror);
+                this.logAmplitudeEvent('failed getting event types')
+                this.ErrorshowService.Showerror({statusCode:500,message:'loading list Failed'})//(showerror);
             }
         )
     }
@@ -633,7 +634,7 @@ export class AthleteDetailComponent {
             console.log("====", JSON.parse(err._body));
 
             this.listLoader = false
-            this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+            this.ErrorshowService.showRespMesg({ statusCode: 500, statusMessage: 'Server Error' })//(JSON.parse(err._body))
         })
     }
 
@@ -674,7 +675,7 @@ export class AthleteDetailComponent {
 
 
             this.listLoader = false
-            this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+            this.ErrorshowService.showRespMesg({ statusCode: 500, statusMessage: 'Server Error' })//(JSON.parse(err._body))
         })
     }
 
@@ -710,7 +711,8 @@ export class AthleteDetailComponent {
 
 
             this.listLoader = false
-            this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+            this.logAmplitudeEvent('failed getting scope changes')
+            this.ErrorshowService.showRespMesg({ statusCode: 500, statusMessage: 'Server Error' })//(JSON.parse(err._body))
         })
     }
 
@@ -1123,6 +1125,7 @@ export class AthleteDetailComponent {
                         }
                     },
                     error => {
+                        this.logAmplitudeEvent('error in getting attendence percentage')
                         resolve(0)
                     }
                 )
@@ -1548,7 +1551,8 @@ export class AthleteDetailComponent {
             },
             err => {
                 this.listLoader = false;
-                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                this.logAmplitudeEvent('failed approving athlet')
+                this.ErrorshowService.showRespMesg({ statusCode: 500, statusMessage: 'Server Error' })//(JSON.parse(err._body));
             });
     }
     changeStatusFalse(event, list) {
@@ -1567,7 +1571,8 @@ export class AthleteDetailComponent {
             },
             err => {
                 this.listLoader = false;
-                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                this.logAmplitudeEvent('failed rejecting athlete')
+                this.ErrorshowService.showRespMesg({ statusCode: 500, statusMessage: 'Server Error' })//(JSON.parse(err._body));
             });
     }
 
@@ -1585,7 +1590,8 @@ export class AthleteDetailComponent {
             },
             err => {
                 this.listLoader = false;
-                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                this.logAmplitudeEvent('failed to deactivate athlete Request')
+                this.ErrorshowService.showRespMesg({ statusCode: 500, statusMessage: 'Server Error' })//(JSON.parse(err._body));
             });
     }
 
@@ -1609,7 +1615,8 @@ export class AthleteDetailComponent {
             err => {
 
                 this.listLoader = false;
-                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                this.logAmplitudeEvent('failed to respond scope requesr')
+                this.ErrorshowService.showRespMesg({ statusCode: 500, statusMessage: 'Server Error' })//(JSON.parse(err._body));
             });
     }
 
@@ -1633,7 +1640,8 @@ export class AthleteDetailComponent {
             },
             err => {
                 this.listLoader = false;
-                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                this.logAmplitudeEvent('failed to respond preapproval request')
+                this.ErrorshowService.showRespMesg({ statusCode: 500, statusMessage: 'Server Error' })//(JSON.parse(err._body));
             });
     }
 
@@ -1652,7 +1660,8 @@ export class AthleteDetailComponent {
             },
             err => {
                 this.listLoader = false;
-                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                this.logAmplitudeEvent('failed at activate deactivate')
+                this.ErrorshowService.showRespMesg({ statusCode: 500, statusMessage: 'Server Error' })//(JSON.parse(err._body));
             });
     }
 
@@ -1670,8 +1679,8 @@ export class AthleteDetailComponent {
 
             },
             err => {
-
-                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                this.logAmplitudeEvent('failed to delete athlet')
+                this.ErrorshowService.showRespMesg({ statusCode: 500, statusMessage: 'Failed Deleting Athlet' })//(JSON.parse(err._body));
             });
 
     }
@@ -1742,7 +1751,7 @@ export class AthleteDetailComponent {
 
             },
             err => {
-
+                this.logAmplitudeEvent('Failed Loading team list of this user')
                 console.log('Error Getting Teams', err);
             });
     }
@@ -1991,6 +2000,7 @@ export class AthleteDetailComponent {
             }
             catch (e) {
                 console.log("Athlete update error " + e);
+                this.logAmplitudeEvent('Failed updating basicinfo')
                 this.listLoader = false
                 reject()
             }
@@ -2009,8 +2019,8 @@ export class AthleteDetailComponent {
             this.listLoader = false
             this.getInitialData()
         }, err => {
-
-            this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+            this.logAmplitudeEvent('failed updating Location')
+            this.ErrorshowService.showRespMesg({ statusCode: 500, statusMessage: 'Failed updating Location' })//(JSON.parse(err._body))
             this.listLoader = false
             this.getInitialData()
 
@@ -2043,7 +2053,8 @@ export class AthleteDetailComponent {
                     this.getAthletData(this.param.athleteId, false)
                 }, 1000)
             }, err => {
-                this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+                this.logAmplitudeEvent('failed updating athlet contact')
+                this.ErrorshowService.showRespMesg({ statusCode: 500, statusMessage: 'Failed updating athlet contact' })//(JSON.parse(err._body))
             }
         )
     }
@@ -2066,7 +2077,8 @@ export class AthleteDetailComponent {
                     this.getAthletData(this.param.athleteId, false)
                 }, 1000)
             }, err => {
-                this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+                this.logAmplitudeEvent('Failed adding Athlet Contact')
+                this.ErrorshowService.showRespMesg({ statusCode: 500, statusMessage: 'Failed adding Athlet Contact' })//(JSON.parse(err._body))
             }
         )
     }
@@ -2097,7 +2109,8 @@ export class AthleteDetailComponent {
                         this.getAthletData(this.param.athleteId, false)
                     }, 1000)
                 }, err => {
-                    this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+                    this.logAmplitudeEvent('Failed Deleting Athlete Contact')
+                    this.ErrorshowService.showRespMesg({ statusCode: 500, statusMessage: 'Failed Deleting Athlete Contact' })//(JSON.parse(err._body))
                 }
             )
         }
@@ -2208,9 +2221,9 @@ export class AthleteDetailComponent {
                         resolve();
                         console.log("Athletes Updated");
                     }, error => {
-
+                        this.logAmplitudeEvent('Failed adding/removing athlete from class')
                         resolve(JSON.parse(error._body));
-                        this.ErrorshowService.showRespMesg(JSON.parse(error._body));
+                        this.ErrorshowService.showRespMesg({ statusCode: 500, statusMessage: 'Failed adding/removing athlete from class' })//(JSON.parse(error._body));
                     }
                 )
             }
@@ -2287,7 +2300,8 @@ export class AthleteDetailComponent {
                         }, err => {
 
                             let errorBody = JSON.parse(err._body);
-                            this.ErrorshowService.showRespMesg(errorBody);
+                            this.logAmplitudeEvent('Failed Updating Prefeered class')
+                            this.ErrorshowService.showRespMesg({ statusCode: 500, statusMessage: 'Failed Updating Prefeered class' })//(errorBody);
                             this.listLoader = false;
                             reject(err)
                         })
@@ -2317,7 +2331,8 @@ export class AthleteDetailComponent {
                         }, err => {
 
                             let errorBody = JSON.parse(err._body);
-                            this.ErrorshowService.showRespMesg(errorBody);
+                            this.logAmplitudeEvent('Failed Updating Prefeered Team')
+                            this.ErrorshowService.showRespMesg({ statusCode: 500, statusMessage: 'Failed Updating Prefeered Team' })//(errorBody);
                             this.listLoader = false;
                             reject(err)
                         })
@@ -2389,7 +2404,7 @@ export class AthleteDetailComponent {
                     resolve();
                     console.log("Athlete added to team");
                 }, err => {
-
+                    this.logAmplitudeEvent('Failed adding Athlete to Team')
                     resolve(JSON.parse(err._body));
                     var errorBody = JSON.parse(err._body);
                     var errorMessage = (errorBody.error && errorBody.error.message) ? errorBody.error.message : errorBody.statusMessage;
@@ -2422,6 +2437,7 @@ export class AthleteDetailComponent {
                 })
             }
             catch (e) {
+                this.logAmplitudeEvent('Failed Removing Athlete from Team')
                 console.log("Athlete update error " + e);
             }
         });
@@ -2507,8 +2523,8 @@ export class AthleteDetailComponent {
                 }
             },
             err => {
-
-                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                this.logAmplitudeEvent('Failed To reset admin athete password')
+                this.ErrorshowService.showRespMesg({statusCode:500,message:'Failed To reset admin athete password'})//(JSON.parse(err._body));
             },
         );
     }
@@ -2731,7 +2747,7 @@ export class AthleteDetailComponent {
                 this.loading = false;
             },
             err => {
-
+                this.logAmplitudeEvent('Failed Loading History Data')
                 console.log('Error Getting history', err);
             });
     }
@@ -2767,9 +2783,9 @@ export class AthleteDetailComponent {
             }
         }, err => {
             console.log("====", JSON.parse(err._body));
-
+            this.logAmplitudeEvent('Failed Loading Inactive athete details')
             this.listLoader = false
-            this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+            this.ErrorshowService.showRespMesg({statusCode:500,message:'Failed Loading Inactive athete details'})//(JSON.parse(err._body))
         })
 
     }

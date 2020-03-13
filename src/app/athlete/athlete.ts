@@ -308,7 +308,8 @@ export class AthleteComponent {
             console.log("err++", err)
             this.loading = false;
             let showerror = JSON.parse(err._body);
-            this.ErrorshowService.Showerror(showerror);
+            console.log(showerror);
+            this.ErrorshowService.Showerror({ statusCode: 500, statusMessage: 'Failed Loading Season Range' })//(showerror);
         });
     }
 
@@ -1581,7 +1582,7 @@ export class AthleteComponent {
 
                 this.listLoader = false;
                 let showerror = JSON.parse(error._body);
-                this.ErrorshowService.Showerror(showerror);
+                this.ErrorshowService.Showerror({ statusCode: 500, statusMessage: 'Server Error' })//(showerror);
             }
         )
 

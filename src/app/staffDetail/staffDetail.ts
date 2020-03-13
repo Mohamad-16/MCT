@@ -511,10 +511,12 @@ export class StaffDetailComponent {
     getEventTypes() {
         this.SettingService.getCalenderSetting().subscribe(
             data => {
+                this.logAmplitudeEvent('Calender Settings in staff')
                 console.log('calender list category', data.result);
                 this.subTypes = data.result;
             },
             err => {
+                this.logAmplitudeEvent('Calender settings failed in staff')
                 let showerror = JSON.parse(err._body);
                 this.ErrorshowService.Showerror(showerror);
             }
@@ -574,6 +576,7 @@ export class StaffDetailComponent {
             "value": id
         });
         this.SettingService.getPreApprovalList(reqObj).subscribe(res => {
+            this.logAmplitudeEvent('Staff Pre Approval List')
             if (res && res.result && res.result.data && res.result.data[0]) {
                 const target = res.result.data[0].user[0];
                 const source = res.result.data[0];
@@ -584,6 +587,7 @@ export class StaffDetailComponent {
             }
         }, err => {
             this.listLoader = false
+            this.logAmplitudeEvent('Failed Staff Pre Approval List')
             this.ErrorshowService.showRespMesg(JSON.parse(err._body))
         })
     }
@@ -613,11 +617,13 @@ export class StaffDetailComponent {
             "value": id
         });
         this.SettingService.getAtheletList(reqObj).subscribe(res => {
+            this.logAmplitudeEvent('Athlete List')
             if (res && res.result && res.result.data && res.result.data[0]) {
                 this.getStaffDetail(res.result.data[0]);
             }
         }, err => {
             this.listLoader = false
+            this.logAmplitudeEvent('Failed Athlete List')
             this.ErrorshowService.showRespMesg(JSON.parse(err._body))
         })
     }

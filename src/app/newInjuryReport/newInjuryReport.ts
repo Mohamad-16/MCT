@@ -125,6 +125,7 @@ export class NewInjuryReportComponent {
         }
         this.SettingService.getAtheletList(reqObj).subscribe(
             data => {
+                this.logAmplitudeEvent('Athelete List')
                 this.athletList = data.result.data;
                 this.athletList = this.athletList.map((athlete) => {
                     athlete['name'] = athlete.firstName + " " + athlete.lastName
@@ -132,8 +133,9 @@ export class NewInjuryReportComponent {
                 })
             },
             err => {
+                this.logAmplitudeEvent('Failed Loading Athlete List')
                 let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror);
+                this.ErrorshowService.Showerror({statusCode:500,message:'Server Failed Loading Athlete List'})//(showerror);
             }
         )
     }
@@ -214,6 +216,7 @@ export class NewInjuryReportComponent {
             this.listLoader = true
             this.SettingService.createInjuryReport(this.reqObj).subscribe(
                 data => {
+                    this.logAmplitudeEvent('Create Injury Report')
                     this.ErrorshowService.showRespMesg(data);
                     setTimeout(() => {
                         this.backFun()
@@ -222,7 +225,8 @@ export class NewInjuryReportComponent {
                 },
                 err => {
                     this.listLoader = false
-                    this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                    this.logAmplitudeEvent('Failed Creating Injury report')
+                    this.ErrorshowService.showRespMesg({statusCode:500,message:'Server Failed Creating Injury Report'})//(JSON.parse(err._body));
                 }
             )
             //console.log('request object', this.reqObj);

@@ -119,7 +119,8 @@ export class CreateTenantComponent implements OnInit {
                 }
               },
               err => {
-                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                this.logAmplitudeEvent('Failed saving Tenant Files')
+                this.ErrorshowService.showRespMesg({statusCode:500,message:'Failed Saving Tenant Files'})//(JSON.parse(err._body));
                 this.showLoader = false
                 this.progressText = ''
               },
@@ -133,7 +134,8 @@ export class CreateTenantComponent implements OnInit {
         }, err => {
           this.showLoader = false
           this.progressText = ''
-          this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+          this.logAmplitudeEvent('Failed Saving File')
+          this.ErrorshowService.showRespMesg({statusCode:500,message:'Failed Saving File'})//(JSON.parse(err._body));
         }
       );
 
@@ -158,6 +160,7 @@ export class CreateTenantComponent implements OnInit {
         this.ErrorshowService.showRespMesg(data);
         this.router.navigate(['/login']);
       }, err => {
+        this.logAmplitudeEvent('server Failed login')
         this.ErrorshowService.showRespMesg(JSON.parse(err._body));
       })
     }
@@ -173,7 +176,8 @@ export class CreateTenantComponent implements OnInit {
     this.loginService.resendVerification(reqObj).subscribe(data => {
       this.ErrorshowService.showRespMesg(data);
     }, err => {
-      this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+      this.logAmplitudeEvent('Failed Sending Otp')
+      this.ErrorshowService.showRespMesg({statusCode:500,message:'Sever failed sending Otp'})//(JSON.parse(err._body));
     })
     setTimeout(() => {
       this.sendOtpProcessing = false;

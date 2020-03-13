@@ -260,6 +260,7 @@ export class DashboardComponent {
             }
         });
         this.CalenderService.getCalenderList(calReq).subscribe(data => {
+            this.logAmplitudeEvent('Calender List')
             this.classList = [];
             this.classEventList = []
             this.teamEventList = []
@@ -295,8 +296,9 @@ export class DashboardComponent {
             }
             // this.changeClass()
         }, err => {
+            this.logAmplitudeEvent('Failed loading Calender List')
             let showerror = JSON.parse(err._body);
-            this.ErrorshowService.Showerror(showerror);
+            this.ErrorshowService.Showerror({statusCode:500,message:'Server Failed Loading Calender List'})//(showerror);
         })
         console.log('this.locations', this.locations);
 
@@ -332,6 +334,7 @@ export class DashboardComponent {
         )
     }
     changeClass(eventId) {
+        this.logAmplitudeEvent('Chenage Event Class')
         let reqobj = {
             "classId": eventId
         }
@@ -351,7 +354,8 @@ export class DashboardComponent {
             this.locationChartLoading = false;
             this.locationChartisEmpty = true;
             let showerror = JSON.parse(err._body);
-            this.ErrorshowService.Showerror(showerror);
+            this.logAmplitudeEvent('Failed Changing class')
+            this.ErrorshowService.Showerror({statusCode:500,message:'server Failed Loading Data'})//(showerror);
         });
     }
 
@@ -399,6 +403,7 @@ export class DashboardComponent {
         this.SettingService.getAppUserChart(req).subscribe(
             data => {
                 this.appUsersChartLabels = ["Athletes", "Coaches"];
+                this.logAmplitudeEvent('App User Chart')
                 this.appUsersChartData = data.result.counts;
                 console.log('appuse rcount', data.result.counts);
                 console.log('check count', data.result.counts[0]);
@@ -412,13 +417,15 @@ export class DashboardComponent {
             err => {
                 this.appChartLoading = false;
                 this.appChartisEmpty = true;
+                this.logAmplitudeEvent('App chart Loading failed')
                 let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror);
+                this.ErrorshowService.Showerror({statusCode:500,message:'Server Failed Loading Chart'})//(showerror);
             }
         )
         this.SettingService.getAthletAgeChart(req).subscribe(
             data => {
                 this.activNInactivChartLabels = ["Age 2-7", "Age 8-12", "Age 13-17", "Age 18+"];
+                this.logAmplitudeEvent('Get Athelete Age Chart')
                 this.activNInactivChartData = data.result.counts;
                 if (data.result.counts[0] == 0 && data.result.counts[1] == 0 && data.result.counts[2] == 0 && data.result.counts[3] == 0) {
                     this.ageChartisEmpty = true;
@@ -431,7 +438,8 @@ export class DashboardComponent {
                 this.ageChartLoading = false;
                 this.ageChartisEmpty = true;
                 let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror);
+                this.logAmplitudeEvent('Failed Loading Athlete chart failed')
+                this.ErrorshowService.Showerror({statusCode:500,message:'Failed Loading Chart User'})//(showerror);
             }
         )
 
@@ -454,6 +462,7 @@ export class DashboardComponent {
         this.getAppUserChartData();
         this.SettingService.getLocationList().subscribe(
             data => {
+                this.logAmplitudeEvent('Location Chart')
                 let i = 0;
                 data.result.forEach(locationObj => {
                     let obj = {
@@ -474,7 +483,8 @@ export class DashboardComponent {
             },
             err => {
                 let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror);
+                this.logAmplitudeEvent('Location Chart Failed')
+                this.ErrorshowService.Showerror({satusCode:500,message:'server Failed Loading Chart'})//(showerror);
             }
         )
 
@@ -503,13 +513,15 @@ export class DashboardComponent {
             "location": this.selectedLocation
         };
         this.SettingService.getDashCountList(req).subscribe(data => {
+            this.logAmplitudeEvent('Dashboard List')
             this.locationCount = data.result.locationCount;
             this.staffCount = data.result.staffCount;
             this.eventCount = data.result.eventCount;
             this.teamCount = data.result.teamCount;
         }, err => {
             let showerror = JSON.parse(err._body);
-            this.ErrorshowService.Showerror(showerror);
+            this.logAmplitudeEvent('Failed Loading Dashboard List')
+            this.ErrorshowService.Showerror({statusCode:500,message:'Failed Loading Dashboard List'})//(showerror);
         });
         let reqObj = {
             "sort": [
@@ -662,12 +674,14 @@ export class DashboardComponent {
         this.pendingApprovalListLoading = true;
         this.SettingService.getAtheletList(pendinReq).subscribe(
             data => {
+                this.logAmplitudeEvent('Pending Approval List')
                 this.data_dashboard.pendingApproval = data.result.data;
                 this.pendingApprovalListLoading = false;
             },
             err => {
                 let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror);
+                this.logAmplitudeEvent('Failed Loading Pending Aproval List')
+                this.ErrorshowService.Showerror({statusCode:500,message:'Failed Loading Pending Aproval List'})//(showerror);
                 this.pendingApprovalListLoading = false;
             }
         )
@@ -675,12 +689,14 @@ export class DashboardComponent {
         this.dualAccountApprovalListLoading = true;
         this.SettingService.getScopeChangeRequests(dualAccountPendingRequest).subscribe(
             data => {
+                this.logAmplitudeEvent('Dual Account Approval')
                 this.data_dashboard.pendingDualAccountApproval = data.result.data;
                 this.dualAccountApprovalListLoading = false;
             },
             err => {
                 let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror);
+                this.logAmplitudeEvent('Failed Loading Dual Account Approval')
+                this.ErrorshowService.Showerror({statusCode:500,message:'Failed Loading Dual Account Approval'})//(showerror);
                 this.dualAccountApprovalListLoading = false;
             }
         )
@@ -689,18 +705,21 @@ export class DashboardComponent {
         this.deactivateListLoading = true
         this.SettingService.getAtheletList(deactivationRequest).subscribe(
             data => {
+                this.logAmplitudeEvent('Deactivation Request')
                 this.data_dashboard.deactiveReq = data.result.data;
                 this.deactivateListLoading = false
             },
             err => {
                 let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror);
+                this.logAmplitudeEvent('Failed Deactivation Request')
+                this.ErrorshowService.Showerror({statusCode:500,message:'Deactivation Request Failed'})//(showerror);
                 this.deactivateListLoading = false
             }
         )
         this.upcomingEventListLoading = true;
         this.CalenderService.getCalenderList(reqObj).subscribe(
             data => {
+                this.logAmplitudeEvent('Get Upcoming Event List')
                 this.data_dashboard.events = [];
                 data['result'].forEach((element, item, array) => {
                     let obj = {
@@ -718,7 +737,8 @@ export class DashboardComponent {
             },
             err => {
                 let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror);
+                this.logAmplitudeEvent('Failed Loading Upcoming Event List Event')
+                this.ErrorshowService.Showerror({statusCode:500,message:'Failed Loading Upcoming Event List Event'})//(showerror);
                 this.upcomingEventListLoading = false;
             }
         )
@@ -802,12 +822,14 @@ export class DashboardComponent {
         this.staffLeaveListLoading = true;
         this.SettingService.getCoachList(coachAbsenceRequest).subscribe(
             data => {
+                this.logAmplitudeEvent('Staff Leave Request List')
                 this.data_dashboard.leaveReq = data.result.data;
                 this.staffLeaveListLoading = false;
             },
             err => {
                 let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror);
+                this.logAmplitudeEvent('Failed staff Leave Request List')
+                this.ErrorshowService.Showerror({statusCode:500,message:'Failed staff Leave Request List'})//(showerror);
                 this.staffLeaveListLoading = false;
             }
         )
@@ -841,6 +863,7 @@ export class DashboardComponent {
         this.casualClassBookingListLoading = true;
         this.SettingService.getCasualClassBookingList(casualClassBookingFilter).subscribe(
             responseData => {
+                this.logAmplitudeEvent('Casual Class Booking List')
                 let data = responseData.result.data;
                 for (let i = 0; i < data.length; i++) {
                     if (data[i]) {
@@ -871,7 +894,8 @@ export class DashboardComponent {
             },
             err => {
                 let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror);
+                this.logAmplitudeEvent('Failed Loading Casual Class Booking List')
+                this.ErrorshowService.Showerror({satusCode:500,message:'Failed Loading Casual Class Booking List'})//(showerror);
                 this.casualClassBookingListLoading = false;
             }
         )
@@ -1143,6 +1167,7 @@ export class DashboardComponent {
     getFeedList(feedFilter) {
         this.SettingService.getFeedList(feedFilter).subscribe(
             data => {
+                this.logAmplitudeEvent('Feed List')
                 this.feedListDate = data.result.data;
 
                 this.feedLoader = false;
@@ -1181,6 +1206,7 @@ export class DashboardComponent {
             },
             err => {
                 console.log("Feed List Error " + err);
+                this.logAmplitudeEvent('Falied loading Feed List')
                 this.feedLoader = false;
                 this.feedEmpty = true;
                 this.feedListDate = []
@@ -1198,6 +1224,7 @@ export class DashboardComponent {
         }
         this.SettingService.getCommentList(feed._id).subscribe(
             data => {
+                this.logAmplitudeEvent('Comment List')
                 if (!refresh) {
                     feed['commentLimit'] = 2;
                 }
@@ -1230,6 +1257,7 @@ export class DashboardComponent {
                     feed['showCommentsLoader'] = false;
                 }
             }, err => {
+                this.logAmplitudeEvent('Failed Loading Comment List')
                 if (!refresh) {
                     feed['showCommentsLoader'] = false;
                 }
@@ -1246,7 +1274,7 @@ export class DashboardComponent {
 
         this.SettingService.getPollList(pollFilter).subscribe(
             data => {
-
+                this.logAmplitudeEvent('Poll List')
                 this.pollListDate = data.result.data;
                 this.pollListDate.forEach(dataObj => {
                     var createdBy = dataObj.createdBy[0]
@@ -1273,6 +1301,7 @@ export class DashboardComponent {
             },
             err => {
                 console.log("Poll List Error " + err)
+                this.logAmplitudeEvent('Failed Loading Pool List')
                 this.pollLoader = false;
                 this.pollEmpty = true;
                 this.pollListDate = [];
@@ -1395,7 +1424,8 @@ export class DashboardComponent {
                 this.getComments(feed, true)
 
             }, err => {
-                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                this.logAmplitudeEvent('Delete Comment Failed')
+                this.ErrorshowService.showRespMesg({statusCode:500,message:'Server Failed Deleting Comment'})//(JSON.parse(err._body));
             }
         )
     }
@@ -1414,7 +1444,8 @@ export class DashboardComponent {
                 }
                 this.getFeedList(this.feedFilter);
             }, err => {
-                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                this.logAmplitudeEvent('Failed Deleting Feed')
+                this.ErrorshowService.showRespMesg({statusMessage:500,message:'Server Failed Deleting Feed'})//(JSON.parse(err._body));
             }
         )
     }
@@ -1437,7 +1468,8 @@ export class DashboardComponent {
                 }
                 this.getFeedList(this.feedFilter);
             }, err => {
-                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                this.logAmplitudeEvent('Failed Editing Feed')
+                this.ErrorshowService.showRespMesg({statusCode:500,message:'Server failed Editing Feed'})//(JSON.parse(err._body));
             }
         )
     }
@@ -1500,7 +1532,8 @@ export class DashboardComponent {
                 this.progressText = ""
                 this.showProgressText = false
             }, err => {
-                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                this.logAmplitudeEvent('Failed Creating Feed')
+                this.ErrorshowService.showRespMesg({statusCode:500,message:'Failed Creating Feed'})//(JSON.parse(err._body));
                 this.progressText = ""
                 this.showProgressText = false
             }
@@ -1527,6 +1560,7 @@ export class DashboardComponent {
     }
 
     isPollStarts(dte, dte1) {
+        this.logAmplitudeEvent('Pole starts')
         if (moment(new Date()).isSameOrAfter(dte) && moment(new Date()).isSameOrBefore(dte1)) {  // live pole
             return true
         }
@@ -1535,6 +1569,7 @@ export class DashboardComponent {
         }
     }
     isPollEnds(dte, dte1) {
+        this.logAmplitudeEvent('Pole Failed')
         if (moment(new Date()).isSameOrBefore(dte1)) {  // live pole
             return false
         }
@@ -1564,7 +1599,8 @@ export class DashboardComponent {
                 this.getPollList(this.pollFilter)
                 this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: 'Successfully ended the Poll' });
             }, err => {
-                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                this.logAmplitudeEvent('Pole Closed Failed')
+                this.ErrorshowService.showRespMesg({statusCode:500,message:'server Failed While closing Pole'})//(JSON.parse(err._body));
             }
         )
     }
@@ -1609,7 +1645,8 @@ export class DashboardComponent {
                 this.ErrorshowService.showRespMesg(data);
             },
             err => {
-                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                this.logAmplitudeEvent('Failed Creating Pole')
+                this.ErrorshowService.showRespMesg({statusCode:500,message:'Failed Creating Pole'})//(JSON.parse(err._body));
                 this.pollLoader = false;
             }
         )
@@ -1632,8 +1669,9 @@ export class DashboardComponent {
                 this.pollListDate.splice(res, 1);
 
             }, err => {
+                this.logAmplitudeEvent('Failed Deleting Pole')
                 let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror);
+                this.ErrorshowService.Showerror({stausCode:500,message:'Server Failed Deleting Pole'})//(showerror);
             }
         )
     }

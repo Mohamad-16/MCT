@@ -67,7 +67,8 @@ export class ChangePasswordComponent implements OnInit {
           }
         },
         err => {
-          this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+          this.logAmplitudeEvent('Failed Changing password')
+          this.ErrorshowService.showRespMesg({statusCode:500,message:'Failed Changing Password'})//(JSON.parse(err._body));
         },
       );
     }

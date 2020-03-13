@@ -64,6 +64,14 @@ export class NewAllergyReport {
         }
 
     }
+    //amplitudeEvent
+    logAmplitudeEvent(eventName) :void{
+        let amplitudeData = {
+            eventName: eventName,
+            eventProperties: {}
+        }
+        this.ErrorshowService.logAmplitudeEvent(amplitudeData);
+    };
 
     autocompleListFormatter = (data: any) => {
         let html = `${data.firstName + " " + data.lastName}`;
@@ -142,6 +150,7 @@ export class NewAllergyReport {
                 this.SettingService.getAllergiesList(reqObj).subscribe(res => {
                     if (res && res.result && res.result.data) {
                         this.allergyList = res.result.data
+                        this.logAmplitudeEvent('Allergy List')
                         resolve()
                     }
                     else {
@@ -150,6 +159,7 @@ export class NewAllergyReport {
                     }
                 },
                     err => {
+                        this.logAmplitudeEvent('Failed Allergy List')
                         //console.log(err)
                         this.allergyList = []
                         resolve()
@@ -251,13 +261,15 @@ export class NewAllergyReport {
 
             this.SettingService.createAllergyReport(requestObject).subscribe(
                 data => {
+                    this.logAmplitudeEvent('Creating Allergy List')
                     this.ErrorshowService.showRespMesg(data);
                     this.backFun()
                     this.listLoader = false
                 },
                 err => {
                     this.listLoader = false
-                    this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                    this.logAmplitudeEvent('Failed Creating Allergy List')
+                    this.ErrorshowService.showRespMesg({statusCode:500,message:'server Failed Creating Allergy'})//(JSON.parse(err._body));
                 }
             )
         }

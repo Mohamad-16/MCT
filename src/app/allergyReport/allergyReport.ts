@@ -113,6 +113,7 @@ export class AllergyReport {
                 this.listLoader = false
             }
         }, err => {
+            this.logAmplitudeEvent('Failed Fetch Allergy Data')
             this.listLoader = false
         })
     }
@@ -309,10 +310,12 @@ export class AllergyReport {
                     this.listLoader = false
                     this.hasDeletedAttachments = false
                     this.getAllergyData();
+                    this.logAmplitudeEvent('updated allergy report')
                 },
                 err => {
                     this.listLoader = false
-                    this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                    this.logAmplitudeEvent('failed updating allergyreport')
+                    this.ErrorshowService.showRespMesg({ statusCode: 500, statusMessage: 'Failed Updating allergy report' })//(JSON.parse(err._body));
                 }
             )
         }
@@ -335,10 +338,11 @@ export class AllergyReport {
                 this.CalenderService.saveFileUser(file).subscribe(
                     data => {
                         resolve(data.fileKey);
-                     
+                        this.logAmplitudeEvent('Uploaded Allergy Documents')
                     }, err => {
                         reject(JSON.parse(err._body));
-                        this.ErrorshowService.Showerror(JSON.parse(err._body));
+                        this.logAmplitudeEvent('Failed Allergy Documents')
+                        this.ErrorshowService.Showerror({ statusCode: 500, statusMessage: 'Failed Adding Allergy Documents' })//(JSON.parse(err._body));
                     }
                 )
             }
