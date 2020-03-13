@@ -56,7 +56,6 @@ import { NgxMyDatePickerModule } from 'ngx-mydatepicker';
 
 
 
-
 @NgModule({
     imports: [
         CommonModule,
@@ -80,7 +79,8 @@ import { NgxMyDatePickerModule } from 'ngx-mydatepicker';
         NgxDatatableModule,
         MdSlideToggleModule,
         QuillEditorModule,
-        NgxMyDatePickerModule.forRoot()
+        NgxMyDatePickerModule.forRoot(),
+
     ],
     exports: [ExportFile, JazzDialogComponent, ExportinjuryComp, ExportFileInjury, ConfirmDeleteModel, ConfirmDeleteComponent, ConfirmBackModel, ConfirmBackComponent,
         GenerateDialoueComponet, GenerateModel, NewFamilyModel, NewFamilyModelDialoueComponet, NewTeamModel, NewTeamModelDialoueComponet, EventCancelModel, EventCancelModelDialoueComponet,

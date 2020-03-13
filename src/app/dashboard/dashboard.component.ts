@@ -30,6 +30,7 @@ import { Http } from '@angular/http'
 import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'angular2-lightbox';
 import 'rxjs/Rx';
 import { listLocales } from 'ngx-bootstrap';
+
 interface city {
     name: string,
     city: string
@@ -181,6 +182,8 @@ export class DashboardComponent {
     seasonName;
     seasonData;
     currentSeason;
+
+
 
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, private atp: AmazingTimePickerService, public CalenderService: CalenderService, public TeamService: TeamService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private sharedDataService: SharedDataService, private router: Router, private cd: ChangeDetectorRef, public locationRefreshService: LocationRefreshService) {
 
@@ -878,6 +881,7 @@ export class DashboardComponent {
     }
 
     ngOnInit() {
+
         setTimeout(() => {
             $('.mat-list-item').removeClass('open');  // remoce active class
             $('.home_state').addClass('open');// add open class
@@ -1144,6 +1148,7 @@ export class DashboardComponent {
         this.SettingService.getFeedList(feedFilter).subscribe(
             data => {
                 this.feedListDate = data.result.data;
+
 
                 this.feedLoader = false;
                 if (this.feedListDate.length == 0) {
@@ -1639,6 +1644,7 @@ export class DashboardComponent {
     }
 
     ngAfterViewInit() {
+
         $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
         setTimeout(() => {
             this.setChartHeight()
@@ -1824,4 +1830,5 @@ export class DashboardComponent {
         }
         return ""
     }
+
 }
