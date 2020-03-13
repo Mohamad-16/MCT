@@ -57,7 +57,7 @@ export class TeamComponent {
         "key": "location._id",
         "value": localStorage.getItem("locationName")
     };
-   
+
     @ViewChild('searchText') searchText: ElementRef;
     @ViewChild('myTable') myTable;
     selectedTeams1: any;
@@ -97,13 +97,13 @@ export class TeamComponent {
         $('.Teams_state').addClass('open'); // add active class
         this.filterQuery = {
             "sort": [
-                "+name" 
+                "+name"
             ],
             "filters": {
                 "type": "VALUE",
                 "valueFilters": []
             },
-            "seachKey":""
+            "seachKey": ""
         };
 
         if (this.addLocFilter) {
@@ -140,11 +140,16 @@ export class TeamComponent {
                 label: 'Number of Athletes',
                 key: 'athleteCount',
                 width: 100,
-                dynamicClass:'text-center'
+                dynamicClass: 'text-center'
             },
             {
                 label: 'Season Date',
                 key: 'dateRange',
+                width: 150
+            },
+            {
+                label: '',
+                key: 'isStaffOnly',
                 width: 150
             },
             {
@@ -262,13 +267,22 @@ export class TeamComponent {
 
                     this.rows = [];
                     for (let obj of data.result.data) {
-                        let teamSeason = this.seasonData.filter((season)  => {
+                        let teamSeason = this.seasonData.filter((season) => {
                             return season._id === obj.season
                         })[0]
                         obj['startDate'] = teamSeason.startDate
                         obj['endDate'] = teamSeason.endDate
                         obj['athleteCount'] = obj.athlets.length
                         obj['setindex'] = i;
+                        if (obj.isStaffOnly) {
+                            obj['isStaffOnly'] = " Staff Only";
+                        } else {
+                            obj['isStaffOnly'] = " Athelete and Staff";
+
+                        }
+
+                        console.log("obj.isStaffOnly;", obj.isStaffOnly);
+
                         this.rows.push(obj);
                         i++;
                     }

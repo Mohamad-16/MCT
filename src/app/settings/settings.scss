@@ -343,3 +343,18 @@ datatable-body-cell:nth-child(1) > div > md-checkbox.example-margin.bgColor-Air-
 .newSubCategory{
   width: 137px !important;
 }
+.ql-toolbar{
+  .ql-formats:nth-of-type(2n){
+    display: none !important;
+  }
+  .ql-formats:nth-of-type(3n){
+    display: none !important;
+  }
+  .ql-formats:nth-of-type(4n){
+    display: none !important;
+  }
+
+}
+.ql-toolbar{
+   display: none !important; 
+}
