@@ -119,9 +119,9 @@
                             </li>
                             <li
                                 *ngIf="!staffDetail.isRegisterd && !param.requestId && !param.preApprovalReqId &&!isInactive">
-                                <confirmDelete (emitFun)="changeStatusTrue($event)">
-                                    <button class="btn-approve font-13">Approve</button>
-                                </confirmDelete>
+
+                                <button class="btn-approve font-13" (click)="validateForApprove()">Approve</button>
+
 
                             </li>
                             <!-- <li
@@ -1232,6 +1232,7 @@
     <viewPDFandImage></viewPDFandImage>
 
     <confirmBack #saveConfirm (emitFun)="updateBasicInfo()"></confirmBack>
+    <confirmBack #approveConfirm (emitFun)="changeStatusTrue($event)"></confirmBack>
 
     <!--<newfamily (emitfun)="updateContact($event , res)" [clist]="staffDetail.contacts"></newfamily>-->
 
