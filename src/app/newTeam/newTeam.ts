@@ -77,6 +77,8 @@ export class NewTeamComponent {
     isDataChanged: boolean;
     valueChange: boolean;
     endedSeason: boolean = false;
+    flag: boolean = false;
+    flag1: boolean;
     constructor(private CalenderService: CalenderService, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private TeamService: TeamService, public toastr: ToastsManager, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private location: Location) {
 
     }
@@ -149,7 +151,10 @@ export class NewTeamComponent {
                     // },
                     {
                         label: 'Name',
-                        key: 'firstName'
+                        key: 'firstName',
+                        prop: 'firstName',
+                        sortable: true
+
                     },
                     {
                         label: 'Age',
@@ -176,7 +181,8 @@ export class NewTeamComponent {
                     // },
                     {
                         label: 'Name',
-                        key: 'firstName'
+                        key: 'firstName',
+                        sortable: true
                     },
                     {
                         label: 'Age',
@@ -434,7 +440,7 @@ export class NewTeamComponent {
                 this.teamdata.location = data.result.location[0]._id;
                 this.teamdata.isStaffOnly = data.result.isStaffOnly;
                 this.teamdata.season = data.result.season;
-              
+
                 this.filterForAddingEvents = {
 
                     "pagination": {
@@ -496,7 +502,7 @@ export class NewTeamComponent {
                     localStorage.removeItem('teamSeletedTab')
                 }
                 this.getSeasonsList();
-                
+
                 this.teamdataCopy = JSON.parse(JSON.stringify(this.teamdata))
             },
             err => {
@@ -686,8 +692,8 @@ export class NewTeamComponent {
                             if (allergyData.details) {
                                 allergyData['allergySummary'] = allergyData.details.illness ? allergyData.details.illness.summery : ""
                                 allergyData['injurySummary'] = allergyData.details.injury ? allergyData.details.injury.summery : ""
-                                allergyData['allergyDesc'] = allergyData.details.illness ? allergyData.details.illness.desc : ""
-                                allergyData['injuryDesc'] = allergyData.details.injury ? allergyData.details.injury.desc : ""
+                                allergyData['allergyasc'] = allergyData.details.illness ? allergyData.details.illness.asc : ""
+                                allergyData['injuryasc'] = allergyData.details.injury ? allergyData.details.injury.asc : ""
                             }
                             this.rows.push(allergyData);
                         }
@@ -1294,6 +1300,69 @@ export class NewTeamComponent {
         }
         return true;
 
+    }
+    sortCallback(sortInfo: { sorts: { dir: string, prop: string }[], column: {}, prevValue: string, newValue: string }) {
+        console.log("sortCallback", this.selectedTabIndx);
+        if (this.selectedTabIndx == 0) {
+            if (this.flag) {
+                this.athleteListArr.sort(this.desc)
+                this.flag = false
+            }
+            else {
+                this.athleteListArr.sort(this.asc)
+                this.flag = true
+            }
+            var i = 1;
+            this.rows = [];
+            for (let obj of this.athleteListArr) {
+                obj['setindex'] = i;
+                this.rows.push(obj);
+                i++;
+            }
+        }
+        else {
+            if (this.flag1) {
+                this.coachListArr.sort(this.desc)
+                this.flag1 = false
+            }
+            else {
+                this.coachListArr.sort(this.asc)
+                this.flag1 = true
+            }
+            var i = 1;
+            this.rows = [];
+            for (let obj of this.coachListArr) {
+                obj['setindex'] = i;
+                this.rows.push(obj);
+                i++;
+            }
+        }
+
+
+    }
+    asc(a, b) {
+        const bandA = a.firstName.toUpperCase();
+        const bandB = b.firstName.toUpperCase();
+
+        let comparison = 0;
+        if (bandA > bandB) {
+            comparison = 1;
+        } else if (bandA < bandB) {
+            comparison = -1;
+        }
+        return comparison;
+    }
+    desc(a, b) {
+        const bandA = a.firstName.toUpperCase();
+        const bandB = b.firstName.toUpperCase();
+
+        let comparison = 0;
+        if (bandA < bandB) {
+            comparison = 1;
+        } else if (bandA > bandB) {
+            comparison = -1;
+        }
+        return comparison;
     }
 
 
