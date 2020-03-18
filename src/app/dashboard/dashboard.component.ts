@@ -185,6 +185,7 @@ export class DashboardComponent {
 
 
 
+
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, private atp: AmazingTimePickerService, public CalenderService: CalenderService, public TeamService: TeamService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private sharedDataService: SharedDataService, private router: Router, private cd: ChangeDetectorRef, public locationRefreshService: LocationRefreshService) {
 
         this.getSeasonsList();
@@ -1220,6 +1221,7 @@ export class DashboardComponent {
                             // Admins cannot edit other's comments
                             comment['canEdit'] = false;
                         }
+                        comment['isImage'] = true;
                     });
                     feed['comments'] = data.result.data;
                     if (refresh) {
@@ -1384,7 +1386,10 @@ export class DashboardComponent {
         comment['isEditing'] = false
     }
 
-
+    updateIsimage(comment) {
+        comment['isImage'] = false;
+        console.log("error function")
+    }
     deleteComment(feed, comment) {
 
         this.logAmplitudeEvent("ADMIN_FEED_DELETE")

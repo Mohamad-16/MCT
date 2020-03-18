@@ -2,18 +2,53 @@
     <textarea class="my-textarea textarea-format" autosize [(ngModel)]="userComment[feedIndex]" rows="1"
         (keyup.enter)="addMyComment1($event);false" placeholder="Write a comment...">
     </textarea>
-    <fileUpload2 class="my-p file-view" (emitfunc)="uploadImage1($event, res)" [filetypes2]="FileType"
-        [fileSizes2]="FileSize" [indexValue]="feedIndex">
+    <fileUpload1 class="my-p file-view" (emitfun)="uploadImage1($event, res)" [filetypes]="FileType"
+        [fileSizes]="FileSize" [id]="'comment' + feedIndex ">
         <span class="glyphicon glyphicon-camera btn-lg text-icon plr15 pt0 pb0 pull-right"
             style="line-height: 1.3333333;">
         </span>
-    </fileUpload2>
-</div>
-<div class="image-view" *ngIf="!isEdit && this.listOfFeeds[feedIndex].preview ">
-    <img [src]="this.listOfFeeds[feedIndex].preview" height="100"><span
-        class="pos-absolute rit-25px top-65 cursorPt miconcloseX" (click)="removeImage()"></span>
+    </fileUpload1>
 </div>
 
+<!-- <div class="image-view" *ngIf="!isEdit && this.listOfFeeds[feedIndex].preview ">
+    <img [src]="this.listOfFeeds[feedIndex].preview" height="100"><span
+        class="pos-absolute rit-25px top-65 cursorPt miconcloseX deleteIcon" style=" z-index: 2;
+  background: #9999ff;
+  border-radius: 50%;
+  height: 15px;
+  width: 15px;
+  line-height: 15px;
+  font-size: 8px;
+  text-align: center;
+  top: -5px;
+  right: -5px;" (click)="removeImage()">
+
+    </span>
+</div> -->
+<!-- Harinetha -->
+<br>
+<br>
+<div class="dis-inline-blk pos-rel pl15" *ngIf="!isEdit && this.listOfFeeds[feedIndex].preview ">
+    <span class="pos-absolute deleteIcon cursorPt miconcloseX" style='z-index: 2' (click)="removeImage()"></span>
+    <div *ngIf="this.listOfFeeds[feedIndex].preview.slice(5,10) == 'image'">
+        <img [src]="this.listOfFeeds[feedIndex].preview" class="brdr-rds-5 obj-fit-cover "
+            style="display: inline-block; vertical-align: baseline;" height="100" width="100">
+    </div>
+    <!-- (mouseenter)="hover(nvideo, 'enter', i)"
+(mouseleave)="hover(nvideo, 'leave', i)" -->
+    <div class="video-thumbnail video-thumnail-hidden video-thumbnail-n{{i}} nvideo"
+        *ngIf="this.listOfFeeds[feedIndex].preview.slice(5,10) == 'video'">
+        <video class="brdr-rds-5 obj-fit-cover nvideo" #nvideo alt="Video thumbnail" width="100" height="100"
+            id="nmyvideo-{{i}}" (click)="playPause(nvideo,i)">
+            <source [src]="this.listOfFeeds[feedIndex].preview" type="video/mp4">
+        </video>
+    </div>
+    <button class="list-button ng-star-inserted"
+   
+        (click)="addMyComment1($event);false">Post
+        Comment</button>
+</div>
+<!-- Harinetha -->
 <div class="comment-input textarea-view" *ngIf="isEdit">
     <textarea class="my-textarea textarea-format" autosize [(ngModel)]="comment" rows="1"
         (keyup.enter)="saveMyComment($event);false" placeholder="Write a comment...">
