@@ -107,5 +107,4 @@ export class TextareaComponent implements OnInit {
     removeImage(): void {
         this.listOfFeeds[this.feedIndex].preview = "";
     }
-
 }
