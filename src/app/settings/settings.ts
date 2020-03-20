@@ -1275,18 +1275,13 @@ export class SettingComponent {
             if (res.target.files[0].size <= 2e+7) {
                 console.log('check file size', res.target.files[0].size)
                 obj = {
-                    fileNameAlone: res.target.files[0].name.split('.').slice(0, -1).join('.'),
-                    fileNameExtenstion: res.target.files[0].name.split('.').pop(),
-
+                    fileName: res.target.files[0].name,
                     fileEvent: res.target.files[0],
                     cDate: new Date(),
                     setindex: this.rowList_musicDoc.length + 1,
                     sharedStatus: true
                 }
 
-                // obj['fileName'] = res.target.files[0].name
-                obj.fileName = `${obj.fileNameAlone}.${obj.fileNameExtenstion}`;
-                console.log("obj.fileNam", obj.fileName);
 
                 this.rowList_musicDoc.push(obj)
 
@@ -1301,14 +1296,14 @@ export class SettingComponent {
         } else {
             if (res.target.files[0].size <= 2e+7) {
                 obj = {
-                    fileNameAlone: res.target.files[0].name.split('.').slice(0, -1).join('.'),
-                    fileNameExtenstion: res.target.files[0].name.split('.').pop(),
+
+                    fileName: res.target.files[0].name,
                     fileEvent: res.target.files[0],
                     cDate: new Date(),
                     setindex: this.rowList_musicDoc.length + 1,
                     sharedStatus: true
                 }
-                obj.fileName = `${obj.fileNameAlone}.${obj.fileNameExtenstion}`;
+                // obj.fileName = `${obj.fileNameAlone}.${obj.fileNameExtenstion}`;
 
                 this.rowList_musicDoc.push(obj)
             } else {
@@ -1413,15 +1408,19 @@ export class SettingComponent {
                 }
             }
             else {
+                this.tempDocObj = JSON.parse(JSON.stringify(this.document_datas))
                 this.document_datas = {
-                    fileName: obj.fileName,
+                    fileNameWOExtenstion: obj.fileName.split('.').slice(0, -1).join('.'),
+                    ex: obj.fileName.split('.').pop(),
                     cDate: new Date(obj.cDate),
                     isShared: obj.isShared,
                     id: obj._id,
                     setindex: obj.setindex,
                     isStaffOnly: obj.isStaffOnly
                 }
-                this.tempDocObj = JSON.parse(JSON.stringify(this.document_datas))
+                this.document_datas.fileName = this.document_datas.fileNameWOExtenstion + "." + obj.fileName.split('.').pop()
+
+
             }
         }
         else if (this.selectedTabIndx == 5) {
@@ -1616,12 +1615,12 @@ export class SettingComponent {
     }
 
     updateDocumentNotify() {
-
-        if ((this.tempDocObj) && ((!_.isEqual(this.tempDocObj.fileName.trim(), this.document_datas.fileName.trim())) || (!_.isEqual(this.tempDocObj.isStaffOnly, this.document_datas.isStaffOnly)))) {
-            return true;
-        }
-        else
-            return false;
+        return true;
+        // if ((this.tempDocObj) && ((!_.isEqual(this.tempDocObj.fileName.trim(), this.document_datas.fileName.trim())) || (!_.isEqual(this.tempDocObj.isStaffOnly, this.document_datas.isStaffOnly)))) {
+        //     return true;
+        // }
+        // else
+        //     return false;
 
 
     }
@@ -1816,7 +1815,10 @@ export class SettingComponent {
 
     async saveDocument() {
 
+
         this.uploadingDoc = true;
+        this.document_datas.fileName = this.document_datas.fileNameWOExtenstion + "." + this.document_datas.ex;
+
         if (typeof this.cIndex == 'string') {
             var reqDoc = [];
             console.log('save doc', this.rowList_musicDoc);

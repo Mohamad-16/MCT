@@ -111,7 +111,7 @@
                                             <div class="form-group">
                                                 <label>Name</label>
                                                 <input type="text" class="form-control"
-                                                    [(ngModel)]="document_datas.fileName">
+                                                    [(ngModel)]="document_datas.fileNameWOExtenstion">
                                                 <p class="text-danger dis-block pl15 pt10" *ngIf="document_datas.error">
                                                     {{document_datas.error}}</p>
                                             </div>
@@ -197,7 +197,7 @@
                                     <div class="row">
                                         <div class="col-md-12">
                                             <div class="form-group">
-                                                <label>Namde</label>
+                                                <label>Name</label>
                                                 <input type="text" class="form-control"
                                                     [(ngModel)]="music_datas.fileNameWOExtenstion"
                                                     (keypress)="omit_special_char($event)">
