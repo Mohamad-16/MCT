@@ -906,8 +906,11 @@
                                         </div>
                                         <!-- feed content-->
                                         <div class="col-md-12 feedContent font-13 clr-blck-opcty087 mtb15">
-                                            <p class="text-trans-capatlize feedDesc" [innerHTML]="list.desc">
-                                            </p>
+                                            <!-- <p class="text-trans-capatlize feedDesc"
+                                                [innerHTML]="list.desc | safe: 'html'">
+                                            </p>htmlSnippet -->
+                                            <span [innerHTML]="list.desc | safe: 'html'">
+                                            </span>
                                             <p class="linkUrl" *ngFor="let link of list.links">
                                                 <a [href]="getCompleteLink(link)" class="link-click" target="_blank">
                                                     {{link}}</a>
@@ -1065,11 +1068,24 @@
                                                                 [isEdit]="true" [commentData]="clist"
                                                                 (eventEmitText)="editMyComment($event, clist, list)"
                                                                 (eventCancelText)="changeToViewMode(clist)"></text-area>
+
                                                             <div *ngIf="clist.photoIds" class="mt15 mb15">
-                                                                <img [src]="getImageUrl(photoObj)"
-                                                                    *ngFor="let photoObj of clist.photoIds, let i = index"
-                                                                    class="max-min-prop-img"
-                                                                    (click)="viewImagesForComment(clist,i)">
+                                                                <div
+                                                                    *ngFor="let photoObj of clist.photoIds, let i = index">
+                                                                    <img *ngIf="clist.isImage"
+                                                                        [src]="getImageUrl(photoObj)"
+                                                                        (error)="updateIsimage(clist)"
+                                                                        class="max-min-prop-img"
+                                                                        (click)="viewImagesForComment(clist,i)">
+                                                                    <video controls *ngIf="!clist.isImage"
+                                                                        style="outline: none;" class="feedListVideo"
+                                                                        #video alt="Video thumbnail" width="50%"
+                                                                        height="400px"
+                                                                        id="myvideo-{{feedIndex}}-{{videoIndex}}">
+                                                                        <source [src]="getImageUrl(photoObj)"
+                                                                            type="video/mp4">
+                                                                    </video>
+                                                                </div>
                                                             </div>
                                                             <p class="clr-00-Opcty4 mb5"
                                                                 *ngIf="!clist.isEditing && clist.commentText">
