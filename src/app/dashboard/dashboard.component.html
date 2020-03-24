@@ -909,8 +909,14 @@
                                             <!-- <p class="text-trans-capatlize feedDesc"
                                                 [innerHTML]="list.desc | safe: 'html'">
                                             </p>htmlSnippet -->
-                                            <span [innerHTML]="list.desc | safe: 'html'">
-                                            </span>
+
+
+                                            <iframe class="no-scroll" [srcdoc]="list.desc | safe: 'html'"
+                                                name="iframe_b" style="border:none;width: 100%;height: 100%;"
+                                                (load)='handleLoad($event)'></iframe>
+                                            <!-- <span [innerHTML]="list.desc | safe:
+                                                 'html'">
+                                            </span> -->
                                             <p class="linkUrl" *ngFor="let link of list.links">
                                                 <a [href]="getCompleteLink(link)" class="link-click" target="_blank">
                                                     {{link}}</a>
