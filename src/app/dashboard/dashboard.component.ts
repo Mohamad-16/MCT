@@ -1835,5 +1835,11 @@ export class DashboardComponent {
         }
         return ""
     }
+    handleLoad(obj) {
+        console.log("////", obj);
+
+        obj.target.style.height = obj.target.contentWindow.document.documentElement.scrollHeight + 'px';
+
+    }
 
 }

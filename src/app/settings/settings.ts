@@ -1615,12 +1615,13 @@ export class SettingComponent {
     }
 
     updateDocumentNotify() {
-        return true;
-        // if ((this.tempDocObj) && ((!_.isEqual(this.tempDocObj.fileName.trim(), this.document_datas.fileName.trim())) || (!_.isEqual(this.tempDocObj.isStaffOnly, this.document_datas.isStaffOnly)))) {
-        //     return true;
-        // }
-        // else
-        //     return false;
+        this.document_datas.fileName = this.document_datas.fileNameWOExtenstion + "." + this.document_datas.ex;
+
+        if ((this.tempDocObj) && ((!_.isEqual(this.tempDocObj.fileName.trim(), this.document_datas.fileName.trim())) || (!_.isEqual(this.tempDocObj.isStaffOnly, this.document_datas.isStaffOnly)))) {
+            return true;
+        }
+        else
+            return false;
 
 
     }
@@ -1634,12 +1635,13 @@ export class SettingComponent {
             return false;
     }
     updateMusicNotify() {
-        return true;
-        // if ((this.tempMusicObj) && ((!_.isEqual(this.tempMusicObj.fileName.trim(), this.music_datas.fileName.trim())) || (!_.isEqual(this.tempMusicObj.isStaffOnly, this.music_datas.isStaffOnly)))) {
-        //     return true;
-        // }
-        // else
-        //     return false;
+        this.music_datas.fileName = this.music_datas.fileNameWOExtenstion + "." + this.music_datas.ex;
+
+        if ((this.tempMusicObj) && ((!_.isEqual(this.tempMusicObj.fileName.trim(), this.music_datas.fileName.trim())) || (!_.isEqual(this.tempMusicObj.isStaffOnly, this.music_datas.isStaffOnly)))) {
+            return true;
+        }
+        else
+            return false;
     }
 
     updateSeasonNotify() {
@@ -2357,10 +2359,13 @@ export class SettingComponent {
             }
 
             for (let item of this.category_datas.subCategories) {
-                if (item['name'] == '') {
+                console.log("item-->", item);
+
+                if (_.isEmpty(item['name'])) {
                     this.errorMap.put("subcategory", MESSAGES.msg["Subcategory"]);
                 }
-                if (item['name'].trim() == '') {
+                else if (_.isEmpty(item['name'].trim())) {
+                    console.log("item--trim");
                     this.errorMap.put("subcategory", MESSAGES.msg["Subcategorysp"]);
                 }
             }
