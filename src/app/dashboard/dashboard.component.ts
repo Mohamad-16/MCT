@@ -1838,7 +1838,7 @@ export class DashboardComponent {
     handleLoad(obj) {
         console.log("////", obj);
 
-        obj.target.style.height = obj.target.contentWindow.document.documentElement.scrollHeight + 'px';
+        obj.path[0].style.height = obj.path[0].contentWindow.document.documentElement.scrollHeight + 'px';
 
     }
 
