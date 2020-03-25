@@ -5,6 +5,7 @@ import { REGEX } from '../../services/regx.service';
 import { MESSAGES } from '../../services/messages/messages.services';
 import * as $ from 'jquery';
 import * as _ from 'underscore';
+import { environment } from "environments/environment";
 @Component({
     selector: 'text-area',
     templateUrl: 'textarea.component.html',
@@ -22,7 +23,8 @@ export class TextareaComponent implements OnInit {
     @Input() isEdit: boolean = false;
     @Input() commentData: any
 
-    FileType: any = [ 'jpg', 'jpeg', 'png', 'tif', 'tiff',  'gif',  'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2'];
+    FileType: any = ['jpg', 'jpeg', 'png', 'tif', 'tiff', 'gif', 'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2', "mp4", "avi", "m4v", "mov", "webm"];
+
     FileSize: any = [5, 20];
     comment: string;
     userComment: any = [];
@@ -30,6 +32,9 @@ export class TextareaComponent implements OnInit {
     imageDetails: any;
     errorMap: any;
     eventImage: any;
+
+    rootUrl: string = environment.apiHost;
+
     constructor() {
         this.errorMap = new MapService();
         //debugger;
@@ -81,16 +86,19 @@ export class TextareaComponent implements OnInit {
     }
 
     uploadImage1(res: any): void {
-        var event = res.event;
-        var index = res.index;
+        console.log("upload image -->");
+
+        var event = res
         this.errorMap = new MapService();
         var reader = new FileReader();
         reader.onload = (e: FileReaderEvent) => {
             this.imageDetails = e;
-            this.listOfFeeds[index].preview = e.target.result;
+            this.listOfFeeds[this.feedIndex].preview = e.target.result;
+            console.log("vent.target.files[0] --imageDetails", e.target.result, this.imageDetails);
 
         };
         reader.readAsDataURL(event.target.files[0]);
+
         this.eventImage = event.target.files[0];
     }
     /*

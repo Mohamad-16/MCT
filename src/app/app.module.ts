@@ -44,10 +44,11 @@ import { NgxMyDatePickerModule } from 'ngx-mydatepicker';
 
 // import {MessagingService} from './services/me'
 
-import { from } from 'rxjs/observable/from';
+import { from } from 'rxjs/observable/from'
 // import { AngularFireModule } from '@angular/fire';
 // import { AngularFireMessagingModule } from '@angular/fire/messaging';
 import { environment } from '../environments/environment';
+
 // import { PushNotificationComponent } from 'ng2-notifications/ng2-notifications';
 // import {PushNotificationComponent} from './components/notification.component'
 

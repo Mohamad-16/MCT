@@ -152,7 +152,6 @@ export class SettingComponent {
     isDefaultEvent: boolean;
     // @ViewChild('myTable') table: any;
     isFloor: boolean;
-    today = new Date();
     constructor(public toastr: ToastsManager,
         public ErrorshowService: ErrorshowService,
         private SettingService: SettingService,
@@ -1285,6 +1284,8 @@ export class SettingComponent {
                     setindex: this.rowList_musicDoc.length + 1,
                     sharedStatus: true
                 }
+
+
                 this.rowList_musicDoc.push(obj)
 
             } else {
@@ -1298,12 +1299,15 @@ export class SettingComponent {
         } else {
             if (res.target.files[0].size <= 2e+7) {
                 obj = {
+
                     fileName: res.target.files[0].name,
                     fileEvent: res.target.files[0],
                     cDate: new Date(),
                     setindex: this.rowList_musicDoc.length + 1,
                     sharedStatus: true
                 }
+                // obj.fileName = `${obj.fileNameAlone}.${obj.fileNameExtenstion}`;
+
                 this.rowList_musicDoc.push(obj)
             } else {
                 this.ErrorshowService.showRespMesg({ statusCode: 400, statusMessage: 'Please upload file size below 20Mb' });
@@ -1407,15 +1411,19 @@ export class SettingComponent {
                 }
             }
             else {
+                this.tempDocObj = JSON.parse(JSON.stringify(this.document_datas))
                 this.document_datas = {
-                    fileName: obj.fileName,
+                    fileNameWOExtenstion: obj.fileName.split('.').slice(0, -1).join('.'),
+                    ex: obj.fileName.split('.').pop(),
                     cDate: new Date(obj.cDate),
                     isShared: obj.isShared,
                     id: obj._id,
                     setindex: obj.setindex,
                     isStaffOnly: obj.isStaffOnly
                 }
-                this.tempDocObj = JSON.parse(JSON.stringify(this.document_datas))
+                this.document_datas.fileName = this.document_datas.fileNameWOExtenstion + "." + obj.fileName.split('.').pop()
+
+
             }
         }
         else if (this.selectedTabIndx == 5) {
@@ -1433,16 +1441,21 @@ export class SettingComponent {
             }
             else {
                 this.tempMusicObj = JSON.parse(JSON.stringify(obj))
+                console.log("---->", obj)
                 this.music_datas = {
-                    fileName: obj.fileName,
+                    fileNameWOExtenstion: obj.fileName.split('.').slice(0, -1).join('.'),
+                    ex: obj.fileName.split('.').pop(),
                     cDate: new Date(obj.cDate),
                     isShared: obj.isShared,
                     id: obj._id,
                     setindex: obj.setindex,
                     isStaffOnly: obj.isStaffOnly
                 }
+
+                this.music_datas.fileName = this.music_datas.fileNameWOExtenstion + "." + obj.fileName.split('.').pop()
+
             }
-            console.log('this.music_datas', this.music_datas);
+            console.log("this.music_datas['fileName']", this.music_datas['fileName']);
 
         }
         //for season dates
@@ -1605,8 +1618,9 @@ export class SettingComponent {
     }
 
     updateDocumentNotify() {
+        this.document_datas.fileName = this.document_datas.fileNameWOExtenstion + "." + this.document_datas.ex;
 
-        if ((this.tempDocObj) && ((!_.isEqual(this.tempDocObj.fileName, this.document_datas.fileName)) || (!_.isEqual(this.tempDocObj.isStaffOnly, this.document_datas.isStaffOnly)))) {
+        if ((this.tempDocObj) && ((!_.isEqual(this.tempDocObj.fileName.trim(), this.document_datas.fileName.trim())) || (!_.isEqual(this.tempDocObj.isStaffOnly, this.document_datas.isStaffOnly)))) {
             return true;
         }
         else
@@ -1624,8 +1638,9 @@ export class SettingComponent {
             return false;
     }
     updateMusicNotify() {
+        this.music_datas.fileName = this.music_datas.fileNameWOExtenstion + "." + this.music_datas.ex;
 
-        if ((this.tempMusicObj) && ((!_.isEqual(this.tempMusicObj.fileName, this.music_datas.fileName)) || (!_.isEqual(this.tempMusicObj.isStaffOnly, this.music_datas.isStaffOnly)))) {
+        if ((this.tempMusicObj) && ((!_.isEqual(this.tempMusicObj.fileName.trim(), this.music_datas.fileName.trim())) || (!_.isEqual(this.tempMusicObj.isStaffOnly, this.music_datas.isStaffOnly)))) {
             return true;
         }
         else
@@ -1805,7 +1820,10 @@ export class SettingComponent {
 
     async saveDocument() {
 
+
         this.uploadingDoc = true;
+        this.document_datas.fileName = this.document_datas.fileNameWOExtenstion + "." + this.document_datas.ex;
+
         if (typeof this.cIndex == 'string') {
             var reqDoc = [];
             console.log('save doc', this.rowList_musicDoc);
@@ -1869,6 +1887,8 @@ export class SettingComponent {
 
     async saveMusic() {
         this.uploadingDoc = true;
+        this.music_datas['fileName'] = `${this.music_datas.fileNameWOExtenstion}.${this.music_datas.ex}`;
+
         if (typeof this.cIndex == 'string') {
             console.log('thisrowlistdocmusic', this.rowList_musicDoc);
             var i = 1
@@ -1883,10 +1903,11 @@ export class SettingComponent {
                 progressSubsription.unsubscribe()
                 i++;
             }
-
+            console.log('else', this.music_datas);
             let req = {
                 entries: this.rowList_musicDoc
             }
+
             this.logAmplitudeEvent('ADMIN_SETTINGS_MUSIC_CREATE')
             this.SettingService.createMp3(req).subscribe(
                 data => {
@@ -1905,8 +1926,9 @@ export class SettingComponent {
 
         }
         else {
-            console.log('else');
+            console.log('else', this.music_datas);
             this.rows[this.cIndex] = this.music_datas;
+
             this.logAmplitudeEvent('ADMIN_SETTINGS_MUSIC_UPDATE')
             this.SettingService.updateMusicData(this.music_datas).subscribe(
                 data => {
@@ -2285,7 +2307,9 @@ export class SettingComponent {
                 }
             }
             else {
-                if (_.isEmpty(this.music_datas.fileName.trim())) {
+                console.log(this.music_datas.fileName);
+
+                if (this.music_datas.fileName && _.isEmpty(this.music_datas.fileName)) {
                     this.music_datas['error'] = "Filename cannot be empty"
                     return false
                 }
@@ -2338,10 +2362,13 @@ export class SettingComponent {
             }
 
             for (let item of this.category_datas.subCategories) {
-                if (item['name'] == '') {
+                console.log("item-->", item);
+
+                if (_.isEmpty(item['name'])) {
                     this.errorMap.put("subcategory", MESSAGES.msg["Subcategory"]);
                 }
-                if (item['name'].trim() == '') {
+                else if (_.isEmpty(item['name'].trim())) {
+                    console.log("item--trim");
                     this.errorMap.put("subcategory", MESSAGES.msg["Subcategorysp"]);
                 }
             }
@@ -2656,7 +2683,11 @@ export class SettingComponent {
         }
     }
 
-
+    omit_special_char(event) {
+        var k;
+        k = event.charCode;  //         k = event.keyCode;  (Both can be used)
+        return ((k > 64 && k < 91) || (k > 96 && k < 123) || k == 8 || k == 32 || (k >= 48 && k <= 57));
+    }
 
 
 

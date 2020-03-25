@@ -21,6 +21,7 @@ import { VgBufferingModule } from 'videogular2/buffering';
 import { Select2Component } from 'angular-select2-component';
 import { LightboxModule } from 'angular2-lightbox';
 //import { Autosize } from 'angular2-autosize';
+import { SafePipe } from '../safe.pipe';
 
 @NgModule({
   imports: [
@@ -45,10 +46,13 @@ import { LightboxModule } from 'angular2-lightbox';
     VgControlsModule,
     VgOverlayPlayModule,
     VgBufferingModule,
-    LightboxModule
+    LightboxModule,
+
+
   ],
   declarations: [DashboardComponent,
-    Select2Component
+    Select2Component,
+    SafePipe
     //      Autosize
   ]
 })

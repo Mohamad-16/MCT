@@ -113,7 +113,7 @@ export class StaffDetailComponent {
         dateFormat: 'dd/mm/yyyy',
         showTodayBtn: true,
         maxYear: 9999,
-        disableDateRanges: [{ end: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, begin: { year: 1970, month: 1, day: 1 } }],
+        disableDateRanges: [{ end: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() }, begin: { year: 1970, month: 1, day: 1 } }],
     };
 
     pdfUrl;
@@ -161,6 +161,7 @@ export class StaffDetailComponent {
     historyData: any;
     selectedHistoryType: String = this.historyTypes.membershipHistory
     @ViewChild("saveConfirm") saveConfirmModel: ConfirmBackModel;
+    @ViewChild("approveConfirm") appoveConfirmModel: ConfirmBackModel;
     mainType: string;
     currentRowLimit = 100;
     paramStatus: any;
@@ -999,11 +1000,18 @@ export class StaffDetailComponent {
             this.askForSaveConfirmation()
         }
     }
-
+    async validateForApprove() {
+        console.log("Validate Called")
+        if (this.isValidationSuccess()) {
+            this.askForApproveConfirmation()
+        }
+    }
     askForSaveConfirmation() {
         this.saveConfirmModel.openExportModel()
     }
-
+    askForApproveConfirmation() {
+        this.appoveConfirmModel.openExportModel()
+    }
     isValidationSuccess(): Boolean {
         let emailRegex = new RegExp(REGEX.email);
         let phoneNumberRegex = new RegExp(REGEX.australianPhoneNumber);
@@ -1877,23 +1885,26 @@ export class StaffDetailComponent {
             "isApprove": true
         }
         this.logAmplitudeEvent('ADMIN_STAFF_APPROVE');
-        await this.updateProfile();
-        setTimeout(() => {
-            this.getInitialData()
-        }, 1000)
-        await this.updatePrefClass();
-        await this.updatePrefTeam();
-        this.SettingService.approveorreject(req).subscribe(
-            data => {
-                //       this.addOrRemoveCoachFromTeamsOrClassesAfterApproval(data)
-                this.listLoader = false;
-                this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "The Sign Up Request has been Approved" });
-                this.backFun();
-            },
-            err => {
-                this.listLoader = false;
-                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
-            });
+        if (this.isValidationSuccess()) {
+            await this.updateProfile();
+            setTimeout(() => {
+                this.getInitialData()
+            }, 1000)
+            await this.updatePrefClass();
+            await this.updatePrefTeam();
+            this.SettingService.approveorreject(req).subscribe(
+                data => {
+                    //       this.addOrRemoveCoachFromTeamsOrClassesAfterApproval(data)
+                    this.listLoader = false;
+                    this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "The Sign Up Request has been Approved" });
+                    this.backFun();
+                },
+                err => {
+                    this.listLoader = false;
+                    this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                });
+        }
+
     }
     changeStatusFalse(event) {
         this.listLoader = true;

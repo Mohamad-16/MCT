@@ -77,7 +77,7 @@ export class EventCancelModelDialoueComponet {
 
     constructor(public dialogRef: MdDialogRef<EventCancelModelDialoueComponet>) {
         let parentData = this.dialogRef._containerInstance.dialogConfig.data;
-        //console.log('parentData', parentData);
+        console.log('this.activeDates', this.activeDates);
         this.activeDates = parentData.activeDates
         this.cancelledActiveDates = parentData.cancelledActiveDates ? parentData.cancelledActiveDates : []
         this.eventDate = moment(+parentData.eventDate)

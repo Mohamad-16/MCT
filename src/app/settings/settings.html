@@ -111,7 +111,7 @@
                                             <div class="form-group">
                                                 <label>Name</label>
                                                 <input type="text" class="form-control"
-                                                    [(ngModel)]="document_datas.fileName">
+                                                    [(ngModel)]="document_datas.fileNameWOExtenstion">
                                                 <p class="text-danger dis-block pl15 pt10" *ngIf="document_datas.error">
                                                     {{document_datas.error}}</p>
                                             </div>
@@ -199,12 +199,15 @@
                                             <div class="form-group">
                                                 <label>Name</label>
                                                 <input type="text" class="form-control"
-                                                    [(ngModel)]="music_datas.fileName">
+                                                    [(ngModel)]="music_datas.fileNameWOExtenstion"
+                                                    (keypress)="omit_special_char($event)">
+
                                                 <p class="text-danger dis-block pl15 pt10" *ngIf="music_datas.error">
                                                     {{music_datas.error}}</p>
                                             </div>
                                         </div>
                                     </div>
+
                                     <div class="row">
                                         <div class="col-md-12">
                                             <md-checkbox [(ngModel)]="music_datas.isStaffOnly">Staff
@@ -385,8 +388,8 @@
                                                 </span>
                                             </div>
                                         </div>
-                                        <!-- <span class="text-danger"
-                                            *ngIf="errorMap.get('subcategory')!=null">{{errorMap.get('subcategory')}}</span> -->
+                                        <span class="text-danger"
+                                            *ngIf="errorMap.get('subcategory')!=null">{{errorMap.get('subcategory')}}</span>
                                         <!-- <span class="text-danger"
                                     *ngIf="errorMap.get('subcategory')!=null">{{errorMap.get('subcategory')}}</span> -->
                                     </div>
@@ -480,7 +483,7 @@
                                                 <material-datepicker [dateFormat]="dateFormat"
                                                     (onSelect)="onSeasStartDtSel()" [rangeStart]='seasonValid.startDate'
                                                     [rangeEnd]='rangeEnd' [(date)]="seasonData.startDate"
-                                                    [accentColor]="'#9999ff'" minDate={today} [placeholder]="''">
+                                                    [accentColor]="'#9999ff'" [placeholder]="''">
                                                 </material-datepicker>
                                                 <p class="text-danger" *ngIf="errorMap.get('seasonStartDate')!=null">
                                                     {{errorMap.get('seasonStartDate')}}</p>

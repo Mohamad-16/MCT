@@ -240,12 +240,13 @@
                 </div>
                 <ngx-datatable *ngIf="drawAgain" class="material" [rows]="rows" [columnMode]="'force'"
                     [headerHeight]="50" [footerHeight]="50" [rowHeight]="'auto'" [limit]="currentRowLimit"
-                    (activate)="onActivate($event)" [selectionType]="'checkbox'" (select)='onSelect($event)'>
+                    (activate)="onActivate($event)" [selectionType]="'checkbox'" (select)='onSelect($event)'
+                    (sort)="sortCallback($event)" [externalSorting]="true">
 
                     <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100"
                         *ngFor="let list of columnList" [resizeable]="false"
                         [cellClass]="setDynamicClass(list.dynamicClass)"
-                        [headerClass]="setDynamicClass(list.dynamicClass)" [sortable]="true" prop="firstName">
+                        [headerClass]="setDynamicClass(list.dynamicClass)" [sortable]="list.sortable">
 
                         <ng-template ngx-datatable-header-template let-value="value"
                             let-allRowsSelected="allRowsSelected" let-selectFn="selectFn"
