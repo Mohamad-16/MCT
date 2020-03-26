@@ -38,9 +38,6 @@ export class NewFeedModel {
     @Input() isEdit: boolean = false;
     @Output() emitfun = new EventEmitter();
 
-    /*
-       Options for editor
-     */
 
     ngOnInit() {
 
@@ -114,9 +111,7 @@ export class NewFeedComponent {
         this.isEdit = parentData.isEdit;
         this.feedData = parentData.feedData;
     }
-    /*
-       Options for editor
-     */
+
     public editorOptions = {
         placeholder: "insert content...",
         modules: {
