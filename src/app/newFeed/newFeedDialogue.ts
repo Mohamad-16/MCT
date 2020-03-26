@@ -41,21 +41,7 @@ export class NewFeedModel {
     /*
        Options for editor
      */
-    public editorOptions = {
-        placeholder: "insert content...",
-        modules: {
-            // toolbar: [
-            //     ['bold', 'italic', 'underline', 'strike'],
-            //     [{ 'list': 'ordered' }, { 'list': 'bullet' }],
-            //     [{ 'color': [] }, { 'background': [] }],
-            //     [{ 'script': 'sub' }, { 'script': 'super' }],
-            //     [{ 'font': [] }],
-            //     [{ 'align': [] }],
-            //     ['link', 'image'],
-            //     ['clean']
-            // ]
-        }
-    };
+
     ngOnInit() {
 
     }
@@ -134,16 +120,16 @@ export class NewFeedComponent {
     public editorOptions = {
         placeholder: "insert content...",
         modules: {
-            // toolbar: [
-            //     ['bold', 'italic', 'underline', 'strike'],
-            //     [{ 'list': 'ordered' }, { 'list': 'bullet' }],
-            //     [{ 'color': [] }, { 'background': [] }],
-            //     [{ 'script': 'sub' }, { 'script': 'super' }],
-            //     [{ 'font': [] }],
-            //     [{ 'align': [] }],
-            //     ['link', 'image'],
-            //     ['clean']
-            // ]
+            toolbar: [
+                ['bold', 'italic', 'underline', 'strike'],
+                [{ 'list': 'ordered' }, { 'list': 'bullet' }],
+                [{ 'color': [] }, { 'background': [] }],
+                // [{ 'script': 'sub' }, { 'script': 'super' }],
+                // [{ 'font': [] }],
+                [{ 'align': [] }],
+                // ['link', 'image'],
+                ['clean']
+            ]
         }
     };
 
