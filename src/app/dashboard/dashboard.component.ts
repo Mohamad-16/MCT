@@ -1,4 +1,4 @@
-import { Component, ChangeDetectorRef, ViewChild, ElementRef, ViewEncapsulation } from '@angular/core';
+import { Component, ChangeDetectorRef, ViewChild, ElementRef } from '@angular/core';
 import * as $ from "jquery";
 import * as moment from "moment";
 import { Router } from '@angular/router';
@@ -38,8 +38,7 @@ interface city {
 @Component({
     selector: 'app-dashboard',
     templateUrl: './dashboard.component.html',
-    styleUrls: ['./dashboard.component.css', './dashboard.component.scss'],
-
+    styleUrls: ['./dashboard.component.css', './dashboard.component.scss']
 })
 export class DashboardComponent {
     appChartisEmpty = false;
@@ -1837,6 +1836,8 @@ export class DashboardComponent {
         return ""
     }
     handleLoad(obj) {
+
+
         obj.path[0].style.height = obj.path[0].contentWindow.document.documentElement.scrollHeight + 'px';
 
     }

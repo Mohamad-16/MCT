@@ -906,14 +906,16 @@
                                         </div>
                                         <!-- feed content-->
                                         <div class="col-md-12 feedContent font-13 clr-blck-opcty087 mtb15">
-                                            <!-- <p class="text-trans-capatlize feedDesc"
-                                                [innerHTML]="list.desc | safe: 'html'">
-                                            </p> -->
+                                            <p class="text-trans-capatlize feedDesc ql-editor"
+                                                [innerHTML]="list.desc | safe: 'html'"
+                                                *ngIf="list.createdBy[0].isAdmin">
+                                            </p>
 
                                             <!-- height: 50px;_height: 50px;min-height: 50px; -->
-                                            <iframe class="no-scroll" [srcdoc]="list.desc | safe: 'html'"
-                                                name="iframe_b" style="border:none;width: 100%;"
-                                                (load)='handleLoad($event)'></iframe>
+                                            <iframe #myIframe class="no-scroll ql-editor"
+                                                [srcdoc]="list.desc | safe: 'html'" name="iframe_b"
+                                                style="border:none;width: 100%;" (load)='handleLoad($event)'
+                                                *ngIf="!list.createdBy[0].isAdmin"></iframe>
 
                                             <!-- <p class="linkUrl" *ngFor="let link of list.links">
                                                 <a [href]="getCompleteLink(link)" clas
