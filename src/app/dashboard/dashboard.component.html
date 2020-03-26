@@ -910,14 +910,14 @@
                                                 [innerHTML]="list.desc | safe: 'html'">
                                             </p> -->
 
-
+                                            <!-- height: 50px;_height: 50px;min-height: 50px; -->
                                             <iframe class="no-scroll" [srcdoc]="list.desc | safe: 'html'"
-                                                name="iframe_b"
-                                                style="border:none;width: 100%;height: 50px;_height: 50px;min-height: 50px;"
+                                                name="iframe_b" style="border:none;width: 100%;"
                                                 (load)='handleLoad($event)'></iframe>
 
                                             <!-- <p class="linkUrl" *ngFor="let link of list.links">
-                                                <a [href]="getCompleteLink(link)" class="link-click" target="_blank">
+                                                <a [href]="getCompleteLink(link)" clas
+                                                s="link-click" target="_blank">
                                                     {{link}}</a>
                                             </p> -->
                                             <div *ngFor="let image of list?.photoIds; let i = index"
