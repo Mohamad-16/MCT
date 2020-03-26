@@ -14,7 +14,6 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/quill/1.3.7/quill.core.min.css" />
   <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,700|Material+Icons" rel="stylesheet">
   <script src=" https://www.gstatic.com/charts/loader.js"> </script>
-
   <script>
     // !important: You want to give this variable(var googleLoaded = false;). This is used to run multiple chart in your jade.
     var googleLoaded = false;
@@ -46,11 +45,15 @@
       var a = ["add", "append", "clearAll", "prepend", "set", "setOnce", "unset"];
       for (var u = 0; u < a.length; u++) { s(o, a[u]) } n.Identify = o; var c = function () {
         this._q = [];
+          this._q = []; 
+        this._q = [];
         return this
       }
         ;
       var l = ["setProductId", "setQuantity", "setPrice", "setRevenueType", "setEventProperties"];
       for (var p = 0; p < l.length; p++) { s(c, l[p]) } n.Revenue = c;
+      var d = ["init", "logEvent", "logRevenue", "setUserId", "setUserProperties", "setOptOut", "setVersionName", "setDomain", "setDeviceId", "setGlobalUserProperties", "identify", "clearUserProperties", "setGroup", "logRevenueV2", "regenerateDeviceId", "groupIdentify", "onInit", "logEventWithTimestamp", "logEventWithGroups", "setSessionId", "resetSessionId"];
+         var d = ["init", "logEvent", "logRevenue", "setUserId", "setUserProperties", "setOptOut", "setVersionName", "setDomain", "setDeviceId", "setGlobalUserProperties", "identify", "clearUserProperties", "setGroup", "logRevenueV2", "regenerateDeviceId", "groupIdentify", "onInit", "logEventWithTimestamp", "logEventWithGroups", "setSessionId", "resetSessionId"]; 
       var d = ["init", "logEvent", "logRevenue", "setUserId", "setUserProperties", "setOptOut", "setVersionName", "setDomain", "setDeviceId", "setGlobalUserProperties", "identify", "clearUserProperties", "setGroup", "logRevenueV2", "regenerateDeviceId", "groupIdentify", "onInit", "logEventWithTimestamp", "logEventWithGroups", "setSessionId", "resetSessionId"];
       function v(e) {
         function t(t) {
@@ -60,6 +63,8 @@
         }
         for (var n = 0; n < d.length; n++) { t(d[n]) }
       } v(n); n.getInstance = function (e) {
+        e = (!e || e.length === 0 ? "$default_instance" : e).toLowerCase();
+          e = (!e || e.length === 0 ? "$default_instance" : e).toLowerCase(); 
         e = (!e || e.length === 0 ? "$default_instance" : e).toLowerCase();
         if (!n._iq.hasOwnProperty(e)) { n._iq[e] = { _q: [] }; v(n._iq[e]) } return n._iq[e]
       }
