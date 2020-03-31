@@ -914,20 +914,24 @@
                                             <!-- height: 50px;_height: 50px;min-height: 50px; -->
                                             <iframe #myIframe class="no-scroll ql-editor"
                                                 [srcdoc]="list.desc | safe: 'html'" name="iframe_b"
-                                                style="border:none;width: 100%;" (load)='handleLoad($event)'
-                                                *ngIf="!list.createdBy[0].isAdmin"></iframe>
+                                                style="border:none;width: 100%;overflow:scroll;height: 50px;min-height: 50px;"
+                                                (load)='handleLoad($event)' *ngIf="!list.createdBy[0].isAdmin"
+                                                scrolling="no"></iframe>
 
-                                            <!-- <p class="linkUrl" *ngFor="let link of list.links">
-                                                <a [href]="getCompleteLink(link)" clas
-                                                s="link-click" target="_blank">
+                                            <p class="linkUrl" *ngFor="let link of list.links">
+                                                <a [href]="getCompleteLink(link)" class="link-click" target="_blank">
                                                     {{link}}</a>
-                                            </p> -->
+                                            </p>
                                             <div *ngFor="let image of list?.photoIds; let i = index"
                                                 style="width:100%;height:auto !important;margin: 5px 0px">
-                                                <img class="max-height-500px obj-fit-cover" [src]="getImageUrl(image)"
+                                                <!-- harinetha -->
+                                                <!-- <img class="max-height-500px obj-fit-cover" [src]="getImageUrl(image)"
                                                     onError="this.src='../../assets/images/image-load.gif'"
                                                     src-fallback="../../assets/images/image-load.gif" onerror=""
-                                                    width="100%" height="auto" (click)=viewImages(list,i)>
+                                                        width="100%" height="auto" (click)=viewImages(list,i)> -->
+
+                                                <ngx-image-viewer [src]="getImageUrl(image)">
+                                                </ngx-image-viewer>
                                                 <!--class="max-width522 max-height-232px obj-fit-cover"-->
 
                                             </div>
@@ -1079,11 +1083,18 @@
                                                             <div *ngIf="clist.photoIds" class="mt15 mb15">
                                                                 <div
                                                                     *ngFor="let photoObj of clist.photoIds, let i = index">
-                                                                    <img *ngIf="clist.isImage"
+                                                                    <!-- harinetha -->
+                                                                    <!-- <img *ngIf="clist.isImage"
                                                                         [src]="getImageUrl(photoObj)"
                                                                         (error)="updateIsimage(clist)"
                                                                         class="max-min-prop-img"
-                                                                        (click)="viewImagesForComment(clist,i)">
+                                                                        (click)="viewImagesForComment(clist,i)"> -->
+                                                                    <div style="width:280px" class="imgView">
+                                                                        <ngx-image-viewer [src]="getImageUrl(photoObj)"
+                                                                            (customEvent)="handleEvent($event)">
+                                                                        </ngx-image-viewer>
+                                                                    </div>
+
                                                                     <video controls *ngIf="!clist.isImage"
                                                                         style="outline: none;" class="feedListVideo"
                                                                         #video alt="Video thumbnail" width="50%"

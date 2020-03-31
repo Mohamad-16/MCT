@@ -228,3 +228,31 @@
 .no-scroll {
   pointer-events: none;
 }
+
+
+/* :host /deep/ .default:nth-of-type(1){
+    left: 0px;
+    display: none;
+} */
+
+:host /deep/ .default:nth-of-type(1){
+
+    display: none;
+}
+:host /deep/ .default:nth-of-type(2){
+   
+    display: none;
+}
+
+:host /deep/ .default:nth-of-type(3){
+
+        bottom: 10px !important;
+}
+:host /deep/ .default:nth-of-type(4){
+   
+       bottom: 58px !important;
+}
+#myIframe{
+  height: 50px;
+  min-height: 50px;
+}

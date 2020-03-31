@@ -277,7 +277,7 @@ export class TeamComponent {
                         if (obj.isStaffOnly) {
                             obj['isStaffOnly'] = " Staff Only";
                         } else {
-                            obj['isStaffOnly'] = " Athelete and Staff";
+                            obj['isStaffOnly'] = " Athlete and Staff";
 
                         }
 
