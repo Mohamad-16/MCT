@@ -182,6 +182,7 @@ export class DashboardComponent {
     seasonName;
     seasonData;
     currentSeason;
+    imgArray: any = [];
 
 
 
@@ -914,7 +915,13 @@ export class DashboardComponent {
         }
     }
     getImageUrl(id) {
-        return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
+        // return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
+
+        this.imgArray = [];
+        const imgsrc = this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
+        this.imgArray.push(imgsrc)
+
+        return this.imgArray
     }
 
     viewBookingDetail(data) {
@@ -1840,6 +1847,15 @@ export class DashboardComponent {
 
         obj.path[0].style.height = obj.path[0].contentWindow.document.documentElement.scrollHeight + 'px';
 
+    }
+    handleEvent(event: CustomEvent) {
+        // console.log(`${event.name} has been click on img ${event.imageIndex + 1}`);
+
+        if (event) {
+
+            console.log('run print logic');
+
+        }
     }
 
 }
