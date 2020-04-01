@@ -14,7 +14,7 @@ import { ErrorshowService } from '../services/error_show.service';
 import { ToastsManager } from 'ng2-toastr';
 import * as ClipboardJS from 'clipboard'
 import 'rxjs/Rx';
-import { isEmpty } from 'underscore';
+import * as _ from 'underscore';
 @Component({
     selector: 'team',
     templateUrl: './teams.html',
@@ -51,7 +51,7 @@ export class TeamComponent {
         totalPages: 0,
         pageNumber: 0
     }
-    currentRowLimit = 50 // Default number of rows per page as per client's requirement
+    currentRowLimit = 2 // Default number of rows per page as per client's requirement
     addLocFilter: any = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
     locFilter: any = {
         "key": "location._id",
@@ -103,7 +103,8 @@ export class TeamComponent {
                 "type": "VALUE",
                 "valueFilters": []
             },
-            "seachKey": ""
+            "seachKey": "",
+
         };
 
         if (this.addLocFilter) {
@@ -128,13 +129,15 @@ export class TeamComponent {
             //     width: 30
             // },
             {
-                label: 'Team Name',
-                key: 'name'
+                label: 'Team name',
+                key: 'name',
+                prop: 'name',
+
             },
             {
                 label: 'Location',
                 key: 'location',
-                width: 30
+                width: 100
             },
             {
                 label: 'Number of Athletes',
@@ -148,7 +151,7 @@ export class TeamComponent {
                 width: 150
             },
             {
-                label: '',
+                label: 'Participants',
                 key: 'isStaffOnly',
                 width: 150
             },
@@ -289,11 +292,11 @@ export class TeamComponent {
                     this.myTable.onFooterPage({ page: 1 })
                     setTimeout(() => {
                         this.drawAgain = true;
-                        this.onActivate({ page: 1 });
+                        this.onActivate({ page: 1, limit: this.currentRowLimit });
                         this.myTable.onFooterPage({ page: 1 })
                     }, 2000);
                 }
-                else if (isEmpty(data.result.data)) {
+                else if (_.isEmpty(data.result.data)) {
                     this.rows = [];
                     console.log("dfd");
 
@@ -416,7 +419,7 @@ export class TeamComponent {
         this.myTable.limit = this.currentRowLimit
         this.myTable.recalculate();
         this.myTable.offset = 0;
-        //this.getInitialData(this.filterQuery);
+        // this.getInitialData(this.filterQuery);
     }
 
     onActivate(event) {
@@ -459,7 +462,7 @@ export class TeamComponent {
             },
             "pagination": {
                 "page": page,
-                "limit": 10
+                "limit": this.currentRowLimit
             }
         };
         if (this.addLocFilter) {
@@ -501,5 +504,27 @@ export class TeamComponent {
                 statusCode: 400
             });
         })
+    }
+    sortCallback(sortInfo: { sorts: { dir: string, prop: string }[], column: {}, prevValue: string, newValue: string }) {
+        console.log("sortInfo", sortInfo);
+        if (!_.isEmpty(sortInfo.sorts) && !_.isEmpty(sortInfo.sorts[0].prop)) {
+
+            let sortProperty = sortInfo.sorts[0].prop
+            if (_.isEmpty(sortInfo.prevValue) && (sortProperty === 'name')) {
+                sortInfo.sorts[0].dir = 'desc'
+            }
+            let sortDirection = sortInfo.sorts[0].dir === 'asc' ? '+' : '-'
+
+            this.filterQuery["sort"] = [`${sortDirection}${sortProperty}`]
+            // this.casualClassSort = [`${sortDirection}${sortProperty}`]
+            // let page = {
+            //     offset: this.filterQuery.pagination.page
+            // };
+            // this.myTable.onFooterPage({ page: this.filterQuery.pagination.page + 1 })
+            this.getInitialData(this.filterQuery);
+
+
+            console.log("Sort Called", `${sortDirection}${sortProperty}`)
+        }
     }
 }
