@@ -1091,7 +1091,7 @@
                                                                         (click)="viewImagesForComment(clist,i)"> -->
                                                                     <div style="width:280px" class="imgView">
                                                                         <ngx-image-viewer [src]="getImageUrl(photoObj)"
-                                                                            (customEvent)="handleEvent($event)">
+                                                                            [(index)]="imageIndex" #imageComponent>
                                                                         </ngx-image-viewer>
                                                                     </div>
 

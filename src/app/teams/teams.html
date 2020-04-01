@@ -56,7 +56,8 @@
                 <div class="col-md-12 plr0">
                     <ngx-datatable #myTable class="material" [rows]="rows" [columnMode]="'force'" [headerHeight]="60"
                         [footerHeight]="50" [rowHeight]="'auto'" [limit]="currentRowLimit" [selected]="selected"
-                        [selectionType]="'checkbox'" (activate)="onActivate($event)" (select)='onSelect($event)'>
+                        [selectionType]="'checkbox'" (activate)="onActivate($event)" (select)='onSelect($event)'
+                        (sort)="sortCallback($event)" [externalSorting]="true">
 
                         <ngx-datatable-column [resizeable]="false" [headerCheckboxable]="true" [checkboxable]="true"
                             cellClass="width40px" headerClass="width40px">
@@ -66,7 +67,7 @@
                         <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100"
                             *ngFor="let list of columnList, let i = index" [resizeable]="false"
                             [cellClass]="setDynamicClass(list.dynamicClass)"
-                            [headerClass]="setDynamicClass(list.dynamicClass)">
+                            [headerClass]="setDynamicClass(list.dynamicClass)" [sortable]="true" prop="{{list.prop}}">
                             <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
                                 *ngIf="list?.key != 'deleteAction' && list?.key != 'dateRange' && list?.key != 'athleteCount'">
                                 <div>
@@ -92,7 +93,7 @@
                                 <div style="display: flex;align-items:center;text-align: center">
                                     <span *ngIf="list.key == 'dateRange'"> {{row.startDate| date: 'dd MMM y'}} -
                                         {{ row.endDate| date: 'dd MMM y'}}</span>
-                                  
+
                                 </div>
                             </ng-template>
 
@@ -136,16 +137,16 @@
                                                 <select class='form-control' name="limit" id="limit"
                                                     (change)="onRowLimitChange($event.target.value)"
                                                     style="height: 35px;">
-                                                    <option [selected]='currentRowLimit === 10' value="10">10 rows per
+                                                    <option [selected]='currentRowLimit === 2' value="2">2 rows per
                                                         page
                                                     </option>
-                                                    <option [selected]='currentRowLimit === 20' value="20">20 rows per
+                                                    <option [selected]='currentRowLimit === 4' value="4">4 rows per
                                                         page
                                                     </option>
-                                                    <option [selected]='currentRowLimit === 50' value="50">50 rows per
+                                                    <option [selected]='currentRowLimit === 6' value="6">6 rows per
                                                         page
                                                     </option>
-                                                    <option [selected]='currentRowLimit === 100' value="100">100 rows
+                                                    <option [selected]='currentRowLimit === 8' value="8">8 rows
                                                         per page
                                                     </option>
                                                 </select>

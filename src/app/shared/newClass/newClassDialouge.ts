@@ -158,14 +158,29 @@ export class NewClassModelDialoueComponet {
             }
         }
     };
-
+    // Harinetha
+    // getEventsOfType(type) {
+    //     var events = this.eventListArray.filter(list => {
+    //         return list.type[0]._id === type.id
+    //     });
+    //     return events
+    // }
     getEventsOfType(type) {
+        console.log("type", type.name);
+
         var events = this.eventListArray.filter(list => {
             return list.type[0]._id === type.id
         });
-        return events
+        console.log("events", events);
+        const sorted = events.sort((t1, t2) => {
+            const name1 = t1.tittle.toLowerCase();
+            const name2 = t2.tittle.toLowerCase();
+            if (name1 > name2) { return 1; }
+            if (name1 < name2) { return -1; }
+            return 0;
+        });
+        return sorted
     }
-
     saveFun() {
         this.selectedClass = [];
         var finalClass = {

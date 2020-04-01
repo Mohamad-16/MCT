@@ -30,6 +30,8 @@ import { Http } from '@angular/http'
 import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'angular2-lightbox';
 import 'rxjs/Rx';
 import { listLocales } from 'ngx-bootstrap';
+import { CustomEvent } from 'ngx-image-viewer/src/app/image-viewer/image-viewer-config.model';
+import { ImageViewerComponent } from 'ngx-image-viewer/ngx-image-viewer';
 
 interface city {
     name: string,
@@ -169,6 +171,10 @@ export class DashboardComponent {
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
     @ViewChild('emailRef') emailRef: ElementRef;
     @ViewChild(CasualClassBookingModel) casualClassBookingModel: CasualClassBookingModel;
+    // @ViewChild(ImageViewerComponent) viewContainerRef: ImageViewerComponent;
+    //apo eduthutu work agutha 
+
+    // @ViewChild(ImageViewerComponent) imgasefed: ImageViewerComponent;
     locationChartisEmpty: boolean;
     deactivateListLoading: boolean;
     casualClassBookingListLoading: boolean;
@@ -183,12 +189,12 @@ export class DashboardComponent {
     seasonData;
     currentSeason;
     imgArray: any = [];
-
+    imageIndex: any;
 
 
 
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, private atp: AmazingTimePickerService, public CalenderService: CalenderService, public TeamService: TeamService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private sharedDataService: SharedDataService, private router: Router, private cd: ChangeDetectorRef, public locationRefreshService: LocationRefreshService) {
-
+        this.imageIndex = 0
         this.getSeasonsList();
 
         /* modified Hareesh */
@@ -1656,7 +1662,15 @@ export class DashboardComponent {
     }
 
     ngAfterViewInit() {
+        // if (this.imgasefed) {
+        //     console.log("img-->", this.imgasefed);
+        // }
+        // setTimeout(() => {
+        //     console.log("img1-->", this.imgasefed);
+        // }, 5000)
 
+
+        // console.log(this.image.config);
         $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
         setTimeout(() => {
             this.setChartHeight()
@@ -1849,13 +1863,13 @@ export class DashboardComponent {
 
     }
     handleEvent(event: CustomEvent) {
-        // console.log(`${event.name} has been click on img ${event.imageIndex + 1}`);
+        console.log(`${event.name} has been click on img`);
 
-        if (event) {
+        // if (event) {
 
-            console.log('run print logic');
+        //     console.log('run print logic');
 
-        }
+        // }
     }
 
 }
