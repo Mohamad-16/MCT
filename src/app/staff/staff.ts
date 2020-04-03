@@ -1004,18 +1004,18 @@ export class StaffComponent {
                 this.filterQuery.filters['valueFilters'].push(obj2);
             }
         } else if (this.selectedTabIndx == 5) {
-            let obj = {
-                "key": "season",
-                "value": this.seasonId
-            }
+            // let obj = {
+            //     "key": "season",
+            //     "value": this.seasonId
+            // }
             this.filterQuery.filters.valueFilters = [{
                 "key": "details.approvalDetails.isPending",
                 "value": true
             }];
 
-            if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
-                this.filterQuery.filters['valueFilters'].push(obj);
-            }
+            // if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+            //     this.filterQuery.filters['valueFilters'].push(obj);
+            // }
             if (this.filterApplied && this.fromDate && this.toDate) {
                 this.filterApplied = false;
                 this.filterQuery.filters.rangeFilter = [

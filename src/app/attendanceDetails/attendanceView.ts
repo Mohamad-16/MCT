@@ -151,7 +151,12 @@ export class AttendanceView implements OnInit {
         console.log("Event Details Done")
 
         this.globalColumnList = this.fullColumnList
-
+        if (this.eventData.cancelledActiveDates) {
+            this.eventData.cancelledDays = this.eventData.cancelledActiveDates.map((data) => { return moment(data).format("DD-MM-YYYY") })
+        }
+        else {
+            this.eventData.cancelledDays = []
+        }
         this.eventData.activeDays = this.eventData.activeDates.map((data) => { return moment(data).format("DD-MM-YYYY") })
             .sort((date1, date2) => { return moment(date1, 'DD-MM-YYYY').unix() - moment(date2, 'DD-MM-YYYY').unix() })
         console.log("Active Dates Sorted ", this.eventData.activeDays)
@@ -514,23 +519,8 @@ export class AttendanceView implements OnInit {
                 }
             }
 
+            this.columnList = JSON.parse(JSON.stringify(this.globalColumnList));
 
-            this.resetAttendanceDetails()
-
-            if (this.eventData.type[0].name != "Social Event") {
-                this.getAttendanceDetails()
-            }
-            else {
-                this.processRSVPData()
-            }
-        }
-        else if (this.selectedTabIndx == 2) {
-            console.log("Casual Athletes")
-        }
-
-        this.columnList = JSON.parse(JSON.stringify(this.globalColumnList));
-
-        if (this.selectedTabIndx != 2) {
             this.columnList = this.columnList.filter((column) => {
                 if (column.key != 'setindex' && column.key != 'name') {
                     var columnDate = moment(column.label, 'DD/MM (ddd)').format("DD-MM-YYYY")
@@ -541,19 +531,36 @@ export class AttendanceView implements OnInit {
                 }
                 return true
             })
+            this.resetAttendanceDetails()
+            this.configureActiveDates()
+
+            if (this.eventData.type[0].name != "Social Event") {
+                this.getAttendanceDetails()
+            }
+            else {
+                this.processRSVPData()
+            }
         }
+        else if (this.selectedTabIndx == 2) {
+            this.columnList = JSON.parse(JSON.stringify(this.globalColumnList));
+        }
+
     }
 
     resetAttendanceDetails() {
 
         this.athletes.forEach(athlete => {
-            for (let i = 1; i <= 7; i++) {
-                athlete["key" + i] = this.eventData.type[0].name == "Social Event" ? "" : (this.eventData.type[0].name == "Competitions" ? "Present" : "Attendance Not Marked")
+            for (let i = 1; i <= this.columnList.length - 2; i++) {
+                // IMPORTANT : this.columnList[0] is for serial number and this.columnList[1] is for user name so skip both of them
+                var date = moment(this.columnList[i + 1].label, 'DD/MM (ddd)')
+                athlete["key" + i] = this.eventData.type[0].name == "Social Event" ? "" : (this.eventData.type[0].name == "Competitions" ? "Present" : (date.isSameOrBefore(moment().startOf('day')) ? "Attendance Not Marked" : ""))
             }
         });
         this.coaches.forEach(coach => {
-            for (let i = 1; i <= 7; i++) {
-                coach["key" + i] = this.eventData.type[0].name == "Social Event" ? "" : (this.eventData.type[0].name == "Competitions" ? "Present" : "Attendance Not Marked")
+            for (let i = 1; i <= this.columnList.length - 2; i++) {
+                // IMPORTANT : this.columnList[0] is for serial number and this.columnList[1] is for user name so skip both of them
+                var date = moment(this.columnList[i + 1].label, 'DD/MM (ddd)')
+                coach["key" + i] = this.eventData.type[0].name == "Social Event" ? "" : (this.eventData.type[0].name == "Competitions" ? "Present" : (date.isSameOrBefore(moment().startOf('day')) ? "Attendance Not Marked" : ""))
             }
         });
     }
@@ -561,7 +568,6 @@ export class AttendanceView implements OnInit {
     async getAttendanceDetails() {
 
         this.editLoader = true;
-        this.configureActiveDates()
         await this.getAttendanceList()
         await this.getAbsenceRequestList()
         if (this.selectedTabIndx == 0) {
@@ -575,11 +581,10 @@ export class AttendanceView implements OnInit {
 
     configureActiveDates() {
         var users: UserAttendance[]
-        for (let i = 0; i < 7; i++) {
-            var dateColumn = moment(this.firstDate)//this.firstDate.clone()
-            var date = dateColumn.add(i, 'days').format("DD-MM-YYYY")
-
-            if (this.eventData.activeDays && !this.eventData.activeDays.includes(date)) {
+        for (let i = 0; i < this.columnList.length - 2; i++) {
+            // IMPORTANT : this.columnList[0] is for serial number and this.columnList[1] is for user name so skip both of them
+            var date = moment(this.columnList[i + 2].label, 'DD/MM (ddd)').format("DD-MM-YYYY")
+            if (this.eventData.activeDays && this.eventData.cancelledDays && (!this.eventData.activeDays.includes(date) || this.eventData.cancelledDays.includes(date))) {
 
                 if (this.selectedTabIndx == 0) {
                     users = this.athletes
