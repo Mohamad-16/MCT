@@ -51,7 +51,7 @@ export class TeamComponent {
         totalPages: 0,
         pageNumber: 0
     }
-    currentRowLimit = 2 // Default number of rows per page as per client's requirement
+    currentRowLimit = 10 // Default number of rows per page as per client's requirement
     addLocFilter: any = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
     locFilter: any = {
         "key": "location._id",
@@ -137,7 +137,7 @@ export class TeamComponent {
             {
                 label: 'Location',
                 key: 'location',
-                width: 100
+                width: 100,
             },
             {
                 label: 'Number of Athletes',

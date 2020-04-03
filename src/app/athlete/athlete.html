@@ -183,8 +183,9 @@
                 (sort)="sortCallback($event)" [sortType]="'single'" [scrollbarH]="true">
                 <!-- [width]="list.width ? list.width : 100" -->
                 <ngx-datatable-column name="{{list.label}}" prop="{{list.prop}}" *ngFor="let list of columnList"
-                    [resizeable]="false" [sortable]="true" [width]="list.width ? list.width : 150"
-                    [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)">
+                    [resizeable]="false" [sortable]="true &&(list.prop =='firstName')"
+                    [width]="list.width ? list.width : 150" [cellClass]="setDynamicClass(list.dynamicClass)"
+                    [headerClass]="setDynamicClass(list.dynamicClass)">
                     <!-- Modified -->
                     <ng-template ngx-datatable-header-template let-value="value" let-allRowsSelected="allRowsSelected"
                         let-selectFn="selectFn" *ngIf=" list?.key == 'checkbox'">

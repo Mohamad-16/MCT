@@ -132,7 +132,8 @@
                                             onError="this.src='../../assets/images/avatar.png'" class="profilePicture">
 
                                     </div>
-                                    <div class="col-md-2">
+                                    <div class="col-md-2" *ngIf="!athleteDetail.isChild">
+
                                         <div class="form-group">
                                             <label class="signatureLabel pull-right txtCenter">Signature</label>
                                             <img [src]="getImageUrl(athleteDetail.signatureId)"
