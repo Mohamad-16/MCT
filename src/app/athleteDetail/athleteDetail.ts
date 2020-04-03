@@ -778,6 +778,7 @@ export class AthleteDetailComponent {
             "FirstAidId": athleteDetail.FirstAidId,
             "USASFno": athleteDetail.USASFno,
             "USASFExpDate": athleteDetail.USASFExpDate,
+            "isChild": athleteDetail.isChild
         };
         console.log("---+--+--", this.athleteDetail.isRejected);
         this.atheleteSeason = athleteDetail.currentSeason;
