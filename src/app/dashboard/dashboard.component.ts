@@ -190,6 +190,7 @@ export class DashboardComponent {
     currentSeason;
     imgArray: any = [];
     imageIndex: any;
+    dynamicIframeHeight: string;
 
 
 
@@ -1660,8 +1661,23 @@ export class DashboardComponent {
             }
         )
     }
+    handleLoad(obj, feedIndex) {
+        obj.style.height = obj.contentWindow.document.documentElement.scrollHeight + 'px';
+        this.dynamicIframeHeight = obj.path[0].contentWindow.document.body.scrollHeight + 'px';
 
+        this.feedListDate.forEach(dataObj => { if (dataObj['feedIndex'] == feedIndex) { dataObj['feedIndex'].dynamicIframeHeight = this.dynamicIframeHeight } })
+        // console.log("obj", obj)
+
+        // obj.path[0].style.height = obj.path[0].contentWindow.document.documentElement.scrollHeight + 'px';
+        // this.dynamicIframeHeight = obj.path[0].contentWindow.document.body.scrollHeight + obj.path[0].contentWindow.document.body.offsetHeight + 'px';
+        // console.log(this.dynamicIframeHeight);
+
+        // path[""0""].contentDocument.documentElement.offsetHeight
+        // this.dynamicIframeHeight = obj.path[0].contentWindow.offsetHeight + 'px';
+        // return this.dynamicIframeHeight;
+    }
     ngAfterViewInit() {
+
         // if (this.imgasefed) {
         //     console.log("img-->", this.imgasefed);
         // }
@@ -1671,6 +1687,8 @@ export class DashboardComponent {
 
 
         // console.log(this.image.config);
+
+
         $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
         setTimeout(() => {
             this.setChartHeight()
@@ -1856,12 +1874,7 @@ export class DashboardComponent {
         }
         return ""
     }
-    handleLoad(obj) {
 
-
-        obj.path[0].style.height = obj.path[0].contentWindow.document.documentElement.scrollHeight + 'px';
-
-    }
     handleEvent(event: CustomEvent) {
         console.log(`${event.name} has been click on img`);
 
