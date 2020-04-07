@@ -281,7 +281,7 @@ export class SettingService {
     }
     editFeed(reqObj, feedId) {
         var respData = CommonService.authReq(`api/v1/feed/${feedId}`);
-        return this.http.put(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
+        return this.http.patch(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
     }
     deleteFeed(feedId) {
         var respData = CommonService.authReq(`api/v1/feed/${feedId}`);

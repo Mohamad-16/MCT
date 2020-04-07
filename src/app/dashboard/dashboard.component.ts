@@ -948,6 +948,11 @@ export class DashboardComponent {
                 "key": "postTo",
                 "value": "teams"
             }
+            let obj1 = {
+                "key": "isCommunity",
+                "value": false
+            }
+            this.feedFilter.filters.valueFilters.push(obj1);
             this.feedFilter.filters.valueFilters.push(obj);
             this.teamFeedshow = true;
             this.clubFeedShow = false;
@@ -957,6 +962,11 @@ export class DashboardComponent {
                 "key": "postTo",
                 "value": "clubs"
             }
+            let obj1 = {
+                "key": "isCommunity",
+                "value": false
+            }
+            this.feedFilter.filters.valueFilters.push(obj1);
             this.feedFilter.filters.valueFilters.push(obj);
             this.teamFeedshow = false;
             this.clubFeedShow = true;
@@ -965,6 +975,20 @@ export class DashboardComponent {
             let obj = {
                 "key": "postTo",
                 "value": "staff"
+            }
+            let obj1 = {
+                "key": "isCommunity",
+                "value": false
+            }
+            this.feedFilter.filters.valueFilters.push(obj1);
+            this.feedFilter.filters.valueFilters.push(obj);
+            this.teamFeedshow = false;
+            this.clubFeedShow = false;
+        }
+        else if (value == 'Community Feeds') {
+            let obj = {
+                "key": "isCommunity",
+                "value": true
             }
             this.feedFilter.filters.valueFilters.push(obj);
             this.teamFeedshow = false;
