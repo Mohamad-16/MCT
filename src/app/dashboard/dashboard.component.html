@@ -912,17 +912,23 @@
                                             </p>
 
                                             <!-- height: 50px;_height: 50px;min-height: 50px; -->
-                                            <iframe #myIframe class="no-scroll ql-editor"
-                                                [srcdoc]="list.desc | safe: 'html'" name="iframe_b"
-                                                style="border:none;width: 100%;overflow:scroll;height: 50px;min-height: 50px;"
-                                                (load)='handleLoad($event)' *ngIf="!list.createdBy[0].isAdmin"
-                                                scrolling="no"></iframe>
+                                            <!-- (load)='handleLoad($event)' -->
+                                            <div class="iframe-container">
+                                                {{dynamicIframeHeight}} <iframe class="no-scroll ql-editor"
+                                                    id="iframe-{{feedIndex}}" [srcdoc]="list.desc | safe: 'html'"
+                                                    name="iframe_b"
+                                                    style="border:none;width: 100%;height: 100%;position: relative;"
+                                                    *ngIf="!list.createdBy[0].isAdmin" scrolling="auto"
+                                                    onload="this.style.height=(this.contentWindow.document.body.scrollHeight+50)+'px';"
+                                                    [ngStyle]="{'height': 'list.dynamicIframeHeight'}"></iframe>
+                                            </div>
 
+                                            <!-- [ngStyle]="{'height': dynamicIframeHeight}" -->
                                             <p class="linkUrl" *ngFor="let link of list.links">
                                                 <a [href]="getCompleteLink(link)" class="link-click" target="_blank">
                                                     {{link}}</a>
                                             </p>
-                                            <div *ngFor="let image of list?.photoIds; let i = index"
+                                            <div *ngFor=" let image of list?.photoIds; let i=index"
                                                 style="width:100%;height:auto !important;margin: 5px 0px">
                                                 <!-- harinetha -->
                                                 <!-- <img class="max-height-500px obj-fit-cover" [src]="getImageUrl(image)"
