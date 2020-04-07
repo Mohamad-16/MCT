@@ -773,6 +773,7 @@
                                         <option>Club Feeds</option>
                                         <option>Team Feeds</option>
                                         <option>Staff Feeds</option>
+                                        <option>Community Feeds</option>
                                     </select>
                                 </li>
                                 <li class="pl15" *ngIf="clubFeedShow">
@@ -895,7 +896,7 @@
                                                 <md-menu #menu="mdMenu">
                                                     <new_feed class="cursorPt" [isEdit]="true" [feedData]="list"
                                                         (emitfun)="editFeed($event ,res)">
-                                                        <p *ngIf="list.canEdit"
+                                                        <p *ngIf="list.canEdit || !list.isCommunity"
                                                             class="pad10 mtb0 brdr-btm-black-1  cursorPt">Edit</p>
                                                     </new_feed>
                                                     <confirmDelete (emitFun)="deleteFeed(list)" [arrIndex]="feedIndex">
@@ -905,20 +906,22 @@
                                             </div>
                                         </div>
                                         <!-- feed content-->
+
                                         <div class="col-md-12 feedContent font-13 clr-blck-opcty087 mtb15">
+
                                             <p class="text-trans-capatlize feedDesc ql-editor"
                                                 [innerHTML]="list.desc | safe: 'html'"
-                                                *ngIf="list.createdBy[0].isAdmin">
+                                                *ngIf="list.createdBy[0].isAdmin || list.isCommunity">
                                             </p>
 
                                             <!-- height: 50px;_height: 50px;min-height: 50px; -->
                                             <!-- (load)='handleLoad($event)' -->
                                             <div class="iframe-container">
-                                                {{dynamicIframeHeight}} <iframe class="no-scroll ql-editor"
-                                                    id="iframe-{{feedIndex}}" [srcdoc]="list.desc | safe: 'html'"
-                                                    name="iframe_b"
+                                                <iframe class="no-scroll ql-editor" id="iframe-{{feedIndex}}"
+                                                    [srcdoc]="list.desc | safe: 'html'" name="iframe_b"
                                                     style="border:none;width: 100%;height: 100%;position: relative;"
-                                                    *ngIf="!list.createdBy[0].isAdmin" scrolling="auto"
+                                                    *ngIf="!list.createdBy[0].isAdmin && !list.isCommunity"
+                                                    scrolling="auto"
                                                     onload="this.style.height=(this.contentWindow.document.body.scrollHeight+50)+'px';"
                                                     [ngStyle]="{'height': 'list.dynamicIframeHeight'}"></iframe>
                                             </div>
