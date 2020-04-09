@@ -130,6 +130,7 @@ export class NewFeedComponent {
 
     ngOnInit() {
         this.errorMap = new MapService();
+        console.log("/this.feedData", this.feedData);
 
 
         if (this.isEdit && this.feedData) {
@@ -141,7 +142,7 @@ export class NewFeedComponent {
                 sharedTo: [],
                 feedOn: this.feedData.postTo
             }
-
+            console.log("/this.newFeedData", this.newFeedData);
             if (this.feedData.postTo == 'teams') {
                 this.newFeedData.sharedTo = this.feedData.teams.map((team) => { return team._id })
             }

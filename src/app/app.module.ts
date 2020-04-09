@@ -49,6 +49,7 @@ import { from } from 'rxjs/observable/from'
 // import { AngularFireMessagingModule } from '@angular/fire/messaging';
 import { environment } from '../environments/environment';
 
+
 // import { PushNotificationComponent } from 'ng2-notifications/ng2-notifications';
 // import {PushNotificationComponent} from './components/notification.component'
 
@@ -68,6 +69,7 @@ export class CustomOption extends ToastOptions {
     AdminLayoutComponent,
     AuthLayoutComponent,
     TopNav,
+
     // PushNotificationComponent
   ],
   imports: [
