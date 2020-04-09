@@ -23,6 +23,7 @@ import { LightboxModule } from 'angular2-lightbox';
 //import { Autosize } from 'angular2-autosize';
 import { SafePipe } from '../safe.pipe';
 import { ImageViewerModule } from "ngx-image-viewer";
+import { ReadMoreModule } from '../read-more/read-more.module'
 @NgModule({
   imports: [
     CommonModule,
@@ -47,12 +48,14 @@ import { ImageViewerModule } from "ngx-image-viewer";
     VgOverlayPlayModule,
     VgBufferingModule,
     LightboxModule,
-    ImageViewerModule.forRoot()
+    ReadMoreModule,
+    ImageViewerModule.forRoot(),
+
 
   ],
   declarations: [DashboardComponent,
     Select2Component,
-    SafePipe
+    // SafePipe
     //      Autosize
   ]
 })

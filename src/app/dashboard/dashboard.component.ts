@@ -32,6 +32,7 @@ import 'rxjs/Rx';
 import { listLocales } from 'ngx-bootstrap';
 import { CustomEvent } from 'ngx-image-viewer/src/app/image-viewer/image-viewer-config.model';
 import { ImageViewerComponent } from 'ngx-image-viewer/ngx-image-viewer';
+import { DomSanitizer } from '@angular/platform-browser';
 
 interface city {
     name: string,
@@ -191,10 +192,11 @@ export class DashboardComponent {
     imgArray: any = [];
     imageIndex: any;
     dynamicIframeHeight: string;
+    private myUrl: any
+    private url: any = 'https://angular.io/api/platform-browser/DomSanitizer';
 
-
-
-    constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, private atp: AmazingTimePickerService, public CalenderService: CalenderService, public TeamService: TeamService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private sharedDataService: SharedDataService, private router: Router, private cd: ChangeDetectorRef, public locationRefreshService: LocationRefreshService) {
+    constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, private atp: AmazingTimePickerService, public CalenderService: CalenderService, public TeamService: TeamService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private sharedDataService: SharedDataService, private router: Router, private cd: ChangeDetectorRef, public locationRefreshService: LocationRefreshService, public domsanitizer: DomSanitizer) {
+        this.myUrl = domsanitizer.bypassSecurityTrustResourceUrl(this.url);
         this.imageIndex = 0
         this.getSeasonsList();
 
@@ -1470,9 +1472,12 @@ export class DashboardComponent {
     editFeed(res) {
         //this.feedLoader = true;
         var reqObj = {
-            feedDesc: res.content
+            "feedDesc": res.content,
+            "links": [],
         };
-
+        for (let j = 0; j < res.links.length; j++) {
+            reqObj.links.push(res.links[j].linkUrl);
+        }
         this.logAmplitudeEvent("ADMIN_FEED_EDIT")
         this.SettingService.editFeed(reqObj, res.id).subscribe(
             data => {
@@ -1491,6 +1496,8 @@ export class DashboardComponent {
     }
 
     async postFeed(res) {
+
+
         this.feedLoader = true;
         var reqObj = {
             "feedDesc": res.content,
@@ -1507,6 +1514,7 @@ export class DashboardComponent {
         for (let j = 0; j < res.links.length; j++) {
             reqObj.links.push(res.links[j].linkUrl);
         }
+        console.log("postFeed ->res", res);
         for (let k = 0; k < res.sharedTo.length; k++) {
             console.log('team idss', res.sharedTo);
             if (res.feedOn == 'teams') {

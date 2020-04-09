@@ -909,14 +909,17 @@
 
                                         <div class="col-md-12 feedContent font-13 clr-blck-opcty087 mtb15">
 
-                                            <p class="text-trans-capatlize feedDesc ql-editor"
+                                            <!-- <p class="text-trans-capatlize feedDesc ql-editor"
                                                 [innerHTML]="list.desc | safe: 'html'"
                                                 *ngIf="list.createdBy[0].isAdmin || list.isCommunity">
-                                            </p>
+                                            </p> -->
 
+                                            <app-read-more [content]="list">
+
+                                            </app-read-more>
                                             <!-- height: 50px;_height: 50px;min-height: 50px; -->
                                             <!-- (load)='handleLoad($event)' -->
-                                            <div class="iframe-container">
+                                            <!-- <div class="iframe-container">
                                                 <iframe class="no-scroll ql-editor" id="iframe-{{feedIndex}}"
                                                     [srcdoc]="list.desc | safe: 'html'" name="iframe_b"
                                                     style="border:none;width: 100%;height: 100%;position: relative;"
@@ -924,13 +927,18 @@
                                                     scrolling="auto"
                                                     onload="this.style.height=(this.contentWindow.document.body.scrollHeight+50)+'px';"
                                                     [ngStyle]="{'height': 'list.dynamicIframeHeight'}"></iframe>
-                                            </div>
+                                            </div> -->
 
                                             <!-- [ngStyle]="{'height': dynamicIframeHeight}" -->
                                             <p class="linkUrl" *ngFor="let link of list.links">
                                                 <a [href]="getCompleteLink(link)" class="link-click" target="_blank">
                                                     {{link}}</a>
+                                                <!-- <br>
+
+                                                <iframe *ngIf="domsanitizer.bypassSecurityTrustResourceUrl(link)"
+                                                    [src]='domsanitizer.bypassSecurityTrustResourceUrl(link)'></iframe> -->
                                             </p>
+
                                             <div *ngFor=" let image of list?.photoIds; let i=index"
                                                 style="width:100%;height:auto !important;margin: 5px 0px">
                                                 <!-- harinetha -->

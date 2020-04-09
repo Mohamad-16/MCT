@@ -132,6 +132,11 @@ export const AppRoutes: Routes = [{
     path: 'attendanceView/:eventId',
     loadChildren: './attendanceDetails/attendanceView.module#AttendanceViewModule',
     canActivate: [AuthServiceCheck]
+  },
+  {
+    path: 'readMore',
+    loadChildren: './read-more/read-more.module#ReadMoreModule',
+    canActivate: [AuthServiceCheck]
   }
   ]
 }, {
