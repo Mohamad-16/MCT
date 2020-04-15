@@ -933,12 +933,12 @@
                                             <p class="linkUrl" *ngFor="let link of list.links">
                                                 <a [href]="getCompleteLink(link)" class="link-click" target="_blank">
                                                     {{link}}</a>
-                                                <!-- <br>
-
-                                                <iframe *ngIf="domsanitizer.bypassSecurityTrustResourceUrl(link)"
-                                                    [src]='domsanitizer.bypassSecurityTrustResourceUrl(link)'></iframe> -->
                                             </p>
+                                            <!-- <div class="linkPreviewContainer">
+                                                {{list.metaObj.metaDesc}}
+                                                <p *ngIf="metaTitle">{{metaTitle}}adsd</p>
 
+                                            </div> -->
                                             <div *ngFor=" let image of list?.photoIds; let i=index"
                                                 style="width:100%;height:auto !important;margin: 5px 0px">
                                                 <!-- harinetha -->

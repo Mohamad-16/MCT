@@ -35,7 +35,7 @@
                                 </quill-editor>
                                 <span class=" text-danger" *ngIf="errorMap.get('feeddesc')!=null">
                                     {{errorMap.get('feeddesc')}}</span>
-                                <div class="ptb15 pos-rel width100" *ngIf="newFeedData.links.length > 0">
+                                <div class="ptb15 pos-rel width100" *ngIf="newFeedData.links.length >= 0">
                                     <div class="dis-block mtb10 mlr10 pos-rel"
                                         *ngFor="let link of newFeedData.links; let i = index">
                                         <!-- *ngIf="!isEdit" -->
