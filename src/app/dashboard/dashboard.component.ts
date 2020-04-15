@@ -33,6 +33,7 @@ import { listLocales } from 'ngx-bootstrap';
 import { CustomEvent } from 'ngx-image-viewer/src/app/image-viewer/image-viewer-config.model';
 import { ImageViewerComponent } from 'ngx-image-viewer/ngx-image-viewer';
 import { DomSanitizer } from '@angular/platform-browser';
+import { resolve } from 'url';
 
 interface city {
     name: string,
@@ -195,7 +196,14 @@ export class DashboardComponent {
     private myUrl: any
     private url: any = 'https://angular.io/api/platform-browser/DomSanitizer';
 
-    constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, private atp: AmazingTimePickerService, public CalenderService: CalenderService, public TeamService: TeamService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private sharedDataService: SharedDataService, private router: Router, private cd: ChangeDetectorRef, public locationRefreshService: LocationRefreshService, public domsanitizer: DomSanitizer) {
+    constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox,
+        private atp: AmazingTimePickerService, public CalenderService: CalenderService,
+        public TeamService: TeamService, public toastr: ToastsManager,
+        public ErrorshowService: ErrorshowService, private SettingService: SettingService,
+        private sharedDataService: SharedDataService, private router: Router,
+        private cd: ChangeDetectorRef, public locationRefreshService: LocationRefreshService,
+        public domsanitizer: DomSanitizer,
+        public http: Http) {
         this.myUrl = domsanitizer.bypassSecurityTrustResourceUrl(this.url);
         this.imageIndex = 0
         this.getSeasonsList();
@@ -890,7 +898,7 @@ export class DashboardComponent {
             }
         )
     }
-    metaObj: any
+    metaObjArray: any = [];
     ngOnInit() {
         console.log("http://angular.io/");
 
@@ -901,9 +909,6 @@ export class DashboardComponent {
 
 
         });
-        setTimeout(() => {
-            this.feedListDate.forEach((obj) => obj.metaObj = this.metaObj)
-        }, 500)
         setTimeout(() => {
             $('.mat-list-item').removeClass('open');  // remoce active class
             $('.home_state').addClass('open');// add open class
@@ -1195,13 +1200,13 @@ export class DashboardComponent {
         this.teampollshow = false;
         this.clubpollshow = false;
     }
-
+    loadMetaData;
     getFeedList(feedFilter) {
         this.SettingService.getFeedList(feedFilter).subscribe(
-            data => {
+            async data => {
                 this.feedListDate = data.result.data;
 
-
+                // await this.preview();
                 this.feedLoader = false;
                 if (this.feedListDate.length == 0) {
                     this.feedEmpty = true;
@@ -1236,7 +1241,7 @@ export class DashboardComponent {
 
 
                 });
-                this.preview()
+
             },
             err => {
                 console.log("Feed List Error " + err);
@@ -1929,37 +1934,62 @@ export class DashboardComponent {
 
         // }
     }
-    preview() {
-        console.log("aaaaaaaa", this.feedListDate);
-        $.get("https://cors-anywhere.herokuapp.com/https://www.imdb.com/title/tt1375666/", (data) => {
-            var metaObj = {
-                metaTitle: '',
-                metaDesc: '',
-                metaLink: '',
-                metaImage: ''
-            };
-            metaObj.metaTitle = $(data).filter('meta[property="og:title"]').attr("content");
-            if (!metaObj.metaTitle) {
-                const doc = new DOMParser().parseFromString(data, "text/html")
-                const match = doc.querySelectorAll('title').item(0)
-                metaObj.metaTitle = match.innerText;
-            }
-            metaObj.metaDesc = $(data).filter('meta[property="og:description"]').attr("content");
-            if (!metaObj.metaDesc) {
-                metaObj.metaDesc = $(data).filter('meta[name="Description"]').attr("content");
-            }
-            metaObj.metaLink = $(data).filter('meta[property="og:url"]').attr("content");
-            metaObj.metaImage = $(data).filter('meta[property="og:image"]').attr("content");
-            console.log("1  --->", metaObj.metaTitle, "2-------->", metaObj.metaDesc, "3---->", metaObj.metaLink, "4--->", metaObj.metaImage)
-            this.metaObj = metaObj;
-            // console.log(this.feedListDate)
-            // console.log("feedListDate", this.feedListDate);
+    // async preview() {
+    //     this.loadMetaData = false;
+    //     for (let obj of this.feedListDate) {
+    //         this.metaObjArray = [];
+    //         if (obj.links != null) {
+    //             // var promises = [];
+    //             for (let item of obj.links) {
+    //                 var url = "https://cors-anywhere.herokuapp.com/";
+    //                 var link = url + item;
+    //                 // console.log(item)
+    //                 let metaObjResponse = await this.getMetaData(link);
+    //                 // console.log(metaObjResponse)
+    //                 if (metaObjResponse) {
 
-            // this.feedListDate.forEach((obj) => obj['metaObj'] = metaObj)
-            // console.log("this.metaObj", this.feedListDate);
+    //                     this.metaObjArray.push({ link: item, meta: metaObjResponse })
+    //                 }
+    //             }
+    //             obj['metaDatas'] = this.metaObjArray;
+    //             // console.log(obj)
 
-        });
-        console.log("Meta Ob ????", this.metaObj)
+    //         }
 
-    }
+
+    //     }
+    //     this.loadMetaData = true;
+    //     // console.log("aaaaaaaa", this.feedListDate);
+
+    // }
+
+    // async getMetaData(link) {
+
+    //     return new Promise((resolve, reject) => {
+    //         $.get(link, (data) => {
+    //             var metaObj = {
+    //                 metaTitle: '',
+    //                 metaDesc: '',
+    //                 metaLink: '',
+    //                 metaImage: ''
+    //             };
+    //             metaObj.metaTitle = $(data).filter('meta[property="og:title"]').attr("content");
+    //             if (!metaObj.metaTitle) {
+    //                 const doc = new DOMParser().parseFromString(data, "text/html")
+    //                 const match = doc.querySelectorAll('title').item(0)
+    //                 metaObj.metaTitle = match.innerText;
+    //             }
+    //             metaObj.metaDesc = $(data).filter('meta[property="og:description"]').attr("content");
+    //             if (!metaObj.metaDesc) {
+    //                 metaObj.metaDesc = $(data).filter('meta[name="Description"]').attr("content");
+    //             }
+    //             metaObj.metaLink = $(data).filter('meta[property="og:url"]').attr("content");
+    //             metaObj.metaImage = $(data).filter('meta[property="og:image"]').attr("content");
+    //             // console.log(metaObj);
+    //             resolve(metaObj)
+    //         });
+    //     })
+
+    // }
+
 }
