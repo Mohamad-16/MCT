@@ -933,12 +933,30 @@
                                             <p class="linkUrl" *ngFor="let link of list.links">
                                                 <a [href]="getCompleteLink(link)" class="link-click" target="_blank">
                                                     {{link}}</a>
+                                                <!-- <br>
+                                                    
+                                                                                                    <iframe *ngIf="domsanitizer.bypassSecurityTrustResourceUrl(link)"
+                                                                                                        [src]='domsanitizer.bypassSecurityTrustResourceUrl(link)'></iframe> -->
                                             </p>
-                                            <!-- <div class="linkPreviewContainer">
-                                                {{list.metaObj.metaDesc}}
-                                                <p *ngIf="metaTitle">{{metaTitle}}adsd</p>
 
+                                            <!-- <div class="linkUrl" *ngFor="let metaData of list.metaDatas;">
+                                                <a [href]="getCompleteLink(metaData.link)" class="link-click"
+                                                    target="_blank">
+                                                    {{metaData.link}}</a>
+                                                <div class="linkPreviewContainer"
+                                                    *ngIf="loadMetaData && metaData.meta.metaTitle">
+                                                    <div class="img-container"><img [src]="metaData.meta.metaImage">
+                                                    </div>
+                                                    <div class="text-container">
+                                                        <p class="metaTitle">
+                                                            {{metaData.meta.metaTitle}}</p>
+                                                        <p class="metaDesc">{{metaData.meta.metaDesc}}</p>
+                                                        <a [href]="metaData.meta.metaLink "
+                                                            class="metaLink">{{metaData.meta.metaLink}}</a>
+                                                    </div>
+                                                </div>
                                             </div> -->
+
                                             <div *ngFor=" let image of list?.photoIds; let i=index"
                                                 style="width:100%;height:auto !important;margin: 5px 0px">
                                                 <!-- harinetha -->
