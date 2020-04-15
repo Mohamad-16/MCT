@@ -23,7 +23,7 @@ import { Observable } from 'rxjs';
 import { AbsenceReqModel, ApprovRejComponent } from "../../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
 import { CasualClassBookingModel, CasualClassBookingComponent } from "../../shared/dialouges/casualClassBooking/casualClassBookingDialogue";
 import { MessagingService } from 'app/services/message.service';
-
+import { ErrorshowService } from 'app/services/error_show.service';
 @Component({
   selector: 'app-layout',
   templateUrl: './admin-layout.component.html',
@@ -71,14 +71,19 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
       "limit": 0
     }
   };
+  filterQuery1: any;
   showLocationFilter = true;
   teamListLoading: boolean;
+  loading: boolean = false;
   @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
   @ViewChild(CasualClassBookingModel) casualClassBookingModel: CasualClassBookingModel;
   notificationSubscription: Subscription
+  seasonData: any;
+  seasonId: any;
+  chatListCopy: any;
 
   constructor(private messagingService: MessagingService, private TeamService: TeamService, private modalService: BsModalService, private router: Router, public menuItems: MenuItems, public location: Location, public translate: TranslateService,
-    public locationService: LocationService, public locationRefreshService: LocationRefreshService, public chatRefreshService: ChatRefreshService, private SettingService: SettingService, public chatService: ChatService) {
+    public locationService: LocationService, public locationRefreshService: LocationRefreshService, public chatRefreshService: ChatRefreshService, private SettingService: SettingService, public chatService: ChatService, public ErrorshowService: ErrorshowService) {
     this.loginUser = JSON.parse(localStorage.getItem('profile'));
     this.clubName = localStorage.getItem('clubName');
     this.getTeamList();
@@ -154,12 +159,14 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
           data => {
             this.chatList = data.result.data;
             let staffGroups = this.locations.map((location) => { return { _id: location.id, name: location.name + " Staff Group" } })
+            staffGroups.forEach(obj => obj.isStaffGroup = true)
             this.chatList = this.chatList.concat(staffGroups)
             this.chatService.connect(this.chatList);
             this.chatList.forEach(element => {
               element['Fletter'] = element['name'].charAt(0);
             });
             this.teamListLoading = false
+            this.chatListCopy = this.chatList
           },
           err => {
 
@@ -173,6 +180,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this.getSeasonsList()
     if (localStorage.getItem('locationName')) {
       this.locationName = localStorage.getItem('locationName');
     }
@@ -434,4 +442,41 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
       el.open();
     }
   }
+  getSeasonsList(): void {
+    this.loading = true;
+    const filters = {
+      "pagination": {
+        "page": 0,
+        "index": 0,
+        "limit": 0
+      },
+      "filters": {
+        "type": "VALUE",
+        "valueFilters": []
+      },
+      "sort": [
+        "+startDate"
+      ]
+    }
+    this.SettingService.getSeasonDatesList(filters).subscribe(res => {
+      this.loading = false;
+      if (res && res['result'] && res['result']['data']) {
+        this.seasonData = res['result']['data'];
+        this.seasonId = 'All Season';
+      }
+    }, err => {
+      console.log("err++", err)
+      this.loading = false;
+      let showerror = JSON.parse(err._body);
+      this.ErrorshowService.Showerror(showerror);
+    });
+  }
+  changeSeason(seasonIdVal) {
+    if (seasonIdVal == 'All Season') {
+      this.chatList = this.chatListCopy
+    } else {
+      this.chatList = this.chatListCopy.filter((obj) => (obj.season == seasonIdVal || obj.isStaffGroup))
+    }
+  }
+
 }

@@ -890,9 +890,20 @@ export class DashboardComponent {
             }
         )
     }
-
+    metaObj: any
     ngOnInit() {
+        console.log("http://angular.io/");
 
+        $(document).ready(function () {
+            console.log("http://angular.io///");
+
+
+
+
+        });
+        setTimeout(() => {
+            this.feedListDate.forEach((obj) => obj.metaObj = this.metaObj)
+        }, 500)
         setTimeout(() => {
             $('.mat-list-item').removeClass('open');  // remoce active class
             $('.home_state').addClass('open');// add open class
@@ -1223,7 +1234,9 @@ export class DashboardComponent {
                         }
                     }
 
+
                 });
+                this.preview()
             },
             err => {
                 console.log("Feed List Error " + err);
@@ -1697,7 +1710,7 @@ export class DashboardComponent {
         obj.style.height = obj.contentWindow.document.documentElement.scrollHeight + 'px';
         this.dynamicIframeHeight = obj.path[0].contentWindow.document.body.scrollHeight + 'px';
 
-        this.feedListDate.forEach(dataObj => { if (dataObj['feedIndex'] == feedIndex) { dataObj['feedIndex'].dynamicIframeHeight = this.dynamicIframeHeight } })
+        // this.feedListDate.forEach(dataObj => { if (dataObj['feedIndex'] == feedIndex) { dataObj['feedIndex'].dynamicIframeHeight = this.dynamicIframeHeight } })
         // console.log("obj", obj)
 
         // obj.path[0].style.height = obj.path[0].contentWindow.document.documentElement.scrollHeight + 'px';
@@ -1916,5 +1929,37 @@ export class DashboardComponent {
 
         // }
     }
+    preview() {
+        console.log("aaaaaaaa", this.feedListDate);
+        $.get("https://cors-anywhere.herokuapp.com/https://www.imdb.com/title/tt1375666/", (data) => {
+            var metaObj = {
+                metaTitle: '',
+                metaDesc: '',
+                metaLink: '',
+                metaImage: ''
+            };
+            metaObj.metaTitle = $(data).filter('meta[property="og:title"]').attr("content");
+            if (!metaObj.metaTitle) {
+                const doc = new DOMParser().parseFromString(data, "text/html")
+                const match = doc.querySelectorAll('title').item(0)
+                metaObj.metaTitle = match.innerText;
+            }
+            metaObj.metaDesc = $(data).filter('meta[property="og:description"]').attr("content");
+            if (!metaObj.metaDesc) {
+                metaObj.metaDesc = $(data).filter('meta[name="Description"]').attr("content");
+            }
+            metaObj.metaLink = $(data).filter('meta[property="og:url"]').attr("content");
+            metaObj.metaImage = $(data).filter('meta[property="og:image"]').attr("content");
+            console.log("1  --->", metaObj.metaTitle, "2-------->", metaObj.metaDesc, "3---->", metaObj.metaLink, "4--->", metaObj.metaImage)
+            this.metaObj = metaObj;
+            // console.log(this.feedListDate)
+            // console.log("feedListDate", this.feedListDate);
 
+            // this.feedListDate.forEach((obj) => obj['metaObj'] = metaObj)
+            // console.log("this.metaObj", this.feedListDate);
+
+        });
+        console.log("Meta Ob ????", this.metaObj)
+
+    }
 }
