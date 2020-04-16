@@ -193,9 +193,7 @@ export class DashboardComponent {
     imgArray: any = [];
     imageIndex: any;
     dynamicIframeHeight: string;
-    private myUrl: any
-    private url: any = 'https://angular.io/api/platform-browser/DomSanitizer';
-
+    loadMetaData: boolean = false;
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox,
         private atp: AmazingTimePickerService, public CalenderService: CalenderService,
         public TeamService: TeamService, public toastr: ToastsManager,
@@ -204,7 +202,6 @@ export class DashboardComponent {
         private cd: ChangeDetectorRef, public locationRefreshService: LocationRefreshService,
         public domsanitizer: DomSanitizer,
         public http: Http) {
-        this.myUrl = domsanitizer.bypassSecurityTrustResourceUrl(this.url);
         this.imageIndex = 0
         this.getSeasonsList();
 
@@ -1200,19 +1197,18 @@ export class DashboardComponent {
         this.teampollshow = false;
         this.clubpollshow = false;
     }
-    loadMetaData;
+
     getFeedList(feedFilter) {
         this.SettingService.getFeedList(feedFilter).subscribe(
             async data => {
                 this.feedListDate = data.result.data;
 
-                // await this.preview();
+
                 this.feedLoader = false;
                 if (this.feedListDate.length == 0) {
                     this.feedEmpty = true;
                 }
-                this.feedListDate.forEach(dataObj => {
-
+                for (let dataObj of this.feedListDate) {
                     var createdBy = dataObj.createdBy[0]
                     if (createdBy._id == this.loginUser.id) {
                         dataObj.createdBy[0].firstName = localStorage.getItem("clubName")
@@ -1240,7 +1236,8 @@ export class DashboardComponent {
                     }
 
 
-                });
+                }
+                await this.preview();
 
             },
             err => {
@@ -1934,62 +1931,73 @@ export class DashboardComponent {
 
         // }
     }
-    // async preview() {
-    //     this.loadMetaData = false;
-    //     for (let obj of this.feedListDate) {
-    //         this.metaObjArray = [];
-    //         if (obj.links != null) {
-    //             // var promises = [];
-    //             for (let item of obj.links) {
-    //                 var url = "https://cors-anywhere.herokuapp.com/";
-    //                 var link = url + item;
-    //                 // console.log(item)
-    //                 let metaObjResponse = await this.getMetaData(link);
-    //                 // console.log(metaObjResponse)
-    //                 if (metaObjResponse) {
+    async preview() {
 
-    //                     this.metaObjArray.push({ link: item, meta: metaObjResponse })
-    //                 }
-    //             }
-    //             obj['metaDatas'] = this.metaObjArray;
-    //             // console.log(obj)
+        for (let obj of this.feedListDate) {
 
-    //         }
+            obj['loadMetaData'] = false;
+            this.metaObjArray = []
+            if (obj.links != null) {
+                // var promises = [];
+                for (let item of obj.links) {
+                    var url = "https://cors-anywhere.herokuapp.com/";
+                    var link = url + item;
+                    // console.log(item)
+                    let metaObjResponse = await this.getMetaData(link, item);
+                    // console.log(metaObjResponse)
+                    if (item === 'https://angular.io/api/platform-browser/DomSanitizera') {
+                        console.log(metaObjResponse)
+                    }
+                    if (metaObjResponse) {
 
+                        this.metaObjArray.push({ link: item, meta: metaObjResponse })
+                    }
+                }
+                obj['metaDatas'] = this.metaObjArray;
+                obj['loadMetaData'] = true
+                // console.log(obj)
 
-    //     }
-    //     this.loadMetaData = true;
-    //     // console.log("aaaaaaaa", this.feedListDate);
+            }
+        }
 
-    // }
+        // console.log("aaaaaaaa", this.feedListDate);
 
-    // async getMetaData(link) {
+    }
 
-    //     return new Promise((resolve, reject) => {
-    //         $.get(link, (data) => {
-    //             var metaObj = {
-    //                 metaTitle: '',
-    //                 metaDesc: '',
-    //                 metaLink: '',
-    //                 metaImage: ''
-    //             };
-    //             metaObj.metaTitle = $(data).filter('meta[property="og:title"]').attr("content");
-    //             if (!metaObj.metaTitle) {
-    //                 const doc = new DOMParser().parseFromString(data, "text/html")
-    //                 const match = doc.querySelectorAll('title').item(0)
-    //                 metaObj.metaTitle = match.innerText;
-    //             }
-    //             metaObj.metaDesc = $(data).filter('meta[property="og:description"]').attr("content");
-    //             if (!metaObj.metaDesc) {
-    //                 metaObj.metaDesc = $(data).filter('meta[name="Description"]').attr("content");
-    //             }
-    //             metaObj.metaLink = $(data).filter('meta[property="og:url"]').attr("content");
-    //             metaObj.metaImage = $(data).filter('meta[property="og:image"]').attr("content");
-    //             // console.log(metaObj);
-    //             resolve(metaObj)
-    //         });
-    //     })
+    async getMetaData(link, item) {
 
-    // }
+        return new Promise((resolve, reject) => {
+            $.get(link, (data) => {
+                var metaObj = {
+                    metaTitle: '',
+                    metaDesc: '',
+                    metaLink: '',
+                    metaImage: ''
+                };
+                metaObj.metaTitle = $(data).filter('meta[property="og:title"]').attr("content");
+                if (!metaObj.metaTitle) {
+                    const doc = new DOMParser().parseFromString(data, "text/html")
+                    const match = doc.querySelectorAll('title').item(0)
+                    metaObj.metaTitle = match.innerText;
+                }
+                metaObj.metaDesc = $(data).filter('meta[property="og:description"]').attr("content");
+                if (!metaObj.metaDesc) {
+                    metaObj.metaDesc = $(data).filter('meta[name="description"]').attr("content");
+                }
+                metaObj.metaLink = $(data).filter('meta[property="og:url"]').attr("content");
+                metaObj.metaImage = $(data).filter('meta[property="og:image"]').attr("content");
+                if (!metaObj.metaImage) {
+                    metaObj.metaImage = $(data).filter('link[rel="icon"]').attr("href");
+                    if (metaObj.metaImage) {
+                        metaObj.metaImage = (metaObj.metaImage.includes('http://') || metaObj.metaImage.includes('https://')) ? metaObj.metaImage : item + metaObj.metaImage
+
+                    }
+                }
+
+                resolve(metaObj)
+            });
+        })
+
+    }
 
 }
