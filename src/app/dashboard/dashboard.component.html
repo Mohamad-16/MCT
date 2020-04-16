@@ -930,32 +930,44 @@
                                             </div> -->
 
                                             <!-- [ngStyle]="{'height': dynamicIframeHeight}" -->
-                                            <p class="linkUrl" *ngFor="let link of list.links">
+                                            <!-- <p class="linkUrl" *ngFor="let link of list.links">
                                                 <a [href]="getCompleteLink(link)" class="link-click" target="_blank">
                                                     {{link}}</a>
-                                                <!-- <br>
-                                                    
-                                                                                                    <iframe *ngIf="domsanitizer.bypassSecurityTrustResourceUrl(link)"
-                                                                                                        [src]='domsanitizer.bypassSecurityTrustResourceUrl(link)'></iframe> -->
-                                            </p>
+                                            </p> -->
+                                            <div *ngIf="!list.loadMetaData"
+                                                class="col-md-12 mt15 mb15 rightloader-position-comments">
+                                                <div class="linkPreviewLoader"></div>
+                                            </div>
+                                            <div class="linkUrl" *ngFor="let metaData of list.metaDatas;">
 
-                                            <!-- <div class="linkUrl" *ngFor="let metaData of list.metaDatas;">
+                                                <br><br>
                                                 <a [href]="getCompleteLink(metaData.link)" class="link-click"
                                                     target="_blank">
                                                     {{metaData.link}}</a>
-                                                <div class="linkPreviewContainer"
-                                                    *ngIf="loadMetaData && metaData.meta.metaTitle">
-                                                    <div class="img-container"><img [src]="metaData.meta.metaImage">
+                                                <br><br>
+
+                                                <div class="linkPreviewContainer" *ngIf="metaData.meta.metaTitle">
+                                                    <div class="img-container height-60"
+                                                        *ngIf="metaData.meta.metaImage"><img
+                                                            [src]="metaData.meta.metaImage"
+                                                            onError="this.src='../../assets/cheerTribeImages/nopreview1.jpeg'">
                                                     </div>
+                                                    <div class="img-container height-80"
+                                                        *ngIf="!metaData.meta.metaImage"><img height="80px"
+                                                            src="../../assets/cheerTribeImages/nopreview1.jpeg">
+                                                    </div>
+
+                                                    <span style="width:2px"></span>
                                                     <div class="text-container">
-                                                        <p class="metaTitle">
-                                                            {{metaData.meta.metaTitle}}</p>
-                                                        <p class="metaDesc">{{metaData.meta.metaDesc}}</p>
-                                                        <a [href]="metaData.meta.metaLink "
-                                                            class="metaLink">{{metaData.meta.metaLink}}</a>
+                                                        <h5 class="metaTitle">
+                                                            {{metaData.meta.metaTitle}}</h5>
+                                                        <p class="metaDesc" style="    color: rgba(73, 71, 71, 0.87);">
+                                                            {{metaData.meta.metaDesc}}</p>
+                                                        <a [href]="metaData.link "
+                                                            class="metaLink">{{metaData.link}}</a>
                                                     </div>
                                                 </div>
-                                            </div> -->
+                                            </div>
 
                                             <div *ngFor=" let image of list?.photoIds; let i=index"
                                                 style="width:100%;height:auto !important;margin: 5px 0px">

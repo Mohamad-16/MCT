@@ -260,6 +260,7 @@ box-shadow: 0 2px 1px -1px rgba(0,0,0,.2), 0 1px 1px 0 rgba(0,0,0,.14), 0 1px 3p
         position: relative;
         padding: 16px;
         border-radius: 4px;
+        border-right: 2px solid #dadada;
 }
 .img-container{
     margin-right: 1rem;
@@ -272,7 +273,17 @@ box-shadow: 0 2px 1px -1px rgba(0,0,0,.2), 0 1px 1px 0 rgba(0,0,0,.14), 0 1px 3p
     max-width: 20%;
     padding: 16px 16px;
 }
-.img-container img{
+.height-60 img{
   height:60px
 }
-    
+.height-80 img{
+  height:80px
+} 
+.linkPreviewLoader{
+  border: 5px solid #f3f3f3;
+  border-radius: 50%;
+  border-top: 5px solid #9999ff;
+  width: 30px;
+  height: 30px;
+  animation: spin 1s linear infinite;
+}
