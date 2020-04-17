@@ -312,6 +312,8 @@ export class AttendanceView implements OnInit {
                 this.editLoader = true
                 this.SettingService.getCasualClassBookingList(request).subscribe(
                     data => {
+                        console.log("getCasualClassBookingList", data.result.data);
+
                         this.casualAthletes = []
                         var i = 1;
                         data.result.data.forEach(bookingData => {
