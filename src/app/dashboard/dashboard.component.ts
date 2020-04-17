@@ -1937,66 +1937,87 @@ export class DashboardComponent {
 
             obj['loadMetaData'] = false;
             this.metaObjArray = []
-            if (obj.links != null) {
-                // var promises = [];
+            if (obj.links != null || !obj.hasOwnProperty('metaDatas')) {
                 for (let item of obj.links) {
+
                     var url = "https://cors-anywhere.herokuapp.com/";
                     var link = url + item;
-                    // console.log(item)
                     let metaObjResponse = await this.getMetaData(link, item);
-                    // console.log(metaObjResponse)
-                    if (item === 'https://angular.io/api/platform-browser/DomSanitizera') {
-                        console.log(metaObjResponse)
+                    // console.log("call", metaObjResponse);
+                    if (metaObjResponse['invalidLink']) {
+                        console.log("failed link", metaObjResponse);
+
+                        metaObjResponse['metaLink'] = item;
+
                     }
                     if (metaObjResponse) {
-
                         this.metaObjArray.push({ link: item, meta: metaObjResponse })
                     }
                 }
                 obj['metaDatas'] = this.metaObjArray;
-                obj['loadMetaData'] = true
-                // console.log(obj)
-
+                obj['loadMetaData'] = true;
             }
         }
-
-        // console.log("aaaaaaaa", this.feedListDate);
 
     }
 
     async getMetaData(link, item) {
 
         return new Promise((resolve, reject) => {
-            $.get(link, (data) => {
-                var metaObj = {
-                    metaTitle: '',
-                    metaDesc: '',
-                    metaLink: '',
-                    metaImage: ''
-                };
-                metaObj.metaTitle = $(data).filter('meta[property="og:title"]').attr("content");
-                if (!metaObj.metaTitle) {
-                    const doc = new DOMParser().parseFromString(data, "text/html")
-                    const match = doc.querySelectorAll('title').item(0)
-                    metaObj.metaTitle = match.innerText;
-                }
-                metaObj.metaDesc = $(data).filter('meta[property="og:description"]').attr("content");
-                if (!metaObj.metaDesc) {
-                    metaObj.metaDesc = $(data).filter('meta[name="description"]').attr("content");
-                }
-                metaObj.metaLink = $(data).filter('meta[property="og:url"]').attr("content");
-                metaObj.metaImage = $(data).filter('meta[property="og:image"]').attr("content");
-                if (!metaObj.metaImage) {
-                    metaObj.metaImage = $(data).filter('link[rel="icon"]').attr("href");
-                    if (metaObj.metaImage) {
-                        metaObj.metaImage = (metaObj.metaImage.includes('http://') || metaObj.metaImage.includes('https://')) ? metaObj.metaImage : item + metaObj.metaImage
-
+            try {
+                $.get(link, (data) => {
+                    var metaObj = {
+                        metaTitle: '',
+                        metaDesc: '',
+                        metaLink: '',
+                        metaImage: ''
+                    };
+                    metaObj.metaTitle = $(data).filter('meta[property="og:title"]').attr("content");
+                    if (!metaObj.metaTitle) {
+                        const doc = new DOMParser().parseFromString(data, "text/html")
+                        const match = doc.querySelectorAll('title').item(0)
+                        metaObj.metaTitle = match.innerText;
                     }
-                }
+                    metaObj.metaDesc = $(data).filter('meta[property="og:description"]').attr("content");
+                    if (!metaObj.metaDesc) {
+                        metaObj.metaDesc = $(data).filter('meta[name="description"]').attr("content");
+                    }
+                    metaObj.metaLink = $(data).filter('meta[property="og:url"]').attr("content");
+                    metaObj.metaImage = $(data).filter('meta[property="og:image"]').attr("content");
+                    if (!metaObj.metaImage) {
+                        metaObj.metaImage = $(data).filter('link[rel="icon"]').attr("href");
+                        if (metaObj.metaImage) {
+                            metaObj.metaImage = (metaObj.metaImage.includes('http://') || metaObj.metaImage.includes('https://')) ? metaObj.metaImage : item + metaObj.metaImage
 
-                resolve(metaObj)
-            });
-        })
+                        }
+                    }
+
+
+                    if (metaObj) {
+                        resolve(metaObj)
+                    } else {
+                        resolve(0)
+                    }
+
+                }).fail(function () {
+                    resolve({
+                        invalidLink: true,
+                        metaTitle: '',
+                        metaDesc: '',
+                        metaLink: '',
+                        metaImage: ''
+                    })
+                    console.log("fail", item);
+                })
+
+            }
+            catch (e) {
+                resolve(0)
+            }
+
+        }
+
+        )
 
     }
 
