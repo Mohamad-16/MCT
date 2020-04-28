@@ -95,8 +95,9 @@ export class NewFeedComponent {
     listArr: any = [];
     alreadySelectedItems: any;
     urlArr: any;
+
     uploadFileType: any = ['jpg', 'jpeg', 'png', 'tif', 'tiff', 'gif', 'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2',
-        "mp4", "avi", "m4v", "mov", "webm"];
+        "mp4", "avi", "m4v", "mov", "webm", "m4a"];
     //uploadFileTypevideo:any = ["mp4", "avi"]
     fileSizes: any = [20, 400];
     loginUser: any = JSON.parse(localStorage.getItem('myprofile'));

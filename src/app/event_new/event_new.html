@@ -152,10 +152,21 @@
                             <div class="form-group">
                                 <label>Season Dates</label>
                                 <select (change)="onSelectSeason($event.target.value)" class="form-control"
-                                    [(ngModel)]="eventData.season" #EventSeason [disabled]="param || teamSeason">
+                                    [(ngModel)]="eventData.season" #EventSeason [disabled]="param || teamSeason"
+                                    *ngIf="param || selectedSeasonId =='All Season'">
                                     <!-- <option [value]="''" [selected]="!eventData.season">N/A</option> -->
                                     <option *ngFor="let season of seasonData; let i = index;" [value]="season._id"
                                         [selected]="eventData.season === season._id">
+                                        {{season.startDate| date: 'dd MMM y'}} - {{ season.endDate| date: 'dd MMM y'}}
+                                    </option>
+                                </select>
+                                <select (change)="onSelectSeason($event.target.value)" class="form-control"
+                                    [(ngModel)]="selectedSeasonId" #EventSeason
+                                    [disabled]="selectedSeasonId!='All Season'"
+                                    *ngIf="!param && selectedSeasonId !='All Season'">
+                                    <!-- <option [value]="''" [selected]="!eventData.season">N/A</option> -->
+                                    <option *ngFor="let season of seasonData; let i = index;" [value]="season._id"
+                                        [selected]="selectedSeasonId == season._id">
                                         {{season.startDate| date: 'dd MMM y'}} - {{ season.endDate| date: 'dd MMM y'}}
                                     </option>
                                 </select>

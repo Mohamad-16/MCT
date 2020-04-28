@@ -18,24 +18,34 @@
         </div>
         <div class="row mlr0 tab-container setTopBrdrRadius ">
             <md-tab-group (selectChange)="onChangeTab()" [(selectedIndex)]="selectedTabIndx">
+                <!-- 0 -->
                 <md-tab>
                     <ng-template md-tab-label class="my-font-size">
-                        Pending Requests
+                        Pending
                     </ng-template>
                 </md-tab>
+                <!-- 1 -->
                 <md-tab>
                     <ng-template md-tab-label class="my-font-size">
                         Active
                     </ng-template>
                 </md-tab>
+                <!-- 2 -->
                 <md-tab>
                     <ng-template md-tab-label class="my-font-size">
                         Inactive
                     </ng-template>
                 </md-tab>
+                <!-- 3 -->
                 <md-tab>
                     <ng-template md-tab-label class="my-font-size">
                         Rejected
+                    </ng-template>
+                </md-tab>
+                <!-- 4 -->
+                <md-tab>
+                    <ng-template md-tab-label class="my-font-size">
+                        Pre Approval Requests
                     </ng-template>
                 </md-tab>
                 <md-tab>
@@ -43,49 +53,51 @@
                         Cancel Membership Requests
                     </ng-template>
                 </md-tab>
+                <!-- 5 -->
                 <md-tab>
                     <ng-template md-tab-label class="my-font-size">
                         Casual Class Bookings
                     </ng-template>
                 </md-tab>
+                <!-- 6 -->
                 <md-tab>
                     <ng-template md-tab-label class="my-font-size">
                         Injury Report
                     </ng-template>
                 </md-tab>
+                <!-- 7 -->
                 <md-tab>
                     <ng-template md-tab-label class="my-font-size">
                         Absence Request
                     </ng-template>
                 </md-tab>
+                <!-- 8 -->
                 <md-tab>
                     <ng-template md-tab-label class="my-font-size">
                         Allergies / Conditions / Past Injuries
                     </ng-template>
                 </md-tab>
+                <!-- 9-->
                 <md-tab>
                     <ng-template md-tab-label class="my-font-size">
                         Dual Account Approval
                     </ng-template>
                 </md-tab>
-                <md-tab>
-                    <ng-template md-tab-label class="my-font-size">
-                        Pre Approval Requests
-                    </ng-template>
-                </md-tab>
+                <!-- 10 -->
+
             </md-tab-group>
 
             <div class=" col-md-12 search-container">
                 <form class="" novalidate>
                     <div class="row">
-                        <div class="col-xs-2 mt15" *ngIf="selectedTabIndx == 6">
+                        <div class="col-xs-2 mt15" *ngIf="selectedTabIndx == 7">
                             <div class="row mlr0">
                                 <button class="exportBtn plr15" [routerLink]="['/newInjuryReport', 'athelete']">+ New
                                     Injury
                                     Report</button>
                             </div>
                         </div>
-                        <div class="col-xs-3 mt15" *ngIf="selectedTabIndx == 8">
+                        <div class="col-xs-3 mt15" *ngIf="selectedTabIndx == 9">
                             <div class="row mlr0">
                                 <button class="exportBtn plr15" [routerLink]="['/newAllergyReport', 'athelete']">+
                                     Allergy / Condition / Past Injuries</button>
@@ -98,7 +110,7 @@
                                     placeholder="Search" />
                             </div>
                         </div>
-                        <div class="col-xs-8 mt15" *ngIf="selectedTabIndx == 7">
+                        <div class="col-xs-8 mt15" *ngIf="selectedTabIndx == 8">
                             <div class="row mlr0">
                                 <div class="col-xs-5 col-lg-5 col-md-5 plr0 text-center">
                                     <div class="form-group  datepicker-component">
@@ -129,7 +141,7 @@
 
                             </div>
                         </div>
-                        <!--<div class="col-xs-3 col-lg-3 col-md-4 mt15" *ngIf="selectedTabIndx == 6">-->
+                        <!--<div class="col-xs-3 col-lg-3 col-md-4 mt15" *ngIf="selectedTabIndx == 7">-->
                         <!--<div class="form-group datepicker-component">-->
                         <!--<span class="label-datepicker pr15 dis-inline">Filter</span>-->
                         <!--<select class="form-control-duplicate dis-inline" (change)="filter($event.target.value)">-->
@@ -142,7 +154,7 @@
                         <!--</div>-->
                         <!--</div>-->
                         <div class="col-xs-3 mt15 text-right export"
-                            *ngIf="selectedTabIndx != 5 && (selectedTabIndx == 1 || selectedTabIndx == 2)">
+                            *ngIf="selectedTabIndx != 6 && (selectedTabIndx == 1 || selectedTabIndx == 2)">
                             <exportBtn [selectedRecords]="selected" [menu]="'athlet'">
                                 <button type="button" mdTooltip="All Athlete Details" [mdTooltipPosition]="'below'"
                                     class="exportBtn">Export</button>
@@ -151,7 +163,7 @@
                             <!--<button class="exportBtn">Export</button>-->
                             <!--</exportBtn_injury>-->
                         </div>
-                        <div class="col-xs-2 col-xs-offset-4 mt15 text-right export" *ngIf="selectedTabIndx == 6">
+                        <div class="col-xs-2 col-xs-offset-4 mt15 text-right export" *ngIf="selectedTabIndx == 7">
                             <!-- <exportBtn_injury [selectedRecords]="selected">
                                 <button mdTooltip="Injury Reports" [mdTooltipPosition]="'below'"
                                     class="exportBtn">Export</button>
@@ -161,7 +173,7 @@
                                     class="exportBtn">Export</button>
                             </exportBtn>
                         </div>
-                        <div class="col-xs-4  col-xs-offset-2 mt15 text-right export" *ngIf="selectedTabIndx == 8">
+                        <div class="col-xs-4  col-xs-offset-2 mt15 text-right export" *ngIf="selectedTabIndx == 9">
                             <button mdTooltip="Allergy/Condition List" [mdTooltipPosition]="'below'"
                                 (click)='exportAllergyList()' class="exportBtn">Export</button>
                         </div>
@@ -183,7 +195,7 @@
                 (sort)="sortCallback($event)" [sortType]="'single'" [scrollbarH]="true">
                 <!-- [width]="list.width ? list.width : 100" -->
                 <ngx-datatable-column name="{{list.label}}" prop="{{list.prop}}" *ngFor="let list of columnList"
-                    [resizeable]="false" [sortable]="true &&(list.prop =='firstName')"
+                    [resizeable]="false" [sortable]="true &&(itemsPropToSort.includes(list.prop))"
                     [width]="list.width ? list.width : 150" [cellClass]="setDynamicClass(list.dynamicClass)"
                     [headerClass]="setDynamicClass(list.dynamicClass)">
                     <!-- Modified -->
@@ -204,11 +216,11 @@
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
                         *ngIf="list?.key == 'action'">
                         <!--[ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'"-->
-                        <div *ngIf="selectedTabIndx == 7">
+                        <div *ngIf="selectedTabIndx == 8">
                             <!--class="link-click-view"-->
                             <button (click)="viewMore(row)" class="view_more_btn">View Request</button>
                         </div>
-                        <div *ngIf="selectedTabIndx == 5">
+                        <div *ngIf="selectedTabIndx == 6">
                             <!--class="link-click-view"-->
                             <button *ngIf="row.isApproved || row.isRejected" (click)="viewBookingDetail(row)"
                                 class="view_more_btn">View Detail</button>
@@ -219,7 +231,7 @@
 
 
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                        *ngIf="list?.key == 'status'&&  selectedTabIndx != 7 && selectedTabIndx != 10">
+                        *ngIf="list?.key == 'status'&&  selectedTabIndx != 8 && selectedTabIndx != 4">
                         <!--[ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'"-->
                         <div class="activInactivStatus" [mdTooltipPosition]="'above'"
                             [mdTooltip]="row?.isRegisterd? (row?.isDeleted? 'Deleted' : 'Approved'): (row?.isRejected? 'Rejected': 'Pending')">
@@ -229,7 +241,7 @@
                     </ng-template>
 
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                        *ngIf="list?.key == 'status' && selectedTabIndx == 10">
+                        *ngIf="list?.key == 'status' && selectedTabIndx == 4">
                         <!--[ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'"-->
                         <div class="activInactivStatus" [mdTooltipPosition]="'above'"
                             [mdTooltip]="row?.isApproved? (row?.isDeleted? 'Deleted' : 'Approved'): (row?.isRejected? 'Rejected': 'Pending')">
@@ -240,7 +252,7 @@
 
 
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                        *ngIf="list?.key == 'status'&&  selectedTabIndx == 7">
+                        *ngIf="list?.key == 'status'&&  selectedTabIndx == 8">
                         <span *ngIf="row[list.key] == 'approved'" class="approved">{{row[list.key]}}</span>
                         <span *ngIf="row[list.key] == 'rejected'" class="rejected">{{row[list.key]}}</span>
                         <span *ngIf="row[list.key] == 'pending'" class="pending">{{row[list.key]}}</span>
@@ -268,7 +280,7 @@
                     <!--</ng-template> -->
 
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                        *ngIf="list.key != 'activeInactive' &&  list.key != 'status' && selectedTabIndx ==7">
+                        *ngIf="list.key != 'activeInactive' &&  list.key != 'status' && selectedTabIndx ==8">
                         <div>
                             <span
                                 *ngIf="list.key != 'name' && list.key != 'location' && list.key !='from' && list.key!='to' && list.key!='createdAt'">{{row[list.key]}}</span>
@@ -281,7 +293,7 @@
                         </div>
                     </ng-template>
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                        *ngIf="list.key != 'activeInactive' &&  list.key != 'status' && selectedTabIndx ==8">
+                        *ngIf="list.key != 'activeInactive' &&  list.key != 'status' && selectedTabIndx ==9">
                         <div>
                             <span *ngIf="list.key != 'name' && list.key != 'location'">{{row[list.key]}}</span>
                             <span *ngIf="list.key == 'name' && list.key != 'location'" class="link-click"
@@ -290,7 +302,7 @@
                         </div>
                     </ng-template>
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                        *ngIf="list.key != 'activeInactive' &&  list.key != 'status' && selectedTabIndx ==6">
+                        *ngIf="list.key != 'activeInactive' &&  list.key != 'status' && selectedTabIndx ==7">
                         <div>
                             <span
                                 *ngIf="list.key != 'name' && list.key != 'location' && list.key != 'date' && list.key != 'dob' && list.key != 'age' && list.key!='submittedBy'">{{row[list.key]}}</span>
@@ -305,7 +317,7 @@
                     </ng-template>
 
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                        *ngIf="list.key != 'activeInactive' &&  list.key != 'status' && list.key != 'activeOn' && selectedTabIndx !=7 && selectedTabIndx!=8 && selectedTabIndx!=6 && selectedTabIndx != 0 && selectedTabIndx != 10">
+                        *ngIf="list.key != 'activeInactive' &&  list.key != 'status' && list.key != 'activeOn' && selectedTabIndx !=8 && selectedTabIndx!=9 && selectedTabIndx!=7 && selectedTabIndx != 0 && selectedTabIndx != 4">
                         <div>
                             <span
                                 *ngIf="list.key != 'name' && list.key != 'prefLocationId' && list.key != 'aascfWaiver'  && list.key != 'aascfMembership' && list.key != 'invoiced' && list.key != 'paymentSetUp'">{{row[list.key]}}</span>
@@ -331,7 +343,7 @@
                         </div>
                     </ng-template>
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                        *ngIf="list.key != 'activeInactive' &&  list.key != 'status' &&  list.key != 'activeOn' && (selectedTabIndx == 0 || selectedTabIndx == 10)">
+                        *ngIf="list.key != 'activeInactive' &&  list.key != 'status' &&  list.key != 'activeOn' && (selectedTabIndx == 0 || selectedTabIndx == 4)">
                         <div>
                             <span
                                 *ngIf="list.key != 'name' && list.key != 'prefLocationId' && list.key != 'aascfWaiver' && list.key != 'aascfMembership' && list.key != 'invoiced' && list.key != 'paymentSetUp'">{{row[list.key]}}</span>

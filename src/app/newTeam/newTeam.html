@@ -58,7 +58,7 @@
                                 <select class="form-control" [(ngModel)]="teamdata.typeId">
                                     <option [value]="''" [selected]="!teamdata.typeId">N/A</option>
                                     <option *ngFor="let type of types; let i = index;" [value]="type.id"
-                                        [selected]="teamdata.typeId === type.id">{{type.name}}
+                                        [selected]="teamdata.typeId === selectedSeasonId">{{type.name}}
                                     </option>
                                 </select>
                             </div>
@@ -66,10 +66,19 @@
                         <div class="col-md-4 ">
                             <div class="form-group">
                                 <label>Season Dates</label>
-                                <select class="form-control" [(ngModel)]="teamdata.season" [disabled]="param.teamlId">
+                                <select class="form-control" [(ngModel)]="teamdata.season" [disabled]="param.teamlId"
+                                    *ngIf="param.teamlId || selectedSeasonId =='All Season'">
                                     <!-- <option [value]="''" [selected]="!teamdata.season">N/A</option> -->
                                     <option *ngFor="let season of seasonData; let i = index;" [value]="season._id"
                                         [selected]="teamdata.season === season._id">
+                                        {{season.startDate| date: 'dd MMM y'}} - {{ season.endDate| date: 'dd MMM y'}}
+                                    </option>
+                                </select>
+                                <select class="form-control" [(ngModel)]="selectedSeasonId" [disabled]="!param.teamlId"
+                                    *ngIf="!param.teamlId && selectedSeasonId !='All Season'">
+                                    <!-- <option [value]="''" [selected]="!teamdata.season">N/A</option> -->
+                                    <option *ngFor="let season of seasonData; let i = index;" [value]="season._id"
+                                        [selected]="selectedSeasonId === season._id">
                                         {{season.startDate| date: 'dd MMM y'}} - {{ season.endDate| date: 'dd MMM y'}}
                                     </option>
                                 </select>

@@ -79,10 +79,14 @@ export class NewTeamComponent {
     endedSeason: boolean = false;
     flag: boolean = false;
     flag1: boolean;
+    selectedSeasonId: string;
     constructor(private CalenderService: CalenderService, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private TeamService: TeamService, public toastr: ToastsManager, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private location: Location) {
 
     }
     ngOnInit() {
+        this.selectedSeasonId = localStorage.getItem('selectedSeasonId')
+        console.log("this.selectedSeasonId", this.selectedSeasonId);
+
         this.errorMap = new MapService();
         $('.mat-list-item').removeClass('open');  // remoce active class
         $('.Teams_state').addClass('open');

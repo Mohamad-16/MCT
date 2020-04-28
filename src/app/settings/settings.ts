@@ -2374,9 +2374,9 @@ export class SettingComponent {
         else if (this.selectedTabIndx == 8) {
             if (!this.seasonData['startDate'] || this.seasonData['startDate'] == '') {
                 this.errorMap.put("seasonStartDate", MESSAGES.msg["seasonStartDate"]);
-            } else if (!moment(this.seasonData['startDate']).isSameOrAfter(moment().startOf('day'))) {
-                this.errorMap.put("seasonStartDateMin", MESSAGES.msg["seasonStartDateMin"]);
-            }
+            } //else if (!moment(this.seasonData['startDate']).isSameOrAfter(moment().startOf('day'))) {
+            //     this.errorMap.put("seasonStartDateMin", MESSAGES.msg["seasonStartDateMin"]);
+            // }
 
             if (!this.seasonData['endDate'] || this.seasonData['endDate'] == '') {
                 this.errorMap.put("seasonEndDate", MESSAGES.msg["seasonEndDate"]);
@@ -2562,7 +2562,7 @@ export class SettingComponent {
 
     onActivate(event) {
         console.log('Activate Event', event, event.page);
-        if (this.selectedTabIndx == 0 || this.selectedTabIndx == 1) {
+        if (0) {
             this.rowsNumber = event.page * 10 >= this.totalCount ? this.totalCount : event.page * 10;
         } else {
             if (event.page) {
@@ -2586,6 +2586,8 @@ export class SettingComponent {
     }
 
     onChange(event: any): void {
+        console.log("event", event);
+
         this.showLoader = true;
         this.rows.length = 0;
 
