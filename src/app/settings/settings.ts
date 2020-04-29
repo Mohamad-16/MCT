@@ -232,7 +232,7 @@ export class SettingComponent {
         this.filterQuery = {
             "pagination": {
                 "page": 0,
-                "limit": 0,
+                "limit": 100,
                 "index": 0
             },
             "filters": {
@@ -2374,9 +2374,9 @@ export class SettingComponent {
         else if (this.selectedTabIndx == 8) {
             if (!this.seasonData['startDate'] || this.seasonData['startDate'] == '') {
                 this.errorMap.put("seasonStartDate", MESSAGES.msg["seasonStartDate"]);
-            } else if (!moment(this.seasonData['startDate']).isSameOrAfter(moment().startOf('day'))) {
-                this.errorMap.put("seasonStartDateMin", MESSAGES.msg["seasonStartDateMin"]);
-            }
+            } //else if (!moment(this.seasonData['startDate']).isSameOrAfter(moment().startOf('day'))) {
+            //     this.errorMap.put("seasonStartDateMin", MESSAGES.msg["seasonStartDateMin"]);
+            // }
 
             if (!this.seasonData['endDate'] || this.seasonData['endDate'] == '') {
                 this.errorMap.put("seasonEndDate", MESSAGES.msg["seasonEndDate"]);
@@ -2586,18 +2586,20 @@ export class SettingComponent {
     }
 
     onChange(event: any): void {
-        this.showLoader = true;
-        this.rows.length = 0;
+        // console.log("event", event);
 
-        let offsetValue = event.offset
-        offsetValue = offsetValue + 1
+        // this.showLoader = true;
+        // this.rows.length = 0;
 
-        this.filterQuery.pagination.index = (offsetValue - 1) * this.filterQuery.pagination.limit;
-        this.filterQuery.pagination.page = event.offset;
-        this.currentPage = event.offset;
-        console.log('this.filterQuery', this.filterQuery);
-        this.curIndex = this.selectedTabIndx;
-        this.onChangeTab();
+        // let offsetValue = event.offset
+        // offsetValue = offsetValue + 1
+
+        // this.filterQuery.pagination.index = (offsetValue - 1) * this.filterQuery.pagination.limit;
+        // this.filterQuery.pagination.page = event.offset;
+        // this.currentPage = event.offset;
+        // console.log('this.filterQuery', this.filterQuery);
+        // this.curIndex = this.selectedTabIndx;
+        // this.onChangeTab();
     }
 
     trysetActive(e, ids) {

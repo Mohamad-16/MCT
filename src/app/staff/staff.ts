@@ -942,6 +942,10 @@ export class StaffComponent {
                         {
                             "key": "miscellaneous.isReactivated",
                             "value": false
+                        },
+                        {
+                            "key": "user.scopes",
+                            "value": "COACH"
                         }
 
                     ],

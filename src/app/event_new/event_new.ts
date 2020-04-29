@@ -153,6 +153,7 @@ export class Event_newComponent {
         maxYear: 9999,
         //disableDateRanges: [{ end: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, begin: { year: 1970, month: 1, day: 1 } }],
     };
+    selectedSeasonId: any;
 
     constructor(
         public toastr: ToastsManager,
@@ -404,10 +405,10 @@ export class Event_newComponent {
                 () => {
                     console.log('Position is not available');
                 },
-                {
-                    enableHighAccuracy: true,
-                    timeout: 10000
-                };
+            {
+                enableHighAccuracy: true,
+                timeout: 10000
+            };
         });
     }
 
@@ -467,6 +468,7 @@ export class Event_newComponent {
     }
 
     ngOnInit() {
+        this.selectedSeasonId = localStorage.getItem('selectedSeasonId')
         setTimeout(() => {
             $('.mat-list-item').removeClass('open');  // remoce active class
             $('.Calendar_state').addClass('open');// add open class
@@ -1346,7 +1348,8 @@ export class Event_newComponent {
                 "isACasualOnly": this.eventData.isACasualOnly,
                 "isCasual": this.eventData.isCasual,
                 "isOnlyCasualClass": this.eventData.isACasualOnly,
-                "season": this.eventData.season
+                // Harinetha Changed as chantelle said "season": this.eventData.season
+                "season": this.selectedSeasonId
 
             };
             if (this.selectedCapacityis) {
@@ -1849,7 +1852,8 @@ export class Event_newComponent {
         this.subTypesValue = object['subCategories'];
     }
     onSelectSeason(seasonId): void {
-        let selectedSeason = this.seasonData.find(data => data._id == seasonId);
+        //Harinetha Changed as chantelle said: let selectedSeason = this.seasonData.find(data => data._id == selectedSeason);
+        let selectedSeason = this.seasonData.find(data => data._id == this.selectedSeasonId);
         // console.log("selectedSeason>>>>>>>>",selectedSeason)
         console.log("selectedSeason.startDate", selectedSeason.startDate)
 
@@ -2026,8 +2030,9 @@ export class Event_newComponent {
 
     //Event dates should be selected between season dates
     validateEventDatesWithSeason(changeDates = false) {
-        let valid = true
-        let selectedSeason = this.seasonData.find(data => data._id == this.eventData.season);
+        let valid = true;
+        let selectedSeason = this.seasonData.find(data => data._id == this.selectedSeasonId);
+        // Harinetha Changed as chantelle said  let selectedSeason = this.seasonData.find(data => data._id == this.eventData.season);
         if (selectedSeason && Array.isArray(this.eventData.dateInfo.dates) && this.eventData.dateInfo.dates.length > 0) {
             let count = 0
             for (const date of this.eventData.dateInfo.dates) {

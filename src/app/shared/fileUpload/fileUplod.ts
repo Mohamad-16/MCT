@@ -75,6 +75,10 @@ export class fileUpload1 implements OnInit {
                     //     extraClasses: ['blue-snackbar']
                     // });
                 }
+                // else if (fileType.slice(0, 5) == "audio" && fileSize > this.fileSizes[1]) {
+                //     this.ErrorshowService.showRespMesg({ statusCode: 400, statusMessage: MESSAGES.msg["ERR28"] })
+
+                // }
                 else {
                     this.emitfun.emit(event);
                 }
