@@ -232,7 +232,7 @@ export class SettingComponent {
         this.filterQuery = {
             "pagination": {
                 "page": 0,
-                "limit": 0,
+                "limit": 100,
                 "index": 0
             },
             "filters": {
@@ -2562,7 +2562,7 @@ export class SettingComponent {
 
     onActivate(event) {
         console.log('Activate Event', event, event.page);
-        if (0) {
+        if (this.selectedTabIndx == 0 || this.selectedTabIndx == 1) {
             this.rowsNumber = event.page * 10 >= this.totalCount ? this.totalCount : event.page * 10;
         } else {
             if (event.page) {
@@ -2586,20 +2586,20 @@ export class SettingComponent {
     }
 
     onChange(event: any): void {
-        console.log("event", event);
+        // console.log("event", event);
 
-        this.showLoader = true;
-        this.rows.length = 0;
+        // this.showLoader = true;
+        // this.rows.length = 0;
 
-        let offsetValue = event.offset
-        offsetValue = offsetValue + 1
+        // let offsetValue = event.offset
+        // offsetValue = offsetValue + 1
 
-        this.filterQuery.pagination.index = (offsetValue - 1) * this.filterQuery.pagination.limit;
-        this.filterQuery.pagination.page = event.offset;
-        this.currentPage = event.offset;
-        console.log('this.filterQuery', this.filterQuery);
-        this.curIndex = this.selectedTabIndx;
-        this.onChangeTab();
+        // this.filterQuery.pagination.index = (offsetValue - 1) * this.filterQuery.pagination.limit;
+        // this.filterQuery.pagination.page = event.offset;
+        // this.currentPage = event.offset;
+        // console.log('this.filterQuery', this.filterQuery);
+        // this.curIndex = this.selectedTabIndx;
+        // this.onChangeTab();
     }
 
     trysetActive(e, ids) {

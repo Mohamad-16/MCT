@@ -78,40 +78,40 @@ export class CalenderView {
             this.calenderFilterView = this.param;
             if (this.param == 'live') {
                 reqObj =
-                    {
-                        "filters": {
-                            "type": "VALUE",
-                            "valueFilters": [
-                                {
-                                    "key": "publishFlag",
-                                    "value": true
-                                }
-                                // ,
-                                // {
-                                //     "key": "isActive",
-                                //     "value": true
-                                // }
-                            ]
-                        }
-                    };
+                {
+                    "filters": {
+                        "type": "VALUE",
+                        "valueFilters": [
+                            {
+                                "key": "publishFlag",
+                                "value": true
+                            }
+                            // ,
+                            // {
+                            //     "key": "isActive",
+                            //     "value": true
+                            // }
+                        ]
+                    }
+                };
             } else {
                 reqObj =
-                    {
-                        "filters": {
-                            "type": "VALUE",
-                            "valueFilters": [
-                                {
-                                    "key": "publishFlag",
-                                    "value": false
-                                }
-                                // ,
-                                // {
-                                //     "key": "isActive",
-                                //     "value": true
-                                // }
-                            ]
-                        }
-                    };
+                {
+                    "filters": {
+                        "type": "VALUE",
+                        "valueFilters": [
+                            {
+                                "key": "publishFlag",
+                                "value": false
+                            }
+                            // ,
+                            // {
+                            //     "key": "isActive",
+                            //     "value": true
+                            // }
+                        ]
+                    }
+                };
             }
             if (localStorage.getItem('changeFilter')) {
                 let filter = localStorage.getItem('changeFilter')
@@ -369,7 +369,7 @@ export class CalenderView {
         console.log("Default date" + defaultDate)
         this.calendarOptions = {
             fixedWeekCount: false,
-            defaultDate: defaultDate,
+            // defaultDate: defaultDate,
             editable: false,
             header: true,
             events: this.calenderEvents,

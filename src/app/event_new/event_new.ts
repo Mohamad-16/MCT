@@ -1348,7 +1348,8 @@ export class Event_newComponent {
                 "isACasualOnly": this.eventData.isACasualOnly,
                 "isCasual": this.eventData.isCasual,
                 "isOnlyCasualClass": this.eventData.isACasualOnly,
-                "season": this.eventData.season
+                // Harinetha Changed as chantelle said "season": this.eventData.season
+                "season": this.selectedSeasonId
 
             };
             if (this.selectedCapacityis) {
@@ -1851,7 +1852,8 @@ export class Event_newComponent {
         this.subTypesValue = object['subCategories'];
     }
     onSelectSeason(seasonId): void {
-        let selectedSeason = this.seasonData.find(data => data._id == seasonId);
+        //Harinetha Changed as chantelle said: let selectedSeason = this.seasonData.find(data => data._id == selectedSeason);
+        let selectedSeason = this.seasonData.find(data => data._id == this.selectedSeasonId);
         // console.log("selectedSeason>>>>>>>>",selectedSeason)
         console.log("selectedSeason.startDate", selectedSeason.startDate)
 
@@ -2028,8 +2030,9 @@ export class Event_newComponent {
 
     //Event dates should be selected between season dates
     validateEventDatesWithSeason(changeDates = false) {
-        let valid = true
-        let selectedSeason = this.seasonData.find(data => data._id == this.eventData.season);
+        let valid = true;
+        let selectedSeason = this.seasonData.find(data => data._id == this.selectedSeasonId);
+        // Harinetha Changed as chantelle said  let selectedSeason = this.seasonData.find(data => data._id == this.eventData.season);
         if (selectedSeason && Array.isArray(this.eventData.dateInfo.dates) && this.eventData.dateInfo.dates.length > 0) {
             let count = 0
             for (const date of this.eventData.dateInfo.dates) {
