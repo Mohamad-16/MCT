@@ -369,7 +369,7 @@ export class CalenderView {
         console.log("Default date" + defaultDate)
         this.calendarOptions = {
             fixedWeekCount: false,
-            // defaultDate: defaultDate,
+            defaultDate: defaultDate,
             editable: false,
             header: true,
             events: this.calenderEvents,
