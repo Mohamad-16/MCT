@@ -17,6 +17,8 @@
                             [disabled]="type == 'coach' || myindex != 'new'">
                             <option value="PARENT">Parent</option>
                             <option value="EMERGENCY">Emergency</option>
+                            <option *ngIf="myindex != 'new'" value="EMERGENCY,PARENT">Parent and Emergency</option>
+                            <option *ngIf="myindex != 'new'" value="PARENT,EMERGENCY">Parent and Emergency</option>
                         </select>
                         <span class="text-danger"
                             *ngIf="errorMap.get('contactType')!=null">{{errorMap.get('contactType')}}</span>

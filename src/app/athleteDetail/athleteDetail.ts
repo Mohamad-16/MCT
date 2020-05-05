@@ -146,7 +146,8 @@ export class AthleteDetailComponent {
     historyData: any;
     tableOffset: number;
     isInactive: boolean = false;
-
+    newArray: any = [];
+    contactsArray: any;
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, public loginService: loginService, private CalenderService: CalenderService, public FileServices: FileServices, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private AthleteService: AthleteService) {
         //window.scrollTo(0,0);
         this.route.params.subscribe(params => { this.param = params.id; this.paramStatus = params.status });
@@ -754,6 +755,8 @@ export class AthleteDetailComponent {
             "postalCode": athleteDetail.postalCode,
             "prefLocationId": athleteDetail.prefLocationId,
             "contacts": athleteDetail.parentsContact ? athleteDetail.parentsContact.concat(athleteDetail.emergencyContact) : '',
+            "parentsContact": athleteDetail.parentsContact,
+            "parents": athleteDetail.parents,
             "prefTeams": athleteDetail.prefTeamIds,
             "prefTeamsCopy": athleteDetail.prefTeamIds,
             "prefClasses": athleteDetail.prefClassIds,
@@ -780,6 +783,34 @@ export class AthleteDetailComponent {
             "USASFExpDate": athleteDetail.USASFExpDate,
             "isChild": athleteDetail.isChild
         };
+
+        var newObj = this.athleteDetail.contacts.reduce((acc, item) => {
+
+            if (!acc[item.email]) {
+                acc[item.email] = {
+                    _id: [],
+                    name: item.name,
+                    email: item.email,
+                    phone: item.phone,
+                    typeOfContact: [],
+                    isPrimary: item.isPrimary
+
+                };
+            }
+
+
+            acc[item.email]._id.push(item._id);
+            acc[item.email].typeOfContact.push(item.typeOfContact);
+            console.log(acc[item.Email]);
+            return acc;
+        }, {});
+        this.athleteDetail.contacts = []
+        for (const key in newObj) {
+            this.athleteDetail.contacts.push(newObj[key]);
+        }
+        //this.athleteDetail.contacts[0].typeOfContact.push('HH')
+        console.log("------------------------------------> ", this.athleteDetail.contacts);
+
         console.log("---+--+--", this.athleteDetail.isRejected);
         this.atheleteSeason = athleteDetail.currentSeason;
         console.log("athleteDetail.season", athleteDetail.currentSeason);
@@ -2018,35 +2049,49 @@ export class AthleteDetailComponent {
         })
     }
 
-    updateContact(res) {
+    async updateContact(res) {
+        var promises = []
         if (res.uIndx == 'new') {
             this.addContact(res)
         }
         else {
-            this.editContact(res)
+            promises.push(this.editContact(res))
+
         }
+        await Promise.all(promises);
+
+        this.ErrorshowService.showRespMesg({ statusMessage: "Please allow a few seconds for this to update" });
+
     }
 
     editContact(contact) {
-        var req = {
-            "userId": this.athleteDetail._id,
-            "contactId": contact._id,
-            "name": contact.name,
-            "email": contact.email,
-            "phone": contact.phone,
-            "isPrimary": contact.isPrimary,
-            "typeOfContact": contact.typeOfContact
-        }
-        this.logAmplitudeEvent('ADMIN_ATHLET_CONTACT_EDIT');
-        this.AthleteService.editContact(req).subscribe(
-            data => {
-                setTimeout(() => {
-                    this.getAthletData(this.param.athleteId, false)
-                }, 1000)
-            }, err => {
-                this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+        console.log("contact", contact)
+
+        for (var i = 0; i < contact._id.length; i++) {
+
+            var req = {
+                "userId": this.athleteDetail._id,
+                "contactId": contact._id[i],
+                "name": contact.name,
+                "email": contact.email,
+                "phone": contact.phone,
+                "isPrimary": contact.isPrimary,
+                "typeOfContact": contact.typeOfContact[i]
             }
-        )
+            console.log(req)
+            this.logAmplitudeEvent('ADMIN_ATHLET_CONTACT_EDIT');
+            this.AthleteService.editContact(req).subscribe(
+                data => {
+                    setTimeout(() => {
+                        this.getAthletData(this.param.athleteId, false)
+                    }, 1000)
+                }, err => {
+                    this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+                }
+            )
+
+        }
+
     }
 
     addContact(contact) {
@@ -2736,7 +2781,7 @@ export class AthleteDetailComponent {
                 console.log('Error Getting history', err);
             });
     }
-    getInActiveAthletData(id, showLoader = true) {
+    async getInActiveAthletData(id, showLoader = true) {
         if (showLoader) {
             this.listLoader = true;
         }
@@ -2759,7 +2804,7 @@ export class AthleteDetailComponent {
             "key": "_id",
             "value": id
         });
-        this.SettingService.getHistoryList(reqObj).subscribe(res => {
+        await this.SettingService.getHistoryList(reqObj).subscribe(res => {
             if (res && res.result && res.result.data && res.result.data[0]) {
                 this.listLoader = false
                 console.log("response == >", res.result.data[0]);
@@ -2775,7 +2820,7 @@ export class AthleteDetailComponent {
 
     }
     getInActiveAtheleteDetail(athleteDetail) {
-        console.log("athleteDetail=>", athleteDetail);
+        console.log("athleteDetail===>", athleteDetail);
 
         this.athleteDetail = {
             "createdAt": athleteDetail.user[0].activatedDate,
@@ -2801,6 +2846,8 @@ export class AthleteDetailComponent {
             //    
             "prefLocationId": athleteDetail.user[0].prefLocationId,
             "contacts": athleteDetail.user[0].parentsContact ? athleteDetail.user[0].parentsContact.concat(athleteDetail.user[0].emergencyContact) : '',
+            "parentsContact": athleteDetail.user[0].parentsContact,
+            "parents": athleteDetail.user[0].parents,
             "prefTeams": athleteDetail.user[0].prefTeamIds,
             "prefTeamsCopy": athleteDetail.user[0].prefTeamIds,
             "prefClasses": athleteDetail.user[0].prefClassIds,
@@ -2826,6 +2873,30 @@ export class AthleteDetailComponent {
             "USASFno": athleteDetail.user[0].USASFno,
             "USASFExpDate": athleteDetail.user[0].USASFExpDate,
         };
+        var newObj = this.athleteDetail.contacts.reduce((acc, item) => {
+
+            if (!acc[item.email]) {
+                acc[item.email] = {
+                    _id: [],
+                    name: item.name,
+                    email: item.email,
+                    phone: item.phone,
+                    typeOfContact: [],
+                    isPrimary: item.isPrimary
+
+                };
+            }
+            acc[item.email]._id.push(item._id);
+            acc[item.email].typeOfContact.push(item.typeOfContact);
+            console.log(acc[item.Email]);
+            return acc;
+        }, {});
+        this.athleteDetail.contacts = []
+        for (const key in newObj) {
+            this.athleteDetail.contacts.push(newObj[key]);
+        }
+
+        console.log(this.athleteDetail.contacts);
         console.log("---+--+--", this.athleteDetail.isRejected);
         this.atheleteSeason = athleteDetail.currentSeason;
         console.log("athleteDetail.season", athleteDetail.currentSeason);
@@ -2937,6 +3008,18 @@ export class AthleteDetailComponent {
     }
     page(event) {
         console.log("event = >", event);
+
+    }
+    checkParent(Contactsobj) {
+        console.log("Contactsobj", Contactsobj)
+        if (Contactsobj.typeOfContact.includes("PARENT") && this.paramStatus != 'inactive') {
+            console.log("true", Contactsobj)
+            const result = this.athleteDetail.parents.filter((obj) => (obj.email == Contactsobj.email))
+            return result.length > 0 ? true : false
+        }
+        else {
+            return false;
+        }
 
     }
 }
