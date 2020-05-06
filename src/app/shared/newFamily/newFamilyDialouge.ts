@@ -82,7 +82,7 @@ export class NewFamilyModelDialoueComponet {
     }
 
     ngOnInit() {
-        console.log('datata type', this.data.typeOfContact);
+        //console.log('datata type', this.data);
         this.errorMap = new MapService();
         if (this.type == 'coach') {
             this.data.typeOfContact = 'EMERGENCY';

@@ -2118,46 +2118,103 @@ export class AthleteDetailComponent {
     }
 
     deleteContact(contact) {
+        console.log(contact);
 
-        let canDelete = false
+        if (contact.typeOfContact.length == 1) {
+            let canDelete = false
 
-        if ((contact.typeOfContact === "PARENT" && this.getParentContactCount() > 1) || (contact.typeOfContact === "EMERGENCY" && this.getEmergencyContactCount() > 1)) {
-            canDelete = true
-        }
+            if ((contact.typeOfContact[0] == "PARENT" && this.getParentContactCount() > 1) || (contact.typeOfContact[0] == "EMERGENCY" && this.getEmergencyContactCount() > 1)) {
+                this.checkParent(contact)
+                console.log("1", this.checkParent(contact));
 
-        if (!canDelete) {
-            this.ErrorshowService.showInformation("Error", `Cannot delete contact, The user must contain atleast 1 ${contact.typeOfContact.toLowerCase()} contact`)
+                if (this.checkParent(contact)) {
+
+                    this.ErrorshowService.showInformation("Error", "Cannot delete parent contact")
+                }
+                else {
+                    canDelete = true;
+                }
+            }
+            else {
+                this.ErrorshowService.showInformation("Error", "The user must contain atleast 1 parent contact and one emergency contact")
+            }
+
+            if (!canDelete && !this.checkParent(contact)) {
+                this.ErrorshowService.showInformation("Error", `Cannot delete contact, The user must contain atleast 1 ${contact.typeOfContact[0].toLowerCase()} contact`)
+            }
+            else if (canDelete) {
+
+                var req = {
+                    "userId": this.athleteDetail._id,
+                    "contactId": contact._id[0]
+                }
+                console.log("Delete Called")
+
+                this.logAmplitudeEvent('ADMIN_ATHLET_CONTACT_DELETE');
+                this.AthleteService.deleteContact(req).subscribe(
+                    data => {
+                        setTimeout(() => {
+                            this.getAthletData(this.param.athleteId, false)
+                        }, 1000)
+                    }, err => {
+                        this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+                    }
+                )
+            }
         }
         else {
+            let canDelete = false
+            console.log("1");
+            if ((contact.typeOfContact.includes('PARENT') && this.getParentContactCount() > 1) && (contact.typeOfContact[1].includes('EMERGENCY') && this.getEmergencyContactCount() > 1)) {
 
-            var req = {
-                "userId": this.athleteDetail._id,
-                "contactId": contact._id
-            }
-            console.log("Delete Called")
-
-            this.logAmplitudeEvent('ADMIN_ATHLET_CONTACT_DELETE');
-            this.AthleteService.deleteContact(req).subscribe(
-                data => {
-                    setTimeout(() => {
-                        this.getAthletData(this.param.athleteId, false)
-                    }, 1000)
-                }, err => {
-                    this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+                if (this.checkParent(contact)) {
+                    this.ErrorshowService.showInformation("Error", "Cannot delete parent contact")
                 }
-            )
+                else {
+                    canDelete = true;
+                }
+
+            }
+            else {
+                this.ErrorshowService.showInformation("Error", "The user must contain atleast 1 parent contact and one emergency contact")
+            }
+
+            if (!canDelete && !this.checkParent(contact)) {
+                this.ErrorshowService.showInformation("Error", `Cannot delete contact, The user must contain atleast 1 ${contact.typeOfContact[0].toLowerCase()} contact`)
+            }
+            else if (canDelete) {
+                for (let i = 0; i < contact._id.length; i++) {
+                    var req = {
+                        "userId": this.athleteDetail._id,
+                        "contactId": contact._id[i]
+                    }
+                    console.log("Delete Called")
+
+                    this.logAmplitudeEvent('ADMIN_ATHLET_CONTACT_DELETE');
+                    this.AthleteService.deleteContact(req).subscribe(
+                        data => {
+                            setTimeout(() => {
+                                this.getAthletData(this.param.athleteId, false)
+                            }, 1000)
+                        }, err => {
+                            this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+                        }
+                    )
+                }
+
+            }
         }
     }
 
     getParentContactCount() {
         return this.athleteDetail.contacts.filter((contact) => {
-            return contact.typeOfContact === "PARENT"
+            return contact.typeOfContact.includes('PARENT')
         }).length
     }
 
     getEmergencyContactCount() {
         return this.athleteDetail.contacts.filter((contact) => {
-            return contact.typeOfContact === "EMERGENCY"
+            return contact.typeOfContact.includes('EMERGENCY')
         }).length
     }
 
@@ -3011,9 +3068,8 @@ export class AthleteDetailComponent {
 
     }
     checkParent(Contactsobj) {
-        console.log("Contactsobj", Contactsobj)
-        if (Contactsobj.typeOfContact.includes("PARENT") && this.paramStatus != 'inactive') {
-            console.log("true", Contactsobj)
+
+        if (Contactsobj.typeOfContact[0] == "PARENT" && this.paramStatus != 'inactive') {
             const result = this.athleteDetail.parents.filter((obj) => (obj.email == Contactsobj.email))
             return result.length > 0 ? true : false
         }
