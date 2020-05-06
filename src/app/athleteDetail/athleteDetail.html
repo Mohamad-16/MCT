@@ -537,16 +537,16 @@
 
 
                             <span
-                                *ngIf="!param.requestId &&clist.typeOfContact[0] == 'PARENT' && getParentContactCount() > 0"
+                                *ngIf="!param.requestId &&clist.typeOfContact[0] == 'PARENT' && getParentContactCount() > 0 && !checkParent(clist)"
                                 (click)="deleteContact(clist)" class="pos-absolute deleteIcon cursorPt miconcloseX"
                                 style='z-index: 2'></span>
                             <span
-                                *ngIf="!param.requestId  &&  clist.typeOfContact[0] == 'EMERGENCY' && getEmergencyContactCount() > 0 "
+                                *ngIf="!param.requestId  &&  clist.typeOfContact[0] == 'EMERGENCY' && getEmergencyContactCount() > 0 && !checkParent(clist) "
                                 (click)="deleteContact(clist)" class="pos-absolute deleteIcon cursorPt miconcloseX"
                                 style='z-index: 2'></span>
 
                             <confirmBack
-                                *ngIf="!param.requestId && clist.typeOfContact == 'PARENT' && getParentContactCount() > 1"
+                                *ngIf="!param.requestId && clist.typeOfContact == 'PARENT' && getParentContactCount() > 1 && !checkParent(clist)"
                                 (emitFun)="deleteContact(clist)" [valueShowData]="9">
                                 <span class="pos-absolute deleteIcon cursorPt miconcloseX" style='z-index: 2'></span>
                             </confirmBack>

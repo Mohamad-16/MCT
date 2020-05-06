@@ -2056,12 +2056,10 @@ export class AthleteDetailComponent {
         }
         else {
             promises.push(this.editContact(res))
+            await Promise.all(promises);
+            // this.ErrorshowService.showRespMesg({ statusMessage: "Please allow a few seconds for this to update" });
 
         }
-        await Promise.all(promises);
-
-        this.ErrorshowService.showRespMesg({ statusMessage: "Please allow a few seconds for this to update" });
-
     }
 
     editContact(contact) {
@@ -2124,22 +2122,11 @@ export class AthleteDetailComponent {
             let canDelete = false
 
             if ((contact.typeOfContact[0] == "PARENT" && this.getParentContactCount() > 1) || (contact.typeOfContact[0] == "EMERGENCY" && this.getEmergencyContactCount() > 1)) {
-                this.checkParent(contact)
-                console.log("1", this.checkParent(contact));
-
-                if (this.checkParent(contact)) {
-
-                    this.ErrorshowService.showInformation("Error", "Cannot delete parent contact")
-                }
-                else {
-                    canDelete = true;
-                }
-            }
-            else {
-                this.ErrorshowService.showInformation("Error", "The user must contain atleast 1 parent contact and one emergency contact")
+                canDelete = true;
             }
 
-            if (!canDelete && !this.checkParent(contact)) {
+
+            if (!canDelete) {
                 this.ErrorshowService.showInformation("Error", `Cannot delete contact, The user must contain atleast 1 ${contact.typeOfContact[0].toLowerCase()} contact`)
             }
             else if (canDelete) {
@@ -2167,19 +2154,10 @@ export class AthleteDetailComponent {
             console.log("1");
             if ((contact.typeOfContact.includes('PARENT') && this.getParentContactCount() > 1) && (contact.typeOfContact[1].includes('EMERGENCY') && this.getEmergencyContactCount() > 1)) {
 
-                if (this.checkParent(contact)) {
-                    this.ErrorshowService.showInformation("Error", "Cannot delete parent contact")
-                }
-                else {
-                    canDelete = true;
-                }
-
-            }
-            else {
-                this.ErrorshowService.showInformation("Error", "The user must contain atleast 1 parent contact and one emergency contact")
+                canDelete = true;
             }
 
-            if (!canDelete && !this.checkParent(contact)) {
+            if (!canDelete) {
                 this.ErrorshowService.showInformation("Error", `Cannot delete contact, The user must contain atleast 1 ${contact.typeOfContact[0].toLowerCase()} contact`)
             }
             else if (canDelete) {
