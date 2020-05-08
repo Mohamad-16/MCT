@@ -179,10 +179,10 @@ export class TeamComponent {
 
     changeSeason(seasonIdVal) {
         this.endedSeason = this.seasonData.filter((val) => val._id === seasonIdVal).map((val) => val.isEnded)[0]
-        if (seasonIdVal == "All Season") {
-            this.endedSeason = true;
-            console.log("wew", this.endedSeason);
-        }
+        // if (seasonIdVal == "All Season") {
+        //     this.endedSeason = true;
+        //     console.log("wew", this.endedSeason);
+        // }
         localStorage.setItem('selectedSeasonId', seasonIdVal)
         if (seasonIdVal != 'All Season') {
             this.seasonId = seasonIdVal
@@ -244,10 +244,10 @@ export class TeamComponent {
                 localStorage.setItem('selectedSeasonId', this.seasonId)
             }
             this.endedSeason = this.seasonData.filter((val) => val._id === this.seasonId).map((val) => val.isEnded)[0]
-            if (this.seasonId == "All Season") {
-                this.endedSeason = true;
-                console.log("wew", this.endedSeason);
-            }
+            // if (this.seasonId == "All Season") {
+            //     this.endedSeason = true;
+            //     console.log("wew", this.endedSeason);
+            // }
             this.getInitialData(this.filterQuery);
         }, err => {
             this.loading = false;

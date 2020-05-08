@@ -1851,8 +1851,7 @@ export class Event_newComponent {
         this.subTypesValue = object['subCategories'];
     }
     onSelectSeason(seasonId): void {
-        //Harinetha Changed as chantelle said: let selectedSeason = this.seasonData.find(data => data._id == selectedSeason);
-        let selectedSeason = this.seasonData.find(data => data._id == this.selectedSeasonId);
+        let selectedSeason = this.seasonData.find(data => data._id == seasonId);
         // console.log("selectedSeason>>>>>>>>",selectedSeason)
         console.log("selectedSeason.startDate", selectedSeason.startDate)
 
@@ -2030,8 +2029,8 @@ export class Event_newComponent {
     //Event dates should be selected between season dates
     validateEventDatesWithSeason(changeDates = false) {
         let valid = true;
-        let selectedSeason = this.seasonData.find(data => data._id == this.selectedSeasonId);
-        // Harinetha Changed as chantelle said  let selectedSeason = this.seasonData.find(data => data._id == this.eventData.season);
+
+        let selectedSeason = this.seasonData.find(data => data._id == this.eventData.season);
         if (selectedSeason && Array.isArray(this.eventData.dateInfo.dates) && this.eventData.dateInfo.dates.length > 0) {
             let count = 0
             for (const date of this.eventData.dateInfo.dates) {
@@ -2116,9 +2115,16 @@ export class Event_newComponent {
                         this.onSelectSeason(teamData.season);
                     }
                     else {
-                        this.eventData.season = this.selectedSeasonId
+
                         //   harinetha  this.eventData.season = this.seasonData[0]._id
-                        this.onSelectSeason(this.seasonData[0]._id);
+                        if (this.selectedSeasonId == "All Season") {
+                            this.eventData.season = this.seasonData[0]._id
+                            this.onSelectSeason(this.seasonData[0]._id);
+                        } else {
+                            this.eventData.season = this.selectedSeasonId
+                            this.onSelectSeason(this.selectedSeasonId);
+                        }
+
                     }
 
                 }
