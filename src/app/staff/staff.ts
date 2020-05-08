@@ -83,10 +83,11 @@ export class StaffComponent {
             'getAtheletList',
             'getHistoryList',
             'getAtheletList',
+            'getPreApprovalList',
             'getAtheletList',
             'getCoachList',
-            'getScopeChangeRequests',
-            'getPreApprovalList'
+            'getScopeChangeRequests'
+
         ]
         this.globalColumnList = [
             {
@@ -368,7 +369,7 @@ export class StaffComponent {
             }
         }
         let selectedSeasonId = localStorage.getItem('selectedSeasonId');
-        if ([0, 1, 2, 3, 4].includes(this.selectedTabIndx) && selectedSeasonId && selectedSeasonId != 'All Season' && _.isEmpty(this.seasonId)) {
+        if ([0, 1, 2, 3, 5].includes(this.selectedTabIndx) && selectedSeasonId && selectedSeasonId != 'All Season' && _.isEmpty(this.seasonId)) {
             let obj = {
                 'key': 'currentSeason',
                 'value': selectedSeasonId
@@ -380,7 +381,7 @@ export class StaffComponent {
             this.filterQuery.filters['valueFilters'].push(obj);
             this.filterQuery.filters['valueFilters'].push(obj2);
         }
-        if ([6, 7].includes(this.selectedTabIndx) && selectedSeasonId && selectedSeasonId != 'All Season' && _.isEmpty(this.seasonId)) {
+        if ([7, 4].includes(this.selectedTabIndx) && selectedSeasonId && selectedSeasonId != 'All Season' && _.isEmpty(this.seasonId)) {
             let obj = {
                 'key': 'season',
                 'value': selectedSeasonId
@@ -397,7 +398,7 @@ export class StaffComponent {
             for (let i = 0; i < data.length; i++) {
                 if (data[i]) {
 
-                    if (this.selectedTabIndx == 7) {
+                    if (this.selectedTabIndx == 4) {
                         const target = data[i].user[0];
                         const source = data[i]
                         data[i] = Object.assign(target, source);
@@ -427,7 +428,7 @@ export class StaffComponent {
                     if (this.selectedTabIndx == 1) {
                         data[i]['status'] = 'Pending';
                     }
-                    if (this.selectedTabIndx == 6 || this.selectedTabIndx == 2) {
+                    if (this.selectedTabIndx == 7 || this.selectedTabIndx == 2) {
                         let user = data[i].user[0]
                         if (Array.isArray(user.emergencyContact) && user.emergencyContact.length > 0) {
                             data[i]['emgContact'] = user.emergencyContact[0].phone
@@ -479,7 +480,7 @@ export class StaffComponent {
     onChangeTab() {
         this.logAmplitudeEvent()
         localStorage.setItem('coachTabIdx', this.selectedTabIndx.toString())
-        if (this.selectedTabIndx != 5) {
+        if (this.selectedTabIndx != 6) {
             this.columnList = this.globalColumnList[0]['list'];
 
         } else {
@@ -564,7 +565,7 @@ export class StaffComponent {
         //     ];
         // }
         // else
-        if (this.selectedTabIndx == 5) {
+        if (this.selectedTabIndx == 6) {
             console.log(this.selectedTabIndx);
             this.fromDate = undefined;
             this.toDate = undefined;
@@ -681,7 +682,7 @@ export class StaffComponent {
                 // }
             ]
         }
-        else if (this.selectedTabIndx == 6) {
+        else if (this.selectedTabIndx == 7) {
             this.columnList = [
                 {
                     label: '#',
@@ -716,7 +717,7 @@ export class StaffComponent {
                     prop: 'user.isChild'
                 }
             ]
-        } else if (this.selectedTabIndx == 7) {
+        } else if (this.selectedTabIndx == 4) {
             this.columnList = [
                 {
                     label: '#',
@@ -989,7 +990,7 @@ export class StaffComponent {
             if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
                 this.filterQuery.filters['valueFilters'].push(obj2);
             }
-        } else if (this.selectedTabIndx == 4) {
+        } else if (this.selectedTabIndx == 5) {
             let obj = {
                 "key": "isDeactivetRequested",
                 "value": true
@@ -1007,7 +1008,7 @@ export class StaffComponent {
             if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
                 this.filterQuery.filters['valueFilters'].push(obj2);
             }
-        } else if (this.selectedTabIndx == 5) {
+        } else if (this.selectedTabIndx == 6) {
             // let obj = {
             //     "key": "season",
             //     "value": this.seasonId
@@ -1036,7 +1037,7 @@ export class StaffComponent {
                 this.filterQuery.filters.rangeFilter = [];
             }
         }
-        else if (this.selectedTabIndx == 6) {
+        else if (this.selectedTabIndx == 7) {
             let obj = {
                 "key": "season",
                 "value": this.seasonId
@@ -1068,7 +1069,7 @@ export class StaffComponent {
             }
             this.filterQuery.filters.rangeFilter = [];
 
-        } else if (this.selectedTabIndx == 7) {
+        } else if (this.selectedTabIndx == 4) {
             let obj1 = {
                 "key": "isActive",
                 "value": true
@@ -1123,11 +1124,11 @@ export class StaffComponent {
 
     viewDetail(obj) {
 
-        if (this.selectedTabIndx == 5) {
+        if (this.selectedTabIndx == 6) {
             let url = '/staffDetail/' + obj.coach[0]._id + '/approved';
             this.router.navigate([url]);
         }
-        else if (this.selectedTabIndx == 6) {
+        else if (this.selectedTabIndx == 7) {
             let url = 'addAsCoach/' + obj._id + '/pending'
             this.router.navigate([url]);
         }
@@ -1135,7 +1136,7 @@ export class StaffComponent {
             let url = 'staffDetail/' + obj._id + '/inactive'
             this.router.navigate([url]);
         }
-        else if (this.selectedTabIndx == 7) {
+        else if (this.selectedTabIndx == 4) {
 
             console.log(obj);
 
@@ -1163,7 +1164,7 @@ export class StaffComponent {
             else {
                 url += '/pending';
             }
-            if (this.selectedTabIndx == 4) {
+            if (this.selectedTabIndx == 5) {
                 url = '/staffDetail/' + obj._id + '/deReq/';
             }
             this.router.navigate([url]);

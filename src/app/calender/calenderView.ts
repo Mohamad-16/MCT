@@ -43,6 +43,7 @@ export class CalenderView {
         "key": "locations._id",
         "value": localStorage.getItem("locationName")
     };
+    endedSeason: any;
     constructor(private SettingService: SettingService, private route: ActivatedRoute, private CalenderService: CalenderService, private router: Router, private ErrorshowService: ErrorshowService) {
         this.onInit()
         this.SettingService.getCalenderSetting().subscribe(
@@ -219,7 +220,13 @@ export class CalenderView {
                     this.seasonId = 'All Season';
                     this.seasonName = 'All Season';
                 }
+
                 localStorage.setItem('selectedSeasonId', this.seasonId)
+                this.endedSeason = this.seasonData.filter((val) => val._id === this.seasonId).map((val) => val.isEnded)[0]
+                if (this.seasonId == "All Season") {
+                    this.endedSeason = true;
+                }
+
             }
         }, err => {
             let showerror = JSON.parse(err._body);
@@ -230,6 +237,10 @@ export class CalenderView {
 
 
     changeSeason(seasonIdVal) {
+        this.endedSeason = this.seasonData.filter((val) => val._id === seasonIdVal).map((val) => val.isEnded)[0]
+        if (this.seasonId == "All Season") {
+            this.endedSeason = true;
+        }
         var current = this.myCalendar.fullCalendar('getDate')
         console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
         localStorage.setItem("currentMonthViewing", moment(current).format('YYYY-MM-DD'))

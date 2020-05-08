@@ -630,7 +630,7 @@
                             -->
                             <ng-container *ngFor="let tabName of tabListArr">
 
-                                <md-tab [disabled]="tabsDisabled || ((isInactive)&&(tabDisabledForInactiveUser.indexOf(tabName) >-1)) || (!athleteDetail.isRegisterd &&
+                                <md-tab [disabled]="tabsDisabled || ((isInactive)&&(tabDisabledForInactiveUser.indexOf(tabName) >-1)) || (!isInactive &&!athleteDetail.isRegisterd &&
                                 tabsDisabledForPendingAthlete.indexOf(tabName)> -1)">
                                     <ng-template md-tab-label>
                                         {{tabName}}

@@ -26,7 +26,9 @@
                     <div class="row">
                         <div class="col-xs-3 mt15">
                             <!--(click)="newTeam()"-->
-                            <button class="exportBtn" [routerLink]="['/newTeam']">+ New Team</button>
+                            <button class="exportBtn" [routerLink]="['/newTeam']" [ngClass]="endedSeason ? 'blur':''"
+                                [disabled]="endedSeason">+ New
+                                Team</button>
                         </div>
                         <!--Do not remove the class 'btn-copy-email' in the below button, it is used for copying to clipboard-->
                         <div class="col-xs-3 mt15" *ngIf="selected.length > 0">

@@ -1290,7 +1290,8 @@ export class NewTeamComponent {
                 console.log("this.endedSeason", this.endedSeason);
 
                 if (!this.param.teamlId && this.seasonData.length > 0) {
-                    this.teamdata.season = this.seasonData[0]._id
+                    // this.teamdata.season = this.seasonData[0]._id
+                    this.teamdata.season = this.selectedSeasonId
                 }
             }
         }, err => {

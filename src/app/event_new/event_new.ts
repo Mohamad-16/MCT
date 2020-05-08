@@ -1348,8 +1348,7 @@ export class Event_newComponent {
                 "isACasualOnly": this.eventData.isACasualOnly,
                 "isCasual": this.eventData.isCasual,
                 "isOnlyCasualClass": this.eventData.isACasualOnly,
-                // Harinetha Changed as chantelle said "season": this.eventData.season
-                "season": this.selectedSeasonId
+                "season": this.eventData.season
 
             };
             if (this.selectedCapacityis) {
@@ -2117,7 +2116,8 @@ export class Event_newComponent {
                         this.onSelectSeason(teamData.season);
                     }
                     else {
-                        this.eventData.season = this.seasonData[0]._id
+                        this.eventData.season = this.selectedSeasonId
+                        //   harinetha  this.eventData.season = this.seasonData[0]._id
                         this.onSelectSeason(this.seasonData[0]._id);
                     }
 

@@ -151,13 +151,8 @@
                         <div class="col-md-4 ">
                             <div class="form-group">
                                 <label>Season Dates</label>
-                                <!-- Harinetha Changed as chantelle said -->
-                                <!-- <select (change)="onSelectSeason($event.target.value)" class="form-control"
-                                    [(ngModel)]="eventData.season" #EventSeason [disabled]="param || teamSeason"> -->
-
                                 <select (change)="onSelectSeason($event.target.value)" class="form-control"
-                                    [(ngModel)]="eventData.season" #EventSeason [disabled]="param || teamSeason"
-                                    *ngIf="param || selectedSeasonId =='All Season'">
+                                    [(ngModel)]="eventData.season" #EventSeason [disabled]="true">
                                     <!-- <option [value]="''" [selected]="!eventData.season">N/A</option> -->
                                     <option *ngFor="let season of seasonData; let i = index;" [value]="season._id"
                                         [selected]="eventData.season === season._id">
@@ -165,17 +160,7 @@
                                         {{ season.endDate| date: 'dd MMM y'}}
                                     </option>
                                 </select>
-                                <select (change)="onSelectSeason($event.target.value)" class="form-control"
-                                    [(ngModel)]="selectedSeasonId" #EventSeason
-                                    [disabled]="selectedSeasonId!='All Season'"
-                                    *ngIf="!param && selectedSeasonId !='All Season'">
-                                    <!-- <option [value]="''" [selected]="!eventData.season">N/A</option> -->
-                                    <option *ngFor="let season of seasonData; let i = index;" [value]="season._id"
-                                        [selected]="selectedSeasonId == season._id">
-                                        {{season.startDate| date: 'dd MMM y'}} -
-                                        {{ season.endDate| date: 'dd MMM y'}}
-                                    </option>
-                                </select>
+
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('eventSeasonReq')!=null">{{errorMap.get('eventSeasonReq')}}</span>
                             </div>
