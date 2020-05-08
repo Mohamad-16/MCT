@@ -1291,7 +1291,13 @@ export class NewTeamComponent {
 
                 if (!this.param.teamlId && this.seasonData.length > 0) {
                     // this.teamdata.season = this.seasonData[0]._id
-                    this.teamdata.season = this.selectedSeasonId
+                    if (this.selectedSeasonId != "All Season") {
+                        this.teamdata.season = this.selectedSeasonId
+                    }
+                    else {
+                        this.teamdata.season = this.seasonData[0]._id
+                    }
+                    //
                 }
             }
         }, err => {

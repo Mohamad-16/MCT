@@ -60,7 +60,7 @@
                             *ngIf="errorMap.get('emailId')!=null">{{errorMap.get('emailId')}}</span>
                     </div>
                 </div>
-                <div class="col-md-6" *ngIf="myindex == 'new' && data.typeOfContact == 'PARENT' && age >= 18">
+                <div class="col-md-6" *ngIf="myindex == 'new' && data.typeOfContact == 'PARENT'">
                     <div class="form-group">
                         <md-checkbox [(ngModel)]="data.isAddAsParent">Create Parent Account</md-checkbox>
                     </div>

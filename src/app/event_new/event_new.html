@@ -152,7 +152,8 @@
                             <div class="form-group">
                                 <label>Season Dates</label>
                                 <select (change)="onSelectSeason($event.target.value)" class="form-control"
-                                    [(ngModel)]="eventData.season" #EventSeason [disabled]="true">
+                                    [(ngModel)]="eventData.season" #EventSeason
+                                    [disabled]="!(selectedSeasonId == 'All Season' && !param)">
                                     <!-- <option [value]="''" [selected]="!eventData.season">N/A</option> -->
                                     <option *ngFor="let season of seasonData; let i = index;" [value]="season._id"
                                         [selected]="eventData.season === season._id">
