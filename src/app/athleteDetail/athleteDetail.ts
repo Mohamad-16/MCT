@@ -65,7 +65,7 @@ export class AthleteDetailComponent {
     ];
     tabListArr: any = ['Family Unit', 'Teams', 'Classes', 'Attendance', 'Upcoming Events', 'Absence Requests', 'Injury Report', 'Casual Classes', 'History'];
     tabsDisabledForPendingAthlete: any = ['Family Unit', 'Attendance', 'Absence Requests', 'Injury Report', 'Casual Classes', 'History'];
-    tabDisabledForInactiveUser: any = ['Family Unit', 'Teams', 'Classes', 'Attendance', 'Upcoming Events', 'Absence Requests', 'Injury Report', 'Casual Classes'];
+    tabDisabledForInactiveUser: any = ['Family Unit', 'Teams', 'Classes', 'Upcoming Events', 'Absence Requests', 'Injury Report', 'Casual Classes'];
     athleteDetail: any;
     scopeChangeRequestDetail: any
 
@@ -172,6 +172,7 @@ export class AthleteDetailComponent {
 
             this.isInactive = true;
             this.selectedTabIndx = 8;
+
         }
         console.log("Location", this._location["_platformStrategy"]._platformLocation._location.pathname)
         $('.mat-list-item').removeClass('open');  // remoce active class
@@ -998,10 +999,10 @@ export class AthleteDetailComponent {
             this.mainType = "";
             this.getHistory(this.mainType);
         }
-        else if (this.paramStatus == "inactive") {
-            this.mainType = "";
-            this.getHistory(this.mainType);
-        }
+        // else if (this.paramStatus == "inactive" && this.selectedTabIndx == 8) {
+        //     this.mainType = "";
+        //     this.getHistory(this.mainType);
+        // }
         else {
             this.getMoreRecords(init);
 
@@ -1021,7 +1022,7 @@ export class AthleteDetailComponent {
 
     //pagination Event
     async getMoreRecords(event) {
-
+        console.log("get more records")
         this.loading = true;
         this.drawAgain = false;
         this.tabsDisabled = true;
@@ -1032,6 +1033,7 @@ export class AthleteDetailComponent {
                 let tempArr = [];
 
                 // Attendance Tab
+                console.log("Attendence")
                 if (this.selectedTabIndx == 3) {
                     data.forEach(dataObj => {
                         console.log('dattaobj', dataObj.event[0]);
@@ -1342,7 +1344,8 @@ export class AthleteDetailComponent {
 
     fetch(cb) {
 
-        if (!this.athleteDetail.isRegisterd || this.param.preApprovalReqId) {
+        if ((!this.athleteDetail.isRegisterd || this.param.preApprovalReqId) && (this.paramStatus != "inactive")) {
+            console.log("if", this.selectedTabIndx)
             if (this.selectedTabIndx == 1) {
                 cb(this.athleteDetail.prefTeams);
             }
@@ -1354,6 +1357,7 @@ export class AthleteDetailComponent {
             }
         }
         else {
+            console.log("else", this.selectedTabIndx)
             console.log('this.metaJsonfile[this.selectedTabIndx]', this.selectedTabIndx, this.metaJsonfile[this.selectedTabIndx]);
 
             if (this.metaJsonfile[this.selectedTabIndx] && this.metaJsonfile[this.selectedTabIndx].length > 0) {
@@ -2049,14 +2053,15 @@ export class AthleteDetailComponent {
         })
     }
 
-    async updateContact(res) {
-        var promises = []
+    updateContact(res) {
+        // var promises = []
         if (res.uIndx == 'new') {
             this.addContact(res)
         }
         else {
-            promises.push(this.editContact(res))
-            await Promise.all(promises);
+            this.editContact(res)
+            // promises.push()
+            //  Promise.all(promises);
             // this.ErrorshowService.showRespMesg({ statusMessage: "Please allow a few seconds for this to update" });
 
         }

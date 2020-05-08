@@ -61,6 +61,7 @@ export class TeamComponent {
     @ViewChild('searchText') searchText: ElementRef;
     @ViewChild('myTable') myTable;
     selectedTeams1: any;
+    endedSeason: any;
     constructor(private SettingService: SettingService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private TeamService: TeamService, private router: Router, private route: ActivatedRoute, private sharedDataService: SharedDataService, public snackBar: MdSnackBar) {
         //this.fetch((data) => { this.rows = data; });
         this.page.pageNumber = 0;
@@ -177,7 +178,11 @@ export class TeamComponent {
     }
 
     changeSeason(seasonIdVal) {
-
+        this.endedSeason = this.seasonData.filter((val) => val._id === seasonIdVal).map((val) => val.isEnded)[0]
+        if (seasonIdVal == "All Season") {
+            this.endedSeason = true;
+            console.log("wew", this.endedSeason);
+        }
         localStorage.setItem('selectedSeasonId', seasonIdVal)
         if (seasonIdVal != 'All Season') {
             this.seasonId = seasonIdVal
@@ -237,6 +242,11 @@ export class TeamComponent {
                     this.seasonName = 'All Season';
                 }
                 localStorage.setItem('selectedSeasonId', this.seasonId)
+            }
+            this.endedSeason = this.seasonData.filter((val) => val._id === this.seasonId).map((val) => val.isEnded)[0]
+            if (this.seasonId == "All Season") {
+                this.endedSeason = true;
+                console.log("wew", this.endedSeason);
             }
             this.getInitialData(this.filterQuery);
         }, err => {

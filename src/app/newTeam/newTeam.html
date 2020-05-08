@@ -47,7 +47,8 @@
                             <div class="form-group">
                                 <label>Name</label>
                                 <!-- (keydown)="checkForDataChange()" -->
-                                <input type="text" [(ngModel)]="teamdata.name" class="form-control dark_input" />
+                                <input type="text" [(ngModel)]="teamdata.name" class="form-control dark_input"
+                                    [disabled]="endedSeason" />
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('teamName')!=null">{{errorMap.get('teamName')}}</span>
                             </div>
@@ -55,10 +56,10 @@
                         <div class="col-md-4 ">
                             <div class="form-group">
                                 <label>Type</label>
-                                <select class="form-control" [(ngModel)]="teamdata.typeId">
+                                <select class="form-control" [(ngModel)]="teamdata.typeId" [disabled]="endedSeason">
                                     <option [value]="''" [selected]="!teamdata.typeId">N/A</option>
                                     <option *ngFor="let type of types; let i = index;" [value]="type.id"
-                                        [selected]="teamdata.typeId === selectedSeasonId">{{type.name}}
+                                        [selected]="teamdata.typeId === type.id">{{type.name}}
                                     </option>
                                 </select>
                             </div>
@@ -66,22 +67,14 @@
                         <div class="col-md-4 ">
                             <div class="form-group">
                                 <label>Season Dates</label>
-                                <select class="form-control" [(ngModel)]="teamdata.season" [disabled]="param.teamlId"
-                                    *ngIf="param.teamlId || selectedSeasonId =='All Season'">
+                                <select class="form-control" [(ngModel)]="teamdata.season" [disabled]="true">
                                     <!-- <option [value]="''" [selected]="!teamdata.season">N/A</option> -->
                                     <option *ngFor="let season of seasonData; let i = index;" [value]="season._id"
                                         [selected]="teamdata.season === season._id">
                                         {{season.startDate| date: 'dd MMM y'}} - {{ season.endDate| date: 'dd MMM y'}}
                                     </option>
                                 </select>
-                                <select class="form-control" [(ngModel)]="selectedSeasonId" [disabled]="!param.teamlId"
-                                    *ngIf="!param.teamlId && selectedSeasonId !='All Season'">
-                                    <!-- <option [value]="''" [selected]="!teamdata.season">N/A</option> -->
-                                    <option *ngFor="let season of seasonData; let i = index;" [value]="season._id"
-                                        [selected]="selectedSeasonId === season._id">
-                                        {{season.startDate| date: 'dd MMM y'}} - {{ season.endDate| date: 'dd MMM y'}}
-                                    </option>
-                                </select>
+
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('teamSeasonReq')!=null">{{errorMap.get('teamSeasonReq')}}</span>
                             </div>
@@ -93,7 +86,7 @@
                                 <label>Maximum Athletes</label>
                                 <input type="number" (keypress)="numberOnly($event)" type="text"
                                     [(ngModel)]="teamdata.maxAthelte" class="form-control dark_input width-100-px"
-                                    (blur)="validateCapacityForAthletes()" />
+                                    (blur)="validateCapacityForAthletes()" [disabled]="endedSeason" />
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('maxAthelte')!=null">{{errorMap.get('maxAthelte')}}</span>
                             </div>
@@ -105,7 +98,8 @@
                                     <label>Minimum Age</label>
                                     <input type="text" maxlength="3" [max]="teamdata.maxAthleteAge"
                                         (keypress)="numberOnly($event)" type="text" [(ngModel)]="teamdata.minAthleteAge"
-                                        class="form-control dark_input width-100-px" [disabled]="param.teamlId" />
+                                        class="form-control dark_input width-100-px"
+                                        [disabled]="((param.teamlId &&athleteListArr.length>0) || endedSeason)" />
                                     <span class="text-danger"
                                         *ngIf="errorMap.get('minAge')!=null">{{errorMap.get('minAge')}}</span>
                                     <!-- <span class="text-danger"
@@ -120,7 +114,8 @@
                                     <label>Maximum Age</label>
                                     <input type="text" maxlength="3" [min]="teamdata.minAthleteAge"
                                         (keypress)="numberOnly($event)" type="text" [(ngModel)]="teamdata.maxAthleteAge"
-                                        class="form-control dark_input width-100-px" [disabled]="param.teamlId" />
+                                        class="form-control dark_input width-100-px"
+                                        [disabled]="((param.teamlId  && athleteListArr.length>0)||(endedSeason))" />
                                     <span class="text-danger"
                                         *ngIf="errorMap.get('maxAge')!=null">{{errorMap.get('maxAge')}}</span>
                                 </div>
@@ -134,15 +129,15 @@
                                 <label *ngIf="teamdata.isStaffOnly">Maximum Staffs</label>
                                 <input type="number" (keypress)="numberOnly($event)" type="text"
                                     [(ngModel)]="teamdata.maxCoach" class="form-control dark_input width-100-px"
-                                    (blur)="validateCapacityForCoaches()" />
+                                    (blur)="validateCapacityForCoaches()" [disabled]="endedSeason" />
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('maxCoach')!=null">{{errorMap.get('maxCoach')}}</span>
                             </div>
                         </div>
                         <div class="col-md-2">
                             <div class="form-group mt25" [ngClass]=" param.teamlId ? 'blur':'unblur'">
-                                <md-checkbox [(ngModel)]="teamdata.isStaffOnly" [disabled]="param.teamlId"
-                                    (change)="configureStaffOnly()">Staff only
+                                <md-checkbox [(ngModel)]="teamdata.isStaffOnly"
+                                    [disabled]="param.teamlId || endedSeason" (change)="configureStaffOnly()">Staff only
                                 </md-checkbox>
                             </div>
                         </div>
@@ -151,7 +146,7 @@
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label>Location</label>
-                                <select class="form-control" [(ngModel)]="teamdata.location">
+                                <select class="form-control" [(ngModel)]="teamdata.location" [disabled]="endedSeason">
                                     <option *ngFor="let lList of locationListArr" [value]="lList.id">{{lList.name}}
                                     </option>
                                 </select>

@@ -106,7 +106,7 @@
     </div>
     <div class="btn-floating">
         <button mdTooltip="New Event" (click)="newEventClicked()" [mdTooltipPosition]="'left'"
-            [routerLink]="['/newEvent']">
+            [routerLink]="['/newEvent']" [ngClass]="endedSeason?'blur':''" [disabled]="endedSeason">
             <img src="../../assets/cheerTribeImages/plusIcon.png">
         </button>
 
