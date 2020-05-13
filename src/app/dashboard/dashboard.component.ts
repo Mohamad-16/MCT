@@ -1991,13 +1991,26 @@ export class DashboardComponent {
 
                         }
                     }
-                    // if (!metaObj.metaImage) {
-                    //     const doc = new DOMParser().parseFromString(data, "text/html")
-                    //     let metaImage = doc.querySelectorAll('img').item(0)
-                    //     metaObj.metaImage = metaImage.src;
-                    //     console.log(metaObj.metaImage);
+                    if (!metaObj.metaImage) {
+                        metaObj.metaImage = $(data).filter('link[rel="icon"]').attr("href");
+                        if (metaObj.metaImage) {
+                            metaObj.metaImage = (metaObj.metaImage.includes('http://') || metaObj.metaImage.includes('https://')) ? metaObj.metaImage : item + metaObj.metaImage
 
-                    // }
+                        }
+                    }
+                    if (!metaObj.metaImage) {
+                        metaObj.metaImage = $(data).filter('link[rel="shortcut icon"]').attr("href");
+                        if (metaObj.metaImage) {
+                            metaObj.metaImage = (metaObj.metaImage.includes('http://') || metaObj.metaImage.includes('https://')) ? metaObj.metaImage : item + metaObj.metaImage
+
+                        }
+                    }
+
+                    if (!metaObj.metaImage) {
+                        const doc = new DOMParser().parseFromString(data, "text/html")
+                        let metaImage = doc.querySelectorAll('img').item(0)
+                        metaObj.metaImage = metaImage.src;
+                    }
 
 
                     if (metaObj) {

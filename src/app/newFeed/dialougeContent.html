@@ -119,7 +119,8 @@
                                     <li class="cursorPt">
                                         <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="uploadFileType"
                                             [fileSizes]="fileSizes">
-                                            <button class="btn-feed">
+                                            <button class="btn-feed" [ngClass]="isImageUploadEnabled()?'blur':''"
+                                                [disabled]="isImageUploadEnabled()">
                                                 <span class="miconuploadImg pr5 bgc-bt fn-size"></span>
                                                 Upload Photo
                                             </button>
@@ -128,7 +129,8 @@
                                     <li class="cursorPt">
                                         <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="uploadFileType"
                                             [fileSizes]="fileSizes">
-                                            <button class="btn-feed">
+                                            <button class="btn-feed" [ngClass]="isVideoUploadEnabled()?'blur':''"
+                                                [disabled]="isVideoUploadEnabled()">
                                                 <span class="miconuploadImg pr5 bgc-bt fn-size"></span>
                                                 Upload Video
                                             </button>

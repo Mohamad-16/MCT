@@ -106,6 +106,8 @@ export class NewFeedComponent {
     component: string;
     emptyCheck = false;
     rootUrl: string = environment.apiHost;
+    isImageUploadDisabled: boolean;
+    videoUploadDisabled: boolean;
     constructor(private SettingService: SettingService, private sanitizer: DomSanitizer, public TeamService: TeamService, public dialogRef: MdDialogRef<NewFeedComponent>) {
         let parentData = this.dialogRef._containerInstance.dialogConfig.data;
         console.log('parentData', parentData);
@@ -326,6 +328,8 @@ export class NewFeedComponent {
         };
         this.newFeedData.imagesEvent.push(event.target.files[0]);
         reader.readAsDataURL(event.target.files[0]);
+
+
     }
 
     removeUrl(idx) {
@@ -400,4 +404,14 @@ export class NewFeedComponent {
     //         }
     //     }
     // }
+    isImageUploadEnabled() {
+
+        var videos = this.newFeedData.images.filter((obj) => obj.slice(5, 10) == "video")
+        return (videos.length > 0) ? true : false
+    }
+    isVideoUploadEnabled() {
+        var images = this.newFeedData.images.filter((obj) => obj.slice(5, 10) == "image");
+        return (images.length > 0) ? true : false
+    }
 }
+
