@@ -112,7 +112,7 @@ export class AthleteComponent {
             'getInjuryReport',
             'getAthletAbsentList',
             'getAllergiesList',
-            'getScopeChan   geRequests',
+            'getScopeChangeRequests',
 
         ]
         this.globalColumnList = [
