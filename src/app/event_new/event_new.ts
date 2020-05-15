@@ -233,7 +233,7 @@ export class Event_newComponent {
                     if (localStorage.getItem("TeamToAdd")) {
                         this.teamTypeAvailable = true;
                         let teamData = JSON.parse(localStorage.getItem('TeamToAdd'))
-                        this.eventData.teams = [teamData];
+                        this.eventData.teams = teamData;
                         console.log("------------------subTypes", this.subTypes);
 
                         let teamTypeID = this.subTypes.filter((type) => {
