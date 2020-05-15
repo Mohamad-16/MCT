@@ -2156,8 +2156,8 @@ export class AthleteDetailComponent {
         }
         else {
             let canDelete = false
-            console.log("1");
-            if ((contact.typeOfContact.includes('PARENT') && this.getParentContactCount() > 1) && (contact.typeOfContact[1].includes('EMERGENCY') && this.getEmergencyContactCount() > 1)) {
+            console.log("1", contact.typeOfContact[0] == "PARENT", this.getParentContactCount(), contact.typeOfContact[1] == "EMERGENCY", this.getEmergencyContactCount() > 1);
+            if ((contact.typeOfContact[0] == "PARENT" && this.getParentContactCount() > 1) && (contact.typeOfContact[1] == "EMERGENCY" && this.getEmergencyContactCount() > 1)) {
 
                 canDelete = true;
             }
