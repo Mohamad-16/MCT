@@ -81,7 +81,7 @@ export class ErrorshowService {
         }
         else if (Number(data.statusCode) >= 500 && Number(data.statusCode) < 600) {
             resObj["header"] = "Error";
-            resObj["message"] = (data.error && data.error.message) ? data.error.message : "Server problem, cant connect with server";
+            resObj["message"] = (data.error && data.error.message) ? data.error.message : "Server problem, can't connect with server";
             amplitudeData['eventName'] = "Server_Error",
                 amplitudeData['eventProperties'] = data;
         }
