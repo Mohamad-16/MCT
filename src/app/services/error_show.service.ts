@@ -71,14 +71,21 @@ export class ErrorshowService {
                 resObj["message"] = "Session expired, Please login again"
             }
             else {
-                  resObj["message"] = (data.error && data.error.message) ? data.error.message : "Authorization expired, please login again and retry";
+                resObj["message"] = (data.error && data.error.message) ? data.error.message : "Authorization expired, please login again and retry";
             }
             amplitudeData['eventName'] = "ERROE_RES",
                 amplitudeData['eventProperties'] = data;
             localStorage.clear();
             this.messagingService.getPermission()
             this.router.navigate((['login']));
-        } else {
+        }
+        else if (Number(data.statusCode) >= 500 && Number(data.statusCode) < 600) {
+            resObj["header"] = "Error";
+            resObj["message"] = (data.error && data.error.message) ? data.error.message : "Server problem, can't connect with server";
+            amplitudeData['eventName'] = "Server_Error",
+                amplitudeData['eventProperties'] = data;
+        }
+        else {
             resObj["header"] = "Error"
             resObj["message"] = (data.error && data.error.message) ? data.error.message : data.statusMessage;
             amplitudeData['eventName'] = "ERROR_RES",
