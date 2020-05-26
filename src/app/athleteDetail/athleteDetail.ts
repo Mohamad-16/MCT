@@ -785,32 +785,34 @@ export class AthleteDetailComponent {
             "isChild": athleteDetail.isChild
         };
 
-        var newObj = this.athleteDetail.contacts.reduce((acc, item) => {
+        if (this.athleteDetail.contacts.length > 0) {
+            var newObj = this.athleteDetail.contacts.reduce((acc, item) => {
 
-            if (!acc[item.email]) {
-                acc[item.email] = {
-                    _id: [],
-                    name: item.name,
-                    email: item.email,
-                    phone: item.phone,
-                    typeOfContact: [],
-                    isPrimary: item.isPrimary
+                if (!acc[item.email]) {
+                    acc[item.email] = {
+                        _id: [],
+                        name: item.name,
+                        email: item.email,
+                        phone: item.phone,
+                        typeOfContact: [],
+                        isPrimary: item.isPrimary
 
-                };
+                    };
+                }
+
+
+                acc[item.email]._id.push(item._id);
+                acc[item.email].typeOfContact.push(item.typeOfContact);
+                console.log(acc[item.Email]);
+                return acc;
+            }, {});
+            this.athleteDetail.contacts = []
+            for (const key in newObj) {
+                this.athleteDetail.contacts.push(newObj[key]);
             }
-
-
-            acc[item.email]._id.push(item._id);
-            acc[item.email].typeOfContact.push(item.typeOfContact);
-            console.log(acc[item.Email]);
-            return acc;
-        }, {});
-        this.athleteDetail.contacts = []
-        for (const key in newObj) {
-            this.athleteDetail.contacts.push(newObj[key]);
+            //this.athleteDetail.contacts[0].typeOfContact.push('HH')
+            console.log("------------------------------------> ", this.athleteDetail.contacts);
         }
-        //this.athleteDetail.contacts[0].typeOfContact.push('HH')
-        console.log("------------------------------------> ", this.athleteDetail.contacts);
 
         console.log("---+--+--", this.athleteDetail.isRejected);
         this.atheleteSeason = athleteDetail.currentSeason;
