@@ -1295,10 +1295,13 @@ export class AthleteComponent {
             1: "ATHLET_ACTIVE_VISIT",
             2: "ATHLET_INACTIVE_VISIT",
             3: "ATHLET_REJECTED_VISIT",
-            4: "ATHLET_DEACTIVATION_REQ_VISIT",
-            5: "ATHLET_INURY_REP_VISIT",
-            6: "ATHLET_ABSENCE_REQ_VISIT",
-            7: "ATHLET_ALLERGIES_VISIT"
+            4: "ATHLET_PREAPPROVAL_REQ_VISIT",
+            5: "ATHLET_CANCEL_MEMBERSHIP_REQ_VISIT",
+            6: "ATHLET_CASUAL_CLASS_BOOKING_VISIT",
+            7: "ATHLET_INURY_REP_VISIT",
+            8: "ATHLET_ABSENCE_REQ_VISIT",
+            9: "ATHLET_ALLERGIES_VISIT",
+            10: "DUAL_ACCOUNT_STAFF_REQUEST_TO_ATHLET"
         }
         let amplitudeData = {
             eventName: metaEvents[this.selectedTabIndx],
