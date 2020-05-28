@@ -298,10 +298,10 @@ export class StaffComponent {
             1: "STAFF_ACTIVE_VISIT",
             2: "STAFF_INACTIVE_VISIT",
             3: "STAFF_REJECTED_VISIT",
-            4: "STAFF_DEACTIVATION_REQ_VISIT",
-            5: "STAFF_INURY_REP_VISIT",
+            4: "STAFF_PREAPPROVAL_REQ_VISIT",
+            5: "STAFF_DEACTIVATION_REQ_VISIT",
             6: "STAFF_ABSENCE_REQ_VISIT",
-            7: "STAFF_ALLERGIES_VISIT"
+            7: "DUAL_ACCOUNT_REQ_ATHELET_REQ_TO_STAFF"
         }
         let amplitudeData = {
             eventName: metaEvents[this.selectedTabIndx],
