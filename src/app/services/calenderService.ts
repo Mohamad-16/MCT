@@ -94,6 +94,10 @@ export class CalenderService {
         var respData = CommonService.authReq('web/api/v1/calendar/event/cancell');
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
     }
+    unDoCancelEvent(data) {
+        var respData = CommonService.authReq('api/v1/calendar/event/cancell');
+        return this.http.patch(respData.url, data, { headers: respData.headers }).map(res => res.json())
+    }
     getRSVPData(eventID: string, userID?: string) {
         var respData: any
         if (!_.isEmpty(userID)) {
