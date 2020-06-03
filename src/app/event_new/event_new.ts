@@ -233,7 +233,7 @@ export class Event_newComponent {
                     if (localStorage.getItem("TeamToAdd")) {
                         this.teamTypeAvailable = true;
                         let teamData = JSON.parse(localStorage.getItem('TeamToAdd'))
-                        this.eventData.teams = teamData;
+                        this.eventData.teams = [teamData];
                         console.log("------------------subTypes", this.subTypes);
 
                         let teamTypeID = this.subTypes.filter((type) => {
@@ -302,7 +302,9 @@ export class Event_newComponent {
                     income_data.daysOfWeek.forEach(element => {
                         this.daysWeek.push(element);
                     });
-
+                    if (this.daysWeek.length == 0) {
+                        this.daysWeek = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"]
+                    }
                     income_data.locations.forEach(element => {
                         this.locationIds.push(element._id);
                     });

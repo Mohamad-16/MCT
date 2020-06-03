@@ -44,6 +44,7 @@ export class CalenderView {
         "value": localStorage.getItem("locationName")
     };
     endedSeason: any;
+    seasonStartDate: any;
     constructor(private SettingService: SettingService, private route: ActivatedRoute, private CalenderService: CalenderService, private router: Router, private ErrorshowService: ErrorshowService) {
         this.onInit()
         this.SettingService.getCalenderSetting().subscribe(
@@ -246,6 +247,8 @@ export class CalenderView {
         localStorage.setItem("currentMonthViewing", moment(current).format('YYYY-MM-DD'))
         localStorage.setItem('selectedSeasonId', seasonIdVal)
         this.onInit();
+        this.seasonStartDate = this.seasonData.filter((val) => val._id === seasonIdVal).map((val) => val.startDate)[0]
+        this.goToSeasonStartDate(this.seasonStartDate)
     }
 
     //log amplitude event 
@@ -380,7 +383,7 @@ export class CalenderView {
         console.log("Default date" + defaultDate)
         this.calendarOptions = {
             fixedWeekCount: false,
-            // defaultDate: defaultDate,
+            defaultDate: defaultDate,
             editable: false,
             header: true,
             events: this.calenderEvents,
@@ -479,7 +482,14 @@ export class CalenderView {
         console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
         localStorage.setItem("currentMonthViewing", moment(current).format('YYYY-MM-DD'))
     }
-
+    goToSeasonStartDate(seasonStartDate) {
+        console.log("hhhhh", seasonStartDate)
+        this.myCalendar.fullCalendar('changeView', this.calenderActiveView, moment(seasonStartDate).format('YYYY-MM-DD'))
+        this.getTile();
+        var current = this.myCalendar.fullCalendar('getDate')
+        console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
+        localStorage.setItem("currentMonthViewing", moment(current).format('YYYY-MM-DD'))
+    }
     newEventClicked() {
         var current = this.myCalendar.fullCalendar('getDate')
         console.log("Current Date " + moment(current).format('YYYY-MM-DD'))

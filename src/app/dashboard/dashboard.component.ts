@@ -1945,7 +1945,7 @@ export class DashboardComponent {
                     let metaObjResponse = await this.getMetaData(link, item);
                     // console.log("call", metaObjResponse);
                     if (metaObjResponse['invalidLink']) {
-                        console.log("failed link", metaObjResponse);
+                        // console.log("failed link", metaObjResponse);
 
                         metaObjResponse['metaLink'] = item;
 
@@ -2028,7 +2028,7 @@ export class DashboardComponent {
                         metaLink: '',
                         metaImage: ''
                     })
-                    console.log("fail", item);
+                    // console.log("fail", item);
                 })
 
             }
