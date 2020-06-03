@@ -302,7 +302,9 @@ export class Event_newComponent {
                     income_data.daysOfWeek.forEach(element => {
                         this.daysWeek.push(element);
                     });
-
+                    if (this.daysWeek.length == 0) {
+                        this.daysWeek = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"]
+                    }
                     income_data.locations.forEach(element => {
                         this.locationIds.push(element._id);
                     });
