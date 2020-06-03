@@ -27,8 +27,9 @@
                     </div>
                     <div class="col-md-4 ptb5 plr5" *ngFor="let list of activeDatesArray">
                         <div class="mlr10 mtb10 eventBorder pad15">
+                            <!-- [disabled]="list.alreadyCancelled" -->
                             <md-checkbox mdRipple="false" [(ngModel)]="list.status" [disableRipple]="true"
-                                (change)="validateSelectAll()" [disabled]="list.alreadyCancelled">
+                                (change)="validateSelectAll()">
                                 {{getFormattedDate(list.activeDate)}}
                             </md-checkbox>
                         </div>
