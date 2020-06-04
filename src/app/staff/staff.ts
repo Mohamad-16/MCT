@@ -948,16 +948,6 @@ export class StaffComponent {
                             "key": "user.scopes",
                             "value": "COACH"
                         }
-
-                    ],
-                    "rangeFilter": [
-                        {
-                            // "key": "createdAt",
-                            // "value": {
-                            //     "from": "string",
-                            //     "to": "string"
-                            // }
-                        }
                     ]
                 },
                 "sort": this.filterQuery.sort,

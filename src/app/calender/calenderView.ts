@@ -147,7 +147,7 @@ export class CalenderView {
             reqObj = {
                 filters: {
                     type: "BOTH",
-                    valueFilters: [,
+                    valueFilters: [
                         // {
                         //     "key": "isActive",
                         //     "value": true

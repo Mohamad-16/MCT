@@ -1515,16 +1515,8 @@ export class AthleteComponent {
                         }
 
 
-                    ],
-                    "rangeFilter": [
-                        {
-                            // "key": "createdAt",
-                            // "value": {
-                            //     "from": "string",
-                            //     "to": "string"
-                            // }
-                        }
                     ]
+
                 },
                 "sort": this.filterQuery.sort,
                 "pagination": this.filterQuery.pagination
