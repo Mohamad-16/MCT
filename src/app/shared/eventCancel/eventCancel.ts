@@ -147,7 +147,7 @@ export class EventCancelModelDialoueComponet {
         }
         else {
             this.selectedActiveDates = [this.eventDate.format("YYYY-MM-DDT00:00:00.000") + "Z"]
-            this.unDoSelectedActiveDates = [this.eventDate.format("YYYY-MM-DDT00:00:00.000") + "Z"]
+
         }
         var response = {
             selectedActiveDates: this.selectedActiveDates,
