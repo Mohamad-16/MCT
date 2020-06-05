@@ -1235,7 +1235,7 @@ export class NewTeamComponent {
     configureStaffOnly() {
         if (this.teamdata.isStaffOnly) {
             this[this.allArrList[0]] = []
-            this.tabListArr = ['Athletes', 'Staffs', 'Events'];
+            this.tabListArr = ['Athletes', 'Staff', 'Events'];
             if (this.selectedTabIndx == 0) {
                 this.selectedTabIndx = 1
                 this.rows = this[this.allArrList[this.selectedTabIndx]]

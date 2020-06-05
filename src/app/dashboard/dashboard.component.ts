@@ -1667,7 +1667,7 @@ export class DashboardComponent {
             if (res.pollOn == 'teams') {
                 reqObj.teamIds.push(element._id);
             } else if (res.pollOn == 'clubs') {
-                reqObj.locations.push(element._id);
+                reqObj.locations.push(element.id);
             }
         });
         // this.pollListDate.unshift(res);

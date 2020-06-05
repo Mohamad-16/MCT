@@ -127,7 +127,7 @@
                         <div class="col-md-2 ">
                             <div class="form-group">
                                 <label *ngIf="!teamdata.isStaffOnly">Maximum Coaches</label>
-                                <label *ngIf="teamdata.isStaffOnly">Maximum Staffs</label>
+                                <label *ngIf="teamdata.isStaffOnly">Maximum Staff</label>
                                 <input type="number" (keypress)="numberOnly($event)" type="text"
                                     [(ngModel)]="teamdata.maxCoach" class="form-control dark_input width-100-px"
                                     (blur)="validateCapacityForCoaches()" [disabled]="endedSeason" />

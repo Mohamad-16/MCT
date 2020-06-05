@@ -64,12 +64,12 @@ export class NewFeedModel {
         this.dialogRef = this.dialog.open(NewFeedComponent, this.config);
         this.dialogRef.componentInstance.deafultLocation = this.selectedLocation;
         this.dialogRef.afterClosed().subscribe(result => {
-            console.log('result', result);
+
             this.lastCloseResult = result;
             this.dialogRef = null;
         });
         this.dialogRef.componentInstance.emitParent.subscribe(res => {
-            console.log('res', res);
+
             this.emitfun.emit(res);
         });
         console.log('triggerd model...')
@@ -110,7 +110,7 @@ export class NewFeedComponent {
     videoUploadDisabled: boolean;
     constructor(private SettingService: SettingService, private sanitizer: DomSanitizer, public TeamService: TeamService, public dialogRef: MdDialogRef<NewFeedComponent>) {
         let parentData = this.dialogRef._containerInstance.dialogConfig.data;
-        console.log('parentData', parentData);
+
         this.isEdit = parentData.isEdit;
         this.feedData = parentData.feedData;
     }
@@ -133,8 +133,6 @@ export class NewFeedComponent {
 
     ngOnInit() {
         this.errorMap = new MapService();
-        console.log("/this.feedData", this.feedData);
-
 
         if (this.isEdit && this.feedData) {
             this.newFeedData = {
@@ -145,7 +143,7 @@ export class NewFeedComponent {
                 sharedTo: [],
                 feedOn: this.feedData.postTo
             }
-            console.log("/this.newFeedData", this.newFeedData);
+
             if (this.feedData.postTo == 'teams') {
                 this.newFeedData.sharedTo = this.feedData.teams.map((team) => { return team._id })
             }
@@ -233,7 +231,7 @@ export class NewFeedComponent {
         }
         else {
             this.apiLoader = false;
-            console.log('error, cant find the URL to get list.');
+
         }
 
     }
@@ -249,12 +247,12 @@ export class NewFeedComponent {
             }
         });
 
-        console.log(this.listArr);
+
     }
 
     saveFeed() {
         if (this.validations(0)) {
-            console.log('new feed data', this.newFeedData);
+
             var selectedChxbox = [];
             this.listArr.filter(list => {
                 if (list.status == true) {
@@ -304,7 +302,7 @@ export class NewFeedComponent {
             }
         }
 
-        console.log('this.errorMap', this.errorMap);
+
         if (this.errorMap.isEmpty()) {
             return true;
         } else {
@@ -314,13 +312,12 @@ export class NewFeedComponent {
 
 
     addLink() {
-        console.log('inside addLink');
+
         this.newFeedData.links.push({ linkUrl: "" });
-        console.log('this.newFeedData.links', this.newFeedData.links);
+
     }
     fileUpload1(event: any, res) {
-        console.log("Vide0/iamge");
-        console.log('res', res);
+
         var reader = new FileReader();
         reader.onload = (e: FileReaderEvent) => {
             console.log(e);
