@@ -102,9 +102,9 @@ export class AthleteDetailComponent {
     mainType: string
     filterForAddingClass = {
         "searchKey": "",
-        "sort": [
+        // "sort": [
 
-        ],
+        // ],
         "pagination": {
             "page": 0,
             "limit": 50
@@ -687,7 +687,7 @@ export class AthleteDetailComponent {
         }
 
         let reqObj = {
-            "sort": [],
+            // "sort": [],
             "pagination": {
                 "page": 0,
                 "limit": 50,
@@ -2731,19 +2731,11 @@ export class AthleteDetailComponent {
                         "value": this.athleteDetail._id
                     }
                 ],
-                "rangeFilter": [
-                    {
-                        // "key": "createdAt",
-                        // "value": {
-                        //     "from": "string",
-                        //     "to": "string"
-                        // }
-                    }
-                ]
+                "rangeFilter": []
             },
-            "sort": [
+            // "sort": [
 
-            ],
+            // ],
             "pagination": {
                 "page": 0,
                 "limit": 50

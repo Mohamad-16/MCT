@@ -623,7 +623,8 @@ export class AttendanceView implements OnInit {
                 ],
                 "rangeFilter": [
                     {
-                        "key": "date",
+                        // "key": "date",
+                        "key": "details.approvalDetails.date",
                         "value": {
                             "from": this.firstDate.format("YYYY-MM-DD"),
                             "to": this.lastDate.format("YYYY-MM-DD")

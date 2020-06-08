@@ -130,9 +130,9 @@ export class NewTeamModelDialoueComponet {
         this.teamLoader = true;
         this.filter = {
             "searchKey": "",
-            "sort": [
-                ""
-            ],
+            // "sort": [
+            //     ""
+            // ],
             "pagination": {
                 "page": 0,
                 "limit": 0
