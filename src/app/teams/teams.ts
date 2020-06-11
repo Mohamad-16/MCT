@@ -464,7 +464,6 @@ export class TeamComponent {
         this.filterQuery = {
             "searchKey": "",
             "sort": [
-                ""
             ],
             "filters": {
                 "type": "VALUE",
