@@ -1474,6 +1474,8 @@ export class AthleteComponent {
                 this.filterQuery.filters['valueFilters'].push(obj3);
             }
         } else if (this.selectedTabIndx == 2) {
+            console.log("this.seasonId", this.seasonId);
+
             // let obj = {
             //     "key": "isDeleted",
             //     "value": false

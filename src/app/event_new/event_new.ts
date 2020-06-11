@@ -2016,6 +2016,8 @@ export class Event_newComponent {
         });
     }
     updateCancelEvent(res, cancelRequest) {
+        console.log("=---=---=>", cancelRequest);
+
         res.selectedActiveDates.forEach(activeDate => {
             cancelRequest.cancellingDate = moment(activeDate).format("YYYY-MM-DD")
 
