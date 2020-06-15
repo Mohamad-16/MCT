@@ -224,12 +224,11 @@
                                             (change)="onChangeValue()" />
                                     </div>
                                 </div>
-                                <div class="col-xs-2">
+                                <div class="col-xs-2" *ngIf="athleteDetail.age <= 18">
                                     <div class="form-group">
                                         <label>User Name</label>
-                                        <input type="text" disabled *ngIf="athleteDetail.age <= 18"
-                                            [(ngModel)]="athleteDetail.userName" class="form-control dark_input"
-                                            (change)="onChangeValue()" />
+                                        <input type="text" disabled [(ngModel)]="athleteDetail.userName"
+                                            class="form-control dark_input" (change)="onChangeValue()" />
                                     </div>
                                 </div>
                                 <div class="col-xs-2">
