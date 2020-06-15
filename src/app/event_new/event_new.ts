@@ -1980,10 +1980,11 @@ export class Event_newComponent {
             this.deleteEvent()
         }
         else {
-            if (res.selectedActiveDates.length != 0) {
+            console.log("res.selectedActiveDates=====>", res.selectedActiveDates, res.selectedActiveDates.length)
+            if (res.selectedActiveDates.length && res.selectedActiveDates.length != 0) {
                 promises.push(this.updateCancelEvent(res, cancelRequest));
             }
-            if (res.unDoSelectedActiveDates.length != 0) {
+            if (res.unDoSelectedActiveDates && res.unDoSelectedActiveDates.length != 0) {
                 promises.push(this.updateUndoCancelEvent(res, undoCancelRequest));
 
             }
