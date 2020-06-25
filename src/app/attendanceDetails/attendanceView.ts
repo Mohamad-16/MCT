@@ -52,6 +52,9 @@ export class AttendanceView implements OnInit {
     @ViewChild('myTable') myTable;
     eventID: any;
     eventDate: any;
+    historyData: any;
+    userHistory: any = [];
+    fullFormatColumnDates: any = [];
 
     constructor(private location: Location,
         private SettingService: SettingService,
@@ -189,6 +192,18 @@ export class AttendanceView implements OnInit {
         this.rangeStart = oneMonthBefore
         this.rangeEnd = new Date(this.eventData.dates[0].to)
 
+        this.userHistory = await this.getUserEventHistory()
+
+
+        this.userHistory.forEach(athlete => {
+            var userId = athlete.userId
+            if (!this.athletes.find(athlete => athlete.id == userId)) {
+                var user = new UserAttendance()
+                user.id = athlete.userId
+                user.name = athlete.firstName + " " + athlete.lastName;
+                this.athletes.push(user)
+            }
+        });
         this.onChangeTab();
 
     }
@@ -522,10 +537,11 @@ export class AttendanceView implements OnInit {
             }
 
             this.columnList = JSON.parse(JSON.stringify(this.globalColumnList));
-
+            this.fullFormatColumnDates = []
             this.columnList = this.columnList.filter((column) => {
                 if (column.key != 'setindex' && column.key != 'name') {
                     var columnDate = moment(column.label, 'DD/MM (ddd)').format("DD-MM-YYYY")
+                    this.fullFormatColumnDates.push(columnDate)
                     if (this.eventData.activeDays && !this.eventData.activeDays.includes(columnDate)) {
                         return false
                     }
@@ -552,11 +568,29 @@ export class AttendanceView implements OnInit {
     resetAttendanceDetails() {
 
         this.athletes.forEach(athlete => {
+            var user: any = {};
+            user = this.userHistory.find(history => (history.userId == athlete.id))
+
+            var userAddedAt = moment(user.createdAt[0]).format("DD/MM/YYYY")
+            console.log(athlete.name, userAddedAt)
             for (let i = 1; i <= this.columnList.length - 2; i++) {
                 // IMPORTANT : this.columnList[0] is for serial number and this.columnList[1] is for user name so skip both of them
-                var date = moment(this.columnList[i + 1].label, 'DD/MM (ddd)')
-                athlete["key" + i] = this.eventData.type[0].name == "Social Event" ? "" : (this.eventData.type[0].name == "Competitions" ? "Present" : (date.isSameOrBefore(moment().startOf('day')) ? "Attendance Not Marked" : ""))
+                var date = moment(this.columnList[i + 1].label, 'DD/MM (ddd)');
+                // /var canShowAttendance = date.isSameOrAfter(userAddedAt);
+                var fullFormatColumnDate = moment(this.fullFormatColumnDates[i - 1], 'DD/MM/YYYY')
+                console.log(fullFormatColumnDate, moment(userAddedAt, 'DD/MM/YYYY'));
+                if (user) {
+                    var canShowAttendance = fullFormatColumnDate.isSameOrAfter(moment(userAddedAt, 'DD/MM/YYYY'))
+
+                }
+                else {
+                    var canShowAttendance = true
+                }
+                athlete["key" + i] = this.eventData.type[0].name == "Social Event" ? "" : (this.eventData.type[0].name == "Competitions" ? "Present" : (date.isSameOrBefore(moment().startOf('day')) && canShowAttendance ? "Attendance Not Marked" : ""))
             }
+
+            // athlete["key" + i] = this.eventData.type[0].name == "Social Event" ? "" : (this.eventData.type[0].name == "Competitions" ? "Present" : (date.isSameOrBefore(moment().startOf('day')) ? "Attendance Not Marked" : ""))
+
         });
         this.coaches.forEach(coach => {
             for (let i = 1; i <= this.columnList.length - 2; i++) {
@@ -849,6 +883,96 @@ export class AttendanceView implements OnInit {
             this.currentUsers = this.coaches
         }
     }
+    getUserEventHistory() {
+        var showLoader = true;
+        if (showLoader) {
+            this.editLoader = true;
+        }
+
+        let reqObj = {
+            "sort": [
+                "+firstName"
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 50,
+                "index": 0
+            },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": [
+                    {
+                        "key": "mainType",
+                        "value": "CALENDER"
+                    },
+                    {
+                        "key": "event._id",
+                        "value": this.eventData._id
+                    }
+                    // {
+                    //     "key": "subType",
+                    //     "value": "USER_ADD"
+                    // }
+                ]
+            }
+        };
+        var subType = ["USER_ADD", "USER_REMOVE"]
+        for (var i = 0; i < subType.length; i++) {
+            var obj = { key: "subType", value: subType[i] }
+            reqObj.filters.valueFilters.push(obj)
+        }
+        reqObj.filters.valueFilters.push
+        return new Promise((resolve, reject) => {
+            try {
+                this.SettingService.getHistoryList(reqObj).subscribe(res => {
+                    if (res && res.result && res.result.data && res.result.data[0]) {
+                        this.editLoader = false
+                        console.log("response == >", res.result.data);
+                        this.historyData = res.result.data
+                        // ***********
+
+                        let newObj;
+                        newObj = this.historyData.reduce((acc, item) => {
+                            if (!acc[item.user[0]._id]) {
+                                acc[item.user[0]._id] = {
+                                    mainType: item.mainType,
+                                    userId: item.user[0]._id,
+                                    subType: [],
+                                    firstName: item.user[0].firstName,
+                                    lastName: item.user[0].lastName,
+                                    createdAt: []
+                                };
+                            }
+                            acc[item.user[0]._id].createdAt.push(item.createdAt);
+                            acc[item.user[0]._id].subType.push(item.subType);
+
+                            return acc;
+                        }, {});
+                        for (const key in newObj) {
+                            this.userHistory.push(newObj[key]);
+                        }
+                        console.log("this.userHistory", this.userHistory)
+                        resolve(this.userHistory)
+                        // ***********
+                    }
+                }, error => {
+                    this.editLoader = false;
+                    reject(null)
+                },
+                    () => {
+                        this.editLoader = false;
+                        reject(null)
+                    }
+                );
+            }
+            catch (e) {
+                this.editLoader = false;
+                reject(null)
+            }
+        });
+
+    }
+
 }
 
 class UserAttendance {
