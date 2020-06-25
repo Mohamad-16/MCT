@@ -18,6 +18,7 @@ import 'rxjs/Rx';
 import { Observable } from 'rxjs';
 import * as _ from 'underscore';
 import { AthleteService } from '../services/athleteService';
+import { async } from '@angular/core/testing';
 
 @Component({
     selector: 'athelete',
@@ -522,6 +523,7 @@ export class AthleteComponent {
             this.onActivate({ page: this.filterQuery.pagination.page + 1 });
             this.listLoader = false;
         })
+        this.getTeamsOfUser(0)
     };
 
     sortCallback(sortInfo: { sorts: { dir: string, prop: string }[], column: {}, prevValue: string, newValue: string }) {
@@ -571,6 +573,7 @@ export class AthleteComponent {
                 this.TeamService.getTeamList(filter).subscribe(
                     data => {
                         if (data.result.data && data.result.data.length > 0) {
+                            console.log(data.result.data)
                             resolve(data.result.data)
                         }
                         else {
@@ -1694,9 +1697,13 @@ export class AthleteComponent {
 
     }
     onSelect({ selected }) {
-        console.log('Select Event', selected, this.selected);
+        // console.log('Select Event', selected, this.selected);
         this.selected.splice(0, this.selected.length);
         this.selected.push(...selected);
+        // this.selected.forEach(async (obj) => {
+        //     obj.teams = await this.getTeamsOfUser(obj._id)
+        // })
+        // console.log('Select Event', this.selected);
     }
     viewDetail(obj) {
         var url = ""
