@@ -18,7 +18,6 @@ import 'rxjs/Rx';
 import { Observable } from 'rxjs';
 import * as _ from 'underscore';
 import { AthleteService } from '../services/athleteService';
-import { async } from '@angular/core/testing';
 
 @Component({
     selector: 'athelete',
@@ -523,7 +522,7 @@ export class AthleteComponent {
             this.onActivate({ page: this.filterQuery.pagination.page + 1 });
             this.listLoader = false;
         })
-        this.getTeamsOfUser(0)
+        // this.getTeamsOfUser(0)
     };
 
     sortCallback(sortInfo: { sorts: { dir: string, prop: string }[], column: {}, prevValue: string, newValue: string }) {
