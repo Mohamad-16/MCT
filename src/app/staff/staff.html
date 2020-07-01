@@ -192,7 +192,12 @@
                         </div>
 
                     </ng-template>
+                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                        *ngIf="list?.key == 'dateRange' && selectedTabIndx == 4">
+                        <span *ngIf="list.key == 'dateRange'"> {{row.startDate| date: 'dd MMM y'}} -
+                            {{ row.endDate| date: 'dd MMM y'}}</span>
 
+                    </ng-template>
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
                         *ngIf="list?.key == 'status' && selectedTabIndx == 7">
                         <!--[ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'"-->

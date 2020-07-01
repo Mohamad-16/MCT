@@ -149,7 +149,7 @@ export class TeamComponent {
             {
                 label: 'Season Date',
                 key: 'dateRange',
-                width: 150
+                width: 180
             },
             {
                 label: 'Participants',

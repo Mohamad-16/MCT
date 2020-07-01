@@ -194,7 +194,7 @@ export class AttendanceView implements OnInit {
 
         this.userHistory = await this.getUserEventHistory()
 
-
+        // this.userHistory = []
         this.userHistory.forEach(athlete => {
             var userId = athlete.userId
             if (!this.athletes.find(athlete => athlete.id == userId)) {
@@ -572,14 +572,22 @@ export class AttendanceView implements OnInit {
             user = this.userHistory.find(history => (history.userId == athlete.id))
 
             var userAddedAt = moment(user.createdAt[0]).format("DD/MM/YYYY")
-            console.log(athlete.name, userAddedAt)
+            if (user.removedAt) {
+                var userRemovedAt = moment(user.removedAt).format("DD/MM/YYYY")
+
+            }
+            // console.log(athlete.name, userAddedAt, userRemovedAt)
             for (let i = 1; i <= this.columnList.length - 2; i++) {
                 // IMPORTANT : this.columnList[0] is for serial number and this.columnList[1] is for user name so skip both of them
                 var date = moment(this.columnList[i + 1].label, 'DD/MM (ddd)');
                 // /var canShowAttendance = date.isSameOrAfter(userAddedAt);
                 var fullFormatColumnDate = moment(this.fullFormatColumnDates[i - 1], 'DD/MM/YYYY')
-                console.log(fullFormatColumnDate, moment(userAddedAt, 'DD/MM/YYYY'));
-                if (user) {
+                // console.log(fullFormatColumnDate, moment(userAddedAt, 'DD/MM/YYYY'));
+                if (user && userRemovedAt) {
+                    var canShowAttendance = fullFormatColumnDate.isSameOrAfter(moment(userAddedAt, 'DD/MM/YYYY')) && fullFormatColumnDate.isSameOrBefore(moment(userRemovedAt, 'DD/MM/YYYY'))
+
+                }
+                else if (user) {
                     var canShowAttendance = fullFormatColumnDate.isSameOrAfter(moment(userAddedAt, 'DD/MM/YYYY'))
 
                 }
@@ -940,6 +948,7 @@ export class AttendanceView implements OnInit {
                                     subType: [],
                                     firstName: item.user[0].firstName,
                                     lastName: item.user[0].lastName,
+
                                     createdAt: []
                                 };
                             }
@@ -951,6 +960,15 @@ export class AttendanceView implements OnInit {
                         for (const key in newObj) {
                             this.userHistory.push(newObj[key]);
                         }
+                        this.userHistory.filter((obj) => {
+                            if (obj.subType[obj.subType.length - 1] == "USER_REMOVE") {
+                                console.log(obj.firstName, obj.lastName)
+                                obj.removedAt = obj.createdAt[obj.createdAt.length - 1]
+                                // console.log("removerAt", obj.removedAt);
+
+                            }
+
+                        })
                         console.log("this.userHistory", this.userHistory)
                         resolve(this.userHistory)
                         // ***********
