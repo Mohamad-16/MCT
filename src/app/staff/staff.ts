@@ -402,6 +402,13 @@ export class StaffComponent {
                         const target = data[i].user[0];
                         const source = data[i]
                         data[i] = Object.assign(target, source);
+                        this.seasonData.filter((season) => {
+                            if (season._id === data[i].season) {
+                                data[i]['startDate'] = season.startDate
+                                data[i]['endDate'] = season.endDate
+                            }
+                        })
+                        console.log("data[i]", data[i]['startDate'], data[i]['endDate'])
                     }
 
                     data[i]['setindex'] = i + this.filterQuery.pagination.index + 1;
@@ -734,6 +741,11 @@ export class StaffComponent {
                     label: 'Contact',
                     key: 'contact',
                     prop: 'contact'
+                },
+                {
+                    label: 'Season Date',
+                    key: 'dateRange',
+                    width: 200
                 },
                 {
                     label: 'Location',
