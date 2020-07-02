@@ -948,7 +948,6 @@ export class AttendanceView implements OnInit {
                                     subType: [],
                                     firstName: item.user[0].firstName,
                                     lastName: item.user[0].lastName,
-
                                     createdAt: []
                                 };
                             }

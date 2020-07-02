@@ -64,7 +64,6 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   filterQuery = {
     "searchKey": "",
     "sort": [
-      ""
     ],
     "pagination": {
       "page": 0,
