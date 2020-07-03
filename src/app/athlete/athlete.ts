@@ -438,7 +438,7 @@ export class AthleteComponent {
                                 data[i]['endDate'] = season.endDate
                             }
                         })
-                        console.log("data[i]", data[i]['startDate'], data[i]['endDate'])
+                        // console.log("data[i]", data[i]['startDate'], data[i]['endDate'])
                     }
 
                     data[i]['setindex'] = i + this.filterQuery.pagination.index + 1;

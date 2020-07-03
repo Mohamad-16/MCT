@@ -2587,13 +2587,13 @@ export class StaffDetailComponent {
                     }
                 ],
                 "rangeFilter": [
-                    {
-                        // "key": "createdAt",
-                        // "value": {
-                        //     "from": "string",
-                        //     "to": "string"
-                        // }
-                    }
+                    // {
+                    // "key": "createdAt",
+                    // "value": {
+                    //     "from": "string",
+                    //     "to": "string"
+                    // }
+                    // }
                 ]
             },
             "sort": [
