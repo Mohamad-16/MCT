@@ -1526,6 +1526,7 @@ export class DashboardComponent {
             "teamIds": [],
             "staffs": []
         };
+        delete res.metaObj
         for (let j = 0; j < res.links.length; j++) {
             reqObj.links.push(res.links[j].linkUrl);
         }
