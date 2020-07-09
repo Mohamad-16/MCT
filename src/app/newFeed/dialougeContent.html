@@ -36,16 +36,57 @@
                                 <span class=" text-danger" *ngIf="errorMap.get('feeddesc')!=null">
                                     {{errorMap.get('feeddesc')}}</span>
                                 <div class="ptb15 pos-rel width100" *ngIf="newFeedData.links.length > 0">
-                                    <div class="dis-block mtb10 mlr10 pos-rel"
-                                        *ngFor="let link of newFeedData.links; let i = index">
-                                        <!-- *ngIf="!isEdit" -->
-                                        <span class="pos-absolute deleteIcon cursorPt miconcloseX"
-                                            (click)="removeUrl(i)"></span>
-                                        <!-- [disabled]="isEdit" -->
-                                        <input type="text" class="form-control urlText"
-                                            placeholder="Enter your URL here" [(ngModel)]="link['linkUrl']">
-                                        <span class="text-danger"
-                                            *ngIf="errorMap.get('validUrl'+i)!=null">{{errorMap.get('validUrl'+i)}}</span>
+                                    <div *ngFor="let link of newFeedData.links; let i = index">
+
+                                        <div class="dis-block mtb10 mlr10 pos-rel">
+                                            <!-- *ngIf="!isEdit" -->
+                                            <span class="pos-absolute deleteIcon cursorPt miconcloseX"
+                                                (click)="removeUrl(i)"></span>
+                                            <!-- [disabled]="isEdit" -->
+                                            <input type="text" class="form-control urlText"
+                                                placeholder="Enter your URL here" [(ngModel)]="link['linkUrl']"
+                                                (keyup)='onKeyUp($event,i)'>
+                                            <span class="text-danger"
+                                                *ngIf="errorMap.get('validUrl'+i)!=null">{{errorMap.get('validUrl'+i)}}</span>
+                                        </div>
+                                        <div *ngIf="!loadMetaData[i] && link['linkUrl']" class=""
+                                            style="text-align: center;color:#9999fe">
+                                            <div class="" style="text-align: center;color:#9999fe">Fetching Preview
+                                            </div>
+                                        </div>
+                                        <div
+                                            *ngIf="newFeedData['metaObj'] && newFeedData['metaObj'][i] && loadMetaData[i]">
+                                            <div class="linkUrl">
+                                                <a [href]="" style="color: #3d3f45;" target="_blank">
+                                                    <div class="linkPreviewContainer mlr10">
+
+                                                        <div class="img-container height-60"
+                                                            *ngIf="newFeedData.metaObj[i].metaImage"><img
+                                                                [src]="newFeedData.metaObj[i].metaImage"
+                                                                onError="this.src='../../assets/cheerTribeImages/nopreview1.jpeg'">
+                                                        </div>
+                                                        <div class="img-container height-80"
+                                                            *ngIf="!newFeedData.metaObj[i].metaImage"><img height="80px"
+                                                                src="../../assets/cheerTribeImages/nopreview1.jpeg">
+                                                        </div>
+
+                                                        <span style="width:2px"></span>
+                                                        <div class="text-container">
+                                                            <h5 class="metaTitle">{{newFeedData.metaObj[i].metaTitle}}
+                                                            </h5>
+
+
+                                                            <p class="metaDesc"
+                                                                style="    color: rgba(73, 71, 71, 0.87);">
+                                                                {{newFeedData.metaObj[i].metaDesc}}</p>
+                                                            <a class="metaLink"
+                                                                target="_blank">{{newFeedData.metaObj[i].metaLink}}</a>
+                                                        </div>
+                                                    </div>
+                                                </a>
+                                                <br>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="plr15 ptb15 pos-rel width100"

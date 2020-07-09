@@ -11,6 +11,7 @@ import { TeamService } from '../services/team.service';
 import { ErrorshowService } from '../services/error_show.service';
 import { DomSanitizer } from '@angular/platform-browser';
 import { environment } from '../../environments/environment';
+import { Observable } from 'rxjs/Observable';
 @Component({
     selector: "new_feed",
     templateUrl: "newFeedDialouge.html"
@@ -108,6 +109,11 @@ export class NewFeedComponent {
     rootUrl: string = environment.apiHost;
     isImageUploadDisabled: boolean;
     videoUploadDisabled: boolean;
+    value: any;
+    metaObjResponse: any = {};
+    loadMetaData: any = []
+
+
     constructor(private SettingService: SettingService, private sanitizer: DomSanitizer, public TeamService: TeamService, public dialogRef: MdDialogRef<NewFeedComponent>) {
         let parentData = this.dialogRef._containerInstance.dialogConfig.data;
 
@@ -168,7 +174,8 @@ export class NewFeedComponent {
                 images: [],
                 imagesEvent: [],
                 sharedTo: [],
-                feedOn: 'staff'
+                feedOn: 'staff',
+                metaObj: []
             }
             this.onChnageFeedOn()
             this.urlArr = {
@@ -331,6 +338,7 @@ export class NewFeedComponent {
 
     removeUrl(idx) {
         this.newFeedData.links.splice(idx, 1);
+        this.newFeedData.metaObj.splice(idx, 1)
     }
 
     removeImg(idx) {
@@ -409,6 +417,128 @@ export class NewFeedComponent {
     isVideoUploadEnabled() {
         var images = this.newFeedData.images.filter((obj) => obj.slice(5, 10) == "image");
         return (images.length > 0) ? true : false
+    }
+
+    getCompleteLink(link) {
+        return (link.includes('http://') || link.includes('https://')) ? link : 'http://' + link
+    }
+    onKeyUp(event, i) {
+        // console.log(event, i);
+        let observable = Observable.fromEvent(event.target, 'keyup')
+            .map(value => event.target.value)
+            .debounceTime(2000)
+            .distinctUntilChanged()
+        // .flatMap((search) => {
+        //     // call the service
+        // });
+        observable.subscribe(async (data) => {
+            this.value = data;
+            // console.log("**", this.value);
+            let linkparam = this.value
+            this.loadMetaData[i] = false
+
+            if (linkparam != null) {
+
+                var url = "https://cors-anywhere.herokuapp.com/";
+                var link = url + linkparam;
+
+                this.metaObjResponse = await this.getMetaData(link, linkparam);
+                // console.log("call", metaObjResponse);
+                if (this.metaObjResponse.invalidLink) {
+
+                    this.metaObjResponse['metaLink'] = linkparam;
+                    this.newFeedData['metaObj'][i] = this.metaObjResponse
+                    this.loadMetaData[i] = true;
+                } else {
+                    // console.log(this.metaObjResponse);
+                    this.metaObjResponse['metaLink'] = linkparam;
+                    this.newFeedData['metaObj'][i] = this.metaObjResponse
+                    this.loadMetaData[i] = true
+                }
+                // console.log("this.newFeedData", this.newFeedData);
+            }
+        });
+        return 1;
+    }
+    async getMetaData(link, item) {
+
+        return new Promise((resolve, reject) => {
+            try {
+                $.get(link, (data) => {
+                    var metaObj = {
+                        metaTitle: '',
+                        metaDesc: '',
+                        metaLink: '',
+                        metaImage: ''
+                    };
+                    metaObj.metaTitle = $(data).filter('meta[property="og:title"]').attr("content");
+                    if (!metaObj.metaTitle) {
+                        const doc = new DOMParser().parseFromString(data, "text/html")
+                        const match = doc.querySelectorAll('title').item(0)
+                        metaObj.metaTitle = match.innerText;
+                    }
+                    metaObj.metaDesc = $(data).filter('meta[property="og:description"]').attr("content");
+                    if (!metaObj.metaDesc) {
+                        metaObj.metaDesc = $(data).filter('meta[name="description"]').attr("content");
+                    }
+
+                    metaObj.metaImage = $(data).filter('meta[property="og:image"]').attr("content");
+                    if (!metaObj.metaImage) {
+                        metaObj.metaImage = $(data).filter('link[rel="icon"]').attr("href");
+                        if (metaObj.metaImage) {
+                            metaObj.metaImage = (metaObj.metaImage.includes('http://') || metaObj.metaImage.includes('https://')) ? metaObj.metaImage : item + metaObj.metaImage
+
+                        }
+                    }
+                    if (!metaObj.metaImage) {
+                        metaObj.metaImage = $(data).filter('link[rel="icon"]').attr("href");
+                        if (metaObj.metaImage) {
+                            metaObj.metaImage = (metaObj.metaImage.includes('http://') || metaObj.metaImage.includes('https://')) ? metaObj.metaImage : item + metaObj.metaImage
+
+                        }
+                    }
+                    if (!metaObj.metaImage) {
+                        metaObj.metaImage = $(data).filter('link[rel="shortcut icon"]').attr("href");
+                        if (metaObj.metaImage) {
+                            metaObj.metaImage = (metaObj.metaImage.includes('http://') || metaObj.metaImage.includes('https://')) ? metaObj.metaImage : item + metaObj.metaImage
+
+                        }
+                    }
+
+                    if (!metaObj.metaImage) {
+                        const doc = new DOMParser().parseFromString(data, "text/html")
+                        let metaImage = doc.querySelectorAll('img').item(0)
+                        if (metaImage)
+                            metaObj.metaImage = metaImage.src;
+                    }
+
+
+                    if (metaObj) {
+                        resolve(metaObj)
+                    } else {
+                        resolve(0)
+                    }
+
+                }).fail(function () {
+                    resolve({
+                        invalidLink: true,
+                        metaTitle: '',
+                        metaDesc: '',
+                        metaImage: '',
+                        metaLink: '',
+                    })
+                    // console.log("fail", item);
+                })
+
+            }
+            catch (e) {
+                resolve(0)
+            }
+
+        }
+
+        )
+
     }
 }
 
