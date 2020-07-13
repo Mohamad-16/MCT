@@ -314,16 +314,15 @@ export class StaffComponent {
         this.onChangeTab();
     }
     callSearchFunc(text) {
+        localStorage.removeItem('searchKey')
         this.filterQuery.searchKey = text;
         // this.getInitialData(this.filterQuery);
+        localStorage.setItem("searchKey", text);
         let init = {
             offset: 0,
             searchKey: text
         };
-        console.log("callSearchFunc");
-
         this.getMoreRecords(init);
-
     }
 
     onRowLimitChange(value) {
@@ -332,10 +331,13 @@ export class StaffComponent {
     }
 
     getMoreRecords(event) {
-        console.log("get more records");
-
+        // console.log("get more records", localStorage.getItem('searchKey'));
+        if (localStorage.getItem('searchKey')) {
+            event.searchKey = localStorage.getItem('searchKey');
+            this.searchText.nativeElement.value = localStorage.getItem('searchKey');
+            // this.searchText.nativeElement.form.value = localStorage.getItem('searchKey');
+        }
         this.listLoader = true;
-
         var offsetValue = event.offset
         offsetValue = offsetValue + 1
         this.filterQuery = {
@@ -461,6 +463,7 @@ export class StaffComponent {
             localStorage.removeItem('StaffTabIdx');
             this.onChangeTab();
         }
+
     }
 
     sortCallback(sortInfo: { sorts: { dir: string, prop: string }[], column: {}, prevValue: string, newValue: string }) {
