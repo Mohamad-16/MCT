@@ -215,7 +215,7 @@
                                 </div>
                                 <div class="col-xs-2">
                                     <div class="form-group">
-                                        <label>Account ID</label>
+                                        <label>Account ID Email</label>
                                         <input type="text" *ngIf="athleteDetail.email" disabled
                                             [(ngModel)]="athleteDetail.email" class="form-control dark_input"
                                             (change)="onChangeValue()" />
@@ -239,6 +239,89 @@
                                     </div>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                    <div class="row mlr0 pt20 pb30 brdr-btm-ccc-1 address-container pl15"
+                        *ngIf="!param.preApprovalReqId">
+                        <p class="clr-00-Opcty5 font-13 nomargin">Contacts</p>
+                        <div class="col-md-2 address-box pad15"
+                            *ngFor="let clist of athleteDetail.contacts; let ix = index">
+
+
+                            <span
+                                *ngIf="!param.requestId &&clist.typeOfContact[0] == 'PARENT' && getParentContactCount() > 0 && !checkParent(clist)"
+                                (click)="deleteContact(clist)" class="pos-absolute deleteIcon cursorPt miconcloseX"
+                                style='z-index: 2'></span>
+                            <span
+                                *ngIf="!param.requestId  &&  clist.typeOfContact[0] == 'EMERGENCY' && getEmergencyContactCount() > 0 && !checkParent(clist) "
+                                (click)="deleteContact(clist)" class="pos-absolute deleteIcon cursorPt miconcloseX"
+                                style='z-index: 2'></span>
+
+                            <confirmBack
+                                *ngIf="!param.requestId && clist.typeOfContact == 'PARENT' && getParentContactCount() > 1 && !checkParent(clist)"
+                                (emitFun)="deleteContact(clist)" [valueShowData]="9">
+                                <span class="pos-absolute deleteIcon cursorPt miconcloseX" style='z-index: 2'></span>
+                            </confirmBack>
+                            <confirmBack
+                                *ngIf="!param.requestId && clist.typeOfContact == 'EMERGENCY' && getEmergencyContactCount() > 1"
+                                (emitFun)="deleteContact(clist)" [valueShowData]="10">
+                                <span class="pos-absolute deleteIcon cursorPt miconcloseX" style='z-index: 2'></span>
+                            </confirmBack>
+                            <newfamily (emitfun)="updateContact($event , res)" [myindex]="ix" [data]="clist"
+                                *ngIf="!param.requestId">
+                                <p class="width100 mb0 ptextColor">
+                                    <span class="max-width90 ellipsis">
+                                        {{clist?.name}} {{clist?.lastName}}
+                                    </span>
+                                    <br>
+                                    <span *ngIf=" clist && checkParent(clist)" style="color: #69c36e !important;">Parent
+                                        User
+                                        Account</span>
+                                    <span class="pull-right" *ngIf="clist?.isPrimary">
+                                        <i class="fa fa-star" aria-hidden="true"></i>
+                                    </span>
+                                </p>
+                                <!-- <p class="clr-00-Opcty5">{{clist.typeOfContact}}</p> -->
+
+                                <p class="clr-00-Opcty5" style="display: inline;"
+                                    *ngFor="let item of clist.typeOfContact; index as  j;">
+                                    <span *ngIf="j != 0"> & </span>{{item}}</p>
+
+                                <ul class="plr0 mb0">
+                                    <li class="ellipsis">{{clist?.email}}</li>
+                                    <li>{{clist?.phone}}</li>
+                                </ul>
+                            </newfamily>
+                            <div *ngIf="param.requestId">
+                                <p class="width100 mb0 ptextColor">
+                                    <span class="max-width90 ellipsis">
+                                        {{clist?.name}} {{clist?.lastName}}
+                                    </span>
+
+                                    <span class="pull-right" *ngIf="clist?.isPrimary">
+                                        <i class="fa fa-star" aria-hidden="true"></i>
+                                    </span>
+                                </p>
+                                <p class="clr-00-Opcty5">{{clist?.typeOfContact}}</p>
+                                <ul class="plr0 mb0">
+                                    <li class="ellipsis">{{clist?.email}}</li>
+                                    <li>{{clist?.phone}}</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                        <div class="col-md-2 address-add-box" *ngIf="!param.requestId">
+                            <newfamily (emitfun)="updateContact($event , res)" [myindex]="'new'"
+                                [age]="athleteDetail.age">
+                                <div class="row plusIcon">
+                                    <p class="ptextColor">
+                                        <!--  <i class="miconaddContact" aria-hidden="true"></i>-->
+                                        <img src="../../assets/cheerTribeImages/roundPlus.png">
+                                    </p>
+                                    <p class="ptextColor">Add Contact</p>
+                                </div>
+                            </newfamily>
+
                         </div>
                     </div>
                     <div class="row mlr0 ptb20 brdr-btm-ccc-1">
@@ -536,89 +619,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row mlr0 pt20 pb30 brdr-btm-ccc-1 address-container pl15"
-                        *ngIf="!param.preApprovalReqId">
-                        <p class="clr-00-Opcty5 font-13 nomargin">Contacts</p>
-                        <div class="col-md-2 address-box pad15"
-                            *ngFor="let clist of athleteDetail.contacts; let ix = index">
 
-
-                            <span
-                                *ngIf="!param.requestId &&clist.typeOfContact[0] == 'PARENT' && getParentContactCount() > 0 && !checkParent(clist)"
-                                (click)="deleteContact(clist)" class="pos-absolute deleteIcon cursorPt miconcloseX"
-                                style='z-index: 2'></span>
-                            <span
-                                *ngIf="!param.requestId  &&  clist.typeOfContact[0] == 'EMERGENCY' && getEmergencyContactCount() > 0 && !checkParent(clist) "
-                                (click)="deleteContact(clist)" class="pos-absolute deleteIcon cursorPt miconcloseX"
-                                style='z-index: 2'></span>
-
-                            <confirmBack
-                                *ngIf="!param.requestId && clist.typeOfContact == 'PARENT' && getParentContactCount() > 1 && !checkParent(clist)"
-                                (emitFun)="deleteContact(clist)" [valueShowData]="9">
-                                <span class="pos-absolute deleteIcon cursorPt miconcloseX" style='z-index: 2'></span>
-                            </confirmBack>
-                            <confirmBack
-                                *ngIf="!param.requestId && clist.typeOfContact == 'EMERGENCY' && getEmergencyContactCount() > 1"
-                                (emitFun)="deleteContact(clist)" [valueShowData]="10">
-                                <span class="pos-absolute deleteIcon cursorPt miconcloseX" style='z-index: 2'></span>
-                            </confirmBack>
-                            <newfamily (emitfun)="updateContact($event , res)" [myindex]="ix" [data]="clist"
-                                *ngIf="!param.requestId">
-                                <p class="width100 mb0 ptextColor">
-                                    <span class="max-width90 ellipsis">
-                                        {{clist?.name}} {{clist?.lastName}}
-                                    </span>
-                                    <br>
-                                    <span *ngIf=" clist && checkParent(clist)" style="color: #69c36e !important;">Parent
-                                        User
-                                        Account</span>
-                                    <span class="pull-right" *ngIf="clist?.isPrimary">
-                                        <i class="fa fa-star" aria-hidden="true"></i>
-                                    </span>
-                                </p>
-                                <!-- <p class="clr-00-Opcty5">{{clist.typeOfContact}}</p> -->
-
-                                <p class="clr-00-Opcty5" style="display: inline;"
-                                    *ngFor="let item of clist.typeOfContact; index as  j;">
-                                    <span *ngIf="j != 0"> & </span>{{item}}</p>
-
-                                <ul class="plr0 mb0">
-                                    <li class="ellipsis">{{clist?.email}}</li>
-                                    <li>{{clist?.phone}}</li>
-                                </ul>
-                            </newfamily>
-                            <div *ngIf="param.requestId">
-                                <p class="width100 mb0 ptextColor">
-                                    <span class="max-width90 ellipsis">
-                                        {{clist?.name}} {{clist?.lastName}}
-                                    </span>
-
-                                    <span class="pull-right" *ngIf="clist?.isPrimary">
-                                        <i class="fa fa-star" aria-hidden="true"></i>
-                                    </span>
-                                </p>
-                                <p class="clr-00-Opcty5">{{clist?.typeOfContact}}</p>
-                                <ul class="plr0 mb0">
-                                    <li class="ellipsis">{{clist?.email}}</li>
-                                    <li>{{clist?.phone}}</li>
-                                </ul>
-                            </div>
-
-                        </div>
-                        <div class="col-md-2 address-add-box" *ngIf="!param.requestId">
-                            <newfamily (emitfun)="updateContact($event , res)" [myindex]="'new'"
-                                [age]="athleteDetail.age">
-                                <div class="row plusIcon">
-                                    <p class="ptextColor">
-                                        <!--  <i class="miconaddContact" aria-hidden="true"></i>-->
-                                        <img src="../../assets/cheerTribeImages/roundPlus.png">
-                                    </p>
-                                    <p class="ptextColor">Add Contact</p>
-                                </div>
-                            </newfamily>
-
-                        </div>
-                    </div>
                     <div class="row mlr0 ptb20 brdr-btm-ccc-1" *ngIf="athleteDetail.isRegisterd">
                         <div class="col-md-12">
                             <div class="form-group">

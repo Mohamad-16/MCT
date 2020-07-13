@@ -194,6 +194,7 @@ export class DashboardComponent {
     imageIndex: any;
     dynamicIframeHeight: string;
     loadMetaData: boolean = false;
+    showSeasonFilter: boolean = false;
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox,
         private atp: AmazingTimePickerService, public CalenderService: CalenderService,
         public TeamService: TeamService, public toastr: ToastsManager,
@@ -1147,6 +1148,7 @@ export class DashboardComponent {
     }
 
     onChangeTab() {
+        this.showSeasonFilter = false;
         setTimeout(() => {
             $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
             this.setChartHeight();
@@ -1154,11 +1156,13 @@ export class DashboardComponent {
         if (this.selectedTabIndx == 0) {
 
         } else if (this.selectedTabIndx == 1) {
+            this.showSeasonFilter = true;
             this.feedLoader = true;
             this.initiliseFeedFilters();
             this.getFeedList(this.feedFilter);
         }
         else if (this.selectedTabIndx == 2) {
+            this.showSeasonFilter = true;
             this.pollLoader = true;
             this.initialisePollFilters();
             this.getPollList(this.pollFilter);
