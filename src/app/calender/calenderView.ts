@@ -407,7 +407,7 @@ export class CalenderView {
                 month: {
                     columnFormat: "dddd",
                     timeFormat: "hh:mm A",
-                    eventLimit: 8
+                    eventLimit: 25
                 }
             },
 
