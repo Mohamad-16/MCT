@@ -114,7 +114,8 @@ export class DashboardComponent {
         pendingDualAccountApproval: [],
         events: [],
         deactiveReq: [],
-        casualClassBookings: []
+        casualClassBookings: [],
+        futureSeasonSignUp: []
     };
     loginUser: any;
     charactersWithDisabled: any = [
@@ -195,6 +196,7 @@ export class DashboardComponent {
     dynamicIframeHeight: string;
     loadMetaData: boolean = false;
     showSeasonFilter: boolean = false;
+    futureSeasonSignUpLoader: boolean;
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox,
         private atp: AmazingTimePickerService, public CalenderService: CalenderService,
         public TeamService: TeamService, public toastr: ToastsManager,
@@ -678,7 +680,7 @@ export class DashboardComponent {
 
         this.getBookingList()
         this.getAbsenceRequestList()
-
+        this.getFutureSeasonSignUp()
         this.pendingApprovalListLoading = true;
         this.SettingService.getAtheletList(pendinReq).subscribe(
             data => {
@@ -895,6 +897,52 @@ export class DashboardComponent {
                 this.casualClassBookingListLoading = false;
             }
         )
+    }
+    getFutureSeasonSignUp() {
+        console.log("FutureSeasonSignUp()");
+
+        let futureSeasonSignupFilter = {
+            "sort": [
+                "-createdAt"
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 10,
+                "index": 0
+            },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": [
+                    {
+                        "key": "isActive",
+                        "value": true
+                    }
+                ]
+            }
+        }
+        let obj = {
+            "key": "season",
+            "value": this.seasonId
+        }
+        if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+            futureSeasonSignupFilter.filters['valueFilters'].push(obj);
+        }
+
+        this.futureSeasonSignUpLoader = true;
+        this.SettingService.getPreApprovalList(futureSeasonSignupFilter).subscribe(res => {
+            console.log("1res", res);
+            if (res.result.data) {
+                this.data_dashboard.futureSeasonSignUp = res.result.data
+                console.log("2res", res.result.data);
+
+            }
+            this.futureSeasonSignUpLoader = false;
+        }, err => {
+
+            this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+        })
+
+
     }
     metaObjArray: any = [];
     ngOnInit() {
@@ -1846,6 +1894,20 @@ export class DashboardComponent {
         }
         else {
             let url = '/atheleteDetail/' + objValue._id + '/pending';
+            this.router.navigate(([url]));
+        }
+
+    }
+
+    futureSeasonSignupRequest(objValue): void {
+        console.log('userid', objValue.user[0]._id);
+        if (objValue.scopes.includes('COACH')) {
+            let url = '/staffDetail/preApproval/' + objValue._id + '/preApproval';
+            this.router.navigate([url]);
+        }
+        else {
+
+            let url = '/atheleteDetail/preApproval/' + objValue._id + '/preApproval';
             this.router.navigate(([url]));
         }
 
