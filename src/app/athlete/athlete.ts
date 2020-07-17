@@ -347,12 +347,12 @@ export class AthleteComponent {
     callSearchFunc(text) {
 
         if (text != "") {
-            localStorage.removeItem('searchKeyOfStaff')
+            localStorage.removeItem('searchKeyOfAthlete')
             this.filterQuery.searchKey = text;
-            localStorage.setItem("searchKeyOfStaff", text);
+            localStorage.setItem("searchKeyOfAthlete", text);
         }
         else {
-            localStorage.removeItem('searchKeyOfStaff')
+            localStorage.removeItem('searchKeyOfAthlete')
             delete this.filterQuery.searchKey
         }
         // this.getInitialData();
@@ -375,9 +375,9 @@ export class AthleteComponent {
     }
 
     getMoreRecords(event): void {
-        if (localStorage.getItem('searchKeyOfStaff')) {
-            event.searchKey = localStorage.getItem('searchKeyOfStaff');
-            this.searchText.nativeElement.value = localStorage.getItem('searchKeyOfStaff');
+        if (localStorage.getItem('searchKeyOfAthlete')) {
+            event.searchKey = localStorage.getItem('searchKeyOfAthlete');
+            this.searchText.nativeElement.value = localStorage.getItem('searchKeyOfAthlete');
         }
         this.listLoader = true;
         console.log(event.searchKey)

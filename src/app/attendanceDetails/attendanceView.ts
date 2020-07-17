@@ -197,11 +197,17 @@ export class AttendanceView implements OnInit {
         // this.userHistory = []
         this.userHistory.forEach(athlete => {
             var userId = athlete.userId
+            console.log(athlete);
             if (!this.athletes.find(athlete => athlete.id == userId)) {
                 var user = new UserAttendance()
                 user.id = athlete.userId
                 user.name = athlete.firstName + " " + athlete.lastName;
-                this.athletes.push(user)
+                if (athlete.scopes.includes("ATHLET")) {
+                    this.athletes.push(user)
+                }
+                else {
+                    this.coaches.push(user)
+                }
             }
         });
         this.onChangeTab();
@@ -948,6 +954,7 @@ export class AttendanceView implements OnInit {
                                     subType: [],
                                     firstName: item.user[0].firstName,
                                     lastName: item.user[0].lastName,
+                                    scopes: item.user[0].scopes,
                                     createdAt: []
                                 };
                             }
