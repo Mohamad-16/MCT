@@ -42,7 +42,7 @@ export class ExportFile {
     constructor(public dialog: MdDialog, private ErrorshowService: ErrorshowService) { }
 
     openExportModel() {
-        //console.log('selected records,', this.selectedRecords);
+        console.log('selected records,', this.selectedRecords);
         if (this.selectedRecords.length != 0) {
             this.dialogRef = this.dialog.open(JazzDialogComponent, this.config);
             this.dialogRef.componentInstance.selectedTabIndx = this.selectedTabIndx;

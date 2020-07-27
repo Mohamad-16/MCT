@@ -1280,20 +1280,21 @@ export class Event_newComponent {
             let newAddcoach = [];
 
             if (!this.eventData.isStaffOnly) {
-                if (this.selectedTypeIsSocial) {
-                    let athleteList = await this.getUsersFromSelectedLocations(true)
-                    athlet = athleteList.map((athlete) => {
-                        return athlete._id
-                    })
-                }
-                else {
-                    this.eventData.athletes.forEach(obj => {
-                        athlet.push(obj._id);
-                        if (obj.tId) {
-                            newAddathlet.push(obj._id);
-                        }
-                    });
-                }
+                //We need not to send athlete for social event
+                // if (this.selectedTypeIsSocial) {
+                //     let athleteList = await this.getUsersFromSelectedLocations(true)
+                //     athlet = athleteList.map((athlete) => {
+                //         return athlete._id
+                //     })
+                // }
+                // else {
+                this.eventData.athletes.forEach(obj => {
+                    athlet.push(obj._id);
+                    if (obj.tId) {
+                        newAddathlet.push(obj._id);
+                    }
+                });
+                // }
             }
             if (!this.selectedTypeIsSocial) {
                 this.eventData.teams.forEach(obj => {
@@ -1305,10 +1306,10 @@ export class Event_newComponent {
             }
 
             if (this.selectedTypeIsSocial) {
-                let coachList = await this.getUsersFromSelectedLocations(false)
-                coachId = coachList.map((staff) => {
-                    return staff._id
-                })
+                // let coachList = await this.getUsersFromSelectedLocations(false)
+                // coachId = coachList.map((staff) => {
+                //     return staff._id
+                // })
             }
             else {
                 this.eventData.staffs.forEach(obj => {
@@ -1322,7 +1323,7 @@ export class Event_newComponent {
             var reqObj = {
                 "coverImageId": "",
                 "publishFlag": this.publish,
-                "isLocationLevel": false,
+                "isLocationLevel": this.selectedTypeIsSocial ? true : false,
                 "basicInfo": {
                     "type": this.eventData.type,
                     "subType": this.eventData.subType,
@@ -1353,6 +1354,16 @@ export class Event_newComponent {
                 "season": this.eventData.season
 
             };
+            console.log(this.selectedTypeIsSocial);
+
+            if (this.selectedTypeIsSocial) {
+                reqObj['locationsToAddUsers'] = this.locationIds
+                reqObj.isLocationLevel = true
+                delete reqObj.athletsIds;
+                delete reqObj.staffIds
+            }
+            console.log("reqobj('-')", reqObj);
+
             if (this.selectedCapacityis) {
                 delete reqObj.basicInfo.classCapacity;
             }

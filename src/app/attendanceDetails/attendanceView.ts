@@ -198,14 +198,14 @@ export class AttendanceView implements OnInit {
         this.userHistory.forEach(athlete => {
             var userId = athlete.userId
             console.log(athlete);
-            if (!this.athletes.find(athlete => athlete.id == userId)) {
+            if (!this.athletes.find(athlete => athlete.id == userId) && !this.coaches.find(athlete => athlete.id == userId)) {
                 var user = new UserAttendance()
                 user.id = athlete.userId
                 user.name = athlete.firstName + " " + athlete.lastName;
-                if (athlete.scopes.includes("ATHLET")) {
+                if (athlete.userScopeAtEvent == "ATHLET") {
                     this.athletes.push(user)
                 }
-                else {
+                else if (athlete.userScopeAtEvent = "COACH") {
                     this.coaches.push(user)
                 }
             }
@@ -580,7 +580,6 @@ export class AttendanceView implements OnInit {
             var userAddedAt = moment(user.createdAt[0]).format("DD/MM/YYYY")
             if (user.removedAt) {
                 var userRemovedAt = moment(user.removedAt).format("DD/MM/YYYY")
-
             }
             // console.log(athlete.name, userAddedAt, userRemovedAt)
             for (let i = 1; i <= this.columnList.length - 2; i++) {
@@ -607,10 +606,33 @@ export class AttendanceView implements OnInit {
 
         });
         this.coaches.forEach(coach => {
+            var user: any = {};
+            user = this.userHistory.find(history => (history.userId == coach.id))
+
+            var userAddedAt = moment(user.createdAt[0]).format("DD/MM/YYYY")
+            if (user.removedAt) {
+                var userRemovedAt = moment(user.removedAt).format("DD/MM/YYYY")
+            }
             for (let i = 1; i <= this.columnList.length - 2; i++) {
                 // IMPORTANT : this.columnList[0] is for serial number and this.columnList[1] is for user name so skip both of them
+
                 var date = moment(this.columnList[i + 1].label, 'DD/MM (ddd)')
-                coach["key" + i] = this.eventData.type[0].name == "Social Event" ? "" : (this.eventData.type[0].name == "Competitions" ? "Present" : (date.isSameOrBefore(moment().startOf('day')) ? "Attendance Not Marked" : ""))
+                var date = moment(this.columnList[i + 1].label, 'DD/MM (ddd)');
+                // /var canShowAttendance = date.isSameOrAfter(userAddedAt);
+                var fullFormatColumnDate = moment(this.fullFormatColumnDates[i - 1], 'DD/MM/YYYY')
+                // console.log(fullFormatColumnDate, moment(userAddedAt, 'DD/MM/YYYY'));
+                if (user && userRemovedAt) {
+                    var canShowAttendance = fullFormatColumnDate.isSameOrAfter(moment(userAddedAt, 'DD/MM/YYYY')) && fullFormatColumnDate.isSameOrBefore(moment(userRemovedAt, 'DD/MM/YYYY'))
+
+                }
+                else if (user) {
+                    var canShowAttendance = fullFormatColumnDate.isSameOrAfter(moment(userAddedAt, 'DD/MM/YYYY'))
+
+                }
+                else {
+                    var canShowAttendance = true
+                }
+                coach["key" + i] = this.eventData.type[0].name == "Social Event" ? "" : (this.eventData.type[0].name == "Competitions" ? "Present" : (date.isSameOrBefore(moment().startOf('day')) && canShowAttendance ? "Attendance Not Marked" : ""))
             }
         });
     }
@@ -955,6 +977,7 @@ export class AttendanceView implements OnInit {
                                     firstName: item.user[0].firstName,
                                     lastName: item.user[0].lastName,
                                     scopes: item.user[0].scopes,
+                                    userScopeAtEvent: item.miscellaneous.scope,
                                     createdAt: []
                                 };
                             }
