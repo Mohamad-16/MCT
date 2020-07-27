@@ -587,11 +587,12 @@ export class DashboardComponent {
                     {
                         "key": "isRejected",
                         "value": false
-                    },
-                    {
-                        "key": "isParent",
-                        "value": false
                     }
+                    // ,
+                    // {
+                    //     "key": "isParent",
+                    //     "value": false
+                    // }
                 ]
             }
         }
