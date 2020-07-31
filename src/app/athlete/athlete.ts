@@ -18,6 +18,10 @@ import 'rxjs/Rx';
 import { Observable } from 'rxjs';
 import * as _ from 'underscore';
 import { AthleteService } from '../services/athleteService';
+import { result } from 'underscore';
+import { readdirSync } from 'fs';
+import { promise } from 'protractor';
+import { reject } from 'core-js/fn/promise';
 
 @Component({
     selector: 'athelete',
@@ -78,6 +82,8 @@ export class AthleteComponent {
     filterQuery1: { "searchKey": string; };
     historyFilter: any;
     itemsPropToSort: any = ["firstName", "filledAASCFParticipantWaiverForm", "filledAthleteMembershipForm", "payment", "invoice"];
+    exportResult: any = [];
+    idArray: any = [];
 
 
     constructor(private TeamService: TeamService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, public snackBar: MdSnackBar, private AthleteService: AthleteService) {
@@ -1712,18 +1718,43 @@ export class AthleteComponent {
     };
 
 
-    exportFun() {
+    export() {
+        this.idArray = [];
+        this.selected.filter(obj => { this.idArray.push(obj._id) });
+        var requestObject = {
+
+            "userIds": this.idArray
+
+
+        };
+
+        return new Promise((resolve, reject) => {
+            try {
+                this.AthleteService.getAthleteExportData(requestObject).subscribe(
+                    res => {
+                        this.exportResult = res.result
+                        console.log("this.exportResult", this.exportResult);
+                    }
+                    , err => {
+                        console.log(err);
+                    })
+            }
+            catch (e) {
+                console.log("error " + e);
+            }
+        });
 
     }
-    onSelect({ selected }) {
-        // console.log('Select Event', selected, this.selected);
+    async onSelect({ selected }) {
+        console.log('Select Event', selected, this.selected);
         this.selected.splice(0, this.selected.length);
         this.selected.push(...selected);
-        // this.selected.forEach(async (obj) => {
-        //     obj.teams = await this.getTeamsOfUser(obj._id)
-        // })
-        // console.log('Select Event', this.selected);
+        if (this.selected.length != 0) {
+            await this.export()
+        }
+
     }
+
     viewDetail(obj) {
         var url = ""
 

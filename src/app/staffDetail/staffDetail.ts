@@ -1829,7 +1829,11 @@ export class StaffDetailComponent {
             });
     }
 
-    respondToScopeRequest(response) {
+    async respondToScopeRequest(response) {
+        // await this.updateProfile();
+        // await this.updatePrefClass();
+        // await this.updatePrefTeam();
+
         var request = {
             isApprove: response,
         }
