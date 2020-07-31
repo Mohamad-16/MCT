@@ -12,6 +12,7 @@ import * as moment from "moment";
 import 'rxjs/Rx';
 import { Observable } from 'rxjs';
 import * as _ from 'underscore';
+import { StaffService } from '../services/staffService';
 @Component({
     selector: 'staff',
     templateUrl: './staff.html',
@@ -58,7 +59,9 @@ export class StaffComponent {
     filterApplied: boolean;
     currentRowLimit = 50 // Default number of rows per page as per client's requirement
     historyFilter: any;
-    constructor(public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router) {
+    idArray: any = [];
+    exportResult: any = [];
+    constructor(public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, public StaffService: StaffService) {
         // this.fetch((data) => { this.rows = data; });
         this.errorMap = new MapService();
 
@@ -819,12 +822,40 @@ export class StaffComponent {
         }
         return locationList.join(", ");
     }
-    onSelect({ selected }) {
+    async onSelect({ selected }) {
         console.log('Select Event', selected, this.selected);
         this.selected.splice(0, this.selected.length);
         this.selected.push(...selected);
+        if (this.selected.length != 0) {
+            await this.export()
+        }
     }
+    export() {
+        this.idArray;
+        this.selected.filter(obj => { this.idArray.push(obj._id) });
+        var requestObject = {
 
+            "userIds": this.idArray
+
+        };
+
+        return new Promise((resolve, reject) => {
+            try {
+                this.StaffService.getCoachExportData(requestObject).subscribe(
+                    res => {
+                        this.exportResult = res.result
+                        console.log("this.exportResult", this.exportResult);
+                    }
+                    , err => {
+                        console.log(err);
+                    })
+            }
+            catch (e) {
+                console.log("error " + e);
+            }
+        });
+
+    }
     refresh() {
         let init = {
             offset: 0

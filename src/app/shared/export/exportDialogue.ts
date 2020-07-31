@@ -300,25 +300,30 @@ export class JazzDialogComponent {
                 { header: 'Address', dataKey: 'address' },
                 { header: 'Suburb', dataKey: 'subUrbn' },
                 { header: 'Postal Code', dataKey: 'postalCode' },
+                { header: 'AASCF Waiver', dataKey: 'AASCF_Waiver' },
+                { header: 'AASCF Membership', dataKey: 'AASCF_Membership' },
                 { header: 'Invoiced', dataKey: 'invoice' },
-                { header: 'Payment Set Up', dataKey: 'payment' },
+                { header: 'Payment', dataKey: 'payment' },
             ];
             let pdfData = [];
             this.selectedRecords.forEach((data, idx) => {
                 pdfData.push({
-                    name: data.firstName + ' ' + data.lastName,
+                    name: data.name,
                     contact: data.contact,
                     email: data.email,
                     dob: moment(data.dob).format("DD MMM YYYY"),
                     age: moment().diff(moment(data.dob), 'years', false),
                     gender: data.gender,
-                    emergencyContact: data.emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].phone + "\n" + data.emergencyContact[0].email : '',
-                    parentsContact: data.parentsContact && data.parentsContact.length > 0 ? data.parentsContact[0].phone + "\n" + data.parentsContact[0].email : '',
-                    teamData: _.isArray(data.prefTeamIds) ? data.prefTeamIds.map(team => team.name).join(",\n") : '',
+                    emergencyContact: data.emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].name + "\n" + data.emergencyContact[0].phone + "\n" + data.emergencyContact[0].email : '',
+                    parentsContact: data.parentsContact && data.parentsContact.length > 0 ? data.parentsContact[0].name + "\n" + data.parentsContact[0].phone + "\n" + data.parentsContact[0].email : '',
+                    teamData: _.isArray(data.teams) ? data.teams.map(team => team.name).join(",\n") : '',
                     locationData: _.isArray(data.prefLocationId) ? data.prefLocationId.map(location => location.name).join(",\n") : '',
                     address: (data.addressLine1 ? data.addressLine1 : '') + ' ' + (data.addressLine2 ? data.addressLine2 : ''),
                     subUrbn: data.subUrbn ? data.subUrbn : '',
                     postalCode: data.postalCode ? data.postalCode : '',
+                    AASCF_Waiver: (!_.isUndefined(data.filledAASCFParticipantWaiverForm) ? data.filledAASCFParticipantWaiverForm : false) ? "Yes" : "No",
+                    AASCF_Membership: (!_.isUndefined(data.filledAthleteMembershipForm) ? data.filledAthleteMembershipForm : false) ? "Yes" : "No",
+
                     payment: (!_.isUndefined(data.payment) ? data.payment : false) ? "Yes" : "No",
                     invoice: (!_.isUndefined(data.invoice) ? data.invoice : false) ? "Yes" : "No"
                 });
@@ -341,11 +346,16 @@ export class JazzDialogComponent {
                 { header: 'Address', dataKey: 'address' },
                 { header: 'Suburb', dataKey: 'subUrbn' },
                 { header: 'Postal Code', dataKey: 'postalCode' },
+                { header: 'AASCF Waiver', dataKey: 'AASCF_Waiver' },
+                { header: 'AASCF Membership', dataKey: 'AASCF_Membership' },
+                { header: 'Invoiced', dataKey: 'Invoiced' },
+                { header: 'Payment Set Up', dataKey: 'Payment_Set_Up' },
+
             ];
             let pdfData = [];
             this.selectedRecords.forEach((data, idx) => {
                 pdfData.push({
-                    name: data.firstName + ' ' + data.lastName,
+                    name: data.name,
                     contact: data.contact,
                     email: data.email,
                     dob: moment(data.dob).format("DD MMM YYYY"),
@@ -356,7 +366,12 @@ export class JazzDialogComponent {
                     locationData: _.isArray(data.prefLocationId) ? data.prefLocationId.map(location => location.name).join(",\n") : '',
                     address: (data.addressLine1 ? data.addressLine1 : '') + ' ' + (data.addressLine2 ? data.addressLine2 : ''),
                     subUrbn: data.subUrbn ? data.subUrbn : '',
-                    postalCode: data.postalCode ? data.postalCode : ''
+                    postalCode: data.postalCode ? data.postalCode : '',
+
+                    AASCF_Waiver: (!_.isUndefined(data.filledAASCFParticipantWaiverForm) ? data.filledAASCFParticipantWaiverForm : false) ? "Yes" : "No",
+                    AASCF_Membership: (!_.isUndefined(data.filledAthleteMembershipForm) ? data.filledAthleteMembershipForm : false) ? "Yes" : "No",
+                    Invoiced: (!_.isUndefined(data.invoice) ? data.invoice : false) ? "Yes" : "No",
+                    Payment_Set_Up: (!_.isUndefined(data.payment) ? data.payment : false) ? "Yes" : "No"
                 });
                 if (idx == this.selectedRecords.length - 1) {
                     this.makePdf('Coaches Report', columns, pdfData, 1200, 600)
@@ -514,21 +529,23 @@ export class JazzDialogComponent {
             let excelData = [];
             this.selectedRecords.forEach((data, idx) => {
                 excelData.push({
-                    "Name": data.firstName + ' ' + data.lastName,
+                    "Name": data.name,
                     "Contact": data.contact,
                     "Email": data.email,
-                    "Date Of Birth": moment(data.dob).format("DD MMM YYYY"),
+                    "Date_Of_Birth": moment(data.dob).format("DD MMM YYYY"),
                     "Age": moment().diff(moment(data.dob), 'years', false),
                     "Gender": data.gender,
-                    "Emergency Contact": data.emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].phone + "\n" + data.emergencyContact[0].email : '',
-                    "Parents Contact": data.parentsContact && data.parentsContact.length > 0 ? data.parentsContact[0].phone + "\n" + data.parentsContact[0].email : '',
-                    "Teams": _.isArray(data.prefTeamIds) ? data.prefTeamIds.map(team => team.name).join(",\n") : '',
+                    "Emergency_Contact": data.emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].name + "\n" + data.emergencyContact[0].phone + "\n" + data.emergencyContact[0].email : '',
+                    "Parents_Contact": data.parentsContact && data.parentsContact.length > 0 ? data.parentsContact[0].name + "\n" + data.parentsContact[0].phone + "\n" + data.parentsContact[0].email : '',
+                    "Teams": _.isArray(data.teams) ? data.teams.map(team => team.name).join(",\n") : '',
                     "Location": _.isArray(data.prefLocationId) ? data.prefLocationId.map(location => location.name).join(",\n") : '',
                     "Address": (data.addressLine1 ? data.addressLine1 : '') + ' ' + (data.addressLine2 ? data.addressLine2 : ''),
                     "Suburb": data.subUrbn ? data.subUrbn : '',
-                    "Postal Code": data.postalCode ? data.postalCode : '',
+                    "Postal_Code": data.postalCode ? data.postalCode : '',
+                    "AASCF_Waiver": (!_.isUndefined(data.filledAASCFParticipantWaiverForm) ? data.filledAASCFParticipantWaiverForm : false) ? "Yes" : "No",
+                    "AASCF_Membership": (!_.isUndefined(data.filledAthleteMembershipForm) ? data.filledAthleteMembershipForm : false) ? "Yes" : "No",
                     "Invoiced": (!_.isUndefined(data.invoice) ? data.invoice : false) ? "Yes" : "No",
-                    "Payment Set Up": (!_.isUndefined(data.payment) ? data.payment : false) ? "Yes" : "No"
+                    "Payment_Set_Up": (!_.isUndefined(data.payment) ? data.payment : false) ? "Yes" : "No"
 
                 });
                 if (idx == this.selectedRecords.length - 1 && this.selectedOption == 2) {
@@ -542,18 +559,23 @@ export class JazzDialogComponent {
             let excelData = [];
             this.selectedRecords.forEach((data, idx) => {
                 excelData.push({
-                    "Name": data.firstName + ' ' + data.lastName,
+                    "Name": data.name,
                     "Contact": data.contact,
                     "Email": data.email,
-                    "Date Of Birth": moment(data.dob).format("DD MMM YYYY"),
+                    "Date_Of_Birth": moment(data.dob).format("DD MMM YYYY"),
                     "Age": moment().diff(moment(data.dob), 'years', false),
                     "Gender": data.gender,
-                    "Emergency Contact": data.emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].phone + "\n" + data.emergencyContact[0].email : '',
-                    "Teams": _.isArray(data.prefTeamIds) ? data.prefTeamIds.map(team => team.name).join(",\n") : '',
+                    "Emergency_Contact": data.emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].name + "\n" + data.emergencyContact[0].phone + "\n" + data.emergencyContact[0].email : '',
+                    "Teams": _.isArray(data.teams) ? data.teams.map(team => team.name).join(",\n") : '',
                     "Location": _.isArray(data.prefLocationId) ? data.prefLocationId.map(location => location.name).join(",\n") : '',
                     "Address": (data.addressLine1 ? data.addressLine1 : '') + ' ' + (data.addressLine2 ? data.addressLine2 : ''),
                     "Suburb": data.subUrbn ? data.subUrbn : '',
-                    "Postal Code": data.postalCode ? data.postalCode : ''
+                    "Postal_Code": data.postalCode ? data.postalCode : '',
+                    "AASCF_Waiver": (!_.isUndefined(data.filledAASCFParticipantWaiverForm) ? data.filledAASCFParticipantWaiverForm : false) ? "Yes" : "No",
+                    "AASCF_Membership": (!_.isUndefined(data.filledAthleteMembershipForm) ? data.filledAthleteMembershipForm : false) ? "Yes" : "No",
+                    "Invoiced": (!_.isUndefined(data.invoice) ? data.invoice : false) ? "Yes" : "No",
+                    "Payment_Set_Up": (!_.isUndefined(data.payment) ? data.payment : false) ? "Yes" : "No"
+
                 });
                 if (idx == this.selectedRecords.length - 1 && this.selectedOption == 2) {
                     this.JSONToCSVConvertor(excelData, 'Coaches Report', true, 'xls')

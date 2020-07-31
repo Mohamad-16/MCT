@@ -95,5 +95,8 @@ export class AthleteService {
         var respData = CommonService.authReq(`web/api/v1/user/attendance/percentage/${eventId}/${userId}`);
         return this.http.get(respData.url, { headers: respData.headers }).map(res => res.json());
     }
-
+    getAthleteExportData(reqObj) {
+        var respData = CommonService.authReq('web/api/v1/exports/users/atheletes');
+        return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
+    }
 }
