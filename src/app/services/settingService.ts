@@ -37,6 +37,14 @@ export class SettingService {
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
 
     }
+    getOverAllStatistics(req) {
+        // ?date = req.date & seasonId=req.seasonId & locationId=req.location'
+        var respData = CommonService.authReq(`web/api/v1/dashboard/overall_statistics?date=${req.date}&seasonId=${req.seasonId}&locationId=${req.location}`);
+        console.log("sasasasas", respData.url, respData.headers);
+
+        return this.http.get(respData.url, { headers: respData.headers }).map(res => res.json())
+
+    }
     getAthletAbsentList(data) {
         var respData = CommonService.authReq('mobile/api/v1/user/athlet/absent_request/list');
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())

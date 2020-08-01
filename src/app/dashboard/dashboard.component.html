@@ -120,30 +120,17 @@
                                                     <!-- <span
                                                         class="label-datepicker pr15 font-13 col-md-3 mtb0">From</span> -->
                                                     <div class="label-datepicker font-13 col-md-3 plr0 mtb0 ptb7"
-                                                        style="text-align: right;">From</div>
+                                                        style="text-align: right;">Date</div>
                                                     <div class="dis-inline col-md-9">
-                                                        <material-datepicker [placeholder]="''" [(date)]="frmdate"
+                                                        <material-datepicker [placeholder]="''" [(date)]="selectedDate"
                                                             [accentColor]="'#9999ff'" [dateFormat]="'DD-MM-YYYY'">
                                                         </material-datepicker>
                                                     </div>
                                                 </div>
-                                                <!-- </li>
-                                                    <li> -->
-                                                <div class=" datepicker-component col-md-5">
-                                                    <!-- <span class="label-datepicker pr15 font-13 col-md-3 mtb0">To</span> -->
-                                                    <div class="label-datepicker font-13 col-md-3 plr0 mtb0 ptb7"
-                                                        style="text-align: right;">To</div>
-                                                    <div class="dis-inline col-md-9">
-                                                        <material-datepicker [placeholder]="''" [(date)]="todate"
-                                                            [accentColor]="'#9999ff'" [dateFormat]="'DD-MM-YYYY'">
-                                                        </material-datepicker>
-                                                    </div>
-                                                </div>
-                                                <!-- </li>
-                                                    <li> -->
+
                                                 <div class="col-md-2">
                                                     <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 go"
-                                                        (click)="getAppUserChartData()">Go</button>
+                                                        (click)="getOverAllStatistics()">Go</button>
                                                 </div>
                                                 <!-- </li> -->
                                                 <!-- </ul> -->
