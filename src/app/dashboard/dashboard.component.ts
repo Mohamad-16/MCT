@@ -197,6 +197,7 @@ export class DashboardComponent {
     loadMetaData: boolean = false;
     showSeasonFilter: boolean = false;
     futureSeasonSignUpLoader: boolean;
+    selectedDate = new Date();
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox,
         private atp: AmazingTimePickerService, public CalenderService: CalenderService,
         public TeamService: TeamService, public toastr: ToastsManager,
@@ -409,53 +410,76 @@ export class DashboardComponent {
         this._lightbox.open(albums, index, { wrapAround: true, showImageNumberLabel: true });
     }
 
-    getAppUserChartData() {
+    getOverAllStatistics() {
+
         let req = {
             "isAllLocation": this.selectedLocation == "All Club" ? true : false,
             "location": this.selectedLocation,
-            "fromDate": moment(moment(this.frmdate).format('YYYY-MM-DD')).set('hour', 0).set('minute', 1).set('seconds', 0).utcOffset("+00:00", true),
-            "toDate": moment(moment(this.todate).format('YYYY-MM-DD')).set('hour', 24).set('minute', 0).set('seconds', 0).utcOffset("+00:00", true),
+            "seasonId": this.seasonId,
+            // "fromDate": moment(moment(this.frmdate).format('YYYY-MM-DD')).set('hour', 0).set('minute', 1).set('seconds', 0).utcOffset("+00:00", true),
+            // "toDate": moment(moment(this.todate).format('YYYY-MM-DD')).set('hour', 24).set('minute', 0).set('seconds', 0).utcOffset("+00:00", true),
+            "date": moment(moment(this.selectedDate).format('YYYY-MM-DD')).utcOffset("+00:00", true)
+
         }
+        console.log("req", req.date);
+        // console.log("req date", req.date.format('YYYY-MM-DD').utcOffset("+00:00", true));
         this.appChartLoading = true;
         this.ageChartLoading = true;
-        this.SettingService.getAppUserChart(req).subscribe(
+        this.SettingService.getOverAllStatistics(req).subscribe(
             data => {
                 this.appUsersChartLabels = ["Athletes", "Coaches"];
-                this.appUsersChartData = data.result.counts;
-                console.log('appuse rcount', data.result.counts);
-                console.log('check count', data.result.counts[0]);
-                if (data.result.counts[0] == 0 && data.result.counts[1] == 0) {
+                this.appUsersChartData = data.result.appuser_chart.count;
+                console.log('appuse rcount', data.result.appuser_chart.count[0]);
+                console.log('check count', data.result.appuser_chart.count[0]);
+                if (data.result.appuser_chart.count[0] == 0 && data.result.appuser_chart.count[1] == 0) {
                     this.appChartisEmpty = true;
                 } else {
                     this.appChartisEmpty = false
                 }
                 this.appChartLoading = false;
-            },
-            err => {
-                this.appChartLoading = false;
-                this.appChartisEmpty = true;
-                let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror);
-            }
-        )
-        this.SettingService.getAthletAgeChart(req).subscribe(
-            data => {
+
                 this.activNInactivChartLabels = ["Age 2-7", "Age 8-12", "Age 13-17", "Age 18+"];
-                this.activNInactivChartData = data.result.counts;
-                if (data.result.counts[0] == 0 && data.result.counts[1] == 0 && data.result.counts[2] == 0 && data.result.counts[3] == 0) {
+                this.activNInactivChartData = data.result.agewiseChart.count;
+                if (data.result.agewiseChart.count[0] == 0 && data.result.agewiseChart.count[1] == 0 && data.result.agewiseChart.count[2] == 0 && data.result.agewiseChart.count[3] == 0) {
                     this.ageChartisEmpty = true;
+                    console.log("this.ageChartisEmpty", this.ageChartisEmpty);
+
                 } else {
                     this.ageChartisEmpty = false;
                 }
                 this.ageChartLoading = false;
+                console.log("this.ageChartLoading", this.ageChartLoading);
             },
             err => {
+                this.appChartLoading = false;
+                this.appChartisEmpty = true;
                 this.ageChartLoading = false;
                 this.ageChartisEmpty = true;
                 let showerror = JSON.parse(err._body);
                 this.ErrorshowService.Showerror(showerror);
             }
         )
+
+
+
+        // this.SettingService.getOverAllStatistics(req).subscribe(
+        //     data => {
+        //         this.activNInactivChartLabels = ["Age 2-7", "Age 8-12", "Age 13-17", "Age 18+"];
+        //         this.activNInactivChartData = data.result.counts;
+        //         if (data.result.counts[0] == 0 && data.result.counts[1] == 0 && data.result.counts[2] == 0 && data.result.counts[3] == 0) {
+        //             this.ageChartisEmpty = true;
+        //         } else {
+        //             this.ageChartisEmpty = false;
+        //         }
+        //         this.ageChartLoading = false;
+        //     },
+        //     err => {
+        //         this.ageChartLoading = false;
+        //         this.ageChartisEmpty = true;
+        //         let showerror = JSON.parse(err._body);
+        //         this.ErrorshowService.Showerror(showerror);
+        //     }
+        // )
 
     }
     getInitialData() {
@@ -473,7 +497,7 @@ export class DashboardComponent {
         this.todate = new Date();
         this.locations = [];
 
-        this.getAppUserChartData();
+        this.getOverAllStatistics();
         this.SettingService.getLocationList().subscribe(
             data => {
                 let i = 0;
