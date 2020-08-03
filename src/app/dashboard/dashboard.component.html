@@ -123,15 +123,16 @@
                                                         style="text-align: right;">Date</div>
                                                     <div class="dis-inline col-md-9">
                                                         <material-datepicker [placeholder]="''" [(date)]="selectedDate"
-                                                            [accentColor]="'#9999ff'" [dateFormat]="'DD-MM-YYYY'">
+                                                            [accentColor]="'#9999ff'" [dateFormat]="'DD-MM-YYYY'"
+                                                            (onSelect)="getOverAllStatistics()">
                                                         </material-datepicker>
                                                     </div>
                                                 </div>
 
-                                                <div class="col-md-2">
+                                                <!-- <div class="col-md-2">
                                                     <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 go"
                                                         (click)="getOverAllStatistics()">Go</button>
-                                                </div>
+                                                </div> -->
                                                 <!-- </li> -->
                                                 <!-- </ul> -->
                                             </div>
