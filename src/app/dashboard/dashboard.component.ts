@@ -34,7 +34,6 @@ import { CustomEvent } from 'ngx-image-viewer/src/app/image-viewer/image-viewer-
 import { ImageViewerComponent } from 'ngx-image-viewer/ngx-image-viewer';
 import { DomSanitizer } from '@angular/platform-browser';
 import { resolve } from 'url';
-
 interface city {
     name: string,
     city: string
@@ -152,7 +151,7 @@ export class DashboardComponent {
         },
         "pagination": {
             "page": 0,
-            "limit": 0
+            "limit": 15
         }
     }
     pollFilter = {
@@ -198,6 +197,8 @@ export class DashboardComponent {
     showSeasonFilter: boolean = false;
     futureSeasonSignUpLoader: boolean;
     selectedDate = new Date();
+    pageNumber: any = 0;
+    feedCount: any;
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox,
         private atp: AmazingTimePickerService, public CalenderService: CalenderService,
         public TeamService: TeamService, public toastr: ToastsManager,
@@ -1221,6 +1222,7 @@ export class DashboardComponent {
     }
 
     onChangeTab() {
+        this.pageNumber = 0;
         this.showSeasonFilter = false;
         setTimeout(() => {
             $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
@@ -1251,7 +1253,7 @@ export class DashboardComponent {
             },
             "pagination": {
                 "page": 0,
-                "limit": 0
+                "limit": 15
             }
         }
         this.teamFeedshow = false;
@@ -1277,7 +1279,7 @@ export class DashboardComponent {
 
     getFeedList(feedFilter) {
         this.SettingService.getFeedList(feedFilter).subscribe(
-            async data => {
+            data => {
                 this.feedListDate = data.result.data;
 
 
@@ -1314,7 +1316,8 @@ export class DashboardComponent {
 
 
                 }
-                await this.preview();
+                this.feedCount = data.result.pageInfo[0].count;
+                this.preview();
 
             },
             err => {
@@ -1376,10 +1379,10 @@ export class DashboardComponent {
         )
     }
 
-    onScroll() {
-        console.log('scrolled!!');
-        alert('scrolled');
-    }
+    // onScroll() {
+    //     console.log('scrolled!!');
+    //     alert('scrolled');
+    // }
 
     getPollList(pollFilter) {
 
@@ -2029,7 +2032,7 @@ export class DashboardComponent {
 
             obj['loadMetaData'] = false;
             this.metaObjArray = []
-            if (obj.links != null || !obj.hasOwnProperty('metaDatas')) {
+            if (obj.links && obj.links != null) {
                 for (let item of obj.links) {
 
                     var url = "https://cors-anywhere.herokuapp.com/";
@@ -2133,5 +2136,54 @@ export class DashboardComponent {
         )
 
     }
+    onScroll() {
 
+        this.pageNumber = this.pageNumber + 1
+        console.log(this.pageNumber);
+        console.log(this.feedCount);
+
+        if (this.pageNumber > this.feedCount / 15) {
+            this.pageNumber = 1
+        }
+        this.feedFilter = {
+            "sort": ["-createdAt"],
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": [],
+            },
+            "pagination": {
+                "page": this.pageNumber,
+                "limit": 15
+            }
+        }
+        this.teamFeedshow = false;
+        this.clubFeedShow = false;
+        this.getFeedList(this.feedFilter);
+        console.log('scrolled!!');
+    }
+    onScrollUp() {
+        console.log('scrolled up!!')
+        this.pageNumber = this.pageNumber - 1
+        console.log(this.pageNumber);
+        // console.log(this.feedCount);
+
+        if (this.pageNumber < 0) {
+            this.pageNumber = 1
+        }
+        this.feedFilter = {
+            "sort": ["-createdAt"],
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": [],
+            },
+            "pagination": {
+                "page": this.pageNumber,
+                "limit": 15
+            }
+        }
+        this.teamFeedshow = false;
+        this.clubFeedShow = false;
+        this.getFeedList(this.feedFilter);
+        console.log('scrolled!!');
+    }
 }

@@ -291,3 +291,31 @@ box-shadow: 0 2px 1px -1px rgba(0,0,0,.2), 0 1px 1px 0 rgba(0,0,0,.14), 0 1px 3p
   height: 30px;
   animation: spin 1s linear infinite;
 }
+
+        .search-results {
+          height: calc(100vh - 188px);
+            overflow-y: scroll;
+            overflow-x: hidden !important;
+           
+        }
+        :host /deep/.ps-scrollbar-y-rail{
+  display: none !important;
+}
+:host /deep/.ps-scrollbar-x-rail{
+  display: none !important;
+}
+.ps-scrollbar-y-rail:hover {
+  display: none !important;
+} 
+.myChreesTribContainer{
+/* 
+    bottom: 0;
+    top: 2px;
+    position: fixed;
+    margin-right: 25px;
+    width: calc(100vw - 2px); */
+
+    overflow: hidden !important;
+}
+
+ 

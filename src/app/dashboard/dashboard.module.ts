@@ -23,7 +23,8 @@ import { LightboxModule } from 'angular2-lightbox';
 //import { Autosize } from 'angular2-autosize';
 import { SafePipe } from '../safe.pipe';
 import { ImageViewerModule } from "ngx-image-viewer";
-import { ReadMoreModule } from '../read-more/read-more.module'
+import { ReadMoreModule } from '../read-more/read-more.module';
+import { InfiniteScrollModule } from 'angular2-infinite-scroll';
 @NgModule({
   imports: [
     CommonModule,
@@ -50,7 +51,7 @@ import { ReadMoreModule } from '../read-more/read-more.module'
     LightboxModule,
     ReadMoreModule,
     ImageViewerModule.forRoot(),
-
+    InfiniteScrollModule
 
   ],
   declarations: [DashboardComponent,
