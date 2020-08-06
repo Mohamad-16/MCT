@@ -219,9 +219,11 @@
                                         <input type="text" *ngIf="athleteDetail.email" disabled
                                             [(ngModel)]="athleteDetail.email" class="form-control dark_input"
                                             (change)="onChangeValue()" />
-                                        <input type="text" disabled *ngIf="!athleteDetail.email"
+                                        <!-- <input type="text" disabled *ngIf="!athleteDetail.email"
                                             [(ngModel)]="athleteDetail.firstName" class="form-control dark_input"
-                                            (change)="onChangeValue()" />
+                                            (change)="onChangeValue()" /> -->
+                                        <input class="Harinetha" type="text" disabled *ngIf="!athleteDetail.email"
+                                            value="CHILD" class="form-control dark_input" (change)="onChangeValue()" />
                                     </div>
                                 </div>
                                 <div class="col-xs-2" *ngIf="athleteDetail.age <= 18">
