@@ -1280,12 +1280,20 @@ export class DashboardComponent {
     getFeedList(feedFilter) {
         this.SettingService.getFeedList(feedFilter).subscribe(
             data => {
-                this.feedListDate = data.result.data;
-
 
                 this.feedLoader = false;
-                if (this.feedListDate.length == 0) {
+                if (this.feedListDate.length == 0 && data.result.data.length != 0) {
+                    this.feedListDate = data.result.data;
+
+                }
+                else if (this.feedListDate.length == 0 && data.result.data.length == 0) {
                     this.feedEmpty = true;
+                }
+                else {
+                    data.result.data.forEach(element => {
+                        this.feedListDate.push(element);
+                    });
+
                 }
                 for (let dataObj of this.feedListDate) {
                     var createdBy = dataObj.createdBy[0]
@@ -2030,9 +2038,11 @@ export class DashboardComponent {
 
         for (let obj of this.feedListDate) {
 
-            obj['loadMetaData'] = false;
-            this.metaObjArray = []
+
+
             if (obj.links && obj.links != null) {
+                obj['loadMetaData'] = false;
+                this.metaObjArray = []
                 for (let item of obj.links) {
 
                     var url = "https://cors-anywhere.herokuapp.com/";
@@ -2143,31 +2153,6 @@ export class DashboardComponent {
         console.log(this.feedCount);
 
         if (this.pageNumber > this.feedCount / 15) {
-            this.pageNumber = 1
-        }
-        this.feedFilter = {
-            "sort": ["-createdAt"],
-            "filters": {
-                "type": "VALUE",
-                "valueFilters": [],
-            },
-            "pagination": {
-                "page": this.pageNumber,
-                "limit": 15
-            }
-        }
-        this.teamFeedshow = false;
-        this.clubFeedShow = false;
-        this.getFeedList(this.feedFilter);
-        console.log('scrolled!!');
-    }
-    onScrollUp() {
-        console.log('scrolled up!!')
-        this.pageNumber = this.pageNumber - 1
-        console.log(this.pageNumber);
-        // console.log(this.feedCount);
-
-        if (this.pageNumber < 0) {
             this.pageNumber = 1
         }
         this.feedFilter = {
