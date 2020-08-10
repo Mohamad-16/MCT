@@ -34,6 +34,7 @@ export class NewTeamModel {
     @Input() typeId: string;
     @Output() emitfun = new EventEmitter()
     @Input() atheleteSeason: any;
+    @Input() atheleteLocation: any;
     @Input() staffSeason: any;
     @Input() eventSeason: any;
     ngOnInit() {
@@ -55,6 +56,7 @@ export class NewTeamModel {
             filterByType: this.filterByType,
             typeId: this.typeId,
             atheleteSeason: this.atheleteSeason,
+            atheleteLocation: this.atheleteLocation,
             staffSeason: this.staffSeason,
             eventSeason: this.eventSeason
         }
@@ -100,12 +102,14 @@ export class NewTeamModelDialoueComponet {
         "key": "location._id",
         "value": localStorage.getItem("locationName")
     };
+    atheleteLocation: any = [];
 
 
 
     constructor(public dialogRef: MdDialogRef<NewTeamModelDialoueComponet>,
         private TeamService: TeamService, public ErrorshowService: ErrorshowService) {
-        let parentData = this.dialogRef._containerInstance.dialogConfig.data;
+        let parentData = this.dialogRef._containerInstance.
+            dialogConfig.data;
         //console.log('parentData', parentData);
         //console.log('location', parentData.selectedLocation);
         this.selectedTeams = parentData.deafultTeams
@@ -115,6 +119,7 @@ export class NewTeamModelDialoueComponet {
         this.dob = parentData.dob;
         this.forAthletes = parentData.forAthletes;
         this.atheleteSeason = parentData.atheleteSeason;
+        this.atheleteLocation = parentData.atheleteLocation;
         this.staffSeason = parentData.staffSeason;
         this.eventSeason = parentData.eventSeason;
         if (this.selectedLocation) {
@@ -172,8 +177,15 @@ export class NewTeamModelDialoueComponet {
                 value: false
             })
         }
-        if (this.addLocFilter) {
-            this.filter.filters.valueFilters.push(this.locFilter)
+        // if (this.addLocFilter) {
+        //     this.filter.filters.valueFilters.push(this.locFilter)
+        // }
+        console.log("LOcationn", this.atheleteLocation);
+
+        if (this.atheleteLocation) {
+            this.atheleteLocation.forEach(location => {
+                this.filter.filters.valueFilters.push({ "key": "location._id", "value": location })
+            });
         }
         this.TeamService.getTeamList(this.filter).subscribe(
             data => {

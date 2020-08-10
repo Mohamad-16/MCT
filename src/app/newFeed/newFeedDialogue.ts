@@ -12,6 +12,7 @@ import { ErrorshowService } from '../services/error_show.service';
 import { DomSanitizer } from '@angular/platform-browser';
 import { environment } from '../../environments/environment';
 import { Observable } from 'rxjs/Observable';
+import { element } from 'protractor';
 @Component({
     selector: "new_feed",
     templateUrl: "newFeedDialouge.html"
@@ -112,6 +113,7 @@ export class NewFeedComponent {
     value: any;
     metaObjResponse: any = {};
     loadMetaData: any = []
+    seasonData: any;
 
 
     constructor(private SettingService: SettingService, private sanitizer: DomSanitizer, public TeamService: TeamService, public dialogRef: MdDialogRef<NewFeedComponent>) {
@@ -213,8 +215,15 @@ export class NewFeedComponent {
                 ]
             };
             this.TeamService.getTeamList(filter).subscribe(
-                data => {
-                    this.listArr = data.result.data;
+                async data => {
+                    let notEndedSeasonIds: any = []
+                    notEndedSeasonIds = await this.getSeasonsList()
+                    data.result.data.forEach(element => {
+                        if (notEndedSeasonIds.includes(element.season)) {
+                            this.listArr.push(element)
+                        }
+                    });
+
                     this.setUpData()
                     this.apiLoader = false;
                 },
@@ -540,5 +549,44 @@ export class NewFeedComponent {
         )
 
     }
-}
+    getSeasonsList() {
+        const filters = {
+            "pagination": {
+                "page": 0,
+                "index": 0,
+                "limit": 0
+            },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": [{
+                    'key': 'isEnded',
+                    'value': false
+                }]
+            },
+            "sort": [
+                "+startDate"
+            ]
+        }
+        return new Promise((resolve) => {
+            try {
+                this.SettingService.getSeasonDatesList(filters).subscribe(res => {
+                    if (res && res['result'] && res['result']['data']) {
+                        this.seasonData = res['result']['data'];
+                        let result = []
+                        this.seasonData.map((element) => result.push(element._id))
+                        console.log("====", result);
+                        resolve(result);
+                    }
+                }, err => {
+                    let showerror = JSON.parse(err._body);
+                    console.log("season list error in new feed");
 
+                });
+            }
+            catch (e) {
+                resolve(0)
+            }
+
+        });
+    }
+}
