@@ -138,6 +138,7 @@ export class AthleteDetailComponent {
     classesToAdd = []
     subTypes: any;
     atheleteSeason: any;
+    atheleteLocation: any = [];
     filterForAddingEvents: any;
     paramStatus: any;
     @ViewChild("ageChangeConfirm") ageChangeConfirmModel: ConfirmBackModel;
@@ -817,6 +818,12 @@ export class AthleteDetailComponent {
 
         console.log("---+--+--", this.athleteDetail.isRejected);
         this.atheleteSeason = athleteDetail.currentSeason;
+        athleteDetail.prefLocationId.forEach(element => {
+            this.atheleteLocation.push(element._id)
+        });
+        // this.atheleteLocation = this.athleteDetail.prefLocationId
+        console.log("athelete location in athlete detail", this.atheleteLocation);
+
         console.log("athleteDetail.season", athleteDetail.currentSeason);
 
         this.filterForAddingEvents = {
