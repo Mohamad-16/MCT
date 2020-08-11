@@ -204,6 +204,7 @@ export class AttendanceView implements OnInit {
             var user = new UserAttendance()
             user.id = athlete.userId
             user.name = athlete.firstName + " " + athlete.lastName;
+            console.log("event athletes", this.eventData.athletes);
 
             if (!this.eventData.athletes.find(obj => obj._id == userId)) {
                 this.athletes.push(user)
@@ -585,10 +586,13 @@ export class AttendanceView implements OnInit {
 
         this.athletes.forEach(athlete => {
             var user: any = {};
-            user = this.athleteHistory.find(history => (history.userId == athlete.id))
 
-            var userAddedAt = moment(user.createdAt[0]).format("DD/MM/YYYY")
-            if (user.removedAt) {
+            user = this.athleteHistory.find(obj => (obj.userId == athlete.id))
+
+            if (user && user.createdAt[0]) {
+                var userAddedAt = moment(user.createdAt[0]).format("DD/MM/YYYY")
+            }
+            if (user && user.removedAt) {
                 var userRemovedAt = moment(user.removedAt).format("DD/MM/YYYY")
             }
             // console.log(athlete.name, userAddedAt, userRemovedAt)
@@ -619,8 +623,12 @@ export class AttendanceView implements OnInit {
             var user: any = {};
             user = this.staffHistory.find(history => (history.userId == coach.id))
 
-            var userAddedAt = moment(user.createdAt[0]).format("DD/MM/YYYY")
-            if (user.removedAt) {
+            if (user) {
+                var userAddedAt = moment(user.createdAt[0]).format("DD/MM/YYYY")
+
+            }
+
+            if (user && user.removedAt) {
                 var userRemovedAt = moment(user.removedAt).format("DD/MM/YYYY")
             }
             for (let i = 1; i <= this.columnList.length - 2; i++) {
@@ -1001,7 +1009,7 @@ export class AttendanceView implements OnInit {
                         for (const key in newObj) {
                             this.athleteHistory.push(newObj[key]);
                         }
-                        console.log(this.athleteHistory);
+                        console.log("athleteHistory", this.athleteHistory);
 
                         this.historyDataCoach = res.result.data.filter((item) => (item.miscellaneous.scope == "COACH"))
                         // ***********
