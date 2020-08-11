@@ -8,6 +8,7 @@ import { ErrorshowService } from '../services/error_show.service';
 import { CalenderService } from '../services/calenderService';
 import { Router, ActivatedRoute } from '@angular/router';
 import * as _ from 'underscore'
+import { element } from "protractor";
 
 @Component({
     selector: 'AttendanceView',
@@ -52,9 +53,11 @@ export class AttendanceView implements OnInit {
     @ViewChild('myTable') myTable;
     eventID: any;
     eventDate: any;
-    historyData: any;
-    userHistory: any = [];
+    historyDataAthlete: any;
+    athleteHistory: any = [];
     fullFormatColumnDates: any = [];
+    historyDataCoach: any;
+    staffHistory: any = [];
 
     constructor(private location: Location,
         private SettingService: SettingService,
@@ -175,6 +178,7 @@ export class AttendanceView implements OnInit {
             user.name = coach.firstName + " " + coach.lastName
             this.coaches.push(user)
         });
+        console.log("***", this.athletes);
 
         this.eventStartDate = moment(this.eventData.dates[0].from.slice(0, 19), 'YYYY-MM-DDTHH:mm:ss')
         this.eventEndDate = moment(this.eventData.dates[0].to.slice(0, 19), 'YYYY-MM-DDTHH:mm:ss')
@@ -192,22 +196,28 @@ export class AttendanceView implements OnInit {
         this.rangeStart = oneMonthBefore
         this.rangeEnd = new Date(this.eventData.dates[0].to)
 
-        this.userHistory = await this.getUserEventHistory()
+        this.athleteHistory = await this.getUserEventHistory()
 
-        // this.userHistory = []
-        this.userHistory.forEach(athlete => {
+        // this.athleteHistory = []
+        this.athleteHistory.forEach(athlete => {
             var userId = athlete.userId
-            console.log(athlete);
-            if (!this.athletes.find(athlete => athlete.id == userId) && !this.coaches.find(athlete => athlete.id == userId)) {
-                var user = new UserAttendance()
-                user.id = athlete.userId
-                user.name = athlete.firstName + " " + athlete.lastName;
-                if (athlete.userScopeAtEvent == "ATHLET") {
-                    this.athletes.push(user)
-                }
-                else if (athlete.userScopeAtEvent = "COACH") {
-                    this.coaches.push(user)
-                }
+            var user = new UserAttendance()
+            user.id = athlete.userId
+            user.name = athlete.firstName + " " + athlete.lastName;
+
+            if (!this.eventData.athletes.find(obj => obj._id == userId)) {
+                this.athletes.push(user)
+            }
+
+
+        });
+        this.staffHistory.forEach(athlete => {
+            var userId = athlete.userId
+            var user = new UserAttendance()
+            user.id = athlete.userId
+            user.name = athlete.firstName + " " + athlete.lastName;
+            if (!this.eventData.staffs.find(element => element._id == userId)) {
+                this.coaches.push(user)
             }
         });
         this.onChangeTab();
@@ -575,7 +585,7 @@ export class AttendanceView implements OnInit {
 
         this.athletes.forEach(athlete => {
             var user: any = {};
-            user = this.userHistory.find(history => (history.userId == athlete.id))
+            user = this.athleteHistory.find(history => (history.userId == athlete.id))
 
             var userAddedAt = moment(user.createdAt[0]).format("DD/MM/YYYY")
             if (user.removedAt) {
@@ -607,7 +617,7 @@ export class AttendanceView implements OnInit {
         });
         this.coaches.forEach(coach => {
             var user: any = {};
-            user = this.userHistory.find(history => (history.userId == coach.id))
+            user = this.staffHistory.find(history => (history.userId == coach.id))
 
             var userAddedAt = moment(user.createdAt[0]).format("DD/MM/YYYY")
             if (user.removedAt) {
@@ -964,11 +974,12 @@ export class AttendanceView implements OnInit {
                     if (res && res.result && res.result.data && res.result.data[0]) {
                         this.editLoader = false
                         console.log("response == >", res.result.data);
-                        this.historyData = res.result.data
+                        this.historyDataAthlete = res.result.data.filter((item) => (item.miscellaneous.scope == "ATHLET"))
                         // ***********
 
                         let newObj;
-                        newObj = this.historyData.reduce((acc, item) => {
+                        newObj = this.historyDataAthlete.reduce((acc, item) => {
+
                             if (!acc[item.user[0]._id]) {
                                 acc[item.user[0]._id] = {
                                     mainType: item.mainType,
@@ -977,29 +988,65 @@ export class AttendanceView implements OnInit {
                                     firstName: item.user[0].firstName,
                                     lastName: item.user[0].lastName,
                                     scopes: item.user[0].scopes,
-                                    userScopeAtEvent: item.miscellaneous.scope,
+                                    userScopeAtEvent: [],
                                     createdAt: []
                                 };
                             }
                             acc[item.user[0]._id].createdAt.push(item.createdAt);
                             acc[item.user[0]._id].subType.push(item.subType);
-
+                            acc[item.user[0]._id]['userScopeAtEvent'].push(item.miscellaneous.scope);
                             return acc;
+
                         }, {});
                         for (const key in newObj) {
-                            this.userHistory.push(newObj[key]);
+                            this.athleteHistory.push(newObj[key]);
                         }
-                        this.userHistory.filter((obj) => {
+                        console.log(this.athleteHistory);
+
+                        this.historyDataCoach = res.result.data.filter((item) => (item.miscellaneous.scope == "COACH"))
+                        // ***********
+
+                        let staffObj;
+                        staffObj = this.historyDataCoach.reduce((acc, item) => {
+
+                            if (!acc[item.user[0]._id]) {
+                                acc[item.user[0]._id] = {
+                                    mainType: item.mainType,
+                                    userId: item.user[0]._id,
+                                    subType: [],
+                                    firstName: item.user[0].firstName,
+                                    lastName: item.user[0].lastName,
+                                    scopes: item.user[0].scopes,
+                                    userScopeAtEvent: [],
+                                    createdAt: []
+                                };
+                            }
+                            acc[item.user[0]._id].createdAt.push(item.createdAt);
+                            acc[item.user[0]._id].subType.push(item.subType);
+                            acc[item.user[0]._id]['userScopeAtEvent'].push(item.miscellaneous.scope);
+                            return acc;
+                        }, {});
+                        for (const key in staffObj) {
+                            this.staffHistory.push(staffObj[key]);
+                        }
+                        console.log("staff history", this.staffHistory);
+
+                        this.athleteHistory.filter((obj) => {
                             if (obj.subType[obj.subType.length - 1] == "USER_REMOVE") {
-                                console.log(obj.firstName, obj.lastName)
                                 obj.removedAt = obj.createdAt[obj.createdAt.length - 1]
                                 // console.log("removerAt", obj.removedAt);
-
                             }
 
                         })
-                        console.log("this.userHistory", this.userHistory)
-                        resolve(this.userHistory)
+                        this.staffHistory.filter((obj) => {
+                            if (obj.subType[obj.subType.length - 1] == "USER_REMOVE") {
+                                obj.removedAt = obj.createdAt[obj.createdAt.length - 1]
+                                // console.log("removerAt", obj.removedAt);
+                            }
+
+                        })
+
+                        resolve(this.athleteHistory)
                         // ***********
                     }
                 }, error => {
