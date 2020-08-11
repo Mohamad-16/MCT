@@ -603,7 +603,7 @@ export class AttendanceView implements OnInit {
                 var fullFormatColumnDate = moment(this.fullFormatColumnDates[i - 1], 'DD/MM/YYYY')
                 // console.log(fullFormatColumnDate, moment(userAddedAt, 'DD/MM/YYYY'));
                 if (user && userRemovedAt) {
-                    var canShowAttendance = fullFormatColumnDate.isSameOrAfter(moment(userAddedAt, 'DD/MM/YYYY')) && fullFormatColumnDate.isSameOrBefore(moment(userRemovedAt, 'DD/MM/YYYY'))
+                    var canShowAttendance = fullFormatColumnDate.isSameOrAfter(moment(userAddedAt, 'DD/MM/YYYY')) && fullFormatColumnDate.isBefore(moment(userRemovedAt, 'DD/MM/YYYY'))
 
                 }
                 else if (user) {
@@ -640,7 +640,7 @@ export class AttendanceView implements OnInit {
                 var fullFormatColumnDate = moment(this.fullFormatColumnDates[i - 1], 'DD/MM/YYYY')
                 // console.log(fullFormatColumnDate, moment(userAddedAt, 'DD/MM/YYYY'));
                 if (user && userRemovedAt) {
-                    var canShowAttendance = fullFormatColumnDate.isSameOrAfter(moment(userAddedAt, 'DD/MM/YYYY')) && fullFormatColumnDate.isSameOrBefore(moment(userRemovedAt, 'DD/MM/YYYY'))
+                    var canShowAttendance = fullFormatColumnDate.isSameOrAfter(moment(userAddedAt, 'DD/MM/YYYY')) && fullFormatColumnDate.isBefore(moment(userRemovedAt, 'DD/MM/YYYY'))
 
                 }
                 else if (user) {
