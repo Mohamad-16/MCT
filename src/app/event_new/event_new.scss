@@ -215,3 +215,18 @@ i.miconcloseX.brdr-black-1.pad5.brdr-rds-50.height9px.width09.font-10.cursorPt {
 .notAllowed{
   cursor: not-allowed !important;
 }
+.ql-toolbar{
+  .ql-formats:nth-of-type(2n){
+    display: none !important;
+  }
+  .ql-formats:nth-of-type(3n){
+    display: none !important;
+  }
+  .ql-formats:nth-of-type(4n){
+    display: none !important;
+  }
+
+}
+.ql-toolbar{
+   display: none !important; 
+}

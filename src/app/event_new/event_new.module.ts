@@ -17,8 +17,7 @@ import { ExpansionPanelsModule } from 'ng2-expansion-panels';
 import { TimepickerModule } from 'ngx-bootstrap/timepicker';
 import { NgxMyDatePickerModule } from 'ngx-mydatepicker';
 import { DatetimePopupModule } from 'ngx-bootstrap-datetime-popup';
-
-@NgModule({
+import { QuillEditorModule } from 'ngx-quill-editor'; @NgModule({
   imports: [
     CommonModule,
     RouterModule.forChild(Event_newRoutes),
@@ -37,7 +36,8 @@ import { DatetimePopupModule } from 'ngx-bootstrap-datetime-popup';
     ExpansionPanelsModule,
     TimepickerModule.forRoot(),
     NgxMyDatePickerModule.forRoot(),
-    DatetimePopupModule.forRoot()
+    DatetimePopupModule.forRoot(),
+    QuillEditorModule
 
 
   ],
