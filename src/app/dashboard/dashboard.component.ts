@@ -34,6 +34,7 @@ import { CustomEvent } from 'ngx-image-viewer/src/app/image-viewer/image-viewer-
 import { ImageViewerComponent } from 'ngx-image-viewer/ngx-image-viewer';
 import { DomSanitizer } from '@angular/platform-browser';
 import { resolve } from 'url';
+import { element } from 'protractor';
 interface city {
     name: string,
     city: string
@@ -199,6 +200,8 @@ export class DashboardComponent {
     selectedDate = new Date();
     pageNumber: any = 0;
     feedCount: any;
+    selectedSeasonStartDate = new Date();
+    selectedSeasonEndDate = new Date();
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox,
         private atp: AmazingTimePickerService, public CalenderService: CalenderService,
         public TeamService: TeamService, public toastr: ToastsManager,
@@ -959,6 +962,15 @@ export class DashboardComponent {
             console.log("1res", res);
             if (res.result.data) {
                 this.data_dashboard.futureSeasonSignUp = res.result.data
+                this.data_dashboard.futureSeasonSignUp.forEach(element => {
+                    this.selectedSeasonStartDate = this.seasonData.filter(val => val._id == element.season).map(element => (element.startDate))
+                    this.selectedSeasonEndDate = this.seasonData.filter(val => val._id == element.season).map(element => (element.endDate))
+                    console.log("././././././.", this.selectedSeasonStartDate, this.selectedSeasonEndDate);
+
+                    element.startDate = this.selectedSeasonStartDate
+                    element.endDate = this.selectedSeasonEndDate
+                    //  element.dates.map((date) => { return moment(date.from).format("DD MMMM YYYY") + " - " + moment(date.to).format("DD MMMM YYYY") + " | " + element.timeFrom + " - " + element.timeTo }),
+                });
                 console.log("2res", res.result.data);
 
             }
