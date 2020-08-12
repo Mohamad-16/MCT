@@ -791,6 +791,9 @@
                                                                 {{list.user[0].lastName}} </a> </p>
                                                         <p class="clr-00-Opcty4 font-13 mtb0">{{getScope(list.user[0])}}
                                                         </p>
+                                                        <p class="clr-00-Opcty4 font-13 mtb0">
+                                                            {{(list.startDate| date:'dd/MM/yyyy' )+" - "+ (list.endDate| date:'dd/MM/yyyy')}}
+                                                        </p>
                                                     </div>
                                                     <div class="dis-table-cell pull-right">
                                                         <p class="clr-00-Opcty4 font-13 mtb0">

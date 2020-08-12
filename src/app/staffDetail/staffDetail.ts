@@ -678,8 +678,16 @@ export class StaffDetailComponent {
             this.staffDetail.FirstAidId = this.scopeChangeRequestDetail.FirstAidId
 
             this.staffDetail.levelBuilding = this.scopeChangeRequestDetail.prefUSAFLevelBuildingSkills
+            console.log("./././././.", this.scopeChangeRequestDetail.prefUSAFLevelBuildingSkills);
+            this.buildingSkillLevels = this.buildingSkillLevels.map(level => {
+                level.active = this.checkLevelBuilding(level.value)
+                return level
+            })
             this.staffDetail.levelTumbling = this.scopeChangeRequestDetail.prefUSAFLevelTumbling
-
+            this.tumblingLevels = this.tumblingLevels.map(level => {
+                level.active = this.checkLevelTumbling(level.value)
+                return level
+            })
 
             this.WCCExpDate = { jsdate: new Date(this.staffDetail.WCCExpDate) }
             this.FirstAidExpDate = { jsdate: new Date(this.staffDetail.FirstAidExpDate) }
