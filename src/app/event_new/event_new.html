@@ -342,10 +342,10 @@
                         </div>
                         <div class="col-md-12 pt15">
                             <label class="font-13 clr-00-Opcty54">Description</label>
-                            <!-- <textarea #EventDescription class="form-control height-90"
-                                [(ngModel)]="eventData.description"></textarea> -->
-                            <quill-editor [(ngModel)]="eventData.description" [options]="editorOptions">
-                            </quill-editor>
+                            <textarea #EventDescription class="form-control height-90"
+                                [(ngModel)]="eventData.description"></textarea>
+                            <!-- <quill-editor [(ngModel)]="eventData.description" [options]="editorOptions">
+                            </quill-editor> -->
                             <span class="text-danger"
                                 *ngIf="errorMap.get('descriptionError')!=null">{{errorMap.get('descriptionError')}}</span>
                         </div>
