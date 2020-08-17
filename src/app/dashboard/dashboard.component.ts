@@ -1234,6 +1234,7 @@ export class DashboardComponent {
     }
 
     onChangeTab() {
+        this.feedListDate = [];
         this.pageNumber = 0;
         this.showSeasonFilter = false;
         setTimeout(() => {

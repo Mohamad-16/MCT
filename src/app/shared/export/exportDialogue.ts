@@ -148,10 +148,10 @@ export class JazzDialogComponent {
                 //athlete data
                 let athlets = data.athlets.map(athlet => {
                     return {
-                        "Member Name": `${athlet.firstName} ${athlet.lastName}`,
-                        "Member Type": "ATHLETE",
+                        "Member_Name": `${athlet.firstName} ${athlet.lastName}`,
+                        "Member_Type": "ATHLETE",
                         "Email": athlet.email ? athlet.email : '',
-                        "Contact No": athlet.contact,
+                        "Contact_No": athlet.contact,
                         "Gender": athlet.gender,
                         "DOB": athlet.dob ? moment(athlet.dob).format('DD MMM YYYY') : '',
                         "AGE": moment().diff(moment(athlet.dob), 'years', false),
@@ -162,10 +162,10 @@ export class JazzDialogComponent {
                 //coach data
                 let coaches = data.coaches.map(coach => {
                     return {
-                        "Member Name": `${coach.firstName} ${coach.lastName}`,
-                        "Member Type": "COACH",
+                        "Member_Name": `${coach.firstName} ${coach.lastName}`,
+                        "Member_Type": "COACH",
                         "Email": coach.email ? coach.email : '',
-                        "Contact No": coach.contact,
+                        "Contact_No": coach.contact,
                         "Gender": coach.gender,
                         "DOB": coach.dob ? moment(coach.dob).format('DD MMM YYYY') : '',
                         "AGE": moment().diff(moment(coach.dob), 'years', false),
@@ -175,7 +175,7 @@ export class JazzDialogComponent {
 
                 //common team data
                 let commonData = {
-                    "Team Name": data.name,
+                    "Team_Name": data.name,
                     "Locations": _.isArray(data.location) ? data.location.map(location => location.name).join(",\n") : '',
                     "members": []
                 }
@@ -187,13 +187,13 @@ export class JazzDialogComponent {
                     if (memberIdx == 0) {
                         member = Object.assign(
                             {
-                                "Team Name": commonData['Team Name'],
+                                "Team_Name": commonData['Team_Name'],
                                 "Locations": commonData['Locations']
                             }, member)
                     } else {
                         member = Object.assign(
                             {
-                                "Team Name": '',
+                                "Team_Name": '',
                                 "Locations": ''
                             }, member)
                     }
@@ -205,22 +205,22 @@ export class JazzDialogComponent {
 
                             if (parentIdx == 0) {
                                 pdfData[idx]['members'].push(Object.assign({}, member, {
-                                    "Parent Name": `${parent.firstName} ${parent.lastName}`,
-                                    "Parent Email": parent.email ? parent.email : '',
-                                    "Parent Contact": parent.contact,
+                                    "Parent_Name": `${parent.firstName} ${parent.lastName}`,
+                                    "Parent_Email": parent.email ? parent.email : '',
+                                    "Parent_Contact": parent.contact,
                                 }))
                             } else {
                                 pdfData[idx]['members'].push(Object.assign({
-                                    "Member Name": '',
-                                    "Member Type": '',
+                                    "Member_Name": '',
+                                    "Member_Type": '',
                                     "Email": '',
                                     "Contact": '',
                                     "DOB": '',
                                     "parents": ''
                                 }, {
-                                    "Parent Name": `${parent.firstName} ${parent.lastName}`,
-                                    "Parent Email": parent.email ? parent.email : '',
-                                    "Parent Contact": parent.contact,
+                                    "Parent_Name": `${parent.firstName} ${parent.lastName}`,
+                                    "Parent_Email": parent.email ? parent.email : '',
+                                    "Parent_Contact": parent.contact,
                                 }))
                             }
 
@@ -230,9 +230,9 @@ export class JazzDialogComponent {
                         })
                     } else {
                         pdfData[idx]['members'].push(Object.assign({}, member, {
-                            "Parent Name": '',
-                            "Parent Email": '',
-                            "Parent Contact": '',
+                            "Parent_Name": '',
+                            "Parent_Email": '',
+                            "Parent_Contact": '',
                         }))
                         if ((idx == this.selectedRecords.length - 1) && (memberIdx == members.length - 1)) {
                             resolve(pdfData);
@@ -250,16 +250,16 @@ export class JazzDialogComponent {
         // console.log(this.selectedOption, this.selectedTabIndx, this.selectedRecords);
         if (this.selectedTabIndx == 0 && this.menu == 'team' && this.selectedOption == 1) {
             let columns = [
-                { header: 'Member Name', dataKey: 'Member Name' },
-                { header: 'Member Type', dataKey: 'Member Type' },
+                { header: 'Member_Name', dataKey: 'Member_Name' },
+                { header: 'Member_Type', dataKey: 'Member_Type' },
                 { header: 'Email', dataKey: 'Email' },
                 { header: 'DOB', dataKey: 'DOB' },
                 { header: 'Age', dataKey: 'AGE' },
                 { header: 'Gender', dataKey: 'Gender' },
-                { header: 'Contact No', dataKey: 'Contact No' },
-                { header: 'Parent Name', dataKey: 'Parent Name' },
-                { header: 'Parent Email', dataKey: 'Parent Email' },
-                { header: 'Parent Contact No', dataKey: 'Parent Contact' },
+                { header: 'Contact_No', dataKey: 'Contact_No' },
+                { header: 'Parent_Name', dataKey: 'Parent_Name' },
+                { header: 'Parent_Email', dataKey: 'Parent_Email' },
+                { header: 'Parent_Contact_No', dataKey: 'Parent_Contact' },
             ];
 
             let pdfData = await this.formatPdfData();
@@ -783,7 +783,7 @@ export class JazzDialogComponent {
             keys.forEach((key, idx) => {
                 if (data[i].hasOwnProperty(key) && !Array.isArray(data[i][key])) {
 
-                    if (key == "Team Name") {
+                    if (key == "Team_Name") {
                         doc.setFont('AvenirLTStd-Light', 'bold');
                         doc.setFontSize(25)
                         doc.text(`${data[i][key]}`, 15, (idx * 10) + 20);

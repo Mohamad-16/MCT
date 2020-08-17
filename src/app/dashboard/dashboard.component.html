@@ -818,8 +818,7 @@
                 <!-- feed section -->
                 <div class="row mlr0" *ngIf="selectedTabIndx == 1">
                     <div class="search-results" infinite-scroll [infiniteScrollDistance]="3"
-                        [infiniteScrollThrottle]="200" (scrolled)="onScroll()" (scrolledUp)="onScrollUp()"
-                        [scrollWindow]="false">
+                        [infiniteScrollThrottle]="200" (scrolled)="onScroll()" [scrollWindow]="false">
                         <div class="col-md-12 brdr-black-1 feedsTab">
                             <div class="row bg-header-detail pad15 clr-000 font-16 text-center">
                                 <ul class="li-inline">
