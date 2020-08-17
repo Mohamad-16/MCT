@@ -170,6 +170,17 @@ export class TeamComponent {
                 'value': selectedSeasonId
             }]
         }
+        if (this.addLocFilter) {
+            if (this.addLocFilter) {
+                if (this.locFilter.value != 'All Club') {
+                    //('add clueb')
+                    this.filterQuery.filters.valueFilters.push(this.locFilter)
+                }
+            }
+        }
+        if (this.addLocFilter) {
+            this.filterQuery.filters.valueFilters.push(this.locFilter)
+        }
         this.getSeasonsList();
     }
     callSearchFunc(text) {
