@@ -397,7 +397,7 @@ export class CalenderView {
                 week: {
                     columnFormat: "dddd D/MM",
                     timeFormat: "hh:mm A",
-                    eventLimit: 15
+                    eventLimit: 25
                 },
                 day: {
                     titleFormat: "dddd D MMMM YYYY",
@@ -407,7 +407,7 @@ export class CalenderView {
                 month: {
                     columnFormat: "dddd",
                     timeFormat: "hh:mm A",
-                    eventLimit: 25
+                    eventLimit: 30
                 }
             },
 
