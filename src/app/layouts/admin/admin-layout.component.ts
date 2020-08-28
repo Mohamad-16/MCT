@@ -80,7 +80,9 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   seasonData: any;
   seasonId: any;
   chatListCopy: any;
-
+  reqForNotificationList: { page: number; limit: number; };
+  notificationCount: any;
+  notificationLoader: boolean = false
   constructor(private messagingService: MessagingService, private TeamService: TeamService, private modalService: BsModalService, private router: Router, public menuItems: MenuItems, public location: Location, public translate: TranslateService,
     public locationService: LocationService, public locationRefreshService: LocationRefreshService, public chatRefreshService: ChatRefreshService, private SettingService: SettingService, public chatService: ChatService, public ErrorshowService: ErrorshowService) {
     this.loginUser = JSON.parse(localStorage.getItem('profile'));
@@ -204,14 +206,16 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
       }
     });
 
-    this.notificationList = [
-
-    ]
-
+    this.notificationList = []
+    this.reqForNotificationList = {
+      page: 0,
+      limit: 15
+    }
     this.getLocationList()
-    this.getNotificationList()
-    this.notificationSubscription = Observable.interval(1000 * 30)
-      .subscribe(() => { this.getNotificationList() });
+    // this.getNotificationList()
+    // this.notificationSubscription = Observable.interval(1000 * 30)
+    //   .subscribe(() => { this.reqForNotificationList.page = 0; this.getNotificationList() });
+
 
   }
   chatPerson(chat) {
@@ -269,6 +273,10 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   }
 
   menuMouseOut(): void {
+    // this.notificationList = []
+    // this.notificationSubscription = Observable.interval(1000 * 30)
+    //   .subscribe(() => { this.reqForNotificationList.page = 0; this.getNotificationList() });
+
     if (window.matchMedia(`(min-width: 960px)`).matches && this.collapseSidebar) {
       this.sidemenu.mode = 'side';
     }
@@ -276,12 +284,12 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
 
   signOut() {
     this.SettingService.logout().subscribe(data => {
-      this.notificationSubscription.unsubscribe()
+      // this.notificationSubscription.unsubscribe()
       localStorage.clear();
       this.messagingService.getPermission()
       this.router.navigate(['']);
     }, err => {
-      this.notificationSubscription.unsubscribe()
+      // this.notificationSubscription.unsubscribe()
       localStorage.clear();
       this.messagingService.getPermission()
       this.router.navigate(['']);
@@ -298,10 +306,18 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   }
 
   getNotificationList() {
-    this.SettingService.getNotificationList().subscribe(data => {
-      this.notificationList = []
-      data.result = data.result.sort((notification1, notification2) => (moment(notification2.createdAt).valueOf() - moment(notification1.createdAt).valueOf()))
-      data.result.forEach(notification => {
+
+
+    this.SettingService.getNotificationList(this.reqForNotificationList).subscribe(data => {
+      // if (this.reqForNotificationList.page == 0) {
+      //   this.notificationList = []
+      // }
+      this.notificationLoader = true;
+      this.notificationCount = data.result[0].paginationData[0].totalCount;
+      console.log("this.notificationCount", this.notificationCount);
+      // data.result = data.result[0].data.sort((notification1, notification2) => (moment(notification2.createdAt).valueOf() - moment(notification1.createdAt).valueOf()))
+
+      data.result[0].data.forEach(notification => {
 
         var notificationDate = moment(notification.createdAt)
         var formattedDate = ""
@@ -323,7 +339,10 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
 
     }, err => {
       //handle error
-    })
+      this.notificationLoader = true;
+    });
+    console.log("this.notificationList", this.notificationList);
+
   }
 
   navigateTo(notification) {
@@ -410,6 +429,12 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   }
 
   openNotifi(el) {
+    // // this.notificationSubscription.unsubscribe()
+    // // this.reqForNotificationList.page = 0;
+    this.notificationList = [];
+    this.reqForNotificationList.page = 0;
+    this.notificationLoader = false
+    this.getNotificationList()
     console.log("el", el);
     if (el._opened == true) {
       if (this.tabMode == 'chat') {
@@ -476,6 +501,15 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     } else {
       this.chatList = this.chatListCopy.filter((obj) => (obj.season == seasonIdVal || obj.isStaffGroup))
     }
+  }
+  onScroll() {
+    console.log("scrolled");
+    if (this.reqForNotificationList.page <= this.notificationCount / this.reqForNotificationList.limit && this.notificationList.length < this.notificationCount) {
+      this.reqForNotificationList.page = this.reqForNotificationList.page + 1
+      this.notificationLoader = false
+      this.getNotificationList()
+    }
+
   }
 
 }

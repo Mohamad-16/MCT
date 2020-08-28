@@ -214,7 +214,7 @@
                     <div class="row mt15" *ngIf="newFeedData.feedOn != 'staff'"
                         [ngClass]="isEdit ? 'cursorNotAllowed' : ''">
                         <div *ngIf="!apiLoader">
-                            <div class="col-md-4 mb5" *ngFor="let list of listArr">
+                            <div class="col-md-4 mb5" *ngFor="let list of listArr" style="padding-top: 10px;">
                                 <md-checkbox mdRipple="false" [(ngModel)]="list.status" [disableRipple]="true"
                                     [disabled]="isEdit">
                                     {{list.name}}</md-checkbox>

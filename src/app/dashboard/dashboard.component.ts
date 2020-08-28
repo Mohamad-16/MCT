@@ -202,6 +202,7 @@ export class DashboardComponent {
     feedCount: any;
     selectedSeasonStartDate = new Date();
     selectedSeasonEndDate = new Date();
+    pollCount: any;
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox,
         private atp: AmazingTimePickerService, public CalenderService: CalenderService,
         public TeamService: TeamService, public toastr: ToastsManager,
@@ -1235,6 +1236,7 @@ export class DashboardComponent {
 
     onChangeTab() {
         this.feedListDate = [];
+        this.pollListDate = []
         this.pageNumber = 0;
         this.showSeasonFilter = false;
         setTimeout(() => {
@@ -1283,7 +1285,7 @@ export class DashboardComponent {
             },
             "pagination": {
                 "page": 0,
-                "limit": 0
+                "limit": 15
             }
         }
         this.teampollshow = false;
@@ -1295,11 +1297,7 @@ export class DashboardComponent {
             data => {
 
                 this.feedLoader = false;
-                if (this.feedListDate.length == 0 && data.result.data.length != 0) {
-                    this.feedListDate = data.result.data;
-
-                }
-                else if (this.feedListDate.length == 0 && data.result.data.length == 0) {
+                if (this.feedListDate.length == 0 && data.result.data.length == 0) {
                     this.feedEmpty = true;
                 }
                 else {
@@ -1409,8 +1407,11 @@ export class DashboardComponent {
 
         this.SettingService.getPollList(pollFilter).subscribe(
             data => {
+                data.result.data.forEach(element => {
+                    this.pollListDate.push(element);
+                });
 
-                this.pollListDate = data.result.data;
+                this.pollCount = data.result.pageInfo[0].count;
                 this.pollListDate.forEach(dataObj => {
                     var createdBy = dataObj.createdBy[0]
                     if (createdBy._id == this.loginUser.id) {
@@ -2183,5 +2184,33 @@ export class DashboardComponent {
         this.clubFeedShow = false;
         this.getFeedList(this.feedFilter);
         console.log('scrolled!!');
+    }
+    onPollScroll() {
+
+
+        console.log(this.pageNumber);
+        console.log(this.pollCount);
+        if (this.pageNumber > this.feedCount / 15) {
+            this.pageNumber = 1
+        }
+        if (this.pollFilter.pagination.page < this.pollCount / 15 && this.pollListDate.length < this.pollCount) {
+
+            this.pollFilter = {
+                "sort": ["-createdAt"],
+                "filters": {
+                    "type": "VALUE",
+                    "valueFilters": [],
+                },
+                "pagination": {
+                    "page": this.pollFilter.pagination.page + 1,
+                    "limit": 15
+                }
+            }
+
+            this.getPollList(this.pollFilter);
+            console.log('scrolled!!');
+        }
+
+
     }
 }

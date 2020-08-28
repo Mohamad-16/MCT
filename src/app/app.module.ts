@@ -41,6 +41,7 @@ import { StaffService } from './services/staffService';
 import { ChatService } from './services/chat.service';
 import { DatepickerModule } from 'ngx-date-picker';
 import { NgxMyDatePickerModule } from 'ngx-mydatepicker';
+import { InfiniteScrollModule } from 'angular2-infinite-scroll';
 
 // import {MessagingService} from './services/me'
 
@@ -96,7 +97,8 @@ export class CustomOption extends ToastOptions {
     ToastModule.forRoot(),
     NgxMyDatePickerModule.forRoot(),
     DatepickerModule,
-    ProgressHttpModule
+    ProgressHttpModule,
+    InfiniteScrollModule
     // AngularFireModule.initializeApp(environment.firebase),
     // AngularFireMessagingModule
   ],

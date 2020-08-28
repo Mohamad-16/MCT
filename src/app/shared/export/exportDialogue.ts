@@ -155,7 +155,12 @@ export class JazzDialogComponent {
                         "Gender": athlet.gender,
                         "DOB": athlet.dob ? moment(athlet.dob).format('DD MMM YYYY') : '',
                         "AGE": moment().diff(moment(athlet.dob), 'years', false),
-                        "parents": athlet.parents
+                        "parents": athlet.parents,
+                        "AASCF_Waiver": athlet.filledAASCFParticipantWaiverForm,
+                        "AASCF_Membership": athlet.filledAthleteMembershipForm,
+                        "Payment": athlet.payment,
+                        "Invoiced": athlet.invoice
+
                     }
                 });
 
@@ -169,7 +174,11 @@ export class JazzDialogComponent {
                         "Gender": coach.gender,
                         "DOB": coach.dob ? moment(coach.dob).format('DD MMM YYYY') : '',
                         "AGE": moment().diff(moment(coach.dob), 'years', false),
-                        "parents": coach.parents
+                        "parents": coach.parents,
+                        "AASCF_Waiver": coach.filledAASCFParticipantWaiverForm,
+                        "AASCF_Membership": coach.filledAthleteMembershipForm,
+                        "Payment": coach.payment,
+                        "Invoiced": coach.invoice
                     }
                 });
 
@@ -250,16 +259,21 @@ export class JazzDialogComponent {
         // console.log(this.selectedOption, this.selectedTabIndx, this.selectedRecords);
         if (this.selectedTabIndx == 0 && this.menu == 'team' && this.selectedOption == 1) {
             let columns = [
-                { header: 'Member_Name', dataKey: 'Member_Name' },
-                { header: 'Member_Type', dataKey: 'Member_Type' },
+                { header: 'Member Name', dataKey: 'Member_Name' },
+                { header: 'Member Type', dataKey: 'Member_Type' },
                 { header: 'Email', dataKey: 'Email' },
                 { header: 'DOB', dataKey: 'DOB' },
                 { header: 'Age', dataKey: 'AGE' },
                 { header: 'Gender', dataKey: 'Gender' },
-                { header: 'Contact_No', dataKey: 'Contact_No' },
-                { header: 'Parent_Name', dataKey: 'Parent_Name' },
-                { header: 'Parent_Email', dataKey: 'Parent_Email' },
-                { header: 'Parent_Contact_No', dataKey: 'Parent_Contact' },
+                { header: 'Contact No', dataKey: 'Contact_No' },
+                { header: 'Parent Name', dataKey: 'Parent_Name' },
+                { header: 'Parent Email', dataKey: 'Parent_Email' },
+                { header: 'Parent Contact_No', dataKey: 'Parent_Contact' },
+                { header: 'AASCF Waiver', dataKey: 'AASCF_Waiver' },
+                { header: 'AASCF Membership', dataKey: 'AASCF_Membership' },
+                { header: 'Invoiced', dataKey: 'Invoiced' },
+                { header: 'Payment', dataKey: 'Payment' }
+
             ];
 
             let pdfData = await this.formatPdfData();
@@ -287,16 +301,22 @@ export class JazzDialogComponent {
         }
         else if (this.selectedTabIndx == 0 && this.menu == 'athlet' && this.selectedOption == 1) {
             let columns = [
-                { header: 'Name', dataKey: 'name' },
+                { header: 'First Name', dataKey: 'firstName' },
+                { header: 'Last Name', dataKey: 'lastName' },
                 { header: 'Contact', dataKey: 'contact' },
                 { header: 'Email', dataKey: 'email' },
                 { header: 'Date Of Birth', dataKey: 'dob' },
                 { header: 'Age', dataKey: 'age' },
                 { header: 'Gender', dataKey: 'gender' },
                 { header: 'Teams', dataKey: 'teamData' },
+                { header: 'Events', dataKey: 'events' },
                 { header: 'Location', dataKey: 'locationData' },
-                { header: 'Emergency Contact', dataKey: 'emergencyContact' },
-                { header: 'Parents Contact', dataKey: 'parentsContact' },
+                { header: 'Emergency Contact Name', dataKey: 'emergencyContactName' },
+                { header: 'Emergency Contact Email', dataKey: 'emergencyContactEmail' },
+                { header: 'Emergency Contact Number', dataKey: 'emergencyContactPhone' },
+                { header: 'Parent Contact Name', dataKey: 'parentsContactName' },
+                { header: 'Parent Contact Email', dataKey: 'parentsContactEmail' },
+                { header: 'Parent Contact Number', dataKey: 'parentsContactPhone' },
                 { header: 'Address', dataKey: 'address' },
                 { header: 'Suburb', dataKey: 'subUrbn' },
                 { header: 'Postal Code', dataKey: 'postalCode' },
@@ -308,16 +328,28 @@ export class JazzDialogComponent {
             let pdfData = [];
             this.selectedRecords.forEach((data, idx) => {
                 pdfData.push({
-                    name: data.name,
+                    firstName: data.firstName,
+                    lastName: data.lastName,
                     contact: data.contact,
                     email: data.email,
                     dob: moment(data.dob).format("DD MMM YYYY"),
                     age: moment().diff(moment(data.dob), 'years', false),
                     gender: data.gender,
-                    emergencyContact: data.emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].name + "\n" + data.emergencyContact[0].phone + "\n" + data.emergencyContact[0].email : '',
-                    parentsContact: data.parentsContact && data.parentsContact.length > 0 ? data.parentsContact[0].name + "\n" + data.parentsContact[0].phone + "\n" + data.parentsContact[0].email : '',
+                    // emergencyContact: data.emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].name + "\n" + data.emergencyContact[0].phone + "\n" + data.emergencyContact[0].email : '',
+                    // parentsContact: data.parentsContact && data.parentsContact.length > 0 ? data.parentsContact[0].name + "\n" + data.parentsContact[0].phone + "\n" + data.parentsContact[0].email : '',
+
+                    emergencyContactName: _.isArray(data.emergencyContactNames) ? data.emergencyContactNames.map(emergencyContactName => emergencyContactName).join(",\n") : '',
+                    emergencyContactEmail: _.isArray(data.emergencyContactEmails) ? data.emergencyContactEmails.map(emergencyContactEmails => emergencyContactEmails).join(",\n") : '',
+                    emergencyContactPhone: _.isArray(data.emergencyContactContacts) ? data.emergencyContactContacts.map(emergencyContactContacts => emergencyContactContacts).join(",\n") : '',
+
+                    parentsContactName: _.isArray(data.parentsContactNames) ? data.parentsContactNames.map(parentsContactNames => parentsContactNames).join(",\n") : '',
+                    parentsContactEmail: _.isArray(data.parentsContactEmails) ? data.parentsContactEmails.map(parentsContactEmails => parentsContactEmails).join(",\n") : '',
+                    parentsContactPhone: _.isArray(data.parentsContactContacts) ? data.parentsContactContacts.map(parentsContactContacts => parentsContactContacts).join(",\n") : '',
+
+
                     teamData: _.isArray(data.teams) ? data.teams.map(team => team.name).join(",\n") : '',
-                    locationData: _.isArray(data.prefLocationId) ? data.prefLocationId.map(location => location.name).join(",\n") : '',
+                    events: _.isArray(data.events) ? data.events.map(event => event.name).join(",\n") : '',
+                    locationData: _.isArray(data.locations) ? data.locations.map(location => location).join(",\n") : '',
                     address: (data.addressLine1 ? data.addressLine1 : '') + ' ' + (data.addressLine2 ? data.addressLine2 : ''),
                     subUrbn: data.subUrbn ? data.subUrbn : '',
                     postalCode: data.postalCode ? data.postalCode : '',
@@ -328,21 +360,26 @@ export class JazzDialogComponent {
                     invoice: (!_.isUndefined(data.invoice) ? data.invoice : false) ? "Yes" : "No"
                 });
                 if (idx == this.selectedRecords.length - 1) {
-                    this.makePdf('Athletes Report', columns, pdfData, 1200, 600)
+                    this.makePdf('Athletes Report', columns, pdfData, 1700, 600)
                 }
             });
         }
         else if (this.selectedTabIndx == 0 && this.menu == 'staff' && this.selectedOption == 1) {
             let columns = [
-                { header: 'Name', dataKey: 'name' },
+                { header: 'First Name', dataKey: 'firstName' },
+                { header: 'Last Name', dataKey: 'lastName' },
                 { header: 'Contact', dataKey: 'contact' },
                 { header: 'Email', dataKey: 'email' },
                 { header: 'Date Of Birth', dataKey: 'dob' },
                 { header: 'Age', dataKey: 'age' },
                 { header: 'Gender', dataKey: 'gender' },
                 { header: 'Teams', dataKey: 'teamData' },
+                { header: 'Events', dataKey: 'events' },
                 { header: 'Location', dataKey: 'locationData' },
-                { header: 'Emergency Contact', dataKey: 'emergencyContact' },
+                // { header: 'Emergency Contact', dataKey: 'emergencyContact' },
+                { header: 'Emergency Contact Name', dataKey: 'emergencyContactName' },
+                { header: 'Emergency Contact Email', dataKey: 'emergencyContactEmail' },
+                { header: 'Emergency Contact Number', dataKey: 'emergencyContactPhone' },
                 { header: 'Address', dataKey: 'address' },
                 { header: 'Suburb', dataKey: 'subUrbn' },
                 { header: 'Postal Code', dataKey: 'postalCode' },
@@ -355,15 +392,21 @@ export class JazzDialogComponent {
             let pdfData = [];
             this.selectedRecords.forEach((data, idx) => {
                 pdfData.push({
-                    name: data.name,
+                    firstName: data.firstName,
+                    lastName: data.lastName,
                     contact: data.contact,
                     email: data.email,
                     dob: moment(data.dob).format("DD MMM YYYY"),
                     age: moment().diff(moment(data.dob), 'years', false),
                     gender: data.gender,
-                    emergencyContact: data.emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].phone + "\n" + data.emergencyContact[0].email : '',
-                    teamData: _.isArray(data.prefTeamIds) ? data.prefTeamIds.map(team => team.name).join(",\n") : '',
-                    locationData: _.isArray(data.prefLocationId) ? data.prefLocationId.map(location => location.name).join(",\n") : '',
+                    // emergencyContact: data.emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].phone + "\n" + data.emergencyContact[0].email : '',
+                    emergencyContactName: _.isArray(data.emergencyContactNames) ? data.emergencyContactNames.map(emergencyContactName => emergencyContactName).join(",\n") : '',
+                    emergencyContactEmail: _.isArray(data.emergencyContactEmails) ? data.emergencyContactEmails.map(emergencyContactEmails => emergencyContactEmails).join(",\n") : '',
+                    emergencyContactPhone: _.isArray(data.emergencyContactContacts) ? data.emergencyContactContacts.map(emergencyContactContacts => emergencyContactContacts).join(",\n") : '',
+
+                    teamData: _.isArray(data.teams) ? data.teams.map(team => team).join(",\n") : '',
+                    events: _.isArray(data.events) ? data.events.map(event => event).join(",\n") : '',
+                    locationData: _.isArray(data.locations) ? data.locations.map(location => location).join(",\n") : '',
                     address: (data.addressLine1 ? data.addressLine1 : '') + ' ' + (data.addressLine2 ? data.addressLine2 : ''),
                     subUrbn: data.subUrbn ? data.subUrbn : '',
                     postalCode: data.postalCode ? data.postalCode : '',
@@ -374,7 +417,7 @@ export class JazzDialogComponent {
                     Payment_Set_Up: (!_.isUndefined(data.payment) ? data.payment : false) ? "Yes" : "No"
                 });
                 if (idx == this.selectedRecords.length - 1) {
-                    this.makePdf('Coaches Report', columns, pdfData, 1200, 600)
+                    this.makePdf('Coaches Report', columns, pdfData, 1700, 600)
                 }
             });
         }
@@ -529,16 +572,28 @@ export class JazzDialogComponent {
             let excelData = [];
             this.selectedRecords.forEach((data, idx) => {
                 excelData.push({
-                    "Name": data.name,
+                    "First_Name": data.firstName,
+                    "Last_Name": data.lastName,
                     "Contact": data.contact,
                     "Email": data.email,
                     "Date_Of_Birth": moment(data.dob).format("DD MMM YYYY"),
                     "Age": moment().diff(moment(data.dob), 'years', false),
                     "Gender": data.gender,
-                    "Emergency_Contact": data.emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].name + "\n" + data.emergencyContact[0].phone + "\n" + data.emergencyContact[0].email : '',
-                    "Parents_Contact": data.parentsContact && data.parentsContact.length > 0 ? data.parentsContact[0].name + "\n" + data.parentsContact[0].phone + "\n" + data.parentsContact[0].email : '',
-                    "Teams": _.isArray(data.teams) ? data.teams.map(team => team.name).join(",\n") : '',
-                    "Location": _.isArray(data.prefLocationId) ? data.prefLocationId.map(location => location.name).join(",\n") : '',
+                    "Emergency_Contact_Name": _.isArray(data.emergencyContactNames) ? data.emergencyContactNames.map(emergencyContactName => emergencyContactName).join(",\n") : '',
+                    "Emergency_Contact_Email": _.isArray(data.emergencyContactEmails) ? data.emergencyContactEmails.map(emergencyContactEmails => emergencyContactEmails).join(",\n") : '',
+                    "Emergency_Contact_Number": _.isArray(data.emergencyContactContacts) ? data.emergencyContactContacts.map(emergencyContactContacts => emergencyContactContacts).join(",\n") : '',
+
+                    "Parent_Contact_Name": _.isArray(data.parentsContactNames) ? data.parentsContactNames.map(parentsContactNames => parentsContactNames).join(",\n") : '',
+                    "Parent_Contact_Email": _.isArray(data.parentsContactEmails) ? data.parentsContactEmails.map(parentsContactEmails => parentsContactEmails).join(",\n") : '',
+                    "Parent_Contact_Number": _.isArray(data.parentsContactContacts) ? data.parentsContactContacts.map(parentsContactContacts => parentsContactContacts).join(",\n") : '',
+
+
+                    // "Emergency_Contact": data.emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].name + "\n" + data.emergencyContact[0].phone + "\n" + data.emergencyContact[0].email : '',
+                    // "Parents_Contact": data.parentsContact && data.parentsContact.length > 0 ? data.parentsContact[0].name + "\n" + data.parentsContact[0].phone + "\n" + data.parentsContact[0].email : '',
+
+                    "Teams": _.isArray(data.teams) ? data.teams.map(team => team).join(",\n") : '',
+                    "Events": _.isArray(data.events) ? data.events.map(event => event).join(",\n") : '',
+                    "Location": _.isArray(data.locations) ? data.locations.map(location => location).join(",\n") : '',
                     "Address": (data.addressLine1 ? data.addressLine1 : '') + ' ' + (data.addressLine2 ? data.addressLine2 : ''),
                     "Suburb": data.subUrbn ? data.subUrbn : '',
                     "Postal_Code": data.postalCode ? data.postalCode : '',
@@ -559,15 +614,21 @@ export class JazzDialogComponent {
             let excelData = [];
             this.selectedRecords.forEach((data, idx) => {
                 excelData.push({
-                    "Name": data.name,
+                    "First_Name": data.firstName,
+                    "Last_Name": data.lastName,
                     "Contact": data.contact,
                     "Email": data.email,
                     "Date_Of_Birth": moment(data.dob).format("DD MMM YYYY"),
                     "Age": moment().diff(moment(data.dob), 'years', false),
                     "Gender": data.gender,
-                    "Emergency_Contact": data.emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].name + "\n" + data.emergencyContact[0].phone + "\n" + data.emergencyContact[0].email : '',
-                    "Teams": _.isArray(data.teams) ? data.teams.map(team => team.name).join(",\n") : '',
-                    "Location": _.isArray(data.prefLocationId) ? data.prefLocationId.map(location => location.name).join(",\n") : '',
+                    // "Emergency_Contact": data.emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].name + "\n" + data.emergencyContact[0].phone + "\n" + data.emergencyContact[0].email : '',
+                    "Emergency_Contact_Name": _.isArray(data.emergencyContactNames) ? data.emergencyContactNames.map(emergencyContactName => emergencyContactName).join(",\n") : '',
+                    "Emergency_Contact_Email": _.isArray(data.emergencyContactEmails) ? data.emergencyContactEmails.map(emergencyContactEmails => emergencyContactEmails).join(",\n") : '',
+                    "Emergency_Contact_Number": _.isArray(data.emergencyContactContacts) ? data.emergencyContactContacts.map(emergencyContactContacts => emergencyContactContacts).join(",\n") : '',
+
+                    "Teams": _.isArray(data.teams) ? data.teams.map(team => team).join(",\n") : '',
+                    "events": _.isArray(data.events) ? data.events.map(event => event).join(",\n") : '',
+                    "Location": _.isArray(data.locations) ? data.locations.map(location => location).join(",\n") : '',
                     "Address": (data.addressLine1 ? data.addressLine1 : '') + ' ' + (data.addressLine2 ? data.addressLine2 : ''),
                     "Suburb": data.subUrbn ? data.subUrbn : '',
                     "Postal_Code": data.postalCode ? data.postalCode : '',
@@ -746,6 +807,30 @@ export class JazzDialogComponent {
                     },
                 })
             }
+            // else if (this.menu == 'athlet') {
+            //     //console.log("Injury Report PDF")
+            //     doc.autoTable({
+            //         body: data,
+            //         columns: columns,
+            //         theme: 'grid',
+            //         headStyles: {
+            //             fillColor: [153, 153, 255],
+            //             fontSize: 9
+            //         },
+            //         columnStyles: {
+            //             name: { cellWidth: 25 },
+            //             dob: { cellWidth: 20 },
+            //             age: { cellWidth: 10 },
+            //             gender: { cellWidth: 18 },
+            //             desc: { cellWidth: 35 },
+            //             treatment: { cellWidth: 35 }
+
+            //         },
+            //         styles: {
+            //             cellWidth: 25,
+            //         },
+            //     })
+            // }
             else {
                 doc.autoTable({
                     body: data,
@@ -753,7 +838,7 @@ export class JazzDialogComponent {
                     theme: 'grid',
                     headStyles: {
                         fillColor: [153, 153, 255],
-                        fontSize: 9
+                        fontSize: 13
                     },
                 })
             }

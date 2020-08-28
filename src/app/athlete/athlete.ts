@@ -62,6 +62,10 @@ export class AthleteComponent {
         "key": "prefLocationId._id",
         "value": localStorage.getItem("locationName")
     };
+    historyLocFilter: any = {
+        "key": "user[0].prefLocationId._id",
+        "value": localStorage.getItem("locationName")
+    };
     fromDate: any;
     toDate: any;
     @ViewChild(NgxDatatableModule) datatable;
@@ -81,7 +85,7 @@ export class AthleteComponent {
     showSeasonFilter: boolean = false;
     filterQuery1: { "searchKey": string; };
     historyFilter: any;
-    itemsPropToSort: any = ["firstName", "filledAASCFParticipantWaiverForm", "filledAthleteMembershipForm", "payment", "invoice"];
+    itemsPropToSort: any = ["firstName", "filledAASCFParticipantWaiverForm", "filledAthleteMembershipForm", "payment", "invoice", "user.firstName"];
     exportResult: any = [];
     idArray: any = [];
 
@@ -229,20 +233,29 @@ export class AthleteComponent {
             "filters": {
                 "type": "BOTH",
                 "valueFilters": [
-                    {
-                        "key": "scopes",
-                        "value": "ATHLET"
-                    }
+
                 ],
                 "rangeFilter": []
             }
 
         };
+        // note
+        if (this.selectedTabIndx != 2) {
+            var obj = {
+                "key": "scopes",
+                "value": "ATHLET"
+            }
+            this.filterQuery.filters.valueFilters.push(obj)
+        }
         if (this.addLocFilter) {
-            if (this.locFilter.value != 'All Club') {
+            if (this.locFilter.value != 'All Club' && this.selectedTabIndx != 2) {
                 this.filterQuery.filters.valueFilters.push(this.locFilter)
             }
+            // else if (this.locFilter.value != 'All Club' && this.selectedTabIndx == 2) {
+            //     this.filterQuery.filters.valueFilters.push(this.historyLocFilter)
+            // }
         }
+
         this.columnList = this.globalColumnList;
 
         if (localStorage.getItem('atheleteTabIdx')) {
@@ -399,20 +412,28 @@ export class AthleteComponent {
             "filters": {
                 "type": "BOTH",
                 "valueFilters": [
-                    {
-                        "key": "scopes",
-                        "value": "ATHLET"
-                    }
+
                 ],
                 "rangeFilter": []
             }
 
         };
+        if (this.selectedTabIndx != 2) {
+            var obj = {
+                "key": "scopes",
+                "value": "ATHLET"
+            }
+            this.filterQuery.filters.valueFilters.push(obj)
+        }
+        // note
         if (this.addLocFilter) {
             if (this.addLocFilter) {
-                if (this.locFilter.value != 'All Club') {
+                if (this.locFilter.value != 'All Club' && this.selectedTabIndx != 2) {
                     this.filterQuery.filters.valueFilters.push(this.locFilter)
                 }
+                // else if (this.locFilter.value != 'All Club' && this.selectedTabIndx == 2) {
+                //     this.filterQuery.filters.valueFilters.push(this.historyLocFilter)
+                // }
             }
         }
         let selectedSeasonId = localStorage.getItem('selectedSeasonId');
@@ -642,14 +663,18 @@ export class AthleteComponent {
             "filters": {
                 "type": "BOTH",
                 "valueFilters": [
-                    {
-                        "key": "scopes",
-                        "value": "ATHLET"
-                    }
+
                 ],
                 "rangeFilter": []
             }
         };
+        if (this.selectedTabIndx != 2) {
+            var obj = {
+                "key": "scopes",
+                "value": "ATHLET"
+            }
+            this.filterQuery.filters.valueFilters.push(obj)
+        }
         console.log('init', init);
         if (this.selectedTabIndx == 7) {
             this.showSeasonFilter = true;
@@ -1504,60 +1529,62 @@ export class AthleteComponent {
         } else if (this.selectedTabIndx == 2) {
             console.log("this.seasonId", this.seasonId);
 
-            // let obj = {
-            //     "key": "isDeleted",
-            //     "value": false
-            // }
-            // let obj1 = {
-            //     "key": "isRegisterd",
-            //     "value": true
-            // }
-            // let obj2 = {
-            //     "key": "isActive",
-            //     "value": false
-            // }
-            // let obj3 = {
-            //     "key": "currentSeason",
-            //     "value": this.seasonId
-            // }
-            // this.filterQuery.filters['valueFilters'].push(obj2);
-            // this.filterQuery.filters['valueFilters'].push(obj1);
-            // this.filterQuery.filters['valueFilters'].push(obj);
-
-            // this.getHistory();
-            this.historyFilter = {
-                "searchKey": "",
-                "filters": {
-                    "type": "VALUE",
-                    "valueFilters": [
-                        {
-                            "key": "subType",
-                            "value": "USER_DEACTIVATION"
-                        },
-
-                        {
-                            "key": "miscellaneous.isReactivated",
-                            "value": false
-                        },
-                        {
-                            "key": "user.scopes",
-                            "value": "ATHLET"
-                        }
-
-
-                    ]
-
-                },
-                "sort": this.filterQuery.sort,
-                "pagination": this.filterQuery.pagination
+            let obj1 = {
+                "key": "subType",
+                "value": "USER_DEACTIVATION"
+            }
+            let obj2 = {
+                "key": "miscellaneous.isReactivated",
+                "value": false
             }
             let obj3 = {
+                "key": "user.scopes",
+                "value": "ATHLET"
+            }
+            let obj4 = {
                 "key": "seasonId",
                 "value": this.seasonId
             }
+            this.filterQuery.filters['valueFilters'].push(obj1);
+            this.filterQuery.filters['valueFilters'].push(obj2);
+            this.filterQuery.filters['valueFilters'].push(obj3);
             if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
-                this.historyFilter.filters['valueFilters'].push(obj3);
+                this.filterQuery.filters['valueFilters'].push(obj4);
             }
+            // this.getHistory();
+            // this.historyFilter = {
+            //     "searchKey": "",
+            //     "filters": {
+            //         "type": "VALUE",
+            //         "valueFilters": [
+            //             {
+            //                 "key": "subType",
+            //                 "value": "USER_DEACTIVATION"
+            //             },
+
+            //             {
+            //                 "key": "miscellaneous.isReactivated",
+            //                 "value": false
+            //             },
+            //             {
+            //                 "key": "user.scopes",
+            //                 "value": "ATHLET"
+            //             }
+
+
+            //         ]
+
+            //     },
+            //     "sort": this.filterQuery.sort,
+            //     "pagination": this.filterQuery.pagination
+            // }
+            // let obj3 = {
+            //     "key": "seasonId",
+            //     "value": this.seasonId
+            // }
+            // if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+            //     this.historyFilter.filters['valueFilters'].push(obj3);
+            // }
 
         } else if (this.selectedTabIndx == 3) {
             let obj = {
@@ -1672,8 +1699,15 @@ export class AthleteComponent {
                 this.filterQuery.filters['valueFilters'].push(obj3);
             }
         }
+        // note
         if (this.addLocFilter) {
-            this.filterQuery.filters.valueFilters.push(this.locFilter)
+            if (this.selectedTabIndx != 2) {
+                this.filterQuery.filters.valueFilters.push(this.locFilter)
+
+            }
+            // else {
+            //     this.filterQuery.filters.valueFilters.push(this.historyLocFilter)
+            // }
         }
         console.log('this.listLoader', this.listLoader);
 
@@ -1699,10 +1733,10 @@ export class AthleteComponent {
                 // }
             }
         }
-        if (this.selectedTabIndx != 2) {
-            this.historyFilter = this.filterQuery;
+        // if (this.selectedTabIndx != 2) {
+        //     this.historyFilter = this.filterQuery;
 
-        }
+        // }
         this.SettingService[this.metaJsonfile[this.selectedTabIndx]](casualClassBookingFilter ? casualClassBookingFilter : this.historyFilter ? this.historyFilter : this.filterQuery).subscribe(
             data => {
                 cb(data.result);
