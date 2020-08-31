@@ -125,23 +125,28 @@
     <!--</md-sidenav>-->
 
     <md-sidenav #endTab align="end" class="chat-panel right-side-nav-br-radius" mode="over" opened="false">
-      <div *ngIf="tabMode == 'notifi'" class="tab-container-chat-noti">
+      <div *ngIf="tabMode == 'notifi'" class="tab-container-chat-noti scroll  pos-rel" infinite-scroll
+        [infiniteScrollDistance]="3" [infiniteScrollThrottle]="200" (scrolled)="onScroll()" [scrollWindow]="false">
         <md-tab-group [selectedIndex]="1" md-stretch-tabs>
           <md-tab>
             <ng-template md-tab-label>Notifications</ng-template>
           </md-tab>
         </md-tab-group>
-        <div class="scroll pos-rel">
+        <div class="">
+
           <div *ngFor="let notification of notificationList; let i = index" class="notification-de"
             (click)="navigateTo(notification)">
             <div style="padding: 5px;">{{notification.notification}}</div>
             <div class="date-notifi">{{notification.createdDate}}</div>
           </div>
-          <div>
+          <div *ngIf="!notificationLoader">
+            <div class="notificLoader"></div>
+          </div>
+          <!-- <div>
             <div *ngIf="notificationList.length == 0" class="centerText font-18">
               No Notifications
             </div>
-          </div>
+          </div> -->
         </div>
       </div>
       <div *ngIf="tabMode=='chat'" class="tab-container-chat-noti">

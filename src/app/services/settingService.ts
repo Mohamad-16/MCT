@@ -19,8 +19,8 @@ export class SettingService {
     refreshClubNameInHeader(): Observable<any> {
         return this.subject.asObservable();
     }
-    getNotificationList() {
-        var respData = CommonService.authReq('api/v1/user/notifications/0/50');
+    getNotificationList(req) {
+        var respData = CommonService.authReq('api/v1/user/notifications/' + req.page + '/' + req.limit);
         return this.http.get(respData.url, { headers: respData.headers }).map(res => res.json())
     }
     getLocationList() {

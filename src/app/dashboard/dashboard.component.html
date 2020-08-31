@@ -1274,50 +1274,52 @@
 
                 <!--Poll section -->
                 <div class="row mlr0" *ngIf="selectedTabIndx == 2" style="overflow: auto;height: calc(100vh - 188px);">
-                    <div class="col-md-12 brdr-black-1 feedsTab">
-                        <div class="row bg-header-detail pad15 clr-000 font-16 text-center">
-                            <ul class="li-inline">
-                                <li class="pos-rel">
-                                    <input type="text" #searchText name="searchText" class="form-control dark_input"
-                                        placeholder="Search" (keyup)="callSearchFunc($event)" /> <i
-                                        class="fa fa-search pos-absolute rit-15px btm-10 clr-ccced0"
-                                        aria-hidden="true"></i>
-                                </li>
-                                <li class="pl15">
-                                    <span class="dis-inline Show label-datepicker font-13 pr10">Show</span>
-                                    <select class="form-control-duplicate dis-inline"
-                                        (change)="selectFilterForPolls($event.target.value)">
-                                        <option>All Polls</option>
-                                        <option>Club Polls</option>
-                                        <option>Team Polls</option>
-                                        <option>Staff Polls</option>
-                                    </select>
-                                    <!-- <select class="form-control-duplicate dis-inline">
+                    <div class="search-results" infinite-scroll [infiniteScrollDistance]="3"
+                        [infiniteScrollThrottle]="200" (scrolled)="onPollScroll()" [scrollWindow]="false">
+                        <div class="col-md-12 brdr-black-1 feedsTab">
+                            <div class="row bg-header-detail pad15 clr-000 font-16 text-center">
+                                <ul class="li-inline">
+                                    <li class="pos-rel">
+                                        <input type="text" #searchText name="searchText" class="form-control dark_input"
+                                            placeholder="Search" (keyup)="callSearchFunc($event)" /> <i
+                                            class="fa fa-search pos-absolute rit-15px btm-10 clr-ccced0"
+                                            aria-hidden="true"></i>
+                                    </li>
+                                    <li class="pl15">
+                                        <span class="dis-inline Show label-datepicker font-13 pr10">Show</span>
+                                        <select class="form-control-duplicate dis-inline"
+                                            (change)="selectFilterForPolls($event.target.value)">
+                                            <option>All Polls</option>
+                                            <option>Club Polls</option>
+                                            <option>Team Polls</option>
+                                            <option>Staff Polls</option>
+                                        </select>
+                                        <!-- <select class="form-control-duplicate dis-inline">
                                         <option>All Polls</option>
                                         <option>Club Polls</option>
                                         <option>Team Polls</option>
                                         <<option>Staff Feeds</option>
                                     </select> -->
-                                </li>
-                                <li class="pl15" *ngIf="clubpollshow">
-                                    <span class="dis-inline Show label-datepicker font-13 pr10">Clubs</span>
-                                    <select class="form-control-duplicate dis-inline max-width-120px"
-                                        (change)="selectSubFilterForPolls($event.target.value)">
-                                        <option>All</option>
-                                        <option *ngFor="let item of locations" [value]="item.id">{{item.text}}
-                                        </option>
-                                    </select>
-                                </li>
-                                <li class="pl15" *ngIf="teampollshow">
-                                    <span class="dis-inline Show label-datepicker font-13 pr10">Team</span>
-                                    <select class="form-control-duplicate dis-inline max-width-120px"
-                                        (change)="selectSubFilterForPolls($event.target.value)">
-                                        <option>All</option>
-                                        <option *ngFor="let team of teamList; let i = index;" [value]="team._id">
-                                            {{team.name}}</option>
-                                    </select>
-                                </li>
-                                <!-- <li class="pl15 mr40px">
+                                    </li>
+                                    <li class="pl15" *ngIf="clubpollshow">
+                                        <span class="dis-inline Show label-datepicker font-13 pr10">Clubs</span>
+                                        <select class="form-control-duplicate dis-inline max-width-120px"
+                                            (change)="selectSubFilterForPolls($event.target.value)">
+                                            <option>All</option>
+                                            <option *ngFor="let item of locations" [value]="item.id">{{item.text}}
+                                            </option>
+                                        </select>
+                                    </li>
+                                    <li class="pl15" *ngIf="teampollshow">
+                                        <span class="dis-inline Show label-datepicker font-13 pr10">Team</span>
+                                        <select class="form-control-duplicate dis-inline max-width-120px"
+                                            (change)="selectSubFilterForPolls($event.target.value)">
+                                            <option>All</option>
+                                            <option *ngFor="let team of teamList; let i = index;" [value]="team._id">
+                                                {{team.name}}</option>
+                                        </select>
+                                    </li>
+                                    <!-- <li class="pl15 mr40px">
                                     <span class="dis-inline Show label-datepicker font-13 pr10">Sort by</span>
                                     <select class="form-control-duplicate dis-inline"
                                         (change)="sortByFilter($event.target.value)">
@@ -1327,7 +1329,7 @@
                                         <option>Past 6 Month</option>
                                     </select>
                                 </li> -->
-                                <!-- <li class="pl15">
+                                    <!-- <li class="pl15">
                                     <span class="dis-inline Show label-datepicker font-13 pr10">Sort by</span>
                                     <select class="form-control-duplicate dis-inline">
                                         <option>Latest First</option>
@@ -1336,121 +1338,124 @@
                                         <option>Past 6 Month</option>
                                     </select>
                                 </li> -->
-                            </ul>
-                        </div>
-                        <div class="row pad15 clr-000 font-16">
-                            <div class="col-md-8 col-md-offset-2">
-                                <div class="row">
-                                    <new_poll (emitfun)="callbackNewPoll($event,res)" [isEdit]="false" class="cursorPt">
-                                        <div class="col-md-12 brdr-black-1 pad15 bg-a3a3ff no-min-h brdr-rds-10">
-                                            <p class="font-13 color-W mtb0"> Create a new Poll </p>
-                                        </div>
-                                    </new_poll>
-                                </div>
-                                <div *ngIf="!pollLoader">
-                                    <div class="row mtb15 brdr-black-1 bg-fff brdr-rds-10"
-                                        *ngFor="let list of pollListDate; let listI = index">
-                                        <!-- poll header -->
-                                        <div class="col-md-12 bg-header-detail ptb10 brdr-rds-top-10">
-                                            <div class="dis-table-cell vAlign-top">
-                                                <!-- <img class="userImg-47-47" [src]="list.mediakey" src-fallback="../../assets/cheerTribeImages/noImgIcon.png"> -->
-                                                <img class="userImg-47-47" [src]="clubImage"
-                                                    onError="this.src='../../assets/images/avatar.png'" />
+                                </ul>
+                            </div>
+                            <div class="row pad15 clr-000 font-16">
+                                <div class="col-md-8 col-md-offset-2">
+                                    <div class="row">
+                                        <new_poll (emitfun)="callbackNewPoll($event,res)" [isEdit]="false"
+                                            class="cursorPt">
+                                            <div class="col-md-12 brdr-black-1 pad15 bg-a3a3ff no-min-h brdr-rds-10">
+                                                <p class="font-13 color-W mtb0"> Create a new Poll </p>
+                                            </div>
+                                        </new_poll>
+                                    </div>
+                                    <div *ngIf="!pollLoader">
+                                        <div class="row mtb15 brdr-black-1 bg-fff brdr-rds-10"
+                                            *ngFor="let list of pollListDate; let listI = index">
+                                            <!-- poll header -->
+                                            <div class="col-md-12 bg-header-detail ptb10 brdr-rds-top-10">
+                                                <div class="dis-table-cell vAlign-top">
+                                                    <!-- <img class="userImg-47-47" [src]="list.mediakey" src-fallback="../../assets/cheerTribeImages/noImgIcon.png"> -->
+                                                    <img class="userImg-47-47" [src]="clubImage"
+                                                        onError="this.src='../../assets/images/avatar.png'" />
 
-                                            </div>
-                                            <div class="dis-table-cell font-13 pl10">
-                                                <p class="clr-blck-opcty087 mb5 text text-trans-capatlize">
-                                                    {{list.createdBy[0]?.firstName}} {{list.createdBy[0]?.lastName}}
-                                                    <!-- <span class="clr-blck-opcty6 font-w-300"> posted this poll in Morington, Bayswater teams -->
-                                                    <!-- </span> -->
-                                                </p>
-                                                <p class="clr-00-Opcty4 mb5 font-12">
-                                                    <span class=""
-                                                        *ngIf="isPollYet(list.fromDate,list.toDate) && !list.isClosed">Starts
-                                                        {{ list.fromDate | date:'dd/MM/yyyy, hh:mm a'}}</span>
-                                                    <span class="pipeBefore"
-                                                        *ngIf="isPollYet(list.fromDate,list.toDate) && !list.isClosed"></span>
-                                                    <!--<span class="endTime plr10 clr-000">Ends In : <span class="remainingTime"> 339 hrs 0 min 27sec &lt;!&ndash; - {{list.pollEnds | amDifference: today :'days'}}&ndash;&gt; </span> </span>-->
-                                                    <span class=""
-                                                        *ngIf="!isPollEnds(list.fromDate,list.toDate) && !list.isClosed">Ends
-                                                        {{ list.toDate | date:'dd/MM/yyyy, hh:mm a'}}</span>
-                                                    <span class=""
-                                                        *ngIf="isPollEnds(list.fromDate,list.toDate) || list.isClosed">Poll
-                                                        Closed</span>
-                                                </p>
-                                                <div class="dis-table-cell font-13 pos-absolute rit-15px top-10">
-                                                    <ul class="li-inline">
-                                                        <li class="plr5">
-                                                            <button
-                                                                class="bg-f3102c plr10 clr-fff brdr-rds-5 font-14 font-w-500 text-trans-upper brdr-0"
-                                                                *ngIf="isPollStarts(list.fromDate,list.toDate) && !list.isClosed">Live</button>
-                                                            <button
-                                                                class=" plr10 bg-215-5 clr-blck-opcty6 brdr-rds-5 font-14 font-w-500 text-trans-upper brdr-0"
-                                                                *ngIf="isPollEnds(list.fromDate,list.toDate) || list.isClosed">Ended</button>
-                                                            <button
-                                                                class=" plr10 bg-215-5 clr-blck-opcty6 brdr-rds-5 font-14 font-w-500 text-trans-upper brdr-0"
-                                                                *ngIf="isPollYet(list.fromDate,list.toDate) && !list.isClosed">Yet
-                                                                To
-                                                                Start</button>
-                                                        </li>
-                                                        <li class="plr5" *ngIf="!list.isClosed">
-                                                            <button md-icon-button [mdMenuTriggerFor]="menu">
-                                                                <img
-                                                                    src="../../assets/cheerTribeImages/more_horizontalDots.png">
-                                                            </button>
-                                                            <md-menu #menu="mdMenu">
-                                                                <confirmDelete (emitFun)="pollMarkClose(list)"
-                                                                    [message]="'pollClose'" [arrIndex]="list">
-                                                                    <p class="pad10 mtb0 brdr-btm-black-1 cursorPt">End
-                                                                        poll
-                                                                    </p>
-                                                                </confirmDelete>
-                                                                <confirmDelete (emitFun)="deletePoll($event, res)"
-                                                                    [message]="'pollDelete'" [arrIndex]="list">
-                                                                    <p class="pad10 mtb0 cursorPt">Delete</p>
-                                                                </confirmDelete>
-                                                            </md-menu>
-                                                        </li>
-                                                    </ul>
                                                 </div>
-                                            </div>
-                                        </div>
-                                        <div
-                                            class="col-md-12 feedContent font-13 clr-blck-opcty087 mtb15 brdr-btm-black-1">
-                                            <p class="">{{list.question}}​​​​​​​​​​​​​​</p>
-                                        </div>
-                                        <div class="col-md-12 feedContent font-13 clr-blck-opcty087">
-                                            <div class="row ptb5" *ngFor="let option of list.choices">
-                                                <div class="col-md-6">
-                                                    {{option.choice!='---'?option.choice:option.name}}
-                                                </div>
-                                                <div class="col-md-4" mdTooltip="{{option.percentage_calc}}"
-                                                    [mdTooltipPosition]="'above'">
-                                                    <div class="height16px width100 bg-000 pos-absolute brdr-rds-8">
+                                                <div class="dis-table-cell font-13 pl10">
+                                                    <p class="clr-blck-opcty087 mb5 text text-trans-capatlize">
+                                                        {{list.createdBy[0]?.firstName}} {{list.createdBy[0]?.lastName}}
+                                                        <!-- <span class="clr-blck-opcty6 font-w-300"> posted this poll in Morington, Bayswater teams -->
+                                                        <!-- </span> -->
+                                                    </p>
+                                                    <p class="clr-00-Opcty4 mb5 font-12">
+                                                        <span class=""
+                                                            *ngIf="isPollYet(list.fromDate,list.toDate) && !list.isClosed">Starts
+                                                            {{ list.fromDate | date:'dd/MM/yyyy, hh:mm a'}}</span>
+                                                        <span class="pipeBefore"
+                                                            *ngIf="isPollYet(list.fromDate,list.toDate) && !list.isClosed"></span>
+                                                        <!--<span class="endTime plr10 clr-000">Ends In : <span class="remainingTime"> 339 hrs 0 min 27sec &lt;!&ndash; - {{list.pollEnds | amDifference: today :'days'}}&ndash;&gt; </span> </span>-->
+                                                        <span class=""
+                                                            *ngIf="!isPollEnds(list.fromDate,list.toDate) && !list.isClosed">Ends
+                                                            {{ list.toDate | date:'dd/MM/yyyy, hh:mm a'}}</span>
+                                                        <span class=""
+                                                            *ngIf="isPollEnds(list.fromDate,list.toDate) || list.isClosed">Poll
+                                                            Closed</span>
+                                                    </p>
+                                                    <div class="dis-table-cell font-13 pos-absolute rit-15px top-10">
+                                                        <ul class="li-inline">
+                                                            <li class="plr5">
+                                                                <button
+                                                                    class="bg-f3102c plr10 clr-fff brdr-rds-5 font-14 font-w-500 text-trans-upper brdr-0"
+                                                                    *ngIf="isPollStarts(list.fromDate,list.toDate) && !list.isClosed">Live</button>
+                                                                <button
+                                                                    class=" plr10 bg-215-5 clr-blck-opcty6 brdr-rds-5 font-14 font-w-500 text-trans-upper brdr-0"
+                                                                    *ngIf="isPollEnds(list.fromDate,list.toDate) || list.isClosed">Ended</button>
+                                                                <button
+                                                                    class=" plr10 bg-215-5 clr-blck-opcty6 brdr-rds-5 font-14 font-w-500 text-trans-upper brdr-0"
+                                                                    *ngIf="isPollYet(list.fromDate,list.toDate) && !list.isClosed">Yet
+                                                                    To
+                                                                    Start</button>
+                                                            </li>
+                                                            <li class="plr5" *ngIf="!list.isClosed">
+                                                                <button md-icon-button [mdMenuTriggerFor]="menu">
+                                                                    <img
+                                                                        src="../../assets/cheerTribeImages/more_horizontalDots.png">
+                                                                </button>
+                                                                <md-menu #menu="mdMenu">
+                                                                    <confirmDelete (emitFun)="pollMarkClose(list)"
+                                                                        [message]="'pollClose'" [arrIndex]="list">
+                                                                        <p class="pad10 mtb0 brdr-btm-black-1 cursorPt">
+                                                                            End
+                                                                            poll
+                                                                        </p>
+                                                                    </confirmDelete>
+                                                                    <confirmDelete (emitFun)="deletePoll($event, res)"
+                                                                        [message]="'pollDelete'" [arrIndex]="list">
+                                                                        <p class="pad10 mtb0 cursorPt">Delete</p>
+                                                                    </confirmDelete>
+                                                                </md-menu>
+                                                            </li>
+                                                        </ul>
                                                     </div>
-                                                    <div class="height16px primaryBg pos-absolute brdr-rds-8"
-                                                        [style.width.%]="option.vote / list.responseCount * 100">
-                                                    </div>
-                                                    <!--<span class="height16px width90"></span>-->
-                                                </div>
-                                                <div class="col-md-1 col-md-offset-1">
-                                                    <span
-                                                        class="bg-00-65 brdr-rds-8 font-13 clr-fff font-w-300 plr5 ptb3">
-                                                        {{option.vote}}
-                                                    </span>
                                                 </div>
                                             </div>
-                                            <div class="row">
-                                                <div class="col-md-12 brdr-black-1 brdr-bottom-0 ptb10">
-                                                    <div class="dis-inline-blk brdr-right-black-1 pr20"> Response
-                                                        <span class="pl10 clr-primary">{{list.responseCount}}</span>
+                                            <div
+                                                class="col-md-12 feedContent font-13 clr-blck-opcty087 mtb15 brdr-btm-black-1">
+                                                <p class="">{{list.question}}​​​​​​​​​​​​​​</p>
+                                            </div>
+                                            <div class="col-md-12 feedContent font-13 clr-blck-opcty087">
+                                                <div class="row ptb5" *ngFor="let option of list.choices">
+                                                    <div class="col-md-6">
+                                                        {{option.choice!='---'?option.choice:option.name}}
                                                     </div>
-                                                    <div class="dis-inline-blk plr15" mdTooltip="{{list.toolTipText}}"
-                                                        [mdTooltipPosition]="'below'">Total Audience <span
-                                                            class="plr10 clr-primary">{{list.responseCountTotal}}</span>
+                                                    <div class="col-md-4" mdTooltip="{{option.percentage_calc}}"
+                                                        [mdTooltipPosition]="'above'">
+                                                        <div class="height16px width100 bg-000 pos-absolute brdr-rds-8">
+                                                        </div>
+                                                        <div class="height16px primaryBg pos-absolute brdr-rds-8"
+                                                            [style.width.%]="option.vote / list.responseCount * 100">
+                                                        </div>
+                                                        <!--<span class="height16px width90"></span>-->
+                                                    </div>
+                                                    <div class="col-md-1 col-md-offset-1">
+                                                        <span
+                                                            class="bg-00-65 brdr-rds-8 font-13 clr-fff font-w-300 plr5 ptb3">
+                                                            {{option.vote}}
+                                                        </span>
                                                     </div>
                                                 </div>
-                                                <!-- <div class="col-md-12 brdr-black-1 brdr-bottom-0 brdr-rds-btm-10 ptb10 primaryBg font-14 clr-fff font-w-500" *ngIf="!isPollEnds(list.pollEnds)">
+                                                <div class="row">
+                                                    <div class="col-md-12 brdr-black-1 brdr-bottom-0 ptb10">
+                                                        <div class="dis-inline-blk brdr-right-black-1 pr20"> Response
+                                                            <span class="pl10 clr-primary">{{list.responseCount}}</span>
+                                                        </div>
+                                                        <div class="dis-inline-blk plr15"
+                                                            mdTooltip="{{list.toolTipText}}"
+                                                            [mdTooltipPosition]="'below'">Total Audience <span
+                                                                class="plr10 clr-primary">{{list.responseCountTotal}}</span>
+                                                        </div>
+                                                    </div>
+                                                    <!-- <div class="col-md-12 brdr-black-1 brdr-bottom-0 brdr-rds-btm-10 ptb10 primaryBg font-14 clr-fff font-w-500" *ngIf="!isPollEnds(list.pollEnds)">
                                                             <img src="../../assets/cheerTribeImages/pollends.png">
                                                             <span class="pos-rel top2 left-5">Ends {{ list.pollEnds | timeForamter : 'customDate1'}}  |  {{ list.pollEnds | timeForamter : 'onlyTime'}}</span>
                                                         </div>
@@ -1458,25 +1463,26 @@
                                                             <img src="../../assets/cheerTribeImages/pollends_black.png">
                                                             <span class="pos-rel top2 left-5">Poll Closed</span>
                                                         </div>-->
+                                                </div>
                                             </div>
+
                                         </div>
+                                    </div>
+
+                                    <div class="row mtb15 brdr-black-1 bg-fff clr-00-Opcty54 pad30 text-center"
+                                        *ngIf="pollListDate.length == 0 && !pollLoader">
+                                        No Polls found.
+                                    </div>
+                                    <div class="row mtb15 brdr-black-1 bg-fff clr-00-Opcty54 pad30 text-center"
+                                        *ngIf="pollLoader">
+                                        <p class="circle">
+                                            <span class="ouro ouro3">
+                                                <span class="left"><span class="anim"></span></span>
+                                                <span class="right"><span class="anim"></span></span>
+                                            </span>
+                                        </p>
 
                                     </div>
-                                </div>
-
-                                <div class="row mtb15 brdr-black-1 bg-fff clr-00-Opcty54 pad30 text-center"
-                                    *ngIf="pollListDate.length == 0 && !pollLoader">
-                                    No Polls found.
-                                </div>
-                                <div class="row mtb15 brdr-black-1 bg-fff clr-00-Opcty54 pad30 text-center"
-                                    *ngIf="pollLoader">
-                                    <p class="circle">
-                                        <span class="ouro ouro3">
-                                            <span class="left"><span class="anim"></span></span>
-                                            <span class="right"><span class="anim"></span></span>
-                                        </span>
-                                    </p>
-
                                 </div>
                             </div>
                         </div>

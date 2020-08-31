@@ -298,7 +298,8 @@
                                                 [disabled]="false" />
                                         </div>
                                     </div>
-                                    <div class="col-xs-2">
+
+                                    <div class="col-xs-2" *ngIf="staffDetail.USASFExpDate">
                                         <div class="form-group datepicker-component">
                                             <label class="dis-blocklabel-datepicker pull-lef">Expiry Date</label>
                                             <br>

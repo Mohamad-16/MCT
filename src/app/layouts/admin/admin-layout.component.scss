@@ -96,3 +96,12 @@ modal-container{
 .icon {
   font-size: 20px;
 }
+.notificLoader{
+  border: 5px solid #f3f3f3;
+  border-radius: 50%;
+  border-top: 5px solid #9999ff;
+  width: 30px;
+  height: 30px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto !important;
+}
