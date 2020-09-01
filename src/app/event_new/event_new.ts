@@ -2195,8 +2195,9 @@ export class Event_newComponent {
             return true;
         }
     }
-    checkEventStarted() {
+    checkSeasonStarted() {
         let selectedSeason = this.seasonData.find(data => data._id == this.eventData.season);
-        return selectedSeason && moment(selectedSeason.startDate).isSameOrAfter(moment().startOf("day"))
+        let startDate = moment(selectedSeason.startDate).set({ hours: 0, minutes: 0, seconds: 0 }).toISOString()
+        return selectedSeason && moment(startDate).isSameOrAfter(moment())
     }
 }
