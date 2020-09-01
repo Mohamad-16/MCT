@@ -423,8 +423,8 @@
                                         <button mdTooltip="Adds all members of a team to this event"
                                             [mdTooltipPosition]="'left'"
                                             class="pull-right plr15 ptb2 brdr-rds-15 clr-fff cursorPt text-trans-upper bg-9999ff font-13"
-                                            (click)="accord_addTeam($event)" [disabled]="checkEventStarted()"
-                                            [ngClass]="checkEventStarted()?'notAllowed':''">Add
+                                            (click)="accord_addTeam($event)" [disabled]="checkSeasonStarted()"
+                                            [ngClass]="checkSeasonStarted()?'notAllowed':''">Add
                                             Team</button>
 
                                     </div>
@@ -453,7 +453,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <!-- *ngIf="checkEventStarted()" -->
+                                <!-- *ngIf="checkSeasonStarted()" -->
                                 <div class="col-md-12 myAccordian-pannel" *ngIf="!eventData.isStaffOnly">
                                     <div class="width100 accord_header" (click)="accord_openClose(1)">
                                         <span>
@@ -463,8 +463,8 @@
                                         Athlete
                                         <button
                                             class="pull-right plr15 ptb2 brdr-rds-15  clr-fff cursorPt text-trans-upper bg-9999ff font-14"
-                                            (click)="accord_addAthlete($event)" [disabled]="checkEventStarted()"
-                                            [ngClass]="checkEventStarted()?'notAllowed':''">Add
+                                            (click)="accord_addAthlete($event)" [disabled]="checkSeasonStarted()"
+                                            [ngClass]="checkSeasonStarted()?'notAllowed':''">Add
                                             Athlete</button>
                                     </div>
                                     <div class="width100 accord_body" [ngClass]="{'active' : myaccord_status[1]}">
@@ -507,8 +507,8 @@
                                         <!--Coach --> Staff
                                         <button
                                             class="pull-right plr15 ptb2 brdr-rds-15 clr-fff cursorPt text-trans-upper bg-9999ff font-14"
-                                            (click)="accord_addStaff($event)" [disabled]="checkEventStarted()"
-                                            [ngClass]="checkEventStarted()?'notAllowed':''">Add
+                                            (click)="accord_addStaff($event)" [disabled]="checkSeasonStarted()"
+                                            [ngClass]="checkSeasonStarted()?'notAllowed':''">Add
                                             Staff</button>
                                     </div>
                                     <div class="width100 accord_body" [ngClass]="{'active' : myaccord_status[2]}">
