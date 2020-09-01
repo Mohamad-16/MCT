@@ -347,8 +347,8 @@ export class JazzDialogComponent {
                     parentsContactPhone: _.isArray(data.parentsContactContacts) ? data.parentsContactContacts.map(parentsContactContacts => parentsContactContacts).join(",\n") : '',
 
 
-                    teamData: _.isArray(data.teams) ? data.teams.map(team => team.name).join(",\n") : '',
-                    events: _.isArray(data.events) ? data.events.map(event => event.name).join(",\n") : '',
+                    teamData: _.isArray(data.teams) ? data.teams.map(team => team).join(",\n") : '',
+                    events: _.isArray(data.events) ? data.events.map(event => event).join(",\n") : '',
                     locationData: _.isArray(data.locations) ? data.locations.map(location => location).join(",\n") : '',
                     address: (data.addressLine1 ? data.addressLine1 : '') + ' ' + (data.addressLine2 ? data.addressLine2 : ''),
                     subUrbn: data.subUrbn ? data.subUrbn : '',
