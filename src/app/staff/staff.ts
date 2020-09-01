@@ -353,19 +353,24 @@ export class StaffComponent {
             "filters": {
                 "type": "BOTH",
                 "valueFilters": [
-                    {
-                        "key": "scopes",
-                        "value": "COACH"
-                    },
-                    {
-                        "key": "scopes",
-                        "value": "STAFF"
-                    }
+
                 ],
                 "rangeFilter": []
             }
 
         };
+        if (this.selectedTabIndx != 2) {
+            var obj1 = {
+                "key": "scopes",
+                "value": "COACH"
+            }
+            var obj2 = {
+                "key": "scopes",
+                "value": "STAFF"
+            }
+            this.filterQuery.filters.valueFilters.push(obj1)
+            this.filterQuery.filters.valueFilters.push(obj2)
+        }
         if (this.addLocFilter) {
             if (this.addLocFilter) {
                 if (this.locFilter.value != 'All Club') {
@@ -976,38 +981,62 @@ export class StaffComponent {
             // if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
             //     this.filterQuery.filters['valueFilters'].push(obj3);
             // }
-            this.historyFilter = {
-                "searchKey": "",
-                "filters": {
-                    "type": "VALUE",
-                    "valueFilters": [
-                        {
-                            "key": "subType",
-                            "value": "USER_DEACTIVATION"
-                        },
+            // this.historyFilter = {
+            //     "searchKey": "",
+            //     "filters": {
+            //         "type": "VALUE",
+            //         "valueFilters": [
+            //             {
+            //                 "key": "subType",
+            //                 "value": "USER_DEACTIVATION"
+            //             },
 
-                        {
-                            "key": "miscellaneous.isReactivated",
-                            "value": false
-                        },
-                        {
-                            "key": "user.scopes",
-                            "value": "COACH"
-                        }
-                    ]
-                },
-                "sort": this.filterQuery.sort,
-                "pagination": this.filterQuery.pagination
+            //             {
+            //                 "key": "miscellaneous.isReactivated",
+            //                 "value": false
+            //             },
+            //             {
+            //                 "key": "user.scopes",
+            //                 "value": "COACH"
+            //             }
+            //         ]
+            //     },
+            //     "sort": this.filterQuery.sort,
+            //     "pagination": this.filterQuery.pagination
+            // }
+            // let obj3 = {
+            //     "key": "seasonId",
+            //     "value": this.seasonId
+            // }
+            // // this.historyFilter.filters['valueFilters'].push(obj3);
+            // if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+            //     this.historyFilter.filters['valueFilters'].push(obj3);
+            // }
+            // this.filterQuery = this.historyFilter;
+            console.log("this.seasonId", this.seasonId);
+
+            let obj1 = {
+                "key": "subType",
+                "value": "USER_DEACTIVATION"
+            }
+            let obj2 = {
+                "key": "miscellaneous.isReactivated",
+                "value": false
             }
             let obj3 = {
+                "key": "user.scopes",
+                "value": "COACH"
+            }
+            let obj4 = {
                 "key": "seasonId",
                 "value": this.seasonId
             }
-            // this.historyFilter.filters['valueFilters'].push(obj3);
+            this.filterQuery.filters['valueFilters'].push(obj1);
+            this.filterQuery.filters['valueFilters'].push(obj2);
+            this.filterQuery.filters['valueFilters'].push(obj3);
             if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
-                this.historyFilter.filters['valueFilters'].push(obj3);
+                this.filterQuery.filters['valueFilters'].push(obj4);
             }
-            this.filterQuery = this.historyFilter;
         } else if (this.selectedTabIndx == 3) {
             let obj = {
                 "key": "isRejected",
