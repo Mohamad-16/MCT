@@ -5,6 +5,7 @@
   margin-right: 5px;
   min-width: 47px;
   text-align: center;
+  display: -webkit-flex;
   &.active {
     border: 1px solid #9999ff;
     color: #9999ff;
