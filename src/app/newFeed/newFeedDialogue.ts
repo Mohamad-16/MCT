@@ -133,7 +133,7 @@ export class NewFeedComponent {
                 // [{ 'script': 'sub' }, { 'script': 'super' }],
                 // [{ 'font': [] }],
                 [{ 'align': [] }],
-                // ['link', 'image'],
+                ['link', 'image'],
                 ['clean']
             ]
         }
