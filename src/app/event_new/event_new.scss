@@ -147,6 +147,8 @@
 .line-to-time{
   border-left: 1px solid #1b1919;
   height: 28px;
+   display: -webkit-inline-box;
+    display: -webkit-flex;
 }
 .bottom-radius-15px{
   border-bottom-left-radius: 15px; border-bottom-right-radius: 15px;

@@ -82,6 +82,7 @@ export class TeamComponent {
         this.ErrorshowService.logAmplitudeEvent(amplitudeData);
     };
     ngOnInit() {
+
         Observable.fromEvent(this.searchText.nativeElement, 'keyup')
             // get value
             .map((evt: any) => evt.target.value)
@@ -184,7 +185,10 @@ export class TeamComponent {
         this.getSeasonsList();
     }
     callSearchFunc(text) {
+        localStorage.removeItem('teamSearchKey')
+
         this.filterQuery.searchKey = text;
+        localStorage.setItem('teamSearchKey', text)
         this.getInitialData(this.filterQuery);
     }
 
@@ -268,6 +272,11 @@ export class TeamComponent {
     }
 
     getInitialData(filters) {
+        if (localStorage.getItem('teamSearchKey')) {
+
+            this.searchText.nativeElement.value = localStorage.getItem('teamSearchKey');
+            // this.searchText.nativeElement.form.value = localStorage.getItem('searchKey');
+        }
         this.loading = true;
         this.TeamService.getTeamList(filters).subscribe(
             data => {
