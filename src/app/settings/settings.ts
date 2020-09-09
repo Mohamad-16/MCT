@@ -20,6 +20,7 @@ import { FileServices } from '../services/file.service';
 import { DomSanitizer } from '@angular/platform-browser';
 import { from } from 'rxjs/observable/from';
 import * as _ from 'underscore';
+import { INgxMyDpOptions, IMyDateModel } from 'ngx-mydatepicker';
 //season data object
 export interface SeasonData {
     from: Date,
@@ -152,6 +153,30 @@ export class SettingComponent {
     isDefaultEvent: boolean;
     // @ViewChild('myTable') table: any;
     isFloor: boolean;
+    fromDateOptions: INgxMyDpOptions = {
+        // other options...
+        dateFormat: 'dd/mm/yyyy',
+        showTodayBtn: true,
+        maxYear: 9999,
+        //disableDateRanges: [{ end: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, begin: { year: 1970, month: 1, day: 1 } }],
+    };
+
+    toDateOptions: INgxMyDpOptions = {
+        // other options...
+        dateFormat: 'dd/mm/yyyy',
+        showTodayBtn: true,
+        maxYear: 9999,
+        //disableDateRanges: [{ end: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, begin: { year: 1970, month: 1, day: 1 } }],
+    };
+    regDateOptions: INgxMyDpOptions = {
+        // other options...
+        dateFormat: 'dd/mm/yyyy',
+        showTodayBtn: true,
+        maxYear: 9999,
+        //disableDateRanges: [{ end: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, begin: { year: 1970, month: 1, day: 1 } }],
+    };
+    model: any = { jsdate: new Date() };
+    formOptions: any;
     constructor(public toastr: ToastsManager,
         public ErrorshowService: ErrorshowService,
         private SettingService: SettingService,
@@ -191,6 +216,8 @@ export class SettingComponent {
     }
 
     ngOnInit() {
+        console.log("seasonValid == >", this.seasonValid.startDate);
+
         $('.mat-list-item').removeClass('open');  // remoce active class
         $('.Settings_state').addClass('open'); // add Active class
 
@@ -634,7 +661,26 @@ export class SettingComponent {
                 }]
         }
         // this.isFloor = this.location_datas.floors.length > 0 ? true : false;
+        this.fromDateOptions = this.toDateOptions = this.regDateOptions = {
+            // other options...
+            dateFormat: 'dd/mm/yyyy',
+            showTodayBtn: true,
+            maxYear: 9999,
+            disableUntil: {
+                year: new Date().getFullYear(),
+                month: new Date().getMonth() + 1,
+                day: new Date().getDate()
+            },
+            // disableSince: {
+            //     year: new Date().getFullYear(),
+            //     month: new Date().getMonth() + 1,
+            //     day: new Date().getDate(),
+            // }
+            //disableDateRanges: [{ end: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, begin: { year: 1970, month: 1, day: 1 } }],
+        }
+
         this.onChangeTab();
+
     };
 
     //log amplitude event 
@@ -947,7 +993,7 @@ export class SettingComponent {
 
                     this.onActivate({ page: this.filterQuery.pagination.page + 1 })
                 }
-                console.log('this.rowsthis.rowsthis.rowsthis.rows', this.rows, this.showLoader);
+                // console.log('this.rowsthis.rowsthis.rowsthis.rows', this.rows, this.showLoader);
                 // alert(this.showLoader);
                 this.showLoader = false;
             });
@@ -1369,6 +1415,9 @@ export class SettingComponent {
         this.openRightContainer = true;
         this.visibility = 'visible';
         this.isNewDoc = obj == 'new' ? true : false;
+        if (this.isNewDoc) {
+            this.seasonData.startDate = { jsdate: new Date() };
+        }
         this.cIndex = index ? index - 1 : '';
         this.errorMap = new MapService();
         console.log(this.cIndex);
@@ -1459,22 +1508,35 @@ export class SettingComponent {
         else if (this.selectedTabIndx == 8) {
             if (obj == 'new') {
                 delete this.seasonData;
-                this.seasonData = {
+                // this.seasonData = {
 
+                // }
+                this.seasonData = {
+                    startDate: { jsdate: new Date() },
+                    endDate: { jsdate: new Date() },
+                    regStartDate: { jsdate: new Date() },
                 }
             }
             else {
                 this.tempSeasonobj = JSON.parse(JSON.stringify(obj))
+                // this.seasonData = {
+                //     startDate: new Date(obj.startDate),
+                //     endDate: new Date(obj.endDate),
+                //     regStartDate: new Date(obj.regStartDate),
+                //     id: obj._id,
+                //     setindex: obj.setindex,
+                //     //isActive: obj.isActive
+                // }
                 this.seasonData = {
-                    startDate: new Date(obj.startDate),
-                    endDate: new Date(obj.endDate),
-                    regStartDate: new Date(obj.regStartDate),
+                    startDate: { jsdate: new Date(obj.startDate) },
+                    endDate: { jsdate: new Date(obj.endDate) },
+                    regStartDate: { jsdate: new Date(obj.regStartDate) },
                     id: obj._id,
                     setindex: obj.setindex,
                     //isActive: obj.isActive
                 }
             }
-            console.log('this.seasonData', this.seasonData);
+            // console.log('this.seasonData', this.seasonData);
 
         }
         else if (this.selectedTabIndx == 4) {
@@ -1645,13 +1707,13 @@ export class SettingComponent {
     }
 
     updateSeasonNotify() {
-        console.log("updateSeasonNotify", this.tempSeasonobj, this.seasonData)
+        // console.log("updateSeasonNotify", this.tempSeasonobj, this.seasonData)
         var sd = moment(this.tempSeasonobj.startDate);
         var ed = moment(this.tempSeasonobj.endDate);
         var rd = moment(this.tempSeasonobj.regStartDate);
-        console.log(sd.isSame(moment(this.seasonData.startDate)),
-            ed.isSame(moment(this.seasonData.endDate)),
-            rd.isSame(moment(this.seasonData.regStartDate)));
+        // console.log(sd.isSame(moment(this.seasonData.startDate)),
+        //     ed.isSame(moment(this.seasonData.endDate)),
+        //     rd.isSame(moment(this.seasonData.regStartDate)));
 
         if (
             !sd.isSame(moment(this.seasonData.startDate)) ||
@@ -2687,7 +2749,43 @@ export class SettingComponent {
         k = event.charCode;  //         k = event.keyCode;  (Both can be used)
         return ((k > 64 && k < 91) || (k > 96 && k < 123) || k == 8 || k == 32 || (k >= 48 && k <= 57));
     }
+    selectDateFrom(event, i) {
 
+        setTimeout(() => {
+
+            this.seasonData.startDate = this.seasonData.startDate.jsdate
+
+            if (moment(this.seasonData.endDate).isBefore(moment(this.seasonData.startDate))) {
+                this.seasonData.endDate = { jsdate: this.seasonData.startDate.jsdate }
+                this.seasonData.endDate = this.seasonData.startDate
+            }
+            // console.log("From Date", this.eventData.dateInfo.dates[i].from)
+        }, 500);
+
+    }
+    selectEndDate(event, i) {
+
+        setTimeout(() => {
+            // console.log("From Date", this.eventData.dateInfo.dates[i])
+            // console.log("From Date", this.eventData.dateInfo.dates[i].fromModel.jsdate)
+            this.seasonData.endDate = this.seasonData.endDate.jsdate
+
+            // if (moment(this.seasonData.endDate).isBefore(moment(this.seasonData.startDate))) {
+            //     this.seasonData.endDate = { jsdate: this.seasonData.startDate.jsdate }
+            //     this.seasonData.endDate = this.seasonData.startDate
+            // }
+            // console.log("From Date", this.eventData.dateInfo.dates[i].from)
+        }, 500);
+
+    }
+    selectRegDate(event, i) {
+
+        setTimeout(() => {
+
+            this.seasonData.regStartDate = this.seasonData.regStartDate.jsdate
+
+        }, 500);
+    }
 
 
 

@@ -67,7 +67,7 @@
     <div class="row mlr0 dialouge-body">
         <div class="col-md-12" *ngIf="!teamLoader">
             <div class="row height498px over-y custom_scrol">
-                <div class="col-md-4" *ngFor="let list of teamListArr">
+                <div class="col-md-4" *ngFor="let list of teamListArr" style="padding-top:15px">
                     <md-checkbox *ngIf="list.ageLimitError" mdRipple="false" [(ngModel)]="list.status"
                         [disabled]="list.ageLimitError" [disableRipple]="true" (click)="selectInvalidTeam()">
                         {{list.name}}
