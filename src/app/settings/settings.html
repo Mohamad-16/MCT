@@ -479,7 +479,7 @@
                                     <div class="form-group datepicker-component-levReq">
 
                                         <div class="row pb5">
-                                            <div class="col-md-11">
+                                            <!-- <div class="col-md-11">
                                                 <material-datepicker [dateFormat]="dateFormat"
                                                     (onSelect)="onSeasStartDtSel()" [rangeStart]='seasonValid.startDate'
                                                     [rangeEnd]='rangeEnd' [(date)]="seasonData.startDate"
@@ -489,6 +489,16 @@
                                                     {{errorMap.get('seasonStartDate')}}</p>
                                                 <p class="text-danger" *ngIf="errorMap.get('seasonStartDateMin')!=null">
                                                     {{errorMap.get('seasonStartDateMin')}}</p>
+                                            </div> -->
+                                            {{seasonData |json}}
+                                            <div class="dis-table-cell ptb10">
+                                                <span class="input-group-btn">
+                                                    <input class="form-control dash1" style="float:none"
+                                                        placeholder="Select a date" ngx-mydatepicker name="from"
+                                                        [(ngModel)]="seasonData.startDate" [options]="fromDateOptions"
+                                                        #dp2="ngx-mydatepicker" (click)="dp2.toggleCalendar()"
+                                                        (dateChanged)="selectDateFrom(seasonData.startDate, i)" />
+                                                </span>
                                             </div>
                                         </div>
                                     </div>
@@ -502,14 +512,23 @@
                                     <div class="form-group datepicker-component-levReq">
                                         <div class="row pb5">
                                             <div class="col-md-11">
-                                                <material-datepicker [dateFormat]="dateFormat"
+                                                <!-- <material-datepicker [dateFormat]="dateFormat"
                                                     [rangeStart]='seasonValid.startDate' [(date)]="seasonData.endDate"
                                                     [accentColor]="'#9999ff'" [placeholder]="''">
                                                 </material-datepicker>
                                                 <p class="text-danger" *ngIf="errorMap.get('seasonEndDate')!=null">
                                                     {{errorMap.get('seasonEndDate')}}</p>
                                                 <p class="text-danger" *ngIf="errorMap.get('seasonEndDateMin')!=null">
-                                                    {{errorMap.get('seasonEndDateMin')}}</p>
+                                                    {{errorMap.get('seasonEndDateMin')}}</p> -->
+                                                <div class="dis-table-cell ptb10">
+                                                    <span class="input-group-btn">
+                                                        <input class="form-control dash1" style="float:none"
+                                                            placeholder="Select a date" ngx-mydatepicker name="from"
+                                                            [(ngModel)]="seasonData.endDate" [options]="toDateOptions"
+                                                            #dp3="ngx-mydatepicker" (click)="dp3.toggleCalendar()"
+                                                            (dateChanged)="selectEndDate(seasonData.endDate, i)" />
+                                                    </span>
+                                                </div>
                                             </div>
 
                                         </div>
@@ -524,14 +543,24 @@
                                     <div class="form-group datepicker-component-levReq">
                                         <div class="row pb5">
                                             <div class="col-md-11">
-                                                <material-datepicker [dateFormat]="dateFormat"
+                                                <!-- <material-datepicker [dateFormat]="dateFormat"
                                                     [(date)]="seasonData.regStartDate" [accentColor]="'#9999ff'"
                                                     [placeholder]="''">
                                                 </material-datepicker>
                                                 <p class="text-danger" *ngIf="errorMap.get('regStartDate')!=null">
                                                     {{errorMap.get('regStartDate')}}</p>
                                                 <p class="text-danger" *ngIf="errorMap.get('regStartDateMin')!=null">
-                                                    {{errorMap.get('regStartDateMin')}}</p>
+                                                    {{errorMap.get('regStartDateMin')}}</p> -->
+                                                <div class="dis-table-cell ptb10">
+                                                    <span class="input-group-btn">
+                                                        <input class="form-control dash1" style="float:none"
+                                                            placeholder="Select a date" ngx-mydatepicker name="from"
+                                                            [(ngModel)]="seasonData.regStartDate"
+                                                            [options]="regDateOptions" #dp4="ngx-mydatepicker"
+                                                            (click)="dp4.toggleCalendar()"
+                                                            (dateChanged)="selectRegDate(seasonData.regStartDate, i)" />
+                                                    </span>
+                                                </div>
                                             </div>
 
                                         </div>

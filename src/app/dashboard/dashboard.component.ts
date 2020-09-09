@@ -1407,10 +1407,18 @@ export class DashboardComponent {
 
         this.SettingService.getPollList(pollFilter).subscribe(
             data => {
-                data.result.data.forEach(element => {
-                    this.pollListDate.push(element);
-                });
 
+                this.pollLoader = false;
+
+                if (this.feedListDate.length == 0 && data.result.data.length == 0) {
+                    this.pollEmpty = true;
+                }
+                else {
+                    data.result.data.forEach(element => {
+                        this.pollListDate.push(element);
+                    });
+
+                }
                 this.pollCount = data.result.pageInfo[0].count;
                 this.pollListDate.forEach(dataObj => {
                     var createdBy = dataObj.createdBy[0]
@@ -1430,7 +1438,7 @@ export class DashboardComponent {
                         }
                     }
                 });
-                this.pollLoader = false;
+
                 if (this.pollListDate.length == 0) {
                     this.pollEmpty = true;
                 }
