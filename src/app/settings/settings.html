@@ -479,27 +479,30 @@
                                     <div class="form-group datepicker-component-levReq">
 
                                         <div class="row pb5">
-                                            <!-- <div class="col-md-11">
-                                                <material-datepicker [dateFormat]="dateFormat"
-                                                    (onSelect)="onSeasStartDtSel()" [rangeStart]='seasonValid.startDate'
-                                                    [rangeEnd]='rangeEnd' [(date)]="seasonData.startDate"
-                                                    [accentColor]="'#9999ff'" [placeholder]="''">
-                                                </material-datepicker>
+                                            <div class="col-md-11">
+                                                <div class="dis-table-cell ptb10">
+                                                    <span class="input-group-btn">
+                                                        <input class="form-control dash1" style="float:none"
+                                                            placeholder="Select a date" ngx-mydatepicker name="from"
+                                                            [(ngModel)]="seasonData.startDate"
+                                                            [options]="fromDateOptions" #dp2="ngx-mydatepicker"
+                                                            (click)="dp2.toggleCalendar()"
+                                                            (dateChanged)="selectDateFrom(seasonData.startDate, i)" />
+                                                    </span>
+                                                </div>
                                                 <p class="text-danger" *ngIf="errorMap.get('seasonStartDate')!=null">
                                                     {{errorMap.get('seasonStartDate')}}</p>
                                                 <p class="text-danger" *ngIf="errorMap.get('seasonStartDateMin')!=null">
                                                     {{errorMap.get('seasonStartDateMin')}}</p>
-                                            </div> -->
-                                            {{seasonData |json}}
-                                            <div class="dis-table-cell ptb10">
-                                                <span class="input-group-btn">
-                                                    <input class="form-control dash1" style="float:none"
-                                                        placeholder="Select a date" ngx-mydatepicker name="from"
-                                                        [(ngModel)]="seasonData.startDate" [options]="fromDateOptions"
-                                                        #dp2="ngx-mydatepicker" (click)="dp2.toggleCalendar()"
-                                                        (dateChanged)="selectDateFrom(seasonData.startDate, i)" />
-                                                </span>
+                                                <!-- <material-datepicker [dateFormat]="dateFormat"
+                                                    (onSelect)="onSeasStartDtSel()" [rangeStart]='seasonValid.startDate'
+                                                    [rangeEnd]='rangeEnd' [(date)]="seasonData.startDate"
+                                                    [accentColor]="'#9999ff'" [placeholder]="''">
+                                                </material-datepicker> -->
+
                                             </div>
+
+
                                         </div>
                                     </div>
                                 </div>
@@ -516,10 +519,7 @@
                                                     [rangeStart]='seasonValid.startDate' [(date)]="seasonData.endDate"
                                                     [accentColor]="'#9999ff'" [placeholder]="''">
                                                 </material-datepicker>
-                                                <p class="text-danger" *ngIf="errorMap.get('seasonEndDate')!=null">
-                                                    {{errorMap.get('seasonEndDate')}}</p>
-                                                <p class="text-danger" *ngIf="errorMap.get('seasonEndDateMin')!=null">
-                                                    {{errorMap.get('seasonEndDateMin')}}</p> -->
+                                                -->
                                                 <div class="dis-table-cell ptb10">
                                                     <span class="input-group-btn">
                                                         <input class="form-control dash1" style="float:none"
@@ -529,6 +529,10 @@
                                                             (dateChanged)="selectEndDate(seasonData.endDate, i)" />
                                                     </span>
                                                 </div>
+                                                <p class="text-danger" *ngIf="errorMap.get('seasonEndDate')!=null">
+                                                    {{errorMap.get('seasonEndDate')}}</p>
+                                                <p class="text-danger" *ngIf="errorMap.get('seasonEndDateMin')!=null">
+                                                    {{errorMap.get('seasonEndDateMin')}}</p>
                                             </div>
 
                                         </div>
@@ -547,10 +551,7 @@
                                                     [(date)]="seasonData.regStartDate" [accentColor]="'#9999ff'"
                                                     [placeholder]="''">
                                                 </material-datepicker>
-                                                <p class="text-danger" *ngIf="errorMap.get('regStartDate')!=null">
-                                                    {{errorMap.get('regStartDate')}}</p>
-                                                <p class="text-danger" *ngIf="errorMap.get('regStartDateMin')!=null">
-                                                    {{errorMap.get('regStartDateMin')}}</p> -->
+                                                -->
                                                 <div class="dis-table-cell ptb10">
                                                     <span class="input-group-btn">
                                                         <input class="form-control dash1" style="float:none"
@@ -560,6 +561,11 @@
                                                             (click)="dp4.toggleCalendar()"
                                                             (dateChanged)="selectRegDate(seasonData.regStartDate, i)" />
                                                     </span>
+                                                    <p class="text-danger" *ngIf="errorMap.get('regStartDate')!=null">
+                                                        {{errorMap.get('regStartDate')}}</p>
+                                                    <p class="text-danger"
+                                                        *ngIf="errorMap.get('regStartDateMin')!=null">
+                                                        {{errorMap.get('regStartDateMin')}}</p>
                                                 </div>
                                             </div>
 
