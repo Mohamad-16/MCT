@@ -2334,6 +2334,15 @@ export class SettingComponent {
     cancelfun() {
         // console.log("Cancel");
         this.openRightContainer = false;
+        this.endDateOptions = {
+            // other options...
+            dateFormat: 'dd/mm/yyyy',
+            showTodayBtn: true,
+            maxYear: 9999,
+            disableUntil: { year: 0, month: 0, day: 0 }
+
+            //disableDateRanges: [{ end: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, begin: { year: 1970, month: 1, day: 1 } }],
+        }
     }
 
     /*
@@ -2751,6 +2760,16 @@ export class SettingComponent {
     closeRightNav() {
         console.log("Close");
         this.visibility = this.visibility == 'hidden' ? 'visible' : 'hidden';
+
+        this.endDateOptions = {
+            // other options...
+            dateFormat: 'dd/mm/yyyy',
+            showTodayBtn: true,
+            maxYear: 9999,
+            disableUntil: { year: 0, month: 0, day: 0 }
+
+            //disableDateRanges: [{ end: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, begin: { year: 1970, month: 1, day: 1 } }],
+        }
     }
 
     onSeasStartDtSel() {
@@ -2794,7 +2813,19 @@ export class SettingComponent {
     selectDateFrom(event, i) {
 
         setTimeout(() => {
+
             this.seasonData.startDate = this.seasonData.startDateModel.jsdate;
+            if (this.isNewDoc && this.seasonData.endDate == null) {
+                // this.seasonData.endDateModel = { jsdate: this.seasonData.startDate }
+                this.seasonData.startDate = new Date(this.seasonData.startDate)
+                this.seasonData.endDateModel = { jsdate: new Date(this.seasonData.startDate) }
+                this.seasonData.endDate = this.seasonData.startDate;
+
+            }
+            if (moment(this.seasonData.endDate).isBefore(moment(this.seasonData.startDate))) {
+                this.seasonData.endDateModel = { jsdate: this.seasonData.startDateModel.jsdate }
+                this.seasonData.endDate = this.seasonData.startDate;
+            }
             this.endDateOptions = {
                 // other options...
                 dateFormat: 'dd/mm/yyyy',
@@ -2803,7 +2834,7 @@ export class SettingComponent {
                 disableUntil: {
                     year: new Date(this.seasonData.startDateModel.jsdate).getFullYear(),
                     month: new Date(this.seasonData.startDateModel.jsdate).getMonth() + 1,
-                    day: new Date(this.seasonData.startDateModel.jsdate).getDate(),
+                    day: new Date(this.seasonData.startDateModel.jsdate).getDate() - 1
                 }
 
                 //disableDateRanges: [{ end: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, begin: { year: 1970, month: 1, day: 1 } }],
@@ -2818,7 +2849,11 @@ export class SettingComponent {
         setTimeout(() => {
 
             this.seasonData.endDate = this.seasonData.endDateModel.jsdate
+            if (moment(this.seasonData.startDate).isAfter(moment(this.seasonData.endDate))) {
 
+                this.seasonData.startDateModel = { jsdate: this.seasonData.endDateModel.jsdate }
+                this.seasonData.startDate = this.seasonData.endDate
+            }
         }, 500);
 
     }
