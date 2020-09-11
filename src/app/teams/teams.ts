@@ -273,7 +273,7 @@ export class TeamComponent {
 
     getInitialData(filters) {
         if (localStorage.getItem('teamSearchKey')) {
-
+            filters.searchKey = localStorage.getItem('teamSearchKey')
             this.searchText.nativeElement.value = localStorage.getItem('teamSearchKey');
             // this.searchText.nativeElement.form.value = localStorage.getItem('searchKey');
         }

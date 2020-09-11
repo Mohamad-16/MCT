@@ -669,7 +669,7 @@ export class SettingComponent {
             disableUntil: {
                 year: new Date().getFullYear(),
                 month: new Date().getMonth() + 1,
-                day: new Date().getDate()
+                day: new Date().getDate() - 1
             },
             // disableSince: {
             //     year: new Date().getFullYear(),
@@ -686,7 +686,7 @@ export class SettingComponent {
             disableUntil: {
                 year: new Date().getFullYear(),
                 month: new Date().getMonth() + 1,
-                day: new Date().getDate(),
+                day: new Date().getDate() - 1,
             }
 
             //disableDateRanges: [{ end: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, begin: { year: 1970, month: 1, day: 1 } }],
@@ -699,7 +699,7 @@ export class SettingComponent {
             disableUntil: {
                 year: new Date().getFullYear(),
                 month: new Date().getMonth() + 1,
-                day: new Date().getDate()
+                day: new Date().getDate() - 1
             },
             // disableSince: {
             //     year: new Date().getFullYear(),
