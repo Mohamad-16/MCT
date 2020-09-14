@@ -261,7 +261,7 @@ export class StaffComponent {
             }
         }, err => {
             let showerror = JSON.parse(err._body);
-            console.log("season data => showerror,showerror.statuscode", showerror, showerror.statusCode)
+            //console.log("season data => showerror,showerror.statuscode", showerror, showerror.statusCode)
 
             this.loading = false;
 
@@ -288,7 +288,7 @@ export class StaffComponent {
         let init = {
             offset: 0
         };
-        console.log("changeSeason");
+        //console.log("changeSeason");
 
         this.getMoreRecords(init);
     }
@@ -334,7 +334,7 @@ export class StaffComponent {
     }
 
     getMoreRecords(event) {
-        // console.log("get more records", localStorage.getItem('searchKey'));
+        // //console.log("get more records", localStorage.getItem('searchKey'));
         if (localStorage.getItem('searchKey')) {
             event.searchKey = localStorage.getItem('searchKey');
             this.searchText.nativeElement.value = localStorage.getItem('searchKey');
@@ -400,7 +400,7 @@ export class StaffComponent {
         }
         this.filterQuery.pagination.index = (offsetValue - 1) * this.filterQuery.pagination.limit;
         this.filterQuery.pagination.page = event.offset;
-        console.log("fetch,fetch,out");
+        //console.log("fetch,fetch,out");
 
         this.fetch((res) => {
             this.rows = [];
@@ -418,7 +418,7 @@ export class StaffComponent {
                                 data[i]['endDate'] = season.endDate
                             }
                         })
-                        console.log("data[i]", data[i]['startDate'], data[i]['endDate'])
+                        //console.log("data[i]", data[i]['startDate'], data[i]['endDate'])
                     }
 
                     data[i]['setindex'] = i + this.filterQuery.pagination.index + 1;
@@ -488,10 +488,10 @@ export class StaffComponent {
                 offset: this.filterQuery.pagination.page
             };
             //this.myTable.onFooterPage({ page: this.filterQuery.pagination.page + 1 })
-            console.log("sortCallback");
+            //console.log("sortCallback");
 
             this.getMoreRecords(page);
-            console.log("Sort Called", `${sortDirection}${sortProperty}`)
+            //console.log("Sort Called", `${sortDirection}${sortProperty}`)
         }
     }
 
@@ -506,7 +506,7 @@ export class StaffComponent {
         }
         this.listLoader = true;
         this.showSeasonFilter = false;
-        console.log(this.selectedTabIndx);
+        //console.log(this.selectedTabIndx);
         this.drawAgain = false;
         this.currentPage = 0;
         this.selected = [];
@@ -545,7 +545,7 @@ export class StaffComponent {
                 }
             }
         }
-        console.log('init', init);
+        //console.log('init', init);
         // if(this.selectedTabIndx == 5){
         //     this.columnList = [];
         //     this.columnList=[
@@ -584,7 +584,7 @@ export class StaffComponent {
         // }
         // else
         if (this.selectedTabIndx == 6) {
-            console.log(this.selectedTabIndx);
+            //console.log(this.selectedTabIndx);
             this.fromDate = undefined;
             this.toDate = undefined;
             this.showSeasonFilter = true;
@@ -828,7 +828,7 @@ export class StaffComponent {
         return locationList.join(", ");
     }
     async onSelect({ selected }) {
-        console.log('Select Event', selected, this.selected);
+        //console.log('Select Event', selected, this.selected);
         this.selected.splice(0, this.selected.length);
         this.selected.push(...selected);
         if (this.selected.length != 0) {
@@ -849,14 +849,14 @@ export class StaffComponent {
                 this.StaffService.getCoachExportData(requestObject).subscribe(
                     res => {
                         this.exportResult = res.result
-                        console.log("this.exportResult", this.exportResult);
+                        //console.log("this.exportResult", this.exportResult);
                     }
                     , err => {
-                        console.log(err);
+                        //console.log(err);
                     })
             }
             catch (e) {
-                console.log("error " + e);
+                //console.log("error " + e);
             }
         });
 
@@ -866,7 +866,7 @@ export class StaffComponent {
             offset: 0
         };
         setTimeout(() => {
-            console.log("refresh");
+            //console.log("refresh");
             this.getMoreRecords(init);
         }, 2000);
 
@@ -881,13 +881,13 @@ export class StaffComponent {
 
     }
     // getCellClass({ row, column, value }) {
-    //     console.log(row, column, value);
+    //     //console.log(row, column, value);
     //     // return {
     //     //     'is-female': value === 'female'
     //     // };
     // }
     // getRowClass(row) {
-    //     console.log(row);
+    //     //console.log(row);
     //     // return {
     //     //     'age-is-ten': (row.age % 10) === 0
     //     // };
@@ -898,13 +898,13 @@ export class StaffComponent {
             offset: 0
         };
         this.listLoader = true;
-        console.log("doFilter");
+        //console.log("doFilter");
         this.getMoreRecords(init);
 
     }
 
     fetch(cb) {
-        console.log("fetch");
+        //console.log("fetch");
 
         // this.listLoader = true;
         if (this.selectedTabIndx == 0) {
@@ -1013,7 +1013,7 @@ export class StaffComponent {
             //     this.historyFilter.filters['valueFilters'].push(obj3);
             // }
             // this.filterQuery = this.historyFilter;
-            console.log("this.seasonId", this.seasonId);
+            //console.log("this.seasonId", this.seasonId);
 
             let obj1 = {
                 "key": "subType",
@@ -1164,7 +1164,7 @@ export class StaffComponent {
             error => {
 
                 let showerror = JSON.parse(error._body);
-                // console.log("settings => showerror,showerror.statuscode",showerror,showerror.statusCode)
+                // //console.log("settings => showerror,showerror.statuscode",showerror,showerror.statusCode)
                 this.listLoader = false;
                 this.ErrorshowService.Showerror(showerror);
 
@@ -1203,7 +1203,7 @@ export class StaffComponent {
         }
         else if (this.selectedTabIndx == 4) {
 
-            console.log(obj);
+            //console.log(obj);
 
             if (obj.isApproved) {
                 url = 'staffDetail/preApproval/' + obj._id + '/approved'
@@ -1248,27 +1248,27 @@ export class StaffComponent {
         click view More button
      */
     viewMore(obj, data) {
-        console.log(obj);
+        //console.log(obj);
         this.setValueDialogue = {};
         this.setValueDialogue = obj;
-        console.log(this.absenceReqModel);
+        //console.log(this.absenceReqModel);
         this.absenceReqModel.openExportModel('coah', data);
         this.absenceReqModel.emitfun.subscribe(() => this.refresh());
     }
     onActivate(event) {
         this.rowsNumber = 0;
-        console.log('Activate Event', event);
-        console.log(event);
-        console.log(1, this.totalCount);
+        //console.log('Activate Event', event);
+        //console.log(event);
+        //console.log(1, this.totalCount);
         if (event.page == 1 && this.totalCount >= this.currentRowLimit) {
             this.rowsNumber = this.currentRowLimit;
-            console.log(2);
+            //console.log(2);
         } else if (event.page == 1 && this.totalCount < this.currentRowLimit) {
-            console.log(3)
+            //console.log(3)
             this.rowsNumber = this.totalCount;
         } else {
-            console.log(4);
-            console.log((this.totalCount - ((event.page - 1) * this.currentRowLimit)));
+            //console.log(4);
+            //console.log((this.totalCount - ((event.page - 1) * this.currentRowLimit)));
             if ((this.totalCount - ((event.page - 1) * this.currentRowLimit)) >= this.currentRowLimit || (this.totalCount - (event.page * this.currentRowLimit)) >= 0) {
                 this.rowsNumber = this.currentRowLimit * (Number(event.page))
             } else {

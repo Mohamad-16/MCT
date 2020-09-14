@@ -47,21 +47,21 @@ export class AbsenceReqModel {
     }
 
     openExportModel(obj, row) {
-        console.log('obj,  row', obj, row);
+        //console.log('obj,  row', obj, row);
         this.dialogRef = this.dialog.open(ApprovRejComponent, this.config);
-        console.log('this.data', obj);
+        //console.log('this.data', obj);
         this.dialogRef.componentInstance.type = obj;
         this.dialogRef.componentInstance.rowData = row;
 
         this.dialogRef.afterClosed().subscribe(result => {
-            console.log(result);
+            //console.log(result);
             this.lastCloseResult = result;
             this.dialogRef = null;
         });
         this.dialogRef.componentInstance.emitParent.subscribe(() => {
             this.emitfun.emit();
         });
-        console.log('triggerd model...')
+        //console.log('triggerd model...')
     }
 }
 
@@ -97,23 +97,23 @@ export class ApprovRejComponent {
     referringTo: any;
 
     approveFun1(index: any): void {
-        console.log(index);
+        //console.log(index);
         this.groups[index].status = 'approved';
         this.groups[index].statusDate = new Date();
         this.approvedData.push(this.groups[index]);
-        console.log('this.groups[index]', this.groups[index]);
-        console.log('this.approvedData', this.approvedData);
+        //console.log('this.groups[index]', this.groups[index]);
+        //console.log('this.approvedData', this.approvedData);
     }
     RejectFun1(index: any): void {
-        console.log(index);
+        //console.log(index);
         this.groups[index].status = 'rejected';
         this.groups[index].statusDate = new Date();
         this.rejectedData.push(this.groups[index]);
-        console.log('this.groups[index]', this.groups[index]);
-        console.log('this.rejectedData', this.rejectedData);
+        //console.log('this.groups[index]', this.groups[index]);
+        //console.log('this.rejectedData', this.rejectedData);
     }
     undoFun1(index: any): void {
-        console.log(index);
+        //console.log(index);
         var deleteIndex: number = this.approvedData.indexOf(this.groups[index])
         if (deleteIndex !== -1) {
             this.approvedData.splice(deleteIndex, 1);
@@ -127,15 +127,15 @@ export class ApprovRejComponent {
         this.groups[index].status = 'pending';
         this.groups[index].statusDate = new Date();
         this.groups[index].approvedBy = '';
-        console.log('this.groups[index]', this.groups[index]);
-        console.log('this.approvedData', this.approvedData);
-        console.log('this.rejectedData', this.rejectedData);
+        //console.log('this.groups[index]', this.groups[index]);
+        //console.log('this.approvedData', this.approvedData);
+        //console.log('this.rejectedData', this.rejectedData);
     }
 
 
 
     ToggleSlide(id): void {
-        console.log(id);
+        //console.log(id);
     }
 
 
@@ -156,7 +156,7 @@ export class ApprovRejComponent {
         return (moment(date.slice(0, -1)).format("DD MMM YYYY"))
     }
     async ngOnInit() {
-        console.log('ngOnInit', this.type, this.rowData);
+        //console.log('ngOnInit', this.type, this.rowData);
 
         if (this.rowData.getAbsenceRequest) {
             this.listLoader = true;
@@ -219,7 +219,7 @@ export class ApprovRejComponent {
                 });
             });
         });
-        console.log('testData', this.groups);
+        //console.log('testData', this.groups);
     }
 
     getDetail(coachAbsenceRequest) {
@@ -238,28 +238,28 @@ export class ApprovRejComponent {
                 )
             }
             catch (e) {
-                console.log("Absence Request Error : " + e);
+                //console.log("Absence Request Error : " + e);
             }
         });
 
     }
 
     approveFun() {
-        console.log('updateStatus', this.dataObj);
+        //console.log('updateStatus', this.dataObj);
         this.statusFun('approved')
         this.dataObj.status = 'approved';
         this.approvedData.push(this.dataObj);
-        console.log('this.approvedData', this.approvedData);
+        //console.log('this.approvedData', this.approvedData);
 
         //this.dialogRef.close();
     }
 
     RejectFun() {
-        console.log('updateStatus', this.dataObj);
+        //console.log('updateStatus', this.dataObj);
         this.statusFun('rejected')
         this.dataObj.status = 'rejected';
         this.rejectedData.push(this.dataObj);
-        console.log('this.rejectedData', this.rejectedData);
+        //console.log('this.rejectedData', this.rejectedData);
 
         //this.dialogRef.close();
     }

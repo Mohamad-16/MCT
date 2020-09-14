@@ -169,13 +169,13 @@ export class AthleteDetailComponent {
     ngOnInit() {
 
         if (this.paramStatus == "inactive") {
-            console.log("ngOnint - >this.paramStatus", this.paramStatus);
+            //console.log("ngOnint - >this.paramStatus", this.paramStatus);
 
             this.isInactive = true;
             this.selectedTabIndx = 8;
 
         }
-        console.log("Location", this._location["_platformStrategy"]._platformLocation._location.pathname)
+        //console.log("Location", this._location["_platformStrategy"]._platformLocation._location.pathname)
         $('.mat-list-item').removeClass('open');  // remoce active class
         $('.athelete_state').addClass('open');  // set active route class
 
@@ -566,7 +566,7 @@ export class AthleteDetailComponent {
     getEventTypes() {
         this.SettingService.getCalenderSetting().subscribe(
             data => {
-                console.log('calender list category', data.result);
+                //console.log('calender list category', data.result);
                 this.subTypes = data.result;
             },
             err => {
@@ -595,7 +595,7 @@ export class AthleteDetailComponent {
         } else if (this.param.preApprovalReqId) {
             this.getPreApprovalReqData(this.param.preApprovalReqId);
         } else if (this.paramStatus == "inactive") {
-            console.log("inactive athelee ");
+            //console.log("inactive athelee ");
 
             this.getInActiveAthletData(this.param.athleteId);
         }
@@ -633,7 +633,7 @@ export class AthleteDetailComponent {
                 this.getAtheleteDetail(res.result.data[0]);
             }
         }, err => {
-            console.log("====", JSON.parse(err._body));
+            //console.log("====", JSON.parse(err._body));
 
             this.listLoader = false
             this.ErrorshowService.showRespMesg(JSON.parse(err._body))
@@ -805,7 +805,7 @@ export class AthleteDetailComponent {
 
                 acc[item.email]._id.push(item._id);
                 acc[item.email].typeOfContact.push(item.typeOfContact);
-                console.log(acc[item.Email]);
+                //console.log(acc[item.Email]);
                 return acc;
             }, {});
             this.athleteDetail.contacts = []
@@ -813,18 +813,18 @@ export class AthleteDetailComponent {
                 this.athleteDetail.contacts.push(newObj[key]);
             }
             //this.athleteDetail.contacts[0].typeOfContact.push('HH')
-            console.log("------------------------------------> ", this.athleteDetail.contacts);
+            //console.log("------------------------------------> ", this.athleteDetail.contacts);
         }
 
-        console.log("---+--+--", this.athleteDetail.isRejected);
+        //console.log("---+--+--", this.athleteDetail.isRejected);
         this.atheleteSeason = athleteDetail.currentSeason;
         athleteDetail.prefLocationId.forEach(element => {
             this.atheleteLocation.push(element._id)
         });
         // this.atheleteLocation = this.athleteDetail.prefLocationId
-        console.log("athelete location in athlete detail", this.atheleteLocation);
+        //console.log("athelete location in athlete detail", this.atheleteLocation);
 
-        console.log("athleteDetail.season", athleteDetail.currentSeason);
+        //console.log("athleteDetail.season", athleteDetail.currentSeason);
 
         this.filterForAddingEvents = {
             "searchKey": "",
@@ -921,7 +921,7 @@ export class AthleteDetailComponent {
         // }
 
         this.athleteDetail.deactivateReason = this.athleteDetail.deactivateReason;
-        console.log(this.param)
+        //console.log(this.param)
         // if( this.param.status == 'unapproved'){
         //     this.athleteDetail.isRegisterd = false;
         // }
@@ -942,7 +942,7 @@ export class AthleteDetailComponent {
     }
 
     onRowLimitChange(value) {
-        console.log("Limit changed")
+        //console.log("Limit changed")
         this.currentRowLimit = +value
         if (this.selectedTabIndx == 8) {
 
@@ -955,7 +955,7 @@ export class AthleteDetailComponent {
 
 
     athleteDetailTabChange() {
-        console.log(this.selectedTabIndx);
+        //console.log(this.selectedTabIndx);
         var init = {
             offset: 0
         };
@@ -1003,7 +1003,7 @@ export class AthleteDetailComponent {
 
             ];
         }
-        console.log("this.selectedTabIndx------>", this.selectedTabIndx);
+        //console.log("this.selectedTabIndx------>", this.selectedTabIndx);
 
         if (this.selectedTabIndx == 8) {
             this.mainType = "";
@@ -1027,12 +1027,12 @@ export class AthleteDetailComponent {
 
     getColumnList() {
         this.columnList = this.metaColumnList[this.selectedTabIndx]['mycolumn'];
-        console.log('this.columnList', this.columnList);
+        //console.log('this.columnList', this.columnList);
     }
 
     //pagination Event
     async getMoreRecords(event) {
-        console.log("get more records")
+        //console.log("get more records")
         this.loading = true;
         this.drawAgain = false;
         this.tabsDisabled = true;
@@ -1043,15 +1043,15 @@ export class AthleteDetailComponent {
                 let tempArr = [];
 
                 // Attendance Tab
-                console.log("Attendence")
+                //console.log("Attendence")
                 if (this.selectedTabIndx == 3) {
                     data.forEach(dataObj => {
-                        console.log('dattaobj', dataObj.event[0]);
+                        //console.log('dattaobj', dataObj.event[0]);
                         dataObj['eventId'] = dataObj.event[0]._id;
                     });
-                    console.log('datatata check', data);
+                    //console.log('datatata check', data);
                     let groupByValues = _.groupBy(data, function (obj) { return obj['eventId'] });
-                    console.log('groupbyvalues', groupByValues);
+                    //console.log('groupbyvalues', groupByValues);
                     let inc = 0;
                     for (var key in groupByValues) {
                         tempArr.push(groupByValues[key][0]);
@@ -1136,7 +1136,7 @@ export class AthleteDetailComponent {
 
             }
             this.rows = rows;
-            console.log('rows', rows, this.selectedTabIndx);
+            //console.log('rows', rows, this.selectedTabIndx);
             if (this.selectedTabIndx == 1) {
                 this.alreadySelectedTeam = this.rows;
             }
@@ -1146,7 +1146,7 @@ export class AthleteDetailComponent {
             if (this.selectedTabIndx == 4 && !this.athleteDetail.isRegisterd) {
                 this.alreadySelectedClass = this.rows;
             }
-            console.log('this.alreadySelectedClass', this.alreadySelectedClass);
+            //console.log('this.alreadySelectedClass', this.alreadySelectedClass);
 
             this.drawAgain = true;
             this.tabsDisabled = false;
@@ -1355,7 +1355,7 @@ export class AthleteDetailComponent {
     fetch(cb) {
 
         if ((!this.athleteDetail.isRegisterd || this.param.preApprovalReqId) && (this.paramStatus != "inactive")) {
-            console.log("if", this.selectedTabIndx)
+            //console.log("if", this.selectedTabIndx)
             if (this.selectedTabIndx == 1) {
                 cb(this.athleteDetail.prefTeams);
             }
@@ -1367,8 +1367,8 @@ export class AthleteDetailComponent {
             }
         }
         else {
-            console.log("else", this.selectedTabIndx)
-            console.log('this.metaJsonfile[this.selectedTabIndx]', this.selectedTabIndx, this.metaJsonfile[this.selectedTabIndx]);
+            //console.log("else", this.selectedTabIndx)
+            //console.log('this.metaJsonfile[this.selectedTabIndx]', this.selectedTabIndx, this.metaJsonfile[this.selectedTabIndx]);
 
             if (this.metaJsonfile[this.selectedTabIndx] && this.metaJsonfile[this.selectedTabIndx].length > 0) {
                 if (this.selectedTabIndx == 1) {
@@ -1537,14 +1537,14 @@ export class AthleteDetailComponent {
                         }
                     );
                 }
-                console.log('this.metaJsonfile[this.selectedTabIndx]', this.metaJsonfile[this.selectedTabIndx]);
+                //console.log('this.metaJsonfile[this.selectedTabIndx]', this.metaJsonfile[this.selectedTabIndx]);
 
                 this.AthleteService[this.metaJsonfile[this.selectedTabIndx]](this.filterQuery).subscribe(res => {
-                    console.log('err', res);
+                    //console.log('err', res);
                     _.isArray(res.result) ? cb(res.result) : cb(res.result.data);
 
                 }, err => {
-                    console.log('err', err);
+                    //console.log('err', err);
 
                 })
             } else {
@@ -1576,7 +1576,7 @@ export class AthleteDetailComponent {
     };
     async changeStatusTrue(event, list) {
         this.listLoader = true;
-        console.log('event', event, list);
+        //console.log('event', event, list);
         let req = {
             "userId": this.param.athleteId,
             "isApprove": true
@@ -1599,7 +1599,7 @@ export class AthleteDetailComponent {
     }
     changeStatusFalse(event, list) {
         this.listLoader = true
-        console.log('event', event, list);
+        //console.log('event', event, list);
         let req = {
             "userId": this.param.athleteId,
             "isApprove": false
@@ -1704,7 +1704,7 @@ export class AthleteDetailComponent {
 
     deleteAction(res, idx) {
 
-        console.log('event-->', res, idx);
+        //console.log('event-->', res, idx);
         let req = {
             "userId": this.param.athleteId,
             "isApprove": this.param.status
@@ -1743,7 +1743,7 @@ export class AthleteDetailComponent {
                 this.ageChangeConfirmModel.openExportModel()
             }
         }, 500)
-        console.log("Age : " + this.athleteDetail.age)
+        //console.log("Age : " + this.athleteDetail.age)
 
     }
 
@@ -1789,24 +1789,24 @@ export class AthleteDetailComponent {
             },
             err => {
 
-                console.log('Error Getting Teams', err);
+                //console.log('Error Getting Teams', err);
             });
     }
 
 
     removeLocation(indx, locationId) {
-        console.log('indx , locationId', indx, locationId);
+        //console.log('indx , locationId', indx, locationId);
         this.athleteDetail.prefLocationId.splice(indx, 1);
         this.onChangeValue();
     }
 
     letOpenPopup(obj) {
-        console.log('detail page ->', obj);
+        //console.log('detail page ->', obj);
         this.setValToDialogue = {};
         if (obj) {
             if (this.selectedTabIndx == 5) {
                 this.setValToDialogue = obj;
-                console.log('this.setValToDialogue', this.setValToDialogue);
+                //console.log('this.setValToDialogue', this.setValToDialogue);
                 this.absenceReqModel.openExportModel(obj, '');
             }
             else if (this.selectedTabIndx == 6) {
@@ -1825,7 +1825,7 @@ export class AthleteDetailComponent {
     }
 
     async validateForSave() {
-        console.log("Validate Called")
+        //console.log("Validate Called")
         const hasAgeViolatingTeams = this.hasAgeViolatingTeams()
         if (hasAgeViolatingTeams.yes) {
             var promises = []
@@ -2015,10 +2015,10 @@ export class AthleteDetailComponent {
         if (_.isEmpty(this.athleteDetail.addressLine2)) {
             delete basicData.address.addressLine2;
         }
-        console.log('basicData', basicData);
+        //console.log('basicData', basicData);
 
         removeNull(basicData);
-        console.log('basicData', basicData);
+        //console.log('basicData', basicData);
         this.logAmplitudeEvent('ADMIN_ATHLET_UPDATE');
 
 
@@ -2029,7 +2029,7 @@ export class AthleteDetailComponent {
                     this.listLoader = false
                     resolve()
                 }, err => {
-                    console.log("qqqqqq", JSON.parse(err._body));
+                    //console.log("qqqqqq", JSON.parse(err._body));
                     this.ErrorshowService.showRespMesg(JSON.parse(err._body))
                     this.listLoader = false
                     this.getInitialData()
@@ -2037,7 +2037,7 @@ export class AthleteDetailComponent {
                 })
             }
             catch (e) {
-                console.log("Athlete update error " + e);
+                //console.log("Athlete update error " + e);
                 this.listLoader = false
                 reject()
             }
@@ -2050,7 +2050,7 @@ export class AthleteDetailComponent {
         let req = {
             locationIds: res.filter(location => !this.athleteDetail.prefLocationId.includes(location.id)).map(location => location.id)
         }
-        console.log(req)
+        //console.log(req)
         this.listLoader = true
         this.AthleteService.addLocation(req, this.athleteDetail._id).subscribe(res => {
             this.listLoader = false
@@ -2079,7 +2079,7 @@ export class AthleteDetailComponent {
     }
 
     editContact(contact) {
-        console.log("contact", contact)
+        //console.log("contact", contact)
 
         for (var i = 0; i < contact._id.length; i++) {
 
@@ -2092,7 +2092,7 @@ export class AthleteDetailComponent {
                 "isPrimary": contact.isPrimary,
                 "typeOfContact": contact.typeOfContact[i]
             }
-            console.log(req)
+            //console.log(req)
             this.logAmplitudeEvent('ADMIN_ATHLET_CONTACT_EDIT');
             this.AthleteService.editContact(req).subscribe(
                 data => {
@@ -2132,7 +2132,7 @@ export class AthleteDetailComponent {
     }
 
     deleteContact(contact) {
-        console.log(contact);
+        //console.log(contact);
 
         if (contact.typeOfContact.length == 1) {
             let canDelete = false
@@ -2151,7 +2151,7 @@ export class AthleteDetailComponent {
                     "userId": this.athleteDetail._id,
                     "contactId": contact._id[0]
                 }
-                console.log("Delete Called")
+                //console.log("Delete Called")
 
                 this.logAmplitudeEvent('ADMIN_ATHLET_CONTACT_DELETE');
                 this.AthleteService.deleteContact(req).subscribe(
@@ -2167,7 +2167,7 @@ export class AthleteDetailComponent {
         }
         else {
             let canDelete = false
-            console.log("1", contact.typeOfContact[0] == "PARENT", this.getParentContactCount(), contact.typeOfContact[1] == "EMERGENCY", this.getEmergencyContactCount() > 1);
+            //console.log("1", contact.typeOfContact[0] == "PARENT", this.getParentContactCount(), contact.typeOfContact[1] == "EMERGENCY", this.getEmergencyContactCount() > 1);
             if ((contact.typeOfContact[0] == "PARENT" && this.getParentContactCount() > 1) && (contact.typeOfContact[1] == "EMERGENCY" && this.getEmergencyContactCount() > 1)) {
 
                 canDelete = true;
@@ -2182,7 +2182,7 @@ export class AthleteDetailComponent {
                         "userId": this.athleteDetail._id,
                         "contactId": contact._id[i]
                     }
-                    console.log("Delete Called")
+                    //console.log("Delete Called")
 
                     this.logAmplitudeEvent('ADMIN_ATHLET_CONTACT_DELETE');
                     this.AthleteService.deleteContact(req).subscribe(
@@ -2214,7 +2214,7 @@ export class AthleteDetailComponent {
 
     addNewFamily2(res) {
         var afterDelete = JSON.parse(JSON.stringify(this.rows));
-        console.log('afterDelete', afterDelete);
+        //console.log('afterDelete', afterDelete);
         afterDelete.push(res);
         this.totalCount = afterDelete.length;
         this.rows = [];
@@ -2264,7 +2264,7 @@ export class AthleteDetailComponent {
             offset: 0
         };
         this.getMoreRecords(init)
-        console.log("Added to class(es)");
+        //console.log("Added to class(es)");
     }
 
     async deleteAthleteFromEvent(event) {
@@ -2285,7 +2285,7 @@ export class AthleteDetailComponent {
             offset: 0
         };
         this.getMoreRecords(init)
-        console.log("Deleted from class");
+        //console.log("Deleted from class");
     }
 
     refresh() {
@@ -2303,7 +2303,7 @@ export class AthleteDetailComponent {
                 this.CalenderService.updateAthlet(athletObj).subscribe(
                     data => {
                         resolve();
-                        console.log("Athletes Updated");
+                        //console.log("Athletes Updated");
                     }, error => {
 
                         resolve(JSON.parse(error._body));
@@ -2312,7 +2312,7 @@ export class AthleteDetailComponent {
                 )
             }
             catch (e) {
-                console.log("Athlete update error " + e);
+                //console.log("Athlete update error " + e);
             }
         });
     }
@@ -2348,7 +2348,7 @@ export class AthleteDetailComponent {
             }
 
             //remove athlete from disselected teams
-            console.log('removedTeams', res.removedTeams);
+            //console.log('removedTeams', res.removedTeams);
             for (const team of res.removedTeams) {
                 let reqObj = {
                     "teamId": team._id,
@@ -2484,7 +2484,7 @@ export class AthleteDetailComponent {
                 this.logAmplitudeEvent('ADMIN_ATHLET_ADD_TO_TEAM');
                 this.AthleteService.addAthleteToTeam(reqObj).subscribe(res => {
                     resolve();
-                    console.log("Athlete added to team");
+                    //console.log("Athlete added to team");
                 }, err => {
 
                     resolve(JSON.parse(err._body));
@@ -2499,7 +2499,7 @@ export class AthleteDetailComponent {
                 })
             }
             catch (e) {
-                console.log("Athlete update error " + e);
+                //console.log("Athlete update error " + e);
             }
         });
     }
@@ -2511,7 +2511,7 @@ export class AthleteDetailComponent {
                 this.logAmplitudeEvent('ADMIN_ATHLET_DELETE_FROM_TEAM');
                 this.AthleteService.deleteAthleteFromTeam(reqObj).subscribe(res => {
                     resolve();
-                    console.log("Athlete removed to team");
+                    //console.log("Athlete removed to team");
                 }, err => {
 
                     resolve(JSON.parse(err._body));
@@ -2519,7 +2519,7 @@ export class AthleteDetailComponent {
                 })
             }
             catch (e) {
-                console.log("Athlete update error " + e);
+                //console.log("Athlete update error " + e);
             }
         });
     }
@@ -2530,13 +2530,13 @@ export class AthleteDetailComponent {
         this.teamsToDelete = this.athleteDetail.prefTeamsCopy.filter((team) => {
             return !(this.athleteDetail.prefTeams.map(team => team._id).includes(team._id))
         })
-        console.log("Teams to delete : ", this.teamsToDelete)
+        //console.log("Teams to delete : ", this.teamsToDelete)
 
         // Add teams that are not preferred by athlete but added by admin
         this.teamsToAdd = this.athleteDetail.prefTeams.filter((team) => {
             return !(this.athleteDetail.prefTeamsCopy.map(team => team._id).includes(team._id))
         })
-        console.log("Teams to Add : ", this.teamsToAdd)
+        //console.log("Teams to Add : ", this.teamsToAdd)
     }
 
     findClassesToDeleteAndAdd() {
@@ -2544,13 +2544,13 @@ export class AthleteDetailComponent {
         this.classesToDelete = this.athleteDetail.prefClassesCopy.filter((_class) => {
             return !(this.athleteDetail.prefClasses.map(_class => _class._id).includes(_class._id))
         })
-        console.log("Classes to delete : ", this.classesToDelete)
+        //console.log("Classes to delete : ", this.classesToDelete)
 
         // Add classes that are not preferred by athlete but added by admin
         this.classesToAdd = this.athleteDetail.prefClasses.filter((_class) => {
             return !(this.athleteDetail.prefClassesCopy.map(_class => _class._id).includes(_class._id))
         })
-        console.log("Classes to Add : ", this.classesToAdd)
+        //console.log("Classes to Add : ", this.classesToAdd)
     }
 
     async deleteAthleteFromTeam(teamToRemove) {
@@ -2577,13 +2577,13 @@ export class AthleteDetailComponent {
     }
 
     viewMore(data) {
-        console.log(this.absenceReqModel);
+        //console.log(this.absenceReqModel);
         this.absenceReqModel.openExportModel('athlet', data);
         this.absenceReqModel.emitfun.subscribe(event => this.refresh());
     }
 
     viewBookingDetail(data) {
-        console.log(this.casualClassBookingModel);
+        //console.log(this.casualClassBookingModel);
         this.casualClassBookingModel.openExportModel(data);
         this.casualClassBookingModel.emitfun.subscribe(event => this.refresh());
     }
@@ -2632,20 +2632,20 @@ export class AthleteDetailComponent {
 
 
     toggleExpandRow(row) {
-        console.log('Toggled Expand Row!', row);
+        //console.log('Toggled Expand Row!', row);
         row.expanded = !row.expanded;
         this.table.rowDetail.toggleExpandRow(row);
     }
 
     onDetailToggle(event) {
-        console.log('Detail Toggled', event);
+        //console.log('Detail Toggled', event);
     }
 
     dateFilter(datePosition: string): void {
-        console.log(datePosition);
+        //console.log(datePosition);
     }
     onChangeValue(): void {
-        console.log("Fired");
+        //console.log("Fired");
         this.back = true;
     }
 
@@ -2668,11 +2668,11 @@ export class AthleteDetailComponent {
 
     onHistoryTypeSelect(e) {
 
-        console.log(e)
-        console.log(this.columnList)
+        //console.log(e)
+        //console.log(this.columnList)
         this.columnList = this.historyColumns[e]
-        console.log("history--->" + e)
-        console.log(this.columnList)
+        //console.log("history--->" + e)
+        //console.log(this.columnList)
         // membershipHistory: "membershipHistory",
         //     teamHistory: "teamHistory",
         //         eventHistory: "eventHistory"
@@ -2710,7 +2710,7 @@ export class AthleteDetailComponent {
     onKeyUp(event: any) {
         event.target.value = event.target.value.replace(/[^a-zA-Z]/g, '');
         this.values = event.target.value;
-        console.log(this.values);
+        //console.log(this.values);
     };
     numberOnly(event): boolean {
         const charCode = (event.which) ? event.which : event.keyCode;
@@ -2775,13 +2775,13 @@ export class AthleteDetailComponent {
                         }
 
                         data['season'] = moment(historyData.season[0].startDate).format("DD MMM YYYY") + " - " + moment(historyData.season[0].endDate).format("DD MMM YYYY");
-                        console.log("data", data);
+                        //console.log("data", data);
                         rows.push(data);
                     } else if (mainType == "USERS") {
                         data = {};
                         if (historyData.miscellaneous.newScope) {
                             let uniqueScope = historyData.miscellaneous.newScope.filter((o) => historyData.miscellaneous.oldScope.indexOf(o) === -1);
-                            // console.log(uniqueScope);
+                            // //console.log(uniqueScope);
                             uniqueScope = uniqueScope[0].toLowerCase()
                             data['Action'] = historyMsg.user[historyData.subType] + " " + uniqueScope;
                         }
@@ -2791,7 +2791,7 @@ export class AthleteDetailComponent {
                         // data['Action'] = historyMsg.user[historyData.subType];
                         data['createdAt'] = historyData.createdAt;
                         data['season'] = moment(historyData.season[0].startDate).format("DD MMM YYYY") + " - " + moment(historyData.season[0].endDate).format("DD MMM YYYY");
-                        console.log("data", data);
+                        //console.log("data", data);
                         rows.push(data);
                     }
                     else if (mainType == "CALENDER") {
@@ -2801,7 +2801,7 @@ export class AthleteDetailComponent {
                         }
                         data['createdAt'] = historyData.createdAt;
                         data['season'] = moment(historyData.season[0].startDate).format("DD MMM YYYY") + " - " + moment(historyData.season[0].endDate).format("DD MMM YYYY");
-                        console.log("data", data);
+                        //console.log("data", data);
                         rows.push(data);
                     }
 
@@ -2821,7 +2821,7 @@ export class AthleteDetailComponent {
             },
             err => {
 
-                console.log('Error Getting history', err);
+                //console.log('Error Getting history', err);
             });
     }
     async getInActiveAthletData(id, showLoader = true) {
@@ -2850,12 +2850,12 @@ export class AthleteDetailComponent {
         await this.SettingService.getHistoryList(reqObj).subscribe(res => {
             if (res && res.result && res.result.data && res.result.data[0]) {
                 this.listLoader = false
-                console.log("response == >", res.result.data[0]);
+                //console.log("response == >", res.result.data[0]);
 
                 this.getInActiveAtheleteDetail(res.result.data[0]);
             }
         }, err => {
-            console.log("====", JSON.parse(err._body));
+            //console.log("====", JSON.parse(err._body));
 
             this.listLoader = false
             this.ErrorshowService.showRespMesg(JSON.parse(err._body))
@@ -2863,7 +2863,7 @@ export class AthleteDetailComponent {
 
     }
     getInActiveAtheleteDetail(athleteDetail) {
-        console.log("athleteDetail===>", athleteDetail);
+        //console.log("athleteDetail===>", athleteDetail);
 
         this.athleteDetail = {
             "createdAt": athleteDetail.user[0].activatedDate,
@@ -2932,7 +2932,7 @@ export class AthleteDetailComponent {
             }
             acc[item.email]._id.push(item._id);
             acc[item.email].typeOfContact.push(item.typeOfContact);
-            console.log(acc[item.Email]);
+            //console.log(acc[item.Email]);
             return acc;
         }, {});
         this.athleteDetail.contacts = []
@@ -2940,10 +2940,10 @@ export class AthleteDetailComponent {
             this.athleteDetail.contacts.push(newObj[key]);
         }
 
-        console.log(this.athleteDetail.contacts);
-        console.log("---+--+--", this.athleteDetail.isRejected);
+        //console.log(this.athleteDetail.contacts);
+        //console.log("---+--+--", this.athleteDetail.isRejected);
         this.atheleteSeason = athleteDetail.currentSeason;
-        console.log("athleteDetail.season", athleteDetail.currentSeason);
+        //console.log("athleteDetail.season", athleteDetail.currentSeason);
 
         this.filterForAddingEvents = {
             "searchKey": "",
@@ -3034,7 +3034,7 @@ export class AthleteDetailComponent {
         }, 500);
 
         this.athleteDetail.deactivateReason = this.athleteDetail.deactivateReason;
-        console.log(this.param)
+        //console.log(this.param)
         // if( this.param.status == 'unapproved'){
         //     this.athleteDetail.isRegisterd = false;
         // }
@@ -3051,7 +3051,7 @@ export class AthleteDetailComponent {
         this.getTeamsForCurrentUser();
     }
     page(event) {
-        console.log("event = >", event);
+        //console.log("event = >", event);
 
     }
     checkParent(Contactsobj) {

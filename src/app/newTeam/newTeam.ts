@@ -85,7 +85,7 @@ export class NewTeamComponent {
     }
     ngOnInit() {
         this.selectedSeasonId = localStorage.getItem('selectedSeasonId')
-        console.log("this.selectedSeasonId", this.selectedSeasonId);
+        //console.log("this.selectedSeasonId", this.selectedSeasonId);
 
         this.errorMap = new MapService();
         $('.mat-list-item').removeClass('open');  // remoce active class
@@ -93,7 +93,7 @@ export class NewTeamComponent {
 
         this.route.params.subscribe(params =>
             this.param = params);
-        console.log('test console', this.param);
+        //console.log('test console', this.param);
 
 
         if (localStorage.getItem("teamDetails") !== null) {
@@ -117,7 +117,7 @@ export class NewTeamComponent {
         }
         this.minValue = this.teamdata.minAthleteAge;
         this.maxValue = this.teamdata.maxAthleteAge;
-        console.log("Team id ", this.param.teamlId);
+        //console.log("Team id ", this.param.teamlId);
 
         if (this.param.teamlId) {
             this.getTeamDetail(this.param.teamlId);
@@ -300,7 +300,7 @@ export class NewTeamComponent {
     getEventTypes() {
         this.SettingService.getCalenderSetting().subscribe(
             data => {
-                console.log('calender list category', data.result);
+                //console.log('calender list category', data.result);
                 this.eventTypes = data.result;
                 this.types = this.eventTypes.filter((eventType) => eventType.name == 'Team')[0].subCategories
             },
@@ -340,13 +340,13 @@ export class NewTeamComponent {
             }
             this.drawAgain = false
             this.CalenderService.getCalenderList(req).subscribe(res => {
-                console.log('err', res);
+                //console.log('err', res);
                 var data = _.isArray(res.result) ? res.result : res.result.data;
                 cb(data)
                 this.drawAgain = true
 
             }, err => {
-                console.log('err', err);
+                //console.log('err', err);
                 cb([])
             })
         }
@@ -382,7 +382,7 @@ export class NewTeamComponent {
                 },
 
                 err => {
-                    console.log(err)
+                    //console.log(err)
                     cb([])
                     this.drawAgain = true
 
@@ -493,7 +493,7 @@ export class NewTeamComponent {
                 }
                 this.athleteListArr = data.result.athlets.map((athlete) => { athlete['age'] = moment().diff(moment(athlete.dob), 'years', false); return athlete; });
                 this.coachListArr = data.result.coaches.map((coach) => { coach['age'] = moment().diff(moment(coach.dob), 'years', false); return coach; });
-                console.log('this.teamdata', this.teamdata);
+                //console.log('this.teamdata', this.teamdata);
                 this.editLoader = false
                 if (data.result.isStaffOnly) {
                     this.configureStaffOnly()
@@ -523,7 +523,7 @@ export class NewTeamComponent {
     }
 
     onRowLimitChange(value) {
-        console.log("Limit changed")
+        //console.log("Limit changed")
         this.currentRowLimit = +value
         this.athleteDetailTabChange()
     }
@@ -621,9 +621,9 @@ export class NewTeamComponent {
         }
     }
     athleteDetailTabChange() {
-        console.log(this.selectedTabIndx);
-        console.log(this.allArrList[this.selectedTabIndx]);
-        console.log(this[this.allArrList[this.selectedTabIndx]]);
+        //console.log(this.selectedTabIndx);
+        //console.log(this.allArrList[this.selectedTabIndx]);
+        //console.log(this[this.allArrList[this.selectedTabIndx]]);
 
         var init = {
             offset: 0
@@ -639,7 +639,7 @@ export class NewTeamComponent {
 
     getColumnList() {
         this.columnList = this.metaColumnList[this.selectedTabIndx]['mycolumn'];
-        console.log('this.columnList', this.columnList);
+        //console.log('this.columnList', this.columnList);
     }
 
     getMoreRecords(event) {
@@ -715,7 +715,7 @@ export class NewTeamComponent {
                     i++;
                 }
             }
-            console.log('this.rows', this.rows);
+            //console.log('this.rows', this.rows);
 
             this[this.allArrList[this.selectedTabIndx]] = JSON.parse(JSON.stringify(this.rows));
         });
@@ -791,7 +791,7 @@ export class NewTeamComponent {
 
 
     deleteAction_list(res, i) {
-        console.log('test', res, i);
+        //console.log('test', res, i);
         if (this.selectedTabIndx == 0 && this.param.teamlId) {
             this.deleteAthleteFromTeam([this.rows[res - 1]], this.param.teamlId)
         } else if (this.selectedTabIndx == 1 && this.param.teamlId) {
@@ -805,7 +805,7 @@ export class NewTeamComponent {
             this.rows.push(afterDelete[i]);
         }
         this[this.allArrList[this.selectedTabIndx]] = JSON.parse(JSON.stringify(this.rows));
-        console.log('  this.rows', this.rows)
+        //console.log('  this.rows', this.rows)
     }
 
     deleteTeam(res) {
@@ -824,8 +824,8 @@ export class NewTeamComponent {
             data => {
                 data.result = data.result.filter((location => location.isActive))
                 this.locationListArr = data.result;
-                console.log("this.param.teamlId>>>>>>>>>>>>>>>>>", !this.param.teamlId)
-                console.log("this.locationListArr", this.locationListArr.length)
+                //console.log("this.param.teamlId>>>>>>>>>>>>>>>>>", !this.param.teamlId)
+                //console.log("this.locationListArr", this.locationListArr.length)
                 if (this.locationListArr.length == 0) {
                     this.errorMap.put("teamLocation", MESSAGES.msg["UpdateLocation"]);
                 }
@@ -840,12 +840,12 @@ export class NewTeamComponent {
     }
 
     addNewAthlete(res) {
-        console.log('addNewAthlete emiteddd', res, this.athleteListArr, this[this.allArrList[this.selectedTabIndx]]);
+        //console.log('addNewAthlete emiteddd', res, this.athleteListArr, this[this.allArrList[this.selectedTabIndx]]);
         this.addAction(res);
     }
 
     addNewCoach(res) {
-        console.log('addNewCoach emiteddd', res);
+        //console.log('addNewCoach emiteddd', res);
         this.addAction(res);
     }
 
@@ -859,18 +859,18 @@ export class NewTeamComponent {
             list['setindex'] = this.rows.length + 1;
             this.rows.push(list);
         }
-        console.log('this.rows', this.rows);
-        console.log();
+        //console.log('this.rows', this.rows);
+        //console.log();
         this[this.allArrList[this.selectedTabIndx]] = this.rows;
-        console.log('addAction..', this[this.allArrList[this.selectedTabIndx]], this.athleteListArr)
+        //console.log('addAction..', this[this.allArrList[this.selectedTabIndx]], this.athleteListArr)
     }
 
     compareData(data) {
-        console.log('data', data);
+        //console.log('data', data);
 
         let newData = data.selectedData;
         let oldData = data.alreadySelectedData
-        console.log('newData, oldData', newData, oldData);
+        //console.log('newData, oldData', newData, oldData);
 
         let removedData = [];
         let addedData = [];
@@ -913,7 +913,7 @@ export class NewTeamComponent {
     }
 
     saveTeam() {
-        console.log('this.athleteListArr', this.athleteListArr, this.coachListArr);
+        //console.log('this.athleteListArr', this.athleteListArr, this.coachListArr);
 
         if (this.validation_saveTeam(0)) {
             this.editLoader = true;
@@ -934,7 +934,7 @@ export class NewTeamComponent {
             this.TeamService.SaveTeam(dataObj).subscribe(
                 data => {
                     this.drawAgain = true;
-                    console.log('data', data);
+                    //console.log('data', data);
                     if (data.statusCode == 201) {
                         this.editLoader = false;
                         this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Team successfully created." });
@@ -972,7 +972,7 @@ export class NewTeamComponent {
             this.ErrorshowService.showRespMesg(res);
             this.getTeamDetail(this.param.teamlId);
         }, err => {
-            console.log('add err', err);
+            //console.log('add err', err);
             this.drawAgain = true
             this.ErrorshowService.showRespMesg(JSON.parse(err._body));
             this.getTeamDetail(this.param.teamlId);
@@ -982,13 +982,13 @@ export class NewTeamComponent {
     //delete athlete from  selected teams
     deleteAthleteFromTeam(removedAthletes, teamId) {
         this.drawAgain = false;
-        console.log('removedTeams', removedAthletes);
+        //console.log('removedTeams', removedAthletes);
         let reqObj = {
             "teamId": teamId,
             "athletsIds": _.pluck(removedAthletes, '_id')
         }
         this.TeamService.deleteAthleteFromTeam(reqObj).subscribe(res => {
-            console.log('remove res', res);
+            //console.log('remove res', res);
             this.drawAgain = true;
             this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Successfully removed the athlete/s" });
             this.getTeamDetail(this.param.teamlId);
@@ -1011,7 +1011,7 @@ export class NewTeamComponent {
             this.ErrorshowService.showRespMesg(res);
             this.getTeamDetail(this.param.teamlId);
         }, err => {
-            console.log('add err', err);
+            //console.log('add err', err);
             this.drawAgain = true
             this.ErrorshowService.showRespMesg(JSON.parse(err._body));
             this.getTeamDetail(this.param.teamlId);
@@ -1021,18 +1021,18 @@ export class NewTeamComponent {
     //delete staff from  selected teams
     deleteStaffFromTeam(removedStaff, teamId) {
         this.drawAgain = false
-        console.log('removedTeams', removedStaff);
+        //console.log('removedTeams', removedStaff);
         let reqObj = {
             "teamId": teamId,
             "coachesIds": _.pluck(removedStaff, '_id')
         }
         this.TeamService.deleteStaffFromTeam(reqObj).subscribe(res => {
-            console.log('remove res', res);
+            //console.log('remove res', res);
             this.drawAgain = true
             this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Successfully removed the coach/es" });
             this.getTeamDetail(this.param.teamlId);
         }, err => {
-            console.log('remove err', err);
+            //console.log('remove err', err);
             this.drawAgain = true
             this.ErrorshowService.showRespMesg(JSON.parse(err._body));
             this.getTeamDetail(this.param.teamlId);
@@ -1070,7 +1070,7 @@ export class NewTeamComponent {
         setTimeout(() => {
             this.getMoreRecords(init)
         }, 2000);
-        console.log("Added to class(es)");
+        //console.log("Added to class(es)");
     }
 
     updateEvents(teamObj) {
@@ -1079,7 +1079,7 @@ export class NewTeamComponent {
                 this.CalenderService.updateTeam(teamObj).subscribe(
                     data => {
                         resolve();
-                        console.log("Teams updated");
+                        //console.log("Teams updated");
                     }, error => {
                         resolve(JSON.parse(error._body));
                         this.editLoader = false;
@@ -1088,7 +1088,7 @@ export class NewTeamComponent {
                 )
             }
             catch (e) {
-                console.log("Team update error " + e);
+                //console.log("Team update error " + e);
             }
         });
     }
@@ -1145,7 +1145,7 @@ export class NewTeamComponent {
         }
         //age validation
         if (this.teamdata.isStaffOnly) {
-            console.log("into if")
+            //console.log("into if")
             this.teamdata.maxAthleteAge = 2;
             this.teamdata.minAthleteAge = 1
         }
@@ -1222,14 +1222,14 @@ export class NewTeamComponent {
     }
 
     onSelect({ selected }) {
-        console.log('Select Event', selected, this.selected);
+        //console.log('Select Event', selected, this.selected);
 
         this.selected.splice(0, this.selected.length);
         this.selected.push(...selected);
     }
 
     onActivate(event) {
-        console.log('Activate Event', event);
+        //console.log('Activate Event', event);
     }
 
     configureStaffOnly() {
@@ -1280,14 +1280,14 @@ export class NewTeamComponent {
         this.SettingService.getSeasonDatesList(filters).subscribe(res => {
             if (res && res['result'] && res['result']['data']) {
                 this.seasonData = res['result']['data'];
-                console.log("-------", this.seasonData);
-                console.log("-------", this.teamdata.season);
+                //console.log("-------", this.seasonData);
+                //console.log("-------", this.teamdata.season);
                 // let teamTypeID = this.seasonData.filter((type) => {
                 //     return type.name === "Team"
                 // }).map((team)=> team.id)[0]
 
                 this.endedSeason = this.seasonData.filter((val) => val._id === this.teamdata.season).map((val) => val.isEnded)[0]
-                console.log("this.endedSeason", this.endedSeason);
+                //console.log("this.endedSeason", this.endedSeason);
 
                 if (!this.param.teamlId && this.seasonData.length > 0) {
                     // this.teamdata.season = this.seasonData[0]._id
@@ -1313,7 +1313,7 @@ export class NewTeamComponent {
 
     }
     sortCallback(sortInfo: { sorts: { dir: string, prop: string }[], column: {}, prevValue: string, newValue: string }) {
-        console.log("sortCallback", this.selectedTabIndx);
+        //console.log("sortCallback", this.selectedTabIndx);
         if (this.selectedTabIndx == 0) {
             if (this.flag) {
                 this.athleteListArr.sort(this.desc)
