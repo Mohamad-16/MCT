@@ -67,7 +67,7 @@ export class TeamComponent {
         this.page.pageNumber = 0;
         this.page.size = 10;
 
-        console.log(this.myTable, "table")
+        //console.log(this.myTable, "table")
         this.newTeam();
         let data = [{ "Vehicle": "BMW", "Date": "30, Jul 2013 09:24 AM", "Location": "Hauz Khas, Enclave, New Delhi, Delhi, India", "Speed": 42 }, { "Vehicle": "Honda CBR", "Date": "30, Jul 2013 12:00 AM", "Location": "Military Road,  West Bengal 734013,  India", "Speed": 0 }, { "Vehicle": "Supra", "Date": "30, Jul 2013 07:53 AM", "Location": "Sec-45, St. Angel's School, Gurgaon, Haryana, India", "Speed": 58 }, { "Vehicle": "Land Cruiser", "Date": "30, Jul 2013 09:35 AM", "Location": "DLF Phase I, Marble Market, Gurgaon, Haryana, India", "Speed": 83 }, { "Vehicle": "Suzuki Swift", "Date": "30, Jul 2013 12:02 AM", "Location": "Behind Central Bank RO, Ram Krishna Rd by-lane, Siliguri, West Bengal, India", "Speed": 0 }, { "Vehicle": "Honda Civic", "Date": "30, Jul 2013 12:00 AM", "Location": "Behind Central Bank RO, Ram Krishna Rd by-lane, Siliguri, West Bengal, India", "Speed": 0 }, { "Vehicle": "Honda Accord", "Date": "30, Jul 2013 11:05 AM", "Location": "DLF Phase IV, Super Mart 1, Gurgaon, Haryana, India", "Speed": 71 }]
         this.logAmplitudeEvent('ADMIN_TEAMS_VISIT');
@@ -196,7 +196,7 @@ export class TeamComponent {
         this.endedSeason = this.seasonData.filter((val) => val._id === seasonIdVal).map((val) => val.isEnded)[0]
         // if (seasonIdVal == "All Season") {
         //     this.endedSeason = true;
-        //     console.log("wew", this.endedSeason);
+        //     //console.log("wew", this.endedSeason);
         // }
         localStorage.setItem('selectedSeasonId', seasonIdVal)
         if (seasonIdVal != 'All Season') {
@@ -261,7 +261,7 @@ export class TeamComponent {
             this.endedSeason = this.seasonData.filter((val) => val._id === this.seasonId).map((val) => val.isEnded)[0]
             // if (this.seasonId == "All Season") {
             //     this.endedSeason = true;
-            //     console.log("wew", this.endedSeason);
+            //     //console.log("wew", this.endedSeason);
             // }
             this.getInitialData(this.filterQuery);
         }, err => {
@@ -314,7 +314,7 @@ export class TeamComponent {
 
                         }
 
-                        console.log("obj.isStaffOnly;", obj.isStaffOnly);
+                        //console.log("obj.isStaffOnly;", obj.isStaffOnly);
 
                         this.rows.push(obj);
                         i++;
@@ -328,7 +328,7 @@ export class TeamComponent {
                 }
                 else if (_.isEmpty(data.result.data)) {
                     this.rows = [];
-                    console.log("dfd");
+                    //console.log("dfd");
 
                 }
             },
@@ -344,7 +344,7 @@ export class TeamComponent {
     }
     viewDetail(data) {
         this.router.navigate(['editTeam/' + data._id]);
-        console.log(data);
+        //console.log(data);
     }
 
 
@@ -409,33 +409,33 @@ export class TeamComponent {
 
 
     onSelect({ selected }) {
-        console.log('Select Event', selected, this.selected);
+        //console.log('Select Event', selected, this.selected);
 
         this.selected.splice(0, this.selected.length);
         this.selected.push(...selected);
     }
     // onActivate(event) {
     //     this.rowsNumber = 0;
-    //     console.log('Activate Event', event);
-    //     console.log(event);
+    //     //console.log('Activate Event', event);
+    //     //console.log(event);
     //     event.page = event.page + 1;
-    //     console.log(1, this.totalCount);
+    //     //console.log(1, this.totalCount);
     //     if (event.page == 1 && this.totalCount >= 10) {
     //         this.rowsNumber = 10;
-    //         console.log(2);
+    //         //console.log(2);
     //     } else if (event.page == 1 && this.totalCount < 10) {
-    //         console.log(3)
+    //         //console.log(3)
     //         this.rowsNumber = this.totalCount;
     //     } else {
-    //         console.log(4);
-    //         console.log((this.totalCount - ((event.page - 1) * 10)));
+    //         //console.log(4);
+    //         //console.log((this.totalCount - ((event.page - 1) * 10)));
     //         if ((this.totalCount - ((event.page - 1) * 10)) >= 10 || (this.totalCount - (event.page * 10)) >= 0) {
     //             this.rowsNumber = 10 * (Number(event.page))
     //         } else {
     //             this.rowsNumber = (10 * (Number(event.page) - 1)) + this.totalCount % 10;
     //         }
 
-    //         console.log(this.rowsNumber);
+    //         //console.log(this.rowsNumber);
     //     }
 
     // }
@@ -456,14 +456,14 @@ export class TeamComponent {
 
         if (typeof event.page == 'number') {
 
-            console.log('Activate Event', event);
+            //console.log('Activate Event', event);
             this.rowsNumber = 0;
             if (event.page == 1 && this.totalCount >= this.currentRowLimit) {
                 this.rowsNumber = this.currentRowLimit;
             } else if (event.page == 1 && this.totalCount < this.currentRowLimit) {
                 this.rowsNumber = this.totalCount;
             } else {
-                console.log((this.totalCount - ((event.page - 1) * this.currentRowLimit)));
+                //console.log((this.totalCount - ((event.page - 1) * this.currentRowLimit)));
                 if ((this.totalCount - ((event.page - 1) * this.currentRowLimit)) >= this.currentRowLimit || (this.totalCount - (event.page * this.currentRowLimit)) >= 0) {
                     this.rowsNumber = this.currentRowLimit * (Number(event.page))
                 } else {
@@ -471,13 +471,13 @@ export class TeamComponent {
                 }
             }
 
-            console.log(this.totalCount, this.rowsNumber, event);
-            console.log('this.totalCount', this.totalCount);
+            //console.log(this.totalCount, this.rowsNumber, event);
+            //console.log('this.totalCount', this.totalCount);
         }
     }
 
     onpageChange(event) {
-        console.log('onpageChange', event);
+        //console.log('onpageChange', event);
         this.curPage = event.page;
         //alert(this.curPage);
         let page = event.page - 1;
@@ -498,13 +498,13 @@ export class TeamComponent {
             this.filterQuery.filters.valueFilters.push(this.locFilter)
         }
         this.getInitialData(this.filterQuery);
-        console.log(this.rowsNumber);
+        //console.log(this.rowsNumber);
     }
     setDynamicClass(prm) {
         return prm;
     }
     newTeam() {
-        //console.log('Fired');
+        ////console.log('Fired');
         //setTimeout(()=>{
         if (this.sharedDataService.get() == 1) {
             this.router.navigate(['newTeam']);
@@ -514,9 +514,9 @@ export class TeamComponent {
     }
 
     deleteTeam(res, i) {
-        console.log('test', res, i);
+        //console.log('test', res, i);
         var teamToDelete = this.rows[res - 1]
-        console.log(teamToDelete)
+        //console.log(teamToDelete)
         this.loading = true;
         this.TeamService.deleteTeam(teamToDelete._id).subscribe(res => {
             this.loading = false;
@@ -524,7 +524,7 @@ export class TeamComponent {
             this.getInitialData(this.filterQuery);
             this.TeamService.refreshTeamList();
         }, err => {
-            console.log('remove err', err);
+            //console.log('remove err', err);
             this.loading = false;
             this.ErrorshowService.showRespMesg({
                 error: { message: "The team has associated Athlete(s) and Coach(es)", info: "" },
@@ -535,7 +535,7 @@ export class TeamComponent {
         })
     }
     sortCallback(sortInfo: { sorts: { dir: string, prop: string }[], column: {}, prevValue: string, newValue: string }) {
-        console.log("sortInfo", sortInfo);
+        //console.log("sortInfo", sortInfo);
         if (!_.isEmpty(sortInfo.sorts) && !_.isEmpty(sortInfo.sorts[0].prop)) {
 
             let sortProperty = sortInfo.sorts[0].prop
@@ -553,7 +553,7 @@ export class TeamComponent {
             this.getInitialData(this.filterQuery);
 
 
-            console.log("Sort Called", `${sortDirection}${sortProperty}`)
+            //console.log("Sort Called", `${sortDirection}${sortProperty}`)
         }
     }
 }

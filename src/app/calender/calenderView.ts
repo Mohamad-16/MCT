@@ -50,7 +50,7 @@ export class CalenderView {
         this.SettingService.getCalenderSetting().subscribe(
             data => {
                 this.categoryList = [];
-                console.log('gettting response date', data.result);
+                // //console.log('gettting response date', data.result);
                 data.result.forEach(element => {
                     let obj = {
                         label: element.name,
@@ -75,7 +75,7 @@ export class CalenderView {
             this.selectedCategory = localStorage.getItem('changeFilter');
         }
         this.route.params.subscribe(params => this.param = params.param);
-        console.log('para income', this.param);
+        //console.log('para income', this.param);
         if (this.param) {
             this.calenderFilterView = this.param;
             if (this.param == 'live') {
@@ -117,7 +117,7 @@ export class CalenderView {
             }
             if (localStorage.getItem('changeFilter')) {
                 let filter = localStorage.getItem('changeFilter')
-                console.log('Filter : ' + filter)
+                //console.log('Filter : ' + filter)
                 var obj: any
                 if (filter == 'isCasual' || filter == 'isOnlyCasualClass' || filter == 'isStaffOnly') {
                     obj = {
@@ -131,7 +131,7 @@ export class CalenderView {
                         "value": filter
                     }
                 }
-                console.log('value filtesr', reqObj.filters);
+                //console.log('value filtesr', reqObj.filters);
                 reqObj.filters.valueFilters.push(obj);
             }
             let selectedSeasonId = localStorage.getItem('selectedSeasonId')
@@ -158,7 +158,7 @@ export class CalenderView {
             };
             if (localStorage.getItem('changeFilter')) {
                 let filter = localStorage.getItem('changeFilter')
-                console.log('Filter : ' + filter)
+                //console.log('Filter : ' + filter)
                 var obj: any
                 if (filter == 'isCasual' || filter == 'isOnlyCasualClass' || filter == 'isStaffOnly') {
                     obj = {
@@ -172,7 +172,7 @@ export class CalenderView {
                         "value": filter
                     }
                 }
-                console.log('value filtesr', reqObj.filters);
+                //console.log('value filtesr', reqObj.filters);
                 reqObj.filters.valueFilters.push(obj);
             }
             let selectedSeasonId = localStorage.getItem('selectedSeasonId')
@@ -243,7 +243,7 @@ export class CalenderView {
         //     this.endedSeason = true;
         // }
         var current = this.myCalendar.fullCalendar('getDate')
-        console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
+        //console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
         localStorage.setItem("currentMonthViewing", moment(current).format('YYYY-MM-DD'))
         localStorage.setItem('selectedSeasonId', seasonIdVal)
         this.onInit();
@@ -287,9 +287,9 @@ export class CalenderView {
 
     callCategoryFilter(event) {
         var current = this.myCalendar.fullCalendar('getDate')
-        console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
+        //console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
         localStorage.setItem("currentMonthViewing", moment(current).format('YYYY-MM-DD'))
-        console.log('event trigger heere', event);
+        //console.log('event trigger heere', event);
         if (event.target.value != 'All') {
             localStorage.setItem('changeFilter', event.target.value);
         } else {
@@ -325,7 +325,7 @@ export class CalenderView {
         this.CalenderService.getCalenderList(reqObj).subscribe(
             data => {
                 let increaseCount = 0;
-                console.log('final datas', data);
+                //console.log('final datas', data);
                 if (data['result'].length == 0) {
                     this.showCalenderPage = true;
                     this.setCalendarOptions()
@@ -380,7 +380,7 @@ export class CalenderView {
             defaultDate = localStorage.getItem("currentMonthViewing")
             //localStorage.removeItem("currentMonthViewing")
         }
-        console.log("Default date" + defaultDate)
+        //console.log("Default date" + defaultDate)
         this.calendarOptions = {
             fixedWeekCount: false,
             defaultDate: defaultDate,
@@ -389,7 +389,7 @@ export class CalenderView {
             events: this.calenderEvents,
             eventClick: ((eve) => {
                 var current = this.myCalendar.fullCalendar('getDate')
-                console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
+                //console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
                 localStorage.setItem("currentMonthViewing", moment(current).format('YYYY-MM-DD'))
                 this.calenderEventClick(eve);
             }),
@@ -415,7 +415,7 @@ export class CalenderView {
         this.colorSettingEvent();
     }
     colorSettingEvent(): void {
-        console.log(this.calendarOptions['events']);
+        // //console.log(this.calendarOptions['events']);
         for (var i = 0; i < this.calendarOptions['events'].length; i++) {
             if (this.calendarOptions['events'][i].type == 'teams') {
                 this.calendarOptions['events'][i].backgroundColor = this.calendarOptions['events'][i].color;
@@ -465,7 +465,7 @@ export class CalenderView {
      */
     changeCalendarView(view) {
         var current = this.myCalendar.fullCalendar('getDate')
-        console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
+        //console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
         localStorage.setItem("currentMonthViewing", moment(current).format('YYYY-MM-DD'))
         this.calenderActiveView = view;
         localStorage.setItem("calendarActiveView", view)
@@ -479,20 +479,20 @@ export class CalenderView {
         this.getTile();
 
         var current = this.myCalendar.fullCalendar('getDate')
-        console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
+        //console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
         localStorage.setItem("currentMonthViewing", moment(current).format('YYYY-MM-DD'))
     }
     goToSeasonStartDate(seasonStartDate) {
-        console.log("hhhhh", seasonStartDate)
+        //console.log("hhhhh", seasonStartDate)
         this.myCalendar.fullCalendar('changeView', this.calenderActiveView, moment(seasonStartDate).format('YYYY-MM-DD'))
         this.getTile();
         var current = this.myCalendar.fullCalendar('getDate')
-        console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
+        //console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
         localStorage.setItem("currentMonthViewing", moment(current).format('YYYY-MM-DD'))
     }
     newEventClicked() {
         var current = this.myCalendar.fullCalendar('getDate')
-        console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
+        //console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
         localStorage.setItem("currentMonthViewing", moment(current).format('YYYY-MM-DD'))
     }
     /*this function is set value title, calender date view,
@@ -523,10 +523,10 @@ export class CalenderView {
         This function is fired at click the button all, live, draft
      */
     changeFilter(param) {
-        console.log(param);
+        //console.log(param);
         this.calenderFilterView = param;
         var current = this.myCalendar.fullCalendar('getDate')
-        console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
+        //console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
         localStorage.setItem("currentMonthViewing", moment(current).format('YYYY-MM-DD'))
         if (param == 'all') {
             this.router.navigate(['Calendar']);
@@ -546,17 +546,17 @@ export class CalenderView {
         in this pass the id this page to event details page
      */
     calenderEventClick(data) {
-        console.log('data obj', data);
-        console.log('data', this.totalEvents);
+        //console.log('data obj', data);
+        //console.log('data', this.totalEvents);
         let selObj = _.findWhere(this.totalEvents, { _id: data.id });
-        console.log('select obj', selObj);
+        //console.log('select obj', selObj);
         delete data.source;
         var myObj = new Object();
         data.reference = myObj
         this.router.navigate(['eventDetail/' + data.id], { queryParams: { date: data.start.startOf('day') } });
     }
     onCalendarInit(initialized: boolean) {
-        console.log('Calendar initialized');
+        //console.log('Calendar initialized');
         this.getTile()
         if (localStorage.getItem("calendarActiveView")) {
             this.changeCalendarView(localStorage.getItem("calendarActiveView"))

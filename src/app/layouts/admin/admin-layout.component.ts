@@ -95,7 +95,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     router.events.subscribe((val) => {
       //this.tempMenuArr = [];
       //this.tempMenuArr = this.menuItems.getAll();
-      //console.log(val);
+      ////console.log(val);
 
     });
     if (!localStorage.getItem('locationName')) {
@@ -109,7 +109,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     })
     this.SettingService.getClubInformation().subscribe(
       data => {
-        console.log('datatta', data.result.imageId);
+        //console.log('datatta', data.result.imageId);
         this.profileImage = data.result.imageId;
         localStorage.setItem('clubImage', this.profileImage);
       }, err => {
@@ -121,7 +121,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     })
 
     router.events.subscribe(val => {
-      console.log(location.path())
+      //console.log(location.path())
       if (location.path() != "/Settings") {
         this.showLocationFilter = true
       } else {
@@ -185,7 +185,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     if (localStorage.getItem('locationName')) {
       this.locationName = localStorage.getItem('locationName');
     }
-    console.log(this.locationName);
+    //console.log(this.locationName);
     const elemSidebar = <HTMLElement>document.querySelector('.app-inner > .sidebar-panel');
     const elemContent = <HTMLElement>document.querySelector('.app-inner > .mat-sidenav-content');
 
@@ -219,7 +219,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
 
   }
   chatPerson(chat) {
-    // console.log(chat);
+    // //console.log(chat);
     this.chatPersonValue = chat;
     this.chatBoolean = true;
     this.chatRefreshService.sendMessage(chat);
@@ -248,7 +248,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     return true;
   }
   upload_Profile(event: any, res) {
-    console.log('res', res);
+    //console.log('res', res);
     var reader = new FileReader();
     reader.onload = (e: FileReaderEvent) => {
       this.editProfilePhoto = true;
@@ -314,7 +314,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
       // }
       this.notificationLoader = true;
       this.notificationCount = data.result[0].paginationData[0].totalCount;
-      console.log("this.notificationCount", this.notificationCount);
+      //console.log("this.notificationCount", this.notificationCount);
       // data.result = data.result[0].data.sort((notification1, notification2) => (moment(notification2.createdAt).valueOf() - moment(notification1.createdAt).valueOf()))
 
       data.result[0].data.forEach(notification => {
@@ -341,21 +341,21 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
       //handle error
       this.notificationLoader = true;
     });
-    console.log("this.notificationList", this.notificationList);
+    //console.log("this.notificationList", this.notificationList);
 
   }
 
   navigateTo(notification) {
     switch (notification.data.flag) {
       case "EVENT": {
-        console.log("Event notification")
+        //console.log("Event notification")
         if (notification.data.eventId) {
           this.router.navigate(['eventDetail/' + notification.data.eventId]);
         }
         break
       }
       case "ABS_REQ": {
-        console.log("Absent request notification")
+        //console.log("Absent request notification")
         if (notification.data.abId) {
           var absenceRequestdata = { getAbsenceRequest: notification.data.abId }
           this.absenceReqModel.openExportModel('coah', absenceRequestdata);
@@ -363,22 +363,22 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
         break
       }
       case "FEED": {
-        console.log("Feed notification")
+        //console.log("Feed notification")
         break
       }
       case "POLL": {
-        console.log("Poll notification")
+        //console.log("Poll notification")
         break
       }
       case "INJ_RPT": {
-        console.log("Injury report notification")
+        //console.log("Injury report notification")
         if (notification.data.injId) {
           this.router.navigate(['/injuryReport/athlete/' + notification.data.injId]);
         }
         break
       }
       case "CASUALCLASS": {
-        console.log("Casual class notification")
+        //console.log("Casual class notification")
         if (notification.data.bookingId) {
           var bookingData = { getBookingRequest: notification.data.bookingId }
           this.casualClassBookingModel.openExportModel(bookingData);
@@ -416,12 +416,12 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     } else if (message.action == "Delete") {
       for (var j = 0; j < this.locations.length; j++) {
         if (message[0].id == this.locations[j].id) {
-          console.log(this.locations[j], message);
+          //console.log(this.locations[j], message);
           this.locations.splice(j, 1);
         }
       }
     } else if (message.action == "DeleteAll") {
-      console.log(message);
+      //console.log(message);
     }
   }
   deactiveClass(name: string) {
@@ -435,7 +435,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     this.reqForNotificationList.page = 0;
     this.notificationLoader = false
     this.getNotificationList()
-    console.log("el", el);
+    //console.log("el", el);
     if (el._opened == true) {
       if (this.tabMode == 'chat') {
         el.close();
@@ -489,7 +489,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
         this.seasonId = 'All Season';
       }
     }, err => {
-      console.log("err++", err)
+      //console.log("err++", err)
       this.loading = false;
       let showerror = JSON.parse(err._body);
       this.ErrorshowService.Showerror(showerror);
@@ -503,7 +503,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     }
   }
   onScroll() {
-    console.log("scrolled");
+    //console.log("scrolled");
     if (this.reqForNotificationList.page <= this.notificationCount / this.reqForNotificationList.limit && this.notificationList.length < this.notificationCount) {
       this.reqForNotificationList.page = this.reqForNotificationList.page + 1
       this.notificationLoader = false

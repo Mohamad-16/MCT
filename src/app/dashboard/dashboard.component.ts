@@ -228,7 +228,7 @@ export class DashboardComponent {
         };
 
         this.subscription = this.locationRefreshService.getRefresh().subscribe(message => {
-            console.log("Refresh");
+            //console.log("Refresh");
         })
 
         this.logAmplitudeEvent('ADMIN_DASHBOARD_VISIT')
@@ -236,7 +236,7 @@ export class DashboardComponent {
     open() {
         const amazingTimePicker = this.atp.open();
         amazingTimePicker.afterClose().subscribe(time => {
-            console.log(time);
+            //console.log(time);
         });
     }
 
@@ -249,7 +249,7 @@ export class DashboardComponent {
         this.ErrorshowService.logAmplitudeEvent(amplitudeData);
     };
     onChange($event) {
-        console.log('event check', $event);
+        //console.log('event check', $event);
         let calReq = {
             "filters": {
                 "type": "VALUE",
@@ -326,7 +326,7 @@ export class DashboardComponent {
             let showerror = JSON.parse(err._body);
             this.ErrorshowService.Showerror(showerror);
         })
-        console.log('this.locations', this.locations);
+        //console.log('this.locations', this.locations);
 
         function compareClass(a, b) {
             if (a.tittle < b.tittle) {
@@ -371,7 +371,7 @@ export class DashboardComponent {
             let dataVal = [];
             dataVal.push(data.result.enrolled ? data.result.enrolled : 0);
             dataVal.push(data.result.seatLeft ? data.result.seatLeft : 0);
-            console.log('this.locationWiseChartData', this.locationWiseChartData);
+            //console.log('this.locationWiseChartData', this.locationWiseChartData);
 
             this.locationWiseChartData = dataVal;
             this.locationChartLoading = false;
@@ -426,16 +426,16 @@ export class DashboardComponent {
             "date": moment(moment(this.selectedDate).format('YYYY-MM-DD')).utcOffset("+00:00", true)
 
         }
-        console.log("req", req.date);
-        // console.log("req date", req.date.format('YYYY-MM-DD').utcOffset("+00:00", true));
+        //console.log("req", req.date);
+        // //console.log("req date", req.date.format('YYYY-MM-DD').utcOffset("+00:00", true));
         this.appChartLoading = true;
         this.ageChartLoading = true;
         this.SettingService.getOverAllStatistics(req).subscribe(
             data => {
                 this.appUsersChartLabels = ["Athletes", "Coaches"];
                 this.appUsersChartData = data.result.appuser_chart.count;
-                console.log('appuse rcount', data.result.appuser_chart.count[0]);
-                console.log('check count', data.result.appuser_chart.count[0]);
+                //console.log('appuse rcount', data.result.appuser_chart.count[0]);
+                //console.log('check count', data.result.appuser_chart.count[0]);
                 if (data.result.appuser_chart.count[0] == 0 && data.result.appuser_chart.count[1] == 0) {
                     this.appChartisEmpty = true;
                 } else {
@@ -447,13 +447,13 @@ export class DashboardComponent {
                 this.activNInactivChartData = data.result.agewiseChart.count;
                 if (data.result.agewiseChart.count[0] == 0 && data.result.agewiseChart.count[1] == 0 && data.result.agewiseChart.count[2] == 0 && data.result.agewiseChart.count[3] == 0) {
                     this.ageChartisEmpty = true;
-                    console.log("this.ageChartisEmpty", this.ageChartisEmpty);
+                    //console.log("this.ageChartisEmpty", this.ageChartisEmpty);
 
                 } else {
                     this.ageChartisEmpty = false;
                 }
                 this.ageChartLoading = false;
-                console.log("this.ageChartLoading", this.ageChartLoading);
+                //console.log("this.ageChartLoading", this.ageChartLoading);
             },
             err => {
                 this.appChartLoading = false;
@@ -521,7 +521,7 @@ export class DashboardComponent {
                     this.locations.push(obj);
                     i++;
                 });
-                console.log('location list', this.locations);
+                //console.log('location list', this.locations);
             },
             err => {
                 let showerror = JSON.parse(err._body);
@@ -715,6 +715,8 @@ export class DashboardComponent {
         this.SettingService.getAtheletList(pendinReq).subscribe(
             data => {
                 this.data_dashboard.pendingApproval = data.result.data;
+                //console.log("this.data_dashboard.pendingApproval", this.data_dashboard.pendingApproval);
+
                 this.pendingApprovalListLoading = false;
             },
             err => {
@@ -929,7 +931,7 @@ export class DashboardComponent {
         )
     }
     getFutureSeasonSignUp() {
-        console.log("FutureSeasonSignUp()");
+        //console.log("FutureSeasonSignUp()");
 
         let futureSeasonSignupFilter = {
             "sort": [
@@ -960,19 +962,19 @@ export class DashboardComponent {
 
         this.futureSeasonSignUpLoader = true;
         this.SettingService.getPreApprovalList(futureSeasonSignupFilter).subscribe(res => {
-            console.log("1res", res);
+            //console.log("1res", res);
             if (res.result.data) {
                 this.data_dashboard.futureSeasonSignUp = res.result.data
                 this.data_dashboard.futureSeasonSignUp.forEach(element => {
                     this.selectedSeasonStartDate = this.seasonData.filter(val => val._id == element.season).map(element => (element.startDate))
                     this.selectedSeasonEndDate = this.seasonData.filter(val => val._id == element.season).map(element => (element.endDate))
-                    console.log("././././././.", this.selectedSeasonStartDate, this.selectedSeasonEndDate);
+                    //console.log("././././././.", this.selectedSeasonStartDate, this.selectedSeasonEndDate);
 
                     element.startDate = this.selectedSeasonStartDate
                     element.endDate = this.selectedSeasonEndDate
                     //  element.dates.map((date) => { return moment(date.from).format("DD MMMM YYYY") + " - " + moment(date.to).format("DD MMMM YYYY") + " | " + element.timeFrom + " - " + element.timeTo }),
                 });
-                console.log("2res", res.result.data);
+                //console.log("2res", res.result.data);
 
             }
             this.futureSeasonSignUpLoader = false;
@@ -985,10 +987,10 @@ export class DashboardComponent {
     }
     metaObjArray: any = [];
     ngOnInit() {
-        console.log("http://angular.io/");
+        //console.log("http://angular.io/");
 
         $(document).ready(function () {
-            console.log("http://angular.io///");
+            //console.log("http://angular.io///");
 
 
 
@@ -998,9 +1000,9 @@ export class DashboardComponent {
             $('.mat-list-item').removeClass('open');  // remoce active class
             $('.home_state').addClass('open');// add open class
         }, 100)
-        //console.log($('.mat-list-item'));
+        ////console.log($('.mat-list-item'));
         this.loginUser = JSON.parse(localStorage.getItem('profile'));
-        console.log('this.loginUser', this.loginUser);
+        //console.log('this.loginUser', this.loginUser);
         this.findTime();
         this.onChangeTab();
         // add Active class
@@ -1035,7 +1037,7 @@ export class DashboardComponent {
     }
 
     viewBookingDetail(data) {
-        console.log(this.casualClassBookingModel);
+        //console.log(this.casualClassBookingModel);
         this.casualClassBookingModel.openExportModel(data);
         this.casualClassBookingModel.emitfun.subscribe(event => this.getBookingList());
     }
@@ -1211,7 +1213,7 @@ export class DashboardComponent {
 
     //staff absence request view more
     viewMore(type, idx) {
-        console.log('type,idx', type, idx);
+        //console.log('type,idx', type, idx);
 
         if (!_.isNull(idx) && !_.isUndefined(idx)) {
             localStorage.setItem(type + 'TabIdx', idx);
@@ -1224,7 +1226,7 @@ export class DashboardComponent {
         this.currentDateTime = new Date();
         var today = new Date()
         var curHr = today.getHours();
-        console.log('curHr', curHr);
+        //console.log('curHr', curHr);
         if (curHr < 12) {
             this.currentSession = 'Good Morning'
         } else if (curHr < 18) {
@@ -1340,7 +1342,7 @@ export class DashboardComponent {
 
             },
             err => {
-                console.log("Feed List Error " + err);
+                //console.log("Feed List Error " + err);
                 this.feedLoader = false;
                 this.feedEmpty = true;
                 this.feedListDate = []
@@ -1399,7 +1401,7 @@ export class DashboardComponent {
     }
 
     // onScroll() {
-    //     console.log('scrolled!!');
+    //     //console.log('scrolled!!');
     //     alert('scrolled');
     // }
 
@@ -1444,7 +1446,7 @@ export class DashboardComponent {
                 }
             },
             err => {
-                console.log("Poll List Error " + err)
+                //console.log("Poll List Error " + err)
                 this.pollLoader = false;
                 this.pollEmpty = true;
                 this.pollListDate = [];
@@ -1506,7 +1508,7 @@ export class DashboardComponent {
                         this.logAmplitudeEvent("ADMIN_POST_ADD_COMMENT")
                         this.SettingService.addComment(reqObj).subscribe(
                             data => {
-                                console.log("Comment Added");
+                                //console.log("Comment Added");
                                 ref.list1.commentsCount++;
                                 this.getComments(ref.list1, true);
                             }, err => {
@@ -1530,7 +1532,7 @@ export class DashboardComponent {
             this.logAmplitudeEvent("ADMIN_POST_ADD_COMMENT")
             this.SettingService.addComment(reqObj).subscribe(
                 data => {
-                    console.log("Comment Added");
+                    //console.log("Comment Added");
                     ref.list1.commentsCount++;
                     this.getComments(ref.list1, true);
                 }, err => {
@@ -1553,7 +1555,7 @@ export class DashboardComponent {
 
     updateIsimage(comment) {
         comment['isImage'] = false;
-        console.log("error function")
+        //console.log("error function")
     }
     deleteComment(feed, comment) {
 
@@ -1640,9 +1642,9 @@ export class DashboardComponent {
         for (let j = 0; j < res.links.length; j++) {
             reqObj.links.push(res.links[j].linkUrl);
         }
-        console.log("postFeed ->res", res);
+        //console.log("postFeed ->res", res);
         for (let k = 0; k < res.sharedTo.length; k++) {
-            console.log('team idss', res.sharedTo);
+            //console.log('team idss', res.sharedTo);
             if (res.feedOn == 'teams') {
                 reqObj.teamIds.push(res.sharedTo[k]._id);
             } else if (res.feedOn == 'clubs') {
@@ -1666,7 +1668,7 @@ export class DashboardComponent {
             }
         }
 
-        console.log("All Files uploaded");
+        //console.log("All Files uploaded");
         this.logAmplitudeEvent("ADMIN_FEED_CREATE")
         this.progressText = "Posting Feed..."
         this.SettingService.saveFeed(reqObj).subscribe(
@@ -1695,7 +1697,7 @@ export class DashboardComponent {
                 this.CalenderService.saveFileUser(media).subscribe(
                     data => {
                         resolve(data.fileKey);
-                        console.log("File uploaded");
+                        //console.log("File uploaded");
                     }, err => {
                         reject(JSON.parse(err._body));
                         this.ErrorshowService.Showerror(JSON.parse(err._body));
@@ -1752,12 +1754,12 @@ export class DashboardComponent {
     }
 
     pollEdit(obj) {
-        console.log('pollEdit', obj);
+        //console.log('pollEdit', obj);
     }
 
     callbackNewPoll(res) {
         this.pollLoader = true;
-        console.log('callbackNewPoll', res);
+        //console.log('callbackNewPoll', res);
         var reqObj = {
             "question": res.question,
             "choices": [],
@@ -1782,7 +1784,7 @@ export class DashboardComponent {
             }
         });
         // this.pollListDate.unshift(res);
-        console.log('final request', reqObj);
+        //console.log('final request', reqObj);
         this.logAmplitudeEvent("ADMIN_POLL_CREATE")
         this.SettingService.createPoll(reqObj).subscribe(
             data => {
@@ -1807,7 +1809,7 @@ export class DashboardComponent {
     }
 
     deletePoll(res) {
-        console.log('response', res);
+        //console.log('response', res);
         this.logAmplitudeEvent("ADMIN_POLL_DELETE")
         this.SettingService.pollDelete(res._id).subscribe(
             data => {
@@ -1824,11 +1826,11 @@ export class DashboardComponent {
         this.dynamicIframeHeight = obj.path[0].contentWindow.document.body.scrollHeight + 'px';
 
         // this.feedListDate.forEach(dataObj => { if (dataObj['feedIndex'] == feedIndex) { dataObj['feedIndex'].dynamicIframeHeight = this.dynamicIframeHeight } })
-        // console.log("obj", obj)
+        // //console.log("obj", obj)
 
         // obj.path[0].style.height = obj.path[0].contentWindow.document.documentElement.scrollHeight + 'px';
         // this.dynamicIframeHeight = obj.path[0].contentWindow.document.body.scrollHeight + obj.path[0].contentWindow.document.body.offsetHeight + 'px';
-        // console.log(this.dynamicIframeHeight);
+        // //console.log(this.dynamicIframeHeight);
 
         // path[""0""].contentDocument.documentElement.offsetHeight
         // this.dynamicIframeHeight = obj.path[0].contentWindow.offsetHeight + 'px';
@@ -1837,14 +1839,14 @@ export class DashboardComponent {
     ngAfterViewInit() {
 
         // if (this.imgasefed) {
-        //     console.log("img-->", this.imgasefed);
+        //     //console.log("img-->", this.imgasefed);
         // }
         // setTimeout(() => {
-        //     console.log("img1-->", this.imgasefed);
+        //     //console.log("img1-->", this.imgasefed);
         // }, 5000)
 
 
-        // console.log(this.image.config);
+        // //console.log(this.image.config);
 
 
         $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
@@ -1854,7 +1856,7 @@ export class DashboardComponent {
     }
 
     navigatePage(name: String) {
-        console.log(name);
+        //console.log(name);
         this.sharedDataService.set(1);
     }
 
@@ -1864,17 +1866,17 @@ export class DashboardComponent {
      */
     // playPause(event, feedInd, videoInd): void {
     //     var eventClass = ".video-thumbnail-" + feedInd + "-" + videoInd;
-    //     console.log($(eventClass))
+    //     //console.log($(eventClass))
     //     if (event.paused) {
-    //         console.log("Play")
+    //         //console.log("Play")
     //         $('video.feedListVideo').each(function () {
-    //             console.log(this);
+    //             //console.log(this);
     //             this.pause();
     //             this.currentTime = 0;
     //         });
 
     //         $('div.feedListVideo').each(function () {
-    //             console.log(this);
+    //             //console.log(this);
     //             $(this).addClass('video-thumnail-hidden');
     //         });
 
@@ -1884,7 +1886,7 @@ export class DashboardComponent {
     //         }, 1000)
 
     //     } else {
-    //         console.log("Pause")
+    //         //console.log("Pause")
     //         event.pause();
     //         $(eventClass).addClass('video-thumnail-hidden');
     //     }
@@ -1916,12 +1918,12 @@ export class DashboardComponent {
     optionSelected: any;
 
     onSelect(event): void {
-        console.log(event);
-        console.log(this.optionSelected);
+        //console.log(event);
+        //console.log(this.optionSelected);
     }
 
     staffLeaveRequest(objValue, setindex): void {
-        console.log(objValue);
+        //console.log(objValue);
         this.setValueDialogue = objValue;
         this.setValueDialogue = {
             "id": objValue.id.toString(),
@@ -1945,7 +1947,7 @@ export class DashboardComponent {
     }
 
     userPendingRequest(objValue): void {
-        console.log('obj', objValue);
+        //console.log('obj', objValue);
         if (objValue.scopes.includes('COACH')) {
             let url = '/staffDetail/' + objValue._id + '/pending';
             this.router.navigate([url]);
@@ -1958,7 +1960,7 @@ export class DashboardComponent {
     }
 
     futureSeasonSignupRequest(objValue): void {
-        console.log('userid', objValue.user[0]._id);
+        //console.log('userid', objValue.user[0]._id);
         if (objValue.scopes.includes('COACH')) {
             let url = '/staffDetail/preApproval/' + objValue._id + '/preApproval';
             this.router.navigate([url]);
@@ -1972,7 +1974,7 @@ export class DashboardComponent {
     }
 
     userDualAccountPendingRequest(objValue): void {
-        console.log('obj', objValue);
+        //console.log('obj', objValue);
         if (objValue.requestedScope == 'ATHLET') {
             let url = 'addAsAthlete/' + objValue._id + '/pending'
             this.router.navigate([url]);
@@ -1985,7 +1987,7 @@ export class DashboardComponent {
     }
 
     gotoToUserDeactivation(user): void {
-        console.log('obj', user);
+        //console.log('obj', user);
         if (user.scopes.includes('COACH')) {
             let url = '/staffDetail/' + user._id + '/deReq';
             this.router.navigate([url]);
@@ -2007,13 +2009,13 @@ export class DashboardComponent {
     }
 
     deactivationRequest(objValue): void {
-        console.log(objValue);
+        //console.log(objValue);
         var url = '/atheleteDetail/' + objValue.id + '/deReq';
         this.router.navigate(([url]));
 
     }
     upComingEvent(objValue: any): void {
-        console.log(objValue);
+        //console.log(objValue);
         localStorage.setItem('currentEventData', JSON.stringify(objValue));
         this.router.navigate(['eventDetail/' + objValue._id]);
     }
@@ -2028,6 +2030,15 @@ export class DashboardComponent {
             }
             else if (row.scopes.includes('ATHLET')) {
                 return "ATHLETE"
+            }
+            else if (row.scopes.includes('PARENT') && row.scopes.includes('ATHLET')) {
+                return "PARENT / ATHLETE"
+            }
+            else if (row.scopes.includes('PARENT') && row.scopes.includes('COACH')) {
+                return "PARENT / COACH"
+            }
+            else if (row.scopes.includes('PARENT')) {
+                return "PARENT"
             }
         }
         else if (_.isArray(row.user) && !_.isEmpty(row.user)) {
@@ -2048,11 +2059,11 @@ export class DashboardComponent {
     }
 
     handleEvent(event: CustomEvent) {
-        console.log(`${event.name} has been click on img`);
+        //console.log(`${event.name} has been click on img`);
 
         // if (event) {
 
-        //     console.log('run print logic');
+        //     //console.log('run print logic');
 
         // }
     }
@@ -2070,9 +2081,9 @@ export class DashboardComponent {
                     var url = "https://cors-anywhere.herokuapp.com/";
                     var link = url + item;
                     let metaObjResponse = await this.getMetaData(link, item);
-                    // console.log("call", metaObjResponse);
+                    // //console.log("call", metaObjResponse);
                     if (metaObjResponse['invalidLink']) {
-                        // console.log("failed link", metaObjResponse);
+                        // //console.log("failed link", metaObjResponse);
 
                         metaObjResponse['metaLink'] = item;
 
@@ -2155,7 +2166,7 @@ export class DashboardComponent {
                         metaLink: '',
                         metaImage: ''
                     })
-                    // console.log("fail", item);
+                    // //console.log("fail", item);
                 })
 
             }
@@ -2171,8 +2182,8 @@ export class DashboardComponent {
     onScroll() {
 
         this.pageNumber = this.pageNumber + 1
-        console.log(this.pageNumber);
-        console.log(this.feedCount);
+        //console.log(this.pageNumber);
+        //console.log(this.feedCount);
 
         if (this.pageNumber > this.feedCount / 15) {
             this.pageNumber = 1
@@ -2191,13 +2202,13 @@ export class DashboardComponent {
         this.teamFeedshow = false;
         this.clubFeedShow = false;
         this.getFeedList(this.feedFilter);
-        console.log('scrolled!!');
+        //console.log('scrolled!!');
     }
     onPollScroll() {
 
 
-        console.log(this.pageNumber);
-        console.log(this.pollCount);
+        //console.log(this.pageNumber);
+        //console.log(this.pollCount);
         if (this.pageNumber > this.feedCount / 15) {
             this.pageNumber = 1
         }
@@ -2216,7 +2227,7 @@ export class DashboardComponent {
             }
 
             this.getPollList(this.pollFilter);
-            console.log('scrolled!!');
+            //console.log('scrolled!!');
         }
 
 

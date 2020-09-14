@@ -154,7 +154,7 @@ export class AttendanceView implements OnInit {
         while (!this.eventData) {
             this.eventData = await this.getEventDetails(this.eventID)
         }
-        console.log("Event Details Done")
+        //console.log("Event Details Done")
 
         this.globalColumnList = this.fullColumnList
         if (this.eventData.cancelledActiveDates) {
@@ -165,7 +165,7 @@ export class AttendanceView implements OnInit {
         }
         this.eventData.activeDays = this.eventData.activeDates.map((data) => { return moment(data).format("DD-MM-YYYY") })
             .sort((date1, date2) => { return moment(date1, 'DD-MM-YYYY').unix() - moment(date2, 'DD-MM-YYYY').unix() })
-        console.log("Active Dates Sorted ", this.eventData.activeDays)
+        //console.log("Active Dates Sorted ", this.eventData.activeDays)
         this.eventData.athletes.forEach(athlete => {
             var user = new UserAttendance()
             user.id = athlete._id
@@ -178,7 +178,7 @@ export class AttendanceView implements OnInit {
             user.name = coach.firstName + " " + coach.lastName
             this.coaches.push(user)
         });
-        console.log("***", this.athletes);
+        //console.log("***", this.athletes);
 
         this.eventStartDate = moment(this.eventData.dates[0].from.slice(0, 19), 'YYYY-MM-DDTHH:mm:ss')
         this.eventEndDate = moment(this.eventData.dates[0].to.slice(0, 19), 'YYYY-MM-DDTHH:mm:ss')
@@ -204,7 +204,7 @@ export class AttendanceView implements OnInit {
             var user = new UserAttendance()
             user.id = athlete.userId
             user.name = athlete.firstName + " " + athlete.lastName;
-            console.log("event athletes", this.eventData.athletes);
+            //console.log("event athletes", this.eventData.athletes);
 
             if (!this.eventData.athletes.find(obj => obj._id == userId)) {
                 this.athletes.push(user)
@@ -245,7 +245,7 @@ export class AttendanceView implements OnInit {
                     data => {
                         if (data && data.result.length > 0) {
                             this.editLoader = false;
-                            console.log("Event Detail API Hit Success")
+                            //console.log("Event Detail API Hit Success")
                             resolve(data.result[0])
                         }
                         else {
@@ -344,7 +344,7 @@ export class AttendanceView implements OnInit {
                 this.editLoader = true
                 this.SettingService.getCasualClassBookingList(request).subscribe(
                     data => {
-                        console.log("getCasualClassBookingList", data.result.data);
+                        //console.log("getCasualClassBookingList", data.result.data);
 
                         this.casualAthletes = []
                         var i = 1;
@@ -370,7 +370,7 @@ export class AttendanceView implements OnInit {
                 )
             }
             catch (e) {
-                console.log("Absence Request Error : " + e);
+                //console.log("Absence Request Error : " + e);
             }
         });
     }
@@ -383,7 +383,7 @@ export class AttendanceView implements OnInit {
         this.cIndex = '';
         this.viewValue = 0;
         this.getInitialData((data) => {
-            console.log('data', data)
+            //console.log('data', data)
             var i = 1;
             this.rows = [];
             for (let obj of data) {
@@ -435,15 +435,15 @@ export class AttendanceView implements OnInit {
         this.currentPage = event.offset;
     }
     viewDetail(row): void {
-        console.log(row);
+        //console.log(row);
     }
     eventBack(res) {
-        console.log(res);
+        //console.log(res);
         this.location.back();
     }
     onActivate(event) {
-        console.log('Activate Event', event);
-        console.log(this.rows.length);
+        //console.log('Activate Event', event);
+        //console.log(this.rows.length);
         if (event.page == 1 && this.rows.length >= this.currentRowLimit) {
             this.rowsNumber = this.currentRowLimit;
         } else if (event.page == 1 && this.rows.length < this.currentRowLimit) {
@@ -452,7 +452,7 @@ export class AttendanceView implements OnInit {
 
         }
         else {
-            console.log(this.rows.length - ((event.page - 1) * this.currentRowLimit))
+            //console.log(this.rows.length - ((event.page - 1) * this.currentRowLimit))
             if ((this.rows.length - ((event.page - 1) * this.currentRowLimit)) >= this.currentRowLimit || (this.rows.length - (event.page * this.currentRowLimit)) == 0) {
                 this.rowsNumber = this.currentRowLimit * (Number(event.page))
             } else {
@@ -538,7 +538,7 @@ export class AttendanceView implements OnInit {
                 while (!columnDate.isAfter(this.eventEndDate) &&
                     (columnDates.includes(columnDate.format("DD-MM-YYYY")) ||
                         !this.eventData.activeDays.includes(columnDate.format("DD-MM-YYYY")))) {
-                    console.log("On Loop")
+                    //console.log("On Loop")
                     columnDate = dateColumn.add(1, 'days')
                 }
                 columnDates.push(columnDate.format('DD-MM-YYYY'))
@@ -595,13 +595,13 @@ export class AttendanceView implements OnInit {
             if (user && user.removedAt) {
                 var userRemovedAt = moment(user.removedAt).format("DD/MM/YYYY")
             }
-            // console.log(athlete.name, userAddedAt, userRemovedAt)
+            // //console.log(athlete.name, userAddedAt, userRemovedAt)
             for (let i = 1; i <= this.columnList.length - 2; i++) {
                 // IMPORTANT : this.columnList[0] is for serial number and this.columnList[1] is for user name so skip both of them
                 var date = moment(this.columnList[i + 1].label, 'DD/MM (ddd)');
                 // /var canShowAttendance = date.isSameOrAfter(userAddedAt);
                 var fullFormatColumnDate = moment(this.fullFormatColumnDates[i - 1], 'DD/MM/YYYY')
-                // console.log(fullFormatColumnDate, moment(userAddedAt, 'DD/MM/YYYY'));
+                // //console.log(fullFormatColumnDate, moment(userAddedAt, 'DD/MM/YYYY'));
                 if (user && userRemovedAt) {
                     var canShowAttendance = fullFormatColumnDate.isSameOrAfter(moment(userAddedAt, 'DD/MM/YYYY')) && fullFormatColumnDate.isBefore(moment(userRemovedAt, 'DD/MM/YYYY'))
 
@@ -638,7 +638,7 @@ export class AttendanceView implements OnInit {
                 var date = moment(this.columnList[i + 1].label, 'DD/MM (ddd)');
                 // /var canShowAttendance = date.isSameOrAfter(userAddedAt);
                 var fullFormatColumnDate = moment(this.fullFormatColumnDates[i - 1], 'DD/MM/YYYY')
-                // console.log(fullFormatColumnDate, moment(userAddedAt, 'DD/MM/YYYY'));
+                // //console.log(fullFormatColumnDate, moment(userAddedAt, 'DD/MM/YYYY'));
                 if (user && userRemovedAt) {
                     var canShowAttendance = fullFormatColumnDate.isSameOrAfter(moment(userAddedAt, 'DD/MM/YYYY')) && fullFormatColumnDate.isBefore(moment(userRemovedAt, 'DD/MM/YYYY'))
 
@@ -683,7 +683,7 @@ export class AttendanceView implements OnInit {
                     users = this.coaches
                 }
                 var key = "key" + (i + 1)
-                console.log(key)
+                //console.log(key)
                 users.forEach(user => {
                     user[key] = "Not Active"
                 });
@@ -739,7 +739,7 @@ export class AttendanceView implements OnInit {
                 )
             }
             catch (e) {
-                console.log("Attendance List Error " + e);
+                //console.log("Attendance List Error " + e);
             }
         });
     }
@@ -783,7 +783,7 @@ export class AttendanceView implements OnInit {
                 }
 
                 if (!user) {
-                    console.log("No User Found")
+                    //console.log("No User Found")
                 }
                 else {
                     for (var date = fromDate; date.isSameOrBefore(toDate); date.add(1, 'days')) {
@@ -844,7 +844,7 @@ export class AttendanceView implements OnInit {
                 )
             }
             catch (e) {
-                console.log("Attendance List Error " + e);
+                //console.log("Attendance List Error " + e);
             }
         });
     }
@@ -862,7 +862,7 @@ export class AttendanceView implements OnInit {
             }
 
             if (!user) {
-                console.log("No User Found")
+                //console.log("No User Found")
             }
             else {
                 var attendanceDate = moment(data.date)
@@ -888,13 +888,13 @@ export class AttendanceView implements OnInit {
                             resolve([])
                     },
                     err => {
-                        console.log("RSVP Data Error " + err);
+                        //console.log("RSVP Data Error " + err);
                         resolve([])
                     }
                 )
             }
             catch (e) {
-                console.log("RSVP Data Error " + e);
+                //console.log("RSVP Data Error " + e);
                 resolve([])
             }
         });
@@ -914,7 +914,7 @@ export class AttendanceView implements OnInit {
             }
 
             if (!user) {
-                console.log("No User Found")
+                //console.log("No User Found")
             }
             else if (data.rsvp) {
                 data.rsvp.forEach(rsvp => {
@@ -981,7 +981,7 @@ export class AttendanceView implements OnInit {
                 this.SettingService.getHistoryList(reqObj).subscribe(res => {
                     if (res && res.result && res.result.data && res.result.data[0]) {
                         this.editLoader = false
-                        console.log("response == >", res.result.data);
+                        //console.log("response == >", res.result.data);
                         this.historyDataAthlete = res.result.data.filter((item) => (item.miscellaneous.scope == "ATHLET"))
                         // ***********
 
@@ -1009,7 +1009,7 @@ export class AttendanceView implements OnInit {
                         for (const key in newObj) {
                             this.athleteHistory.push(newObj[key]);
                         }
-                        console.log("athleteHistory", this.athleteHistory);
+                        //console.log("athleteHistory", this.athleteHistory);
 
                         this.historyDataCoach = res.result.data.filter((item) => (item.miscellaneous.scope == "COACH"))
                         // ***********
@@ -1037,19 +1037,19 @@ export class AttendanceView implements OnInit {
                         for (const key in staffObj) {
                             this.staffHistory.push(staffObj[key]);
                         }
-                        console.log("staff history", this.staffHistory);
+                        //console.log("staff history", this.staffHistory);
 
                         this.athleteHistory.filter((obj) => {
                             if (obj.subType[obj.subType.length - 1] == "USER_REMOVE") {
                                 obj.removedAt = obj.createdAt[obj.createdAt.length - 1]
-                                // console.log("removerAt", obj.removedAt);
+                                // //console.log("removerAt", obj.removedAt);
                             }
 
                         })
                         this.staffHistory.filter((obj) => {
                             if (obj.subType[obj.subType.length - 1] == "USER_REMOVE") {
                                 obj.removedAt = obj.createdAt[obj.createdAt.length - 1]
-                                // console.log("removerAt", obj.removedAt);
+                                // //console.log("removerAt", obj.removedAt);
                             }
 
                         })

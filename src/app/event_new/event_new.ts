@@ -167,7 +167,7 @@ export class Event_newComponent {
         private atp: AmazingTimePickerService
         // private newlocationModel: NewlocationModel
     ) {
-        //console.log(moment().format('LT') );
+        ////console.log(moment().format('LT') );
 
         this.editLoader = true;
         this.eventData = {
@@ -206,9 +206,9 @@ export class Event_newComponent {
 
         this.SettingService.getCalenderSetting().subscribe(
             data => {
-                console.log('calender list category', data.result);
+                //console.log('calender list category', data.result);
                 this.subTypes = data.result;
-                console.log("------------------subTypes", this.subTypes);
+                //console.log("------------------subTypes", this.subTypes);
                 if (this.subTypes.length > 0) {
                     this.eventData.type = this.subTypes[0].id
                     this.onTypeValue(this.subTypes[0].id, 'type')
@@ -222,7 +222,7 @@ export class Event_newComponent {
                 });
 
                 if (this.param) {
-                    console.log("parameter" + this.param);
+                    //console.log("parameter" + this.param);
 
                     this.logAmplitudeEvent('ADMIN_EVENT_UPDATE');
                     this.getEventDetails()
@@ -234,19 +234,19 @@ export class Event_newComponent {
                         this.teamTypeAvailable = true;
                         let teamData = JSON.parse(localStorage.getItem('TeamToAdd'))
                         this.eventData.teams = [teamData];
-                        console.log("------------------subTypes", this.subTypes);
+                        //console.log("------------------subTypes", this.subTypes);
 
                         let teamTypeID = this.subTypes.filter((type) => {
                             return type.name === "Team"
                         }).map((team) => team.id)[0]
-                        console.log("teamTypeID----->", teamTypeID);
+                        //console.log("teamTypeID----->", teamTypeID);
 
                         this.eventData.type = teamTypeID
                         this.onTypeValue(teamTypeID, 'type')
-                        console.log("***this.eventData.teams***", this.eventData.teams);
+                        //console.log("***this.eventData.teams***", this.eventData.teams);
                     }
 
-                    console.log('not param check');
+                    //console.log('not param check');
                 }
             },
             err => {
@@ -292,7 +292,7 @@ export class Event_newComponent {
                 if (data && data.result.length > 0) {
                     let income_data = data.result[0]
                     this.APIEventData = data.result[0]
-                    console.log('locations list ffffff', this.list_location);
+                    //console.log('locations list ffffff', this.list_location);
                     if (income_data.locations.length > 0) {
                     }
                     // this.eventData =  JSON.parse(data);
@@ -377,7 +377,7 @@ export class Event_newComponent {
                             optional: index != 0
                         }
 
-                        console.log('event data vhec', obj);
+                        //console.log('event data vhec', obj);
                         this.eventData.dateInfo.dates.push(obj);
                     });
 
@@ -405,7 +405,7 @@ export class Event_newComponent {
                 observer.next(pos);
             }),
                 () => {
-                    console.log('Position is not available');
+                    //console.log('Position is not available');
                 },
             {
                 enableHighAccuracy: true,
@@ -434,13 +434,13 @@ export class Event_newComponent {
     }
 
     codeAddress(text) {
-        console.log("Address " + text)
+        //console.log("Address " + text)
         this.geocoder.geocode({ 'address': text }, (results, status) => {
             if (status.toString() == 'OK') {
                 this.placeMarkerAndPanTo(results[0].geometry.location, true)
             }
             else {
-                console.log('Geocode was not successful for the following reason: ' + status);
+                //console.log('Geocode was not successful for the following reason: ' + status);
             }
         });
     }
@@ -455,7 +455,7 @@ export class Event_newComponent {
         this.geocoder = new google.maps.Geocoder();
         this.placeMarkerAndPanTo(mapProp.center, false)
         this.map.addListener('click', (e) => {
-            console.log("Map Clicked")
+            //console.log("Map Clicked")
             this.placeMarkerAndPanTo(e.latLng);
         });
 
@@ -464,7 +464,7 @@ export class Event_newComponent {
                 this.placeMarkerAndPanTo(new google.maps.LatLng(position.coords.latitude, position.coords.longitude), false)
                 this.marker.setTitle("Your Current Location")
             }, () => {
-                console.log('Position is not available');
+                //console.log('Position is not available');
             }, { enableHighAccuracy: true, timeout: 10000 });
         }
     }
@@ -500,7 +500,7 @@ export class Event_newComponent {
     closeButton: any = { show: false, label: 'Close Me!', cssClass: 'btn btn-sm btn-primary' };
 
     onTogglePicker() {
-        console.log('myDate result', this.myDate);
+        //console.log('myDate result', this.myDate);
         if (this.showPicker === false) {
             this.showPicker = true;
         }
@@ -515,7 +515,7 @@ export class Event_newComponent {
     };
     addDays(val) {
         // let indx = this.eventData['daysOfWeek'].findIndex(val);
-        console.log('days of week check', val);
+        //console.log('days of week check', val);
         let indx = _.indexOf(this.daysWeek, val.toString());
         if (indx != -1) {
             this.daysWeek.splice(indx, 1);
@@ -532,7 +532,7 @@ export class Event_newComponent {
         }
     }
     onValueChange(val: any) {
-        console.log(val);
+        //console.log(val);
         //  this.onChangeValue();
         if (moment(val).format('LT') == "Invalid date") {
             this.myDate = "00:00 AM"
@@ -557,7 +557,7 @@ export class Event_newComponent {
         amazingTimePicker.afterClose().subscribe(time => {
             // this.selectedTime = time;
             this.timeFrom = time;
-            console.log(time)
+            //console.log(time)
         });
     }
 
@@ -573,7 +573,7 @@ export class Event_newComponent {
         amazingTimePicker.afterClose().subscribe(time => {
             // this.selectedTime = time;
             this.timeTo = time;
-            console.log(time)
+            //console.log(time)
         });
     }
 
@@ -584,10 +584,10 @@ export class Event_newComponent {
      select the location
      */
     selectLocation(list, index) {
-        console.log(list);
-        console.log(index);
+        //console.log(list);
+        //console.log(index);
         for (let i = 0; i < this.list_location.length; i++) {
-            console.log(this.list_location[i]);
+            //console.log(this.list_location[i]);
             if (index == i) {
                 this.list_location[i].active = false;
             } else {
@@ -598,7 +598,7 @@ export class Event_newComponent {
         // this.list_location = this.list_location;
     }
     addLocation(list, index) {
-        // console.log('location list', list);
+        // //console.log('location list', list);
         let indx = _.indexOf(this.locationIds, list.id);
 
         if (this.selectedTypeIsClass) {
@@ -754,7 +754,7 @@ export class Event_newComponent {
         var reader = new FileReader();
         reader.onload = (e: FileReaderEvent) => {
             this.setDocument = true;
-            console.log(e);
+            //console.log(e);
         }
         reader.readAsDataURL(event.event.target.files[0]);
         this.eventData.documents.push({
@@ -765,7 +765,7 @@ export class Event_newComponent {
         this.onChangeValue();
     }
     upload_coverImg(event: any, res) {
-        console.log('res', res);
+        //console.log('res', res);
         var reader = new FileReader();
         reader.onload = (e: FileReaderEvent) => {
             this.setCoverImage = true;
@@ -819,7 +819,7 @@ export class Event_newComponent {
     }
     addNewAthlete(res) {
         // athletesCopy
-        console.log('response athlet', res);
+        //console.log('response athlet', res);
         this.tempRemoveAthl = [];
         this.eventData.athletes = res.selectedData;
         if (this.eventData.athletesCopy) {
@@ -834,7 +834,7 @@ export class Event_newComponent {
         this.onChangeValue();
     }
     addNewCoach(res) {
-        console.log('response coach', res);
+        //console.log('response coach', res);
         this.tempREmoveStaf = [];
         this.eventData.staffs = res.selectedData;
         // res.selectedData.forEach(element => {
@@ -853,7 +853,7 @@ export class Event_newComponent {
     }
 
     addNewLocation(res) {
-        console.log('ressss', res)
+        //console.log('ressss', res)
         this.eventData.athletLocations = res;
     }
 
@@ -866,8 +866,8 @@ export class Event_newComponent {
     accordd_remoAthlete(indx) {
         let findObj = this.eventData.athletes[indx];
 
-        console.log('find obb remove athlet', findObj);
-        console.log('event data athlets', this.eventData.athletes);
+        //console.log('find obb remove athlet', findObj);
+        //console.log('event data athlets', this.eventData.athletes);
         this.tempRemoveAthl.push(findObj._id);
 
         this.eventData.athletes.splice(indx, 1);
@@ -895,13 +895,13 @@ export class Event_newComponent {
         }, 10)
     }
     eventCancel() {
-        // console.log("Go Back Function");
+        // //console.log("Go Back Function");
         // this.router.navigate(['/Calendar'])
         localStorage.removeItem("TeamToAdd");
         this.location.back();
     }
     eventBack(res) {
-        console.log(res);
+        //console.log(res);
         if (this.param) {
             if (this.publish) {
                 let pubObj = {
@@ -1028,7 +1028,7 @@ export class Event_newComponent {
         this.errorMap = new MapService()
 
         var targetElement: any
-        console.log(this.eventData);
+        //console.log(this.eventData);
 
         if (!this.eventData.title || this.eventData.title == "") {
             this.errorMap.put("titleError", "Please enter the event title.")
@@ -1097,7 +1097,7 @@ export class Event_newComponent {
                 targetElement = this.eventDates.nativeElement
             }
         }
-        //  console.log(this.selectedAthleteData.length , this.eventData.capacity,this.selectedAthleteData.length > this.eventData.capacity);
+        //  //console.log(this.selectedAthleteData.length , this.eventData.capacity,this.selectedAthleteData.length > this.eventData.capacity);
         // if(this.selectedAthleteData.length > this.eventData.capacity){
 
 
@@ -1222,7 +1222,7 @@ export class Event_newComponent {
 
                         },
                         error => {
-                            console.log(error);
+                            //console.log(error);
                             resolve([])
                         }
 
@@ -1233,7 +1233,7 @@ export class Event_newComponent {
                 }
             }
             catch (e) {
-                console.log(e);
+                //console.log(e);
                 resolve([])
             }
         });
@@ -1354,7 +1354,7 @@ export class Event_newComponent {
                 "season": this.eventData.season
 
             };
-            console.log(this.selectedTypeIsSocial);
+            //console.log(this.selectedTypeIsSocial);
 
             if (this.selectedTypeIsSocial) {
                 reqObj['locationsToAddUsers'] = this.locationIds
@@ -1362,7 +1362,7 @@ export class Event_newComponent {
                 delete reqObj.athletsIds;
                 delete reqObj.staffIds
             }
-            console.log("reqobj('-')", reqObj);
+            //console.log("reqobj('-')", reqObj);
 
             if (this.selectedCapacityis) {
                 delete reqObj.basicInfo.classCapacity;
@@ -1373,13 +1373,13 @@ export class Event_newComponent {
             if (this.eventData.toWear == "" && !this.publish) {
                 delete reqObj.whatToWear
             }
-            console.log('reqObj', reqObj);
+            //console.log('reqObj', reqObj);
             this.formatDates(this.eventData.dateInfo.dates, (err, res) => {
                 if (!err) {
                     reqObj['dates'] = res;
                 }
             })
-            console.log('reqObj', reqObj);
+            //console.log('reqObj', reqObj);
 
             if (this.selectedTypeis) {
                 if (reqObj.venue.lat == "") {
@@ -1424,7 +1424,7 @@ export class Event_newComponent {
             if (this.param) {
                 let oldFloorIds = _.pluck(this.APIEventData.floors, '_id');
                 let updateFloor;
-                console.log(this.APIEventData.floors, this.floorIds, _.difference(oldFloorIds, this.floorIds));
+                //console.log(this.APIEventData.floors, this.floorIds, _.difference(oldFloorIds, this.floorIds));
 
                 if (_.difference(oldFloorIds, this.floorIds).length > 0 || _.difference(this.floorIds, oldFloorIds).length > 0) {
                     updateFloor = {
@@ -1485,7 +1485,7 @@ export class Event_newComponent {
                 this.SettingService.getAtheletList(requestObject).subscribe(
                     data => {
                         resolve(data.result.data);
-                        console.log(isAthlete ? "Athletes Fetched" : "Staffs Fetched");
+                        //console.log(isAthlete ? "Athletes Fetched" : "Staffs Fetched");
                     }, error => {
                         reject(JSON.parse(error._body));
                         this.ErrorshowService.showRespMesg(JSON.parse(error._body));
@@ -1493,7 +1493,7 @@ export class Event_newComponent {
                 )
             }
             catch (e) {
-                console.log(isAthlete ? "Error fetching athletes " : "Error fetching staffs" + e);
+                //console.log(isAthlete ? "Error fetching athletes " : "Error fetching staffs" + e);
             }
         });
     }
@@ -1504,7 +1504,7 @@ export class Event_newComponent {
                 this.CalenderService.saveFileUser(file).subscribe(
                     data => {
                         resolve(data.fileKey);
-                        console.log("File uploaded");
+                        //console.log("File uploaded");
                     }, err => {
                         reject(JSON.parse(err._body));
                         this.editLoader = false;
@@ -1513,7 +1513,7 @@ export class Event_newComponent {
                 )
             }
             catch (e) {
-                console.log("File upload error " + e);
+                //console.log("File upload error " + e);
             }
         });
 
@@ -1525,7 +1525,7 @@ export class Event_newComponent {
                 this.CalenderService.updateTeam(teamObj).subscribe(
                     () => {
                         resolve();
-                        console.log("Teams updated");
+                        //console.log("Teams updated");
                     }, error => {
                         resolve(JSON.parse(error._body));
                         this.editLoader = false;
@@ -1534,7 +1534,7 @@ export class Event_newComponent {
                 )
             }
             catch (e) {
-                console.log("Team update error " + e);
+                //console.log("Team update error " + e);
             }
         });
     }
@@ -1545,7 +1545,7 @@ export class Event_newComponent {
                 this.CalenderService.updateCoach(coachObj).subscribe(
                     () => {
                         resolve();
-                        console.log("Coaches updated");
+                        //console.log("Coaches updated");
                     }, error => {
                         resolve(JSON.parse(error._body));
                         this.editLoader = false;
@@ -1554,7 +1554,7 @@ export class Event_newComponent {
                 )
             }
             catch (e) {
-                console.log("Coach update error " + e);
+                //console.log("Coach update error " + e);
             }
         });
     }
@@ -1565,7 +1565,7 @@ export class Event_newComponent {
                 this.CalenderService.updateAthlet(athletObj).subscribe(
                     () => {
                         resolve();
-                        console.log("Athletes Updated");
+                        //console.log("Athletes Updated");
                     }, error => {
                         resolve(JSON.parse(error._body));
                         this.editLoader = false;
@@ -1574,7 +1574,7 @@ export class Event_newComponent {
                 )
             }
             catch (e) {
-                console.log("Athlete update error " + e);
+                //console.log("Athlete update error " + e);
             }
         });
     }
@@ -1586,7 +1586,7 @@ export class Event_newComponent {
                     data => {
                         data.result = "Successfully Updated the Event. Please allow a few seconds for your request to be completed."
                         resolve(data);
-                        console.log("Event Basic Details Updated");
+                        //console.log("Event Basic Details Updated");
                     }, error => {
                         reject(JSON.parse(error._body));
                         this.editLoader = false;
@@ -1595,7 +1595,7 @@ export class Event_newComponent {
                 )
             }
             catch (e) {
-                console.log("Athlete update error " + e);
+                //console.log("Athlete update error " + e);
             }
         });
     }
@@ -1614,7 +1614,7 @@ export class Event_newComponent {
                 )
             }
             catch (e) {
-                console.log("Athlete update error " + e);
+                //console.log("Athlete update error " + e);
             }
         });
     }
@@ -1633,7 +1633,7 @@ export class Event_newComponent {
                 )
             }
             catch (e) {
-                console.log("Athlete update error " + e);
+                //console.log("Athlete update error " + e);
             }
         });
     }
@@ -1748,7 +1748,7 @@ export class Event_newComponent {
             }
             formattedDates.push(dateObj);
             if (dates.length - 1 == i) {
-                console.log('formatteddates', formattedDates);
+                //console.log('formatteddates', formattedDates);
                 cb(null, formattedDates);
             }
         })
@@ -1801,7 +1801,7 @@ export class Event_newComponent {
     onTypeValue(value, type?: any): void {
         if (type == 'type') {
             let findObj = _.findWhere(this.subTypes, { id: value });
-            console.log('object', findObj);
+            //console.log('object', findObj);
             if (findObj['name'] == 'Class') {
                 this.selectedTypeIsClass = true
                 if (!this.param) {
@@ -1855,18 +1855,18 @@ export class Event_newComponent {
                 this.selectedCapacityis = false;
             }
         }
-        console.log(value);
+        //console.log(value);
         this.eventData.subType = ''
         this.subTypesValue = [];
         var values = value.toLowerCase();
-        console.log('subtype values', this.subTypes[values]);
+        //console.log('subtype values', this.subTypes[values]);
         let object = _.findWhere(this.subTypes, { id: value });
         this.subTypesValue = object['subCategories'];
     }
     onSelectSeason(seasonId): void {
         let selectedSeason = this.seasonData.find(data => data._id == seasonId);
-        // console.log("selectedSeason>>>>>>>>",selectedSeason)
-        console.log("selectedSeason.startDate", selectedSeason.startDate)
+        // //console.log("selectedSeason>>>>>>>>",selectedSeason)
+        //console.log("selectedSeason.startDate", selectedSeason.startDate)
 
         let seasonStartDate = new Date(selectedSeason.startDate)
         seasonStartDate.setDate(seasonStartDate.getDate() - 1)
@@ -1892,17 +1892,17 @@ export class Event_newComponent {
 
 
         this.validateEventDatesWithSeason(true)
-        console.log(this.fromDateOptions)
+        //console.log(this.fromDateOptions)
 
 
 
 
         if (!_.isEmpty(selectedSeason) && selectedSeason.startDate != "") {
-            console.log("in to if")
+            //console.log("in to if")
             this.isParticipantDisplayed = true
         }
         else {
-            console.log("in to else")
+            //console.log("in to else")
             this.isParticipantDisplayed = false
         }
 
@@ -1913,35 +1913,35 @@ export class Event_newComponent {
     selectDateFrom(event, i) {
 
         setTimeout(() => {
-            // console.log("From Date", this.eventData.dateInfo.dates[i])
-            // console.log("From Date", this.eventData.dateInfo.dates[i].fromModel.jsdate)
+            // //console.log("From Date", this.eventData.dateInfo.dates[i])
+            // //console.log("From Date", this.eventData.dateInfo.dates[i].fromModel.jsdate)
             this.eventData.dateInfo.dates[i].from = this.eventData.dateInfo.dates[i].fromModel.jsdate
 
             if (moment(this.eventData.dateInfo.dates[i].to).isBefore(moment(this.eventData.dateInfo.dates[i].from))) {
                 this.eventData.dateInfo.dates[i].toModel = { jsdate: this.eventData.dateInfo.dates[i].fromModel.jsdate }
                 this.eventData.dateInfo.dates[i].to = this.eventData.dateInfo.dates[i].from
             }
-            // console.log("From Date", this.eventData.dateInfo.dates[i].from)
+            // //console.log("From Date", this.eventData.dateInfo.dates[i].from)
         }, 500);
 
     }
     selectDateTo(event, i) {
 
         setTimeout(() => {
-            // console.log("To Date", this.eventData.dateInfo.dates[i])
-            // console.log("To Date", this.eventData.dateInfo.dates[i].toModel.jsdate)
+            // //console.log("To Date", this.eventData.dateInfo.dates[i])
+            // //console.log("To Date", this.eventData.dateInfo.dates[i].toModel.jsdate)
             this.eventData.dateInfo.dates[i].to = this.eventData.dateInfo.dates[i].toModel.jsdate;
 
             if (moment(this.eventData.dateInfo.dates[i].from).isAfter(moment(this.eventData.dateInfo.dates[i].to))) {
                 this.eventData.dateInfo.dates[i].fromModel = { jsdate: this.eventData.dateInfo.dates[i].toModel.jsdate }
                 this.eventData.dateInfo.dates[i].from = this.eventData.dateInfo.dates[i].to
             }
-            // console.log("To Date", this.eventData.dateInfo.dates[i].to)
+            // //console.log("To Date", this.eventData.dateInfo.dates[i].to)
         }, 500);
     }
 
     coverImg1(img): void {
-        // console.log(img)
+        // //console.log(img)
         if (img == "img") {
             this.coverImgTypes = ['jpg', 'jpeg', 'png', 'tif', 'tiff', 'gif', 'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2'];
         } else {
@@ -1951,15 +1951,15 @@ export class Event_newComponent {
     }
     getPdfDoc(pdfid) {
         let doc = this.rootUrl + 'file/' + pdfid + '?authorization=' + localStorage.getItem('authorization');
-        console.log('doc name', doc);
+        //console.log('doc name', doc);
         let fileName = doc.substring(doc.lastIndexOf('/') + 1);
-        console.log('doccccccccc', fileName);
+        //console.log('doccccccccc', fileName);
 
     }
 
     //cancel event
     deleteEvent() {
-        console.log('this.eventData', this.eventData);
+        //console.log('this.eventData', this.eventData);
 
         if (this.eventData && this.eventData.eventId) {
             this.editLoader = true;
@@ -1977,7 +1977,7 @@ export class Event_newComponent {
 
     async cancelEvent(res) {
         this.editLoader = true
-        console.log(res)
+        //console.log(res)
         var promises = []
         var cancelRequest = {
             id: this.param,
@@ -1991,7 +1991,7 @@ export class Event_newComponent {
             this.deleteEvent()
         }
         else {
-            console.log("res.selectedActiveDates=====>", res.selectedActiveDates, res.selectedActiveDates.length)
+            //console.log("res.selectedActiveDates=====>", res.selectedActiveDates, res.selectedActiveDates.length)
             if (res.selectedActiveDates.length && res.selectedActiveDates.length != 0) {
                 promises.push(this.updateCancelEvent(res, cancelRequest));
             }
@@ -2021,14 +2021,14 @@ export class Event_newComponent {
                     )
                 }
                 catch (e) {
-                    console.log("Athlete update error " + e);
+                    //console.log("Athlete update error " + e);
                 }
             })
 
         });
     }
     updateCancelEvent(res, cancelRequest) {
-        console.log("=---=---=>", cancelRequest);
+        //console.log("=---=---=>", cancelRequest);
 
         res.selectedActiveDates.forEach(activeDate => {
             cancelRequest.cancellingDate = moment(activeDate).format("YYYY-MM-DD")
@@ -2044,7 +2044,7 @@ export class Event_newComponent {
                     )
                 }
                 catch (e) {
-                    console.log("Athlete update error " + e);
+                    //console.log("Athlete update error " + e);
                 }
             })
 
@@ -2160,7 +2160,7 @@ export class Event_newComponent {
                     if (localStorage.getItem("TeamToAdd")) {
                         this.teamSeason = true;
                         let teamData = JSON.parse(localStorage.getItem('TeamToAdd'))
-                        console.log("***teamData***", teamData.season);
+                        //console.log("***teamData***", teamData.season);
                         this.eventData.season = teamData.season;
                         this.onSelectSeason(teamData.season);
                     }
@@ -2191,7 +2191,7 @@ export class Event_newComponent {
     //check past date
     checkPastDate() {
         if (moment(this.eventDate).isBefore(moment().startOf("day"))) {
-            console.log(moment(this.eventDate.isBefore(moment().startOf("day"))))
+            //console.log(moment(this.eventDate.isBefore(moment().startOf("day"))))
             return true;
         }
     }

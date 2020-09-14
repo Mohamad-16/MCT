@@ -199,24 +199,24 @@ export class SettingComponent {
 
 
     onEditorBlured(quill) {
-        console.log('editor blur!', quill);
+        //console.log('editor blur!', quill);
     }
 
     onEditorFocused(quill) {
-        console.log('editor focus!', quill);
+        //console.log('editor focus!', quill);
     }
 
     onEditorCreated(quill) {
         this.editor = quill;
-        console.log('quill is ready! this is current quill instance object', quill);
+        //console.log('quill is ready! this is current quill instance object', quill);
     }
 
     onContentChanged({ quill, html, text }) {
-        console.log('quill content is changed!', quill, html, text);
+        //console.log('quill content is changed!', quill, html, text);
     }
 
     ngOnInit() {
-        console.log("seasonValid == >", this.seasonValid.startDate);
+        //console.log("seasonValid == >", this.seasonValid.startDate);
 
         $('.mat-list-item').removeClass('open');  // remoce active class
         $('.Settings_state').addClass('open'); // add Active class
@@ -735,7 +735,7 @@ export class SettingComponent {
 
     getInitialData(cb) {
         this.showLoader = true;
-        console.log('ineex', this.selectedTabIndx, this.metaJsonfile[this.selectedTabIndx]);
+        //console.log('ineex', this.selectedTabIndx, this.metaJsonfile[this.selectedTabIndx]);
         if (this.selectedTabIndx != 0 && this.selectedTabIndx != 5 && this.selectedTabIndx != 2 && this.selectedTabIndx != 3 && this.selectedTabIndx != 1 && this.selectedTabIndx != 4 && this.selectedTabIndx != 8) {
             const req = new XMLHttpRequest();
             req.open('GET', this.metaJsonfile[this.selectedTabIndx]);
@@ -779,7 +779,7 @@ export class SettingComponent {
                 err => { this.errFunc(err); }
             )
         } else if (this.selectedTabIndx == 3) {
-            console.log('this.filterQuery', this.filterQuery);
+            //console.log('this.filterQuery', this.filterQuery);
             this.SettingService[this.metaJsonfile[this.selectedTabIndx]](this.filterQuery).subscribe(
                 data => {
                     if (data.result.pageInfo && data.result.pageInfo[0]) {
@@ -812,7 +812,7 @@ export class SettingComponent {
                 err => { this.errFunc(err); }
             )
         } else if (this.selectedTabIndx == 8) {
-            console.log('this.filterQuery', this.filterQuery);
+            //console.log('this.filterQuery', this.filterQuery);
             this.SettingService[this.metaJsonfile[this.selectedTabIndx]](this.filterQuery).subscribe(
                 data => {
                     if (data.result.pageInfo && data.result.pageInfo[0]) {
@@ -828,7 +828,7 @@ export class SettingComponent {
                 },
 
                 err => {
-                    console.log('err', err);
+                    //console.log('err', err);
                     this.errFunc(err);
                 }
             )
@@ -841,7 +841,7 @@ export class SettingComponent {
                         this.rowsNumber = data.result.length;
                     }
                     let resultObj = [];
-                    console.log('color clist', this.colorList);
+                    //console.log('color clist', this.colorList);
                     data.result.forEach(element => {
                         this.colorList = [
                             {
@@ -932,7 +932,7 @@ export class SettingComponent {
         } else if (this.selectedTabIndx == 2) {
             this.SettingService[this.metaJsonfile[this.selectedTabIndx]]().subscribe(
                 data => {
-                    console.log('data response clubinfo', data);
+                    //console.log('data response clubinfo', data);
 
 
                     // if (data.result.length > 10) {
@@ -941,7 +941,7 @@ export class SettingComponent {
                     //     this.rowsNumber = data.result.length;
                     // }
                     // let resultObj=[];
-                    // console.log('color clist',this.colorList);
+                    // //console.log('color clist',this.colorList);
                     // data.result.forEach(element => {
                     //     element['color'] = this.colorList;
                     // });
@@ -966,13 +966,13 @@ export class SettingComponent {
      Fired function : getInitialData
      */
     onChangeTab() {
-        console.log('this.selectedTabIndx', this.actualIndex, this.selectedTabIndx);
+        //console.log('this.selectedTabIndx', this.actualIndex, this.selectedTabIndx);
         if (this.actualIndex == 0) {
             this.selectedTabIndx = 8;
         } else {
             this.selectedTabIndx = this.actualIndex - 1;
         }
-        console.log('this.selectedTabIndx', this.actualIndex, this.selectedTabIndx);
+        //console.log('this.selectedTabIndx', this.actualIndex, this.selectedTabIndx);
 
         this.errorMap = new MapService();
         this.showLoader = true;
@@ -985,7 +985,7 @@ export class SettingComponent {
         if (this.curIndex != this.selectedTabIndx) {
             this.currentPage = 0;
             this.offsetValue = 1;
-            console.log('this.offsetValue', this.offsetValue, this.offset);
+            //console.log('this.offsetValue', this.offsetValue, this.offset);
             this.filterQuery.pagination.page = 0;
             this.filterQuery.pagination.index = 0;
             this.logAmplitudeEvent(false)
@@ -993,10 +993,10 @@ export class SettingComponent {
         if (this.selectedTabIndx != 2) {
             this.showLoader = true;
             this.columnList = this.globalColumnList[this.selectedTabIndx]['list'];
-            console.log(this.columnList);
+            //console.log(this.columnList);
             this.getInitialData((data) => {
                 if (this.selectedTabIndx != 3 && this.selectedTabIndx != 4 && this.selectedTabIndx != 5) {
-                    console.log('data', data)
+                    //console.log('data', data)
                     let i = 1;
                     this.rows = [];
                     this.temp = [];
@@ -1009,7 +1009,7 @@ export class SettingComponent {
                     //this.totalCount = this.rows.length;
                     this.onActivate({ page: this.filterQuery.pagination.page + 1 })
                 } else {
-                    console.log('data', data, this.filterQuery.pagination)
+                    //console.log('data', data, this.filterQuery.pagination)
                     let i = this.filterQuery.pagination.index + 1;
                     this.rows = [];
                     this.temp = [];
@@ -1022,7 +1022,7 @@ export class SettingComponent {
 
                     this.onActivate({ page: this.filterQuery.pagination.page + 1 })
                 }
-                // console.log('this.rowsthis.rowsthis.rowsthis.rows', this.rows, this.showLoader);
+                // //console.log('this.rowsthis.rowsthis.rowsthis.rows', this.rows, this.showLoader);
                 // alert(this.showLoader);
                 this.showLoader = false;
             });
@@ -1030,7 +1030,7 @@ export class SettingComponent {
         else {
             this.SettingService[this.metaJsonfile[this.selectedTabIndx]]().subscribe(
                 data => {
-                    console.log('data response', data);
+                    //console.log('data response', data);
                     this.tempClubInfoObj = JSON.parse(JSON.stringify(data.result));
                     this.clubInfo.clubName = data.result.clubName;
                     this.clubInfo.abn = data.result.ABN;
@@ -1048,7 +1048,7 @@ export class SettingComponent {
                     //     this.rowsNumber = data.result.length;
                     // }
                     // let resultObj=[];
-                    // console.log('color clist',this.colorList);
+                    // //console.log('color clist',this.colorList);
                     // data.result.forEach(element => {
                     //     element['color'] = this.colorList;
                     // });
@@ -1059,18 +1059,18 @@ export class SettingComponent {
 
                 },
                 err => {
-                    console.log('test');
+                    //console.log('test');
 
                     this.errFunc(err);
                 }
             )
-            console.log();
+            //console.log();
 
             this.showLoader = false;
         }
 
 
-        // console.log('this.rows', this.rows);
+        // //console.log('this.rows', this.rows);
         /*
             In setTimeout function 1.datePicker and 3 class(quill-editor)(properties-backgroundColor,
             border-radius
@@ -1130,8 +1130,8 @@ export class SettingComponent {
 
     deleteAction(event, res) {
         var url = '';
-        console.log('event, res', event, res);
-        console.log('this.selectedTabIndx', this.selectedTabIndx);
+        //console.log('event, res', event, res);
+        //console.log('this.selectedTabIndx', this.selectedTabIndx);
 
         if (this.selectedTabIndx == 0) {
             this.logAmplitudeEvent('ADMIN_SETTINGS_LOCATIONS_DELETE')
@@ -1194,10 +1194,10 @@ export class SettingComponent {
         }
     }
     deleteSubCategory(event, res, row, value, indx) {
-        // console.log(event);
-        // console.log(res);
-        console.log(row);
-        console.log(value);
+        // //console.log(event);
+        // //console.log(res);
+        //console.log(row);
+        //console.log(value);
         let reqObj = {
             "catId": row.id,
             "name": row.name,
@@ -1225,7 +1225,7 @@ export class SettingComponent {
             },
             err => {
                 let showerror = JSON.parse(err._body);
-                // console.log('error recieved',showerror);
+                // //console.log('error recieved',showerror);
                 this.ErrorshowService.showRespMesg(showerror);
             }
         )
@@ -1236,7 +1236,7 @@ export class SettingComponent {
     }
 
     delete_musicDoc(res) {
-        console.log('ressss', res);
+        //console.log('ressss', res);
 
         this.rowList_musicDoc.splice(res, 1);
         this.selected = [];
@@ -1248,13 +1248,13 @@ export class SettingComponent {
         Button - DELETE ALL ([arrIndex]="0+0")
      */
     deleteAll(res) {
-        // //console.log("DeleteAll");
+        // ////console.log("DeleteAll");
         // var deleteAllAfterRows = JSON.parse(JSON.stringify(this.rows));
-        // //console.log(this.selected.length);
+        // ////console.log(this.selected.length);
         // for (var i = (this.selected.length - 1); i >= 0; i--) {
         //     for (var j = (deleteAllAfterRows.length - 1); j >= 0; j--) {
         //         if (this.selected[i].id == deleteAllAfterRows[j].id && this.selected[i].title == deleteAllAfterRows[j].title && this.selected[i].setindex == deleteAllAfterRows[j].setindex) {
-        //             console.log(deleteAllAfterRows[j]);
+        //             //console.log(deleteAllAfterRows[j]);
         //             let deleteRecord = deleteAllAfterRows.splice(j, 1);
         //             if (this.selectedTabIndx == 0) {
         //                 this.locationService.locationDelete(deleteRecord);
@@ -1315,7 +1315,7 @@ export class SettingComponent {
             },
             err => {
                 let showerror = JSON.parse(err._body);
-                // console.log('error recieved',showerror);
+                // //console.log('error recieved',showerror);
                 this.ErrorshowService.showRespMesg(showerror);
             }
         )
@@ -1329,7 +1329,7 @@ export class SettingComponent {
         }
     }
     search() {
-        console.log()
+        //console.log()
     }
     setDynamicClass(prm) {
         return prm;
@@ -1342,13 +1342,13 @@ export class SettingComponent {
 
      */
     fileUpload1(res) {
-        console.log('res', res.target.files[0].size);
-        console.log('res', res.target.files[0].size <= 2e+7);
+        //console.log('res', res.target.files[0].size);
+        //console.log('res', res.target.files[0].size <= 2e+7);
         this.errorMap = new MapService();
         var obj;
         if (this.selectedTabIndx == 2) {
             if (res.target.files[0].size <= 2e+7) {
-                console.log('check file size', res.target.files[0].size)
+                //console.log('check file size', res.target.files[0].size)
                 obj = {
                     fileName: res.target.files[0].name,
                     fileEvent: res.target.files[0],
@@ -1394,16 +1394,16 @@ export class SettingComponent {
         //this.contractFiles.push(res.target.files[0].name);
     }
     checkSharedStatus(event, i) {
-        console.log('event', event);
+        //console.log('event', event);
 
     }
     updateFilter(event) {
-        console.log('event triggered', event.target.value.toLowerCase());
+        //console.log('event triggered', event.target.value.toLowerCase());
         const val = event.target.value.toLowerCase();
 
         // filter our data
         const temp = this.temp.filter(function (d) {
-            console.log('tempvalue', d);
+            //console.log('tempvalue', d);
             if (d.name) {
                 return d.name.toLowerCase().indexOf(val) !== -1 || !val;
             } else if (d.fileName) {
@@ -1423,11 +1423,11 @@ export class SettingComponent {
     }
 
     fileUpload_clubLogo(event: any, res) {
-        console.log('res', res);
+        //console.log('res', res);
         var reader = new FileReader();
         this.clubUploadImg = true;
         reader.onload = (e: FileReaderEvent) => {
-            console.log(e.target)
+            //console.log(e.target)
             this.clubLogo = e.target.result;
         };
         reader.readAsDataURL(event.target.files[0]);
@@ -1435,11 +1435,11 @@ export class SettingComponent {
     }
 
     toShowRightContainer(obj, index?: any) {
-        console.log(obj, index);
+        //console.log(obj, index);
         // this.tempObj = obj;
 
 
-        console.log(this.tempLoactionObj);
+        //console.log(this.tempLoactionObj);
         this.sharedDataService.set(0);
         this.openRightContainer = true;
         this.visibility = 'visible';
@@ -1451,7 +1451,7 @@ export class SettingComponent {
         }
         this.cIndex = index ? index - 1 : '';
         this.errorMap = new MapService();
-        console.log(this.cIndex);
+        //console.log(this.cIndex);
         if (this.selectedTabIndx == 0) {
             if (obj == 'new') {
                 this.location_datas = {
@@ -1518,7 +1518,7 @@ export class SettingComponent {
             }
             else {
                 this.tempMusicObj = JSON.parse(JSON.stringify(obj))
-                console.log("---->", obj)
+                //console.log("---->", obj)
                 this.music_datas = {
                     fileNameWOExtenstion: obj.fileName.split('.').slice(0, -1).join('.'),
                     ex: obj.fileName.split('.').pop(),
@@ -1532,7 +1532,7 @@ export class SettingComponent {
                 this.music_datas.fileName = this.music_datas.fileNameWOExtenstion + "." + obj.fileName.split('.').pop()
 
             }
-            console.log("this.music_datas['fileName']", this.music_datas['fileName']);
+            //console.log("this.music_datas['fileName']", this.music_datas['fileName']);
 
         }
         //for season dates
@@ -1574,7 +1574,7 @@ export class SettingComponent {
                     //isActive: obj.isActive
                 }
             }
-            // console.log('this.seasonData', this.seasonData);
+            // //console.log('this.seasonData', this.seasonData);
 
         }
         else if (this.selectedTabIndx == 4) {
@@ -1674,7 +1674,7 @@ export class SettingComponent {
 
         }
         this.appendDatePickerIcon();
-        //console.log(this.music_datas , this.document_datas, this.location_datas);
+        ////console.log(this.music_datas , this.document_datas, this.location_datas);
     }
     /*
         Create new
@@ -1696,7 +1696,7 @@ export class SettingComponent {
     updateClubInfoNotify() {
 
 
-        // console.log("------", this.tempClubInfoObj, this.clubInfo);
+        // //console.log("------", this.tempClubInfoObj, this.clubInfo);
 
         if ((this.tempClubInfoObj) &&
             ((!_.isEqual(this.tempClubInfoObj.ABN, this.clubInfo.abn)) ||
@@ -1745,11 +1745,11 @@ export class SettingComponent {
     }
 
     updateSeasonNotify() {
-        // console.log("updateSeasonNotify", this.tempSeasonobj, this.seasonData)
+        // //console.log("updateSeasonNotify", this.tempSeasonobj, this.seasonData)
         var sd = moment(this.tempSeasonobj.startDate);
         var ed = moment(this.tempSeasonobj.endDate);
         var rd = moment(this.tempSeasonobj.regStartDate);
-        // console.log(sd.isSame(moment(this.seasonData.startDate)),
+        // //console.log(sd.isSame(moment(this.seasonData.startDate)),
         //     ed.isSame(moment(this.seasonData.endDate)),
         //     rd.isSame(moment(this.seasonData.regStartDate)));
 
@@ -1766,43 +1766,43 @@ export class SettingComponent {
     }
     savefun() {
 
-        console.log('savefunc In');
+        //console.log('savefunc In');
         if (this.selectedTabIndx == 0) {
-            console.log('selected location', this.location_datas);
+            //console.log('selected location', this.location_datas);
             if (this.validations(0)) {
                 this.saveLoaction();
             }
         }
         else if (this.selectedTabIndx == 1) {
-            console.log('selection calender');
+            //console.log('selection calender');
             if (this.validations(5)) {
                 this.saveCategory();
             }
         }
         else if (this.selectedTabIndx == 3) {
-            console.log('selection document');
+            //console.log('selection document');
             if (this.validations(1)) {
-                console.log('savefunc succ valdidation');
+                //console.log('savefunc succ valdidation');
                 this.saveDocument();
 
             }
         }
         else if (this.selectedTabIndx == 4) {
-            //console.log('savefunc sent validation' + this.selectedTabIndx);
-            console.log('selection link');
+            ////console.log('savefunc sent validation' + this.selectedTabIndx);
+            //console.log('selection link');
             if (this.validations(5)) {
-                console.log('savefunc success validation');
+                //console.log('savefunc success validation');
                 this.saveLink();
             }
         }
         else if (this.selectedTabIndx == 5) {
             if (this.validations(2)) {
-                console.log('savefunc success validation');
+                //console.log('savefunc success validation');
                 this.saveMusic();
             }
         } else if (this.selectedTabIndx == 8) {
             if (this.validations(8)) {
-                console.log('savefunc success validation');
+                //console.log('savefunc success validation');
                 this.saveSeasonDates();
             }
 
@@ -1812,7 +1812,7 @@ export class SettingComponent {
      location dropdown it set the data
      */
     onChaneFloor(floor): void {
-        console.log(floor);
+        //console.log(floor);
         this.location_datas.floors = floor;
     }
 
@@ -1841,7 +1841,7 @@ export class SettingComponent {
     }
     async saveLoaction() {
 
-        console.log("****this.location_datas.floors****", this.location_datas);
+        //console.log("****this.location_datas.floors****", this.location_datas);
         let locationObj = Object.assign({}, this.location_datas);
         if (typeof this.cIndex == 'string') {
             this.uploadingDoc = true;
@@ -1904,7 +1904,7 @@ export class SettingComponent {
         }
     }
     checklength(event, obj) {
-        console.log('event, obj', event, obj);
+        //console.log('event, obj', event, obj);
 
         const val = event.target.value.toLowerCase();
         if (val.length < 3) {
@@ -1924,7 +1924,7 @@ export class SettingComponent {
 
         if (typeof this.cIndex == 'string') {
             var reqDoc = [];
-            console.log('save doc', this.rowList_musicDoc);
+            //console.log('save doc', this.rowList_musicDoc);
 
             var i = 1
             for (var document of this.rowList_musicDoc) {
@@ -1963,7 +1963,7 @@ export class SettingComponent {
             )
         }
         else {
-            console.log('else');
+            //console.log('else');
             this.rows[this.cIndex] = this.document_datas;
             this.logAmplitudeEvent('ADMIN_SETTINGS_DOCUMENT_UPDATE')
             this.SettingService.updateDocument(this.document_datas).subscribe(
@@ -1988,7 +1988,7 @@ export class SettingComponent {
         this.music_datas['fileName'] = `${this.music_datas.fileNameWOExtenstion}.${this.music_datas.ex}`;
 
         if (typeof this.cIndex == 'string') {
-            console.log('thisrowlistdocmusic', this.rowList_musicDoc);
+            //console.log('thisrowlistdocmusic', this.rowList_musicDoc);
             var i = 1
             for (var music of this.rowList_musicDoc) {
                 let progressSubsription = this.SettingService.subscribeForProgress().subscribe((progress) => {
@@ -2001,7 +2001,7 @@ export class SettingComponent {
                 progressSubsription.unsubscribe()
                 i++;
             }
-            console.log('else', this.music_datas);
+            //console.log('else', this.music_datas);
             let req = {
                 entries: this.rowList_musicDoc
             }
@@ -2024,7 +2024,7 @@ export class SettingComponent {
 
         }
         else {
-            console.log('else', this.music_datas);
+            //console.log('else', this.music_datas);
             this.rows[this.cIndex] = this.music_datas;
 
             this.logAmplitudeEvent('ADMIN_SETTINGS_MUSIC_UPDATE')
@@ -2112,9 +2112,9 @@ export class SettingComponent {
             try {
                 this.SettingService.saveFile(file).subscribe(
                     data => {
-                        console.log("")
+                        //console.log("")
                         resolve(data.fileKey);
-                        console.log("File uploaded");
+                        //console.log("File uploaded");
                     }, err => {
                         reject(JSON.parse(err._body));
                         this.ErrorshowService.Showerror(JSON.parse(err._body));
@@ -2122,7 +2122,7 @@ export class SettingComponent {
                 )
             }
             catch (e) {
-                console.log("File upload error " + e);
+                //console.log("File upload error " + e);
             }
         });
 
@@ -2141,7 +2141,7 @@ export class SettingComponent {
                 name: this.category_datas.name,
                 subCategories: subClasses
             }
-            console.log('reqob', reqObj);
+            //console.log('reqob', reqObj);
             this.logAmplitudeEvent('ADMIN_SETTINGS_CATEGORY_CREATE')
             this.SettingService.calenderCreationSetting(reqObj).subscribe(
                 data => {
@@ -2262,7 +2262,7 @@ export class SettingComponent {
         In This function agian called updateMainTable() because refresh the in table
      */
     saveLink() {
-        console.log('this.cIndex', this.cIndex, typeof this.cIndex);
+        //console.log('this.cIndex', this.cIndex, typeof this.cIndex);
         if (typeof this.cIndex == 'string') {
             this.uploadingDoc = true;
             this.link_datas.isShared = true;
@@ -2274,16 +2274,16 @@ export class SettingComponent {
                 this.uploadingDoc = false;
                 this.onChangeTab();
             }, err => {
-                console.log('errrrrrrrrrrrrr', err);
+                //console.log('errrrrrrrrrrrrr', err);
                 this.uploadingDoc = false;
                 let showerror = JSON.parse(err._body);
-                // console.log('error recieved',showerror);
+                // //console.log('error recieved',showerror);
                 this.ErrorshowService.showRespMesg(showerror);
             })
             this.updateMainTable();
         }
         else {
-            console.log('else');
+            //console.log('else');
             this.rows[this.cIndex] = this.link_datas;
             this.link_datas.isShared = true;
             this.link_datas.linkAddress = this.link_datas.yourLink ? this.link_datas.yourLink : '';
@@ -2332,7 +2332,7 @@ export class SettingComponent {
      Click the cancel button then this function is fired
      */
     cancelfun() {
-        // console.log("Cancel");
+        // //console.log("Cancel");
         this.openRightContainer = false;
         this.endDateOptions = {
             // other options...
@@ -2352,7 +2352,7 @@ export class SettingComponent {
 
     validations(vCode) {
         this.errorMap = new MapService();
-        console.log('this.isNewDoc', this.isNewDoc);
+        //console.log('this.isNewDoc', this.isNewDoc);
         var regexp_empty = new RegExp(REGEX.replaceEmpty);
         let phoneNumberRegex = new RegExp(REGEX.australianPhoneNumber);
         if (this.selectedTabIndx == 0) {
@@ -2389,7 +2389,7 @@ export class SettingComponent {
         else if (this.selectedTabIndx == 3) {
             if (this.isNewDoc) {
                 if (this.rowList_musicDoc.length == 0) {
-                    console.log('errrr found...')
+                    //console.log('errrr found...')
                     this.errorMap.put("emptyArr", MESSAGES.msg["ERR10"]);
                 }
             }
@@ -2406,7 +2406,7 @@ export class SettingComponent {
         }
         else if (this.selectedTabIndx == 5) {
             if (this.isNewDoc) {
-                console.log('errrr...')
+                //console.log('errrr...')
                 if (this.rowList_musicDoc.length == 0) {
                     this.errorMap.put("emptyArr", MESSAGES.msg["ERR10"]);
                 }
@@ -2415,7 +2415,7 @@ export class SettingComponent {
                 }
             }
             else {
-                console.log(this.music_datas.fileName);
+                //console.log(this.music_datas.fileName);
 
                 if (this.music_datas.fileName && _.isEmpty(this.music_datas.fileName)) {
                     this.music_datas['error'] = "Filename cannot be empty"
@@ -2429,7 +2429,7 @@ export class SettingComponent {
 
         }
         else if (this.selectedTabIndx == 4) {
-            console.log('errr...');
+            //console.log('errr...');
             // var UrlExp = /((([A-Za-z]{3,9}:(?:\/\/)?)(?:[-;:&=\+\$,\w]+@)?[A-Za-z0-9.-]+|(?:www.|[-;:&=\+\$,\w]+@)[A-Za-z0-9.-]+)((?:\/[\+~%\/.\w-_]*)?\??(?:[-\+=&;%@.\w_]*)#?(?:[\w]*))?)/
             // let regexp_url = new RegExp(UrlExp);
             let regexp_url = new RegExp(REGEX.url);
@@ -2470,13 +2470,13 @@ export class SettingComponent {
             }
 
             for (let item of this.category_datas.subCategories) {
-                console.log("item-->", item);
+                //console.log("item-->", item);
 
                 if (_.isEmpty(item['name'])) {
                     this.errorMap.put("subcategory", MESSAGES.msg["Subcategory"]);
                 }
                 else if (_.isEmpty(item['name'].trim())) {
-                    console.log("item--trim");
+                    //console.log("item--trim");
                     this.errorMap.put("subcategory", MESSAGES.msg["Subcategorysp"]);
                 }
             }
@@ -2528,16 +2528,16 @@ export class SettingComponent {
                 this.errorMap.put("clubWebsite", 'Please enter valid URL');
             }
 
-            console.log("----------", this.clubInfo.web);
+            //console.log("----------", this.clubInfo.web);
             var expression = /[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)?/gi;
 
             var regex = new RegExp(expression);
-            console.log("-----------=", this.clubInfo.web.match(regex))
+            //console.log("-----------=", this.clubInfo.web.match(regex))
             if ((this.clubInfo.web.match(regex))) {
 
             }
             else {
-                console.log("err=============");
+                //console.log("err=============");
 
                 this.errorMap.put("clubWebsite", MESSAGES.msg["ERR19"]);
             }
@@ -2553,7 +2553,7 @@ export class SettingComponent {
             }
         }
 
-        console.log('this.errorMap', this.errorMap);
+        //console.log('this.errorMap', this.errorMap);
         if (this.errorMap.isEmpty()) {
             return true;
         } else {
@@ -2635,8 +2635,8 @@ export class SettingComponent {
 
     }
     selectColor(row, rowChild): void {
-        console.log('row', row);
-        console.log('child', rowChild);
+        //console.log('row', row);
+        //console.log('child', rowChild);
         row.color.forEach(colorObj => {
             colorObj['checked'] = colorObj.colorCoede == rowChild.colorCoede;
         });
@@ -2659,29 +2659,29 @@ export class SettingComponent {
         this.updateMainTable();
     }
     onSelect({ selected }) {
-        console.log('Select Event', selected, this.selected);
+        //console.log('Select Event', selected, this.selected);
         this.selected.splice(0, this.selected.length);
         this.selected.push(...selected);
     }
     toggleExpandRow(row) {
-        console.log('Toggled Expand Row!', row);
+        //console.log('Toggled Expand Row!', row);
         row.expanded = !row.expanded;
         // this.toggleExpandRow = row;
         this.myTable.rowDetail.toggleExpandRow(row);
     }
     onDetailToggle(event) {
-        console.log('Detail Toggled', event);
+        //console.log('Detail Toggled', event);
     }
 
     onActivate(event) {
-        console.log('Activate Event', event, event.page);
+        //console.log('Activate Event', event, event.page);
         if (this.selectedTabIndx == 0 || this.selectedTabIndx == 1) {
             this.rowsNumber = event.page * 10 >= this.totalCount ? this.totalCount : event.page * 10;
         } else {
             if (event.page) {
                 this.rowsNumber = 0;
                 this.offsetValue = event.page;
-                console.log(event.page);
+                //console.log(event.page);
                 if (event.page == 1 && this.totalCount >= 10) {
                     this.rowsNumber = 10;
                 } else if (event.page == 1 && this.totalCount < 10) {
@@ -2699,7 +2699,7 @@ export class SettingComponent {
     }
 
     onChange(event: any): void {
-        // console.log("event", event);
+        // //console.log("event", event);
 
         // this.showLoader = true;
         // this.rows.length = 0;
@@ -2710,13 +2710,13 @@ export class SettingComponent {
         // this.filterQuery.pagination.index = (offsetValue - 1) * this.filterQuery.pagination.limit;
         // this.filterQuery.pagination.page = event.offset;
         // this.currentPage = event.offset;
-        // console.log('this.filterQuery', this.filterQuery);
+        // //console.log('this.filterQuery', this.filterQuery);
         // this.curIndex = this.selectedTabIndx;
         // this.onChangeTab();
     }
 
     trysetActive(e, ids) {
-        console.log(ids);
+        //console.log(ids);
         // e.css({'background': 'red'});
         $(".datatable-row-center.datatable-row-group").removeClass('highlightRow-custom');
         $(".link-click." + ids).parent().parent().parent().parent().addClass('highlightRow-custom');
@@ -2742,7 +2742,7 @@ export class SettingComponent {
        add and remove subcategories
      */
     newSubCategory() {
-        console.log('sub categories', this.category_datas.subCategories);
+        //console.log('sub categories', this.category_datas.subCategories);
         this.category_datas.subCategories.push(
             {
                 name: "",
@@ -2758,7 +2758,7 @@ export class SettingComponent {
         click the cancel button then this function is fired close side modal
      */
     closeRightNav() {
-        console.log("Close");
+        //console.log("Close");
         this.visibility = this.visibility == 'hidden' ? 'visible' : 'hidden';
 
         this.endDateOptions = {
@@ -2775,7 +2775,7 @@ export class SettingComponent {
     onSeasStartDtSel() {
         this.seasonValid.endDate = new Date(new Date(this.seasonData.startDate).setMonth(new Date(this.seasonData.startDate).getMonth() - 1));
         this.seasonValid.regStartDate = new Date(new Date(this.seasonData.startDate).setMonth(new Date(this.seasonData.startDate).getMonth() - 1));
-        console.log(this.seasonValid, this.seasonData);
+        //console.log(this.seasonValid, this.seasonData);
 
     }
 

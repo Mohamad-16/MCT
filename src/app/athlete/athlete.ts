@@ -328,7 +328,7 @@ export class AthleteComponent {
             }
         }, err => {
 
-            console.log("err++", err)
+            //console.log("err++", err)
             this.loading = false;
             let showerror = JSON.parse(err._body);
             this.ErrorshowService.Showerror(showerror);
@@ -385,7 +385,7 @@ export class AthleteComponent {
     }
 
     searchKey(event) {
-        console.log('event', event.target.value);
+        //console.log('event', event.target.value);
     }
 
     onRowLimitChange(value) {
@@ -399,7 +399,7 @@ export class AthleteComponent {
             this.searchText.nativeElement.value = localStorage.getItem('searchKeyOfAthlete');
         }
         this.listLoader = true;
-        console.log(event.searchKey)
+        //console.log(event.searchKey)
         var offsetValue = event.offset
         offsetValue = offsetValue + 1
         this.filterQuery = {
@@ -465,14 +465,14 @@ export class AthleteComponent {
                         const target = data[i].user[0];
                         const source = data[i]
                         data[i] = Object.assign(target, source);
-                        console.log(this.seasonData)
+                        //console.log(this.seasonData)
                         this.seasonData.filter((season) => {
                             if (season._id === data[i].season) {
                                 data[i]['startDate'] = season.startDate
                                 data[i]['endDate'] = season.endDate
                             }
                         })
-                        // console.log("data[i]", data[i]['startDate'], data[i]['endDate'])
+                        // //console.log("data[i]", data[i]['startDate'], data[i]['endDate'])
                     }
 
                     data[i]['setindex'] = i + this.filterQuery.pagination.index + 1;
@@ -583,7 +583,7 @@ export class AthleteComponent {
             };
             //this.myTable.onFooterPage({ page: this.filterQuery.pagination.page + 1 })
             this.getMoreRecords(page);
-            console.log("Sort Called", `${sortDirection}${sortProperty}`)
+            //console.log("Sort Called", `${sortDirection}${sortProperty}`)
         }
     }
 
@@ -614,7 +614,7 @@ export class AthleteComponent {
                 this.TeamService.getTeamList(filter).subscribe(
                     data => {
                         if (data.result.data && data.result.data.length > 0) {
-                            console.log(data.result.data)
+                            //console.log(data.result.data)
                             resolve(data.result.data)
                         }
                         else {
@@ -643,8 +643,8 @@ export class AthleteComponent {
         this.logAmplitudeEvent()
         localStorage.setItem('atheleteTabIdx', this.selectedTabIndx.toString())
         this.listLoader = true;
-        // console.log(this.selectedTabIndx);
-        // console.log(this.offset);
+        // //console.log(this.selectedTabIndx);
+        // //console.log(this.offset);
         this.drawAgain = false;
         this.currentPage = 0;
         this.offset = 0;
@@ -675,7 +675,7 @@ export class AthleteComponent {
             }
             this.filterQuery.filters.valueFilters.push(obj)
         }
-        console.log('init', init);
+        //console.log('init', init);
         if (this.selectedTabIndx == 7) {
             this.showSeasonFilter = true;
             this.columnList = [];
@@ -1527,7 +1527,7 @@ export class AthleteComponent {
                 this.filterQuery.filters['valueFilters'].push(obj3);
             }
         } else if (this.selectedTabIndx == 2) {
-            console.log("this.seasonId", this.seasonId);
+            //console.log("this.seasonId", this.seasonId);
 
             let obj1 = {
                 "key": "subType",
@@ -1709,7 +1709,7 @@ export class AthleteComponent {
             //     this.filterQuery.filters.valueFilters.push(this.historyLocFilter)
             // }
         }
-        console.log('this.listLoader', this.listLoader);
+        //console.log('this.listLoader', this.listLoader);
 
         var casualClassBookingFilter = null
         if (this.selectedTabIndx == 6) {
@@ -1767,20 +1767,20 @@ export class AthleteComponent {
                 this.AthleteService.getAthleteExportData(requestObject).subscribe(
                     res => {
                         this.exportResult = res.result
-                        console.log("this.exportResult", this.exportResult);
+                        //console.log("this.exportResult", this.exportResult);
                     }
                     , err => {
-                        console.log(err);
+                        //console.log(err);
                     })
             }
             catch (e) {
-                console.log("error " + e);
+                //console.log("error " + e);
             }
         });
 
     }
     async onSelect({ selected }) {
-        console.log('Select Event', selected, this.selected);
+        //console.log('Select Event', selected, this.selected);
         this.selected.splice(0, this.selected.length);
         this.selected.push(...selected);
         if (this.selected.length != 0) {
@@ -1843,14 +1843,14 @@ export class AthleteComponent {
     }
     onActivate(event) {
 
-        console.log('Activate Event', event);
+        //console.log('Activate Event', event);
         this.rowsNumber = 0;
         if (event.page == 1 && this.totalCount >= this.currentRowLimit) {
             this.rowsNumber = this.currentRowLimit;
         } else if (event.page == 1 && this.totalCount < this.currentRowLimit) {
             this.rowsNumber = this.totalCount;
         } else {
-            console.log((this.totalCount - ((event.page - 1) * this.currentRowLimit)));
+            //console.log((this.totalCount - ((event.page - 1) * this.currentRowLimit)));
             if ((this.totalCount - ((event.page - 1) * this.currentRowLimit)) >= this.currentRowLimit || (this.totalCount - (event.page * this.currentRowLimit)) >= 0) {
                 this.rowsNumber = this.currentRowLimit * (Number(event.page))
             } else {
@@ -1858,21 +1858,21 @@ export class AthleteComponent {
             }
         }
 
-        console.log(this.totalCount, this.rowsNumber, event);
-        console.log('this.totalCount', this.totalCount);
+        //console.log(this.totalCount, this.rowsNumber, event);
+        //console.log('this.totalCount', this.totalCount);
     }
     setDynamicClass(prm) {
         return prm;
     }
 
     viewMore(data) {
-        console.log(this.absenceReqModel);
+        //console.log(this.absenceReqModel);
         this.absenceReqModel.openExportModel('athlet', data);
         this.absenceReqModel.emitfun.subscribe(() => this.refresh());
     }
 
     viewBookingDetail(data) {
-        console.log(this.casualClassBookingModel);
+        //console.log(this.casualClassBookingModel);
         this.casualClassBookingModel.openExportModel(data);
         this.casualClassBookingModel.emitfun.subscribe(() => this.refresh());
     }
