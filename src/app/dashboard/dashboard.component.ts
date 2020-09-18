@@ -640,7 +640,7 @@ export class DashboardComponent {
             ],
             "pagination": {
                 "page": 0,
-                "limit": 50,
+                "limit": 5,
                 "index": 0
             },
             "filters": {
@@ -2188,20 +2188,24 @@ export class DashboardComponent {
         if (this.pageNumber > this.feedCount / 15) {
             this.pageNumber = 1
         }
-        this.feedFilter = {
-            "sort": ["-createdAt"],
-            "filters": {
-                "type": "VALUE",
-                "valueFilters": [],
-            },
-            "pagination": {
-                "page": this.pageNumber,
-                "limit": 15
-            }
-        }
+
         this.teamFeedshow = false;
         this.clubFeedShow = false;
-        this.getFeedList(this.feedFilter);
+        if (this.feedFilter.pagination.page < this.feedCount / 15 && this.feedListDate.length <= this.feedCount) {
+            this.feedFilter = {
+                "sort": ["-createdAt"],
+                "filters": {
+                    "type": "VALUE",
+                    "valueFilters": [],
+                },
+                "pagination": {
+                    "page": this.pageNumber,
+                    "limit": 15
+                }
+            }
+            this.getFeedList(this.feedFilter);
+
+        }
         //console.log('scrolled!!');
     }
     onPollScroll() {
