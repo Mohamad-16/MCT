@@ -975,14 +975,14 @@ export class AttendanceView implements OnInit {
             var obj = { key: "subType", value: subType[i] }
             reqObj.filters.valueFilters.push(obj)
         }
-        reqObj.filters.valueFilters.push
+        // reqObj.filters.valueFilters.push
         return new Promise((resolve, reject) => {
             try {
                 this.SettingService.getHistoryList(reqObj).subscribe(res => {
                     if (res && res.result && res.result.data && res.result.data[0]) {
                         this.editLoader = false
-                        //console.log("response == >", res.result.data);
-                        this.historyDataAthlete = res.result.data.filter((item) => (item.miscellaneous.scope == "ATHLET"))
+                        console.log("history response == >", res.result.data);
+                        this.historyDataAthlete = res.result.data.filter((item) => (item.miscellaneous.scope == "ATHLET" || item.user[0].scopes.includes("ATHLET")))
                         // ***********
 
                         let newObj;
@@ -1000,7 +1000,7 @@ export class AttendanceView implements OnInit {
                                     createdAt: []
                                 };
                             }
-                            acc[item.user[0]._id].createdAt.push(item.createdAt);
+                            acc[item.user[0]._id].createdAt.push(item.createdAt ? item.createdAt : item.updatedAt);
                             acc[item.user[0]._id].subType.push(item.subType);
                             acc[item.user[0]._id]['userScopeAtEvent'].push(item.miscellaneous.scope);
                             return acc;
@@ -1009,9 +1009,9 @@ export class AttendanceView implements OnInit {
                         for (const key in newObj) {
                             this.athleteHistory.push(newObj[key]);
                         }
-                        //console.log("athleteHistory", this.athleteHistory);
+                        console.log("merged athleteHistory", this.athleteHistory);
 
-                        this.historyDataCoach = res.result.data.filter((item) => (item.miscellaneous.scope == "COACH"))
+                        this.historyDataCoach = res.result.data.filter((item) => (item.miscellaneous.scope == "COACH" || item.user[0].scopes.includes("COACH")))
                         // ***********
 
                         let staffObj;
@@ -1037,7 +1037,7 @@ export class AttendanceView implements OnInit {
                         for (const key in staffObj) {
                             this.staffHistory.push(staffObj[key]);
                         }
-                        //console.log("staff history", this.staffHistory);
+                        console.log("staff history", this.staffHistory);
 
                         this.athleteHistory.filter((obj) => {
                             if (obj.subType[obj.subType.length - 1] == "USER_REMOVE") {
