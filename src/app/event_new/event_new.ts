@@ -1867,25 +1867,28 @@ export class Event_newComponent {
         let selectedSeason = this.seasonData.find(data => data._id == seasonId);
         // //console.log("selectedSeason>>>>>>>>",selectedSeason)
         //console.log("selectedSeason.startDate", selectedSeason.startDate)
+        if (selectedSeason) {
+            let seasonStartDate = new Date(selectedSeason.startDate)
+            seasonStartDate.setDate(seasonStartDate.getDate() - 1)
+            let seasonEndDate = new Date(selectedSeason.endDate)
+            seasonEndDate.setDate(seasonEndDate.getDate() + 1)
 
-        let seasonStartDate = new Date(selectedSeason.startDate)
-        seasonStartDate.setDate(seasonStartDate.getDate() - 1)
-        let seasonEndDate = new Date(selectedSeason.endDate)
-        seasonEndDate.setDate(seasonEndDate.getDate() + 1)
-        this.fromDateOptions = this.toDateOptions = {
-            // other options...
-            dateFormat: 'dd/mm/yyyy',
-            showTodayBtn: true,
-            maxYear: 9999,
-            disableUntil: {
-                year: seasonStartDate.getFullYear(),
-                month: seasonStartDate.getMonth() + 1,
-                day: seasonStartDate.getDate()
-            },
-            disableSince: {
-                year: seasonEndDate.getFullYear(),
-                month: seasonEndDate.getMonth() + 1,
-                day: seasonEndDate.getDate(),
+
+            this.fromDateOptions = this.toDateOptions = {
+                // other options...
+                dateFormat: 'dd/mm/yyyy',
+                showTodayBtn: true,
+                maxYear: 9999,
+                disableUntil: {
+                    year: seasonStartDate.getFullYear(),
+                    month: seasonStartDate.getMonth() + 1,
+                    day: seasonStartDate.getDate()
+                },
+                disableSince: {
+                    year: seasonEndDate.getFullYear(),
+                    month: seasonEndDate.getMonth() + 1,
+                    day: seasonEndDate.getDate(),
+                }
             }
             //disableDateRanges: [{ end: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, begin: { year: 1970, month: 1, day: 1 } }],
         }
