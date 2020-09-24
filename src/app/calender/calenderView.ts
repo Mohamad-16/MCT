@@ -246,9 +246,10 @@ export class CalenderView {
         //console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
         localStorage.setItem("currentMonthViewing", moment(current).format('YYYY-MM-DD'))
         localStorage.setItem('selectedSeasonId', seasonIdVal)
-        this.onInit();
+
         this.seasonStartDate = this.seasonData.filter((val) => val._id === seasonIdVal).map((val) => val.startDate)[0]
-        this.goToSeasonStartDate(this.seasonStartDate)
+        this.goToSeasonStartDate(this.seasonStartDate);
+        this.onInit();
     }
 
     //log amplitude event 

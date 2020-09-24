@@ -982,9 +982,15 @@ export class AttendanceView implements OnInit {
                     if (res && res.result && res.result.data && res.result.data[0]) {
                         this.editLoader = false
                         console.log("history response == >", res.result.data);
-                        this.historyDataAthlete = res.result.data.filter((item) => (item.miscellaneous.scope == "ATHLET" || item.user[0].scopes.includes("ATHLET")))
+                        // this.historyDataAthlete = res.result.data.filter((item) => (item.miscellaneous.scope == "ATHLET" || item.user[0].scopes.includes("ATHLET")))
                         // ***********
-
+                        this.historyDataAthlete = res.result.data.filter((item) => {
+                            if (item.miscellaneous.scope == "ATHLET") {
+                                return true
+                            } else if (!item.miscellaneous.scope && item.user[0].scopes.includes("ATHLET")) {
+                                return true
+                            }
+                        })
                         let newObj;
                         newObj = this.historyDataAthlete.reduce((acc, item) => {
 
@@ -1011,9 +1017,15 @@ export class AttendanceView implements OnInit {
                         }
                         console.log("merged athleteHistory", this.athleteHistory);
 
-                        this.historyDataCoach = res.result.data.filter((item) => (item.miscellaneous.scope == "COACH" || item.user[0].scopes.includes("COACH")))
+                        // this.historyDataCoach = res.result.data.filter((item) => (item.miscellaneous.scope == "COACH" || item.user[0].scopes.includes("ATHLET")))
                         // ***********
-
+                        this.historyDataCoach = res.result.data.filter((item) => {
+                            if (item.miscellaneous.scope == "COACH") {
+                                return true
+                            } else if (!item.miscellaneous.scope && item.user[0].scopes.includes("COACH")) {
+                                return true
+                            }
+                        });
                         let staffObj;
                         staffObj = this.historyDataCoach.reduce((acc, item) => {
 
