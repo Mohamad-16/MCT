@@ -156,10 +156,11 @@ export class JazzDialogComponent {
                         "DOB": athlet.dob ? moment(athlet.dob).format('DD MMM YYYY') : '',
                         "AGE": moment().diff(moment(athlet.dob), 'years', false),
                         "parents": athlet.parents,
-                        "AASCF_Waiver": athlet.filledAASCFParticipantWaiverForm,
-                        "AASCF_Membership": athlet.filledAthleteMembershipForm,
-                        "Payment": athlet.payment,
-                        "Invoiced": athlet.invoice
+
+                        "AASCF_Waiver": (!_.isUndefined(athlet.filledAASCFParticipantWaiverForm) ? data.payment : false) ? "Yes" : "No",
+                        "AASCF_Membership": (!_.isUndefined(athlet.filledAthleteMembershipForm) ? data.payment : false) ? "Yes" : "No",
+                        "Payment": (!_.isUndefined(athlet.payment) ? data.payment : false) ? "Yes" : "No",
+                        "Invoiced": (!_.isUndefined(athlet.invoice) ? data.payment : false) ? "Yes" : "No",
 
                     }
                 });
@@ -175,10 +176,10 @@ export class JazzDialogComponent {
                         "DOB": coach.dob ? moment(coach.dob).format('DD MMM YYYY') : '',
                         "AGE": moment().diff(moment(coach.dob), 'years', false),
                         "parents": coach.parents,
-                        "AASCF_Waiver": coach.filledAASCFParticipantWaiverForm,
-                        "AASCF_Membership": coach.filledAthleteMembershipForm,
-                        "Payment": coach.payment,
-                        "Invoiced": coach.invoice
+                        "AASCF_Waiver": (!_.isUndefined(coach.filledAASCFParticipantWaiverForm) ? data.payment : false) ? "Yes" : "No",
+                        "AASCF_Membership": (!_.isUndefined(coach.filledAthleteMembershipForm) ? data.payment : false) ? "Yes" : "No",
+                        "Payment": (!_.isUndefined(coach.payment) ? data.payment : false) ? "Yes" : "No",
+                        "Invoiced": (!_.isUndefined(coach.invoice) ? data.payment : false) ? "Yes" : "No",
                     }
                 });
 
