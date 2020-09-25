@@ -1992,8 +1992,12 @@ export class Event_newComponent {
             this.deleteEvent()
         }
         else {
-            //console.log("res.selectedActiveDates=====>", res.selectedActiveDates, res.selectedActiveDates.length)
-            if (res.unDoSelectedActiveDates.length != 0 || res.selectedActiveDates.length != 0) {
+            //console.log("res.selesctedActiveDates=====>", res.selectedActiveDates, res.selectedActiveDates.length)
+            console.log("Result", res, (res.unDoSelectedActiveDates), res.selectedActiveDates);
+
+            if ((res.unDoSelectedActiveDates && res.unDoSelectedActiveDates.length != 0 || res.selectedActiveDates && res.selectedActiveDates.length != 0)) {
+                console.log("-=-=-=-=-=");
+
                 promises.push(this.updateCancelEvent(res, request));
             }
             await Promise.all(promises)
@@ -2005,21 +2009,27 @@ export class Event_newComponent {
     }
 
     updateCancelEvent(res, request) {
-        //console.log("=---=---=>", cancelRequest);
+        if (request.cancellingDates) {
+            res.selectedActiveDates.forEach(activeDate => {
+                request.cancellingDates.push(moment(activeDate).format("YYYY-MM-DD"))
+            });
+        }
+        if (res.unDoSelectedActiveDates) {
+            res.unDoSelectedActiveDates.forEach(activeDate => {
+                request.undoCancellingDates.push(moment(activeDate).format("YYYY-MM-DD"))
+            });
+        }
+        console.log("=---=---=>", request);
 
-        res.selectedActiveDates.forEach(activeDate => {
-            request.cancellingDates.push(moment(activeDate).format("YYYY-MM-DD"))
-        });
-        res.unDoSelectedActiveDates.forEach(activeDate => {
-            request.undoCancellingDates.push(moment(activeDate).format("YYYY-MM-DD"))
-        });
         return new Promise((resolve) => {
             try {
                 this.CalenderService.cancelEvent(request).subscribe(
                     () => {
                         resolve();
                     }, error => {
-                        resolve(JSON.parse(error._body));
+                        console.log(error._body);
+
+                        // resolve(JSON.parse(error._body));
                     }
                 )
             }
