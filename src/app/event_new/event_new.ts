@@ -1984,11 +1984,11 @@ export class Event_newComponent {
         var promises = []
         var cancelRequest = {
             id: this.param,
-            cancellingDate: ""
+            cancellingDates: []
         }
         var undoCancelRequest = {
             id: this.param,
-            undoCancellingDate: ""
+            undoCancellingDates: []
         }
         if (res.isAllCancelled) {
             this.deleteEvent()
@@ -2011,47 +2011,44 @@ export class Event_newComponent {
     }
     updateUndoCancelEvent(res: any, undoCancelRequest) {
         res.unDoSelectedActiveDates.forEach(activeDate => {
-            undoCancelRequest.undoCancellingDate = moment(activeDate).format("YYYY-MM-DD")
-
-            return new Promise((resolve) => {
-                try {
-                    this.CalenderService.unDoCancelEvent(undoCancelRequest).subscribe(
-                        () => {
-                            resolve();
-                        }, error => {
-                            resolve(JSON.parse(error._body));
-                        }
-                    )
-                }
-                catch (e) {
-                    //console.log("Athlete update error " + e);
-                }
-            })
-
+            undoCancelRequest.undoCancellingDates.push(moment(activeDate).format("YYYY-MM-DD"))
         });
+
+        return new Promise((resolve) => {
+            try {
+                this.CalenderService.unDoCancelEvent(undoCancelRequest).subscribe(
+                    () => {
+                        resolve();
+                    }, error => {
+                        resolve(JSON.parse(error._body));
+                    }
+                )
+            }
+            catch (e) {
+                //console.log("Athlete update error " + e);
+            }
+        })
     }
     updateCancelEvent(res, cancelRequest) {
         //console.log("=---=---=>", cancelRequest);
 
         res.selectedActiveDates.forEach(activeDate => {
-            cancelRequest.cancellingDate = moment(activeDate).format("YYYY-MM-DD")
-
-            return new Promise((resolve) => {
-                try {
-                    this.CalenderService.cancelEvent(cancelRequest).subscribe(
-                        () => {
-                            resolve();
-                        }, error => {
-                            resolve(JSON.parse(error._body));
-                        }
-                    )
-                }
-                catch (e) {
-                    //console.log("Athlete update error " + e);
-                }
-            })
-
+            cancelRequest.cancellingDates.push(moment(activeDate).format("YYYY-MM-DD"))
         });
+        return new Promise((resolve) => {
+            try {
+                this.CalenderService.cancelEvent(cancelRequest).subscribe(
+                    () => {
+                        resolve();
+                    }, error => {
+                        resolve(JSON.parse(error._body));
+                    }
+                )
+            }
+            catch (e) {
+                //console.log("Athlete update error " + e);
+            }
+        })
     }
 
     openEventCancelModel() {
