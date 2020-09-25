@@ -157,10 +157,10 @@ export class JazzDialogComponent {
                         "AGE": moment().diff(moment(athlet.dob), 'years', false),
                         "parents": athlet.parents,
 
-                        "AASCF_Waiver": (!_.isUndefined(athlet.filledAASCFParticipantWaiverForm) ? data.payment : false) ? "Yes" : "No",
-                        "AASCF_Membership": (!_.isUndefined(athlet.filledAthleteMembershipForm) ? data.payment : false) ? "Yes" : "No",
-                        "Payment": (!_.isUndefined(athlet.payment) ? data.payment : false) ? "Yes" : "No",
-                        "Invoiced": (!_.isUndefined(athlet.invoice) ? data.payment : false) ? "Yes" : "No",
+                        "AASCF_Waiver": (!_.isUndefined(athlet.filledAASCFParticipantWaiverForm) ? athlet.filledAASCFParticipantWaiverForm : false) ? "Yes" : "No",
+                        "AASCF_Membership": (!_.isUndefined(athlet.filledAthleteMembershipForm) ? athlet.filledAthleteMembershipForm : false) ? "Yes" : "No",
+                        "Payment": (!_.isUndefined(athlet.payment) ? athlet.payment : false) ? "Yes" : "No",
+                        "Invoiced": (!_.isUndefined(athlet.invoice) ? athlet.invoice : false) ? "Yes" : "No",
 
                     }
                 });
@@ -176,10 +176,10 @@ export class JazzDialogComponent {
                         "DOB": coach.dob ? moment(coach.dob).format('DD MMM YYYY') : '',
                         "AGE": moment().diff(moment(coach.dob), 'years', false),
                         "parents": coach.parents,
-                        "AASCF_Waiver": (!_.isUndefined(coach.filledAASCFParticipantWaiverForm) ? data.payment : false) ? "Yes" : "No",
-                        "AASCF_Membership": (!_.isUndefined(coach.filledAthleteMembershipForm) ? data.payment : false) ? "Yes" : "No",
-                        "Payment": (!_.isUndefined(coach.payment) ? data.payment : false) ? "Yes" : "No",
-                        "Invoiced": (!_.isUndefined(coach.invoice) ? data.payment : false) ? "Yes" : "No",
+                        "AASCF_Waiver": (!_.isUndefined(coach.filledAASCFParticipantWaiverForm) ? coach.filledAASCFParticipantWaiverForm : false) ? "Yes" : "No",
+                        "AASCF_Membership": (!_.isUndefined(coach.filledAthleteMembershipForm) ? coach.filledAthleteMembershipForm : false) ? "Yes" : "No",
+                        "Payment": (!_.isUndefined(coach.payment) ? coach.payment : false) ? "Yes" : "No",
+                        "Invoiced": (!_.isUndefined(coach.invoice) ? coach.invoice : false) ? "Yes" : "No",
                     }
                 });
 
