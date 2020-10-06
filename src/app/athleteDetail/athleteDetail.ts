@@ -726,6 +726,7 @@ export class AthleteDetailComponent {
             this.athleteDetail.prefClasses = this.scopeChangeRequestDetail.prefClassIds
             this.athleteDetail.prefClassesCopy = this.scopeChangeRequestDetail.prefClassIds
             this.athleteDetailTabChange();
+            this.refresh()
         }
         else {
             this.athleteDetail.isRegisterd = this.scopeChangeRequestDetail.isApproved

@@ -58,6 +58,8 @@ export class AttendanceView implements OnInit {
     fullFormatColumnDates: any = [];
     historyDataCoach: any;
     staffHistory: any = [];
+    attendanceTotalCount: any;
+    absentReqTotalCount: any;
 
     constructor(private location: Location,
         private SettingService: SettingService,
@@ -660,6 +662,8 @@ export class AttendanceView implements OnInit {
     async getAttendanceDetails() {
 
         this.editLoader = true;
+        this.absentReqTotalCount = 0;
+        this.attendanceTotalCount = 0;
         await this.getAttendanceList()
         await this.getAbsenceRequestList()
         if (this.selectedTabIndx == 0) {
@@ -729,12 +733,22 @@ export class AttendanceView implements OnInit {
             'getAthletAbsentList',
             'getCoachAbsentList',
         ]
-
+        if (this.absentReqTotalCount && this.absentReqTotalCount > absentRequestListRequest.pagination.limit) {
+            absentRequestListRequest.pagination.limit = this.absentReqTotalCount
+        }
         return new Promise((resolve, reject) => {
             try {
                 this.SettingService[ApiToHit[this.selectedTabIndx]](absentRequestListRequest).subscribe(
                     data => {
+                        if (data.result.data.length != 0) {
+                            console.log("Attendance", data.result.pageInfo[0].count);
+                            this.absentReqTotalCount = data.result.pageInfo[0].count;
+                            if (this.attendanceTotalCount > absentRequestListRequest.pagination.limit) {
+                                this.getAbsenceRequestList()
+                            }
+                        }
                         this.processAbsenceRequestData(data.result.data)
+
                         resolve()
                     }, err => {
                         this.ErrorshowService.showRespMesg(JSON.parse(err._body));
@@ -835,10 +849,23 @@ export class AttendanceView implements OnInit {
                 ]
             }
         }
+        if (this.attendanceTotalCount && this.attendanceTotalCount > attendanceListRequestObject.pagination.limit) {
+            attendanceListRequestObject.pagination.limit = this.attendanceTotalCount;
+            console.log("done");
+
+        }
         return new Promise((resolve, reject) => {
             try {
                 this.SettingService.getAttendanceList(attendanceListRequestObject).subscribe(
                     data => {
+                        if (data.result.data.length != 0) {
+                            console.log("Attendance", data.result.pageInfo[0].count);
+                            this.attendanceTotalCount = data.result.pageInfo[0].count;
+                            if (this.attendanceTotalCount > attendanceListRequestObject.pagination.limit) {
+                                this.getAttendanceList()
+                            }
+                        }
+
                         this.processAttendanceData(data.result.data)
                         resolve()
                     }, err => {

@@ -39,7 +39,23 @@ export class SettingService {
     }
     getOverAllStatistics(req) {
         // ?date = req.date & seasonId=req.seasonId & locationId=req.location'
-        var respData = CommonService.authReq(`web/api/v1/dashboard/overall_statistics?date=${req.date}&seasonId=${req.seasonId}&locationId=${req.location}`);
+        if (req.location && req.seasonId) {
+            var respData = CommonService.authReq(`web/api/v1/dashboard/overall_statistics?date=${req.date}&seasonId=${req.seasonId}&locationId=${req.location}`);
+
+        }
+        else if (req.location && !req.seasonId) {
+            var respData = CommonService.authReq(`web/api/v1/dashboard/overall_statistics?date=${req.date}&locationId=${req.location}`)
+
+        }
+        else if (!req.location && req.seasonId) {
+            var respData = CommonService.authReq(`web/api/v1/dashboard/overall_statistics?date=${req.date}&seasonId=${req.seasonId}`)
+
+        }
+        else {
+            var respData = CommonService.authReq(`web/api/v1/dashboard/overall_statistics?date=${req.date}`);
+
+        }
+
         console.log("sasasasas", respData.url, respData.headers);
 
         return this.http.get(respData.url, { headers: respData.headers }).map(res => res.json())

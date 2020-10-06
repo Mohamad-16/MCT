@@ -29,8 +29,8 @@ export class AddAthleteModel {
     @Input() minAge: any;
     @Input() maxAge: any;
     @Input() selectedLocation: any;
-    @Input() teamSeason:any;
-    @Input() eventSeason:any;
+    @Input() teamSeason: any;
+    @Input() eventSeason: any;
     config: MdDialogConfig = {
         disableClose: false,
         height: '600px',
@@ -61,9 +61,9 @@ export class AddAthleteModel {
             selectedLocation: this.selectedLocation,
             minAge: this.minAge,
             maxAge: this.maxAge,
-            teamSeason:this.teamSeason,
-            eventSeason:this.eventSeason,
-            athleteCapacity:this.athleteCapacity
+            teamSeason: this.teamSeason,
+            eventSeason: this.eventSeason,
+            athleteCapacity: this.athleteCapacity
         }
         this.dialogRef = this.dialog.open(AddAthleteModelDialoueComponet, this.config);
         if (this.myindex == 'new') {
@@ -82,7 +82,7 @@ export class AddAthleteModel {
         });
         this.dialogRef.componentInstance.emitParent.subscribe(res => {
             //console.log('-------+----------',res);
-            
+
             this.emitfun.emit(res);
         });
         //console.log('dtaa2', this.selectedAthletes, this.selectedLocation);
@@ -123,8 +123,8 @@ export class AddAthleteModelDialoueComponet {
     selectedLocation: any;
     selectedAthletes: any = [];
     oldSelectedAthletes: any = [];
-    teamSeason:any;
-    eventSeason:any;
+    teamSeason: any;
+    eventSeason: any;
     minAge: any
     maxAge: any
     athleteCapacity: any;
@@ -289,12 +289,12 @@ export class AddAthleteModelDialoueComponet {
     }
 
     saveFun() {
-            //console.log("this.oldSelectedAthletes",this.oldSelectedAthletes);
-            
-            this.emitParent.emit({ selectedData: this.data, alreadySelectedData: this.oldSelectedAthletes });
-            this.dialogRef.close();
-        
-       
+        //console.log("this.oldSelectedAthletes",this.oldSelectedAthletes);
+
+        this.emitParent.emit({ selectedData: this.data, alreadySelectedData: this.oldSelectedAthletes });
+        this.dialogRef.close();
+
+
     }
     // validate(){alreadySelectedData
     //     if (this.athleteCapacity) {
@@ -386,20 +386,20 @@ export class AddAthleteModelDialoueComponet {
                         "key": "isDeleted",
                         "value": false
                     }
-                   
+
                 ]
             }
         }
-        if(this.teamSeason){
-            obj.filters.valueFilters.push( {
+        if (this.teamSeason) {
+            obj.filters.valueFilters.push({
                 "key": "currentSeason",
-                "value":this.teamSeason
+                "value": this.teamSeason
             })
         }
-        if(this.eventSeason){
-            obj.filters.valueFilters.push( {
-                "key": "currentSeason",          
-                "value":this.eventSeason
+        if (this.eventSeason) {
+            obj.filters.valueFilters.push({
+                "key": "currentSeason",
+                "value": this.eventSeason
             })
         }
         if (this.addLocFilter) {
