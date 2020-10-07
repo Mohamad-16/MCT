@@ -1,5 +1,5 @@
 <div [class.collapsed]="isCollapsed" #feedShow>
-  <p class="text-trans-capatlize feedDesc ql-editor" [innerHTML]="content.desc | safe: 'html'"
+  <p class="feedDesc ql-editor" [innerHTML]="content.desc | safe: 'html'"
     *ngIf="content.createdBy[0].isAdmin || content.isCommunity">
   </p>
 
