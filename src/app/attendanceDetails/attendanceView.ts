@@ -58,8 +58,8 @@ export class AttendanceView implements OnInit {
     fullFormatColumnDates: any = [];
     historyDataCoach: any;
     staffHistory: any = [];
-    attendanceTotalCount: any;
-    absentReqTotalCount: any;
+    attendanceTotalCount: any = 0;
+    absentReqTotalCount: any = 0;
 
     constructor(private location: Location,
         private SettingService: SettingService,
@@ -851,8 +851,6 @@ export class AttendanceView implements OnInit {
         }
         if (this.attendanceTotalCount && this.attendanceTotalCount > attendanceListRequestObject.pagination.limit) {
             attendanceListRequestObject.pagination.limit = this.attendanceTotalCount;
-            console.log("done");
-
         }
         return new Promise((resolve, reject) => {
             try {

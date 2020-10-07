@@ -109,14 +109,6 @@ export class TeamComponent {
 
         };
 
-        if (this.addLocFilter) {
-            if (this.addLocFilter) {
-                if (this.locFilter.value != 'All Club') {
-                    //('add clueb')
-                    this.filterQuery.filters.valueFilters.push(this.locFilter)
-                }
-            }
-        }
         this.columnList = [
 
             {
@@ -166,22 +158,15 @@ export class TeamComponent {
             this.param = params);
         let selectedSeasonId = localStorage.getItem('selectedSeasonId')
         if (selectedSeasonId && selectedSeasonId != 'All Season') {
-            this.filterQuery.filters.valueFilters = [{
+            let obj = {
                 'key': 'season',
                 'value': selectedSeasonId
-            }]
-        }
-        if (this.addLocFilter) {
-            if (this.addLocFilter) {
-                if (this.locFilter.value != 'All Club') {
-                    //('add clueb')
-                    this.filterQuery.filters.valueFilters.push(this.locFilter)
-                }
             }
+            this.filterQuery.filters.valueFilters.push(obj)
         }
-        if (this.addLocFilter) {
-            this.filterQuery.filters.valueFilters.push(this.locFilter)
-        }
+
+        console.log(this.filterQuery);
+
         this.getSeasonsList();
     }
     callSearchFunc(text) {
@@ -208,9 +193,7 @@ export class TeamComponent {
         } else {
             this.filterQuery.filters.valueFilters = [];
         }
-        if (this.addLocFilter) {
-            this.filterQuery.filters.valueFilters.push(this.locFilter)
-        }
+
         this.getInitialData(this.filterQuery);
     }
 
@@ -272,6 +255,12 @@ export class TeamComponent {
     }
 
     getInitialData(filters) {
+
+        if (this.addLocFilter) {
+            if (this.locFilter.value != 'All Club') {
+                this.filterQuery.filters.valueFilters.push(this.locFilter)
+            }
+        }
         if (localStorage.getItem('teamSearchKey')) {
             filters.searchKey = localStorage.getItem('teamSearchKey')
             this.searchText.nativeElement.value = localStorage.getItem('teamSearchKey');
@@ -494,9 +483,7 @@ export class TeamComponent {
                 "limit": this.currentRowLimit
             }
         };
-        if (this.addLocFilter) {
-            this.filterQuery.filters.valueFilters.push(this.locFilter)
-        }
+
         this.getInitialData(this.filterQuery);
         //console.log(this.rowsNumber);
     }

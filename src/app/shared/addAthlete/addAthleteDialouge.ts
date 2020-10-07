@@ -368,7 +368,7 @@ export class AddAthleteModelDialoueComponet {
             ],
             "pagination": {
                 "page": 0,
-                "limit": 0,
+                "limit": 200,
                 "index": 0
             },
             "filters": {
