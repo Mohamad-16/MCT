@@ -1125,8 +1125,13 @@ export class AttendanceView implements OnInit {
                     user = this.athleteHistory.find(obj => (obj.userId == athlete.id))
 
                     if (user) {
+                        // if useradd = ["USER_ADD","USER_ADD","USER_REMOVE"]
 
-
+                        if (user.subType[0] == "USER_ADD" && user.subType[1] == "USER_ADD") {
+                            user.createdAt.splice(1, 1);
+                            user.subType.splice(1, 1);
+                        }
+                        // 
                         if (user.subType[0] === "USER_REMOVE") {
                             console.log("Athlete", user.firstName, user.lastName, user.createdAt, user.subType);
                             user.createdAt.unshift(moment.utc(moment(this.eventStartDate)).format())
@@ -1139,7 +1144,6 @@ export class AttendanceView implements OnInit {
                             var date = moment(this.columnList[i + 1].label, 'DD/MM (ddd)');
                             var fullFormatColumnDate = moment(this.fullFormatColumnDates[i - 1], 'DD/MM/YYYY')
 
-                            var j = 0;
                             for (j = 0; j < user.createdAt.length;) {
                                 if (user.subType[user.subType.length - 1] == "USER_ADD") {
                                     var lastCreatedAt = moment(user.createdAt[user.createdAt.length - 1]).format("DD/MM/YYYY")
@@ -1177,6 +1181,11 @@ export class AttendanceView implements OnInit {
                     var user: any = {};
                     user = this.staffHistory.find(obj => (obj.userId == coach.id))
                     if (user) {
+                        // if useradd = ["USER_ADD","USER_ADD","USER_REMOVE"]
+                        if (user.subType[0] == "USER_ADD" && user.subType[1] == "USER_ADD") {
+                            user.createdAt.splice(1, 1);
+                            user.subType.splice(1, 1);
+                        }
                         if (user.subType[0] === "USER_REMOVE") {
                             console.log("Coach", user.firstName, user.lastName, user.createdAt, user.subType);
                             user.createdAt.unshift(moment.utc(moment(this.eventStartDate)).format())
