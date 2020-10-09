@@ -1185,7 +1185,7 @@ export class AttendanceView implements OnInit {
                                 user.createdAt.splice(1, 1);
                                 user.subType.splice(1, 1);
                             }
-                            if (user.subType[0] === "USER_REMOVE") {
+                            if (user.subType[0] == "USER_REMOVE") {
                                 console.log("Coach", user.firstName, user.lastName, user.createdAt, user.subType);
                                 user.createdAt.unshift(moment.utc(moment(this.eventStartDate)).format())
                                 user.subType.unshift("USER_ADD")
