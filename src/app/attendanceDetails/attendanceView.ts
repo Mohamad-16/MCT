@@ -1168,7 +1168,7 @@ export class AttendanceView implements OnInit {
                     }
                     else {
 
-                        for (let i = 1; i <= this.columnList.length; i++) {
+                        for (let i = 1; i <= this.columnList.length - 2; i++) {
                             var date = moment(this.columnList[i + 1].label, 'DD/MM (ddd)');
                             var fullFormatColumnDate = moment(this.fullFormatColumnDates[i - 1], 'DD/MM/YYYY')
                             athlete["key" + i] = (date.isSameOrBefore(moment().startOf('day')) ? "Attendance Not Marked" : "")
