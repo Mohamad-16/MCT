@@ -1119,118 +1119,123 @@ export class AttendanceView implements OnInit {
         return new Promise((resolve, reject) => {
             try {
 
+                if (this.athletes.length != 0) {
+                    for (let athlete of this.athletes) {
+                        var user: any = {};
+                        user = this.athleteHistory.find(obj => (obj.userId == athlete.id))
 
-                for (let athlete of this.athletes) {
-                    var user: any = {};
-                    user = this.athleteHistory.find(obj => (obj.userId == athlete.id))
+                        if (user) {
+                            // if useradd = ["USER_ADD","USER_ADD","USER_REMOVE"]
 
-                    if (user) {
-                        // if useradd = ["USER_ADD","USER_ADD","USER_REMOVE"]
+                            if (user.subType[0] == "USER_ADD" && user.subType[1] == "USER_ADD") {
+                                user.createdAt.splice(1, 1);
+                                user.subType.splice(1, 1);
+                            }
+                            // 
+                            if (user.subType[0] === "USER_REMOVE") {
+                                console.log("Athlete", user.firstName, user.lastName, user.createdAt, user.subType);
+                                user.createdAt.unshift(moment.utc(moment(this.eventStartDate)).format())
+                                user.subType.unshift("USER_ADD")
+                                console.log("Athlete", user.firstName, user.lastName, user.createdAt, user.subType);
 
-                        if (user.subType[0] == "USER_ADD" && user.subType[1] == "USER_ADD") {
-                            user.createdAt.splice(1, 1);
-                            user.subType.splice(1, 1);
-                        }
-                        // 
-                        if (user.subType[0] === "USER_REMOVE") {
-                            console.log("Athlete", user.firstName, user.lastName, user.createdAt, user.subType);
-                            user.createdAt.unshift(moment.utc(moment(this.eventStartDate)).format())
-                            user.subType.unshift("USER_ADD")
-                            console.log("Athlete", user.firstName, user.lastName, user.createdAt, user.subType);
+                            }
 
-                        }
+                            for (let i = 1; i <= this.columnList.length - 2; i++) {
+                                var date = moment(this.columnList[i + 1].label, 'DD/MM (ddd)');
+                                var fullFormatColumnDate = moment(this.fullFormatColumnDates[i - 1], 'DD/MM/YYYY')
 
-                        for (let i = 1; i <= this.columnList.length - 2; i++) {
-                            var date = moment(this.columnList[i + 1].label, 'DD/MM (ddd)');
-                            var fullFormatColumnDate = moment(this.fullFormatColumnDates[i - 1], 'DD/MM/YYYY')
+                                for (j = 0; j < user.createdAt.length;) {
+                                    if (user.subType[user.subType.length - 1] == "USER_ADD") {
+                                        var lastCreatedAt = moment(user.createdAt[user.createdAt.length - 1]).format("DD/MM/YYYY")
 
-                            for (j = 0; j < user.createdAt.length;) {
-                                if (user.subType[user.subType.length - 1] == "USER_ADD") {
-                                    var lastCreatedAt = moment(user.createdAt[user.createdAt.length - 1]).format("DD/MM/YYYY")
+                                        if (fullFormatColumnDate.isSameOrAfter(moment(lastCreatedAt, 'DD/MM/YYYY')) && fullFormatColumnDate.isSameOrBefore(moment(new Date(), 'DD/MM/YYYY'))) {
+                                            athlete["key" + i] = "Attendance Not Marked"
+                                        }
 
-                                    if (fullFormatColumnDate.isSameOrAfter(moment(lastCreatedAt, 'DD/MM/YYYY')) && fullFormatColumnDate.isSameOrBefore(moment(new Date(), 'DD/MM/YYYY'))) {
+                                    }
+                                    var createdAtfirst = moment(user.createdAt[j]).format("DD/MM/YYYY")
+                                    var createdAtnxt = moment(user.createdAt[j + 1]).format("DD/MM/YYYY")
+                                    // if (user.lastName == "Beta") {
+                                    //     console.log(j, fullFormatColumnDate, createdAtfirst, createdAtnxt);
+
+                                    // }
+                                    if (user.subType[0] == "USER_ADD" && fullFormatColumnDate.isSameOrAfter(moment(createdAtfirst, 'DD/MM/YYYY')) && fullFormatColumnDate.isSameOrBefore(moment(createdAtnxt, 'DD/MM/YYYY'))) {
                                         athlete["key" + i] = "Attendance Not Marked"
                                     }
-
+                                    j = j + 2;
                                 }
-                                var createdAtfirst = moment(user.createdAt[j]).format("DD/MM/YYYY")
-                                var createdAtnxt = moment(user.createdAt[j + 1]).format("DD/MM/YYYY")
-                                // if (user.lastName == "Beta") {
-                                //     console.log(j, fullFormatColumnDate, createdAtfirst, createdAtnxt);
-
-                                // }
-                                if (user.subType[0] == "USER_ADD" && fullFormatColumnDate.isSameOrAfter(moment(createdAtfirst, 'DD/MM/YYYY')) && fullFormatColumnDate.isSameOrBefore(moment(createdAtnxt, 'DD/MM/YYYY'))) {
-                                    athlete["key" + i] = "Attendance Not Marked"
-                                }
-                                j = j + 2;
                             }
                         }
-                    }
-                    else {
+                        else {
 
-                        for (let i = 1; i <= this.columnList.length - 2; i++) {
-                            var date = moment(this.columnList[i + 1].label, 'DD/MM (ddd)');
-                            var fullFormatColumnDate = moment(this.fullFormatColumnDates[i - 1], 'DD/MM/YYYY')
-                            athlete["key" + i] = (date.isSameOrBefore(moment().startOf('day')) ? "Attendance Not Marked" : "")
+                            for (let i = 1; i <= this.columnList.length - 2; i++) {
+                                var date = moment(this.columnList[i + 1].label, 'DD/MM (ddd)');
+                                var fullFormatColumnDate = moment(this.fullFormatColumnDates[i - 1], 'DD/MM/YYYY')
+                                athlete["key" + i] = (date.isSameOrBefore(moment().startOf('day')) ? "Attendance Not Marked" : "")
+                            }
                         }
-                    }
 
+                    }
                 }
 
-                for (let coach of this.coaches) {
-                    var user: any = {};
-                    user = this.staffHistory.find(obj => (obj.userId == coach.id))
-                    if (user) {
-                        // if useradd = ["USER_ADD","USER_ADD","USER_REMOVE"]
-                        if (user.subType[0] == "USER_ADD" && user.subType[1] == "USER_ADD") {
-                            user.createdAt.splice(1, 1);
-                            user.subType.splice(1, 1);
-                        }
-                        if (user.subType[0] === "USER_REMOVE") {
-                            console.log("Coach", user.firstName, user.lastName, user.createdAt, user.subType);
-                            user.createdAt.unshift(moment.utc(moment(this.eventStartDate)).format())
-                            user.subType.unshift("USER_ADD")
-                            console.log("Coach", user.firstName, user.lastName, user.createdAt, user.subType);
-                        }
-                        for (let i = 1; i <= this.columnList.length - 2; i++) {
-                            var date = moment(this.columnList[i + 1].label, 'DD/MM (ddd)');
-                            var fullFormatColumnDate = moment(this.fullFormatColumnDates[i - 1], 'DD/MM/YYYY')
-                            var j = 0;
-                            for (j = 0; j < user.createdAt.length;) {
-                                if (user.subType[user.subType.length - 1] == "USER_ADD") {
-                                    var lastCreatedAt = moment(user.createdAt[user.createdAt.length - 1]).format("DD/MM/YYYY")
+                if (this.coaches.length != 0) {
+                    for (let coach of this.coaches) {
+                        var user: any = {};
+                        user = this.staffHistory.find(obj => (obj.userId == coach.id))
+                        if (user) {
+                            // if useradd = ["USER_ADD","USER_ADD","USER_REMOVE"]
+                            if (user.subType[0] == "USER_ADD" && user.subType[1] == "USER_ADD") {
+                                user.createdAt.splice(1, 1);
+                                user.subType.splice(1, 1);
+                            }
+                            if (user.subType[0] === "USER_REMOVE") {
+                                console.log("Coach", user.firstName, user.lastName, user.createdAt, user.subType);
+                                user.createdAt.unshift(moment.utc(moment(this.eventStartDate)).format())
+                                user.subType.unshift("USER_ADD")
+                                console.log("Coach", user.firstName, user.lastName, user.createdAt, user.subType);
+                            }
+                            for (let i = 1; i <= this.columnList.length - 2; i++) {
+                                var date = moment(this.columnList[i + 1].label, 'DD/MM (ddd)');
+                                var fullFormatColumnDate = moment(this.fullFormatColumnDates[i - 1], 'DD/MM/YYYY')
+                                var j = 0;
+                                for (j = 0; j < user.createdAt.length;) {
+                                    if (user.subType[user.subType.length - 1] == "USER_ADD") {
+                                        var lastCreatedAt = moment(user.createdAt[user.createdAt.length - 1]).format("DD/MM/YYYY")
 
-                                    if (fullFormatColumnDate.isSameOrAfter(moment(lastCreatedAt, 'DD/MM/YYYY')) && fullFormatColumnDate.isSameOrBefore(moment(new Date(), 'DD/MM/YYYY'))) {
+                                        if (fullFormatColumnDate.isSameOrAfter(moment(lastCreatedAt, 'DD/MM/YYYY')) && fullFormatColumnDate.isSameOrBefore(moment(new Date(), 'DD/MM/YYYY'))) {
+                                            coach["key" + i] = "Attendance Not Marked"
+                                        }
+
+                                    }
+                                    var createdAtfirst = moment(user.createdAt[j]).format("DD/MM/YYYY")
+                                    var createdAtnxt = moment(user.createdAt[j + 1]).format("DD/MM/YYYY")
+                                    if (user.subType[0] == "USER_ADD" && fullFormatColumnDate.isSameOrAfter(moment(createdAtfirst, 'DD/MM/YYYY')) && fullFormatColumnDate.isSameOrBefore(moment(createdAtnxt, 'DD/MM/YYYY'))) {
                                         coach["key" + i] = "Attendance Not Marked"
                                     }
-
+                                    j = j + 2;
                                 }
-                                var createdAtfirst = moment(user.createdAt[j]).format("DD/MM/YYYY")
-                                var createdAtnxt = moment(user.createdAt[j + 1]).format("DD/MM/YYYY")
-                                if (user.subType[0] == "USER_ADD" && fullFormatColumnDate.isSameOrAfter(moment(createdAtfirst, 'DD/MM/YYYY')) && fullFormatColumnDate.isSameOrBefore(moment(createdAtnxt, 'DD/MM/YYYY'))) {
-                                    coach["key" + i] = "Attendance Not Marked"
-                                }
-                                j = j + 2;
                             }
                         }
-                    }
-                    else {
+                        else {
 
-                        for (let i = 1; i <= this.columnList.length - 2; i++) {
-                            var date = moment(this.columnList[i + 1].label, 'DD/MM (ddd)');
-                            var fullFormatColumnDate = moment(this.fullFormatColumnDates[i - 1], 'DD/MM/YYYY')
-                            coach["key" + i] = (date.isSameOrBefore(moment().startOf('day')) ? "Attendance Not Marked" : "")
+                            for (let i = 1; i <= this.columnList.length - 2; i++) {
+                                var date = moment(this.columnList[i + 1].label, 'DD/MM (ddd)');
+                                var fullFormatColumnDate = moment(this.fullFormatColumnDates[i - 1], 'DD/MM/YYYY')
+                                coach["key" + i] = (date.isSameOrBefore(moment().startOf('day')) ? "Attendance Not Marked" : "")
+                            }
                         }
-                    }
 
+                    }
                 }
+
                 // console.log("3");
                 resolve(1)
             }
 
 
             catch (e) {
-                reject(null)
+                console.log("in catch", e);
+                reject(0)
             }
         });
 
