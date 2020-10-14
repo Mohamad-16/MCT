@@ -149,6 +149,7 @@ export class DashboardComponent {
         "filters": {
             "type": "VALUE",
             "valueFilters": [],
+
         },
         "pagination": {
             "page": 0,
@@ -1048,7 +1049,8 @@ export class DashboardComponent {
 
     // Filter for feeds
     selectFilterForFeeds(value): void {
-
+        this.feedListDate = [];
+        this.feedCount = 0;
         this.selectedFilterFeed = value;
         this.feedFilter.filters.valueFilters = [];
         if (value == "Team Feeds") {
@@ -1143,7 +1145,7 @@ export class DashboardComponent {
 
     // Filter for polls
     selectFilterForPolls(value): void {
-
+        this.pollListDate = []
         this.selectedFilterPoll = value;
         this.pollFilter.filters.valueFilters = [];
         if (value == "Team Polls") {
@@ -1241,7 +1243,8 @@ export class DashboardComponent {
 
     onChangeTab() {
         this.feedListDate = [];
-        this.pollListDate = []
+        this.pollListDate = [];
+        this.feedCount = 0;
         this.pageNumber = 0;
         this.showSeasonFilter = false;
         setTimeout(() => {
@@ -1270,18 +1273,26 @@ export class DashboardComponent {
             "filters": {
                 "type": "VALUE",
                 "valueFilters": [],
+
             },
             "pagination": {
                 "page": 0,
                 "limit": 15
             }
         }
+        let obj = {
+            "key": "isCommunity",
+            "value": true
+        }
+
         this.teamFeedshow = false;
         this.clubFeedShow = false;
 
     }
 
     initialisePollFilters() {
+        this.pollListDate = [];
+        this.pollCount = 0
         this.pollFilter = {
             "sort": ["-createdAt"],
             "filters": {
@@ -1340,7 +1351,10 @@ export class DashboardComponent {
 
 
                 }
-                this.feedCount = data.result.pageInfo[0].count;
+                if (data.result) {
+                    this.feedCount = data.result.pageInfo[0].count;
+
+                }
                 this.preview();
 
             },
@@ -2195,17 +2209,19 @@ export class DashboardComponent {
         this.teamFeedshow = false;
         this.clubFeedShow = false;
         if (this.feedFilter.pagination.page < this.feedCount / 15 && this.feedListDate.length <= this.feedCount) {
-            this.feedFilter = {
-                "sort": ["-createdAt"],
-                "filters": {
-                    "type": "VALUE",
-                    "valueFilters": [],
-                },
-                "pagination": {
-                    "page": this.pageNumber,
-                    "limit": 15
-                }
-            }
+            // this.feedFilter = {
+            //     "sort": ["-createdAt"],
+            //     "filters": {
+            //         "type": "VALUE",
+            //         "valueFilters": [],
+            //     },
+            //     "pagination": {
+            //         "page": this.pageNumber,
+            //         "limit": 15
+            //     }
+            // }
+            this.feedFilter.pagination.page = this.pageNumber;
+            this.feedFilter.pagination.limit = 15
             this.getFeedList(this.feedFilter);
 
         }
