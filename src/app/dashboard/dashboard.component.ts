@@ -1053,6 +1053,8 @@ export class DashboardComponent {
         this.feedCount = 0;
         this.selectedFilterFeed = value;
         this.feedFilter.filters.valueFilters = [];
+        this.feedFilter.pagination.page = 0;
+        this.pageNumber = 0
         if (value == "Team Feeds") {
             let obj = {
                 "key": "postTo",
@@ -1115,7 +1117,10 @@ export class DashboardComponent {
 
     // Sub Filter for Teams and Club feeds
     selectSubFilterForFeeds(value) {
-
+        this.feedListDate = [];
+        this.feedCount = 0;
+        this.feedFilter.pagination.page = 0;
+        this.pageNumber = 0
         if (this.feedFilter.filters.valueFilters.length > 1) {
             this.feedFilter.filters.valueFilters.pop();
         }
@@ -1146,8 +1151,11 @@ export class DashboardComponent {
     // Filter for polls
     selectFilterForPolls(value): void {
         this.pollListDate = []
+        this.pollCount = 0;
+        this.pollFilter.pagination.page = 0;
         this.selectedFilterPoll = value;
         this.pollFilter.filters.valueFilters = [];
+        this.pageNumber = 0
         if (value == "Team Polls") {
             let obj = {
                 "key": "postTo",
@@ -1185,7 +1193,10 @@ export class DashboardComponent {
 
     // Sub Filter for polls
     selectSubFilterForPolls(value) {
-
+        this.pollListDate = []
+        this.pollCount = 0;
+        this.pollFilter.pagination.page = 0;
+        this.pageNumber = 0
         if (this.pollFilter.filters.valueFilters.length > 1) {
             this.pollFilter.filters.valueFilters.pop();
         }
@@ -1246,6 +1257,8 @@ export class DashboardComponent {
         this.pollListDate = [];
         this.feedCount = 0;
         this.pageNumber = 0;
+        this.feedFilter.pagination.page = 0;
+        this.pollFilter.pagination.page = 0;
         this.showSeasonFilter = false;
         setTimeout(() => {
             $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
@@ -1429,7 +1442,7 @@ export class DashboardComponent {
 
                 this.pollLoader = false;
 
-                if (this.feedListDate.length == 0 && data.result.data.length == 0) {
+                if (this.pollListDate.length == 0 && data.result.data.length == 0) {
                     this.pollEmpty = true;
                 }
                 else {
@@ -2237,18 +2250,19 @@ export class DashboardComponent {
         }
         if (this.pollFilter.pagination.page < this.pollCount / 15 && this.pollListDate.length < this.pollCount) {
 
-            this.pollFilter = {
-                "sort": ["-createdAt"],
-                "filters": {
-                    "type": "VALUE",
-                    "valueFilters": [],
-                },
-                "pagination": {
-                    "page": this.pollFilter.pagination.page + 1,
-                    "limit": 15
-                }
-            }
-
+            // this.pollFilter = {
+            //     "sort": ["-createdAt"],
+            //     "filters": {
+            //         "type": "VALUE",
+            //         "valueFilters": [],
+            //     },
+            //     "pagination": {
+            //         "page": this.pollFilter.pagination.page + 1,
+            //         "limit": 15
+            //     }
+            // }
+            this.pollFilter.pagination.page = this.pageNumber;
+            this.pollFilter.pagination.limit = 15
             this.getPollList(this.pollFilter);
             //console.log('scrolled!!');
         }
