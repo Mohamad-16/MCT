@@ -1048,7 +1048,9 @@ export class DashboardComponent {
 
 
     // Filter for feeds
+    // test
     selectFilterForFeeds(value): void {
+        this.feedListDate = [];
         this.feedListDate = [];
         this.feedCount = 0;
         this.selectedFilterFeed = value;
