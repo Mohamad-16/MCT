@@ -1145,7 +1145,7 @@ export class DashboardComponent {
 
     // Filter for polls
     selectFilterForPolls(value): void {
-
+        this.pollListDate = []
         this.selectedFilterPoll = value;
         this.pollFilter.filters.valueFilters = [];
         if (value == "Team Polls") {
