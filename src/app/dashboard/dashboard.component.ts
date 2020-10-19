@@ -1019,6 +1019,7 @@ export class DashboardComponent {
             this.feedFilter['searchKey'] = event.target.value;
             this.timeout = setTimeout(() => {
                 this.feedLoader = true;
+                this.feedListDate = []
                 this.getFeedList(this.feedFilter);
             }, 1000)
         }
@@ -1026,6 +1027,7 @@ export class DashboardComponent {
             this.pollFilter['searchKey'] = event.target.value;
             this.timeout = setTimeout(() => {
                 this.pollLoader = true;
+                this.pollListDate = []
                 this.getPollList(this.pollFilter);
             }, 1000)
         }
@@ -1050,7 +1052,6 @@ export class DashboardComponent {
     // Filter for feeds
     // test
     selectFilterForFeeds(value): void {
-        this.feedListDate = [];
         this.feedListDate = [];
         this.feedCount = 0;
         this.selectedFilterFeed = value;
@@ -1621,6 +1622,7 @@ export class DashboardComponent {
                 else {
                     this.ErrorshowService.showRespMesg(data);
                 }
+                this.feedListDate = []
                 this.getFeedList(this.feedFilter);
             }, err => {
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body));
@@ -1647,6 +1649,7 @@ export class DashboardComponent {
                 else {
                     this.ErrorshowService.showRespMesg(data);
                 }
+                this.feedListDate = []
                 this.getFeedList(this.feedFilter);
             }, err => {
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body));
@@ -1712,6 +1715,7 @@ export class DashboardComponent {
                 else {
                     this.ErrorshowService.showRespMesg(data);
                 }
+                this.feedListDate = []
                 this.getFeedList(this.feedFilter);
                 this.progressText = ""
                 this.showProgressText = false
@@ -1777,6 +1781,7 @@ export class DashboardComponent {
         this.logAmplitudeEvent("ADMIN_POLL_CLOSE")
         this.SettingService.pollClose(obj._id).subscribe(
             data => {
+                this.pollListDate = []
                 this.getPollList(this.pollFilter)
                 this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: 'Successfully ended the Poll' });
             }, err => {
@@ -1821,6 +1826,7 @@ export class DashboardComponent {
         this.SettingService.createPoll(reqObj).subscribe(
             data => {
                 this.pollLoader = false;
+                this.pollListDate = []
                 this.getPollList(this.pollFilter)
                 this.ErrorshowService.showRespMesg(data);
             },
