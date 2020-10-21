@@ -35,6 +35,7 @@ import { ImageViewerComponent } from 'ngx-image-viewer/ngx-image-viewer';
 import { DomSanitizer } from '@angular/platform-browser';
 import { resolve } from 'url';
 import { element } from 'protractor';
+import { isInteger } from 'core-js/fn/number';
 interface city {
     name: string,
     city: string
@@ -805,7 +806,7 @@ export class DashboardComponent {
                 let selectedSeasonId = localStorage.getItem('selectedSeasonId')
                 this.currentSeason = this.seasonData.filter(val => val.isActive == true)
                 let lcoalSeasonValue = localStorage.getItem('selectedSeasonId')
-                if (!lcoalSeasonValue && this.currentSeason[0].isActive) {
+                if (!lcoalSeasonValue && this.currentSeason[0] && this.currentSeason[0].isActive) {
                     this.seasonId = this.currentSeason[0]._id
                     this.seasonName = this.currentSeason[0]._id
                 }
@@ -1020,6 +1021,7 @@ export class DashboardComponent {
             this.timeout = setTimeout(() => {
                 this.feedLoader = true;
                 this.feedListDate = []
+                this.feedFilter.pagination.page = 0
                 this.getFeedList(this.feedFilter);
             }, 1000)
         }
@@ -1028,6 +1030,7 @@ export class DashboardComponent {
             this.timeout = setTimeout(() => {
                 this.pollLoader = true;
                 this.pollListDate = []
+                this.pollFilter.pagination.page = 0
                 this.getPollList(this.pollFilter);
             }, 1000)
         }
@@ -1308,6 +1311,7 @@ export class DashboardComponent {
 
     initialisePollFilters() {
         this.pollListDate = [];
+        this.pollFilter.pagination.page = 0
         this.pollCount = 0
         this.pollFilter = {
             "sort": ["-createdAt"],
@@ -1379,6 +1383,7 @@ export class DashboardComponent {
                 this.feedLoader = false;
                 this.feedEmpty = true;
                 this.feedListDate = []
+                this.feedFilter.pagination.page = 0
             }
         )
     }
@@ -1483,6 +1488,7 @@ export class DashboardComponent {
                 this.pollLoader = false;
                 this.pollEmpty = true;
                 this.pollListDate = [];
+                this.pollFilter.pagination.page = 0
                 // let showerror = JSON.parse(err._body);
                 // this.ErrorshowService.Showerror(showerror); 
             }
@@ -1623,6 +1629,7 @@ export class DashboardComponent {
                     this.ErrorshowService.showRespMesg(data);
                 }
                 this.feedListDate = []
+                this.feedFilter.pagination.page = 0
                 this.getFeedList(this.feedFilter);
             }, err => {
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body));
@@ -1650,6 +1657,7 @@ export class DashboardComponent {
                     this.ErrorshowService.showRespMesg(data);
                 }
                 this.feedListDate = []
+                this.feedFilter.pagination.page = 0
                 this.getFeedList(this.feedFilter);
             }, err => {
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body));
@@ -1715,7 +1723,8 @@ export class DashboardComponent {
                 else {
                     this.ErrorshowService.showRespMesg(data);
                 }
-                this.feedListDate = []
+                this.feedListDate = [];
+                this.feedFilter.pagination.page = 0
                 this.getFeedList(this.feedFilter);
                 this.progressText = ""
                 this.showProgressText = false
@@ -1782,6 +1791,7 @@ export class DashboardComponent {
         this.SettingService.pollClose(obj._id).subscribe(
             data => {
                 this.pollListDate = []
+                this.pollFilter.pagination.page = 0
                 this.getPollList(this.pollFilter)
                 this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: 'Successfully ended the Poll' });
             }, err => {
@@ -1827,6 +1837,7 @@ export class DashboardComponent {
             data => {
                 this.pollLoader = false;
                 this.pollListDate = []
+                this.pollFilter.pagination.page = 0
                 this.getPollList(this.pollFilter)
                 this.ErrorshowService.showRespMesg(data);
             },
@@ -2219,60 +2230,28 @@ export class DashboardComponent {
     }
     onScroll() {
 
-        this.pageNumber = this.pageNumber + 1
-        //console.log(this.pageNumber);
+        this.pageNumber = this.feedFilter.pagination.page + 1
+        console.log(this.pageNumber, this.feedCount / 15, this.pageNumber < this.feedCount / 15);
         //console.log(this.feedCount);
-
-        if (this.pageNumber > this.feedCount / 15) {
-            this.pageNumber = 1
-        }
-
         this.teamFeedshow = false;
         this.clubFeedShow = false;
-        if (this.feedFilter.pagination.page < this.feedCount / 15 && this.feedListDate.length <= this.feedCount) {
-            // this.feedFilter = {
-            //     "sort": ["-createdAt"],
-            //     "filters": {
-            //         "type": "VALUE",
-            //         "valueFilters": [],
-            //     },
-            //     "pagination": {
-            //         "page": this.pageNumber,
-            //         "limit": 15
-            //     }
-            // }
+        if (this.pageNumber < this.feedCount / 15 && this.feedListDate.length < this.feedCount) {
             this.feedFilter.pagination.page = this.pageNumber;
             this.feedFilter.pagination.limit = 15
+            console.log('!!');
             this.getFeedList(this.feedFilter);
 
         }
-        //console.log('scrolled!!');
+
     }
     onPollScroll() {
-
-
-        //console.log(this.pageNumber);
-        //console.log(this.pollCount);
-        if (this.pageNumber > this.feedCount / 15) {
-            this.pageNumber = 1
-        }
-        if (this.pollFilter.pagination.page < this.pollCount / 15 && this.pollListDate.length < this.pollCount) {
-
-            // this.pollFilter = {
-            //     "sort": ["-createdAt"],
-            //     "filters": {
-            //         "type": "VALUE",
-            //         "valueFilters": [],
-            //     },
-            //     "pagination": {
-            //         "page": this.pollFilter.pagination.page + 1,
-            //         "limit": 15
-            //     }
-            // }
+        this.pageNumber = this.pollFilter.pagination.page + 1
+        console.log(this.pageNumber, this.pollCount / 15, this.pageNumber < this.pollCount / 15);
+        if (this.pageNumber < (this.pollCount / 15) && this.pollListDate.length < this.pollCount) {
             this.pollFilter.pagination.page = this.pageNumber;
             this.pollFilter.pagination.limit = 15
             this.getPollList(this.pollFilter);
-            //console.log('scrolled!!');
+            console.log('!!');
         }
 
 
