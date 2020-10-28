@@ -87,7 +87,7 @@ export class CalenderService {
             .post(respData.url + '?docType=USER', formData, { headers: respData.headers }).map(res => res.json());
     }
     deleteEvent(eventId) {
-        var respData = CommonService.authReq('web/api/v1/calendar/event/' + eventId);
+        var respData = CommonService.authReq(`api/v1/calendar/event/${eventId}`);
         return this.http.delete(respData.url, { headers: respData.headers }).map(res => res.json())
     }
     cancelEvent(data) {

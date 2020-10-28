@@ -805,7 +805,10 @@ export class AthleteDetailComponent {
 
 
                 acc[item.email]._id.push(item._id);
-                acc[item.email].typeOfContact.push(item.typeOfContact);
+                if (!acc[item.email].typeOfContact.includes(item.typeOfContact)) {
+                    acc[item.email].typeOfContact.push(item.typeOfContact);
+
+                }
                 //console.log(acc[item.Email]);
                 return acc;
             }, {});
@@ -813,8 +816,7 @@ export class AthleteDetailComponent {
             for (const key in newObj) {
                 this.athleteDetail.contacts.push(newObj[key]);
             }
-            //this.athleteDetail.contacts[0].typeOfContact.push('HH')
-            //console.log("------------------------------------> ", this.athleteDetail.contacts);
+            console.log("------------------------------------> ", this.athleteDetail.contacts);
         }
 
         //console.log("---+--+--", this.athleteDetail.isRejected);
