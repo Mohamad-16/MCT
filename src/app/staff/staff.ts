@@ -256,6 +256,9 @@ export class StaffComponent {
                     this.seasonId = 'All Season';
                     this.seasonName = 'All Season';
                 }
+                if (this.seasonData && this.seasonData.length == 0) {
+                    this.seasonId = ''
+                }
                 localStorage.setItem('selectedSeasonId', this.seasonId)
                 this.refreshList()
             }

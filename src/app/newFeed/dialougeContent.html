@@ -30,9 +30,23 @@
                             <div class="brdr-black-1 pad0 brdr-rds-top-10 "
                                 [ngClass]="isEdit ? 'brdr-rds-btm-10' : 'brdr-bottom-0'">
                                 <!-- <textarea class="form-control feedDesc ptrauto brdr-rds-top-10"
-                                    placeholder="Write something" [(ngModel)]="newFeedData.content"></textarea> -->
-                                <quill-editor [(ngModel)]="newFeedData.content" [options]="editorOptions">
-                                </quill-editor>
+                                    placeholder="Write something" [(ngModel)]="newFeedData.content"
+                                    #editorId></textarea> -->
+                                <!-- <quill-editor [(ngModel)]="newFeedData.content" [options]="editorOptions">
+                                </quill-editor> -->
+                                <!-- <quill-editor [(ngModel)]="htmlText" placeholder="Enter Text" [modules]="quillConfig"
+                                    (onSelectionChanged)="onSelectionChanged($event)" (onContentChanged)="onContentChanged($event)"></quill-editor> -->
+
+                                <div #editorId (onSelectionChanged)="onSelectionChanged($event)"
+                                    (onContentChanged)="onContentChanged(event)" style="height: 200px;">
+
+                                </div>
+                                <!-- <object id="editorId" type="text/html" data="https://quilljs.com/standalone/full/"
+                                    style="
+                                      width: 700px;
+                                      height: 500px;
+                                      margin-left: 200px;
+                                  "></object> -->
                                 <span class=" text-danger" *ngIf="errorMap.get('feeddesc')!=null">
                                     {{errorMap.get('feeddesc')}}</span>
                                 <div class="ptb15 pos-rel width100" *ngIf="newFeedData.links.length > 0">

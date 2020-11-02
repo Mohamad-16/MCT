@@ -1060,10 +1060,10 @@ export class StaffDetailComponent {
             this.showErrorMessage('Please fill USASF Credentialling Number')
             return false
         }
-        else if (+this.staffDetail.age >= 16 && moment(this.usasf_exp.jsdate).isSameOrBefore(moment())) {
-            this.showErrorMessage('Invalid USASF Expiry Date')
-            return false
-        }
+        // else if (+this.staffDetail.age >= 16 && this.usasf_exp.jsdate && moment(this.usasf_exp.jsdate).isSameOrBefore(moment())) {
+        //     this.showErrorMessage('Invalid USASF Expiry Date')
+        //     return false
+        // }
         else if (!_.isEmpty(this.WCCFiles) && _.isEmpty(this.WCCFiles.id)) {
             this.showErrorMessage('Please enter WCC Document ID')
             return false
