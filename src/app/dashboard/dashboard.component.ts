@@ -817,6 +817,9 @@ export class DashboardComponent {
                     this.seasonId = 'All Season';
                     this.seasonName = 'All Season';
                 }
+                if (this.seasonData && this.seasonData.length == 0) {
+                    this.seasonId = ''
+                }
                 localStorage.setItem('selectedSeasonId', this.seasonId)
                 this.getInitialData();
             }
@@ -1660,7 +1663,9 @@ export class DashboardComponent {
                 this.feedFilter.pagination.page = 0
                 this.getFeedList(this.feedFilter);
             }, err => {
-                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                console.log(err);
+
+                // this.ErrorshowService.showRespMesg(JSON.parse(err._body));
             }
         )
     }
@@ -1862,7 +1867,10 @@ export class DashboardComponent {
         this.logAmplitudeEvent("ADMIN_POLL_DELETE")
         this.SettingService.pollDelete(res._id).subscribe(
             data => {
-                this.pollListDate.splice(res, 1);
+                // this.pollListDate.splice(res, 1);
+                this.pollListDate = []
+                this.pollFilter.pagination.page = 0
+                this.getPollList(this.pollFilter);
 
             }, err => {
                 let showerror = JSON.parse(err._body);

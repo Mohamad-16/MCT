@@ -221,7 +221,9 @@ export class CalenderView {
                     this.seasonId = 'All Season';
                     this.seasonName = 'All Season';
                 }
-
+                if (this.seasonData && this.seasonData.length == 0) {
+                    this.seasonId = ''
+                }
                 localStorage.setItem('selectedSeasonId', this.seasonId)
                 this.endedSeason = this.seasonData.filter((val) => val._id === this.seasonId).map((val) => val.isEnded)[0]
                 // if (this.seasonId == "All Season") {

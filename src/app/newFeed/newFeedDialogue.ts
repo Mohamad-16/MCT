@@ -1,4 +1,4 @@
-import { NgModule, Component, ViewChild, Output, ElementRef, Input, EventEmitter } from '@angular/core';
+import { NgModule, Component, ViewChild, Output, ElementRef, Input, EventEmitter, AfterViewInit } from '@angular/core';
 import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
 import * as _ from 'underscore';
 import { FileReaderEvent } from "../interface/fileReader.interface";
@@ -9,10 +9,19 @@ import { REGEX } from "../services/regx.service";
 import { SettingService } from '../services/settingService';
 import { TeamService } from '../services/team.service';
 import { ErrorshowService } from '../services/error_show.service';
-import { DomSanitizer } from '@angular/platform-browser';
+// import { DomSanitizer } from '@angular/platform-browser';
+import { Pipe, PipeTransform } from "@angular/core";
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { environment } from '../../environments/environment';
 import { Observable } from 'rxjs/Observable';
 import { element } from 'protractor';
+// import { Quill } from 'quill';
+import * as Quill from "quill";
+import "quill-mention";
+// import { import } from 'quill';
+import { ChangeDetectorRef } from '@angular/core';
+import { QuillEditorComponent } from 'ngx-quill-editor/quillEditor.component';
+import * as $ from "jquery";
 @Component({
     selector: "new_feed",
     templateUrl: "newFeedDialouge.html"
@@ -114,9 +123,28 @@ export class NewFeedComponent {
     metaObjResponse: any = {};
     loadMetaData: any = []
     seasonData: any;
+    toolbarOptions = [
+        ['bold', 'italic', 'underline', 'strike'],        // toggled buttons
+        ['blockquote', 'code-block'],
+        [{ 'list': 'ordered' }, { 'list': 'bullet' }],
+        [{ 'direction': 'rtl' }],                         // text direction
+        [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
+        [{ 'color': [] }, { 'background': [] }],          // dropdown with defaults from theme
+        [{ 'font': [] }],
+        [{ 'align': [] }],
+
+        ['clean']                                         // remove formatting button
+    ];
+    @ViewChild('editorId') editorIdRef: ElementRef;
+
+    quill;
+    html: any;
+    test: boolean;
+    temp: any;
+    QuillEditorComponent: any;
 
 
-    constructor(private SettingService: SettingService, private sanitizer: DomSanitizer, public TeamService: TeamService, public dialogRef: MdDialogRef<NewFeedComponent>) {
+    constructor(private SettingService: SettingService, private sanitizer: DomSanitizer, public TeamService: TeamService, public dialogRef: MdDialogRef<NewFeedComponent>, private cdRef: ChangeDetectorRef) {
         let parentData = this.dialogRef._containerInstance.dialogConfig.data;
 
         this.isEdit = parentData.isEdit;
@@ -146,7 +174,7 @@ export class NewFeedComponent {
             this.newFeedData = {
                 id: this.feedData._id,
                 content: this.feedData.desc,
-                links: this.feedData.links.map((link) => { return { linkUrl: link } }),
+                links: this.feedData.links && this.feedData.links.length > 0 ? this.feedData.links.map((link) => { return { linkUrl: link } }) : '',
                 media: [],
                 sharedTo: [],
                 feedOn: this.feedData.postTo
@@ -189,7 +217,99 @@ export class NewFeedComponent {
         }
         this.getListArr();
     }
+    //@mention
+    ngAfterViewInit() {
+        console.log("=====>test", this.editorIdRef.nativeElement);
 
+        // console.log("editor-ref", this.editorIdRef);
+        // console.log("outerHTML", this.editorIdRef.nativeElement.outerHTML);
+        // console.log("innerHTML", this.editorIdRef.nativeElement);
+        this.editorIdRef.nativeElement.innerHTML = this.newFeedData.content
+        this.quill = new Quill(this.editorIdRef.nativeElement, {
+
+            formats: ["bold", "italic", "image", "mention", "color", "link", "underline", "strike", "list", "background", "align", "clean", "header", "blockquote", "indent"],
+            theme: 'snow',
+            modules: {
+                toolbar: this.toolbarOptions,
+                mention: {
+                    // allowedChars: /^[A-Za-z\sÅÄÖåäö]*$/,
+                    mentionDenotationChars: ["@", "#"],
+                    listItemClass: 'ql-mention-list-item',
+                    mentionContainerClass: 'ql-mention-list-container',
+                    mentionListClass: 'ql-mention-list',
+                    source: async (searchTerm, renderList, mentionChar) => {
+                        const matchedPeople = await this.suggestPeople(searchTerm);
+                        renderList(matchedPeople);
+
+                        console.log("==>mentionChar", matchedPeople, mentionChar);
+
+
+                    },
+
+
+                }
+
+            }
+        });
+        // @mention
+        console.log("=>", this.newFeedData.content, this.editorIdRef);
+        // this.editorIdRef.nativeElement.innerHTML = this.sanitizer.bypassSecurityTrustHtml(this.newFeedData.content)
+        // this.quill.clipboard.dangerouslyPasteHTML(this.newFeedData.content);
+        // this.editorIdRef.nativeElement.innerHTML = this.newFeedData.content
+        // this.editorIdRef.nativeElement.innerHTML = this.newFeedData.content
+        // this.test = true
+        console.log("hari", this.editorIdRef);
+
+        // this.quill.clipboard.dangerouslyPasteHTML(5, '&nbsp;<b>World</b>');
+    }
+
+
+    async suggestPeople(searchTerm) {
+        const allPeople = [
+            {
+                id: 101,
+                value: "Fredrik Sundqvist",
+                mention: false
+            },
+            {
+                id: 102,
+                value: "Patrik Sjölin",
+                mention: false
+            },
+            {
+                id: 103,
+                value: "Anitha",
+                mention: false
+            },
+            {
+                id: 104,
+                value: "Rosy",
+                mention: false
+            }
+        ];
+
+        return allPeople.filter(person => person.value.includes(searchTerm));
+    }
+
+    onSelectionChanged(event) {
+        if (event.oldRange == null) {
+            this.onFocus();
+        }
+        if (event.range == null) {
+            this.onBlur();
+        }
+        console.log("onSelectionChanged", event);
+    }
+
+    onContentChanged(event) {
+        console.log(event);
+    }
+    onFocus() {
+        console.log("On Focus");
+    }
+    onBlur() {
+        console.log("Blurred");
+    }
     getMediaUrl(id) {
         return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
     }
@@ -216,13 +336,19 @@ export class NewFeedComponent {
             };
             this.TeamService.getTeamList(filter).subscribe(
                 async data => {
-                    let notEndedSeasonIds: any = []
-                    notEndedSeasonIds = await this.getSeasonsList()
-                    data.result.data.forEach(element => {
-                        if (notEndedSeasonIds.includes(element.season)) {
-                            this.listArr.push(element)
-                        }
-                    });
+                    if (this.isEdit) {
+                        this.listArr = data.result.data;
+                    }
+                    else {
+                        let notEndedSeasonIds: any = []
+                        notEndedSeasonIds = await this.getSeasonsList()
+                        data.result.data.forEach(element => {
+                            if (notEndedSeasonIds.includes(element.season)) {
+                                this.listArr.push(element)
+                            }
+                        });
+                    }
+
 
                     this.setUpData()
                     this.apiLoader = false;
@@ -267,6 +393,25 @@ export class NewFeedComponent {
     }
 
     saveFeed() {
+        // @mention
+        this.html = this.quill.root.innerHTML;
+        var dataa = this.quill.root.innerHTML
+        var array = jQuery.makeArray($(this.quill.root.innerHTML).find('span[class="mention"]'));
+        // var temp = $(this.quill.root.innerHTML).find('span[class="mention"]').toArray().forEach(element => {
+        //     return element
+        // });
+        // var temp = $(this.quill.root.innerHTML).find('span[class="mention"]').attr("data-value")
+        var temp = $('p').filter('span[class="mention"]').attr("data-value");
+        console.log(array);
+        var temp1 = array.map((element) => (element.dataset.id))
+        var temp2 = array.map((element) => (element.innerText))
+        var temp3 = array.map((element) => (element.attributes))
+        console.log("result temp1", temp1);
+        console.log("result temp2", temp2);
+        console.log("result temp3", temp3);
+
+
+        this.newFeedData.content = this.html;
         if (this.validations(0)) {
 
             var selectedChxbox = [];
@@ -589,4 +734,7 @@ export class NewFeedComponent {
 
         });
     }
+
+
+
 }

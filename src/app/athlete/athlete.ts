@@ -304,7 +304,7 @@ export class AthleteComponent {
                 let selectedSeasonId = localStorage.getItem('selectedSeasonId')
                 this.currentSeason = this.seasonData.filter(val => val.isActive == true)
                 let lcoalSeasonValue = localStorage.getItem('selectedSeasonId')
-                if (!lcoalSeasonValue && this.currentSeason[0].isActive) {
+                if (!lcoalSeasonValue && this.currentSeason && this.currentSeason[0].isActive) {
                     this.seasonId = this.currentSeason[0]._id
                     this.seasonName = this.currentSeason[0]._id
                     this.filterQuery.filters.valueFilters = [{
@@ -323,7 +323,12 @@ export class AthleteComponent {
                     this.seasonId = 'All Season';
                     this.seasonName = 'All Season';
                 }
+                if (this.seasonData && this.seasonData.length == 0) {
+                    this.seasonId = ''
+                }
                 localStorage.setItem('selectedSeasonId', this.seasonId)
+                console.log("season,this.seasonData.length", this.seasonData.length, this.seasonId);
+
                 this.refreshList()
             }
         }, err => {
@@ -344,8 +349,9 @@ export class AthleteComponent {
             this.seasonId = seasonIdVal
         } else {
             this.seasonId = '';
-
+            //this.seasonId = 'All Season';
         }
+        console.log(seasonIdVal);
 
         let init = {
             offset: 0

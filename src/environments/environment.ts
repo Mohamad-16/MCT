@@ -6,6 +6,9 @@
 export const environment = {
   production: false,
   apiHost: 'https://qaapi.mycheertribe.com.au/',
+  // apiHost: 'https://8e0f23dd0d7c.ngrok.io/',
+  // apiHost: 'https://ec9324495fda.ngrok.io/',
+  // apiHost: 'https://6a6e7f5bb6c0.ngrok.io/',
   // apiHost: "http://192.168.11.179:3000/",
   // apiHost: 'https://e51f370e8bf2.ngrok.io/',
   cdnHost: '',
