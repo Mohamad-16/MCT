@@ -99,4 +99,10 @@ export class AthleteService {
         var respData = CommonService.authReq('web/api/v1/exports/users/atheletes');
         return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
     }
+    getTaggingUser(reqObj) {
+        console.log("log", reqObj.feedId, reqObj.searchKey)
+        var respData = CommonService.authReq(`api/v1/feed/${reqObj.feedId}/tag_users?searchKey=${reqObj.searchKey}`);
+        return this.http.get(respData.url, { headers: respData.headers }).map(res => res.json());
+
+    }
 }

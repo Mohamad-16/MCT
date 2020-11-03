@@ -199,7 +199,7 @@
 
                     </ng-template>
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                        *ngIf="list?.key == 'status' && selectedTabIndx == 7">
+                        *ngIf="list?.key == 'status' && selectedTabIndx == 7 && selectedTabIndx != 4">
                         <!--[ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'"-->
                         <div class="activInactivStatus" [mdTooltipPosition]="'above'"
                             [mdTooltip]="row?.isApproved? (row?.isDeleted? 'Deleted' : 'Approved'): (row?.isRejected? 'Rejected': 'Pending')">
@@ -207,7 +207,15 @@
                             <img src="../../assets/cheerTribeImages/inactive1.png" *ngIf="!row?.isApproved">
                         </div>
                     </ng-template>
-
+                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                        *ngIf="list?.key == 'status' && selectedTabIndx == 4">
+                        <!--[ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'"-->
+                        <div class="activInactivStatus" [mdTooltipPosition]="'above'"
+                            [mdTooltip]="row?.isApproved? (row?.isDeleted? 'Deleted' : 'Approved'): (row?.isRejected? 'Rejected': 'Pending')">
+                            <img src="../../assets/cheerTribeImages/statusActive.png" *ngIf="row?.isApproved">
+                            <img src="../../assets/cheerTribeImages/inactive1.png" *ngIf="!row?.isApproved">
+                        </div>
+                    </ng-template>
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
                         *ngIf="list?.key == 'classes'">
                         <!--[ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'"-->
