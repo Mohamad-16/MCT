@@ -22,6 +22,7 @@ import "quill-mention";
 import { ChangeDetectorRef } from '@angular/core';
 import { QuillEditorComponent } from 'ngx-quill-editor/quillEditor.component';
 import * as $ from "jquery";
+import { AthleteService } from '../services/athleteService'
 @Component({
     selector: "new_feed",
     templateUrl: "newFeedDialouge.html"
@@ -142,9 +143,10 @@ export class NewFeedComponent {
     test: boolean;
     temp: any;
     QuillEditorComponent: any;
+    peopleToTag: any = [];
 
 
-    constructor(private SettingService: SettingService, private sanitizer: DomSanitizer, public TeamService: TeamService, public dialogRef: MdDialogRef<NewFeedComponent>, private cdRef: ChangeDetectorRef) {
+    constructor(private SettingService: SettingService, private sanitizer: DomSanitizer, public TeamService: TeamService, public dialogRef: MdDialogRef<NewFeedComponent>, private cdRef: ChangeDetectorRef, private athleteServices: AthleteService) {
         let parentData = this.dialogRef._containerInstance.dialogConfig.data;
 
         this.isEdit = parentData.isEdit;
@@ -237,16 +239,14 @@ export class NewFeedComponent {
                     listItemClass: 'ql-mention-list-item',
                     mentionContainerClass: 'ql-mention-list-container',
                     mentionListClass: 'ql-mention-list',
-                    source: async (searchTerm, renderList, mentionChar) => {
-                        const matchedPeople = await this.suggestPeople(searchTerm);
+                    source: async (searchTerm, renderList) => {
+                        const matchedPeople = await this.suggestPeople(searchTerm, this.newFeedData.id);
                         renderList(matchedPeople);
-
-                        console.log("==>mentionChar", matchedPeople, mentionChar);
-
-
                     },
-
-
+                    // onSelect: async (item, insertItem) => {
+                    //     console.log("onSelect item", item.value);
+                    //     console.log("onSelect insertitem", insertItem);
+                    // }
                 }
 
             }
@@ -264,31 +264,35 @@ export class NewFeedComponent {
     }
 
 
-    async suggestPeople(searchTerm) {
-        const allPeople = [
-            {
-                id: 101,
-                value: "Fredrik Sundqvist",
-                mention: false
-            },
-            {
-                id: 102,
-                value: "Patrik Sjölin",
-                mention: false
-            },
-            {
-                id: 103,
-                value: "Anitha",
-                mention: false
-            },
-            {
-                id: 104,
-                value: "Rosy",
-                mention: false
-            }
-        ];
+    async suggestPeople(searchTerm, feedId) {
+        var reqobj = {
+            feedId: feedId,
+            searchKey: searchTerm
+        }
+        return new Promise((resolve) => {
+            try {
+                this.peopleToTag = []
+                this.athleteServices.getTaggingUser(reqobj).subscribe(res => {
+                    console.log(res.result);
+                    res.result.forEach(element => {
+                        var obj = {
+                            id: element._id,
+                            value: element.name
+                        }
+                        this.peopleToTag.push(obj)
+                    });
 
-        return allPeople.filter(person => person.value.includes(searchTerm));
+                    resolve(this.peopleToTag)
+                },
+                    err => {
+                        let showerror = JSON.parse(err._body);
+                        console.log("tagging user");
+                    });
+            }
+            catch (e) {
+                resolve([])
+            }
+        });
     }
 
     onSelectionChanged(event) {
