@@ -1521,12 +1521,15 @@ export class DashboardComponent {
     }
 
     editMyComment(modifiedComment: any, originalComment: any, feed: any) {
+        console.log(modifiedComment);
+
         this.changeToViewMode(originalComment)
         let reqObj = {
-            "commentText": modifiedComment.commentText
+            "commentText": modifiedComment.commentData.commentText,
+            "usersTagged": modifiedComment.usersTaggedArray
         }
         this.logAmplitudeEvent("ADMIN_POST_ADD_COMMENT")
-        this.SettingService.editComment(reqObj, modifiedComment._id).subscribe(
+        this.SettingService.editComment(reqObj, modifiedComment.commentData._id).subscribe(
             data => {
                 this.getComments(feed, true);
             }, err => {
@@ -1567,10 +1570,15 @@ export class DashboardComponent {
             )
         }
         else {
+            console.log("ref", ref);
+
             let reqObj = {
                 "feedId": ref.list1._id,
-                "commentText": ref.comment1.replace(/^\s+|\s+$/g, '')
+                "commentText": ref.comment1.replace(/^\s+|\s+$/g, ''),
+                "usersTagged": ref.usersTaggedAray
             }
+            console.log(reqObj);
+
             this.logAmplitudeEvent("ADMIN_POST_ADD_COMMENT")
             this.SettingService.addComment(reqObj).subscribe(
                 data => {
@@ -1645,6 +1653,7 @@ export class DashboardComponent {
         var reqObj = {
             "feedDesc": res.content,
             "links": [],
+            "usersTagged": res.usersTaggedArray
         };
         for (let j = 0; j < res.links.length; j++) {
             reqObj.links.push(res.links[j].linkUrl);

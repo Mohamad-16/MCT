@@ -101,3 +101,17 @@
   top: -5px;
   right: -5px;
 }
+.postButton{
+    background-color: #9999ff !important;
+    border-radius: 18px;
+    padding: 6px 15px;
+    font-size: 13px !important;
+    color: rgba(0, 0, 0, 0.6) !important;
+    font-weight: 600;
+    font-weight: 600;
+    height: 36px !important;
+    margin-top: 10px;
+    color: white !important;
+    border-radius: 10px;
+    border-color: rgb(131 117 193);
+}
