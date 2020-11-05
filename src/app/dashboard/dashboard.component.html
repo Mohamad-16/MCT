@@ -1112,7 +1112,9 @@
                                                             <!--</div>-->
                                                             <text-area [feedIndex]="feedIndex" [list]="list"
                                                                 [listOfFeeds]="feedListDate"
-                                                                (eventEmitText)="addMyComment($event, res)"></text-area>
+                                                                (eventEmitText)="addMyComment($event, res)"
+                                                                [commentType]="true"></text-area>
+                                                            <!-- [commentType]="true" -->
                                                             <!--<textarea class="form-control" [(ngModel)]="userComment[feedIndex]"></textarea>-->
                                                             <!--<span class="text-danger" *ngIf="errorMap.get('commentBox'+feedIndex)!=null">{{errorMap.get('commentBox'+feedIndex)}}</span>-->
                                                         </div>
@@ -1184,17 +1186,22 @@
                                                                         </confirmDelete>
                                                                     </md-menu>
                                                                 </p>
-
+                                                                <!-- 
                                                                 <p class="mb5"
                                                                     *ngIf="!clist.isEditing && clist.commentText">
-                                                                    {{clist.commentText}} </p>
+                                                                    {{clist.commentText}} </p> -->
+                                                                <p class="mb5"
+                                                                    *ngIf="!clist.isEditing && clist.commentText"
+                                                                    [innerHtml]="clist.commentText">
+                                                                </p>
                                                                 <!-- <p class="mb5" *ngIf="clist.isEditing && clist.commentText"
                                                                 (click)="changeToViewMode(clist)">
                                                                 Editing {{clist.commentText}} </p> -->
                                                                 <text-area *ngIf="clist.isEditing && clist.commentText"
                                                                     [isEdit]="true" [commentData]="clist"
                                                                     (eventEmitText)="editMyComment($event, clist, list)"
-                                                                    (eventCancelText)="changeToViewMode(clist)">
+                                                                    (eventCancelText)="changeToViewMode(clist)"
+                                                                    [commentType]="true" [list]="list">
                                                                 </text-area>
 
                                                                 <div *ngIf="clist.photoIds" class="mt15 mb15">

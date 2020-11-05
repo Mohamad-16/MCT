@@ -23,6 +23,7 @@ import { ChangeDetectorRef } from '@angular/core';
 import { QuillEditorComponent } from 'ngx-quill-editor/quillEditor.component';
 import * as $ from "jquery";
 import { AthleteService } from '../services/athleteService'
+import _Quill from 'quill'
 @Component({
     selector: "new_feed",
     templateUrl: "newFeedDialouge.html"
@@ -221,11 +222,8 @@ export class NewFeedComponent {
     }
     //@mention
     ngAfterViewInit() {
-        console.log("=====>test", this.editorIdRef.nativeElement);
+        // console.log("=====>test", this.editorIdRef.nativeElement);
 
-        // console.log("editor-ref", this.editorIdRef);
-        // console.log("outerHTML", this.editorIdRef.nativeElement.outerHTML);
-        // console.log("innerHTML", this.editorIdRef.nativeElement);
         this.editorIdRef.nativeElement.innerHTML = this.newFeedData.content
         this.quill = new Quill(this.editorIdRef.nativeElement, {
 
@@ -251,16 +249,7 @@ export class NewFeedComponent {
 
             }
         });
-        // @mention
-        console.log("=>", this.newFeedData.content, this.editorIdRef);
-        // this.editorIdRef.nativeElement.innerHTML = this.sanitizer.bypassSecurityTrustHtml(this.newFeedData.content)
-        // this.quill.clipboard.dangerouslyPasteHTML(this.newFeedData.content);
-        // this.editorIdRef.nativeElement.innerHTML = this.newFeedData.content
-        // this.editorIdRef.nativeElement.innerHTML = this.newFeedData.content
-        // this.test = true
-        console.log("hari", this.editorIdRef);
 
-        // this.quill.clipboard.dangerouslyPasteHTML(5, '&nbsp;<b>World</b>');
     }
 
 
@@ -407,13 +396,12 @@ export class NewFeedComponent {
         // var temp = $(this.quill.root.innerHTML).find('span[class="mention"]').attr("data-value")
         var temp = $('p').filter('span[class="mention"]').attr("data-value");
         console.log(array);
-        var temp1 = array.map((element) => (element.dataset.id))
-        var temp2 = array.map((element) => (element.innerText))
-        var temp3 = array.map((element) => (element.attributes))
-        console.log("result temp1", temp1);
-        console.log("result temp2", temp2);
-        console.log("result temp3", temp3);
+        var usersTaggedArray = array.map((element) => (element.dataset.id))
+        // var temp2 = array.map((element) => (element.innerText))
+        // var temp3 = array.map((element) => (element.attributes))
+        console.log("result temp1", usersTaggedArray);
 
+        this.newFeedData.usersTaggedArray = usersTaggedArray
 
         this.newFeedData.content = this.html;
         if (this.validations(0)) {

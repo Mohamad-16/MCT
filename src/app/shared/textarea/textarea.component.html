@@ -1,15 +1,22 @@
-<div class="comment-input textarea-view" *ngIf="!isEdit">
-    <textarea class="my-textarea textarea-format" autosize [(ngModel)]="userComment[feedIndex]" rows="1"
-        (keyup.enter)="addMyComment1($event);false" placeholder="Write a comment...">
+<!-- comment creation -->
+<div *ngIf="!isEdit" style="display: flex;">
+    <div class="comment-input textarea-view" style="display:flex;align-items: center;margin-right: 15px;">
+        <textarea #commentEditorId *ngIf="!commentType" class="my-textarea textarea-format" autosize
+            [(ngModel)]="userComment[feedIndex]" rows="1" (keyup.enter)="addMyComment1($event);false"
+            placeholder="Write a comment...">
     </textarea>
-    <fileUpload1 class="my-p file-view" (emitfun)="uploadImage1($event, res)" [filetypes]="FileType"
-        [fileSizes]="FileSize" [id]="'comment' + feedIndex ">
-        <span class="glyphicon glyphicon-camera btn-lg text-icon plr15 pt0 pb0 pull-right"
-            style="line-height: 1.3333333;">
-        </span>
-    </fileUpload1>
-</div>
+        <div #commentEditorId *ngIf="commentType" (onSelectionChanged)="onSelectionChanged($event)" style="width: 90%;">
+        </div>
+        <fileUpload1 class="my-p file-view" (emitfun)="uploadImage1($event, res)" [filetypes]="FileType"
+            [fileSizes]="FileSize" [id]="'comment' + feedIndex ">
+            <span class="glyphicon glyphicon-camera btn-lg text-icon plr15 pt0 pb0 pull-right"
+                style="line-height: 1.3333333;">
+            </span>
+        </fileUpload1>
+    </div>
 
+    <button class="postButton ng-star-inserted" *ngIf="commentType" (click)="addMyComment1($event);false">post</button>
+</div>
 <!-- <div class="image-view" *ngIf="!isEdit && this.listOfFeeds[feedIndex].preview ">
     <img [src]="this.listOfFeeds[feedIndex].preview" height="100"><span
         class="pos-absolute rit-25px top-65 cursorPt miconcloseX deleteIcon" style=" z-index: 2;
@@ -43,16 +50,15 @@
             <source [src]="this.listOfFeeds[feedIndex].preview" type="video/mp4">
         </video>
     </div>
-    <button class="list-button ng-star-inserted"
-   
-        (click)="addMyComment1($event);false">Post
-        Comment</button>
+    <!-- <button class="list-button ng-star-inserted" (click)="addMyComment1($event);false">Post
+        Comment</button> -->
 </div>
 <!-- Harinetha -->
 <div class="comment-input textarea-view" *ngIf="isEdit">
-    <textarea class="my-textarea textarea-format" autosize [(ngModel)]="comment" rows="1"
+    <textarea *ngIf="!commentType" class="my-textarea textarea-format" autosize [(ngModel)]="comment" rows="1"
         (keyup.enter)="saveMyComment($event);false" placeholder="Write a comment...">
     </textarea>
+    <div #commentEditorId *ngIf="commentType" (onSelectionChanged)="onSelectionChanged($event)"></div>
 </div>
 <div class="col-md-12 mt10 mb10 plr0" *ngIf="isEdit">
     <button class="btn-feed" (click)="saveMyComment($event)">
