@@ -91,13 +91,15 @@ export class TextareaComponent implements OnInit {
             modules: {
                 // toolbar: this.toolbarOptions,
                 mention: {
-                    // allowedChars: /^[A-Za-z\sÅÄÖåäö]*$/,
+                    allowedChars: /^[A-Za-z\sÅÄÖåäö]*$/,
                     mentionDenotationChars: ["@", "#"],
                     listItemClass: 'ql-mention-list-item',
                     mentionContainerClass: 'ql-mention-list-container',
                     mentionListClass: 'ql-mention-list',
                     source: async (searchTerm, renderList) => {
                         const matchedPeople = await this.suggestPeople(searchTerm, this.feedid);
+                        console.log("matchedPeople", matchedPeople);
+
                         renderList(matchedPeople);
                     },
                     // onSelect: async (item, insertItem) => {
@@ -125,9 +127,10 @@ export class TextareaComponent implements OnInit {
         console.log("call", reqobj, this.userComment[this.feedIndex]);
         return new Promise((resolve) => {
             try {
-                this.peopleToTag = []
+
                 this.athleteService.getTaggingUser(reqobj).subscribe(res => {
                     // console.log(res.result);
+                    this.peopleToTag = []
                     res.result.forEach(element => {
                         var obj = {
                             id: element._id,
@@ -156,8 +159,7 @@ export class TextareaComponent implements OnInit {
         var usersTaggedAray = array.map((element) => (element.dataset.id))
         // usersTaggedAray.forEach((e) => (this.list.usersTagged.push(e)))
         console.log("result temp1", usersTaggedAray);
-
-
+        console.log("this.quill.root.innerHTML", this.quill.root.innerText)
         this.userComment[this.feedIndex] = this.userComment[this.feedIndex] ? this.userComment[this.feedIndex] : this.quill.root.innerHTML;
         this.quill.root.innerHTML = ''
         var imageDetails1 = this.imageDetails;
@@ -175,9 +177,9 @@ export class TextareaComponent implements OnInit {
         }
         else {
             if (image1) {
-                this.eventEmitText.emit({ list1, feedIndex1, comment1, image1, imageEvent });
+                this.eventEmitText.emit({ list1, feedIndex1, comment1, image1, imageEvent, usersTaggedAray });
                 this.listOfFeeds[this.feedIndex].preview = "";
-            } else {
+            } else if (this.quill.getText().trim().length != 0) {
                 this.eventEmitText.emit({ list1, feedIndex1, comment1, usersTaggedAray });
             }
 
@@ -199,7 +201,9 @@ export class TextareaComponent implements OnInit {
             usersTaggedArray: usersTaggedArray
         }
         // this.eventEmitText.emit(this.commentData)
-        this.eventEmitText.emit(commentEdited)
+        if (this.quill.getText().trim().length != 0) {
+            this.eventEmitText.emit(commentEdited)
+        }
     }
 
     cancel() {

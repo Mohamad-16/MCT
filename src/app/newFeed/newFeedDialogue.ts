@@ -232,7 +232,7 @@ export class NewFeedComponent {
             modules: {
                 toolbar: this.toolbarOptions,
                 mention: {
-                    // allowedChars: /^[A-Za-z\sÅÄÖåäö]*$/,
+                    allowedChars: /^[A-Za-z\sÅÄÖåäö]*$/,
                     mentionDenotationChars: ["@", "#"],
                     listItemClass: 'ql-mention-list-item',
                     mentionContainerClass: 'ql-mention-list-container',
@@ -260,9 +260,9 @@ export class NewFeedComponent {
         }
         return new Promise((resolve) => {
             try {
-                this.peopleToTag = []
+
                 this.athleteServices.getTaggingUser(reqobj).subscribe(res => {
-                    console.log(res.result);
+                    this.peopleToTag = []
                     res.result.forEach(element => {
                         var obj = {
                             id: element._id,
@@ -419,8 +419,11 @@ export class NewFeedComponent {
                 if (this.newFeedData.feedOn != 'staff') {
                     if (this.newFeedData.sharedTo.length > 0) {
                         this.emptyCheck = false;
-                        this.emitParent.emit(this.newFeedData);
-                        this.closeModel();
+                        if (this.quill.getText().trim().length != 0) {
+                            this.emitParent.emit(this.newFeedData);
+                            this.closeModel();
+                        }
+
                     } else {
                         this.emptyCheck = true;
                     }
