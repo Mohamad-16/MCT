@@ -88,6 +88,8 @@ export class AthleteComponent {
     itemsPropToSort: any = ["firstName", "filledAASCFParticipantWaiverForm", "filledAthleteMembershipForm", "payment", "invoice", "user.firstName"];
     exportResult: any = [];
     idArray: any = [];
+    endedncurrentseason: any;
+    hidePreRegTab: boolean;
 
 
     constructor(private TeamService: TeamService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, public snackBar: MdSnackBar, private AthleteService: AthleteService) {
@@ -304,6 +306,13 @@ export class AthleteComponent {
                 let selectedSeasonId = localStorage.getItem('selectedSeasonId')
                 this.currentSeason = this.seasonData.filter(val => val.isActive == true)
                 let lcoalSeasonValue = localStorage.getItem('selectedSeasonId')
+                this.endedncurrentseason = this.seasonData.filter(val => (val.isActive == true || val.isEnded == true)).map(val => val._id)
+                if (this.endedncurrentseason.includes(selectedSeasonId)) {
+                    this.hidePreRegTab = true;
+                }
+                else {
+                    this.hidePreRegTab = false
+                }
                 if (!lcoalSeasonValue && this.currentSeason && this.currentSeason[0].isActive) {
                     this.seasonId = this.currentSeason[0]._id
                     this.seasonName = this.currentSeason[0]._id
@@ -324,7 +333,7 @@ export class AthleteComponent {
                     this.seasonName = 'All Season';
                 }
                 if (this.seasonData && this.seasonData.length == 0) {
-                    this.seasonId = ''
+                    this.seasonId = 'All Season';
                 }
                 localStorage.setItem('selectedSeasonId', this.seasonId)
                 console.log("season,this.seasonData.length", this.seasonData.length, this.seasonId);
@@ -343,7 +352,12 @@ export class AthleteComponent {
 
 
     changeSeason(seasonIdVal) {
-
+        if (this.endedncurrentseason.includes(seasonIdVal)) {
+            this.hidePreRegTab = true
+        }
+        else {
+            this.hidePreRegTab = false
+        }
         localStorage.setItem('selectedSeasonId', seasonIdVal)
         if (seasonIdVal != 'All Season') {
             this.seasonId = seasonIdVal

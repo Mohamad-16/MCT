@@ -1,6 +1,6 @@
 <!-- comment creation -->
 <div *ngIf="!isEdit" style="display: flex;">
-    <div class="comment-input textarea-view" style="display:flex;align-items: center;margin-right: 15px;">
+    <div class="comment-input textarea-view" style="display:flex;align-items: center;margin-right: 15px;height: 65px;">
         <textarea #commentEditorId *ngIf="!commentType" class="my-textarea textarea-format" autosize
             [(ngModel)]="userComment[feedIndex]" rows="1" (keyup.enter)="addMyComment1($event);false"
             placeholder="Write a comment...">

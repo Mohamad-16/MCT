@@ -17,7 +17,9 @@
             </div>
         </div>
         <div class="row mlr0 tab-container setTopBrdrRadius ">
-            <md-tab-group (selectChange)="onChangeTab()" [(selectedIndex)]="selectedTabIndx">
+            <md-tab-group (selectChange)="onChangeTab()" [(selectedIndex)]="selectedTabIndx"
+                [ngClass]="{'class-hide-tab5': hidePreRegTab}">
+                <!-- -->
                 <!-- 0 -->
                 <md-tab>
                     <ng-template md-tab-label class="my-font-size">
@@ -45,7 +47,7 @@
                 <!-- 4 -->
                 <md-tab>
                     <ng-template md-tab-label class="my-font-size">
-                        Future Season Signup
+                        Preregistration Requests
                     </ng-template>
                 </md-tab>
                 <md-tab>
