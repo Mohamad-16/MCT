@@ -179,7 +179,7 @@ export class TextareaComponent implements OnInit {
             if (image1) {
                 this.eventEmitText.emit({ list1, feedIndex1, comment1, image1, imageEvent, usersTaggedAray });
                 this.listOfFeeds[this.feedIndex].preview = "";
-            } else if (this.quill.getText().trim().length != 0) {
+            } else if (this.quill.getText().trim().length != 0 || usersTaggedAray.length != 0) {
                 this.eventEmitText.emit({ list1, feedIndex1, comment1, usersTaggedAray });
             }
 
