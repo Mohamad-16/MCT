@@ -61,6 +61,8 @@ export class StaffComponent {
     historyFilter: any;
     idArray: any = [];
     exportResult: any = [];
+    hidePreRegTab: any;
+    endedncurrentseason: any;
     constructor(public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, public StaffService: StaffService) {
         // this.fetch((data) => { this.rows = data; });
         this.errorMap = new MapService();
@@ -237,6 +239,13 @@ export class StaffComponent {
                 let selectedSeasonId = localStorage.getItem('selectedSeasonId')
                 this.currentSeason = this.seasonData.filter(val => val.isActive == true)
                 let lcoalSeasonValue = localStorage.getItem('selectedSeasonId')
+                this.endedncurrentseason = this.seasonData.filter(val => (val.isActive == true || val.isEnded == true)).map(val => val._id)
+                if (this.endedncurrentseason.includes(selectedSeasonId)) {
+                    this.hidePreRegTab = true;
+                }
+                else {
+                    this.hidePreRegTab = false
+                }
                 if (!lcoalSeasonValue && this.currentSeason[0].isActive) {
                     this.seasonId = this.currentSeason[0]._id
                     this.seasonName = this.currentSeason[0]._id
@@ -279,7 +288,12 @@ export class StaffComponent {
 
 
     changeSeason(seasonIdVal) {
-
+        if (this.endedncurrentseason.includes(seasonIdVal)) {
+            this.hidePreRegTab = true;
+        }
+        else {
+            this.hidePreRegTab = false
+        }
         localStorage.setItem('selectedSeasonId', seasonIdVal)
         if (seasonIdVal != 'All Season') {
             this.seasonId = seasonIdVal
