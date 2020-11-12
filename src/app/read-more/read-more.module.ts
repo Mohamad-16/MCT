@@ -7,7 +7,7 @@ import { SafePipe } from '../safe.pipe';
     CommonModule
   ],
   declarations: [ReadMoreComponent, SafePipe],
-  exports: [ReadMoreComponent]
+  exports: [ReadMoreComponent, SafePipe]
 })
 export class ReadMoreModule {
 

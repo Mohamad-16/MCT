@@ -21,7 +21,6 @@ import { VgBufferingModule } from 'videogular2/buffering';
 import { Select2Component } from 'angular-select2-component';
 import { LightboxModule } from 'angular2-lightbox';
 //import { Autosize } from 'angular2-autosize';
-import { SafePipe } from '../safe.pipe';
 import { ImageViewerModule } from "ngx-image-viewer";
 import { ReadMoreModule } from '../read-more/read-more.module';
 import { InfiniteScrollModule } from 'angular2-infinite-scroll';
@@ -56,7 +55,6 @@ import { InfiniteScrollModule } from 'angular2-infinite-scroll';
   ],
   declarations: [DashboardComponent,
     Select2Component,
-    // SafePipe
     //      Autosize
   ]
 })

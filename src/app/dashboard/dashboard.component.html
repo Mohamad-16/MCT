@@ -1190,10 +1190,22 @@
                                                                 <p class="mb5"
                                                                     *ngIf="!clist.isEditing && clist.commentText">
                                                                     {{clist.commentText}} </p> -->
-                                                                <p class="mb5"
+                                                                <!-- <p class="mb5"
                                                                     *ngIf="!clist.isEditing && clist.commentText"
                                                                     [innerHtml]="clist.commentText">
+                                                                </p> -->
+                                                                <!-- changed due to show mobile comments -->
+                                                                <p class="mb5"
+                                                                    *ngIf="!clist.isEditing && clist.commentText"
+                                                                    [innerHtml]="clist.commentText| safe: 'html'">
                                                                 </p>
+                                                                <!-- <div class="iframe-container">
+                                                                    <iframe class=" no-scroll ql-editor" id="myframe"
+                                                                        [srcdoc]="clist.commentText | safe: 'html'"
+                                                                        name="iframe_b"
+                                                                        style="border:none;width: 100%;position: relative;overflow-y: auto !important;"
+                                                                        *ngIf="!clist.isEditing && clist.commentText"></iframe>
+                                                                </div> -->
                                                                 <!-- <p class="mb5" *ngIf="clist.isEditing && clist.commentText"
                                                                 (click)="changeToViewMode(clist)">
                                                                 Editing {{clist.commentText}} </p> -->
