@@ -48,13 +48,13 @@ export class EventCancelModel {
             this.lastCloseResult = result;
             this.dialogRef = null;
         });
-        console.log('this.dialogRef', this.dialogRef);
+        //console.log('this.dialogRef', this.dialogRef);
 
         this.dialogRef.componentInstance.emitParent.subscribe(res => {
-            console.log('res', res);
+            //console.log('res', res);
             this.emitfun.emit(res);
         });
-        console.log('triggerd model...')
+        //console.log('triggerd model...')
     }
 }
 
@@ -74,10 +74,11 @@ export class EventCancelModelDialoueComponet {
     activeDatesArray = []
     selectedActiveDates = []
     selectedAll = false
+    unDoSelectedActiveDates: any;
 
     constructor(public dialogRef: MdDialogRef<EventCancelModelDialoueComponet>) {
         let parentData = this.dialogRef._containerInstance.dialogConfig.data;
-        console.log('parentData', parentData);
+        console.log('this.activeDates', this.activeDates);
         this.activeDates = parentData.activeDates
         this.cancelledActiveDates = parentData.cancelledActiveDates ? parentData.cancelledActiveDates : []
         this.eventDate = moment(+parentData.eventDate)
@@ -99,7 +100,8 @@ export class EventCancelModelDialoueComponet {
 
     //form  data for checkbox
     formUiData() {
-        this.activeDatesArray = []
+        this.activeDatesArray = [];
+        console.log("1", this.activeDates)
         if (this.activeDates && this.activeDates.length > 0) {
             this.activeDates.forEach(activeDate => {
                 this.activeDatesArray.push({
@@ -109,6 +111,9 @@ export class EventCancelModelDialoueComponet {
                 })
             });
         }
+        console.log("2", this.activeDates)
+        console.log("3", this.activeDatesArray);
+
     };
 
     getFormattedDate(date) {
@@ -135,13 +140,18 @@ export class EventCancelModelDialoueComponet {
                 activeDate => {
                     return activeDate.status == true && !activeDate.alreadyCancelled
                 }
-            ).map(activeDate => { return activeDate.activeDate })
+            ).map(activeDate => { return activeDate.activeDate });
+            this.unDoSelectedActiveDates = this.activeDatesArray.filter(activeDate => {
+                return activeDate.status == false && activeDate.alreadyCancelled
+            }).map(activeDate => { return activeDate.activeDate })
         }
         else {
             this.selectedActiveDates = [this.eventDate.format("YYYY-MM-DDT00:00:00.000") + "Z"]
+
         }
         var response = {
             selectedActiveDates: this.selectedActiveDates,
+            unDoSelectedActiveDates: this.unDoSelectedActiveDates,
             isAllCancelled: this.activeDates.length == this.activeDatesArray.filter(
                 activeDate => {
                     return activeDate.status == true

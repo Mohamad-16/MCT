@@ -1,0 +1,11 @@
+div.collapsed {
+            height: 100px;
+            overflow: hidden;
+        }
+:host /deep/       .ql-editor{
+            overflow-y: hidden;
+        }
+
+.no-scroll {
+  pointer-events: none;
+}

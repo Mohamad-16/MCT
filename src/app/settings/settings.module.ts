@@ -1,9 +1,11 @@
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import {MdTabsModule ,  MdIconModule, MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule, MdMenuModule, MdTooltipModule
-, MdCheckboxModule} from '@angular/material';
-import {CoreModule} from 'app/core.module';
+import {
+    MdTabsModule, MdIconModule, MdCardModule, MdButtonModule, MdListModule, MdProgressBarModule, MdMenuModule, MdTooltipModule
+    , MdCheckboxModule
+} from '@angular/material';
+import { CoreModule } from 'app/core.module';
 import { DatepickerModule } from 'angular2-material-datepicker';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { FormsModule } from '@angular/forms';
@@ -12,7 +14,9 @@ import { SettingRoutes } from './seeting.routing';
 //window['CKEDITOR_BASEPATH'] = '//cdn.ckeditor.com/4.6.0/full/'
 //import { CKEditorModule } from 'ng2-ckeditor';
 import { QuillEditorModule } from 'ngx-quill-editor';
-import { FilterPipe} from '../pipes/search-filter.pipe'
+import { FilterPipe } from '../pipes/search-filter.pipe'
+import { NgxMyDatePickerModule } from 'ngx-mydatepicker';
+import { DatetimePopupModule } from 'ngx-bootstrap-datetime-popup';
 
 @NgModule({
     imports: [
@@ -31,9 +35,11 @@ import { FilterPipe} from '../pipes/search-filter.pipe'
         MdTooltipModule,
         DatepickerModule,
         MdCheckboxModule,
-        QuillEditorModule
+        QuillEditorModule,
+        NgxMyDatePickerModule.forRoot(),
+        DatetimePopupModule.forRoot(),
     ],
-    declarations: [ SettingComponent,FilterPipe ]
+    declarations: [SettingComponent, FilterPipe]
 })
 
-export class SettingModule {}
+export class SettingModule { }

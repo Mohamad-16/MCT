@@ -9,7 +9,7 @@
     </div>
     <div class="row mlr0 dialouge-body mtb0">
         <div class="col-md-12" *ngIf="!teamLoader">
-            <div class="row height482px over-y custom_scrol">
+            <div class="row height498px over-y custom_scrol">
                 <span class="col-md-12 dialouge-title font-16 ptb15 text-center" *ngIf="isSelectedDateCancelable">
                     This date ({{getFormattedDate(eventDate)}})
                     <md-slide-toggle ngDefaultControl [(ngModel)]="cancelSelection"
@@ -27,8 +27,9 @@
                     </div>
                     <div class="col-md-4 ptb5 plr5" *ngFor="let list of activeDatesArray">
                         <div class="mlr10 mtb10 eventBorder pad15">
+                            <!-- [disabled]="list.alreadyCancelled" -->
                             <md-checkbox mdRipple="false" [(ngModel)]="list.status" [disableRipple]="true"
-                                (change)="validateSelectAll()" [disabled]="list.alreadyCancelled">
+                                (change)="validateSelectAll()">
                                 {{getFormattedDate(list.activeDate)}}
                             </md-checkbox>
                         </div>

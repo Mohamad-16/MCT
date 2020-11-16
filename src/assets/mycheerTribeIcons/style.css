@@ -84,3 +84,7 @@
 .miconTeams:before {
   content: "\e906";
 }
+.blur {
+    background-color: #d0d0f1 !important;
+    cursor: not-allowed !important;
+}

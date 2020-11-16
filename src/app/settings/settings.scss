@@ -20,6 +20,9 @@
 .search-container {
   background-color: #f5f5f5;
   .srchText {
+    .form-control{
+      padding: 7px 39px 7px 12px
+    }
     .material-icons.mat-icon {
       position: absolute;
       right: 25px;
@@ -138,7 +141,7 @@
   width: 46%;
 }
 .search-width{
-  width: 67% !important;
+  width: 100% !important;
 }
 .width60px{
   text-align: center !important;
@@ -272,4 +275,86 @@ datatable-body-cell:nth-child(1) > div > md-checkbox.example-margin.bgColor-Air-
 .btn-deactivate {
   border: 1px solid #f10962;
   background-color: #f10962;
+}
+
+.loader {
+  margin-left: 42%;
+  margin-right: 42%;
+}
+
+.blink {
+  animation: blink 2s steps(5, start) infinite;
+  -webkit-animation: blink 1s steps(5, start) infinite;
+}
+
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+@-webkit-keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+.deleteIcon {
+  z-index: 2;
+  background: #9999ff;
+  border-radius: 50%;
+  height: 15px;
+  width: 15px;
+  line-height: 15px;
+  font-size: 8px;
+  text-align: center;
+  top: -5px;
+  right: -5px;
+}
+
+.datepicker__calendar__cancel[_ngcontent-c16]{
+  color:white !important;
+  background-color: rgba(153,153,255,0.93)  !important;
+  
+}
+
+.datepicker__calendar__cancel[_ngcontent-c15]{
+  color:white !important;
+  background-color: rgba(153,153,255,0.93) !important;
+  
+}
+
+
+.datepicker__calendar__cancel[_ngcontent-c14]{
+  color:white !important;
+  background-color: rgba(153,153,255,0.93) !important;
+  
+}
+.unblur{
+  opacity: 1 !important;
+}
+.blur{
+  opacity: 0.5 !important
+}
+.newFloorWidth{
+  width: 87px !important;
+}
+
+.newSubCategory{
+  width: 137px !important;
+}
+.ql-toolbar{
+  .ql-formats:nth-of-type(2n){
+    display: none !important;
+  }
+  .ql-formats:nth-of-type(3n){
+    display: none !important;
+  }
+  .ql-formats:nth-of-type(4n){
+    display: none !important;
+  }
+
+}
+.ql-toolbar{
+   display: none !important; 
 }

@@ -12,7 +12,7 @@
             <span class="pull-right miconcloseX closeX pos-rel top5 cursorPt" (click)="closeModel()"></span>
         </div>
     </div>
-    <div class="row mlr0 dialouge-body height482px over-y custom_scrol">
+    <div class="row mlr0 dialouge-body height498px over-y custom_scrol">
         <div class="col-md-12 padlr0">
             <div class="row mlr0 pad20 brdr-btm-ccc-1">
                 <div class="col-md-12 plr0">
@@ -21,8 +21,7 @@
                             <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="uploadFileType"
                                 [fileSizes]="fileSizes">
                                 <div class="col-md-10 form-group">
-                                    <img [src]="profilePicture"
-                                        onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'"
+                                    <img [src]="profilePicture" onError="this.src='../../../assets/images/avatar.png'"
                                         class="profilePicture">
 
                                 </div>

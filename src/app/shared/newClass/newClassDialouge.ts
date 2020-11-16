@@ -28,6 +28,7 @@ export class NewClassModel {
 
     @Input() alreadySelectedClass: any;
     @Input() filter: any;
+    @Input() teamSeason: any;
     @Output() emitfun = new EventEmitter()
 
     ngOnInit() {
@@ -39,7 +40,8 @@ export class NewClassModel {
     openExportModel() {
         this.config.data = {
             alreadySelectedClass: this.alreadySelectedClass,
-            filter: this.filter
+            filter: this.filter,
+            teamSeason: this.teamSeason
         }
         this.dialogRef = this.dialog.open(NewClassModelDialoueComponet, this.config);
         this.dialogRef.afterClosed().subscribe(result => {
@@ -47,10 +49,10 @@ export class NewClassModel {
             this.dialogRef = null;
         });
         this.dialogRef.componentInstance.emitParent.subscribe(res => {
-            console.log('res', res);
+            //console.log('res', res);
             this.emitfun.emit(res);
         });
-        console.log('triggerd model...')
+        //console.log('triggerd model...')
     }
 }
 
@@ -68,6 +70,8 @@ export class NewClassModelDialoueComponet {
     eventsEmpty: boolean = false
     @Input() deafultClass: any;
     @Output() emitParent = new EventEmitter()
+    teamSeason: any;
+
     addLocFilter: any = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
     locFilter: any = {
         "key": "locations._id",
@@ -76,6 +80,7 @@ export class NewClassModelDialoueComponet {
 
     constructor(public dialogRef: MdDialogRef<NewClassModelDialoueComponet>, public CalenderService: CalenderService, private SettingService: SettingService) {
         let parentData = this.dialogRef._containerInstance.dialogConfig.data;
+        this.teamSeason = parentData.teamSeason;
         this.selectedClass = parentData.alreadySelectedClass ? parentData.alreadySelectedClass : []
         this.filter = parentData.filter ? parentData.filter : {
             filters: {
@@ -89,6 +94,13 @@ export class NewClassModelDialoueComponet {
                 rangeFilter: []
             }
         }
+        // if(this.teamSeason){
+        //     obj.filters.valueFilters.push( {
+        //         "key": "currentSeason",
+
+        //         "value":this.teamSeason
+        //     })
+        // }
     }
 
     closeModel() {
@@ -136,24 +148,39 @@ export class NewClassModelDialoueComponet {
     }
 
     formUiData() {
-        console.log(this.selectedClass)
+        //console.log(this.selectedClass)
         if (this.selectedClass && this.selectedClass.length > 0) {
             for (let i = 0; i < this.eventListArray.length; i++) {
                 if (this.selectedClass.findIndex(t => t._id == this.eventListArray[i]._id) > -1) {
                     this.eventListArray[i].status = true;
-                    console.log("True")
+                    //console.log("True")
                 }
             }
         }
     };
-
+    // Harinetha
+    // getEventsOfType(type) {
+    //     var events = this.eventListArray.filter(list => {
+    //         return list.type[0]._id === type.id
+    //     });
+    //     return events
+    // }
     getEventsOfType(type) {
+        console.log("type", type.name);
+
         var events = this.eventListArray.filter(list => {
             return list.type[0]._id === type.id
         });
-        return events
+        console.log("events", events);
+        const sorted = events.sort((t1, t2) => {
+            const name1 = t1.tittle.toLowerCase();
+            const name2 = t2.tittle.toLowerCase();
+            if (name1 > name2) { return 1; }
+            if (name1 < name2) { return -1; }
+            return 0;
+        });
+        return sorted
     }
-
     saveFun() {
         this.selectedClass = [];
         var finalClass = {

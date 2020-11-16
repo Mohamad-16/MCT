@@ -4,7 +4,44 @@
   display: none;
 }
 
+:host /deep/ .mat-tab-label:nth-child(6) {
+  display: none;
+}
+.strick-bar{
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  padding: 10px;
+  margin-left: 15px;
+  // background-color: #ffffff;
+  z-index: 1000;
+  margin-right: 0px;
+  width: auto;
+}
+.flex{
+  display: flex;
+}
+
+.back-btn-box{
+  display: inline-block;
+  width: 50%;
+}
+.save-btn-box{
+  display: inline-block;
+  width: 50%;
+  text-align: right;
+  margin-right: 10px;
+}
+
 .athletedetailContainerr {
+  // style for scroll
+  bottom: 0;
+  top: 47px;
+  position: fixed;
+  margin-right: 25px;
+  width: calc(100vw - 115px);
+  overflow-y: auto;
+
   box-shadow: 0 0 7px rgba(0, 0, 0, 0.2);
   background-color: #ffffff;
   margin-left: 15px;
@@ -168,12 +205,12 @@ label  , .cus-label {
   text-align: center;
   &.active {
     border: 1px solid #9999ff;
-    color: #9999ff;
+    color: #e3f2fd;
+    background-color: #9999ff;
   }
   &.inActive {
     border: 1px solid #9999ff;
-    color: #e3f2fd;
-    background-color: #9999ff;
+    color: #9999ff;
   }
 }
 
@@ -287,4 +324,28 @@ label  , .cus-label {
 
 .signatureLabel {
   width : 150px;
+}
+
+.attendanceDates {
+  font-size: 13px;
+  border: 1px solid #ccc;
+  padding: 5px 10px;
+  margin-right: 10px;
+  border-radius: 4px;
+  text-transform: capitalize;
+  display: inline-block;
+  margin: 5px;
+}
+
+.deleteIcon {
+  z-index: 2;
+  background: #9999ff;
+  border-radius: 50%;
+  height: 15px;
+  width: 15px;
+  line-height: 15px;
+  font-size: 8px;
+  text-align: center;
+  top: -5px;
+  right: -5px;
 }

@@ -1,0 +1,19 @@
+<div [class.collapsed]="isCollapsed" #feedShow>
+  <p class="feedDesc ql-editor" [innerHTML]="content.desc | safe: 'html'"
+    *ngIf="content.createdBy[0].isAdmin || content.isCommunity">
+  </p>
+
+  <div class="iframe-container">
+    <iframe class=" no-scroll ql-editor" id="myframe" [srcdoc]="content.desc | safe: 'html'" name="iframe_b"
+      style="border:none;width: 100%;position: relative;overflow-y: auto !important;"
+      *ngIf="!content.createdBy[0].isAdmin && !content.isCommunity"
+      onload="this.style.height=(this.contentWindow.document.body.scrollHeight+50)+'px';"
+      [ngStyle]="{'height': 'content.dynamicIframeHeight'}"></iframe>
+  </div>
+  <ng-content></ng-content>
+</div>
+<div style="text-align: right;">
+  <a style="    text-align: right;
+    color: #9a94ef;" [class.hidden]="hideToggle" (click)="toggleView()">Read
+    {{isCollapsed? 'more':'less'}}...</a>
+</div>

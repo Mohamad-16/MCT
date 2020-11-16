@@ -27,7 +27,14 @@ import { TeamService } from '../services/team.service';
 import { CalenderService } from '../services/calenderService';
 import { Observable } from 'rxjs';
 import { Http } from '@angular/http'
+import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'angular2-lightbox';
 import 'rxjs/Rx';
+import { listLocales } from 'ngx-bootstrap';
+import { CustomEvent } from 'ngx-image-viewer/src/app/image-viewer/image-viewer-config.model';
+import { ImageViewerComponent } from 'ngx-image-viewer/ngx-image-viewer';
+import { DomSanitizer } from '@angular/platform-browser';
+import { resolve } from 'url';
+import { element } from 'protractor';
 interface city {
     name: string,
     city: string
@@ -43,9 +50,7 @@ export class DashboardComponent {
     appChartLoading = true;
     ageChartLoading = true;
     locationChartLoading = true;
-    staffLeaveListLoading: boolean;
-    pendingApprovalListLoading: boolean;
-    upcomingEventListLoading: boolean;
+
     feedEmpty = false;
     pollEmpty = false;
     rootUrl: string = environment.apiHost;
@@ -106,9 +111,11 @@ export class DashboardComponent {
         userName: '',
         leaveReq: [],
         pendingApproval: [],
+        pendingDualAccountApproval: [],
         events: [],
         deactiveReq: [],
-        casualClassBookings: []
+        casualClassBookings: [],
+        futureSeasonSignUp: []
     };
     loginUser: any;
     charactersWithDisabled: any = [
@@ -123,7 +130,7 @@ export class DashboardComponent {
     staffCount = '';
     eventCount = '';
     teamCount = '';
-    public locations: IDropdownItem[];
+    public locations: IDropdownItem[] = [];
     public options: any;
     public dropdownConfiguration: IMultiselectConfig;
     setValueDialogue: any;
@@ -145,7 +152,7 @@ export class DashboardComponent {
         },
         "pagination": {
             "page": 0,
-            "limit": 0
+            "limit": 15
         }
     }
     pollFilter = {
@@ -167,67 +174,46 @@ export class DashboardComponent {
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
     @ViewChild('emailRef') emailRef: ElementRef;
     @ViewChild(CasualClassBookingModel) casualClassBookingModel: CasualClassBookingModel;
+    // @ViewChild(ImageViewerComponent) viewContainerRef: ImageViewerComponent;
+    //apo eduthutu work agutha 
+
+    // @ViewChild(ImageViewerComponent) imgasefed: ImageViewerComponent;
     locationChartisEmpty: boolean;
     deactivateListLoading: boolean;
     casualClassBookingListLoading: boolean;
+    staffLeaveListLoading: boolean;
+    pendingApprovalListLoading: boolean;
+    upcomingEventListLoading: boolean;
+    dualAccountApprovalListLoading: boolean;
+    progressText: string = "";
+    showProgressText: boolean = false;
+    seasonId;
+    seasonName;
+    seasonData;
+    currentSeason;
+    imgArray: any = [];
+    imageIndex: any;
+    dynamicIframeHeight: string;
+    loadMetaData: boolean = false;
+    showSeasonFilter: boolean = false;
+    futureSeasonSignUpLoader: boolean;
+    selectedDate = new Date();
+    pageNumber: any = 0;
+    feedCount: any;
+    selectedSeasonStartDate = new Date();
+    selectedSeasonEndDate = new Date();
+    pollCount: any;
+    constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox,
+        private atp: AmazingTimePickerService, public CalenderService: CalenderService,
+        public TeamService: TeamService, public toastr: ToastsManager,
+        public ErrorshowService: ErrorshowService, private SettingService: SettingService,
+        private sharedDataService: SharedDataService, private router: Router,
+        private cd: ChangeDetectorRef, public locationRefreshService: LocationRefreshService,
+        public domsanitizer: DomSanitizer,
+        public http: Http) {
+        this.imageIndex = 0
+        this.getSeasonsList();
 
-
-    constructor(private atp: AmazingTimePickerService, public CalenderService: CalenderService, public TeamService: TeamService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private sharedDataService: SharedDataService, private router: Router, private cd: ChangeDetectorRef, public locationRefreshService: LocationRefreshService) {
-        this.clubName = localStorage.getItem('clubName');
-        this.errorMap = new MapService();
-        var oneMonthBefore = new Date();
-        oneMonthBefore.setMonth(oneMonthBefore.getMonth() - 1);
-        this.frmdate = oneMonthBefore
-        this.todate = new Date();
-        this.locations = [];
-
-        this.getAppUserChartData();
-        this.SettingService.getLocationList().subscribe(
-            data => {
-                let i = 0;
-                data.result.forEach(locationObj => {
-                    let obj = {
-                        id: locationObj.id,
-                        label: locationObj.name,
-                        selected: i == 0 ? true : false,
-                        text: locationObj.name
-                    }
-                    if (i == 0) {
-                        obj.selected = true;
-                        this.getAthletesAvg(obj);
-                        this.onChange([obj])
-                    }
-                    this.locations.push(obj);
-                    i++;
-                });
-                console.log('location list', this.locations);
-            },
-            err => {
-                let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror);
-            }
-        )
-
-        let teamFilter = {
-            "sort": [
-                "+name"
-            ]
-        };
-        this.TeamService.getTeamList(teamFilter).subscribe(
-            data => {
-                this.teamList = data.result.data
-            },
-            err => {
-                let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror);
-            }
-        )
-
-
-        this.fetch((data) => {
-            this.rows = data;
-        });
-        this.getInitialData();
         /* modified Hareesh */
 
         /* modified Hareesh */
@@ -242,7 +228,7 @@ export class DashboardComponent {
         };
 
         this.subscription = this.locationRefreshService.getRefresh().subscribe(message => {
-            console.log("Refresh");
+            //console.log("Refresh");
         })
 
         this.logAmplitudeEvent('ADMIN_DASHBOARD_VISIT')
@@ -250,7 +236,7 @@ export class DashboardComponent {
     open() {
         const amazingTimePicker = this.atp.open();
         amazingTimePicker.afterClose().subscribe(time => {
-            console.log(time);
+            //console.log(time);
         });
     }
 
@@ -263,7 +249,7 @@ export class DashboardComponent {
         this.ErrorshowService.logAmplitudeEvent(amplitudeData);
     };
     onChange($event) {
-        console.log('event check', $event);
+        //console.log('event check', $event);
         let calReq = {
             "filters": {
                 "type": "VALUE",
@@ -275,9 +261,20 @@ export class DashboardComponent {
                     {
                         "key": "type.name",
                         "value": "Team"
+                    },
+                    {
+                        "key": "isActive",
+                        "value": true
                     }
                 ]
             }
+        }
+        let obj = {
+            "key": "season",
+            "value": this.seasonId
+        }
+        if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+            calReq.filters['valueFilters'].push(obj);
         }
         $event.forEach(obj => {
             if (obj.selected) {
@@ -329,7 +326,7 @@ export class DashboardComponent {
             let showerror = JSON.parse(err._body);
             this.ErrorshowService.Showerror(showerror);
         })
-        console.log('this.locations', this.locations);
+        //console.log('this.locations', this.locations);
 
         function compareClass(a, b) {
             if (a.tittle < b.tittle) {
@@ -374,7 +371,7 @@ export class DashboardComponent {
             let dataVal = [];
             dataVal.push(data.result.enrolled ? data.result.enrolled : 0);
             dataVal.push(data.result.seatLeft ? data.result.seatLeft : 0);
-            console.log('this.locationWiseChartData', this.locationWiseChartData);
+            //console.log('this.locationWiseChartData', this.locationWiseChartData);
 
             this.locationWiseChartData = dataVal;
             this.locationChartLoading = false;
@@ -386,47 +383,84 @@ export class DashboardComponent {
         });
     }
 
-    getAppUserChartData() {
-        let req = {
-            "isAllLocation": this.selectedLocation == "All Club" ? true : false,
-            "location": this.selectedLocation,
-            "fromDate": moment(moment(this.frmdate).format('YYYY-MM-DD')).set('hour', 0).set('minute', 1).set('seconds', 0).utcOffset("+00:00", true),
-            "toDate": moment(moment(this.todate).format('YYYY-MM-DD')).set('hour', 24).set('minute', 0).set('seconds', 0).utcOffset("+00:00", true),
+    viewImages(feed, index) {
+        var albums: Array<IAlbum> = [];
+        if (feed.photoIds) {
+            feed.photoIds.forEach(pic => {
+                const album = {
+                    src: this.getImageUrl(pic),
+                    thumb: '',
+                    caption: ''
+                };
+                albums.push(album)
+            });
         }
+
+        this._lightbox.open(albums, index, { wrapAround: true, showImageNumberLabel: true });
+    }
+
+    viewImagesForComment(comment, index) {
+        var albums: Array<IAlbum> = [];
+        if (comment.photoIds) {
+            comment.photoIds.forEach(pic => {
+                const album = {
+                    src: this.getImageUrl(pic),
+                    thumb: '',
+                    caption: ''
+                };
+                albums.push(album)
+            });
+        }
+
+        this._lightbox.open(albums, index, { wrapAround: true, showImageNumberLabel: true });
+    }
+
+    getOverAllStatistics() {
+        let req: any = {}
+        req = {
+            // "isAllLocation": this.selectedLocation == "All Club" ? true : false,
+            // "location": this.selectedLocation,
+            "seasonId": this.seasonId,
+            // "fromDate": moment(moment(this.frmdate).format('YYYY-MM-DD')).set('hour', 0).set('minute', 1).set('seconds', 0).utcOffset("+00:00", true),
+            // "toDate": moment(moment(this.todate).format('YYYY-MM-DD')).set('hour', 24).set('minute', 0).set('seconds', 0).utcOffset("+00:00", true),
+            // "date": moment(moment(this.selectedDate).format('YYYY-MM-DD')).utcOffset("+00:00", true)
+            "date": moment(this.selectedDate).format('YYYY-MM-DD')
+        }
+        if (this.selectedLocation != "All Club") {
+            req.location = this.selectedLocation
+        }
+        //console.log("req", req.date);
+        // //console.log("req date", req.date.format('YYYY-MM-DD').utcOffset("+00:00", true));
         this.appChartLoading = true;
         this.ageChartLoading = true;
-        this.SettingService.getAppUserChart(req).subscribe(
+        this.SettingService.getOverAllStatistics(req).subscribe(
             data => {
                 this.appUsersChartLabels = ["Athletes", "Coaches"];
-                this.appUsersChartData = data.result.counts;
-                console.log('appuse rcount', data.result.counts);
-                console.log('check count', data.result.counts[0]);
-                if (data.result.counts[0] == 0 && data.result.counts[1] == 0) {
+                this.appUsersChartData = data.result.appuser_chart.count;
+                //console.log('appuse rcount', data.result.appuser_chart.count[0]);
+                //console.log('check count', data.result.appuser_chart.count[0]);
+                if (data.result.appuser_chart.count[0] == 0 && data.result.appuser_chart.count[1] == 0) {
                     this.appChartisEmpty = true;
                 } else {
                     this.appChartisEmpty = false
                 }
                 this.appChartLoading = false;
-            },
-            err => {
-                this.appChartLoading = false;
-                this.appChartisEmpty = true;
-                let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror);
-            }
-        )
-        this.SettingService.getAthletAgeChart(req).subscribe(
-            data => {
+
                 this.activNInactivChartLabels = ["Age 2-7", "Age 8-12", "Age 13-17", "Age 18+"];
-                this.activNInactivChartData = data.result.counts;
-                if (data.result.counts[0] == 0 && data.result.counts[1] == 0 && data.result.counts[2] == 0 && data.result.counts[3] == 0) {
+                this.activNInactivChartData = data.result.agewiseChart.count;
+                if (data.result.agewiseChart.count[0] == 0 && data.result.agewiseChart.count[1] == 0 && data.result.agewiseChart.count[2] == 0 && data.result.agewiseChart.count[3] == 0) {
                     this.ageChartisEmpty = true;
+                    //console.log("this.ageChartisEmpty", this.ageChartisEmpty);
+
                 } else {
                     this.ageChartisEmpty = false;
                 }
                 this.ageChartLoading = false;
+                //console.log("this.ageChartLoading", this.ageChartLoading);
             },
             err => {
+                this.appChartLoading = false;
+                this.appChartisEmpty = true;
                 this.ageChartLoading = false;
                 this.ageChartisEmpty = true;
                 let showerror = JSON.parse(err._body);
@@ -434,8 +468,89 @@ export class DashboardComponent {
             }
         )
 
+
+
+        // this.SettingService.getOverAllStatistics(req).subscribe(
+        //     data => {
+        //         this.activNInactivChartLabels = ["Age 2-7", "Age 8-12", "Age 13-17", "Age 18+"];
+        //         this.activNInactivChartData = data.result.counts;
+        //         if (data.result.counts[0] == 0 && data.result.counts[1] == 0 && data.result.counts[2] == 0 && data.result.counts[3] == 0) {
+        //             this.ageChartisEmpty = true;
+        //         } else {
+        //             this.ageChartisEmpty = false;
+        //         }
+        //         this.ageChartLoading = false;
+        //     },
+        //     err => {
+        //         this.ageChartLoading = false;
+        //         this.ageChartisEmpty = true;
+        //         let showerror = JSON.parse(err._body);
+        //         this.ErrorshowService.Showerror(showerror);
+        //     }
+        // )
+
     }
     getInitialData() {
+
+        this._lighboxConfig.disableScrolling = true
+        this._lighboxConfig.centerVertically = true
+        this._lighboxConfig.fadeDuration = 0.5;
+        this._lighboxConfig.resizeDuration = 0.2
+
+        this.clubName = localStorage.getItem('clubName');
+        this.errorMap = new MapService();
+        var oneMonthBefore = new Date();
+        oneMonthBefore.setMonth(oneMonthBefore.getMonth() - 1);
+        this.frmdate = oneMonthBefore
+        this.todate = new Date();
+        this.locations = [];
+
+        this.getOverAllStatistics();
+        this.SettingService.getLocationList().subscribe(
+            data => {
+                let i = 0;
+                data.result.forEach(locationObj => {
+                    let obj = {
+                        id: locationObj.id,
+                        label: locationObj.name,
+                        selected: i == 0 ? true : false,
+                        text: locationObj.name
+                    }
+                    if (i == 0) {
+                        obj.selected = true;
+                        this.getAthletesAvg(obj);
+                        this.onChange([obj])
+                    }
+                    this.locations.push(obj);
+                    i++;
+                });
+                //console.log('location list', this.locations);
+            },
+            err => {
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror);
+            }
+        )
+
+        let teamFilter = {
+            "sort": [
+                "+name"
+            ]
+        };
+        this.TeamService.getTeamList(teamFilter).subscribe(
+            data => {
+                this.teamList = data.result.data
+            },
+            err => {
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror);
+            }
+        )
+
+
+        this.fetch((data) => {
+            this.rows = data;
+        });
 
         let req = {
             "isAllLocation": this.selectedLocation == "All Club" ? true : false,
@@ -450,25 +565,35 @@ export class DashboardComponent {
             let showerror = JSON.parse(err._body);
             this.ErrorshowService.Showerror(showerror);
         });
-        var oneMonthAfter = new Date();
-        oneMonthAfter.setMonth(oneMonthAfter.getMonth() + 1);
-        console.log("One month after " + oneMonthAfter + Date());
         let reqObj = {
             "sort": [
                 "+firstName"
             ],
             "filters": {
-                "type": "RANGE",
-                "rangeFilter": [
+                "type": "BOTH",
+                "rangeFilter": [],
+                "valueFilters": [
                     {
-                        "key": "activeDates",
-                        "value": {
-                            "from": moment(new Date()).format('YYYY-MM-DD'),
-                            "to": moment(oneMonthAfter).format('YYYY-MM-DD')
-                        }
+                        "key": "isActive",
+                        "value": true
+                    },
+                    {
+                        "key": "type.name",
+                        "value": "Class"
+                    },
+                    {
+                        "key": "type.name",
+                        "value": "Team"
                     }
                 ]
             },
+        }
+        let obj = {
+            "key": "season",
+            "value": this.seasonId
+        }
+        if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+            reqObj.filters['valueFilters'].push(obj);
         }
 
         let pendinReq = {
@@ -495,10 +620,62 @@ export class DashboardComponent {
                         "key": "isRejected",
                         "value": false
                     }
+                    // ,
+                    // {
+                    //     "key": "isParent",
+                    //     "value": false
+                    // }
                 ]
             }
         }
+        let obj1 = {
+            "key": "currentSeason",
+            "value": this.seasonId
+        }
+        if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+            pendinReq.filters['valueFilters'].push(obj1);
+        }
 
+        let dualAccountPendingRequest = {
+            "sort": [
+                "+firstName",
+                "+createdAt"
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 5,
+                "index": 0
+            },
+            "filters": {
+                "type": "BOTH",
+                "valueFilters": [
+                    {
+                        "key": "isApproved",
+                        "value": false
+                    },
+                    {
+                        "key": "isRejected",
+                        "value": false
+                    },
+                    {
+                        "key": "user.isActive",
+                        "value": true
+                    },
+                    {
+                        "key": "isRequestActive",
+                        "value": true
+                    }
+                ],
+                "rangeFilter": []
+            }
+        }
+        let obj2 = {
+            "key": "season",
+            "value": this.seasonId
+        }
+        if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+            dualAccountPendingRequest.filters['valueFilters'].push(obj2);
+        }
 
 
         let deactivationRequest = {
@@ -526,14 +703,23 @@ export class DashboardComponent {
                 ]
             }
         }
+        let obj3 = {
+            "key": "currentSeason",
+            "value": this.seasonId
+        }
+        if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+            deactivationRequest.filters['valueFilters'].push(obj3);
+        }
 
         this.getBookingList()
         this.getAbsenceRequestList()
-
+        this.getFutureSeasonSignUp()
         this.pendingApprovalListLoading = true;
         this.SettingService.getAtheletList(pendinReq).subscribe(
             data => {
                 this.data_dashboard.pendingApproval = data.result.data;
+                //console.log("this.data_dashboard.pendingApproval", this.data_dashboard.pendingApproval);
+
                 this.pendingApprovalListLoading = false;
             },
             err => {
@@ -542,6 +728,21 @@ export class DashboardComponent {
                 this.pendingApprovalListLoading = false;
             }
         )
+
+        this.dualAccountApprovalListLoading = true;
+        this.SettingService.getScopeChangeRequests(dualAccountPendingRequest).subscribe(
+            data => {
+                this.data_dashboard.pendingDualAccountApproval = data.result.data;
+                this.dualAccountApprovalListLoading = false;
+            },
+            err => {
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror);
+                this.dualAccountApprovalListLoading = false;
+            }
+        )
+
+
         this.deactivateListLoading = true
         this.SettingService.getAtheletList(deactivationRequest).subscribe(
             data => {
@@ -557,6 +758,7 @@ export class DashboardComponent {
         this.upcomingEventListLoading = true;
         this.CalenderService.getCalenderList(reqObj).subscribe(
             data => {
+                this.data_dashboard.events = [];
                 data['result'].forEach((element, item, array) => {
                     let obj = {
                         name: element.tittle,
@@ -577,6 +779,63 @@ export class DashboardComponent {
                 this.upcomingEventListLoading = false;
             }
         )
+    }
+
+
+
+    getSeasonsList(): void {
+        const filters = {
+            "pagination": {
+                "page": 0,
+                "index": 0,
+                "limit": 0
+            },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": []
+            },
+            "sort": [
+                "+startDate"
+            ]
+        }
+        this.SettingService.getSeasonDatesList(filters).subscribe(res => {
+            if (res && res['result'] && res['result']['data']) {
+                this.seasonData = res['result']['data'];
+                let selectedSeasonId = localStorage.getItem('selectedSeasonId')
+                this.currentSeason = this.seasonData.filter(val => val.isActive == true)
+                let lcoalSeasonValue = localStorage.getItem('selectedSeasonId')
+                if (!lcoalSeasonValue && this.currentSeason[0].isActive) {
+                    this.seasonId = this.currentSeason[0]._id
+                    this.seasonName = this.currentSeason[0]._id
+                }
+                else if (selectedSeasonId != 'All Season') {
+                    this.seasonId = selectedSeasonId
+                    this.seasonName = selectedSeasonId
+                } else {
+                    this.seasonId = 'All Season';
+                    this.seasonName = 'All Season';
+                }
+                localStorage.setItem('selectedSeasonId', this.seasonId)
+                this.getInitialData();
+            }
+        }, err => {
+            let showerror = JSON.parse(err._body);
+            this.ErrorshowService.Showerror(showerror);
+        });
+    }
+
+
+
+    changeSeason(seasonIdVal) {
+
+        localStorage.setItem('selectedSeasonId', seasonIdVal)
+        if (seasonIdVal != 'All Season') {
+            this.seasonId = seasonIdVal
+        } else {
+            this.seasonId = '';
+        }
+
+        this.getInitialData();
     }
 
     getAbsenceRequestList() {
@@ -674,15 +933,79 @@ export class DashboardComponent {
             }
         )
     }
+    getFutureSeasonSignUp() {
+        //console.log("FutureSeasonSignUp()");
 
+        let futureSeasonSignupFilter = {
+            "sort": [
+                "-createdAt"
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 10,
+                "index": 0
+            },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": [
+                    {
+                        "key": "isActive",
+                        "value": true
+                    }
+                ]
+            }
+        }
+        let obj = {
+            "key": "season",
+            "value": this.seasonId
+        }
+        if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+            futureSeasonSignupFilter.filters['valueFilters'].push(obj);
+        }
+
+        this.futureSeasonSignUpLoader = true;
+        this.SettingService.getPreApprovalList(futureSeasonSignupFilter).subscribe(res => {
+            //console.log("1res", res);
+            if (res.result.data) {
+                this.data_dashboard.futureSeasonSignUp = res.result.data
+                this.data_dashboard.futureSeasonSignUp.forEach(element => {
+                    this.selectedSeasonStartDate = this.seasonData.filter(val => val._id == element.season).map(element => (element.startDate))
+                    this.selectedSeasonEndDate = this.seasonData.filter(val => val._id == element.season).map(element => (element.endDate))
+                    //console.log("././././././.", this.selectedSeasonStartDate, this.selectedSeasonEndDate);
+
+                    element.startDate = this.selectedSeasonStartDate
+                    element.endDate = this.selectedSeasonEndDate
+                    //  element.dates.map((date) => { return moment(date.from).format("DD MMMM YYYY") + " - " + moment(date.to).format("DD MMMM YYYY") + " | " + element.timeFrom + " - " + element.timeTo }),
+                });
+                //console.log("2res", res.result.data);
+
+            }
+            this.futureSeasonSignUpLoader = false;
+        }, err => {
+
+            this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+        })
+
+
+    }
+    metaObjArray: any = [];
     ngOnInit() {
+        //console.log("http://angular.io/");
+
+        $(document).ready(function () {
+            //console.log("http://angular.io///");
+
+
+
+
+        });
         setTimeout(() => {
             $('.mat-list-item').removeClass('open');  // remoce active class
             $('.home_state').addClass('open');// add open class
         }, 100)
-        //console.log($('.mat-list-item'));
+        ////console.log($('.mat-list-item'));
         this.loginUser = JSON.parse(localStorage.getItem('profile'));
-        console.log('this.loginUser', this.loginUser);
+        //console.log('this.loginUser', this.loginUser);
         this.findTime();
         this.onChangeTab();
         // add Active class
@@ -707,11 +1030,17 @@ export class DashboardComponent {
         }
     }
     getImageUrl(id) {
-        return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
+        // return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
+
+        this.imgArray = [];
+        const imgsrc = this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
+        this.imgArray.push(imgsrc)
+
+        return this.imgArray
     }
 
     viewBookingDetail(data) {
-        console.log(this.casualClassBookingModel);
+        //console.log(this.casualClassBookingModel);
         this.casualClassBookingModel.openExportModel(data);
         this.casualClassBookingModel.emitfun.subscribe(event => this.getBookingList());
     }
@@ -727,6 +1056,11 @@ export class DashboardComponent {
                 "key": "postTo",
                 "value": "teams"
             }
+            let obj1 = {
+                "key": "isCommunity",
+                "value": false
+            }
+            this.feedFilter.filters.valueFilters.push(obj1);
             this.feedFilter.filters.valueFilters.push(obj);
             this.teamFeedshow = true;
             this.clubFeedShow = false;
@@ -736,6 +1070,11 @@ export class DashboardComponent {
                 "key": "postTo",
                 "value": "clubs"
             }
+            let obj1 = {
+                "key": "isCommunity",
+                "value": false
+            }
+            this.feedFilter.filters.valueFilters.push(obj1);
             this.feedFilter.filters.valueFilters.push(obj);
             this.teamFeedshow = false;
             this.clubFeedShow = true;
@@ -744,6 +1083,20 @@ export class DashboardComponent {
             let obj = {
                 "key": "postTo",
                 "value": "staff"
+            }
+            let obj1 = {
+                "key": "isCommunity",
+                "value": false
+            }
+            this.feedFilter.filters.valueFilters.push(obj1);
+            this.feedFilter.filters.valueFilters.push(obj);
+            this.teamFeedshow = false;
+            this.clubFeedShow = false;
+        }
+        else if (value == 'Community Feeds') {
+            let obj = {
+                "key": "isCommunity",
+                "value": true
             }
             this.feedFilter.filters.valueFilters.push(obj);
             this.teamFeedshow = false;
@@ -863,11 +1216,12 @@ export class DashboardComponent {
 
     //staff absence request view more
     viewMore(type, idx) {
-        console.log('type,idx', type, idx);
+        //console.log('type,idx', type, idx);
 
-        if (idx) {
+        if (!_.isNull(idx) && !_.isUndefined(idx)) {
             localStorage.setItem(type + 'TabIdx', idx);
         }
+
         this.router.navigate((['/' + type]));
     }
 
@@ -875,7 +1229,7 @@ export class DashboardComponent {
         this.currentDateTime = new Date();
         var today = new Date()
         var curHr = today.getHours();
-        console.log('curHr', curHr);
+        //console.log('curHr', curHr);
         if (curHr < 12) {
             this.currentSession = 'Good Morning'
         } else if (curHr < 18) {
@@ -886,6 +1240,10 @@ export class DashboardComponent {
     }
 
     onChangeTab() {
+        this.feedListDate = [];
+        this.pollListDate = []
+        this.pageNumber = 0;
+        this.showSeasonFilter = false;
         setTimeout(() => {
             $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
             this.setChartHeight();
@@ -893,11 +1251,13 @@ export class DashboardComponent {
         if (this.selectedTabIndx == 0) {
 
         } else if (this.selectedTabIndx == 1) {
+            this.showSeasonFilter = true;
             this.feedLoader = true;
             this.initiliseFeedFilters();
             this.getFeedList(this.feedFilter);
         }
         else if (this.selectedTabIndx == 2) {
+            this.showSeasonFilter = true;
             this.pollLoader = true;
             this.initialisePollFilters();
             this.getPollList(this.pollFilter);
@@ -913,7 +1273,7 @@ export class DashboardComponent {
             },
             "pagination": {
                 "page": 0,
-                "limit": 0
+                "limit": 15
             }
         }
         this.teamFeedshow = false;
@@ -930,7 +1290,7 @@ export class DashboardComponent {
             },
             "pagination": {
                 "page": 0,
-                "limit": 0
+                "limit": 15
             }
         }
         this.teampollshow = false;
@@ -938,28 +1298,54 @@ export class DashboardComponent {
     }
 
     getFeedList(feedFilter) {
-        //this.feedLoader = true;
         this.SettingService.getFeedList(feedFilter).subscribe(
             data => {
-                this.feedListDate = data.result.data;
 
                 this.feedLoader = false;
-                if (this.feedListDate.length == 0) {
+                if (this.feedListDate.length == 0 && data.result.data.length == 0) {
                     this.feedEmpty = true;
                 }
-                this.feedListDate.forEach(dataObj => {
+                else {
+                    data.result.data.forEach(element => {
+                        this.feedListDate.push(element);
+                    });
 
+                }
+                for (let dataObj of this.feedListDate) {
                     var createdBy = dataObj.createdBy[0]
                     if (createdBy._id == this.loginUser.id) {
                         dataObj.createdBy[0].firstName = localStorage.getItem("clubName")
+                        dataObj.createdBy[0].profilePicId = localStorage.getItem('clubImage')
+                        // Admins can edit only their own feeds
+                        dataObj['canEdit'] = true;
+                    }
+                    else {
+                        // Admins cannot edit other's feeds
+                        dataObj['canEdit'] = false;
                     }
                     dataObj['commentLimit'] = 2;
                     dataObj['comments'] = []
                     dataObj['viewMoreComments'] = false;
-                });
+                    if (dataObj.postTo) {
+                        if (dataObj.postTo == 'teams') {
+                            dataObj['toolTipText'] = dataObj.teams.map((team) => { return team.name }).join(", ")
+                        }
+                        else if (dataObj.postTo == 'clubs') {
+                            dataObj['toolTipText'] = dataObj.locations.map((location) => { return location.name }).join(", ")
+                        }
+                        else if (dataObj.postTo == 'staff') {
+                            dataObj['toolTipText'] = 'Staff'
+                        }
+                    }
+
+
+                }
+                this.feedCount = data.result.pageInfo[0].count;
+                this.preview();
+
             },
             err => {
-                console.log("Feed List Error " + err);
+                //console.log("Feed List Error " + err);
                 this.feedLoader = false;
                 this.feedEmpty = true;
                 this.feedListDate = []
@@ -967,44 +1353,103 @@ export class DashboardComponent {
         )
     }
 
-    getComments(feed) {
-        feed['showCommentsLoader'] = feed.comments.length == 0;
+    getCompleteLink(link) {
+        return (link.includes('http://') || link.includes('https://')) ? link : 'http://' + link
+    }
+
+    getComments(feed, refresh) {
+        if (!refresh) {
+            feed['showCommentsLoader'] = feed.comments.length == 0;
+        }
         this.SettingService.getCommentList(feed._id).subscribe(
             data => {
-                feed['commentLimit'] = 2;
-                feed['comments'] = data.result.data;
-                feed['viewMoreComments'] = false;
-                feed['showCommentsLoader'] = false;
+                if (!refresh) {
+                    feed['commentLimit'] = 2;
+                }
+
+                if (data.result.data) {
+                    data.result.data.forEach(comment => {
+                        var createdBy = comment.createdBy[0]
+                        if (createdBy._id == this.loginUser.id) {
+                            comment.createdBy[0].firstName = localStorage.getItem("clubName")
+                            comment.createdBy[0].profilePicId = localStorage.getItem('clubImage')
+                            // Admins can edit only their own comments
+                            comment['canEdit'] = true;
+                        }
+                        else {
+                            // Admins cannot edit other's comments
+                            comment['canEdit'] = false;
+                        }
+                        comment['isImage'] = true;
+                    });
+                    feed['comments'] = data.result.data;
+                    if (refresh) {
+                        if (feed['viewMoreComments']) {
+                            feed['commentLimit'] = data.result.data.length
+                        }
+                        feed['commentsCount'] = data.result.data.length
+                    }
+                }
+
+                if (!refresh) {
+                    feed['viewMoreComments'] = false;
+                    feed['showCommentsLoader'] = false;
+                }
             }, err => {
-                feed['showCommentsLoader'] = false;
+                if (!refresh) {
+                    feed['showCommentsLoader'] = false;
+                }
             }
         )
     }
 
-    onScroll() {
-        console.log('scrolled!!');
-        alert('scrolled');
-    }
+    // onScroll() {
+    //     //console.log('scrolled!!');
+    //     alert('scrolled');
+    // }
 
     getPollList(pollFilter) {
 
         this.SettingService.getPollList(pollFilter).subscribe(
             data => {
 
-                this.pollListDate = data.result.data;
+                this.pollLoader = false;
+
+                if (this.feedListDate.length == 0 && data.result.data.length == 0) {
+                    this.pollEmpty = true;
+                }
+                else {
+                    data.result.data.forEach(element => {
+                        this.pollListDate.push(element);
+                    });
+
+                }
+                this.pollCount = data.result.pageInfo[0].count;
                 this.pollListDate.forEach(dataObj => {
                     var createdBy = dataObj.createdBy[0]
                     if (createdBy._id == this.loginUser.id) {
                         dataObj.createdBy[0].firstName = localStorage.getItem("clubName")
                     }
+
+                    if (dataObj.postTo) {
+                        if (dataObj.postTo == 'teams') {
+                            dataObj['toolTipText'] = "Teams : " + dataObj.teams.map((team) => { return team.name }).join(", ")
+                        }
+                        else if (dataObj.postTo == 'clubs') {
+                            dataObj['toolTipText'] = "Locations : " + dataObj.locations.map((location) => { return location.name }).join(", ")
+                        }
+                        else if (dataObj.postTo == 'staff') {
+                            dataObj['toolTipText'] = 'Staffs'
+                        }
+                    }
                 });
-                this.pollLoader = false;
+
                 if (this.pollListDate.length == 0) {
                     this.pollEmpty = true;
                 }
             },
             err => {
-                console.log("Poll List Error " + err)
+                //console.log("Poll List Error " + err)
                 this.pollLoader = false;
                 this.pollEmpty = true;
                 this.pollListDate = [];
@@ -1035,6 +1480,22 @@ export class DashboardComponent {
             listObj.viewMoreComments = false;
         }
     }
+
+    editMyComment(modifiedComment: any, originalComment: any, feed: any) {
+        this.changeToViewMode(originalComment)
+        let reqObj = {
+            "commentText": modifiedComment.commentText
+        }
+        this.logAmplitudeEvent("ADMIN_POST_ADD_COMMENT")
+        this.SettingService.editComment(reqObj, modifiedComment._id).subscribe(
+            data => {
+                this.getComments(feed, true);
+            }, err => {
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror);
+            }
+        )
+    }
     addMyComment(ref: any) {
         if (ref.imageEvent) {
             this.CalenderService.saveFileUser(ref.imageEvent).subscribe(
@@ -1043,16 +1504,16 @@ export class DashboardComponent {
                         this.tempFileKey = data.fileKey;
                         let reqObj = {
                             "feedId": ref.list1._id,
-                            "commentText": ref.comment1,
+                            "commentText": ref.comment1.replace(/^\s+|\s+$/g, ''),
                             "photoIds": []
                         }
                         reqObj.photoIds.push(this.tempFileKey);
                         this.logAmplitudeEvent("ADMIN_POST_ADD_COMMENT")
                         this.SettingService.addComment(reqObj).subscribe(
                             data => {
-                                console.log("Comment Added");
+                                //console.log("Comment Added");
                                 ref.list1.commentsCount++;
-                                this.getComments(ref.list1);
+                                this.getComments(ref.list1, true);
                             }, err => {
                                 let showerror = JSON.parse(err._body);
                                 this.ErrorshowService.showRespMesg(JSON.parse(err._body));
@@ -1069,14 +1530,14 @@ export class DashboardComponent {
         else {
             let reqObj = {
                 "feedId": ref.list1._id,
-                "commentText": ref.comment1
+                "commentText": ref.comment1.replace(/^\s+|\s+$/g, '')
             }
             this.logAmplitudeEvent("ADMIN_POST_ADD_COMMENT")
             this.SettingService.addComment(reqObj).subscribe(
                 data => {
-                    console.log("Comment Added");
+                    //console.log("Comment Added");
                     ref.list1.commentsCount++;
-                    this.getComments(ref.list1);
+                    this.getComments(ref.list1, true);
                 }, err => {
                     let showerror = JSON.parse(err._body);
                     this.ErrorshowService.Showerror(showerror);
@@ -1087,9 +1548,87 @@ export class DashboardComponent {
 
     }
 
-    async upadateFeed(res) {
+    changeToEditMode(comment) {
+        comment['isEditing'] = true
+    }
+
+    changeToViewMode(comment) {
+        comment['isEditing'] = false
+    }
+
+    updateIsimage(comment) {
+        comment['isImage'] = false;
+        //console.log("error function")
+    }
+    deleteComment(feed, comment) {
+
+        this.logAmplitudeEvent("ADMIN_FEED_DELETE")
+        this.SettingService.deleteComment(comment._id).subscribe(
+            data => {
+
+                if (data.statusCode == 200) {
+                    //this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Successfully edited the feed" });
+                }
+                else {
+                    this.ErrorshowService.showRespMesg(data);
+                }
+                this.getComments(feed, true)
+
+            }, err => {
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+            }
+        )
+    }
+
+    deleteFeed(feed) {
+
+        this.logAmplitudeEvent("ADMIN_FEED_DELETE")
+        this.SettingService.deleteFeed(feed._id).subscribe(
+            data => {
+
+                if (data.statusCode == 200) {
+                    //this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Successfully edited the feed" });
+                }
+                else {
+                    this.ErrorshowService.showRespMesg(data);
+                }
+                this.getFeedList(this.feedFilter);
+            }, err => {
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+            }
+        )
+    }
+
+    editFeed(res) {
+        //this.feedLoader = true;
+        var reqObj = {
+            "feedDesc": res.content,
+            "links": [],
+        };
+        for (let j = 0; j < res.links.length; j++) {
+            reqObj.links.push(res.links[j].linkUrl);
+        }
+        this.logAmplitudeEvent("ADMIN_FEED_EDIT")
+        this.SettingService.editFeed(reqObj, res.id).subscribe(
+            data => {
+
+                if (data.statusCode == 200) {
+                    //this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Successfully edited the feed" });
+                }
+                else {
+                    this.ErrorshowService.showRespMesg(data);
+                }
+                this.getFeedList(this.feedFilter);
+            }, err => {
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+            }
+        )
+    }
+
+    async postFeed(res) {
+
+
         this.feedLoader = true;
-        console.log('upadateFeed', res);
         var reqObj = {
             "feedDesc": res.content,
             "links": [],
@@ -1102,11 +1641,13 @@ export class DashboardComponent {
             "teamIds": [],
             "staffs": []
         };
+        delete res.metaObj
         for (let j = 0; j < res.links.length; j++) {
             reqObj.links.push(res.links[j].linkUrl);
         }
+        //console.log("postFeed ->res", res);
         for (let k = 0; k < res.sharedTo.length; k++) {
-            console.log('team idss', res.sharedTo);
+            //console.log('team idss', res.sharedTo);
             if (res.feedOn == 'teams') {
                 reqObj.teamIds.push(res.sharedTo[k]._id);
             } else if (res.feedOn == 'clubs') {
@@ -1115,22 +1656,40 @@ export class DashboardComponent {
                 reqObj.staffs.push(res.sharedTo[k]._id)
             }
         }
+        this.showProgressText = true
         for (let i = 0; i < res.imagesEvent.length; i++) {
+            let progressSubsription = this.CalenderService.subscribeForProgress().subscribe((progress) => {
+                this.progressText = res.imagesEvent.length > 1 ? "Uploading media " + (i + 1) + " of " + res.imagesEvent.length + " - " + progress + "%"
+                    : "Uploading media - " + progress + "%"
+            })
             var fileKey = await this.uploadMedia(res.imagesEvent[i]);
+            progressSubsription.unsubscribe()
             if (res.imagesEvent[i].type === "image/jpeg" || res.imagesEvent[i].type === "image/png") {
                 reqObj.photoIds.push(fileKey);
             } else {
                 reqObj.videoIds.push(fileKey);
             }
         }
-        console.log("All Files uploaded");
+
+        //console.log("All Files uploaded");
         this.logAmplitudeEvent("ADMIN_FEED_CREATE")
+        this.progressText = "Posting Feed..."
         this.SettingService.saveFeed(reqObj).subscribe(
             data => {
-                this.ErrorshowService.showRespMesg(data);
+
+                if (data.statusCode == 201) {
+                    this.ErrorshowService.showRespMesg({ statusCode: 201, statusMessage: "Successfully posted" });
+                }
+                else {
+                    this.ErrorshowService.showRespMesg(data);
+                }
                 this.getFeedList(this.feedFilter);
+                this.progressText = ""
+                this.showProgressText = false
             }, err => {
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                this.progressText = ""
+                this.showProgressText = false
             }
         )
     }
@@ -1141,7 +1700,7 @@ export class DashboardComponent {
                 this.CalenderService.saveFileUser(media).subscribe(
                     data => {
                         resolve(data.fileKey);
-                        console.log("File uploaded");
+                        //console.log("File uploaded");
                     }, err => {
                         reject(JSON.parse(err._body));
                         this.ErrorshowService.Showerror(JSON.parse(err._body));
@@ -1190,7 +1749,7 @@ export class DashboardComponent {
         this.SettingService.pollClose(obj._id).subscribe(
             data => {
                 this.getPollList(this.pollFilter)
-                this.ErrorshowService.showRespMesg(data);
+                this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: 'Successfully ended the Poll' });
             }, err => {
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body));
             }
@@ -1198,12 +1757,12 @@ export class DashboardComponent {
     }
 
     pollEdit(obj) {
-        console.log('pollEdit', obj);
+        //console.log('pollEdit', obj);
     }
 
     callbackNewPoll(res) {
         this.pollLoader = true;
-        console.log('callbackNewPoll', res);
+        //console.log('callbackNewPoll', res);
         var reqObj = {
             "question": res.question,
             "choices": [],
@@ -1213,8 +1772,8 @@ export class DashboardComponent {
             "isAllTeam": false,
             "locations": [],
             "teamIds": [],
-            "fromDate": new Date(res.pollStarts),
-            "toDate": new Date(res.pollEnds)
+            "fromDate": moment(res.pollStarts),
+            "toDate": moment(res.pollEnds)
         }
         res.options.forEach(element => {
             element['vote'] = 0;
@@ -1224,11 +1783,11 @@ export class DashboardComponent {
             if (res.pollOn == 'teams') {
                 reqObj.teamIds.push(element._id);
             } else if (res.pollOn == 'clubs') {
-                reqObj.locations.push(element._id);
+                reqObj.locations.push(element.id);
             }
         });
         // this.pollListDate.unshift(res);
-        console.log('final request', reqObj);
+        //console.log('final request', reqObj);
         this.logAmplitudeEvent("ADMIN_POLL_CREATE")
         this.SettingService.createPoll(reqObj).subscribe(
             data => {
@@ -1253,7 +1812,7 @@ export class DashboardComponent {
     }
 
     deletePoll(res) {
-        console.log('response', res);
+        //console.log('response', res);
         this.logAmplitudeEvent("ADMIN_POLL_DELETE")
         this.SettingService.pollDelete(res._id).subscribe(
             data => {
@@ -1265,13 +1824,34 @@ export class DashboardComponent {
             }
         )
     }
+    handleLoad(obj, feedIndex) {
+        obj.style.height = obj.contentWindow.document.documentElement.scrollHeight + 'px';
+        this.dynamicIframeHeight = obj.path[0].contentWindow.document.body.scrollHeight + 'px';
 
-    deleteFeed(res) {
-        this.feedListDate.splice(res, 1);
+        // this.feedListDate.forEach(dataObj => { if (dataObj['feedIndex'] == feedIndex) { dataObj['feedIndex'].dynamicIframeHeight = this.dynamicIframeHeight } })
+        // //console.log("obj", obj)
+
+        // obj.path[0].style.height = obj.path[0].contentWindow.document.documentElement.scrollHeight + 'px';
+        // this.dynamicIframeHeight = obj.path[0].contentWindow.document.body.scrollHeight + obj.path[0].contentWindow.document.body.offsetHeight + 'px';
+        // //console.log(this.dynamicIframeHeight);
+
+        // path[""0""].contentDocument.documentElement.offsetHeight
+        // this.dynamicIframeHeight = obj.path[0].contentWindow.offsetHeight + 'px';
+        // return this.dynamicIframeHeight;
     }
-
-
     ngAfterViewInit() {
+
+        // if (this.imgasefed) {
+        //     //console.log("img-->", this.imgasefed);
+        // }
+        // setTimeout(() => {
+        //     //console.log("img1-->", this.imgasefed);
+        // }, 5000)
+
+
+        // //console.log(this.image.config);
+
+
         $('material-datepicker .datepicker').append('<span class="miconcalender1 dtePicIconClr pos-absolute pointerNone rit-15px btm-10"></span>');
         setTimeout(() => {
             this.setChartHeight()
@@ -1279,7 +1859,7 @@ export class DashboardComponent {
     }
 
     navigatePage(name: String) {
-        console.log(name);
+        //console.log(name);
         this.sharedDataService.set(1);
     }
 
@@ -1287,57 +1867,66 @@ export class DashboardComponent {
          event properties modification below two function
          It's handles the all feed in play and pause
      */
-    playPause(event, feedInd): void {
-        var eventClass = ".video-thumbnail-" + feedInd;
-        console.log($(eventClass))
-        if (event.paused) {
-            $('video').each(function () {
-                console.log(this);
-                this.pause();
-                this.currentTime = 0;
-            });
+    // playPause(event, feedInd, videoInd): void {
+    //     var eventClass = ".video-thumbnail-" + feedInd + "-" + videoInd;
+    //     //console.log($(eventClass))
+    //     if (event.paused) {
+    //         //console.log("Play")
+    //         $('video.feedListVideo').each(function () {
+    //             //console.log(this);
+    //             this.pause();
+    //             this.currentTime = 0;
+    //         });
 
-            event.play();
-            $(eventClass).removeClass('video-thumnail-hidden');
-        } else {
-            event.pause();
-            $(eventClass).addClass('video-thumnail-hidden');
-        }
-    }
+    //         $('div.feedListVideo').each(function () {
+    //             //console.log(this);
+    //             $(this).addClass('video-thumnail-hidden');
+    //         });
 
-    hover(event, value, feedInd): void {
-        var eventClass = ".video-thumbnail-" + feedInd;
-        var eventId = "#myvideo-" + feedInd;
-        if (event.paused) {
-            $(eventClass).addClass('video-thumnail-hidden');
-        } else {
-            $(eventClass).removeClass('video-thumnail-hidden');
-        }
-        if (value == 'enter') {
-            $(eventId).prop("controls", true);
-        } else {
-            $(eventId).prop("controls", false);
-        }
-        event.addEventListener('ended', myHandler, false);
+    //         setTimeout(() => {
+    //             event.play();
+    //             $(eventClass).removeClass('video-thumnail-hidden');
+    //         }, 1000)
 
-        function myHandler(e) {
-            if ($(eventClass).hasClass('video-thumnail-hidden')) {
+    //     } else {
+    //         //console.log("Pause")
+    //         event.pause();
+    //         $(eventClass).addClass('video-thumnail-hidden');
+    //     }
+    // }
 
-            } else {
-                $(eventClass).addClass('video-thumnail-hidden');
-            }
-        }
-    }
+    // hover(event, value, feedInd, videoInd): void {
+    //     var eventClass = ".video-thumbnail-" + feedInd + "-" + videoInd;
+    //     var eventId = "#myvideo-" + feedInd + "-" + videoInd;
+    //     // if (event.paused) {
+    //     //     $(eventClass).addClass('video-thumnail-hidden');
+    //     // } else {
+    //     //     $(eventClass).removeClass('video-thumnail-hidden');
+    //     // }
+    //     if (value == 'enter') {
+    //         $(eventId).prop("controls", true);
+    //     } else {
+    //         $(eventId).prop("controls", false);
+    //     }
+    //     event.addEventListener('ended', myHandler, false);
+    //     function myHandler(e) {
+    //         if ($(eventClass).hasClass('video-thumnail-hidden')) {
+
+    //         } else {
+    //             $(eventClass).addClass('video-thumnail-hidden');
+    //         }
+    //     }
+    // }
 
     optionSelected: any;
 
     onSelect(event): void {
-        console.log(event);
-        console.log(this.optionSelected);
+        //console.log(event);
+        //console.log(this.optionSelected);
     }
 
     staffLeaveRequest(objValue, setindex): void {
-        console.log(objValue);
+        //console.log(objValue);
         this.setValueDialogue = objValue;
         this.setValueDialogue = {
             "id": objValue.id.toString(),
@@ -1361,7 +1950,7 @@ export class DashboardComponent {
     }
 
     userPendingRequest(objValue): void {
-        console.log('obj', objValue);
+        //console.log('obj', objValue);
         if (objValue.scopes.includes('COACH')) {
             let url = '/staffDetail/' + objValue._id + '/pending';
             this.router.navigate([url]);
@@ -1373,8 +1962,35 @@ export class DashboardComponent {
 
     }
 
+    futureSeasonSignupRequest(objValue): void {
+        //console.log('userid', objValue.user[0]._id);
+        if (objValue.scopes.includes('COACH')) {
+            let url = '/staffDetail/preApproval/' + objValue._id + '/preApproval';
+            this.router.navigate([url]);
+        }
+        else {
+
+            let url = '/atheleteDetail/preApproval/' + objValue._id + '/preApproval';
+            this.router.navigate(([url]));
+        }
+
+    }
+
+    userDualAccountPendingRequest(objValue): void {
+        //console.log('obj', objValue);
+        if (objValue.requestedScope == 'ATHLET') {
+            let url = 'addAsAthlete/' + objValue._id + '/pending'
+            this.router.navigate([url]);
+        }
+        else {
+            let url = 'addAsCoach/' + objValue._id + '/pending'
+            this.router.navigate(([url]));
+        }
+
+    }
+
     gotoToUserDeactivation(user): void {
-        console.log('obj', user);
+        //console.log('obj', user);
         if (user.scopes.includes('COACH')) {
             let url = '/staffDetail/' + user._id + '/deReq';
             this.router.navigate([url]);
@@ -1396,26 +2012,231 @@ export class DashboardComponent {
     }
 
     deactivationRequest(objValue): void {
-        console.log(objValue);
+        //console.log(objValue);
         var url = '/atheleteDetail/' + objValue.id + '/deReq';
         this.router.navigate(([url]));
 
     }
     upComingEvent(objValue: any): void {
-        console.log(objValue);
+        //console.log(objValue);
         localStorage.setItem('currentEventData', JSON.stringify(objValue));
         this.router.navigate(['eventDetail/' + objValue._id]);
     }
 
-    getScope(user) {
-        if (user) {
-            if (user.scopes[0].toLowerCase() == "COACH".toLowerCase()) {
+    getScope(row) {
+        if (row && row.scopes) {
+            if (row.scopes.includes('COACH') && row.scopes.includes('ATHLET')) {
+                return "COACH / ATHLETE"
+            }
+            else if (row.scopes.includes('COACH')) {
                 return "COACH"
             }
-            else if (user.scopes[0].toLowerCase() == "ATHLET".toLowerCase()) {
+            else if (row.scopes.includes('ATHLET')) {
+                return "ATHLETE"
+            }
+            else if (row.scopes.includes('PARENT') && row.scopes.includes('ATHLET')) {
+                return "PARENT / ATHLETE"
+            }
+            else if (row.scopes.includes('PARENT') && row.scopes.includes('COACH')) {
+                return "PARENT / COACH"
+            }
+            else if (row.scopes.includes('PARENT')) {
+                return "PARENT"
+            }
+        }
+        else if (_.isArray(row.user) && !_.isEmpty(row.user)) {
+            if (row.user[0].scopes.includes('COACH') && row.user[0].scopes.includes('ATHLET')) {
+                return "COACH / ATHLETE"
+            }
+            else if (row.user[0].scopes.includes('COACH')) {
+                return "COACH"
+            }
+            else if (row.user[0].scopes.includes('ATHLET')) {
                 return "ATHLETE"
             }
         }
+        else if (_.isString(row)) {
+            return row == 'COACH' ? 'COACH' : 'ATHLETE'
+        }
         return ""
+    }
+
+    handleEvent(event: CustomEvent) {
+        //console.log(`${event.name} has been click on img`);
+
+        // if (event) {
+
+        //     //console.log('run print logic');
+
+        // }
+    }
+    async preview() {
+
+        for (let obj of this.feedListDate) {
+
+
+
+            if (obj.links && obj.links != null) {
+                obj['loadMetaData'] = false;
+                this.metaObjArray = []
+                for (let item of obj.links) {
+
+                    var url = "https://cors-anywhere.herokuapp.com/";
+                    var link = url + item;
+                    let metaObjResponse = await this.getMetaData(link, item);
+                    // //console.log("call", metaObjResponse);
+                    if (metaObjResponse['invalidLink']) {
+                        // //console.log("failed link", metaObjResponse);
+
+                        metaObjResponse['metaLink'] = item;
+
+                    }
+                    if (metaObjResponse) {
+                        this.metaObjArray.push({ link: item, meta: metaObjResponse })
+                    }
+                }
+                obj['metaDatas'] = this.metaObjArray;
+                obj['loadMetaData'] = true;
+            }
+        }
+
+    }
+
+    async getMetaData(link, item) {
+
+        return new Promise((resolve, reject) => {
+            try {
+                $.get(link, (data) => {
+                    var metaObj = {
+                        metaTitle: '',
+                        metaDesc: '',
+                        metaLink: '',
+                        metaImage: ''
+                    };
+                    metaObj.metaTitle = $(data).filter('meta[property="og:title"]').attr("content");
+                    if (!metaObj.metaTitle) {
+                        const doc = new DOMParser().parseFromString(data, "text/html")
+                        const match = doc.querySelectorAll('title').item(0)
+                        metaObj.metaTitle = match.innerText;
+                    }
+                    metaObj.metaDesc = $(data).filter('meta[property="og:description"]').attr("content");
+                    if (!metaObj.metaDesc) {
+                        metaObj.metaDesc = $(data).filter('meta[name="description"]').attr("content");
+                    }
+                    metaObj.metaLink = $(data).filter('meta[property="og:url"]').attr("content");
+                    metaObj.metaImage = $(data).filter('meta[property="og:image"]').attr("content");
+                    if (!metaObj.metaImage) {
+                        metaObj.metaImage = $(data).filter('link[rel="icon"]').attr("href");
+                        if (metaObj.metaImage) {
+                            metaObj.metaImage = (metaObj.metaImage.includes('http://') || metaObj.metaImage.includes('https://')) ? metaObj.metaImage : item + metaObj.metaImage
+
+                        }
+                    }
+                    if (!metaObj.metaImage) {
+                        metaObj.metaImage = $(data).filter('link[rel="icon"]').attr("href");
+                        if (metaObj.metaImage) {
+                            metaObj.metaImage = (metaObj.metaImage.includes('http://') || metaObj.metaImage.includes('https://')) ? metaObj.metaImage : item + metaObj.metaImage
+
+                        }
+                    }
+                    if (!metaObj.metaImage) {
+                        metaObj.metaImage = $(data).filter('link[rel="shortcut icon"]').attr("href");
+                        if (metaObj.metaImage) {
+                            metaObj.metaImage = (metaObj.metaImage.includes('http://') || metaObj.metaImage.includes('https://')) ? metaObj.metaImage : item + metaObj.metaImage
+
+                        }
+                    }
+
+                    if (!metaObj.metaImage) {
+                        const doc = new DOMParser().parseFromString(data, "text/html")
+                        let metaImage = doc.querySelectorAll('img').item(0)
+                        if (metaImage)
+                            metaObj.metaImage = metaImage.src;
+                    }
+
+
+                    if (metaObj) {
+                        resolve(metaObj)
+                    } else {
+                        resolve(0)
+                    }
+
+                }).fail(function () {
+                    resolve({
+                        invalidLink: true,
+                        metaTitle: '',
+                        metaDesc: '',
+                        metaLink: '',
+                        metaImage: ''
+                    })
+                    // //console.log("fail", item);
+                })
+
+            }
+            catch (e) {
+                resolve(0)
+            }
+
+        }
+
+        )
+
+    }
+    onScroll() {
+
+        this.pageNumber = this.pageNumber + 1
+        //console.log(this.pageNumber);
+        //console.log(this.feedCount);
+
+        if (this.pageNumber > this.feedCount / 15) {
+            this.pageNumber = 1
+        }
+
+        this.teamFeedshow = false;
+        this.clubFeedShow = false;
+        if (this.feedFilter.pagination.page < this.feedCount / 15 && this.feedListDate.length <= this.feedCount) {
+            this.feedFilter = {
+                "sort": ["-createdAt"],
+                "filters": {
+                    "type": "VALUE",
+                    "valueFilters": [],
+                },
+                "pagination": {
+                    "page": this.pageNumber,
+                    "limit": 15
+                }
+            }
+            this.getFeedList(this.feedFilter);
+
+        }
+        //console.log('scrolled!!');
+    }
+    onPollScroll() {
+
+
+        //console.log(this.pageNumber);
+        //console.log(this.pollCount);
+        if (this.pageNumber > this.feedCount / 15) {
+            this.pageNumber = 1
+        }
+        if (this.pollFilter.pagination.page < this.pollCount / 15 && this.pollListDate.length < this.pollCount) {
+
+            this.pollFilter = {
+                "sort": ["-createdAt"],
+                "filters": {
+                    "type": "VALUE",
+                    "valueFilters": [],
+                },
+                "pagination": {
+                    "page": this.pollFilter.pagination.page + 1,
+                    "limit": 15
+                }
+            }
+
+            this.getPollList(this.pollFilter);
+            //console.log('scrolled!!');
+        }
+
+
     }
 }

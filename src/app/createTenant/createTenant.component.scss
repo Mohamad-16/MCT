@@ -89,6 +89,8 @@
   float: right;
   width: 32%;
   margin-left: 7%;
+  margin-top: 3%;
+  margin-bottom: 3%;
 }
 
 .verifyOtp {
@@ -97,7 +99,7 @@
 
 .left-form {
   margin-left: 7%;
-  margin-top: 3%;
+  margin-top: 5%;
   width: 50%;
 }
 
@@ -120,4 +122,39 @@
 
 .link:hover {
   color : #7575fa;
+}
+
+.mctlink:hover {
+  color : #a73372;
+}
+
+.loader {
+ 
+}
+
+.rightloader {
+  border: 8px solid #f3f3f3;
+  border-radius: 50%;
+  border-top: 8px solid #9999ff;
+  width: 100px;
+  height: 100px;
+  -webkit-animation: spin 1s linear infinite; /* Safari */
+  animation: spin 1s linear infinite;
+}
+
+.loaderImageSignup {
+    display: block;
+    position: relative;
+    top: 43%;
+    width: 100x;
+    height: 100px;
+}
+.loaderImageSignup img {
+   width: 100px;
+   height: 100px;
+   -webkit-animation: rotation 1.5s infinite linear;
+   -moz-animation: rotation 1.5s infinite linear;
+   -ms-animation: rotation 1.5s infinite linear;
+   -o-animation: rotation 1.5s infinite linear;
+   animation: rotation 1.5s infinite linear;
 }

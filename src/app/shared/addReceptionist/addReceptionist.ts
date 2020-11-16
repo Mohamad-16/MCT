@@ -60,11 +60,15 @@ export class AddReceptionistDialogueComponet {
 
     receptionistDetail: any = {}
     dataOfBirth: any
+    today =new Date()
     myOptions: INgxMyDpOptions = {
         dateFormat: 'dd/mm/yyyy',
+        showTodayBtn: false,
+        maxYear:9999,
+        disableDateRanges: [{begin:{year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1},end:{year:9999,month:12,day:31}}],
     };
-    uploadFileType: any = ["jpg", "gif", "bmp", "png", "jpeg"];
-    fileSizes: any = [5, 400];
+    uploadFileType: any = [ 'jpg', 'jpeg', 'png', 'tif', 'tiff',  'gif',  'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2'];
+    fileSizes: any = [20, 400];
     profilePicture: any
     profilePictureData: any
     profilePictureSet = false
@@ -81,42 +85,51 @@ export class AddReceptionistDialogueComponet {
 
     createReceptionist() {
         if (this.isValidationSuccess()) {
-            console.log(this.receptionistDetail)
+            //console.log(this.receptionistDetail)
             this.createReceptionistConfirmModel.openExportModel()
         }
     }
 
     async confirm() {
         this.listLoader = true
+        var profilePictureFileKey = null
         if (this.profilePictureSet) {
-            var profilePictureFileKey = await this.uploadMedia(this.profilePictureData);
+            profilePictureFileKey = await this.uploadMedia(this.profilePictureData);
         }
 
         // Form request object after implementation of api
         var requestObject = {
-
+            profile: {
+                profilePicId: profilePictureFileKey,
+                firstName: this.receptionistDetail.firstName,
+                lastName: this.receptionistDetail.lastName,
+                email: this.receptionistDetail.email,
+                contact: this.receptionistDetail.contact,
+                dob: moment(this.dataOfBirth.jsdate).format('YYYY-MM-DD'),
+                gender: this.receptionistDetail.gender,
+            },
+            contact: {
+                emergencyContacts: this.receptionistDetail.contacts
+            }
         }
 
-        this.listLoader = false
-        this.showSuccessMessage("Receptionist created successfully")
-        this.closeModel()
-        // this.SettingService.createReceptionist(requestObject).subscribe(
-        //     data => {
-        //         if (data.statusCode == 200 || data.statusCode == 201) {
-        //             this.listLoader = false
-        //             this.showSuccessMessage("Receptionist created successfully")
-        //             this.closeModel()
-        //         }
-        //         else {
-        //             this.listLoader = false
-        //             this.ErrorshowService.showRespMesg(data)
-        //         }
-        //     },
-        //     err => {
-        //         this.listLoader = false
-        //         this.ErrorshowService.showRespMesg(JSON.parse(err._body));
-        //     }
-        // )
+        this.SettingService.createReceptionist(requestObject).subscribe(
+            data => {
+                if (data.statusCode == 200 || data.statusCode == 201) {
+                    this.listLoader = false
+                    this.showSuccessMessage("Receptionist created successfully")
+                    this.closeModel()
+                }
+                else {
+                    this.listLoader = false
+                    this.ErrorshowService.showRespMesg(data)
+                }
+            },
+            err => {
+                this.listLoader = false
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+            }
+        )
 
     }
 
@@ -152,7 +165,7 @@ export class AddReceptionistDialogueComponet {
             return false
         }
         else if (this.receptionistDetail.contacts.length == 0) {
-            this.showErrorMessage("Please add atleast one emergency contact")
+            this.showErrorMessage("Please add at least one emergency contact")
             return false
         }
         return true
@@ -187,7 +200,7 @@ export class AddReceptionistDialogueComponet {
 
         var reader = new FileReader();
         reader.onload = (e: FileReaderEvent) => {
-            console.log(e);
+            //console.log(e);
             this.profilePicture = e.target.result
             this.profilePictureSet = true
         };
@@ -201,7 +214,7 @@ export class AddReceptionistDialogueComponet {
                 this.CalenderService.saveFileUser(media).subscribe(
                     data => {
                         resolve(data.fileKey);
-                        console.log("File uploaded");
+                        //console.log("File uploaded");
                     }, err => {
                         reject(JSON.parse(err._body));
                         this.ErrorshowService.Showerror(JSON.parse(err._body));

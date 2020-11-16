@@ -11,7 +11,7 @@ import { Location } from '@angular/common';
 import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
 import * as $ from 'jquery';
 import * as moment from 'moment';
-
+import * as _ from 'underscore';
 @Component({
     selector: 'newInjuryReport',
     templateUrl: './newInjuryReport.html',
@@ -63,7 +63,7 @@ export class NewInjuryReportComponent {
         }
 
         this.fetch((data) => {
-            console.log('data', data);
+            //console.log('data', data);
             this.reportObj = data;
             this.createDOM = true
         });
@@ -146,14 +146,14 @@ export class NewInjuryReportComponent {
             this.errorMap.remove("athleteError")
         }
 
-        if (this.reqObj.desc == "") {
+        if (this.reqObj.desc == "" || _.isEmpty(this.reqObj.desc.trim())) {
             this.errorMap.put("descriptionError", "Please describe how the injury happened.")
         }
         else {
             this.errorMap.remove("descriptionError")
         }
 
-        if (this.reqObj.treatmentDone == "") {
+        if (this.reqObj.treatmentDone == "" || _.isEmpty(this.reqObj.treatmentDone.trim( ))) {
             this.errorMap.put("treatmentError", "Please enter the treatment provided.")
         }
         else {
@@ -184,7 +184,7 @@ export class NewInjuryReportComponent {
                 });
                 insObj.other = obj.others.value;
                 if (insObj.options.length == 0 && !insObj.other && insObj.other == "" && validateSub) {
-                    this.errorMap.put(obj.id, "Please choose atleast one under this category")
+                    this.errorMap.put(obj.id, "Please choose at least one under this category")
                 }
                 else {
                     if ((id && obj.id == id) || validateSub) {
@@ -199,7 +199,7 @@ export class NewInjuryReportComponent {
         });
 
         if (this.reqObj.injuiryReport.length == 0 && validateSub) {
-            this.errorMap.put("noInjuryReportError", "Please choose atleast one of the following")
+            this.errorMap.put("noInjuryReportError", "Please choose at least one of the following")
         }
         else {
             this.errorMap.remove("noInjuryReportError")
@@ -225,8 +225,8 @@ export class NewInjuryReportComponent {
                     this.ErrorshowService.showRespMesg(JSON.parse(err._body));
                 }
             )
-            console.log('request object', this.reqObj);
-            console.log('reportObj.reportList', this.reportObj.reportList);
+            //console.log('request object', this.reqObj);
+            //console.log('reportObj.reportList', this.reportObj.reportList);
         }
     }
 
@@ -246,7 +246,7 @@ export class NewInjuryReportComponent {
     }
 
     autoCompleteChanged(event) {
-        console.log('event', event);
+        //console.log('event', event);
         this.reqObj.athleteId = event._id;
         this.reqObj.locationId = event.prefLocationId[0]._id;
     }

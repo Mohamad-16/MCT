@@ -11,22 +11,52 @@
     </div>
     <div class="row mlr0 dialouge-body" *ngIf="valueShowData == 1">
         <p *ngFor="let info of additionalInfo" class="plr15">{{info}}</p>
-        <p class="plr15"> Are you sure to save this event? </p>
+        <p class="plr15"> Are you sure you wish to save this event as draft? </p>
     </div>
     <div class="row mlr0 dialouge-body" *ngIf="valueShowData == 2">
         <p *ngFor="let info of additionalInfo" class="plr15">{{info}}</p>
-        <p class="plr15"> Are you sure to publish this event? </p>
+        <p class="plr15"> Are you sure you wish to publish this event? </p>
     </div>
     <div class="row mlr0 dialouge-body" *ngIf="valueShowData == 3">
-        <p class="plr15"> Are you sure to cancel this event? </p>
+        <p class="plr15"> Are you sure you wish to cancel this event on these dates? </p>
     </div>
     <div class="row mlr0 dialouge-body" *ngIf="valueShowData == 4">
-        <p class="plr15"> Are you sure to create this new receptionist? </p>
+        <p class="plr15"> Are you sure you wish to create a new Receptionist Account? </p>
+    </div>
+    <div class="row mlr0 dialouge-body" *ngIf="valueShowData == 5">
+        <p *ngFor="let info of additionalInfo" class="plr15">{{info}}</p>
+        <p class="plr15"> Do you wish to confirm these changes? </p>
+    </div>
+    <div class="row mlr0 dialouge-body" *ngIf="valueShowData == 6">
+        <p *ngFor="let info of additionalInfo" class="plr15">{{info}}</p>
+        <p class="plr15"> Are you sure you wish to change the age? </p>
+    </div>
+    <div class="row mlr0 dialouge-body" *ngIf="valueShowData == 7">
+        <p *ngFor="let info of additionalInfo" class="plr15">{{info}}</p>
+        <p class="plr15"> Are you sure you wish to change the team type? </p>
+    </div>
+    <div class="row mlr0 dialouge-body" *ngIf="valueShowData == 8">
+        <p *ngFor="let info of additionalInfo" class="plr15">{{info}}</p>
+        <p class="plr15"> Are you sure you wish to delete this event? </p>
+    </div>
+    <div class="row mlr0 dialouge-body" *ngIf="valueShowData == 9">
+        <p *ngFor="let info of additionalInfo" class="plr15">{{info}}</p>
+        <p class="plr15">Please confirm this change with the user; If you make a change to a Parent contact, you may
+            affect a parent's access to the App. Confirm all details are correct before making this change. </p>
+    </div>
+    <div class="row mlr0 dialouge-body" *ngIf="valueShowData == 10">
+        <p *ngFor="let info of additionalInfo" class="plr15">{{info}}</p>
+        <p class="plr15">Are you sure you wish to delete this contact? </p>
+    </div>
+    <div class="row mlr0 dialouge-body" *ngIf="!valueShowData">
+        <p *ngFor="let info of additionalInfo" class="plr15">{{info}}</p>
+        <p class="plr15">Are you sure you want to perform this action? </p>
     </div>
     <div class="row mlr0 model-footer-custom">
         <div class="col-md-12 brdr-top-ccc-1 pad15 mlr0">
             <button class="btn-myCheer-save ptb5 plr25 pull-right" (click)="confirmdelete()">Confirm</button>
-            <button class="btn-myCheer-cancel ptb5 plr25 pull-right mr15" (click)="cancelFunc()">Cancel</button>
+            <button class="btn-myCheer-cancel ptb5 plr25 pull-right mr15"
+                (click)="cancelFunc()">{{cancelButtonText}}</button>
         </div>
     </div>
 </div>

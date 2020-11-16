@@ -4,18 +4,26 @@
             <div class="loaderImage"><img src="../../assets/images/star.png" /></div>
         </div>
     </div>
-    <div class="row mlr15 mt15">
-        <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3" (click)="backFun()">Back</button>
-    </div>
-    <div class="row pad15 col-md-12">
-
+    <div class="row col-md-12 mb15">
+        <div class="row strick-bar flex">
+            <div class="back-btn-box">
+                <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3" (click)="backFun()">Back</button>
+            </div>
+            <div class="save-btn-box">
+                <div
+                    *ngIf="athleteDetail.isRegisterd && !athleteDetail.isDeactivaeReq && athleteDetail.isActive && !param.preApprovalReqId">
+                    <button class="btn-approve font-13 btn-gen font-13 brdr-primary-btn btn-basic plr40 ptb3"
+                        (click)="validateForSave()">Save</button>
+                </div>
+            </div>
+        </div>
         <div class=" plr0 athletedetailContainerr brdr-rds-top-10">
-            <div class="row mlr0 athletedetailHeader pad15 brdr-rds-top-10">
+            <div class="row mlr0 athletedetailHeader pad15">
                 <div class="col-md-4 plr0 left-panel">
                     <ul class="li-inline plr0 mb0 pos-rel top5">
                         <li class="athlete-label font-w-500 font-15 clr-blck-opcty7 font-color-ffffff">Athlete</li>
                         <li class="pl10"
-                            *ngIf="athleteDetail.isRegisterd && !param.requestId && athleteDetail.isAlsoACoach">
+                            *ngIf="athleteDetail.isRegisterd && !param.requestId && athleteDetail.isAlsoACoach && !param.preApprovalReqId">
                             <span (click)="goToCoachProfile()"
                                 class="plr15 ptb5 brdr-rds-15 brdr-fff clr-fff cursorPt">Coach</span>
                         </li>
@@ -44,12 +52,13 @@
                     <ul class="li-inline plr0 mb0 pull-right">
                         <li *ngIf="athleteDetail.isDeactivaeReq">
                             <confirmDelete (emitFun)="respondToDeactivationRequest(false)" [arrIndex]="cIndex+1">
-                                <button class="btn-deActivation font-13 ">Deactivate</button>
+                                <button class="btn-deActivation font-13 ">Cancel Membership</button>
                             </confirmDelete>
                         </li>
                         <li *ngIf="athleteDetail.isDeactivaeReq">
                             <confirmDelete (emitFun)="respondToDeactivationRequest(true)" [arrIndex]="cIndex+1">
-                                <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Reject</button>
+                                <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Undo Cancel Membership
+                                </button>
                             </confirmDelete>
                         </li>
                         <li *ngIf="param.requestId">
@@ -62,45 +71,48 @@
                                 <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Reject</button>
                             </confirmDelete>
                         </li>
+
+                        <li *ngIf="param.preApprovalReqId && !athleteDetail.isRegisterd">
+                            <confirmDelete (emitFun)="respondToPreApprovalReqest(true)" [arrIndex]="cIndex+1">
+                                <button class="btn-approve font-13">Approve</button>
+                            </confirmDelete>
+                        </li>
+                        <li *ngIf="param.preApprovalReqId && !athleteDetail.isRegisterd">
+                            <confirmDelete (emitFun)="respondToPreApprovalReqest(false)" [arrIndex]="cIndex+1">
+                                <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Reject</button>
+                            </confirmDelete>
+                        </li>
                         <!-- <li class="resetPass cursorPt">
                             <confirmDelete (emitFun)="resetPass()"
                                 *ngIf="athleteDetail.email && athleteDetail.email != ''">
                                 Reset Password
                             </confirmDelete>
                         </li> -->
-                        <li *ngIf="!athleteDetail.isRegisterd && !param.requestId">
+                        <li
+                            *ngIf="!this.athleteDetail.isRejected && !athleteDetail.isRegisterd && !param.requestId && !param.preApprovalReqId && !isInactive">
                             <confirmDelete (emitFun)="changeStatusFalse($event, list,false)" [arrIndex]="cIndex+1">
                                 <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15"
                                     [disabled]="athleteDetail.isRegisterd">Reject</button>
                             </confirmDelete>
                         </li>
-                        <li *ngIf="!athleteDetail.isRegisterd && !param.requestId">
+                        <li
+                            *ngIf="!this.athleteDetail.isRejected && !athleteDetail.isRegisterd && !param.requestId && !param.preApprovalReqId && !isInactive">
                             <confirmDelete (emitFun)="changeStatusTrue($event, list,true)" [arrIndex]="cIndex+1">
                                 <button class="btn-approve font-13"
                                     [disabled]="athleteDetail.isRegisterd">Approve</button>
                             </confirmDelete>
                         </li>
-                        <!-- <li *ngIf="athleteDetail.isRegisterd">
-                            <generateBtn>
-                                <button class="btn-gen font-13">Generate</button>
-                            </generateBtn>
-                        </li> -->
-                        <!-- <li *ngIf="athleteDetail.isRegisterd">
-                            <button class="btn-cancel font-13 clr-000">Cancel</button>
+                        <!-- <li
+                            *ngIf="athleteDetail.isRegisterd && !athleteDetail.isDeactivaeReq && athleteDetail.isActive && !param.preApprovalReqId">
+                            <button class="btn-approve font-13" (click)="validateForSave()">Save</button>
                         </li> -->
                         <li
-                            *ngIf="athleteDetail.isRegisterd && !athleteDetail.isDeactivaeReq && athleteDetail.isActive">
-                            <confirmDelete (emitFun)="upadateBasicInfo($event, athleteDetail)" [arrIndex]="cIndex+1">
-                                <button class="btn-approve font-13">Save</button>
+                            *ngIf="athleteDetail.isRegisterd && athleteDetail.isActive && !athleteDetail.isDeactivaeReq && !param.preApprovalReqId">
+                            <confirmDelete (emitFun)="respondToDeactivationRequest(false)" [arrIndex]="cIndex+1">
+                                <button class="btn-deActivation font-13 ">Cancel Membership</button>
                             </confirmDelete>
                         </li>
-                        <li
-                            *ngIf="athleteDetail.isRegisterd && athleteDetail.isActive && !athleteDetail.isDeactivaeReq">
-                            <confirmDelete (emitFun)="activateDeactivate(false)" [arrIndex]="cIndex+1">
-                                <button class="btn-deActivation font-13 ">Deactivate</button>
-                            </confirmDelete>
-                        </li>
-                        <li *ngIf="athleteDetail.isRegisterd && !athleteDetail.isActive">
+                        <li *ngIf="athleteDetail.isRegisterd && !athleteDetail.isActive && !param.preApprovalReqId">
                             <confirmDelete (emitFun)="activateDeactivate(true)" [arrIndex]="cIndex+1">
                                 <button class="btn-approve font-13">Activate</button>
                             </confirmDelete>
@@ -117,11 +129,11 @@
                                 <div class="col-md-12">
                                     <div class="col-md-10 form-group">
                                         <img [src]="getImageUrl(athleteDetail.profilePicId)"
-                                            onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'"
-                                            class="profilePicture">
+                                            onError="this.src='../../assets/images/avatar.png'" class="profilePicture">
 
                                     </div>
-                                    <div class="col-md-2">
+                                    <div class="col-md-2" *ngIf="!athleteDetail.isChild">
+
                                         <div class="form-group">
                                             <label class="signatureLabel pull-right txtCenter">Signature</label>
                                             <img [src]="getImageUrl(athleteDetail.signatureId)"
@@ -133,20 +145,20 @@
                                     <div class="form-group">
                                         <label>First Name</label>
                                         <input type="text" [(ngModel)]="athleteDetail.firstName"
-                                            class="form-control dark_input" (change)="onChangeValue()" />
+                                            class="form-control dark_input" (change)="onChangeValue()" required>
                                     </div>
                                 </div>
                                 <div class="col-xs-2">
                                     <div class="form-group">
                                         <label>Last Name</label>
                                         <input type="text" [(ngModel)]="athleteDetail.lastName"
-                                            class="form-control dark_input" (change)="onChangeValue()" />
+                                            class="form-control dark_input" (change)="onChangeValue()" required />
                                     </div>
                                 </div>
                                 <div class="col-xs-2">
                                     <div class="form-group">
                                         <label>Gender</label>
-                                        <select class="form-control" [(ngModel)]="athleteDetail.gender">
+                                        <select class="form-control" [(ngModel)]="athleteDetail.gender" required>
                                             <option value="MALE">Male</option>
                                             <option value="FEMALE">Female</option>
                                         </select>
@@ -197,25 +209,121 @@
                                 <div class="col-xs-2">
                                     <div class="form-group">
                                         <label>Age</label>
-                                        <input type="text" [(ngModel)]="athleteDetail.age"
+                                        <input type="text" disabled [(ngModel)]="athleteDetail.age"
                                             class="form-control dark_input" (change)="onChangeValue()" />
                                     </div>
                                 </div>
                                 <div class="col-xs-2">
                                     <div class="form-group">
-                                        <label>Billing Email ID</label>
-                                        <input type="text" [(ngModel)]="athleteDetail.email"
+                                        <label>Account ID Email</label>
+                                        <input type="text" *ngIf="athleteDetail.email" disabled
+                                            [(ngModel)]="athleteDetail.email" class="form-control dark_input"
+                                            (change)="onChangeValue()" />
+                                        <!-- <input type="text" disabled *ngIf="!athleteDetail.email"
+                                            [(ngModel)]="athleteDetail.firstName" class="form-control dark_input"
+                                            (change)="onChangeValue()" /> -->
+                                        <input class="Harinetha" type="text" disabled *ngIf="!athleteDetail.email"
+                                            value="CHILD" class="form-control dark_input" (change)="onChangeValue()" />
+                                    </div>
+                                </div>
+                                <div class="col-xs-2" *ngIf="athleteDetail.age < 18">
+                                    <div class="form-group">
+                                        <label>User Name</label>
+                                        <input type="text" disabled [(ngModel)]="athleteDetail.userName"
                                             class="form-control dark_input" (change)="onChangeValue()" />
                                     </div>
                                 </div>
                                 <div class="col-xs-2">
                                     <div class="form-group pointerNone">
                                         <label>Started From</label>
-                                        <input type="text" [(ngModel)]="startingDate" class="form-control dark_input"
-                                            (change)="onChangeValue()" />
+                                        <input type="text" disabled [(ngModel)]="startingDate"
+                                            class="form-control dark_input" (change)="onChangeValue()" />
                                     </div>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                    <div class="row mlr0 pt20 pb30 brdr-btm-ccc-1 address-container pl15"
+                        *ngIf="!param.preApprovalReqId">
+                        <p class="clr-00-Opcty5 font-13 nomargin">Contacts</p>
+                        <div class="col-md-2 address-box pad15"
+                            *ngFor="let clist of athleteDetail.contacts; let ix = index">
+
+
+                            <span
+                                *ngIf="!param.requestId &&clist.typeOfContact[0] == 'PARENT' && getParentContactCount() > 0 && !checkParent(clist)"
+                                (click)="deleteContact(clist)" class="pos-absolute deleteIcon cursorPt miconcloseX"
+                                style='z-index: 2'></span>
+                            <span
+                                *ngIf="!param.requestId  &&  clist.typeOfContact[0] == 'EMERGENCY' && getEmergencyContactCount() > 0 && !checkParent(clist) "
+                                (click)="deleteContact(clist)" class="pos-absolute deleteIcon cursorPt miconcloseX"
+                                style='z-index: 2'></span>
+
+                            <confirmBack
+                                *ngIf="!param.requestId && clist.typeOfContact == 'PARENT' && getParentContactCount() > 1 && !checkParent(clist)"
+                                (emitFun)="deleteContact(clist)" [valueShowData]="9">
+                                <span class="pos-absolute deleteIcon cursorPt miconcloseX" style='z-index: 2'></span>
+                            </confirmBack>
+                            <confirmBack
+                                *ngIf="!param.requestId && clist.typeOfContact == 'EMERGENCY' && getEmergencyContactCount() > 1"
+                                (emitFun)="deleteContact(clist)" [valueShowData]="10">
+                                <span class="pos-absolute deleteIcon cursorPt miconcloseX" style='z-index: 2'></span>
+                            </confirmBack>
+                            <newfamily (emitfun)="updateContact($event , res)" [myindex]="ix" [data]="clist"
+                                *ngIf="!param.requestId">
+                                <p class="width100 mb0 ptextColor">
+                                    <span class="max-width90 ellipsis">
+                                        {{clist?.name}} {{clist?.lastName}}
+                                    </span>
+                                    <br>
+                                    <span *ngIf=" clist && checkParent(clist)" style="color: #69c36e !important;">Parent
+                                        User
+                                        Account</span>
+                                    <span class="pull-right" *ngIf="clist?.isPrimary">
+                                        <i class="fa fa-star" aria-hidden="true"></i>
+                                    </span>
+                                </p>
+                                <!-- <p class="clr-00-Opcty5">{{clist.typeOfContact}}</p> -->
+
+                                <p class="clr-00-Opcty5" style="display: inline;"
+                                    *ngFor="let item of clist.typeOfContact; index as  j;">
+                                    <span *ngIf="j != 0"> & </span>{{item}}</p>
+
+                                <ul class="plr0 mb0">
+                                    <li class="ellipsis">{{clist?.email}}</li>
+                                    <li>{{clist?.phone}}</li>
+                                </ul>
+                            </newfamily>
+                            <div *ngIf="param.requestId">
+                                <p class="width100 mb0 ptextColor">
+                                    <span class="max-width90 ellipsis">
+                                        {{clist?.name}} {{clist?.lastName}}
+                                    </span>
+
+                                    <span class="pull-right" *ngIf="clist?.isPrimary">
+                                        <i class="fa fa-star" aria-hidden="true"></i>
+                                    </span>
+                                </p>
+                                <p class="clr-00-Opcty5">{{clist?.typeOfContact}}</p>
+                                <ul class="plr0 mb0">
+                                    <li class="ellipsis">{{clist?.email}}</li>
+                                    <li>{{clist?.phone}}</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                        <div class="col-md-2 address-add-box" *ngIf="!param.requestId">
+                            <newfamily (emitfun)="updateContact($event , res)" [myindex]="'new'"
+                                [age]="athleteDetail.age">
+                                <div class="row plusIcon">
+                                    <p class="ptextColor">
+                                        <!--  <i class="miconaddContact" aria-hidden="true"></i>-->
+                                        <img src="../../assets/cheerTribeImages/roundPlus.png">
+                                    </p>
+                                    <p class="ptextColor">Add Contact</p>
+                                </div>
+                            </newfamily>
+
                         </div>
                     </div>
                     <div class="row mlr0 ptb20 brdr-btm-ccc-1">
@@ -252,7 +360,8 @@
                                     <div class="form-group">
                                         <label>Post Code</label>
                                         <input type="text" class="form-control dark_input"
-                                            [(ngModel)]="athleteDetail.postalCode" (change)="onChangeValue()" />
+                                            [(ngModel)]="athleteDetail.postalCode" (change)="onChangeValue()"
+                                            (keypress)="numberOnly($event)" />
                                     </div>
                                 </div>
                             </div>
@@ -261,7 +370,7 @@
                             <div class="row ">
                                 <div class="col-xs-12 ">
                                     <p class="cus-label">Mapped Location</p>
-                                    <div class="form-group mapedLocation">
+                                    <div class="form-group mapedLocation" aria-disabled="true">
                                         <span class="tagText"
                                             *ngFor="let lList of athleteDetail.prefLocationId; let i = index">
                                             {{lList.name}}
@@ -274,9 +383,9 @@
 -->
                                         <new_location_c [selectedLocation]="athleteDetail.prefLocationId"
                                             (emitfun)="updateLocation($event ,res)">
-                                            <!-- <span class=" pl10 clr-primary font-13 cursorPt newLocation">
+                                            <span class=" pl10 clr-primary font-13 cursorPt newLocation">
                                                 + New Location
-                                            </span> -->
+                                            </span>
                                         </new_location_c>
 
                                     </div>
@@ -298,7 +407,7 @@
                             <div class="col-md-12 plr0">
                                 <p>
                                     <img [src]="getImageUrl(image)" *ngFor="let image of athleteDetail.allergyPics"
-                                        onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'"
+                                        onError="this.src='/src/assets/images/avatar.png'"
                                         class="allergyImage mar10">
 
                                 </p>
@@ -313,11 +422,11 @@
                             </div>
                         </div> -->
                         <div class="col-md-12">
-                            <div class="col-md-6 pad15 height-130">
+                            <div class="col-md-3 pad15 height-130">
                                 <div class="centerText">
                                     <p class="width100 mb0 ptextColor text-center">
                                         <span class="max-width90 ellipsis">
-                                            AASCF Waiver Form
+                                            AASCF Waiver
                                         </span>
                                     </p>
 
@@ -341,11 +450,11 @@
 
                                 </div>
                             </div>
-                            <div class="col-md-6 pad15 height-130">
+                            <div class="col-md-3 pad15 height-130">
                                 <div class="centerText">
                                     <p class="width100 mb0 ptextColor text-center">
                                         <span class="max-width90 ellipsis">
-                                            AASCF Membership Form
+                                            AASCF Membership
                                         </span>
                                     </p>
                                     <!-- <p class="mtb0 formStatus hidden-content text-center"
@@ -366,19 +475,72 @@
                                     </select>
                                 </div>
                             </div>
+                            <div class="col-md-3 pad15 height-130">
+                                <div class="centerText">
+                                    <p class="width100 mb0 ptextColor text-center">
+                                        <span class="max-width90 ellipsis">
+                                            Invoiced
+                                        </span>
+                                    </p>
+                                    <!-- <p class="mtb0 formStatus hidden-content text-center"
+                                        [ngClass]="athleteDetail.filledAthleteMembershipForm ? 'Downloaded' : ''">
+                                        {{athleteDetail.filledAthleteMembershipForm ? "Submitted": "Not Submitted"}}
+                                    </p> -->
+
+                                    <select class="mtb0 hidden-content text-center"
+                                        [ngClass]="athleteDetail.invoice ? 'greenText' : 'redText'"
+                                        [(ngModel)]="athleteDetail.invoice">
+                                        <option [ngValue]='true' [selected]="athleteDetail.invoice">
+                                            Yes
+                                        </option>
+                                        <option [ngValue]='false' [selected]="!athleteDetail.invoice">
+                                            No
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-3 pad15 height-130">
+                                <div class="centerText">
+                                    <p class="width100 mb0 ptextColor text-center">
+                                        <span class="max-width90 ellipsis">
+                                            Payment Set Up
+                                        </span>
+                                    </p>
+                                    <!-- <p class="mtb0 formStatus hidden-content text-center"
+                                        [ngClass]="athleteDetail.filledAthleteMembershipForm ? 'Downloaded' : ''">
+                                        {{athleteDetail.filledAthleteMembershipForm ? "Submitted": "Not Submitted"}}
+                                    </p> -->
+
+                                    <select class="mtb0 hidden-content text-center"
+                                        [ngClass]="athleteDetail.payment ? 'greenText' : 'redText'"
+                                        [(ngModel)]="athleteDetail.payment">
+                                        <option [ngValue]='true' [selected]="athleteDetail.payment">
+                                            Yes
+                                        </option>
+                                        <option [ngValue]='false' [selected]="!athleteDetail.payment">
+                                            No
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
                         </div>
                         <div class="col-md-4 deactivation" *ngIf="athleteDetail.isDeactivaeReq">
                             <div class="form-group">
                                 <label class="danger-clr">Deactivation reason</label>
-                                <textarea class="form-control height-90 danger-clr"
+                                <textarea disabled class="form-control height-90 danger-clr"
                                     [(ngModel)]="athleteDetail.deactivateReason">
 
                                 </textarea>
                             </div>
                         </div>
                     </div>
-                    <div class="row mlr0 ptb20 brdr-btm-ccc-1">
+                    <div class="row mlr0 ptb20 brdr-btm-ccc-1" *ngIf="athleteDetail.allertReportId">
                         <div class="col-md-12 plr0">
+                            <p class="link-viewProfile cursorPt mlr15" (click)="editAllergy()"
+                                *ngIf="athleteDetail.isRegisterd && athleteDetail.allertReportId">Edit Allergies
+                                /
+                                Conditions / Past Injuries
+                            </p>
                             <div class="col-md-6">
                                 <div class="row mt20 mb20 brdr-right-ccc-1">
                                     <label class="clr-000 mb15 pl15">Allergies / Conditions</label>
@@ -386,7 +548,7 @@
                                         <div class="col-md-12 plr0">
                                             <label class="mb15">Summary</label>
                                             <textarea class="form-control height-75"
-                                                [(ngModel)]="athleteDetail.allergySummary"></textarea>
+                                                [(ngModel)]="athleteDetail.allergySummary" disabled></textarea>
                                         </div>
                                     </div>
                                     <div class="col-md-12">
@@ -395,7 +557,7 @@
                                             <span class="text-danger"
                                                 *ngIf="errorMap.get('allergyDescError')!=null">{{errorMap.get('allergyDescError')}}</span>
                                             <textarea class="form-control height-200 ptrauto"
-                                                [(ngModel)]="athleteDetail.allergyDescription"></textarea>
+                                                [(ngModel)]="athleteDetail.allergyDescription" disabled></textarea>
                                         </div>
                                     </div>
                                     <div class="col-md-12"
@@ -405,9 +567,9 @@
                                             <div class="col-md-12 plr0">
                                                 <p>
                                                     <img [src]="getImageUrl(image)"
-                                                        *ngFor="let image of athleteDetail.allergyPics"
-                                                        onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'"
-                                                        class="allergyPicture mar10">
+                                                        *ngFor="let image of athleteDetail.allergyPics; let i = index"
+                                                        onError="this.src='../../assets/images/avatar.png'"
+                                                        class="allergyPicture mar10" (click)='openImageViewer(i)'>
                                                     <!-- Temporarily commented till edit is implemented -->
                                                     <!-- <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="docTypes"
                                                                     [fileSizes]="fileSizes">
@@ -443,7 +605,7 @@
                                         <div class="col-md-12 plr0">
                                             <label class="mb15">Summary</label>
                                             <textarea class="form-control height-75"
-                                                [(ngModel)]="athleteDetail.injurySummary"></textarea>
+                                                [(ngModel)]="athleteDetail.injurySummary" disabled></textarea>
                                         </div>
                                     </div>
                                     <div class="col-md-12">
@@ -452,63 +614,14 @@
                                             <span class="text-danger"
                                                 *ngIf="errorMap.get('injuryDescError')!=null">{{errorMap.get('injuryDescError')}}</span>
                                             <textarea class="form-control height-200 ptrauto"
-                                                [(ngModel)]="athleteDetail.injuryDescription"></textarea>
+                                                [(ngModel)]="athleteDetail.injuryDescription" disabled></textarea>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="row mlr0 pt20 pb30 brdr-btm-ccc-1 address-container pl15">
-                        <p class="clr-00-Opcty5 font-13 nomargin">Contacts</p>
-                        <div class="col-md-2 address-box pad15"
-                            *ngFor="let clist of athleteDetail.contacts; let ix = index">
-                            <newfamily (emitfun)="updateContact($event , res)" [myindex]="ix" [data]="clist"
-                                *ngIf="!param.requestId">
-                                <p class="width100 mb0 ptextColor">
-                                    <span class="max-width90 ellipsis">
-                                        {{clist?.name}} {{clist?.lastName}}
-                                    </span>
-                                    <span class="pull-right" *ngIf="clist?.isPrimary">
-                                        <i class="fa fa-star" aria-hidden="true"></i>
-                                    </span>
-                                </p>
-                                <p class="clr-00-Opcty5">{{clist?.typeOfContact}}</p>
-                                <ul class="plr0 mb0">
-                                    <li class="ellipsis">{{clist?.email}}</li>
-                                    <li>{{clist?.phone}}</li>
-                                </ul>
-                            </newfamily>
-                            <div *ngIf="param.requestId">
-                                <p class="width100 mb0 ptextColor">
-                                    <span class="max-width90 ellipsis">
-                                        {{clist?.name}} {{clist?.lastName}}
-                                    </span>
-                                    <span class="pull-right" *ngIf="clist?.isPrimary">
-                                        <i class="fa fa-star" aria-hidden="true"></i>
-                                    </span>
-                                </p>
-                                <p class="clr-00-Opcty5">{{clist?.typeOfContact}}</p>
-                                <ul class="plr0 mb0">
-                                    <li class="ellipsis">{{clist?.email}}</li>
-                                    <li>{{clist?.phone}}</li>
-                                </ul>
-                            </div>
 
-                        </div>
-                        <div class="col-md-2 address-add-box" *ngIf="!param.requestId">
-                            <newfamily (emitfun)="updateContact($event , res)" [myindex]="'new'">
-                                <div class="row plusIcon">
-                                    <p class="ptextColor">
-                                        <!--  <i class="miconaddContact" aria-hidden="true"></i>-->
-                                        <img src="../../assets/cheerTribeImages/roundPlus.png">
-                                    </p>
-                                    <p class="ptextColor">Add Contact</p>
-                                </div>
-                            </newfamily>
-
-                        </div>
-                    </div>
                     <div class="row mlr0 ptb20 brdr-btm-ccc-1" *ngIf="athleteDetail.isRegisterd">
                         <div class="col-md-12">
                             <div class="form-group">
@@ -521,11 +634,13 @@
                     </div>
                     <div class="row mlr0 brdr-btm-ccc-1 tab-container plr0">
                         <md-tab-group (selectChange)="athleteDetailTabChange()" [(selectedIndex)]="selectedTabIndx">
-                            <!-- The third tab is hidden as per client's request through this component's css 
+                            <!-- The first & third tabs are hidden as per client's request through this component's css 
                             :host /deep/ .mat-tab-label:nth-child(3) { display: none; } 
+                            :host /deep/ .mat-tab-label:nth-child(1) { display: none; } 
                             -->
                             <ng-container *ngFor="let tabName of tabListArr">
-                                <md-tab [disabled]="tabsDisabled || (!athleteDetail.isRegisterd &&
+
+                                <md-tab [disabled]="tabsDisabled || ((isInactive)&&(tabDisabledForInactiveUser.indexOf(tabName) >-1)) || (!isInactive &&!athleteDetail.isRegisterd &&
                                 tabsDisabledForPendingAthlete.indexOf(tabName)> -1)">
                                     <ng-template md-tab-label>
                                         {{tabName}}
@@ -533,8 +648,11 @@
                                 </md-tab>
                             </ng-container>
                         </md-tab-group>
+
                         <div class="col-md-12 tab-header plr0"
-                            *ngIf="selectedTabIndx != 6 && !(tabListArr[selectedTabIndx] == 'Teams' && param.requestId) && !(tabListArr[selectedTabIndx] == 'Upcoming Events' && param.requestId)">
+                            *ngIf="!param.preApprovalReqId && selectedTabIndx != 6 && !(tabListArr[selectedTabIndx] == 'Teams' && param.requestId) && !(tabListArr[selectedTabIndx] == 'Upcoming Events' && param.requestId)">
+
+
 
                             <span *ngIf=" tabListArr[selectedTabIndx]=='Family Unit'">
                                 <newfamily2 (emitfun)=" addNewFamily2($event, res)">
@@ -543,7 +661,8 @@
                             </span>
                             <newTeam [dob]="athleteDetail.dob" [forAthletes]="true"
                                 *ngIf="tabListArr[selectedTabIndx] == 'Teams'" [alreadySelectedTeam]="rows"
-                                (emitfun)="addNewTeam($event, res)">
+                                [atheleteSeason]="atheleteSeason" (emitfun)="addNewTeam($event, res)"
+                                [atheleteLocation]="atheleteLocation">
                                 <button class="addBtn pull-right mtb13">+ New Team</button>
                             </newTeam>
                             <newClass *ngIf="tabListArr[selectedTabIndx] == 'Upcoming Events'"
@@ -821,20 +940,48 @@
                                     </div>
                                 </div>
                             </div>
+                            <div class="row mlr0 "
+                                *ngIf="(tabListArr[selectedTabIndx] == 'History' && athleteDetail.isRegisterd) || selectedTabIndx == 8">
+
+                                <div class="col-md-3">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <span class="pr10">History Type</span>
+                                                <select class="form-control" (ngModel)="selectedHistoryType"
+                                                    (change)="onHistoryTypeSelect($event.target.value)">
+                                                    <option [value]="historyTypes.membershipHistory"
+                                                        [selected]="selectedHistoryType==historyTypes.membershipHistory">
+                                                        Membership History
+                                                    </option>
+                                                    <option [value]="historyTypes.teamHistory"
+                                                        [selected]="selectedHistoryType==historyTypes.teamHistory">
+                                                        Team History
+                                                    </option>
+                                                    <option [value]="historyTypes.eventHistory"
+                                                        [selected]="selectedHistoryType==historyTypes.eventHistory">
+                                                        Event History
+                                                    </option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                         <div class="col-md-12 tab-content plr0">
                             <div *ngIf="!drawAgain">
                                 <div class="rightloader-position rightloader"></div>
                             </div>
                             <ngx-datatable *ngIf="drawAgain" #myTable class="material expandable" [columnMode]="'force'"
-                                [headerHeight]="50" [footerHeight]="50" [rowHeight]="'auto'" [rows]="rows" [limit]='5'>
+                                [headerHeight]="50" [footerHeight]="50" [rowHeight]="'auto'" [rows]="rows"
+                                [limit]='currentRowLimit' (page)="page($event)">
                                 <!-- Row Detail Template -->
                                 <ngx-datatable-row-detail [rowHeight]="'auto'" #myDetailRow
                                     (toggle)="onDetailToggle($event)">
                                     <ng-template let-row="row" let-expanded="expanded"
                                         ngx-datatable-row-detail-template>
-                                        <div class="row mar-left-129px mar-right-75px brdr-black-1 brdr-rds-15 "
-                                            style="border-radius: 8px">
+                                        <div class="row mlr30 brdr-black-1 brdr-rds-15 " style="border-radius: 8px">
                                             <div class="col-md-12 bg-header-detail pad10 font-13 clr-blck-opcty087 backgroud-col-a3a3ff"
                                                 style="border-radius: 8px 8px 0px 0px">
                                                 <div
@@ -843,8 +990,12 @@
                                                 <div class="dis-inline-blk">Present ({{row.presents.length}})</div>
                                             </div>
                                             <div class="col-md-12 pad15">
-                                                <span class="font-11 brdr-black-1 pad4 brdr-rds-10 mr10"
+                                                <!-- <span class="font-11 brdr-black-1 pad4 brdr-rds-10 mr10"
                                                     *ngFor="let pdte of row.presents">{{pdte | date: 'dd/MM/yyyy'}}
+                                                </span> -->
+                                                <span class="attendanceDates text-center" style="width : 92px;"
+                                                    *ngFor="let pdte of row.presents">
+                                                    {{pdte | date: 'dd/MM/yyyy'}}
                                                 </span>
                                                 <!--<span class="font-11 brdr-black-1 pad4 brdr-rds-10 mr10">04/07/2017 </span>-->
                                             </div>
@@ -856,8 +1007,12 @@
                                                 <div class="dis-inline-blk"> Absent ({{row.absents.length}})</div>
                                             </div>
                                             <div class="col-md-12 pad15">
-                                                <span class="font-11 brdr-black-1 pad4 brdr-rds-10 mr10"
+                                                <!-- <span class="font-11 brdr-black-1 pad4 brdr-rds-10 mr10"
                                                     *ngFor="let adte of row.absents">{{adte | date: 'dd/MM/yyyy'}}
+                                                </span> -->
+                                                <span class="attendanceDates text-center" style="width : 92px;"
+                                                    *ngFor="let adte of row.absents">
+                                                    {{adte | date: 'dd/MM/yyyy'}}
                                                 </span>
                                             </div>
                                         </div>
@@ -877,7 +1032,7 @@
                                         </div>
                                     </ng-template>
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                                        *ngIf="list?.key == 'deleteAction' && tabListArr[selectedTabIndx] == 'Teams'">
+                                        *ngIf="list?.key == 'deleteAction' && tabListArr[selectedTabIndx] == 'Teams' && !param.preApprovalReqId">
                                         <div class="dlteIcon" aria-hidden="true">
                                             <confirmDelete (emitFun)="deleteAthleteFromTeam(row)"
                                                 [arrIndex]="row['setindex']">
@@ -886,7 +1041,7 @@
                                         </div>
                                     </ng-template>
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                                        *ngIf="list?.key == 'deleteAction' && (tabListArr[selectedTabIndx] == 'Upcoming Events' || tabListArr[selectedTabIndx] == 'Classes')">
+                                        *ngIf="list?.key == 'deleteAction' && (tabListArr[selectedTabIndx] == 'Upcoming Events' || tabListArr[selectedTabIndx] == 'Classes') && !param.preApprovalReqId">
                                         <div class="dlteIcon" aria-hidden="true">
                                             <confirmDelete (emitFun)="deleteAthleteFromEvent(row)"
                                                 [arrIndex]="row['setindex']">
@@ -944,10 +1099,43 @@
                                             {{row[list.key]}}
                                         </div>
                                     </ng-template>
+                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                                        *ngIf="list?.key == 'season'">
 
+                                        <div *ngIf="selectedTabIndx == 8">
+                                            {{fgs}} {{row[list.key]}}
+                                        </div>
+
+                                    </ng-template>
+                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                                        *ngIf="list?.key == 'Action'">
+
+                                        <div *ngIf="selectedTabIndx == 8">
+                                            {{row[list.key]}}
+                                        </div>
+
+                                    </ng-template>
+                                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                                        *ngIf="list?.key == 'name'">
+
+                                        <div *ngIf="selectedTabIndx == 8">
+                                            {{row[list.key]}}
+                                        </div>
+
+                                    </ng-template>
+                                    <!-- {{season.startDate| date: 'dd MMM y'}} - {{ season.endDate| date: 'dd MMM y'}} -->
                                 </ngx-datatable-column>
 
                             </ngx-datatable>
+                        </div>
+                        <div class="col-md-12 tab-header bg-col-ffffff plr0">
+                            <select class='form-control pull-right width160px height35px mb13 mlr15' name="limit"
+                                id="limit" (change)="onRowLimitChange($event.target.value)" style="height: 35px;">
+                                <option [selected]='currentRowLimit === 5' value="5">5 rows per page</option>
+                                <option [selected]='currentRowLimit === 10' value="10">10 rows per page</option>
+                                <option [selected]='currentRowLimit === 50' value="50">50 rows per page</option>
+                                <option [selected]='currentRowLimit === 100' value="100">100 rows per page</option>
+                            </select>
                         </div>
                     </div>
 
@@ -958,7 +1146,10 @@
         <approveReject_absenceReq_c (emitfun)="refresh()">
         </approveReject_absenceReq_c>
         <casualClassBooking></casualClassBooking>
+        <confirmBack #ageChangeConfirm (cancel)="resetAge()" [cancelButtonText]="'Reset age'"></confirmBack>
+        <confirmBack #saveConfirm (emitFun)="updateBasicInfo()"></confirmBack>
         <!--<newfamily (emitfun)="updateContact($event , res)" [clist]="athleteDetail.contacts"></newfamily>-->
 
 
     </div>
+</div>

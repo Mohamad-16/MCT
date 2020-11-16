@@ -1,15 +1,34 @@
 <div class="myChreesTribContainer height-100p">
     <div class="atheleteContainer">
         <div class="row mlr0">
-            <div class="col-md-12 greetin-row mlr0 ptb15">
+            <div class="col-md-6 greetin-row mlr0 ptb15">
                 Teams
             </div>
+            <div class="col-md-6 greetin-row mlr0 ptb15 txt-right">
+                <span class="season-lable">Season</span>
+                <select [(ngModel)]="seasonName"
+                    class="form-control-duplicate-season width220px form-control-duplicate-season"
+                    (change)="changeSeason($event.target.value)" mdTooltip="Filter your season"
+                    [mdTooltipPosition]="'below'">
+                    <option [selected]="seasonId == 'All Season'">All Season</option>
+                    <option *ngFor="let season of seasonData" [selected]="seasonId == season._id" [value]="season._id">
+                        {{season.startDate| date: 'dd MMM y'}} - {{ season.endDate| date: 'dd MMM y'}}</option>
+                </select>
+            </div>
+
             <div class="tab-container setTopBrdrRadius">
-                <div class=" col-md-7 search-container">
+                <div class=" col-md-12 search-container">
+                    <div class="row bg-header-detail brdr-btm-black-1 ptb15 brdr-rds-top-10">
+                        <div class="col-md-6 athlete-label font-w-500 font-15 clr-blck-opcty7 font-color-ffffff">
+                            Manage Teams
+                        </div>
+                    </div>
                     <div class="row">
                         <div class="col-xs-3 mt15">
                             <!--(click)="newTeam()"-->
-                            <button class="exportBtn" [routerLink]="['/newTeam']">+ New Team</button>
+                            <button class="exportBtn" [routerLink]="['/newTeam']" [ngClass]="endedSeason ? 'blur':''"
+                                [disabled]="endedSeason">+ New
+                                Team</button>
                         </div>
                         <!--Do not remove the class 'btn-copy-email' in the below button, it is used for copying to clipboard-->
                         <div class="col-xs-3 mt15" *ngIf="selected.length > 0">
@@ -18,7 +37,8 @@
                         <div class="col-xs-2 mt15">
                             <!--<button class="exportBtn" (click)="exportTeams()">Export</button>-->
                             <exportBtn [selectedRecords]="selected" [menu]="'team'">
-                                <button class="exportBtn">Export</button>
+                                <button mdTooltip="Team Data including Athlete Info" [mdTooltipPosition]="'below'"
+                                    class="exportBtn">Export</button>
                             </exportBtn>
                         </div>
                         <div class="col-xs-4 mt15 srchText">
@@ -35,10 +55,11 @@
                         <div class="loaderImage"><img src="../../assets/images/star.png" /></div>
                     </div>
                 </div>
-                <div class="col-md-7 plr0">
-                    <ngx-datatable #myTable class="material" [rows]="rows" [columnMode]="'force'" [headerHeight]="50"
-                        [footerHeight]="50" [rowHeight]="'auto'" [limit]="10" [selected]="selected"
-                        [selectionType]="'checkbox'" (activate)="onActivate($event)" (select)='onSelect($event)'>
+                <div class="col-md-12 plr0">
+                    <ngx-datatable #myTable class="material" [rows]="rows" [columnMode]="'force'" [headerHeight]="60"
+                        [footerHeight]="50" [rowHeight]="'auto'" [limit]="currentRowLimit" [selected]="selected"
+                        [selectionType]="'checkbox'" (activate)="onActivate($event)" (select)='onSelect($event)'
+                        (sort)="sortCallback($event)" [externalSorting]="true">
 
                         <ngx-datatable-column [resizeable]="false" [headerCheckboxable]="true" [checkboxable]="true"
                             cellClass="width40px" headerClass="width40px">
@@ -48,9 +69,10 @@
                         <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100"
                             *ngFor="let list of columnList, let i = index" [resizeable]="false"
                             [cellClass]="setDynamicClass(list.dynamicClass)"
-                            [headerClass]="setDynamicClass(list.dynamicClass)">
+                            [headerClass]="setDynamicClass(list.dynamicClass)"
+                            [sortable]="true && (list.prop == 'name')" prop="{{list.prop}}">
                             <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                                *ngIf="list?.key != 'deleteAction'">
+                                *ngIf="list?.key != 'deleteAction' && list?.key != 'dateRange' && list?.key != 'athleteCount'">
                                 <div>
                                     <span *ngIf="list.key != 'name' && list.key != 'location'">{{row[list.key]}}</span>
                                     <span
@@ -60,7 +82,26 @@
                                 </div>
                             </ng-template>
                             <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                                *ngIf="list?.key == 'deleteAction'">
+                                *ngIf="list?.key != 'deleteAction' && list?.key != 'dateRange' && list?.key == 'athleteCount'">
+                                <div>
+                                    <span *ngIf="list.key != 'name' && list.key != 'location'">{{row[list.key]}}</span>
+                                    <span
+                                        *ngIf="list.key != 'name' && list.key == 'location'">{{row[list.key][0].name}}</span>
+                                    <span *ngIf="list.key == 'name'" class="link-click"
+                                        (click)="viewDetail(row)">{{row[list.key]}}</span>
+                                </div>
+                            </ng-template>
+                            <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                                *ngIf="list?.key == 'dateRange' && list?.key != 'athleteCount' && list?.key != 'deleteAction'">
+                                <div style="display: flex;align-items:center;text-align: center">
+                                    <span *ngIf="list.key == 'dateRange'"> {{row.startDate| date: 'dd MMM y'}} -
+                                        {{ row.endDate| date: 'dd MMM y'}}</span>
+
+                                </div>
+                            </ng-template>
+
+                            <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                                *ngIf="list?.key == 'deleteAction' && list?.key != 'dateRange' && list?.key != 'athleteCount'">
                                 <div class="dlteIcon" aria-hidden="true">
                                     <confirmDelete (emitFun)="deleteTeam($event, row['setindex'])"
                                         [arrIndex]="row['setindex']">
@@ -82,18 +123,40 @@
                                             <div *ngIf="selected.length != 0">
                                                 {{selected.length}} Selected/ {{totalCount}} Total
                                             </div>
-                                            <div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <datatable-pager class="plr10" [pagerLeftArrowIcon]="'fa fa-angle-left'"
+                                    [pagerRightArrowIcon]="'fa fa-angle-right'"
+                                    [pagerPreviousIcon]="'fa fa-step-backward'" [pagerNextIcon]="'fa fa-step-forward'"
+                                    [size]="currentRowLimit" [count]="totalCount" [page]="curPage" [hidden]="false"
+                                    (change)="myTable.onFooterPage($event);onActivate($event)" (page)="onChange($event)"
+                                    (activate)="onActivate($event)">
+                                </datatable-pager>
+                                <div flex space_between class='pr15'>
+                                    <div flex>
+                                        <div class="lh-30">
+                                            <div class='pr15'>
+                                                <select class='form-control' name="limit" id="limit"
+                                                    (change)="onRowLimitChange($event.target.value)"
+                                                    style="height: 35px;">
+                                                    <option [selected]='currentRowLimit === 10' value="10">10 rows per
+                                                        page
+                                                    </option>
+                                                    <option [selected]='currentRowLimit === 20' value="20">20 rows per
+                                                        page
+                                                    </option>
+                                                    <option [selected]='currentRowLimit === 50' value="50">50 rows per
+                                                        page
+                                                    </option>
+                                                    <option [selected]='currentRowLimit === 100' value="100">100 rows
+                                                        per page
+                                                    </option>
+                                                </select>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <datatable-pager class="pr10px" [pagerLeftArrowIcon]="'fa fa-angle-left'"
-                                    [pagerRightArrowIcon]="'fa fa-angle-right'"
-                                    [pagerPreviousIcon]="'fa fa-step-backward'" [pagerNextIcon]="'fa fa-step-forward'"
-                                    [size]="10" [count]="totalCount" [page]="curPage" [hidden]="false"
-                                    (change)="myTable.onFooterPage($event);onActivate($event)" (page)="onChange($event)"
-                                    (activate)="onActivate($event)" *ngIf="totalCount > 10">
-                                </datatable-pager>
                             </ng-template>
                         </ngx-datatable-footer>
                     </ngx-datatable>

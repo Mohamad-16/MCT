@@ -1,7 +1,8 @@
-import { Component, ViewChild, group } from '@angular/core';
+import { Component, ViewChild, group, Input } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MapService } from '../services/errMapServices/errMapService';
 import { MESSAGES } from "../services/messages/messages.services";
+import { historyMsg } from "../services/history.service";
 import { REGEX } from "../services/regx.service";
 import { AbsenceReqModel, ApprovRejComponent } from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
 import { CasualClassBookingModel, CasualClassBookingComponent } from "../shared/dialouges/casualClassBooking/casualClassBookingDialogue";
@@ -21,15 +22,19 @@ import * as _ from 'underscore';
 import * as moment from 'moment';
 import { loginService } from '../services/login.service';
 import { INgxMyDpOptions } from 'ngx-mydatepicker';
-
+import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'angular2-lightbox';
+import { ConfirmBackModel } from 'app/shared/dialouges/newEventConfirmBack/confirmBackDialogue';
+import { _switch } from 'rxjs/operator/switch';
+import { DISABLED } from '@angular/forms/src/model';
 
 @Component({
     selector: 'atheleteDetail',
     templateUrl: './athleteDetail.html',
-    styleUrls: ['./athleteDetail.scss'],
+    styleUrls: ['./athleteDetail.scss']
 })
 
 export class AthleteDetailComponent {
+    @Input() pattern: RegExp;
     rootUrl: string = environment.apiHost;
     imgKeyValue: any;
     errorMap: any;
@@ -39,6 +44,7 @@ export class AthleteDetailComponent {
     filterQuery: any;
     metaJsonfile: any;
     metaColumnList: any;
+    historyColumns: any;
     dte_dob: any;
     count = 0;
     rows = [];
@@ -57,12 +63,14 @@ export class AthleteDetailComponent {
             value: 'inactive'
         }
     ];
-    tabListArr: any = ['Family Unit', 'Teams', 'Classes', 'Attendance', 'Upcoming Events', 'Absence Requests', 'Injury Report', 'Casual Classes'];
-    tabsDisabledForPendingAthlete: any = ['Family Unit', 'Attendance', 'Absence Requests', 'Injury Report', 'Casual Classes'];
+    tabListArr: any = ['Family Unit', 'Teams', 'Classes', 'Attendance', 'Upcoming Events', 'Absence Requests', 'Injury Report', 'Casual Classes', 'History'];
+    tabsDisabledForPendingAthlete: any = ['Family Unit', 'Attendance', 'Absence Requests', 'Injury Report', 'Casual Classes', 'History'];
+    tabDisabledForInactiveUser: any = ['Family Unit', 'Teams', 'Classes', 'Upcoming Events', 'Absence Requests', 'Injury Report', 'Casual Classes'];
     athleteDetail: any;
     scopeChangeRequestDetail: any
 
     toEnableEditLink: any = [0, 4, 5, 6];
+    currentRowLimit = 100
     expanded: any = {};
     back: boolean = false;
     formData: any;
@@ -71,9 +79,19 @@ export class AthleteDetailComponent {
     alreadySelectedClass: any = [];
     selectedFilter: any = "false";
     selectedFilter2: any = "false";
+
+    historyTypes = {
+        membershipHistory: "membershipHistory",
+        teamHistory: "teamHistory",
+        eventHistory: "eventHistory"
+    }
+
+    selectedHistoryType: String = this.historyTypes.membershipHistory
+
     @ViewChild('myTable') table: any;
     listLoader: boolean = false;
     tabsDisabled: boolean = false;
+    currentUserTeams = []
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
     @ViewChild(CasualClassBookingModel) casualClassBookingModel: CasualClassBookingModel;
@@ -81,18 +99,15 @@ export class AthleteDetailComponent {
     fromDate: any;
     toDate: any;
     startingDate: string;
-    myOptions: INgxMyDpOptions = {
-        // other options...
-        dateFormat: 'dd/mm/yyyy',
-    };
+    mainType: string
     filterForAddingClass = {
         "searchKey": "",
-        "sort": [
-            ""
-        ],
+        // "sort": [
+
+        // ],
         "pagination": {
             "page": 0,
-            "limit": 0
+            "limit": 50
         },
         "filters": {
             "type": "BOTH",
@@ -114,30 +129,7 @@ export class AthleteDetailComponent {
         }
     };
 
-    filterForAddingEvents = {
-        "searchKey": "",
-        "sort": [
-            ""
-        ],
-        "pagination": {
-            "page": 0,
-            "limit": 0
-        },
-        "filters": {
-            "type": "BOTH",
-            "valueFilters": [
-                {
-                    "key": "isStaffOnly",
-                    "value": false
-                },
-                {
-                    "key": "isActive",
-                    "value": true
-                }
-            ],
-            "rangeFilter": []
-        }
-    };
+
 
     // After approval
     teamsToDelete = []
@@ -145,20 +137,45 @@ export class AthleteDetailComponent {
     classesToDelete = []
     classesToAdd = []
     subTypes: any;
-
-    constructor(public loginService: loginService, private CalenderService: CalenderService, public FileServices: FileServices, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private AthleteService: AthleteService) {
+    atheleteSeason: any;
+    atheleteLocation: any = [];
+    filterForAddingEvents: any;
+    paramStatus: any;
+    @ViewChild("ageChangeConfirm") ageChangeConfirmModel: ConfirmBackModel;
+    @ViewChild("saveConfirm") saveConfirmModel: ConfirmBackModel;
+    values: any;
+    historyData: any;
+    tableOffset: number;
+    isInactive: boolean = false;
+    newArray: any = [];
+    contactsArray: any;
+    constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, public loginService: loginService, private CalenderService: CalenderService, public FileServices: FileServices, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private AthleteService: AthleteService) {
         //window.scrollTo(0,0);
-        this.route.params.subscribe(params =>
-            this.param = params.id);
+        this.route.params.subscribe(params => { this.param = params.id; this.paramStatus = params.status });
 
         $("html, body").animate({
             scrollTop: 0
         }, 600);
         this.errorMap = new MapService();
+        _lighboxConfig.disableScrolling = true
+        _lighboxConfig.centerVertically = true
+        _lighboxConfig.fadeDuration = 0.5;
+        _lighboxConfig.resizeDuration = 0.2
+
+
 
     }
 
     ngOnInit() {
+
+        if (this.paramStatus == "inactive") {
+            //console.log("ngOnint - >this.paramStatus", this.paramStatus);
+
+            this.isInactive = true;
+            this.selectedTabIndx = 8;
+
+        }
+        //console.log("Location", this._location["_platformStrategy"]._platformLocation._location.pathname)
         $('.mat-list-item').removeClass('open');  // remoce active class
         $('.athelete_state').addClass('open');  // set active route class
 
@@ -174,6 +191,69 @@ export class AthleteDetailComponent {
         ];
 
         this.athleteDetail = {};
+
+        this.historyColumns = {
+            teamHistory: [
+                {
+                    label: '#',
+                    key: 'setindex',
+                    width: 10,
+                    dynamicClass: 'width60px'
+                },
+                {
+                    label: 'Team name',
+                    key: 'name'
+                },
+                {
+                    label: 'Date Joined',
+                    key: 'createdAt'
+                },
+                {
+                    label: 'Season',
+                    key: 'season'
+                }
+            ],
+            eventHistory: [
+                {
+                    label: '#',
+                    key: 'setindex',
+                    width: 10,
+                    dynamicClass: 'width60px'
+                },
+                {
+                    label: 'Event name',
+                    key: 'name'
+                },
+                {
+                    label: 'Date Range',
+                    key: 'createdAt'
+                },
+                {
+                    label: 'Season',
+                    key: 'season'
+                }
+            ],
+            membershipHistory: [
+                {
+                    label: '#',
+                    key: 'setindex',
+                    width: 10,
+                    dynamicClass: 'width60px'
+                },
+                {
+                    label: 'Action',
+                    key: 'Action'
+                },
+                {
+                    label: 'Date',
+                    key: 'createdAt'
+                },
+                {
+                    label: 'Season',
+                    key: 'season'
+                }
+            ]
+        }
         this.metaColumnList = [
             {
                 mycolumn: [
@@ -302,7 +382,7 @@ export class AthleteDetailComponent {
                     },
                     {
                         label: 'Attendance %',
-                        key: 'pcent',
+                        key: 'percent',
                         width: 50
                     },
                 ]
@@ -326,7 +406,8 @@ export class AthleteDetailComponent {
                     // },
                     {
                         label: 'Event Name',
-                        key: 'tittle'
+                        key: 'tittle',
+                        width: 200
                     },
                     {
                         label: 'From',
@@ -469,6 +550,9 @@ export class AthleteDetailComponent {
                         key: 'action'
                     }
                 ]
+            },
+            {
+                mycolumn: this.historyColumns.membershipHistory
             }
         ];
         this.route.params.subscribe(params =>
@@ -482,7 +566,7 @@ export class AthleteDetailComponent {
     getEventTypes() {
         this.SettingService.getCalenderSetting().subscribe(
             data => {
-                console.log('calender list category', data.result);
+                //console.log('calender list category', data.result);
                 this.subTypes = data.result;
             },
             err => {
@@ -492,6 +576,10 @@ export class AthleteDetailComponent {
         )
     }
 
+    //failure message
+    showErrorMessage(message: string) {
+        this.ErrorshowService.showRespMesg({ statusMessage: message })
+    }
     //log amplitude event 
     logAmplitudeEvent(eventName): void {
         let amplitudeData = {
@@ -504,6 +592,12 @@ export class AthleteDetailComponent {
     getInitialData() {
         if (this.param.requestId) {
             this.getScopeChangeRequestData(this.param.requestId)
+        } else if (this.param.preApprovalReqId) {
+            this.getPreApprovalReqData(this.param.preApprovalReqId);
+        } else if (this.paramStatus == "inactive") {
+            //console.log("inactive athelee ");
+
+            this.getInActiveAthletData(this.param.athleteId);
         }
         else {
             this.getAthletData(this.param.athleteId);
@@ -522,7 +616,7 @@ export class AthleteDetailComponent {
             ],
             "pagination": {
                 "page": 0,
-                "limit": 0,
+                "limit": 1,
                 "index": 0
             },
             "filters": {
@@ -539,6 +633,49 @@ export class AthleteDetailComponent {
                 this.getAtheleteDetail(res.result.data[0]);
             }
         }, err => {
+            //console.log("====", JSON.parse(err._body));
+
+            this.listLoader = false
+            this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+        })
+    }
+
+    getPreApprovalReqData(id, showLoader = true): void {
+
+        if (showLoader) {
+            this.listLoader = true;
+        }
+
+        let reqObj = {
+            "sort": [
+                "+firstName"
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 50,
+                "index": 0
+            },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": []
+            }
+        };
+        reqObj.filters.valueFilters.push({
+            "key": "_id",
+            "value": id
+        });
+        this.SettingService.getPreApprovalList(reqObj).subscribe(res => {
+            if (res && res.result && res.result.data && res.result.data[0]) {
+                const target = res.result.data[0].user[0];
+                const source = res.result.data[0];
+                const returnedTarget = Object.assign(target, source);
+                returnedTarget.isRegisterd = returnedTarget.isApproved;
+                returnedTarget.isPreApprovalReq = true;
+                this.getAtheleteDetail(returnedTarget);
+            }
+        }, err => {
+
+
             this.listLoader = false
             this.ErrorshowService.showRespMesg(JSON.parse(err._body))
         })
@@ -551,10 +688,10 @@ export class AthleteDetailComponent {
         }
 
         let reqObj = {
-            "sort": [],
+            // "sort": [],
             "pagination": {
                 "page": 0,
-                "limit": 0,
+                "limit": 50,
                 "index": 0
             },
             "filters": {
@@ -573,6 +710,8 @@ export class AthleteDetailComponent {
                 this.setupUIForScopeChangeRequest()
             }
         }, err => {
+
+
             this.listLoader = false
             this.ErrorshowService.showRespMesg(JSON.parse(err._body))
         })
@@ -587,6 +726,7 @@ export class AthleteDetailComponent {
             this.athleteDetail.prefClasses = this.scopeChangeRequestDetail.prefClassIds
             this.athleteDetail.prefClassesCopy = this.scopeChangeRequestDetail.prefClassIds
             this.athleteDetailTabChange();
+            this.refresh()
         }
         else {
             this.athleteDetail.isRegisterd = this.scopeChangeRequestDetail.isApproved
@@ -600,9 +740,11 @@ export class AthleteDetailComponent {
             "_id": athleteDetail._id,
             "firstName": athleteDetail.firstName,
             "lastName": athleteDetail.lastName,
+            "userName": athleteDetail.username,
             "isAlsoACoach": athleteDetail.scopes.includes("COACH"),
             "gender": athleteDetail.gender,
             "isRegisterd": athleteDetail.isRegisterd,
+            "isRejected": athleteDetail.isRejected,
             "profilePicId": athleteDetail.profilePicId,
             "signatureId": athleteDetail.signatureId,
             "userStatus": "active",
@@ -616,7 +758,9 @@ export class AthleteDetailComponent {
             "state": athleteDetail.addressLine1,
             "postalCode": athleteDetail.postalCode,
             "prefLocationId": athleteDetail.prefLocationId,
-            "contacts": athleteDetail.parentsContact.concat(athleteDetail.emergencyContact),
+            "contacts": athleteDetail.parentsContact ? athleteDetail.parentsContact.concat(athleteDetail.emergencyContact) : '',
+            "parentsContact": athleteDetail.parentsContact,
+            "parents": athleteDetail.parents,
             "prefTeams": athleteDetail.prefTeamIds,
             "prefTeamsCopy": athleteDetail.prefTeamIds,
             "prefClasses": athleteDetail.prefClassIds,
@@ -625,16 +769,106 @@ export class AthleteDetailComponent {
             "adminNotes": athleteDetail.adminNotes,
             "quickReason": "Cost",
             "deactivateReason": athleteDetail.deactivationReason,
-            "filledAASCFParticipantWaiverForm": athleteDetail.filledAASCFParticipantWaiverForm,
-            "filledAthleteMembershipForm": athleteDetail.filledAthleteMembershipForm,
-            "isActive": athleteDetail.isActive
+            "filledAASCFParticipantWaiverForm": athleteDetail.filledAASCFParticipantWaiverForm ? athleteDetail.filledAASCFParticipantWaiverForm : false,
+            "filledAthleteMembershipForm": athleteDetail.filledAthleteMembershipForm ? athleteDetail.filledAthleteMembershipForm : false,
+            "payment": !_.isUndefined(athleteDetail.payment) ? athleteDetail.payment : false,
+            "invoice": !_.isUndefined(athleteDetail.invoice) ? athleteDetail.invoice : false,
+            "isActive": athleteDetail.isActive,
+            "contractFile": athleteDetail.coachCotract,
+            "levelBuilding": athleteDetail.prefUSAFLevelBuildingSkills,
+            "levelTumbling": athleteDetail.prefUSAFLevelTumbling,
+            "WCCImageIds": athleteDetail.WCCImageIds,
+            "WCCExpDate": athleteDetail.WCCExpDate,
+            "WCCId": athleteDetail.WCCId,
+            "FirstAidImageIds": athleteDetail.FirstAidImageIds,
+            "FirstAidExpDate": athleteDetail.FirstAidExpDate,
+            "FirstAidId": athleteDetail.FirstAidId,
+            "USASFno": athleteDetail.USASFno,
+            "USASFExpDate": athleteDetail.USASFExpDate,
+            "isChild": athleteDetail.isChild
         };
 
+        if (this.athleteDetail.contacts.length > 0) {
+            var newObj = this.athleteDetail.contacts.reduce((acc, item) => {
+
+                if (!acc[item.email]) {
+                    acc[item.email] = {
+                        _id: [],
+                        name: item.name,
+                        email: item.email,
+                        phone: item.phone,
+                        typeOfContact: [],
+                        isPrimary: item.isPrimary
+
+                    };
+                }
+
+
+                acc[item.email]._id.push(item._id);
+                acc[item.email].typeOfContact.push(item.typeOfContact);
+                //console.log(acc[item.Email]);
+                return acc;
+            }, {});
+            this.athleteDetail.contacts = []
+            for (const key in newObj) {
+                this.athleteDetail.contacts.push(newObj[key]);
+            }
+            //this.athleteDetail.contacts[0].typeOfContact.push('HH')
+            //console.log("------------------------------------> ", this.athleteDetail.contacts);
+        }
+
+        //console.log("---+--+--", this.athleteDetail.isRejected);
+        this.atheleteSeason = athleteDetail.currentSeason;
+        athleteDetail.prefLocationId.forEach(element => {
+            this.atheleteLocation.push(element._id)
+        });
+        // this.atheleteLocation = this.athleteDetail.prefLocationId
+        //console.log("athelete location in athlete detail", this.atheleteLocation);
+
+        //console.log("athleteDetail.season", athleteDetail.currentSeason);
+
+        this.filterForAddingEvents = {
+            "searchKey": "",
+            "sort": [
+                "+tittle"
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 50
+            },
+            "filters": {
+                "type": "BOTH",
+                "valueFilters": [
+                    {
+                        "key": "isStaffOnly",
+                        "value": false
+                    },
+                    {
+                        "key": "isActive",
+                        "value": true
+                    },
+                    {
+                        "key": "season",
+                        "value": this.atheleteSeason
+                    },
+
+
+                ],
+                "rangeFilter": []
+            }
+        };
+
+        this.athleteDetail.prefLocationId.forEach(location => {
+            this.filterForAddingEvents.filters.valueFilters.push({
+                "key": "locations._id",
+                "value": location._id
+            })
+        });
         if (this.athleteDetail.isRegisterd) {
             var filter = {
                 "pagination": {
                     "page": 0,
-                    "limit": 0,
+                    "limit": 50,
                     "index": 0
                 },
                 "filters": {
@@ -653,6 +887,7 @@ export class AthleteDetailComponent {
                     data.result.data.forEach(allergy => {
 
                         if (allergy.athleteId[0]._id == athleteDetail._id) {
+                            this.athleteDetail['allertReportId'] = allergy._id
                             this.athleteDetail['allergyPics'] = allergy.details.illness ? allergy.details.illness.pics : []
                             this.athleteDetail['allergySummary'] = allergy.details.illness ? allergy.details.illness.summery : ""
                             this.athleteDetail['allergyDescription'] = allergy.details.illness ? allergy.details.illness.desc : ""
@@ -682,12 +917,12 @@ export class AthleteDetailComponent {
 
 
 
-        if (!this.athleteDetail.isRegisterd) {
-            this.selectedTabIndx = 1;
-        }
+        // if (!this.athleteDetail.isRegisterd) {
+        this.selectedTabIndx = 1;
+        // }
 
         this.athleteDetail.deactivateReason = this.athleteDetail.deactivateReason;
-        console.log(this.param)
+        //console.log(this.param)
         // if( this.param.status == 'unapproved'){
         //     this.athleteDetail.isRegisterd = false;
         // }
@@ -696,25 +931,39 @@ export class AthleteDetailComponent {
         }
 
         this.dte_dob = { jsdate: new Date(this.athleteDetail.dob) };
+        this.calculateAge(false)
         this.startingDate = moment(this.athleteDetail.createdAt).format("DD/MM/YYYY")
         //this.getImageUrl(athleteDetail.profilePicId);
         this.listLoader = false
         this.athleteDetailTabChange();
+        this.getTeamsForCurrentUser();
     }
     getImageUrl(id) {
         return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
     }
 
+    onRowLimitChange(value) {
+        //console.log("Limit changed")
+        this.currentRowLimit = +value
+        if (this.selectedTabIndx == 8) {
+
+            this.getHistory(this.mainType);
+        }
+        else {
+            this.athleteDetailTabChange()
+        }
+    }
+
 
     athleteDetailTabChange() {
-        console.log(this.selectedTabIndx);
+        //console.log(this.selectedTabIndx);
         var init = {
             offset: 0
         };
         this.filterQuery = {
             "pagination": {
                 "page": 0,
-                "limit": 0,
+                "limit": 50,
                 "index": 0
             },
             "filters": {
@@ -736,7 +985,7 @@ export class AthleteDetailComponent {
         this.selectedFilter = "false"
         this.selectedFilter2 = "false"
         this.getColumnList();
-        if (!this.athleteDetail.isRegisterd && this.selectedTabIndx == 2) {
+        if ((!this.athleteDetail.isRegisterd || this.param.preApprovalReqId) && (this.selectedTabIndx == 2 || this.selectedTabIndx == 4)) {
             this.columnList = [
                 {
                     label: '#',
@@ -755,7 +1004,20 @@ export class AthleteDetailComponent {
 
             ];
         }
-        this.getMoreRecords(init);
+        //console.log("this.selectedTabIndx------>", this.selectedTabIndx);
+
+        if (this.selectedTabIndx == 8) {
+            this.mainType = "";
+            this.getHistory(this.mainType);
+        }
+        // else if (this.paramStatus == "inactive" && this.selectedTabIndx == 8) {
+        //     this.mainType = "";
+        //     this.getHistory(this.mainType);
+        // }
+        else {
+            this.getMoreRecords(init);
+
+        }
 
         var myDom = $('.tab-header material-datepicker .datepicker');
 
@@ -766,29 +1028,31 @@ export class AthleteDetailComponent {
 
     getColumnList() {
         this.columnList = this.metaColumnList[this.selectedTabIndx]['mycolumn'];
-        console.log('this.columnList', this.columnList);
+        //console.log('this.columnList', this.columnList);
     }
 
     //pagination Event
-    getMoreRecords(event) {
+    async getMoreRecords(event) {
+        //console.log("get more records")
         this.loading = true;
         this.drawAgain = false;
         this.tabsDisabled = true;
-        this.fetch((data) => {
+        this.fetch(async (data) => {
             var rows = [];
-            this.totalCount = data.length;;
+            this.totalCount = data.length;
             if (data && data.length > 0) {
                 let tempArr = [];
 
                 // Attendance Tab
+                //console.log("Attendence")
                 if (this.selectedTabIndx == 3) {
                     data.forEach(dataObj => {
-                        console.log('dattaobj', dataObj.event[0]);
+                        //console.log('dattaobj', dataObj.event[0]);
                         dataObj['eventId'] = dataObj.event[0]._id;
                     });
-                    console.log('datatata check', data);
+                    //console.log('datatata check', data);
                     let groupByValues = _.groupBy(data, function (obj) { return obj['eventId'] });
-                    console.log('groupbyvalues', groupByValues);
+                    //console.log('groupbyvalues', groupByValues);
                     let inc = 0;
                     for (var key in groupByValues) {
                         tempArr.push(groupByValues[key][0]);
@@ -804,9 +1068,18 @@ export class AthleteDetailComponent {
                                 tempArr[inc]['absents'].push(groupByValues[key][i]['date'])
                             }
                         }
+                        tempArr[inc]['presents'] = _.uniq(tempArr[inc]['presents'])
+                        tempArr[inc]['absents'] = _.uniq(tempArr[inc]['absents'])
+                        tempArr[inc]['percent'] = await this.getAttendancePercentage(groupByValues[key][0]['eventId'])
                         inc++;
                     }
-                    rows = tempArr;
+                    tempArr.push(...await this.getAttendanceForCompetitionEvents())
+                    let i = 1
+                    rows = tempArr.map((row) => {
+                        row['setindex'] = i
+                        i++
+                        return row
+                    });
                 }
                 else if (this.selectedTabIndx == 7) {
                     data.forEach(data => {
@@ -825,6 +1098,7 @@ export class AthleteDetailComponent {
                             data['classTime'] = event.timeFrom
                             data['attendance'] = data.isPresent ? "Attended" : (data.isAttending ? (moment(data.bookingDate).isBefore(moment()) ? "Attended" : "Attending") :
                                 (moment(data.bookingDate).isBefore(moment()) ? "Didn't Attend" : "Not Attending"))
+                            data['attendance'] = data.isApproved || data.isRejected ? data['attendance'] : "Approval Pending"
                             rows.push(data);
                         }
 
@@ -834,7 +1108,8 @@ export class AthleteDetailComponent {
                     data.forEach(data => {
                         if (data) {
                             data['setindex'] = rows.length + 1;
-                            if (this.selectedTabIndx == 4 || this.selectedTabIndx == 2) {
+                            if (this.selectedTabIndx == 4) {
+                                // if (this.selectedTabIndx == 4 || this.selectedTabIndx == 2) {
                                 if (data.type) {
                                     data.type = data.type[0] ? data.type[0].name : '';
                                 }
@@ -862,7 +1137,7 @@ export class AthleteDetailComponent {
 
             }
             this.rows = rows;
-            console.log('rows', rows, this.selectedTabIndx);
+            //console.log('rows', rows, this.selectedTabIndx);
             if (this.selectedTabIndx == 1) {
                 this.alreadySelectedTeam = this.rows;
             }
@@ -872,11 +1147,198 @@ export class AthleteDetailComponent {
             if (this.selectedTabIndx == 4 && !this.athleteDetail.isRegisterd) {
                 this.alreadySelectedClass = this.rows;
             }
-            console.log('this.alreadySelectedClass', this.alreadySelectedClass);
+            //console.log('this.alreadySelectedClass', this.alreadySelectedClass);
 
             this.drawAgain = true;
             this.tabsDisabled = false;
             this.loading = false;
+        });
+    }
+
+    getAttendancePercentage(eventId) {
+        return new Promise((resolve, reject) => {
+            try {
+                this.AthleteService.getAttendancePercentage(this.athleteDetail._id, eventId).subscribe(
+                    data => {
+                        if (!_.isEmpty(data.result) && data.result.percentage) {
+                            resolve(+data.result.percentage)
+                        }
+                        else {
+                            resolve(0)
+                        }
+                    },
+                    error => {
+                        resolve(0)
+                    }
+                )
+            }
+            catch (e) {
+                resolve(0)
+            }
+        });
+    }
+
+    async getAttendanceForCompetitionEvents(): Promise<any> {
+        let competitionsFilter = {
+            filters: {
+                type: 'BOTH',
+                valueFilters: [
+                    {
+                        key: 'athletes._id',
+                        value: '5d47cd2dd6b1420006d991ab'
+                    },
+                    {
+                        key: 'type.name',
+                        value: 'Competitions'
+                    }
+                ],
+                rangeFilter: []
+            }
+        }
+
+        return new Promise((resolve, reject) => {
+            try {
+                this.CalenderService.getCalenderList(competitionsFilter).subscribe(
+                    async data => {
+                        if (data.result && _.isArray(data.result)) {
+                            let events = await this.processCompetitionEventsForAttendance(data.result)
+                            resolve(events)
+                        }
+                        else {
+                            resolve()
+                        }
+                    },
+                    error => {
+
+                        resolve()
+                    }
+                )
+            }
+            catch (e) {
+                resolve()
+            }
+        });
+
+    }
+
+    processCompetitionEventsForAttendance(events): Promise<any> {
+
+        return new Promise(async (resolve, reject) => {
+            try {
+
+                let eventsPromise = events
+                    .filter(event => {
+                        // Only those events having active dates in the past
+                        return event.activeDates.filter(activeDate => moment(activeDate).isSameOrBefore(moment())).length > 0
+                    })
+                    .map(async (event) => {
+                        event['tittle'] = event['tittle'];
+                        event['from'] = event['dates'][0].from;
+                        event['to'] = event['dates'][0].to;
+                        if (this.dateFilterApplied && this.fromDate && this.toDate) {
+                            this.dateFilterApplied = false;
+                            this.filterQuery.filters.rangeFilter = [
+                                {
+                                    key: 'date',
+                                    value: {
+                                        from: moment(this.fromDate).format('YYYY-MM-DD'),
+                                        to: moment(this.toDate).format('YYYY-MM-DD')
+                                    }
+                                }
+                            ];
+                        }
+                        let absenceDates: any = await this.getAbsenceRequestList(event)
+                        event['presents'] = event.activeDates.filter((activeDate) => {
+                            return !absenceDates.includes(activeDate) && moment(activeDate).isSameOrBefore(moment())
+                        });
+                        event['absents'] = absenceDates;
+                        return event
+                    })
+                var processedEvents = await Promise.all(eventsPromise)
+                resolve(processedEvents)
+            }
+            catch (e) {
+                resolve([])
+            }
+        });
+
+    }
+
+    getAbsenceRequestList(event): Promise<any> {
+
+        var absentRequestListRequest = {
+            pagination: {
+                page: 0,
+                limit: 50
+            },
+            filters: {
+                type: 'BOTH',
+                valueFilters: [
+                    {
+                        key: 'details.approvalDetails.event._id',
+                        value: event._id
+                    },
+                    {
+                        key: 'details.approvalDetails.isApproved',
+                        value: true
+                    }
+                ],
+                rangeFilter: []
+            }
+        }
+
+
+        if (this.dateFilterApplied && this.fromDate && this.toDate) {
+            this.dateFilterApplied = false;
+            absentRequestListRequest.filters.rangeFilter = [
+                {
+                    key: 'date',
+                    value: {
+                        from: moment(this.fromDate).format('YYYY-MM-DD'),
+                        to: moment(this.toDate).format('YYYY-MM-DD')
+                    }
+                }
+            ];
+        }
+
+        return new Promise((resolve, reject) => {
+            try {
+                this.SettingService.getAthletAbsentList(absentRequestListRequest).subscribe(
+                    data => {
+                        var absentDates = []
+                        data.result.data.forEach(absenceRequest => {
+                            var fromDate = moment(absenceRequest.from)
+                            var toDate = moment(absenceRequest.to)
+
+                            if (!this.dateFilterApplied || (this.dateFilterApplied && !fromDate.isAfter(this.toDate) && !toDate.isBefore(this.fromDate))) {
+                                var approvalDetails = []
+
+                                absenceRequest.details.forEach(detail => {
+                                    detail.approvalDetails.forEach(approvalDetail => {
+                                        if (approvalDetail.event[0]._id == event._id) {
+                                            approvalDetails.push(approvalDetail)
+                                        }
+                                    });
+                                });
+
+                                for (var date = fromDate; date.isSameOrBefore(toDate); date.add(1, 'days')) {
+                                    if (approvalDetails.map(detail => { return detail.date }).includes(date.format("YYYY-MM-DDT00:00:00.000") + "Z") && date.isSameOrBefore(moment())) {
+                                        absentDates.push(date.format("YYYY-MM-DDT00:00:00.000") + "Z")
+                                    }
+                                }
+
+                            }
+                        });
+                        resolve(absentDates)
+                    }, err => {
+
+                        resolve([])
+                    }
+                )
+            }
+            catch (e) {
+                resolve([])
+            }
         });
     }
 
@@ -893,7 +1355,8 @@ export class AthleteDetailComponent {
 
     fetch(cb) {
 
-        if (!this.athleteDetail.isRegisterd) {
+        if ((!this.athleteDetail.isRegisterd || this.param.preApprovalReqId) && (this.paramStatus != "inactive")) {
+            //console.log("if", this.selectedTabIndx)
             if (this.selectedTabIndx == 1) {
                 cb(this.athleteDetail.prefTeams);
             }
@@ -905,7 +1368,8 @@ export class AthleteDetailComponent {
             }
         }
         else {
-            console.log('this.metaJsonfile[this.selectedTabIndx]', this.selectedTabIndx, this.metaJsonfile[this.selectedTabIndx]);
+            //console.log("else", this.selectedTabIndx)
+            //console.log('this.metaJsonfile[this.selectedTabIndx]', this.selectedTabIndx, this.metaJsonfile[this.selectedTabIndx]);
 
             if (this.metaJsonfile[this.selectedTabIndx] && this.metaJsonfile[this.selectedTabIndx].length > 0) {
                 if (this.selectedTabIndx == 1) {
@@ -1000,10 +1464,6 @@ export class AthleteDetailComponent {
                         {
                             key: "userId._id",
                             value: this.athleteDetail._id
-                        },
-                        {
-                            key: "isApproved",
-                            value: true
                         }
                     );
                     this.filterQuery.filters.type = "BOTH";
@@ -1078,14 +1538,14 @@ export class AthleteDetailComponent {
                         }
                     );
                 }
-                console.log('this.metaJsonfile[this.selectedTabIndx]', this.metaJsonfile[this.selectedTabIndx]);
+                //console.log('this.metaJsonfile[this.selectedTabIndx]', this.metaJsonfile[this.selectedTabIndx]);
 
                 this.AthleteService[this.metaJsonfile[this.selectedTabIndx]](this.filterQuery).subscribe(res => {
-                    console.log('err', res);
+                    //console.log('err', res);
                     _.isArray(res.result) ? cb(res.result) : cb(res.result.data);
 
                 }, err => {
-                    console.log('err', err);
+                    //console.log('err', err);
 
                 })
             } else {
@@ -1096,23 +1556,40 @@ export class AthleteDetailComponent {
 
     };
 
+    openImageViewer(index) {
+        var albums: Array<IAlbum> = [];
+        if (this.athleteDetail.allergyPics) {
+            this.athleteDetail.allergyPics.forEach(pic => {
+                const album = {
+                    src: this.getImageUrl(pic),
+                    thumb: '',
+                    caption: ''
+                };
+                albums.push(album)
+            });
+        }
+
+        this._lightbox.open(albums, index, { wrapAround: true, showImageNumberLabel: true });
+    }
+
     formTeamList() {
 
     };
     async changeStatusTrue(event, list) {
         this.listLoader = true;
-        console.log('event', event, list);
+        //console.log('event', event, list);
         let req = {
             "userId": this.param.athleteId,
             "isApprove": true
         }
         this.logAmplitudeEvent('ADMIN_ATHLET_APPROVE');
+        await this.updateProfile();
         await this.updatePrefClass();
         await this.updatePrefTeam();
         this.SettingService.approveorreject(req).subscribe(
             data => {
                 this.listLoader = false;
-                this.ErrorshowService.showRespMesg(data);
+                this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "The Sign Up Request has been Approved" });
                 this.backFun();
                 //this.addOrRemoveAthleteFromTeamsOrClassesAfterApproval(data)
             },
@@ -1123,7 +1600,7 @@ export class AthleteDetailComponent {
     }
     changeStatusFalse(event, list) {
         this.listLoader = true
-        console.log('event', event, list);
+        //console.log('event', event, list);
         let req = {
             "userId": this.param.athleteId,
             "isApprove": false
@@ -1143,7 +1620,7 @@ export class AthleteDetailComponent {
 
     respondToDeactivationRequest(activate) {
         var request = {
-            isActivate: activate,
+            isActive: !activate,
             userId: this.param.athleteId
         }
         this.listLoader = true;
@@ -1177,14 +1654,40 @@ export class AthleteDetailComponent {
                 }
             },
             err => {
+
                 this.listLoader = false;
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body));
             });
     }
 
+    respondToPreApprovalReqest(response) {
+        var request = {
+            id: this.param.preApprovalReqId,
+            approve: response,
+        }
+        this.listLoader = true;
+        this.SettingService.approveOrRejectSeasonPreApproval(request).subscribe(
+            data => {
+                this.listLoader = false;
+
+                if (data.statusCode == 200) {
+                    this.ErrorshowService.showRespMesg(data);
+                    this.backFun();
+                }
+                else {
+                    this.ErrorshowService.showRespMesg(data);
+                }
+            },
+            err => {
+                this.listLoader = false;
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+            });
+    }
+
+
     activateDeactivate(activate) {
         var request = {
-            isActive: activate,
+            isActivate: activate,
             userId: this.param.athleteId
         }
         this.listLoader = true;
@@ -1202,7 +1705,7 @@ export class AthleteDetailComponent {
 
     deleteAction(res, idx) {
 
-        console.log('event-->', res, idx);
+        //console.log('event-->', res, idx);
         let req = {
             "userId": this.param.athleteId,
             "isApprove": this.param.status
@@ -1214,6 +1717,7 @@ export class AthleteDetailComponent {
 
             },
             err => {
+
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body));
             });
 
@@ -1223,46 +1727,87 @@ export class AthleteDetailComponent {
         this.rows.splice(res, 1);
     }
 
-    calculateAge() {
-        console.log('dte_dob', this.dte_dob);
-        var dateOfBirth = new Date(this.dte_dob.jsdate);
-        var dateToCalculate = new Date();
-        var calculateYear = dateToCalculate.getFullYear();
-        var calculateMonth = dateToCalculate.getMonth();
-        var calculateDay = dateToCalculate.getDate();
+    calculateAge(checkViolation: boolean = true) {
 
-        var birthYear = dateOfBirth.getFullYear();
-        var birthMonth = dateOfBirth.getMonth();
-        var birthDay = dateOfBirth.getDate();
+        setTimeout(() => {
+            const previousAge = moment().diff(moment(this.athleteDetail.dob).format('YYYY-MM-DD'), 'years');
+            const currentAge = moment().diff(moment(this.dte_dob.jsdate).format('YYYY-MM-DD'), 'years');
 
-        var age = calculateYear - birthYear;
-        var ageMonth = calculateMonth - birthMonth;
-        var ageDay = calculateDay - birthDay;
-        var gotAge;
+            if (checkViolation && (previousAge < 18 && currentAge >= 18) || (previousAge >= 18 && currentAge < 18)) {
+                this.dte_dob = { jsdate: new Date(this.athleteDetail.dob) };
+            }
+            this.athleteDetail.age = moment().startOf('day').diff(moment(this.dte_dob.jsdate).format('YYYY-MM-DD'), 'years');
 
-        if (ageMonth < 0 || (ageMonth == 0 && ageDay < 0)) {
-            age = age - 1;
-            this.onChangeValue();
-        }
-        console.log('calculateAge', age)
-        this.athleteDetail.age = Math.floor(age);
+            if (checkViolation && this.hasAgeViolatingTeams().yes) {
+                this.ageChangeConfirmModel.additionalInfo = ["If you change the athlete's age, they may be removed from some teams. "]
+                this.ageChangeConfirmModel.valueShowData = 6
+                this.ageChangeConfirmModel.openExportModel()
+            }
+        }, 500)
+        //console.log("Age : " + this.athleteDetail.age)
 
+    }
+
+    hasAgeViolatingTeams(): { yes: boolean, violatingTeams: any[] } {
+        let violatingTeams = this.currentUserTeams.filter(team => {
+            if (+this.athleteDetail.age < +team.minAthleteAge || +this.athleteDetail.age > +team.maxAthleteAge) {
+                return true
+            }
+            return false
+        })
+
+        return { yes: violatingTeams.length > 0, violatingTeams: violatingTeams }
+    }
+
+    resetAge() {
+        this.dte_dob = { jsdate: new Date(this.athleteDetail.dob) };
+        this.athleteDetail.age = moment().diff(moment(this.dte_dob.jsdate).format('YYYY-MM-DD'), 'years');
+    }
+
+
+    getTeamsForCurrentUser() {
+        let requestObject = {
+            pagination: {
+                page: 0,
+                limit: 50,
+            },
+            filters: {
+                type: "VALUE",
+                valueFilters: [
+                    {
+                        key: "athlets._id",
+                        value: this.athleteDetail._id
+                    }
+                ],
+                rangeFilter: []
+            }
+        };
+
+        this.AthleteService.getTeamList(requestObject).subscribe(
+            res => {
+                this.currentUserTeams = res.result.data
+
+            },
+            err => {
+
+                //console.log('Error Getting Teams', err);
+            });
     }
 
 
     removeLocation(indx, locationId) {
-        console.log('indx , locationId', indx, locationId);
+        //console.log('indx , locationId', indx, locationId);
         this.athleteDetail.prefLocationId.splice(indx, 1);
         this.onChangeValue();
     }
 
     letOpenPopup(obj) {
-        console.log('detail page ->', obj);
+        //console.log('detail page ->', obj);
         this.setValToDialogue = {};
         if (obj) {
             if (this.selectedTabIndx == 5) {
                 this.setValToDialogue = obj;
-                console.log('this.setValToDialogue', this.setValToDialogue);
+                //console.log('this.setValToDialogue', this.setValToDialogue);
                 this.absenceReqModel.openExportModel(obj, '');
             }
             else if (this.selectedTabIndx == 6) {
@@ -1280,7 +1825,123 @@ export class AthleteDetailComponent {
         this.onChangeValue();
     }
 
-    upadateBasicInfo(e, athlete) {
+    async validateForSave() {
+        //console.log("Validate Called")
+        const hasAgeViolatingTeams = this.hasAgeViolatingTeams()
+        if (hasAgeViolatingTeams.yes) {
+            var promises = []
+            for (const team of hasAgeViolatingTeams.violatingTeams) {
+                let reqObj = {
+                    "teamId": team._id,
+                    "athletsIds": [
+                        this.athleteDetail._id
+                    ]
+                }
+                promises.push(this.deleteAthleteFromTeams(reqObj));
+            }
+            this.listLoader = true
+            await Promise.all(promises);
+            this.listLoader = false
+        }
+        if (this.isValidationSuccess()) {
+            this.askForSaveConfirmation()
+        }
+    }
+
+    askForSaveConfirmation() {
+        this.saveConfirmModel.openExportModel()
+    }
+
+    async updateBasicInfo() {
+        await this.updateProfile()
+        this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Success", result: "Profile updated successfully" })
+    };
+
+    isValidationSuccess(): Boolean {
+        let emailRegex = new RegExp(REGEX.email);
+        let phoneNumberRegex = new RegExp(REGEX.australianPhoneNumber);
+        let pinRegex = new RegExp(REGEX.pincodeRegex);
+        let namePattern = new RegExp(REGEX.alpha);
+        if (!this.athleteDetail.firstName.trim() || this.athleteDetail.firstName.trim() == "") {
+            this.showErrorMessage("Please enter first name")
+            return false
+        }
+        else if (!this.athleteDetail.lastName.trim() || this.athleteDetail.lastName.trim() == "") {
+            this.showErrorMessage("Please enter last name")
+            return false
+        }
+        else if (this.athleteDetail.lastName.length < 3) {
+            this.showErrorMessage("Last name must be more than three characters");
+            return false
+        }
+        else if (!this.athleteDetail.contact.trim() || this.athleteDetail.contact.trim() == "") {
+            this.showErrorMessage("Please enter contact")
+            return false
+        }
+        else if (!phoneNumberRegex.test(this.athleteDetail.contact)) {
+            this.showErrorMessage('Please enter valid contact');
+            return false
+        }
+        else if (!namePattern.test(this.athleteDetail.firstName)) {
+            this.showErrorMessage('Please enter valid Name');
+            return false
+        }
+        else if (!namePattern.test(this.athleteDetail.lastName)) {
+            this.showErrorMessage('Please enter valid Name');
+            return false
+        }
+        else if (!this.athleteDetail.gender || this.athleteDetail.gender == "") {
+            this.errorMap.put("gender", 'Please fill gender');
+            return false
+        }
+        else if (this.athleteDetail.addressLine1 == "" || !this.athleteDetail.addressLine1.trim() || this.athleteDetail.addressLine1.trim() == "") {
+            this.showErrorMessage('Please fill address line 1');
+            return false
+        }
+        else if (_.isEmpty(this.athleteDetail.addressLine2)) {
+            // this.showErrorMessage('Please fill address line 2');
+            // return false
+            delete this.athleteDetail.addressLine2;
+        }
+        else if (!_.isEmpty(this.athleteDetail.addressLine2) && _.isEmpty(this.athleteDetail.addressLine2.trim())) {
+            // this.showErrorMessage('Please fill address line 2');
+            // return false
+            delete this.athleteDetail.addressLine2;
+        }
+        else if (!this.athleteDetail.subUrbn.trim() || this.athleteDetail.subUrbn.trim() == "") {
+            this.showErrorMessage('Please fill suburb');
+            return false
+        }
+        else if (!this.athleteDetail.postalCode.trim() || this.athleteDetail.postalCode.trim() == "") {
+            this.showErrorMessage('Please fill  postalCode');
+            return false
+        }
+        else if (!pinRegex.test(this.athleteDetail.postalCode)) {
+            this.showErrorMessage('Please fill valid postalCode');
+            return false
+        }
+        else if (!_.isBoolean(this.athleteDetail.filledAASCFParticipantWaiverForm)) {
+            this.showErrorMessage("Please choose AASCF Waiver")
+            return false
+        }
+        else if (!_.isBoolean(this.athleteDetail.filledAthleteMembershipForm)) {
+            this.showErrorMessage("Please choose AASCF Membership")
+            return false
+        }
+        else if (!_.isBoolean(this.athleteDetail.invoice)) {
+            this.showErrorMessage("Please choose Invoice")
+            return false
+        }
+        else if (!_.isBoolean(this.athleteDetail.payment)) {
+            this.showErrorMessage("Please choose Payment")
+            return false
+        }
+
+
+        return true
+    }
+
+    updateProfile() {
         //function to remove null or  undefined
         function removeNull(obj) {
             Object.keys(obj).forEach(key => (
@@ -1289,74 +1950,163 @@ export class AthleteDetailComponent {
                 ))
         };
 
+        var WCC = null
+        if (!_.isEmpty(this.athleteDetail.WCCId) && !_.isEmpty(this.athleteDetail.WCCExpDate)) {
+
+            WCC = {
+                id: this.athleteDetail.WCCId,
+                expDate: this.athleteDetail.WCCExpDate,
+                cretificateImageIds: this.athleteDetail.WCCImageIds
+            }
+        }
+
+        var firstAid = null
+        if (!_.isEmpty(this.athleteDetail.FirstAidId) && !_.isEmpty(this.athleteDetail.FirstAidExpDate)) {
+
+            firstAid = {
+                id: this.athleteDetail.FirstAidId,
+                expDate: this.athleteDetail.FirstAidExpDate,
+                cretificateImageIds: this.athleteDetail.FirstAidImageIds
+            }
+        }
+
+        var usasf = null
+        if (!_.isEmpty(this.athleteDetail.USASFno) && !_.isEmpty(this.athleteDetail.USASFExpDate)) {
+
+            usasf = {
+                credentialNo: this.athleteDetail.USASFno,
+                expDate: this.athleteDetail.USASFExpDate
+            }
+        }
+
         let basicData = {
             userId: this.athleteDetail._id,
             profilePicId: this.athleteDetail.profilePicId,
             firstName: this.athleteDetail.firstName,
             lastName: this.athleteDetail.lastName,
+            userName: this.athleteDetail.username,
             email: this.athleteDetail.email,
             contact: this.athleteDetail.contact,
-            dob: this.dte_dob.jsdate,
+            dob: moment(this.dte_dob.jsdate).format('YYYY-MM-DD'),
             gender: this.athleteDetail.gender,
             address: {
                 addressLine1: this.athleteDetail.addressLine1,
                 addressLine2: this.athleteDetail.addressLine2,
                 subUrbn: this.athleteDetail.subUrbn,
-                postalCode: this.athleteDetail.postalCode
+                postalCode: this.athleteDetail.postalCode,
             },
             illness: this.athleteDetail.illness ? { illness: this.athleteDetail.illness, pics: this.athleteDetail.allergyPics } : null,
             injuries: this.athleteDetail.injuries,
             adminNotes: this.athleteDetail.adminNotes,
             filledAASCFParticipantWaiverForm: this.athleteDetail.filledAASCFParticipantWaiverForm,
-            filledAthleteMembershipForm: this.athleteDetail.filledAthleteMembershipForm
+            filledAthleteMembershipForm: this.athleteDetail.filledAthleteMembershipForm,
+            payment: this.athleteDetail.payment,
+            invoice: this.athleteDetail.invoice,
+            coachCotract: this.athleteDetail.contractFile,
+            usasf: usasf,
+            skillsAndPref: {
+                USAFLevel: {
+                    USAFLevelBuildingSkills: this.athleteDetail.levelBuilding,
+                    USAFLevelTumbling: this.athleteDetail.levelBuilding
+                },
+                WCC: WCC,
+                firstAid: firstAid
+            }
         };
-        console.log('basicData', basicData);
+        if (_.isEmpty(this.athleteDetail.addressLine2)) {
+            delete basicData.address.addressLine2;
+        }
+        //console.log('basicData', basicData);
 
         removeNull(basicData);
-        console.log('basicData', basicData);
+        //console.log('basicData', basicData);
         this.logAmplitudeEvent('ADMIN_ATHLET_UPDATE');
-        this.AthleteService.upadateBasicInfo(basicData).subscribe(res => {
-            this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Success", result: "Profile updated successfully" })
-            this.getInitialData()
-        }, err => {
-            this.ErrorshowService.showRespMesg(JSON.parse(err._body))
-        })
 
-    };
 
-    updateLocation(res) {
-        console.log('arr', res);
-        this.athleteDetail.prefLocationId = res;
+        this.listLoader = true
+        return new Promise((resolve, reject) => {
+            try {
+                this.AthleteService.upadateBasicInfo(basicData).subscribe(res => {
+                    this.listLoader = false
+                    resolve()
+                }, err => {
+                    //console.log("qqqqqq", JSON.parse(err._body));
+                    this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+                    this.listLoader = false
+                    this.getInitialData()
+                    reject()
+                })
+            }
+            catch (e) {
+                //console.log("Athlete update error " + e);
+                this.listLoader = false
+                reject()
+            }
+        });
 
     }
 
+    updateLocation(res) {
+
+        let req = {
+            locationIds: res.filter(location => !this.athleteDetail.prefLocationId.includes(location.id)).map(location => location.id)
+        }
+        //console.log(req)
+        this.listLoader = true
+        this.AthleteService.addLocation(req, this.athleteDetail._id).subscribe(res => {
+            this.listLoader = false
+            this.getInitialData()
+        }, err => {
+
+            this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+            this.listLoader = false
+            this.getInitialData()
+
+        })
+    }
+
     updateContact(res) {
+        // var promises = []
         if (res.uIndx == 'new') {
             this.addContact(res)
         }
         else {
             this.editContact(res)
+            // promises.push()
+            //  Promise.all(promises);
+            // this.ErrorshowService.showRespMesg({ statusMessage: "Please allow a few seconds for this to update" });
+
         }
     }
 
     editContact(contact) {
-        var req = {
-            "userId": this.athleteDetail._id,
-            "contactId": contact._id,
-            "name": contact.name,
-            "email": contact.email,
-            "phone": contact.phone,
-            "isPrimary": contact.isPrimary,
-            "typeOfContact": contact.typeOfContact
-        }
-        this.logAmplitudeEvent('ADMIN_ATHLET_CONTACT_EDIT');
-        this.AthleteService.editContact(req).subscribe(
-            data => {
-                this.getAthletData(this.param.athleteId, false)
-            }, err => {
-                this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+        //console.log("contact", contact)
+
+        for (var i = 0; i < contact._id.length; i++) {
+
+            var req = {
+                "userId": this.athleteDetail._id,
+                "contactId": contact._id[i],
+                "name": contact.name,
+                "email": contact.email,
+                "phone": contact.phone,
+                "isPrimary": contact.isPrimary,
+                "typeOfContact": contact.typeOfContact[i]
             }
-        )
+            //console.log(req)
+            this.logAmplitudeEvent('ADMIN_ATHLET_CONTACT_EDIT');
+            this.AthleteService.editContact(req).subscribe(
+                data => {
+                    setTimeout(() => {
+                        this.getAthletData(this.param.athleteId, false)
+                    }, 1000)
+                }, err => {
+                    this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+                }
+            )
+
+        }
+
     }
 
     addContact(contact) {
@@ -1373,16 +2123,99 @@ export class AthleteDetailComponent {
         this.logAmplitudeEvent('ADMIN_ATHLET_CONTACT_ADD');
         this.AthleteService.addContact(req).subscribe(
             data => {
-                this.getAthletData(this.param.athleteId, false)
+                setTimeout(() => {
+                    this.getAthletData(this.param.athleteId, false)
+                }, 1000)
             }, err => {
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body))
             }
         )
     }
 
+    deleteContact(contact) {
+        //console.log(contact);
+
+        if (contact.typeOfContact.length == 1) {
+            let canDelete = false
+
+            if ((contact.typeOfContact[0] == "PARENT" && this.getParentContactCount() > 1) || (contact.typeOfContact[0] == "EMERGENCY" && this.getEmergencyContactCount() > 1)) {
+                canDelete = true;
+            }
+
+
+            if (!canDelete) {
+                this.ErrorshowService.showInformation("Error", `Cannot delete contact, The user must contain atleast 1 ${contact.typeOfContact[0].toLowerCase()} contact`)
+            }
+            else if (canDelete) {
+
+                var req = {
+                    "userId": this.athleteDetail._id,
+                    "contactId": contact._id[0]
+                }
+                //console.log("Delete Called")
+
+                this.logAmplitudeEvent('ADMIN_ATHLET_CONTACT_DELETE');
+                this.AthleteService.deleteContact(req).subscribe(
+                    data => {
+                        setTimeout(() => {
+                            this.getAthletData(this.param.athleteId, false)
+                        }, 1000)
+                    }, err => {
+                        this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+                    }
+                )
+            }
+        }
+        else {
+            let canDelete = false
+            //console.log("1", contact.typeOfContact[0] == "PARENT", this.getParentContactCount(), contact.typeOfContact[1] == "EMERGENCY", this.getEmergencyContactCount() > 1);
+            if ((contact.typeOfContact[0] == "PARENT" && this.getParentContactCount() > 1) && (contact.typeOfContact[1] == "EMERGENCY" && this.getEmergencyContactCount() > 1)) {
+
+                canDelete = true;
+            }
+
+            if (!canDelete) {
+                this.ErrorshowService.showInformation("Error", `Cannot delete contact, The user must contain atleast 1 ${contact.typeOfContact[0].toLowerCase()} contact`)
+            }
+            else if (canDelete) {
+                for (let i = 0; i < contact._id.length; i++) {
+                    var req = {
+                        "userId": this.athleteDetail._id,
+                        "contactId": contact._id[i]
+                    }
+                    //console.log("Delete Called")
+
+                    this.logAmplitudeEvent('ADMIN_ATHLET_CONTACT_DELETE');
+                    this.AthleteService.deleteContact(req).subscribe(
+                        data => {
+                            setTimeout(() => {
+                                this.getAthletData(this.param.athleteId, false)
+                            }, 1000)
+                        }, err => {
+                            this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+                        }
+                    )
+                }
+
+            }
+        }
+    }
+
+    getParentContactCount() {
+        return this.athleteDetail.contacts.filter((contact) => {
+            return contact.typeOfContact.includes('PARENT')
+        }).length
+    }
+
+    getEmergencyContactCount() {
+        return this.athleteDetail.contacts.filter((contact) => {
+            return contact.typeOfContact.includes('EMERGENCY')
+        }).length
+    }
+
     addNewFamily2(res) {
         var afterDelete = JSON.parse(JSON.stringify(this.rows));
-        console.log('afterDelete', afterDelete);
+        //console.log('afterDelete', afterDelete);
         afterDelete.push(res);
         this.totalCount = afterDelete.length;
         this.rows = [];
@@ -1425,12 +2258,14 @@ export class AthleteDetailComponent {
                 promises.push(this.addOrRemoveAthletefromClass(athleteObj));
             }
             await Promise.all(promises);
+
+            this.ErrorshowService.showRespMesg({ statusMessage: "Please allow a few seconds for this to update" });
         }
         var init = {
             offset: 0
         };
         this.getMoreRecords(init)
-        console.log("Added to class(es)");
+        //console.log("Added to class(es)");
     }
 
     async deleteAthleteFromEvent(event) {
@@ -1451,7 +2286,7 @@ export class AthleteDetailComponent {
             offset: 0
         };
         this.getMoreRecords(init)
-        console.log("Deleted from class");
+        //console.log("Deleted from class");
     }
 
     refresh() {
@@ -1469,15 +2304,16 @@ export class AthleteDetailComponent {
                 this.CalenderService.updateAthlet(athletObj).subscribe(
                     data => {
                         resolve();
-                        console.log("Athletes Updated");
+                        //console.log("Athletes Updated");
                     }, error => {
+
                         resolve(JSON.parse(error._body));
                         this.ErrorshowService.showRespMesg(JSON.parse(error._body));
                     }
                 )
             }
             catch (e) {
-                console.log("Athlete update error " + e);
+                //console.log("Athlete update error " + e);
             }
         });
     }
@@ -1513,7 +2349,7 @@ export class AthleteDetailComponent {
             }
 
             //remove athlete from disselected teams
-            console.log('removedTeams', res.removedTeams);
+            //console.log('removedTeams', res.removedTeams);
             for (const team of res.removedTeams) {
                 let reqObj = {
                     "teamId": team._id,
@@ -1528,6 +2364,7 @@ export class AthleteDetailComponent {
         var init = {
             offset: 0
         };
+        this.getTeamsForCurrentUser();
         this.getMoreRecords(init)
     }
 
@@ -1546,6 +2383,7 @@ export class AthleteDetailComponent {
                         .subscribe(res => {
                             resolve(true)
                         }, err => {
+
                             let errorBody = JSON.parse(err._body);
                             this.ErrorshowService.showRespMesg(errorBody);
                             this.listLoader = false;
@@ -1575,6 +2413,7 @@ export class AthleteDetailComponent {
                         .subscribe(res => {
                             resolve(true)
                         }, err => {
+
                             let errorBody = JSON.parse(err._body);
                             this.ErrorshowService.showRespMesg(errorBody);
                             this.listLoader = false;
@@ -1646,8 +2485,9 @@ export class AthleteDetailComponent {
                 this.logAmplitudeEvent('ADMIN_ATHLET_ADD_TO_TEAM');
                 this.AthleteService.addAthleteToTeam(reqObj).subscribe(res => {
                     resolve();
-                    console.log("Athlete added to team");
+                    //console.log("Athlete added to team");
                 }, err => {
+
                     resolve(JSON.parse(err._body));
                     var errorBody = JSON.parse(err._body);
                     var errorMessage = (errorBody.error && errorBody.error.message) ? errorBody.error.message : errorBody.statusMessage;
@@ -1660,7 +2500,7 @@ export class AthleteDetailComponent {
                 })
             }
             catch (e) {
-                console.log("Athlete update error " + e);
+                //console.log("Athlete update error " + e);
             }
         });
     }
@@ -1672,14 +2512,15 @@ export class AthleteDetailComponent {
                 this.logAmplitudeEvent('ADMIN_ATHLET_DELETE_FROM_TEAM');
                 this.AthleteService.deleteAthleteFromTeam(reqObj).subscribe(res => {
                     resolve();
-                    console.log("Athlete removed to team");
+                    //console.log("Athlete removed to team");
                 }, err => {
+
                     resolve(JSON.parse(err._body));
                     //this.ErrorshowService.showRespMesg(JSON.parse(err._body));
                 })
             }
             catch (e) {
-                console.log("Athlete update error " + e);
+                //console.log("Athlete update error " + e);
             }
         });
     }
@@ -1690,13 +2531,13 @@ export class AthleteDetailComponent {
         this.teamsToDelete = this.athleteDetail.prefTeamsCopy.filter((team) => {
             return !(this.athleteDetail.prefTeams.map(team => team._id).includes(team._id))
         })
-        console.log("Teams to delete : ", this.teamsToDelete)
+        //console.log("Teams to delete : ", this.teamsToDelete)
 
         // Add teams that are not preferred by athlete but added by admin
         this.teamsToAdd = this.athleteDetail.prefTeams.filter((team) => {
             return !(this.athleteDetail.prefTeamsCopy.map(team => team._id).includes(team._id))
         })
-        console.log("Teams to Add : ", this.teamsToAdd)
+        //console.log("Teams to Add : ", this.teamsToAdd)
     }
 
     findClassesToDeleteAndAdd() {
@@ -1704,13 +2545,13 @@ export class AthleteDetailComponent {
         this.classesToDelete = this.athleteDetail.prefClassesCopy.filter((_class) => {
             return !(this.athleteDetail.prefClasses.map(_class => _class._id).includes(_class._id))
         })
-        console.log("Classes to delete : ", this.classesToDelete)
+        //console.log("Classes to delete : ", this.classesToDelete)
 
         // Add classes that are not preferred by athlete but added by admin
         this.classesToAdd = this.athleteDetail.prefClasses.filter((_class) => {
             return !(this.athleteDetail.prefClassesCopy.map(_class => _class._id).includes(_class._id))
         })
-        console.log("Classes to Add : ", this.classesToAdd)
+        //console.log("Classes to Add : ", this.classesToAdd)
     }
 
     async deleteAthleteFromTeam(teamToRemove) {
@@ -1733,16 +2574,17 @@ export class AthleteDetailComponent {
             offset: 0
         };
         this.getMoreRecords(init)
+        this.getTeamsForCurrentUser();
     }
 
     viewMore(data) {
-        console.log(this.absenceReqModel);
+        //console.log(this.absenceReqModel);
         this.absenceReqModel.openExportModel('athlet', data);
         this.absenceReqModel.emitfun.subscribe(event => this.refresh());
     }
 
     viewBookingDetail(data) {
-        console.log(this.casualClassBookingModel);
+        //console.log(this.casualClassBookingModel);
         this.casualClassBookingModel.openExportModel(data);
         this.casualClassBookingModel.emitfun.subscribe(event => this.refresh());
     }
@@ -1757,11 +2599,13 @@ export class AthleteDetailComponent {
             data => {
                 if (data.statusCode == '200') {
                     this.snackBar.open('Password has been successfully sent to the registered Email ID', '', {
-                        duration: 3000
+                        duration: 3000,
+                        extraClasses: ['blue-snackbar']
                     });
                 }
             },
             err => {
+
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body));
             },
         );
@@ -1789,20 +2633,20 @@ export class AthleteDetailComponent {
 
 
     toggleExpandRow(row) {
-        console.log('Toggled Expand Row!', row);
+        //console.log('Toggled Expand Row!', row);
         row.expanded = !row.expanded;
         this.table.rowDetail.toggleExpandRow(row);
     }
 
     onDetailToggle(event) {
-        console.log('Detail Toggled', event);
+        //console.log('Detail Toggled', event);
     }
 
     dateFilter(datePosition: string): void {
-        console.log(datePosition);
+        //console.log(datePosition);
     }
     onChangeValue(): void {
-        console.log("Fired");
+        //console.log("Fired");
         this.back = true;
     }
 
@@ -1823,9 +2667,405 @@ export class AthleteDetailComponent {
         this.getMoreRecords(init);
     }
 
+    onHistoryTypeSelect(e) {
+
+        //console.log(e)
+        //console.log(this.columnList)
+        this.columnList = this.historyColumns[e]
+        //console.log("history--->" + e)
+        //console.log(this.columnList)
+        // membershipHistory: "membershipHistory",
+        //     teamHistory: "teamHistory",
+        //         eventHistory: "eventHistory"
+        if (e == "membershipHistory") {
+            this.mainType = "USERS"
+            this.getHistory(this.mainType)
+        }
+        else if (e == "teamHistory") {
+            this.mainType = "TEAM"
+            this.getHistory(this.mainType)
+        }
+        else {
+            this.mainType = "CALENDER"
+            this.getHistory(this.mainType)
+        }
+    }
+
     viewInjuryReport(report) {
         var url = '/injuryReport/athlete/' + report._id;
         this.router.navigate([url]);
     }
+
+    editAllergy() {
+        let url = '/allergyReport/athlete/' + this.athleteDetail.allertReportId
+        this.router.navigate([url]);
+    }
+    today = new Date();
+    myOptions: INgxMyDpOptions = {
+        // other options...
+        dateFormat: 'dd/mm/yyyy',
+        showTodayBtn: false,
+        maxYear: 9999,
+        disableDateRanges: [{ begin: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, end: { year: 9999, month: 12, day: 31 } }],
+    };
+    onKeyUp(event: any) {
+        event.target.value = event.target.value.replace(/[^a-zA-Z]/g, '');
+        this.values = event.target.value;
+        //console.log(this.values);
+    };
+    numberOnly(event): boolean {
+        const charCode = (event.which) ? event.which : event.keyCode;
+        if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+            return false;
+        }
+        return true;
+
+    }
+
+    getHistory(mainType) {
+        this.loading = true;
+        this.drawAgain = false;
+        this.tabsDisabled = true;
+        mainType = (mainType == "") ? "USERS" : mainType
+        let requestObject = {
+            "searchKey": "",
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": [
+                    {
+                        "key": "mainType",
+                        "value": mainType
+                    },
+                    {
+                        "key": "user._id",
+                        "value": this.athleteDetail._id
+                    }
+                ],
+                "rangeFilter": []
+            },
+            // "sort": [
+
+            // ],
+            "pagination": {
+                "page": 0,
+                "limit": 50
+            }
+        }
+        if (mainType == "TEAM" || mainType == "CALENDER") {
+            requestObject.filters.valueFilters.push({
+                "key": "subType",
+                "value": "USER_ADD"
+            })
+        }
+        this.AthleteService.getHistoryList(requestObject).subscribe(
+            res => {
+                this.historyData = res.result.data;
+                var rows = [];
+                this.totalCount = res.result.data.length;
+                var data: any;
+                res.result.data.forEach(historyData => {
+                    if (mainType == "TEAM") {
+                        requestObject.filters.valueFilters.push({
+                            "key": "subType",
+                            "value": "USER_ADD"
+                        })
+                        data = {}
+                        data['createdAt'] = historyData.createdAt
+                        if (historyData.team[0]) {
+                            data['name'] = historyData.team[0].name;
+                        }
+
+                        data['season'] = moment(historyData.season[0].startDate).format("DD MMM YYYY") + " - " + moment(historyData.season[0].endDate).format("DD MMM YYYY");
+                        //console.log("data", data);
+                        rows.push(data);
+                    } else if (mainType == "USERS") {
+                        data = {};
+                        if (historyData.miscellaneous.newScope) {
+                            let uniqueScope = historyData.miscellaneous.newScope.filter((o) => historyData.miscellaneous.oldScope.indexOf(o) === -1);
+                            // //console.log(uniqueScope);
+                            uniqueScope = uniqueScope[0].toLowerCase()
+                            data['Action'] = historyMsg.user[historyData.subType] + " " + uniqueScope;
+                        }
+                        else {
+                            data['Action'] = historyMsg.user[historyData.subType];
+                        }
+                        // data['Action'] = historyMsg.user[historyData.subType];
+                        data['createdAt'] = historyData.createdAt;
+                        data['season'] = moment(historyData.season[0].startDate).format("DD MMM YYYY") + " - " + moment(historyData.season[0].endDate).format("DD MMM YYYY");
+                        //console.log("data", data);
+                        rows.push(data);
+                    }
+                    else if (mainType == "CALENDER") {
+                        data = {};
+                        if (historyData.event[0] || !_.isEmpty(historyData.event)) {
+                            data['name'] = historyData.event[0].tittle;
+                        }
+                        data['createdAt'] = historyData.createdAt;
+                        data['season'] = moment(historyData.season[0].startDate).format("DD MMM YYYY") + " - " + moment(historyData.season[0].endDate).format("DD MMM YYYY");
+                        //console.log("data", data);
+                        rows.push(data);
+                    }
+
+                })
+                let i = 1
+                rows = rows.map((row) => {
+                    row['setindex'] = i
+                    i++
+                    return row
+                });
+
+                this.rows = rows
+
+                this.drawAgain = true;
+                this.tabsDisabled = false;
+                this.loading = false;
+            },
+            err => {
+
+                //console.log('Error Getting history', err);
+            });
+    }
+    async getInActiveAthletData(id, showLoader = true) {
+        if (showLoader) {
+            this.listLoader = true;
+        }
+
+        let reqObj = {
+            "sort": [
+                "+firstName"
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 50,
+                "index": 0
+            },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": []
+            }
+        };
+        reqObj.filters.valueFilters.push({
+            "key": "_id",
+            "value": id
+        });
+        await this.SettingService.getHistoryList(reqObj).subscribe(res => {
+            if (res && res.result && res.result.data && res.result.data[0]) {
+                this.listLoader = false
+                //console.log("response == >", res.result.data[0]);
+
+                this.getInActiveAtheleteDetail(res.result.data[0]);
+            }
+        }, err => {
+            //console.log("====", JSON.parse(err._body));
+
+            this.listLoader = false
+            this.ErrorshowService.showRespMesg(JSON.parse(err._body))
+        })
+
+    }
+    getInActiveAtheleteDetail(athleteDetail) {
+        //console.log("athleteDetail===>", athleteDetail);
+
+        this.athleteDetail = {
+            "createdAt": athleteDetail.user[0].activatedDate,
+            "_id": athleteDetail.user[0]._id,
+            "firstName": athleteDetail.user[0].firstName,
+            "lastName": athleteDetail.user[0].lastName,
+            "userName": athleteDetail.user[0].username,
+            //  "isAlsoACoach": athleteDetail.scopes.includes("COACH"),
+            "gender": athleteDetail.user[0].gender,
+            // "isRegisterd": athleteDetail.isRegisterd,
+            // "isRejected": athleteDetail.isRejected,
+            // "profilePicId": athleteDetail.profilePicId,
+            // "signatureId": athleteDetail.signatureId,
+            // "userStatus": "active",
+            "contact": athleteDetail.user[0].contact,
+            "dob": athleteDetail.user[0].dob,
+            // "age": Math.floor(athleteDetail.age),
+            "email": athleteDetail.user[0].email,
+            "addressLine1": athleteDetail.user[0].addressLine1,
+            "addressLine2": athleteDetail.user[0].addressLine2,
+            "subUrbn": athleteDetail.user[0].subUrbn,
+            // "state": athleteDetail.addressLine1,
+            "postalCode": athleteDetail.user[0].postalCode,
+            //    
+            "prefLocationId": athleteDetail.user[0].prefLocationId,
+            "contacts": athleteDetail.user[0].parentsContact ? athleteDetail.user[0].parentsContact.concat(athleteDetail.user[0].emergencyContact) : '',
+            "parentsContact": athleteDetail.user[0].parentsContact,
+            "parents": athleteDetail.user[0].parents,
+            "prefTeams": athleteDetail.user[0].prefTeamIds,
+            "prefTeamsCopy": athleteDetail.user[0].prefTeamIds,
+            "prefClasses": athleteDetail.user[0].prefClassIds,
+            "prefClassesCopy": athleteDetail.user[0].prefClassIds,
+            "isDeactivaeReq": false,
+            "adminNotes": athleteDetail.user[0].adminNotes,
+            "quickReason": "Cost",
+            "deactivateReason": athleteDetail.user[0].deactivationReason,
+            "filledAASCFParticipantWaiverForm": athleteDetail.user[0].filledAASCFParticipantWaiverForm ? athleteDetail.user[0].filledAASCFParticipantWaiverForm : false,
+            "filledAthleteMembershipForm": athleteDetail.user[0].filledAthleteMembershipForm ? athleteDetail.user[0].filledAthleteMembershipForm : false,
+            "payment": !_.isUndefined(athleteDetail.user[0].payment) ? athleteDetail.user[0].payment : false,
+            "invoice": !_.isUndefined(athleteDetail.user[0].invoice) ? athleteDetail.user[0].invoice : false,
+            "isActive": athleteDetail.user[0].isActive,
+            "contractFile": athleteDetail.user[0].coachCotract,
+            "levelBuilding": athleteDetail.user[0].prefUSAFLevelBuildingSkills,
+            "levelTumbling": athleteDetail.user[0].prefUSAFLevelTumbling,
+            "WCCImageIds": athleteDetail.user[0].WCCImageIds,
+            "WCCExpDate": athleteDetail.user[0].WCCExpDate,
+            "WCCId": athleteDetail.user[0].WCCId,
+            "FirstAidImageIds": athleteDetail.user[0].FirstAidImageIds,
+            "FirstAidExpDate": athleteDetail.user[0].FirstAidExpDate,
+            "FirstAidId": athleteDetail.user[0].FirstAidId,
+            "USASFno": athleteDetail.user[0].USASFno,
+            "USASFExpDate": athleteDetail.user[0].USASFExpDate,
+        };
+        var newObj = this.athleteDetail.contacts.reduce((acc, item) => {
+
+            if (!acc[item.email]) {
+                acc[item.email] = {
+                    _id: [],
+                    name: item.name,
+                    email: item.email,
+                    phone: item.phone,
+                    typeOfContact: [],
+                    isPrimary: item.isPrimary
+
+                };
+            }
+            acc[item.email]._id.push(item._id);
+            acc[item.email].typeOfContact.push(item.typeOfContact);
+            //console.log(acc[item.Email]);
+            return acc;
+        }, {});
+        this.athleteDetail.contacts = []
+        for (const key in newObj) {
+            this.athleteDetail.contacts.push(newObj[key]);
+        }
+
+        //console.log(this.athleteDetail.contacts);
+        //console.log("---+--+--", this.athleteDetail.isRejected);
+        this.atheleteSeason = athleteDetail.currentSeason;
+        //console.log("athleteDetail.season", athleteDetail.currentSeason);
+
+        this.filterForAddingEvents = {
+            "searchKey": "",
+            "sort": [
+                "+tittle"
+            ],
+            "pagination": {
+                "page": 0,
+                "limit": 50
+            },
+            "filters": {
+                "type": "BOTH",
+                "valueFilters": [
+                    {
+                        "key": "isStaffOnly",
+                        "value": false
+                    },
+                    {
+                        "key": "isActive",
+                        "value": true
+                    },
+                    {
+                        "key": "season",
+                        "value": this.atheleteSeason
+                    },
+
+
+                ],
+                "rangeFilter": []
+            }
+        };
+
+        // this.athleteDetail.prefLocationId.forEach(location => {
+        //     this.filterForAddingEvents.filters.valueFilters.push({
+        //         "key": "locations._id",
+        //         "value": location._id
+        //     })
+        // });
+        if (this.athleteDetail.isRegisterd) {
+            var filter = {
+                "pagination": {
+                    "page": 0,
+                    "limit": 50,
+                    "index": 0
+                },
+                "filters": {
+                    "type": "BOTH",
+                    "valueFilters": [{
+                        key: "athleteId._id",
+                        value: athleteDetail._id
+                    }],
+                    "rangeFilter": []
+                }
+            };
+
+            this.athleteDetail['allergyPics'] = []
+            this.SettingService.getAllergiesList(filter).subscribe(
+                data => {
+                    data.result.data.forEach(allergy => {
+
+                        if (allergy.athleteId[0]._id == athleteDetail._id) {
+                            this.athleteDetail['allertReportId'] = allergy._id
+                            this.athleteDetail['allergyPics'] = allergy.details.illness ? allergy.details.illness.pics : []
+                            this.athleteDetail['allergySummary'] = allergy.details.illness ? allergy.details.illness.summery : ""
+                            this.athleteDetail['allergyDescription'] = allergy.details.illness ? allergy.details.illness.desc : ""
+                            this.athleteDetail['injurySummary'] = allergy.details.injury ? allergy.details.injury.summery : ""
+                            this.athleteDetail['injuryDescription'] = allergy.details.injury ? allergy.details.injury.desc : ""
+                        }
+                    });
+                }
+            )
+
+        }
+        else {
+            if (athleteDetail.illness) {
+                this.athleteDetail['allergySummary'] = athleteDetail.illness.illness ? athleteDetail.illness.illness.summery : ""
+                this.athleteDetail['allergyDescription'] = athleteDetail.illness.illness ? athleteDetail.illness.illness.desc : ""
+                this.athleteDetail['injurySummary'] = athleteDetail.illness.injury ? athleteDetail.illness.injury.summery : ""
+                this.athleteDetail['injuryDescription'] = athleteDetail.illness.injury ? athleteDetail.illness.injury.desc : ""
+                this.athleteDetail['allergyPics'] = athleteDetail.illness.illness ? athleteDetail.illness.illness.pics : []
+            }
+        }
+
+        setTimeout(() => {
+            this.onTextAreaChange('illness', athleteDetail.illness ? athleteDetail.illness.illness : null);
+            this.onTextAreaChange('injuries', athleteDetail.injuries);
+            this.onTextAreaChange('adminNotes', athleteDetail.adminNotes);
+        }, 500);
+
+        this.athleteDetail.deactivateReason = this.athleteDetail.deactivateReason;
+        //console.log(this.param)
+        // if( this.param.status == 'unapproved'){
+        //     this.athleteDetail.isRegisterd = false;
+        // }
+        if (this.param.status == 'deReq') {
+            this.athleteDetail.isDeactivaeReq = true;
+        }
+
+        this.dte_dob = { jsdate: new Date(this.athleteDetail.dob) };
+        this.calculateAge(false)
+        this.startingDate = moment(this.athleteDetail.createdAt).format("DD/MM/YYYY")
+        //this.getImageUrl(athleteDetail.profilePicId);
+        this.listLoader = false
+        this.athleteDetailTabChange();
+        this.getTeamsForCurrentUser();
+    }
+    page(event) {
+        //console.log("event = >", event);
+
+    }
+    checkParent(Contactsobj) {
+
+        if (Contactsobj.typeOfContact[0] == "PARENT" && this.paramStatus != 'inactive') {
+            const result = this.athleteDetail.parents.filter((obj) => (obj.email == Contactsobj.email))
+            return result.length > 0 ? true : false
+        }
+        else {
+            return false;
+        }
+
+    }
 }
+
 

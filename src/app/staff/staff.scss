@@ -108,3 +108,13 @@ pad-top-bot{
 .export {
   float : right;
 }
+.srchText .form-control{
+  padding: 7px 39px 7px 12px;
+} 
+.mt6{
+  margin-top: 6px;
+}
+// rejected tab hidden as per chantelle request
+:host /deep/ .mat-tab-label:nth-child(4)  {
+  display: none;
+}

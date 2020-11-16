@@ -11,6 +11,7 @@ import * as _ from 'underscore';
 import { Observable } from 'rxjs/Observable'
 import { SettingService } from '../../services/settingService';
 import * as moment from 'moment';
+import { validateBasis } from '@angular/flex-layout';
 
 @Component({
     selector: "addAthlete",
@@ -28,6 +29,8 @@ export class AddAthleteModel {
     @Input() minAge: any;
     @Input() maxAge: any;
     @Input() selectedLocation: any;
+    @Input() teamSeason: any;
+    @Input() eventSeason: any;
     config: MdDialogConfig = {
         disableClose: false,
         height: '600px',
@@ -39,23 +42,28 @@ export class AddAthleteModel {
             right: ''
         }
     };
+    capacity: any;
+    athleteCapacity: any;
     ngOnInit() {
-        console.log('data', this.selectedAthletes);
+        //console.log('data', this.selectedAthletes);
 
     }
 
     constructor(public dialog: MdDialog) {
-        console.log('dtaa3', this.selectedAthletes, this.selectedLocation);
+        //console.log('dtaa3', this.selectedAthletes, this.selectedLocation);
 
     }
 
     openExportModel(selectedAthletes?: any, index?: any, selectedLocation?: any) {
-        console.log('dtaa1', this.selectedAthletes, this.selectedLocation);
+        //console.log('dtaa1', this.selectedAthletes, this.selectedLocation);
         this.config.data = {
             selectedAthletes: this.selectedAthletes,
             selectedLocation: this.selectedLocation,
             minAge: this.minAge,
-            maxAge: this.maxAge
+            maxAge: this.maxAge,
+            teamSeason: this.teamSeason,
+            eventSeason: this.eventSeason,
+            athleteCapacity: this.athleteCapacity
         }
         this.dialogRef = this.dialog.open(AddAthleteModelDialoueComponet, this.config);
         if (this.myindex == 'new') {
@@ -73,9 +81,11 @@ export class AddAthleteModel {
             this.dialogRef = null;
         });
         this.dialogRef.componentInstance.emitParent.subscribe(res => {
+            //console.log('-------+----------',res);
+
             this.emitfun.emit(res);
         });
-        console.log('dtaa2', this.selectedAthletes, this.selectedLocation);
+        //console.log('dtaa2', this.selectedAthletes, this.selectedLocation);
     }
 }
 
@@ -113,8 +123,11 @@ export class AddAthleteModelDialoueComponet {
     selectedLocation: any;
     selectedAthletes: any = [];
     oldSelectedAthletes: any = [];
+    teamSeason: any;
+    eventSeason: any;
     minAge: any
     maxAge: any
+    athleteCapacity: any;
     //******************************************
 
     constructor(public ErrorshowService: ErrorshowService, public dialogRef: MdDialogRef<AddAthleteModelDialoueComponet>, private _sanitizer: DomSanitizer,
@@ -123,6 +136,9 @@ export class AddAthleteModelDialoueComponet {
         let parentData = this.dialogRef._containerInstance.dialogConfig.data;
         this.minAge = parentData.minAge
         this.maxAge = parentData.maxAge
+        this.teamSeason = parentData.teamSeason
+        this.eventSeason = parentData.eventSeason
+        this.athleteCapacity = parentData.capacity
         if (parentData.selectedLocation && Array.isArray(parentData.selectedLocation) && parentData.selectedLocation.length > 0) {
             this.locationsFilter = [];
             this.addLocFilter = false;
@@ -153,7 +169,7 @@ export class AddAthleteModelDialoueComponet {
             .startWith(null)
             .map(user => user && typeof user === 'object' ? user.firstName : user)
             .map(firstName => firstName ? this.filter(firstName) : this.athleteLists.slice());
-        console.log('this.filteredOptions', this.filteredOptions);
+        //console.log('this.filteredOptions', this.filteredOptions);
 
     }
     filter(name: string) {
@@ -264,7 +280,8 @@ export class AddAthleteModelDialoueComponet {
         }
         else {
             this.snackBar.open(MESSAGES.msg["sele_athlete"], '', {
-                duration: 3000
+                duration: 3000,
+                extraClasses: ['blue-snackbar']
             });
         }
 
@@ -272,16 +289,33 @@ export class AddAthleteModelDialoueComponet {
     }
 
     saveFun() {
+        //console.log("this.oldSelectedAthletes",this.oldSelectedAthletes);
+
         this.emitParent.emit({ selectedData: this.data, alreadySelectedData: this.oldSelectedAthletes });
         this.dialogRef.close();
+
+
     }
+    // validate(){alreadySelectedData
+    //     if (this.athleteCapacity) {
+    //         this.errorMap.put("athleteError", "Please choose an athlete.")
+    //     }
+    //     else {
+    //         this.errorMap.remove("athleteError")
+    //     }
+    //     if (this.errorMap.isEmpty()) {
+    //         return true;
+    //     } else {
+    //         return false;
+    //     } 
+    // }
 
     doValidation(vcode) {
         if (vcode == 0) {
 
 
         }
-        console.log(this.data);
+        //console.log(this.data);
         if (this.errorMap.isEmpty()) {
             return true;
         } else {
@@ -334,7 +368,7 @@ export class AddAthleteModelDialoueComponet {
             ],
             "pagination": {
                 "page": 0,
-                "limit": 0,
+                "limit": 200,
                 "index": 0
             },
             "filters": {
@@ -352,8 +386,21 @@ export class AddAthleteModelDialoueComponet {
                         "key": "isDeleted",
                         "value": false
                     }
+
                 ]
             }
+        }
+        if (this.teamSeason) {
+            obj.filters.valueFilters.push({
+                "key": "currentSeason",
+                "value": this.teamSeason
+            })
+        }
+        if (this.eventSeason) {
+            obj.filters.valueFilters.push({
+                "key": "currentSeason",
+                "value": this.eventSeason
+            })
         }
         if (this.addLocFilter) {
             obj.filters.valueFilters.push(this.locFilter)

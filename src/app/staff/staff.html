@@ -1,38 +1,68 @@
 <div class="myChreesTribContainer">
     <div class="atheleteContainer">
         <div class="row mlr0">
-            <div class="col-md-12 greetin-row mlr0 ptb15 pr0">
+            <div class="col-md-6 greetin-row mlr0 ptb15">
                 Staff
-                <addReceptionist>
-                    <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb5 pull-right">Add
-                        Receptionist</button></addReceptionist>
+            </div>
+
+            <div class="col-md-6 greetin-row mlr0 ptb15 txt-right">
+                <div [hidden]="showSeasonFilter" class="pull-right">
+                    <span class="season-lable">Season</span>
+                    <select [(ngModel)]="seasonName"
+                        class="form-control-duplicate-season width220px form-control-duplicate-season"
+                        (change)="changeSeason($event.target.value)" mdTooltip="Filter your season"
+                        [mdTooltipPosition]="'below'">
+                        <option [selected]="seasonId == 'All Season'">All Season</option>
+                        <option *ngFor="let season of seasonData" [selected]="seasonId == season._id"
+                            [value]="season._id">{{season.startDate| date: 'dd MMM y'}} -
+                            {{ season.endDate| date: 'dd MMM y'}}</option>
+                    </select>
+                </div>
+                <div class="">
+                    <addReceptionist>
+                        <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb5 mr15 pull-right">+ Add
+                            Receptionist</button>
+                    </addReceptionist>
+                </div>
+
             </div>
         </div>
         <div class="row mlr0 tab-container setTopBrdrRadius">
             <md-tab-group (selectChange)="onChangeTab()" [(selectedIndex)]="selectedTabIndx">
+                <!-- 0 -->
                 <md-tab>
                     <ng-template md-tab-label>
-                        Pending Requests
+                        Pending
                     </ng-template>
                 </md-tab>
+                <!-- 1 -->
                 <md-tab>
                     <ng-template md-tab-label>
                         Active
                     </ng-template>
                 </md-tab>
+                <!-- 2 -->
                 <md-tab>
                     <ng-template md-tab-label>
                         Inactive
                     </ng-template>
                 </md-tab>
+                <!-- 3 -->
                 <md-tab>
                     <ng-template md-tab-label>
                         Rejected
                     </ng-template>
                 </md-tab>
+                <!-- 7-4 -->
+                <md-tab>
+                    <ng-template md-tab-label class="my-font-size">
+                        Future Season Signup
+                    </ng-template>
+                </md-tab>
+                <!-- 5 -->
                 <md-tab>
                     <ng-template md-tab-label>
-                        Deactivation Requests
+                        Cancel Membership Requests
                     </ng-template>
                 </md-tab>
                 <!--<md-tab>-->
@@ -40,16 +70,20 @@
                 <!--Injury Report-->
                 <!--</ng-template>-->
                 <!--</md-tab>-->
+                <!-- 6 -->
                 <md-tab>
                     <ng-template md-tab-label>
                         Absence Request
                     </ng-template>
                 </md-tab>
+                <!-- 7 -->
                 <md-tab>
                     <ng-template md-tab-label>
-                        Add as Coach Requests
+                        Dual Account Approval
                     </ng-template>
                 </md-tab>
+                <!-- 7 -->
+
             </md-tab-group>
 
             <div class=" col-md-12 search-container">
@@ -64,15 +98,15 @@
                             <div class="form-group">
                                 <md-icon role="img" class="material-icons mat-icon" aria-label="search">search</md-icon>
                                 <input type="text" #searchText name="searchText" class="form-control dark_input"
-                                    placeholder="Search" (keyup)="callSearchFunc($event)" />
+                                    placeholder="Search" />
                             </div>
                         </div>
                         <!--*ngIf="selectedTabIndx != 5"-->
-                        <div class="col-xs-6 mt15" *ngIf="selectedTabIndx == 5">
+                        <div class="col-xs-8 mt15" *ngIf="selectedTabIndx == 5">
                             <div class="row mlr0">
                                 <div class="col-xs-5 col-lg-5 col-md-5 plr0 text-center">
-                                    <div class="form-group  datepicker-component">
-                                        <span class="label-datepicker pr15">Created From</span>
+                                    <div class="form-group  datepicker-component" style="display: flex">
+                                        <span class="label-datepicker pr15 mt6">Created From</span>
                                         <div class="dtePickAndIcon dis-inline">
                                             <material-datepicker [placeholder]="''" [(date)]="fromDate"
                                                 [accentColor]="'#9999ff'" [dateFormat]="'DD-MM-YYYY'">
@@ -101,8 +135,8 @@
                             </div>
                         </div>
                         <div class="col-xs-3 mt15 text-right export"
-                            *ngIf="selectedTabIndx != 5 && (selectedTabIndx == 1 || selectedTabIndx == 2)">
-                            <exportBtn [selectedRecords]="selected" [menu]="'staff'">
+                            *ngIf="selectedTabIndx != 5 && (selectedTabIndx == 1)">
+                            <exportBtn [selectedRecords]="exportResult" [menu]="'staff'">
                                 <button class="exportBtn">Export</button>
                             </exportBtn>
                         </div>
@@ -123,12 +157,12 @@
         </div>
         <div class="row mlr0 table-container">
             <ngx-datatable #myTable class="material" [columnMode]="'force'" [headerHeight]="50" [offset]="currentPage"
-                [footerHeight]="50" [rowHeight]="'auto'" [rows]="rows" [externalPaging]="true" [count]="totalCount"
-                [limit]="filterQuery.limit" [loadingIndicator]="loading" [selected]="selected"
+                [footerHeight]="50" [rowHeight]="'auto'" [rows]="rows" [externalPaging]="true" [externalSorting]="true"
+                [count]="totalCount" [limit]="filterQuery.limit" [loadingIndicator]="loading" [selected]="selected"
                 [selectionType]="'checkbox'" (select)='onSelect($event)' [rowClass]="getRowClass"
-                (page)='getMoreRecords($event)'>
+                (page)='getMoreRecords($event)' (sort)="sortCallback($event)" [sortType]="'single'">
 
-                <ngx-datatable-column name="{{list.label}}" [width]="list.width ? list.width : 100"
+                <ngx-datatable-column name="{{list.label}}" prop="{{list.prop}}" [width]="list.width ? list.width : 100"
                     *ngFor="let list of columnList" [resizeable]="false"
                     [cellClass]="setDynamicClass(list.dynamicClass)" [headerClass]="setDynamicClass(list.dynamicClass)">
 
@@ -149,7 +183,7 @@
                     </ng-template>
 
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
-                        *ngIf="list?.key == 'status'">
+                        *ngIf="list?.key == 'status' && selectedTabIndx != 7">
                         <!--[ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'"-->
                         <div class="activInactivStatus" [mdTooltipPosition]="'above'"
                             [mdTooltip]="row?.isRegisterd? (row?.isDeleted? 'Deleted' : 'Approved'): (row?.isRejected? 'Rejected': 'Pending')">
@@ -158,6 +192,22 @@
                         </div>
 
                     </ng-template>
+                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                        *ngIf="list?.key == 'dateRange' && selectedTabIndx == 4">
+                        <span *ngIf="list.key == 'dateRange'"> {{row.startDate| date: 'dd MMM y'}} -
+                            {{ row.endDate| date: 'dd MMM y'}}</span>
+
+                    </ng-template>
+                    <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
+                        *ngIf="list?.key == 'status' && selectedTabIndx == 7">
+                        <!--[ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'"-->
+                        <div class="activInactivStatus" [mdTooltipPosition]="'above'"
+                            [mdTooltip]="row?.isApproved? (row?.isDeleted? 'Deleted' : 'Approved'): (row?.isRejected? 'Rejected': 'Pending')">
+                            <img src="../../assets/cheerTribeImages/statusActive.png" *ngIf="row?.isApproved">
+                            <img src="../../assets/cheerTribeImages/inactive1.png" *ngIf="!row?.isApproved">
+                        </div>
+                    </ng-template>
+
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
                         *ngIf="list?.key == 'classes'">
                         <!--[ngClass]="row?.status == 'available' ? 'miconstatusActive' : 'miconstatusInactive'"-->
@@ -198,17 +248,19 @@
                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template
                         *ngIf="list.key != 'activeInactive' &&  list.key != 'status' &&  list.key != 'formStatus'">
                         <div *ngIf="selectedTabIndx != 5">
-                            <span *ngIf="list.key != 'name' && list.key != 'location'">{{row[list.key]}}</span>
+                            <span
+                                *ngIf="list.key != 'name' && list.key != 'location' && list.key != 'prefLocationId'">{{row[list.key]}}</span>
                             <span *ngIf="list.key == 'name' && list.key != 'location'" class="link-click"
-                                (click)="viewDetail(row)">{{getCoachName(row)}}</span>
-                            <span *ngIf="list.key == 'location'">{{getLocationList(row)}}</span>
+                                (click)="viewDetail(row)">{{row[list.key]}}</span>
+                            <span
+                                *ngIf="list.key == 'location' || list.key == 'prefLocationId'">{{getLocationList(row)}}</span>
                             <!-- <span *ngIf="list.key == 'firstName' && selectedIndex =='5'">{{row|json}}</span> -->
                         </div>
                         <div *ngIf="selectedTabIndx == 5">
                             <span
                                 *ngIf="list.key != 'name' && list.key != 'location' && list.key != 'from' && list.key != 'to' && list.key != 'createdAt'">{{row[list.key]}}</span>
                             <span *ngIf="list.key == 'name' && list.key != 'location'" class="link-click"
-                                (click)="viewDetail(row)">{{getCoachName(row)}}</span>
+                                (click)="viewDetail(row)">{{row[list.key]}}</span>
                             <span *ngIf="list.key == 'from'"
                                 (click)="viewMore(staffDetails, row)">{{getFormattedDate(row.from)}}</span>
                             <span *ngIf="list.key == 'to'"
@@ -223,7 +275,6 @@
                     <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize"
                         let-selectedCount="selectedCount" let-curPage="curPage" let-offset="offset">
                         <div class="pl10" flex space_between>
-                            <!--style="padding-left: 10px;"-->
                             <div flex>
                                 <div class="lh-30">
                                     <div *ngIf="selected.length == 0">
@@ -232,17 +283,35 @@
                                     <div *ngIf="selected.length != 0">
                                         {{selected.length}} Selected/ {{rowCount}} Total
                                     </div>
-                                    <div>
+                                </div>
+                            </div>
+                        </div>
+                        <datatable-pager class="plr10" [pagerLeftArrowIcon]="'fa fa-angle-left'"
+                            [pagerRightArrowIcon]="'fa fa-angle-right'" [pagerPreviousIcon]="'fa fa-step-backward'"
+                            [pagerNextIcon]="'fa fa-step-forward'" [page]="curPage" [size]="currentRowLimit"
+                            [count]="rowCount" [hidden]="false"
+                            (change)="myTable.onFooterPage($event);onActivate($event)" (page)="onChange($event)"
+                            (activate)="onActivate($event)">
+                        </datatable-pager>
+                        <div flex space_between class='pr15'>
+                            <div flex>
+                                <div class="lh-30">
+                                    <div class='pr15'>
+                                        <select class='form-control' name="limit" id="limit"
+                                            (change)="onRowLimitChange($event.target.value)" style="height: 35px;">
+                                            <option [selected]='currentRowLimit === 5' value="5">5 rows per page
+                                            </option>
+                                            <option [selected]='currentRowLimit === 20' value="20">20 rows per page
+                                            </option>
+                                            <option [selected]='currentRowLimit === 50' value="50">50 rows per page
+                                            </option>
+                                            <option [selected]='currentRowLimit === 100' value="100">100 rows per page
+                                            </option>
+                                        </select>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <datatable-pager class="pr10px" [pagerLeftArrowIcon]="'fa fa-angle-left'"
-                            [pagerRightArrowIcon]="'fa fa-angle-right'" [pagerPreviousIcon]="'fa fa-step-backward'"
-                            [pagerNextIcon]="'fa fa-step-forward'" [page]="curPage" [size]="10" [count]="rowCount"
-                            [hidden]="false" (change)="myTable.onFooterPage($event);onActivate($event)"
-                            (page)="onChange($event)" (activate)="onActivate($event)" *ngIf="totalCount > 10">
-                        </datatable-pager>
                     </ng-template>
                 </ngx-datatable-footer>
             </ngx-datatable>

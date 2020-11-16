@@ -34,7 +34,8 @@ export class AddCoachModel {
     @Input() myindex: any;
     @Input() selectedCoaches: any;
     @Input() selectedLocation: any;
-
+    @Input() teamSeason:any;
+    @Input() eventSeason:any;
     ngOnInit() {
 
     }
@@ -44,7 +45,9 @@ export class AddCoachModel {
     openExportModel(data?: any, index?: any) {
         this.config.data = {
             selectedCoaches: this.selectedCoaches,
-            selectedLocation: this.selectedLocation
+            selectedLocation: this.selectedLocation,
+            teamSeason:this.teamSeason,
+            eventSeason:this.eventSeason
         }
         this.dialogRef = this.dialog.open(AddCoachModelDialoueComponet, this.config);
         if (this.myindex == 'new') {
@@ -62,11 +65,11 @@ export class AddCoachModel {
             this.dialogRef = null;
         });
         this.dialogRef.componentInstance.emitParent.subscribe(res => {
-            console.log('res', res);
+            //console.log('res', res);
             res['uIndx'] = this.myindex;
             this.emitfun.emit(res);
         });
-        console.log('triggerd model...')
+        //console.log('triggerd model...')
     }
 }
 
@@ -90,7 +93,8 @@ export class AddCoachModelDialoueComponet {
     tempData: any;
     test: string;
     autoCompSelectedval: any;
-
+    teamSeason:any;
+    eventSeason:any;
     //******************************************
     myControl = new FormControl();
     filteredOptions: any;
@@ -109,7 +113,8 @@ export class AddCoachModelDialoueComponet {
     constructor(public dialogRef: MdDialogRef<AddCoachModelDialoueComponet>, private _sanitizer: DomSanitizer,
         public snackBar: MdSnackBar, public SettingService: SettingService) {
         let parentData = this.dialogRef._containerInstance.dialogConfig.data;
-
+        this.teamSeason = parentData.teamSeason;
+        this.eventSeason = parentData.eventSeason;
         if (parentData.selectedLocation && Array.isArray(parentData.selectedLocation) && parentData.selectedLocation.length > 0) {
             this.locationsFilter = [];
             this.addLocFilter = false;
@@ -235,7 +240,8 @@ export class AddCoachModelDialoueComponet {
         }
         else {
             this.snackBar.open(MESSAGES.msg["sele_athlete"], '', {
-                duration: 3000
+                duration: 3000,
+                extraClasses: ['blue-snackbar']
             });
         }
     }
@@ -250,7 +256,7 @@ export class AddCoachModelDialoueComponet {
 
 
         }
-        console.log(this.data);
+        //console.log(this.data);
         if (this.errorMap.isEmpty()) {
             return true;
         } else {
@@ -267,7 +273,7 @@ export class AddCoachModelDialoueComponet {
     }
 
     getMoreRecords(event) {
-        console.log('this.data', this.data);
+        //console.log('this.data', this.data);
 
         if (this.data.length > 0) {
             event.offset = event.offset + 1;
@@ -283,7 +289,7 @@ export class AddCoachModelDialoueComponet {
             this.totalCount = this.data.length;
             var rec = JSON.parse(JSON.stringify(this.data));
             this.records = rec.splice(start, end);
-            console.log('this.records', this.records);
+            //console.log('this.records', this.records);
 
         }
         else {
@@ -326,6 +332,18 @@ export class AddCoachModelDialoueComponet {
                     }
                 ]
             }
+        }
+        if(this.teamSeason){
+            obj.filters.valueFilters.push( {
+                "key": "currentSeason",
+                "value":this.teamSeason
+            })
+        }
+        if(this.eventSeason){
+            obj.filters.valueFilters.push( {
+                "key": "currentSeason",
+                "value":this.eventSeason    
+            })
         }
         if (this.addLocFilter) {
             obj.filters.valueFilters.push(this.locFilter)

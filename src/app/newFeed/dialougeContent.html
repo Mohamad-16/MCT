@@ -1,57 +1,137 @@
 <div class="exportDialougeContainer">
     <div class="row mlr0 dialouge-header">
         <div class="col-md-12 ptb10">
-            <span class="dialouge-title font-w-500 lineH-2p5">
+            <span class="dialouge-title font-w-500 lineH-2p5" *ngIf="!isEdit">
                 Post Feed</span>
+            <span class="dialouge-title font-w-500 lineH-2p5" *ngIf="isEdit">
+                Edit Feed</span>
             <ul class="pull-right li-inline pr15 mb0">
                 <li>
                     <button class="btn-myCheer-cancel ptb5 plr25 pull-right mr15 btn-dia-cancel"
                         (click)="closeModel()">Cancel</button>
                 </li>
-                <li>
+                <li *ngIf="!isEdit">
                     <button class="btn-myCheer-save ptb5 plr25 pull-right btn-dia-save" (click)="saveFeed()">Post
                         feed</button>
+                </li>
+                <li *ngIf="isEdit">
+                    <button class="btn-myCheer-save ptb5 plr25 pull-right btn-dia-save"
+                        (click)="saveFeed()">Save</button>
                 </li>
             </ul>
         </div>
     </div>
-    <div class="row mlr0 dialouge-body mtb15">
+    <div class="row mlr0 dialouge-body mtb0">
         <div class="col-md-12">
-            <div class="row mlr0">
+            <div class="row height542px over-y custom_scrol">
                 <div class="col-md-12 ptb15">
                     <div class="row">
                         <div class="col-md-12">
-                            <div class="brdr-black-1 pad18 brdr-bottom-0 brdr-rds-top-10 ">
-                                <!-- <div class="font-13 clr-00-Opcty54 " contenteditable="true" [textContent]="" (input)="feedDesc=$event.target.textContent"></div> -->
-                                <input type="text" placeholder="Write here !" [(ngModel)]="feedDesc" style="width:100%">
-                                <span class="text-danger"
-                                    *ngIf="errorMap.get('feeddesc')!=null">{{errorMap.get('feeddesc')}}</span>
-                                <div class="mtb15 pos-rel width100" *ngIf="newFeedData.links.length > 0">
-                                    <div class="dis-block mtb10 pos-rel"
-                                        *ngFor="let link of newFeedData.links; let i = index">
-                                        <span class="pos-absolute rit-10px top7 cursorPt"
-                                            (click)="removeUrl(i)">X</span>
-                                        <input type="text" class="form-control" [(ngModel)]="link['linkUrl']">
-                                        <span class="text-danger"
-                                            *ngIf="errorMap.get('validUrl'+i)!=null">{{errorMap.get('validUrl'+i)}}</span>
+                            <div class="brdr-black-1 pad0 brdr-rds-top-10 "
+                                [ngClass]="isEdit ? 'brdr-rds-btm-10' : 'brdr-bottom-0'">
+                                <!-- <textarea class="form-control feedDesc ptrauto brdr-rds-top-10"
+                                    placeholder="Write something" [(ngModel)]="newFeedData.content"></textarea> -->
+                                <quill-editor [(ngModel)]="newFeedData.content" [options]="editorOptions">
+                                </quill-editor>
+                                <span class=" text-danger" *ngIf="errorMap.get('feeddesc')!=null">
+                                    {{errorMap.get('feeddesc')}}</span>
+                                <div class="ptb15 pos-rel width100" *ngIf="newFeedData.links.length > 0">
+                                    <div *ngFor="let link of newFeedData.links; let i = index">
+
+                                        <div class="dis-block mtb10 mlr10 pos-rel">
+                                            <!-- *ngIf="!isEdit" -->
+                                            <span class="pos-absolute deleteIcon cursorPt miconcloseX"
+                                                (click)="removeUrl(i)"></span>
+                                            <!-- [disabled]="isEdit" -->
+                                            <input type="text" class="form-control urlText"
+                                                placeholder="Enter your URL here" [(ngModel)]="link['linkUrl']"
+                                                (keyup)='onKeyUp($event,i)'>
+                                            <span class="text-danger"
+                                                *ngIf="errorMap.get('validUrl'+i)!=null">{{errorMap.get('validUrl'+i)}}</span>
+                                        </div>
+                                        <div *ngIf="!loadMetaData[i] && link['linkUrl']" class=""
+                                            style="text-align: center;color:#9999fe">
+                                            <div class="" style="text-align: center;color:#9999fe">Fetching Preview
+                                            </div>
+                                        </div>
+                                        <div
+                                            *ngIf="newFeedData['metaObj'] && newFeedData['metaObj'][i] && loadMetaData[i]">
+                                            <div class="linkUrl">
+                                                <a [href]="" style="color: #3d3f45;" target="_blank">
+                                                    <div class="linkPreviewContainer mlr10">
+
+                                                        <div class="img-container height-60"
+                                                            *ngIf="newFeedData.metaObj[i].metaImage"><img
+                                                                [src]="newFeedData.metaObj[i].metaImage"
+                                                                onError="this.src='../../assets/cheerTribeImages/nopreview1.jpeg'">
+                                                        </div>
+                                                        <div class="img-container height-80"
+                                                            *ngIf="!newFeedData.metaObj[i].metaImage"><img height="80px"
+                                                                src="../../assets/cheerTribeImages/nopreview1.jpeg">
+                                                        </div>
+
+                                                        <span style="width:2px"></span>
+                                                        <div class="text-container">
+                                                            <h5 class="metaTitle">{{newFeedData.metaObj[i].metaTitle}}
+                                                            </h5>
+
+
+                                                            <p class="metaDesc"
+                                                                style="    color: rgba(73, 71, 71, 0.87);">
+                                                                {{newFeedData.metaObj[i].metaDesc}}</p>
+                                                            <a class="metaLink"
+                                                                target="_blank">{{newFeedData.metaObj[i].metaLink}}</a>
+                                                        </div>
+                                                    </div>
+                                                </a>
+                                                <br>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="mtb15 pos-rel width100" *ngIf="newFeedData.images.length > 0">
-                                    <div class="dis-inline-blk pr15 pos-rel "
-                                        *ngFor="let img of newFeedData.images;  let i = index"
-                                        [ngClass]="i > 0 ? 'pl15' : ''">
-                                        <span class="pos-absolute rit-0px cursorPt miconcloseX"
+                                <div class="plr15 ptb15 pos-rel width100"
+                                    *ngIf="!isEdit && newFeedData.images.length > 0">
+                                    <div class="dis-inline-blk pos-rel pl15"
+                                        *ngFor="let img of newFeedData.images;  let i = index">
+                                        <span class="pos-absolute deleteIcon cursorPt miconcloseX" style='z-index: 2'
                                             (click)="removeImg(i)"></span>
-                                        <img [src]="img" class="brdr-rds-5 obj-fit-cover "
-                                            *ngIf="img.slice(5,10) == 'image'" height="100" width="100">
+                                        <div *ngIf="img.slice(5,10) == 'image'">
+                                            <img [src]="img" class="brdr-rds-5 obj-fit-cover "
+                                                style="display: inline-block; vertical-align: baseline;" height="100"
+                                                width="100">
+                                        </div>
                                         <!--<img [src]="img" class="height76px width76px brdr-rds-5 obj-fit-cover brdr-rds-5 obj-fit-cover  (click)="playPause(video)" (mouseenter)="hover(video, 'enter')" (mouseleave)="hover(video, 'leave')"">-->
-                                        <div class="video-thumbnail video-thumnail-hidden"
+                                        <div class="video-thumbnail video-thumnail-hidden video-thumbnail-n{{i}} nvideo"
                                             *ngIf="img.slice(5,10) == 'video'">
-                                            <video class="brdr-rds-5 obj-fit-cover " #video alt="Video thumbnail"
-                                                width="100" height="100" id="myvideo" (click)="playPause(video)"
-                                                (mouseenter)="hover(video, 'enter')"
-                                                (mouseleave)="hover(video, 'leave')">
+                                            <video class="brdr-rds-5 obj-fit-cover nvideo" #nvideo alt="Video thumbnail"
+                                                width="100" height="100" id="nmyvideo-{{i}}"
+                                                (click)="playPause(nvideo,i)" (mouseenter)="hover(nvideo, 'enter', i)"
+                                                (mouseleave)="hover(nvideo, 'leave', i)">
                                                 <source [src]="img" type="video/mp4">
+                                            </video>
+                                        </div>
+                                    </div>
+                                    <div class="dis-inline-blk pr15" *ngFor="let img of newFeedData.links">
+
+                                    </div>
+                                </div>
+                                <div class="plr15 ptb15 pos-rel width100"
+                                    *ngIf="isEdit && newFeedData.media.length > 0">
+                                    <div class="dis-inline-blk pos-rel pl15"
+                                        *ngFor="let media of newFeedData.media;  let i = index">
+                                        <div *ngIf="media.type == 'image'">
+                                            <img [src]="getMediaUrl(media.fileId)" class="brdr-rds-5 obj-fit-cover "
+                                                style="display: inline-block; vertical-align: baseline;" height="100"
+                                                width="100">
+                                        </div>
+
+                                        <div class="video-thumbnail video-thumnail-hidden video-thumbnail-n{{i}} nvideo"
+                                            *ngIf="media.type == 'video'">
+                                            <video class="brdr-rds-5 obj-fit-cover nvideo" #nvideo alt="Video thumbnail"
+                                                width="100" height="100" id="nmyvideo-{{i}}"
+                                                (click)="playPause(nvideo,i)" (mouseenter)="hover(nvideo, 'enter', i)"
+                                                (mouseleave)="hover(nvideo, 'leave', i)">
+                                                <source [src]="getMediaUrl(media.fileId)" type="video/mp4">
                                             </video>
                                         </div>
                                     </div>
@@ -62,7 +142,7 @@
 
 
                             </div>
-                            <div class="brdr-black-1 write-new plr0 brdr-rds-btm-10 pad5">
+                            <div class="brdr-black-1 write-new plr0 brdr-rds-btm-10 pad5" *ngIf="!isEdit">
                                 <ul class="li-inline font-13 clr-blck-opcty6 mtb0 plr5 dis-inline-blk">
                                     <!--<li class="brdr-right-black-1 ptb5 plr15 cursorPt" (click)="addLink()">-->
                                     <!--<span class="miconlinkIcon pr5 bgc-bt"></span>-->
@@ -80,7 +160,8 @@
                                     <li class="cursorPt">
                                         <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="uploadFileType"
                                             [fileSizes]="fileSizes">
-                                            <button class="btn-feed">
+                                            <button class="btn-feed" [ngClass]="isImageUploadEnabled()?'blur':''"
+                                                [disabled]="isImageUploadEnabled()">
                                                 <span class="miconuploadImg pr5 bgc-bt fn-size"></span>
                                                 Upload Photo
                                             </button>
@@ -89,7 +170,8 @@
                                     <li class="cursorPt">
                                         <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="uploadFileType"
                                             [fileSizes]="fileSizes">
-                                            <button class="btn-feed">
+                                            <button class="btn-feed" [ngClass]="isVideoUploadEnabled()?'blur':''"
+                                                [disabled]="isVideoUploadEnabled()">
                                                 <span class="miconuploadImg pr5 bgc-bt fn-size"></span>
                                                 Upload Video
                                             </button>
@@ -106,47 +188,17 @@
                             </div>
                         </div>
                     </div>
-                    <!-- <div class="row">
-                        <div class="col-md-12">
-                            <div class="form-group">
-                                <label>Post Description</label>
-                                <textarea class="form-control" [(ngModel)]="feedDesc"></textarea>
-                                <span class="text-danger" *ngIf="errorMap.get('feeddesc')!=null">{{errorMap.get('feeddesc')}}</span>
-                            </div>
-                        </div>
-                        <div class="col-md-12">
-                            <div class="form-group">
-                                <label>Link</label>
-                                <input type="text" class="form-control" [(ngModel)]="feedLink">
-                                <span class="text-danger" *ngIf="errorMap.get('validUrl')!=null">{{errorMap.get('validUrl')}}</span>
-                            </div>
-                        </div>
-                        <div class="col-md-12">
-                            <div class="dis-inline-blk pr15" *ngFor="let img of newFeedData.images">
-                                <img [src]="img" class="height76px width76px brdr-rds-2 obj-fit-cover">
-                            </div>
 
-                            <div class="dis-inline-blk pr15">
-                                <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="uploadFileType">
-                                    <div class="width76px height76px brdr-rds-2 brdr-dotted-2px-b7b7b7 bg-ededed text-center cursorPt">
-                                        <img class="pos-rel top-25"  src="../../assets/cheerTribeImages/plusIcon.png">
-                                    </div>
-                                </fileUpload1>
-                            </div>
-                        </div>
-                        <div class="col-md-12 mtb15">
-                            <hr>
-                        </div>
-                    </div>-->
                     <div class="row mt15">
                         <div class="col-md-12">
                             <div class="form-group custom-form-style">
-                                <label>Post it to</label>
-                                <select class="form-control width30-pcnt" [(ngModel)]="feedOn"
-                                    (change)="onChnageFeedOn()">
-                                    <option value="teams">Teams</option>
-                                    <option value="staff">Staff</option>
-                                    <option value="clubs">Club</option>
+                                <label *ngIf="!isEdit">Post it to</label>
+                                <label *ngIf="isEdit">Posted to</label>
+                                <select [disabled]="isEdit" class="form-control width30-pcnt"
+                                    [(ngModel)]="newFeedData.feedOn" (change)="onChnageFeedOn()">
+                                    <option [selected]="newFeedData.feedOn=='staff'" value="staff">Staff</option>
+                                    <option [selected]="newFeedData.feedOn=='teams'" value="teams">Teams</option>
+                                    <option [selected]="newFeedData.feedOn=='clubs'" value="clubs">Locations</option>
                                 </select>
                             </div>
                         </div>
@@ -154,19 +206,23 @@
                             <hr>
                         </div>
                     </div>
-                    <p class="mtb15" *ngIf="feedOn == 'teams'">Select teams</p>
-                    <p class="mtb15" *ngIf="feedOn == 'clubs'">Select clubs</p>
+                    <p class="mtb15" *ngIf="!isEdit && newFeedData.feedOn == 'teams'">Select teams</p>
+                    <p class="mtb15" *ngIf="!isEdit && newFeedData.feedOn == 'clubs'">Select locations</p>
                     <div class="text-center" *ngIf="this.emptyCheck && !apiLoader" style="color:red">Please select
-                        atleast one.</div>
+                        at least one.</div>
 
-                    <div class="row height180px over-y custom_scrol" *ngIf="feedOn != 'staff'">
+                    <div class="row mt15" *ngIf="newFeedData.feedOn != 'staff'"
+                        [ngClass]="isEdit ? 'cursorNotAllowed' : ''">
                         <div *ngIf="!apiLoader">
-                            <div class="col-md-4 mb5" *ngFor="let list of listArr">
-                                <md-checkbox mdRipple="false" [(ngModel)]="list.status" [disableRipple]="true">
+                            <div class="col-md-4 mb5" *ngFor="let list of listArr" style="padding-top: 10px;">
+                                <md-checkbox mdRipple="false" [(ngModel)]="list.status" [disableRipple]="true"
+                                    [disabled]="isEdit">
                                     {{list.name}}</md-checkbox>
                             </div>
                         </div>
-                        <div class="text-center" *ngIf="listArr.length == 0 && !apiLoader && feedOn != ''">No records
+                        <div class="text-center"
+                            *ngIf="listArr.length == 0 && !apiLoader && newFeedData.feedOn != 'staff'">No
+                            records
                             found.</div>
                         <div class="text-center" *ngIf="apiLoader">
                             <p class="circle">

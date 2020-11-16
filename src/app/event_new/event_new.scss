@@ -5,6 +5,7 @@
   margin-right: 5px;
   min-width: 47px;
   text-align: center;
+
   &.active {
     border: 1px solid #9999ff;
     color: #9999ff;
@@ -35,6 +36,13 @@
   }
 }
 
+.custom-error{
+  text-align: center;
+  font-family: Montserrat-medium !important;
+  font-size: 18px;
+  color:black;
+  margin-top:80px
+}
 .loc-list {
   margin: 0 0 3px;
 }
@@ -140,6 +148,9 @@
 .line-to-time{
   border-left: 1px solid #1b1919;
   height: 28px;
+  width: 220px;
+   display: -webkit-inline-box;
+    display: -webkit-flex;
 }
 .bottom-radius-15px{
   border-bottom-left-radius: 15px; border-bottom-right-radius: 15px;
@@ -188,4 +199,38 @@
 .fr {
   float: right;
   color: rgba(0, 0, 0, 0.87);
+}
+
+.deleteIcon {
+    z-index: 2;
+    background: #9999ff;
+    border-radius: 50%;
+    height: 15px;
+    width: 15px;
+    line-height: 15px;
+    font-size: 8px;
+    text-align: center;
+    top: -5px;
+    right: -5px;
+}
+i.miconcloseX.brdr-black-1.pad5.brdr-rds-50.height9px.width09.font-10.cursorPt {
+  background-color: #9b95f0 !important;
+}
+.notAllowed{
+  cursor: not-allowed !important;
+}
+.ql-toolbar{
+  .ql-formats:nth-of-type(2n){
+    display: none !important;
+  }
+  .ql-formats:nth-of-type(3n){
+    display: none !important;
+  }
+  .ql-formats:nth-of-type(4n){
+    display: none !important;
+  }
+
+}
+.ql-toolbar{
+   display: none !important; 
 }

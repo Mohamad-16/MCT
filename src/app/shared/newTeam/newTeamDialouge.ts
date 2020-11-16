@@ -16,8 +16,8 @@ export class NewTeamModel {
     lastCloseResult: string;
     config: MdDialogConfig = {
         disableClose: false,
-        height: '500px',
-        width: '700px',
+        height: '600px',
+        width: '900px',
         position: {
             top: '',
             bottom: '',
@@ -29,9 +29,14 @@ export class NewTeamModel {
     @Input() alreadySelectedTeam: any = [];
     @Input() dob: any;
     @Input() selectedLocation: any;
-    @Input() forAthletes: boolean
+    @Input() forAthletes: boolean;
+    @Input() filterByType: boolean;
+    @Input() typeId: string;
     @Output() emitfun = new EventEmitter()
-
+    @Input() atheleteSeason: any;
+    @Input() atheleteLocation: any;
+    @Input() staffSeason: any;
+    @Input() eventSeason: any;
     ngOnInit() {
 
     }
@@ -42,12 +47,18 @@ export class NewTeamModel {
         // this.config.data = {
         //     alreadySelectedTeam: 
         // };
-        console.log('alreadySelectedTeam', this.alreadySelectedTeam);
+        //console.log('alreadySelectedTeam', this.alreadySelectedTeam);
         this.config.data = {
             deafultTeams: this.alreadySelectedTeam,
             selectedLocation: this.selectedLocation,
             forAthletes: this.forAthletes ? this.forAthletes : false,
-            dob: this.dob
+            dob: this.dob,
+            filterByType: this.filterByType,
+            typeId: this.typeId,
+            atheleteSeason: this.atheleteSeason,
+            atheleteLocation: this.atheleteLocation,
+            staffSeason: this.staffSeason,
+            eventSeason: this.eventSeason
         }
         this.dialogRef = this.dialog.open(NewTeamModelDialoueComponet, this.config);
 
@@ -56,13 +67,13 @@ export class NewTeamModel {
             this.lastCloseResult = result;
             this.dialogRef = null;
         });
-        console.log('this.dialogRef', this.dialogRef);
+        //console.log('this.dialogRef', this.dialogRef);
 
         this.dialogRef.componentInstance.emitParent.subscribe(res => {
-            console.log('res', res);
+            //console.log('res', res);
             this.emitfun.emit(res);
         });
-        console.log('triggerd model...')
+        //console.log('triggerd model...')
     }
 }
 
@@ -79,24 +90,38 @@ export class NewTeamModelDialoueComponet {
     forAthletes: boolean = false
     @Input() deafultTeams: any;
     @Output() emitParent = new EventEmitter();
+    @Input() filterByType: boolean = false;
+    @Input() typeId: string;
     selectedLocation: any;
+    atheleteSeason: any;
+    staffSeason: any;
+    filter: any;
+    eventSeason: any;
     addLocFilter: any = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
     locFilter: any = {
         "key": "location._id",
         "value": localStorage.getItem("locationName")
     };
+    atheleteLocation: any = [];
 
 
 
     constructor(public dialogRef: MdDialogRef<NewTeamModelDialoueComponet>,
         private TeamService: TeamService, public ErrorshowService: ErrorshowService) {
-        let parentData = this.dialogRef._containerInstance.dialogConfig.data;
-        console.log('parentData', parentData);
-        console.log('location', parentData.selectedLocation);
+        let parentData = this.dialogRef._containerInstance.
+            dialogConfig.data;
+        //console.log('parentData', parentData);
+        //console.log('location', parentData.selectedLocation);
         this.selectedTeams = parentData.deafultTeams
         this.selectedLocation = parentData.selectedLocation
-        this.dob = parentData.dob
-        this.forAthletes = parentData.forAthletes
+        this.filterByType = parentData.filterByType;
+        this.typeId = parentData.typeId;
+        this.dob = parentData.dob;
+        this.forAthletes = parentData.forAthletes;
+        this.atheleteSeason = parentData.atheleteSeason;
+        this.atheleteLocation = parentData.atheleteLocation;
+        this.staffSeason = parentData.staffSeason;
+        this.eventSeason = parentData.eventSeason;
         if (this.selectedLocation) {
             this.addLocFilter = false
         }
@@ -108,11 +133,11 @@ export class NewTeamModelDialoueComponet {
 
     ngOnInit() {
         this.teamLoader = true;
-        let filter = {
+        this.filter = {
             "searchKey": "",
-            "sort": [
-                ""
-            ],
+            // "sort": [
+            //     ""
+            // ],
             "pagination": {
                 "page": 0,
                 "limit": 0
@@ -122,16 +147,47 @@ export class NewTeamModelDialoueComponet {
                 "valueFilters": []
             }
         };
+        if (this.atheleteSeason) {
+            this.filter.filters.valueFilters.push({
+                "key": "season",
+                "value": this.atheleteSeason
+            })
+        }
+        if (this.staffSeason) {
+            this.filter.filters.valueFilters.push({
+                "key": "season",
+                "value": this.staffSeason
+            })
+        }
+        if (this.eventSeason) {
+            this.filter.filters.valueFilters.push({
+                "key": "season",
+                "value": this.eventSeason
+            })
+        }
+        if (this.filterByType) {
+            this.filter.filters.valueFilters.push({
+                key: "typeId._id",
+                value: this.typeId
+            })
+        }
         if (this.forAthletes) {
-            filter.filters.valueFilters.push({
+            this.filter.filters.valueFilters.push({
                 key: "isStaffOnly",
                 value: false
             })
         }
-        if (this.addLocFilter) {
-            filter.filters.valueFilters.push(this.locFilter)
+        // if (this.addLocFilter) {
+        //     this.filter.filters.valueFilters.push(this.locFilter)
+        // }
+        console.log("LOcationn", this.atheleteLocation);
+
+        if (this.atheleteLocation) {
+            this.atheleteLocation.forEach(location => {
+                this.filter.filters.valueFilters.push({ "key": "location._id", "value": location })
+            });
         }
-        this.TeamService.getTeamList(filter).subscribe(
+        this.TeamService.getTeamList(this.filter).subscribe(
             data => {
                 this.teamListArr = data.result.data;
 

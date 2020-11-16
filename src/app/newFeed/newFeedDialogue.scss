@@ -239,3 +239,69 @@ a {
 .info br + a {
   text-decoration: none;
 }
+
+.feedDesc  {
+  height : 125px;
+  border: none;
+  box-shadow: none
+}
+
+.urlText {
+  border: 1px solid rgba(0,0,0,.1) !important;
+  box-shadow: none !important;
+}
+
+.deleteIcon {
+    z-index: 2;
+    background: #9999ff;
+    border-radius: 50%;
+    height: 15px;
+    width: 15px;
+    line-height: 15px;
+    font-size: 8px;
+    text-align: center;
+    top: -5px;
+    right: -5px;
+}
+
+.linkPreviewContainer {
+box-shadow: 0 2px 1px -1px rgba(0,0,0,.2), 0 1px 1px 0 rgba(0,0,0,.14), 0 1px 3px 0 rgba(0,0,0,.12);
+        transition: box-shadow 280ms cubic-bezier(.4, 0, .2, 1);
+        display: flex;
+        position: relative;
+        padding: 16px;
+        border-radius: 4px;
+        border-right: 2px solid #dadada;
+            border-left: 1px solid #f1efef;
+    border-top: 1px solid #f1efef;
+        background-color: #f9f9fe85;
+}
+.img-container{
+    margin-right: 1rem;
+    place-content: center;
+    align-items: center;
+    flex-direction: row;
+    box-sizing: border-box;
+    display: flex;
+    flex: 1 1 100%;
+    max-width: 21%;
+    padding: 16px 16px;
+        margin: auto 0 !important;
+}
+.height-60 img{
+  height:60px
+}
+.height-80 img{
+  height:80px
+} 
+.linkPreviewLoader{
+  border: 5px solid #f3f3f3;
+  border-radius: 50%;
+  border-top: 5px solid #9999ff;
+  width: 30px;
+  height: 30px;
+  animation: spin 1s linear infinite;
+}
+.padding-top-10{
+  padding-top: 10px;
+}

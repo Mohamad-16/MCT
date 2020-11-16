@@ -33,18 +33,24 @@ export class CalenderView {
     selectedValue: any;
     param: any;
     selectedCategory: any = 'All';
+    seasonId;
+    seasonName;
+    seasonData;
+    currentSeason;
     @ViewChild(CalendarComponent) myCalendar: CalendarComponent;
     addLocFilter: any = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
     locFilter: any = {
         "key": "locations._id",
         "value": localStorage.getItem("locationName")
     };
+    endedSeason: any;
+    seasonStartDate: any;
     constructor(private SettingService: SettingService, private route: ActivatedRoute, private CalenderService: CalenderService, private router: Router, private ErrorshowService: ErrorshowService) {
         this.onInit()
         this.SettingService.getCalenderSetting().subscribe(
             data => {
                 this.categoryList = [];
-                console.log('gettting response date', data.result);
+                // //console.log('gettting response date', data.result);
                 data.result.forEach(element => {
                     let obj = {
                         label: element.name,
@@ -54,6 +60,9 @@ export class CalenderView {
 
                 });
             }, err => {
+
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror);
 
             })
         this.logAmplitudeEvent('ADMIN_CALENDER_VIEW');
@@ -66,53 +75,71 @@ export class CalenderView {
             this.selectedCategory = localStorage.getItem('changeFilter');
         }
         this.route.params.subscribe(params => this.param = params.param);
-        console.log('para income', this.param);
+        //console.log('para income', this.param);
         if (this.param) {
             this.calenderFilterView = this.param;
             if (this.param == 'live') {
                 reqObj =
-                    {
-                        "filters": {
-                            "type": "VALUE",
-                            "valueFilters": [
-                                {
-                                    "key": "publishFlag",
-                                    "value": true
-                                }
-                                // ,
-                                // {
-                                //     "key": "isActive",
-                                //     "value": true
-                                // }
-                            ]
-                        }
-                    };
+                {
+                    "filters": {
+                        "type": "VALUE",
+                        "valueFilters": [
+                            {
+                                "key": "publishFlag",
+                                "value": true
+                            }
+                            // ,
+                            // {
+                            //     "key": "isActive",
+                            //     "value": true
+                            // }
+                        ]
+                    }
+                };
             } else {
                 reqObj =
-                    {
-                        "filters": {
-                            "type": "VALUE",
-                            "valueFilters": [
-                                {
-                                    "key": "publishFlag",
-                                    "value": false
-                                }
-                                // ,
-                                // {
-                                //     "key": "isActive",
-                                //     "value": true
-                                // }
-                            ]
-                        }
-                    };
+                {
+                    "filters": {
+                        "type": "VALUE",
+                        "valueFilters": [
+                            {
+                                "key": "publishFlag",
+                                "value": false
+                            }
+                            // ,
+                            // {
+                            //     "key": "isActive",
+                            //     "value": true
+                            // }
+                        ]
+                    }
+                };
             }
             if (localStorage.getItem('changeFilter')) {
-                let obj = {
-                    "key": "type._id",
-                    "value": localStorage.getItem('changeFilter')
+                let filter = localStorage.getItem('changeFilter')
+                //console.log('Filter : ' + filter)
+                var obj: any
+                if (filter == 'isCasual' || filter == 'isOnlyCasualClass' || filter == 'isStaffOnly') {
+                    obj = {
+                        "key": filter,
+                        "value": true
+                    }
                 }
-                console.log('value filtesr', reqObj.filters);
+                else {
+                    obj = {
+                        "key": "type._id",
+                        "value": filter
+                    }
+                }
+                //console.log('value filtesr', reqObj.filters);
                 reqObj.filters.valueFilters.push(obj);
+            }
+            let selectedSeasonId = localStorage.getItem('selectedSeasonId')
+            if (selectedSeasonId && selectedSeasonId != 'All Season') {
+                reqObj.filters.valueFilters.push({
+                    'key': 'season',
+                    'value': selectedSeasonId
+                })
             }
         } else {
             this.calenderFilterView = 'all';
@@ -120,7 +147,7 @@ export class CalenderView {
             reqObj = {
                 filters: {
                     type: "BOTH",
-                    valueFilters: [,
+                    valueFilters: [
                         // {
                         //     "key": "isActive",
                         //     "value": true
@@ -130,16 +157,101 @@ export class CalenderView {
                 }
             };
             if (localStorage.getItem('changeFilter')) {
-                let obj = {
-                    "key": "type._id",
-                    "value": localStorage.getItem('changeFilter')
+                let filter = localStorage.getItem('changeFilter')
+                //console.log('Filter : ' + filter)
+                var obj: any
+                if (filter == 'isCasual' || filter == 'isOnlyCasualClass' || filter == 'isStaffOnly') {
+                    obj = {
+                        "key": filter,
+                        "value": true
+                    }
                 }
-                console.log('value filtesr', reqObj.filters);
+                else {
+                    obj = {
+                        "key": "type._id",
+                        "value": filter
+                    }
+                }
+                //console.log('value filtesr', reqObj.filters);
                 reqObj.filters.valueFilters.push(obj);
+            }
+            let selectedSeasonId = localStorage.getItem('selectedSeasonId')
+            if (selectedSeasonId && selectedSeasonId != 'All Season') {
+                reqObj.filters.valueFilters.push({
+                    'key': 'season',
+                    'value': selectedSeasonId
+                })
             }
         }
         this.getCalenderList(reqObj);
+        this.getSeasonsList();
     }
+
+
+    getSeasonsList(): void {
+
+        const filters = {
+            "pagination": {
+                "page": 0,
+                "index": 0,
+                "limit": 0
+            },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": []
+            },
+            "sort": [
+                "+startDate"
+            ]
+        }
+        this.SettingService.getSeasonDatesList(filters).subscribe(res => {
+            if (res && res['result'] && res['result']['data']) {
+                this.seasonData = res['result']['data'];
+                let selectedSeasonId = localStorage.getItem('selectedSeasonId')
+                this.currentSeason = this.seasonData.filter(val => val.isActive == true)
+                let lcoalSeasonValue = localStorage.getItem('selectedSeasonId')
+                if (!lcoalSeasonValue && this.currentSeason[0].isActive) {
+                    this.seasonId = this.currentSeason[0]._id
+                    this.seasonName = this.currentSeason[0]._id
+                }
+                else if (selectedSeasonId != 'All Season') {
+                    this.seasonId = selectedSeasonId
+                    this.seasonName = selectedSeasonId
+                } else {
+                    this.seasonId = 'All Season';
+                    this.seasonName = 'All Season';
+                }
+
+                localStorage.setItem('selectedSeasonId', this.seasonId)
+                this.endedSeason = this.seasonData.filter((val) => val._id === this.seasonId).map((val) => val.isEnded)[0]
+                // if (this.seasonId == "All Season") {
+                //     this.endedSeason = true;
+                // }
+
+            }
+        }, err => {
+            let showerror = JSON.parse(err._body);
+            this.ErrorshowService.Showerror(showerror);
+        });
+    }
+
+
+
+    changeSeason(seasonIdVal) {
+        this.endedSeason = this.seasonData.filter((val) => val._id === seasonIdVal).map((val) => val.isEnded)[0]
+        // if (this.seasonId == "All Season") {
+        //     this.endedSeason = true;
+        // }
+        var current = this.myCalendar.fullCalendar('getDate')
+        //console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
+        localStorage.setItem("currentMonthViewing", moment(current).format('YYYY-MM-DD'))
+        localStorage.setItem('selectedSeasonId', seasonIdVal)
+        this.onInit();
+        this.seasonStartDate = this.seasonData.filter((val) => val._id === seasonIdVal).map((val) => val.startDate)[0]
+        this.goToSeasonStartDate(this.seasonStartDate);
+
+    }
+
     //log amplitude event 
     logAmplitudeEvent(eventName): void {
         let amplitudeData = {
@@ -151,7 +263,7 @@ export class CalenderView {
 
     formCalData(dateEvent, element, type) {
         let reqObj = {
-            title: type ? element.tittle + " (Cancelled)" : element.tittle + "\n" + this.getEventFoors(element),
+            title: type ? element.tittle + "\n(Cancelled)" : element.tittle + "\n" + this.getEventFoors(element),
             floors: this.getEventFoors(element),
             titleCopy: type ? element.tittle + " (Cancelled)" : element.tittle,
             start: moment(dateEvent).format('YYYY-MM-DD') + 'T' + moment(element.timeFrom, "hh:mm A").format("HH:mm"),
@@ -175,7 +287,10 @@ export class CalenderView {
     }
 
     callCategoryFilter(event) {
-        console.log('event trigger heere', event);
+        var current = this.myCalendar.fullCalendar('getDate')
+        //console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
+        localStorage.setItem("currentMonthViewing", moment(current).format('YYYY-MM-DD'))
+        //console.log('event trigger heere', event);
         if (event.target.value != 'All') {
             localStorage.setItem('changeFilter', event.target.value);
         } else {
@@ -211,7 +326,7 @@ export class CalenderView {
         this.CalenderService.getCalenderList(reqObj).subscribe(
             data => {
                 let increaseCount = 0;
-                console.log('final datas', data);
+                //console.log('final datas', data);
                 if (data['result'].length == 0) {
                     this.showCalenderPage = true;
                     this.setCalendarOptions()
@@ -226,7 +341,7 @@ export class CalenderView {
                             }
                         }
                         // The event should be displayed as cancelled on cancelled dates
-                        else if ((element.cancelledActiveDates && element.cancelledActiveDates.includes(dateEvent))) {
+                        else if ((!_.isEmpty(element.cancelledActiveDates) && element.cancelledActiveDates.includes(dateEvent))) {
                             this.formCalData(dateEvent, element, true)
                         }
                         else {
@@ -241,7 +356,10 @@ export class CalenderView {
                 });
             },
             err => {
-                this.showCalenderPage = true;
+
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror);
+
             }
         );
     }
@@ -261,34 +379,36 @@ export class CalenderView {
         var defaultDate = moment().format('YYYY-MM-DD')
         if (localStorage.getItem("currentMonthViewing")) {
             defaultDate = localStorage.getItem("currentMonthViewing")
-            localStorage.removeItem("currentMonthViewing")
+            //localStorage.removeItem("currentMonthViewing")
         }
+        //console.log("Default date" + defaultDate)
         this.calendarOptions = {
             fixedWeekCount: false,
             defaultDate: defaultDate,
             editable: false,
-            eventLimit: 5, // allow "more" link when too many events
             header: true,
             events: this.calenderEvents,
             eventClick: ((eve) => {
                 var current = this.myCalendar.fullCalendar('getDate')
-                console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
+                //console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
                 localStorage.setItem("currentMonthViewing", moment(current).format('YYYY-MM-DD'))
                 this.calenderEventClick(eve);
             }),
             views: {
                 week: {
                     columnFormat: "dddd D/MM",
-                    timeFormat: "hh:mm A"
+                    timeFormat: "hh:mm A",
+                    eventLimit: 25
                 },
                 day: {
-                    titleFormat: "dddd d MMMM YYYY",
-                    columnFormat: "dddd d",
+                    titleFormat: "dddd D MMMM YYYY",
+                    columnFormat: "dddd D",
                     timeFormat: "hh:mm A"
                 },
                 month: {
                     columnFormat: "dddd",
-                    timeFormat: "hh:mm A"
+                    timeFormat: "hh:mm A",
+                    eventLimit: 30
                 }
             },
 
@@ -296,7 +416,7 @@ export class CalenderView {
         this.colorSettingEvent();
     }
     colorSettingEvent(): void {
-        console.log(this.calendarOptions['events']);
+        // //console.log(this.calendarOptions['events']);
         for (var i = 0; i < this.calendarOptions['events'].length; i++) {
             if (this.calendarOptions['events'][i].type == 'teams') {
                 this.calendarOptions['events'][i].backgroundColor = this.calendarOptions['events'][i].color;
@@ -345,6 +465,9 @@ export class CalenderView {
     and it set the view of the calender based on selecting button
      */
     changeCalendarView(view) {
+        var current = this.myCalendar.fullCalendar('getDate')
+        //console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
+        localStorage.setItem("currentMonthViewing", moment(current).format('YYYY-MM-DD'))
         this.calenderActiveView = view;
         localStorage.setItem("calendarActiveView", view)
         this.myCalendar.fullCalendar('changeView', view);
@@ -355,6 +478,23 @@ export class CalenderView {
     goToToday() {
         this.myCalendar.fullCalendar('changeView', this.calenderActiveView, new Date())
         this.getTile();
+
+        var current = this.myCalendar.fullCalendar('getDate')
+        //console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
+        localStorage.setItem("currentMonthViewing", moment(current).format('YYYY-MM-DD'))
+    }
+    goToSeasonStartDate(seasonStartDate) {
+        //console.log("hhhhh", seasonStartDate)
+        this.myCalendar.fullCalendar('changeView', this.calenderActiveView, moment(seasonStartDate).format('YYYY-MM-DD'))
+        this.getTile();
+        var current = this.myCalendar.fullCalendar('getDate')
+        //console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
+        localStorage.setItem("currentMonthViewing", moment(current).format('YYYY-MM-DD'))
+    }
+    newEventClicked() {
+        var current = this.myCalendar.fullCalendar('getDate')
+        //console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
+        localStorage.setItem("currentMonthViewing", moment(current).format('YYYY-MM-DD'))
     }
     /*this function is set value title, calender date view,
       change next month, previous month nad call the getTitle().
@@ -384,8 +524,11 @@ export class CalenderView {
         This function is fired at click the button all, live, draft
      */
     changeFilter(param) {
-        console.log(param);
+        //console.log(param);
         this.calenderFilterView = param;
+        var current = this.myCalendar.fullCalendar('getDate')
+        //console.log("Current Date " + moment(current).format('YYYY-MM-DD'))
+        localStorage.setItem("currentMonthViewing", moment(current).format('YYYY-MM-DD'))
         if (param == 'all') {
             this.router.navigate(['Calendar']);
         } else if (param == 'live') {
@@ -404,21 +547,21 @@ export class CalenderView {
         in this pass the id this page to event details page
      */
     calenderEventClick(data) {
-        console.log('data obj', data);
-        console.log('data', this.totalEvents);
+        //console.log('data obj', data);
+        //console.log('data', this.totalEvents);
         let selObj = _.findWhere(this.totalEvents, { _id: data.id });
-        console.log('select obj', selObj);
+        //console.log('select obj', selObj);
         delete data.source;
         var myObj = new Object();
         data.reference = myObj
         this.router.navigate(['eventDetail/' + data.id], { queryParams: { date: data.start.startOf('day') } });
     }
     onCalendarInit(initialized: boolean) {
-        console.log('Calendar initialized');
+        //console.log('Calendar initialized');
         this.getTile()
         if (localStorage.getItem("calendarActiveView")) {
             this.changeCalendarView(localStorage.getItem("calendarActiveView"))
-            localStorage.removeItem("calendarActiveView")
+            //localStorage.removeItem("calendarActiveView")
         }
     }
 

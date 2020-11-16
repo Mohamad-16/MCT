@@ -10,8 +10,8 @@ import * as moment from "moment";
 import { SettingService } from '../services/settingService';
 import { TeamService } from '../services/team.service';
 import { AmazingTimePickerService } from 'amazing-time-picker';
-import { MomentModule } from 'angular2-moment';
 import { ErrorshowService } from '../services/error_show.service';
+import { INgxMyDpOptions } from 'ngx-mydatepicker';
 
 @Component({
     selector: "new_poll",
@@ -53,15 +53,14 @@ export class NewPollModel {
         this.dialogRef.componentInstance.editIndex = this.editIndex;
 
         this.dialogRef.afterClosed().subscribe(result => {
-            console.log('result', result);
             this.lastCloseResult = result;
             this.dialogRef = null;
         });
         this.dialogRef.componentInstance.emitParent.subscribe(res => {
-            console.log('res', res);
+
             this.emitfun.emit(res);
         });
-        console.log('triggerd model...')
+
     }
 }
 
@@ -97,7 +96,14 @@ export class NewPollComponent {
     pollEndMin: any = 0;
     // pollStartHour = '';
     // pollEndHour = '';
-
+    today = new Date()
+    myOptions: INgxMyDpOptions = {
+        // other options...
+        dateFormat: 'dd/mm/yyyy',
+        showTodayBtn: true,
+        minYear: 2019,
+        maxYear: 9999,
+    };
     constructor(private atp: AmazingTimePickerService, private SettingService: SettingService, public TeamService: TeamService, public dialogRef: MdDialogRef<NewPollComponent>, private _formBuilder: FormBuilder, private ErrorshowService: ErrorshowService) {
 
     }
@@ -118,7 +124,7 @@ export class NewPollComponent {
             totalAudience: 100
         };
 
-        console.log('this.polldata', this.polldata)
+
         this.optionsArr = [
             {
                 name: '',
@@ -143,7 +149,7 @@ export class NewPollComponent {
             club: "getLocationList"
         }
         if (this.isEdit) {
-            console.log('isEdit ')
+
             this.polldata = this.editObj;
             this.pollStartDate = new Date(this.polldata['pollStarts']);
             this.pollEndDate = new Date(this.polldata['pollEnds']);
@@ -165,7 +171,7 @@ export class NewPollComponent {
         amazingTimePicker.afterClose().subscribe(time => {
             // this.selectedTime = time;
             this.pollStartHour = time;
-            console.log(time)
+
         });
     }
     //log amplitude event 
@@ -187,7 +193,7 @@ export class NewPollComponent {
         amazingTimePicker.afterClose().subscribe(time => {
             // this.selectedTime = time;
             this.pollEndHour = time;
-            console.log(time)
+
         });
     }
     addMoreOption() {
@@ -217,6 +223,7 @@ export class NewPollComponent {
                     this.polldata.pollTo.push(list);
                 }
             });
+
             this.polldata.options = this.optionsArr;
             if (this.isEdit) {
                 this.polldata['updateIndex'] = this.editIndex;
@@ -246,18 +253,18 @@ export class NewPollComponent {
                 this.alreadySelectedItems.push(list);
             }
         });
-        console.log('backUpdatas - alreadySelectedItems', this.alreadySelectedItems);
+
 
     }
 
     poll_next() {
         if (this.validations(0)) {
-            console.log('poll_next success', this.optionsArr, this.polldata);
+
         }
     }
 
     validations(vCode) {
-        console.log('inside validation...');
+
         this.errorMap = new MapService();
         var regexp_empty = new RegExp(REGEX.replaceEmpty);
         if (vCode == 0) {
@@ -276,22 +283,19 @@ export class NewPollComponent {
             }
         }
         else if (vCode == 1) {
-            console.log(this.pollStartDate);
-            console.log(this.pollEndDate);
-            console.log(this.pollStartHour);
-            console.log(this.pollEndHour);
+
             var startDate = moment(this.pollStartDate).format('YYYY-MM-DD') + 'T' + this.pollStartHour + ':00.000';
-            console.log(startDate);
+
             var endDate = moment(this.pollEndDate).format('YYYY-MM-DD') + 'T' + this.pollEndHour + ':00.000';
-            console.log(endDate);
+
             if (moment(startDate).isSameOrAfter(moment(), 'minutes') && moment(startDate).isBefore(moment(endDate))) {
                 this.errorMap.remove("startDate");
                 this.errorMap.remove("sameTime");
                 this.errorMap.remove("endDate");
                 this.errorMap.remove("otherError");
-                console.log("Valid Start and End Date and Time")
-                this.polldata.pollStarts = new Date(startDate);
-                this.polldata.pollEnds = new Date(endDate);
+
+                this.polldata.pollStarts = moment(startDate);
+                this.polldata.pollEnds = moment(endDate);
             }
             else {
                 if (moment(startDate).isBefore(moment(), 'minutes') || moment(endDate).isBefore(moment(), 'minutes')) {
@@ -306,11 +310,11 @@ export class NewPollComponent {
                 else {
                     this.errorMap.put("otherError", "Invalid Start or End date and time");
                 }
-                console.log("Invalid Start or End Date and Time")
+
             }
 
         }
-        console.log('this.errorMap', this.errorMap);
+
         if (this.errorMap.isEmpty()) {
             return true;
         } else {
@@ -384,13 +388,13 @@ export class NewPollComponent {
         }
         else {
             this.apiLoader = false;
-            console.log('error, cant find the URL to get list.');
+
         }
     }
 
     setUpData() {
         var dfltIds = _.pluck(this.alreadySelectedItems, 'id');
-        console.log('dfltIds', dfltIds);
+
         this.listArr.filter(list => {
             if (dfltIds.indexOf(list.id) == -1) {
                 list['status'] = false;
@@ -400,7 +404,7 @@ export class NewPollComponent {
             }
         });
 
-        console.log(this.listArr);
+
     }
 
     onChnageFeedOn() {
@@ -418,7 +422,7 @@ export class NewPollComponent {
             if (this.validations(0)) {
                 this.activeStepper = key;
                 this.getListArr();
-                console.log('poll_next success', this.optionsArr, this.polldata);
+
             }
         }
         else if (key == 1) {

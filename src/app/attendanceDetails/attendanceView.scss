@@ -49,8 +49,12 @@
 {
   margin-top:-7px;
 }
-
-
+:host /deep/ .ngx-datatable .datatable-footer .datatable-pager {
+  -webkit-box-flex: 1;
+  -ms-flex: 1 1 44% !important;
+  flex: 1 1 44% !important;
+  text-align: right;
+}
 
 //@media screen and (max-width: 800px) {
 //  .desktop-hidden {

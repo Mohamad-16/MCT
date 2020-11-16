@@ -24,8 +24,8 @@ export class CasualClassBookingModel {
     lastCloseResult: string;
     config: MdDialogConfig = {
         disableClose: false,
-        height: '500px',
-        width: '700px',
+        height: '600px',
+        width: '900px',
         position: {
             top: '',
             bottom: '',
@@ -39,19 +39,19 @@ export class CasualClassBookingModel {
     }
 
     openExportModel(row) {
-        console.log('row', row);
+        //console.log('row', row);
         this.dialogRef = this.dialog.open(CasualClassBookingComponent, this.config);
         this.dialogRef.componentInstance.rowData = row;
 
         this.dialogRef.afterClosed().subscribe(result => {
-            console.log(result);
+            //console.log(result);
             this.lastCloseResult = result;
             this.dialogRef = null;
         });
         this.dialogRef.componentInstance.emitParent.subscribe(() => {
             this.emitfun.emit();
         });
-        console.log('triggerd model...')
+        //console.log('triggerd model...')
     }
 }
 
@@ -84,7 +84,7 @@ export class CasualClassBookingComponent {
     }
 
     async ngOnInit() {
-        console.log('ngOnInit', this.rowData);
+        //console.log('ngOnInit', this.rowData);
 
         if (this.rowData.getBookingRequest) {
             this.listLoader = true;
@@ -147,7 +147,7 @@ export class CasualClassBookingComponent {
                 )
             }
             catch (e) {
-                console.log("Absence Request Error : " + e);
+                //console.log("Absence Request Error : " + e);
             }
         });
 

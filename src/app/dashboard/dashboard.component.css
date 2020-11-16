@@ -217,3 +217,105 @@
   font-family: Roboto;
   font-size: 13px;
 }
+
+.feedDesc {
+  white-space: pre-wrap;
+}
+
+.srchText .form-control{
+  padding: 7px 39px 7px 12px;
+}
+.no-scroll {
+  pointer-events: none;
+}
+
+
+/* :host /deep/ .default:nth-of-type(1){
+    left: 0px;
+    display: none;
+} */
+
+:host /deep/ .default:nth-of-type(1){
+
+    display: none;
+}
+:host /deep/ .default:nth-of-type(2){
+   
+    display: none;
+}
+
+:host /deep/ .default:nth-of-type(3){
+
+        bottom: 10px !important;
+}
+:host /deep/ .default:nth-of-type(4){
+   
+       bottom: 58px !important;
+}
+
+.linkPreviewContainer {
+box-shadow: 0 2px 1px -1px rgba(0,0,0,.2), 0 1px 1px 0 rgba(0,0,0,.14), 0 1px 3px 0 rgba(0,0,0,.12);
+        transition: box-shadow 280ms cubic-bezier(.4, 0, .2, 1);
+        display: flex;
+        position: relative;
+        padding: 16px;
+        border-radius: 4px;
+        border-right: 2px solid #dadada;
+            border-left: 1px solid #f1efef;
+    border-top: 1px solid #f1efef;
+        background-color: #f9f9fe85;
+}
+.img-container{
+    margin-right: 1rem;
+    place-content: center;
+    align-items: center;
+    flex-direction: row;
+    box-sizing: border-box;
+    display: flex;
+    flex: 1 1 100%;
+    max-width: 21%;
+    padding: 16px 16px;
+        margin: auto 0 !important;
+}
+.height-60 img{
+  height:60px
+}
+.height-80 img{
+  height:80px
+} 
+.linkPreviewLoader{
+  border: 5px solid #f3f3f3;
+  border-radius: 50%;
+  border-top: 5px solid #9999ff;
+  width: 30px;
+  height: 30px;
+  animation: spin 1s linear infinite;
+}
+
+        .search-results {
+          height: calc(100vh - 188px);
+            overflow-y: scroll;
+            overflow-x: hidden !important;
+           
+        }
+        :host /deep/.ps-scrollbar-y-rail{
+  display: none !important;
+}
+:host /deep/.ps-scrollbar-x-rail{
+  display: none !important;
+}
+.ps-scrollbar-y-rail:hover {
+  display: none !important;
+} 
+.myChreesTribContainer{
+/* 
+    bottom: 0;
+    top: 2px;
+    position: fixed;
+    margin-right: 25px;
+    width: calc(100vw - 2px); */
+
+    overflow: hidden !important;
+}
+
+ 

@@ -13,9 +13,12 @@
                 <div class="col-md-6">
                     <div class="form-group">
                         <label>Type</label>
-                        <select class="form-control" [(ngModel)]="data.typeOfContact" [disabled]="type == 'coach'">
+                        <select class="form-control" [(ngModel)]="data.typeOfContact"
+                            [disabled]="type == 'coach' || myindex != 'new'">
                             <option value="PARENT">Parent</option>
                             <option value="EMERGENCY">Emergency</option>
+                            <option *ngIf="myindex != 'new'" value="EMERGENCY,PARENT">Parent and Emergency</option>
+                            <option *ngIf="myindex != 'new'" value="PARENT,EMERGENCY">Parent and Emergency</option>
                         </select>
                         <span class="text-danger"
                             *ngIf="errorMap.get('contactType')!=null">{{errorMap.get('contactType')}}</span>
@@ -44,7 +47,7 @@
             <div class="row mlr0">
                 <div class="col-md-6">
                     <div class="form-group">
-                        <label class="">Contact</label>
+                        <label class="">Contact Number</label>
                         <input type="text" class="form-control" [(ngModel)]="data.phone">
                         <span class="text-danger" *ngIf="errorMap.get('number')!=null">{{errorMap.get('number')}}</span>
                     </div>
@@ -55,6 +58,11 @@
                         <input type="text" class="form-control" [(ngModel)]="data.email">
                         <span class="text-danger"
                             *ngIf="errorMap.get('emailId')!=null">{{errorMap.get('emailId')}}</span>
+                    </div>
+                </div>
+                <div class="col-md-6" *ngIf="myindex == 'new' && data.typeOfContact == 'PARENT'">
+                    <div class="form-group">
+                        <md-checkbox [(ngModel)]="data.isAddAsParent">Create Parent Account</md-checkbox>
                     </div>
                 </div>
             </div>

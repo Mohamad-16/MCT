@@ -39,7 +39,7 @@ export class ConfirmDeleteModel {
             this.dialogRef = null;
         });
         this.dialogRef.componentInstance.emitParent.subscribe(res => {
-            console.log('res', res);
+            //console.log('res', res);
             this.emitFun.emit(this.arrIndex);
         });
 

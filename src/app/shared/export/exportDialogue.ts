@@ -8,6 +8,7 @@ import jsPDF from 'jspdf';
 import 'jspdf-autotable';
 import * as _ from 'underscore';
 import * as moment from 'moment';
+import { ErrorshowService } from '../../services/error_show.service';
 @Component({
     selector: "exportBtn",
     templateUrl: "exportDialouge.html",
@@ -38,7 +39,7 @@ export class ExportFile {
 
     }
 
-    constructor(public dialog: MdDialog) { }
+    constructor(public dialog: MdDialog, private ErrorshowService: ErrorshowService) { }
 
     openExportModel() {
         console.log('selected records,', this.selectedRecords);
@@ -54,16 +55,17 @@ export class ExportFile {
                 this.dialogRef = null;
             });
         } else {
-            alert('Please tick atleast one data for export')
+            this.ErrorshowService.showRespMesg({ statusCode: 400, statusMessage: "Please select at least one item to export" })
         }
 
-        console.log('triggerd model...')
+        //console.log('triggerd model...')
     }
 }
 
 @Component({
     selector: 'dialog-overview-example-dialog',
     templateUrl: 'dialougeContent.html',
+    styleUrls: ["exportDialouge.scss"]
 })
 
 export class JazzDialogComponent {
@@ -93,10 +95,9 @@ export class JazzDialogComponent {
     ];
     selectedOption: number;
     buttonText: string = 'Export';
-    constructor(public dialogRef: MdDialogRef<JazzDialogComponent>, public snackBar: MdSnackBar) { }
+    constructor(public dialogRef: MdDialogRef<JazzDialogComponent>, public snackBar: MdSnackBar, private ErrorshowService: ErrorshowService) { }
 
     onExprtTabChange() {
-        // console.log(this.selectedTabIndx)
         if (this.selectedTabIndx == 1) {
             this.buttonText = 'Download';
         }
@@ -106,7 +107,6 @@ export class JazzDialogComponent {
     }
 
     ngOnInit() {
-        // console.log(this.menu);
         if (this.menu == 'staff') {
             this.downloadOption = [
                 //     {
@@ -148,34 +148,44 @@ export class JazzDialogComponent {
                 //athlete data
                 let athlets = data.athlets.map(athlet => {
                     return {
-                        "Member Name": `${athlet.firstName} ${athlet.lastName}`,
-                        "Member Type": "ATHLETE",
+                        "Member_Name": `${athlet.firstName} ${athlet.lastName}`,
+                        "Member_Type": "ATHLETE",
                         "Email": athlet.email ? athlet.email : '',
-                        "Contact No": athlet.contact,
+                        "Contact_No": athlet.contact,
                         "Gender": athlet.gender,
                         "DOB": athlet.dob ? moment(athlet.dob).format('DD MMM YYYY') : '',
                         "AGE": moment().diff(moment(athlet.dob), 'years', false),
-                        "parents": athlet.parents
+                        "parents": athlet.parents,
+
+                        "AASCF_Waiver": (!_.isUndefined(athlet.filledAASCFParticipantWaiverForm) ? athlet.filledAASCFParticipantWaiverForm : false) ? "Yes" : "No",
+                        "AASCF_Membership": (!_.isUndefined(athlet.filledAthleteMembershipForm) ? athlet.filledAthleteMembershipForm : false) ? "Yes" : "No",
+                        "Payment": (!_.isUndefined(athlet.payment) ? athlet.payment : false) ? "Yes" : "No",
+                        "Invoiced": (!_.isUndefined(athlet.invoice) ? athlet.invoice : false) ? "Yes" : "No",
+
                     }
                 });
 
                 //coach data
                 let coaches = data.coaches.map(coach => {
                     return {
-                        "Member Name": `${coach.firstName} ${coach.lastName}`,
-                        "Member Type": "COACH",
+                        "Member_Name": `${coach.firstName} ${coach.lastName}`,
+                        "Member_Type": "COACH",
                         "Email": coach.email ? coach.email : '',
-                        "Contact No": coach.contact,
+                        "Contact_No": coach.contact,
                         "Gender": coach.gender,
                         "DOB": coach.dob ? moment(coach.dob).format('DD MMM YYYY') : '',
                         "AGE": moment().diff(moment(coach.dob), 'years', false),
-                        "parents": coach.parents
+                        "parents": coach.parents,
+                        "AASCF_Waiver": (!_.isUndefined(coach.filledAASCFParticipantWaiverForm) ? coach.filledAASCFParticipantWaiverForm : false) ? "Yes" : "No",
+                        "AASCF_Membership": (!_.isUndefined(coach.filledAthleteMembershipForm) ? coach.filledAthleteMembershipForm : false) ? "Yes" : "No",
+                        "Payment": (!_.isUndefined(coach.payment) ? coach.payment : false) ? "Yes" : "No",
+                        "Invoiced": (!_.isUndefined(coach.invoice) ? coach.invoice : false) ? "Yes" : "No",
                     }
                 });
 
                 //common team data
                 let commonData = {
-                    "Team Name": data.name,
+                    "Team_Name": data.name,
                     "Locations": _.isArray(data.location) ? data.location.map(location => location.name).join(",\n") : '',
                     "members": []
                 }
@@ -187,13 +197,13 @@ export class JazzDialogComponent {
                     if (memberIdx == 0) {
                         member = Object.assign(
                             {
-                                "Team Name": commonData['Team Name'],
+                                "Team_Name": commonData['Team_Name'],
                                 "Locations": commonData['Locations']
                             }, member)
                     } else {
                         member = Object.assign(
                             {
-                                "Team Name": '',
+                                "Team_Name": '',
                                 "Locations": ''
                             }, member)
                     }
@@ -205,23 +215,23 @@ export class JazzDialogComponent {
 
                             if (parentIdx == 0) {
                                 pdfData[idx]['members'].push(Object.assign({}, member, {
-                                    "Parent Name": `${parent.firstName} ${parent.lastName}`,
-                                    "Parent Email": parent.email ? parent.email : '',
-                                    "Parent Contact": parent.contact,
+                                    "Parent_Name": `${parent.firstName} ${parent.lastName}`,
+                                    "Parent_Email": parent.email ? parent.email : '',
+                                    "Parent_Contact": parent.contact,
                                 }))
                             } else {
                                 pdfData[idx]['members'].push(Object.assign({
-                                    "Member Name": '',
-                                    "Member Type": '',
+                                    "Member_Name": '',
+                                    "Member_Type": '',
                                     "Email": '',
                                     "Contact": '',
                                     "DOB": '',
                                     "parents": ''
                                 }, {
-                                        "Parent Name": `${parent.firstName} ${parent.lastName}`,
-                                        "Parent Email": parent.email ? parent.email : '',
-                                        "Parent Contact": parent.contact,
-                                    }))
+                                    "Parent_Name": `${parent.firstName} ${parent.lastName}`,
+                                    "Parent_Email": parent.email ? parent.email : '',
+                                    "Parent_Contact": parent.contact,
+                                }))
                             }
 
                             if ((idx == this.selectedRecords.length - 1) && (memberIdx == members.length - 1) && (parentIdx == member.parents.length - 1)) {
@@ -230,9 +240,9 @@ export class JazzDialogComponent {
                         })
                     } else {
                         pdfData[idx]['members'].push(Object.assign({}, member, {
-                            "Parent Name": '',
-                            "Parent Email": '',
-                            "Parent Contact": '',
+                            "Parent_Name": '',
+                            "Parent_Email": '',
+                            "Parent_Contact": '',
                         }))
                         if ((idx == this.selectedRecords.length - 1) && (memberIdx == members.length - 1)) {
                             resolve(pdfData);
@@ -250,16 +260,21 @@ export class JazzDialogComponent {
         // console.log(this.selectedOption, this.selectedTabIndx, this.selectedRecords);
         if (this.selectedTabIndx == 0 && this.menu == 'team' && this.selectedOption == 1) {
             let columns = [
-                { header: 'Member Name', dataKey: 'Member Name' },
-                { header: 'Member Type', dataKey: 'Member Type' },
+                { header: 'Member Name', dataKey: 'Member_Name' },
+                { header: 'Member Type', dataKey: 'Member_Type' },
                 { header: 'Email', dataKey: 'Email' },
                 { header: 'DOB', dataKey: 'DOB' },
                 { header: 'Age', dataKey: 'AGE' },
                 { header: 'Gender', dataKey: 'Gender' },
-                { header: 'Contact No', dataKey: 'Contact No' },
-                { header: 'Parent Name', dataKey: 'Parent Name' },
-                { header: 'Parent Email', dataKey: 'Parent Email' },
-                { header: 'Parent Contact No', dataKey: 'Parent Contact' },
+                { header: 'Contact No', dataKey: 'Contact_No' },
+                { header: 'Parent Name', dataKey: 'Parent_Name' },
+                { header: 'Parent Email', dataKey: 'Parent_Email' },
+                { header: 'Parent Contact_No', dataKey: 'Parent_Contact' },
+                { header: 'AASCF Waiver', dataKey: 'AASCF_Waiver' },
+                { header: 'AASCF Membership', dataKey: 'AASCF_Membership' },
+                { header: 'Invoiced', dataKey: 'Invoiced' },
+                { header: 'Payment', dataKey: 'Payment' }
+
             ];
 
             let pdfData = await this.formatPdfData();
@@ -287,75 +302,123 @@ export class JazzDialogComponent {
         }
         else if (this.selectedTabIndx == 0 && this.menu == 'athlet' && this.selectedOption == 1) {
             let columns = [
-                { header: 'Name', dataKey: 'name' },
+                { header: 'First Name', dataKey: 'firstName' },
+                { header: 'Last Name', dataKey: 'lastName' },
                 { header: 'Contact', dataKey: 'contact' },
                 { header: 'Email', dataKey: 'email' },
                 { header: 'Date Of Birth', dataKey: 'dob' },
                 { header: 'Age', dataKey: 'age' },
                 { header: 'Gender', dataKey: 'gender' },
                 { header: 'Teams', dataKey: 'teamData' },
+                { header: 'Events', dataKey: 'events' },
                 { header: 'Location', dataKey: 'locationData' },
-                { header: 'Emergency Contact', dataKey: 'emergencyContact' },
-                { header: 'Parents Contact', dataKey: 'parentsContact' },
+                { header: 'Emergency Contact Name', dataKey: 'emergencyContactName' },
+                { header: 'Emergency Contact Email', dataKey: 'emergencyContactEmail' },
+                { header: 'Emergency Contact Number', dataKey: 'emergencyContactPhone' },
+                { header: 'Parent Contact Name', dataKey: 'parentsContactName' },
+                { header: 'Parent Contact Email', dataKey: 'parentsContactEmail' },
+                { header: 'Parent Contact Number', dataKey: 'parentsContactPhone' },
                 { header: 'Address', dataKey: 'address' },
                 { header: 'Suburb', dataKey: 'subUrbn' },
                 { header: 'Postal Code', dataKey: 'postalCode' },
+                { header: 'AASCF Waiver', dataKey: 'AASCF_Waiver' },
+                { header: 'AASCF Membership', dataKey: 'AASCF_Membership' },
+                { header: 'Invoiced', dataKey: 'invoice' },
+                { header: 'Payment', dataKey: 'payment' },
             ];
             let pdfData = [];
             this.selectedRecords.forEach((data, idx) => {
                 pdfData.push({
-                    name: data.firstName + ' ' + data.lastName,
+                    firstName: data.firstName,
+                    lastName: data.lastName,
                     contact: data.contact,
                     email: data.email,
                     dob: moment(data.dob).format("DD MMM YYYY"),
                     age: moment().diff(moment(data.dob), 'years', false),
                     gender: data.gender,
-                    emergencyContact: data.emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].phone + "\n" + data.emergencyContact[0].email : '',
-                    parentsContact: data.parentsContact && data.parentsContact.length > 0 ? data.parentsContact[0].phone + "\n" + data.parentsContact[0].email : '',
-                    teamData: _.isArray(data.prefTeamIds) ? data.prefTeamIds.map(team => team.name).join(",\n") : '',
-                    locationData: _.isArray(data.prefLocationId) ? data.prefLocationId.map(location => location.name).join(",\n") : '',
+                    // emergencyContact: data.emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].name + "\n" + data.emergencyContact[0].phone + "\n" + data.emergencyContact[0].email : '',
+                    // parentsContact: data.parentsContact && data.parentsContact.length > 0 ? data.parentsContact[0].name + "\n" + data.parentsContact[0].phone + "\n" + data.parentsContact[0].email : '',
+
+                    emergencyContactName: _.isArray(data.emergencyContactNames) ? data.emergencyContactNames.map(emergencyContactName => emergencyContactName).join(",\n") : '',
+                    emergencyContactEmail: _.isArray(data.emergencyContactEmails) ? data.emergencyContactEmails.map(emergencyContactEmails => emergencyContactEmails).join(",\n") : '',
+                    emergencyContactPhone: _.isArray(data.emergencyContactContacts) ? data.emergencyContactContacts.map(emergencyContactContacts => emergencyContactContacts).join(",\n") : '',
+
+                    parentsContactName: _.isArray(data.parentsContactNames) ? data.parentsContactNames.map(parentsContactNames => parentsContactNames).join(",\n") : '',
+                    parentsContactEmail: _.isArray(data.parentsContactEmails) ? data.parentsContactEmails.map(parentsContactEmails => parentsContactEmails).join(",\n") : '',
+                    parentsContactPhone: _.isArray(data.parentsContactContacts) ? data.parentsContactContacts.map(parentsContactContacts => parentsContactContacts).join(",\n") : '',
+
+
+                    teamData: _.isArray(data.teams) ? data.teams.map(team => team).join(",\n") : '',
+                    events: _.isArray(data.events) ? data.events.map(event => event).join(",\n") : '',
+                    locationData: _.isArray(data.locations) ? data.locations.map(location => location).join(",\n") : '',
                     address: (data.addressLine1 ? data.addressLine1 : '') + ' ' + (data.addressLine2 ? data.addressLine2 : ''),
                     subUrbn: data.subUrbn ? data.subUrbn : '',
-                    postalCode: data.postalCode ? data.postalCode : ''
+                    postalCode: data.postalCode ? data.postalCode : '',
+                    AASCF_Waiver: (!_.isUndefined(data.filledAASCFParticipantWaiverForm) ? data.filledAASCFParticipantWaiverForm : false) ? "Yes" : "No",
+                    AASCF_Membership: (!_.isUndefined(data.filledAthleteMembershipForm) ? data.filledAthleteMembershipForm : false) ? "Yes" : "No",
+
+                    payment: (!_.isUndefined(data.payment) ? data.payment : false) ? "Yes" : "No",
+                    invoice: (!_.isUndefined(data.invoice) ? data.invoice : false) ? "Yes" : "No"
                 });
                 if (idx == this.selectedRecords.length - 1) {
-                    this.makePdf('Athletes Report', columns, pdfData, 1200, 600)
+                    this.makePdf('Athletes Report', columns, pdfData, 1700, 600)
                 }
             });
         }
         else if (this.selectedTabIndx == 0 && this.menu == 'staff' && this.selectedOption == 1) {
             let columns = [
-                { header: 'Name', dataKey: 'name' },
+                { header: 'First Name', dataKey: 'firstName' },
+                { header: 'Last Name', dataKey: 'lastName' },
                 { header: 'Contact', dataKey: 'contact' },
                 { header: 'Email', dataKey: 'email' },
                 { header: 'Date Of Birth', dataKey: 'dob' },
                 { header: 'Age', dataKey: 'age' },
                 { header: 'Gender', dataKey: 'gender' },
                 { header: 'Teams', dataKey: 'teamData' },
+                { header: 'Events', dataKey: 'events' },
                 { header: 'Location', dataKey: 'locationData' },
-                { header: 'Emergency Contact', dataKey: 'emergencyContact' },
+                // { header: 'Emergency Contact', dataKey: 'emergencyContact' },
+                { header: 'Emergency Contact Name', dataKey: 'emergencyContactName' },
+                { header: 'Emergency Contact Email', dataKey: 'emergencyContactEmail' },
+                { header: 'Emergency Contact Number', dataKey: 'emergencyContactPhone' },
                 { header: 'Address', dataKey: 'address' },
                 { header: 'Suburb', dataKey: 'subUrbn' },
                 { header: 'Postal Code', dataKey: 'postalCode' },
+                { header: 'AASCF Waiver', dataKey: 'AASCF_Waiver' },
+                { header: 'AASCF Membership', dataKey: 'AASCF_Membership' },
+                { header: 'Invoiced', dataKey: 'Invoiced' },
+                { header: 'Payment Set Up', dataKey: 'Payment_Set_Up' },
+
             ];
             let pdfData = [];
             this.selectedRecords.forEach((data, idx) => {
                 pdfData.push({
-                    name: data.firstName + ' ' + data.lastName,
+                    firstName: data.firstName,
+                    lastName: data.lastName,
                     contact: data.contact,
                     email: data.email,
                     dob: moment(data.dob).format("DD MMM YYYY"),
                     age: moment().diff(moment(data.dob), 'years', false),
                     gender: data.gender,
-                    emergencyContact: data.emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].phone + "\n" + data.emergencyContact[0].email : '',
-                    teamData: _.isArray(data.prefTeamIds) ? data.prefTeamIds.map(team => team.name).join(",\n") : '',
-                    locationData: _.isArray(data.prefLocationId) ? data.prefLocationId.map(location => location.name).join(",\n") : '',
+                    // emergencyContact: data.emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].phone + "\n" + data.emergencyContact[0].email : '',
+                    emergencyContactName: _.isArray(data.emergencyContactNames) ? data.emergencyContactNames.map(emergencyContactName => emergencyContactName).join(",\n") : '',
+                    emergencyContactEmail: _.isArray(data.emergencyContactEmails) ? data.emergencyContactEmails.map(emergencyContactEmails => emergencyContactEmails).join(",\n") : '',
+                    emergencyContactPhone: _.isArray(data.emergencyContactContacts) ? data.emergencyContactContacts.map(emergencyContactContacts => emergencyContactContacts).join(",\n") : '',
+
+                    teamData: _.isArray(data.teams) ? data.teams.map(team => team).join(",\n") : '',
+                    events: _.isArray(data.events) ? data.events.map(event => event).join(",\n") : '',
+                    locationData: _.isArray(data.locations) ? data.locations.map(location => location).join(",\n") : '',
                     address: (data.addressLine1 ? data.addressLine1 : '') + ' ' + (data.addressLine2 ? data.addressLine2 : ''),
                     subUrbn: data.subUrbn ? data.subUrbn : '',
-                    postalCode: data.postalCode ? data.postalCode : ''
+                    postalCode: data.postalCode ? data.postalCode : '',
+
+                    AASCF_Waiver: (!_.isUndefined(data.filledAASCFParticipantWaiverForm) ? data.filledAASCFParticipantWaiverForm : false) ? "Yes" : "No",
+                    AASCF_Membership: (!_.isUndefined(data.filledAthleteMembershipForm) ? data.filledAthleteMembershipForm : false) ? "Yes" : "No",
+                    Invoiced: (!_.isUndefined(data.invoice) ? data.invoice : false) ? "Yes" : "No",
+                    Payment_Set_Up: (!_.isUndefined(data.payment) ? data.payment : false) ? "Yes" : "No"
                 });
                 if (idx == this.selectedRecords.length - 1) {
-                    this.makePdf('Coaches Report', columns, pdfData, 1200, 600)
+                    this.makePdf('Coaches Report', columns, pdfData, 1700, 600)
                 }
             });
         }
@@ -399,6 +462,77 @@ export class JazzDialogComponent {
                 }
             });
         }
+        else if (this.selectedTabIndx == 0 && this.menu == 'injuryReport' && this.selectedOption == 1) {
+
+            const req = new XMLHttpRequest();
+            req.open('GET', 'assets/data/injuryReport/newinjuryReport.json');
+
+            req.onload = () => {
+
+                let columns = [
+                    { header: 'Name', dataKey: 'name' },
+                    { header: 'Date Of Birth', dataKey: 'dob' },
+                    { header: 'Age', dataKey: 'age' },
+                    { header: 'Gender', dataKey: 'gender' },
+                    { header: 'Description', dataKey: 'desc' },
+                    { header: 'Treatment', dataKey: 'treatment' }//,
+                    //{ header: 'Teams', dataKey: 'teamData' }
+                ];
+
+                let reportList = JSON.parse(req.response).reportList
+                reportList.forEach(reportElement => {
+                    columns.push({ header: reportElement.name, dataKey: reportElement.id })
+                });
+
+                let pdfData = [];
+                this.selectedRecords.forEach((data, idx) => {
+                    let athleteData = data.athlete[0]
+                    let rowData = {
+                        name: athleteData.firstName + ' ' + athleteData.lastName,
+                        dob: moment(athleteData.dob).format("DD MMM YYYY"),
+                        age: moment().diff(moment(athleteData.dob), 'years', false),
+                        gender: athleteData.gender,
+                        desc: data.desc,
+                        treatment: data.treatment
+                        //teamData: _.isArray(athleteData.prefTeamIds) ? athleteData.prefTeamIds.map(team => team.name).join(",\n") : '',
+                    }
+                    let details = data.details
+                    reportList.forEach(reportElement => {
+                        let injuryDetail = details
+                            .filter((detail) => {
+                                return detail.question == reportElement.name
+                            })
+                            .map((detail) => {
+                                let options = detail.options.join(', ')
+                                if (detail.other && detail.other != '') {
+                                    options = options + ', ' + detail.other
+                                }
+                                return options
+                            })
+                        if (injuryDetail.length > 0) {
+                            rowData[reportElement.id] = injuryDetail[0]
+                        }
+                        else {
+                            rowData[reportElement.id] = ''
+                        }
+                    });
+
+                    pdfData.push(rowData);
+                    if (idx == this.selectedRecords.length - 1) {
+                        this.makePdf('Injuries Report', columns, pdfData, 1200, 600)
+                    }
+                });
+            };
+            req.send();
+
+
+        }
+
+
+
+
+
+
         if (this.selectedTabIndx == 0 && this.menu == 'team' && (this.selectedOption == 2 || 3)) {
 
             let formattedData = await this.formatPdfData();
@@ -439,19 +573,36 @@ export class JazzDialogComponent {
             let excelData = [];
             this.selectedRecords.forEach((data, idx) => {
                 excelData.push({
-                    "Name": data.firstName + ' ' + data.lastName,
+                    "First_Name": data.firstName,
+                    "Last_Name": data.lastName,
                     "Contact": data.contact,
                     "Email": data.email,
-                    "Date Of Birth": moment(data.dob).format("DD MMM YYYY"),
+                    "Date_Of_Birth": moment(data.dob).format("DD MMM YYYY"),
                     "Age": moment().diff(moment(data.dob), 'years', false),
                     "Gender": data.gender,
-                    "Emergency Contact": data.emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].phone + "\n" + data.emergencyContact[0].email : '',
-                    "Parents Contact": data.parentsContact && data.parentsContact.length > 0 ? data.parentsContact[0].phone + "\n" + data.parentsContact[0].email : '',
-                    "Teams": _.isArray(data.prefTeamIds) ? data.prefTeamIds.map(team => team.name).join(",\n") : '',
-                    "Location": _.isArray(data.prefLocationId) ? data.prefLocationId.map(location => location.name).join(",\n") : '',
+                    "Emergency_Contact_Name": _.isArray(data.emergencyContactNames) ? data.emergencyContactNames.map(emergencyContactName => emergencyContactName).join(",\n") : '',
+                    "Emergency_Contact_Email": _.isArray(data.emergencyContactEmails) ? data.emergencyContactEmails.map(emergencyContactEmails => emergencyContactEmails).join(",\n") : '',
+                    "Emergency_Contact_Number": _.isArray(data.emergencyContactContacts) ? data.emergencyContactContacts.map(emergencyContactContacts => emergencyContactContacts).join(",\n") : '',
+
+                    "Parent_Contact_Name": _.isArray(data.parentsContactNames) ? data.parentsContactNames.map(parentsContactNames => parentsContactNames).join(",\n") : '',
+                    "Parent_Contact_Email": _.isArray(data.parentsContactEmails) ? data.parentsContactEmails.map(parentsContactEmails => parentsContactEmails).join(",\n") : '',
+                    "Parent_Contact_Number": _.isArray(data.parentsContactContacts) ? data.parentsContactContacts.map(parentsContactContacts => parentsContactContacts).join(",\n") : '',
+
+
+                    // "Emergency_Contact": data.emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].name + "\n" + data.emergencyContact[0].phone + "\n" + data.emergencyContact[0].email : '',
+                    // "Parents_Contact": data.parentsContact && data.parentsContact.length > 0 ? data.parentsContact[0].name + "\n" + data.parentsContact[0].phone + "\n" + data.parentsContact[0].email : '',
+
+                    "Teams": _.isArray(data.teams) ? data.teams.map(team => team).join(",\n") : '',
+                    "Events": _.isArray(data.events) ? data.events.map(event => event).join(",\n") : '',
+                    "Location": _.isArray(data.locations) ? data.locations.map(location => location).join(",\n") : '',
                     "Address": (data.addressLine1 ? data.addressLine1 : '') + ' ' + (data.addressLine2 ? data.addressLine2 : ''),
                     "Suburb": data.subUrbn ? data.subUrbn : '',
-                    "Postal Code": data.postalCode ? data.postalCode : ''
+                    "Postal_Code": data.postalCode ? data.postalCode : '',
+                    "AASCF_Waiver": (!_.isUndefined(data.filledAASCFParticipantWaiverForm) ? data.filledAASCFParticipantWaiverForm : false) ? "Yes" : "No",
+                    "AASCF_Membership": (!_.isUndefined(data.filledAthleteMembershipForm) ? data.filledAthleteMembershipForm : false) ? "Yes" : "No",
+                    "Invoiced": (!_.isUndefined(data.invoice) ? data.invoice : false) ? "Yes" : "No",
+                    "Payment_Set_Up": (!_.isUndefined(data.payment) ? data.payment : false) ? "Yes" : "No"
+
                 });
                 if (idx == this.selectedRecords.length - 1 && this.selectedOption == 2) {
                     this.JSONToCSVConvertor(excelData, 'Athletes Report', true, 'xls')
@@ -464,18 +615,29 @@ export class JazzDialogComponent {
             let excelData = [];
             this.selectedRecords.forEach((data, idx) => {
                 excelData.push({
-                    "Name": data.firstName + ' ' + data.lastName,
+                    "First_Name": data.firstName,
+                    "Last_Name": data.lastName,
                     "Contact": data.contact,
                     "Email": data.email,
-                    "Date Of Birth": moment(data.dob).format("DD MMM YYYY"),
+                    "Date_Of_Birth": moment(data.dob).format("DD MMM YYYY"),
                     "Age": moment().diff(moment(data.dob), 'years', false),
                     "Gender": data.gender,
-                    "Emergency Contact": data.emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].phone + "\n" + data.emergencyContact[0].email : '',
-                    "Teams": _.isArray(data.prefTeamIds) ? data.prefTeamIds.map(team => team.name).join(",\n") : '',
-                    "Location": _.isArray(data.prefLocationId) ? data.prefLocationId.map(location => location.name).join(",\n") : '',
+                    // "Emergency_Contact": data.emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].name + "\n" + data.emergencyContact[0].phone + "\n" + data.emergencyContact[0].email : '',
+                    "Emergency_Contact_Name": _.isArray(data.emergencyContactNames) ? data.emergencyContactNames.map(emergencyContactName => emergencyContactName).join(",\n") : '',
+                    "Emergency_Contact_Email": _.isArray(data.emergencyContactEmails) ? data.emergencyContactEmails.map(emergencyContactEmails => emergencyContactEmails).join(",\n") : '',
+                    "Emergency_Contact_Number": _.isArray(data.emergencyContactContacts) ? data.emergencyContactContacts.map(emergencyContactContacts => emergencyContactContacts).join(",\n") : '',
+
+                    "Teams": _.isArray(data.teams) ? data.teams.map(team => team).join(",\n") : '',
+                    "events": _.isArray(data.events) ? data.events.map(event => event).join(",\n") : '',
+                    "Location": _.isArray(data.locations) ? data.locations.map(location => location).join(",\n") : '',
                     "Address": (data.addressLine1 ? data.addressLine1 : '') + ' ' + (data.addressLine2 ? data.addressLine2 : ''),
                     "Suburb": data.subUrbn ? data.subUrbn : '',
-                    "Postal Code": data.postalCode ? data.postalCode : ''
+                    "Postal_Code": data.postalCode ? data.postalCode : '',
+                    "AASCF_Waiver": (!_.isUndefined(data.filledAASCFParticipantWaiverForm) ? data.filledAASCFParticipantWaiverForm : false) ? "Yes" : "No",
+                    "AASCF_Membership": (!_.isUndefined(data.filledAthleteMembershipForm) ? data.filledAthleteMembershipForm : false) ? "Yes" : "No",
+                    "Invoiced": (!_.isUndefined(data.invoice) ? data.invoice : false) ? "Yes" : "No",
+                    "Payment_Set_Up": (!_.isUndefined(data.payment) ? data.payment : false) ? "Yes" : "No"
+
                 });
                 if (idx == this.selectedRecords.length - 1 && this.selectedOption == 2) {
                     this.JSONToCSVConvertor(excelData, 'Coaches Report', true, 'xls')
@@ -517,10 +679,67 @@ export class JazzDialogComponent {
                 }
             });
         }
-        this.snackBar.open('File will download soon', '', {
-            duration: 3000
-        });
+        else if (this.selectedTabIndx == 0 && this.menu == 'injuryReport' && (this.selectedOption == 2 || 3)) {
+
+            const req = new XMLHttpRequest();
+            req.open('GET', 'assets/data/injuryReport/newinjuryReport.json');
+
+            req.onload = () => {
+
+                let reportList = JSON.parse(req.response).reportList
+
+                let excelData = [];
+                this.selectedRecords.forEach((data, idx) => {
+                    let athleteData = data.athlete[0]
+                    let rowData = {
+                        "Name": athleteData.firstName + ' ' + athleteData.lastName,
+                        "Date of Birth": moment(athleteData.dob).format("DD MMM YYYY"),
+                        "Age": moment().diff(moment(athleteData.dob), 'years', false),
+                        "Gender": athleteData.gender,
+                        "Description": data.desc,
+                        "Treatment": data.treatment
+                    }
+
+                    let details = data.details
+                    reportList.forEach(reportElement => {
+                        let injuryDetail = details
+                            .filter((detail) => {
+                                return detail.question == reportElement.name
+                            })
+                            .map((detail) => {
+                                let options = detail.options.join(', ')
+                                if (detail.other && detail.other != '') {
+                                    options = options + ', ' + detail.other
+                                }
+                                return options
+                            })
+                        if (injuryDetail.length > 0) {
+                            rowData[reportElement.name] = injuryDetail[0]
+                        }
+                        else {
+                            rowData[reportElement.name] = ''
+                        }
+                    });
+
+                    excelData.push(rowData)
+                    if (idx == this.selectedRecords.length - 1 && this.selectedOption == 2) {
+                        this.JSONToCSVConvertor(excelData, 'Injuries Report', true, 'xls')
+                    }
+                    if (idx == this.selectedRecords.length - 1 && this.selectedOption == 3) {
+                        this.JSONToCSVConvertor(excelData, 'Injuries Report', true, 'csv')
+                    }
+                });
+            }
+            req.send();
+        }
+
+        // Your file will begin downloading shortly.
+        // this.snackBar.open('File is being downloaded.', '', {
+        //     duration: 3000,
+        //     extraClasses: ['blue-snackbar']
+        // });
         this.dialogRef.close();
+        this.ErrorshowService.showRespMesg({ statusCode: 200, statusMessage: "Your file will begin downloading shortly. " })
     }
 
 
@@ -550,7 +769,7 @@ export class JazzDialogComponent {
         }
         else {
             if (this.menu == 'allergy') {
-                console.log("Allergy PDF")
+                //console.log("Allergy PDF")
                 doc.autoTable({
                     body: data,
                     columns: columns,
@@ -565,7 +784,8 @@ export class JazzDialogComponent {
                     }
                 })
             }
-            else {
+            else if (this.menu == 'injuryReport') {
+                //console.log("Injury Report PDF")
                 doc.autoTable({
                     body: data,
                     columns: columns,
@@ -573,6 +793,53 @@ export class JazzDialogComponent {
                     headStyles: {
                         fillColor: [153, 153, 255],
                         fontSize: 9
+                    },
+                    columnStyles: {
+                        name: { cellWidth: 25 },
+                        dob: { cellWidth: 20 },
+                        age: { cellWidth: 10 },
+                        gender: { cellWidth: 18 },
+                        desc: { cellWidth: 35 },
+                        treatment: { cellWidth: 35 }
+
+                    },
+                    styles: {
+                        cellWidth: 25,
+                    },
+                })
+            }
+            // else if (this.menu == 'athlet') {
+            //     //console.log("Injury Report PDF")
+            //     doc.autoTable({
+            //         body: data,
+            //         columns: columns,
+            //         theme: 'grid',
+            //         headStyles: {
+            //             fillColor: [153, 153, 255],
+            //             fontSize: 9
+            //         },
+            //         columnStyles: {
+            //             name: { cellWidth: 25 },
+            //             dob: { cellWidth: 20 },
+            //             age: { cellWidth: 10 },
+            //             gender: { cellWidth: 18 },
+            //             desc: { cellWidth: 35 },
+            //             treatment: { cellWidth: 35 }
+
+            //         },
+            //         styles: {
+            //             cellWidth: 25,
+            //         },
+            //     })
+            // }
+            else {
+                doc.autoTable({
+                    body: data,
+                    columns: columns,
+                    theme: 'grid',
+                    headStyles: {
+                        fillColor: [153, 153, 255],
+                        fontSize: 13
                     },
                 })
             }
@@ -602,7 +869,7 @@ export class JazzDialogComponent {
             keys.forEach((key, idx) => {
                 if (data[i].hasOwnProperty(key) && !Array.isArray(data[i][key])) {
 
-                    if (key == "Team Name") {
+                    if (key == "Team_Name") {
                         doc.setFont('AvenirLTStd-Light', 'bold');
                         doc.setFontSize(25)
                         doc.text(`${data[i][key]}`, 15, (idx * 10) + 20);

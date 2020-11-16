@@ -515,5 +515,16 @@ a {
   height : 240px;
 }
 
+.more {
+    width: 10px;
+    -webkit-transform: rotate(90deg);
+    -moz-transform: rotate(90deg);
+    -ms-transform: rotate(90deg);
+    -o-transform: rotate(90deg);
+    transform: rotate(90deg);
+}
 
 
+.searchInput{
+  padding: 7px 33px 7px 5px !important;
+}

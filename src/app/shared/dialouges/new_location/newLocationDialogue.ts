@@ -42,18 +42,18 @@ export class NewlocationModel {
         this.dialogRef = this.dialog.open(NewlocationComponent, this.config);
         this.dialogRef.componentInstance.deafultLocation = this.selectedLocation;
         this.dialogRef.componentInstance.locationListArr = this.locationList ? this.locationList : false;
-        console.log('this.selectedLocation', this.selectedLocation);
+        //console.log('this.selectedLocation', this.selectedLocation);
 
         this.dialogRef.afterClosed().subscribe(result => {
-            console.log('result', result);
+            //console.log('result', result);
             this.lastCloseResult = result;
             this.dialogRef = null;
         });
         this.dialogRef.componentInstance.emitParent.subscribe(res => {
-            console.log('res', res);
+            //console.log('res', res);
             this.emitfun.emit(res);
         });
-        console.log('triggerd model...')
+        //console.log('triggerd model...')
     }
 }
 
@@ -70,7 +70,7 @@ export class NewlocationComponent {
     @Output() emitParent = new EventEmitter()
     silderOpt: any;
     get finalLocation() {
-        console.log('this.deafultLocatio', this.deafultLocation)
+        //console.log('this.deafultLocatio', this.deafultLocation)
         return this.deafultLocation;
     }
     set finalLocation(val) {
@@ -82,7 +82,7 @@ export class NewlocationComponent {
 
     ngOnInit() {
         var dfltIds = this.locationListArr ? _.pluck(this.finalLocation, 'id') : _.pluck(this.deafultLocation, '_id');
-        console.log('dfltIds', dfltIds);
+        //console.log('dfltIds', dfltIds);
         if (!this.locationListArr) {
             this.SettingService.getLocationList().subscribe(
                 data => {
@@ -120,7 +120,7 @@ export class NewlocationComponent {
             }
 
         });
-        console.log('finalLocation', this.finalLocation);
+        //console.log('finalLocation', this.finalLocation);
         this.emitParent.emit(reslt);
         this.dialogRef.close();
     }

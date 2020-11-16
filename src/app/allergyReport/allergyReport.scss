@@ -42,6 +42,7 @@ input , textarea , select , material-datepicker {
   width: 75px;
   border-radius: 10px;
   border: solid 2px #9999ff;
+  object-fit: cover;
 }
 
 .addIcon {
@@ -63,4 +64,16 @@ input , textarea , select , material-datepicker {
 }
 .bg-btn-ffffff{
   background-color: #ffffff;
+}
+.deleteIcon {
+    z-index: 2;
+    background: #9999ff;
+    border-radius: 50%;
+    height: 15px;
+    width: 15px;
+    line-height: 15px;
+    font-size: 8px;
+    text-align: center;
+    top: -5px;
+    right: -5px;
 }

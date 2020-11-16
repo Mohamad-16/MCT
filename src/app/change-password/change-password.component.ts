@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewContainerRef } from '@angular/core';
-import { Router,ActivatedRoute } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { FormBuilder, FormGroup, Validators, FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MapService } from '../services/errMapServices/errMapService';
 import { loginService } from '../services/login.service';
@@ -7,6 +7,7 @@ import { MESSAGES } from "../services/messages/messages.services";
 import { REGEX } from "../services/regx.service";
 import { ToastsManager } from 'ng2-toastr';
 import { ErrorshowService } from '../services/error_show.service';
+import { MessagingService } from 'app/services/message.service';
 
 @Component({
   selector: 'app-change-password',
@@ -18,8 +19,8 @@ export class ChangePasswordComponent implements OnInit {
   public form: FormGroup;
   errorMap: any;
   showLoader = false;
-  typePassword='';
-  constructor(public ErrorshowService: ErrorshowService, public toastr: ToastsManager, vcr: ViewContainerRef, private fb: FormBuilder, private router: Router,private route: ActivatedRoute, public loginService: loginService) {
+  typePassword = '';
+  constructor(private messagingService : MessagingService, public ErrorshowService: ErrorshowService, public toastr: ToastsManager, vcr: ViewContainerRef, private fb: FormBuilder, private router: Router, private route: ActivatedRoute, public loginService: loginService) {
     this.errorMap = new MapService();
     this.toastr.setRootViewContainerRef(vcr);
     this.route.params.subscribe(params => { this.typePassword = params['type']; });
@@ -40,11 +41,11 @@ export class ChangePasswordComponent implements OnInit {
   //log amplitude event 
   logAmplitudeEvent(eventName): void {
     let amplitudeData = {
-        eventName: eventName,
-            eventProperties: {}
+      eventName: eventName,
+      eventProperties: {}
     }
     this.ErrorshowService.logAmplitudeEvent(amplitudeData);
-};
+  };
   changePwordFn() {
     if (this.validateLogout(0)) {
       let obj = {
@@ -53,15 +54,16 @@ export class ChangePasswordComponent implements OnInit {
       this.loginService.changePasswod(obj).subscribe(
         data => {
           if (data.statusCode == '200') {
-            if(this.typePassword && this.typePassword == 'changePassword') {
+            if (this.typePassword && this.typePassword == 'changePassword') {
               this.ErrorshowService.showRespMesg(data);
               this.router.navigate(['/home']);
             } else {
               localStorage.clear();
+              this.messagingService.getPermission()
               this.ErrorshowService.showRespMesg(data);
               this.router.navigate(['/login']);
             }
-           
+
           }
         },
         err => {
@@ -102,6 +104,7 @@ export class ChangePasswordComponent implements OnInit {
         var regexp = new RegExp(REGEX.password);
         if (!regexp.test(this.changePassword.confirmPword)) {
           this.errorMap.put("rpwd", MESSAGES.msg["InvalidPwd"]);
+          this.ErrorshowService.showRespMesg({ statusCode: 400, statusMessage: "Please enter a password with at least 6 characters, 1 number, 1 uppercase, 1 lowercase and 1 special character" })
         } else {
           this.errorMap.remove("rpwd");
         }

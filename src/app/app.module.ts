@@ -18,6 +18,8 @@ import { AuthLayoutComponent } from './layouts/auth/auth-layout.component';
 import { SharedModule } from './shared/shared.module';
 import { TopNav } from './topNav/topNav';
 import { CalendarModule, CalendarDateFormatter } from 'angular-calendar';
+import { ProgressHttpModule } from "angular-progress-http";
+
 // services.
 import { AuthServiceCheck } from './services/authService';
 import { SharedDataService } from './services/sharedDataService';
@@ -39,13 +41,16 @@ import { StaffService } from './services/staffService';
 import { ChatService } from './services/chat.service';
 import { DatepickerModule } from 'ngx-date-picker';
 import { NgxMyDatePickerModule } from 'ngx-mydatepicker';
+import { InfiniteScrollModule } from 'angular2-infinite-scroll';
 
 // import {MessagingService} from './services/me'
 
-import { from } from 'rxjs/observable/from';
+import { from } from 'rxjs/observable/from'
 // import { AngularFireModule } from '@angular/fire';
 // import { AngularFireMessagingModule } from '@angular/fire/messaging';
 import { environment } from '../environments/environment';
+
+
 // import { PushNotificationComponent } from 'ng2-notifications/ng2-notifications';
 // import {PushNotificationComponent} from './components/notification.component'
 
@@ -65,6 +70,7 @@ export class CustomOption extends ToastOptions {
     AdminLayoutComponent,
     AuthLayoutComponent,
     TopNav,
+
     // PushNotificationComponent
   ],
   imports: [
@@ -90,7 +96,9 @@ export class CustomOption extends ToastOptions {
     CalendarModule.forRoot(),
     ToastModule.forRoot(),
     NgxMyDatePickerModule.forRoot(),
-    DatepickerModule
+    DatepickerModule,
+    ProgressHttpModule,
+    InfiniteScrollModule
     // AngularFireModule.initializeApp(environment.firebase),
     // AngularFireMessagingModule
   ],

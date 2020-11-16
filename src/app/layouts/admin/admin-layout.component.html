@@ -13,9 +13,10 @@
         <div class="branding">
           MY CHEER TRIBE
         </div>
-        <div>
+        <div *ngIf="showLocationFilter">
           <select [(ngModel)]="locationName" class="form-control-duplicate width160px"
-            (change)="changeLocation($event.target.value)">
+            (change)="changeLocation($event.target.value)" mdTooltip="Filter your admin area"
+            [mdTooltipPosition]="'below'">
             <option [selected]="locationId == 'All Club'">All Club</option>
             <option *ngFor="let location of locations" [value]="location.id">{{location.name}}</option>
           </select>
@@ -25,16 +26,15 @@
         {{clubName}}
       </div>
       <div class="col-sm-4" style="text-align: right">
-        <button (click)="openNotifi(endTab)" md-icon-button class="ml-xs overflow-visible">
-          <md-icon>notifications</md-icon>
+        <button (click)="openNotifi(endTab)" md-icon-button class="ml-xs overflow-visible icons">
+          <md-icon class="icon">notifications</md-icon>
         </button>
-        <button md-icon-button (click)="openChat(endTab)" class="ml-xs overflow-visible">
-          <i class="fa fa-weixin font-24" aria-hidden="true"></i>
+        <button md-icon-button (click)="openChat(endTab)" class="ml-xs overflow-visible icons">
+          <md-icon style="line-height: 27px;" class="icon">chat</md-icon>
         </button>
         <button [md-menu-trigger-for]="user" md-icon-button class="ml-xs">
           <span class="headerProfileImg">
-            <img [src]="getImageUrl(profileImage)"
-              onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'">
+            <img [src]="getImageUrl(profileImage)" onError="this.src='../../../assets/images/avatar.png'">
           </span>
         </button>
         <md-menu #user="mdMenu" x-position="before">
@@ -46,14 +46,14 @@
             <md-icon>settings</md-icon>
             Change Password
           </button>
-          <button md-menu-item>
+          <!-- <button md-menu-item>
             <md-icon>notifications_off</md-icon>
             Disable notifications
-          </button>
-          <button md-menu-item (click)="navigateComponent('create')">
+          </button> -->
+          <!-- <button md-menu-item (click)="navigateComponent('create')">
             <md-icon>account_box</md-icon>
             Create Tenant
-          </button>
+          </button> -->
           <button md-menu-item (click)="signOut()">
             <md-icon>exit_to_app</md-icon>
             Sign Out
@@ -68,7 +68,7 @@
       [mode]="'over'">
       <md-nav-list appAccordion class="navigation">
         <md-list-item appAccordionLink *ngFor="let menuitem of tempMenuArr" group="{{menuitem.state}}"
-          [ngClass]="menuitem.state+'_state'" mdTooltip="{{menuitem.name | translate}}" [mdTooltipPosition]="'right'">
+          [ngClass]="menuitem.state+'_state'" mdTooltip="{{menuitem.info | translate}}" [mdTooltipPosition]="'right'">
           <!--[ngClass]="menuitem.activeClass? open:'inActive'"-->
           <a appAccordionToggle class="relative" md-ripple [routerLink]="['/', menuitem.state]"
             *ngIf="menuitem.type === 'link'">
@@ -125,23 +125,28 @@
     <!--</md-sidenav>-->
 
     <md-sidenav #endTab align="end" class="chat-panel right-side-nav-br-radius" mode="over" opened="false">
-      <div *ngIf="tabMode == 'notifi'" class="tab-container-chat-noti">
+      <div *ngIf="tabMode == 'notifi'" class="tab-container-chat-noti scroll  pos-rel" infinite-scroll
+        [infiniteScrollDistance]="3" [infiniteScrollThrottle]="200" (scrolled)="onScroll()" [scrollWindow]="false">
         <md-tab-group [selectedIndex]="1" md-stretch-tabs>
           <md-tab>
             <ng-template md-tab-label>Notifications</ng-template>
           </md-tab>
         </md-tab-group>
-        <div class="scroll pos-rel">
+        <div class="">
+
           <div *ngFor="let notification of notificationList; let i = index" class="notification-de"
             (click)="navigateTo(notification)">
             <div style="padding: 5px;">{{notification.notification}}</div>
             <div class="date-notifi">{{notification.createdDate}}</div>
           </div>
-          <div>
+          <div *ngIf="!notificationLoader">
+            <div class="notificLoader"></div>
+          </div>
+          <!-- <div>
             <div *ngIf="notificationList.length == 0" class="centerText font-18">
               No Notifications
             </div>
-          </div>
+          </div> -->
         </div>
       </div>
       <div *ngIf="tabMode=='chat'" class="tab-container-chat-noti">
@@ -150,9 +155,18 @@
             <ng-template md-tab-label>Chat</ng-template>
           </md-tab>
         </md-tab-group>
+        <label style="padding: 17px 10px 11px;">Season</label>
+        <select [(ngModel)]="seasonName" class="form-control-duplicate-season width220px form-control-duplicate-season"
+          (change)="changeSeason($event.target.value)" mdTooltip="Filter your season" [mdTooltipPosition]="'below'">
+          <option [selected]="seasonId == 'All Season'">All Season</option>
+          <option *ngFor="let season of seasonData" [selected]="seasonId == season._id" [value]="season._id">
+            {{season.startDate| date: 'dd MMM y'}} - {{ season.endDate| date: 'dd MMM y'}}</option>
+        </select>
         <div class="scroll pos-rel">
           <!--coming soon...-->
           <div class="chat-list-width" *ngFor="let chat of chatList; let i = index" (click)="chatPerson(chat)">
+
+
             <div class="text-profile">{{chat.Fletter | uppercase}}</div>
             <span class="pad10">{{chat.name}}</span>
           </div>
@@ -184,7 +198,7 @@
     </div>
     <div class="modal-body" style="text-align:center">
       <img [src]="getImageUrl(profileImage)" style="width:120px;border-radius: 50%;"
-        onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'">
+        onError="this.src='../../../src/assets/images/avatar.png'">
       <br>
       <!-- <fileUpload1 (emitfun)="upload_Profile($event ,res)" [filetypes]="coverImgTypes" [fileSizes]="fileSizes">
             <p class=" brdr-rds-15 dis-inline-blk pad10">

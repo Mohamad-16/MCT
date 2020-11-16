@@ -7,10 +7,10 @@
     </div>
     <div class="row mlr0">
         <div class="row mlr15 mt15">
-            <confirmBack (emitFun)="eventCancel($event)" [valueShowData]="'0'" [arrIndex]="-1" *ngIf="publish">
-                <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3">Back</button></confirmBack>
-            <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3" (click)="eventCancel($event)"
-                *ngIf="!publish">Back</button>
+            <!-- <confirmBack (emitFun)="eventCancel($event)" [valueShowData]="'0'" [arrIndex]="-1" *ngIf="publish">
+                <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3">Back</button></confirmBack> -->
+            <button class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3"
+                (click)="eventCancel($event)">Back</button>
             <button *ngIf="param && eventData.publishFlag && !selectedTypeIsSocial"
                 class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3 pull-right"
                 (click)="gotoAttendanceView()">View Attendance</button>
@@ -26,7 +26,7 @@
                         <li class="plr15" *ngIf="!isCancelled">
 
                             <span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9"
-                                (click)="openEventCancelModel()">Cancel
+                                *ngIf="param && !checkPastDate()" (click)="openEventCancelModel()">Cancel
                                 Event</span>
 
                         </li>
@@ -53,7 +53,8 @@
                             <div class="width100 vAlign-middle dis-table-cell height250px" *ngIf="!coverImg">
                                 <fileUpload1 (emitfun)="upload_coverImg($event ,res)" [filetypes]="coverImgTypes"
                                     [fileSizes]="fileSizes">
-                                    <p class="primaryBg brdr-rds-15 dis-inline-blk pad10">
+                                    <p class="primaryBg brdr-rds-15 dis-inline-blk pad10"
+                                        mdTooltip="Whole image appears in App" [mdTooltipPosition]="'above'">
                                         <img src="../../assets/cheerTribeImages/plusIcon.png">
                                     </p>
                                     <p *ngIf="!coverImg">
@@ -81,13 +82,15 @@
                     <div class="row">
                         <div class="col-md-12 ptb15">
                             <span class="bar-before000">Basic Info </span>
-                            <md-checkbox *ngIf="selectedTypeIsClass" [(ngModel)]="eventData.isCasual" class="fr mlr10"
-                                (change)="checkAddToCasualClass()">
+                            <md-checkbox mdTooltip="Available in Sign Up & Casual Class Area"
+                                [mdTooltipPosition]="'below'" *ngIf="selectedTypeIsClass"
+                                [(ngModel)]="eventData.isCasual" class="fr mlr10" (change)="checkAddToCasualClass()">
                                 Add to
                                 Casual Classes
                             </md-checkbox>
-                            <md-checkbox *ngIf="selectedTypeIsClass" [(ngModel)]="eventData.isACasualOnly"
-                                class="fr mlr10" (change)="checkOnlyCasualClass()">
+                            <md-checkbox mdTooltip="In App, Casual Class Area" [mdTooltipPosition]="'below'"
+                                *ngIf="selectedTypeIsClass" [(ngModel)]="eventData.isACasualOnly" class="fr mlr10"
+                                (change)="checkOnlyCasualClass()">
                                 Available
                                 only as Casual Class
                             </md-checkbox>
@@ -96,20 +99,25 @@
                             </md-checkbox>
                         </div>
                         <div class="col-md-12">
+
                             <div class="form-group">
                                 <label>Title</label>
-                                <input #EventTitle type="text" class="form-control" placeholder="Untitled Event"
-                                    maxlength="40" [(ngModel)]="eventData.title" (change)="onChangeValue()" />
+                                <span mdTooltip="Suggestion: Include the Day, Time, Ability Level & Class Name"
+                                    [mdTooltipPosition]="'above'">
+                                    <input #EventTitle type="text" class="form-control" placeholder="Untitled Event"
+                                        maxlength="40" [(ngModel)]="eventData.title"
+                                        (change)="onChangeValue()" /></span>
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('titleError')!=null">{{errorMap.get('titleError')}}</span>
                             </div>
+
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label class="cus-label">Type</label>
                                 <select #EventType class="form-control" [(ngModel)]="eventData.type"
                                     (change)="onChangeValue();onTypeValue($event.target.value,'type')"
-                                    [disabled]="param">
+                                    [disabled]="param || teamTypeAvailable">
                                     <option *ngFor="let subObj of subTypes, let i = index" [value]="subObj.id">
                                         {{subObj.name}}</option>
                                 </select>
@@ -120,7 +128,11 @@
                         <div class="col-md-4" *ngIf="subTypesValue?.length>0">
                             <div class="form-group">
                                 <label class="cus-label">Sub Type</label>
-                                <select class="form-control" [(ngModel)]="eventData.subType" [disabled]="param">
+                                <select (change)="onSubTypeSelect($event.target.value)" class="form-control"
+                                    [(ngModel)]="eventData.subType" [disabled]="param">
+                                    <option [value]="''" *ngIf="selectedTypeIsTeam"
+                                        [selected]="!eventData.subType || eventData.subType == ''">
+                                        N/A</option>
                                     <option *ngFor="let subTypeObj of subTypesValue; let i = index;"
                                         [value]="subTypeObj.id">{{subTypeObj.name}}</option>
                                 </select>
@@ -129,10 +141,29 @@
                         <div class="col-md-4" *ngIf="!selectedCapacityis">
                             <div class="form-group">
                                 <label>Capacity</label>
-                                <input #EventCapacity type="number" [(ngModel)]="eventData.capacity"
-                                    class="form-control dark_input width50" (change)="onChangeValue()" />
+                                <input #EventCapacity type="number" min=0 (keypress)="numberOnly($event)"
+                                    [(ngModel)]="eventData.capacity" class="form-control dark_input width50"
+                                    (change)="onChangeValue()" />
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('capacityError')!=null">{{errorMap.get('capacityError')}}</span>
+                            </div>
+                        </div>
+                        <div class="col-md-4 ">
+                            <div class="form-group">
+                                <label>Season Dates</label>
+                                <select (change)="onSelectSeason($event.target.value)" class="form-control"
+                                    [(ngModel)]="eventData.season" #EventSeason
+                                    [disabled]="!(selectedSeasonId == 'All Season' && !param)">
+                                    <!-- <option [value]="''" [selected]="!eventData.season">N/A</option> -->
+                                    <option *ngFor="let season of seasonData; let i = index;" [value]="season._id"
+                                        [selected]="eventData.season === season._id">
+                                        {{season.startDate| date: 'dd MMM y'}} -
+                                        {{ season.endDate| date: 'dd MMM y'}}
+                                    </option>
+                                </select>
+
+                                <span class="text-danger"
+                                    *ngIf="errorMap.get('eventSeasonReq')!=null">{{errorMap.get('eventSeasonReq')}}</span>
                             </div>
                         </div>
                         <div class="col-md-12">
@@ -156,7 +187,7 @@
                                     <!-- <div class="dis-table-cell bg-000 width1px height-100p">
 
                                     </div>-->
-                                    <div class="dis-table-cell pad-left">
+                                    <div class="dis-table-cell pad-left" #EventTime>
                                         <p class="font-13 clr-00-Opcty54">Time</p>
                                         <ul class="li-inline font-13 font-w-300 plr0">
                                             <!--   <li><input type="number" class="form-control" min="0" max="23" ></li>
@@ -165,7 +196,7 @@
                                             <li>
                                                 <!--<timepicker [(ngModel)]="mytime" [showSpinners]="false" ></timepicker> -->
                                                 <div class="row line-to-time">
-                                                    <div class="col-md-5 dis-inline-blk custom-form-style pl15">
+                                                    <div class="dis-inline-blk custom-form-style pl15">
                                                         <!-- <input class="form-control" [(ngModel)]="myDate"
                                                             (click)="onTogglePicker()" class="date-pick pad2" />
 
@@ -177,8 +208,9 @@
                                                         <input (click)="openTimeFrom(timeFrom)" type="time"
                                                             value="{{timeFrom}}" />
                                                     </div>
-                                                    <div class="col-lg-1 plr10 pb10"> to </div>
-                                                    <div class="col-md-5 dis-inline-blk custom-form-style pl15">
+                                                    <div class=" plr10" style="line-height: 25px; padding: 0px;"> to
+                                                    </div>
+                                                    <div class="dis-inline-blk custom-form-style pl15">
                                                         <!-- <input class="form-control" [(ngModel)]="myDateTo"
                                                             (click)="onTogglePickerTo()" class="date-pick pad2" />
 
@@ -194,30 +226,47 @@
 
                                             </li>
                                         </ul>
+                                        <span class="text-danger"
+                                            *ngIf="errorMap.get('timeError')!=null">{{errorMap.get('timeError')}}</span>
                                     </div>
                                 </div>
-                                <div class="dis-table-row">
+                                <div class="dis-table-row" #EventDate>
                                     <p class="font-13 clr-00-Opcty54">Date
                                     </p>
                                     <div class="dis-table">
                                         <div class="dis-table-row"
                                             *ngFor="let dlist of eventData.dateInfo.dates; let i = index">
                                             <div class="dis-table-cell ptb10">
-                                                <material-datepicker [dateFormat]="dateFormat" [(date)]="dlist.from"
+                                                <!-- <material-datepicker [dateFormat]="dateFormat" [(date)]="dlist.from"
                                                     [accentColor]="'#9999ff'" [placeholder]="''"
                                                     (onSelect)="selectDateFrom($event,i)">
-                                                </material-datepicker>
+                                                </material-datepicker> -->
+                                                <span class="input-group-btn">
+                                                    <input class="form-control dash1" style="float:none"
+                                                        placeholder="Select a date" ngx-mydatepicker name="from"
+                                                        [(ngModel)]="dlist.fromModel" [options]="fromDateOptions"
+                                                        #dp1="ngx-mydatepicker" (click)="dp1.toggleCalendar()"
+                                                        (dateChanged)="selectDateFrom(dlist.fromModel, i)" />
+                                                </span>
                                             </div>
-                                            <div class="dis-table-cell plr10 ptb10">
+                                            <div class="dis-table-cell plr10 ptb10" style="vertical-align: middle;">
                                                 to
                                             </div>
                                             <div class="dis-table-cell ptb10">
-                                                <material-datepicker [dateFormat]="dateFormat" [(date)]="dlist.to"
+                                                <!-- <material-datepicker [dateFormat]="dateFormat" [(date)]="dlist.to"
                                                     [accentColor]="'#9999ff'" [placeholder]="''"
                                                     (onSelect)="selectDateTo($event,i)">
-                                                </material-datepicker>
+                                                </material-datepicker> -->
+                                                <span class="input-group-btn">
+                                                    <input class="form-control dash1" style="float:none"
+                                                        placeholder="Select a date" ngx-mydatepicker name="to"
+                                                        [(ngModel)]="dlist.toModel" [options]="toDateOptions"
+                                                        #dp="ngx-mydatepicker" (click)="dp.toggleCalendar()"
+                                                        (dateChanged)="selectDateTo(dlist.fromModel, i)" />
+                                                </span>
                                             </div>
-                                            <div class="dis-table-cell ptb10 plr10" *ngIf="dlist.optional">
+                                            <div class="dis-table-cell ptb10 plr10" *ngIf="dlist.optional"
+                                                style="vertical-align: middle;">
                                                 <span class="cursorPt" (click)="removeCustomDate(i)">
                                                     <i
                                                         class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"></i>
@@ -225,6 +274,10 @@
                                             </div>
                                         </div>
                                     </div>
+                                    <span class="text-danger"
+                                        *ngIf="errorMap.get('dateError')!=null">{{errorMap.get('dateError')}}</span>
+                                    <span class="text-danger"
+                                        *ngIf="errorMap.get('eventDateNotBwSeason')!=null">{{errorMap.get('eventDateNotBwSeason')}}</span>
                                     <p class="font-14 clr-primary cursorPt pt15" (click)="newCustomDate()">+ New Custom
                                         Dates</p>
                                 </div>
@@ -234,7 +287,8 @@
                     </div>
                     <div class="row">
                         <div #EventLocation class="col-md-12 pt15">
-                            <p class="bar-before000">Location</p>
+                            <p class="bar-before000"><span mdTooltip="Event created for the following locations"
+                                    [mdTooltipPosition]="'right'">Event Location</span></p>
                             <div class="locationList" [ngClass]="param ? 'pointerNone' : 'cursorPt'">
                                 <ul class="li-inline font-13 font-w-300 plr0 daysLi">
                                     <li class="cursorPt mb10" [ngClass]="checkLocation(list) ? 'active' : 'inActive'"
@@ -256,21 +310,25 @@
                                     </li>
                                 </ul>
                             </div>
-                            <span *ngIf="floorError" class="error-text">Please select atleast one Floor</span>
+                            <span *ngIf="floorError" class="error-text">Please select at least one Floor</span>
 
                         </div>
                         <div class="col-md-12 pt15" *ngIf="selectedTypeis">
                             <label class="font-13 clr-00-Opcty54">Address</label>
                             <div>
                                 <input #EventAddress type="text" #addressText [(ngModel)]="eventData.venue.addr"
-                                    class="form-control dark_input" />
+                                    class="form-control dark_input"
+                                    placeholder="Type in the address, same will be marked on the map below" />
                                 <span class="text-danger"
                                     *ngIf="errorMap.get('addressError')!=null">{{errorMap.get('addressError')}}</span>
                             </div>
 
                         </div>
                         <div #EventMap class="col-md-12 mt25" *ngIf="selectedTypeis">
-                            <p class="bar-before000">Mark the location in Map</p>
+                            <p class="bar-before000">Map</p>
+                            <p class="font-14 clr-primary" (click)="newCustomDate()">Location will be marked
+                                automatically based on the address you enter above, You can also adjust the marker for
+                                more accuracy.</p>
                             <span class="text-danger"
                                 *ngIf="errorMap.get('mapError')!=null">{{errorMap.get('mapError')}}</span>
                             <div #gmap class="col-md-12" class="map">
@@ -284,8 +342,10 @@
                         </div>
                         <div class="col-md-12 pt15">
                             <label class="font-13 clr-00-Opcty54">Description</label>
-                            <textarea #EventDescription class="form-control height-90"
-                                [(ngModel)]="eventData.description"></textarea>
+                            <!-- <textarea #EventDescription class="form-control height-90"
+                                [(ngModel)]="eventData.description"></textarea> -->
+                            <quill-editor [(ngModel)]="eventData.description" [options]="editorOptions">
+                            </quill-editor>
                             <span class="text-danger"
                                 *ngIf="errorMap.get('descriptionError')!=null">{{errorMap.get('descriptionError')}}</span>
                         </div>
@@ -313,12 +373,12 @@
                             <div class="row brdr-btm-ccc-1 ptb10"
                                 *ngFor="let list of eventData.documents; let i = index">
                                 <div class="col-md-10">
-                                    <span class="pr15"><img src="../../assets/cheerTribeImages/pdfImg.png"></span>
+                                    <span class="pr15"><img src="../../assets/cheerTribeImages/file.png"
+                                            height="25px"></span>
                                     {{list.fileName}}
                                 </div>
                                 <div class="col-md-2 text-right">
-                                    <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"
-                                        (click)="removeDoc(i)"></i>
+                                    <i class="deleteIcon cursorPt miconcloseX pad5" (click)="removeDoc(i)"></i>
                                 </div>
                             </div>
                             <div>
@@ -328,12 +388,13 @@
                                 <div class="row brdr-btm-ccc-1 ptb10"
                                     *ngFor="let list of eventData.documentAttachedIds; let i = index">
                                     <div class="col-md-10">
-                                        <span class="pr15"><img src="../../assets/cheerTribeImages/pdfImg.png"></span>
-                                        <span>Event Document/Image {{i + 1}}</span>
+                                        <span class="pr15"><img src="../../assets/cheerTribeImages/file.png"
+                                                height="20px"></span>
+                                        <!-- <span>Event Document/Image {{i + 1}}</span> -->
+                                        <span>{{list.fileName}}</span>
                                     </div>
                                     <div class="col-md-2 text-right">
-                                        <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"
-                                            (click)="removeDocSave(i)"></i>
+                                        <i class="deleteIcon cursorPt miconcloseX pad5" (click)="removeDocSave(i)"></i>
                                     </div>
                                 </div>
                             </div>
@@ -342,21 +403,30 @@
                 </div>
                 <div class="col-md-4" *ngIf="!selectedTypeIsSocial">
 
-                    <div class="row myAccordian-container plr15">
+                    <div class="row myAccordian-container plr15" *ngIf="(param || (isParticipantDisplayed && !param))">
+                        <br>
+                        <span *ngIf="checkSeasonStarted()" style="color: rgb(163, 163, 254);">Participants can only be
+                            added
+                            after the season gets
+                            started</span>
                         <div class="col-md-12">
                             <div class="row brdr-black-1 mtb15 brdr-rds-10">
                                 <div class="col-md-12 ptb15 bg-9999ff clr-fff font-16 brdr-rds-top-10">
-                                    <!--Mapping-->Fill Event
+                                    <!--Mapping-->Add Participants
                                 </div>
-                                <div class="col-md-12 myAccordian-pannel">
+                                <div class="col-md-12 myAccordian-pannel" *ngIf="!selectedTypeIsClass">
                                     <div class="width100 accord_header" (click)="accord_openClose(0)">
                                         <span>
                                             <i class="fa " aria-hidden="true"
                                                 [ngClass]="myaccord_status[0] ? 'fa-chevron-down' : 'fa-chevron-right'"></i>
                                         </span> Team
-                                        <span
+                                        <button mdTooltip="Adds all members of a team to this event"
+                                            [mdTooltipPosition]="'left'"
                                             class="pull-right plr15 ptb2 brdr-rds-15 clr-fff cursorPt text-trans-upper bg-9999ff font-13"
-                                            (click)="accord_addTeam($event)">Add Team</span>
+                                            (click)="accord_addTeam($event)" [disabled]="checkSeasonStarted()"
+                                            [ngClass]="checkSeasonStarted()?'notAllowed':''">Add
+                                            Team</button>
+
                                     </div>
 
                                     <div class="width100 accord_body" [ngClass]="{'active' : myaccord_status[0]}">
@@ -364,13 +434,13 @@
 
                                             <div class="dis-table-row width100"
                                                 *ngFor="let list of eventData.teams; let i = index">
-                                                <div class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10 pl-5"
-                                                    style="width: 50%;padding: 20px">
+                                                <div
+                                                    class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10 pl15">
                                                     {{list.name}}
                                                 </div>
                                                 <div
                                                     class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb10 text-center width50px">
-                                                    <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"
+                                                    <i class="deleteIcon cursorPt miconcloseX pad5"
                                                         (click)="accordd_remoTeam(i)"></i>
                                                 </div>
                                             </div>
@@ -383,6 +453,7 @@
                                         </div>
                                     </div>
                                 </div>
+                                <!-- *ngIf="checkSeasonStarted()" -->
                                 <div class="col-md-12 myAccordian-pannel" *ngIf="!eventData.isStaffOnly">
                                     <div class="width100 accord_header" (click)="accord_openClose(1)">
                                         <span>
@@ -390,9 +461,11 @@
                                                 [ngClass]="myaccord_status[1] ? 'fa-chevron-down' : 'fa-chevron-right'"></i>
                                         </span>
                                         Athlete
-                                        <span
+                                        <button
                                             class="pull-right plr15 ptb2 brdr-rds-15  clr-fff cursorPt text-trans-upper bg-9999ff font-14"
-                                            (click)="accord_addAthlete($event)">Add Athlete</span>
+                                            (click)="accord_addAthlete($event)" [disabled]="checkSeasonStarted()"
+                                            [ngClass]="checkSeasonStarted()?'notAllowed':''">Add
+                                            Athlete</button>
                                     </div>
                                     <div class="width100 accord_body" [ngClass]="{'active' : myaccord_status[1]}">
                                         <div class="dis-table width100">
@@ -413,7 +486,7 @@
                                                 </div>
                                                 <div
                                                     class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb10 text-center width50px">
-                                                    <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"
+                                                    <i class="deleteIcon cursorPt miconcloseX pad5"
                                                         (click)="accordd_remoAthlete(i)"></i>
                                                 </div>
                                             </div>
@@ -432,9 +505,11 @@
                                                 [ngClass]="myaccord_status[2] ? 'fa-chevron-down' : 'fa-chevron-right'"></i>
                                         </span>
                                         <!--Coach --> Staff
-                                        <span
+                                        <button
                                             class="pull-right plr15 ptb2 brdr-rds-15 clr-fff cursorPt text-trans-upper bg-9999ff font-14"
-                                            (click)="accord_addStaff($event)">Add Staff</span>
+                                            (click)="accord_addStaff($event)" [disabled]="checkSeasonStarted()"
+                                            [ngClass]="checkSeasonStarted()?'notAllowed':''">Add
+                                            Staff</button>
                                     </div>
                                     <div class="width100 accord_body" [ngClass]="{'active' : myaccord_status[2]}">
                                         <div class="dis-table width100 coachlist">
@@ -454,9 +529,9 @@
                                                     {{list.firstName}} {{list.lastName}}
                                                 </div>
                                                 <div
-                                                    class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb10 text-center width50px">
-                                                    <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"
-                                                        (click)="accordd_remoStaff(i)"></i>
+                                                    class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb0 text-center width50px">
+                                                    <span class="deleteIcon cursorPt miconcloseX pad5"
+                                                        (click)="accordd_remoStaff(i)"></span>
                                                 </div>
                                             </div>
                                             <div class="dis-table-cell width100 brdr-btm-black-1 text-center ptb15"
@@ -466,7 +541,8 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-12 myAccordian-pannel" *ngIf="!param">
+                                <div class="col-md-12 myAccordian-pannel"
+                                    *ngIf="!param && !selectedTypeIsClass && !selectedTypeIsTeam">
                                     <div class="width100 accord_header" (click)="accord_openClose(3)"
                                         [ngClass]="{'noborder' : !myaccord_status[3]}">
                                         <span>
@@ -474,7 +550,8 @@
                                                 [ngClass]="myaccord_status[3] ? 'fa-chevron-down' : 'fa-chevron-right'"></i>
                                         </span>
                                         Location
-                                        <span
+                                        <span mdTooltip="Adds all members at a location to this event"
+                                            [mdTooltipPosition]="'left'"
                                             class="pull-right plr15 ptb2 brdr-rds-15  clr-fff cursorPt text-trans-upper bg-9999ff font-14"
                                             (click)="accord_addLocation($event)">Add location</span>
                                     </div>
@@ -483,12 +560,12 @@
                                             <div class="dis-table-row width100"
                                                 *ngFor="let list of eventData.athletLocations; let i = index">
                                                 <div
-                                                    class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">
+                                                    class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10 pl15">
                                                     {{list.name}}
                                                 </div>
                                                 <div
                                                     class="dis-table-cell font-13 vAlign-middle brdr-btm-black-1 ptb10 text-center width50px">
-                                                    <i class="miconcloseX brdr-black-1 pad5 brdr-rds-50 height9px width09 font-10 cursorPt"
+                                                    <i class="deleteIcon cursorPt miconcloseX pad5"
                                                         (click)="accordd_remoAthletLoc(i)"></i>
                                                 </div>
                                             </div>
@@ -503,6 +580,11 @@
                             </div>
                         </div>
                     </div>
+                    <div class="row myAccordian-container plr15" *ngIf="(!param && (!isParticipantDisplayed ||param)) ">
+                        <div class="col-md-12">
+                            <p class="custom-error">Please select Season date to add Participants</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -513,12 +595,14 @@
         (emitfun)="addNewLocation($event, res)"> </new_location_c>
     <addAthlete [selectedAthletes]="eventData.athletes" [selectedLocation]="locationIds"
         (emitfun)="addNewAthlete($event,res)"></addAthlete>
-    <addCoach (emitfun)="addNewCoach($event,res)" [selectedLocation]="locationIds"></addCoach>
+    <addCoach [selectedCoaches]="eventData.staffs" (emitfun)="addNewCoach($event,res)" [selectedLocation]="locationIds">
+    </addCoach>
     <eventCancel [activeDates]="futureActiveDates" [cancelledActiveDates]="eventData.cancelledActiveDates"
         [eventDate]="eventDate" (emitfun)="cancelEvent($event,res)">
     </eventCancel>
     <confirmBack #EventPublish (emitFun)="finalSave()"></confirmBack>
     <confirmBack #EventSaveAsDraft (emitFun)="finalSave()" [valueShowData]="'1'"></confirmBack>
-    <confirmBack #EventUpdate (emitFun)="finalSave()" [valueShowData]="'1'"></confirmBack>
+    <confirmBack #EventUpdate (emitFun)="finalSave()" [valueShowData]="'5'"></confirmBack>
+    <confirmBack #EventDelete (emitFun)="deleteEvent()" [valueShowData]="'8'"></confirmBack>
     <div class="row">&nbsp;</div>
 </div>

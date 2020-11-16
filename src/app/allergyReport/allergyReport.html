@@ -23,14 +23,14 @@
                         </li>
                     </ul>
                 </div> -->
-                <!-- <div class="col-md-6">
+                <div class="col-md-6">
                     <ul class="pull-right pr15 mb0">
                         <li class="dis-inline-blk pr15"><button
                                 class="btn-gen font-13 btn-primaryClr btn-basic plr40 ptb3 border-ffffff"
                                 (click)="saveAllergy()">Save</button>
                         </li>
                     </ul>
-                </div> -->
+                </div>
 
             </div>
             <div class="row body-container bg-fff" id="printReport">
@@ -116,7 +116,7 @@
                                 <div class="media-left">
                                     <img *ngIf="!data.createdBy.profilePicId"
                                         class="media-object width66px height66px brdr-rds-50"
-                                        src="http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png">
+                                        src="/src/assets/images/avatar.png">
                                     <img *ngIf="data.createdBy.profilePicId"
                                         class="media-object width66px height66px brdr-rds-50"
                                         src="getImageUrl(data.createdBy.profilePicId)">
@@ -129,47 +129,65 @@
                         </div>
                     </div>
                 </div> -->
+
                 <div class="col-md-12 plr0">
+                    <div class="col-md-12 text-center">
+                        <span class="text-danger"
+                            *ngIf="errorMap.get('addDataAlert')!=null">{{errorMap.get('addDataAlert')}}</span>
+                    </div>
                     <div class="col-md-6">
                         <div class="row mt20 mb20 brdr-right-ccc-1">
                             <label class="clr-000 mb15 pl15">Allergies / Conditions</label>
                             <div class="col-md-12">
                                 <div class="col-md-12 plr0">
                                     <label class="mb15">Summary</label>
-                                    <textarea class="form-control height-75"
+                                    <textarea class="form-control height-75 ptrauto"
                                         [(ngModel)]="data.allergySummary"></textarea>
+                                    <span class="text-danger"
+                                        *ngIf="errorMap.get('allergySummaryError')!=null">{{errorMap.get('allergySummaryError')}}</span>
                                 </div>
                             </div>
                             <div class="col-md-12">
                                 <div class="col-md-12 plr0 pt10">
                                     <label class="mb15">Description</label>
-                                    <span class="text-danger"
-                                        *ngIf="errorMap.get('allergyDescError')!=null">{{errorMap.get('allergyDescError')}}</span>
+
                                     <textarea class="form-control height-200 ptrauto"
                                         [(ngModel)]="data.allergyDescription"></textarea>
+                                    <span class="text-danger"
+                                        *ngIf="errorMap.get('allergyDescError')!=null">{{errorMap.get('allergyDescError')}}</span>
                                 </div>
                             </div>
                             <div class="col-md-12" *ngIf="data.attachments.length > 0">
                                 <div class="col-md-12 plr0 pt10">
                                     <label class="mb15">Attachments</label>
+                                    <p class="link-viewProfile cursorPt" *ngIf="hasDeletedAttachments"
+                                        (click)="undoDeleteAttachments()">Undo Delete
+                                    </p>
                                     <div class="col-md-12 plr0">
-                                        <p>
-                                            <img [src]="getImageUrl(image.id)" *ngFor="let image of data.attachments"
-                                                onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'"
-                                                class="profilePicture mar10">
-                                            <!-- Temporarily commented till edit is implemented -->
-                                            <!-- <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="docTypes"
+                                        <!-- <p> -->
+                                        <div class="dis-inline-blk pos-rel"
+                                            *ngFor="let image of data.attachments; let i = index"
+                                            [ngClass]="image.isDeleted ? '' : 'mar10'">
+                                            <span class="pos-absolute deleteIcon cursorPt miconcloseX"
+                                                style='z-index: 2' (click)="removeImage(image)"
+                                                *ngIf="!image.isDeleted"></span>
+                                            <img [src]="getImageUrl(image.id)" *ngIf="!image.isDeleted"
+                                                onError="this.src='../../assets/images/avatar.png'"
+                                                class="profilePicture" (click)='openImageViewer(i)'>
+                                        </div>
+                                        <div class="dis-inline-blk pos-rel mar10">
+                                            <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="docTypes"
                                                 [fileSizes]="fileSizes">
-                                                <img class="addIcon mar10"
-                                                    src="../../assets/cheerTribeImages/roundPlus.png">
-                                            </fileUpload1> -->
+                                                <img class="addIcon" src="../../assets/cheerTribeImages/roundPlus.png">
+                                            </fileUpload1>
+                                        </div>
 
-                                        </p>
+
+                                        <!-- </p> -->
                                     </div>
                                 </div>
                             </div>
-                            <!-- Temporarily commented till edit is implemented -->
-                            <!-- <div class="col-md-12" *ngIf="data.attachments.length == 0">
+                            <div class="col-md-12" *ngIf="data.attachments.length == 0">
                                 <div class="col-md-12 plr0 pt10">
                                     <label class="mb15">Attachments</label>
                                     <div class="col-md-12 plr0">
@@ -182,7 +200,7 @@
                                         </p>
                                     </div>
                                 </div>
-                            </div> -->
+                            </div>
                         </div>
                     </div>
                     <div class="col-md-6">
@@ -191,17 +209,20 @@
                             <div class="col-md-12">
                                 <div class="col-md-12 plr0">
                                     <label class="mb15">Summary</label>
-                                    <textarea class="form-control height-75"
+                                    <textarea class="form-control height-75 ptrauto"
                                         [(ngModel)]="data.injurySummary"></textarea>
+                                    <span class="text-danger"
+                                        *ngIf="errorMap.get('injurySummaryError')!=null">{{errorMap.get('injurySummaryError')}}</span>
                                 </div>
                             </div>
                             <div class="col-md-12">
                                 <div class="col-md-12 plr0 pt10">
                                     <label class="mb15">Description</label>
-                                    <span class="text-danger"
-                                        *ngIf="errorMap.get('injuryDescError')!=null">{{errorMap.get('injuryDescError')}}</span>
+
                                     <textarea class="form-control height-200 ptrauto"
                                         [(ngModel)]="data.injuryDescription"></textarea>
+                                    <span class="text-danger"
+                                        *ngIf="errorMap.get('injuryDescError')!=null">{{errorMap.get('injuryDescError')}}</span>
                                 </div>
                             </div>
                         </div>
@@ -214,7 +235,7 @@
                             <div class="col-md-12 plr0">
                                 <p>
                                     <img [src]="getImageUrl(image)" *ngFor="let image of data.pics"
-                                        onError="this.src='http://www.newsshare.in/wp-content/uploads/2017/04/Miniclip-8-Ball-Pool-Avatar-16.png'"
+                                        onError="this.src='/src/assets/images/avatar.png'"
                                         class="profilePicture mar10">
 
                                 </p>

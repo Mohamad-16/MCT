@@ -67,17 +67,22 @@ export class LoginComponent {
     };
 
     rememberLoginFunc() {
-        console.log('rememberLoginFunc');
-        var userObj = JSON.parse(localStorage.getItem('profile'));
-        console.log('userObj', userObj);
-        if (userObj && userObj.rememberLogin == 'yes') {
-            this.login = {
-                emailId: this.login.emailId,
-                pwd: this.login.pwd,
-                rememberLogin: true
-            };
-            this.loginFn();
+        
+        let auth = localStorage.getItem('authorization');
+
+        if (auth) {
+            this.router.navigate(['/home']);
         }
+        // var userObj = JSON.parse(localStorage.getItem('profile'));
+        // console.log('userObj', userObj);
+        // if (userObj && userObj.rememberLogin == 'yes') {
+        //     this.login = {
+        //         emailId: this.login.emailId,
+        //         pwd: this.login.pwd,
+        //         rememberLogin: true
+        //     };
+        //     this.loginFn();
+        // }
     }
 
     generateUniqId() {
@@ -93,15 +98,16 @@ export class LoginComponent {
     }
 
     loginFn() {
-        this.loginLoder = true;
+
         if (this.validateLogin(0)) {
+            this.loginLoder = true;
             let obj = {
                 "email": this.login.emailId,
                 "password": this.login.pwd,
                 "device": {
                     "platform": "WEB",
-                    "deviceId": localStorage.getItem('pushToken')? localStorage.getItem('pushToken'): this.generateUniqId(),
-                    "pushToken": localStorage.getItem('pushToken')? localStorage.getItem('pushToken'): "UNKNOWN",
+                    "deviceId": localStorage.getItem('pushToken') ? localStorage.getItem('pushToken') : this.generateUniqId(),
+                    "pushToken": localStorage.getItem('pushToken') ? localStorage.getItem('pushToken') : "UNKNOWN",
                     "os": 'ubuntu',
                     "version": 'unknown',
                     "deviceName": 'unknown'
@@ -130,26 +136,33 @@ export class LoginComponent {
                     }
                 },
                 err => {
-                    console.log('error', err._body);
+                    // console.log('error', err._body);
+                    let errorResponse = JSON.parse(err._body)
+                    if (errorResponse.statusCode == 401 && errorResponse.error.message != "Invalid Credentials") {
+                        errorResponse.error.message = "Your club has been deactivated. Please contact Admin for more details"
+                    }
                     this.loginLoder = false;
-                    this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                    errorResponse.isLoginResponse = true
+                    this.ErrorshowService.showRespMesg(errorResponse);
                 },
             );
         }
     }
 
     forgotFn() {
-        console.log('pppp', this.validateForgot(0));
+       
         if (this.validateForgot(0)) {
-            this.pass_resetDone = true;
+            
             let obj = {
                 "email": this.forgot.emailId
             }
             this.loginService.forgotPassword(obj).subscribe(
                 data => {
                     if (data.statusCode == '200') {
+                        this.pass_resetDone = true;
                         this.ErrorshowService.showRespMesg(data);
                     }
+                    this.pass_resetDone = true;
                 },
                 err => {
                     this.ErrorshowService.showRespMesg(JSON.parse(err._body));

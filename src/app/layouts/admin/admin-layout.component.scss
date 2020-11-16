@@ -83,3 +83,25 @@ modal-container{
   /* line-height: 150px; */
   /* margin: 7px 0; */
 }
+
+.icons {
+  width: 40px;
+  height: 40px;
+  line-height: 15px;
+  color: #ffffff;
+  border: 2px solid;
+  border-radius: 50%;
+}
+
+.icon {
+  font-size: 20px;
+}
+.notificLoader{
+  border: 5px solid #f3f3f3;
+  border-radius: 50%;
+  border-top: 5px solid #9999ff;
+  width: 30px;
+  height: 30px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto !important;
+}

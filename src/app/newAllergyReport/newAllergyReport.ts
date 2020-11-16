@@ -1,18 +1,14 @@
-import { Component, ViewChild } from '@angular/core';
-import { Router, ActivatedRoute } from '@angular/router';
+import { Component } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { MapService } from '../services/errMapServices/errMapService';
-import { MESSAGES } from "../services/messages/messages.services";
-import { REGEX } from "../services/regx.service";
 import { Location } from '@angular/common';
-import { Ng2AutoCompleteModule } from 'ng2-auto-complete';
-import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
+import { DomSanitizer } from "@angular/platform-browser";
 import { SettingService } from '../services/settingService';
 import { ErrorshowService } from '../services/error_show.service';
 import * as moment from 'moment';
 import { CalenderService } from '../services/calenderService';
 import { FileReaderEvent } from 'app/interface/fileReader.interface';
-import { async } from '@angular/core/testing';
-
+import * as _ from 'underscore';
 
 @Component({
     selector: 'newAllergyReport',
@@ -43,10 +39,12 @@ export class NewAllergyReport {
         "injuryDescription": "",
         "pics": []
     };
+
     attachments: any = []
-
-
-    constructor(private CalenderService: CalenderService, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private _sanitizer: DomSanitizer, private router: Router, private route: ActivatedRoute, private _location: Location) {
+    hasDeletedAttachments: boolean;
+    docTypes: any = [ 'jpg', 'jpeg', 'png', 'tif', 'tiff',  'gif',  'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2'];
+    fileSizes: any = [20, 400];
+    constructor(private CalenderService: CalenderService, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private _sanitizer: DomSanitizer, private route: ActivatedRoute, private _location: Location) {
         this.getAthletList();
         this.errorMap = new MapService()
         this.allergyDate = new Date()
@@ -139,7 +137,7 @@ export class NewAllergyReport {
             }
         };
 
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve) => {
             try {
                 this.SettingService.getAllergiesList(reqObj).subscribe(res => {
                     if (res && res.result && res.result.data) {
@@ -152,13 +150,13 @@ export class NewAllergyReport {
                     }
                 },
                     err => {
-                        console.log(err)
+                        //console.log(err)
                         this.allergyList = []
                         resolve()
                     })
             }
             catch (e) {
-                console.log("allergy listerror " + e);
+                //console.log("allergy listerror " + e);
                 this.allergyList = []
                 resolve()
             }
@@ -173,42 +171,40 @@ export class NewAllergyReport {
             this.errorMap.remove("athleteError")
         }
 
-
-        if (this.allergyData.allergySummary != "" && this.allergyData.allergyDescription == "") {
-            this.errorMap.put("allergyDescError", "Please enter the Allergy / Conditions description")
-        }
-        else {
-            this.errorMap.remove("allergyDescError")
-        }
-
-        if (this.allergyData.allergyDescription != "" && this.allergyData.allergySummary == "") {
-            this.errorMap.put("allergySummError", "Please enter a summary for Allergy / Conditions")
-        }
-        else {
-            this.errorMap.remove("allergySummError")
-        }
-
-        if (this.allergyData.injurySummary != "" && this.allergyData.injuryDescription == "") {
-            this.errorMap.put("injuryDescError", "Please enter the Injury description")
-        }
-        else {
-            this.errorMap.remove("injuryDescError")
-        }
-
-        if (this.allergyData.injuryDescription != "" && this.allergyData.injurySummary == "") {
-            this.errorMap.put("injurySummError", "Please enter a summary for Injury")
-        }
-        else {
-            this.errorMap.remove("injurySummError")
-        }
-
-        if (this.allergyData.injuryDescription == "" && this.allergyData.injurySummary == "" && this.allergyData.allergyDescription == "" && this.allergyData.allergySummary == "") {
+        if (_.isEmpty(this.allergyData.injuryDescription.trim()) && _.isEmpty(this.allergyData.injurySummary.trim()) && _.isEmpty(this.allergyData.allergyDescription.trim()) && _.isEmpty(this.allergyData.allergySummary.trim())) {
             this.errorMap.put("addDataAlert", "Please enter allergy or injury details")
         }
         else {
             this.errorMap.remove("addDataAlert")
         }
 
+        if (!_.isEmpty(this.allergyData.allergyDescription.trim()) && _.isEmpty(this.allergyData.allergySummary.trim())) {
+            this.errorMap.put("allergySummError", "Please enter a summary for Allergy / Conditions")
+        }
+        else {
+            this.errorMap.remove("allergySummError")
+        }
+
+        if (!_.isEmpty(this.allergyData.allergySummary.trim()) && _.isEmpty(this.allergyData.allergyDescription.trim())) {
+            this.errorMap.put("allergyDescError", "Please enter the Allergy / Conditions description")
+        }
+        else {
+            this.errorMap.remove("allergyDescError")
+        }
+
+        if (!_.isEmpty(this.allergyData.injurySummary.trim()) && _.isEmpty(this.allergyData.injuryDescription.trim())) {
+            this.errorMap.put("injuryDescError", "Please enter the Injury description")
+        }
+        else {
+            this.errorMap.remove("injuryDescError")
+        }
+
+        if (!_.isEmpty(this.allergyData.injuryDescription.trim()) && _.isEmpty(this.allergyData.injurySummary.trim())) {
+            this.errorMap.put("injurySummError", "Please enter a summary for Injury")
+        }
+        else {
+            this.errorMap.remove("injurySummError")
+        }
 
         if (this.errorMap.isEmpty()) {
             return true;
@@ -223,7 +219,10 @@ export class NewAllergyReport {
         if (this.validateReport()) {
             this.listLoader = true
             for (var attachment of this.attachments) {
-                this.allergyData.pics.push(await this.uploadFile(attachment.fileData))
+
+                if (!attachment.isDeleted) {
+                    this.allergyData.pics.push(await this.uploadFile(attachment.fileData))
+                }
             }
 
             var requestObject = {
@@ -242,11 +241,11 @@ export class NewAllergyReport {
                 }
             }
 
-            if (this.allergyData.allergySummary == "" && this.allergyData.allergyDescription == "") {
+            if (_.isEmpty(this.allergyData.allergySummary.trim()) && _.isEmpty(this.allergyData.allergyDescription.trim())) {
                 delete (requestObject.details.illness)
             }
 
-            if (this.allergyData.injurySummary == "" && this.allergyData.injuryDescription == "") {
+            if (_.isEmpty(this.allergyData.injurySummary.trim()) && _.isEmpty(this.allergyData.injuryDescription.trim())) {
                 delete (requestObject.details.injury)
             }
 
@@ -274,15 +273,28 @@ export class NewAllergyReport {
     }
 
     fileUpload1(res) {
-        console.log('res 1 ', res);
+        //console.log('res 1 s', res);
         var reader = new FileReader();
         reader.onload = (e: FileReaderEvent) => {
-            console.log(e);
+            //console.log(e);
             this.attachments.push({ id: e.target.result, isUploaded: false, isDeleted: false, fileData: res.target.files[0] })
             //this.contractFiles.push({ doc: res.target.files[0], name: res.target.files[0].name, expiry: { jsdate: new Date() }, fileId: e.target.result, isContract: true, isUploaded: false });
             //his.contractUploaded = true
         };
         reader.readAsDataURL(res.target.files[0]);
+    }
+
+    removeImage(image) {
+        image.isDeleted = true
+        this.hasDeletedAttachments = true
+    }
+
+    undoDeleteAttachments() {
+        this.attachments = this.attachments.map((attachment) => {
+            attachment.isDeleted = false;
+            return attachment
+        })
+        this.hasDeletedAttachments = false
     }
 
     uploadFile(file) {
@@ -291,7 +303,7 @@ export class NewAllergyReport {
                 this.CalenderService.saveFileUser(file).subscribe(
                     data => {
                         resolve(data.fileKey);
-                        console.log("File uploaded");
+                        //console.log("File uploaded");
                     }, err => {
                         reject(JSON.parse(err._body));
                         this.ErrorshowService.Showerror(JSON.parse(err._body));
@@ -299,7 +311,7 @@ export class NewAllergyReport {
                 )
             }
             catch (e) {
-                console.log("File upload error " + e);
+                //console.log("File upload error " + e);
             }
         });
 
@@ -311,7 +323,7 @@ export class NewAllergyReport {
     }
 
     autoCompleteChanged(event) {
-        console.log('event', event);
+        //console.log('event', event);
         this.allergyData.athleteId = event._id;
     }
 }

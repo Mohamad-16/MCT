@@ -13,11 +13,11 @@ export class RespMsgComponent implements OnInit {
   message: string;
   data: any;
   constructor(public dialogRef: MdDialogRef<RespMsgComponent>, private dialog: MdDialog) {
-    console.log(this.dialogRef.componentInstance);
+    //console.log(this.dialogRef.componentInstance);
   }
 
   ngOnInit() {
-    console.log(this.dialogRef.componentInstance.data);
+    //console.log(this.dialogRef.componentInstance.data);
     this.openMesgDialog();
   }
 

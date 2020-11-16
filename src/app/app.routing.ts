@@ -49,12 +49,22 @@ export const AppRoutes: Routes = [{
     canActivate: [AuthServiceCheck]
   },
   {
+    path: 'atheleteDetail/preApproval/:preApprovalReqId/:status',
+    loadChildren: './athleteDetail/athleteDetail.module#AthleteDetailModule',
+    canActivate: [AuthServiceCheck]
+  },
+  {
     path: 'addAsAthlete/:requestId/:status',
     loadChildren: './athleteDetail/athleteDetail.module#AthleteDetailModule',
     canActivate: [AuthServiceCheck]
   },
   {
     path: 'staffDetail/:athleteId/:status',
+    loadChildren: './staffDetail/staffDetail.module#StaffDetailModule',
+    canActivate: [AuthServiceCheck]
+  },
+  {
+    path: 'staffDetail/preApproval/:preApprovalReqId/:status',
     loadChildren: './staffDetail/staffDetail.module#StaffDetailModule',
     canActivate: [AuthServiceCheck]
   },
@@ -121,6 +131,11 @@ export const AppRoutes: Routes = [{
   {
     path: 'attendanceView/:eventId',
     loadChildren: './attendanceDetails/attendanceView.module#AttendanceViewModule',
+    canActivate: [AuthServiceCheck]
+  },
+  {
+    path: 'readMore',
+    loadChildren: './read-more/read-more.module#ReadMoreModule',
     canActivate: [AuthServiceCheck]
   }
   ]
