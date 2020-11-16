@@ -134,7 +134,7 @@ export class NewFeedComponent {
         [{ 'color': [] }, { 'background': [] }],          // dropdown with defaults from theme
         [{ 'font': [] }],
         [{ 'align': [] }],
-
+        ['link'],
         ['clean']                                         // remove formatting button
     ];
     @ViewChild('editorId') editorIdRef: ElementRef;
