@@ -8,7 +8,7 @@
         <div #commentEditorId *ngIf="commentType" (onSelectionChanged)="onSelectionChanged($event)" style="width: 90%;">
         </div>
         <fileUpload1 class="my-p file-view" (emitfun)="uploadImage1($event, res)" [filetypes]="FileType"
-            [fileSizes]="FileSize" [id]="'comment' + feedIndex ">
+            [fileSizes]="fileSizes" [id]="'comment' + feedIndex ">
             <span class="glyphicon glyphicon-camera btn-lg text-icon plr15 pt0 pb0 pull-right"
                 style="line-height: 1.3333333;">
             </span>

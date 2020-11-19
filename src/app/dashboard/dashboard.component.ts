@@ -205,6 +205,9 @@ export class DashboardComponent {
     selectedSeasonStartDate = new Date();
     selectedSeasonEndDate = new Date();
     pollCount: any;
+    locationArray: any = [];
+    multiLocation = "";
+    uniqueAthletes = 0;
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox,
         private atp: AmazingTimePickerService, public CalenderService: CalenderService,
         public TeamService: TeamService, public toastr: ToastsManager,
@@ -251,6 +254,9 @@ export class DashboardComponent {
         this.ErrorshowService.logAmplitudeEvent(amplitudeData);
     };
     onChange($event) {
+        console.log("change");
+
+        this.locationArray = [];
         //console.log('event check', $event);
         let calReq = {
             "filters": {
@@ -286,9 +292,15 @@ export class DashboardComponent {
                     "value": obj.id
                 }
                 this.location = obj.id;
+                this.locationArray.push(obj.id)
                 calReq.filters.valueFilters.push(changeObj);
             }
         });
+
+        console.log(this.locationArray);
+
+        this.getOverAllStatistics1();
+        this.getAthletesAvg1(this.locationArray);
         this.CalenderService.getCalenderList(calReq).subscribe(data => {
             this.classList = [];
             this.classEventList = []
@@ -341,16 +353,36 @@ export class DashboardComponent {
         }
     }
 
+    getAthletesAvg1(locationArray) {
+        let reqObjsend = {
+            location: [],
+            isAllLocation: false
+        }
+        if (locationArray.length > 0) {
+            locationArray.forEach(element => {
+                reqObjsend['location'].push(element);
+            });
+        }
+        this.SettingService.getAvgcount(reqObjsend).subscribe(
+            data => {
+                this.avgCountshow = data.result.avg;
+            }, err => {
 
+            }
+        )
+    }
 
     getAthletesAvg(locObj) {
+        console.log("getavgathlete old");
+
         let reqObjsend = {
+            location: []
             // "isAllLocation": this.selectedLocation=="All Club"? true: false,
         }
         //   if (!reqObjsend.isAllLocation) {
         //     reqObjsend['location']= this.selectedLocation
         //   } else if (reqObjsend.isAllLocation) {
-        reqObjsend['location'] = locObj.id;
+        reqObjsend['location'].push(locObj.id);
         reqObjsend['isAllLocation'] = false;
         //   }
         this.SettingService.getAvgcount(reqObjsend).subscribe(
@@ -416,8 +448,49 @@ export class DashboardComponent {
 
         this._lightbox.open(albums, index, { wrapAround: true, showImageNumberLabel: true });
     }
+    getOverAllStatistics1() {
+        console.log("getOverAllStatistics 1", this.locationArray);
+        this.multiLocation = ""
+        let req: any = {}
+        req = {
 
+            "seasonId": this.seasonId,
+            "date": moment(this.selectedDate).format('YYYY-MM-DD')
+        }
+        if (this.locationArray.length > 0) {
+            var counter = 1
+            this.locationArray.forEach(element => {
+                if (counter != this.locationArray.length) {
+                    this.multiLocation += element + ","
+
+                }
+                else {
+                    this.multiLocation += element
+                }
+                counter++
+
+            });
+            req.location = this.multiLocation;
+        } else {
+            req.location = "All Club";
+        }
+        this.SettingService.getOverAllStatistics(req).subscribe(
+            data => {
+                this.uniqueAthletes = data.result.appuser_chart.count[0]
+                console.log(this.uniqueAthletes);
+
+            },
+            err => {
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror);
+            }
+        )
+
+
+    }
     getOverAllStatistics() {
+        console.log("getOverAllStatistics", this.selectedLocation);
+
         let req: any = {}
         req = {
             // "isAllLocation": this.selectedLocation == "All Club" ? true : false,
@@ -428,9 +501,10 @@ export class DashboardComponent {
             // "date": moment(moment(this.selectedDate).format('YYYY-MM-DD')).utcOffset("+00:00", true)
             "date": moment(this.selectedDate).format('YYYY-MM-DD')
         }
-        if (this.selectedLocation != "All Club") {
-            req.location = this.selectedLocation
-        }
+        // if (this.selectedLocation != "All Club") {
+
+        // }
+        req.location = this.selectedLocation
         //console.log("req", req.date);
         // //console.log("req date", req.date.format('YYYY-MM-DD').utcOffset("+00:00", true));
         this.appChartLoading = true;
@@ -439,6 +513,7 @@ export class DashboardComponent {
             data => {
                 this.appUsersChartLabels = ["Athletes", "Coaches"];
                 this.appUsersChartData = data.result.appuser_chart.count;
+                // this.uniqueAthletes = data.result.appuser_chart.count[0]
                 //console.log('appuse rcount', data.result.appuser_chart.count[0]);
                 //console.log('check count', data.result.appuser_chart.count[0]);
                 if (data.result.appuser_chart.count[0] == 0 && data.result.appuser_chart.count[1] == 0) {
@@ -515,13 +590,13 @@ export class DashboardComponent {
                     let obj = {
                         id: locationObj.id,
                         label: locationObj.name,
-                        selected: i == 0 ? true : false,
+                        // selected: i == 0 ? true : false,
                         text: locationObj.name
                     }
                     if (i == 0) {
-                        obj.selected = true;
-                        this.getAthletesAvg(obj);
-                        this.onChange([obj])
+                        // obj.selected = true;
+                        // this.getAthletesAvg(obj);
+                        // this.onChange([obj])
                     }
                     this.locations.push(obj);
                     i++;
@@ -1547,9 +1622,15 @@ export class DashboardComponent {
                         let reqObj = {
                             "feedId": ref.list1._id,
                             "commentText": ref.comment1.replace(/^\s+|\s+$/g, ''),
-                            "photoIds": []
+                            "photoIds": [],
+                            "videoIds": []
                         }
-                        reqObj.photoIds.push(this.tempFileKey);
+                        if (ref.imageEvent.type === "image/jpeg" || ref.imageEvent.type === "image/png") {
+                            reqObj.photoIds.push(this.tempFileKey);
+                        } else {
+                            reqObj.videoIds.push(this.tempFileKey);
+                        }
+                        // reqObj.photoIds.push(this.tempFileKey);
                         this.logAmplitudeEvent("ADMIN_POST_ADD_COMMENT")
                         this.SettingService.addComment(reqObj).subscribe(
                             data => {
