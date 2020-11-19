@@ -28,8 +28,7 @@ export class TextareaComponent implements OnInit {
     @Input() commentData: any
 
     FileType: any = ['jpg', 'jpeg', 'png', 'tif', 'tiff', 'gif', 'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2', "mp4", "avi", "m4v", "mov", "webm"];
-
-    FileSize: any = [5, 20];
+    fileSizes: any = [20, 400];
     comment: string;
     userComment: any = [];
     uploadImages: any = [];

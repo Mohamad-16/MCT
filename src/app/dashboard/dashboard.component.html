@@ -353,7 +353,7 @@
                                                         <i
                                                             class="miconstaricon1 clr-00-Opcty5 pos-absolute font-13 left-25 top0"></i>
                                                     </i>
-                                                    {{appUsersChartData[0]}} Unique athletes in entire club
+                                                    {{uniqueAthletes}} Unique athletes in entire club
                                                 </p>
                                             </div>
                                         </div>
@@ -1232,15 +1232,24 @@
                                                                             </ngx-image-viewer>
                                                                         </div>
 
-                                                                        <video controls *ngIf="!clist.isImage"
+                                                                        <!-- <video controls *ngIf="!clist.isImage"
                                                                             style="outline: none;" class="feedListVideo"
                                                                             #video alt="Video thumbnail" width="50%"
                                                                             height="400px"
                                                                             id="myvideo-{{feedIndex}}-{{videoIndex}}">
                                                                             <source [src]="getImageUrl(photoObj)"
                                                                                 type="video/mp4">
-                                                                        </video>
+                                                                        </video> -->
                                                                     </div>
+                                                                </div>
+                                                                <div *ngIf="clist.videoIds && clist.videoIds.length >0">
+                                                                    <video controls style="outline: none;"
+                                                                        class="feedListVideo" #video
+                                                                        alt="Video thumbnail" width="30%" height="200px"
+                                                                        id="myvideo-{{feedIndex}}-{{videoIndex}}">
+                                                                        <source [src]="getImageUrl(clist.videoIds)"
+                                                                            type="video/mp4">
+                                                                    </video>
                                                                 </div>
                                                                 <p class="clr-00-Opcty4 mb5"
                                                                     *ngIf="!clist.isEditing && clist.commentText">

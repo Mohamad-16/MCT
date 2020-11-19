@@ -225,7 +225,7 @@ export class AthleteDetailComponent {
                     key: 'name'
                 },
                 {
-                    label: 'Date Range',
+                    label: 'Date added to event',
                     key: 'createdAt'
                 },
                 {
