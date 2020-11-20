@@ -218,7 +218,7 @@ export class TextareaComponent implements OnInit {
         reader.onload = (e: FileReaderEvent) => {
             this.imageDetails = e;
             this.listOfFeeds[this.feedIndex].preview = e.target.result;
-            console.log("vent.target.files[0] --imageDetails", e.target.result, this.imageDetails);
+            // console.log("vent.target.files[0] --imageDetails", e.target.result, this.imageDetails);
 
         };
         reader.readAsDataURL(event.target.files[0]);
