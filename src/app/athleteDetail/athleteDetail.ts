@@ -725,6 +725,7 @@ export class AthleteDetailComponent {
             this.athleteDetail.prefTeamsCopy = this.scopeChangeRequestDetail.prefTeamIds
             this.athleteDetail.prefClasses = this.scopeChangeRequestDetail.prefClassIds
             this.athleteDetail.prefClassesCopy = this.scopeChangeRequestDetail.prefClassIds
+            this.athleteDetail.prefLocationId = this.scopeChangeRequestDetail.prefLocationId
             this.athleteDetailTabChange();
             this.refresh()
         }
