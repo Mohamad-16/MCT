@@ -254,8 +254,6 @@ export class DashboardComponent {
         this.ErrorshowService.logAmplitudeEvent(amplitudeData);
     };
     onChange($event) {
-        console.log("change");
-
         this.locationArray = [];
         //console.log('event check', $event);
         let calReq = {
@@ -296,9 +294,6 @@ export class DashboardComponent {
                 calReq.filters.valueFilters.push(changeObj);
             }
         });
-
-        console.log(this.locationArray);
-
         this.getOverAllStatistics1();
         this.getAthletesAvg1(this.locationArray);
         this.CalenderService.getCalenderList(calReq).subscribe(data => {

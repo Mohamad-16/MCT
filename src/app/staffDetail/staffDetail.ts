@@ -1055,11 +1055,11 @@ export class StaffDetailComponent {
             this.showErrorMessage('Please fill valid postalCode');
             return false
         }
-        else if (+this.staffDetail.age >= 16 && _.isEmpty(this.staffDetail.USASFno)) {
+        // else if (+this.staffDetail.age >= 16 && _.isEmpty(this.staffDetail.USASFno)) {
 
-            this.showErrorMessage('Please fill USASF Credentialling Number')
-            return false
-        }
+        //     this.showErrorMessage('Please fill USASF Credentialling Number')
+        //     return false
+        // }
         // else if (+this.staffDetail.age >= 16 && this.usasf_exp.jsdate && moment(this.usasf_exp.jsdate).isSameOrBefore(moment())) {
         //     this.showErrorMessage('Invalid USASF Expiry Date')
         //     return false
