@@ -730,6 +730,7 @@ export class StaffDetailComponent {
             "firstName": staffDet.firstName,
             "lastName": staffDet.lastName,
             "gender": staffDet.gender,
+            "currentSeason": staffDet.currentSeason,
             "isRegisterd": staffDet.isRegisterd,
             "isAlsoAnAthlete": staffDet.scopes.includes('ATHLET'),
             "isAReceptionist": staffDet.scopes.includes('STAFF'),
@@ -1731,6 +1732,10 @@ export class StaffDetailComponent {
                     }
                     this.filterQuery.filters.type = "VALUE";
                     this.filterQuery.filters.valueFilters.push(filter);
+                    if (this.staffDetail.currentSeason && this.selectedTabIndx == 0) {
+                        this.filterQuery.filters.valueFilters.push({ key: 'season', value: this.staffDetail.currentSeason })
+
+                    }
                 }
                 if (this.selectedTabIndx == 1) {
                     let filter = {
@@ -1776,6 +1781,10 @@ export class StaffDetailComponent {
                         }
                     ];
                     this.filterQuery.filters.type = "BOTH";
+                    if (this.staffDetail.currentSeason) {
+                        this.filterQuery.filters.valueFilters.push({ key: 'season', value: this.staffDetail.currentSeason })
+
+                    }
                 }
                 console.log('this.metaJsonfile[this.selectedTabIndx]', this.metaJsonfile[this.selectedTabIndx]);
 

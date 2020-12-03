@@ -786,7 +786,8 @@ export class AthleteDetailComponent {
             "FirstAidId": athleteDetail.FirstAidId,
             "USASFno": athleteDetail.USASFno,
             "USASFExpDate": athleteDetail.USASFExpDate,
-            "isChild": athleteDetail.isChild
+            "isChild": athleteDetail.isChild,
+            "currentSeason": athleteDetail.currentSeason
         };
 
         if (this.athleteDetail.contacts.length > 0) {
@@ -1371,7 +1372,7 @@ export class AthleteDetailComponent {
             }
         }
         else {
-            //console.log("else", this.selectedTabIndx)
+            console.log("else", this.selectedTabIndx)
             //console.log('this.metaJsonfile[this.selectedTabIndx]', this.selectedTabIndx, this.metaJsonfile[this.selectedTabIndx]);
 
             if (this.metaJsonfile[this.selectedTabIndx] && this.metaJsonfile[this.selectedTabIndx].length > 0) {
@@ -1382,6 +1383,10 @@ export class AthleteDetailComponent {
                     }
                     this.filterQuery.filters.type = "VALUE";
                     this.filterQuery.filters.valueFilters = [filter];
+                    if (this.athleteDetail.currentSeason) {
+                        this.filterQuery.filters.valueFilters.push({ key: 'season', value: this.athleteDetail.currentSeason })
+
+                    }
                 } else if (this.selectedTabIndx == 5 || this.selectedTabIndx == 6) {
                     this.filterQuery.filters.valueFilters = []
                     let filter = {
@@ -1505,6 +1510,10 @@ export class AthleteDetailComponent {
                         }
                     );
                     this.filterQuery.filters.type = "BOTH";
+                    if (this.athleteDetail.currentSeason) {
+                        this.filterQuery.filters.valueFilters.push({ key: 'season', value: this.athleteDetail.currentSeason })
+
+                    }
                 }
                 if (this.selectedTabIndx == 2) {
                     this.filterQuery.filters.rangeFilter = [
