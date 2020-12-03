@@ -401,12 +401,15 @@ export class StaffComponent {
                 'key': 'currentSeason',
                 'value': selectedSeasonId
             }
-            let obj2 = {
-                'key': 'currentSeason',
-                'value': null
+            // let obj2 = {
+            //     'key': 'currentSeason',
+            //     'value': null
+            // }
+            // this.filterQuery.filters['valueFilters'].push(obj);
+            // this.filterQuery.filters['valueFilters'].push(obj2);
+            if (!_.isEmpty(selectedSeasonId) && selectedSeasonId != 'All Season') {
+                this.filterQuery.filters['valueFilters'].push(obj);
             }
-            this.filterQuery.filters['valueFilters'].push(obj);
-            this.filterQuery.filters['valueFilters'].push(obj2);
         }
         if ([7, 4].includes(this.selectedTabIndx) && selectedSeasonId && selectedSeasonId != 'All Season' && _.isEmpty(this.seasonId)) {
             let obj = {
