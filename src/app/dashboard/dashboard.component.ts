@@ -931,13 +931,13 @@ export class DashboardComponent {
                 ]
             }
         }
-        let obj = {
-            "key": "season",
-            "value": this.seasonId
-        }
-        if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
-            coachAbsenceRequest.filters['valueFilters'].push(obj);
-        }
+        // let obj = {
+        //     "key": "season",
+        //     "value": this.seasonId
+        // }
+        // if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+        //     coachAbsenceRequest.filters['valueFilters'].push(obj);
+        // }
 
         this.staffLeaveListLoading = true;
         this.SettingService.getCoachList(coachAbsenceRequest).subscribe(
@@ -977,13 +977,13 @@ export class DashboardComponent {
                 ]
             }
         }
-        let obj = {
-            "key": "season",
-            "value": this.seasonId
-        }
-        if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
-            casualClassBookingFilter.filters['valueFilters'].push(obj);
-        }
+        // let obj = {
+        //     "key": "season",
+        //     "value": this.seasonId
+        // }
+        // if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+        //     casualClassBookingFilter.filters['valueFilters'].push(obj);
+        // }
         this.casualClassBookingListLoading = true;
         this.SettingService.getCasualClassBookingList(casualClassBookingFilter).subscribe(
             responseData => {
