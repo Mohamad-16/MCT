@@ -593,6 +593,7 @@ export class AthleteDetailComponent {
         if (this.param.requestId) {
             this.getScopeChangeRequestData(this.param.requestId)
         } else if (this.param.preApprovalReqId) {
+            console.log("preregister ");
             this.getPreApprovalReqData(this.param.preApprovalReqId);
         } else if (this.paramStatus == "inactive") {
             //console.log("inactive athelee ");
