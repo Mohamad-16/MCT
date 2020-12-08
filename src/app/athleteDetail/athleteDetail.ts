@@ -1387,7 +1387,7 @@ export class AthleteDetailComponent {
                         this.filterQuery.filters.valueFilters.push({ key: 'season', value: this.athleteDetail.currentSeason })
 
                     }
-                } else if (this.selectedTabIndx == 5 || this.selectedTabIndx == 6) {
+                } else if (this.selectedTabIndx == 5) {
                     this.filterQuery.filters.valueFilters = []
                     let filter = {
                         key: "athlete._id",
@@ -1416,6 +1416,14 @@ export class AthleteDetailComponent {
                         ];
                         this.filterQuery.filters.type = "BOTH";
                     }
+                } else if (this.selectedTabIndx == 6) {
+                    this.filterQuery.filters.valueFilters = []
+                    let filter = {
+                        key: "athlete._id",
+                        value: this.athleteDetail._id
+                    }
+                    this.filterQuery.filters.type = "VALUE";
+                    this.filterQuery.filters.valueFilters = [filter];
                 }
 
                 if (this.selectedTabIndx == 3) {
