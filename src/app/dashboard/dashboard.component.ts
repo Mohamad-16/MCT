@@ -443,46 +443,7 @@ export class DashboardComponent {
 
         this._lightbox.open(albums, index, { wrapAround: true, showImageNumberLabel: true });
     }
-    getOverAllStatistics1() {
-        console.log("getOverAllStatistics 1", this.locationArray);
-        this.multiLocation = ""
-        let req: any = {}
-        req = {
 
-            "seasonId": this.seasonId,
-            "date": moment(this.selectedDate).format('YYYY-MM-DD')
-        }
-        if (this.locationArray.length > 0) {
-            var counter = 1
-            this.locationArray.forEach(element => {
-                if (counter != this.locationArray.length) {
-                    this.multiLocation += element + ","
-
-                }
-                else {
-                    this.multiLocation += element
-                }
-                counter++
-
-            });
-            req.location = this.multiLocation;
-        } else {
-            req.location = "All Club";
-        }
-        this.SettingService.getOverAllStatistics(req).subscribe(
-            data => {
-                this.uniqueAthletes = data.result.appuser_chart.count[0]
-                console.log(this.uniqueAthletes);
-
-            },
-            err => {
-                let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror);
-            }
-        )
-
-
-    }
     getOverAllStatistics() {
         console.log("getOverAllStatistics", this.selectedLocation);
 
@@ -560,7 +521,47 @@ export class DashboardComponent {
         //         this.ErrorshowService.Showerror(showerror);
         //     }
         // )
+        this.selectedDate = new Date();
+    }
+    getOverAllStatistics1() {
+        console.log("getOverAllStatistics 1", this.locationArray);
+        this.multiLocation = ""
+        let req: any = {}
+        req = {
 
+            "seasonId": this.seasonId,
+            "date": moment(this.selectedDate).format('YYYY-MM-DD')
+        }
+        if (this.locationArray.length > 0) {
+            var counter = 1
+            this.locationArray.forEach(element => {
+                if (counter != this.locationArray.length) {
+                    this.multiLocation += element + ","
+
+                }
+                else {
+                    this.multiLocation += element
+                }
+                counter++
+
+            });
+            req.location = this.multiLocation;
+        } else {
+            req.location = "All Club";
+        }
+        this.SettingService.getOverAllStatistics(req).subscribe(
+            data => {
+                this.uniqueAthletes = data.result.appuser_chart.count[0]
+                console.log(this.uniqueAthletes);
+
+            },
+            err => {
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror);
+            }
+        )
+
+        this.selectedDate = new Date();
     }
     getInitialData() {
 
@@ -578,6 +579,7 @@ export class DashboardComponent {
         this.locations = [];
 
         this.getOverAllStatistics();
+        this.getOverAllStatistics1();
         this.SettingService.getLocationList().subscribe(
             data => {
                 let i = 0;
