@@ -70,7 +70,7 @@ export class StaffDetailComponent {
     coachOrRecp: string = 'coach';
     tabListArr: any = ['Teams', 'Classes', 'Upcoming Events', 'Absence Requests', 'Attendance', 'Family Unit', 'History'];
     tabsDisabledForPendingCoach: any = ['Absence Requests', 'Attendance', 'Family Unit'];
-    tabDisabledForInactiveUser: any = ['Teams', 'Classes', 'Upcoming Events', 'Absence Requests', 'Attendance', 'Family Unit'];
+    tabDisabledForInactiveUser: any = ['Teams', 'Classes', 'Upcoming Events', 'Family Unit'];
     staffDetail: any;
     scopeChangeRequestDetail: any
     coachLevel: string = 'coach';

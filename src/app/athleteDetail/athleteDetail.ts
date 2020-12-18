@@ -65,7 +65,7 @@ export class AthleteDetailComponent {
     ];
     tabListArr: any = ['Family Unit', 'Teams', 'Classes', 'Attendance', 'Upcoming Events', 'Absence Requests', 'Injury Report', 'Casual Classes', 'History'];
     tabsDisabledForPendingAthlete: any = ['Family Unit', 'Attendance', 'Absence Requests', 'Injury Report', 'Casual Classes', 'History'];
-    tabDisabledForInactiveUser: any = ['Family Unit', 'Teams', 'Classes', 'Upcoming Events', 'Absence Requests', 'Injury Report', 'Casual Classes'];
+    tabDisabledForInactiveUser: any = ['Family Unit', 'Teams', 'Classes', 'Upcoming Events'];
     athleteDetail: any;
     scopeChangeRequestDetail: any
 

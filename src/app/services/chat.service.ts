@@ -279,6 +279,22 @@ export class ChatService {
     var room = Strophe.getBareJidFromJid(from);
     var senderJid = _message.attributes.senderJID ? _message.attributes.senderJID.value : "";
     var messageID = _message.attributes.messageID ? _message.attributes.messageID.value : ""
+    // changes for android start
+    // if (_message && _message.attributes && _message.attributes.senderJID) {
+    //   var senderJid = _message.attributes.senderJID.value ? _message.attributes.senderJID.value : ""
+    // }
+    // else if (_message && _message.getElementsByTagName('senderJID') && _message.getElementsByTagName("senderJID") != null) {
+    //   console.log(_message.getElementsByTagName("senderJID").innerHTML)
+    //   var senderJid = _message.getElementsByTagName("senderJID").item(0).innerHTML ? _message.getElementsByTagName('senderJID').item(0).innerHTML : "";
+
+    // }
+    // if (_message && _message.attributes && _message.attributes.messageID) {
+    //   var messageID = _message.attributes.messageID.value ? _message.attributes.messageID.value : ""
+    // } else if (_message && (_message.getElementsByTagName('messageID') && _message.getElementsByTagName('messageID')) != null) {
+
+    //   var messageID = _message.getElementsByTagName('messageID').item(0).innerHTML ? _message.getElementsByTagName('messageID').item(0).innerHTML : ""
+    // }
+    // end
     var date = moment();
     var hasDelay = false;
 
@@ -368,10 +384,28 @@ export class ChatService {
     message.id = messageID;
     message.teamJID = room;
     message.message = _message.getElementsByTagName('body').item(0).innerHTML;//_message.firstChild.textContent;
+    // changes for android
+    // message.message = _message.getElementsByTagName('body') && _message.getElementsByTagName('body') != null ? _message.getElementsByTagName('body').item(0).innerHTML : "";//_message.firstChild.textContent;
     message.date = date;
     message.seconds = date.unix();
     message.senderName = _message.attributes.senderName ? _message.attributes.senderName.value : "";
     message.profilePictureID = _message.attributes.senderProfilePictureID ? _message.attributes.senderProfilePictureID.value : "";
+    // changes for android start
+    // if (_message && _message.attributes && _message.attributes.senderName) {
+    //   message.senderName = _message.attributes.senderName.value ? _message.attributes.senderName.value : ""
+    // } else if (_message && _message.getElementsByTagName('senderName') && _message.getElementsByTagName('senderName') != null) {
+    //   message.senderName = _message.getElementsByTagName('senderName').item(0).innerHTML ? _message.getElementsByTagName('senderName').item(0).innerHTML : ""
+    // }
+    // else {
+    //   message.senderName = ""
+    // }
+    // if (_message && _message.attributes && _message.attributes.senderProfilePictureID) {
+    //   message.profilePictureID = _message.attributes.senderProfilePictureID.value ? _message.attributes.senderProfilePictureID.value : ""
+    // } else if (_message && _message.getElementsByTagName('senderProfilePictureID') && _message.getElementsByTagName('senderProfilePictureID') != null) {
+
+    //   message.profilePictureID = _message.getElementsByTagName('senderProfilePictureID').item(0).innerHTML ? _message.getElementsByTagName('senderProfilePictureID').item(0).innerHTML : ""
+    // }
+    // end..
     message.isSender = senderJid == CommonService.getUserJid(this.currentUserID);
     this.storeMessage(message);
 
@@ -392,19 +426,41 @@ export class ChatService {
     }
   }
 
+  // sendMessage(_message: string, imageOrVideoFileKey: string = ""): Message {
+
+  //   let messageId = this.generateMessageID();
+  //   this.connection.send(
+  //     $msg({
+  //       to: CommonService.getTeamJid(this.currentlyViewingTeam._id),
+  //       senderJID: CommonService.getUserJid(this.currentUserID),
+  //       senderName: "Admin",
+  //       senderProfilePictureID: localStorage.getItem('clubImage'),
+  //       type: "groupchat",
+  //       messageID: messageId
+  //     })
+  //       .c('body').t(_message));
+  //   return this.getMessageObject(_message, imageOrVideoFileKey, null, messageId);
+  // }
   sendMessage(_message: string, imageOrVideoFileKey: string = ""): Message {
 
     let messageId = this.generateMessageID();
-    this.connection.send(
-      $msg({
-        to: CommonService.getTeamJid(this.currentlyViewingTeam._id),
-        senderJID: CommonService.getUserJid(this.currentUserID),
-        senderName: "Admin",
-        senderProfilePictureID: localStorage.getItem('clubImage'),
-        type: "groupchat",
-        messageID: messageId
-      })
-        .c('body').t(_message));
+    var m = $msg({
+      to: CommonService.getTeamJid(this.currentlyViewingTeam._id),
+      senderJID: CommonService.getUserJid(this.currentUserID),
+      senderName: "Admin",
+      senderProfilePictureID: localStorage.getItem('clubImage'),
+      type: "groupchat",
+      messageID: messageId
+    }).c("body").t(_message);
+    // custom data
+    m.up().c('detail', { xmlns: 'urn:xmpp:time' })
+    m.c("messageID").t(messageId)
+    m.up().c("senderJID").t(CommonService.getUserJid(this.currentUserID))
+    m.up().c("senderName").t("Admin")
+    m.up().c("senderProfilePictureID").t(localStorage.getItem('clubImage'))
+    // m.up().c("data", { messageID: messageId, senderJID: CommonService.getUserJid(this.currentUserID), senderName: "Admin", senderProfilePictureID: localStorage.getItem('clubImage') });
+    this.connection.send(m);
+    console.log(m);
     return this.getMessageObject(_message, imageOrVideoFileKey, null, messageId);
   }
 
