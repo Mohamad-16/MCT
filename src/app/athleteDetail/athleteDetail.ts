@@ -143,6 +143,7 @@ export class AthleteDetailComponent {
     paramStatus: any;
     @ViewChild("ageChangeConfirm") ageChangeConfirmModel: ConfirmBackModel;
     @ViewChild("saveConfirm") saveConfirmModel: ConfirmBackModel;
+    @ViewChild("savePreApprovalConfirm") savePreApprovalConfirm: ConfirmBackModel;
     values: any;
     historyData: any;
     tableOffset: number;
@@ -1682,9 +1683,17 @@ export class AthleteDetailComponent {
     }
 
     respondToPreApprovalReqest(response) {
+
+        // var request = {
+        //     id: this.param.preApprovalReqId,
+        //     approve: response,
+        // }
         var request = {
-            id: this.param.preApprovalReqId,
-            approve: response,
+            requestId: this.param.preApprovalReqId,
+            filledAASCFParticipantWaiverForm: this.athleteDetail.filledAASCFParticipantWaiverForm,
+            filledAthleteMembershipForm: this.athleteDetail.filledAthleteMembershipForm,
+            payment: this.athleteDetail.payment,
+            invoice: this.athleteDetail.invoice
         }
         this.listLoader = true;
         this.SettingService.approveOrRejectSeasonPreApproval(request).subscribe(
@@ -1867,6 +1876,14 @@ export class AthleteDetailComponent {
         if (this.isValidationSuccess()) {
             this.askForSaveConfirmation()
         }
+    }
+    async validateForPreApprovalSave() {
+        if (this.validatePreapprovalRequest()) {
+            this.askForPreApprovalSaveConfirmation()
+        }
+    }
+    askForPreApprovalSaveConfirmation() {
+        this.savePreApprovalConfirm.openExportModel()
     }
 
     askForSaveConfirmation() {
@@ -3086,6 +3103,25 @@ export class AthleteDetailComponent {
             return false;
         }
 
+    }
+    validatePreapprovalRequest() {
+        if (!_.isBoolean(this.athleteDetail.filledAASCFParticipantWaiverForm)) {
+            this.showErrorMessage("Please choose AASCF Waiver")
+            return false
+        }
+        else if (!_.isBoolean(this.athleteDetail.filledAthleteMembershipForm)) {
+            this.showErrorMessage("Please choose AASCF Membership")
+            return false
+        }
+        else if (!_.isBoolean(this.athleteDetail.invoice)) {
+            this.showErrorMessage("Please choose Invoice")
+            return false
+        }
+        else if (!_.isBoolean(this.athleteDetail.payment)) {
+            this.showErrorMessage("Please choose Payment")
+            return false
+        }
+        return true
     }
 }
 

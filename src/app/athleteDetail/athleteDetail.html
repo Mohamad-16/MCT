@@ -16,6 +16,12 @@
                         (click)="validateForSave()">Save</button>
                 </div>
             </div>
+            <div class="save-btn-box" *ngIf="param.preApprovalReqId">
+                <div>
+                    <button class="btn-approve font-13 btn-gen font-13 brdr-primary-btn btn-basic plr40 ptb3"
+                        (click)="validateForPreApprovalSave()">Save</button>
+                </div>
+            </div>
         </div>
         <div class=" plr0 athletedetailContainerr brdr-rds-top-10">
             <div class="row mlr0 athletedetailHeader pad15">
@@ -71,7 +77,7 @@
                                 <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Reject</button>
                             </confirmDelete>
                         </li>
-
+                        <!-- 
                         <li *ngIf="param.preApprovalReqId && !athleteDetail.isRegisterd">
                             <confirmDelete (emitFun)="respondToPreApprovalReqest(true)" [arrIndex]="cIndex+1">
                                 <button class="btn-approve font-13">Approve</button>
@@ -81,7 +87,7 @@
                             <confirmDelete (emitFun)="respondToPreApprovalReqest(false)" [arrIndex]="cIndex+1">
                                 <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Reject</button>
                             </confirmDelete>
-                        </li>
+                        </li> -->
                         <!-- <li class="resetPass cursorPt">
                             <confirmDelete (emitFun)="resetPass()"
                                 *ngIf="athleteDetail.email && athleteDetail.email != ''">
@@ -1148,6 +1154,7 @@
         <casualClassBooking></casualClassBooking>
         <confirmBack #ageChangeConfirm (cancel)="resetAge()" [cancelButtonText]="'Reset age'"></confirmBack>
         <confirmBack #saveConfirm (emitFun)="updateBasicInfo()"></confirmBack>
+        <confirmBack #savePreApprovalConfirm (emitFun)="respondToPreApprovalReqest(false)"></confirmBack>
         <!--<newfamily (emitfun)="updateContact($event , res)" [clist]="athleteDetail.contacts"></newfamily>-->
 
 
