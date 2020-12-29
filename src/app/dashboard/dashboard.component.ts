@@ -969,11 +969,7 @@ export class DashboardComponent {
                 "type": "VALUE",
                 "valueFilters": [
                     {
-                        "key": "isApproved",
-                        "value": false
-                    },
-                    {
-                        "key": "isRejected",
+                        "key": "isCancelled",
                         "value": false
                     }
                 ]
