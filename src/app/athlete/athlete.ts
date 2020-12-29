@@ -22,6 +22,7 @@ import { result } from 'underscore';
 import { readdirSync } from 'fs';
 import { promise } from 'protractor';
 import { reject } from 'core-js/fn/promise';
+import { log } from 'core-js';
 
 @Component({
     selector: 'athelete',
@@ -1738,19 +1739,15 @@ export class AthleteComponent {
                     "+approvedDate", "+rejectedDate"
                 ] : this.casualClassSort,
                 "pagination": this.filterQuery.pagination,
-                // "filters": {
-                //     "type": "VALUE",
-                //     "valueFilters": [
-                //         {
-                //             "key": "isApproved",
-                //             "value": false
-                //         },
-                //         {
-                //             "key": "isRejected",
-                //             "value": false
-                //         }
-                //     ]
-                // }
+                "filters": {
+                    "type": "VALUE",
+                    "valueFilters": [
+                        {
+                            "key": "isCancelled",
+                            "value": false
+                        }
+                    ]
+                }
             }
         }
         // if (this.selectedTabIndx != 2) {
