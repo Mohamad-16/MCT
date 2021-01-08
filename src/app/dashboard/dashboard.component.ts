@@ -924,13 +924,14 @@ export class DashboardComponent {
                 "limit": 5
             },
             "filters": {
-                "type": "VALUE",
+                "type": "BOTH",
                 "valueFilters": [
                     {
                         "key": "details.approvalDetails.isPending",
                         "value": true
                     }
-                ]
+                ],
+                "rangeFilter": []
             }
         }
         // let obj = {
@@ -940,7 +941,21 @@ export class DashboardComponent {
         // if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
         //     coachAbsenceRequest.filters['valueFilters'].push(obj);
         // }
+        let startDate = this.seasonData.filter(e => e._id == this.seasonId).map(e => e.startDate)
+        let endDate = this.seasonData.filter(e => e._id == this.seasonId).map(e => e.endDate)
+        console.log(startDate, endDate);
 
+        if (startDate && endDate) {
+            coachAbsenceRequest.filters.rangeFilter = [
+                {
+                    key: 'createdAt',
+                    value: {
+                        from: moment(new Date(startDate)).format('YYYY-MM-DD'),
+                        to: moment(new Date(endDate)).format('YYYY-MM-DD')
+                    }
+                }
+            ];
+        }
         this.staffLeaveListLoading = true;
         this.SettingService.getCoachList(coachAbsenceRequest).subscribe(
             data => {
@@ -971,8 +986,13 @@ export class DashboardComponent {
                     {
                         "key": "isCancelled",
                         "value": false
+                    },
+                    {
+                        "key": "event.season",
+                        "value": this.seasonId
                     }
-                ]
+                ],
+                "rangeFilter": []
             }
         }
         // let obj = {
