@@ -8,7 +8,8 @@ import { MdSnackBar } from '@angular/material';
 import { FormControl } from '@angular/forms';
 import { SettingService } from '../../services/settingService';
 import * as _ from 'underscore';
-
+import { TeamService } from '../../services/team.service';
+import { ErrorshowService } from '../../services/error_show.service';
 @Component({
     selector: "addCoach",
     templateUrl: "addCoachDialouge.html"
@@ -34,8 +35,10 @@ export class AddCoachModel {
     @Input() myindex: any;
     @Input() selectedCoaches: any;
     @Input() selectedLocation: any;
-    @Input() teamSeason:any;
-    @Input() eventSeason:any;
+    @Input() teamSeason: any;
+    @Input() eventSeason: any;
+    @Input() teamId: any;
+    @Input() selectedAthletes: any;
     ngOnInit() {
 
     }
@@ -46,8 +49,10 @@ export class AddCoachModel {
         this.config.data = {
             selectedCoaches: this.selectedCoaches,
             selectedLocation: this.selectedLocation,
-            teamSeason:this.teamSeason,
-            eventSeason:this.eventSeason
+            teamSeason: this.teamSeason,
+            eventSeason: this.eventSeason,
+            selectedAthletes: this.selectedAthletes,
+            teamId: this.teamId,
         }
         this.dialogRef = this.dialog.open(AddCoachModelDialoueComponet, this.config);
         if (this.myindex == 'new') {
@@ -93,8 +98,10 @@ export class AddCoachModelDialoueComponet {
     tempData: any;
     test: string;
     autoCompSelectedval: any;
-    teamSeason:any;
-    eventSeason:any;
+    teamSeason: any;
+    eventSeason: any;
+    selectedAthletes: any;
+    athleteInTeam: any = [];
     //******************************************
     myControl = new FormControl();
     filteredOptions: any;
@@ -107,14 +114,21 @@ export class AddCoachModelDialoueComponet {
     selectedCoaches: any = [];
     oldSelectedCoaches: any = [];
     locationsFilter: any = false;
+    teamId: any;
+    editLoader: boolean;
 
     //******************************************
 
     constructor(public dialogRef: MdDialogRef<AddCoachModelDialoueComponet>, private _sanitizer: DomSanitizer,
-        public snackBar: MdSnackBar, public SettingService: SettingService) {
+        public snackBar: MdSnackBar, public SettingService: SettingService, public TeamService: TeamService, public ErrorshowService: ErrorshowService) {
         let parentData = this.dialogRef._containerInstance.dialogConfig.data;
         this.teamSeason = parentData.teamSeason;
         this.eventSeason = parentData.eventSeason;
+        this.selectedAthletes = parentData.selectedAthletes;
+        this.teamId = parentData.teamId;
+        if (this.teamId) {
+            this.getTeamDetail(this.teamId)
+        }
         if (parentData.selectedLocation && Array.isArray(parentData.selectedLocation) && parentData.selectedLocation.length > 0) {
             this.locationsFilter = [];
             this.addLocFilter = false;
@@ -159,8 +173,10 @@ export class AddCoachModelDialoueComponet {
         return user ? user.firstName + user.lastName : user;
     }
 
-    onSelectAutocomplete(obj) {
-        this.tempData = obj;
+    onSelectAutocomplete(obj, event) {
+        if (event.source._selected) {
+            this.tempData = obj;
+        }
     }
 
     ngOnInit() {
@@ -230,13 +246,30 @@ export class AddCoachModelDialoueComponet {
     }
 
     addCoach() {
+        var alreadyInTeam = false
         if (this.tempData) {
-            this.data.push(this.tempData);
-            this.removeAutoCompleteSource(this.tempData['_id'].toString());
-            this.tempData = '';
-            this.test = ''
-            this.autoCompSelectedval = '';
-            this.getMoreRecords({ offset: this.currentPage });
+            if (this.tempData.scopes.includes("ATHLET") && this.tempData.scopes.includes("COACH")) {
+                if (this.teamId && this.athleteInTeam.findIndex(e => e._id == this.tempData._id) >= 0) {
+                    alreadyInTeam = true;
+                } else if (this.selectedAthletes.findIndex(e => e._id == this.tempData._id) >= 0) {
+                    alreadyInTeam = true;
+                }
+            }
+            if (!alreadyInTeam) {
+                this.data.push(this.tempData);
+                this.removeAutoCompleteSource(this.tempData['_id'].toString());
+                this.tempData = '';
+                this.test = ''
+                this.autoCompSelectedval = '';
+                this.getMoreRecords({ offset: this.currentPage });
+            }
+            else {
+                this.tempData = '';
+                this.autoCompSelectedval = '';
+                this.test = ''
+                this.ErrorshowService.showRespMesg({ statusMessage: "This user is already added as an Athlete" })
+            }
+
         }
         else {
             this.snackBar.open(MESSAGES.msg["sele_athlete"], '', {
@@ -333,16 +366,16 @@ export class AddCoachModelDialoueComponet {
                 ]
             }
         }
-        if(this.teamSeason){
-            obj.filters.valueFilters.push( {
+        if (this.teamSeason) {
+            obj.filters.valueFilters.push({
                 "key": "currentSeason",
-                "value":this.teamSeason
+                "value": this.teamSeason
             })
         }
-        if(this.eventSeason){
-            obj.filters.valueFilters.push( {
+        if (this.eventSeason) {
+            obj.filters.valueFilters.push({
                 "key": "currentSeason",
-                "value":this.eventSeason    
+                "value": this.eventSeason
             })
         }
         if (this.addLocFilter) {
@@ -353,8 +386,22 @@ export class AddCoachModelDialoueComponet {
         }
         this.SettingService.getAtheletList(obj).subscribe(
             data => {
-                this.coachLists = data.result.data;
+                this.coachLists = data.result.data
+                // console.log("1", this.coachLists);
                 this.showLoader = false;
+                // if (!this.teamId) {
+                //     console.log(this.selectedAthletes);
+                //     this.selectedAthletes.forEach(selAth => {
+                //         this.removeAutoCompleteSource(selAth._id)
+                //     });
+                // } else {
+                //     console.log("this.athleteInTeam", this.athleteInTeam);
+                //     this.athleteInTeam.forEach(selAth => {
+                //         this.removeAutoCompleteSource(selAth._id)
+                //     });
+                // }
+                // console.log("2", this.coachLists);
+
                 if (this.selectedCoaches.length > 0) {
                     this.selectedCoaches.forEach(selAth => {
                         this.removeAutoCompleteSource(selAth._id)
@@ -385,5 +432,21 @@ export class AddCoachModelDialoueComponet {
         this.getMoreRecords({ offset: this.currentPage });
         this.addAutoCompleteSourcr(obj)
     }
-
+    getTeamDetail(id) {
+        this.editLoader = true
+        this.TeamService.getTeamDetail(id).subscribe(
+            data => {
+                this.editLoader = false;
+                data.result.athlets.forEach(element => {
+                    this.athleteInTeam.push(element)
+                });
+                console.log("team data", this.athleteInTeam);
+            },
+            err => {
+                this.editLoader = false
+                // let showerror = JSON.parse(err._body);
+                // this.ErrorshowService.Showerror(showerror); 
+            }
+        )
+    }
 }

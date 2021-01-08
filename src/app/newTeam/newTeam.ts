@@ -17,6 +17,7 @@ import { ExportFile } from "../shared/export/exportDialogue"
 import { from } from 'rxjs/observable/from';
 import * as moment from 'moment'
 import { ConfirmBackModel } from 'app/shared/dialouges/newEventConfirmBack/confirmBackDialogue';
+import { log } from 'core-js/fn/log';
 
 @Component({
     //changeDetection: ChangeDetectionStrategy.OnPush,
@@ -80,6 +81,8 @@ export class NewTeamComponent {
     flag: boolean = false;
     flag1: boolean;
     selectedSeasonId: string;
+    emittedSelectedCoach: any = [];
+    emittedSelectedAthlete: any = [];
     constructor(private CalenderService: CalenderService, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private TeamService: TeamService, public toastr: ToastsManager, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private location: Location) {
 
     }
@@ -791,7 +794,20 @@ export class NewTeamComponent {
 
 
     deleteAction_list(res, i) {
-        //console.log('test', res, i);
+        console.log('test', res, i, this.rows[res - 1]);
+        var obj = this.rows[res - 1]
+        console.log(obj);
+        if (this.selectedTabIndx == 1) {
+            let idx = this.emittedSelectedCoach.findIndex(ath => obj._id == ath._id);
+            this.emittedSelectedCoach.splice(idx, 1);
+            console.log("delete coach", this.emittedSelectedCoach);
+        }
+        else if (this.selectedTabIndx == 0) {
+            let idx = this.emittedSelectedAthlete.findIndex(ath => obj._id == ath._id);
+            this.emittedSelectedAthlete.splice(idx, 1);
+            console.log("delete ath", this.emittedSelectedAthlete);
+        }
+
         if (this.selectedTabIndx == 0 && this.param.teamlId) {
             this.deleteAthleteFromTeam([this.rows[res - 1]], this.param.teamlId)
         } else if (this.selectedTabIndx == 1 && this.param.teamlId) {
@@ -841,11 +857,16 @@ export class NewTeamComponent {
 
     addNewAthlete(res) {
         //console.log('addNewAthlete emiteddd', res, this.athleteListArr, this[this.allArrList[this.selectedTabIndx]]);
+        console.log('added athlete emiteddd', res);
+        this.emittedSelectedAthlete = res.selectedData
+
         this.addAction(res);
     }
 
     addNewCoach(res) {
-        //console.log('addNewCoach emiteddd', res);
+        this.emittedSelectedCoach = res.selectedData;
+        console.log('addNewCoach emiteddd', res, this.emittedSelectedCoach);
+
         this.addAction(res);
     }
 

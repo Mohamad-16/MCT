@@ -41,7 +41,7 @@
                         </md-input-container>
                         <md-autocomplete #auto="mdAutocomplete" [displayWith]="displayFn">
                             <md-option *ngFor="let option of filteredOptions | async" [value]="option"
-                                (onSelectionChange)="onSelectAutocomplete(option)">
+                                (onSelectionChange)="onSelectAutocomplete(option,$event)">
                                 {{ option.firstName + ' ' + option.lastName }}
                             </md-option>
                         </md-autocomplete>
