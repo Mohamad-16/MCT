@@ -110,6 +110,7 @@ export class SettingComponent {
     public editor_privacyPolicy = `<h3>I am Example content</h3>`;
     public editor_absenceP = `<h3>I am Example content</h3>`;
     public editor_aboutUs = `<h3>I am Example content</h3>`;
+    device: number = 1;
     /*
        Options for editor
      */
@@ -307,6 +308,12 @@ export class SettingComponent {
                         // Modified
                         //width: 300
 
+                    },
+                    {
+                        label: 'Visible in Sign up',
+                        key: 'isHiddenInSignup',
+                        // Modified
+                        //width: 300
                     },
                     // {
                     //     label: '',
@@ -2865,7 +2872,37 @@ export class SettingComponent {
 
         }, 500);
     }
+    // onToggleChange(event, row) {
+    //     console.log(event, row);
 
+    // }
+    onToggleChange(event, row) {
+        console.log(event);
+
+        if (event) {
+            var url = "web/api/v1/settings/locations/visiblity/" + row.id
+            if (event.checked == true) {
+                var reqObject = {
+                    "isHiddenInSignup": false
+                }
+            } else {
+                var reqObject = {
+                    "isHiddenInSignup": true
+                }
+            }
+            this.SettingService.changeLocationVisiblityStatus(reqObject, url).subscribe(
+                data => {
+                    this.ErrorshowService.showRespMesg(data);
+
+                },
+                err => {
+                    let showerror = JSON.parse(err._body);
+                    this.ErrorshowService.showRespMesg(showerror);
+                }
+            )
+        }
+
+    }
 
 
 

@@ -225,6 +225,10 @@ export class SettingService {
         var respData = CommonService.authReq(url);
         return this.http.put(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
     }
+    changeLocationVisiblityStatus(reqObj, url) {
+        var respData = CommonService.authReq(url);
+        return this.http.put(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
+    }
     getAtheletList(reqObj) {
         var respData = CommonService.authReq('web/api/v1/user/list');
         return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
