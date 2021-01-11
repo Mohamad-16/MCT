@@ -358,3 +358,42 @@ datatable-body-cell:nth-child(1) > div > md-checkbox.example-margin.bgColor-Air-
 .ql-toolbar{
    display: none !important; 
 }
+.mat-slide-toggle.mat-checked:not(.mat-disabled) .mat-slide-toggle-thumb {
+    background-color: #9999ff  !important;
+}
+
+.mat-slide-toggle.mat-checked:not(.mat-disabled) .mat-slide-toggle-bar {
+    background-color: #c9caffeb !important;
+}
+
+textarea {
+  resize: none; 
+}
+
+.lightbox .lb-image { 
+  border : 0px !important;
+}
+
+.blue-snackbar {
+  background: #9999ff !important;
+}
+
+.mat-menu-panel {
+  border-radius: 10px;
+}
+
+.ngx-datatable.material .datatable-footer .datatable-pager li.active a {
+  background: #9999ff;
+}
+
+input[type="time"]::-webkit-clear-button {
+    display: none;
+}
+
+input[type=time]::-webkit-inner-spin-button, 
+input[type=time]::-webkit-outer-spin-button { 
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    margin: 0; 
+}

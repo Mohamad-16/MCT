@@ -17,7 +17,7 @@ import { QuillEditorModule } from 'ngx-quill-editor';
 import { FilterPipe } from '../pipes/search-filter.pipe'
 import { NgxMyDatePickerModule } from 'ngx-mydatepicker';
 import { DatetimePopupModule } from 'ngx-bootstrap-datetime-popup';
-
+import { MdSlideToggleModule } from '@angular/material';
 @NgModule({
     imports: [
         CommonModule,
@@ -38,6 +38,7 @@ import { DatetimePopupModule } from 'ngx-bootstrap-datetime-popup';
         QuillEditorModule,
         NgxMyDatePickerModule.forRoot(),
         DatetimePopupModule.forRoot(),
+        MdSlideToggleModule
     ],
     declarations: [SettingComponent, FilterPipe]
 })
