@@ -427,8 +427,8 @@
                                     ([ngModel])="athleteDetail.injuries"></textarea>
                             </div>
                         </div> -->
-                        <div class="col-md-12">
-                            <div class="col-md-3 pad15 height-130">
+                        <div class="col-md-12" style="display: flex;">
+                            <div class="col pad15 width20p height-130">
                                 <div class="centerText">
                                     <p class="width100 mb0 ptextColor text-center">
                                         <span class="max-width90 ellipsis">
@@ -456,7 +456,7 @@
 
                                 </div>
                             </div>
-                            <div class="col-md-3 pad15 height-130">
+                            <div class="col pad15 width20p height-130">
                                 <div class="centerText">
                                     <p class="width100 mb0 ptextColor text-center">
                                         <span class="max-width90 ellipsis">
@@ -481,7 +481,8 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-md-3 pad15 height-130">
+
+                            <div class="col pad15 width20p height-130">
                                 <div class="centerText">
                                     <p class="width100 mb0 ptextColor text-center">
                                         <span class="max-width90 ellipsis">
@@ -489,9 +490,9 @@
                                         </span>
                                     </p>
                                     <!-- <p class="mtb0 formStatus hidden-content text-center"
-                                        [ngClass]="athleteDetail.filledAthleteMembershipForm ? 'Downloaded' : ''">
-                                        {{athleteDetail.filledAthleteMembershipForm ? "Submitted": "Not Submitted"}}
-                                    </p> -->
+                                                                    [ngClass]="athleteDetail.filledAthleteMembershipForm ? 'Downloaded' : ''">
+                                                                    {{athleteDetail.filledAthleteMembershipForm ? "Submitted": "Not Submitted"}}
+                                                                </p> -->
 
                                     <select class="mtb0 hidden-content text-center"
                                         [ngClass]="athleteDetail.invoice ? 'greenText' : 'redText'"
@@ -505,7 +506,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-md-3 pad15 height-130">
+                            <div class="col pad15 width20p height-130">
                                 <div class="centerText">
                                     <p class="width100 mb0 ptextColor text-center">
                                         <span class="max-width90 ellipsis">
@@ -524,6 +525,30 @@
                                             Yes
                                         </option>
                                         <option [ngValue]='false' [selected]="!athleteDetail.payment">
+                                            No
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col width20p pad15 height-130" *ngIf="!param.preApprovalReqId">
+                                <div class="centerText">
+                                    <p class="width100 mb0 ptextColor text-center">
+                                        <span class="max-width90 ellipsis">
+                                            Registration payment
+                                        </span>
+                                    </p>
+                                    <!-- <p class="mtb0 formStatus hidden-content text-center"
+                                                                    [ngClass]="athleteDetail.filledAthleteMembershipForm ? 'Downloaded' : ''">
+                                                                    {{athleteDetail.filledAthleteMembershipForm ? "Submitted": "Not Submitted"}}
+                                                                </p> -->
+
+                                    <select class="mtb0 hidden-content text-center"
+                                        [ngClass]="athleteDetail.isRegPaid ? 'greenText' : 'redText'"
+                                        [(ngModel)]="athleteDetail.isRegPaid">
+                                        <option [ngValue]='true' [selected]="athleteDetail.isRegPaid">
+                                            Yes
+                                        </option>
+                                        <option [ngValue]='false' [selected]="!athleteDetail.isRegPaid">
                                             No
                                         </option>
                                     </select>

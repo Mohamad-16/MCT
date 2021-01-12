@@ -505,6 +505,7 @@ export class AthleteComponent {
                     data[i]['aascfWaiver'] = data[i]['filledAASCFParticipantWaiverForm'] ? "Submitted" : "Not Submitted"
                     data[i]['aascfMembership'] = data[i]['filledAthleteMembershipForm'] ? "Submitted" : "Not Submitted"
                     data[i]['invoiced'] = data[i]['invoice'] ? "Yes" : "No"
+                    data[i]['isRegPaid'] = data[i]['isRegPaid'] ? "Yes" : "No"
                     data[i]['paymentSetUp'] = data[i]['payment'] ? "Yes" : "No"
                     data[i]['activeOn'] = data[i]['activatedDate']
                     if ([0, 1, 2, 3, 5, 10, 4].includes(this.selectedTabIndx)) {
@@ -826,6 +827,12 @@ export class AthleteComponent {
                     key: 'invoiced',
                     dynamicClass: 'text-center',
                     prop: 'invoice'
+                },
+                {
+                    label: 'Registration Payment',
+                    key: 'isRegPaid',
+                    dynamicClass: 'text-center',
+                    prop: 'invoiisRegPaid'
                 },
                 {
                     label: 'Payment Set Up',
