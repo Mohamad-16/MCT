@@ -325,6 +325,7 @@ export class JazzDialogComponent {
                 { header: 'AASCF Membership', dataKey: 'AASCF_Membership' },
                 { header: 'Invoiced', dataKey: 'invoice' },
                 { header: 'Payment', dataKey: 'payment' },
+                { header: 'Registration Payment', dataKey: 'isRegPaid' }
             ];
             let pdfData = [];
             this.selectedRecords.forEach((data, idx) => {
@@ -358,7 +359,8 @@ export class JazzDialogComponent {
                     AASCF_Membership: (!_.isUndefined(data.filledAthleteMembershipForm) ? data.filledAthleteMembershipForm : false) ? "Yes" : "No",
 
                     payment: (!_.isUndefined(data.payment) ? data.payment : false) ? "Yes" : "No",
-                    invoice: (!_.isUndefined(data.invoice) ? data.invoice : false) ? "Yes" : "No"
+                    invoice: (!_.isUndefined(data.invoice) ? data.invoice : false) ? "Yes" : "No",
+                    isRegPaid: (!_.isUndefined(data.isRegPaid) ? data.isRegPaid : false) ? "Yes" : "No"
                 });
                 if (idx == this.selectedRecords.length - 1) {
                     this.makePdf('Athletes Report', columns, pdfData, 1700, 600)
@@ -601,7 +603,8 @@ export class JazzDialogComponent {
                     "AASCF_Waiver": (!_.isUndefined(data.filledAASCFParticipantWaiverForm) ? data.filledAASCFParticipantWaiverForm : false) ? "Yes" : "No",
                     "AASCF_Membership": (!_.isUndefined(data.filledAthleteMembershipForm) ? data.filledAthleteMembershipForm : false) ? "Yes" : "No",
                     "Invoiced": (!_.isUndefined(data.invoice) ? data.invoice : false) ? "Yes" : "No",
-                    "Payment_Set_Up": (!_.isUndefined(data.payment) ? data.payment : false) ? "Yes" : "No"
+                    "Payment_Set_Up": (!_.isUndefined(data.payment) ? data.payment : false) ? "Yes" : "No",
+                    "Registration_Payment": (!_.isUndefined(data.isRegPaid) ? data.isRegPaid : false) ? "Yes" : "No"
 
                 });
                 if (idx == this.selectedRecords.length - 1 && this.selectedOption == 2) {

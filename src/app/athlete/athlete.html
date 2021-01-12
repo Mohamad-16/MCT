@@ -326,7 +326,7 @@
                         *ngIf="list.key != 'activeInactive' &&  list.key != 'status' && list.key != 'activeOn' && selectedTabIndx !=8 && selectedTabIndx!=9 && selectedTabIndx!=7 && selectedTabIndx != 0 && selectedTabIndx != 4">
                         <div>
                             <span
-                                *ngIf="list.key != 'name' && list.key != 'prefLocationId' && list.key != 'aascfWaiver'  && list.key != 'aascfMembership' && list.key != 'invoiced' && list.key != 'paymentSetUp'">{{row[list.key]}}</span>
+                                *ngIf="list.key != 'name' && list.key != 'prefLocationId' && list.key != 'aascfWaiver'  && list.key != 'aascfMembership' && list.key != 'invoiced' && list.key != 'paymentSetUp'&& list.key != 'isRegPaid'">{{row[list.key]}}</span>
                             <span *ngIf="list.key == 'name'" class="link-click" (click)="viewDetail(row)">
                                 {{row[list.key]}}</span>
                             <span *ngIf="list.key == 'prefLocationId'">{{getLocationList(row)}}</span>
@@ -340,6 +340,10 @@
                             </span>
                             <span class="mtb0 formStatus hidden-content" *ngIf="list.key =='invoiced'"
                                 [ngClass]="row?.invoiced == 'Yes' ? 'Downloaded' : ''">
+                                {{row[list.key]}}
+                            </span>
+                            <span class="mtb0 formStatus hidden-content" *ngIf="list.key =='isRegPaid'"
+                                [ngClass]="row?.isRegPaid == 'Yes' ? 'Downloaded' : ''">
                                 {{row[list.key]}}
                             </span>
                             <span class="mtb0 formStatus hidden-content" *ngIf="list.key =='paymentSetUp'"

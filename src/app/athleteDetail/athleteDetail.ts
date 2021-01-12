@@ -776,6 +776,7 @@ export class AthleteDetailComponent {
             "filledAthleteMembershipForm": athleteDetail.filledAthleteMembershipForm ? athleteDetail.filledAthleteMembershipForm : false,
             "payment": !_.isUndefined(athleteDetail.payment) ? athleteDetail.payment : false,
             "invoice": !_.isUndefined(athleteDetail.invoice) ? athleteDetail.invoice : false,
+            "isRegPaid": !_.isUndefined(athleteDetail.isRegPaid) ? athleteDetail.isRegPaid : false,
             "isActive": athleteDetail.isActive,
             "contractFile": athleteDetail.coachCotract,
             "levelBuilding": athleteDetail.prefUSAFLevelBuildingSkills,
@@ -820,7 +821,7 @@ export class AthleteDetailComponent {
             for (const key in newObj) {
                 this.athleteDetail.contacts.push(newObj[key]);
             }
-            console.log("------------------------------------> ", this.athleteDetail.contacts);
+
         }
 
         //console.log("---+--+--", this.athleteDetail.isRejected);
@@ -949,7 +950,7 @@ export class AthleteDetailComponent {
     }
 
     onRowLimitChange(value) {
-        //console.log("Limit changed")
+
         this.currentRowLimit = +value
         if (this.selectedTabIndx == 8) {
 
@@ -1010,7 +1011,7 @@ export class AthleteDetailComponent {
 
             ];
         }
-        //console.log("this.selectedTabIndx------>", this.selectedTabIndx);
+
 
         if (this.selectedTabIndx == 8) {
             this.mainType = "";
@@ -1034,12 +1035,11 @@ export class AthleteDetailComponent {
 
     getColumnList() {
         this.columnList = this.metaColumnList[this.selectedTabIndx]['mycolumn'];
-        //console.log('this.columnList', this.columnList);
     }
 
     //pagination Event
     async getMoreRecords(event) {
-        //console.log("get more records")
+
         this.loading = true;
         this.drawAgain = false;
         this.tabsDisabled = true;
@@ -1375,7 +1375,6 @@ export class AthleteDetailComponent {
         }
         else {
             console.log("else", this.selectedTabIndx)
-            //console.log('this.metaJsonfile[this.selectedTabIndx]', this.selectedTabIndx, this.metaJsonfile[this.selectedTabIndx]);
 
             if (this.metaJsonfile[this.selectedTabIndx] && this.metaJsonfile[this.selectedTabIndx].length > 0) {
                 if (this.selectedTabIndx == 1) {
@@ -1599,7 +1598,7 @@ export class AthleteDetailComponent {
     };
     async changeStatusTrue(event, list) {
         this.listLoader = true;
-        //console.log('event', event, list);
+
         let req = {
             "userId": this.param.athleteId,
             "isApprove": true
@@ -1734,8 +1733,6 @@ export class AthleteDetailComponent {
     }
 
     deleteAction(res, idx) {
-
-        //console.log('event-->', res, idx);
         let req = {
             "userId": this.param.athleteId,
             "isApprove": this.param.status
@@ -1774,8 +1771,6 @@ export class AthleteDetailComponent {
                 this.ageChangeConfirmModel.openExportModel()
             }
         }, 500)
-        //console.log("Age : " + this.athleteDetail.age)
-
     }
 
     hasAgeViolatingTeams(): { yes: boolean, violatingTeams: any[] } {
@@ -1820,7 +1815,6 @@ export class AthleteDetailComponent {
             },
             err => {
 
-                //console.log('Error Getting Teams', err);
             });
     }
 
@@ -1856,7 +1850,7 @@ export class AthleteDetailComponent {
     }
 
     async validateForSave() {
-        //console.log("Validate Called")
+
         const hasAgeViolatingTeams = this.hasAgeViolatingTeams()
         if (hasAgeViolatingTeams.yes) {
             var promises = []
@@ -1970,6 +1964,10 @@ export class AthleteDetailComponent {
             this.showErrorMessage("Please choose Invoice")
             return false
         }
+        else if (!_.isBoolean(this.athleteDetail.isRegPaid)) {
+            this.showErrorMessage("Please choose Registration payment")
+            return false
+        }
         else if (!_.isBoolean(this.athleteDetail.payment)) {
             this.showErrorMessage("Please choose Payment")
             return false
@@ -2040,6 +2038,7 @@ export class AthleteDetailComponent {
             filledAthleteMembershipForm: this.athleteDetail.filledAthleteMembershipForm,
             payment: this.athleteDetail.payment,
             invoice: this.athleteDetail.invoice,
+            isRegPaid: this.athleteDetail.isRegPaid,
             coachCotract: this.athleteDetail.contractFile,
             usasf: usasf,
             skillsAndPref: {
@@ -2054,7 +2053,7 @@ export class AthleteDetailComponent {
         if (_.isEmpty(this.athleteDetail.addressLine2)) {
             delete basicData.address.addressLine2;
         }
-        //console.log('basicData', basicData);
+
 
         removeNull(basicData);
         //console.log('basicData', basicData);
@@ -2068,7 +2067,6 @@ export class AthleteDetailComponent {
                     this.listLoader = false
                     resolve()
                 }, err => {
-                    //console.log("qqqqqq", JSON.parse(err._body));
                     this.ErrorshowService.showRespMesg(JSON.parse(err._body))
                     this.listLoader = false
                     this.getInitialData()
@@ -2089,7 +2087,7 @@ export class AthleteDetailComponent {
         let req = {
             locationIds: res.filter(location => !this.athleteDetail.prefLocationId.includes(location.id)).map(location => location.id)
         }
-        //console.log(req)
+
         this.listLoader = true
         this.AthleteService.addLocation(req, this.athleteDetail._id).subscribe(res => {
             this.listLoader = false
@@ -2118,7 +2116,6 @@ export class AthleteDetailComponent {
     }
 
     editContact(contact) {
-        //console.log("contact", contact)
 
         for (var i = 0; i < contact._id.length; i++) {
 
@@ -2131,7 +2128,7 @@ export class AthleteDetailComponent {
                 "isPrimary": contact.isPrimary,
                 "typeOfContact": contact.typeOfContact[i]
             }
-            //console.log(req)
+
             this.logAmplitudeEvent('ADMIN_ATHLET_CONTACT_EDIT');
             this.AthleteService.editContact(req).subscribe(
                 data => {
@@ -2171,8 +2168,6 @@ export class AthleteDetailComponent {
     }
 
     deleteContact(contact) {
-        //console.log(contact);
-
         if (contact.typeOfContact.length == 1) {
             let canDelete = false
 
@@ -2190,7 +2185,6 @@ export class AthleteDetailComponent {
                     "userId": this.athleteDetail._id,
                     "contactId": contact._id[0]
                 }
-                //console.log("Delete Called")
 
                 this.logAmplitudeEvent('ADMIN_ATHLET_CONTACT_DELETE');
                 this.AthleteService.deleteContact(req).subscribe(
@@ -2706,15 +2700,8 @@ export class AthleteDetailComponent {
     }
 
     onHistoryTypeSelect(e) {
-
-        //console.log(e)
-        //console.log(this.columnList)
         this.columnList = this.historyColumns[e]
-        //console.log("history--->" + e)
-        //console.log(this.columnList)
-        // membershipHistory: "membershipHistory",
-        //     teamHistory: "teamHistory",
-        //         eventHistory: "eventHistory"
+
         if (e == "membershipHistory") {
             this.mainType = "USERS"
             this.getHistory(this.mainType)
@@ -2814,7 +2801,7 @@ export class AthleteDetailComponent {
                         }
 
                         data['season'] = moment(historyData.season[0].startDate).format("DD MMM YYYY") + " - " + moment(historyData.season[0].endDate).format("DD MMM YYYY");
-                        //console.log("data", data);
+
                         rows.push(data);
                     } else if (mainType == "USERS") {
                         data = {};
@@ -2830,7 +2817,6 @@ export class AthleteDetailComponent {
                         // data['Action'] = historyMsg.user[historyData.subType];
                         data['createdAt'] = historyData.createdAt;
                         data['season'] = moment(historyData.season[0].startDate).format("DD MMM YYYY") + " - " + moment(historyData.season[0].endDate).format("DD MMM YYYY");
-                        //console.log("data", data);
                         rows.push(data);
                     }
                     else if (mainType == "CALENDER") {
@@ -2840,7 +2826,6 @@ export class AthleteDetailComponent {
                         }
                         data['createdAt'] = historyData.createdAt;
                         data['season'] = moment(historyData.season[0].startDate).format("DD MMM YYYY") + " - " + moment(historyData.season[0].endDate).format("DD MMM YYYY");
-                        //console.log("data", data);
                         rows.push(data);
                     }
 
@@ -2889,12 +2874,10 @@ export class AthleteDetailComponent {
         await this.SettingService.getHistoryList(reqObj).subscribe(res => {
             if (res && res.result && res.result.data && res.result.data[0]) {
                 this.listLoader = false
-                //console.log("response == >", res.result.data[0]);
 
                 this.getInActiveAtheleteDetail(res.result.data[0]);
             }
         }, err => {
-            //console.log("====", JSON.parse(err._body));
 
             this.listLoader = false
             this.ErrorshowService.showRespMesg(JSON.parse(err._body))
@@ -2902,7 +2885,6 @@ export class AthleteDetailComponent {
 
     }
     getInActiveAtheleteDetail(athleteDetail) {
-        //console.log("athleteDetail===>", athleteDetail);
 
         this.athleteDetail = {
             "createdAt": athleteDetail.user[0].activatedDate,
@@ -2943,6 +2925,7 @@ export class AthleteDetailComponent {
             "filledAthleteMembershipForm": athleteDetail.user[0].filledAthleteMembershipForm ? athleteDetail.user[0].filledAthleteMembershipForm : false,
             "payment": !_.isUndefined(athleteDetail.user[0].payment) ? athleteDetail.user[0].payment : false,
             "invoice": !_.isUndefined(athleteDetail.user[0].invoice) ? athleteDetail.user[0].invoice : false,
+            "isRegPaid": !_.isUndefined(athleteDetail.user[0].isRegPaid) ? athleteDetail.user[0].isRegPaid : false,
             "isActive": athleteDetail.user[0].isActive,
             "contractFile": athleteDetail.user[0].coachCotract,
             "levelBuilding": athleteDetail.user[0].prefUSAFLevelBuildingSkills,
@@ -2979,10 +2962,7 @@ export class AthleteDetailComponent {
             this.athleteDetail.contacts.push(newObj[key]);
         }
 
-        //console.log(this.athleteDetail.contacts);
-        //console.log("---+--+--", this.athleteDetail.isRejected);
         this.atheleteSeason = athleteDetail.currentSeason;
-        //console.log("athleteDetail.season", athleteDetail.currentSeason);
 
         this.filterForAddingEvents = {
             "searchKey": "",
@@ -3090,7 +3070,6 @@ export class AthleteDetailComponent {
         this.getTeamsForCurrentUser();
     }
     page(event) {
-        //console.log("event = >", event);
 
     }
     checkParent(Contactsobj) {
