@@ -593,8 +593,10 @@
     <new_location_c [selectedLocation]="eventData.athletLocations" [locationList]="selectedLocListArr"
         (emitfun)="addNewLocation($event, res)"> </new_location_c>
     <addAthlete [selectedAthletes]="eventData.athletes" [selectedLocation]="locationIds"
-        (emitfun)="addNewAthlete($event,res)"></addAthlete>
-    <addCoach [selectedCoaches]="eventData.staffs" (emitfun)="addNewCoach($event,res)" [selectedLocation]="locationIds">
+        (emitfun)="addNewAthlete($event,res)" [selectedCoaches]="eventData.staffs">
+    </addAthlete>
+    <addCoach [selectedCoaches]="eventData.staffs" (emitfun)="addNewCoach($event,res)" [selectedLocation]="locationIds"
+        [selectedAthletes]="eventData.athletes">
     </addCoach>
     <eventCancel [activeDates]="futureActiveDates" [cancelledActiveDates]="eventData.cancelledActiveDates"
         [eventDate]="eventDate" (emitfun)="cancelEvent($event,res)">

@@ -249,7 +249,7 @@ export class AddCoachModelDialoueComponet {
         var alreadyInTeam = false
         if (this.tempData) {
             if (this.tempData.scopes.includes("ATHLET") && this.tempData.scopes.includes("COACH")) {
-                if (this.teamId && this.athleteInTeam.findIndex(e => e._id == this.tempData._id) >= 0) {
+                if ((this.teamId) && this.athleteInTeam.findIndex(e => e._id == this.tempData._id) >= 0) {
                     alreadyInTeam = true;
                 } else if (this.selectedAthletes.findIndex(e => e._id == this.tempData._id) >= 0) {
                     alreadyInTeam = true;
@@ -389,18 +389,6 @@ export class AddCoachModelDialoueComponet {
                 this.coachLists = data.result.data
                 // console.log("1", this.coachLists);
                 this.showLoader = false;
-                // if (!this.teamId) {
-                //     console.log(this.selectedAthletes);
-                //     this.selectedAthletes.forEach(selAth => {
-                //         this.removeAutoCompleteSource(selAth._id)
-                //     });
-                // } else {
-                //     console.log("this.athleteInTeam", this.athleteInTeam);
-                //     this.athleteInTeam.forEach(selAth => {
-                //         this.removeAutoCompleteSource(selAth._id)
-                //     });
-                // }
-                // console.log("2", this.coachLists);
 
                 if (this.selectedCoaches.length > 0) {
                     this.selectedCoaches.forEach(selAth => {
