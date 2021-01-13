@@ -289,7 +289,7 @@ export class AddAthleteModelDialoueComponet {
                 }
             }
             if (validAthlete && this.tempData.scopes.includes("ATHLET") && this.tempData.scopes.includes("COACH")) {
-                if (this.teamId && this.coachInTeam.length != 0 && this.coachInTeam.findIndex(e => e._id == this.tempData._id) >= 0) {
+                if ((this.teamId) && this.coachInTeam.length != 0 && this.coachInTeam.findIndex(e => e._id == this.tempData._id) >= 0) {
                     validAthlete = false;
                     alreadyInTeam = true;
                 } else if (this.selectedCoaches.length != 0 && this.selectedCoaches.findIndex(e => e._id == this.tempData._id) >= 0) {
