@@ -813,12 +813,14 @@
                                         <img src="../../assets/cheerTribeImages/statusActive.png" *ngIf="row?.isActive">
                                         <img src="../../assets/cheerTribeImages/inactive1.png" *ngIf="!row?.isActive">
                                     </div>
-                                    <span *ngIf="list?.key == 'isHiddenInSignup'" aria-hidden="true">
-                                        <md-slide-toggle ngDefaultControl (change)="onToggleChange($event,row)"
-                                            [checked]="(row?.isHiddenInSignup && row?.isHiddenInSignup == true )">
-                                        </md-slide-toggle>
-                                    </span>
-
+                                    <div class="toggle">
+                                        <span *ngIf="list?.key == 'isHiddenInSignup'" aria-hidden="true"
+                                            class="txtCenter">
+                                            <md-slide-toggle ngDefaultControl (change)="onToggleChange($event,row)"
+                                                [checked]="row.isHiddenInSignup == false ">
+                                            </md-slide-toggle>
+                                        </span>
+                                    </div>
                                     <div class="dlteIcon txtCenter" aria-hidden="true"
                                         *ngIf="list?.key == 'statusAction'">
                                         <confirmDelete (emitFun)="deleteAction($event, row)"
