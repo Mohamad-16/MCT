@@ -313,7 +313,7 @@ export class SettingComponent {
                         label: 'Visible in Sign up',
                         key: 'isHiddenInSignup',
                         // Modified
-                        //width: 300
+                        dynamicClass: 'width100px'
                     },
                     // {
                     //     label: '',
