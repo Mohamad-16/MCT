@@ -986,22 +986,18 @@ export class DashboardComponent {
                     {
                         "key": "isCancelled",
                         "value": false
-                    },
-                    {
-                        "key": "event.season",
-                        "value": this.seasonId
                     }
                 ],
                 "rangeFilter": []
             }
         }
-        // let obj = {
-        //     "key": "season",
-        //     "value": this.seasonId
-        // }
-        // if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
-        //     casualClassBookingFilter.filters['valueFilters'].push(obj);
-        // }
+        let obj = {
+            "key": "event.season",
+            "value": this.seasonId
+        }
+        if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+            casualClassBookingFilter.filters['valueFilters'].push(obj);
+        }
         this.casualClassBookingListLoading = true;
         this.SettingService.getCasualClassBookingList(casualClassBookingFilter).subscribe(
             responseData => {
