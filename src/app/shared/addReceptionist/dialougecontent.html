@@ -101,6 +101,17 @@
                                 </select>
                             </div>
                         </div>
+                        <div class="col-xs-3">
+                            <div class="form-group"></div>
+                            <label>Season</label>
+                            <select [(ngModel)]="receptionistDetail.currentSeason"
+                            class="form-control"
+                            [disabled]="true" > 
+                                <option *ngFor="let season of currentSeason" selected="true"
+                                    [value]="season._id">{{season.startDate| date: 'dd MMM y'}} -
+                                    {{ season.endDate| date: 'dd MMM y'}}</option>
+                            </select>
+                        </div>
                     </div>
                 </div>
 

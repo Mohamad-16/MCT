@@ -1051,12 +1051,17 @@ export class StaffComponent {
                 "key": "seasonId",
                 "value": this.seasonId
             }
+            let obj5 = {
+                "key": "user.scopes",
+                "value": "STAFF"
+            }
             this.filterQuery.filters['valueFilters'].push(obj1);
             this.filterQuery.filters['valueFilters'].push(obj2);
             this.filterQuery.filters['valueFilters'].push(obj3);
             if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
                 this.filterQuery.filters['valueFilters'].push(obj4);
             }
+            this.filterQuery.filters['valueFilters'].push(obj5);
         } else if (this.selectedTabIndx == 3) {
             let obj = {
                 "key": "isRejected",

@@ -57,7 +57,8 @@ export class AddReceptionistModel {
 })
 
 export class AddReceptionistDialogueComponet {
-
+    seasonData: Array<any> = [];
+    currentSeason
     receptionistDetail: any = {}
     dataOfBirth: any
     today =new Date()
@@ -110,7 +111,8 @@ export class AddReceptionistDialogueComponet {
             },
             contact: {
                 emergencyContacts: this.receptionistDetail.contacts
-            }
+            },
+            seasonId: this.receptionistDetail.currentSeason
         }
 
         this.SettingService.createReceptionist(requestObject).subscribe(
@@ -228,7 +230,28 @@ export class AddReceptionistDialogueComponet {
     }
 
     ngOnInit() {
-
+        const filters = {
+            "pagination": {
+                "page": 0,
+                "index": 0,
+                "limit": 0
+            },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": []
+            },
+            "sort": [
+                "-startDate"
+            ]
+        }
+        this.SettingService.getSeasonDatesList(filters).subscribe(res => {
+            if (res && res['result'] && res['result']['data']) {
+                this.seasonData = res['result']['data'];
+                this.currentSeason = this.seasonData.filter(val => val.isActive == true)
+                console.log(this.currentSeason)
+                this.receptionistDetail.currentSeason = this.currentSeason[0]._id
+            }
+        })
     }
 
 }
