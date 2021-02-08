@@ -136,23 +136,29 @@
                                 </confirmDelete>
                             </li>
                             <li
-                                *ngIf="staffDetail.isRegisterd && staffDetail.isActive && !staffDetail.isDeactivaeReq && staffDetail.isAReceptionist && !param.preApprovalReqId">
+                                *ngIf="staffDetail.isRegisterd && staffDetail.isActive && !staffDetail.isDeactivaeReq && staffDetail.isAReceptionist && !param.preApprovalReqId && season==activeSeason?._id" >
                                 <confirmDelete (emitFun)="activateDeactivate(false)" [arrIndex]="cIndex+1"
                                     *ngIf="!isNewDoc">
                                     <button class="btn-deActivation font-13 ">Disable</button>
                                 </confirmDelete>
                             </li>
-                            <li *ngIf="staffDetail.isRegisterd && !staffDetail.isActive && !param.preApprovalReqId">
+                            <li *ngIf="!staffDetail.isRegisterd && staffDetail.isActive && !param.preApprovalReqId && staffDetail.isAReceptionist && season==activeSeason?._id">
                                 <confirmDelete (emitFun)="activateDeactivate(true)" [arrIndex]="cIndex+1"
                                     *ngIf="!isNewDoc">
                                     <button class="btn-approve font-13">Enable</button>
+                                </confirmDelete>
+                            </li>
+                            <li *ngIf="staffDetail.isRegisterd && staffDetail.isActive && staffDetail.isAReceptionist && activeSeason?._id && season!=activeSeason?._id" >
+                                <confirmDelete (emitFun)="assignNewSeason()" [arrIndex]="cIndex+1"
+                                    *ngIf="!isNewDoc">
+                                    <button class="btn-approve font-13">Assign to Current Active Season</button>
                                 </confirmDelete>
                             </li>
                         </ul>
                     </div>
                 </div>
                 <div class="row mlr0 athletedetailBody">
-                    <div class="col-md-12 padlr0">
+                    <div class="col-md-12 padlr0"> 
                         <div class="row mlr0 pad20 brdr-btm-ccc-1">
                             <div class="col-md-12 plr0">
                                 <div class="row">

@@ -276,7 +276,10 @@ export class SettingService {
         var respData = CommonService.authReq('web/api/v1/user/activate_deactivate');
         return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
     }
-
+    enableDisableReceptionist(reqObj) {
+        var respData = CommonService.authReq('web/api/v1/user/receptionist/enable_or_disable');
+        return this.http.patch(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
+    }
     getDashCountList(reqObj) {
         var respData = CommonService.authReq('web/api/v1/dashboard/counts');
         return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());

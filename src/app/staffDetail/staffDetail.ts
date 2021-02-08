@@ -37,7 +37,9 @@ import { historyMsg } from 'app/services/history.service';
 
 export class StaffDetailComponent {
     rootUrl: string = environment.apiHost;
-
+    season
+    activeSeason
+    seasons
     errorMap: any;
     selectedTabIndx: number = 0;
     columnList: any;
@@ -175,7 +177,29 @@ export class StaffDetailComponent {
     }
 
     ngOnInit() {
+        const filters = {
+            "pagination": {
+                "page": 0,
+                "index": 0,
+                "limit": 0
+            },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": []
+            },
+            "sort": [
+                "+startDate"
+            ]
+        }
+        this.season = localStorage.getItem('selectedSeasonId')
+        this.SettingService.getSeasonDatesList(filters).subscribe(res => {
+            this.loading = false;
+            if (res && res['result'] && res['result']['data']) {
+                this.seasons = res['result']['data']
+                this.activeSeason= this.seasons.filter(val => val.isActive == true)[0]
 
+            }
+        })
         $('.mat-list-item').removeClass('open');  // remoce active class
         $('.Staff_state').addClass('open');  // set active route class
 
@@ -1876,11 +1900,30 @@ export class StaffDetailComponent {
 
     activateDeactivate(activate) {
         var request = {
-            isActivate: activate,
-            userId: this.param.athleteId
+            isEnable: activate,
+            email: this.staffDetail.email,
+            seasonId: this.staffDetail.currentSeason || localStorage.getItem('selectedSeasonId')
         }
         this.listLoader = true;
-        this.SettingService.activateDeactivateUser(request).subscribe(
+        this.SettingService.enableDisableReceptionist(request).subscribe(
+            data => {
+                this.listLoader = false;
+                this.ErrorshowService.showRespMesg(data);
+                this.backFun();
+            },
+            err => {
+                this.listLoader = false;
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+            });
+    }
+    assignNewSeason() {
+             var request = {
+                    isEnable: true,
+                    email: this.staffDetail.email,
+                    seasonId: this.activeSeason._id
+        }
+        this.listLoader = true;
+        this.SettingService.enableDisableReceptionist(request).subscribe(
             data => {
                 this.listLoader = false;
                 this.ErrorshowService.showRespMesg(data);
