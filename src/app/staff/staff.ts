@@ -43,6 +43,10 @@ export class StaffComponent {
         "key": "prefLocationId._id",
         "value": localStorage.getItem("locationName")
     };
+    historyLocFilter: any = {
+        "key": "user.prefLocationId._id",
+        "value": localStorage.getItem("locationName")
+    };
     fromDate: any;
     toDate: any;
     seasonData;
@@ -198,11 +202,12 @@ export class StaffComponent {
 
         };
         if (this.addLocFilter) {
-            if (this.addLocFilter) {
-                if (this.locFilter.value != 'All Club') {
+                if (this.selectedTabIndx != 2) {
                     this.filterQuery.filters.valueFilters.push(this.locFilter)
                 }
-            }
+                else{
+                    this.filterQuery.filters.valueFilters.push(this.historyLocFilter)
+                }
         }
 
         if (localStorage.getItem('coachTabIdx')) {
@@ -389,10 +394,11 @@ export class StaffComponent {
             this.filterQuery.filters.valueFilters.push(obj2)
         }
         if (this.addLocFilter) {
-            if (this.addLocFilter) {
-                if (this.locFilter.value != 'All Club') {
-                    this.filterQuery.filters.valueFilters.push(this.locFilter)
-                }
+            if (this.selectedTabIndx != 2) {
+                this.filterQuery.filters.valueFilters.push(this.locFilter)
+            }
+            else{
+                this.filterQuery.filters.valueFilters.push(this.historyLocFilter)
             }
         }
         let selectedSeasonId = localStorage.getItem('selectedSeasonId');
@@ -559,10 +565,11 @@ export class StaffComponent {
 
         };
         if (this.addLocFilter) {
-            if (this.addLocFilter) {
-                if (this.locFilter.value != 'All Club') {
-                    this.filterQuery.filters.valueFilters.push(this.locFilter)
-                }
+            if (this.selectedTabIndx != 2) {
+                this.filterQuery.filters.valueFilters.push(this.locFilter)
+            }
+            else{
+                this.filterQuery.filters.valueFilters.push(this.historyLocFilter)
             }
         }
         //console.log('init', init);
