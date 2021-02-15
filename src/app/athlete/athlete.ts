@@ -64,7 +64,7 @@ export class AthleteComponent {
         "value": localStorage.getItem("locationName")
     };
     historyLocFilter: any = {
-        "key": "user[0].prefLocationId._id",
+        "key": "user.prefLocationId._id",
         "value": localStorage.getItem("locationName")
     };
     fromDate: any;
@@ -251,12 +251,12 @@ export class AthleteComponent {
             this.filterQuery.filters.valueFilters.push(obj)
         }
         if (this.addLocFilter) {
-            if (this.locFilter.value != 'All Club' && this.selectedTabIndx != 2) {
+            if (this.selectedTabIndx != 2) {
                 this.filterQuery.filters.valueFilters.push(this.locFilter)
             }
-            // else if (this.locFilter.value != 'All Club' && this.selectedTabIndx == 2) {
-            //     this.filterQuery.filters.valueFilters.push(this.historyLocFilter)
-            // }
+            else {
+                this.filterQuery.filters.valueFilters.push(this.historyLocFilter)
+            }
         }
 
         this.columnList = this.globalColumnList;
@@ -449,12 +449,12 @@ export class AthleteComponent {
         // note
         if (this.addLocFilter) {
             if (this.addLocFilter) {
-                if (this.locFilter.value != 'All Club' && this.selectedTabIndx != 2) {
+                if (this.selectedTabIndx != 2) {
                     this.filterQuery.filters.valueFilters.push(this.locFilter)
                 }
-                // else if (this.locFilter.value != 'All Club' && this.selectedTabIndx == 2) {
-                //     this.filterQuery.filters.valueFilters.push(this.historyLocFilter)
-                // }
+                else {
+                    this.filterQuery.filters.valueFilters.push(this.historyLocFilter)
+                }
             }
         }
         let selectedSeasonId = localStorage.getItem('selectedSeasonId');
@@ -1733,9 +1733,9 @@ export class AthleteComponent {
                 this.filterQuery.filters.valueFilters.push(this.locFilter)
 
             }
-            // else {
-            //     this.filterQuery.filters.valueFilters.push(this.historyLocFilter)
-            // }
+            else {
+                this.filterQuery.filters.valueFilters.push(this.historyLocFilter)
+            }
         }
         //console.log('this.listLoader', this.listLoader);
 
