@@ -41,3 +41,6 @@ testem.log
 Thumbs.db
 
 .vscode/
+
+#local environment
+/src/environments/environment.local.ts
