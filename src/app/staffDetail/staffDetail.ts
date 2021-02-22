@@ -1845,30 +1845,31 @@ export class StaffDetailComponent {
             });
     }
 
-    respondToPreApprovalReqest(response) {
-        var request = {
-            id: this.param.preApprovalReqId,
-            approve: response,
-        }
-        this.listLoader = true;
-        this.SettingService.approveOrRejectSeasonPreApproval(request).subscribe(
-            data => {
-                this.listLoader = false;
+    //Cannot able to approve/reject season pre registration request and for coach not even updates - 19/02/2021
+    // respondToPreApprovalReqest(response) {
+    //     var request = {
+    //         id: this.param.preApprovalReqId,
+    //         approve: response,
+    //     }
+    //     this.listLoader = true;
+    //     this.SettingService.approveOrRejectSeasonPreApproval(request).subscribe(
+    //         data => {
+    //             this.listLoader = false;
 
-                if (data.statusCode == 200) {
-                    this.ErrorshowService.showRespMesg(data);
-                    this.backFun();
-                }
+    //             if (data.statusCode == 200) {
+    //                 this.ErrorshowService.showRespMesg(data);
+    //                 this.backFun();
+    //             }
 
-                else {
-                    this.ErrorshowService.showRespMesg(data);
-                }
-            },
-            err => {
-                this.listLoader = false;
-                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
-            });
-    }
+    //             else {
+    //                 this.ErrorshowService.showRespMesg(data);
+    //             }
+    //         },
+    //         err => {
+    //             this.listLoader = false;
+    //             this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+    //         });
+    // }
 
     async respondToScopeRequest(response) {
         // await this.updateProfile();
