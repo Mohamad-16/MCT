@@ -281,8 +281,6 @@ export class AddAthleteModelDialoueComponet {
     addAthlete() {
         if (this.tempData) {
             console.log(this.tempData);
-            //modify age by last date in current year - 31/12/currentYear
-            this.tempData.age = moment().endOf('year').diff(moment(this.tempData.dob), 'years', false)
             var validAthlete = true
             var alreadyInTeam = false
             if (this.minAge && this.maxAge && this.minAge != '' && this.minAge != 0 && this.maxAge != '' && this.maxAge != 0) {
