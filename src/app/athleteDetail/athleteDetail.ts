@@ -1692,10 +1692,11 @@ export class AthleteDetailComponent {
             filledAASCFParticipantWaiverForm: this.athleteDetail.filledAASCFParticipantWaiverForm,
             filledAthleteMembershipForm: this.athleteDetail.filledAthleteMembershipForm,
             payment: this.athleteDetail.payment,
-            invoice: this.athleteDetail.invoice
+            invoice: this.athleteDetail.invoice,
+            isRegPaid: this.athleteDetail.isRegPaid
         }
         this.listLoader = true;
-        this.SettingService.approveOrRejectSeasonPreApproval(request).subscribe(
+        this.SettingService.UpdatePreApprovalRequest(request).subscribe(
             data => {
                 this.listLoader = false;
 

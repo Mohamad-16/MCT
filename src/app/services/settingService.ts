@@ -360,7 +360,7 @@ export class SettingService {
         var respData = CommonService.authReq('api/v1/seasons/pre_approval_request/list');
         return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
     }
-    approveOrRejectSeasonPreApproval(reqObj) {
+    UpdatePreApprovalRequest(reqObj) {
         var respData = CommonService.authReq('api/v1/seasons/pre_approval_request');
         return this.http.put(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
     }
