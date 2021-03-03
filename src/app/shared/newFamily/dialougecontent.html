@@ -55,7 +55,8 @@
                 <div class="col-md-6">
                     <div class="form-group">
                         <label class="">Email</label>
-                        <input type="text" class="form-control" [(ngModel)]="data.email">
+                        <input type="text" class="form-control" [(ngModel)]="data.email"
+                          [disabled]="data.isParentAccount">
                         <span class="text-danger"
                             *ngIf="errorMap.get('emailId')!=null">{{errorMap.get('emailId')}}</span>
                     </div>
