@@ -257,16 +257,16 @@
 
 
                             <span
-                                *ngIf="!param.requestId &&clist.typeOfContact[0] == 'PARENT' && getParentContactCount() > 0 && !checkParent(clist)"
+                                *ngIf="!param.requestId &&clist.typeOfContact[0] == 'PARENT' && getParentContactCount() > 0 && !clist.isParentAccount"
                                 (click)="deleteContact(clist)" class="pos-absolute deleteIcon cursorPt miconcloseX"
                                 style='z-index: 2'></span>
                             <span
-                                *ngIf="!param.requestId  &&  clist.typeOfContact[0] == 'EMERGENCY' && getEmergencyContactCount() > 0 && !checkParent(clist) "
+                                *ngIf="!param.requestId  &&  clist.typeOfContact[0] == 'EMERGENCY' && getEmergencyContactCount() > 0 && !clist.isParentAccount "
                                 (click)="deleteContact(clist)" class="pos-absolute deleteIcon cursorPt miconcloseX"
                                 style='z-index: 2'></span>
 
                             <confirmBack
-                                *ngIf="!param.requestId && clist.typeOfContact == 'PARENT' && getParentContactCount() > 1 && !checkParent(clist)"
+                                *ngIf="!param.requestId && clist.typeOfContact == 'PARENT' && getParentContactCount() > 1 && !clist.isParentAccount"
                                 (emitFun)="deleteContact(clist)" [valueShowData]="9">
                                 <span class="pos-absolute deleteIcon cursorPt miconcloseX" style='z-index: 2'></span>
                             </confirmBack>
@@ -282,7 +282,7 @@
                                         {{clist?.name}} {{clist?.lastName}}
                                     </span>
                                     <br>
-                                    <span *ngIf=" clist && checkParent(clist)" style="color: #69c36e !important;">Parent
+                                    <span *ngIf=" clist && clist.isParentAccount" style="color: #69c36e !important;">Parent
                                         User
                                         Account</span>
                                     <span class="pull-right" *ngIf="clist?.isPrimary">

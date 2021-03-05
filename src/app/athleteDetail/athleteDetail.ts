@@ -819,6 +819,7 @@ export class AthleteDetailComponent {
             }, {});
             this.athleteDetail.contacts = []
             for (const key in newObj) {
+                newObj[key]["isParentAccount"] = this.checkParent(newObj[key])
                 this.athleteDetail.contacts.push(newObj[key]);
             }
 
