@@ -47,7 +47,7 @@ export class NewFamilyModel {
         if (!this.data.isPrimary) {
             this.data.isPrimary = false
         }
-        this.dialogRef.componentInstance.data = this.data;
+        this.dialogRef.componentInstance.data = Object.create(this.data);
         this.dialogRef.componentInstance.type = this.type;
         this.dialogRef.componentInstance.myindex = this.myindex;
         this.dialogRef.componentInstance.age = this.age
