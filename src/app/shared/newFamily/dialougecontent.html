@@ -36,11 +36,18 @@
                 </div>
             </div>
             <div class="row mlr0">
-                <div class="col-md-12">
+                <div class="col-md-6">
                     <div class="form-group">
-                        <label class="">Name</label>
+                        <label class="">First Name</label>
                         <input type="text" class="form-control" [(ngModel)]="data.name">
                         <span class="text-danger" *ngIf="errorMap.get('fname')!=null">{{errorMap.get('fname')}}</span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="">Last Name</label>
+                        <input type="text" class="form-control" [(ngModel)]="data.lastName">
+                        <span class="text-danger" *ngIf="errorMap.get('lname')!=null">{{errorMap.get('lname')}}</span>
                     </div>
                 </div>
             </div>

@@ -121,8 +121,19 @@ export class NewFamilyModelDialoueComponet {
                 if (_.isEmpty(this.data.name.trim())) {
                     this.errorMap.put("fname", MESSAGES.msg["invalidName"]);
                 }
-                else if (this.data.name.trim().length < 3 || this.data.name.trim().length > 25) {
-                    this.errorMap.put("fname", "Contact name must contain atleast 3 characters and atmost 25 characters");
+                else if (this.data.name.trim().length < 3 || this.data.name.trim().length > 30) {
+                    this.errorMap.put("fname", "Contact First name must contain atleast 3 characters and atmost 30 characters");
+                }
+            }
+            if (_.isEmpty(this.data.lastName) || typeof this.data.lastName == 'undefined' || this.data.lastName == null) {
+                this.errorMap.put("lname", MESSAGES.msg["ERR5"]);
+            }
+            else {
+                if (_.isEmpty(this.data.lastName.trim())) {
+                    this.errorMap.put("lname", MESSAGES.msg["invalidName"]);
+                }
+                else if (this.data.lastName.trim().length > 30) {
+                    this.errorMap.put("lname", "Contact Last name must contain atmost 30 characters");
                 }
             }
 
