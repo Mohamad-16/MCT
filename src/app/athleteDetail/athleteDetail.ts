@@ -1616,7 +1616,7 @@ export class AthleteDetailComponent {
             },
             err => {
                 this.listLoader = false;
-                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body),{height:"60%"});
             });
     }
     changeStatusFalse(event, list) {

@@ -3,21 +3,20 @@ import { Http } from '@angular/http';
 import { ToastsManager } from 'ng2-toastr/ng2-toastr';
 import { Router } from '@angular/router';
 import { loginService } from '../services/login.service';
-import { MdDialogRef, MdDialog } from '@angular/material';
+import { MdDialogRef, MdDialog, MdDialogConfig } from '@angular/material';
 import { RespMsgComponent } from '../shared/dialouges/resp-msg/resp-msg';
 import { from } from 'rxjs/observable/from';
 import { MessagingService } from './message.service';
-
+import * as _ from "underscore"
 @Injectable()
 export class ErrorshowService {
     state: any;
     showerror: any;
     dialogRef: MdDialogRef<RespMsgComponent>;
-    modelConfig: any = {
+    modelConfig: MdDialogConfig = {
         disableClose: false,
         height: '30%',
-        width: '30%',
-        "min-height": '200px',
+        width: '60%',
         position: {
             top: '',
             bottom: '',
@@ -40,12 +39,11 @@ export class ErrorshowService {
     }
 
     //show response messages in  dialog
-    showRespMesg(resObj) {
-
+    showRespMesg(resObj,modelConfig:MdDialogConfig={}) {
         if (resObj.statusCode == '401' && this.router.url === '/login' && !resObj.isLoginResponse) {
             return
         }
-        this.dialogRef = this.dialog.open(RespMsgComponent, this.modelConfig)
+        this.dialogRef = this.dialog.open(RespMsgComponent,_.extend(_.clone(this.modelConfig),modelConfig))
         this.dialogRef.componentInstance.data = this.formResponse(resObj);
     }
 
