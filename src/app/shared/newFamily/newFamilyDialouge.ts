@@ -110,32 +110,23 @@ export class NewFamilyModelDialoueComponet {
             var regexp = new RegExp(REGEX.email);
             var number = new RegExp(REGEX.australianPhoneNumber);
             this.errorMap = new MapService();
+            this.data.lastName= this.data.lastName.trim()
+            this.data.name= this.data.name.trim()
             if (this.data.typeOfContact == '' || typeof this.data.typeOfContact == 'undefined' || this.data.typeOfContact == null) {
                 this.errorMap.put("contactType", MESSAGES.msg["ERR4"]);
             }
-
-            if (_.isEmpty(this.data.name) || typeof this.data.name == 'undefined' || this.data.name == null) {
+            if (_.isEmpty(this.data.name)) {
                 this.errorMap.put("fname", MESSAGES.msg["ERR5"]);
             }
-            else {
-                if (_.isEmpty(this.data.name.trim())) {
-                    this.errorMap.put("fname", MESSAGES.msg["invalidName"]);
-                }
-                else if (this.data.name.trim().length < 3 || this.data.name.trim().length > 30) {
+                else if (this.data.name.length < 3 || this.data.name.length > 30) {
                     this.errorMap.put("fname", "Contact First name must contain atleast 3 characters and atmost 30 characters");
                 }
-            }
-            if (_.isEmpty(this.data.lastName) || typeof this.data.lastName == 'undefined' || this.data.lastName == null) {
+            if (_.isEmpty(this.data.lastName)) {
                 this.errorMap.put("lname", MESSAGES.msg["ERR5"]);
             }
-            else {
-                if (_.isEmpty(this.data.lastName.trim())) {
-                    this.errorMap.put("lname", MESSAGES.msg["invalidName"]);
-                }
-                else if (this.data.lastName.trim().length > 30) {
+                else if (this.data.lastName.length > 30) {
                     this.errorMap.put("lname", "Contact Last name must contain atmost 30 characters");
                 }
-            }
 
             if (this.data.phone == '' || typeof this.data.phone == 'undefined' || this.data.phone == null) {
                 this.errorMap.put("number", MESSAGES.msg["ERR6"]);
