@@ -227,7 +227,7 @@ export class NewFeedComponent {
         this.editorIdRef.nativeElement.innerHTML = this.newFeedData.content
         this.quill = new Quill(this.editorIdRef.nativeElement, {
 
-            formats: ["bold", "italic", "image", "mention", "color", "link", "underline", "strike", "list", "background", "align", "clean", "header", "blockquote", "indent"],
+            formats: ["bold", "italic", "image", "mention", "color", "link", "underline", "strike", "list", "background", "align", "clean", "header", "blockquote", "indent", 'direction'],
             theme: 'snow',
             modules: {
                 toolbar: this.toolbarOptions,
