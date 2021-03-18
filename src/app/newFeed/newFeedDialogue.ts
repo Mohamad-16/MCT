@@ -109,9 +109,8 @@ export class NewFeedComponent {
     alreadySelectedItems: any;
     urlArr: any;
 
-    uploadFileType: any = ['jpg', 'jpeg', 'png', 'tif', 'tiff', 'gif', 'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2',
-        "mp4", "avi", "m4v", "mov", "webm", "m4a", "MOV"];
-    //uploadFileTypevideo:any = ["mp4", "avi"]
+    uploadFileTypeImage: any = ['jpg', 'jpeg', 'png', 'tif', 'tiff', 'gif', 'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2'];
+    uploadFileTypeVideo:any = [ "mp4", "avi", "m4v", "mov", "webm", "m4a", "MOV"]
     fileSizes: any = [20, 400];
     loginUser: any = JSON.parse(localStorage.getItem('myprofile'));
     newFeedData: any = {};
@@ -129,11 +128,10 @@ export class NewFeedComponent {
         ['bold', 'italic', 'underline', 'strike'],        // toggled buttons
         ['blockquote', 'code-block'],
         [{ 'list': 'ordered' }, { 'list': 'bullet' }],
-        [{ 'direction': 'rtl' }],                         // text direction
+        [{ 'align': [] },{ 'direction': 'rtl' }],                         // text direction
         [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
         [{ 'color': [] }, { 'background': [] }],          // dropdown with defaults from theme
         [{ 'font': [] }],
-        [{ 'align': [] }],
         ['link'],
         ['clean']                                         // remove formatting button
     ];
@@ -154,21 +152,6 @@ export class NewFeedComponent {
         this.feedData = parentData.feedData;
     }
 
-    public editorOptions = {
-        placeholder: "insert content...",
-        modules: {
-            toolbar: [
-                ['bold', 'italic', 'underline', 'strike'],
-                [{ 'list': 'ordered' }, { 'list': 'bullet' }],
-                [{ 'color': [] }, { 'background': [] }],
-                // [{ 'script': 'sub' }, { 'script': 'super' }],
-                // [{ 'font': [] }],
-                [{ 'align': [] }],
-                ['link', 'image'],
-                ['clean']
-            ]
-        }
-    };
 
     ngOnInit() {
         this.errorMap = new MapService();
@@ -227,7 +210,10 @@ export class NewFeedComponent {
         this.editorIdRef.nativeElement.innerHTML = this.newFeedData.content
         this.quill = new Quill(this.editorIdRef.nativeElement, {
 
-            formats: ["bold", "italic", "image", "mention", "color", "link", "underline", "strike", "list", "background", "align", "clean", "header", "blockquote", "indent"],
+            formats: ["bold", "italic", "image", "mention",
+             "color", "link", "underline", "strike", "list", 
+             "background", "align", "clean", "header", "blockquote",
+              "indent","font","direction",'code-block' ],
             theme: 'snow',
             modules: {
                 toolbar: this.toolbarOptions,

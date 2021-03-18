@@ -19,7 +19,7 @@ export class fileUpload1 implements OnInit {
     @Output() emitfun = new EventEmitter();
     @Input() filetypes?: any
     @Input() fileSizes?: any
-    @Input() id?: string
+    @Input() id?: string="1"
 
     identifier: string
 
@@ -27,7 +27,7 @@ export class fileUpload1 implements OnInit {
     }
 
     ngOnInit(): void {
-        this.identifier = !_.isEmpty(this.id) ? this.id : "file1Input"
+        this.identifier =  "fileInput"+this.id
     }
 
 
