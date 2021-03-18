@@ -800,6 +800,7 @@ export class AthleteDetailComponent {
                     acc[item.email] = {
                         _id: [],
                         name: item.name,
+                        lastName:item.lastName,
                         email: item.email,
                         phone: item.phone,
                         typeOfContact: [],
@@ -2125,6 +2126,7 @@ export class AthleteDetailComponent {
                 "userId": this.athleteDetail._id,
                 "contactId": contact._id[i],
                 "name": contact.name,
+                "lastName":contact.lastName,
                 "email": contact.email,
                 "phone": contact.phone,
                 "isPrimary": contact.isPrimary,
