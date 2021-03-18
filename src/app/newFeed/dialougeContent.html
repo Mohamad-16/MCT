@@ -29,13 +29,6 @@
                         <div class="col-md-12">
                             <div class="brdr-black-1 pad0 brdr-rds-top-10 "
                                 [ngClass]="isEdit ? 'brdr-rds-btm-10' : 'brdr-bottom-0'">
-                                <!-- <textarea class="form-control feedDesc ptrauto brdr-rds-top-10"
-                                    placeholder="Write something" [(ngModel)]="newFeedData.content"
-                                    #editorId></textarea> -->
-                                <!-- <quill-editor [(ngModel)]="newFeedData.content" [options]="editorOptions">
-                                </quill-editor> -->
-                                <!-- <quill-editor [(ngModel)]="htmlText" placeholder="Enter Text" [modules]="quillConfig"
-                                    (onSelectionChanged)="onSelectionChanged($event)" (onContentChanged)="onContentChanged($event)"></quill-editor> -->
 
                                 <div #editorId (onSelectionChanged)="onSelectionChanged($event)"
                                     (onContentChanged)="onContentChanged(event)" style="height: 200px;">
@@ -172,7 +165,7 @@
                                             Link</button>
                                     </li>
                                     <li class="cursorPt">
-                                        <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="uploadFileType"
+                                        <fileUpload1 id="image"  (emitfun)="fileUpload1($event ,res)" [filetypes]="uploadFileTypeImage"
                                             [fileSizes]="fileSizes">
                                             <button class="btn-feed" [ngClass]="isImageUploadEnabled()?'blur':''"
                                                 [disabled]="isImageUploadEnabled()">
@@ -182,7 +175,7 @@
                                         </fileUpload1>
                                     </li>
                                     <li class="cursorPt">
-                                        <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="uploadFileType"
+                                        <fileUpload1 id="video" (emitfun)="fileUpload1($event ,res)" [filetypes]="uploadFileTypeVideo"
                                             [fileSizes]="fileSizes">
                                             <button class="btn-feed" [ngClass]="isVideoUploadEnabled()?'blur':''"
                                                 [disabled]="isVideoUploadEnabled()">

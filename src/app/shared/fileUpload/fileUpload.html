@@ -2,6 +2,6 @@
     <ng-content></ng-content>
 </span>
 
-<input type="file" class="hidden" [(ngModel)]="file1" id={{identifier}} (change)="changeListner($event)">
+<input type="file" class="hidden" [(ngModel)]="file1" [id]=identifier (change)="changeListner($event)">
 
 <!--multiple="multiple"-->
