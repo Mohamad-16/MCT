@@ -33,6 +33,7 @@ export class AddAthleteModel {
     @Input() eventSeason: any;
     @Input() teamId: any;
     @Input() selectedCoaches: any;
+    @Input() season: any
 
     config: MdDialogConfig = {
         disableClose: false,
@@ -59,6 +60,7 @@ export class AddAthleteModel {
 
     openExportModel(selectedAthletes?: any, index?: any, selectedLocation?: any) {
         //console.log('dtaa1', this.selectedAthletes, this.selectedLocation);
+        let selectedSeason = _.find(this.season, (s: any) => s._id === this.teamSeason)
         this.config.data = {
             selectedAthletes: this.selectedAthletes,
             selectedLocation: this.selectedLocation,
@@ -68,9 +70,9 @@ export class AddAthleteModel {
             eventSeason: this.eventSeason,
             athleteCapacity: this.athleteCapacity,
             teamId: this.teamId,
-            selectedCoaches: this.selectedCoaches
+            selectedCoaches: this.selectedCoaches,
+            selectedSeason
         }
-        console.log("log", this.selectedCoaches);
 
         this.dialogRef = this.dialog.open(AddAthleteModelDialoueComponet, this.config);
         if (this.myindex == 'new') {
@@ -130,6 +132,7 @@ export class AddAthleteModelDialoueComponet {
     selectedLocation: any;
     selectedAthletes: any = [];
     oldSelectedAthletes: any = [];
+    removedAtheletes: any = []
     teamSeason: any;
     eventSeason: any;
     minAge: any
@@ -140,6 +143,7 @@ export class AddAthleteModelDialoueComponet {
     selectedCoaches: any = [];
     athleteInTeam: any = [];
     coachInTeam: any = [];
+    selecetedSeason: any
     //******************************************
 
     constructor(public ErrorshowService: ErrorshowService, public dialogRef: MdDialogRef<AddAthleteModelDialoueComponet>, private _sanitizer: DomSanitizer,
@@ -152,6 +156,7 @@ export class AddAthleteModelDialoueComponet {
         this.eventSeason = parentData.eventSeason
         this.athleteCapacity = parentData.capacity
         this.teamId = parentData.teamId
+        this.selecetedSeason = parentData.selectedSeason
         parentData.selectedCoaches.forEach(element => {
             this.selectedCoaches.push(element)
         });
@@ -283,6 +288,7 @@ export class AddAthleteModelDialoueComponet {
             console.log(this.tempData);
             var validAthlete = true
             var alreadyInTeam = false
+            this.tempData.age = moment(this.selecetedSeason.endDate).endOf('year').diff(moment(this.tempData.dob), 'years', false)
             if (this.minAge && this.maxAge && this.minAge != '' && this.minAge != 0 && this.maxAge != '' && this.maxAge != 0) {
                 if (!(this.tempData.age <= this.maxAge && this.tempData.age >= this.minAge)) {
                     validAthlete = false
@@ -450,7 +456,7 @@ export class AddAthleteModelDialoueComponet {
         }
         this.SettingService.getAtheletList(obj).subscribe(
             data => {
-                this.athleteLists = data.result.data.map((athlete) => { athlete['age'] = moment().diff(moment(athlete.dob), 'years', false); return athlete; });;
+                this.athleteLists = data.result.data
 
                 this.showLoader = false;
                 this.selectedAthletes.forEach(selAth => {
@@ -470,13 +476,15 @@ export class AddAthleteModelDialoueComponet {
 
     removeAutoCompleteSource(cId) {
         let idx = this.athleteLists.findIndex(ath => cId == ath._id);
-        this.athleteLists.splice(idx, 1);
+        this.removedAtheletes.push( this.athleteLists.splice(idx, 1)[0]);
     }
 
     deleteAction_list(myindx, obj) {
         this.data.splice(myindx - 1, 1);
         this.getMoreRecords({ offset: this.currentPage });
-        this.addAutoCompleteSourcr(obj)
+        let i = this.removedAtheletes.findIndex(ath => obj._id == ath._id)
+        this.addAutoCompleteSourcr( this.removedAtheletes[i])
+        this.removedAtheletes.splice(i,1)
     }
 
     addAutoCompleteSourcr(obj) {
