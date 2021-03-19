@@ -455,7 +455,7 @@ export class AddAthleteModelDialoueComponet {
         }
         this.SettingService.getAtheletList(obj).subscribe(
             data => {
-                this.athleteLists = data.result.data.map((athlete) => { athlete['age'] = moment().diff(moment(athlete.dob), 'years', false); return athlete; });;
+                this.athleteLists = data.result.data
 
                 this.showLoader = false;
                 this.selectedAthletes.forEach(selAth => {
