@@ -33,6 +33,7 @@ export class AddAthleteModel {
     @Input() eventSeason: any;
     @Input() teamId: any;
     @Input() selectedCoaches: any;
+    @Input() season: any
 
     config: MdDialogConfig = {
         disableClose: false,
@@ -59,6 +60,7 @@ export class AddAthleteModel {
 
     openExportModel(selectedAthletes?: any, index?: any, selectedLocation?: any) {
         //console.log('dtaa1', this.selectedAthletes, this.selectedLocation);
+        let selectedSeason = _.find(this.season, (s: any) => s._id === this.teamSeason)
         this.config.data = {
             selectedAthletes: this.selectedAthletes,
             selectedLocation: this.selectedLocation,
@@ -68,9 +70,9 @@ export class AddAthleteModel {
             eventSeason: this.eventSeason,
             athleteCapacity: this.athleteCapacity,
             teamId: this.teamId,
-            selectedCoaches: this.selectedCoaches
+            selectedCoaches: this.selectedCoaches,
+            selectedSeason
         }
-        console.log("log", this.selectedCoaches);
 
         this.dialogRef = this.dialog.open(AddAthleteModelDialoueComponet, this.config);
         if (this.myindex == 'new') {
@@ -140,6 +142,7 @@ export class AddAthleteModelDialoueComponet {
     selectedCoaches: any = [];
     athleteInTeam: any = [];
     coachInTeam: any = [];
+    selecetedSeason: any
     //******************************************
 
     constructor(public ErrorshowService: ErrorshowService, public dialogRef: MdDialogRef<AddAthleteModelDialoueComponet>, private _sanitizer: DomSanitizer,
@@ -152,6 +155,7 @@ export class AddAthleteModelDialoueComponet {
         this.eventSeason = parentData.eventSeason
         this.athleteCapacity = parentData.capacity
         this.teamId = parentData.teamId
+        this.selecetedSeason = parentData.selectedSeason
         parentData.selectedCoaches.forEach(element => {
             this.selectedCoaches.push(element)
         });
@@ -283,6 +287,7 @@ export class AddAthleteModelDialoueComponet {
             console.log(this.tempData);
             var validAthlete = true
             var alreadyInTeam = false
+            this.tempData.age = moment(this.selecetedSeason.endDate).endOf('year').diff(moment(this.tempData.dob), 'years', false)
             if (this.minAge && this.maxAge && this.minAge != '' && this.minAge != 0 && this.maxAge != '' && this.maxAge != 0) {
                 if (!(this.tempData.age <= this.maxAge && this.tempData.age >= this.minAge)) {
                     validAthlete = false
