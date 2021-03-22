@@ -127,9 +127,8 @@
                                     [options]="myOptions" #dp="ngx-mydatepicker" (click)="dp.toggleCalendar()"/> -->
                                 </div>
                             </div>
-                            <div class="dis-inline-blk custom-form-style pl15">
-                                <input (click)="open(pollStartHour)" type="time" value="{{pollStartHour}}" />
-
+                            <div class="dis-inline-blk custom-form-style pl15"  (click)="open(pollStartHour)">
+                                <input class="timepicker-disable-click" atp-time-picker  type="time" value="{{pollStartHour}}" />
                             </div>
                             <!-- <div class="dis-inline-blk">
                                 :
@@ -150,8 +149,8 @@
                                     [options]="myOptions" #dp="ngx-mydatepicker" (click)="dp.toggleCalendar()"/> -->
                                 </div>
                             </div>
-                            <div class="dis-inline-blk custom-form-style pl15">
-                                <input (click)="openend(pollEndHour)" type="time" atp-time-picker value="{{pollEndHour}}" />
+                            <div class="dis-inline-blk custom-form-style pl15" (click)="openend(pollEndHour)">
+                                <input class="timepicker-disable-click"  type="time" atp-time-picker value="{{pollEndHour}}" />
 
                             </div>
                             <!-- <div class="dis-inline-blk">

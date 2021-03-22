@@ -90,3 +90,7 @@
 *:before {
   box-sizing:border-box;
 }
+
+.timepicker-disable-click{
+  pointer-events: none;
+}
