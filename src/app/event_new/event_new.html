@@ -196,7 +196,7 @@
                                             <li>
                                                 <!--<timepicker [(ngModel)]="mytime" [showSpinners]="false" ></timepicker> -->
                                                 <div class="row line-to-time">
-                                                    <div class="dis-inline-blk custom-form-style pl15">
+                                                    <div class="dis-inline-blk custom-form-style pl15" (click)="openTimeFrom(timeFrom)">
                                                         <!-- <input class="form-control" [(ngModel)]="myDate"
                                                             (click)="onTogglePicker()" class="date-pick pad2" />
 
@@ -205,12 +205,12 @@
                                                             [(showPopup)]="showPicker" [showDate]="showDate"
                                                             [showTime]="showTime" [closeButton]="closeButton">
                                                         </datetime-popup> -->
-                                                        <input (click)="openTimeFrom(timeFrom)" type="time"
+                                                        <input class="timepicker-disable-click"  type="time"
                                                             value="{{timeFrom}}" />
                                                     </div>
                                                     <div class=" plr10" style="line-height: 25px; padding: 0px;"> to
                                                     </div>
-                                                    <div class="dis-inline-blk custom-form-style pl15">
+                                                    <div class="dis-inline-blk custom-form-style pl15"  (click)="openTimeTo(timeTo)">
                                                         <!-- <input class="form-control" [(ngModel)]="myDateTo"
                                                             (click)="onTogglePickerTo()" class="date-pick pad2" />
 
@@ -219,7 +219,7 @@
                                                             [(showPopup)]="showPickerTo" [showDate]="showDateTo"
                                                             [showTime]="showTimeTo" [closeButton]="closeButton">
                                                         </datetime-popup> -->
-                                                        <input (click)="openTimeTo(timeTo)" type="time"
+                                                        <input class="timepicker-disable-click" type="time"
                                                             value="{{timeTo}}" />
                                                     </div>
                                                 </div>
