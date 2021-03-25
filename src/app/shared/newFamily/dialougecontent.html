@@ -70,7 +70,7 @@
                 </div>
                 <div class="col-md-6" *ngIf="myindex == 'new' && data.typeOfContact == 'PARENT'">
                     <div class="form-group">
-                        <md-checkbox [(ngModel)]="data.isAddAsParent">Create Parent Account</md-checkbox>
+                        <md-checkbox [disabled]="age<18"  [(ngModel)]="data.isAddAsParent">Create Parent Account</md-checkbox>
                     </div>
                 </div>
             </div>

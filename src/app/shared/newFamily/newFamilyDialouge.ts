@@ -83,14 +83,12 @@ export class NewFamilyModelDialoueComponet {
 
     ngOnInit() {
         //console.log('datata type', this.data);
+        this.data.isPrimary = false
         this.errorMap = new MapService();
         if (this.type == 'coach') {
             this.data.typeOfContact = 'EMERGENCY';
         }
-
-        if (this.age < 18) {
-            this.data.isAddAsParent = true
-        }
+        this.data.isAddAsParent = this.age < 18
     }
 
     cancel() {
