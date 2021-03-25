@@ -2136,9 +2136,9 @@ export class AthleteDetailComponent {
             this.logAmplitudeEvent('ADMIN_ATHLET_CONTACT_EDIT');
             this.AthleteService.editContact(req).subscribe(
                 data => {
-                    setTimeout(() => {
+                    // setTimeout(() => {
                         this.getAthletData(this.param.athleteId, false)
-                    }, 1000)
+                    // }, 1000)
                 }, err => {
                     this.ErrorshowService.showRespMesg(JSON.parse(err._body))
                 }
@@ -2162,9 +2162,9 @@ export class AthleteDetailComponent {
         this.logAmplitudeEvent('ADMIN_ATHLET_CONTACT_ADD');
         this.AthleteService.addContact(req).subscribe(
             data => {
-                setTimeout(() => {
-                    this.getAthletData(this.param.athleteId, false)
-                }, 1000)
+                // setTimeout(() => {// removing as there is no use of this. 
+                    this.getAthletData(this.param.athleteId, true)
+                // }, 1000)
             }, err => {
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body))
             }
@@ -2193,9 +2193,9 @@ export class AthleteDetailComponent {
                 this.logAmplitudeEvent('ADMIN_ATHLET_CONTACT_DELETE');
                 this.AthleteService.deleteContact(req).subscribe(
                     data => {
-                        setTimeout(() => {
+                        // setTimeout(() => { // removing as there is no use of this. 
                             this.getAthletData(this.param.athleteId, false)
-                        }, 1000)
+                        // }
                     }, err => {
                         this.ErrorshowService.showRespMesg(JSON.parse(err._body))
                     }
@@ -2224,9 +2224,9 @@ export class AthleteDetailComponent {
                     this.logAmplitudeEvent('ADMIN_ATHLET_CONTACT_DELETE');
                     this.AthleteService.deleteContact(req).subscribe(
                         data => {
-                            setTimeout(() => {
+                            // setTimeout(() => {// removing as there is no use of this. 
                                 this.getAthletData(this.param.athleteId, false)
-                            }, 1000)
+                            // }, 1000)
                         }, err => {
                             this.ErrorshowService.showRespMesg(JSON.parse(err._body))
                         }
