@@ -2159,13 +2159,16 @@ export class AthleteDetailComponent {
         } else {
             req.emergencyContacts.push(contact);
         }
+        this.listLoader =true;
         this.logAmplitudeEvent('ADMIN_ATHLET_CONTACT_ADD');
         this.AthleteService.addContact(req).subscribe(
             data => {
                 // setTimeout(() => {// removing as there is no use of this. 
+                this.listLoader = false;
                     this.getAthletData(this.param.athleteId, true)
                 // }, 1000)
             }, err => {
+                this.listLoader = false;
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body))
             }
         )
