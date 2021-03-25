@@ -1204,7 +1204,7 @@ export class AthleteDetailComponent {
             }
         }
 
-        return new Promise((resolve, reject) => {
+        return new Promise<void>((resolve, reject) => {
             try {
                 this.CalenderService.getCalenderList(competitionsFilter).subscribe(
                     async data => {
@@ -2064,7 +2064,7 @@ export class AthleteDetailComponent {
 
 
         this.listLoader = true
-        return new Promise((resolve, reject) => {
+        return new Promise<void>((resolve, reject) => {
             try {
                 this.AthleteService.upadateBasicInfo(basicData).subscribe(res => {
                     this.listLoader = false
@@ -2154,7 +2154,7 @@ export class AthleteDetailComponent {
             "parentsContact": [],
             "emergencyContacts": []
         }
-        if (contact.typeOfContact.toUpperCase() == 'PARENT'.toUpperCase()) {
+        if (contact.typeOfContact.toUpperCase() == 'PARENT') {
             req.parentsContact.push(contact);
         } else {
             req.emergencyContacts.push(contact);
@@ -2335,7 +2335,7 @@ export class AthleteDetailComponent {
     }
 
     addOrRemoveAthletefromClass(athletObj) {
-        return new Promise((resolve, reject) => {
+        return new Promise<void>((resolve, reject) => {
             try {
                 this.CalenderService.updateAthlet(athletObj).subscribe(
                     data => {
@@ -2426,7 +2426,7 @@ export class AthleteDetailComponent {
                             reject(err)
                         })
                 } else {
-                    resolve()
+                    resolve(false)
                 }
             } catch (err) {
                 this.listLoader = false;
@@ -2456,7 +2456,7 @@ export class AthleteDetailComponent {
                             reject(err)
                         })
                 } else {
-                    resolve()
+                    resolve(false)
                 }
             } catch (err) {
                 this.listLoader = false;
@@ -2520,7 +2520,7 @@ export class AthleteDetailComponent {
             try {
                 this.logAmplitudeEvent('ADMIN_ATHLET_ADD_TO_TEAM');
                 this.AthleteService.addAthleteToTeam(reqObj).subscribe(res => {
-                    resolve();
+                    resolve(true);
                     //console.log("Athlete added to team");
                 }, err => {
 
@@ -2543,7 +2543,7 @@ export class AthleteDetailComponent {
 
     //delete athlete from  selected teams
     deleteAthleteFromTeams(reqObj) {
-        return new Promise((resolve, reject) => {
+        return new Promise<void>((resolve, reject) => {
             try {
                 this.logAmplitudeEvent('ADMIN_ATHLET_DELETE_FROM_TEAM');
                 this.AthleteService.deleteAthleteFromTeam(reqObj).subscribe(res => {
