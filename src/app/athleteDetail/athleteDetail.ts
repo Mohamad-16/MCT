@@ -3049,7 +3049,7 @@ export class AthleteDetailComponent {
         }
 
         setTimeout(() => {
-            this.onTextAreaChange('illness', athleteDetail.user[0].illness ? athleteDetail.illness.illness : null);
+            this.onTextAreaChange('illness', athleteDetail.user[0].illness ? athleteDetail.user[0].illness.illness : null);
             this.onTextAreaChange('injuries', athleteDetail.user[0].injuries);
             this.onTextAreaChange('adminNotes', athleteDetail.user[0].adminNotes);
         }, 500);

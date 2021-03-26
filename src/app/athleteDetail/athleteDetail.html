@@ -257,7 +257,7 @@
 
 
                             <span
-                                *ngIf="!param.requestId &&clist.typeOfContact[0] == 'PARENT' && getParentContactCount() > 0 && !clist.isParentAccount"
+                                *ngIf="!((param.requestId &&clist.typeOfContact[0] == 'PARENT' && getParentContactCount() > 0 && !clist.isParentAccount) || isInactive)"
                                 (click)="deleteContact(clist)" class="pos-absolute deleteIcon cursorPt miconcloseX"
                                 style='z-index: 2'></span>
                             <span
@@ -276,7 +276,7 @@
                                 <span class="pos-absolute deleteIcon cursorPt miconcloseX" style='z-index: 2'></span>
                             </confirmBack>
                             <newfamily (emitfun)="updateContact($event , res)" [myindex]="ix" [data]="clist"
-                                *ngIf="!param.requestId">
+                                *ngIf="!param.requestId" [readOnly]="param.requestId || isInactive">
                                 <p class="width100 mb0 ptextColor">
                                     <span class="max-width90 ellipsis">
                                         {{clist?.name}} {{clist?.lastName}}
@@ -318,7 +318,7 @@
                             </div>
 
                         </div>
-                        <div class="col-md-2 address-add-box" *ngIf="!param.requestId">
+                        <div class="col-md-2 address-add-box" *ngIf="!(isInactive || param.requestId)">
                             <newfamily (emitfun)="updateContact($event , res)" [myindex]="'new'"
                                 [age]="athleteDetail.age">
                                 <div class="row plusIcon">
@@ -386,12 +386,14 @@
                                         </span>
                                         <!--
                                         <span class="tagText" *ngIf="athleteDetail.prefLocationId.length == 0">No location mapped.</span>-->
-                                        <new_location_c [selectedLocation]="athleteDetail.prefLocationId"
+                                        <div *ngIf="!isInactive">
+                                            <new_location_c [selectedLocation]="athleteDetail.prefLocationId"
                                             (emitfun)="updateLocation($event ,res)">
                                             <span class=" pl10 clr-primary font-13 cursorPt newLocation">
                                                 + New Location
                                             </span>
-                                        </new_location_c>
+                                            </new_location_c>
+                                        </div>
 
                                     </div>
                                 </div>
