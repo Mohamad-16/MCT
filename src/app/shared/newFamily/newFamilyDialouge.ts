@@ -31,6 +31,7 @@ export class NewFamilyModel {
     @Input() data: any;
     @Input() type: any;
     @Input() age: any;
+    @Input() readOnly: boolean = false
 
     ngOnInit() {
 
@@ -51,6 +52,7 @@ export class NewFamilyModel {
         this.dialogRef.componentInstance.type = this.type;
         this.dialogRef.componentInstance.myindex = this.myindex;
         this.dialogRef.componentInstance.age = this.age
+        this.dialogRef.componentInstance.readOnly = this.readOnly
         this.dialogRef.afterClosed().subscribe(result => {
             this.lastCloseResult = result;
             this.dialogRef = null;
@@ -75,6 +77,7 @@ export class NewFamilyModelDialoueComponet {
     @Input() type: any;
     @Input() myindex: any;
     @Input() age: any;
+    @Input() readOnly:boolean
     @Output() emitParent = new EventEmitter()
     errorMap: any;
     constructor(public dialogRef: MdDialogRef<NewFamilyModelDialoueComponet>) {
