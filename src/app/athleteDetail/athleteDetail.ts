@@ -25,8 +25,6 @@ import { INgxMyDpOptions } from 'ngx-mydatepicker';
 import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'angular2-lightbox';
 import { ConfirmBackModel } from 'app/shared/dialouges/newEventConfirmBack/confirmBackDialogue';
 import { _switch } from 'rxjs/operator/switch';
-import { DISABLED } from '@angular/forms/src/model';
-
 @Component({
     selector: 'atheleteDetail',
     templateUrl: './athleteDetail.html',

@@ -5,7 +5,6 @@ import { AccordionAnchorDirective, AccordionLinkDirective, AccordionDirective } 
 import { ToggleFullscreenDirective } from './fullscreen/toggle-fullscreen.directive';
 //import { TeamService } from '../services/team.service';
 import { RespMsgComponent } from './dialouges/resp-msg/resp-msg';
-import { from } from 'rxjs/observable/from';
 
 @NgModule({
   declarations: [
