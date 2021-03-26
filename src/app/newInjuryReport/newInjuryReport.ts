@@ -96,6 +96,8 @@ export class NewInjuryReportComponent {
         return this._sanitizer.bypassSecurityTrustHtml(html);
     }
     getAthletList() {
+        let location = localStorage.getItem("locationName")
+        let canAddLocationFilter  = location !== "All Club"
         let reqObj = {
             "sort": [
                 "+firstName"
@@ -122,6 +124,12 @@ export class NewInjuryReportComponent {
                     }
                 ]
             }
+        }
+        if(canAddLocationFilter){
+            reqObj.filters.valueFilters.push({
+                "key": "prefLocationId._id",
+                "value":  location
+            })
         }
         this.SettingService.getAtheletList(reqObj).subscribe(
             data => {
