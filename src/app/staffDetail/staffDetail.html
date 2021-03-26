@@ -159,7 +159,7 @@
                 </div>
                 <div class="row mlr0 athletedetailBody">
                     <div class="col-md-12 padlr0"> 
-                        <div class="row mlr0 pad20 brdr-btm-ccc-1">
+                        <div class="row mlr0 pad20 brdr-btm-ccc-1" [disableAll]="isInactive">
                             <div class="col-md-12 plr0">
                                 <div class="row">
                                     <div class="col-md-12">
@@ -300,8 +300,7 @@
                                         <div class="form-group">
                                             <label>USASF Credentialling Number</label>
                                             <input type="text" [(ngModel)]="staffDetail.USASFno"
-                                                class="form-control dark_input" (change)="onChangeValue()"
-                                                [disabled]="false" />
+                                             class="form-control dark_input" (change)="onChangeValue()">
                                         </div>
                                     </div>
 
@@ -353,7 +352,7 @@
                                         style='z-index: 2'></span>
                                 </confirmBack>
                                 <newfamily *ngIf="!param.requestId" (emitfun)="updateContact($event , res)"
-                                    [myindex]="ix" [data]="clist" [type]="'coach'">
+                                    [myindex]="ix" [data]="clist" [type]="'coach'" [readOnly]="isInactive">
                                     <p class="width100 mb0 ptextColor">
                                         <span class="max-width90 ellipsis">
                                             {{clist?.name}} {{clist?.fname}} {{clist?.lname}}
@@ -386,7 +385,7 @@
 
                             </div>
                             <!--*ngIf="param.type == 'Coach' || param.type == 'coach'"-->
-                            <div class="col-md-2 address-add-box" *ngIf="!param.requestId">
+                            <div class="col-md-2 address-add-box" *ngIf="!(param.requestId || isInactive)">
                                 <newfamily (emitfun)="updateContact($event , res)" [myindex]="'new'" [type]="'coach'">
                                     <div class="row plusIcon">
                                         <p class="ptextColor">
@@ -398,7 +397,7 @@
                                 </newfamily>
                             </div>
                         </div>
-                        <div class="row mlr0 pad20 brdr-btm-ccc-1">
+                        <div class="row mlr0 pad20 brdr-btm-ccc-1" [disableAll]="isInactive">
                             <div class="col-xs-8">
                                 <div class="row plr0">
                                     <div class="col-xs-6">
@@ -446,12 +445,14 @@
                                             <!--
                                                                                             <span class="tagText" *ngIf="staffDetail.prefLocationId.length == 0">No location mapped.</span>
                                                     -->
-                                            <new_location_c [selectedLocation]="staffDetail.prefLocationId"
+                                            <div *ngIf="!isInactive">
+                                                <new_location_c [selectedLocation]="staffDetail.prefLocationId"
                                                 (emitfun)="updateLocation($event ,res)">
-                                                <span class=" pl10 clr-primary font-13 cursorPt newLocation">
-                                                    + New Location
-                                                </span>
-                                            </new_location_c>
+                                                    <span class=" pl10 clr-primary font-13 cursorPt newLocation">
+                                                        + New Location
+                                                    </span>
+                                                </new_location_c>
+                                            </div>
 
                                         </div>
                                     </div>
@@ -459,8 +460,8 @@
                             </div>
                         </div>
                         <div class="row mlr0 pad20 brdr-btm-ccc-1">
-                            <div class="col-xs-8" *ngIf="!staffDetail.isAReceptionist">
-                                <div class="row">
+                            <div class="col-xs-8" *ngIf="!staffDetail.isAReceptionist" >
+                                <div class="row" [ngClass]="{'pointer-none': isInactive}">
                                     <div class="col-xs-6">
                                         <div class="form-group">
                                             <label>USASF Level - Building Skills</label>
@@ -547,7 +548,7 @@
                                             <div *ngIf="!WCCFiles" class="font-13 pad4">
                                                 No Documents Available.
                                             </div>
-                                            <span class="dis-block" *ngIf="!WCCUploaded && !param.requestId">
+                                            <span class="dis-block" *ngIf="!WCCUploaded && !param.requestId && !isInactive">
                                                 <fileUpload1 #wcc (emitfun)="uploadWCCDocument($event ,res)"
                                                     [filetypes]="imageTypes" [fileSizes]="fileSizes" [id]="wccUpload">
                                                     <span class=" pl10 clr-primary font-13 cursorPt newLocation">
@@ -614,7 +615,7 @@
                                             <div *ngIf="!firstAidFiles" class="font-13 pad4">
                                                 No Documents Available.
                                             </div>
-                                            <span class="dis-block" *ngIf="!firstAidUploaded && !param.requestId">
+                                            <span class="dis-block" *ngIf="!firstAidUploaded && !param.requestId && !isInactive">
                                                 <fileUpload1 #firstAid (emitfun)="uploadFirstAidDocument($event ,res)"
                                                     [filetypes]="imageTypes" [fileSizes]="fileSizes"
                                                     [id]="'firstAidUpload'">
@@ -667,7 +668,7 @@
                                             <div *ngIf="contractFiles.length == 0" class="font-13 pad4">
                                                 No Documents Available.
                                             </div>
-                                            <span class="dis-block" *ngIf="!contractUploaded && !param.requestId">
+                                            <span class="dis-block" *ngIf="!contractUploaded && !param.requestId && !isInactive">
                                                 <fileUpload1 #contract (emitfun)="uploadContractDocument($event ,res)"
                                                     [id]="'contractDocumentUpload'" [filetypes]="docTypes"
                                                     [fileSizes]="fileSizes">
@@ -709,7 +710,7 @@
                             </div>
                         </div>
 
-                        <div class="row mlr0 ptb20 brdr-btm-ccc-1" *ngIf="staffDetail.isRegisterd">
+                        <div class="row mlr0 ptb20 brdr-btm-ccc-1" *ngIf="staffDetail.isRegisterd || isInactive" [disableAll]="isInactive">
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label>Notes</label>

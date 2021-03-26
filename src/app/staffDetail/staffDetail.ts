@@ -2889,7 +2889,7 @@ export class StaffDetailComponent {
             this.coachOrRecp = "receptionist"
         }
         setTimeout(() => {
-            this.onTextAreaChange('adminNotes', staffDet.adminNotes);
+            this.onTextAreaChange('adminNotes', staffDet.user[0].adminNotes);
         }, 500);
 
         this.buildingSkillLevels = [

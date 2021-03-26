@@ -25,8 +25,6 @@ import { INgxMyDpOptions } from 'ngx-mydatepicker';
 import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'angular2-lightbox';
 import { ConfirmBackModel } from 'app/shared/dialouges/newEventConfirmBack/confirmBackDialogue';
 import { _switch } from 'rxjs/operator/switch';
-import { DISABLED } from '@angular/forms/src/model';
-
 @Component({
     selector: 'atheleteDetail',
     templateUrl: './athleteDetail.html',
@@ -3044,19 +3042,19 @@ export class AthleteDetailComponent {
 
         }
         else {
-            if (athleteDetail.illness) {
-                this.athleteDetail['allergySummary'] = athleteDetail.illness.illness ? athleteDetail.illness.illness.summery : ""
-                this.athleteDetail['allergyDescription'] = athleteDetail.illness.illness ? athleteDetail.illness.illness.desc : ""
-                this.athleteDetail['injurySummary'] = athleteDetail.illness.injury ? athleteDetail.illness.injury.summery : ""
-                this.athleteDetail['injuryDescription'] = athleteDetail.illness.injury ? athleteDetail.illness.injury.desc : ""
-                this.athleteDetail['allergyPics'] = athleteDetail.illness.illness ? athleteDetail.illness.illness.pics : []
+            if (athleteDetail.user[0].illness) {
+                this.athleteDetail['allergySummary'] = athleteDetail.user[0].illness.illness ? athleteDetail.user[0].illness.illness.summery : ""
+                this.athleteDetail['allergyDescription'] = athleteDetail.user[0].illness.illness ? athleteDetail.user[0].illness.illness.desc : ""
+                this.athleteDetail['injurySummary'] = athleteDetail.user[0].illness.injury ? athleteDetail.user[0].illness.injury.summery : ""
+                this.athleteDetail['injuryDescription'] = athleteDetail.user[0].illness.injury ? athleteDetail.user[0].illness.injury.desc : ""
+                this.athleteDetail['allergyPics'] = athleteDetail.user[0].illness.illness ? athleteDetail.user[0].illness.illness.pics : []
             }
         }
 
         setTimeout(() => {
-            this.onTextAreaChange('illness', athleteDetail.illness ? athleteDetail.illness.illness : null);
-            this.onTextAreaChange('injuries', athleteDetail.injuries);
-            this.onTextAreaChange('adminNotes', athleteDetail.adminNotes);
+            this.onTextAreaChange('illness', athleteDetail.user[0].illness ? athleteDetail.user[0].illness.illness : null);
+            this.onTextAreaChange('injuries', athleteDetail.user[0].injuries);
+            this.onTextAreaChange('adminNotes', athleteDetail.user[0].adminNotes);
         }, 500);
 
         this.athleteDetail.deactivateReason = this.athleteDetail.deactivateReason;
