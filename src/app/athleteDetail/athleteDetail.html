@@ -257,11 +257,11 @@
 
 
                             <span
-                                *ngIf="!((param.requestId &&clist.typeOfContact[0] == 'PARENT' && getParentContactCount() > 0 && !clist.isParentAccount) || isInactive)"
+                                *ngIf="!param.requestId &&clist.typeOfContact[0] == 'PARENT' && getParentContactCount() > 0 && !clist.isParentAccount && !isInactive"
                                 (click)="deleteContact(clist)" class="pos-absolute deleteIcon cursorPt miconcloseX"
                                 style='z-index: 2'></span>
                             <span
-                                *ngIf="!param.requestId  &&  clist.typeOfContact[0] == 'EMERGENCY' && getEmergencyContactCount() > 0 && !clist.isParentAccount "
+                                *ngIf="!param.requestId  &&  clist.typeOfContact[0] == 'EMERGENCY' && getEmergencyContactCount() > 0 && !clist.isParentAccount && !isInactive"
                                 (click)="deleteContact(clist)" class="pos-absolute deleteIcon cursorPt miconcloseX"
                                 style='z-index: 2'></span>
 

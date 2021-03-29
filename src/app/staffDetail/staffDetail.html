@@ -332,11 +332,11 @@
                                 *ngFor="let clist of staffDetail.contacts; let ix = index">
 
                                 <span
-                                    *ngIf="!param.requestId && clist.typeOfContact == 'PARENT' && getParentContactCount() == 1"
+                                    *ngIf="!param.requestId && clist.typeOfContact == 'PARENT' && getParentContactCount() == 1 && !isInactive"
                                     (click)="deleteContact(clist)" class="pos-absolute deleteIcon cursorPt miconcloseX"
                                     style='z-index: 2'></span>
                                 <span
-                                    *ngIf="!param.requestId && clist.typeOfContact == 'EMERGENCY' && getEmergencyContactCount() == 1"
+                                    *ngIf="!param.requestId && clist.typeOfContact == 'EMERGENCY' && getEmergencyContactCount() == 1 && isInactive"
                                     (click)="deleteContact(clist)" class="pos-absolute deleteIcon cursorPt miconcloseX"
                                     style='z-index: 2'></span>
                                 <confirmBack
