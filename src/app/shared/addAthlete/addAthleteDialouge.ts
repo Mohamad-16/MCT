@@ -288,10 +288,12 @@ export class AddAthleteModelDialoueComponet {
             console.log(this.tempData);
             var validAthlete = true
             var alreadyInTeam = false
-            this.tempData.age = moment(this.selecetedSeason.endDate).endOf('year').diff(moment(this.tempData.dob), 'years', false)
-            if (this.minAge && this.maxAge && this.minAge != '' && this.minAge != 0 && this.maxAge != '' && this.maxAge != 0) {
-                if (!(this.tempData.age <= this.maxAge && this.tempData.age >= this.minAge)) {
-                    validAthlete = false
+            if(!_.isEmpty(this.selecetedSeason)){
+                this.tempData.age = moment(this.selecetedSeason.endDate).endOf('year').diff(moment(this.tempData.dob), 'years', false)
+                if (this.minAge && this.maxAge && this.minAge != '' && this.minAge != 0 && this.maxAge != '' && this.maxAge != 0) {
+                    if (!(this.tempData.age <= this.maxAge && this.tempData.age >= this.minAge)) {
+                        validAthlete = false
+                    }
                 }
             }
             if (validAthlete && this.tempData.scopes.includes("ATHLET") && this.tempData.scopes.includes("COACH")) {
