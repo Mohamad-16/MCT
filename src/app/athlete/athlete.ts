@@ -1760,7 +1760,7 @@ export class AthleteComponent {
             if (this.addLocFilter) {
 
                 let locFilter = {
-                    "key": "athlete.prefLocationId._id",
+                    "key": "location._id",
                     "value": localStorage.getItem("locationName")
                 };
                 this.filterQuery.filters.type = "VALUE"
