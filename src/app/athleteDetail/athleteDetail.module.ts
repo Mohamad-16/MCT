@@ -15,6 +15,7 @@ import { Ng2AutoCompleteModule } from 'ng2-auto-complete';
 import { NgxMyDatePickerModule } from 'ngx-mydatepicker';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { LightboxModule } from 'angular2-lightbox';
+import { SharedModule } from 'app/shared/shared.module';
 @NgModule({
     imports: [
         RouterModule.forChild(AthleteDetailRoutes),

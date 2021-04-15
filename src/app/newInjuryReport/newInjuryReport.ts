@@ -97,6 +97,8 @@ export class NewInjuryReportComponent implements OnInit {
         return this._sanitizer.bypassSecurityTrustHtml(html);
     }
     getAthletList() {
+        let location = localStorage.getItem("locationName")
+        let canAddLocationFilter  = location !== "All Club"
         let reqObj = {
             "sort": [
                 "+firstName"
