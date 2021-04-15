@@ -51,7 +51,7 @@ export class NewInjuryReportComponent {
         this.logAmplitudeEvent('ADMIN_NEW_INJURY_REP');
     }
 
-async ngOnInit() {
+ngOnInit() {
 
         this.route.params.subscribe(params =>
             this.param = params);
@@ -69,9 +69,7 @@ async ngOnInit() {
             this.reportObj = data;
             this.createDOM = true
         });
-        await  this.locationList()
-        this.getAthletList();
-      
+        this.locationList().then(()=>this.getAthletList())
     }
 
     //log amplitude event 
