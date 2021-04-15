@@ -345,7 +345,11 @@ export class SettingService {
         var respData = CommonService.authReq('web/api/v1/user/scope/approve_or_rej/' + requestID);
         return this.http.post(respData.url, reqObj, { headers: respData.headers }).map(res => res.json());
     }
-
+    updateScopePrefTeamOrClass(reqObj) {
+        var respData = CommonService.authReq('web/api/v1/user/scope/updatePrefClassOrTeam');
+        return this.http.put(respData.url, reqObj, { headers: respData.headers }).map(res => res.json())
+    }
+   
     // Not implemented yet
     createReceptionist(reqObj) {
         var respData = CommonService.authReq('web/api/v1/user/receptionist');
