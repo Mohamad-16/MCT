@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MapService } from '../services/errMapServices/errMapService';
 import { MESSAGES } from "../services/messages/messages.services";
@@ -18,7 +18,7 @@ import * as _ from 'underscore';
     styleUrls: ['./newInjuryReport.scss']
 })
 
-export class NewInjuryReportComponent {
+export class NewInjuryReportComponent implements OnInit {
     InjuryType: '';
     athletList: any = [];
     reqObj: any = {
@@ -41,9 +41,11 @@ export class NewInjuryReportComponent {
     errorMap: any;
     injuryDate: Date;
     listLoader: boolean = false
-
+    locations = []
+    @ViewChild("autocompleteTextEl")  autocompleteTextEl:ElementRef
+    selectedLocation = localStorage.getItem("locationName")
+    isSelectedLocation = this.selectedLocation !== "All Club" 
     constructor(private _sanitizer: DomSanitizer, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private route: ActivatedRoute, private _location: Location, ) {
-        this.getAthletList();
         this.errorMap = new MapService()
         this.injuryDate = new Date()
         this.logAmplitudeEvent('ADMIN_NEW_INJURY_REP');
@@ -67,8 +69,7 @@ export class NewInjuryReportComponent {
             this.reportObj = data;
             this.createDOM = true
         });
-
-
+        this.locationList().then(()=>this.getAthletList())
     }
 
     //log amplitude event 
@@ -121,29 +122,29 @@ export class NewInjuryReportComponent {
                     {
                         "key": "isDeleted",
                         "value": false
+                    },
+                    {
+                        "key": "prefLocationId._id",
+                        "value": this.reqObj.locationId
                     }
                 ]
             }
         }
-        if(canAddLocationFilter){
-            reqObj.filters.valueFilters.push({
-                "key": "prefLocationId._id",
-                "value":  location
-            })
+        if(!_.isEmpty(this.reqObj.locationId)){
+            this.SettingService.getAtheletList(reqObj).subscribe(
+                data => {
+                    this.athletList = data.result.data;
+                    this.athletList = this.athletList.map((athlete) => {
+                        athlete['name'] = athlete.firstName + " " + athlete.lastName
+                        return athlete
+                    })
+                },
+                err => {
+                    let showerror = JSON.parse(err._body);
+                    this.ErrorshowService.Showerror(showerror);
+                }
+            )
         }
-        this.SettingService.getAtheletList(reqObj).subscribe(
-            data => {
-                this.athletList = data.result.data;
-                this.athletList = this.athletList.map((athlete) => {
-                    athlete['name'] = athlete.firstName + " " + athlete.lastName
-                    return athlete
-                })
-            },
-            err => {
-                let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror);
-            }
-        )
     }
 
     validateReport() {
@@ -254,8 +255,34 @@ export class NewInjuryReportComponent {
     }
 
     autoCompleteChanged(event) {
-        //console.log('event', event);
         this.reqObj.athleteId = event._id;
-        this.reqObj.locationId = event.prefLocationId[0]._id;
+        // this.reqObj.locationId = event.prefLocationId[0]._id;
+    }
+    onlocationChange(event) {
+        this.autocompleteTextEl.nativeElement.value = ''
+        this.reqObj.athleteId = ""
+        this.getAthletList()
+    }
+    locationList() {
+        return new Promise<void>(resolve=>{
+            this.SettingService.getLocationList().subscribe(
+                data => {
+                    data.result = data.result.filter((location => location.isActive))
+                    this.locations = data.result;
+                    if (this.locations.length == 0) {
+                        this.errorMap.put("teamLocation", MESSAGES.msg["UpdateLocation"]);
+                    }
+                    if (this.isSelectedLocation) {
+                        this.reqObj.locationId = this.selectedLocation
+                    }
+                    resolve()
+                },
+                err => {
+                    resolve()
+                    this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                }
+            )
+        
+        })
     }
 }
