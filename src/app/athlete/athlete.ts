@@ -243,14 +243,14 @@ export class AthleteComponent {
 
         };
         // note
-        if (this.selectedTabIndx != 2) {
+        if (this.selectedTabIndx != 2 && this.selectedTabIndx != 7) {
             var obj = {
                 "key": "scopes",
                 "value": "ATHLET"
             }
             this.filterQuery.filters.valueFilters.push(obj)
         }
-        if (this.addLocFilter) {
+        if (this.addLocFilter && this.selectedTabIndx != 7)  {
             if (this.selectedTabIndx != 2) {
                 this.filterQuery.filters.valueFilters.push(this.locFilter)
             }
@@ -439,7 +439,7 @@ export class AthleteComponent {
             }
 
         };
-        if (this.selectedTabIndx != 2) {
+        if (this.selectedTabIndx != 2 && this.selectedTabIndx != 7) {
             var obj = {
                 "key": "scopes",
                 "value": "ATHLET"
@@ -447,14 +447,13 @@ export class AthleteComponent {
             this.filterQuery.filters.valueFilters.push(obj)
         }
         // note
-        if (this.addLocFilter) {
-            if (this.addLocFilter) {
-                if (this.selectedTabIndx != 2) {
-                    this.filterQuery.filters.valueFilters.push(this.locFilter)
-                }
-                else {
-                    this.filterQuery.filters.valueFilters.push(this.historyLocFilter)
-                }
+
+        if (this.addLocFilter && this.selectedTabIndx != 7) {
+            if (this.selectedTabIndx != 2) {
+                this.filterQuery.filters.valueFilters.push(this.locFilter)
+            }
+            else {
+                this.filterQuery.filters.valueFilters.push(this.historyLocFilter)
             }
         }
         let selectedSeasonId = localStorage.getItem('selectedSeasonId');
@@ -1728,7 +1727,7 @@ export class AthleteComponent {
             }
         }
         // note
-        if (this.addLocFilter) {
+        if (this.addLocFilter  && this.selectedTabIndx != 7) {
             if (this.selectedTabIndx != 2) {
                 this.filterQuery.filters.valueFilters.push(this.locFilter)
 
@@ -1757,10 +1756,17 @@ export class AthleteComponent {
                 }
             }
         }
-        // if (this.selectedTabIndx != 2) {
-        //     this.historyFilter = this.filterQuery;
+        if (this.selectedTabIndx == 7) {
+            if (this.addLocFilter) {
 
-        // }
+                let locFilter = {
+                    "key": "athlete.prefLocationId._id",
+                    "value": localStorage.getItem("locationName")
+                };
+                this.filterQuery.filters.type = "VALUE"
+                this.filterQuery.filters.valueFilters.push(locFilter)
+            }
+        }
         this.SettingService[this.metaJsonfile[this.selectedTabIndx]](casualClassBookingFilter ? casualClassBookingFilter : this.historyFilter ? this.historyFilter : this.filterQuery).subscribe(
             data => {
                 cb(data.result);
