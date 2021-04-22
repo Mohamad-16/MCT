@@ -1655,10 +1655,6 @@ export class AthleteComponent {
                 "key": "details.approvalDetails.isPending",
                 "value": true
             }];
-            let obj1 = {
-                "key": "season",
-                "value": this.seasonId
-            }
             if (this.filterApplied && this.fromDate && this.toDate) {
                 this.filterApplied = false;
                 this.filterQuery.filters.rangeFilter = [
@@ -1670,10 +1666,6 @@ export class AthleteComponent {
                         }
                     }
                 ];
-
-                if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
-                    this.filterQuery.filters['valueFilters'].push(obj1);
-                }
             }
             else {
                 this.filterQuery.filters.rangeFilter = [];
