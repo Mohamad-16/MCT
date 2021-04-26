@@ -52,17 +52,6 @@
                     </div>
                     <div class="row">
                         <div class="col-xs-3">
-                            <label>Athlete Name</label>
-                            <div ng2-auto-complete [source]="athletList" [list-formatter]="autocompleListFormatter"
-                                value-property-name="_id" display-property-name="name" [accept-user-input]="false"
-                                (valueChanged)="autoCompleteChanged($event)" placeholder="enter text">
-                                <input #autocompleteTextEl/>
-                                <i class="fa fa-caret-down" aria-hidden="true"></i>
-                            </div>
-                            <span class="text-danger"
-                                *ngIf="errorMap.get('athleteError')!=null">{{errorMap.get('athleteError')}}</span>
-                        </div>
-                        <div class="col-xs-3">
                             <div class="form-group">
                                 <label>Location</label>
                                 <select class="form-control" (change)="onlocationChange($event)" [(ngModel)]="reqObj.locationId" >
@@ -70,9 +59,21 @@
                                     </option>
                                 </select>
                                 <span class="text-danger"
-                                    *ngIf="errorMap.get('teamLocation')!=null">{{errorMap.get('teamLocation')}}</span>
+                                    *ngIf="errorMap.get('location')!=null">{{errorMap.get('location')}}</span>
                             </div>
                         </div>
+                        <div class="col-xs-3">
+                            <label>Athlete Name</label>
+                            <div ng2-auto-complete [source]="athletList" [list-formatter]="autocompleListFormatter"
+                                value-property-name="_id" display-property-name="name" [accept-user-input]="false"
+                              (valueChanged)="autoCompleteChanged($event)" placeholder="enter text">
+                                <input #autocompleteTextEl/>
+                                <i class="fa fa-caret-down" aria-hidden="true"></i>
+                            </div> 
+                            <span class="text-danger"
+                                *ngIf="errorMap.get('athleteError')!=null">{{errorMap.get('athleteError')}}</span>
+                        </div>
+                       
                         <!-- <div class="col-xs-2">
                             <div class="form-group datepicker-component">
                                 <label class="dis-blocklabel-datepicker pull-lef">DOB</label>
