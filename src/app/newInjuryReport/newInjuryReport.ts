@@ -1,4 +1,4 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MapService } from '../services/errMapServices/errMapService';
 import { MESSAGES } from "../services/messages/messages.services";
@@ -18,7 +18,7 @@ import * as _ from 'underscore';
     styleUrls: ['./newInjuryReport.scss']
 })
 
-export class NewInjuryReportComponent {
+export class NewInjuryReportComponent implements OnInit {
     InjuryType: '';
     athletList: any = [];
     reqObj: any = {
@@ -51,7 +51,7 @@ export class NewInjuryReportComponent {
         this.logAmplitudeEvent('ADMIN_NEW_INJURY_REP');
     }
 
-ngOnInit() {
+    ngOnInit() {
 
         this.route.params.subscribe(params =>
             this.param = params);
@@ -97,6 +97,8 @@ ngOnInit() {
         return this._sanitizer.bypassSecurityTrustHtml(html);
     }
     getAthletList() {
+        let location = localStorage.getItem("locationName")
+        let canAddLocationFilter  = location !== "All Club"
         let reqObj = {
             "sort": [
                 "+firstName"
@@ -128,19 +130,21 @@ ngOnInit() {
                 ]
             }
         }
-        this.SettingService.getAtheletList(reqObj).subscribe(
-            data => {
-                this.athletList = data.result.data;
-                this.athletList = this.athletList.map((athlete) => {
-                    athlete['name'] = athlete.firstName + " " + athlete.lastName
-                    return athlete
-                })
-            },
-            err => {
-                let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror);
-            }
-        )
+        if(!_.isEmpty(this.reqObj.locationId)){
+            this.SettingService.getAtheletList(reqObj).subscribe(
+                data => {
+                    this.athletList = data.result.data;
+                    this.athletList = this.athletList.map((athlete) => {
+                        athlete['name'] = athlete.firstName + " " + athlete.lastName
+                        return athlete
+                    })
+                },
+                err => {
+                    let showerror = JSON.parse(err._body);
+                    this.ErrorshowService.Showerror(showerror);
+                }
+            )
+        }
     }
    
     validateReport() {

@@ -2889,7 +2889,7 @@ export class StaffDetailComponent {
             this.coachOrRecp = "receptionist"
         }
         setTimeout(() => {
-            this.onTextAreaChange('adminNotes', staffDet.adminNotes);
+            this.onTextAreaChange('adminNotes', staffDet.user[0].adminNotes);
         }, 500);
 
         this.buildingSkillLevels = [
@@ -2913,8 +2913,8 @@ export class StaffDetailComponent {
         })
 
         console.log('this.staffDetail', this.staffDetail.WCCImageIds);
-        staffDet.parentsContact = staffDet.parentsContact ? staffDet.parentsContact : [];
-        staffDet.emergencyContact = staffDet.emergencyContact ? staffDet.emergencyContact : [];
+        staffDet.parentsContact = staffDet.user[0].parentsContact ? staffDet.user[0].parentsContact : [];
+        staffDet.emergencyContact = staffDet.user[0].emergencyContact ? staffDet.user[0].emergencyContact : [];
         this.staffDetail.contacts = staffDet.parentsContact.concat(staffDet.emergencyContact),
 
             staffDet.WCCImageIds = staffDet.WCCImageIds ? staffDet.WCCImageIds : [];

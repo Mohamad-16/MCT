@@ -25,8 +25,6 @@ import { INgxMyDpOptions } from 'ngx-mydatepicker';
 import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'angular2-lightbox';
 import { ConfirmBackModel } from 'app/shared/dialouges/newEventConfirmBack/confirmBackDialogue';
 import { _switch } from 'rxjs/operator/switch';
-import { DISABLED } from '@angular/forms/src/model';
-
 @Component({
     selector: 'atheleteDetail',
     templateUrl: './athleteDetail.html',
@@ -1213,17 +1211,17 @@ export class AthleteDetailComponent {
                             resolve(events)
                         }
                         else {
-                            resolve()
+                            resolve([])
                         }
                     },
                     error => {
 
-                        resolve()
+                        resolve([])
                     }
                 )
             }
             catch (e) {
-                resolve()
+                resolve([])
             }
         });
 
@@ -2064,7 +2062,7 @@ export class AthleteDetailComponent {
 
 
         this.listLoader = true
-        return new Promise((resolve, reject) => {
+        return new Promise<void>((resolve, reject) => {
             try {
                 this.AthleteService.upadateBasicInfo(basicData).subscribe(res => {
                     this.listLoader = false
@@ -2136,9 +2134,9 @@ export class AthleteDetailComponent {
             this.logAmplitudeEvent('ADMIN_ATHLET_CONTACT_EDIT');
             this.AthleteService.editContact(req).subscribe(
                 data => {
-                    setTimeout(() => {
+                    // setTimeout(() => {
                         this.getAthletData(this.param.athleteId, false)
-                    }, 1000)
+                    // }, 1000)
                 }, err => {
                     this.ErrorshowService.showRespMesg(JSON.parse(err._body))
                 }
@@ -2154,18 +2152,21 @@ export class AthleteDetailComponent {
             "parentsContact": [],
             "emergencyContacts": []
         }
-        if (contact.typeOfContact.toUpperCase() == 'PARENT'.toUpperCase()) {
+        if (contact.typeOfContact.toUpperCase() == 'PARENT') {
             req.parentsContact.push(contact);
         } else {
             req.emergencyContacts.push(contact);
         }
+        this.listLoader =true;
         this.logAmplitudeEvent('ADMIN_ATHLET_CONTACT_ADD');
         this.AthleteService.addContact(req).subscribe(
             data => {
-                setTimeout(() => {
-                    this.getAthletData(this.param.athleteId, false)
-                }, 1000)
+                // setTimeout(() => {// removing as there is no use of this. 
+                this.listLoader = false;
+                    this.getAthletData(this.param.athleteId, true)
+                // }, 1000)
             }, err => {
+                this.listLoader = false;
                 this.ErrorshowService.showRespMesg(JSON.parse(err._body))
             }
         )
@@ -2193,9 +2194,9 @@ export class AthleteDetailComponent {
                 this.logAmplitudeEvent('ADMIN_ATHLET_CONTACT_DELETE');
                 this.AthleteService.deleteContact(req).subscribe(
                     data => {
-                        setTimeout(() => {
+                        // setTimeout(() => { // removing as there is no use of this. 
                             this.getAthletData(this.param.athleteId, false)
-                        }, 1000)
+                        // }
                     }, err => {
                         this.ErrorshowService.showRespMesg(JSON.parse(err._body))
                     }
@@ -2224,9 +2225,9 @@ export class AthleteDetailComponent {
                     this.logAmplitudeEvent('ADMIN_ATHLET_CONTACT_DELETE');
                     this.AthleteService.deleteContact(req).subscribe(
                         data => {
-                            setTimeout(() => {
+                            // setTimeout(() => {// removing as there is no use of this. 
                                 this.getAthletData(this.param.athleteId, false)
-                            }, 1000)
+                            // }, 1000)
                         }, err => {
                             this.ErrorshowService.showRespMesg(JSON.parse(err._body))
                         }
@@ -2426,7 +2427,7 @@ export class AthleteDetailComponent {
                             reject(err)
                         })
                 } else {
-                    resolve()
+                    resolve(false)
                 }
             } catch (err) {
                 this.listLoader = false;
@@ -2456,7 +2457,7 @@ export class AthleteDetailComponent {
                             reject(err)
                         })
                 } else {
-                    resolve()
+                    resolve(false)
                 }
             } catch (err) {
                 this.listLoader = false;
@@ -2520,7 +2521,7 @@ export class AthleteDetailComponent {
             try {
                 this.logAmplitudeEvent('ADMIN_ATHLET_ADD_TO_TEAM');
                 this.AthleteService.addAthleteToTeam(reqObj).subscribe(res => {
-                    resolve();
+                    resolve(true);
                     //console.log("Athlete added to team");
                 }, err => {
 
@@ -3041,19 +3042,19 @@ export class AthleteDetailComponent {
 
         }
         else {
-            if (athleteDetail.illness) {
-                this.athleteDetail['allergySummary'] = athleteDetail.illness.illness ? athleteDetail.illness.illness.summery : ""
-                this.athleteDetail['allergyDescription'] = athleteDetail.illness.illness ? athleteDetail.illness.illness.desc : ""
-                this.athleteDetail['injurySummary'] = athleteDetail.illness.injury ? athleteDetail.illness.injury.summery : ""
-                this.athleteDetail['injuryDescription'] = athleteDetail.illness.injury ? athleteDetail.illness.injury.desc : ""
-                this.athleteDetail['allergyPics'] = athleteDetail.illness.illness ? athleteDetail.illness.illness.pics : []
+            if (athleteDetail.user[0].illness) {
+                this.athleteDetail['allergySummary'] = athleteDetail.user[0].illness.illness ? athleteDetail.user[0].illness.illness.summery : ""
+                this.athleteDetail['allergyDescription'] = athleteDetail.user[0].illness.illness ? athleteDetail.user[0].illness.illness.desc : ""
+                this.athleteDetail['injurySummary'] = athleteDetail.user[0].illness.injury ? athleteDetail.user[0].illness.injury.summery : ""
+                this.athleteDetail['injuryDescription'] = athleteDetail.user[0].illness.injury ? athleteDetail.user[0].illness.injury.desc : ""
+                this.athleteDetail['allergyPics'] = athleteDetail.user[0].illness.illness ? athleteDetail.user[0].illness.illness.pics : []
             }
         }
 
         setTimeout(() => {
-            this.onTextAreaChange('illness', athleteDetail.illness ? athleteDetail.illness.illness : null);
-            this.onTextAreaChange('injuries', athleteDetail.injuries);
-            this.onTextAreaChange('adminNotes', athleteDetail.adminNotes);
+            this.onTextAreaChange('illness', athleteDetail.user[0].illness ? athleteDetail.user[0].illness.illness : null);
+            this.onTextAreaChange('injuries', athleteDetail.user[0].injuries);
+            this.onTextAreaChange('adminNotes', athleteDetail.user[0].adminNotes);
         }, 500);
 
         this.athleteDetail.deactivateReason = this.athleteDetail.deactivateReason;
