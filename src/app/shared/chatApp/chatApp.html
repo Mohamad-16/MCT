@@ -111,7 +111,13 @@
                 </div>
             </div>
         </div>
-
+        <div class="preview" *ngIf="preview">
+            <i class="glyphicon glyphicon-remove remove" (click)="removeAttachment()"></i>
+                <img *ngIf="isImage" class="preview-media" [src]="preview" /> 
+                <video controls *ngIf="!isImage" alt="Video thumbnail" class="preview-media">
+                    <source [src]="preview" />
+                </video>
+        </div>
         <!-- Chat Footer -->
         <div class="chat-footer" style="clear: both;" (click)="maximizeWindow()">
             <form class="form-inline">

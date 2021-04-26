@@ -441,9 +441,12 @@ export class ChatService {
   //       .c('body').t(_message));
   //   return this.getMessageObject(_message, imageOrVideoFileKey, null, messageId);
   // }
-  sendMessage(_message: string, imageOrVideoFileKey: string = ""): Message {
-
+  async sendMessage(_message: string, imageOrVideo: File=null, isImage = false): Promise<any> {
     let messageId = this.generateMessageID();
+    let filekey
+    if (imageOrVideo) {
+      filekey = await this.saveFile(imageOrVideo)
+    }
     var m = $msg({
       to: CommonService.getTeamJid(this.currentlyViewingTeam._id),
       senderJID: CommonService.getUserJid(this.currentUserID),
@@ -453,45 +456,65 @@ export class ChatService {
       messageID: messageId
     }).c("body").t(_message);
     // custom data
+    if (!_.isEmpty(filekey)){
+      m.up().c(isImage ? 'image' : 'video').t(filekey)
+    }
     m.up().c('detail', { xmlns: 'urn:xmpp:time' })
     m.c("messageID").t(messageId)
     m.up().c("senderJID").t(CommonService.getUserJid(this.currentUserID))
     m.up().c("senderName").t("Admin")
     m.up().c("senderProfilePictureID").t(localStorage.getItem('clubImage'))
+    if (!_.isEmpty(filekey)){
+      m.c(isImage ? 'image' : 'video').t(filekey)
+    }
     // m.up().c("data", { messageID: messageId, senderJID: CommonService.getUserJid(this.currentUserID), senderName: "Admin", senderProfilePictureID: localStorage.getItem('clubImage') });
     this.connection.send(m);
     console.log(m);
-    return this.getMessageObject(_message, imageOrVideoFileKey, null, messageId);
   }
-
+  saveFile(file) {
+    return new Promise<string>(resolve => {
+      this.settingService.saveFile(file).subscribe(
+      data => {
+          resolve(data.fileKey)
+      },
+      err => {
+          resolve('')
+        // console.log("Error uploading chat image");
+        this.errorShowService.showRespMesg(JSON.parse(err._body));
+        })
+    })
+  }
   generateMessageID(): string {
     return this.connection.getUniqueId(JSON.parse(localStorage.getItem('profile')).id + "-" + moment().valueOf());//`${JSON.parse(localStorage.getItem('profile')).id}-${moment().valueOf()}-${}`
   }
 
-  sendImageOrVideoMessage(imageOrVideo: any, isImage: boolean) {
+  // sendImageOrVideoMessage(imageOrVideo: any, isImage: boolean) {
 
-    let messageId = this.generateMessageID();
-    this.settingService.saveFile(imageOrVideo).subscribe(
-      data => {
-        var imageKey = data.fileKey;
-        // console.log("Image file Key " + imageKey);
-        this.connection.send(
-          $msg({
-            to: CommonService.getTeamJid(this.currentlyViewingTeam._id),
-            senderJID: CommonService.getUserJid(this.currentUserID),
-            senderName: "Admin",
-            senderProfilePictureID: localStorage.getItem('clubImage'),
-            type: "groupchat",
-            messageID: messageId
-          })
-            .c('body').t(isImage ? "Image" : "Video").up().c(isImage ? 'image' : 'video').t(imageKey));
-      },
-      err => {
-        // console.log("Error uploading chat image");
-        this.errorShowService.showRespMesg(JSON.parse(err._body));
-      },
-    )
-  }
+  //   let messageId = this.generateMessageID();
+  //   this.settingService.saveFile(imageOrVideo).subscribe(
+  //     data => {
+  //       var imageKey = data.fileKey;
+  //       // console.log("Image file Key " + imageKey);
+  //       let ms = $msg({
+  //         to: CommonService.getTeamJid(this.currentlyViewingTeam._id),
+  //         senderJID: CommonService.getUserJid(this.currentUserID),
+  //         senderName: "Admin",
+  //         senderProfilePictureID: localStorage.getItem('clubImage'),
+  //         type: "groupchat",
+  //         messageID: messageId
+  //       })
+  //         .c('body').t(isImage ? "Image" : "Video")
+  //         .up().c(isImage ? 'image' : 'video', { xmlns: 'jabber:client' }).t(imageKey)
+  //       ms.up().c('detail', { xmlns: 'urn:xmpp:time' })
+  //       ms.c(isImage ? 'image' : 'video',).t(imageKey)
+  //       this.connection.send(ms);
+  //     },
+  //     err => {
+  //       // console.log("Error uploading chat image");
+  //       this.errorShowService.showRespMesg(JSON.parse(err._body));
+  //     },
+  //   )
+  // }
 
   getMessageObject(_message: string, imageOrVideoFileKey: string = "", localURL: string = "", id: string): Message {
     var message = new Message();
