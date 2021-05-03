@@ -146,9 +146,15 @@ export class NewInjuryReportComponent implements OnInit {
             )
         }
     }
-
+   
     validateReport() {
-        if (this.reqObj.athleteId == "") {
+        if (_.isEmpty( this.reqObj.locationId)) {
+            this.errorMap.put("location", MESSAGES.msg["ERR9"])
+        }
+        else {
+            this.errorMap.remove("location")
+        }
+        if (_.isEmpty(this.reqObj.athleteId)) {
             this.errorMap.put("athleteError", "Please choose an athlete.")
         }
         else {
@@ -270,10 +276,13 @@ export class NewInjuryReportComponent implements OnInit {
                     data.result = data.result.filter((location => location.isActive))
                     this.locations = data.result;
                     if (this.locations.length == 0) {
-                        this.errorMap.put("teamLocation", MESSAGES.msg["UpdateLocation"]);
+                        this.errorMap.put("location", MESSAGES.msg["UpdateLocation"]);
                     }
                     if (this.isSelectedLocation) {
                         this.reqObj.locationId = this.selectedLocation
+                    }
+                    else {
+                        this.reqObj.locationId =  this.locations[0].id
                     }
                     resolve()
                 },
