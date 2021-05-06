@@ -110,26 +110,34 @@ export class NewFamilyModelDialoueComponet {
         if (vcode == 0) {
             var regexp = new RegExp(REGEX.email);
             var number = new RegExp(REGEX.australianPhoneNumber);
+            const nameRegex = new RegExp(REGEX.alpha);
             this.errorMap = new MapService();
-            this.data.lastName= this.data.lastName.trim()
-            this.data.name= this.data.name.trim()
-            if (this.data.typeOfContact == '' || typeof this.data.typeOfContact == 'undefined' || this.data.typeOfContact == null) {
+            this.data.lastName = !_.isEmpty(this.data.lastName) ? this.data.lastName.trim() : null
+            this.data.name = this.data.name.trim()
+            if (_.isEmpty(this.data.typeOfContact)) {
                 this.errorMap.put("contactType", MESSAGES.msg["ERR4"]);
             }
             if (_.isEmpty(this.data.name)) {
                 this.errorMap.put("fname", MESSAGES.msg["ERR5"]);
             }
+            else {
+                if(!nameRegex.test(this.data.name)){
+                    this.errorMap.put("fname", MESSAGES.msg['invalidName']);
+                }
                 else if (this.data.name.length < 3 || this.data.name.length > 30) {
                     this.errorMap.put("fname", "Contact First name must contain atleast 3 characters and atmost 30 characters");
                 }
-            if (_.isEmpty(this.data.lastName)) {
-                this.errorMap.put("lname", MESSAGES.msg["ERR5"]);
             }
-                else if (this.data.lastName.length > 30) {
-                    this.errorMap.put("lname", "Contact Last name must contain atmost 30 characters");
+            if (!_.isEmpty(this.data.lastName)) {
+                if(!nameRegex.test(this.data.lastName)){
+                    this.errorMap.put("lname", MESSAGES.msg['invalidName']);
                 }
+                else if (this.data.lastName.length < 3 || this.data.lastName.length > 30) {
+                    this.errorMap.put("lname", "Contact Last name must contain atleast 3 characters and atmost 30 characters");
+                } 
+            } 
 
-            if (this.data.phone == '' || typeof this.data.phone == 'undefined' || this.data.phone == null) {
+            if (_.isEmpty(this.data.phone)) {
                 this.errorMap.put("number", MESSAGES.msg["ERR6"]);
             }
             else {
@@ -137,9 +145,7 @@ export class NewFamilyModelDialoueComponet {
                     this.errorMap.put("number", MESSAGES.msg["ERR7"]);
                 }
             }
-            if (this.data.email == undefined
-                || this.data.email == null
-                || this.data.email == "") {
+            if (_.isEmpty(this.data.email)) {
                 this.errorMap.put("emailId", MESSAGES.msg["ERR1"]);
             }
             else {

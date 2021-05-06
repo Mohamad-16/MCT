@@ -53,7 +53,6 @@ export class StaffComponent {
     currentSeason;
     seasonId;
     seasonName;
-    showSeasonFilter: boolean = false;
 
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
@@ -531,7 +530,6 @@ export class StaffComponent {
             this.columnList = this.globalColumnList[1]['list'];
         }
         this.listLoader = true;
-        this.showSeasonFilter = false;
         //console.log(this.selectedTabIndx);
         this.drawAgain = false;
         this.currentPage = 0;
@@ -614,7 +612,6 @@ export class StaffComponent {
             //console.log(this.selectedTabIndx);
             this.fromDate = undefined;
             this.toDate = undefined;
-            this.showSeasonFilter = true;
             this.columnList = [
 
                 {
@@ -1133,6 +1130,12 @@ export class StaffComponent {
             else {
                 this.filterQuery.filters.rangeFilter = [];
             }
+            if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+                this.filterQuery.filters.valueFilters.push({
+                  key: 'seasonId',
+                  value: this.seasonId
+                })
+              }
         }
         else if (this.selectedTabIndx == 7) {
             let obj = {
