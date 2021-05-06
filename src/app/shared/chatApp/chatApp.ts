@@ -29,7 +29,9 @@ export class ChatApp implements OnInit, OnDestroy, AfterViewChecked {
     chatImageTypes = [ 'jpg', 'jpeg', 'png', 'tif', 'tiff',  'gif',  'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2', "mp4", "avi", "m4v", "mov", "flv"];
     chatImageSizes: any = [10, 20];
     shouldScrollToBottom: boolean = false;
-
+    preview = null
+    isImage = false
+    file :File 
     constructor(public chatRefreshService: ChatRefreshService, public chatService: ChatService) { }
 
 
@@ -89,6 +91,7 @@ export class ChatApp implements OnInit, OnDestroy, AfterViewChecked {
             //Subscription for refreshing chat on receiving new presence
             this.chatRefreshSubscription = this.chatService.getChatRefreshStatus().subscribe(async refresh => {
                 this.chatMessages = await this.chatService.getStoredMessages(team);
+                this.shouldScrollToBottom = true;
             })
         })
     }
@@ -115,13 +118,19 @@ export class ChatApp implements OnInit, OnDestroy, AfterViewChecked {
         $('.chat-body').addClass('chat-body-height-300');
         this.showIcon = true;
     }
-
+    removeAttachment(){
+        this.file= null
+        this.preview=null 
+    }
     // For sending text message
     sendMessage() {
         if (this.messageText.trim().length != 0) {
-            this.chatMessages.push(this.chatService.sendMessage(this.messageText))
+           this.chatService.sendMessage(this.messageText,this.file,this.isImage)
             this.shouldScrollToBottom = true;
+        }else if(this.file) {
+            this.chatService.sendMessage(this.isImage?"Image":"Video",this.file,this.isImage)
         }
+        this.removeAttachment()
         this.messageText = "";
     }
 
@@ -157,12 +166,11 @@ export class ChatApp implements OnInit, OnDestroy, AfterViewChecked {
 
     sendImageOrVideoMessage(event: any) {
         var reader = new FileReader();
-        reader.onload = (e: FileReaderEvent) => {
-            // console.log("Image/Video Chosen")
-            // If the selected file content contains "date:image", we consider it as an image else a video.
-            var isImage = e.target.result.includes("data:image");
-            // console.log('Image ' + isImage);
-            this.chatService.sendImageOrVideoMessage(event.target.files[0], isImage);
+        this.file  = event.target.files[0]
+        reader.onload = (e) => {
+            var isImage = (reader.result as string).includes("data:image");
+            this.isImage = isImage
+            this.preview = reader.result
         };
         reader.readAsDataURL(event.target.files[0]);
         // console.log("File type " + event.target.files[0].docType)

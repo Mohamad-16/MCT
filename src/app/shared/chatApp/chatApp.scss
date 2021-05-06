@@ -74,6 +74,7 @@ button:focus {
 }
 .chat-footer{
   padding: 1px;
+  position: relative;
   border-top: 1px solid #f9fafc;
 }
 .chat-sender{
@@ -163,4 +164,23 @@ button:focus {
     -o-transform: rotate(90deg);
     transform: rotate(90deg);
     cursor: pointer;
+}
+
+.preview{
+    background-color: #8080803d;
+    height: 30%;
+    width: 100%;
+    position: absolute;
+    bottom: 45px;
+    display: flex;
+    justify-content: space-around;
+    .preview-media{
+      height: 100%;
+      width: auto;
+    }
+    .remove{
+      position: absolute;
+      right: 5px;
+      top: 0;
+    }
 }
