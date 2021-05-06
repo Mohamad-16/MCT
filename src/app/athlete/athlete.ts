@@ -83,7 +83,7 @@ export class AthleteComponent {
     seasonName;
     seasonData;
     currentSeason;
-    showSeasonFilter: boolean = false;
+    hideSeasonFilter: boolean = false;
     filterQuery1: { "searchKey": string; };
     historyFilter: any;
     itemsPropToSort: any = ["firstName", "filledAASCFParticipantWaiverForm", "filledAthleteMembershipForm", "payment", "invoice", "user.firstName"];
@@ -661,7 +661,7 @@ export class AthleteComponent {
       that call server respective data is getted
      */
     onChangeTab() {
-        this.showSeasonFilter = false;
+        this.hideSeasonFilter = false;
         this.logAmplitudeEvent()
         localStorage.setItem('atheleteTabIdx', this.selectedTabIndx.toString())
         this.listLoader = true;
@@ -699,7 +699,7 @@ export class AthleteComponent {
         }
         //console.log('init', init);
         if (this.selectedTabIndx == 7) {
-            this.showSeasonFilter = true;
+            this.hideSeasonFilter = true;
             this.columnList = [];
             this.columnList = [
                 {
@@ -1214,7 +1214,6 @@ export class AthleteComponent {
             ];
         }
         else if (this.selectedTabIndx == 6) {
-            this.showSeasonFilter = true;
             this.casualClassSort = []
             this.columnList = [];
             this.columnList = [
@@ -1269,7 +1268,6 @@ export class AthleteComponent {
             ];
         }
         else if (this.selectedTabIndx == 8) {
-            this.showSeasonFilter = true;
             this.fromDate = undefined;
             this.toDate = undefined;
             this.columnList = [
@@ -1318,7 +1316,7 @@ export class AthleteComponent {
                 }
             ];
         } else if (this.selectedTabIndx == 9) {
-            this.showSeasonFilter = true;
+            this.hideSeasonFilter = true;
             this.columnList = [];
             this.columnList = [
 
@@ -1669,6 +1667,12 @@ export class AthleteComponent {
             }
             else {
                 this.filterQuery.filters.rangeFilter = [];
+            }
+            if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+              this.filterQuery.filters.valueFilters.push({
+                key: 'seasonId',
+                value: this.seasonId
+              })
             }
         } else if (this.selectedTabIndx == 10) {
             this.filterQuery.filters.valueFilters = [
