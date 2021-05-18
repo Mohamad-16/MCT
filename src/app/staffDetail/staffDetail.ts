@@ -1870,11 +1870,65 @@ export class StaffDetailComponent {
     //             this.ErrorshowService.showRespMesg(JSON.parse(err._body));
     //         });
     // }
+    async updateScopePrefClass() {
+        return new Promise((resolve, reject) => {
+            try {
+                if ((this.classesToAdd && this.classesToAdd.length > 0) || (this.classesToDelete && this.classesToDelete.length > 0)) {
+                    let reqObj = {
+                        type: 'prefClassIds',
+                        requestId: this.scopeChangeRequestDetail._id,
+                        prefClassIds: _.pluck(this.staffDetail.prefClasses, '_id')
+                    }
 
+                    this.SettingService.updateScopePrefTeamOrClass(reqObj)
+                        .subscribe(res => {
+                            resolve(true)
+                        }, err => {
+                            let errorBody = JSON.parse(err._body);
+                            this.ErrorshowService.showRespMesg(errorBody);
+                            this.listLoader = false;
+                            reject(err)
+                        })
+                } else {
+                    resolve()
+                }
+            } catch (err) {
+                this.listLoader = false;
+                reject(err)
+            }
+        });
+    }
+
+    async updateScopePrefTeam() {
+        return new Promise((resolve, reject) => {
+            try {
+                if ((this.teamsToAdd && this.teamsToAdd.length > 0) || (this.teamsToDelete && this.teamsToDelete.length > 0)) {
+                    let reqObj = {
+                        type: 'prefTeamIds',
+                        requestId: this.scopeChangeRequestDetail._id,
+                        prefTeamIds: _.pluck(this.staffDetail.prefTeams, '_id')
+                    }
+                    this.SettingService.updateScopePrefTeamOrClass(reqObj)
+                        .subscribe(res => {
+                            resolve(true)
+                        }, err => {
+                            let errorBody = JSON.parse(err._body);
+                            this.ErrorshowService.showRespMesg(errorBody);
+                            this.listLoader = false;
+                            reject(err)
+                        })
+                } else {
+                    resolve()
+                }
+            } catch (err) {
+                this.listLoader = false;
+                reject(err)
+            }
+        });
+    }
     async respondToScopeRequest(response) {
-        // await this.updateProfile();
-        // await this.updatePrefClass();
-        // await this.updatePrefTeam();
+        await this.updateScopePrefClass();
+        await this.updateScopePrefTeam();
 
         var request = {
             isApprove: response,
@@ -2292,7 +2346,7 @@ export class StaffDetailComponent {
 
     async deleteCoachFromEvent(event) {
         if (!this.staffDetail.isRegisterd) {
-            this.staffDetail.prefClasses = this.staffDetail.prefClasses.filter(_class => _class !== event)
+            this.staffDetail.prefClasses = this.staffDetail.prefClasses.filter(_class => _class._id !== event._id)
             this.findClassesToDeleteAndAdd()
         }
         else {
@@ -2504,7 +2558,7 @@ export class StaffDetailComponent {
     async deleteStaffFromTeam(teamToRemove) {
 
         if (!this.staffDetail.isRegisterd) {
-            this.staffDetail.prefTeams = this.staffDetail.prefTeams.filter(team => team !== teamToRemove)
+            this.staffDetail.prefTeams = this.staffDetail.prefTeams.filter(team => team._id !== teamToRemove._id)
             this.findTeamsToDeleteAndAdd()
         }
         else {

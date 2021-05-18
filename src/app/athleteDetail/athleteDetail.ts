@@ -1616,7 +1616,7 @@ export class AthleteDetailComponent {
             },
             err => {
                 this.listLoader = false;
-                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body),{height:"60%"});
             });
     }
     changeStatusFalse(event, list) {
@@ -1657,11 +1657,67 @@ export class AthleteDetailComponent {
             });
     }
 
-    respondToScopeRequest(response) {
+    async updateScopePrefClass() {
+        return new Promise((resolve, reject) => {
+            try {
+                if ((this.classesToAdd && this.classesToAdd.length > 0) || (this.classesToDelete && this.classesToDelete.length > 0)) {
+                    let reqObj = {
+                        type: 'prefClassIds',
+                        requestId: this.scopeChangeRequestDetail._id,
+                        prefClassIds: _.pluck(this.athleteDetail.prefClasses, '_id')
+                    }
+                    this.SettingService.updateScopePrefTeamOrClass(reqObj)
+                        .subscribe(res => {
+                            resolve(true)
+                        }, err => {
+                            let errorBody = JSON.parse(err._body);
+                            this.ErrorshowService.showRespMesg(errorBody);
+                            this.listLoader = false;
+                            reject(err)
+                        })
+                } else {
+                    resolve()
+                }
+            } catch (err) {
+                this.listLoader = false;
+                reject(err)
+            }
+        });
+    }
+    async updateScopePrefTeam() {
+        return new Promise((resolve, reject) => {
+            try {
+                if ((this.teamsToAdd && this.teamsToAdd.length > 0) || (this.teamsToDelete && this.teamsToDelete.length > 0)) {
+                    let reqObj = {
+                        type: 'prefTeamIds',
+                        requestId: this.scopeChangeRequestDetail._id,
+                        prefTeamIds: _.pluck(this.athleteDetail.prefTeams, '_id')
+                    }
+                    this.SettingService.updateScopePrefTeamOrClass(reqObj)
+                        .subscribe(res => {
+                            resolve(true)
+                        }, err => {
+                            let errorBody = JSON.parse(err._body);
+                            this.ErrorshowService.showRespMesg(errorBody);
+                            this.listLoader = false;
+                            reject(err)
+                        })
+                } else {
+                    resolve()
+                }
+            } catch (err) {
+                this.listLoader = false;
+                reject(err)
+            }
+        });
+    }
+    async respondToScopeRequest(response) {
         var request = {
             isApprove: response,
         }
         this.listLoader = true;
+        await this.updateScopePrefClass();
+        await this.updateScopePrefTeam();
         this.SettingService.approveOrRejectScope(request, this.scopeChangeRequestDetail._id).subscribe(
             data => {
                 this.listLoader = false;
@@ -1677,7 +1733,7 @@ export class AthleteDetailComponent {
             err => {
 
                 this.listLoader = false;
-                this.ErrorshowService.showRespMesg(JSON.parse(err._body));
+                this.ErrorshowService.showRespMesg(JSON.parse(err._body), { height: "60%" });
             });
     }
 
@@ -2307,7 +2363,7 @@ export class AthleteDetailComponent {
 
     async deleteAthleteFromEvent(event) {
         if (!this.athleteDetail.isRegisterd) {
-            this.athleteDetail.prefClasses = this.athleteDetail.prefClasses.filter(_class => _class !== event)
+            this.athleteDetail.prefClasses = this.athleteDetail.prefClasses.filter(_class => _class._id !== event._id)
             this.findClassesToDeleteAndAdd()
         }
         else {
@@ -2594,7 +2650,7 @@ export class AthleteDetailComponent {
     async deleteAthleteFromTeam(teamToRemove) {
 
         if (!this.athleteDetail.isRegisterd) {
-            this.athleteDetail.prefTeams = this.athleteDetail.prefTeams.filter(team => team !== teamToRemove)
+            this.athleteDetail.prefTeams = this.athleteDetail.prefTeams.filter(team => team._id !== teamToRemove._id)
             this.findTeamsToDeleteAndAdd()
         }
         else {
