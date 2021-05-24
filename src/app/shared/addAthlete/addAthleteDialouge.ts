@@ -414,11 +414,6 @@ export class AddAthleteModelDialoueComponet {
             "sort": [
                 "+firstName"
             ],
-            "pagination": {
-                "page": 0,
-                "limit": 200,
-                "index": 0
-            },
             "filters": {
                 "type": "VALUE",
                 "valueFilters": [
@@ -478,7 +473,7 @@ export class AddAthleteModelDialoueComponet {
 
     removeAutoCompleteSource(cId) {
         let idx = this.athleteLists.findIndex(ath => cId == ath._id);
-        this.removedAtheletes.push( this.athleteLists.splice(idx, 1)[0]);
+        if (idx > -1) this.removedAtheletes.push(this.athleteLists.splice(idx, 1)[0]);
     }
 
     deleteAction_list(myindx, obj) {

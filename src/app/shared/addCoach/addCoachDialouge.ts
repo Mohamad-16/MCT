@@ -344,11 +344,6 @@ export class AddCoachModelDialoueComponet {
             "sort": [
                 "+firstName"
             ],
-            "pagination": {
-                "page": 0,
-                "limit": 0,
-                "index": 0
-            },
             "filters": {
                 "type": "VALUE",
                 "valueFilters": [
@@ -409,7 +404,7 @@ export class AddCoachModelDialoueComponet {
 
     removeAutoCompleteSource(cId) {
         let idx = this.coachLists.findIndex(ath => cId == ath._id);
-        this.removedCoaches.push( this.coachLists.splice(idx, 1)[0]);
+        if(idx>-1)        this.removedCoaches.push( this.coachLists.splice(idx, 1)[0]);
     }
 
     addAutoCompleteSourcr(obj) {
