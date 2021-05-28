@@ -113,6 +113,7 @@ export class AddCoachModelDialoueComponet {
     selectedLocation: any;
     selectedCoaches: any = [];
     oldSelectedCoaches: any = [];
+    removedCoaches: any  = []
     locationsFilter: any = false;
     teamId: any;
     editLoader: boolean;
@@ -408,7 +409,7 @@ export class AddCoachModelDialoueComponet {
 
     removeAutoCompleteSource(cId) {
         let idx = this.coachLists.findIndex(ath => cId == ath._id);
-        this.coachLists.splice(idx, 1);
+        this.removedCoaches.push( this.coachLists.splice(idx, 1)[0]);
     }
 
     addAutoCompleteSourcr(obj) {
@@ -418,7 +419,9 @@ export class AddCoachModelDialoueComponet {
     deleteAction_list(myindx, obj) {
         this.data.splice(myindx - 1, 1);
         this.getMoreRecords({ offset: this.currentPage });
-        this.addAutoCompleteSourcr(obj)
+        let i = this.removedCoaches.findIndex(ath => obj._id == ath._id)
+        this.addAutoCompleteSourcr( this.removedCoaches[i])
+        this.removedCoaches.splice(i,1)
     }
     getTeamDetail(id) {
         this.editLoader = true

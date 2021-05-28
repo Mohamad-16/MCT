@@ -132,6 +132,7 @@ export class AddAthleteModelDialoueComponet {
     selectedLocation: any;
     selectedAthletes: any = [];
     oldSelectedAthletes: any = [];
+    removedAtheletes: any = []
     teamSeason: any;
     eventSeason: any;
     minAge: any
@@ -475,13 +476,15 @@ export class AddAthleteModelDialoueComponet {
 
     removeAutoCompleteSource(cId) {
         let idx = this.athleteLists.findIndex(ath => cId == ath._id);
-        this.athleteLists.splice(idx, 1);
+        this.removedAtheletes.push( this.athleteLists.splice(idx, 1)[0]);
     }
 
     deleteAction_list(myindx, obj) {
         this.data.splice(myindx - 1, 1);
         this.getMoreRecords({ offset: this.currentPage });
-        this.addAutoCompleteSourcr(obj)
+        let i = this.removedAtheletes.findIndex(ath => obj._id == ath._id)
+        this.addAutoCompleteSourcr( this.removedAtheletes[i])
+        this.removedAtheletes.splice(i,1)
     }
 
     addAutoCompleteSourcr(obj) {
