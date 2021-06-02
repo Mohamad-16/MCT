@@ -200,14 +200,15 @@ export class StaffComponent {
             }
 
         };
-        if (this.addLocFilter) {
-                if (this.selectedTabIndx != 2) {
-                    this.filterQuery.filters.valueFilters.push(this.locFilter)
-                }
-                else{
-                    this.filterQuery.filters.valueFilters.push(this.historyLocFilter)
-                }
-        }
+        // commented below as multiple places had same code
+        // if (this.addLocFilter) {
+        //         if (this.selectedTabIndx != 2) {
+        //             this.filterQuery.filters.valueFilters.push(this.locFilter)
+        //         }
+        //         else{
+        //             this.filterQuery.filters.valueFilters.push(this.historyLocFilter)
+        //         }
+        // }
 
         if (localStorage.getItem('coachTabIdx')) {
             this.selectedTabIndx = +localStorage.getItem('coachTabIdx');
@@ -393,11 +394,18 @@ export class StaffComponent {
             this.filterQuery.filters.valueFilters.push(obj2)
         }
         if (this.addLocFilter) {
-            if (this.selectedTabIndx != 2) {
+            if ([0, 1, 3, 4, 5].includes(this.selectedTabIndx)) {
                 this.filterQuery.filters.valueFilters.push(this.locFilter)
             }
-            else{
+            if ([2].includes(this.selectedTabIndx)) {
                 this.filterQuery.filters.valueFilters.push(this.historyLocFilter)
+            }
+            if ([6].includes(this.selectedTabIndx)) {
+                let locFilter = {
+                    "key": "details.approvalDetails.event.locations._id",
+                    "value": localStorage.getItem("locationName")
+                };
+                this.filterQuery.filters.valueFilters.push(locFilter)
             }
         }
         let selectedSeasonId = localStorage.getItem('selectedSeasonId');
@@ -563,10 +571,10 @@ export class StaffComponent {
 
         };
         if (this.addLocFilter) {
-            if (this.selectedTabIndx != 2) {
+            if ([0, 1, 3, 4, 5, 7].includes(this.selectedTabIndx)) {
                 this.filterQuery.filters.valueFilters.push(this.locFilter)
             }
-            else{
+            if ([2].includes(this.selectedTabIndx)) {
                 this.filterQuery.filters.valueFilters.push(this.historyLocFilter)
             }
         }
@@ -1111,7 +1119,13 @@ export class StaffComponent {
                 "key": "details.approvalDetails.isPending",
                 "value": true
             }];
-
+            if (this.addLocFilter) {
+                let locFilter = {
+                    "key": "details.approvalDetails.event.locations._id",
+                    "value": localStorage.getItem("locationName")
+                };
+                this.filterQuery.filters.valueFilters.push(locFilter)
+            }
             // if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
             //     this.filterQuery.filters['valueFilters'].push(obj);
             // }
@@ -1132,10 +1146,10 @@ export class StaffComponent {
             }
             if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
                 this.filterQuery.filters.valueFilters.push({
-                  key: 'seasonId',
-                  value: this.seasonId
+                    key: 'seasonId',
+                    value: this.seasonId
                 })
-              }
+            }
         }
         else if (this.selectedTabIndx == 7) {
             let obj = {
@@ -1166,6 +1180,9 @@ export class StaffComponent {
 
             if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
                 this.filterQuery.filters['valueFilters'].push(obj);
+            }
+            if (this.addLocFilter) {
+            this.filterQuery.filters.valueFilters.push(this.locFilter)
             }
             this.filterQuery.filters.rangeFilter = [];
 
