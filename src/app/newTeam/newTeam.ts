@@ -18,6 +18,7 @@ import { from } from 'rxjs/observable/from';
 import * as moment from 'moment'
 import { ConfirmBackModel } from 'app/shared/dialouges/newEventConfirmBack/confirmBackDialogue';
 import { log } from 'core-js/fn/log';
+import { getName } from 'app/shared/utilities/utils';
 
 @Component({
     //changeDetection: ChangeDetectionStrategy.OnPush,
@@ -27,7 +28,7 @@ import { log } from 'core-js/fn/log';
 })
 
 export class NewTeamComponent {
-
+    getName = getName
     reportObj: any = {};
     createDOM: boolean = false;
     param: any;
@@ -317,7 +318,6 @@ export class NewTeamComponent {
 
 
     fetch(cb) {
-
         if (this.selectedTabIndx == 2) {
             var req = {
                 filters: {
@@ -397,33 +397,7 @@ export class NewTeamComponent {
             cb(this[this.allArrList[this.selectedTabIndx]])
         }
     };
-
-    getName(obj) {
-
-        if (obj.athlete) {
-            let tempobj = obj.athlete[0];
-            if (tempobj) {
-                return tempobj.firstName + ' ' + tempobj.lastName;
-            } else {
-                return '';
-            }
-        }
-        else if (obj.athleteId) {
-            let tempobj = obj.athleteId[0];
-            if (tempobj) {
-                return tempobj.firstName + ' ' + tempobj.lastName;
-            } else {
-                return '';
-            }
-        }
-        else if (obj.firstName && obj.lastName) {
-            return obj.firstName + ' ' + obj.lastName;
-        }
-        else {
-            return '';
-        }
-    }
-
+   
     // checkForDataChange() {
     //     this.isDataChanged = !_.isEqual(this.teamdata, this.teamdataCopy)
     // }

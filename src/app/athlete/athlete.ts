@@ -23,6 +23,7 @@ import { readdirSync } from 'fs';
 import { promise } from 'protractor';
 import { reject } from 'core-js/fn/promise';
 import { log } from 'core-js';
+import { getName } from 'app/shared/utilities/utils';
 
 @Component({
     selector: 'athelete',
@@ -500,7 +501,7 @@ export class AthleteComponent {
                         data[i]['emgContact'] = data[i].emergencyContact[0].phone
                     }
 
-                    data[i]['name'] = this.getNameAthlet(data[i])
+                    data[i]['name'] = getName(data[i])
                     data[i]['aascfWaiver'] = data[i]['filledAASCFParticipantWaiverForm'] ? "Submitted" : "Not Submitted"
                     data[i]['aascfMembership'] = data[i]['filledAthleteMembershipForm'] ? "Submitted" : "Not Submitted"
                     data[i]['invoiced'] = data[i]['invoice'] ? "Yes" : "No"
@@ -1387,47 +1388,6 @@ export class AthleteComponent {
         }
         this.ErrorshowService.logAmplitudeEvent(amplitudeData);
     };
-    getNameAthlet(obj) {
-
-        if (obj.athlete) {
-            let tempobj = obj.athlete[0];
-            if (tempobj) {
-                return tempobj.firstName + ' ' + tempobj.lastName;
-            } else {
-                return '';
-            }
-        }
-        else if (obj.athleteId) {
-            let tempobj = obj.athleteId[0];
-            if (tempobj) {
-                return tempobj.firstName + ' ' + tempobj.lastName;
-            } else {
-                return '';
-            }
-        }
-        else if (obj.userId) {
-            let tempobj = obj.userId[0];
-            if (tempobj) {
-                return tempobj.firstName + ' ' + tempobj.lastName;
-            } else {
-                return '';
-            }
-        }
-        else if (obj.user) {
-            let tempobj = obj.user[0];
-            if (tempobj) {
-                return tempobj.firstName + ' ' + tempobj.lastName;
-            } else {
-                return '';
-            }
-        }
-        else if (obj.firstName && obj.lastName) {
-            return obj.firstName + ' ' + obj.lastName;
-        }
-        else {
-            return '';
-        }
-    }
     getCreatedByname(obj) {
 
         if (obj.createdBy) {

@@ -1,0 +1,24 @@
+import * as _ from 'underscore';
+export function joinName(user) {
+    if (_.isEmpty(user)) return ''
+    return `${_.isEmpty(user.firstName) ? "" : user.firstName} ${_.isEmpty(user.lastName) ? "" : user.lastName}`
+}
+
+export function getName(obj) {
+    if (obj.athlete) {
+        return joinName(obj.athlete[0]);
+    }
+    else if (obj.athleteId) {
+        return joinName(obj.athleteId[0]);
+    }
+    else if (obj.coach) {
+        return joinName(obj.coach[0]);
+    }
+    else if (obj.userId) {
+        return joinName(obj.userId[0]);
+    }
+    else if (obj.user) {
+        return joinName(obj.user[0]);
+    }
+    else return joinName(obj);
+}
