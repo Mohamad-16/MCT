@@ -13,6 +13,7 @@ import 'rxjs/Rx';
 import { Observable } from 'rxjs';
 import * as _ from 'underscore';
 import { StaffService } from '../services/staffService';
+import { getName } from 'app/shared/utilities/utils';
 @Component({
     selector: 'staff',
     templateUrl: './staff.html',
@@ -459,7 +460,7 @@ export class StaffComponent {
                         data[i]['emgContact'] = data[i].emergencyContact[0].phone
                     }
 
-                    data[i]['name'] = this.getCoachName(data[i])
+                    data[i]['name'] = getName(data[i])
                     var scopes = Array.isArray(data[i].scopes) ? data[i].scopes : data[i].user ? (data[i].user[0].scopes ? data[i].user[0].scopes : []) : []
 
                     if (scopes.includes("ATHLET") && scopes.includes("COACH")) {
@@ -815,30 +816,6 @@ export class StaffComponent {
         this.onActivate(this.intialEvent);
         this.drawAgain = true;
         this.myTable.onFooterPage({ page: 1 })
-    }
-    getCoachName(obj) {
-        if (obj.coach) {
-            let tempobj = obj.coach[0];
-            if (tempobj) {
-                return tempobj.firstName + ' ' + tempobj.lastName;
-            } else {
-                return '';
-            }
-        }
-        else if (obj.user) {
-            let tempobj = obj.user[0];
-            if (tempobj) {
-                return tempobj.firstName + ' ' + tempobj.lastName;
-            } else {
-                return '';
-            }
-        }
-        else if (obj.firstName && obj.lastName) {
-            return obj.firstName + ' ' + obj.lastName;
-        }
-        else {
-            return '';
-        }
     }
     getLocationList(obj) {
         let locationList = [];
