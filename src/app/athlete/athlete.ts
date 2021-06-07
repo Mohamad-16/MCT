@@ -1607,10 +1607,8 @@ export class AthleteComponent {
                 this.filterQuery.filters['valueFilters'].push(obj2);
             }
         } else if (this.selectedTabIndx == 8) {
-            this.filterQuery.filters.valueFilters = [{
-                "key": "details.approvalDetails.isPending",
-                "value": true
-            }];
+         
+            this.filterQuery.filters.valueFilters = [];
             if (this.filterApplied && this.fromDate && this.toDate) {
                 this.filterApplied = false;
                 this.filterQuery.filters.rangeFilter = [

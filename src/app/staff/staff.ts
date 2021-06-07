@@ -1092,10 +1092,7 @@ export class StaffComponent {
             //     "key": "season",
             //     "value": this.seasonId
             // }
-            this.filterQuery.filters.valueFilters = [{
-                "key": "details.approvalDetails.isPending",
-                "value": true
-            }];
+            this.filterQuery.filters.valueFilters = [];
             if (this.addLocFilter) {
                 let locFilter = {
                     "key": "details.approvalDetails.event.locations._id",
