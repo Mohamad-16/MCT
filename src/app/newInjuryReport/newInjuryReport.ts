@@ -12,6 +12,8 @@ import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
 import * as $ from 'jquery';
 import * as moment from 'moment';
 import * as _ from 'underscore';
+import { FormControl } from '@angular/forms';
+import { getName } from 'app/shared/utilities/utils';
 @Component({
     selector: 'newInjuryReport',
     templateUrl: './newInjuryReport.html',
@@ -21,6 +23,8 @@ import * as _ from 'underscore';
 export class NewInjuryReportComponent implements OnInit {
     InjuryType: '';
     athletList: any = [];
+    athleteNameFormControl = new FormControl();
+    filteredAthLetes
     reqObj: any = {
         "athleteId": "",
         "date": "",
@@ -49,6 +53,13 @@ export class NewInjuryReportComponent implements OnInit {
         this.errorMap = new MapService()
         this.injuryDate = new Date()
         this.logAmplitudeEvent('ADMIN_NEW_INJURY_REP');
+        this.filteredAthLetes = this.athleteNameFormControl.valueChanges
+            .startWith(null)
+            .map(user => user && typeof user === 'object' ? user.firstName : user)
+            .map(firstName => firstName ? this.filter(firstName) : this.athletList.slice());
+    }
+    filter(name: string) {
+        return this.athletList.filter((user: any) => (user.firstName + user.lastName).toLowerCase().indexOf(name.toLowerCase()) > -1);
     }
 
     ngOnInit() {
@@ -93,8 +104,7 @@ export class NewInjuryReportComponent implements OnInit {
     };
 
     autocompleListFormatter = (data: any) => {
-        let html = `${data.firstName + " " + data.lastName}`;
-        return this._sanitizer.bypassSecurityTrustHtml(html);
+        return _.isEmpty(data) ? '' : data.name
     }
     getAthletList() {
         let location = localStorage.getItem("locationName")
@@ -130,18 +140,23 @@ export class NewInjuryReportComponent implements OnInit {
                 ]
             }
         }
-        if(!_.isEmpty(this.reqObj.locationId)){
+        if (!_.isEmpty(this.reqObj.locationId)) {
+            this.athletList = []
+            this.listLoader = true
+            this.athleteNameFormControl.setValue('')
             this.SettingService.getAtheletList(reqObj).subscribe(
                 data => {
-                    this.athletList = data.result.data;
-                    this.athletList = this.athletList.map((athlete) => {
-                        athlete['name'] = athlete.firstName + " " + athlete.lastName
+                    this.athletList = data.result.data.map((athlete) => {
+                        athlete['name'] = getName(athlete)
                         return athlete
                     })
+                    this.athleteNameFormControl.setValue('')
+                    this.listLoader = false
                 },
                 err => {
                     let showerror = JSON.parse(err._body);
                     this.ErrorshowService.Showerror(showerror);
+                    this.listLoader = false
                 }
             )
         }
@@ -260,12 +275,14 @@ export class NewInjuryReportComponent implements OnInit {
         this._location.back();
     }
 
-    autoCompleteChanged(event) {
-        this.reqObj.athleteId = event._id;
+    autoCompleteChanged(obj, event) {
+        if (event.source._selected) {
+            this.reqObj.athleteId = obj._id;;
+        }
+        // this.reqObj.athleteId = event._id;
         // this.reqObj.locationId = event.prefLocationId[0]._id;
     }
     onlocationChange(event) {
-        this.autocompleteTextEl.nativeElement.value = ''
         this.reqObj.athleteId = ""
         this.getAthletList()
     }
