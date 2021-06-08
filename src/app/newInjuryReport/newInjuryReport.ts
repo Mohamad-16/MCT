@@ -2,13 +2,10 @@ import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MapService } from '../services/errMapServices/errMapService';
 import { MESSAGES } from "../services/messages/messages.services";
-import { REGEX } from "../services/regx.service";
 import { SettingService } from '../services/settingService';
 import { ErrorshowService } from '../services/error_show.service';
 import { ToastsManager } from 'ng2-toastr';
-import { environment } from '../../environments/environment';
 import { Location } from '@angular/common';
-import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
 import * as $ from 'jquery';
 import * as moment from 'moment';
 import * as _ from 'underscore';
@@ -46,10 +43,9 @@ export class NewInjuryReportComponent implements OnInit {
     injuryDate: Date;
     listLoader: boolean = false
     locations = []
-    @ViewChild("autocompleteTextEl")  autocompleteTextEl:ElementRef
     selectedLocation = localStorage.getItem("locationName")
-    isSelectedLocation = this.selectedLocation !== "All Club" 
-    constructor(private _sanitizer: DomSanitizer, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private route: ActivatedRoute, private _location: Location, ) {
+    isSelectedLocation = this.selectedLocation !== "All Club"
+    constructor(public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private route: ActivatedRoute, private _location: Location,) {
         this.errorMap = new MapService()
         this.injuryDate = new Date()
         this.logAmplitudeEvent('ADMIN_NEW_INJURY_REP');
@@ -80,7 +76,7 @@ export class NewInjuryReportComponent implements OnInit {
             this.reportObj = data;
             this.createDOM = true
         });
-        this.locationList().then(()=>this.getAthletList())
+        this.locationList().then(() => this.getAthletList())
     }
 
     //log amplitude event 
@@ -107,17 +103,10 @@ export class NewInjuryReportComponent implements OnInit {
         return _.isEmpty(data) ? '' : data.name
     }
     getAthletList() {
-        let location = localStorage.getItem("locationName")
-        let canAddLocationFilter  = location !== "All Club"
         let reqObj = {
             "sort": [
                 "+firstName"
             ],
-            "pagination": {
-                "page": 0,
-                "limit": 1000,
-                "index": 0
-            },
             "filters": {
                 "type": "VALUE",
                 "valueFilters": [
@@ -161,9 +150,9 @@ export class NewInjuryReportComponent implements OnInit {
             )
         }
     }
-   
+
     validateReport() {
-        if (_.isEmpty( this.reqObj.locationId)) {
+        if (_.isEmpty(this.reqObj.locationId)) {
             this.errorMap.put("location", MESSAGES.msg["ERR9"])
         }
         else {
@@ -183,7 +172,7 @@ export class NewInjuryReportComponent implements OnInit {
             this.errorMap.remove("descriptionError")
         }
 
-        if (this.reqObj.treatmentDone == "" || _.isEmpty(this.reqObj.treatmentDone.trim( ))) {
+        if (this.reqObj.treatmentDone == "" || _.isEmpty(this.reqObj.treatmentDone.trim())) {
             this.errorMap.put("treatmentError", "Please enter the treatment provided.")
         }
         else {
@@ -287,7 +276,7 @@ export class NewInjuryReportComponent implements OnInit {
         this.getAthletList()
     }
     locationList() {
-        return new Promise<void>(resolve=>{
+        return new Promise<void>(resolve => {
             this.SettingService.getLocationList().subscribe(
                 data => {
                     data.result = data.result.filter((location => location.isActive))
@@ -299,7 +288,7 @@ export class NewInjuryReportComponent implements OnInit {
                         this.reqObj.locationId = this.selectedLocation
                     }
                     else {
-                        this.reqObj.locationId =  this.locations[0].id
+                        this.reqObj.locationId = this.locations[0].id
                     }
                     resolve()
                 },
@@ -308,7 +297,7 @@ export class NewInjuryReportComponent implements OnInit {
                     this.ErrorshowService.showRespMesg(JSON.parse(err._body));
                 }
             )
-        
+
         })
     }
 }
