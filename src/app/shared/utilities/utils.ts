@@ -5,6 +5,9 @@ export function joinName(user) {
 }
 
 export function getName(obj) {
+    if(_.isEmpty(obj)){
+        return "" 
+    }
     if (obj.athlete) {
         return joinName(obj.athlete[0]);
     }
