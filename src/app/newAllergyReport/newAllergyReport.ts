@@ -9,6 +9,8 @@ import * as moment from 'moment';
 import { CalenderService } from '../services/calenderService';
 import { FileReaderEvent } from 'app/interface/fileReader.interface';
 import * as _ from 'underscore';
+import { FormControl } from '@angular/forms';
+import { getName } from 'app/shared/utilities/utils';
 
 @Component({
     selector: 'newAllergyReport',
@@ -21,7 +23,8 @@ export class NewAllergyReport {
     list: any = {
         status: false
     }
-
+    athleteNameFormControl = new FormControl();
+    filteredAthLetes
     createDOM: boolean = false;
     param: any;
     selectedUser: any;
@@ -48,6 +51,13 @@ export class NewAllergyReport {
         this.getAthletList();
         this.errorMap = new MapService()
         this.allergyDate = new Date()
+        this.filteredAthLetes = this.athleteNameFormControl.valueChanges
+            .startWith(null)
+            .map(user => user && typeof user === 'object' ? user.firstName : user)
+            .map(searchkey => searchkey ? this.filter(searchkey) : this.athletList.slice());
+    }
+    filter(name: string) {
+        return this.athletList.filter((user: any) => (user.firstName + user.lastName).toLowerCase().indexOf(name.toLowerCase()) > -1);
     }
 
     ngOnInit() {
@@ -66,8 +76,7 @@ export class NewAllergyReport {
     }
 
     autocompleListFormatter = (data: any) => {
-        let html = `${data.firstName + " " + data.lastName}`;
-        return this._sanitizer.bypassSecurityTrustHtml(html);
+        return _.isEmpty(data) ? '' : data.name
     }
     async getAthletList() {
         this.listLoader = true
@@ -108,9 +117,10 @@ export class NewAllergyReport {
                         return allergyReport.athleteId[0]._id
                     }).includes(athlete._id)
                 }).map((athlete) => {
-                    athlete['name'] = athlete.firstName + " " + athlete.lastName
+                    athlete['name'] = getName(athlete)
                     return athlete
                 })
+                this.athleteNameFormControl.setValue('')
                 this.listLoader = false
             },
             err => {
@@ -322,8 +332,10 @@ export class NewAllergyReport {
         this._location.back();
     }
 
-    autoCompleteChanged(event) {
+    autoCompleteChanged(obj, event) {
         //console.log('event', event);
-        this.allergyData.athleteId = event._id;
+        if (event.source._selected) {
+            this.allergyData.athleteId = obj._id;;
+        }
     }
 }
