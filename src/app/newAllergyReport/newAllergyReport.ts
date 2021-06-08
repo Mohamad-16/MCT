@@ -81,6 +81,9 @@ export class NewAllergyReport {
     async getAthletList() {
         this.listLoader = true
         await this.getAllergyList()
+        let alreadyCreatedAthleteIds = this.allergyList.map((allergyReport) => {
+            return allergyReport.athleteId[0]._id
+        })
         let reqObj = {
             "sort": [
                 "+firstName"
@@ -111,11 +114,8 @@ export class NewAllergyReport {
 
         this.SettingService.getAtheletList(reqObj).subscribe(
             data => {
-                this.athletList = data.result.data;
-                this.athletList = this.athletList.filter((athlete) => {
-                    return !this.allergyList.map((allergyReport) => {
-                        return allergyReport.athleteId[0]._id
-                    }).includes(athlete._id)
+                this.athletList = data.result.data.filter((athlete) => {
+                    return !alreadyCreatedAthleteIds.includes(athlete._id)
                 }).map((athlete) => {
                     athlete['name'] = getName(athlete)
                     return athlete
