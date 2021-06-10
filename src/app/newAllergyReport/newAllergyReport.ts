@@ -9,6 +9,8 @@ import * as moment from 'moment';
 import { CalenderService } from '../services/calenderService';
 import { FileReaderEvent } from 'app/interface/fileReader.interface';
 import * as _ from 'underscore';
+import { FormControl } from '@angular/forms';
+import { getName } from 'app/shared/utilities/utils';
 
 @Component({
     selector: 'newAllergyReport',
@@ -21,7 +23,8 @@ export class NewAllergyReport {
     list: any = {
         status: false
     }
-
+    athleteNameFormControl = new FormControl();
+    filteredAthLetes
     createDOM: boolean = false;
     param: any;
     selectedUser: any;
@@ -42,12 +45,19 @@ export class NewAllergyReport {
 
     attachments: any = []
     hasDeletedAttachments: boolean;
-    docTypes: any = [ 'jpg', 'jpeg', 'png', 'tif', 'tiff',  'gif',  'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2'];
+    docTypes: any = ['jpg', 'jpeg', 'png', 'tif', 'tiff', 'gif', 'bmp', 'eps', 'raw', 'cr2', 'nef', 'orf', 'sr2'];
     fileSizes: any = [20, 400];
     constructor(private CalenderService: CalenderService, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private _sanitizer: DomSanitizer, private route: ActivatedRoute, private _location: Location) {
         this.getAthletList();
         this.errorMap = new MapService()
         this.allergyDate = new Date()
+        this.filteredAthLetes = this.athleteNameFormControl.valueChanges
+            .startWith(null)
+            .map(user => user && typeof user === 'object' ? user.firstName : user)
+            .map(searchkey => searchkey ? this.filter(searchkey) : this.athletList.slice());
+    }
+    filter(name: string) {
+        return this.athletList.filter((user: any) => (user.firstName + user.lastName).toLowerCase().indexOf(name.toLowerCase()) > -1);
     }
 
     ngOnInit() {
@@ -66,12 +76,14 @@ export class NewAllergyReport {
     }
 
     autocompleListFormatter = (data: any) => {
-        let html = `${data.firstName + " " + data.lastName}`;
-        return this._sanitizer.bypassSecurityTrustHtml(html);
+        return _.isEmpty(data) ? '' : data.name
     }
     async getAthletList() {
         this.listLoader = true
         await this.getAllergyList()
+        let alreadyCreatedAthleteIds = this.allergyList.map((allergyReport) => {
+            return allergyReport.athleteId[0]._id
+        })
         let reqObj = {
             "sort": [
                 "+firstName"
@@ -102,15 +114,13 @@ export class NewAllergyReport {
 
         this.SettingService.getAtheletList(reqObj).subscribe(
             data => {
-                this.athletList = data.result.data;
-                this.athletList = this.athletList.filter((athlete) => {
-                    return !this.allergyList.map((allergyReport) => {
-                        return allergyReport.athleteId[0]._id
-                    }).includes(athlete._id)
+                this.athletList = data.result.data.filter((athlete) => {
+                    return !alreadyCreatedAthleteIds.includes(athlete._id)
                 }).map((athlete) => {
-                    athlete['name'] = athlete.firstName + " " + athlete.lastName
+                    athlete['name'] = getName(athlete)
                     return athlete
                 })
+                this.athleteNameFormControl.setValue('')
                 this.listLoader = false
             },
             err => {
@@ -322,8 +332,10 @@ export class NewAllergyReport {
         this._location.back();
     }
 
-    autoCompleteChanged(event) {
+    autoCompleteChanged(obj, event) {
         //console.log('event', event);
-        this.allergyData.athleteId = event._id;
+        if (event.source._selected) {
+            this.allergyData.athleteId = obj._id;;
+        }
     }
 }

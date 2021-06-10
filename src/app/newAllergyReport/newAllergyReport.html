@@ -56,14 +56,16 @@
                         </div> -->
                     <!-- </div> -->
                     <div class="row">
-                        <div class="col-xs-3">
+                        <div class="col-xs-6">
                             <label>Athlete Name</label>
-                            <div ng2-auto-complete [source]="athletList" [list-formatter]="autocompleListFormatter"
-                                value-property-name="_id" display-property-name="name"
-                                (valueChanged)="autoCompleteChanged($event)" placeholder="enter text">
-                                <input [ngModel]="" />
-                                <i class="fa fa-caret-down" aria-hidden="true"></i>
-                            </div>
+                            <input type="text" mdInput [formControl]="athleteNameFormControl" 
+                            [mdAutocomplete]="auto" class="form-control" id="athletInput">
+                    <md-autocomplete #auto="mdAutocomplete" [displayWith]="autocompleListFormatter">
+                        <md-option *ngFor="let option of filteredAthLetes | async" [value]="option"
+                            (onSelectionChange)="autoCompleteChanged(option,$event)">
+                            {{ option.name }}
+                        </md-option>
+                    </md-autocomplete>
                             <span class="text-danger"
                                 *ngIf="errorMap.get('athleteError')!=null">{{errorMap.get('athleteError')}}</span>
                         </div>
