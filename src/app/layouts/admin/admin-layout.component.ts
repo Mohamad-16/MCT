@@ -391,17 +391,10 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
 
   changeLocation(changedLocactionName: any) {
     //location.reload();
-    this.locationRefreshService.sendMessage({ text: "Refresh" });
     this.locationName = changedLocactionName;
     this.locationId = this.locationName;
     localStorage.setItem('locationName', this.locationName);
-
-    if (this.router.url === '/home') {
-      this.router.navigateByUrl('/home-refreshed');
-    }
-    else {
-      this.router.navigateByUrl('/home');
-    }
+    this.locationRefreshService.sendMessage({ text: "Refresh" });
   }
   locationsModification(message): void {
     if (message.action == "Save") {

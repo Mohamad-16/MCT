@@ -1,4 +1,4 @@
-import { Component, ChangeDetectorRef, ViewChild, ElementRef } from '@angular/core';
+import { Component, ChangeDetectorRef, ViewChild, ElementRef, OnDestroy } from '@angular/core';
 import * as $ from "jquery";
 import * as moment from "moment";
 import { Router } from '@angular/router';

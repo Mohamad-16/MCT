@@ -1,4 +1,4 @@
-import { Component, ChangeDetectorRef, ViewChild, ElementRef } from '@angular/core';
+import { Component, ViewChild, ElementRef, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
 import { MapService } from '../services/errMapServices/errMapService';
 import { MESSAGES } from "../services/messages/messages.services";
@@ -24,6 +24,7 @@ import { promise } from 'protractor';
 import { reject } from 'core-js/fn/promise';
 import { log } from 'core-js';
 import { getName } from 'app/shared/utilities/utils';
+import { LocationRefreshService } from 'app/services/locationRefreshService';
 
 @Component({
     selector: 'athelete',
@@ -31,7 +32,7 @@ import { getName } from 'app/shared/utilities/utils';
     styleUrls: ['./athlete.scss']
 })
 
-export class AthleteComponent {
+export class AthleteComponent implements OnDestroy {
     listLoader = false;
     errorMap: any;
     selectedTabIndx: number = 0;
@@ -59,15 +60,9 @@ export class AthleteComponent {
         page: 1
     }
     page: number = 1;
-    addLocFilter: any = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
-    locFilter: any = {
-        "key": "prefLocationId._id",
-        "value": localStorage.getItem("locationName")
-    };
-    historyLocFilter: any = {
-        "key": "user.prefLocationId._id",
-        "value": localStorage.getItem("locationName")
-    };
+    addLocFilter: any
+    locFilter: any
+    historyLocFilter: any
     fromDate: any;
     toDate: any;
     @ViewChild(NgxDatatableModule) datatable;
@@ -92,12 +87,17 @@ export class AthleteComponent {
     idArray: any = [];
     endedncurrentseason: any;
     hidePreRegTab: boolean;
+    subscription
 
-
-    constructor(private TeamService: TeamService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, public snackBar: MdSnackBar, private AthleteService: AthleteService) {
+    constructor(private TeamService: TeamService, private locationRefreshService: LocationRefreshService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, public snackBar: MdSnackBar, private AthleteService: AthleteService) {
         this.errorMap = new MapService();
+        this.subscription = this.locationRefreshService.getRefresh().subscribe(message => {
+            this.refreshList();
+        })
     }
-
+    ngOnDestroy() {
+        this.subscription.unsubscribe()
+    }
     ngOnInit() {
 
         Observable.fromEvent(this.searchText.nativeElement, 'keyup')
@@ -264,11 +264,8 @@ export class AthleteComponent {
 
         if (localStorage.getItem('atheleteTabIdx')) {
             this.selectedTabIndx = +localStorage.getItem('atheleteTabIdx');
-            this.onChangeTab();
         }
-        else {
-            this.getInitialData();
-        }
+        this.onChangeTab();
         this.getSeasonsList();
     }
     /*  modified Hareesh */
@@ -382,9 +379,6 @@ export class AthleteComponent {
             this.showPicker = true;
         }
     }
-    getInitialData() {
-        this.onChangeTab();
-    }
     callSearchFunc(text) {
 
         if (text != "") {
@@ -416,6 +410,15 @@ export class AthleteComponent {
     }
 
     getMoreRecords(event): void {
+        this.addLocFilter = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
+        this.locFilter = {
+            "key": "prefLocationId._id",
+            "value": localStorage.getItem("locationName")
+        };
+        this.historyLocFilter = {
+            "key": "user.prefLocationId._id",
+            "value": localStorage.getItem("locationName")
+        };
         if (localStorage.getItem('searchKeyOfAthlete')) {
             event.searchKey = localStorage.getItem('searchKeyOfAthlete');
             this.searchText.nativeElement.value = localStorage.getItem('searchKeyOfAthlete');
@@ -1860,25 +1863,16 @@ export class AthleteComponent {
     viewMore(data) {
         //console.log(this.absenceReqModel);
         this.absenceReqModel.openExportModel('athlet', data);
-        this.absenceReqModel.emitfun.subscribe(() => this.refresh());
+        this.absenceReqModel.emitfun.subscribe(() => this.refreshList());
     }
 
     viewBookingDetail(data) {
         //console.log(this.casualClassBookingModel);
         this.casualClassBookingModel.openExportModel(data);
-        this.casualClassBookingModel.emitfun.subscribe(() => this.refresh());
-    }
-
-    refresh() {
-        let init = {
-            offset: 0
-        };
-        setTimeout(() => {
-            this.getMoreRecords(init);
-        }, 2000);
-
+        this.casualClassBookingModel.emitfun.subscribe(() => this.refreshList());
     }
     refreshList() {
+
         let init = {
             offset: 0
         };
