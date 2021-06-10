@@ -3,43 +3,26 @@ import * as $ from "jquery";
 import * as moment from "moment";
 import { Router } from '@angular/router';
 import { Subscription } from 'rxjs/Subscription';
-import _date = moment.unitOfTime._date;
 import { AmazingTimePickerService } from 'amazing-time-picker';
-import { REGEX } from "../services/regx.service";
-import { MESSAGES } from "../services/messages/messages.services";
 import { LocationRefreshService } from "../services/locationRefreshService";
 import { MapService } from '../services/errMapServices/errMapService';
 import { SharedDataService } from '../services/sharedDataService';
 import * as _ from 'underscore';
 import { IDropdownItem, IMultiselectConfig } from 'ng2-dropdown-multiselect';
-import { FormControl } from '@angular/forms';
-import { FileReaderEvent } from "../interface/fileReader.interface";
-import { AbsenceReqModel, ApprovRejComponent } from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
-import { CasualClassBookingModel, CasualClassBookingComponent } from "../shared/dialouges/casualClassBooking/casualClassBookingDialogue";
-import { NewFamilyModel, NewFamilyModelDialoueComponet } from "../shared/newFamily/newFamilyDialouge";
-import { setValueOnPath } from "@angular/platform-browser/src/browser/browser_adapter";
-import index from "@angular/cli/lib/cli";
+import { AbsenceReqModel } from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
+import { CasualClassBookingModel } from "../shared/dialouges/casualClassBooking/casualClassBookingDialogue";
+import { NewFamilyModel } from "../shared/newFamily/newFamilyDialouge";
 import { SettingService } from '../services/settingService';
 import { ErrorshowService } from '../services/error_show.service';
 import { ToastsManager } from 'ng2-toastr';
 import { environment } from '../../environments/environment';
 import { TeamService } from '../services/team.service';
 import { CalenderService } from '../services/calenderService';
-import { Observable } from 'rxjs';
 import { Http } from '@angular/http'
-import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'angular2-lightbox';
+import { Lightbox, LightboxConfig, IEvent, IAlbum } from 'angular2-lightbox';
 import 'rxjs/Rx';
-import { listLocales } from 'ngx-bootstrap';
 import { CustomEvent } from 'ngx-image-viewer/src/app/image-viewer/image-viewer-config.model';
-import { ImageViewerComponent } from 'ngx-image-viewer/ngx-image-viewer';
 import { DomSanitizer } from '@angular/platform-browser';
-import { resolve } from 'url';
-import { element } from 'protractor';
-import { isInteger } from 'core-js/fn/number';
-interface city {
-    name: string,
-    city: string
-}
 @Component({
     selector: 'app-dashboard',
     templateUrl: './dashboard.component.html',

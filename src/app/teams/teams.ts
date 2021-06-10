@@ -5,11 +5,9 @@ import { MESSAGES } from "../services/messages/messages.services";
 import { SharedDataService } from "../services/sharedDataService";
 
 import { MdSnackBar } from '@angular/material';
-import { JazzDialogComponent } from "../shared/export/exportDialogue";
 import { TeamService } from '../services/team.service';
 import { SettingService } from '../services/settingService';
 import { Observable } from 'rxjs';
-import { Http } from '@angular/http';
 import { ErrorshowService } from '../services/error_show.service';
 import { ToastsManager } from 'ng2-toastr';
 import * as ClipboardJS from 'clipboard'
@@ -53,7 +51,7 @@ export class TeamComponent implements OnDestroy {
         pageNumber: 0
     }
     currentRowLimit = 10 // Default number of rows per page as per client's requirement
-  
+
     addLocFilter
     locFilter
     @ViewChild('searchText') searchText: ElementRef;
@@ -61,7 +59,7 @@ export class TeamComponent implements OnDestroy {
     selectedTeams1: any;
     endedSeason: any;
     subscription
-    constructor(private SettingService: SettingService,private locationRefreshService:LocationRefreshService,  public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private TeamService: TeamService, private router: Router, private route: ActivatedRoute, private sharedDataService: SharedDataService, public snackBar: MdSnackBar) {
+    constructor(private SettingService: SettingService, private locationRefreshService: LocationRefreshService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private TeamService: TeamService, private router: Router, private route: ActivatedRoute, private sharedDataService: SharedDataService, public snackBar: MdSnackBar) {
         //this.fetch((data) => { this.rows = data; });
         this.page.pageNumber = 0;
         this.page.size = 10;
@@ -74,7 +72,7 @@ export class TeamComponent implements OnDestroy {
             this.init()
         })
     }
-    ngOnDestroy(){
+    ngOnDestroy() {
         this.subscription.unsubscribe()
     }
 
@@ -104,7 +102,7 @@ export class TeamComponent implements OnDestroy {
         $('.Teams_state').addClass('open'); // add active class
         this.init()
     }
-    init(){
+    init() {
         this.filterQuery = {
             "sort": [
                 "+name"

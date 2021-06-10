@@ -20,7 +20,7 @@ import { LocationRefreshService } from 'app/services/locationRefreshService';
     templateUrl: './staff.html',
     styleUrls: ['./staff.scss']
 })
-export class StaffComponent implements OnDestroy{
+export class StaffComponent implements OnDestroy {
     listLoader = false;
     errorMap: any;
     selectedTabIndx: number = 0;
@@ -40,8 +40,8 @@ export class StaffComponent implements OnDestroy{
     intialEvent: any = {
         page: 1
     }
-    addLocFilter: any 
-    locFilter: any 
+    addLocFilter: any
+    locFilter: any
     historyLocFilter: any
     fromDate: any;
     toDate: any;
@@ -63,15 +63,15 @@ export class StaffComponent implements OnDestroy{
     hidePreRegTab: any;
     endedncurrentseason: any;
     subscription
-    constructor(public toastr: ToastsManager,private locationRefreshService:LocationRefreshService,  public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, public StaffService: StaffService) {
+    constructor(public toastr: ToastsManager, private locationRefreshService: LocationRefreshService, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, public StaffService: StaffService) {
         // this.fetch((data) => { this.rows = data; });
         this.errorMap = new MapService();
         this.subscription = this.locationRefreshService.getRefresh().subscribe(message => {
-
+            console.log("Refresh");
             this.refreshList()
         })
     }
-    ngOnDestroy(){
+    ngOnDestroy() {
         this.subscription.unsubscribe()
     }
 
@@ -361,14 +361,14 @@ export class StaffComponent implements OnDestroy{
     getMoreRecords(event) {
         // //console.log("get more records", localStorage.getItem('searchKey'));
         this.addLocFilter = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
-        this.locFilter= {
+        this.locFilter = {
             "key": "prefLocationId._id",
             "value": localStorage.getItem("locationName")
         };
         this.historyLocFilter = {
             "key": "user.prefLocationId._id",
             "value": localStorage.getItem("locationName")
-        }; 
+        };
         if (localStorage.getItem('searchKey')) {
             event.searchKey = localStorage.getItem('searchKey');
             this.searchText.nativeElement.value = localStorage.getItem('searchKey');
@@ -1170,7 +1170,7 @@ export class StaffComponent implements OnDestroy{
                 this.filterQuery.filters['valueFilters'].push(obj);
             }
             if (this.addLocFilter) {
-            this.filterQuery.filters.valueFilters.push(this.locFilter)
+                this.filterQuery.filters.valueFilters.push(this.locFilter)
             }
             this.filterQuery.filters.rangeFilter = [];
 

@@ -18,11 +18,6 @@ import 'rxjs/Rx';
 import { Observable } from 'rxjs';
 import * as _ from 'underscore';
 import { AthleteService } from '../services/athleteService';
-import { result } from 'underscore';
-import { readdirSync } from 'fs';
-import { promise } from 'protractor';
-import { reject } from 'core-js/fn/promise';
-import { log } from 'core-js';
 import { getName } from 'app/shared/utilities/utils';
 import { LocationRefreshService } from 'app/services/locationRefreshService';
 
@@ -92,6 +87,7 @@ export class AthleteComponent implements OnDestroy {
     constructor(private TeamService: TeamService, private locationRefreshService: LocationRefreshService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, public snackBar: MdSnackBar, private AthleteService: AthleteService) {
         this.errorMap = new MapService();
         this.subscription = this.locationRefreshService.getRefresh().subscribe(message => {
+            console.log("Refresh");
             this.refreshList();
         })
     }
@@ -234,13 +230,13 @@ export class AthleteComponent implements OnDestroy {
                 "page": 0,
                 "limit": this.currentRowLimit//10
             },
-        //     "filters": {
-        //         "type": "BOTH",
-        //         "valueFilters": [
+            //     "filters": {
+            //         "type": "BOTH",
+            //         "valueFilters": [
 
-        //         ],
-        //         "rangeFilter": []
-        //     }
+            //         ],
+            //         "rangeFilter": []
+            //     }
 
         };
         // commented below as multiple places had same code
@@ -1630,10 +1626,10 @@ export class AthleteComponent implements OnDestroy {
                 this.filterQuery.filters.rangeFilter = [];
             }
             if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
-              this.filterQuery.filters.valueFilters.push({
-                key: 'seasonId',
-                value: this.seasonId
-              })
+                this.filterQuery.filters.valueFilters.push({
+                    key: 'seasonId',
+                    value: this.seasonId
+                })
             }
         } else if (this.selectedTabIndx == 10) {
             this.filterQuery.filters.valueFilters = [
@@ -1666,7 +1662,7 @@ export class AthleteComponent implements OnDestroy {
             }
             if (this.addLocFilter) {
                 this.filterQuery.filters.valueFilters.push(this.locFilter)
-                }
+            }
             this.filterQuery.filters.rangeFilter = [];
 
         } else if (this.selectedTabIndx == 4) {
@@ -1689,26 +1685,26 @@ export class AthleteComponent implements OnDestroy {
         }
         // note
         if (this.addLocFilter) {
-           if([0,1,3,4,5,6,10].includes(this.selectedTabIndx)){
-            this.filterQuery.filters.valueFilters.push(this.locFilter) 
-           }
-           else if([7].includes(this.selectedTabIndx)){
-            let locFilter = {
-                "key": "location._id",
-                "value": localStorage.getItem("locationName")
-            };
-            this.filterQuery.filters.type = "VALUE"
-            this.filterQuery.filters.valueFilters.push(locFilter)
-           }
-           else if([2].includes(this.selectedTabIndx)){
-            this.filterQuery.filters.valueFilters.push(this.historyLocFilter)
-           }else if([8].includes(this.selectedTabIndx)){
-            let locFilter = {
-                "key": "details.approvalDetails.event.locations._id",
-                "value": localStorage.getItem("locationName")
-            };
-            this.filterQuery.filters.valueFilters.push(locFilter)
-           }
+            if ([0, 1, 3, 4, 5, 6, 10].includes(this.selectedTabIndx)) {
+                this.filterQuery.filters.valueFilters.push(this.locFilter)
+            }
+            else if ([7].includes(this.selectedTabIndx)) {
+                let locFilter = {
+                    "key": "location._id",
+                    "value": localStorage.getItem("locationName")
+                };
+                this.filterQuery.filters.type = "VALUE"
+                this.filterQuery.filters.valueFilters.push(locFilter)
+            }
+            else if ([2].includes(this.selectedTabIndx)) {
+                this.filterQuery.filters.valueFilters.push(this.historyLocFilter)
+            } else if ([8].includes(this.selectedTabIndx)) {
+                let locFilter = {
+                    "key": "details.approvalDetails.event.locations._id",
+                    "value": localStorage.getItem("locationName")
+                };
+                this.filterQuery.filters.valueFilters.push(locFilter)
+            }
         }
         //console.log('this.listLoader', this.listLoader);
 
@@ -1730,7 +1726,7 @@ export class AthleteComponent implements OnDestroy {
                 }
             }
         }
-        
+
 
         this.SettingService[this.metaJsonfile[this.selectedTabIndx]](casualClassBookingFilter ? casualClassBookingFilter : this.historyFilter ? this.historyFilter : this.filterQuery).subscribe(
             data => {
