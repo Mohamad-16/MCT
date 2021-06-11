@@ -22,3 +22,13 @@ export function getName(obj) {
     }
     else return joinName(obj);
 }
+
+export function extractTextValueFromKeyXML(node, key) {
+    if (node) {
+        let value = node.getAttribute(key)
+        if (value) return value
+        let elements = node.getElementsByTagName(key)
+        if (elements.length > 0) return Strophe.getText(elements[0])
+    }
+    return ''
+}
