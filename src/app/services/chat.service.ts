@@ -337,22 +337,7 @@ export class ChatService {
     }
   }
 
-  // sendMessage(_message: string, imageOrVideoFileKey: string = ""): Message {
-
-  //   let messageId = this.generateMessageID();
-  //   this.connection.send(
-  //     $msg({
-  //       to: CommonService.getTeamJid(this.currentlyViewingTeam._id),
-  //       senderJID: CommonService.getUserJid(this.currentUserID),
-  //       senderName: "Admin",
-  //       senderProfilePictureID: localStorage.getItem('clubImage'),
-  //       type: "groupchat",
-  //       messageID: messageId
-  //     })
-  //       .c('body').t(_message));
-  //   return this.getMessageObject(_message, imageOrVideoFileKey, null, messageId);
-  // }
-  async sendMessage(_message: string, imageOrVideo: File=null, isImage = false): Promise<any> {
+  async sendMessage(_message: string, imageOrVideo: File = null, isImage = false): Promise<any> {
     let messageId = this.generateMessageID();
     let filekey
     if (imageOrVideo) {
@@ -386,63 +371,18 @@ export class ChatService {
   saveFile(file) {
     return new Promise<string>(resolve => {
       this.settingService.saveFile(file).subscribe(
-      data => {
+        data => {
           resolve(data.fileKey)
-      },
-      err => {
+        },
+        err => {
           resolve('')
-        // console.log("Error uploading chat image");
-        this.errorShowService.showRespMesg(JSON.parse(err._body));
+          this.errorShowService.showRespMesg(JSON.parse(err._body));
         })
     })
   }
   generateMessageID(): string {
     return this.connection.getUniqueId(JSON.parse(localStorage.getItem('profile')).id + "-" + moment().valueOf());//`${JSON.parse(localStorage.getItem('profile')).id}-${moment().valueOf()}-${}`
   }
-
-  // sendImageOrVideoMessage(imageOrVideo: any, isImage: boolean) {
-
-  //   let messageId = this.generateMessageID();
-  //   this.settingService.saveFile(imageOrVideo).subscribe(
-  //     data => {
-  //       var imageKey = data.fileKey;
-  //       // console.log("Image file Key " + imageKey);
-  //       let ms = $msg({
-  //         to: CommonService.getTeamJid(this.currentlyViewingTeam._id),
-  //         senderJID: CommonService.getUserJid(this.currentUserID),
-  //         senderName: "Admin",
-  //         senderProfilePictureID: localStorage.getItem('clubImage'),
-  //         type: "groupchat",
-  //         messageID: messageId
-  //       })
-  //         .c('body').t(isImage ? "Image" : "Video")
-  //         .up().c(isImage ? 'image' : 'video', { xmlns: 'jabber:client' }).t(imageKey)
-  //       ms.up().c('detail', { xmlns: 'urn:xmpp:time' })
-  //       ms.c(isImage ? 'image' : 'video',).t(imageKey)
-  //       this.connection.send(ms);
-  //     },
-  //     err => {
-  //       // console.log("Error uploading chat image");
-  //       this.errorShowService.showRespMesg(JSON.parse(err._body));
-  //     },
-  //   )
-  // }
-
-  getMessageObject(_message: string, imageOrVideoFileKey: string = "", localURL: string = "", id: string): Message {
-    var message = new Message();
-    message.id = id
-    message.teamJID = CommonService.getTeamJid(this.currentlyViewingTeam._id);
-    message.message = _message;
-    message.imageOrVideoFileKey = imageOrVideoFileKey;
-    message.localURL = localURL;
-    message.date = moment()
-    message.seconds = message.date.unix();
-    message.senderName = "Admin";
-    message.profilePictureID = localStorage.getItem('clubImage');
-    message.isSender = true;
-    return message;
-  }
-
   storeMessage(message: Message) {
     this.allMessages.push(message);
     localStorage.setItem("MCTGroupMessages", JSON.stringify(this.allMessages));
