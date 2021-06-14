@@ -22,7 +22,6 @@ import index from "@angular/cli/lib/cli";
 import { SettingService } from '../services/settingService';
 import { ErrorshowService } from '../services/error_show.service';
 import { ToastsManager } from 'ng2-toastr';
-import { environment } from '../../environments/environment';
 import { TeamService } from '../services/team.service';
 import { CalenderService } from '../services/calenderService';
 import { Observable } from 'rxjs';
@@ -33,9 +32,7 @@ import { listLocales } from 'ngx-bootstrap';
 import { CustomEvent } from 'ngx-image-viewer/src/app/image-viewer/image-viewer-config.model';
 import { ImageViewerComponent } from 'ngx-image-viewer/ngx-image-viewer';
 import { DomSanitizer } from '@angular/platform-browser';
-import { resolve } from 'url';
-import { element } from 'protractor';
-import { isInteger } from 'core-js/fn/number';
+import { getImageUrl } from '../shared/utilities/utils'
 interface city {
     name: string,
     city: string
@@ -54,7 +51,6 @@ export class DashboardComponent {
 
     feedEmpty = false;
     pollEmpty = false;
-    rootUrl: string = environment.apiHost;
     classList = [];
     classEventList = []
     teamEventList = []
@@ -177,8 +173,6 @@ export class DashboardComponent {
     @ViewChild('emailRef') emailRef: ElementRef;
     @ViewChild(CasualClassBookingModel) casualClassBookingModel: CasualClassBookingModel;
     // @ViewChild(ImageViewerComponent) viewContainerRef: ImageViewerComponent;
-    //apo eduthutu work agutha 
-
     // @ViewChild(ImageViewerComponent) imgasefed: ImageViewerComponent;
     locationChartisEmpty: boolean;
     deactivateListLoading: boolean;
@@ -208,6 +202,8 @@ export class DashboardComponent {
     locationArray: any = [];
     multiLocation = "";
     uniqueAthletes = 0;
+    getImageUrl = getImageUrl
+
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox,
         private atp: AmazingTimePickerService, public CalenderService: CalenderService,
         public TeamService: TeamService, public toastr: ToastsManager,
@@ -1135,15 +1131,6 @@ export class DashboardComponent {
                 this.getPollList(this.pollFilter);
             }, 1000)
         }
-    }
-    getImageUrl(id) {
-        // return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
-
-        this.imgArray = [];
-        const imgsrc = this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
-        this.imgArray.push(imgsrc)
-
-        return this.imgArray
     }
 
     viewBookingDetail(data) {
