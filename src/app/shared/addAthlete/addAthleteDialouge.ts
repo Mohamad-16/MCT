@@ -13,13 +13,14 @@ import { SettingService } from '../../services/settingService';
 import * as moment from 'moment';
 import { validateBasis } from '@angular/flex-layout';
 import { TeamService } from '../../services/team.service';
+import { getName } from '../utilities/utils';
 @Component({
     selector: "addAthlete",
     templateUrl: "addAthleteDialouge.html"
 })
 
 export class AddAthleteModel {
-
+    getName = getName
     dialogRef: MdDialogRef<AddAthleteModelDialoueComponet>;
     lastCloseResult: string;
     @Output() emitfun = new EventEmitter()
@@ -253,31 +254,6 @@ export class AddAthleteModelDialoueComponet {
         this.errorMap = new MapService();
     }
 
-    getName(obj) {
-
-        if (obj.athlete) {
-            let tempobj = obj.athlete[0];
-            if (tempobj) {
-                return tempobj.firstName + ' ' + tempobj.lastName;
-            } else {
-                return '';
-            }
-        }
-        else if (obj.athleteId) {
-            let tempobj = obj.athleteId[0];
-            if (tempobj) {
-                return tempobj.firstName + ' ' + tempobj.lastName;
-            } else {
-                return '';
-            }
-        }
-        else if (obj.firstName && obj.lastName) {
-            return obj.firstName + ' ' + obj.lastName;
-        }
-        else {
-            return '';
-        }
-    }
 
     cancel() {
         this.dialogRef.close();
@@ -288,7 +264,7 @@ export class AddAthleteModelDialoueComponet {
             console.log(this.tempData);
             var validAthlete = true
             var alreadyInTeam = false
-            if(!_.isEmpty(this.selecetedSeason)){
+            if (!_.isEmpty(this.selecetedSeason)) {
                 this.tempData.age = moment(this.selecetedSeason.endDate).endOf('year').diff(moment(this.tempData.dob), 'years', false)
                 if (this.minAge && this.maxAge && this.minAge != '' && this.minAge != 0 && this.maxAge != '' && this.maxAge != 0) {
                     if (!(this.tempData.age <= this.maxAge && this.tempData.age >= this.minAge)) {
@@ -480,8 +456,8 @@ export class AddAthleteModelDialoueComponet {
         this.data.splice(myindx - 1, 1);
         this.getMoreRecords({ offset: this.currentPage });
         let i = this.removedAtheletes.findIndex(ath => obj._id == ath._id)
-        this.addAutoCompleteSourcr( this.removedAtheletes[i])
-        this.removedAtheletes.splice(i,1)
+        this.addAutoCompleteSourcr(this.removedAtheletes[i])
+        this.removedAtheletes.splice(i, 1)
     }
 
     addAutoCompleteSourcr(obj) {

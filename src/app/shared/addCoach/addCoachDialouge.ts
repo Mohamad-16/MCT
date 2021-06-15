@@ -10,13 +10,14 @@ import { SettingService } from '../../services/settingService';
 import * as _ from 'underscore';
 import { TeamService } from '../../services/team.service';
 import { ErrorshowService } from '../../services/error_show.service';
+import { getName } from '../utilities/utils';
 @Component({
     selector: "addCoach",
     templateUrl: "addCoachDialouge.html"
 })
 
 export class AddCoachModel {
-
+    getName = getName
     dialogRef: MdDialogRef<AddCoachModelDialoueComponet>;
     lastCloseResult: string;
     config: MdDialogConfig = {
@@ -113,7 +114,7 @@ export class AddCoachModelDialoueComponet {
     selectedLocation: any;
     selectedCoaches: any = [];
     oldSelectedCoaches: any = [];
-    removedCoaches: any  = []
+    removedCoaches: any = []
     locationsFilter: any = false;
     teamId: any;
     editLoader: boolean;
@@ -215,33 +216,6 @@ export class AddCoachModelDialoueComponet {
         this.getCoachList();
         this.errorMap = new MapService();
     }
-
-    getName(obj) {
-
-        if (obj.athlete) {
-            let tempobj = obj.athlete[0];
-            if (tempobj) {
-                return tempobj.firstName + ' ' + tempobj.lastName;
-            } else {
-                return '';
-            }
-        }
-        else if (obj.athleteId) {
-            let tempobj = obj.athleteId[0];
-            if (tempobj) {
-                return tempobj.firstName + ' ' + tempobj.lastName;
-            } else {
-                return '';
-            }
-        }
-        else if (obj.firstName && obj.lastName) {
-            return obj.firstName + ' ' + obj.lastName;
-        }
-        else {
-            return '';
-        }
-    }
-
     cancel() {
         this.dialogRef.close();
     }
@@ -404,7 +378,7 @@ export class AddCoachModelDialoueComponet {
 
     removeAutoCompleteSource(cId) {
         let idx = this.coachLists.findIndex(ath => cId == ath._id);
-        if(idx>-1)        this.removedCoaches.push( this.coachLists.splice(idx, 1)[0]);
+        if (idx > -1) this.removedCoaches.push(this.coachLists.splice(idx, 1)[0]);
     }
 
     addAutoCompleteSourcr(obj) {
@@ -415,8 +389,8 @@ export class AddCoachModelDialoueComponet {
         this.data.splice(myindx - 1, 1);
         this.getMoreRecords({ offset: this.currentPage });
         let i = this.removedCoaches.findIndex(ath => obj._id == ath._id)
-        this.addAutoCompleteSourcr( this.removedCoaches[i])
-        this.removedCoaches.splice(i,1)
+        this.addAutoCompleteSourcr(this.removedCoaches[i])
+        this.removedCoaches.splice(i, 1)
     }
     getTeamDetail(id) {
         this.editLoader = true
