@@ -7,6 +7,7 @@ import { SettingService } from './settingService'
 import { ErrorshowService } from '../services/error_show.service';
 import { Http } from '@angular/http';
 import * as _ from "underscore"
+import { extractTextValueFromKeyXML } from 'app/shared/utilities/utils';
 
 @Injectable()
 export class ChatService {
@@ -149,49 +150,32 @@ export class ChatService {
     // For Each get the number of seconds since last message received and send presence for joining the team chat rooms
     for (let team of this.teams) {
       var secondsSinceLastMessage = this.getSecondsSinceLastMessage(team);
-      // console.log("Seconds Since Last Message " + secondsSinceLastMessage)
-      // console.log("Sending Presence for joining room - " + CommonService.getTeamJid(team._id));
-      // If there are no stored messages 
-      if (secondsSinceLastMessage == -1) {
-
-        // Presence for joining room without history
-        //
-        //     <presence to = 'roomID@service/nickname' >
-        //        <x xmlns='http://jabber.org/protocol/muc' />
-        //     </presence>
-
-        this.connection.send(
-          $pres({
-            // The JID of the chat room to join
-            to: CommonService.getTeamJid(team._id) + "/Admin"
-          })
-            // XML namespace for Multi User Chat
-            .c('x', { xmlns: "http://jabber.org/protocol/muc" }));
+      /*
+      <---------- Presence for joining room with history ---------->
+             <presence to = 'roomID@service/nickname' >
+                <x xmlns='http://jabber.org/protocol/muc'>
+                  <history seconds='secondsSinceLastMessage' />
+                </x>
+              </presence>
+    
+      <---------- Presence for joining room without history ---------->
+              <presence to = 'roomID@service/nickname' >
+                <x xmlns='http://jabber.org/protocol/muc' />
+              </presence>
+    
+        */
+      let pres = $pres({
+        // The JID of the chat room to join
+        to: CommonService.getTeamJid(team._id) + "/Admin"
+      })
+        // XML namespace for Multi User Chat
+        .c('x', { xmlns: "http://jabber.org/protocol/muc" })
+      if (secondsSinceLastMessage > -1) {
+        // Sending 'seconds since last message' within <history> tag
+        pres = pres.c('history', { seconds: secondsSinceLastMessage.toString() });
       }
-      // If there are some stored messages send the 'seconds since last message' along with presence
-      else {
-
-        // Presence for joining room with history
-        //
-        //     <presence to = 'roomID@service/nickname' >
-        //        <x xmlns='http://jabber.org/protocol/muc'>
-        //          <history seconds='secondsSinceLastMessage' />
-        //        </x>
-        //     </presence>
-
-        this.connection.send(
-          $pres({
-            // The JID of the chat room to join and nick name
-            to: CommonService.getTeamJid(team._id) + "/Admin"
-          })
-            // XML namespace for Multi User Chat
-            .c('x', { xmlns: "http://jabber.org/protocol/muc" })
-
-            // Sending 'seconds since last message' within <history> tag
-            .c('history', { seconds: secondsSinceLastMessage.toString() }));
-      }
+      this.connection.send(pres);
     }
-
   }
 
   // For getting the seconds since last message received in the particular team's chat room
@@ -272,146 +256,73 @@ export class ChatService {
   }
 
   // handles incoming message
+  // Example message with delay element (Delay element is available only for past messages and contains the time stamp of the message)
+  // <message xmlns = "jabber:client" 
+  //    senderJID = "5cad94410e8a100006265238@mct.com" 
+  //    senderProfilePictureID = "c2cadd4aac41576dcebe"
+  //    senderName = "Sender Name" 
+  //    to = "5ca736b7ff7b04000694ca87@mct.com/5rcievh8i0" 
+  //    type = "groupchat" 
+  //    from = "5ca737b9ff7b04000694ca95@testroom.mct.com/3C3FD074-B237-47FD-A65F-6C213D3BFD605cad94410e8a100006265238" > 
+  //
+  //      <body>Text Message</body>
+  //      <delay xmlns = "urn:xmpp:delay" 
+  //             stamp = "2019-04-23T05:29:01.204Z" 
+  //             from = "5ca737b9ff7b04000694ca95@testroom.mct.com/3C3FD074-B237-47FD-A65F-6C213D3BFD605cad94410e8a100006265238"/> 
+  // </message>
+
   async onMessage(_message: any) {
-    // console.log("Chat Service : Message Received");
-    // console.log(_message);
-    var from = _message.attributes.from.value;
-    var room = Strophe.getBareJidFromJid(from);
-    var senderJid = _message.attributes.senderJID ? _message.attributes.senderJID.value : "";
-    var messageID = _message.attributes.messageID ? _message.attributes.messageID.value : ""
-    // changes for android start
-    // if (_message && _message.attributes && _message.attributes.senderJID) {
-    //   var senderJid = _message.attributes.senderJID.value ? _message.attributes.senderJID.value : ""
-    // }
-    // else if (_message && _message.getElementsByTagName('senderJID') && _message.getElementsByTagName("senderJID") != null) {
-    //   console.log(_message.getElementsByTagName("senderJID").innerHTML)
-    //   var senderJid = _message.getElementsByTagName("senderJID").item(0).innerHTML ? _message.getElementsByTagName('senderJID').item(0).innerHTML : "";
+    let type = extractTextValueFromKeyXML(_message, 'type')
+    if (type != "groupchat") return
+    let text = extractTextValueFromKeyXML(_message, 'body')
+    if (_.isEmpty(text)) return
 
-    // }
-    // if (_message && _message.attributes && _message.attributes.messageID) {
-    //   var messageID = _message.attributes.messageID.value ? _message.attributes.messageID.value : ""
-    // } else if (_message && (_message.getElementsByTagName('messageID') && _message.getElementsByTagName('messageID')) != null) {
+    let from = _message.attributes.from.value;
+    let teamJID = Strophe.getBareJidFromJid(from);
+    let senderJid = extractTextValueFromKeyXML(_message, 'senderJID')
+    let messageID = extractTextValueFromKeyXML(_message, 'messageID')
+    let date
+    let hasDelay = false;
 
-    //   var messageID = _message.getElementsByTagName('messageID').item(0).innerHTML ? _message.getElementsByTagName('messageID').item(0).innerHTML : ""
-    // }
-    // end
-    var date = moment();
-    var hasDelay = false;
-
-    // Example message with delay element (Delay element is available only for past messages and contains the time stamp of the message)
-    // 
-    //
-    // <message xmlns = "jabber:client" 
-    //    senderJID = "5cad94410e8a100006265238@mct.com" 
-    //    senderProfilePictureID = "c2cadd4aac41576dcebe"
-    //    senderName = "Sender Name" 
-    //    to = "5ca736b7ff7b04000694ca87@mct.com/5rcievh8i0" 
-    //    type = "groupchat" 
-    //    from = "5ca737b9ff7b04000694ca95@testroom.mct.com/3C3FD074-B237-47FD-A65F-6C213D3BFD605cad94410e8a100006265238" > 
-    //
-    //      <body>Text Message</body>
-    //      <delay xmlns = "urn:xmpp:delay" 
-    //             stamp = "2019-04-23T05:29:01.204Z" 
-    //             from = "5ca737b9ff7b04000694ca95@testroom.mct.com/3C3FD074-B237-47FD-A65F-6C213D3BFD605cad94410e8a100006265238"/> 
-    // </message>
-
-    if (_message.getElementsByTagName('delay').length != 0) {
-      date = moment(_message.getElementsByTagName('delay').item(0).attributes.stamp.value);
+    let delay = _message.getElementsByTagName('delay')
+    if (!_.isEmpty(delay)) {
+      date = moment(extractTextValueFromKeyXML(delay.item(0), 'stamp'))
       hasDelay = true;
     }
-
-    var message = new Message();
-    // Example message containing image key
-    // 
-    //
-    // <message xmlns = "jabber:client" 
-    //    senderJID = "5cad94410e8a100006265238@mct.com" 
-    //    senderProfilePictureID = "c2cadd4aac41576dcebe"
-    //    senderName = "Sender Name" 
-    //    to = "5ca736b7ff7b04000694ca87@mct.com/5rcievh8i0" 
-    //    type = "groupchat" 
-    //    from = "5ca737b9ff7b04000694ca95@testroom.mct.com/3C3FD074-B237-47FD-A65F-6C213D3BFD605cad94410e8a100006265238" > 
-    //
-    //      <body>Text Message</body>
-    //      <image xmlns="jabber:client">729a880f43493fe81934</image>
-    // </message>
-    if (_message.getElementsByTagName('image').length != 0) {
-      // console.log('Chat Service : Message contains image key')
-      message.imageOrVideoFileKey = _message.getElementsByTagName('image').item(0).innerHTML;
-      message.hasImage = true;
-      message.hasVideo = false;
-    }
-
-    // Example message containing video key
-    // 
-    //
-    // <message xmlns = "jabber:client" 
-    //    senderJID = "5cad94410e8a100006265238@mct.com" 
-    //    senderProfilePictureID = "c2cadd4aac41576dcebe"
-    //    senderName = "Sender Name" 
-    //    to = "5ca736b7ff7b04000694ca87@mct.com/5rcievh8i0" 
-    //    type = "groupchat" 
-    //    from = "5ca737b9ff7b04000694ca95@testroom.mct.com/3C3FD074-B237-47FD-A65F-6C213D3BFD605cad94410e8a100006265238" > 
-    //
-    //      <body>Text Message</body>
-    //      <video xmlns="jabber:client">a6e4031b00b61cdcffa5</video>
-    // </message>
-    else if (_message.getElementsByTagName('video').length != 0) {
-      // console.log('Chat Service : Message contains video key')
-      message.imageOrVideoFileKey = _message.getElementsByTagName('video').item(0).innerHTML;
-      message.hasImage = false;
-      message.hasVideo = true;
-    }
-
-    // Example text message
-    // 
-    //
-    // <message xmlns = "jabber:client" 
-    //    senderJID = "5cad94410e8a100006265238@mct.com" 
-    //    senderProfilePictureID = "c2cadd4aac41576dcebe"
-    //    senderName = "Sender Name" 
-    //    to = "5ca736b7ff7b04000694ca87@mct.com/5rcievh8i0" 
-    //    type = "groupchat" 
-    //    from = "5ca737b9ff7b04000694ca95@testroom.mct.com/3C3FD074-B237-47FD-A65F-6C213D3BFD605cad94410e8a100006265238" > 
-    //
-    //      <body>Text Message</body>
-    // </message>
     else {
-      message.imageOrVideoFileKey = "";
-      message.hasImage = false;
-      message.hasVideo = false;
+      date = moment();
     }
-    message.id = messageID;
-    message.teamJID = room;
-    message.message = _message.getElementsByTagName('body').item(0).innerHTML;//_message.firstChild.textContent;
-    // changes for android
-    // message.message = _message.getElementsByTagName('body') && _message.getElementsByTagName('body') != null ? _message.getElementsByTagName('body').item(0).innerHTML : "";//_message.firstChild.textContent;
-    message.date = date;
-    message.seconds = date.unix();
-    message.senderName = _message.attributes.senderName ? _message.attributes.senderName.value : "";
-    message.profilePictureID = _message.attributes.senderProfilePictureID ? _message.attributes.senderProfilePictureID.value : "";
-    // changes for android start
-    // if (_message && _message.attributes && _message.attributes.senderName) {
-    //   message.senderName = _message.attributes.senderName.value ? _message.attributes.senderName.value : ""
-    // } else if (_message && _message.getElementsByTagName('senderName') && _message.getElementsByTagName('senderName') != null) {
-    //   message.senderName = _message.getElementsByTagName('senderName').item(0).innerHTML ? _message.getElementsByTagName('senderName').item(0).innerHTML : ""
-    // }
-    // else {
-    //   message.senderName = ""
-    // }
-    // if (_message && _message.attributes && _message.attributes.senderProfilePictureID) {
-    //   message.profilePictureID = _message.attributes.senderProfilePictureID.value ? _message.attributes.senderProfilePictureID.value : ""
-    // } else if (_message && _message.getElementsByTagName('senderProfilePictureID') && _message.getElementsByTagName('senderProfilePictureID') != null) {
 
-    //   message.profilePictureID = _message.getElementsByTagName('senderProfilePictureID').item(0).innerHTML ? _message.getElementsByTagName('senderProfilePictureID').item(0).innerHTML : ""
-    // }
-    // end..
-    message.isSender = senderJid == CommonService.getUserJid(this.currentUserID);
+    let imageFileKey = extractTextValueFromKeyXML(_message, 'image')
+    let imageOrVideoFileKey = "";
+    let hasImage = false;
+    if (!_.isEmpty(imageFileKey)) {
+      imageOrVideoFileKey = imageFileKey
+      hasImage = true;
+    }
+
+    let VideoFileKey = extractTextValueFromKeyXML(_message, 'video')
+    let hasVideo = false;
+    if (!_.isEmpty(VideoFileKey)) {
+      imageOrVideoFileKey = VideoFileKey
+      hasVideo = true;
+    }
+    var message = {
+      id: messageID,
+      imageOrVideoFileKey,
+      hasImage,
+      hasVideo,
+      teamJID,
+      text,
+      date,
+      seconds: date.unix(),
+      senderName: extractTextValueFromKeyXML(_message, 'senderName'),
+      profilePictureID: extractTextValueFromKeyXML(_message, 'senderProfilePictureID'),
+      isSender: senderJid == CommonService.getUserJid(this.currentUserID)
+    }
     this.storeMessage(message);
-
     if (senderJid != CommonService.getUserJid(this.currentUserID) || hasDelay || message.hasImage || message.hasVideo) {
-      if (this.currentlyViewingTeam !== null && room === CommonService.getTeamJid(this.currentlyViewingTeam._id)) {
-
+      if (this.currentlyViewingTeam !== null && teamJID === CommonService.getTeamJid(this.currentlyViewingTeam._id)) {
         if (!_.isEmpty(messageID)) {
           let isThisMessageDeleted = (await this.getDeletedMessageIds(this.currentlyViewingTeam._id, messageID)).length > 0
           if (isThisMessageDeleted) {
@@ -421,32 +332,20 @@ export class ChatService {
         this.transferReceivedMessage(message);
       }
     }
-    else if (senderJid == CommonService.getUserJid(this.currentUserID) && this.currentlyViewingTeam !== null && room === CommonService.getTeamJid(this.currentlyViewingTeam._id)) {
+    else if (senderJid == CommonService.getUserJid(this.currentUserID) && this.currentlyViewingTeam !== null && teamJID === CommonService.getTeamJid(this.currentlyViewingTeam._id)) {
       this.refreshChat.next();
     }
   }
 
-  // sendMessage(_message: string, imageOrVideoFileKey: string = ""): Message {
-
-  //   let messageId = this.generateMessageID();
-  //   this.connection.send(
-  //     $msg({
-  //       to: CommonService.getTeamJid(this.currentlyViewingTeam._id),
-  //       senderJID: CommonService.getUserJid(this.currentUserID),
-  //       senderName: "Admin",
-  //       senderProfilePictureID: localStorage.getItem('clubImage'),
-  //       type: "groupchat",
-  //       messageID: messageId
-  //     })
-  //       .c('body').t(_message));
-  //   return this.getMessageObject(_message, imageOrVideoFileKey, null, messageId);
-  // }
-  async sendMessage(_message: string, imageOrVideo: File=null, isImage = false): Promise<any> {
+  async sendMessage(_message: string, imageOrVideo: File = null, isImage = false): Promise<any> {
     let messageId = this.generateMessageID();
     let filekey
     if (imageOrVideo) {
       filekey = await this.saveFile(imageOrVideo)
     }
+    /****
+     * order of the below code is important as it is generating XML
+     */
     var m = $msg({
       to: CommonService.getTeamJid(this.currentlyViewingTeam._id),
       senderJID: CommonService.getUserJid(this.currentUserID),
@@ -455,8 +354,8 @@ export class ChatService {
       type: "groupchat",
       messageID: messageId
     }).c("body").t(_message);
-    // custom data
-    if (!_.isEmpty(filekey)){
+    // custom data 
+    if (!_.isEmpty(filekey)) {
       m.up().c(isImage ? 'image' : 'video').t(filekey)
     }
     m.up().c('detail', { xmlns: 'urn:xmpp:time' })
@@ -464,73 +363,26 @@ export class ChatService {
     m.up().c("senderJID").t(CommonService.getUserJid(this.currentUserID))
     m.up().c("senderName").t("Admin")
     m.up().c("senderProfilePictureID").t(localStorage.getItem('clubImage'))
-    if (!_.isEmpty(filekey)){
+    if (!_.isEmpty(filekey)) {
       m.c(isImage ? 'image' : 'video').t(filekey)
     }
-    // m.up().c("data", { messageID: messageId, senderJID: CommonService.getUserJid(this.currentUserID), senderName: "Admin", senderProfilePictureID: localStorage.getItem('clubImage') });
     this.connection.send(m);
-    console.log(m);
   }
   saveFile(file) {
     return new Promise<string>(resolve => {
       this.settingService.saveFile(file).subscribe(
-      data => {
+        data => {
           resolve(data.fileKey)
-      },
-      err => {
+        },
+        err => {
           resolve('')
-        // console.log("Error uploading chat image");
-        this.errorShowService.showRespMesg(JSON.parse(err._body));
+          this.errorShowService.showRespMesg(JSON.parse(err._body));
         })
     })
   }
   generateMessageID(): string {
     return this.connection.getUniqueId(JSON.parse(localStorage.getItem('profile')).id + "-" + moment().valueOf());//`${JSON.parse(localStorage.getItem('profile')).id}-${moment().valueOf()}-${}`
   }
-
-  // sendImageOrVideoMessage(imageOrVideo: any, isImage: boolean) {
-
-  //   let messageId = this.generateMessageID();
-  //   this.settingService.saveFile(imageOrVideo).subscribe(
-  //     data => {
-  //       var imageKey = data.fileKey;
-  //       // console.log("Image file Key " + imageKey);
-  //       let ms = $msg({
-  //         to: CommonService.getTeamJid(this.currentlyViewingTeam._id),
-  //         senderJID: CommonService.getUserJid(this.currentUserID),
-  //         senderName: "Admin",
-  //         senderProfilePictureID: localStorage.getItem('clubImage'),
-  //         type: "groupchat",
-  //         messageID: messageId
-  //       })
-  //         .c('body').t(isImage ? "Image" : "Video")
-  //         .up().c(isImage ? 'image' : 'video', { xmlns: 'jabber:client' }).t(imageKey)
-  //       ms.up().c('detail', { xmlns: 'urn:xmpp:time' })
-  //       ms.c(isImage ? 'image' : 'video',).t(imageKey)
-  //       this.connection.send(ms);
-  //     },
-  //     err => {
-  //       // console.log("Error uploading chat image");
-  //       this.errorShowService.showRespMesg(JSON.parse(err._body));
-  //     },
-  //   )
-  // }
-
-  getMessageObject(_message: string, imageOrVideoFileKey: string = "", localURL: string = "", id: string): Message {
-    var message = new Message();
-    message.id = id
-    message.teamJID = CommonService.getTeamJid(this.currentlyViewingTeam._id);
-    message.message = _message;
-    message.imageOrVideoFileKey = imageOrVideoFileKey;
-    message.localURL = localURL;
-    message.date = moment()
-    message.seconds = message.date.unix();
-    message.senderName = "Admin";
-    message.profilePictureID = localStorage.getItem('clubImage');
-    message.isSender = true;
-    return message;
-  }
-
   storeMessage(message: Message) {
     this.allMessages.push(message);
     localStorage.setItem("MCTGroupMessages", JSON.stringify(this.allMessages));
@@ -574,7 +426,7 @@ export class ChatService {
   }
 
   makeMessageAsDeleted(message: Message): Message {
-    message.message = "This Message was deleted"
+    message.text = "This Message was deleted"
     message.imageOrVideoFileKey = ""
     message.hasImage = false
     message.hasVideo = false
@@ -633,9 +485,9 @@ export class ChatService {
 export class Message {
   id: string;
   teamJID: string;
-  message: string;
+  text: string;
   imageOrVideoFileKey: string;
-  localURL: string;
+  localURL?: string;
   date: moment.Moment;
   seconds: number;
   isSender: boolean;
@@ -643,5 +495,5 @@ export class Message {
   profilePictureID: string;
   hasImage: boolean;
   hasVideo: boolean;
-  isDeleted: boolean;
+  isDeleted?: boolean;
 }

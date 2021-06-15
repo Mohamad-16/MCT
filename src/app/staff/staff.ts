@@ -13,6 +13,7 @@ import 'rxjs/Rx';
 import { Observable } from 'rxjs';
 import * as _ from 'underscore';
 import { StaffService } from '../services/staffService';
+import { getName } from 'app/shared/utilities/utils';
 @Component({
     selector: 'staff',
     templateUrl: './staff.html',
@@ -200,14 +201,15 @@ export class StaffComponent {
             }
 
         };
-        if (this.addLocFilter) {
-                if (this.selectedTabIndx != 2) {
-                    this.filterQuery.filters.valueFilters.push(this.locFilter)
-                }
-                else{
-                    this.filterQuery.filters.valueFilters.push(this.historyLocFilter)
-                }
-        }
+        // commented below as multiple places had same code
+        // if (this.addLocFilter) {
+        //         if (this.selectedTabIndx != 2) {
+        //             this.filterQuery.filters.valueFilters.push(this.locFilter)
+        //         }
+        //         else{
+        //             this.filterQuery.filters.valueFilters.push(this.historyLocFilter)
+        //         }
+        // }
 
         if (localStorage.getItem('coachTabIdx')) {
             this.selectedTabIndx = +localStorage.getItem('coachTabIdx');
@@ -393,11 +395,18 @@ export class StaffComponent {
             this.filterQuery.filters.valueFilters.push(obj2)
         }
         if (this.addLocFilter) {
-            if (this.selectedTabIndx != 2) {
+            if ([0, 1, 3, 4, 5].includes(this.selectedTabIndx)) {
                 this.filterQuery.filters.valueFilters.push(this.locFilter)
             }
-            else{
+            if ([2].includes(this.selectedTabIndx)) {
                 this.filterQuery.filters.valueFilters.push(this.historyLocFilter)
+            }
+            if ([6].includes(this.selectedTabIndx)) {
+                let locFilter = {
+                    "key": "details.approvalDetails.event.locations._id",
+                    "value": localStorage.getItem("locationName")
+                };
+                this.filterQuery.filters.valueFilters.push(locFilter)
             }
         }
         let selectedSeasonId = localStorage.getItem('selectedSeasonId');
@@ -451,7 +460,7 @@ export class StaffComponent {
                         data[i]['emgContact'] = data[i].emergencyContact[0].phone
                     }
 
-                    data[i]['name'] = this.getCoachName(data[i])
+                    data[i]['name'] = getName(data[i])
                     var scopes = Array.isArray(data[i].scopes) ? data[i].scopes : data[i].user ? (data[i].user[0].scopes ? data[i].user[0].scopes : []) : []
 
                     if (scopes.includes("ATHLET") && scopes.includes("COACH")) {
@@ -563,10 +572,10 @@ export class StaffComponent {
 
         };
         if (this.addLocFilter) {
-            if (this.selectedTabIndx != 2) {
+            if ([0, 1, 3, 4, 5, 7].includes(this.selectedTabIndx)) {
                 this.filterQuery.filters.valueFilters.push(this.locFilter)
             }
-            else{
+            if ([2].includes(this.selectedTabIndx)) {
                 this.filterQuery.filters.valueFilters.push(this.historyLocFilter)
             }
         }
@@ -807,30 +816,6 @@ export class StaffComponent {
         this.onActivate(this.intialEvent);
         this.drawAgain = true;
         this.myTable.onFooterPage({ page: 1 })
-    }
-    getCoachName(obj) {
-        if (obj.coach) {
-            let tempobj = obj.coach[0];
-            if (tempobj) {
-                return tempobj.firstName + ' ' + tempobj.lastName;
-            } else {
-                return '';
-            }
-        }
-        else if (obj.user) {
-            let tempobj = obj.user[0];
-            if (tempobj) {
-                return tempobj.firstName + ' ' + tempobj.lastName;
-            } else {
-                return '';
-            }
-        }
-        else if (obj.firstName && obj.lastName) {
-            return obj.firstName + ' ' + obj.lastName;
-        }
-        else {
-            return '';
-        }
     }
     getLocationList(obj) {
         let locationList = [];
@@ -1107,11 +1092,14 @@ export class StaffComponent {
             //     "key": "season",
             //     "value": this.seasonId
             // }
-            this.filterQuery.filters.valueFilters = [{
-                "key": "details.approvalDetails.isPending",
-                "value": true
-            }];
-
+            this.filterQuery.filters.valueFilters = [];
+            if (this.addLocFilter) {
+                let locFilter = {
+                    "key": "details.approvalDetails.event.locations._id",
+                    "value": localStorage.getItem("locationName")
+                };
+                this.filterQuery.filters.valueFilters.push(locFilter)
+            }
             // if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
             //     this.filterQuery.filters['valueFilters'].push(obj);
             // }
@@ -1132,10 +1120,10 @@ export class StaffComponent {
             }
             if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
                 this.filterQuery.filters.valueFilters.push({
-                  key: 'seasonId',
-                  value: this.seasonId
+                    key: 'seasonId',
+                    value: this.seasonId
                 })
-              }
+            }
         }
         else if (this.selectedTabIndx == 7) {
             let obj = {
@@ -1166,6 +1154,9 @@ export class StaffComponent {
 
             if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
                 this.filterQuery.filters['valueFilters'].push(obj);
+            }
+            if (this.addLocFilter) {
+            this.filterQuery.filters.valueFilters.push(this.locFilter)
             }
             this.filterQuery.filters.rangeFilter = [];
 

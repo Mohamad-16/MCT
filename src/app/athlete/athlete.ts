@@ -23,6 +23,7 @@ import { readdirSync } from 'fs';
 import { promise } from 'protractor';
 import { reject } from 'core-js/fn/promise';
 import { log } from 'core-js';
+import { getName } from 'app/shared/utilities/utils';
 
 @Component({
     selector: 'athelete',
@@ -233,31 +234,31 @@ export class AthleteComponent {
                 "page": 0,
                 "limit": this.currentRowLimit//10
             },
-            "filters": {
-                "type": "BOTH",
-                "valueFilters": [
+        //     "filters": {
+        //         "type": "BOTH",
+        //         "valueFilters": [
 
-                ],
-                "rangeFilter": []
-            }
+        //         ],
+        //         "rangeFilter": []
+        //     }
 
         };
-        // note
-        if (this.selectedTabIndx != 2 && this.selectedTabIndx != 7) {
-            var obj = {
-                "key": "scopes",
-                "value": "ATHLET"
-            }
-            this.filterQuery.filters.valueFilters.push(obj)
-        }
-        if (this.addLocFilter && this.selectedTabIndx != 7)  {
-            if (this.selectedTabIndx != 2) {
-                this.filterQuery.filters.valueFilters.push(this.locFilter)
-            }
-            else {
-                this.filterQuery.filters.valueFilters.push(this.historyLocFilter)
-            }
-        }
+        // commented below as multiple places had same code
+        // if (this.selectedTabIndx != 2 && this.selectedTabIndx != 7) {
+        //     var obj = {
+        //         "key": "scopes",
+        //         "value": "ATHLET"
+        //     }
+        //     this.filterQuery.filters.valueFilters.push(obj)
+        // }
+        // if (this.addLocFilter && this.selectedTabIndx != 7)  {
+        //     if (this.selectedTabIndx != 2) {
+        //         this.filterQuery.filters.valueFilters.push(this.locFilter)
+        //     }
+        //     else {
+        //         this.filterQuery.filters.valueFilters.push(this.historyLocFilter)
+        //     }
+        // }
 
         this.columnList = this.globalColumnList;
 
@@ -446,16 +447,15 @@ export class AthleteComponent {
             }
             this.filterQuery.filters.valueFilters.push(obj)
         }
-        // note
-
-        if (this.addLocFilter && this.selectedTabIndx != 7) {
-            if (this.selectedTabIndx != 2) {
-                this.filterQuery.filters.valueFilters.push(this.locFilter)
-            }
-            else {
-                this.filterQuery.filters.valueFilters.push(this.historyLocFilter)
-            }
-        }
+        // note commented below as multiple places had same code 
+        // if (this.addLocFilter && this.selectedTabIndx != 7) {
+        //     if (this.selectedTabIndx != 2) {
+        //         this.filterQuery.filters.valueFilters.push(this.locFilter)
+        //     }
+        //     else {
+        //         this.filterQuery.filters.valueFilters.push(this.historyLocFilter)
+        //     }
+        // }
         let selectedSeasonId = localStorage.getItem('selectedSeasonId');
         if ([0, 1, 2, 3, 5].includes(this.selectedTabIndx) && selectedSeasonId && selectedSeasonId != 'All Season' && _.isEmpty(this.seasonId)) {
             let obj = {
@@ -500,7 +500,7 @@ export class AthleteComponent {
                         data[i]['emgContact'] = data[i].emergencyContact[0].phone
                     }
 
-                    data[i]['name'] = this.getNameAthlet(data[i])
+                    data[i]['name'] = getName(data[i])
                     data[i]['aascfWaiver'] = data[i]['filledAASCFParticipantWaiverForm'] ? "Submitted" : "Not Submitted"
                     data[i]['aascfMembership'] = data[i]['filledAthleteMembershipForm'] ? "Submitted" : "Not Submitted"
                     data[i]['invoiced'] = data[i]['invoice'] ? "Yes" : "No"
@@ -1387,47 +1387,6 @@ export class AthleteComponent {
         }
         this.ErrorshowService.logAmplitudeEvent(amplitudeData);
     };
-    getNameAthlet(obj) {
-
-        if (obj.athlete) {
-            let tempobj = obj.athlete[0];
-            if (tempobj) {
-                return tempobj.firstName + ' ' + tempobj.lastName;
-            } else {
-                return '';
-            }
-        }
-        else if (obj.athleteId) {
-            let tempobj = obj.athleteId[0];
-            if (tempobj) {
-                return tempobj.firstName + ' ' + tempobj.lastName;
-            } else {
-                return '';
-            }
-        }
-        else if (obj.userId) {
-            let tempobj = obj.userId[0];
-            if (tempobj) {
-                return tempobj.firstName + ' ' + tempobj.lastName;
-            } else {
-                return '';
-            }
-        }
-        else if (obj.user) {
-            let tempobj = obj.user[0];
-            if (tempobj) {
-                return tempobj.firstName + ' ' + tempobj.lastName;
-            } else {
-                return '';
-            }
-        }
-        else if (obj.firstName && obj.lastName) {
-            return obj.firstName + ' ' + obj.lastName;
-        }
-        else {
-            return '';
-        }
-    }
     getCreatedByname(obj) {
 
         if (obj.createdBy) {
@@ -1648,10 +1607,8 @@ export class AthleteComponent {
                 this.filterQuery.filters['valueFilters'].push(obj2);
             }
         } else if (this.selectedTabIndx == 8) {
-            this.filterQuery.filters.valueFilters = [{
-                "key": "details.approvalDetails.isPending",
-                "value": true
-            }];
+         
+            this.filterQuery.filters.valueFilters = [];
             if (this.filterApplied && this.fromDate && this.toDate) {
                 this.filterApplied = false;
                 this.filterQuery.filters.rangeFilter = [
@@ -1702,6 +1659,9 @@ export class AthleteComponent {
             if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
                 this.filterQuery.filters['valueFilters'].push(obj1);
             }
+            if (this.addLocFilter) {
+                this.filterQuery.filters.valueFilters.push(this.locFilter)
+                }
             this.filterQuery.filters.rangeFilter = [];
 
         } else if (this.selectedTabIndx == 4) {
@@ -1723,14 +1683,27 @@ export class AthleteComponent {
             }
         }
         // note
-        if (this.addLocFilter  && this.selectedTabIndx != 7) {
-            if (this.selectedTabIndx != 2) {
-                this.filterQuery.filters.valueFilters.push(this.locFilter)
-
-            }
-            else {
-                this.filterQuery.filters.valueFilters.push(this.historyLocFilter)
-            }
+        if (this.addLocFilter) {
+           if([0,1,3,4,5,6,10].includes(this.selectedTabIndx)){
+            this.filterQuery.filters.valueFilters.push(this.locFilter) 
+           }
+           else if([7].includes(this.selectedTabIndx)){
+            let locFilter = {
+                "key": "location._id",
+                "value": localStorage.getItem("locationName")
+            };
+            this.filterQuery.filters.type = "VALUE"
+            this.filterQuery.filters.valueFilters.push(locFilter)
+           }
+           else if([2].includes(this.selectedTabIndx)){
+            this.filterQuery.filters.valueFilters.push(this.historyLocFilter)
+           }else if([8].includes(this.selectedTabIndx)){
+            let locFilter = {
+                "key": "details.approvalDetails.event.locations._id",
+                "value": localStorage.getItem("locationName")
+            };
+            this.filterQuery.filters.valueFilters.push(locFilter)
+           }
         }
         //console.log('this.listLoader', this.listLoader);
 
@@ -1752,17 +1725,8 @@ export class AthleteComponent {
                 }
             }
         }
-        if (this.selectedTabIndx == 7) {
-            if (this.addLocFilter) {
+        
 
-                let locFilter = {
-                    "key": "location._id",
-                    "value": localStorage.getItem("locationName")
-                };
-                this.filterQuery.filters.type = "VALUE"
-                this.filterQuery.filters.valueFilters.push(locFilter)
-            }
-        }
         this.SettingService[this.metaJsonfile[this.selectedTabIndx]](casualClassBookingFilter ? casualClassBookingFilter : this.historyFilter ? this.historyFilter : this.filterQuery).subscribe(
             data => {
                 cb(data.result);
