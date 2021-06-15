@@ -1,9 +1,8 @@
-import { NgModule, Component, ChangeDetectionStrategy, ViewChild, Output, ElementRef, Input, EventEmitter } from '@angular/core';
+import { Component, Output, Input, EventEmitter } from '@angular/core';
 import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
 import { MapService } from '../../services/errMapServices/errMapService';
 import { MESSAGES } from "../../services/messages/messages.services";
-import { REGEX } from "../../services/regx.service";
-import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
+import { DomSanitizer } from "@angular/platform-browser";
 import { MdSnackBar } from '@angular/material';
 import { FormControl } from '@angular/forms';
 import { SettingService } from '../../services/settingService';
