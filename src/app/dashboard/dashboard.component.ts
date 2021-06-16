@@ -1,51 +1,34 @@
-import { Component, ChangeDetectorRef, ViewChild, ElementRef } from '@angular/core';
+import { Component, ChangeDetectorRef, ViewChild, ElementRef, OnDestroy } from '@angular/core';
 import * as $ from "jquery";
 import * as moment from "moment";
 import { Router } from '@angular/router';
 import { Subscription } from 'rxjs/Subscription';
-import _date = moment.unitOfTime._date;
 import { AmazingTimePickerService } from 'amazing-time-picker';
-import { REGEX } from "../services/regx.service";
-import { MESSAGES } from "../services/messages/messages.services";
 import { LocationRefreshService } from "../services/locationRefreshService";
 import { MapService } from '../services/errMapServices/errMapService';
 import { SharedDataService } from '../services/sharedDataService';
 import * as _ from 'underscore';
 import { IDropdownItem, IMultiselectConfig } from 'ng2-dropdown-multiselect';
-import { FormControl } from '@angular/forms';
-import { FileReaderEvent } from "../interface/fileReader.interface";
-import { AbsenceReqModel, ApprovRejComponent } from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
-import { CasualClassBookingModel, CasualClassBookingComponent } from "../shared/dialouges/casualClassBooking/casualClassBookingDialogue";
-import { NewFamilyModel, NewFamilyModelDialoueComponet } from "../shared/newFamily/newFamilyDialouge";
-import { setValueOnPath } from "@angular/platform-browser/src/browser/browser_adapter";
-import index from "@angular/cli/lib/cli";
+import { AbsenceReqModel } from "../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
+import { CasualClassBookingModel } from "../shared/dialouges/casualClassBooking/casualClassBookingDialogue";
+import { NewFamilyModel } from "../shared/newFamily/newFamilyDialouge";
 import { SettingService } from '../services/settingService';
 import { ErrorshowService } from '../services/error_show.service';
 import { ToastsManager } from 'ng2-toastr';
 import { environment } from '../../environments/environment';
 import { TeamService } from '../services/team.service';
 import { CalenderService } from '../services/calenderService';
-import { Observable } from 'rxjs';
 import { Http } from '@angular/http'
-import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'angular2-lightbox';
+import { Lightbox, LightboxConfig, IEvent, IAlbum } from 'angular2-lightbox';
 import 'rxjs/Rx';
-import { listLocales } from 'ngx-bootstrap';
 import { CustomEvent } from 'ngx-image-viewer/src/app/image-viewer/image-viewer-config.model';
-import { ImageViewerComponent } from 'ngx-image-viewer/ngx-image-viewer';
 import { DomSanitizer } from '@angular/platform-browser';
-import { resolve } from 'url';
-import { element } from 'protractor';
-import { isInteger } from 'core-js/fn/number';
-interface city {
-    name: string,
-    city: string
-}
 @Component({
     selector: 'app-dashboard',
     templateUrl: './dashboard.component.html',
     styleUrls: ['./dashboard.component.css', './dashboard.component.scss']
 })
-export class DashboardComponent {
+export class DashboardComponent implements OnDestroy {
     appChartisEmpty = false;
     ageChartisEmpty = false;
     appChartLoading = true;
@@ -171,7 +154,8 @@ export class DashboardComponent {
     timeout: any;
     selectedFilterFeed: any;
     selectedFilterPoll: any;
-    selectedLocation: any = localStorage.getItem('locationName') ? localStorage.getItem('locationName') : "All Club";
+    selectedLocation: any
+    addLocFilter
     @ViewChild(AbsenceReqModel) absenceReqModel: AbsenceReqModel;
     @ViewChild(NewFamilyModel) newFamilyModel: NewFamilyModel;
     @ViewChild('emailRef') emailRef: ElementRef;
@@ -234,14 +218,19 @@ export class DashboardComponent {
 
         this.subscription = this.locationRefreshService.getRefresh().subscribe(message => {
             //console.log("Refresh");
+            this.getInitialData();
         })
 
         this.logAmplitudeEvent('ADMIN_DASHBOARD_VISIT')
+    }
+    ngOnDestroy() {
+        this.subscription.unsubscribe()
     }
     open() {
         const amazingTimePicker = this.atp.open();
         amazingTimePicker.afterClose().subscribe(time => {
             //console.log(time);
+
         });
     }
 
@@ -255,7 +244,7 @@ export class DashboardComponent {
     };
     onChange($event) {
         this.locationArray = [];
-        //console.log('event check', $event);
+        console.log('event check', $event);
         let calReq = {
             "filters": {
                 "type": "VALUE",
@@ -358,28 +347,6 @@ export class DashboardComponent {
                 reqObjsend['location'].push(element);
             });
         }
-        this.SettingService.getAvgcount(reqObjsend).subscribe(
-            data => {
-                this.avgCountshow = data.result.avg;
-            }, err => {
-
-            }
-        )
-    }
-
-    getAthletesAvg(locObj) {
-        console.log("getavgathlete old");
-
-        let reqObjsend = {
-            location: []
-            // "isAllLocation": this.selectedLocation=="All Club"? true: false,
-        }
-        //   if (!reqObjsend.isAllLocation) {
-        //     reqObjsend['location']= this.selectedLocation
-        //   } else if (reqObjsend.isAllLocation) {
-        reqObjsend['location'].push(locObj.id);
-        reqObjsend['isAllLocation'] = false;
-        //   }
         this.SettingService.getAvgcount(reqObjsend).subscribe(
             data => {
                 this.avgCountshow = data.result.avg;
@@ -563,49 +530,49 @@ export class DashboardComponent {
 
         this.selectedDate = new Date();
     }
-    getInitialData() {
-
+    async getInitialData() {
+        this.addLocFilter = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
+        this.selectedLocation = localStorage.getItem('locationName') ? localStorage.getItem('locationName') : "All Club";
         this._lighboxConfig.disableScrolling = true
         this._lighboxConfig.centerVertically = true
         this._lighboxConfig.fadeDuration = 0.5;
         this._lighboxConfig.resizeDuration = 0.2
-
         this.clubName = localStorage.getItem('clubName');
         this.errorMap = new MapService();
         var oneMonthBefore = new Date();
         oneMonthBefore.setMonth(oneMonthBefore.getMonth() - 1);
         this.frmdate = oneMonthBefore
         this.todate = new Date();
-        this.locations = [];
-
+        
         this.getOverAllStatistics();
         this.getOverAllStatistics1();
+        this.getLocations()
+        this.getDashcounts()
+        this.getBookingList()
+        this.getAbsenceRequestList()
+        this.getFutureSeasonSignUp()
+        this.getPendingAtheletList()
+        this.getScopeChangeRequests()
+        this.getDeactivationRequestAtheletList()
+        this.getCalendarList()
+    }
+    getLocations() {
+        this.locations = [];
         this.SettingService.getLocationList().subscribe(
             data => {
-                let i = 0;
-                data.result.forEach(locationObj => {
-                    let obj = {
-                        id: locationObj.id,
-                        label: locationObj.name,
-                        // selected: i == 0 ? true : false,
-                        text: locationObj.name
-                    }
-                    if (i == 0) {
-                        // obj.selected = true;
-                        // this.getAthletesAvg(obj);
-                        // this.onChange([obj])
-                    }
-                    this.locations.push(obj);
-                    i++;
-                });
-                //console.log('location list', this.locations);
+                this.locations = data.result.map(locationObj => ({
+                    id: locationObj.id,
+                    label: locationObj.name,
+                    text: locationObj.name
+                }));
             },
             err => {
                 let showerror = JSON.parse(err._body);
                 this.ErrorshowService.Showerror(showerror);
             }
         )
-
+    }
+    getTeamList() {
         let teamFilter = {
             "sort": [
                 "+name"
@@ -620,12 +587,8 @@ export class DashboardComponent {
                 this.ErrorshowService.Showerror(showerror);
             }
         )
-
-
-        this.fetch((data) => {
-            this.rows = data;
-        });
-
+    }
+    getDashcounts() {
         let req = {
             "isAllLocation": this.selectedLocation == "All Club" ? true : false,
             "location": this.selectedLocation
@@ -639,37 +602,8 @@ export class DashboardComponent {
             let showerror = JSON.parse(err._body);
             this.ErrorshowService.Showerror(showerror);
         });
-        let reqObj = {
-            "sort": [
-                "+firstName"
-            ],
-            "filters": {
-                "type": "BOTH",
-                "rangeFilter": [],
-                "valueFilters": [
-                    {
-                        "key": "isActive",
-                        "value": true
-                    },
-                    {
-                        "key": "type.name",
-                        "value": "Class"
-                    },
-                    {
-                        "key": "type.name",
-                        "value": "Team"
-                    }
-                ]
-            },
-        }
-        let obj = {
-            "key": "season",
-            "value": this.seasonId
-        }
-        if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
-            reqObj.filters['valueFilters'].push(obj);
-        }
-
+    }
+    getPendingAtheletList() {
         let pendinReq = {
             "sort": [
                 "+firstName"
@@ -694,11 +628,6 @@ export class DashboardComponent {
                         "key": "isRejected",
                         "value": false
                     }
-                    // ,
-                    // {
-                    //     "key": "isParent",
-                    //     "value": false
-                    // }
                 ]
             }
         }
@@ -709,7 +638,24 @@ export class DashboardComponent {
         if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
             pendinReq.filters['valueFilters'].push(obj1);
         }
+        this.appendLocationFilter("prefLocationId._id", pendinReq.filters['valueFilters'])
 
+        this.pendingApprovalListLoading = true;
+        this.SettingService.getAtheletList(pendinReq).subscribe(
+            data => {
+                this.data_dashboard.pendingApproval = data.result.data;
+                //console.log("this.data_dashboard.pendingApproval", this.data_dashboard.pendingApproval);
+
+                this.pendingApprovalListLoading = false;
+            },
+            err => {
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror);
+                this.pendingApprovalListLoading = false;
+            }
+        )
+    }
+    getScopeChangeRequests() {
         let dualAccountPendingRequest = {
             "sort": [
                 "+firstName",
@@ -750,8 +696,22 @@ export class DashboardComponent {
         if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
             dualAccountPendingRequest.filters['valueFilters'].push(obj2);
         }
+        this.appendLocationFilter("prefLocationId._id", dualAccountPendingRequest.filters.valueFilters)
+        this.dualAccountApprovalListLoading = true;
+        this.SettingService.getScopeChangeRequests(dualAccountPendingRequest).subscribe(
+            data => {
+                this.data_dashboard.pendingDualAccountApproval = data.result.data;
+                this.dualAccountApprovalListLoading = false;
+            },
+            err => {
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror);
+                this.dualAccountApprovalListLoading = false;
+            }
+        )
 
-
+    }
+    getDeactivationRequestAtheletList() {
         let deactivationRequest = {
             "sort": ["+firstName", "-createdAt"],
             "pagination": {
@@ -781,42 +741,11 @@ export class DashboardComponent {
             "key": "currentSeason",
             "value": this.seasonId
         }
+        this.appendLocationFilter("prefLocationId._id", deactivationRequest.filters.valueFilters)
+
         if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
             deactivationRequest.filters['valueFilters'].push(obj3);
         }
-
-        this.getBookingList()
-        this.getAbsenceRequestList()
-        this.getFutureSeasonSignUp()
-        this.pendingApprovalListLoading = true;
-        this.SettingService.getAtheletList(pendinReq).subscribe(
-            data => {
-                this.data_dashboard.pendingApproval = data.result.data;
-                //console.log("this.data_dashboard.pendingApproval", this.data_dashboard.pendingApproval);
-
-                this.pendingApprovalListLoading = false;
-            },
-            err => {
-                let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror);
-                this.pendingApprovalListLoading = false;
-            }
-        )
-
-        this.dualAccountApprovalListLoading = true;
-        this.SettingService.getScopeChangeRequests(dualAccountPendingRequest).subscribe(
-            data => {
-                this.data_dashboard.pendingDualAccountApproval = data.result.data;
-                this.dualAccountApprovalListLoading = false;
-            },
-            err => {
-                let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror);
-                this.dualAccountApprovalListLoading = false;
-            }
-        )
-
-
         this.deactivateListLoading = true
         this.SettingService.getAtheletList(deactivationRequest).subscribe(
             data => {
@@ -829,6 +758,40 @@ export class DashboardComponent {
                 this.deactivateListLoading = false
             }
         )
+    }
+    getCalendarList() {
+        let reqObj = {
+            "sort": [
+                "+firstName"
+            ],
+            "filters": {
+                "type": "BOTH",
+                "rangeFilter": [],
+                "valueFilters": [
+                    {
+                        "key": "isActive",
+                        "value": true
+                    },
+                    {
+                        "key": "type.name",
+                        "value": "Class"
+                    },
+                    {
+                        "key": "type.name",
+                        "value": "Team"
+                    }
+                ]
+            },
+        }
+        let obj = {
+            "key": "season",
+            "value": this.seasonId
+        }
+        if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+            reqObj.filters['valueFilters'].push(obj);
+        }
+        this.appendLocationFilter("locations._id", reqObj.filters.valueFilters)
+
         this.upcomingEventListLoading = true;
         this.CalenderService.getCalenderList(reqObj).subscribe(
             data => {
@@ -854,8 +817,6 @@ export class DashboardComponent {
             }
         )
     }
-
-
 
     getSeasonsList(): void {
         const filters = {
@@ -934,13 +895,7 @@ export class DashboardComponent {
                 "rangeFilter": []
             }
         }
-        // let obj = {
-        //     "key": "season",
-        //     "value": this.seasonId
-        // }
-        // if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
-        //     coachAbsenceRequest.filters['valueFilters'].push(obj);
-        // }
+        this.appendLocationFilter("details.approvalDetails.event.locations._id", coachAbsenceRequest.filters.valueFilters)
         let startDate = this.seasonData.filter(e => e._id == this.seasonId).map(e => e.startDate)
         let endDate = this.seasonData.filter(e => e._id == this.seasonId).map(e => e.endDate)
         console.log(startDate, endDate);
@@ -970,6 +925,15 @@ export class DashboardComponent {
         )
     }
 
+    appendLocationFilter(key, filter) {
+        if (this.addLocFilter) {
+            let obj = {
+                "key": key,
+                "value": this.selectedLocation
+            }
+            filter.push(obj)
+        }
+    }
     getBookingList() {
         let casualClassBookingFilter = {
             "sort": [
@@ -991,13 +955,16 @@ export class DashboardComponent {
                 "rangeFilter": []
             }
         }
-        let obj = {
-            "key": "event.season",
-            "value": this.seasonId
-        }
+
         if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
+            let obj = {
+                "key": "event.season",
+                "value": this.seasonId
+            }
             casualClassBookingFilter.filters['valueFilters'].push(obj);
         }
+        this.appendLocationFilter("event.locations._id", casualClassBookingFilter.filters['valueFilters'])
+
         this.casualClassBookingListLoading = true;
         this.SettingService.getCasualClassBookingList(casualClassBookingFilter).subscribe(
             responseData => {
@@ -1065,6 +1032,7 @@ export class DashboardComponent {
         if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
             futureSeasonSignupFilter.filters['valueFilters'].push(obj);
         }
+        this.appendLocationFilter("prefLocationId._id", futureSeasonSignupFilter.filters['valueFilters'])
 
         this.futureSeasonSignUpLoader = true;
         this.SettingService.getPreApprovalList(futureSeasonSignupFilter).subscribe(res => {

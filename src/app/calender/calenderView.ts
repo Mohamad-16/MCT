@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, OnDestroy, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import * as moment from 'moment';
 import * as _ from 'underscore';
@@ -7,6 +7,7 @@ import { CalenderService } from '../services/calenderService';
 import { SettingService } from '../services/settingService';
 import * as $ from 'jquery';
 import { ErrorshowService } from '../services/error_show.service';
+import { LocationRefreshService } from 'app/services/locationRefreshService';
 
 
 @Component({
@@ -15,7 +16,7 @@ import { ErrorshowService } from '../services/error_show.service';
     styleUrls: ['./calenderView.scss']
 })
 
-export class CalenderView {
+export class CalenderView implements OnDestroy{
     showCalenderPage = false;
     calenderEvents = [];
     totalEvents = [];
@@ -38,14 +39,12 @@ export class CalenderView {
     seasonData;
     currentSeason;
     @ViewChild(CalendarComponent) myCalendar: CalendarComponent;
-    addLocFilter: any = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
-    locFilter: any = {
-        "key": "locations._id",
-        "value": localStorage.getItem("locationName")
-    };
+    addLocFilter: any
+    locFilter: any
     endedSeason: any;
     seasonStartDate: any;
-    constructor(private SettingService: SettingService, private route: ActivatedRoute, private CalenderService: CalenderService, private router: Router, private ErrorshowService: ErrorshowService) {
+    subscription
+    constructor(private SettingService: SettingService, private locationRefreshService: LocationRefreshService, private route: ActivatedRoute, private CalenderService: CalenderService, private router: Router, private ErrorshowService: ErrorshowService) {
         this.onInit()
         this.SettingService.getCalenderSetting().subscribe(
             data => {
@@ -66,9 +65,22 @@ export class CalenderView {
 
             })
         this.logAmplitudeEvent('ADMIN_CALENDER_VIEW');
+        this.subscription = this.locationRefreshService.getRefresh().subscribe(message => {
+            this.init()
+        })
     }
-
+    ngOnDestroy() {
+        this.subscription.unsubscribe()
+    }
     onInit() {
+        this.init()
+    }
+    init() {
+        this.addLocFilter = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
+        this.locFilter = {
+            "key": "locations._id",
+            "value": localStorage.getItem("locationName")
+        };
         this.showCalenderPage = false;
         var reqObj;
         if (localStorage.getItem('changeFilter')) {
