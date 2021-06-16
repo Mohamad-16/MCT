@@ -2593,15 +2593,13 @@ export class SettingComponent {
     async updateClubInfo() {
 
         function removeNull(obj) {
-            Object.keys(obj).forEach(key => (
-                (obj[key] == null || obj[key] == undefined) && delete obj[key]) ||
-                (typeof obj[key] == 'object' && removeNull(obj[key])
-                ))
+            Object.keys(obj).forEach(key => {
+                if(_.isEmpty(obj[key])) obj[key] = ''
+            })
         };
 
         if (this.validations(2)) {
             this.showLoader = true;
-            let phoneNumberRegex = new RegExp(REGEX.australianPhoneNumber);
             let reqObj = {
                 "clubName": this.clubInfo.clubName,
                 "nameOfInsuerdOrg": this.clubInfo.clubName,
