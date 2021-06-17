@@ -21,7 +21,7 @@
                             <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="uploadFileType"
                                 [fileSizes]="fileSizes">
                                 <div class="col-md-10 form-group">
-                                    <img [src]="profilePicture" onError="this.src='../../../assets/images/avatar.png'"
+                                    <img [src]="profilePicture" placeholderImg="no-pic"
                                         class="profilePicture">
 
                                 </div>

@@ -24,13 +24,13 @@ import { AbsenceReqModel, ApprovRejComponent } from "../../shared/dialouges/adse
 import { CasualClassBookingModel, CasualClassBookingComponent } from "../../shared/dialouges/casualClassBooking/casualClassBookingDialogue";
 import { MessagingService } from 'app/services/message.service';
 import { ErrorshowService } from 'app/services/error_show.service';
+import { getImageUrl } from "../../shared/utilities/utils";
 @Component({
   selector: 'app-layout',
   templateUrl: './admin-layout.component.html',
   styleUrls: ["./admin-layout.component.scss"]
 })
 export class AdminLayoutComponent implements OnInit, OnDestroy {
-  rootUrl: string = environment.apiHost;
 
   private _router: Subscription;
   locationId = 'All Club';
@@ -83,6 +83,8 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   reqForNotificationList: { page: number; limit: number; };
   notificationCount: any;
   notificationLoader: boolean = false
+  getImageUrl = getImageUrl
+
   constructor(private messagingService: MessagingService, private TeamService: TeamService, private modalService: BsModalService, private router: Router, public menuItems: MenuItems, public location: Location, public translate: TranslateService,
     public locationService: LocationService, public locationRefreshService: LocationRefreshService, public chatRefreshService: ChatRefreshService, private SettingService: SettingService, public chatService: ChatService, public ErrorshowService: ErrorshowService) {
     this.loginUser = JSON.parse(localStorage.getItem('profile'));
@@ -140,12 +142,7 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     }
 
   }
-  getImageUrl(id) {
-    if (id) {
-      return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER';
-    }
-    return '../../../assets/images/avatar.png'
-  }
+
   openModal(template: TemplateRef<any>) {
     this.modalRef = this.modalService.show(template);
   }
