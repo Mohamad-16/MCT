@@ -25,6 +25,7 @@ import { INgxMyDpOptions } from 'ngx-mydatepicker';
 import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'angular2-lightbox';
 import { ConfirmBackModel } from 'app/shared/dialouges/newEventConfirmBack/confirmBackDialogue';
 import { _switch } from 'rxjs/operator/switch';
+import { getImageUrl } from "../shared/utilities/utils";
 @Component({
     selector: 'atheleteDetail',
     templateUrl: './athleteDetail.html',
@@ -148,6 +149,9 @@ export class AthleteDetailComponent {
     isInactive: boolean = false;
     newArray: any = [];
     contactsArray: any;
+    getImageUrl = getImageUrl
+
+
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, public loginService: loginService, private CalenderService: CalenderService, public FileServices: FileServices, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private AthleteService: AthleteService) {
         //window.scrollTo(0,0);
         this.route.params.subscribe(params => { this.param = params.id; this.paramStatus = params.status });
@@ -944,9 +948,6 @@ export class AthleteDetailComponent {
         this.listLoader = false
         this.athleteDetailTabChange();
         this.getTeamsForCurrentUser();
-    }
-    getImageUrl(id) {
-        return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
     }
 
     onRowLimitChange(value) {

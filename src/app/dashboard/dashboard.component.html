@@ -413,7 +413,7 @@
                                                 <div class="dis-table width100">
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center "
                                                         *ngIf="list.profilePicId">
-                                                        <img class="userImg" [src]="getImageUrl(list.profilePicId)" placeholderImg>
+                                                        <img class="userImg" [src]="getImageUrl(list.profilePicId)" placeholderImg="no-pic">
                                                     </div>
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg"
                                                         *ngIf="!list.profilePicId">
@@ -470,7 +470,7 @@
                                                 <div class="dis-table width100">
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center "
                                                         *ngIf="list.profilePicId">
-                                                        <img class="userImg" [src]="getImageUrl(list.profilePicId)" placeholderImg>
+                                                        <img class="userImg" [src]="getImageUrl(list.profilePicId)" placeholderImg="no-pic">
                                                     </div>
                                                     <div class="dis-table-cell width50px">
                                                         <div class="vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg"
@@ -533,7 +533,7 @@
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center "
                                                         *ngIf="list.coach[0].profilePicId">
                                                         <img class="userImg"
-                                                            [src]="getImageUrl(list.coach[0].profilePicId)" placeholderImg>
+                                                            [src]="getImageUrl(list.coach[0].profilePicId)" placeholderImg="no-pic">
                                                     </div>
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg"
                                                         *ngIf="!list.coach[0].profilePicId">
@@ -593,7 +593,7 @@
                                                 <div class="dis-table width100">
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center "
                                                         *ngIf="list.profilePicId">
-                                                        <img class="userImg" [src]="getImageUrl(list.profilePicId)" placeholderImg>
+                                                        <img class="userImg" [src]="getImageUrl(list.profilePicId)" placeholderImg="no-pic">
                                                     </div>
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg"
                                                         *ngIf="!list.profilePicId">
@@ -691,7 +691,7 @@
                                                 <div class="dis-table width100">
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center "
                                                         *ngIf="list.profilePicId">
-                                                        <img class="userImg" [src]="getImageUrl(list.profilePicId)" placeholderImg>
+                                                        <img class="userImg" [src]="getImageUrl(list.profilePicId)" placeholderImg="no-pic">
                                                     </div>
                                                     <div class="dis-table-cell width50px height50px"
                                                         *ngIf="!list.profilePicId">
@@ -778,7 +778,7 @@
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center "
                                                         *ngIf="list.user[0].profilePicId">
                                                         <img class="userImg"
-                                                            [src]="getImageUrl(list.user[0].profilePicId)" placeholderImg>
+                                                            [src]="getImageUrl(list.user[0].profilePicId)" placeholderImg="no-pic">
                                                     </div>
                                                     <!-- <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg"
                                                         *ngIf="!list.user[0].profilePicId">
@@ -926,7 +926,7 @@
                                                 <div
                                                     class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center ">
                                                     <img class="userImg-47-47"
-                                                        [src]="getImageUrl(list.createdBy[0].profilePicId)" placeholderImg />
+                                                        [src]="getImageUrl(list.createdBy[0].profilePicId)" placeholderImg="no-pic" />
                                                 </div>
                                                 <!-- <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg">
                                                             <span class="lineH-4 text-trans-upper clr-fff">{{list.createdBy[0].firstName | substringText : 0 : 1}} {{list.createdBy[0].lastName | substringText : 0 : 1}}</span>
@@ -1153,7 +1153,7 @@
                                                             <div
                                                                 class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center">
                                                                 <img class="userImg"
-                                                                    [src]="getImageUrl(clist?.createdBy[0]?.profilePicId)" placeholderImg />
+                                                                    [src]="getImageUrl(clist?.createdBy[0]?.profilePicId)" placeholderImg="no-pic" />
                                                             </div>
                                                             <!-- <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg" *ngIf="!clist.mediakey">
                                                                         <span class="lineH-4 text-trans-upper clr-fff">{{list.createdBy[0].firstName}}  {{list.createdBy[0].lastName}}</span>

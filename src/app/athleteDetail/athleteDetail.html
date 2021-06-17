@@ -134,7 +134,7 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <div class="col-md-10 form-group">
-                                        <img [src]="getImageUrl(athleteDetail.profilePicId)" placeholderImg class="profilePicture">
+                                        <img [src]="getImageUrl(athleteDetail.profilePicId)" placeholderImg="no-pic" class="profilePicture">
 
                                     </div>
                                     <div class="col-md-2" *ngIf="!athleteDetail.isChild">
@@ -142,7 +142,7 @@
                                         <div class="form-group">
                                             <label class="signatureLabel pull-right txtCenter">Signature</label>
                                             <img [src]="getImageUrl(athleteDetail.signatureId)"
-                                                class="col-md-12 signature pull-right">
+                                                class="col-md-12 signature pull-right" placeholderImg>
                                         </div>
                                     </div>
                                 </div>
@@ -597,9 +597,8 @@
                                             <label class="mb15">Attachments</label>
                                             <div class="col-md-12 plr0">
                                                 <p>
-                                                    <img [src]="getImageUrl(image)"
+                                                    <img [src]="getImageUrl(image)" placeholderImg
                                                         *ngFor="let image of athleteDetail.allergyPics; let i = index"
-                                                        onError="this.src='../../assets/images/avatar.png'"
                                                         class="allergyPicture mar10" (click)='openImageViewer(i)'>
                                                     <!-- Temporarily commented till edit is implemented -->
                                                     <!-- <fileUpload1 (emitfun)="fileUpload1($event ,res)" [filetypes]="docTypes"

@@ -1,7 +1,7 @@
 import { Directive, Input, HostListener, ElementRef } from "@angular/core";
 
 @Directive({
-  selector: '[placeholderImg]'
+  selector: 'img[placeholderImg]'
 })
 export class PlaceholderImg {
   @Input() placeholderImg: string
@@ -12,6 +12,11 @@ export class PlaceholderImg {
   @HostListener('error')
   setDefaultImg(){
     const element: HTMLImageElement = this.elementRef.nativeElement
-    element.src = '../../../assets/cheerTribeImages/no-pic.jpg'
+
+    if(this.placeholderImg.trim().toLowerCase() == 'no-pic'){
+      element.src = '../../../assets/cheerTribeImages/no-pic.jpg'
+      return
+    }
+    element.src = '../../../assets/cheerTribeImages/no-img.png'
   }
 }
