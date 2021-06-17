@@ -1,26 +1,25 @@
-import { Component, ElementRef, OnInit, ViewChild, Input } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild, Input, OnDestroy } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MapService } from '../services/errMapServices/errMapService';
 import { MESSAGES } from "../services/messages/messages.services";
 import { SharedDataService } from "../services/sharedDataService";
 
 import { MdSnackBar } from '@angular/material';
-import { JazzDialogComponent } from "../shared/export/exportDialogue";
 import { TeamService } from '../services/team.service';
 import { SettingService } from '../services/settingService';
 import { Observable } from 'rxjs';
-import { Http } from '@angular/http';
 import { ErrorshowService } from '../services/error_show.service';
 import { ToastsManager } from 'ng2-toastr';
 import * as ClipboardJS from 'clipboard'
 import 'rxjs/Rx';
 import * as _ from 'underscore';
+import { LocationRefreshService } from 'app/services/locationRefreshService';
 @Component({
     selector: 'team',
     templateUrl: './teams.html',
     styleUrls: ['./teams.scss']
 })
-export class TeamComponent {
+export class TeamComponent implements OnDestroy {
 
     seasonData: Array<any> = [];
     seasonId: any;
@@ -52,17 +51,15 @@ export class TeamComponent {
         pageNumber: 0
     }
     currentRowLimit = 10 // Default number of rows per page as per client's requirement
-    addLocFilter: any = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
-    locFilter: any = {
-        "key": "location._id",
-        "value": localStorage.getItem("locationName")
-    };
 
+    addLocFilter
+    locFilter
     @ViewChild('searchText') searchText: ElementRef;
     @ViewChild('myTable') myTable;
     selectedTeams1: any;
     endedSeason: any;
-    constructor(private SettingService: SettingService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private TeamService: TeamService, private router: Router, private route: ActivatedRoute, private sharedDataService: SharedDataService, public snackBar: MdSnackBar) {
+    subscription
+    constructor(private SettingService: SettingService, private locationRefreshService: LocationRefreshService, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private TeamService: TeamService, private router: Router, private route: ActivatedRoute, private sharedDataService: SharedDataService, public snackBar: MdSnackBar) {
         //this.fetch((data) => { this.rows = data; });
         this.page.pageNumber = 0;
         this.page.size = 10;
@@ -71,6 +68,12 @@ export class TeamComponent {
         this.newTeam();
         let data = [{ "Vehicle": "BMW", "Date": "30, Jul 2013 09:24 AM", "Location": "Hauz Khas, Enclave, New Delhi, Delhi, India", "Speed": 42 }, { "Vehicle": "Honda CBR", "Date": "30, Jul 2013 12:00 AM", "Location": "Military Road,  West Bengal 734013,  India", "Speed": 0 }, { "Vehicle": "Supra", "Date": "30, Jul 2013 07:53 AM", "Location": "Sec-45, St. Angel's School, Gurgaon, Haryana, India", "Speed": 58 }, { "Vehicle": "Land Cruiser", "Date": "30, Jul 2013 09:35 AM", "Location": "DLF Phase I, Marble Market, Gurgaon, Haryana, India", "Speed": 83 }, { "Vehicle": "Suzuki Swift", "Date": "30, Jul 2013 12:02 AM", "Location": "Behind Central Bank RO, Ram Krishna Rd by-lane, Siliguri, West Bengal, India", "Speed": 0 }, { "Vehicle": "Honda Civic", "Date": "30, Jul 2013 12:00 AM", "Location": "Behind Central Bank RO, Ram Krishna Rd by-lane, Siliguri, West Bengal, India", "Speed": 0 }, { "Vehicle": "Honda Accord", "Date": "30, Jul 2013 11:05 AM", "Location": "DLF Phase IV, Super Mart 1, Gurgaon, Haryana, India", "Speed": 71 }]
         this.logAmplitudeEvent('ADMIN_TEAMS_VISIT');
+        this.subscription = this.locationRefreshService.getRefresh().subscribe(message => {
+            this.init()
+        })
+    }
+    ngOnDestroy() {
+        this.subscription.unsubscribe()
     }
 
     //log amplitude event 
@@ -97,6 +100,9 @@ export class TeamComponent {
 
         $('.mat-list-item').removeClass('open');  // remoce active class
         $('.Teams_state').addClass('open'); // add active class
+        this.init()
+    }
+    init() {
         this.filterQuery = {
             "sort": [
                 "+name"
@@ -258,7 +264,11 @@ export class TeamComponent {
     }
 
     getInitialData(filters) {
-
+        this.addLocFilter = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
+        this.locFilter = {
+            "key": "location._id",
+            "value": localStorage.getItem("locationName")
+        };
         if (this.addLocFilter) {
             if (this.locFilter.value != 'All Club') {
                 this.filterQuery.filters.valueFilters.push(this.locFilter)

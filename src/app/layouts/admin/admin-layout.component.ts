@@ -1,12 +1,10 @@
 import { Component, OnInit, OnDestroy, ViewChild, HostListener, TemplateRef } from '@angular/core';
-import { Router, NavigationEnd, ActivatedRoute } from '@angular/router';
+import { Router, NavigationEnd, } from '@angular/router';
 import { MenuItems } from '../../shared/menu-items/menu-items';
 import { Subscription } from 'rxjs/Subscription';
 import { BsModalService } from 'ngx-bootstrap';
 import { BsModalRef } from 'ngx-bootstrap/modal/bs-modal-ref.service';
 import { Location } from '@angular/common';
-import * as $ from "jquery";
-import { FileReaderEvent } from "../../interface/fileReader.interface";
 
 import { TranslateService } from 'ng2-translate/ng2-translate';
 import * as Ps from 'perfect-scrollbar';
@@ -19,9 +17,8 @@ import { TeamService } from '../../services/team.service';
 import { ChatService, Message } from "../../services/chat.service"
 import * as moment from "moment"
 import 'rxjs/add/observable/interval';
-import { Observable } from 'rxjs';
-import { AbsenceReqModel, ApprovRejComponent } from "../../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
-import { CasualClassBookingModel, CasualClassBookingComponent } from "../../shared/dialouges/casualClassBooking/casualClassBookingDialogue";
+import { AbsenceReqModel } from "../../shared/dialouges/adsence_approvNreject/approvRejectDialouge";
+import { CasualClassBookingModel } from "../../shared/dialouges/casualClassBooking/casualClassBookingDialogue";
 import { MessagingService } from 'app/services/message.service';
 import { ErrorshowService } from 'app/services/error_show.service';
 import { getImageUrl } from "../../shared/utilities/utils";
@@ -244,17 +241,6 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
       }*/
     return true;
   }
-  upload_Profile(event: any, res) {
-    //console.log('res', res);
-    var reader = new FileReader();
-    reader.onload = (e: FileReaderEvent) => {
-      this.editProfilePhoto = true;
-      this.profileUrl = e.target.result;
-    };
-    reader.readAsDataURL(event.target.files[0]);
-    // this.coverImage = event.target.files[0];
-  }
-
   isMac(): boolean {
     let bool = false;
     if (navigator.platform.toUpperCase().indexOf('MAC') >= 0 || navigator.platform.toUpperCase().indexOf('IPAD') >= 0) {
@@ -388,17 +374,10 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
 
   changeLocation(changedLocactionName: any) {
     //location.reload();
-    this.locationRefreshService.sendMessage({ text: "Refresh" });
     this.locationName = changedLocactionName;
     this.locationId = this.locationName;
     localStorage.setItem('locationName', this.locationName);
-
-    if (this.router.url === '/home') {
-      this.router.navigateByUrl('/home-refreshed');
-    }
-    else {
-      this.router.navigateByUrl('/home');
-    }
+    this.locationRefreshService.sendMessage({ text: "Refresh" });
   }
   locationsModification(message): void {
     if (message.action == "Save") {

@@ -1,4 +1,4 @@
-import { Component, ChangeDetectorRef, ViewChild, ElementRef } from '@angular/core';
+import { Component, ViewChild, ElementRef, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
 import { MapService } from '../services/errMapServices/errMapService';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
@@ -14,12 +14,13 @@ import { Observable } from 'rxjs';
 import * as _ from 'underscore';
 import { StaffService } from '../services/staffService';
 import { getName } from 'app/shared/utilities/utils';
+import { LocationRefreshService } from 'app/services/locationRefreshService';
 @Component({
     selector: 'staff',
     templateUrl: './staff.html',
     styleUrls: ['./staff.scss']
 })
-export class StaffComponent {
+export class StaffComponent implements OnDestroy {
     listLoader = false;
     errorMap: any;
     selectedTabIndx: number = 0;
@@ -39,15 +40,9 @@ export class StaffComponent {
     intialEvent: any = {
         page: 1
     }
-    addLocFilter: any = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
-    locFilter: any = {
-        "key": "prefLocationId._id",
-        "value": localStorage.getItem("locationName")
-    };
-    historyLocFilter: any = {
-        "key": "user.prefLocationId._id",
-        "value": localStorage.getItem("locationName")
-    };
+    addLocFilter: any
+    locFilter: any
+    historyLocFilter: any
     fromDate: any;
     toDate: any;
     seasonData;
@@ -67,10 +62,17 @@ export class StaffComponent {
     exportResult: any = [];
     hidePreRegTab: any;
     endedncurrentseason: any;
-    constructor(public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, public StaffService: StaffService) {
+    subscription
+    constructor(public toastr: ToastsManager, private locationRefreshService: LocationRefreshService, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, public StaffService: StaffService) {
         // this.fetch((data) => { this.rows = data; });
         this.errorMap = new MapService();
-
+        this.subscription = this.locationRefreshService.getRefresh().subscribe(message => {
+            console.log("Refresh");
+            this.refreshList()
+        })
+    }
+    ngOnDestroy() {
+        this.subscription.unsubscribe()
     }
 
     ngOnInit() {
@@ -358,6 +360,15 @@ export class StaffComponent {
 
     getMoreRecords(event) {
         // //console.log("get more records", localStorage.getItem('searchKey'));
+        this.addLocFilter = localStorage.getItem("locationName") !== "All Club" ? localStorage.getItem("locationName") : false;
+        this.locFilter = {
+            "key": "prefLocationId._id",
+            "value": localStorage.getItem("locationName")
+        };
+        this.historyLocFilter = {
+            "key": "user.prefLocationId._id",
+            "value": localStorage.getItem("locationName")
+        };
         if (localStorage.getItem('searchKey')) {
             event.searchKey = localStorage.getItem('searchKey');
             this.searchText.nativeElement.value = localStorage.getItem('searchKey');
@@ -1156,7 +1167,7 @@ export class StaffComponent {
                 this.filterQuery.filters['valueFilters'].push(obj);
             }
             if (this.addLocFilter) {
-            this.filterQuery.filters.valueFilters.push(this.locFilter)
+                this.filterQuery.filters.valueFilters.push(this.locFilter)
             }
             this.filterQuery.filters.rangeFilter = [];
 
