@@ -44,9 +44,9 @@ export class ChatService {
     this.init()
   }
   async init() {
-    let deletedMessageIds = await this.getDeletedMessageIds()
     try {
-      let response = this.chatDatabase.deleteMessage(deletedMessageIds)
+      let deletedMessageIds = await this.getDeletedMessageIds()
+      await this.chatDatabase.deleteMessage(deletedMessageIds)
     } catch (error) {
       console.error(error)
     }
