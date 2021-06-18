@@ -26,21 +26,6 @@ export class ChatService {
     public errorShowService: ErrorshowService,
     public http: Http) {
     this.currentUserID = JSON.parse(localStorage.getItem('profile')).id;
-    // this.chatDatabase.addMessage({
-    //   id:"sadfasf",
-    //   date: new Date(),
-    //   hasImage:false,
-    //   hasVideo:false,
-    //   imageOrVideoFileKey:"",
-    //   isSender:false,
-    //   profilePictureID:"",
-    //   seconds:123,
-    //   senderName:"adad",
-    //   teamJID:"adas",
-    //   text:"adasd",
-    //   isDeleted:false,
-    //   localURL:"asdad"      
-    // })
     this.init()
   }
   async init() {
