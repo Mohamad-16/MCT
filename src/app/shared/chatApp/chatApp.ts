@@ -68,12 +68,13 @@ export class ChatApp implements OnInit, OnDestroy, AfterViewChecked {
         this.messageText = "";
 
         this.subscription = this.chatRefreshService.getRefresh().subscribe(async team => {
-            // console.log("Team ID " + JSON.stringify(team));
+            console.log("Team ID " + JSON.stringify(team));
             this.chatMessages = []
             this.setChatObject(team);
             this.showChat = true;
             // Getting already stored messages of the current selected team
-            this.chatMessages = await this.chatService.getStoredMessages(team);
+            this.chatMessages = await this.chatService.getMessages(team);
+            console.log(this.chatMessages)
             this.shouldScrollToBottom = true
             if (this.messageSubscription) {
                 this.messageSubscription.unsubscribe();
@@ -83,14 +84,14 @@ export class ChatApp implements OnInit, OnDestroy, AfterViewChecked {
             }
 
             // Subscription for receiving future incoming messages
-            this.messageSubscription = this.chatService.getMessage().subscribe(message => {
+            this.messageSubscription = this.chatService.getNewMessageObserver().subscribe(message => {
                 this.chatMessages.push(message);
                 this.shouldScrollToBottom = true;
             })
 
             //Subscription for refreshing chat on receiving new presence
-            this.chatRefreshSubscription = this.chatService.getChatRefreshStatus().subscribe(async refresh => {
-                this.chatMessages = await this.chatService.getStoredMessages(team);
+            this.chatRefreshSubscription = this.chatService.getRefreshChatObserver().subscribe(async refresh => {
+                this.chatMessages = await this.chatService.getMessages(team);
                 this.shouldScrollToBottom = true;
             })
         })
@@ -134,8 +135,10 @@ export class ChatApp implements OnInit, OnDestroy, AfterViewChecked {
         this.messageText = "";
     }
 
-    getTimeStampString(date: moment.Moment): string {
+    getTimeStampString(date:Date|moment.Moment): string {
+
         if (date) {
+            date = moment(date)
             if (date.isSame(moment(), 'day')) {
                 return 'Today ' + date.format('hh:mm A').toString();
             }

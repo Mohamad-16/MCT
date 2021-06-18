@@ -8,67 +8,77 @@ import { ErrorshowService } from '../services/error_show.service';
 import { Http } from '@angular/http';
 import * as _ from "underscore"
 import { extractTextValueFromKeyXML } from 'app/shared/utilities/utils';
+import { ChatDatabase } from './chat.indexDB';
 
 @Injectable()
 export class ChatService {
-  private subject = new Subject<any>();
-  private refreshChat = new Subject<any>();
+  private newMessageObservable = new Subject<any>();
+  private refreshChatObservable = new Subject<any>();
   private connection: Strophe.Connection = null;
   private currentUserID: string;
   private currentlyViewingTeam: any = null;
   private teams: Array<any> = [];
   private allMessages: Array<Message> = [];
   private disconnectedNormally: boolean = false;
-
+  private chatDatabase = new ChatDatabase()
   constructor(
     public settingService: SettingService,
     public errorShowService: ErrorshowService,
     public http: Http) {
-
     this.currentUserID = JSON.parse(localStorage.getItem('profile')).id;
-
-    // Getting already stored message from local storage
-    if (localStorage.getItem("MCTGroupMessages") !== null) {
-      this.allMessages = JSON.parse(localStorage.getItem("MCTGroupMessages"));
+    // this.chatDatabase.addMessage({
+    //   id:"sadfasf",
+    //   date: new Date(),
+    //   hasImage:false,
+    //   hasVideo:false,
+    //   imageOrVideoFileKey:"",
+    //   isSender:false,
+    //   profilePictureID:"",
+    //   seconds:123,
+    //   senderName:"adad",
+    //   teamJID:"adas",
+    //   text:"adasd",
+    //   isDeleted:false,
+    //   localURL:"asdad"      
+    // })
+    this.init()
+  }
+  async init() {
+    let deletedMessageIds = await this.getDeletedMessageIds()
+    try {
+      let response = this.chatDatabase.deleteMessage(deletedMessageIds)
+    } catch (error) {
+      console.error(error)
     }
   }
-
   // Transfers the incoming message to the subscriber
-  transferReceivedMessage(message: Message): void {
-    this.subject.next(message);
+  newMessageReceived(message: Message): void {
+    this.newMessageObservable.next(message);
+  }
+  refreshChat() {
+    this.refreshChatObservable.next();
   }
 
   // Gets the stored messages of a particular team
-  getStoredMessages(team: any): Promise<Message[]> {
-    // console.log("Get Chat Messages")
+  async getMessages(team): Promise<Message[]> {
     this.currentlyViewingTeam = team;
-    return new Promise(async (resolve, reject) => {
-      let deletedMessage = await this.getDeletedMessageIds(team._id)
-      resolve(this.allMessages
-        .filter(message => message.teamJID == CommonService.getTeamJid(team._id))
-        .map((message) => {
-          message.date = moment(message.date);
-          return message;
-        })
-        .sort((message1, message2) => {
-          return (message1.date.valueOf() - message2.date.valueOf())
-        })
-        .map((message) => {
-          if (deletedMessage.includes(message.id)) {
-            message = this.makeMessageAsDeleted(message)
-          }
-          return message;
-        }))
-    });
+    return (await this.chatDatabase.getMessages("teamJID", CommonService.getTeamJid(team._id))).map((message) => {
+      message.date = moment(message.date);
+      return message;
+    })
+      .sort((message1, message2) => {
+        return (message1.date.valueOf() - message2.date.valueOf())
+      })
   }
+
 
   // Return the incoming message to the subscriber
-  getMessage(): Observable<Message> {
-    return this.subject.asObservable();
+  getNewMessageObserver(): Observable<Message> {
+    return this.newMessageObservable.asObservable();
   }
 
-  getChatRefreshStatus(): Observable<any> {
-    return this.refreshChat.asObservable();
+  getRefreshChatObserver(): Observable<any> {
+    return this.refreshChatObservable.asObservable();
   }
 
   // Establishes connection to the chat server and join the respective chat rooms of the teams
@@ -145,11 +155,11 @@ export class ChatService {
     this.joinRooms();
   }
 
-  joinRooms() {
+  async joinRooms() {
 
     // For Each get the number of seconds since last message received and send presence for joining the team chat rooms
     for (let team of this.teams) {
-      var secondsSinceLastMessage = this.getSecondsSinceLastMessage(team);
+      var secondsSinceLastMessage = await this.getSecondsSinceLastMessage(team);
       /*
       <---------- Presence for joining room with history ---------->
              <presence to = 'roomID@service/nickname' >
@@ -179,10 +189,11 @@ export class ChatService {
   }
 
   // For getting the seconds since last message received in the particular team's chat room
-  getSecondsSinceLastMessage(team): number {
-    var messages = this.allMessages
-      .filter(message => message.teamJID == CommonService.getTeamJid(team._id))
-      .sort((message1, message2) => (moment(message2.date).unix() - moment(message1.date).unix()));
+  async getSecondsSinceLastMessage(team) {
+    var messages = (await this.chatDatabase
+      .getMessages("teamJID", CommonService.getTeamJid(team._id)))
+      .sort((message1, message2) =>
+        (moment(message2.date).unix() - moment(message1.date).unix()));
     if (messages.length != 0) {
       // console.log("Last message in " + team.name + " " + messages[0].message);
       // console.log(messages);
@@ -204,14 +215,19 @@ export class ChatService {
     // console.log("Presence Received ", presence)
     var from = presence.attributes.from.value;
     var room = Strophe.getBareJidFromJid(from);
-
-    if (presence.getElementsByTagName('extension').length != 0) {
+    let extensions = presence.getElementsByTagName('extension')
+    if (extensions.length != 0) {
       // console.log("Extension Presence Received")
-      let presenceType = presence.getElementsByTagName('extension').item(0).attributes.type.value
+      let presenceType = extensions.item(0).getAttribute("type")
 
       if (presenceType === 'message_deleted') {
         // console.log("Delete Presence Received")
-        this.refreshChat.next();
+        let id = extensions.item(0).getAttribute("messageId")
+        let teamJID = extensions.item(0).getAttribute("teamID")
+        this.chatDatabase.deleteMessage(id)
+        if (this.currentlyViewingTeam !== null && teamJID === this.currentlyViewingTeam._id) {
+          this.refreshChat()
+        }
       }
       return
     }
@@ -314,26 +330,16 @@ export class ChatService {
       hasVideo,
       teamJID,
       text,
-      date,
+      date: date.toDate(),
       seconds: date.unix(),
       senderName: extractTextValueFromKeyXML(_message, 'senderName'),
       profilePictureID: extractTextValueFromKeyXML(_message, 'senderProfilePictureID'),
       isSender: senderJid == CommonService.getUserJid(this.currentUserID)
     }
     this.storeMessage(message);
-    if (senderJid != CommonService.getUserJid(this.currentUserID) || hasDelay || message.hasImage || message.hasVideo) {
-      if (this.currentlyViewingTeam !== null && teamJID === CommonService.getTeamJid(this.currentlyViewingTeam._id)) {
-        if (!_.isEmpty(messageID)) {
-          let isThisMessageDeleted = (await this.getDeletedMessageIds(this.currentlyViewingTeam._id, messageID)).length > 0
-          if (isThisMessageDeleted) {
-            message = this.makeMessageAsDeleted(message);
-          }
-        }
-        this.transferReceivedMessage(message);
-      }
-    }
-    else if (senderJid == CommonService.getUserJid(this.currentUserID) && this.currentlyViewingTeam !== null && teamJID === CommonService.getTeamJid(this.currentlyViewingTeam._id)) {
-      this.refreshChat.next();
+
+    if (this.currentlyViewingTeam !== null && teamJID === CommonService.getTeamJid(this.currentlyViewingTeam._id)) {
+      this.newMessageReceived(message);
     }
   }
 
@@ -385,7 +391,8 @@ export class ChatService {
   }
   storeMessage(message: Message) {
     this.allMessages.push(message);
-    localStorage.setItem("MCTGroupMessages", JSON.stringify(this.allMessages));
+    this.chatDatabase.addMessage(message)
+    // localStorage.setItem("MCTGroupMessages", JSON.stringify(this.allMessages));
   }
 
   deleteMessage(message: Message): Promise<Message> {
@@ -401,7 +408,7 @@ export class ChatService {
                   // The JID of the chat room to join and nick name
                   to: CommonService.getTeamJid(this.currentlyViewingTeam._id) + "/Admin",
 
-                }).c('extension', { type: 'message_deleted', messageId: message.id }));
+                }).c('extension', { type: 'message_deleted', messageId: message.id, teamID: this.currentlyViewingTeam._id }));
 
               resolve(message);
               //resolve(this.makeMessageAsDeleted(message));
@@ -433,7 +440,6 @@ export class ChatService {
     message.localURL = ""
     message.isDeleted = true
     return message
-
   }
 
   deleteChatMessage(teamID: string, messageId: string) {
@@ -445,21 +451,8 @@ export class ChatService {
     return this.http.post(respData.url, requestObject, { headers: respData.headers }).map(res => res.json());
   }
 
-  getDeletedMessageIds(teamID: string, messageId?: string): Promise<string[]> {
-    var respData: any
-    if (_.isEmpty(messageId)) {
-      respData = CommonService.authReq(`api/v1/chat/${teamID}`);
-    }
-    else {
-      respData = CommonService.authReq(`api/v1/chat/${teamID}/${messageId}`);
-    }
-
-    this.http.get(respData.url, { headers: respData.headers }).map(res => res.json()).subscribe(
-      data => {
-
-      }
-    )
-
+  getDeletedMessageIds(teamID: string | null = null, messageId: string | null = null): Promise<string[]> {
+    var respData = CommonService.authReq(`api/v1/chat${teamID ? "/" + teamID : ''}${messageId ? "/" + messageId : ''}`);
     return new Promise((resolve, reject) => {
       try {
         this.http.get(respData.url, { headers: respData.headers }).map(res => res.json()).subscribe(
@@ -488,7 +481,7 @@ export class Message {
   text: string;
   imageOrVideoFileKey: string;
   localURL?: string;
-  date: moment.Moment;
+  date: moment.Moment | Date;
   seconds: number;
   isSender: boolean;
   senderName: string;
