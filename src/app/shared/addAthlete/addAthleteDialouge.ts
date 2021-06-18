@@ -17,7 +17,6 @@ import { getName } from '../utilities/utils';
 })
 
 export class AddAthleteModel {
-    getName = getName
     dialogRef: MdDialogRef<AddAthleteModelDialoueComponet>;
     lastCloseResult: string;
     @Output() emitfun = new EventEmitter()
@@ -102,7 +101,7 @@ export class AddAthleteModel {
 })
 
 export class AddAthleteModelDialoueComponet {
-
+    getName = getName
     data: any = [];
     filterQuery: any;
     showLoader = false;

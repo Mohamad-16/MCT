@@ -16,7 +16,6 @@ import { getName } from '../utilities/utils';
 })
 
 export class AddCoachModel {
-    getName = getName
     dialogRef: MdDialogRef<AddCoachModelDialoueComponet>;
     lastCloseResult: string;
     config: MdDialogConfig = {
@@ -86,6 +85,7 @@ export class AddCoachModel {
 
 export class AddCoachModelDialoueComponet {
     showLoader = false;
+    getName = getName
     data: any;
     filterQuery: any;
     @Output() emitParent = new EventEmitter()
