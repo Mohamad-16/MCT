@@ -451,8 +451,8 @@ export class ChatService {
     return this.http.post(respData.url, requestObject, { headers: respData.headers }).map(res => res.json());
   }
 
-  getDeletedMessageIds(teamID: string | null = null, messageId: string | null = null): Promise<string[]> {
-    var respData = CommonService.authReq(`api/v1/chat${teamID ? "/" + teamID : ''}${messageId ? "/" + messageId : ''}`);
+  getDeletedMessageIds(): Promise<string[]> {
+    var respData = CommonService.authReq('api/v1/chat');
     return new Promise((resolve, reject) => {
       try {
         this.http.get(respData.url, { headers: respData.headers }).map(res => res.json()).subscribe(
