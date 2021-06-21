@@ -23,7 +23,7 @@ import { Observable } from 'rxjs/Observable';
 import { } from "googlemaps";
 import { Subscription } from 'rxjs';
 import { EventCancelModel } from 'app/shared/eventCancel/eventCancel';
-import { EventEmitter, Output } from '@angular/core';
+import { getImageUrl } from "../shared/utilities/utils";
 @Component({
     selector: 'app-dashboard',
     templateUrl: './event_new.html',
@@ -154,6 +154,7 @@ export class Event_newComponent {
         //disableDateRanges: [{ end: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, begin: { year: 1970, month: 1, day: 1 } }],
     };
     selectedSeasonId: any;
+    getImageUrl = getImageUrl
 
     constructor(
         public toastr: ToastsManager,
@@ -297,7 +298,7 @@ export class Event_newComponent {
                     }
                     // this.eventData =  JSON.parse(data);
                     if (income_data.coverImageId != "") {
-                        this.coverImg = this.rootUrl + 'file/' + income_data.coverImageId + '?authorization=' + localStorage.getItem('authorization');
+                        this.coverImg = this.getImageUrl(income_data.coverImageId)
                     }
                     income_data.daysOfWeek.forEach(element => {
                         this.daysWeek.push(element);
@@ -363,7 +364,7 @@ export class Event_newComponent {
                         this.eventData['subType'] = '';
                     }
                     if (income_data.coverImageId) {
-                        this.getImageUrl(income_data.coverImageId)
+                        this.getCoverImage(income_data.coverImageId)
                     }
                     this.eventData['dateInfo'] = {
                         dates: []
@@ -1757,13 +1758,9 @@ export class Event_newComponent {
         localStorage.setItem('currentEventData', JSON.stringify(this.APIEventData))
         this.router.navigate(['/attendanceView/' + this.param], { queryParams: { date: this.eventDate } })
     }
-    getImageUrl(id) {
-        this.coverImg = this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER';
+    getCoverImage(picId){
+        this.coverImage = this.getImageUrl(picId)
     }
-    formImageUrl(id) {
-        return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
-    }
-
     configureGeocode() {
         Observable.fromEvent(this.addressText.nativeElement, 'keyup')
             // get value

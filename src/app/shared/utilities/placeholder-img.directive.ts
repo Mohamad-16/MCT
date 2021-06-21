@@ -14,7 +14,7 @@ export class PlaceholderImg {
     const element: HTMLImageElement = this.elementRef.nativeElement
 
     if(this.placeholderImg.trim().toLowerCase() == 'no-pic'){
-      element.src = '../../../assets/cheerTribeImages/nopreview1.jpeg'
+      element.src = '../../../assets/cheerTribeImages/no-pic.jpg'
       return
     }
     if(this.placeholderImg.trim().toLowerCase() == 'admin'){
