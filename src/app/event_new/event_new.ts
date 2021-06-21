@@ -364,7 +364,7 @@ export class Event_newComponent {
                         this.eventData['subType'] = '';
                     }
                     if (income_data.coverImageId) {
-                        this.getCoverImage(income_data.coverImageId)
+                        this.coverImage = this.getImageUrl(income_data.coverImageId)
                     }
                     this.eventData['dateInfo'] = {
                         dates: []
@@ -1758,9 +1758,7 @@ export class Event_newComponent {
         localStorage.setItem('currentEventData', JSON.stringify(this.APIEventData))
         this.router.navigate(['/attendanceView/' + this.param], { queryParams: { date: this.eventDate } })
     }
-    getCoverImage(picId){
-        this.coverImage = this.getImageUrl(picId)
-    }
+    
     configureGeocode() {
         Observable.fromEvent(this.addressText.nativeElement, 'keyup')
             // get value
