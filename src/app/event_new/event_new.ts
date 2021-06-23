@@ -251,11 +251,9 @@ export class Event_newComponent implements OnInit{
         income_data.locations.forEach(element => {
             this.locationIds.push(element._id);
         })
-        console.log(this.locationIds);
         income_data.floors.forEach(element => {
             this.floorIds.push(element._id);
         })
-        console.log(this.floorIds);
         this.eventData = {
             coverImageId: income_data.coverImageId,
             title: income_data.tittle,
@@ -327,7 +325,6 @@ export class Event_newComponent implements OnInit{
 
         this.eventData.venue = income_data.venue
         
-        console.log(this.list_location);
         
     }
     // For getting current location
