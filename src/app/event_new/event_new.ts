@@ -1391,7 +1391,7 @@ export class Event_newComponent implements OnInit{
                 delete reqObj.basicInfo.subType;
             }
 
-            if (this.param) {
+            if (this.param || this.isduplicateEvent) {
                 reqObj['coverImageId'] = this.eventData.coverImageId ? this.eventData.coverImageId : ""
                 reqObj['documentAttachedIds'] = this.eventData.documentAttachedIds ? this.eventData.documentAttachedIds : []
             }
