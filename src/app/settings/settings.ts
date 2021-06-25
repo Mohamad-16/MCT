@@ -1045,6 +1045,9 @@ export class SettingComponent {
                     this.clubInfo.web = data.result.webSite;
                     this.clubInfo.address = data.result.clubAddress;
                     this.clubInfo.imageId = data.result.imageId
+                    this.clubInfo.hideAASCFWaiver = data.result.hideAASCFWaiver
+                    this.clubInfo.hideAASCFRegistration = data.result.hideAASCFRegistration
+                    this.clubInfo.hideAttendancePolicy = data.result.hideAttendancePolicy
                     this.editor_privacyPolicy = data.result.privacyPolicy;
                     this.editor_absenceP = data.result.absencePolicy;
                     this.editor_aboutUs = data.result.aboutUs;
@@ -2904,7 +2907,22 @@ export class SettingComponent {
 
     }
 
-
+    /**
+     * @param {object} event angular event emitter
+     * @param {string} property exact clubInfo property
+     * @description show/hide club info properties in mobile sign up
+     */
+    async updateClubInfoPatch(event, property:string){
+        let obj = {}
+        obj[property] = !event.checked
+        this.SettingService.updateClubInfoPatch(obj).subscribe(
+            data => {
+                this.clubInfo[property] = data.result[property]
+            },
+            err => {
+            }
+        )
+    }
 
 }
 

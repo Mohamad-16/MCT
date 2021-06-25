@@ -167,6 +167,10 @@ export class SettingService {
         var respData = CommonService.authReq('web/api/v1/settings/club_info');
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
     }
+    updateClubInfoPatch(data){
+        let respData = CommonService.authReq('web/api/v1/settings/club_info')
+        return this.http.patch(respData.url, data, {headers: respData.headers}).map(res => res.json())
+    }
     getLinks(data) {
         var respData = CommonService.noAuthReq('account/login');
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())

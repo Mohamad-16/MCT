@@ -1166,6 +1166,16 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12 brdr-top-ccc-1 mtb15">
+                                <p class="mtb15"><span mdTooltip="This Info appears in the App Main Menu"
+                                        [mdTooltipPosition]="'right'">About Us</span></p>
+                                <quill-editor [(ngModel)]="editor_aboutUs" [options]="editorOptions"
+                                    (blur)="onEditorBlured($event)" (focus)="onEditorFocused($event)"
+                                    (ready)="onEditorCreated($event)" (change)="onContentChanged($event)">
+                                </quill-editor>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 brdr-top-ccc-1 mtb15">
                                 <p class="mtb15">
                                     <span mdTooltip="This Info appears in the App Main Menu"
                                         [mdTooltipPosition]="'right'">Code of
@@ -1182,8 +1192,15 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12 brdr-top-ccc-1 mtb15">
-                                <p class="mtb15"><span mdTooltip="This Info appears in the App Main Menu"
-                                        [mdTooltipPosition]="'right'">Attendance Policy</span></p>
+                                <p class="mtb15">
+                                    <span mdTooltip="This Info appears in the App Main Menu"
+                                        [mdTooltipPosition]="'above'">Attendance Policy
+                                    </span>
+                                    <span class="ml10">
+                                        <md-slide-toggle mdTooltip="{{clubInfo.hideAttendancePolicy ? 'Hidden': 'Visible'}} in sign up" mdTooltipPosition="above" (change)="updateClubInfoPatch($event, 'hideAttendancePolicy')" [checked]="!clubInfo.hideAttendancePolicy">
+                                        </md-slide-toggle>
+                                    </span>
+                                </p>
                                 <quill-editor [(ngModel)]="editor_absenceP" [options]="editorOptions"
                                     (blur)="onEditorBlured($event)" (focus)="onEditorFocused($event)"
                                     (ready)="onEditorCreated($event)" (change)="onContentChanged($event)">
@@ -1192,12 +1209,18 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12 brdr-top-ccc-1 mtb15">
-                                <p class="mtb15"><span mdTooltip="This Info appears in the App Main Menu"
-                                        [mdTooltipPosition]="'right'">About Us</span></p>
-                                <quill-editor [(ngModel)]="editor_aboutUs" [options]="editorOptions"
-                                    (blur)="onEditorBlured($event)" (focus)="onEditorFocused($event)"
-                                    (ready)="onEditorCreated($event)" (change)="onContentChanged($event)">
-                                </quill-editor>
+                                <div class="mtb15">
+                                    <span>
+                                        AASCF Waiver
+                                        <md-slide-toggle class="ml10" mdTooltip="{{clubInfo.hideAASCFWaiver ? 'Hidden' : 'Visible'}} in sign up" mdTooltipPosition="above" (change)="updateClubInfoPatch($event, 'hideAASCFWaiver')" [checked]="!clubInfo.hideAASCFWaiver">
+                                        </md-slide-toggle>
+                                    </span>
+                                    <span class="ml30">
+                                        AASCF Registration
+                                        <md-slide-toggle class="ml10" mdTooltip="{{clubInfo.hideAASCFRegistration ? 'Hidden' : 'Visible'}} in sign up" mdTooltipPosition="above" (change)="updateClubInfoPatch($event, 'hideAASCFRegistration')" [checked]="!clubInfo.hideAASCFRegistration">
+                                        </md-slide-toggle>
+                                    </span>
+                                </div>
                             </div>
                         </div>
                     </div>
