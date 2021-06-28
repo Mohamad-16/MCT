@@ -23,6 +23,7 @@ import { Observable } from 'rxjs/Observable';
 import { } from "googlemaps";
 import { Subscription } from 'rxjs';
 import { EventCancelModel } from 'app/shared/eventCancel/eventCancel';
+import { getImageUrl } from "../shared/utilities/utils";
 @Component({
     selector: 'app-dashboard',
     templateUrl: './event_new.html',
@@ -153,6 +154,7 @@ export class Event_newComponent implements OnInit{
         //disableDateRanges: [{ end: { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() + 1 }, begin: { year: 1970, month: 1, day: 1 } }],
     };
     selectedSeasonId: any;
+    getImageUrl = getImageUrl
     isduplicateEvent: boolean = !_.isEmpty(localStorage.getItem('eventToDuplicate'))
 
     constructor(
@@ -1753,13 +1755,7 @@ export class Event_newComponent implements OnInit{
         localStorage.setItem('currentEventData', JSON.stringify(this.APIEventData))
         this.router.navigate(['/attendanceView/' + this.param], { queryParams: { date: this.eventDate } })
     }
-    getImageUrl(id) {
-        this.coverImg = this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER';
-    }
-    formImageUrl(id) {
-        return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
-    }
-
+    
     configureGeocode() {
         Observable.fromEvent(this.addressText.nativeElement, 'keyup')
             // get value

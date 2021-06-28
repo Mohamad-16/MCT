@@ -473,10 +473,7 @@
                                                 <div
                                                     class="dis-table-cell vAlign-top width50px brdr-btm-black-1 ptb10 text-center">
                                                     <!--<img class="userImg-32-32" src="../../assets/cheerTribeImages/progImg5.png"> -->
-                                                    <img class="userImg-40-40" [src]="formImageUrl(list.profilePicId)"
-                                                        *ngIf="list.profilePicId">
-                                                    <img class="userImg-40-40" src="../../assets/cheerTribeImages/no-pic.jpg" 
-                                                        *ngIf="!list.profilePicId">
+                                                    <img class="userImg-40-40" [src]="getImageUrl(list.profilePicId)" placeholderImg="no-pic">
                                                 </div>
                                                 <div
                                                     class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">
@@ -516,11 +513,7 @@
                                                 <div
                                                     class="dis-table-cell vAlign-top width50px brdr-btm-black-1 ptb10 text-center">
                                                     <!--<img class="userImg-32-32" src="../../assets/cheerTribeImages/progImg5.png">-->
-                                                    <img class="userImg-40-40" [src]="formImageUrl(list.profilePicId)"
-                                                        *ngIf="list.profilePicId">
-                                                    <img class="userImg-40-40"
-                                                        src="../../assets/cheerTribeImages/cheerTribeLogo2.png"
-                                                        *ngIf="!list.profilePicId">
+                                                    <img class="userImg-40-40" [src]="getImageUrl(list.profilePicId)" placeholderImg="no-pic">
                                                 </div>
                                                 <div
                                                     class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">
