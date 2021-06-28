@@ -1,4 +1,4 @@
-import { Component, ViewChild, ElementRef } from '@angular/core';
+import { Component, ViewChild, ElementRef, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MdSnackBar } from '@angular/material';
 import { Location } from '@angular/common';
@@ -29,7 +29,7 @@ import { getImageUrl } from "../shared/utilities/utils";
     templateUrl: './event_new.html',
     styleUrls: ['./event_new.scss']
 })
-export class Event_newComponent {
+export class Event_newComponent implements OnInit{
     @ViewChild('gmap') gmapElement: any;
     @ViewChild('addressText') addressText: ElementRef;
     @ViewChild('EventTitle') eventTitle: ElementRef;
@@ -155,6 +155,7 @@ export class Event_newComponent {
     };
     selectedSeasonId: any;
     getImageUrl = getImageUrl
+    isduplicateEvent: boolean = !_.isEmpty(localStorage.getItem('eventToDuplicate'))
 
     constructor(
         public toastr: ToastsManager,
@@ -169,8 +170,6 @@ export class Event_newComponent {
         // private newlocationModel: NewlocationModel
     ) {
         ////console.log(moment().format('LT') );
-
-        this.editLoader = true;
         this.eventData = {
             coverImageId: '',
             title: '',
@@ -187,7 +186,7 @@ export class Event_newComponent {
                 days: []
             },
             daysOfWeek: [],
-            location: [],
+            locations: [],
             description: '',
             toWear: '',
             documents: [],
@@ -204,76 +203,7 @@ export class Event_newComponent {
             isCasual: false,
             season: ''
         }
-
-        this.SettingService.getCalenderSetting().subscribe(
-            data => {
-                //console.log('calender list category', data.result);
-                this.subTypes = data.result;
-                //console.log("------------------subTypes", this.subTypes);
-                if (this.subTypes.length > 0) {
-                    this.eventData.type = this.subTypes[0].id
-                    this.onTypeValue(this.subTypes[0].id, 'type')
-                }
-
-                this.route.params.subscribe(params => {
-                    this.param = params.id
-                });
-                this.route.queryParams.subscribe(params => {
-                    this.eventDate = params.date ? params.date : moment().startOf('day')
-                });
-
-                if (this.param) {
-                    //console.log("parameter" + this.param);
-
-                    this.logAmplitudeEvent('ADMIN_EVENT_UPDATE');
-                    this.getEventDetails()
-
-                } else {
-                    this.editLoader = false;
-                    this.logAmplitudeEvent('ADMIN_NEW_EVENT');
-                    if (localStorage.getItem("TeamToAdd")) {
-                        this.teamTypeAvailable = true;
-                        let teamData = JSON.parse(localStorage.getItem('TeamToAdd'))
-                        this.eventData.teams = [teamData];
-                        //console.log("------------------subTypes", this.subTypes);
-
-                        let teamTypeID = this.subTypes.filter((type) => {
-                            return type.name === "Team"
-                        }).map((team) => team.id)[0]
-                        //console.log("teamTypeID----->", teamTypeID);
-
-                        this.eventData.type = teamTypeID
-                        this.onTypeValue(teamTypeID, 'type')
-                        //console.log("***this.eventData.teams***", this.eventData.teams);
-                    }
-
-                    //console.log('not param check');
-                }
-            },
-            err => {
-                this.editLoader = false;
-                let showerror = JSON.parse(err._body);
-                this.ErrorshowService.Showerror(showerror);
-            }
-        )
-        this.getSeasonsList();
-        this.SettingService.getLocationList().subscribe(
-            data => {
-                this.list_location = data.result;
-            },
-            error => {
-                let showerror = JSON.parse(error._body);
-                this.ErrorshowService.Showerror(showerror);
-            }
-
-        )
-        this.errorMap = new MapService();
-
-        $("html, body").animate({
-            scrollTop: 0
-        }, 600);
     }
-
 
     getEventDetails() {
         this.editLoader = true
@@ -293,99 +223,9 @@ export class Event_newComponent {
                 if (data && data.result.length > 0) {
                     let income_data = data.result[0]
                     this.APIEventData = data.result[0]
-                    //console.log('locations list ffffff', this.list_location);
-                    if (income_data.locations.length > 0) {
-                    }
-                    // this.eventData =  JSON.parse(data);
-                    if (income_data.coverImageId != "") {
-                        this.coverImg = this.getImageUrl(income_data.coverImageId)
-                    }
-                    income_data.daysOfWeek.forEach(element => {
-                        this.daysWeek.push(element);
-                    });
-                    if (this.daysWeek.length == 0) {
-                        this.daysWeek = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"]
-                    }
-                    income_data.locations.forEach(element => {
-                        this.locationIds.push(element._id);
-                    });
-                    income_data.floors.forEach(element => {
-                        this.floorIds.push(element._id);
-                    });
-
-
-                    this.eventData = {
-                        coverImageId: income_data.coverImageId,
-                        title: income_data.tittle,
-                        type: income_data.type[0]._id,
-                        // subType:  income_data.subType[0]._id,
-                        capacity: income_data.classCapacity,
-                        daysOfWeek: [],
-                        location: [],
-                        description: income_data.description,
-                        toWear: income_data.whatToWear,
-                        documents: [],
-                        teams: income_data.teams,
-                        staffs: income_data.staffs,
-                        staffsCopy: income_data.staffs,
-                        athletes: income_data.athletes,
-                        athletesCopy: income_data.athletes,
-                        publishFlag: income_data.publishFlag,
-                        eventId: income_data._id,
-                        documentAttachedIds: income_data.documentAttachedIds,
-                        venue: income_data.venue.addr,
-                        lat: income_data.venue.lat,
-                        lon: income_data.venue.lon,
-                        isStaffOnly: income_data.isStaffOnly ? income_data.isStaffOnly : false,
-                        isACasualOnly: income_data.isOnlyCasualClass,
-                        isCasual: income_data.isCasual ? (income_data.isOnlyCasualClass ? false : income_data.isCasual) : income_data.isCasual,
-
-                        activeDates: income_data.activeDates,
-                        cancelledActiveDates: income_data.cancelledActiveDates,
-                        season: income_data.season
-                    }
-                    this.futureActiveDates = income_data.activeDates.filter(activeDate => {
-                        return moment(activeDate).isSameOrAfter(moment())
-                    })
-                    this.onTypeValue(income_data.type[0]._id, 'type');
-                    this.isCancelled = income_data.cancellationDate ? true : false;
-
-                    if (income_data && income_data.timeFrom && income_data.timeTo) {
-                        // this.myDate = income_data.timeFrom;
-                        // this.myDateTo = income_data.timeTo;
-                        this.timeFrom = moment(income_data.timeFrom, "hh:mm A").format("HH:mm");
-                        this.timeTo = moment(income_data.timeTo, "hh:mm A").format("HH:mm");
-                    }
-
-                    // this.CalenderService.
-                    if (income_data.subType.length != 0) {
-                        this.eventData['subType'] = income_data.subType[0]._id;
-                    } else {
-                        this.eventData['subType'] = '';
-                    }
-                    if (income_data.coverImageId) {
-                        this.coverImage = this.getImageUrl(income_data.coverImageId)
-                    }
-                    this.eventData['dateInfo'] = {
-                        dates: []
-                    };
-                    income_data.dates.forEach((element, index) => {
-                        let obj = {
-                            from: new Date(element.from),
-                            to: new Date(element.to),
-                            fromModel: { jsdate: new Date(element.from) },
-                            toModel: { jsdate: new Date(element.to) },
-                            optional: index != 0
-                        }
-
-                        //console.log('event data vhec', obj);
-                        this.eventData.dateInfo.dates.push(obj);
-                    });
-
-                    this.eventData.venue = income_data.venue
+                    this.populateData(income_data)
                     this.addFloorsList()
-                    this.editLoader = false;
-                    this.getSeasonsList();
+                    this.editLoader = false
                 }
                 else {
                     this.editLoader = false;
@@ -399,6 +239,96 @@ export class Event_newComponent {
         );
     }
 
+    //populate event data
+    populateData(income_data){
+        if (income_data.coverImageId != "") {
+            this.coverImg = this.rootUrl + 'file/' + income_data.coverImageId + '?authorization=' + localStorage.getItem('authorization');
+        }
+        income_data.daysOfWeek.forEach(element => {
+            this.daysWeek.push(element);
+        });
+        if (this.daysWeek.length == 0) {
+            this.daysWeek = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"]
+        }
+        income_data.locations.forEach(element => {
+            this.locationIds.push(element._id);
+        })
+        income_data.floors.forEach(element => {
+            this.floorIds.push(element._id);
+        })
+        this.eventData = {
+            coverImageId: income_data.coverImageId,
+            title: income_data.tittle,
+            type: income_data.type[0]._id,
+            // subType:  income_data.subType[0]._id,
+            capacity: income_data.classCapacity,
+            daysOfWeek: [],
+            locations: [],
+            description: income_data.description,
+            toWear: income_data.whatToWear,
+            documents: [],
+            teams: income_data.teams,
+            staffs: income_data.staffs,
+            staffsCopy: income_data.staffs,
+            athletes: income_data.athletes,
+            athletesCopy: income_data.athletes,
+            publishFlag: income_data.publishFlag,
+            eventId: income_data._id,
+            documentAttachedIds: income_data.documentAttachedIds,
+            venue: income_data.venue.addr,
+            lat: income_data.venue.lat,
+            lon: income_data.venue.lon,
+            isStaffOnly: income_data.isStaffOnly ? income_data.isStaffOnly : false,
+            isACasualOnly: income_data.isOnlyCasualClass,
+            isCasual: income_data.isCasual ? (income_data.isOnlyCasualClass ? false : income_data.isCasual) : income_data.isCasual,
+
+            activeDates: income_data.activeDates,
+            cancelledActiveDates: income_data.cancelledActiveDates,
+            season: income_data.season
+        }
+        this.futureActiveDates = income_data.activeDates.filter(activeDate => {
+            return moment(activeDate).isSameOrAfter(moment())
+        })
+        let typeId = !_.isEmpty(income_data.type[0]._id) ? income_data.type[0]._id : income_data.type
+        this.onTypeValue(typeId, 'type');
+        this.isCancelled = income_data.cancellationDate ? true : false;
+
+        if (income_data && income_data.timeFrom && income_data.timeTo) {
+            // this.myDate = income_data.timeFrom;
+            // this.myDateTo = income_data.timeTo;
+            this.timeFrom = moment(income_data.timeFrom, "hh:mm A").format("HH:mm");
+            this.timeTo = moment(income_data.timeTo, "hh:mm A").format("HH:mm");
+        }
+
+        // this.CalenderService.
+        if (income_data.subType.length != 0) {
+            this.eventData['subType'] = income_data.subType[0]._id;
+        } else {
+            this.eventData['subType'] = '';
+        }
+        if (income_data.coverImageId) {
+            this.getImageUrl(income_data.coverImageId)
+        }
+        this.eventData['dateInfo'] = {
+            dates: []
+        };
+        income_data.dates.forEach((element, index) => {
+            let obj = {
+                from: new Date(element.from),
+                to: new Date(element.to),
+                fromModel: { jsdate: new Date(element.from) },
+                toModel: { jsdate: new Date(element.to) },
+                optional: index != 0
+            }
+
+            //console.log('event data vhec', obj);
+            this.eventData.dateInfo.dates.push(obj);
+        });
+
+        this.eventData.venue = income_data.venue
+        
+        
+    }
     // For getting current location
     getCurrentPosition(): Observable<Position> {
         return Observable.create((observer) => {
@@ -471,6 +401,75 @@ export class Event_newComponent {
     }
 
     ngOnInit() {
+        this.editLoader = true
+        this.getSeasonsList();
+        this.SettingService.getLocationList().subscribe(
+            data => {
+                this.list_location = data.result;
+            },
+            error => {
+                let showerror = JSON.parse(error._body);
+                this.ErrorshowService.Showerror(showerror);
+            }
+
+        )
+        this.SettingService.getCalenderSetting().subscribe(
+            data => {
+                //console.log('calender list category', data.result);
+                this.subTypes = data.result;
+                //console.log("------------------subTypes", this.subTypes);
+                if (this.subTypes.length > 0) {
+                    this.eventData.type = this.subTypes[0].id
+                    this.onTypeValue(this.subTypes[0].id, 'type')
+                }
+
+                this.route.params.subscribe(params => {
+                    this.param = params.id
+                });
+                this.route.queryParams.subscribe(params => {
+                    this.eventDate = params.date ? params.date : moment().startOf('day')
+                });
+
+                if (this.param) {
+                  this.logAmplitudeEvent('ADMIN_EVENT_UPDATE')
+                  this.getEventDetails()
+                } else if (localStorage.getItem('TeamToAdd')) {
+                  this.editLoader = false
+                  this.logAmplitudeEvent('ADMIN_NEW_EVENT')
+                  this.teamTypeAvailable = true
+                  let teamData = JSON.parse(localStorage.getItem('TeamToAdd'))
+                  this.eventData.teams = [teamData]
+                  //console.log("------------------subTypes", this.subTypes);
+
+                  let teamTypeID = this.subTypes
+                    .filter((type) => {
+                      return type.name === 'Team'
+                    })
+                    .map((team) => team.id)[0]
+                  //console.log("teamTypeID----->", teamTypeID);
+
+                  this.eventData.type = teamTypeID
+                  this.onTypeValue(teamTypeID, 'type')
+                } else if (this.isduplicateEvent) {
+                  this.logAmplitudeEvent('ADMIN_NEW_EVENT')
+                  this.editLoader = false
+                  let duplicateData = JSON.parse(localStorage.getItem('eventToDuplicate'))
+                  duplicateData.tittle += ' (DUPLICATE)'
+                  this.populateData(duplicateData)
+                  this.addFloorsList()
+                } else this.editLoader = false
+            },
+            err => {
+                this.editLoader = false;
+                let showerror = JSON.parse(err._body);
+                this.ErrorshowService.Showerror(showerror);
+            }
+        )
+        this.errorMap = new MapService();
+
+        $("html, body").animate({
+            scrollTop: 0
+        }, 600);
         this.selectedSeasonId = localStorage.getItem('selectedSeasonId')
         setTimeout(() => {
             $('.mat-list-item').removeClass('open');  // remoce active class
@@ -482,10 +481,7 @@ export class Event_newComponent {
             { day: 'Wed', value: 'WED', active: true }, { day: 'Thu', value: 'THU', active: true }, { day: 'Fri', value: 'FRI', active: true },
             { day: 'Sat', value: 'SAT', active: true }
         ];
-
         this.coverImg = '';
-
-
         this.myaccord_status = [false, false, false, false];
     }
     /*  modified Hareesh */
@@ -899,6 +895,7 @@ export class Event_newComponent {
         // //console.log("Go Back Function");
         // this.router.navigate(['/Calendar'])
         localStorage.removeItem("TeamToAdd");
+        localStorage.removeItem('eventToDuplicate')
         this.location.back();
     }
     eventBack(res) {
@@ -1396,7 +1393,7 @@ export class Event_newComponent {
                 delete reqObj.basicInfo.subType;
             }
 
-            if (this.param) {
+            if (this.param || this.isduplicateEvent) {
                 reqObj['coverImageId'] = this.eventData.coverImageId ? this.eventData.coverImageId : ""
                 reqObj['documentAttachedIds'] = this.eventData.documentAttachedIds ? this.eventData.documentAttachedIds : []
             }
@@ -1799,11 +1796,11 @@ export class Event_newComponent {
             //console.log('object', findObj);
             if (findObj['name'] == 'Class') {
                 this.selectedTypeIsClass = true
-                if (!this.param) {
+                this.eventData.teams = []
+                if (!this.param && !this.isduplicateEvent) {
                     this.locationIds = []
                     this.floorIds = []
                     this.selectedLocListArr = []
-                    this.eventData.teams = []
                 }
             }
             else {
@@ -2147,6 +2144,12 @@ export class Event_newComponent {
                         this.eventData.season = teamData.season;
                         this.onSelectSeason(teamData.season);
                     }
+                    else if(this.isduplicateEvent){
+                        let duplicateEvent = JSON.parse(localStorage.getItem('eventToDuplicate'))
+                        this.eventData.season = duplicateEvent.season
+                        this.onSelectSeason(duplicateEvent.season)
+
+                    }
                     else {
 
                         //   harinetha  this.eventData.season = this.seasonData[0]._id
@@ -2188,4 +2191,15 @@ export class Event_newComponent {
             return 0;
 
     }
+
+    /**
+     * 
+     */
+     duplicateEvent() {
+         if(!_.isEmpty(this.APIEventData)){
+             let duplicateEvent = JSON.parse(JSON.stringify(this.APIEventData))
+             duplicateEvent.publishFlag = false
+             localStorage.setItem('eventToDuplicate', JSON.stringify(duplicateEvent))
+         }
+     }
 }
