@@ -12,15 +12,17 @@ export class PlaceholderImg {
   @HostListener('error')
   setDefaultImg(){
     const element: HTMLImageElement = this.elementRef.nativeElement
+    this.placeholderImg = this.placeholderImg.trim().toLowerCase()
 
-    if(this.placeholderImg.trim().toLowerCase() == 'no-pic'){
-      element.src = '../../../assets/cheerTribeImages/no-pic.jpg'
-      return
+    switch (this.placeholderImg) {
+      case 'no-pic':
+        element.src = '../../../assets/cheerTribeImages/no-pic.jpg'
+        break
+      case 'admin':
+        element.src = '../../../assets/images/avatar.png'
+        break
+      default:
+        element.src = '../../../assets/cheerTribeImages/no-img.png'
     }
-    if(this.placeholderImg.trim().toLowerCase() == 'admin'){
-      element.src = '../../../assets/images/avatar.png'
-      return
-    }
-    element.src = '../../../assets/cheerTribeImages/no-img.png'
   }
 }
