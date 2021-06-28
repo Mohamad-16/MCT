@@ -1080,9 +1080,7 @@
                         <span class="pull-right">
                             <!--<button class="font-13 btn-myCheer-cancel btn-basic ptb5  plr25 " (click)="cancelfun()">Cancel</button>-->
 
-                            <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15"
-                                [ngClass]="updateClubInfoNotify() ? 'unblur':'blur'"
-                                [disabled]="!updateClubInfoNotify()" (click)="updateClubInfo()">Update</button>
+                            <button class="font-13 btn-primaryClr btn-basic ptb5  plr25 mlr15" (click)="updateClubInfo()">Update</button>
                         </span>
                     </div>
 
@@ -1208,7 +1206,7 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-md-12 brdr-top-ccc-1 mtb15">
+                            <div class="col-md-12 brdr-top-ccc-1">
                                 <div class="mtb15">
                                     <span>
                                         AASCF Waiver
@@ -1220,6 +1218,41 @@
                                         <md-slide-toggle class="ml10" mdTooltip="{{clubInfo.hideAASCFRegistration ? 'Hidden' : 'Visible'}} in sign up" mdTooltipPosition="above" (change)="updateClubInfoPatch($event, 'hideAASCFRegistration')" [checked]="!clubInfo.hideAASCFRegistration">
                                         </md-slide-toggle>
                                     </span>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="mtb15 controll-width-half">
+                                    <div class="form-group">
+                                        <label>Title</label>
+                                        <span>
+                                            <md-slide-toggle class="ml10" mdTooltip="{{clubInfo.hideAASCFWaiver ? 'Hidden' : 'Visible'}} in sign up" mdTooltipPosition="above" (change)="updateClubInfoPatch($event, 'hideClubInfoDocument')" [checked]="!clubInfo.hideClubInfoDocument">
+                                            </md-slide-toggle>
+                                        </span>
+                                        <input type="text" [(ngModel)]="clubInfo.documentName" class="form-control controll-width">
+                                        <div class="text-danger"
+                                        *ngIf="errorMap.get('docTitle')!=null">{{errorMap.get('docTitle')}}</div>
+                                    </div>
+                                    <div>
+                                        <div>
+                                            <fileUpload2 (emitfunc)="uploadDoc($event)" [filetypes2]="docTypes"
+                                            [fileSizes2]="fileSizes2" [indexValue]="0" [disableAll]="!!(clubInfo.documentId || newClubInfoDocument.docFile)">
+                                            <span class="plr15 ptb5 font-13 btn-primaryClr btn-basic cursorPt">
+                                                New Document
+                                            </span>
+                                            </fileUpload2>
+                                        </div>
+                                        <div *ngIf="clubInfo.documentId || newClubInfoDocument.docFile" class="ml24">
+                                            <div class="mt10">
+                                                <span class="pr5">
+                                                    <img src="../../assets/cheerTribeImages/file.png" height="20px">
+                                                </span>
+                                                <span>{{clubInfo.documentName ? clubInfo.documentName : newClubInfoDocument.fileName}}</span>
+                                                <span class="ml10">
+                                                    <i class="deleteIcon cursorPt miconcloseX pad5" (click)="removeDoc()"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
