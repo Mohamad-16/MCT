@@ -953,6 +953,9 @@ export class AthleteComponent implements OnDestroy {
                     prop: 'isChild'
                 }
             ];
+            if(this.selectedTabIndx == 2){
+                this.filterQuery.sort = ["+user.firstName"]
+            } 
         }
         else if (this.selectedTabIndx == 10) {
             this.columnList = [

@@ -520,6 +520,7 @@ export class StaffComponent implements OnDestroy {
     }
 
     sortCallback(sortInfo: { sorts: { dir: string, prop: string }[], column: {}, prevValue: string, newValue: string }) {
+        console.log(sortInfo)
         if (!_.isEmpty(sortInfo.sorts) && !_.isEmpty(sortInfo.sorts[0].prop)) {
 
             let sortProperty = sortInfo.sorts[0].prop
@@ -680,7 +681,72 @@ export class StaffComponent implements OnDestroy {
                 }
             ];
 
-        } else if (this.selectedTabIndx == 1 || this.selectedTabIndx == 2) {
+        } else if (this.selectedTabIndx == 1 ){
+            this.columnList = [];
+            this.columnList = [
+                {
+                    key: "checkbox",
+                    width: 30,
+                    dynamicClass: 'width60px'
+                },
+                {
+                    label: '#',
+                    key: 'setindex',
+                    width: 30,
+                    dynamicClass: 'width60px'
+                },
+                // {
+                //     label: 'ID',
+                //     key: '_id',
+                //     width: 40
+                // },
+                {
+                    label: 'Name',
+                    key: 'name',
+                    prop: 'firstName'
+                },
+                // {
+                //     label: 'Staff / Receptionist',
+                //     key:'type'
+                // },
+                {
+                    label: 'Contact',
+                    key: 'contact',
+                    prop: 'contact'
+                },
+                // {
+                //     label: 'Emergency Contact Name',
+                //     key:'emergencyContactName'
+                // },
+
+                {
+                    label: 'Emergency Contact',
+                    key: 'emgContact'
+                },
+                {
+                    label: 'Status',
+                    key: 'status',
+                    width: 30,
+                    dynamicClass: 'text-center'
+                },
+                {
+                    label: 'Type',
+                    key: 'type',
+                    dynamicClass: 'text-center',
+                    prop: 'isChild'
+                }
+                // {
+                //     label: 'Active/Inactive',
+                //     key:'activeInactive'
+                // },
+                // {
+                //     label : 'Form status',
+                //     key:'formStatus'
+                // }
+            ]
+
+        }
+        else if ( this.selectedTabIndx == 2) {
             this.columnList = [];
             this.columnList = [
                 {
