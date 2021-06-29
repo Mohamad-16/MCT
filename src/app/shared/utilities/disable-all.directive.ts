@@ -1,3 +1,7 @@
+/**
+ * use this directive for element which has less number of childs
+ */
+
 import { Directive, Input, OnInit, ElementRef, Renderer2, AfterViewInit } from "@angular/core";
 import { isEmpty } from 'underscore'
 

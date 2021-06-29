@@ -23,12 +23,15 @@
                 <div class="col-md-12 clr-fff font-fam-monst-m primaryBg brdr-rds-top-10 ptb10">
                     <span class="font-16">{{eventData.title}}</span>
                     <ul class="li-inline nomargin pull-right">
-                        <li class="plr15" *ngIf="!isCancelled">
-
+                        <li class="plr15" *ngIf="param && !isCancelled" >
                             <span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9"
-                                *ngIf="param && !checkPastDate()" (click)="openEventCancelModel()">Cancel
-                                Event</span>
-
+                                (click)="duplicateEvent()" routerLink="/newEvent">DUPLICATE
+                            </span>
+                        </li>
+                        <li class="plr15" *ngIf="!isCancelled">
+                            <span class="plr15 ptb5 brdr-rds-15 brdr-fff clr-000 cursorPt font-13 bg-fff-9"
+                                *ngIf="param && !checkPastDate()" (click)="openEventCancelModel()">Cancel Event
+                            </span>
                         </li>
                         <li class="plr15" *ngIf="!isCancelled">
                             <!--<button class="btn ptb5 brdr-rds-8 font-13 bg-fff-9">SAVE AS DRAFT</button>-->
@@ -381,10 +384,7 @@
                                     <i class="deleteIcon cursorPt miconcloseX pad5" (click)="removeDoc(i)"></i>
                                 </div>
                             </div>
-                            <div>
-
-                            </div>
-                            <div *ngIf="param">
+                            <div *ngIf="param || isduplicateEvent">
                                 <div class="row brdr-btm-ccc-1 ptb10"
                                     *ngFor="let list of eventData.documentAttachedIds; let i = index">
                                     <div class="col-md-10">
@@ -473,10 +473,7 @@
                                                 <div
                                                     class="dis-table-cell vAlign-top width50px brdr-btm-black-1 ptb10 text-center">
                                                     <!--<img class="userImg-32-32" src="../../assets/cheerTribeImages/progImg5.png"> -->
-                                                    <img class="userImg-40-40" [src]="formImageUrl(list.profilePicId)"
-                                                        *ngIf="list.profilePicId">
-                                                    <img class="userImg-40-40" src="../../assets/cheerTribeImages/no-pic.jpg" 
-                                                        *ngIf="!list.profilePicId">
+                                                    <img class="userImg-40-40" [src]="getImageUrl(list.profilePicId)" placeholderImg="no-pic">
                                                 </div>
                                                 <div
                                                     class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">
@@ -516,11 +513,7 @@
                                                 <div
                                                     class="dis-table-cell vAlign-top width50px brdr-btm-black-1 ptb10 text-center">
                                                     <!--<img class="userImg-32-32" src="../../assets/cheerTribeImages/progImg5.png">-->
-                                                    <img class="userImg-40-40" [src]="formImageUrl(list.profilePicId)"
-                                                        *ngIf="list.profilePicId">
-                                                    <img class="userImg-40-40"
-                                                        src="../../assets/cheerTribeImages/cheerTribeLogo2.png"
-                                                        *ngIf="!list.profilePicId">
+                                                    <img class="userImg-40-40" [src]="getImageUrl(list.profilePicId)" placeholderImg="no-pic">
                                                 </div>
                                                 <div
                                                     class="dis-table-cell font-13  vAlign-middle brdr-btm-black-1 ptb10">

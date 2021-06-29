@@ -10,6 +10,7 @@ import { AthleteService } from '../services/athleteService';
 import { from } from 'rxjs/observable/from';
 import { ErrorshowService } from '../services/error_show.service';
 import * as _ from 'underscore'
+import { getImageUrl } from "../shared/utilities/utils";
 
 @Component({
     selector: 'injuryReport',
@@ -21,8 +22,9 @@ export class InjuryReportComponent {
     dte_dob: any = new Date();
     param: any;
     data: any = false;
-    rootUrl: string = environment.apiHost;
     reqFilters: any;
+    getImageUrl = getImageUrl
+
     constructor(private router: Router, private route: ActivatedRoute, private _location: Location, private SettingService: SettingService, private AthleteService: AthleteService, private ErrorshowService: ErrorshowService) {
         this.reqFilters = {
             "sort": [
@@ -186,7 +188,4 @@ export class InjuryReportComponent {
 
     }
 
-    getImageUrl(id) {
-        return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
-    }
 }

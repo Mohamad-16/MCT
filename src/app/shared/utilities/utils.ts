@@ -1,4 +1,7 @@
+import { environment } from 'environments/environment';
 import * as _ from 'underscore';
+
+const rootUrl = environment.apiHost
 export function joinName(user) {
     if (_.isEmpty(user)) return ''
     return `${_.isEmpty(user.firstName) ? "" : user.firstName} ${_.isEmpty(user.lastName) ? "" : user.lastName}`
@@ -34,4 +37,8 @@ export function extractTextValueFromKeyXML(node, key) {
         if (elements.length > 0) return Strophe.getText(elements[0])
     }
     return ''
+}
+
+export function getImageUrl(picId: string):string {
+    return `${rootUrl}file/${picId}?authorization=${localStorage.getItem('authorization')}&docType=USER`
 }

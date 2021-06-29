@@ -171,8 +171,7 @@
                                             <span class="pos-absolute deleteIcon cursorPt miconcloseX"
                                                 style='z-index: 2' (click)="removeImage(image)"
                                                 *ngIf="!image.isDeleted"></span>
-                                            <img [src]="getImageUrl(image.id)" *ngIf="!image.isDeleted"
-                                                onError="this.src='../../assets/images/avatar.png'"
+                                            <img [src]="getImageUrl(image.id)" *ngIf="!image.isDeleted" placeholderImg
                                                 class="profilePicture" (click)='openImageViewer(i)'>
                                         </div>
                                         <div class="dis-inline-blk pos-rel mar10">
