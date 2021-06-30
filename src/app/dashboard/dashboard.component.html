@@ -1045,7 +1045,7 @@
                                                     src-fallback="../../assets/images/image-load.gif" onerror=""
                                                         width="100%" height="auto" (click)=viewImages(list,i)> -->
 
-                                                    <ngx-image-viewer [src]="getImageUrl(image)">
+                                                    <ngx-image-viewer [src]="getImageViewerUrls(image)">
                                                     </ngx-image-viewer>
                                                     <!--class="max-width522 max-height-232px obj-fit-cover"-->
 
@@ -1233,7 +1233,7 @@
                                                                         (click)="viewImagesForComment(clist,i)"> -->
                                                                         <div style="width:280px" class="imgView">
                                                                             <ngx-image-viewer
-                                                                                [src]="getImageUrl(photoObj)"
+                                                                                [src]="getImageViewerUrls(photoObj)"
                                                                                 [(index)]="imageIndex" #imageComponent>
                                                                             </ngx-image-viewer>
                                                                         </div>
