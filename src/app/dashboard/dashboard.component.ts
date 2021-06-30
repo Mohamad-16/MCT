@@ -1184,6 +1184,13 @@ export class DashboardComponent implements OnDestroy {
 
     }
 
+
+    getImageViewerUrls(id){
+        let images = []
+        images.push(this.getImageUrl(id))
+        return images
+    }
+
     // Sub Filter for Teams and Club feeds
     selectSubFilterForFeeds(value) {
         this.feedListDate = [];
