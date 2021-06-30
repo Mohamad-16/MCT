@@ -44,6 +44,7 @@
                 <div class="row mlr0" *ngIf="selectedTabIndx == 0" style="overflow: auto;height: calc(100vh - 188px);">
                     <!-- Quick Access starts -->
                     <div class="col-md-12">
+                        <!-- 0th row location,team,event counts -->
                         <div class="row ptb15 font-fam-monst-m">
                             <div class="col-md-2 pr0">
                                 <div class="qckAcss-bg-green pad-1rem brdr-rds-10">
@@ -104,6 +105,8 @@
                                 </div>
                             </div>
                         </div>
+
+                        <!-- 1st row charts -->
                         <div class="row">
                             <div class="col-md-6 pr0">
                                 <div class="row mlr0 brdr-rds-10 bg-fff">
@@ -366,6 +369,8 @@
                                 </div>
                             </div>
                         </div>
+
+                        <!-- 2nd row -->
                         <div class="row mtb15">
                             <div class="col-md-6 pr0">
                                 <div class="row mlr0 brdr-rds-10 bg-fff">
@@ -408,8 +413,7 @@
                                                 <div class="dis-table width100">
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center "
                                                         *ngIf="list.profilePicId">
-                                                        <img class="userImg" [src]="getImageUrl(list.profilePicId)"
-                                                            onError="this.src='../../assets/images/avatar.png'">
+                                                        <img class="userImg" [src]="getImageUrl(list.profilePicId)" placeholderImg="no-pic">
                                                     </div>
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg"
                                                         *ngIf="!list.profilePicId">
@@ -466,8 +470,7 @@
                                                 <div class="dis-table width100">
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center "
                                                         *ngIf="list.profilePicId">
-                                                        <img class="userImg" [src]="getImageUrl(list.profilePicId)"
-                                                            onError="this.src='../../assets/images/avatar.png'">
+                                                        <img class="userImg" [src]="getImageUrl(list.profilePicId)" placeholderImg="no-pic">
                                                     </div>
                                                     <div class="dis-table-cell width50px">
                                                         <div class="vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg"
@@ -500,6 +503,7 @@
                                 </div>
                             </div>
                         </div>
+
                         <!--3rd row -->
                         <div class="row mtb15">
 
@@ -529,7 +533,7 @@
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center "
                                                         *ngIf="list.coach[0].profilePicId">
                                                         <img class="userImg"
-                                                            [src]="getImageUrl(list.coach[0].profilePicId)">
+                                                            [src]="getImageUrl(list.coach[0].profilePicId)" placeholderImg="no-pic">
                                                     </div>
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg"
                                                         *ngIf="!list.coach[0].profilePicId">
@@ -589,8 +593,7 @@
                                                 <div class="dis-table width100">
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center "
                                                         *ngIf="list.profilePicId">
-                                                        <img class="userImg" [src]="getImageUrl(list.profilePicId)"
-                                                            onError="this.src='../../assets/images/avatar.png'">
+                                                        <img class="userImg" [src]="getImageUrl(list.profilePicId)" placeholderImg="no-pic">
                                                     </div>
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg"
                                                         *ngIf="!list.profilePicId">
@@ -688,7 +691,7 @@
                                                 <div class="dis-table width100">
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center "
                                                         *ngIf="list.profilePicId">
-                                                        <img class="userImg" [src]="getImageUrl(list.profilePicId)">
+                                                        <img class="userImg" [src]="getImageUrl(list.profilePicId)" placeholderImg="no-pic">
                                                     </div>
                                                     <div class="dis-table-cell width50px height50px"
                                                         *ngIf="!list.profilePicId">
@@ -736,6 +739,7 @@
 
 
                         </div>
+
                         <!-- 5th row -->
                         <div class="row mtb15">
                             <!-- <div>{{data_dashboard.futureSeasonSignUp |json}}</div> -->
@@ -774,8 +778,7 @@
                                                     <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center "
                                                         *ngIf="list.user[0].profilePicId">
                                                         <img class="userImg"
-                                                            [src]="getImageUrl(list.user[0].profilePicId)"
-                                                            onError="this.src='../../assets/images/avatar.png'">
+                                                            [src]="getImageUrl(list.user[0].profilePicId)" placeholderImg="no-pic">
                                                     </div>
                                                     <!-- <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg"
                                                         *ngIf="!list.user[0].profilePicId">
@@ -923,8 +926,7 @@
                                                 <div
                                                     class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center ">
                                                     <img class="userImg-47-47"
-                                                        [src]="getImageUrl(list.createdBy[0].profilePicId)"
-                                                        onError="this.src='../../assets/images/avatar.png'" />
+                                                        [src]="getImageUrl(list.createdBy[0].profilePicId)" placeholderImg="no-pic" />
                                                 </div>
                                                 <!-- <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg">
                                                             <span class="lineH-4 text-trans-upper clr-fff">{{list.createdBy[0].firstName | substringText : 0 : 1}} {{list.createdBy[0].lastName | substringText : 0 : 1}}</span>
@@ -1043,7 +1045,7 @@
                                                     src-fallback="../../assets/images/image-load.gif" onerror=""
                                                         width="100%" height="auto" (click)=viewImages(list,i)> -->
 
-                                                    <ngx-image-viewer [src]="getImageUrl(image)">
+                                                    <ngx-image-viewer [src]="getImageViewerUrls(image)">
                                                     </ngx-image-viewer>
                                                     <!--class="max-width522 max-height-232px obj-fit-cover"-->
 
@@ -1151,8 +1153,7 @@
                                                             <div
                                                                 class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center">
                                                                 <img class="userImg"
-                                                                    [src]="getImageUrl(clist?.createdBy[0]?.profilePicId)"
-                                                                    onError="this.src='../../assets/images/avatar.png'" />
+                                                                    [src]="getImageUrl(clist?.createdBy[0]?.profilePicId)" placeholderImg="no-pic" />
                                                             </div>
                                                             <!-- <div class="dis-table-cell vAlign-top width50px height50px brdr-rds-50 font-12 text-center no-userImg" *ngIf="!clist.mediakey">
                                                                         <span class="lineH-4 text-trans-upper clr-fff">{{list.createdBy[0].firstName}}  {{list.createdBy[0].lastName}}</span>
@@ -1232,7 +1233,7 @@
                                                                         (click)="viewImagesForComment(clist,i)"> -->
                                                                         <div style="width:280px" class="imgView">
                                                                             <ngx-image-viewer
-                                                                                [src]="getImageUrl(photoObj)"
+                                                                                [src]="getImageViewerUrls(photoObj)"
                                                                                 [(index)]="imageIndex" #imageComponent>
                                                                             </ngx-image-viewer>
                                                                         </div>
@@ -1526,3 +1527,5 @@
             <approveReject_absenceReq_c (emitfun)="getInitialData()"></approveReject_absenceReq_c>
             <casualClassBooking></casualClassBooking>
         </div>
+    </div>
+</div>

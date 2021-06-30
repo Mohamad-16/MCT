@@ -1,7 +1,5 @@
-import { NgModule, Component, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { MdTabsModule, MdIconModule, MdTooltipModule, MdDialogModule } from '@angular/material';
+import { Component, Input } from '@angular/core';
+
 import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
 import { MdSnackBar } from '@angular/material';
 import jsPDF from 'jspdf';
@@ -143,46 +141,11 @@ export class JazzDialogComponent {
 
     formatPdfData(): any {
         return new Promise((resolve, reject) => {
-            let pdfData = [];
-            this.selectedRecords.forEach((data, idx) => {
+            let pdfData = this.selectedRecords.map((data, idx) => {
                 //athlete data
-                let athlets = data.athlets.map(athlet => {
-                    return {
-                        "Member_Name": `${athlet.firstName} ${athlet.lastName}`,
-                        "Member_Type": "ATHLETE",
-                        "Email": athlet.email ? athlet.email : '',
-                        "Contact_No": athlet.contact,
-                        "Gender": athlet.gender,
-                        "DOB": athlet.dob ? moment(athlet.dob).format('DD MMM YYYY') : '',
-                        "AGE": moment().diff(moment(athlet.dob), 'years', false),
-                        "parents": athlet.parents,
-
-                        "AASCF_Waiver": (!_.isUndefined(athlet.filledAASCFParticipantWaiverForm) ? athlet.filledAASCFParticipantWaiverForm : false) ? "Yes" : "No",
-                        "AASCF_Membership": (!_.isUndefined(athlet.filledAthleteMembershipForm) ? athlet.filledAthleteMembershipForm : false) ? "Yes" : "No",
-                        "Payment": (!_.isUndefined(athlet.payment) ? athlet.payment : false) ? "Yes" : "No",
-                        "Invoiced": (!_.isUndefined(athlet.invoice) ? athlet.invoice : false) ? "Yes" : "No",
-
-                    }
-                });
-
+                let athlets = data.athlets.map(member("ATHLETE"));
                 //coach data
-                let coaches = data.coaches.map(coach => {
-                    return {
-                        "Member_Name": `${coach.firstName} ${coach.lastName}`,
-                        "Member_Type": "COACH",
-                        "Email": coach.email ? coach.email : '',
-                        "Contact_No": coach.contact,
-                        "Gender": coach.gender,
-                        "DOB": coach.dob ? moment(coach.dob).format('DD MMM YYYY') : '',
-                        "AGE": moment().diff(moment(coach.dob), 'years', false),
-                        "parents": coach.parents,
-                        "AASCF_Waiver": (!_.isUndefined(coach.filledAASCFParticipantWaiverForm) ? coach.filledAASCFParticipantWaiverForm : false) ? "Yes" : "No",
-                        "AASCF_Membership": (!_.isUndefined(coach.filledAthleteMembershipForm) ? coach.filledAthleteMembershipForm : false) ? "Yes" : "No",
-                        "Payment": (!_.isUndefined(coach.payment) ? coach.payment : false) ? "Yes" : "No",
-                        "Invoiced": (!_.isUndefined(coach.invoice) ? coach.invoice : false) ? "Yes" : "No",
-                    }
-                });
-
+                let coaches = data.coaches.map(member("COACH"));
                 //common team data
                 let commonData = {
                     "Team_Name": data.name,
@@ -191,9 +154,8 @@ export class JazzDialogComponent {
                 }
 
                 let members = athlets.concat(coaches);
-                pdfData[idx] = commonData;
+                let teamData = commonData;
                 members.forEach((member, memberIdx) => {
-
                     if (memberIdx == 0) {
                         member = Object.assign(
                             {
@@ -208,51 +170,37 @@ export class JazzDialogComponent {
                             }, member)
                     }
                     let parents = member.parents;
-
                     delete member['parents'];
-                    if (parents && parents.length > 0) {
-                        parents.forEach((parent, parentIdx) => {
-
-                            if (parentIdx == 0) {
-                                pdfData[idx]['members'].push(Object.assign({}, member, {
-                                    "Parent_Name": `${parent.firstName} ${parent.lastName}`,
+                    let emergencyContacts = member.emergencyContact;
+                    delete member['emergencyContact'];
+                    let maxlength = Math.max(parents.length, emergencyContacts.length)
+                    teamData['members'].push(member)
+                    for (let i = 1; i < maxlength; i++) {
+                        let row = {}
+                        if (!_.isEmpty(parents[i])) {
+                            let parent = parents[i]
+                            row = _.extend(row,
+                                {
+                                    "Parent_Name": `${parent.firstName||''} ${parent.lastName||''}`,
                                     "Parent_Email": parent.email ? parent.email : '',
                                     "Parent_Contact": parent.contact,
-                                }))
-                            } else {
-                                pdfData[idx]['members'].push(Object.assign({
-                                    "Member_Name": '',
-                                    "Member_Type": '',
-                                    "Email": '',
-                                    "Contact": '',
-                                    "DOB": '',
-                                    "parents": ''
-                                }, {
-                                    "Parent_Name": `${parent.firstName} ${parent.lastName}`,
-                                    "Parent_Email": parent.email ? parent.email : '',
-                                    "Parent_Contact": parent.contact,
-                                }))
-                            }
-
-                            if ((idx == this.selectedRecords.length - 1) && (memberIdx == members.length - 1) && (parentIdx == member.parents.length - 1)) {
-                                resolve(pdfData)
-                            }
-                        })
-                    } else {
-                        pdfData[idx]['members'].push(Object.assign({}, member, {
-                            "Parent_Name": '',
-                            "Parent_Email": '',
-                            "Parent_Contact": '',
-                        }))
-                        if ((idx == this.selectedRecords.length - 1) && (memberIdx == members.length - 1)) {
-                            resolve(pdfData);
+                                })
                         }
+                        if (!_.isEmpty(emergencyContacts[i])) {
+                            let emergencyContact = emergencyContacts[i]
+                            row = _.extend(row,
+                                {
+                                    "Emergency_Name": `${emergencyContact.name||''} ${emergencyContact.lastName||''}`,
+                                    "Emergency_Email": emergencyContact.email ? emergencyContact.email : '',
+                                    "Emergency_Contact": emergencyContact.phone,
+                                })
+                        }
+                        teamData['members'].push(row)
                     }
-                });
-                if ((idx == this.selectedRecords.length - 1) && (members.length == 0)) {
-                    resolve(pdfData);
-                }
+                })
+                return teamData
             });
+            resolve(pdfData);
         });
     }
 
@@ -260,7 +208,8 @@ export class JazzDialogComponent {
         // console.log(this.selectedOption, this.selectedTabIndx, this.selectedRecords);
         if (this.selectedTabIndx == 0 && this.menu == 'team' && this.selectedOption == 1) {
             let columns = [
-                { header: 'Member Name', dataKey: 'Member_Name' },
+                { header: 'First Name', dataKey: 'firstName' },
+                { header: 'Last Name', dataKey: 'lastName' },
                 { header: 'Member Type', dataKey: 'Member_Type' },
                 { header: 'Email', dataKey: 'Email' },
                 { header: 'DOB', dataKey: 'DOB' },
@@ -270,6 +219,9 @@ export class JazzDialogComponent {
                 { header: 'Parent Name', dataKey: 'Parent_Name' },
                 { header: 'Parent Email', dataKey: 'Parent_Email' },
                 { header: 'Parent Contact_No', dataKey: 'Parent_Contact' },
+                { header: 'Emergency Name', dataKey: 'Emergency_Name' },
+                { header: 'Emergency Email', dataKey: 'Emergency_Email' },
+                { header: 'Emergency Contact_No', dataKey: 'Emergency_Contact' },
                 { header: 'AASCF Waiver', dataKey: 'AASCF_Waiver' },
                 { header: 'AASCF Membership', dataKey: 'AASCF_Membership' },
                 { header: 'Invoiced', dataKey: 'Invoiced' },
@@ -426,7 +378,8 @@ export class JazzDialogComponent {
         }
         else if (this.selectedTabIndx == 0 && this.menu == 'allergy' && this.selectedOption == 1) {
             let columns = [
-                { header: 'Name', dataKey: 'name' },
+                { header: 'First Name', dataKey: 'firstName' },
+                { header: 'Last Name', dataKey: 'lastName' },
                 { header: 'Date Of Birth', dataKey: 'dob' },
                 { header: 'Teams', dataKey: 'teamData' },
                 { header: 'Location', dataKey: 'locationData' },
@@ -440,7 +393,8 @@ export class JazzDialogComponent {
             let pdfData = [];
             this.selectedRecords.forEach((data, idx) => {
                 pdfData.push({
-                    name: data.firstName + ' ' + data.lastName,
+                    firstName: data.firstName,
+                    lastName: data.lastName,
 
                     dob: moment(data.dob).format("DD MMM YYYY"),
 
@@ -450,7 +404,7 @@ export class JazzDialogComponent {
 
                     emgContactName: data.emgContactName,//emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].name : '',
 
-                    emgContact: data.emgContact + "\n" + data.emgMail,// && data.emergencyContact.length > 0 ? data.emergencyContact[0].phone + "\n" + data.emergencyContact[0].email : '',
+                    emgContact: [data.emgContact, data.emgMail].join("\n").trim(),// && data.emergencyContact.length > 0 ? data.emergencyContact[0].phone + "\n" + data.emergencyContact[0].email : '',
 
                     allergySummary: data.allergySummary,
                     allergyDesc: data.allergyDesc,
@@ -472,10 +426,13 @@ export class JazzDialogComponent {
             req.onload = () => {
 
                 let columns = [
-                    { header: 'Name', dataKey: 'name' },
+                    { header: 'First Name', dataKey: 'firstName' },
+                    { header: 'Last Name', dataKey: 'lastName' },
                     { header: 'Date Of Birth', dataKey: 'dob' },
                     { header: 'Age', dataKey: 'age' },
                     { header: 'Gender', dataKey: 'gender' },
+                    { header: 'Emergency Contact Name', dataKey: 'emergencyContactName' },
+                    { header: 'Emergency Contact ', dataKey: 'emergencyContact' },
                     { header: 'Description', dataKey: 'desc' },
                     { header: 'Treatment', dataKey: 'treatment' }//,
                     //{ header: 'Teams', dataKey: 'teamData' }
@@ -490,12 +447,16 @@ export class JazzDialogComponent {
                 this.selectedRecords.forEach((data, idx) => {
                     let athleteData = data.athlete[0]
                     let rowData = {
-                        name: athleteData.firstName + ' ' + athleteData.lastName,
+                        firstName: athleteData.firstName,
+                        lastName: athleteData.lastName,
                         dob: moment(athleteData.dob).format("DD MMM YYYY"),
                         age: moment().diff(moment(athleteData.dob), 'years', false),
                         gender: athleteData.gender,
                         desc: data.desc,
-                        treatment: data.treatment
+                        treatment: data.treatment,
+                        emergencyContactName: _.isArray(data.athleteDetails.emergencyContactNames) ? data.athleteDetails.emergencyContactNames.map(emergencyContactName => emergencyContactName).join(",\n") : '',
+                        emergencyContact: [data.athleteDetails.emergencyContactContacts[0] || '', data.athleteDetails.emergencyContactEmails[0] || ''].join(",\n"),
+
                         //teamData: _.isArray(athleteData.prefTeamIds) ? athleteData.prefTeamIds.map(team => team.name).join(",\n") : '',
                     }
                     let details = data.details
@@ -654,8 +615,8 @@ export class JazzDialogComponent {
             let excelData = [];
             this.selectedRecords.forEach((data, idx) => {
                 excelData.push({
-                    "Name": data.firstName + ' ' + data.lastName,
-
+                    "First Name": data.firstName,
+                    "Last Name": data.lastName,
                     "Date of Birth": moment(data.dob).format("DD MMM YYYY"),
 
                     "Teams": _.isArray(data.prefTeamIds) ? data.prefTeamIds.map(team => team.name).join(",\n") : '',
@@ -666,9 +627,9 @@ export class JazzDialogComponent {
 
                     //"Emergency Contact": data.emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].phone + "\n" + data.emergencyContact[0].email : '',
 
-                    "Emergency Contact Name": data.emgContactName,//emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].name : '',
+                    "Emergency Contact Name": data.emgContactName || '-',//emergencyContact && data.emergencyContact.length > 0 ? data.emergencyContact[0].name : '',
 
-                    "Emergency Contact": data.emgContact + "\n" + data.emgMail,
+                    "Emergency Contact": [data.emgContact || '', data.emgMail || ''].join("\n").trim(),
                     "Allergy Title": data.allergySummary ? data.allergySummary : "",
                     "Allergy Description": data.allergyDesc ? data.allergyDesc : "",
                     "Injury Title": data.injurySummary ? data.injurySummary : "",
@@ -695,9 +656,12 @@ export class JazzDialogComponent {
                 this.selectedRecords.forEach((data, idx) => {
                     let athleteData = data.athlete[0]
                     let rowData = {
-                        "Name": athleteData.firstName + ' ' + athleteData.lastName,
+                        "First Name": athleteData.firstName,
+                        "Last Name": athleteData.lastName,
                         "Date of Birth": moment(athleteData.dob).format("DD MMM YYYY"),
                         "Age": moment().diff(moment(athleteData.dob), 'years', false),
+                        'Emergency Contact Name': _.isArray(data.athleteDetails.emergencyContactNames) ? data.athleteDetails.emergencyContactNames.map(emergencyContactName => emergencyContactName).join(",\n") : '',
+                        'Emergency Contact ': [data.athleteDetails.emergencyContactEmails[0] || '', data.athleteDetails.emergencyContactContacts[0] || ''].join("\n").trim(),
                         "Gender": athleteData.gender,
                         "Description": data.desc,
                         "Treatment": data.treatment
@@ -798,17 +762,14 @@ export class JazzDialogComponent {
                         fontSize: 9
                     },
                     columnStyles: {
-                        name: { cellWidth: 25 },
+                        firstName: { cellWidth: 25 },
+                        lastName: { cellWidth: 25 },
                         dob: { cellWidth: 20 },
                         age: { cellWidth: 10 },
-                        gender: { cellWidth: 18 },
+                        gender: { cellWidth: 17 },
                         desc: { cellWidth: 35 },
                         treatment: { cellWidth: 35 }
-
-                    },
-                    styles: {
-                        cellWidth: 25,
-                    },
+                    }
                 })
             }
             // else if (this.menu == 'athlet') {
@@ -981,5 +942,32 @@ export class JazzDialogComponent {
 
     closeModel() {
         this.dialogRef.close();
+    }
+}
+
+function member(type) {
+    return function (user) {
+        return {
+            "firstName": user.firstName,
+            "lastName": user.lastName,
+            "Member_Type": type,
+            "Email": user.email ? user.email : '',
+            "Contact_No": user.contact,
+            "Gender": user.gender,
+            "DOB": user.dob ? moment(user.dob).format('DD MMM YYYY') : '',
+            "AGE": moment().diff(moment(user.dob), 'years', false),
+            "parents": user.parents,
+            "emergencyContact": user.emergencyContact,
+            "AASCF_Waiver": (!_.isUndefined(user.filledAASCFParticipantWaiverForm) ? user.filledAASCFParticipantWaiverForm : false) ? "Yes" : "No",
+            "AASCF_Membership": (!_.isUndefined(user.filledAthleteMembershipForm) ? user.filledAthleteMembershipForm : false) ? "Yes" : "No",
+            "Payment": (!_.isUndefined(user.payment) ? user.payment : false) ? "Yes" : "No",
+            "Invoiced": (!_.isUndefined(user.invoice) ? user.invoice : false) ? "Yes" : "No",
+            "Parent_Name": !_.isEmpty(user.parents) ? `${user.parents[0].firstName||''} ${user.parents[0].lastName||''}` : '',
+            "Parent_Email": !_.isEmpty(user.parents) ? user.parents[0].email : '',
+            "Parent_Contact": !_.isEmpty(user.parents) ? user.parents[0].contact : '',
+            "Emergency_Name": !_.isEmpty(user.emergencyContact) ? `${user.emergencyContact[0].name||''} ${user.emergencyContact[0].lastName||''}` : '',
+            "Emergency_Email": !_.isEmpty(user.emergencyContact) ? user.emergencyContact[0].email : '',
+            "Emergency_Contact": !_.isEmpty(user.emergencyContact) ? user.emergencyContact[0].phone : '',
+        }
     }
 }

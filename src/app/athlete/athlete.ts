@@ -953,6 +953,9 @@ export class AthleteComponent implements OnDestroy {
                     prop: 'isChild'
                 }
             ];
+            if(this.selectedTabIndx == 2){
+                this.filterQuery.sort = ["+user.firstName"]
+            } 
         }
         else if (this.selectedTabIndx == 10) {
             this.columnList = [
@@ -1742,20 +1745,31 @@ export class AthleteComponent implements OnDestroy {
 
 
     export() {
-        this.idArray = [];
-        this.selected.filter(obj => { this.idArray.push(obj._id) });
+        //return if not active or injuiry report tab
+        if (![1, 7].includes(this.selectedTabIndx)) return
+
+        this.idArray = this.selected.map(obj => {
+            switch (this.selectedTabIndx) {
+                case 1: return obj._id
+                case 7: return obj.athlete[0]._id
+            }
+        });
         var requestObject = {
-
             "userIds": this.idArray
-
-
         };
-
         return new Promise((resolve, reject) => {
             try {
                 this.AthleteService.getAthleteExportData(requestObject).subscribe(
                     res => {
-                        this.exportResult = res.result
+                        if (this.selectedTabIndx == 1)
+                            return this.exportResult = res.result;
+                        let arrtoObject = {}
+                        res.result.forEach(element => {
+                            arrtoObject[element._id] = element
+                        });
+                        this.selected.map(obj => {
+                            obj["athleteDetails"] = arrtoObject[obj.athlete[0]._id]
+                        })
                         //console.log("this.exportResult", this.exportResult);
                     }
                     , err => {
