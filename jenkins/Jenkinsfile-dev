@@ -69,7 +69,7 @@ pipeline {
                     subject: "FAILED: Job '${env.JOB_NAME} [${env.BUILD_NUMBER}]'",
                     body: """<p>FAILED: Job '${env.JOB_NAME} [${env.BUILD_NUMBER}]':</p>
         <p>Check console output at "<a href="${env.BUILD_URL}">${env.JOB_NAME} [${env.BUILD_NUMBER}]</a>"</p>""",
-                    to: "karthick@hakunamatata.in,arunk@hakunamatata.in"
+                    to: "arunk@hakunamatata.in,dhilip@hakunamatata.in,p.lakshmanan@hakunamatata.in,anumothu@hakunamatata.in"
             )
         }
         success {
