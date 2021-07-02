@@ -51,7 +51,7 @@ export class NewTeamComponent {
     originalTeamData: any
     editOrNew: string = 'new';
     errorMap: any;
-    athleteListArr: any = [];
+    athleteListArr: Array<any> = [];
     coachListArr: any = [];
     allArrList: any;
     selected = [];
@@ -1112,7 +1112,7 @@ export class NewTeamComponent {
 
     validateCapacityForAthletes() {
         if (this.teamdata.maxAthelte != '' && this.athleteListArr && +this.teamdata.maxAthelte < this.athleteListArr.length) {
-            this.errorMap.put("maxAthelte", MESSAGES.msg["maxAthleteError"].replace("{numberOfAthletes}", this.athleteListArr.length));
+            this.errorMap.put("maxAthelte", MESSAGES.msg["maxAthleteError"].replace("{numberOfAthletes}", <string><any>this.athleteListArr.length));
         }
         else {
             this.errorMap.remove("maxAthelte")
@@ -1198,6 +1198,14 @@ export class NewTeamComponent {
 
         if (!this.teamdata.season || this.teamdata.season == "") {
             this.errorMap.put("teamSeasonReq", MESSAGES.msg["teamSeasonReq"]);
+        }
+        
+        let isAgeViolatingExistingAthletes = this.athleteListArr.some(athlete => {
+            return athlete.age < this.teamdata.minAthleteAge || athlete.age > this.teamdata.maxAthleteAge
+        })
+        if (isAgeViolatingExistingAthletes) {
+            this.ErrorshowService.showRespMesg({ statusMessage: "Cannot edit age range, as athlete/s in this team are incompatible with the suggested change." })
+            return false
         }
 
         if (this.errorMap.isEmpty() && this.validateAgeForAthletes()) {

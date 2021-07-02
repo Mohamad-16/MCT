@@ -100,7 +100,7 @@
                                     <input type="text" maxlength="3" [max]="teamdata.maxAthleteAge"
                                         (keypress)="numberOnly($event)" type="text" [(ngModel)]="teamdata.minAthleteAge"
                                         class="form-control dark_input width-100-px"
-                                        [disabled]="((param.teamlId &&athleteListArr.length>0) || endedSeason)" />
+                                        [disabled]="endedSeason" />
                                     <span class="text-danger"
                                         *ngIf="errorMap.get('minAge')!=null">{{errorMap.get('minAge')}}</span>
                                     <!-- <span class="text-danger"
@@ -116,7 +116,7 @@
                                     <input type="text" maxlength="3" [min]="teamdata.minAthleteAge"
                                         (keypress)="numberOnly($event)" type="text" [(ngModel)]="teamdata.maxAthleteAge"
                                         class="form-control dark_input width-100-px"
-                                        [disabled]="((param.teamlId  && athleteListArr.length>0)||(endedSeason))" />
+                                        [disabled]="endedSeason" />
                                     <span class="text-danger"
                                         *ngIf="errorMap.get('maxAge')!=null">{{errorMap.get('maxAge')}}</span>
                                 </div>
