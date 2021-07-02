@@ -82,6 +82,7 @@ export class NewTeamComponent {
     flag: boolean = false;
     flag1: boolean;
     selectedSeasonId: string;
+    selectedSeason
     emittedSelectedCoach: any = [];
     emittedSelectedAthlete: any = [];
     constructor(private CalenderService: CalenderService, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private TeamService: TeamService, public toastr: ToastsManager, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private location: Location) {
@@ -410,7 +411,7 @@ export class NewTeamComponent {
     getTeamDetail(id) {
         this.editLoader = true
         this.TeamService.getTeamDetail(id).subscribe(
-            data => {
+            async data => {
                 this.editOrNew = 'edit';
                 this.originalTeamData = data.result
                 this.teamdata.name = data.result.name;
@@ -467,9 +468,11 @@ export class NewTeamComponent {
                 else {
                     this.teamdata.typeId = ''
                     this.teamTypeIdBackup = ''
-                }
-                this.athleteListArr = data.result.athlets.map((athlete) => { athlete['age'] = moment().diff(moment(athlete.dob), 'years', false); return athlete; });
-                this.coachListArr = data.result.coaches.map((coach) => { coach['age'] = moment().diff(moment(coach.dob), 'years', false); return coach; });
+                };
+                await this.getSeasonsList();
+                
+                this.athleteListArr = data.result.athlets.map((athlete) => { athlete['age'] = moment(this.selectedSeason.endDate).endOf('year').diff(moment(athlete.dob), 'years', false); return athlete; });
+                this.coachListArr = data.result.coaches.map((coach) => { coach['age'] = moment(this.selectedSeason.endDate).endOf('year').diff(moment(coach.dob), 'years', false); return coach; });
                 //console.log('this.teamdata', this.teamdata);
                 this.editLoader = false
                 if (data.result.isStaffOnly) {
@@ -482,7 +485,7 @@ export class NewTeamComponent {
                     this.athleteDetailTabChange()
                     localStorage.removeItem('teamSeletedTab')
                 }
-                this.getSeasonsList();
+
 
                 this.teamdataCopy = JSON.parse(JSON.stringify(this.teamdata))
             },
@@ -1257,55 +1260,59 @@ export class NewTeamComponent {
         this.getMoreRecords(init);
     }
 
-    getSeasonsList(): void {
-        let filters = {
-            "pagination": {
-                "page": 0,
-                "index": 0,
-                "limit": 0
-            },
-            "filters": {
-                "type": "VALUE",
-                "valueFilters": []
-            },
-            "sort": [
-                "+startDate"
-            ]
-        }
+    getSeasonsList() {
+        return new Promise<void>((resolve, reject) => {
 
-        if (!this.param.teamlId) {
-            filters.filters.valueFilters.push({
-                "key": "isEnded",
-                "value": false
-            })
-        }
-        //hari
-        this.SettingService.getSeasonDatesList(filters).subscribe(res => {
-            if (res && res['result'] && res['result']['data']) {
-                this.seasonData = res['result']['data'];
-                //console.log("-------", this.seasonData);
-                //console.log("-------", this.teamdata.season);
-                // let teamTypeID = this.seasonData.filter((type) => {
-                //     return type.name === "Team"
-                // }).map((team)=> team.id)[0]
-
-                this.endedSeason = this.seasonData.filter((val) => val._id === this.teamdata.season).map((val) => val.isEnded)[0]
-                //console.log("this.endedSeason", this.endedSeason);
-
-                if (!this.param.teamlId && this.seasonData.length > 0) {
-                    // this.teamdata.season = this.seasonData[0]._id
-                    if (this.selectedSeasonId != "All Season") {
-                        this.teamdata.season = this.selectedSeasonId
-                    }
-                    else {
-                        this.teamdata.season = this.seasonData[0]._id
-                    }
-                    //
-                }
+            let filters = {
+                "pagination": {
+                    "page": 0,
+                    "index": 0,
+                    "limit": 0
+                },
+                "filters": {
+                    "type": "VALUE",
+                    "valueFilters": []
+                },
+                "sort": [
+                    "+startDate"
+                ]
             }
-        }, err => {
 
-        });
+            if (!this.param.teamlId) {
+                filters.filters.valueFilters.push({
+                    "key": "isEnded",
+                    "value": false
+                })
+            }
+            //hari
+            this.SettingService.getSeasonDatesList(filters).subscribe(res => {
+                if (res && res['result'] && res['result']['data']) {
+                    this.seasonData = res['result']['data'];
+                    //console.log("-------", this.seasonData);
+                    //console.log("-------", this.teamdata.season);
+                    // let teamTypeID = this.seasonData.filter((type) => {
+                    //     return type.name === "Team"
+                    // }).map((team)=> team.id)[0]
+                    this.selectedSeason = this.seasonData.find(season => season._id == this.selectedSeasonId)
+                    this.endedSeason = this.seasonData.filter((val) => val._id === this.teamdata.season).map((val) => val.isEnded)[0]
+                    //console.log("this.endedSeason", this.endedSeason);
+                    if (!this.param.teamlId && this.seasonData.length > 0) {
+                        // this.teamdata.season = this.seasonData[0]._id
+                        if (this.selectedSeasonId != "All Season") {
+                            this.teamdata.season = this.selectedSeasonId
+                        }
+                        else {
+                            this.teamdata.season = this.seasonData[0]._id
+                        }
+                        //
+                    }
+                    resolve()
+                }
+            }, err => {
+
+                reject()
+            });
+        })
     }
     numberOnly(event): boolean {
         const charCode = (event.which) ? event.which : event.keyCode;
