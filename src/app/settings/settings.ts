@@ -21,6 +21,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { from } from 'rxjs/observable/from';
 import * as _ from 'underscore';
 import { INgxMyDpOptions, IMyDateModel } from 'ngx-mydatepicker';
+import { getImageUrl } from "../shared/utilities/utils";
 //season data object
 export interface SeasonData {
     from: Date,
@@ -182,6 +183,7 @@ export class SettingComponent {
     docTypes: any = ['pdf'];
     newClubInfoDocument: any;
 
+    getImageUrl = getImageUrl
     constructor(public toastr: ToastsManager,
         public ErrorshowService: ErrorshowService,
         private SettingService: SettingService,
@@ -1058,7 +1060,7 @@ export class SettingComponent {
                     this.editor_privacyPolicy = data.result.privacyPolicy;
                     this.editor_absenceP = data.result.absencePolicy;
                     this.editor_aboutUs = data.result.aboutUs;
-                    this.getImage(this.clubInfo.imageId);
+                    this.getImageUrl(this.clubInfo.imageId);
                     // if (data.result.length > 10) {
                     //     this.rowsNumber = 10;
                     // } else {
@@ -2572,9 +2574,7 @@ export class SettingComponent {
             //$('.custom-height').css({ height: leftpanHeight + "px" })
         }, 100)
     }
-    getImage(id) {
-        return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER';
-    }
+
     getBase64(file) {
         return new Promise((resolve, reject) => {
             const reader = new FileReader();
@@ -2587,15 +2587,13 @@ export class SettingComponent {
     async updateClubInfo() {
 
         function removeNull(obj) {
-            Object.keys(obj).forEach(key => (
-                (obj[key] == null || obj[key] == undefined) && delete obj[key]) ||
-                (typeof obj[key] == 'object' && removeNull(obj[key])
-                ))
+            Object.keys(obj).forEach(key => {
+                if(_.isEmpty(obj[key])) obj[key] = ''
+            })
         };
 
         if (this.validations(2)) {
             this.showLoader = true;
-            let phoneNumberRegex = new RegExp(REGEX.australianPhoneNumber);
             let reqObj = {
                 "clubName": this.clubInfo.clubName,
                 "ABN": this.clubInfo.abn,

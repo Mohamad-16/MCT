@@ -25,8 +25,8 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { ViewPDFandImageModel, ViewPDFandImageDialogueComponent } from '../shared/viewPDFandImage/viewPDFandImage'
 import { Lightbox, LightboxConfig, LightboxEvent, LIGHTBOX_EVENT, IEvent, IAlbum } from 'angular2-lightbox';
 import { ConfirmBackModel } from 'app/shared/dialouges/newEventConfirmBack/confirmBackDialogue';
-import { fileUpload1 } from 'app/shared/fileUpload/fileUplod';
 import { historyMsg } from 'app/services/history.service';
+import { getImageUrl } from "../shared/utilities/utils";
 
 
 @Component({
@@ -168,6 +168,8 @@ export class StaffDetailComponent {
     currentRowLimit = 100;
     paramStatus: any;
     isInactive: boolean = false;
+    getImageUrl = getImageUrl
+
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, public sanitizer: DomSanitizer, public loginService: loginService, private CalenderService: CalenderService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private SettingService: SettingService, private toastr: ToastsManager, private staffService: StaffService, private ErrorshowService: ErrorshowService, private AthleteService: AthleteService) {
         this.errorMap = new MapService();
         _lighboxConfig.disableScrolling = true
@@ -1613,10 +1615,6 @@ export class StaffDetailComponent {
 
     onDetailToggle(event) {
         console.log('Detail Toggled', event);
-    }
-
-    getImageUrl(id) {
-        return this.rootUrl + 'file/' + id + '?authorization=' + localStorage.getItem('authorization') + '&docType=USER'
     }
 
     openDocument(list) {
