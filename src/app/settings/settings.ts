@@ -1056,7 +1056,7 @@ export class SettingComponent {
                     this.clubInfo.hideAASCFRegistration = data.result.hideAASCFRegistration
                     this.clubInfo.hideAttendancePolicy = data.result.hideAttendancePolicy
                     this.clubInfo.documentName = !_.isUndefined(data.result.clubInfoDocument) ? data.result.clubInfoDocument.name : null
-                    this.clubInfo.documentId = !_.isUndefined(data.result.clubInfoDocument) ? data.result.clubInfoDocument.picId : null
+                    this.clubInfo.documentId = !_.isUndefined(data.result.clubInfoDocument) ? data.result.clubInfoDocument.docId : null
                     this.editor_privacyPolicy = data.result.privacyPolicy;
                     this.editor_absenceP = data.result.absencePolicy;
                     this.editor_aboutUs = data.result.aboutUs;
@@ -2613,7 +2613,7 @@ export class SettingComponent {
             }
             removeNull(reqObj);
             if(!_.isEmpty(this.newClubInfoDocument)){
-                reqObj.clubInfoDocument['picId']= await this.uploadFile(this.newClubInfoDocument.docFile)
+                reqObj.clubInfoDocument['docId']= await this.uploadFile(this.newClubInfoDocument.docFile)
             }
             this.logAmplitudeEvent('ADMIN_SETTINGS_CLUB_UPDATE')
             this.SettingService.UpdateClubInfo(reqObj).subscribe(
