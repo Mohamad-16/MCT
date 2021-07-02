@@ -1225,7 +1225,7 @@
                                     <div class="form-group">
                                         <label>Title</label>
                                         <span>
-                                            <md-slide-toggle class="ml10" mdTooltip="{{clubInfo.hideAASCFWaiver ? 'Hidden' : 'Visible'}} in sign up" mdTooltipPosition="above" (change)="updateClubInfoPatch($event, 'hideClubInfoDocument')" [checked]="!clubInfo.hideClubInfoDocument">
+                                            <md-slide-toggle class="ml10" mdTooltip="{{clubInfo.hideClubInfoDocument ? 'Hidden' : 'Visible'}} in sign up" mdTooltipPosition="above" (change)="updateClubInfoPatch($event, 'hideClubInfoDocument')" [checked]="!clubInfo.hideClubInfoDocument">
                                             </md-slide-toggle>
                                         </span>
                                         <input type="text" [(ngModel)]="clubInfo.documentName" class="form-control controll-width">
