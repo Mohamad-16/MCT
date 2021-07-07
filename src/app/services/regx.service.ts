@@ -1,6 +1,6 @@
 export const REGEX = {
     alphaNumeric: /^[A-Za-z0-9]{0,100}$/,
-    alpha: /^[a-zA-Z '-]{0,100}$/,
+    alpha: /^.{0,30}$/,
     numeric: /^[0-9]{0,5}$/,
     number: /^[0-9]{1,10000000}$/,
     mobileNo: /^[0-9]{10}$/,
