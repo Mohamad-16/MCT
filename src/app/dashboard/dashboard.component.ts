@@ -1824,25 +1824,31 @@ export class DashboardComponent implements OnDestroy {
     }
     reactToFeed(feed) {
         let action = feed.reacted ? "remove" : "add"
+        feed.disable = true
         this.SettingService.react({ emotion: 'like', action }, feed._id)
             .subscribe(
                 data => {
+                    feed.disable = false
                     feed.reacted = !feed.reacted
                     feed.likesCount += feed.reacted ? 1 : -1
                 },
                 err => {
+                    feed.disable = false
                     this.ErrorshowService.Showerror(JSON.parse(err._body));
                 })
     }
-    reactToComment(comment,feedId) {
+    reactToComment(comment, feedId) {
         let action = comment.reacted ? "remove" : "add"
+        comment.disable = true
         this.SettingService.react({ emotion: 'like', action }, feedId, comment._id)
             .subscribe(
                 data => {
+                    comment.disable = false
                     comment.reacted = !comment.reacted
                     comment.likesCount += comment.reacted ? 1 : -1
                 },
                 err => {
+                    comment.disable = false
                     this.ErrorshowService.Showerror(JSON.parse(err._body));
                 })
     }
