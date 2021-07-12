@@ -1822,7 +1822,30 @@ export class DashboardComponent implements OnDestroy {
             }
         )
     }
-
+    reactToFeed(feed) {
+        let action = feed.reacted ? "remove" : "add"
+        this.SettingService.react({ emotion: 'like', action }, feed._id)
+            .subscribe(
+                data => {
+                    feed.reacted = !feed.reacted
+                    feed.likesCount += feed.reacted ? 1 : -1
+                },
+                err => {
+                    this.ErrorshowService.Showerror(JSON.parse(err._body));
+                })
+    }
+    reactToComment(comment,feedId) {
+        let action = comment.reacted ? "remove" : "add"
+        this.SettingService.react({ emotion: 'like', action }, feedId, comment._id)
+            .subscribe(
+                data => {
+                    comment.reacted = !comment.reacted
+                    comment.likesCount += comment.reacted ? 1 : -1
+                },
+                err => {
+                    this.ErrorshowService.Showerror(JSON.parse(err._body));
+                })
+    }
     uploadMedia(media) {
         return new Promise((resolve, reject) => {
             try {

@@ -1082,11 +1082,24 @@
                                             <!-- comment starts-->
                                             <div
                                                 class="col-md-12 feedComments brdr-top-black-1 bg-f9f9fe brdr-rds-btm-10">
-                                                <p class="font-13 clr-blck-opcty6 ptb15 mtb0 cursorPt"
-                                                    *ngIf="list.commentsCount > 0" (click)="getComments(list)">
-                                                    {{list?.commentsCount}} Comments</p>
-                                                <p class="font-13 clr-blck-opcty6 ptb15 mtb0 cursorPt"
-                                                    *ngIf="list.commentsCount == 0">0 Comments</p>
+                                                <div class="row feed-footer">
+                                                    <div class="feed-footer-div font-13 clr-blck-opcty6 cursorPt"
+                                                        (click)="getComments(list)">
+                                                        {{list?.commentsCount}} Comments</div>
+                                                    <!-- <div class="font-13 clr-blck-opcty6 cursorPt"
+                                                        *ngIf="list.commentsCount == 0">0 Comments</div> -->
+                                                    <div class="feed-footer-div font-13 clr-blck-opcty6 cursorPt">
+                                                        <span (click)="reactToFeed(list)" class="section">
+                                                            <img *ngIf="list.reacted" class="thumbs-up"
+                                                                src="../../assets/svgIcons/thumbs-up-filled.svg">
+                                                            <img *ngIf="!list.reacted" class="thumbs-up"
+                                                                src="../../assets/svgIcons/thumbs-up-outline.svg">
+                                                        </span>
+                                                        <app-view-likes class="section" *ngIf="list.likesCount>0"
+                                                            [feedId]="list._id" type="feed">
+                                                            &nbsp;&nbsp;{{list.likesCount}}</app-view-likes>
+                                                    </div>
+                                                </div>
                                                 <div class="row">
                                                     <!-- add new comment -->
                                                     <div class="col-md-12 mb15">
@@ -1257,10 +1270,22 @@
                                                                             type="video/mp4">
                                                                     </video>
                                                                 </div>
-                                                                <p class="clr-00-Opcty4 mb5"
+                                                                <div class="clr-00-Opcty4 mb5 comment-footer"
                                                                     *ngIf="!clist.isEditing && clist.commentText">
                                                                     {{clist.updatedAt | date:'dd/MM/yyyy, hh:mm a'}}
-                                                                </p>
+                                                                    <div class="font-13 clr-blck-opcty6 cursorPt">
+                                                                        <span (click)="reactToComment(clist,list._id)">
+                                                                            <img *ngIf="clist.reacted" class="thumbs-up"
+                                                                                src="../../assets/svgIcons/thumbs-up-filled.svg">
+                                                                            <img *ngIf="!clist.reacted" class="thumbs-up"
+                                                                                src="../../assets/svgIcons/thumbs-up-outline.svg">
+                                                                        </span>
+                                                                        <app-view-likes *ngIf="clist.likesCount>0"
+                                                                            [feedId]="list._id" [commentId]="clist._id"
+                                                                            type="comment">{{clist.likesCount}}
+                                                                        </app-view-likes>
+                                                                    </div>
+                                                                </div>
                                                             </div>
                                                         </div>
                                                     </div>
