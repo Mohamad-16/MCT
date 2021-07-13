@@ -352,7 +352,9 @@ span .s1{height: 24px;
       justify-content: center;
     }
     .feed-footer .feed-footer-div .section{
-      font-size: 13px
+      font-size: 13px;
+      display: flex;
+      align-items: flex-end;
     }
    .thumbs-up{
       width:20px;
@@ -361,4 +363,12 @@ span .s1{height: 24px;
     .comment-footer{
       display: flex;
       justify-content: space-between;
+    }
+    .comment-reaction{
+      display: flex;
+      align-items: flex-end;
+    }
+    .comment-time{
+      display: flex;
+      align-items: flex-end;
     }

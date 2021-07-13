@@ -1096,7 +1096,7 @@
                                                         
                                                             </button>
                                                             <app-view-likes class="section" *ngIf="list.likesCount>0" [feedId]="list._id" type="feed">
-                                                            &nbsp;&nbsp;{{list.likesCount}}</app-view-likes>
+                                                            &nbsp;&sdot;&nbsp;{{list.likesCount}}</app-view-likes>
                                                     </div>
                                                 </div>
                                                 <div class="row">
@@ -1270,15 +1270,17 @@
                                                                     </video>
                                                                 </div>
                                                                 <div class="clr-00-Opcty4 mb5 comment-footer" *ngIf="!clist.isEditing && clist.commentText">
-                                                                    {{clist.updatedAt | date:'dd/MM/yyyy, hh:mm a'}}
-                                                                    <div class="font-13 clr-blck-opcty6 cursorPt">
+                                                                    <div class="comment-time">
+                                                                        {{clist.updatedAt | date:'dd/MM/yyyy, hh:mm a'}}
+                                                                    </div>
+                                                                    <div class="font-13 clr-blck-opcty6 cursorPt comment-reaction">
                                                                         <button md-icon-button (click)="reactToComment(clist,list._id)" [disabled]='clist.disable'
                                                                             style="width: 25px;height: 25px; line-height: 25px;">
                                                                             <img *ngIf="clist.reacted" class="thumbs-up" src="../../assets/svgIcons/thumbs-up-filled.svg">
                                                                             <img *ngIf="!clist.reacted" class="thumbs-up" src="../../assets/svgIcons/thumbs-up-outline.svg">
                                                                         </button>
                                                                         <app-view-likes *ngIf="clist.likesCount>0" [feedId]="list._id" [commentId]="clist._id" type="comment">
-                                                                            {{clist.likesCount}}
+                                                                            &nbsp;	&sdot;&nbsp;{{clist.likesCount}}
                                                                         </app-view-likes>
                                                                     </div>
                                                                 </div>

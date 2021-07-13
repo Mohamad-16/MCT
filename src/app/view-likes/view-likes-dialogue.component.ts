@@ -18,10 +18,13 @@ export class ViewLikesDialogueComponent implements OnInit {
     reactions = []
     getImageUrl = getImageUrl
     getName = getName
+    loginUser
     constructor(
         @Inject(MD_DIALOG_DATA) public data: DialogData,
         private settingService: SettingService,
-        public dialogRef: MdDialogRef<ViewLikesDialogueComponent>) { }
+        public dialogRef: MdDialogRef<ViewLikesDialogueComponent>) {
+        this.loginUser = JSON.parse(localStorage.getItem('profile'));
+    }
 
     ngOnInit() {
         console.log(this.data)
@@ -32,7 +35,12 @@ export class ViewLikesDialogueComponent implements OnInit {
         this.apiLoader = true;
         this.settingService.getReactions(this.data.feedId, this.data.commentId).subscribe(
             data => {
-                this.reactions = data.result.data;
+                this.reactions = data.result.data.map(reaction => {
+                    if (reaction.user._id == this.loginUser.id) {
+                        reaction.user.profilePicId = localStorage.getItem('clubImage')
+                    }
+                    return reaction
+                });
                 this.apiLoader = false;
             },
             err => {
