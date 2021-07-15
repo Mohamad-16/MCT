@@ -1,0 +1,52 @@
+<div class="exportDialougeContainer height-100per">
+    <div class="row mlr0 dialouge-header">
+        <div class="col-md-12 ptb10">
+            <span class="dialouge-title font-w-500 lineH-2p5">
+                who Liked the {{data.type==="feed"?"Post":"Comment"}}
+            </span>
+            <ul class="pull-right li-inline pr15 mb0">
+                <li>
+                    <button class="btn-myCheer-cancel ptb5 plr25 pull-right mr15 btn-dia-cancel"
+                        (click)="close()">Close</button>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="row mlr0 dialouge-body mtb0">
+        <div class="col-md-12 height-100per">
+            <div class="row height-100per over-y custom_scrol">
+                <div class="text-center" *ngIf="apiLoader">
+                    <p class="circle">
+                        <span class="ouro ouro3">
+                            <span class="left"><span class="anim"></span></span>
+                            <span class="right"><span class="anim"></span></span>
+                        </span>
+                    </p>
+                </div>
+                <div class="reactions" *ngIf="!apiLoader">
+                    <div class="reaction" *ngFor="let reaction of reactions">
+                        <ng-container *ngIf="!reaction.isParent">
+                            <div class="user-image">
+                                <img class="userImg" [src]="getImageUrl(reaction?.user?.profilePicId)"
+                                    placeholderImg="no-pic" />
+                            </div>
+                            <div class="user-name">
+                                {{getName(reaction.user)}}
+                            </div>
+                        </ng-container>
+                        <ng-container *ngIf="reaction.isParent">
+                            <div class="user-image">
+                                <img class="userImg" [src]="getImageUrl(reaction?.parent?.profilePicId)"
+                                    placeholderImg="no-pic" />
+                            </div>
+                            <div class="user-name">
+                                {{getName(reaction.parent)}} (parent of {{getName(reaction.user)}})
+                            </div>
+                        </ng-container>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
