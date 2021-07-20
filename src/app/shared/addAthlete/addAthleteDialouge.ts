@@ -1,4 +1,4 @@
-import {  Component, Output, Input, EventEmitter } from '@angular/core';
+import { Component, Output, Input, EventEmitter } from '@angular/core';
 import { MdDialog, MdDialogRef, MdDialogConfig } from '@angular/material';
 import { MapService } from '../../services/errMapServices/errMapService';
 import { ErrorshowService } from '../../services/error_show.service';
@@ -31,7 +31,7 @@ export class AddAthleteModel {
     @Input() teamId: any;
     @Input() selectedCoaches: any;
     @Input() season: any
-
+    @Input() showAge: boolean
     config: MdDialogConfig = {
         disableClose: false,
         height: '600px',
@@ -68,7 +68,8 @@ export class AddAthleteModel {
             athleteCapacity: this.athleteCapacity,
             teamId: this.teamId,
             selectedCoaches: this.selectedCoaches,
-            selectedSeason
+            selectedSeason,
+            showAge: this.showAge
         }
 
         this.dialogRef = this.dialog.open(AddAthleteModelDialoueComponet, this.config);
@@ -141,6 +142,8 @@ export class AddAthleteModelDialoueComponet {
     athleteInTeam: any = [];
     coachInTeam: any = [];
     selecetedSeason: any
+    seasonEndYearsEnd
+    showAge = false
     //******************************************
 
     constructor(public ErrorshowService: ErrorshowService, public dialogRef: MdDialogRef<AddAthleteModelDialoueComponet>, private _sanitizer: DomSanitizer,
@@ -153,12 +156,16 @@ export class AddAthleteModelDialoueComponet {
         this.eventSeason = parentData.eventSeason
         this.athleteCapacity = parentData.capacity
         this.teamId = parentData.teamId
+        this.showAge = parentData.showAge
         this.selecetedSeason = parentData.selectedSeason
         parentData.selectedCoaches.forEach(element => {
             this.selectedCoaches.push(element)
         });
         if (this.teamId) {
             this.getTeamDetail(this.teamId)
+        }
+        if (this.showAge) {
+            this.seasonEndYearsEnd = moment(this.selecetedSeason.endDate).endOf("year")
         }
         if (parentData.selectedLocation && Array.isArray(parentData.selectedLocation) && parentData.selectedLocation.length > 0) {
             this.locationsFilter = [];
@@ -196,11 +203,15 @@ export class AddAthleteModelDialoueComponet {
     filter(name: string) {
         return this.athleteLists.filter((user: any) => (user.firstName + user.lastName).toLowerCase().indexOf(name.toLowerCase()) > -1);
     }
-    displayFn(user): string {
-        if (user && !user.firstName && !user.lastName) {
-            return '';
+    displayFn(): Function {
+        return (user) => {
+            if (_.isNull(user) || _.isEmpty(user) || _.isUndefined(user)) {
+                return ''
+            }
+            if (this.showAge) return `${getName(user)} (${user.age})`
+            return getName(user)
         }
-        return user ? user.firstName + user.lastName : user;
+
     }
 
     onSelectAutocomplete(obj, event) {
@@ -261,7 +272,7 @@ export class AddAthleteModelDialoueComponet {
             var validAthlete = true
             var alreadyInTeam = false
             if (!_.isEmpty(this.selecetedSeason)) {
-                this.tempData.age = moment(this.selecetedSeason.endDate).endOf('year').diff(moment(this.tempData.dob), 'years', false)
+                // this.tempData.age = moment(this.selecetedSeason.endDate).endOf('year').diff(moment(this.tempData.dob), 'years', false)
                 if (this.minAge && this.maxAge && this.minAge != '' && this.minAge != 0 && this.maxAge != '' && this.maxAge != 0) {
                     if (!(this.tempData.age <= this.maxAge && this.tempData.age >= this.minAge)) {
                         validAthlete = false
@@ -426,7 +437,12 @@ export class AddAthleteModelDialoueComponet {
         this.SettingService.getAtheletList(obj).subscribe(
             data => {
                 this.athleteLists = data.result.data
-
+                if (this.showAge) {
+                    this.athleteLists = this.athleteLists.map(athlete => {
+                        athlete.age = moment(this.selecetedSeason.endDate).endOf('year').diff(moment(athlete.dob), 'years', false)
+                        return athlete
+                    })
+                }
                 this.showLoader = false;
                 this.selectedAthletes.forEach(selAth => {
                     this.removeAutoCompleteSource(selAth._id)
