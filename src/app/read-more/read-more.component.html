@@ -1,10 +1,10 @@
 <div [class.collapsed]="isCollapsed" #feedShow>
-  <p class="feedDesc ql-editor" [innerHTML]="content.desc | safe: 'html'"
+  <p class="feedDesc ql-editor" [innerHTML]="content.desc | linkify|safe: 'html'"
     *ngIf="content.createdBy[0].isAdmin || content.isCommunity">
   </p>
 
   <div class="iframe-container">
-    <iframe class=" no-scroll ql-editor" id="myframe" [srcdoc]="content.desc | safe: 'html'" name="iframe_b"
+    <iframe class=" no-scroll ql-editor" id="myframe" [srcdoc]="content.desc |  linkify|safe: 'html'" name="iframe_b"
       style="border:none;width: 100%;position: relative;overflow-y: auto !important;"
       *ngIf="!content.createdBy[0].isAdmin && !content.isCommunity"
       onload="this.style.height=(this.contentWindow.document.body.scrollHeight+50)+'px';"

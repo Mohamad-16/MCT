@@ -3,13 +3,15 @@ import * as _ from 'underscore';
 
 const rootUrl = environment.apiHost
 export function joinName(user) {
-    if (_.isEmpty(user)) return ''
-    return `${_.isEmpty(user.firstName) ? "" : user.firstName} ${_.isEmpty(user.lastName) ? "" : user.lastName}`
+    if (_.isEmpty(user) || _.isUndefined(user)) return ''
+    let firstName = _.isEmpty(user.firstName) ? "" : user.firstName.trim()
+    let lastName = _.isEmpty(user.lastName) ? "" : user.lastName.trim()
+    return `${firstName} ${lastName}`
 }
 
 export function getName(obj) {
-    if(_.isEmpty(obj)){
-        return "" 
+    if (_.isEmpty(obj)) {
+        return ""
     }
     if (obj.athlete) {
         return joinName(obj.athlete[0]);
@@ -39,6 +41,6 @@ export function extractTextValueFromKeyXML(node, key) {
     return ''
 }
 
-export function getImageUrl(picId: string):string {
+export function getImageUrl(picId: string): string {
     return `${rootUrl}file/${picId}?authorization=${localStorage.getItem('authorization')}&docType=USER`
 }

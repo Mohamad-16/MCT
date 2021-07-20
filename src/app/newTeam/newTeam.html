@@ -94,13 +94,13 @@
                         </div>
 
                         <div class="col-md-2 " *ngIf="!teamdata.isStaffOnly">
-                            <span mdTooltip="Must be this age by Dec. 31" [mdTooltipPosition]="'below'">
+                            <span [mdTooltip]="'Must be this age by '+(seasonEndDateYearEnd|date)" [mdTooltipPosition]="'below'">
                                 <div class="form-group">
                                     <label>Minimum Age</label>
                                     <input type="text" maxlength="3" [max]="teamdata.maxAthleteAge"
                                         (keypress)="numberOnly($event)" type="text" [(ngModel)]="teamdata.minAthleteAge"
                                         class="form-control dark_input width-100-px"
-                                        [disabled]="((param.teamlId &&athleteListArr.length>0) || endedSeason)" />
+                                        [disabled]="endedSeason" />
                                     <span class="text-danger"
                                         *ngIf="errorMap.get('minAge')!=null">{{errorMap.get('minAge')}}</span>
                                     <!-- <span class="text-danger"
@@ -110,13 +110,13 @@
                         </div>
 
                         <div class="col-md-2 " *ngIf="!teamdata.isStaffOnly">
-                            <span mdTooltip="Must be no older than this on Dec. 31" [mdTooltipPosition]="'below'">
+                            <span [mdTooltip]="'Must be no older than this on '+(seasonEndDateYearEnd|date)" [mdTooltipPosition]="'below'">
                                 <div class="form-group">
                                     <label>Maximum Age</label>
                                     <input type="text" maxlength="3" [min]="teamdata.minAthleteAge"
                                         (keypress)="numberOnly($event)" type="text" [(ngModel)]="teamdata.maxAthleteAge"
                                         class="form-control dark_input width-100-px"
-                                        [disabled]="((param.teamlId  && athleteListArr.length>0)||(endedSeason))" />
+                                        [disabled]="endedSeason" />
                                     <span class="text-danger"
                                         *ngIf="errorMap.get('maxAge')!=null">{{errorMap.get('maxAge')}}</span>
                                 </div>
@@ -194,7 +194,7 @@
                 <addAthlete *ngIf="selectedTabIndx == 0" [minAge]="teamdata.minAthleteAge"
                     [maxAge]="teamdata.maxAthleteAge" [selectedAthletes]="athleteListArr"
                     [selectedLocation]="teamdata.location" [teamSeason]="teamdata.season" 
-                    (emitfun)="addNewAthlete($event,res)" [teamId]="param.teamlId"
+                    (emitfun)="addNewAthlete($event,res)" [teamId]="param.teamlId" [showAge]="true"
                     [selectedCoaches]="emittedSelectedCoach" [season]="seasonData">
                     <button class="font-13 btn-primaryClr btn-basic pull-right mtb13 ptb5  plr25 mlr15">Add
                         Athlete</button>

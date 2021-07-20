@@ -338,3 +338,37 @@ span .s1{height: 24px;
     margin-right: 2px;
     user-select: all;
     } */
+
+    .feed-footer{
+      display: flex;
+    flex-flow: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 0;
+    }
+    .feed-footer .feed-footer-div{
+      width: 50%;
+      display: flex;
+      justify-content: center;
+    }
+    .feed-footer .feed-footer-div .section{
+      font-size: 13px;
+      display: flex;
+      align-items: flex-end;
+    }
+   .thumbs-up{
+      width:20px;
+      height: auto;
+    }
+    .comment-footer{
+      display: flex;
+      justify-content: space-between;
+    }
+    .comment-reaction{
+      display: flex;
+      align-items: flex-end;
+    }
+    .comment-time{
+      display: flex;
+      align-items: flex-end;
+    }

@@ -179,6 +179,10 @@ export class SettingComponent {
     };
     model: any = { jsdate: new Date() };
     formOptions: any;
+    fileSizes2: any = [20, 400]
+    docTypes: any = ['pdf'];
+    newClubInfoDocument: any;
+
     getImageUrl = getImageUrl
     constructor(public toastr: ToastsManager,
         public ErrorshowService: ErrorshowService,
@@ -1037,6 +1041,7 @@ export class SettingComponent {
             });
         }
         else {
+            this.newClubInfoDocument = {}
             this.SettingService[this.metaJsonfile[this.selectedTabIndx]]().subscribe(
                 data => {
                     //console.log('data response', data);
@@ -1047,6 +1052,11 @@ export class SettingComponent {
                     this.clubInfo.web = data.result.webSite;
                     this.clubInfo.address = data.result.clubAddress;
                     this.clubInfo.imageId = data.result.imageId
+                    this.clubInfo.hideAASCFWaiver = data.result.hideAASCFWaiver
+                    this.clubInfo.hideAASCFRegistration = data.result.hideAASCFRegistration
+                    this.clubInfo.hideAttendancePolicy = data.result.hideAttendancePolicy
+                    this.clubInfo.documentName = !_.isUndefined(data.result.clubInfoDocument) ? data.result.clubInfoDocument.name : null
+                    this.clubInfo.documentId = !_.isUndefined(data.result.clubInfoDocument) ? data.result.clubInfoDocument.docId : null
                     this.editor_privacyPolicy = data.result.privacyPolicy;
                     this.editor_absenceP = data.result.absencePolicy;
                     this.editor_aboutUs = data.result.aboutUs;
@@ -1697,26 +1707,6 @@ export class SettingComponent {
     }
     updateEventNotify() {
         if ((this.tempCategoryObj) && ((!_.isEqual(this.tempCategoryObj.name, this.category_datas.name)) || (!_.isEqual(this.tempCategoryObj.subCategories, this.category_datas.subCategories)))) {
-            return true;
-        }
-        else
-            return false;
-    }
-    updateClubInfoNotify() {
-
-
-        // //console.log("------", this.tempClubInfoObj, this.clubInfo);
-
-        if ((this.tempClubInfoObj) &&
-            ((!_.isEqual(this.tempClubInfoObj.ABN, this.clubInfo.abn)) ||
-                (!_.isEqual(this.tempClubInfoObj.clubAddress, this.clubInfo.address)) ||
-                (!_.isEqual(this.tempClubInfoObj.clubName, this.clubInfo.clubName)) ||
-                (!_.isEqual(this.tempClubInfoObj.clubContact, this.clubInfo.contact)) ||
-                (!_.isEqual(this.tempClubInfoObj.imageId, this.clubInfo.imageId)) ||
-                (!_.isEqual(this.tempClubInfoObj.webSite, this.clubInfo.web)) ||
-                (!_.isEqual(this.tempClubInfoObj.privacyPolicy, this.editor_privacyPolicy)) ||
-                (!_.isEqual(this.tempClubInfoObj.absencePolicy, this.editor_absenceP) ||
-                    (!_.isEqual(this.tempClubInfoObj.aboutUs, this.editor_aboutUs))))) {
             return true;
         }
         else
@@ -2536,7 +2526,11 @@ export class SettingComponent {
             else if (!regExpUrl.test(this.clubInfo.web)) {
                 this.errorMap.put("clubWebsite", 'Please enter valid URL');
             }
-
+            if(!this.clubInfo.hideClubInfoDocument){
+                if( _.isEmpty(this.clubInfo.documentName)|| (_.isEmpty(this.clubInfo.documentId) && _.isEmpty(this.newClubInfoDocument))){
+                    this.errorMap.put('docTitle', 'Title and document is required')
+                }
+            }
             //console.log("----------", this.clubInfo.web);
             var expression = /[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)?/gi;
 
@@ -2602,20 +2596,25 @@ export class SettingComponent {
             this.showLoader = true;
             let reqObj = {
                 "clubName": this.clubInfo.clubName,
-                "nameOfInsuerdOrg": this.clubInfo.clubName,
                 "ABN": this.clubInfo.abn,
                 "clubContact": this.clubInfo.contact,
                 "webSite": this.clubInfo.web,
                 "clubAddress": this.clubInfo.address,
                 "privacyPolicy": this.editor_privacyPolicy,
                 "absencePolicy": this.editor_absenceP,
-                "aboutUs": this.editor_aboutUs
+                "aboutUs": this.editor_aboutUs,
+                clubInfoDocument: {
+                    name: this.clubInfo.documentName
+                }
             }
             if (this.clubUploadImg) {
                 var logoFileKey = await this.uploadFile(this.clubEvent)
                 reqObj["imageId"] = logoFileKey
             }
             removeNull(reqObj);
+            if(!_.isEmpty(this.newClubInfoDocument)){
+                reqObj.clubInfoDocument['docId']= await this.uploadFile(this.newClubInfoDocument.docFile)
+            }
             this.logAmplitudeEvent('ADMIN_SETTINGS_CLUB_UPDATE')
             this.SettingService.UpdateClubInfo(reqObj).subscribe(
                 data => {
@@ -2637,7 +2636,6 @@ export class SettingComponent {
                 }
             )
         }
-
     }
     selectColor(row, rowChild): void {
         //console.log('row', row);
@@ -2902,7 +2900,39 @@ export class SettingComponent {
 
     }
 
+    /**
+     * @param {object} event angular event emitter
+     * @param {string} property exact clubInfo property
+     * @description show/hide club info properties in mobile sign up
+     */
+    async updateClubInfoPatch(event, property:string){
+        let obj = {}
+        obj[property] = !event.checked
+        this.SettingService.updateClubInfoPatch(obj).subscribe(
+            data => {
+                this.clubInfo[property] = data.result[property]
+            },
+            err => {
+            }
+        )
+    }
 
+    /**
+     * 
+     * @param event angular event emitter
+     */
+    uploadDoc(event: any) {
+        let f = _.isEmpty(this.clubInfo.documentName)
+        this.newClubInfoDocument = {
+            fileName: f ? event.event.target.files[0].name : this.clubInfo.documentName, //making doc name same as title
+            docFile: event.event.target.files[0]
+        }
+    }
+
+    removeDoc(){
+        this.newClubInfoDocument = {}
+        this.clubInfo.documentId = null //onChange tab will restore original doc
+    }
 
 }
 
