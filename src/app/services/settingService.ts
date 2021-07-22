@@ -167,6 +167,10 @@ export class SettingService {
         var respData = CommonService.authReq('web/api/v1/settings/club_info');
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
     }
+    updateClubInfoPatch(data){
+        let respData = CommonService.authReq('web/api/v1/settings/club_info')
+        return this.http.patch(respData.url, data, {headers: respData.headers}).map(res => res.json())
+    }
     getLinks(data) {
         var respData = CommonService.noAuthReq('account/login');
         return this.http.post(respData.url, data, { headers: respData.headers }).map(res => res.json())
@@ -318,6 +322,18 @@ export class SettingService {
         var respData = CommonService.authReq(`api/v1/feed/${feedId}`);
         return this.http.delete(respData.url, { headers: respData.headers }).map(res => res.json())
     }
+    react(payload, feedId, commentId = null) {
+        console.log(feedId, commentId)
+        let path = generateLikePath(feedId, commentId)
+        var respData = CommonService.authReq(path);
+        return this.http.post(respData.url, payload, { headers: respData.headers }).map(res => res.json());
+
+    }
+    getReactions(feedId, commentId = null) {
+        let path = generateLikePath(feedId, commentId)
+        var respData = CommonService.authReq(path);
+        return this.http.get(respData.url, { headers: respData.headers }).map(res => res.json());
+    }
     deleteComment(commentId) {
         var respData = CommonService.authReq(`api/v1/feed/comment/${commentId}`);
         return this.http.delete(respData.url, { headers: respData.headers }).map(res => res.json())
@@ -374,4 +390,12 @@ export class SettingService {
         return this.http.post(respData.url, dataObj, { headers: respData.headers }).map(res => res.json())
     }
 
+}
+function generateLikePath(feedId, commentId = null) {
+    let path = `api/feed/${feedId}`
+    if (commentId) {
+        path += `/comment/${commentId}`
+    }
+    path += '/reaction'
+    return path
 }

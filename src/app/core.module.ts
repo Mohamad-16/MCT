@@ -55,6 +55,8 @@ import { TimeFormatterPipe } from "./pipes/dateFormette.pipe";
 import { TimeAgoPipe } from "./pipes/timeAgo";
 import { SubstringPipe } from "./pipes/substring.pipe";
 import { NgxMyDatePickerModule } from 'ngx-mydatepicker';
+import { ViewLikesComponent } from './view-likes/view-likes.component';
+import { ViewLikesDialogueComponent } from './view-likes/view-likes-dialogue.component';
 
 
 
@@ -88,20 +90,22 @@ import { NgxMyDatePickerModule } from 'ngx-mydatepicker';
         GenerateDialoueComponet, GenerateModel, NewFamilyModel, NewFamilyModelDialoueComponet, NewTeamModel, NewTeamModelDialoueComponet, EventCancelModel, EventCancelModelDialoueComponet,
         NewClassModel, NewClassModelDialoueComponet, NewFamily2Model, NewFamily2ModelDialoueComponet, AccordionIm, AccordionGroupIm, AbsenceReqModel, CasualClassBookingModel, ApprovRejComponent, CasualClassBookingComponent,
         NewlocationModel, NewlocationComponent, AddAthleteModel, AddAthleteModelDialoueComponet, AddCoachModel, AddCoachModelDialoueComponet,
-        fileUpload1, fileUpload2, TimeFormatterPipe, TimeAgoPipe, NewFeedModel, NewFeedComponent, NewPollModel, NewPollComponent, SubstringPipe, ContenteditableModel, TextareaComponent, ChatApp, TermsAndConditionsModel, TermsAndConditionsDialoueComponet, AddReceptionistModel, ViewPDFandImageModel, ViewPDFandImageDialogueComponent, AddReceptionistDialogueComponet, DisableAll, PlaceholderImg],
+        fileUpload1, fileUpload2, TimeFormatterPipe, TimeAgoPipe, NewFeedModel, NewFeedComponent, NewPollModel, NewPollComponent, SubstringPipe, ContenteditableModel, TextareaComponent, ChatApp, TermsAndConditionsModel, TermsAndConditionsDialoueComponet, AddReceptionistModel, ViewPDFandImageModel, ViewPDFandImageDialogueComponent, AddReceptionistDialogueComponet, DisableAll, PlaceholderImg,
+        ViewLikesComponent,ViewLikesDialogueComponent],
 
     declarations: [ExportFile, JazzDialogComponent, ExportinjuryComp, ExportFileInjury, ConfirmDeleteModel, ConfirmDeleteComponent, ConfirmBackModel, ConfirmBackComponent,
         GenerateDialoueComponet, GenerateModel, NewFamilyModel, NewFamilyModelDialoueComponet, NewTeamModel, NewTeamModelDialoueComponet, EventCancelModel, EventCancelModelDialoueComponet,
         NewClassModel, NewClassModelDialoueComponet, NewFamily2Model, NewFamily2ModelDialoueComponet, AccordionIm, AccordionGroupIm, AbsenceReqModel, ApprovRejComponent, CasualClassBookingModel, CasualClassBookingComponent,
         NewlocationModel, NewlocationComponent, AddAthleteModel, AddAthleteModelDialoueComponet, AddCoachModel, AddCoachModelDialoueComponet,
         fileUpload1, fileUpload2, TimeFormatterPipe, TimeAgoPipe, NewFeedModel, NewFeedComponent, NewPollModel, NewPollComponent, SubstringPipe, ContenteditableModel,
-        Autosize, TextareaComponent, ChatApp, TermsAndConditionsModel, AddReceptionistModel, ViewPDFandImageModel, TermsAndConditionsDialoueComponet, AddReceptionistDialogueComponet, ViewPDFandImageDialogueComponent, DisableAll, PlaceholderImg],
+        Autosize, TextareaComponent, ChatApp, TermsAndConditionsModel, AddReceptionistModel, ViewPDFandImageModel, TermsAndConditionsDialoueComponet, AddReceptionistDialogueComponet, ViewPDFandImageDialogueComponent, DisableAll, PlaceholderImg,
+        ViewLikesComponent,ViewLikesDialogueComponent],
 
 
     entryComponents: [JazzDialogComponent, ExportinjuryComp, ConfirmDeleteComponent, ConfirmBackComponent, GenerateDialoueComponet,
         NewFamilyModelDialoueComponet, NewTeamModelDialoueComponet, EventCancelModelDialoueComponet, NewClassModelDialoueComponet, NewFamily2ModelDialoueComponet,
         ApprovRejComponent, CasualClassBookingComponent, NewlocationComponent, AddAthleteModelDialoueComponet, TermsAndConditionsDialoueComponet, AddReceptionistDialogueComponet, ViewPDFandImageDialogueComponent, AddCoachModelDialoueComponet, fileUpload1, fileUpload2, NewFeedModel, NewFeedComponent,
-        NewPollComponent]
+        NewPollComponent,ViewLikesDialogueComponent]
 })
 
 export class CoreModule {
