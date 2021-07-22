@@ -1,5 +1,5 @@
 <div [class.collapsed]="isCollapsed" #feedShow>
-  <p class="feedDesc ql-editor" [innerHTML]="content.desc | linkify|safe: 'html'"
+  <!-- <p class="feedDesc ql-editor" [innerHTML]="content.desc | linkify|safe: 'html'"
     *ngIf="content.createdBy[0].isAdmin || content.isCommunity">
   </p>
 
@@ -9,6 +9,8 @@
       *ngIf="!content.createdBy[0].isAdmin && !content.isCommunity"
       onload="this.style.height=(this.contentWindow.document.body.scrollHeight+50)+'px';"
       [ngStyle]="{'height': 'content.dynamicIframeHeight'}"></iframe>
+  </div> -->
+  <div class="feedDesc ql-editor" [innerHTML]="content.desc | linkify | safe: 'html'">
   </div>
   <ng-content></ng-content>
 </div>
