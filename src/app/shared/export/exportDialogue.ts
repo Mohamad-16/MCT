@@ -169,28 +169,51 @@ export class JazzDialogComponent {
                                 "Locations": ''
                             }, member)
                     }
-                    let parents = member.parents;
+                    let parentsContact = member.parentsContact || [];
                     delete member['parents'];
-                    let emergencyContacts = member.emergencyContact;
+                    delete member['parentsContact'];
+                    let emergencyContacts = member.emergencyContact || [];
                     delete member['emergencyContact'];
-                    let maxlength = Math.max(parents.length, emergencyContacts.length)
+                    let maxlength = Math.max(parentsContact.length, emergencyContacts.length)
                     teamData['members'].push(member)
                     for (let i = 1; i < maxlength; i++) {
-                        let row = {}
-                        if (!_.isEmpty(parents[i])) {
-                            let parent = parents[i]
+                        let row = {
+                            "Team_Name": "",
+                            "Locations": "",
+                            "firstName": "",
+                            "lastName": "",
+                            "Member_Type": "",
+                            "Email": "",
+                            "Contact_No": "",
+                            "Gender": "",
+                            "DOB": "",
+                            "AGE": "",
+                            "AASCF_Waiver": "",
+                            "AASCF_Membership": "",
+                            "Payment": "",
+                            "Invoiced": "",
+                            "Parent_Name": "",
+                            "Parent_Email": "",
+                            "Parent_Contact": "",
+                            "Emergency_Name": "",
+                            "Emergency_Email": "",
+                            "Emergency_Contact": ""
+                        }
+
+                        if (!_.isEmpty(parentsContact[i])) {
+                            let parent = parentsContact[i]
                             row = _.extend(row,
                                 {
-                                    "Parent_Name": `${parent.firstName||''} ${parent.lastName||''}`,
+                                    "Parent_Name": `${parent.name || ''} ${parent.lastName || ''}`,
                                     "Parent_Email": parent.email ? parent.email : '',
-                                    "Parent_Contact": parent.contact,
+                                    "Parent_Contact": parent.phone,
                                 })
                         }
                         if (!_.isEmpty(emergencyContacts[i])) {
                             let emergencyContact = emergencyContacts[i]
                             row = _.extend(row,
                                 {
-                                    "Emergency_Name": `${emergencyContact.name||''} ${emergencyContact.lastName||''}`,
+                                    "Emergency_Name": `${emergencyContact.name || ''} ${emergencyContact.lastName || ''}`,
                                     "Emergency_Email": emergencyContact.email ? emergencyContact.email : '',
                                     "Emergency_Contact": emergencyContact.phone,
                                 })
@@ -957,15 +980,16 @@ function member(type) {
             "DOB": user.dob ? moment(user.dob).format('DD MMM YYYY') : '',
             "AGE": moment().diff(moment(user.dob), 'years', false),
             "parents": user.parents,
+            "parentsContact": user.parentsContact,
             "emergencyContact": user.emergencyContact,
             "AASCF_Waiver": (!_.isUndefined(user.filledAASCFParticipantWaiverForm) ? user.filledAASCFParticipantWaiverForm : false) ? "Yes" : "No",
             "AASCF_Membership": (!_.isUndefined(user.filledAthleteMembershipForm) ? user.filledAthleteMembershipForm : false) ? "Yes" : "No",
             "Payment": (!_.isUndefined(user.payment) ? user.payment : false) ? "Yes" : "No",
             "Invoiced": (!_.isUndefined(user.invoice) ? user.invoice : false) ? "Yes" : "No",
-            "Parent_Name": !_.isEmpty(user.parents) ? `${user.parents[0].firstName||''} ${user.parents[0].lastName||''}` : '',
-            "Parent_Email": !_.isEmpty(user.parents) ? user.parents[0].email : '',
-            "Parent_Contact": !_.isEmpty(user.parents) ? user.parents[0].contact : '',
-            "Emergency_Name": !_.isEmpty(user.emergencyContact) ? `${user.emergencyContact[0].name||''} ${user.emergencyContact[0].lastName||''}` : '',
+            "Parent_Name": !_.isEmpty(user.parentsContact) ? `${user.parentsContact[0].name || ''} ${user.parentsContact[0].lastName || ''}`.trim() : '',
+            "Parent_Email": !_.isEmpty(user.parentsContact) ? user.parentsContact[0].email : '',
+            "Parent_Contact": !_.isEmpty(user.parentsContact) ? user.parentsContact[0].phone : '',
+            "Emergency_Name": !_.isEmpty(user.emergencyContact) ? `${user.emergencyContact[0].name || ''} ${user.emergencyContact[0].lastName || ''}`.trim() : '',
             "Emergency_Email": !_.isEmpty(user.emergencyContact) ? user.emergencyContact[0].email : '',
             "Emergency_Contact": !_.isEmpty(user.emergencyContact) ? user.emergencyContact[0].phone : '',
         }
