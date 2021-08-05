@@ -107,9 +107,7 @@ export class AllergyReport {
         this.listLoader = true
         this.SettingService.getAllergiesList(reqObj).subscribe(res => {
             if (res && res.result && res.result.data && res.result.data[0]) {
-                this.formAllegryDetails(res.result.data.filter((allergyReport) => {
-                    return allergyReport._id == this.param.id
-                })[0]);
+                this.formAllegryDetails(res.result.data[0]);
                 this.listLoader = false
             }
         }, err => {

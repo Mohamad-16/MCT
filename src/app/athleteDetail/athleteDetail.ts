@@ -794,7 +794,9 @@ export class AthleteDetailComponent {
             "isChild": athleteDetail.isChild,
             "currentSeason": athleteDetail.currentSeason
         };
-
+        if(athleteDetail.isChild){
+            this.athleteDetail.accessType = this.getAccessType(athleteDetail)
+        }
         if (this.athleteDetail.contacts.length > 0) {
             var newObj = this.athleteDetail.contacts.reduce((acc, item) => {
 
@@ -949,7 +951,14 @@ export class AthleteDetailComponent {
         this.athleteDetailTabChange();
         this.getTeamsForCurrentUser();
     }
-
+    getAccessType(athlete){
+        let accessType ='CHILD'
+        if(athlete.email ||  athlete.username ){
+            accessType+=athlete.email?" EMAIL" : " USER"
+            if(athlete.isAllowedCasualClassBooking)accessType+=" + ACCESS"  
+        } 
+      return accessType
+    }
     onRowLimitChange(value) {
 
         this.currentRowLimit = +value
