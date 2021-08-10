@@ -154,6 +154,13 @@ export class JazzDialogComponent {
                 }
 
                 let members = athlets.concat(coaches);
+                if(_.isArray(members) && !_.isEmpty(members)){
+                    members.sort((a,b) => {
+                        if(a.firstName.toLowerCase() < b.firstName.toLowerCase()) return -1
+                        if(a.firstName.toLowerCase() > b.firstName.toLowerCase()) return 1
+                        return 0
+                    })
+                }
                 let teamData = commonData;
                 members.forEach((member, memberIdx) => {
                     if (memberIdx == 0) {
@@ -223,6 +230,13 @@ export class JazzDialogComponent {
                 })
                 return teamData
             });
+            if(_.isArray(pdfData) && !_.isEmpty(pdfData)){
+                pdfData.sort((a,b) => {
+                    if(a.Team_Name.toLowerCase() < b.Team_Name.toLowerCase()) return -1
+                    if(a.Team_Name.toLowerCase() > b.Team_Name.toLowerCase()) return 1
+                    return 0
+                })
+            }
             resolve(pdfData);
         });
     }
