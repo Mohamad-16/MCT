@@ -533,7 +533,7 @@ export class JazzDialogComponent {
 
 
 
-        if (this.selectedTabIndx == 0 && this.menu == 'team' && (this.selectedOption == 2 || 3)) {
+        if (this.selectedTabIndx == 0 && this.menu == 'team' && (this.selectedOption == 2 || this.selectedOption == 3)) {
 
             let formattedData = await this.formatPdfData();
             let csvData = formattedData.map(team => team.members);
@@ -547,7 +547,7 @@ export class JazzDialogComponent {
             }
             // console.log('pdfData', csvData);
         }
-        else if (this.selectedTabIndx == 0 && this.menu == 'attendance' && (this.selectedOption == 2 || 3)) {
+        else if (this.selectedTabIndx == 0 && this.menu == 'attendance' && (this.selectedOption == 2 || this.selectedOption == 3)) {
             let columns = this.columns;
             let excelData = [];
             this.selectedRecords.forEach((data, idx) => {
@@ -569,7 +569,7 @@ export class JazzDialogComponent {
                 }
             });
         }
-        else if (this.selectedTabIndx == 0 && this.menu == 'athlet' && (this.selectedOption == 2 || 3)) {
+        else if (this.selectedTabIndx == 0 && this.menu == 'athlet' && (this.selectedOption == 2 || this.selectedOption == 3)) {
             let excelData = [];
             this.selectedRecords.forEach((data, idx) => {
                 excelData.push({
@@ -612,7 +612,7 @@ export class JazzDialogComponent {
                     this.JSONToCSVConvertor(excelData, 'Athletes Report', true, 'csv')
                 }
             });
-        } else if (this.selectedTabIndx == 0 && this.menu == 'staff' && (this.selectedOption == 2 || 3)) {
+        } else if (this.selectedTabIndx == 0 && this.menu == 'staff' && (this.selectedOption == 2 || this.selectedOption == 3)) {
             let excelData = [];
             this.selectedRecords.forEach((data, idx) => {
                 excelData.push({
@@ -648,7 +648,7 @@ export class JazzDialogComponent {
                 }
             });
         }
-        else if (this.selectedTabIndx == 0 && this.menu == 'allergy' && (this.selectedOption == 2 || 3)) {
+        else if (this.selectedTabIndx == 0 && this.menu == 'allergy' && (this.selectedOption == 2 || this.selectedOption == 3)) {
             let excelData = [];
             this.selectedRecords.forEach((data, idx) => {
                 excelData.push({
@@ -680,7 +680,7 @@ export class JazzDialogComponent {
                 }
             });
         }
-        else if (this.selectedTabIndx == 0 && this.menu == 'injuryReport' && (this.selectedOption == 2 || 3)) {
+        else if (this.selectedTabIndx == 0 && this.menu == 'injuryReport' && (this.selectedOption == 2 || this.selectedOption == 3)) {
 
             const req = new XMLHttpRequest();
             req.open('GET', 'assets/data/injuryReport/newinjuryReport.json');
