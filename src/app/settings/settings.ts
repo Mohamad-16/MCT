@@ -1055,6 +1055,7 @@ export class SettingComponent {
                     this.clubInfo.hideAASCFWaiver = data.result.hideAASCFWaiver
                     this.clubInfo.hideAASCFRegistration = data.result.hideAASCFRegistration
                     this.clubInfo.hideAttendancePolicy = data.result.hideAttendancePolicy
+                    this.clubInfo.hideClubInfoDocument = data.result.hideClubInfoDocument
                     this.clubInfo.documentName = !_.isUndefined(data.result.clubInfoDocument) ? data.result.clubInfoDocument.name : null
                     this.clubInfo.documentId = !_.isUndefined(data.result.clubInfoDocument) ? data.result.clubInfoDocument.docId : null
                     this.editor_privacyPolicy = data.result.privacyPolicy;
@@ -2585,13 +2586,6 @@ export class SettingComponent {
     }
 
     async updateClubInfo() {
-
-        function removeNull(obj) {
-            Object.keys(obj).forEach(key => {
-                if(_.isEmpty(obj[key])) obj[key] = ''
-            })
-        };
-
         if (this.validations(2)) {
             this.showLoader = true;
             let reqObj = {
@@ -2601,17 +2595,20 @@ export class SettingComponent {
                 "webSite": this.clubInfo.web,
                 "clubAddress": this.clubInfo.address,
                 "privacyPolicy": this.editor_privacyPolicy,
-                "absencePolicy": this.editor_absenceP,
-                "aboutUs": this.editor_aboutUs,
+                "absencePolicy": _.isNull(this.editor_absenceP) ? '' : this.editor_absenceP,
+                "aboutUs": _.isNull(this.editor_aboutUs) ? '' : this.editor_aboutUs,
                 clubInfoDocument: {
                     name: this.clubInfo.documentName
-                }
+                },
+                hideAASCFWaiver: this.clubInfo.hideAASCFWaiver,
+                hideAASCFRegistration: this.clubInfo.hideAASCFRegistration,
+                hideAttendancePolicy: this.clubInfo.hideAttendancePolicy,
+                hideClubInfoDocument: this.clubInfo.hideClubInfoDocument
             }
             if (this.clubUploadImg) {
                 var logoFileKey = await this.uploadFile(this.clubEvent)
                 reqObj["imageId"] = logoFileKey
             }
-            removeNull(reqObj);
             if(!_.isEmpty(this.newClubInfoDocument)){
                 reqObj.clubInfoDocument['docId']= await this.uploadFile(this.newClubInfoDocument.docFile)
             }
@@ -2903,18 +2900,14 @@ export class SettingComponent {
     /**
      * @param {object} event angular event emitter
      * @param {string} property exact clubInfo property
-     * @description show/hide club info properties in mobile sign up
+     * @description show/hide club info properties in mobile sign up need to updated after toggle
      */
     async updateClubInfoPatch(event, property:string){
-        let obj = {}
-        obj[property] = !event.checked
-        this.SettingService.updateClubInfoPatch(obj).subscribe(
-            data => {
-                this.clubInfo[property] = data.result[property]
-            },
-            err => {
-            }
-        )
+        this.clubInfo[property] = !event.checked
+        this.snackBar.open('Click update to save your changes', '', {
+            duration: 1500,
+            extraClasses: ['blue-snackbar']
+        })
     }
 
     /**
