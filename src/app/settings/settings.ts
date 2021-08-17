@@ -1,4 +1,4 @@
-import { Component, ChangeDetectorRef, ViewChild } from '@angular/core';
+import { Component, ChangeDetectorRef, ViewChild, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { MapService } from '../services/errMapServices/errMapService';
 import { MESSAGES } from "../services/messages/messages.services";
@@ -43,7 +43,7 @@ export interface SeasonData {
             ])
     ]
 })
-export class SettingComponent {
+export class SettingComponent implements OnInit {
     showLoader: boolean = false;
     removeCategoaryList = [];
     toggleSubList: any;
