@@ -154,6 +154,13 @@ export class JazzDialogComponent {
                 }
 
                 let members = athlets.concat(coaches);
+                if(_.isArray(members) && !_.isEmpty(members)){
+                    members.sort((a,b) => {
+                        if(a.firstName.toLowerCase() < b.firstName.toLowerCase()) return -1
+                        if(a.firstName.toLowerCase() > b.firstName.toLowerCase()) return 1
+                        return 0
+                    })
+                }
                 let teamData = commonData;
                 members.forEach((member, memberIdx) => {
                     if (memberIdx == 0) {
@@ -223,6 +230,13 @@ export class JazzDialogComponent {
                 })
                 return teamData
             });
+            if(_.isArray(pdfData) && !_.isEmpty(pdfData)){
+                pdfData.sort((a,b) => {
+                    if(a.Team_Name.toLowerCase() < b.Team_Name.toLowerCase()) return -1
+                    if(a.Team_Name.toLowerCase() > b.Team_Name.toLowerCase()) return 1
+                    return 0
+                })
+            }
             resolve(pdfData);
         });
     }
@@ -519,7 +533,7 @@ export class JazzDialogComponent {
 
 
 
-        if (this.selectedTabIndx == 0 && this.menu == 'team' && (this.selectedOption == 2 || 3)) {
+        if (this.selectedTabIndx == 0 && this.menu == 'team' && (this.selectedOption == 2 || this.selectedOption == 3)) {
 
             let formattedData = await this.formatPdfData();
             let csvData = formattedData.map(team => team.members);
@@ -533,7 +547,7 @@ export class JazzDialogComponent {
             }
             // console.log('pdfData', csvData);
         }
-        else if (this.selectedTabIndx == 0 && this.menu == 'attendance' && (this.selectedOption == 2 || 3)) {
+        else if (this.selectedTabIndx == 0 && this.menu == 'attendance' && (this.selectedOption == 2 || this.selectedOption == 3)) {
             let columns = this.columns;
             let excelData = [];
             this.selectedRecords.forEach((data, idx) => {
@@ -555,7 +569,7 @@ export class JazzDialogComponent {
                 }
             });
         }
-        else if (this.selectedTabIndx == 0 && this.menu == 'athlet' && (this.selectedOption == 2 || 3)) {
+        else if (this.selectedTabIndx == 0 && this.menu == 'athlet' && (this.selectedOption == 2 || this.selectedOption == 3)) {
             let excelData = [];
             this.selectedRecords.forEach((data, idx) => {
                 excelData.push({
@@ -598,7 +612,7 @@ export class JazzDialogComponent {
                     this.JSONToCSVConvertor(excelData, 'Athletes Report', true, 'csv')
                 }
             });
-        } else if (this.selectedTabIndx == 0 && this.menu == 'staff' && (this.selectedOption == 2 || 3)) {
+        } else if (this.selectedTabIndx == 0 && this.menu == 'staff' && (this.selectedOption == 2 || this.selectedOption == 3)) {
             let excelData = [];
             this.selectedRecords.forEach((data, idx) => {
                 excelData.push({
@@ -634,7 +648,7 @@ export class JazzDialogComponent {
                 }
             });
         }
-        else if (this.selectedTabIndx == 0 && this.menu == 'allergy' && (this.selectedOption == 2 || 3)) {
+        else if (this.selectedTabIndx == 0 && this.menu == 'allergy' && (this.selectedOption == 2 || this.selectedOption == 3)) {
             let excelData = [];
             this.selectedRecords.forEach((data, idx) => {
                 excelData.push({
@@ -666,7 +680,7 @@ export class JazzDialogComponent {
                 }
             });
         }
-        else if (this.selectedTabIndx == 0 && this.menu == 'injuryReport' && (this.selectedOption == 2 || 3)) {
+        else if (this.selectedTabIndx == 0 && this.menu == 'injuryReport' && (this.selectedOption == 2 || this.selectedOption == 3)) {
 
             const req = new XMLHttpRequest();
             req.open('GET', 'assets/data/injuryReport/newinjuryReport.json');
