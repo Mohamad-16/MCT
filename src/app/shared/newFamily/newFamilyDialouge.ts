@@ -45,7 +45,7 @@ export class NewFamilyModel {
             this.data = {};
         }
 
-        if (!this.data.isPrimary) {
+        if (_.isUndefined(this.data.isPrimary)) { //when adding new contact
             this.data.isPrimary = false
         }
         this.dialogRef.componentInstance.data = Object.create(this.data);
@@ -86,7 +86,6 @@ export class NewFamilyModelDialoueComponet {
 
     ngOnInit() {
         //console.log('datata type', this.data);
-        this.data.isPrimary = false
         this.errorMap = new MapService();
         if (this.type == 'coach') {
             this.data.typeOfContact = 'EMERGENCY';
