@@ -2608,8 +2608,14 @@ export class SettingComponent implements OnInit {
                 var logoFileKey = await this.uploadFile(this.clubEvent)
                 reqObj["imageId"] = logoFileKey
             }
+            //removing empty fields from signupDocuments
+            reqObj.signupDocuments = this.signupDocuments.filter(doc => {
+                if(!_.isEmpty(doc.title) && !_.isEmpty(doc.document.filename)){
+                    return true
+                }
+            })
             for (let doc of reqObj.signupDocuments) {
-              if (_.isEmpty(doc.document.file)) {
+              if (!_.isUndefined(doc.document.file)) {
                 doc.document.fileKey = await this.uploadFile(doc.document.file)
                 delete doc.document.file
               }
