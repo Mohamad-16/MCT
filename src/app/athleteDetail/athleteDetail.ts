@@ -792,7 +792,8 @@ export class AthleteDetailComponent {
             "USASFno": athleteDetail.USASFno,
             "USASFExpDate": athleteDetail.USASFExpDate,
             "isChild": athleteDetail.isChild,
-            "currentSeason": athleteDetail.currentSeason
+            "currentSeason": athleteDetail.currentSeason,
+            "signupDocuments": athleteDetail.signupDocuments
         };
         if(athleteDetail.isChild){
             this.athleteDetail.accessType = this.getAccessType(athleteDetail)
@@ -2115,7 +2116,8 @@ export class AthleteDetailComponent {
                 },
                 WCC: WCC,
                 firstAid: firstAid
-            }
+            },
+            signupDocuments: this.athleteDetail.signupDocuments
         };
         if (_.isEmpty(this.athleteDetail.addressLine2)) {
             delete basicData.address.addressLine2;
