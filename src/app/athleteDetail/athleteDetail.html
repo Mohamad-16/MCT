@@ -567,6 +567,27 @@
                             </div>
                         </div>
                     </div>
+                    <div class="row mlr0 pt10" [disableAll]="isInactive" *ngIf="athleteDetail.signupDocuments">
+                        <div class="ml-1 font-17">SignUp Documents</div>
+                        <div class="col-md-12" style="display: flex;">
+                            <div *ngFor="let doc of athleteDetail.signupDocuments" class="col pad5 width20p height-130">
+                                <div class="centerText">
+                                    <p class="width100 mb0 ptextColor text-center">
+                                        <span class="max-width90 ellipsis">
+                                            {{doc.title}}
+                                        </span>
+                                    </p>
+                                    <select class="mtb0 hidden-content text-center"
+                                    [ngClass]="doc.filled ? 'greenText' : 'redText'"
+                                    [(ngModel)]="doc.filled">
+                                        <option [ngValue]='true' [selected]="doc.filled">Yes</option>
+                                        <option [ngValue]='false' [selected]="!doc.filled">No</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
                     <div class="row mlr0 ptb20 brdr-btm-ccc-1" *ngIf="athleteDetail.allertReportId">
                         <div class="col-md-12 plr0">
                             <p class="link-viewProfile cursorPt mlr15" (click)="editAllergy()"
