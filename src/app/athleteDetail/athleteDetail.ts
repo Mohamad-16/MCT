@@ -150,6 +150,8 @@ export class AthleteDetailComponent {
     newArray: any = [];
     contactsArray: any;
     getImageUrl = getImageUrl
+    seasonList: any = ["1","2","3","4","5"]
+    selectedSeason = "5"
 
 
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, public loginService: loginService, private CalenderService: CalenderService, public FileServices: FileServices, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private AthleteService: AthleteService) {
@@ -2765,6 +2767,13 @@ export class AthleteDetailComponent {
     }
 
     onFilterSelect2(e): void {
+        this.selectedFilter2 = e;
+        var init = {
+            offset: 0
+        };
+        this.getMoreRecords(init);
+    }
+    onFilterSelect3(e): void {
         this.selectedFilter2 = e;
         var init = {
             offset: 0
