@@ -150,6 +150,8 @@ export class AthleteDetailComponent {
     newArray: any = [];
     contactsArray: any;
     getImageUrl = getImageUrl
+    seasonList: any = []
+    selectedSeasonIdInAttendance: string = null
 
 
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox, public loginService: loginService, private CalenderService: CalenderService, public FileServices: FileServices, public toastr: ToastsManager, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, private route: ActivatedRoute, public snackBar: MdSnackBar, private _location: Location, private AthleteService: AthleteService) {
@@ -561,9 +563,34 @@ export class AthleteDetailComponent {
         this.route.params.subscribe(params =>
             this.param = params);
         this.getInitialData();
+        this.getSeasonList()
         this.getEventTypes()
         this.logAmplitudeEvent('ADMIN_ATHLET_DETAIL_VISIT');
 
+    }
+
+    //to get list of season for the tenant
+    getSeasonList(){
+        let filters = {
+            "pagination": {
+                "page": 0,
+                "index": 0,
+                "limit": 0
+            },
+            "filters": {
+                "type": "VALUE",
+                "valueFilters": []
+            },
+            "sort": [
+                "+startDate"
+            ]
+        }
+        this.SettingService.getSeasonDatesList(filters).subscribe(res => {
+            if (res && res['result'] && res['result']['data']) {
+                this.seasonList = res['result']['data']
+                this.selectedSeasonIdInAttendance = localStorage.getItem('selectedSeasonId')
+            }
+        })
     }
 
     getEventTypes() {
@@ -1438,8 +1465,14 @@ export class AthleteDetailComponent {
                     this.filterQuery.filters.valueFilters = [filter];
                 }
 
+                //Attendance tab
                 if (this.selectedTabIndx == 3) {
-                    this.filterQuery.filters.valueFilters = []
+                    this.filterQuery.filters.valueFilters = [
+                        {
+                            key: 'season',
+                            value: this.selectedSeasonIdInAttendance
+                        }
+                    ]
                     let filter = {
                         key: "user._id",
                         value: this.athleteDetail._id
@@ -2766,6 +2799,12 @@ export class AthleteDetailComponent {
 
     onFilterSelect2(e): void {
         this.selectedFilter2 = e;
+        var init = {
+            offset: 0
+        };
+        this.getMoreRecords(init);
+    }
+    onFilterSelect3(e): void {
         var init = {
             offset: 0
         };
