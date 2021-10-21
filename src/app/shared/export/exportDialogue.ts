@@ -144,8 +144,22 @@ export class JazzDialogComponent {
             let pdfData = this.selectedRecords.map((data, idx) => {
                 //athlete data
                 let athlets = data.athlets.map(member("ATHLETE"));
+                if(_.isArray(athlets) && !_.isEmpty(athlets)){
+                    athlets.sort((a,b) => {
+                        if(a.firstName.toLowerCase() < b.firstName.toLowerCase()) return -1
+                        if(a.firstName.toLowerCase() > b.firstName.toLowerCase()) return 1
+                        return 0
+                    })
+                }
                 //coach data
                 let coaches = data.coaches.map(member("COACH"));
+                if(_.isArray(coaches) && !_.isEmpty(coaches)){
+                    coaches.sort((a,b) => {
+                        if(a.firstName.toLowerCase() < b.firstName.toLowerCase()) return -1
+                        if(a.firstName.toLowerCase() > b.firstName.toLowerCase()) return 1
+                        return 0
+                    })
+                }
                 //common team data
                 let commonData = {
                     "Team_Name": data.name,
@@ -154,13 +168,7 @@ export class JazzDialogComponent {
                 }
 
                 let members = athlets.concat(coaches);
-                if(_.isArray(members) && !_.isEmpty(members)){
-                    members.sort((a,b) => {
-                        if(a.firstName.toLowerCase() < b.firstName.toLowerCase()) return -1
-                        if(a.firstName.toLowerCase() > b.firstName.toLowerCase()) return 1
-                        return 0
-                    })
-                }
+                
                 let teamData = commonData;
                 members.forEach((member, memberIdx) => {
                     if (memberIdx == 0) {
@@ -192,6 +200,7 @@ export class JazzDialogComponent {
                             "Member_Type": "",
                             "Email": "",
                             "Contact_No": "",
+                            "Address": "",
                             "Gender": "",
                             "DOB": "",
                             "AGE": "",
@@ -253,6 +262,7 @@ export class JazzDialogComponent {
                 { header: 'Age', dataKey: 'AGE' },
                 { header: 'Gender', dataKey: 'Gender' },
                 { header: 'Contact No', dataKey: 'Contact_No' },
+                { header: 'Address', dataKey: 'Address' },
                 { header: 'Parent Name', dataKey: 'Parent_Name' },
                 { header: 'Parent Email', dataKey: 'Parent_Email' },
                 { header: 'Parent Contact_No', dataKey: 'Parent_Contact' },
@@ -990,6 +1000,7 @@ function member(type) {
             "Member_Type": type,
             "Email": user.email ? user.email : '',
             "Contact_No": user.contact,
+            "Address": `${user.addressLine1}, ${user.addressLine2}`,
             "Gender": user.gender,
             "DOB": user.dob ? moment(user.dob).format('DD MMM YYYY') : '',
             "AGE": moment().diff(moment(user.dob), 'years', false),
