@@ -11,7 +11,7 @@ export const environment = {
   // apiHost: 'https://6a6e7f5bb6c0.ngrok.io/',
   // apiHost: "http://192.168.11.179:3000/",
   // apiHost: 'https://e51f370e8bf2.ngrok.io/',
-  cdnHost: '',
+  cdnHost: 'https://asset.mycheertribe.com.au/qa/',
   chatHost: 'https://schat.mycheertribe.com.au:7443/http-bind/',
   chatUserDomain: 'mct.com',
   chatGroupDomain: 'testroom.mct.com',

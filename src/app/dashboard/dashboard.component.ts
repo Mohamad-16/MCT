@@ -22,7 +22,7 @@ import { Lightbox, LightboxConfig, IEvent, IAlbum } from 'angular2-lightbox';
 import 'rxjs/Rx';
 import { CustomEvent } from 'ngx-image-viewer/src/app/image-viewer/image-viewer-config.model';
 import { DomSanitizer } from '@angular/platform-browser';
-import { getImageUrl } from '../shared/utilities/utils'
+import { getImageUrl, getCDNUrl } from '../shared/utilities/utils'
 interface city {
     name: string,
     city: string
@@ -194,6 +194,7 @@ export class DashboardComponent implements OnDestroy {
     multiLocation = "";
     uniqueAthletes = 0;
     getImageUrl = getImageUrl
+    getCDNUrl = getCDNUrl
 
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox,
         private atp: AmazingTimePickerService, public CalenderService: CalenderService,
