@@ -2,6 +2,7 @@ import { environment } from 'environments/environment';
 import * as _ from 'underscore';
 
 const rootUrl = environment.apiHost
+const CDNUrl = environment.cdnHost
 export function joinName(user) {
     if (_.isEmpty(user) || _.isUndefined(user)) return ''
     let firstName = _.isEmpty(user.firstName) ? "" : user.firstName.trim()
@@ -43,4 +44,9 @@ export function extractTextValueFromKeyXML(node, key) {
 
 export function getImageUrl(picId: string): string {
     return `${rootUrl}file/${picId}?authorization=${localStorage.getItem('authorization')}&docType=USER`
+}
+
+//CDN url for videos
+export function getCDNUrl(picId: string): string {
+    return `${CDNUrl}videos/${picId}`
 }

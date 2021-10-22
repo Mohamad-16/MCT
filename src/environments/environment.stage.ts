@@ -1,7 +1,7 @@
 export const environment = {
   production: true,
   apiHost: 'https://sapi.mycheertribe.com.au/',
-  cdnHost: '',
+  cdnHost: 'https://asset.mycheertribe.com.au/stage/',
   chatHost: 'https://schat.mycheertribe.com.au:7443/http-bind/',
   chatUserDomain: 'mct.com',
   chatGroupDomain: 'mctgroupchatservice.mct.com',
