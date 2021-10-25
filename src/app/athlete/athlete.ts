@@ -77,7 +77,7 @@ export class AthleteComponent implements OnDestroy {
     hideSeasonFilter: boolean = false;
     filterQuery1: { "searchKey": string; };
     historyFilter: any;
-    itemsPropToSort: any = ["firstName", "filledAASCFParticipantWaiverForm", "filledAthleteMembershipForm", "payment", "invoice", "user.firstName"];
+    itemsPropToSort: any = ["firstName", "filledAASCFParticipantWaiverForm", "filledAthleteMembershipForm", "payment", "invoice", "user.firstName", 'bookingDate', 'userId.firstName'];
     exportResult: any = [];
     idArray: any = [];
     endedncurrentseason: any;
@@ -1263,7 +1263,7 @@ export class AthleteComponent implements OnDestroy {
                 {
                     label: 'Date',
                     key: 'classDate',
-                    prop: 'bookingDate'
+                    prop: 'bookingDate',
                 },
                 {
                     label: '',
