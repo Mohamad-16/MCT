@@ -77,7 +77,7 @@ export class AthleteComponent implements OnDestroy {
     hideSeasonFilter: boolean = false;
     filterQuery1: { "searchKey": string; };
     historyFilter: any;
-    itemsPropToSort: any = ["firstName", "filledAASCFParticipantWaiverForm", "filledAthleteMembershipForm", "payment", "invoice", "user.firstName"];
+    itemsPropToSort: any = ["firstName", "filledAASCFParticipantWaiverForm", "filledAthleteMembershipForm", "payment", "invoice", "user.firstName", 'bookingDate', 'userId.firstName', 'event.tittle'];
     exportResult: any = [];
     idArray: any = [];
     endedncurrentseason: any;
@@ -695,7 +695,7 @@ export class AthleteComponent implements OnDestroy {
             }
             this.filterQuery.filters.valueFilters.push(obj)
         }
-        //console.log('init', init);
+        // Injury report
         if (this.selectedTabIndx == 7) {
             this.hideSeasonFilter = true;
             this.columnList = [];
@@ -744,6 +744,7 @@ export class AthleteComponent implements OnDestroy {
                 }
             ];
         }
+        // Active
         else if (this.selectedTabIndx == 1) {
             this.columnList = [];
             this.columnList = [
@@ -852,6 +853,7 @@ export class AthleteComponent implements OnDestroy {
                 }
             ];
         }
+        // Inactive
         else if (this.selectedTabIndx == 2) {
             this.columnList = [];
             this.columnList = [
@@ -957,6 +959,7 @@ export class AthleteComponent implements OnDestroy {
                 this.filterQuery.sort = ["+user.firstName"]
             } 
         }
+        // Dual account approval
         else if (this.selectedTabIndx == 10) {
             this.columnList = [
                 {
@@ -1055,6 +1058,7 @@ export class AthleteComponent implements OnDestroy {
                 }
             ];
         }
+        // Pending
         else if (this.selectedTabIndx == 0) {
             this.columnList = [
                 {
@@ -1214,6 +1218,7 @@ export class AthleteComponent implements OnDestroy {
                 }
             ];
         }
+        // Casual class bookings
         else if (this.selectedTabIndx == 6) {
             this.casualClassSort = []
             this.columnList = [];
@@ -1258,7 +1263,7 @@ export class AthleteComponent implements OnDestroy {
                 {
                     label: 'Date',
                     key: 'classDate',
-                    prop: 'bookingDate'
+                    prop: 'bookingDate',
                 },
                 {
                     label: '',
@@ -1268,6 +1273,7 @@ export class AthleteComponent implements OnDestroy {
 
             ];
         }
+        // Absence requests
         else if (this.selectedTabIndx == 8) {
             this.fromDate = undefined;
             this.toDate = undefined;
@@ -1316,7 +1322,9 @@ export class AthleteComponent implements OnDestroy {
                     key: 'action'
                 }
             ];
-        } else if (this.selectedTabIndx == 9) {
+        } 
+        // Allergies/Past injuries
+        else if (this.selectedTabIndx == 9) {
             this.hideSeasonFilter = true;
             this.columnList = [];
             this.columnList = [
@@ -1711,21 +1719,26 @@ export class AthleteComponent implements OnDestroy {
 
         var casualClassBookingFilter = null
         if (this.selectedTabIndx == 6) {
-            casualClassBookingFilter = {
-                "sort": _.isEmpty(this.casualClassSort) ? [
-                    "+approvedDate", "+rejectedDate"
-                ] : this.casualClassSort,
-                "pagination": this.filterQuery.pagination,
-                "filters": {
-                    "type": "VALUE",
-                    "valueFilters": [
-                        {
-                            "key": "isCancelled",
-                            "value": false
-                        }
-                    ]
+          casualClassBookingFilter = {
+            sort: _.isEmpty(this.casualClassSort) ? ['+approvedDate', '+rejectedDate'] : this.casualClassSort,
+            pagination: this.filterQuery.pagination,
+            filters: {
+              type: 'VALUE',
+              valueFilters: [
+                {
+                  key: 'isCancelled',
+                  value: false
                 }
+              ]
             }
+          }
+          //seasonId will be empty when All Season is selected
+          if (!_.isEmpty(this.seasonId)) {
+            casualClassBookingFilter.filters.valueFilters.push({
+              key: 'event.season',
+              value: this.seasonId
+            })
+          }
         }
 
 
