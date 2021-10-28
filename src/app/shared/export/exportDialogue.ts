@@ -1000,7 +1000,7 @@ function member(type) {
             "Member_Type": type,
             "Email": user.email ? user.email : '',
             "Contact_No": user.contact,
-            "Address": `${user.addressLine1}, ${user.addressLine2}`,
+            "Address": formAddress([user.addressLine1, user.addressLine2, user.subUrbn, user.postalCode]),
             "Gender": user.gender,
             "DOB": user.dob ? moment(user.dob).format('DD MMM YYYY') : '',
             "AGE": moment().diff(moment(user.dob), 'years', false),
@@ -1019,4 +1019,8 @@ function member(type) {
             "Emergency_Contact": !_.isEmpty(user.emergencyContact) ? user.emergencyContact[0].phone : '',
         }
     }
+}
+
+let formAddress = (address) => {
+    return address.filter((e) => !_.isEmpty(e)).join(',')
 }
