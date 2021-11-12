@@ -1897,12 +1897,6 @@ export class DashboardComponent implements OnDestroy {
         }
     }
 
-    // getEndsIn(endDate: string): string {
-    //     var remainingSeconds = moment(endDate).unix() - moment().unix();
-    //     var duration = moment.duration(remainingSeconds, 'seconds');
-    //     return (duration.asHours().toString() + ":" + duration.asMinutes().toString() + ":" + duration.asSeconds().toString());
-    // }
-
     pollMarkClose(obj) {
         this.logAmplitudeEvent("ADMIN_POLL_CLOSE")
         this.SettingService.pollClose(obj._id).subscribe(
