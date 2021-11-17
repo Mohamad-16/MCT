@@ -370,13 +370,7 @@ export class NewFeedComponent {
     saveFeed() {
         // @mention
         this.html = this.quill.root.innerHTML;
-        var dataa = this.quill.root.innerHTML
         var array = jQuery.makeArray($(this.quill.root.innerHTML).find('span[class="mention"]'));
-        // var temp = $(this.quill.root.innerHTML).find('span[class="mention"]').toArray().forEach(element => {
-        //     return element
-        // });
-        // var temp = $(this.quill.root.innerHTML).find('span[class="mention"]').attr("data-value")
-        var temp = $('p').filter('span[class="mention"]').attr("data-value");
         console.log(array);
         var usersTaggedArray = array.map((element) => (element.dataset.id))
         // var temp2 = array.map((element) => (element.innerText))
