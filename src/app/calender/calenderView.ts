@@ -435,7 +435,7 @@ export class CalenderView implements OnDestroy{
             },
             eventRender: (event, element) => {
                 if(event.attendanceMarked){
-                    element.find(".fc-title").append("<img style=' display: block; position: absolute; right: 0; top: 0;' src='../../assets/cheerTribeImages/double_tick.png'>")
+                    element.find(".fc-title").append("<img style=' display: block; position: absolute; right: 0; top: 0;' src='../../assets/cheerTribeImages/15px-White_check.svg.png'>")
                 }
             }
 
