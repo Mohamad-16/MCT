@@ -492,6 +492,7 @@ export class AthleteComponent implements OnDestroy {
                     data[i]['isRegPaid'] = data[i]['isRegPaid'] ? "Yes" : "No"
                     data[i]['paymentSetUp'] = data[i]['payment'] ? "Yes" : "No"
                     data[i]['activeOn'] = data[i]['activatedDate']
+                    data[i]['fromPreRegistration'] = data[i]['fromPreRegistration'] ? 'Yes' : 'No'
                     if ([0, 1, 2, 3, 5, 10, 4].includes(this.selectedTabIndx)) {
                         var scopes = Array.isArray(data[i].scopes) ? data[i].scopes : data[i].user ? (data[i].user[0].scopes ? data[i].user[0].scopes : []) : []
 
@@ -836,7 +837,14 @@ export class AthleteComponent implements OnDestroy {
                     key: 'type',
                     dynamicClass: 'text-center',
                     prop: 'isChild'
-                }
+                },
+                {
+                    label: 'From Pre-Registration',
+                    key: 'fromPreRegistration',
+                    dynamicClass: 'text-center',
+                    prop: 'fromPreRegistration',
+                    width: 200
+                },
             ];
         }
         // Inactive
@@ -945,7 +953,7 @@ export class AthleteComponent implements OnDestroy {
                 this.filterQuery.sort = ["+user.firstName"]
             } 
         }
-        // Dual account approval
+        // Dual account request
         else if (this.selectedTabIndx == 10) {
             this.columnList = [
                 {
@@ -1121,9 +1129,17 @@ export class AthleteComponent implements OnDestroy {
                     key: 'type',
                     dynamicClass: 'text-center',
                     prop: 'isChild'
-                }
+                },
+                {
+                    label: 'From Pre-Registration',
+                    key: 'fromPreRegistration',
+                    dynamicClass: 'text-center',
+                    prop: 'fromPreRegistration',
+                    width: 200
+                },
             ];
         }
+        //pre-registration
         else if (this.selectedTabIndx == 4) {
             this.columnList = [
                 {
