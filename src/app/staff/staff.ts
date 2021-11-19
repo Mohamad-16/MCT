@@ -60,11 +60,8 @@ export class StaffComponent implements OnDestroy {
     historyFilter: any;
     idArray: any = [];
     exportResult: any = [];
-    hidePreRegTab: any;
-    endedncurrentseason: any;
     subscription
     constructor(public toastr: ToastsManager, private locationRefreshService: LocationRefreshService, public ErrorshowService: ErrorshowService, private SettingService: SettingService, private router: Router, public StaffService: StaffService) {
-        // this.fetch((data) => { this.rows = data; });
         this.errorMap = new MapService();
         this.subscription = this.locationRefreshService.getRefresh().subscribe(message => {
             console.log("Refresh");
@@ -247,13 +244,6 @@ export class StaffComponent implements OnDestroy {
                 let selectedSeasonId = localStorage.getItem('selectedSeasonId')
                 this.currentSeason = this.seasonData.filter(val => val.isActive == true)
                 let lcoalSeasonValue = localStorage.getItem('selectedSeasonId')
-                this.endedncurrentseason = this.seasonData.filter(val => (val.isActive == true || val.isEnded == true)).map(val => val._id)
-                if (this.endedncurrentseason.includes(selectedSeasonId)) {
-                    this.hidePreRegTab = true;
-                }
-                else {
-                    this.hidePreRegTab = false
-                }
                 if (!lcoalSeasonValue && this.currentSeason[0].isActive) {
                     this.seasonId = this.currentSeason[0]._id
                     this.seasonName = this.currentSeason[0]._id
@@ -296,12 +286,6 @@ export class StaffComponent implements OnDestroy {
 
 
     changeSeason(seasonIdVal) {
-        if (this.endedncurrentseason.includes(seasonIdVal)) {
-            this.hidePreRegTab = true;
-        }
-        else {
-            this.hidePreRegTab = false
-        }
         localStorage.setItem('selectedSeasonId', seasonIdVal)
         if (seasonIdVal != 'All Season') {
             this.seasonId = seasonIdVal
@@ -445,7 +429,6 @@ export class StaffComponent implements OnDestroy {
         }
         this.filterQuery.pagination.index = (offsetValue - 1) * this.filterQuery.pagination.limit;
         this.filterQuery.pagination.page = event.offset;
-        //console.log("fetch,fetch,out");
 
         this.fetch((res) => {
             this.rows = [];
@@ -489,6 +472,9 @@ export class StaffComponent implements OnDestroy {
 
                     if (this.selectedTabIndx == 1) {
                         data[i]['status'] = 'Pending';
+                    }
+                    if (this.selectedTabIndx == 0) {
+                        data[i]['fromPreRegistration'] = data[i]['fromPreRegistration'] ? 'Yes' : 'No'
                     }
                     if (this.selectedTabIndx == 7 || this.selectedTabIndx == 2) {
                         let user = data[i].user[0]
@@ -591,46 +577,8 @@ export class StaffComponent implements OnDestroy {
                 this.filterQuery.filters.valueFilters.push(this.historyLocFilter)
             }
         }
-        //console.log('init', init);
-        // if(this.selectedTabIndx == 5){
-        //     this.columnList = [];
-        //     this.columnList=[
-        //         {
-        //             label: '#',
-        //             key:'setindex',
-        //             width : 30,
-        //             dynamicClass : 'width60px'
-        //         },
-        //         {
-        //             label: 'ID',
-        //             key:'id',
-        //             width : 40
-        //         },
-        //         {
-        //             label: 'Name',
-        //             key:'name'
-        //         },
-        //         {
-        //             label: 'Date of Injuiry',
-        //             key:'doi'
-        //         },
-        //         {
-        //             label: 'DOB',
-        //             key:'dob'
-        //         },
-        //         {
-        //             label: 'Age',
-        //             key:'age'
-        //         },
-        //         {
-        //             label: 'Submitted By',
-        //             key:'submittedBy'
-        //         }
-        //     ];
-        // }
-        // else
+        //absence request
         if (this.selectedTabIndx == 6) {
-            //console.log(this.selectedTabIndx);
             this.fromDate = undefined;
             this.toDate = undefined;
             this.columnList = [
@@ -681,7 +629,9 @@ export class StaffComponent implements OnDestroy {
                 }
             ];
 
-        } else if (this.selectedTabIndx == 1 ){
+        }
+        //active
+         else if (this.selectedTabIndx == 1 ){
             this.columnList = [];
             this.columnList = [
                 {
@@ -695,29 +645,16 @@ export class StaffComponent implements OnDestroy {
                     width: 30,
                     dynamicClass: 'width60px'
                 },
-                // {
-                //     label: 'ID',
-                //     key: '_id',
-                //     width: 40
-                // },
                 {
                     label: 'Name',
                     key: 'name',
                     prop: 'firstName'
                 },
-                // {
-                //     label: 'Staff / Receptionist',
-                //     key:'type'
-                // },
                 {
                     label: 'Contact',
                     key: 'contact',
                     prop: 'contact'
                 },
-                // {
-                //     label: 'Emergency Contact Name',
-                //     key:'emergencyContactName'
-                // },
 
                 {
                     label: 'Emergency Contact',
@@ -735,17 +672,10 @@ export class StaffComponent implements OnDestroy {
                     dynamicClass: 'text-center',
                     prop: 'isChild'
                 }
-                // {
-                //     label: 'Active/Inactive',
-                //     key:'activeInactive'
-                // },
-                // {
-                //     label : 'Form status',
-                //     key:'formStatus'
-                // }
             ]
 
         }
+        //nactive
         else if ( this.selectedTabIndx == 2) {
             this.columnList = [];
             this.columnList = [
@@ -810,6 +740,7 @@ export class StaffComponent implements OnDestroy {
                 // }
             ]
         }
+        //dual account request
         else if (this.selectedTabIndx == 7) {
             this.columnList = [
                 {
@@ -845,7 +776,51 @@ export class StaffComponent implements OnDestroy {
                     prop: 'user.isChild'
                 }
             ]
-        } else if (this.selectedTabIndx == 4) {
+        }
+        //pre-registration request
+         else if (this.selectedTabIndx == 4) {
+          this.columnList = [
+            {
+              label: '#',
+              key: 'setindex',
+              width: 30,
+              dynamicClass: 'width60px'
+            },
+            {
+              label: 'Name',
+              key: 'name',
+              prop: 'firstName'
+            },
+            {
+              label: 'Contact',
+              key: 'contact',
+              prop: 'contact'
+            },
+            {
+              label: 'Season Date',
+              key: 'dateRange',
+              width: 200
+            },
+            {
+              label: 'Location',
+              key: 'prefLocationId'
+            },
+            {
+              label: 'Status',
+              key: 'status',
+              width: 30,
+              dynamicClass: 'text-center'
+            },
+            {
+              label: 'Type',
+              key: 'type',
+              dynamicClass: 'text-center',
+              prop: 'isChild'
+            }
+          ]
+        }
+        //pending
+        else if (this.selectedTabIndx == 0) {
             this.columnList = [
                 {
                     label: '#',
@@ -864,13 +839,8 @@ export class StaffComponent implements OnDestroy {
                     prop: 'contact'
                 },
                 {
-                    label: 'Season Date',
-                    key: 'dateRange',
-                    width: 200
-                },
-                {
-                    label: 'Location',
-                    key: 'prefLocationId'
+                    label: 'Emergency Contact',
+                    key: 'emgContact'
                 },
                 {
                     label: 'Status',
@@ -883,11 +853,18 @@ export class StaffComponent implements OnDestroy {
                     key: 'type',
                     dynamicClass: 'text-center',
                     prop: 'isChild'
-                }
-            ];
-        }
-        else {
-            this.columnList = this.globalColumnList[0]['list'];
+                },
+                {
+                    label: 'From Pre-Registration',
+                    key: 'fromPreRegistration',
+                    dynamicClass: 'text-center',
+                    prop: 'fromPreRegistration',
+                    width: 200
+                },
+
+            ]
+        } else {
+          this.columnList = this.globalColumnList[0]['list']
         }
         //this.getMoreRecords(init);
         this.onActivate(this.intialEvent);
@@ -990,9 +967,7 @@ export class StaffComponent implements OnDestroy {
     }
 
     fetch(cb) {
-        //console.log("fetch");
-
-        // this.listLoader = true;
+        //pending
         if (this.selectedTabIndx == 0) {
             let obj = {
                 "key": "isRegisterd",
@@ -1021,7 +996,9 @@ export class StaffComponent implements OnDestroy {
             if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
                 this.filterQuery.filters['valueFilters'].push(obj5);
             }
-        } else if (this.selectedTabIndx == 1) {
+        }
+        //active
+         else if (this.selectedTabIndx == 1) {
             let obj = {
                 "key": "isRegisterd",
                 "value": true
@@ -1044,63 +1021,9 @@ export class StaffComponent implements OnDestroy {
             if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
                 this.filterQuery.filters['valueFilters'].push(obj3);
             }
-        } else if (this.selectedTabIndx == 2) {
-            // let obj = {
-            //     "key": "isDeleted",
-            //     "value": false
-            // }
-            // let obj1 = {
-            //     "key": "isRegisterd",
-            //     "value": true
-            // }
-            // let obj2 = {
-            //     "key": "isActive",
-            //     "value": false
-            // }
-            // let obj3 = {
-            //     "key": "currentSeason",
-            //     "value": this.seasonId
-            // }
-            // this.filterQuery.filters['valueFilters'].push(obj);
-            // this.filterQuery.filters['valueFilters'].push(obj1);
-            // this.filterQuery.filters['valueFilters'].push(obj2);
-            // if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
-            //     this.filterQuery.filters['valueFilters'].push(obj3);
-            // }
-            // this.historyFilter = {
-            //     "searchKey": "",
-            //     "filters": {
-            //         "type": "VALUE",
-            //         "valueFilters": [
-            //             {
-            //                 "key": "subType",
-            //                 "value": "USER_DEACTIVATION"
-            //             },
-
-            //             {
-            //                 "key": "miscellaneous.isReactivated",
-            //                 "value": false
-            //             },
-            //             {
-            //                 "key": "user.scopes",
-            //                 "value": "COACH"
-            //             }
-            //         ]
-            //     },
-            //     "sort": this.filterQuery.sort,
-            //     "pagination": this.filterQuery.pagination
-            // }
-            // let obj3 = {
-            //     "key": "seasonId",
-            //     "value": this.seasonId
-            // }
-            // // this.historyFilter.filters['valueFilters'].push(obj3);
-            // if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
-            //     this.historyFilter.filters['valueFilters'].push(obj3);
-            // }
-            // this.filterQuery = this.historyFilter;
-            //console.log("this.seasonId", this.seasonId);
-
+        } 
+        //inactive
+        else if (this.selectedTabIndx == 2) {
             let obj1 = {
                 "key": "subType",
                 "value": "USER_DEACTIVATION"
@@ -1146,7 +1069,9 @@ export class StaffComponent implements OnDestroy {
             if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
                 this.filterQuery.filters['valueFilters'].push(obj2);
             }
-        } else if (this.selectedTabIndx == 5) {
+        }
+        //cancel membership
+         else if (this.selectedTabIndx == 5) {
             let obj = {
                 "key": "isDeactivetRequested",
                 "value": true
@@ -1164,7 +1089,9 @@ export class StaffComponent implements OnDestroy {
             if (!_.isEmpty(this.seasonId) && this.seasonId != 'All Season') {
                 this.filterQuery.filters['valueFilters'].push(obj2);
             }
-        } else if (this.selectedTabIndx == 6) {
+        } 
+        //absence request
+        else if (this.selectedTabIndx == 6) {
             // let obj = {
             //     "key": "season",
             //     "value": this.seasonId
@@ -1202,6 +1129,7 @@ export class StaffComponent implements OnDestroy {
                 })
             }
         }
+        //dual account request
         else if (this.selectedTabIndx == 7) {
             let obj = {
                 "key": "season",
@@ -1237,7 +1165,9 @@ export class StaffComponent implements OnDestroy {
             }
             this.filterQuery.filters.rangeFilter = [];
 
-        } else if (this.selectedTabIndx == 4) {
+        }
+        //pre-registration request
+         else if (this.selectedTabIndx == 4) {
             let obj1 = {
                 "key": "isActive",
                 "value": true
