@@ -80,7 +80,6 @@ export class AthleteComponent implements OnDestroy {
     itemsPropToSort: any = ["firstName", "filledAASCFParticipantWaiverForm", "filledAthleteMembershipForm", "payment", "invoice", "user.firstName", 'bookingDate', 'userId.firstName', 'event.tittle'];
     exportResult: any = [];
     idArray: any = [];
-    endedncurrentseason: any;
     hidePreRegTab: boolean;
     subscription
 
@@ -301,13 +300,6 @@ export class AthleteComponent implements OnDestroy {
                 let selectedSeasonId = localStorage.getItem('selectedSeasonId')
                 this.currentSeason = this.seasonData.filter(val => val.isActive == true)
                 let lcoalSeasonValue = localStorage.getItem('selectedSeasonId')
-                this.endedncurrentseason = this.seasonData.filter(val => (val.isActive == true || val.isEnded == true)).map(val => val._id)
-                if (this.endedncurrentseason.includes(selectedSeasonId)) {
-                    this.hidePreRegTab = true;
-                }
-                else {
-                    this.hidePreRegTab = false
-                }
                 if (!lcoalSeasonValue && this.currentSeason && this.currentSeason[0].isActive) {
                     this.seasonId = this.currentSeason[0]._id
                     this.seasonName = this.currentSeason[0]._id
@@ -347,12 +339,6 @@ export class AthleteComponent implements OnDestroy {
 
 
     changeSeason(seasonIdVal) {
-        if (this.endedncurrentseason.includes(seasonIdVal)) {
-            this.hidePreRegTab = true
-        }
-        else {
-            this.hidePreRegTab = false
-        }
         localStorage.setItem('selectedSeasonId', seasonIdVal)
         if (seasonIdVal != 'All Season') {
             this.seasonId = seasonIdVal
