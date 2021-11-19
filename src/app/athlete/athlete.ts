@@ -746,11 +746,6 @@ export class AthleteComponent implements OnDestroy {
                     width: 60,
                     dynamicClass: 'width60px'
                 },
-                // {
-                //     label: 'ID',
-                //     key: '_id',
-                //     width: 40
-                // },
                 {
                     label: 'Name',
                     key: 'name',
@@ -763,23 +758,10 @@ export class AthleteComponent implements OnDestroy {
                     key: 'contact',
                     prop: 'contact'
                 },
-                // {
-                //     label: 'Primary Parent',
-                //     key:'primaryParent'
-                // },
                 {
                     label: 'Emergency Contact',
                     key: 'emgContact'
                 },
-                // {
-                //     label: 'Emergency Contact Name',
-                //     key:'emergencyContactName'
-                // },
-                //
-                // {
-                //     label: 'Emergency Contact',
-                //     key:'emergencyContact'
-                // },
                 {
                     label: 'Location',
                     key: 'prefLocationId'
@@ -790,10 +772,6 @@ export class AthleteComponent implements OnDestroy {
                     width: 120,
                     dynamicClass: 'text-center'
                 },
-                // {
-                //     label: 'Active/Inactive',
-                //     key: 'activeInactive'
-                // },
                 {
                     label: 'AASCF Waiver',
                     key: 'aascfWaiver',
@@ -837,13 +815,6 @@ export class AthleteComponent implements OnDestroy {
                     key: 'type',
                     dynamicClass: 'text-center',
                     prop: 'isChild'
-                },
-                {
-                    label: 'From Pre-Registration',
-                    key: 'fromPreRegistration',
-                    dynamicClass: 'text-center',
-                    prop: 'fromPreRegistration',
-                    width: 200
                 },
             ];
         }
@@ -1061,11 +1032,6 @@ export class AthleteComponent implements OnDestroy {
                     width: 60,
                     dynamicClass: 'width60px'
                 },
-                // {
-                //     label: 'ID',
-                //     key: '_id',
-                //     width: 40
-                // },
                 {
                     label: 'Name',
                     key: 'name',
@@ -1093,6 +1059,13 @@ export class AthleteComponent implements OnDestroy {
                     dynamicClass: 'text-center'
                 },
                 {
+                    label: 'From Pre-Registration',
+                    key: 'fromPreRegistration',
+                    dynamicClass: 'text-center',
+                    prop: 'fromPreRegistration',
+                    width: 200
+                },
+                {
                     label: 'AASCF Waiver',
                     key: 'aascfWaiver',
                     dynamicClass: 'text-center',
@@ -1106,36 +1079,11 @@ export class AthleteComponent implements OnDestroy {
                     sortable: true,
                     prop: 'filledAthleteMembershipForm'
                 },
-                // {
-                //     label: 'Invoiced',
-                //     key: 'invoiced',
-                //     dynamicClass: 'text-center',
-                //     prop: 'user.invoice'
-                // },
-                // {
-                //     label: 'Payment Set Up',
-                //     key: 'paymentSetUp',
-                //     dynamicClass: 'text-center',
-                //     prop: 'user.payment'
-                // },
-                // {
-                //     label: 'Active On',
-                //     key: 'user.activatedDate',
-                //     dynamicClass: 'text-center',
-                //     prop: 'user.activatedDate'
-                // },
                 {
                     label: 'Type',
                     key: 'type',
                     dynamicClass: 'text-center',
                     prop: 'isChild'
-                },
-                {
-                    label: 'From Pre-Registration',
-                    key: 'fromPreRegistration',
-                    dynamicClass: 'text-center',
-                    prop: 'fromPreRegistration',
-                    width: 200
                 },
             ];
         }

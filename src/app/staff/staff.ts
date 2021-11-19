@@ -849,17 +849,17 @@ export class StaffComponent implements OnDestroy {
                     dynamicClass: 'text-center'
                 },
                 {
-                    label: 'Type',
-                    key: 'type',
-                    dynamicClass: 'text-center',
-                    prop: 'isChild'
-                },
-                {
                     label: 'From Pre-Registration',
                     key: 'fromPreRegistration',
                     dynamicClass: 'text-center',
                     prop: 'fromPreRegistration',
                     width: 200
+                },
+                {
+                    label: 'Type',
+                    key: 'type',
+                    dynamicClass: 'text-center',
+                    prop: 'isChild'
                 },
 
             ]
