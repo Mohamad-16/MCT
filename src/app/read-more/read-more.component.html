@@ -10,7 +10,7 @@
       onload="this.style.height=(this.contentWindow.document.body.scrollHeight+50)+'px';"
       [ngStyle]="{'height': 'content.dynamicIframeHeight'}"></iframe>
   </div> -->
-  <div class="feedDesc ql-editor" [innerHTML]="content.desc | linkify | safe: 'html'">
+  <div class="feedDesc ql-editor" [innerHTML]="content.desc | safe: 'html'">
   </div>
   <ng-content></ng-content>
 </div>

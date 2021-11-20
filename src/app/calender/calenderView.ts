@@ -275,16 +275,24 @@ export class CalenderView implements OnDestroy{
         this.ErrorshowService.logAmplitudeEvent(amplitudeData);
     };
 
-    formCalData(dateEvent, element, type) {
+    formCalData(dateEvent, element, cancelled) {
+        let attendanceMarked = false
+        for(let attendance of element.attendanceMarked){
+            if(moment(dateEvent).isSame(attendance)){
+                attendanceMarked = true
+                break
+            }
+        }
         let reqObj = {
-            title: type ? element.tittle + "\n(Cancelled)" : element.tittle + "\n" + this.getEventFoors(element),
+            title: cancelled ? element.tittle + "\n(Cancelled)" : element.tittle + "\n" + this.getEventFoors(element),
             floors: this.getEventFoors(element),
-            titleCopy: type ? element.tittle + " (Cancelled)" : element.tittle,
+            titleCopy: cancelled ? element.tittle + " (Cancelled)" : element.tittle,
             start: moment(dateEvent).format('YYYY-MM-DD') + 'T' + moment(element.timeFrom, "hh:mm A").format("HH:mm"),
             end: moment(dateEvent).format('YYYY-MM-DD') + 'T' + moment(element.timeTo, "hh:mm A").format("HH:mm"),
             id: element._id,
             type: element.type[0].name,
-            color: element.type[0].colorCoede
+            color: element.type[0].colorCoede,
+            attendanceMarked
         };
 
         this.calenderEvents.push(reqObj);
@@ -425,6 +433,11 @@ export class CalenderView implements OnDestroy{
                     eventLimit: 30
                 }
             },
+            eventRender: (event, element) => {
+                if(event.attendanceMarked){
+                    element.find(".fc-title").append("<img style=' display: block; position: absolute; right: 0; top: 0;' src='../../assets/cheerTribeImages/15px-White_check.svg.png'>")
+                }
+            }
 
         };
         this.colorSettingEvent();
@@ -553,9 +566,6 @@ export class CalenderView implements OnDestroy{
         //    location.reload();
     }
 
-    newEvent() {
-
-    }
     /*
         when ever any calender in event it navigate to event_details page
         in this pass the id this page to event details page

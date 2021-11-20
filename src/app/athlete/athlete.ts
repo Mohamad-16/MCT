@@ -80,7 +80,6 @@ export class AthleteComponent implements OnDestroy {
     itemsPropToSort: any = ["firstName", "filledAASCFParticipantWaiverForm", "filledAthleteMembershipForm", "payment", "invoice", "user.firstName", 'bookingDate', 'userId.firstName', 'event.tittle'];
     exportResult: any = [];
     idArray: any = [];
-    endedncurrentseason: any;
     hidePreRegTab: boolean;
     subscription
 
@@ -301,13 +300,6 @@ export class AthleteComponent implements OnDestroy {
                 let selectedSeasonId = localStorage.getItem('selectedSeasonId')
                 this.currentSeason = this.seasonData.filter(val => val.isActive == true)
                 let lcoalSeasonValue = localStorage.getItem('selectedSeasonId')
-                this.endedncurrentseason = this.seasonData.filter(val => (val.isActive == true || val.isEnded == true)).map(val => val._id)
-                if (this.endedncurrentseason.includes(selectedSeasonId)) {
-                    this.hidePreRegTab = true;
-                }
-                else {
-                    this.hidePreRegTab = false
-                }
                 if (!lcoalSeasonValue && this.currentSeason && this.currentSeason[0].isActive) {
                     this.seasonId = this.currentSeason[0]._id
                     this.seasonName = this.currentSeason[0]._id
@@ -347,12 +339,6 @@ export class AthleteComponent implements OnDestroy {
 
 
     changeSeason(seasonIdVal) {
-        if (this.endedncurrentseason.includes(seasonIdVal)) {
-            this.hidePreRegTab = true
-        }
-        else {
-            this.hidePreRegTab = false
-        }
         localStorage.setItem('selectedSeasonId', seasonIdVal)
         if (seasonIdVal != 'All Season') {
             this.seasonId = seasonIdVal
@@ -506,6 +492,7 @@ export class AthleteComponent implements OnDestroy {
                     data[i]['isRegPaid'] = data[i]['isRegPaid'] ? "Yes" : "No"
                     data[i]['paymentSetUp'] = data[i]['payment'] ? "Yes" : "No"
                     data[i]['activeOn'] = data[i]['activatedDate']
+                    data[i]['fromPreRegistration'] = data[i]['fromPreRegistration'] ? 'Yes' : 'No'
                     if ([0, 1, 2, 3, 5, 10, 4].includes(this.selectedTabIndx)) {
                         var scopes = Array.isArray(data[i].scopes) ? data[i].scopes : data[i].user ? (data[i].user[0].scopes ? data[i].user[0].scopes : []) : []
 
@@ -759,11 +746,6 @@ export class AthleteComponent implements OnDestroy {
                     width: 60,
                     dynamicClass: 'width60px'
                 },
-                // {
-                //     label: 'ID',
-                //     key: '_id',
-                //     width: 40
-                // },
                 {
                     label: 'Name',
                     key: 'name',
@@ -776,23 +758,10 @@ export class AthleteComponent implements OnDestroy {
                     key: 'contact',
                     prop: 'contact'
                 },
-                // {
-                //     label: 'Primary Parent',
-                //     key:'primaryParent'
-                // },
                 {
                     label: 'Emergency Contact',
                     key: 'emgContact'
                 },
-                // {
-                //     label: 'Emergency Contact Name',
-                //     key:'emergencyContactName'
-                // },
-                //
-                // {
-                //     label: 'Emergency Contact',
-                //     key:'emergencyContact'
-                // },
                 {
                     label: 'Location',
                     key: 'prefLocationId'
@@ -803,10 +772,6 @@ export class AthleteComponent implements OnDestroy {
                     width: 120,
                     dynamicClass: 'text-center'
                 },
-                // {
-                //     label: 'Active/Inactive',
-                //     key: 'activeInactive'
-                // },
                 {
                     label: 'AASCF Waiver',
                     key: 'aascfWaiver',
@@ -850,7 +815,7 @@ export class AthleteComponent implements OnDestroy {
                     key: 'type',
                     dynamicClass: 'text-center',
                     prop: 'isChild'
-                }
+                },
             ];
         }
         // Inactive
@@ -959,7 +924,7 @@ export class AthleteComponent implements OnDestroy {
                 this.filterQuery.sort = ["+user.firstName"]
             } 
         }
-        // Dual account approval
+        // Dual account request
         else if (this.selectedTabIndx == 10) {
             this.columnList = [
                 {
@@ -1067,11 +1032,6 @@ export class AthleteComponent implements OnDestroy {
                     width: 60,
                     dynamicClass: 'width60px'
                 },
-                // {
-                //     label: 'ID',
-                //     key: '_id',
-                //     width: 40
-                // },
                 {
                     label: 'Name',
                     key: 'name',
@@ -1099,6 +1059,13 @@ export class AthleteComponent implements OnDestroy {
                     dynamicClass: 'text-center'
                 },
                 {
+                    label: 'From Pre-Registration',
+                    key: 'fromPreRegistration',
+                    dynamicClass: 'text-center',
+                    prop: 'fromPreRegistration',
+                    width: 200
+                },
+                {
                     label: 'AASCF Waiver',
                     key: 'aascfWaiver',
                     dynamicClass: 'text-center',
@@ -1112,32 +1079,15 @@ export class AthleteComponent implements OnDestroy {
                     sortable: true,
                     prop: 'filledAthleteMembershipForm'
                 },
-                // {
-                //     label: 'Invoiced',
-                //     key: 'invoiced',
-                //     dynamicClass: 'text-center',
-                //     prop: 'user.invoice'
-                // },
-                // {
-                //     label: 'Payment Set Up',
-                //     key: 'paymentSetUp',
-                //     dynamicClass: 'text-center',
-                //     prop: 'user.payment'
-                // },
-                // {
-                //     label: 'Active On',
-                //     key: 'user.activatedDate',
-                //     dynamicClass: 'text-center',
-                //     prop: 'user.activatedDate'
-                // },
                 {
                     label: 'Type',
                     key: 'type',
                     dynamicClass: 'text-center',
                     prop: 'isChild'
-                }
+                },
             ];
         }
+        //pre-registration
         else if (this.selectedTabIndx == 4) {
             this.columnList = [
                 {
