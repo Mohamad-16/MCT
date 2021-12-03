@@ -277,10 +277,12 @@ export class CalenderView implements OnDestroy{
 
     formCalData(dateEvent, element, cancelled) {
         let attendanceMarked = false
-        for(let attendance of element.attendanceMarked){
-            if(moment(dateEvent).isSame(attendance)){
-                attendanceMarked = true
-                break
+        if(!_.isEmpty(element.attendanceMarked)){
+            for(let attendance of element.attendanceMarked){
+                if(moment(dateEvent).isSame(attendance)){
+                    attendanceMarked = true
+                    break
+                }
             }
         }
         let reqObj = {
