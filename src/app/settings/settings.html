@@ -1195,7 +1195,7 @@
                                         [mdTooltipPosition]="'above'">Attendance Policy
                                     </span>
                                     <span class="ml10">
-                                        <md-slide-toggle mdTooltip="{{clubInfo.hideAttendancePolicy ? 'Hidden': 'Visible'}} in sign up" mdTooltipPosition="above" (change)="updateClubInfoPatch($event, 'hideAttendancePolicy')" [checked]="!clubInfo.hideAttendancePolicy">
+                                        <md-slide-toggle mdTooltip="{{clubInfo.hideAttendancePolicy ? 'Hidden': 'Visible'}} in sign up" mdTooltipPosition="above" (change)="openSnackBar($event, 'hideAttendancePolicy')" [checked]="!clubInfo.hideAttendancePolicy">
                                         </md-slide-toggle>
                                     </span>
                                 </p>
@@ -1210,49 +1210,54 @@
                                 <div class="mtb15">
                                     <span>
                                         AASCF Waiver
-                                        <md-slide-toggle class="ml10" mdTooltip="{{clubInfo.hideAASCFWaiver ? 'Hidden' : 'Visible'}} in sign up" mdTooltipPosition="above" (change)="updateClubInfoPatch($event, 'hideAASCFWaiver')" [checked]="!clubInfo.hideAASCFWaiver">
+                                        <md-slide-toggle class="ml10" mdTooltip="{{clubInfo.hideAASCFWaiver ? 'Hidden' : 'Visible'}} in sign up" mdTooltipPosition="above" (change)="openSnackBar($event, 'hideAASCFWaiver')" [checked]="!clubInfo.hideAASCFWaiver">
                                         </md-slide-toggle>
                                     </span>
                                     <span class="ml30">
                                         AASCF Registration
-                                        <md-slide-toggle class="ml10" mdTooltip="{{clubInfo.hideAASCFRegistration ? 'Hidden' : 'Visible'}} in sign up" mdTooltipPosition="above" (change)="updateClubInfoPatch($event, 'hideAASCFRegistration')" [checked]="!clubInfo.hideAASCFRegistration">
+                                        <md-slide-toggle class="ml10" mdTooltip="{{clubInfo.hideAASCFRegistration ? 'Hidden' : 'Visible'}} in sign up" mdTooltipPosition="above" (change)="openSnackBar($event, 'hideAASCFRegistration')" [checked]="!clubInfo.hideAASCFRegistration">
                                         </md-slide-toggle>
                                     </span>
                                 </div>
                             </div>
                             <div class="col-md-12">
-                                <div class="mtb15 controll-width-half">
-                                    <div class="form-group">
-                                        <label>Title</label>
-                                        <span>
-                                            <md-slide-toggle class="ml10" mdTooltip="{{clubInfo.hideClubInfoDocument ? 'Hidden' : 'Visible'}} in sign up" mdTooltipPosition="above" (change)="updateClubInfoPatch($event, 'hideClubInfoDocument')" [checked]="!clubInfo.hideClubInfoDocument">
-                                            </md-slide-toggle>
-                                        </span>
-                                        <input type="text" [(ngModel)]="clubInfo.documentName" class="form-control controll-width">
-                                        <div class="text-danger"
-                                        *ngIf="errorMap.get('docTitle')!=null">{{errorMap.get('docTitle')}}</div>
-                                    </div>
-                                    <div>
+                                <div class="mtb15 font-17">SignUp Documents</div>
+                                <div *ngIf="clubInfo.signupDocuments">
+                                    <div class="mtb15 form-group" *ngFor="let doc of clubInfo.signupDocuments; let i=index">
                                         <div>
-                                            <fileUpload2 (emitfunc)="uploadDoc($event)" [filetypes2]="docTypes"
-                                            [fileSizes2]="fileSizes2" [indexValue]="0">
-                                            <span class="plr15 ptb5 font-13 btn-primaryClr btn-basic cursorPt">
-                                                New Document
+                                            <label>Title</label>
+                                            <span>
+                                                <md-slide-toggle class="ml10" mdTooltip="{{doc.hidden ? 'Hidden' : 'Visible'}} in sign up" mdTooltipPosition="above" (change)="signupDocSnackbar($event, i)" [checked]="!doc.hidden">
+                                                </md-slide-toggle>
                                             </span>
-                                            </fileUpload2>
+                                            <div>
+                                                <input type="text" [(ngModel)]="doc.title" class="controll-width-half form-control form-inline">
+                                                <fileUpload2 (emitfunc)="uploadDoc($event, i)" [filetypes2]="docTypes"
+                                                    [fileSizes2]="fileSizes2" [indexValue]="i">
+                                                    <span class="plr15 ptb5 ml10 font-13 btn-primaryClr btn-basic cursorPt">
+                                                        New Document
+                                                    </span>
+                                                </fileUpload2>
+                                            </div>
+                                            <div class="text-danger"
+                                            *ngIf="errorMap.get('docTitle'+i)!=null">{{errorMap.get('docTitle'+i)}}</div>
                                         </div>
-                                        <div *ngIf="clubInfo.documentId || newClubInfoDocument.docFile" class="ml24">
+                                        <div *ngIf="doc.document.filename" class="ml24">
                                             <div class="mt10">
                                                 <span class="pr5">
                                                     <img src="../../assets/cheerTribeImages/file.png" height="20px">
                                                 </span>
-                                                <span>{{clubInfo.documentName ? clubInfo.documentName : newClubInfoDocument.fileName}}</span>
+                                                <span>{{doc.document.filename}}</span>
                                                 <span class="ml10">
-                                                    <i class="deleteIcon cursorPt miconcloseX pad5" (click)="removeDoc()"></i>
+                                                    <i class="deleteIcon cursorPt miconcloseX pad5" (click)="removeDoc(i)"></i>
                                                 </span>
                                             </div>
                                         </div>
                                     </div>
+                                </div>
+                                <div>
+                                    <button class="btn-primaryClr btn-basic plr15 ptb5" (click)="addSignupDoc()" [disabled]="signupDocuments.length>=5">Add document for signing</button>
+                                    <div class="ml15 font-10">(Up to a maximum of 5 documents)</div>
                                 </div>
                             </div>
                         </div>

@@ -10,17 +10,14 @@ import { SettingService } from '../services/settingService';
 import { TeamService } from '../services/team.service';
 import { ErrorshowService } from '../services/error_show.service';
 // import { DomSanitizer } from '@angular/platform-browser';
-import { Pipe, PipeTransform } from "@angular/core";
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { environment } from '../../environments/environment';
 import { Observable } from 'rxjs/Observable';
-import { element } from 'protractor';
 // import { Quill } from 'quill';
 import * as Quill from "quill";
 import "quill-mention";
 // import { import } from 'quill';
 import { ChangeDetectorRef } from '@angular/core';
-import { QuillEditorComponent } from 'ngx-quill-editor/quillEditor.component';
 import * as $ from "jquery";
 import { AthleteService } from '../services/athleteService'
 import _Quill from 'quill'
@@ -373,13 +370,7 @@ export class NewFeedComponent {
     saveFeed() {
         // @mention
         this.html = this.quill.root.innerHTML;
-        var dataa = this.quill.root.innerHTML
         var array = jQuery.makeArray($(this.quill.root.innerHTML).find('span[class="mention"]'));
-        // var temp = $(this.quill.root.innerHTML).find('span[class="mention"]').toArray().forEach(element => {
-        //     return element
-        // });
-        // var temp = $(this.quill.root.innerHTML).find('span[class="mention"]').attr("data-value")
-        var temp = $('p').filter('span[class="mention"]').attr("data-value");
         console.log(array);
         var usersTaggedArray = array.map((element) => (element.dataset.id))
         // var temp2 = array.map((element) => (element.innerText))
@@ -388,7 +379,8 @@ export class NewFeedComponent {
 
         this.newFeedData.usersTaggedArray = usersTaggedArray
 
-        this.newFeedData.content = this.html;
+        this.newFeedData.content = this.findAndUpdateUrl(this.html)
+
         if (this.validations(0)) {
 
             var selectedChxbox = [];
@@ -421,6 +413,14 @@ export class NewFeedComponent {
             }, 10)
         }
 
+    }
+
+    findAndUpdateUrl(content){
+        let urlRegex = /[(http(s)?):\/\/(www\.)?a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&//=]*)/ig
+        return content.replaceAll(urlRegex, (url) => {
+            let simpleUrl = url.replace(/https?:\/{0,2}/ig, '')
+            return `<a href=https://${simpleUrl} target='_blank'>${url}</a>`
+        })
     }
 
     validations(vCode) {

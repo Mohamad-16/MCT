@@ -22,7 +22,7 @@ import { Lightbox, LightboxConfig, IEvent, IAlbum } from 'angular2-lightbox';
 import 'rxjs/Rx';
 import { CustomEvent } from 'ngx-image-viewer/src/app/image-viewer/image-viewer-config.model';
 import { DomSanitizer } from '@angular/platform-browser';
-import { getImageUrl } from '../shared/utilities/utils'
+import { getImageUrl, getCDNUrl } from '../shared/utilities/utils'
 interface city {
     name: string,
     city: string
@@ -194,6 +194,7 @@ export class DashboardComponent implements OnDestroy {
     multiLocation = "";
     uniqueAthletes = 0;
     getImageUrl = getImageUrl
+    getCDNUrl = getCDNUrl
 
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox,
         private atp: AmazingTimePickerService, public CalenderService: CalenderService,
@@ -1896,12 +1897,6 @@ export class DashboardComponent implements OnDestroy {
         }
     }
 
-    // getEndsIn(endDate: string): string {
-    //     var remainingSeconds = moment(endDate).unix() - moment().unix();
-    //     var duration = moment.duration(remainingSeconds, 'seconds');
-    //     return (duration.asHours().toString() + ":" + duration.asMinutes().toString() + ":" + duration.asSeconds().toString());
-    // }
-
     pollMarkClose(obj) {
         this.logAmplitudeEvent("ADMIN_POLL_CLOSE")
         this.SettingService.pollClose(obj._id).subscribe(
@@ -2027,61 +2022,6 @@ export class DashboardComponent implements OnDestroy {
         //console.log(name);
         this.sharedDataService.set(1);
     }
-
-    /*
-         event properties modification below two function
-         It's handles the all feed in play and pause
-     */
-    // playPause(event, feedInd, videoInd): void {
-    //     var eventClass = ".video-thumbnail-" + feedInd + "-" + videoInd;
-    //     //console.log($(eventClass))
-    //     if (event.paused) {
-    //         //console.log("Play")
-    //         $('video.feedListVideo').each(function () {
-    //             //console.log(this);
-    //             this.pause();
-    //             this.currentTime = 0;
-    //         });
-
-    //         $('div.feedListVideo').each(function () {
-    //             //console.log(this);
-    //             $(this).addClass('video-thumnail-hidden');
-    //         });
-
-    //         setTimeout(() => {
-    //             event.play();
-    //             $(eventClass).removeClass('video-thumnail-hidden');
-    //         }, 1000)
-
-    //     } else {
-    //         //console.log("Pause")
-    //         event.pause();
-    //         $(eventClass).addClass('video-thumnail-hidden');
-    //     }
-    // }
-
-    // hover(event, value, feedInd, videoInd): void {
-    //     var eventClass = ".video-thumbnail-" + feedInd + "-" + videoInd;
-    //     var eventId = "#myvideo-" + feedInd + "-" + videoInd;
-    //     // if (event.paused) {
-    //     //     $(eventClass).addClass('video-thumnail-hidden');
-    //     // } else {
-    //     //     $(eventClass).removeClass('video-thumnail-hidden');
-    //     // }
-    //     if (value == 'enter') {
-    //         $(eventId).prop("controls", true);
-    //     } else {
-    //         $(eventId).prop("controls", false);
-    //     }
-    //     event.addEventListener('ended', myHandler, false);
-    //     function myHandler(e) {
-    //         if ($(eventClass).hasClass('video-thumnail-hidden')) {
-
-    //         } else {
-    //             $(eventClass).addClass('video-thumnail-hidden');
-    //         }
-    //     }
-    // }
 
     optionSelected: any;
 

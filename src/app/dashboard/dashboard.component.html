@@ -672,7 +672,7 @@
                                     <div class="col-md-12 cursorPt primaryBg brdr-rds-top-10 ptb12 font-16 clr-fff">
                                         Casual Class Booking List
                                         <span class="pull-right font-13 cursorPt"
-                                            (click)="viewMore('athelete', '5')">View more</span>
+                                            (click)="viewMore('athelete', '6')">View more</span>
                                     </div>
                                     <div *ngIf="casualClassBookingListLoading" class="col-md-12">
                                         <div class="rightloader-position-dashboard rightloader"></div>
@@ -1073,7 +1073,7 @@
                                                             <video controls style="outline: none;" class="feedListVideo"
                                                                 #video alt="Video thumbnail" width="100%" height="500px"
                                                                 id="myvideo-{{feedIndex}}-{{videoIndex}}">
-                                                                <source [src]="getImageUrl(videos)" type="video/mp4">
+                                                                <source [src]="getCDNUrl(videos)" type="video/mp4">
                                                             </video>
                                                         </div>
                                                     </div>
@@ -1265,7 +1265,7 @@
                                                                         class="feedListVideo" #video
                                                                         alt="Video thumbnail" width="30%" height="200px"
                                                                         id="myvideo-{{feedIndex}}-{{videoIndex}}">
-                                                                        <source [src]="getImageUrl(clist.videoIds)"
+                                                                        <source [src]="getCDNUrl(clist.videoIds)"
                                                                             type="video/mp4">
                                                                     </video>
                                                                 </div>
