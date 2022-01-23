@@ -567,7 +567,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row mlr0 pt10" [disableAll]="isInactive" *ngIf="athleteDetail.signupDocuments">
+                    <div class="row mlr0 pt10 brdr-btm-ccc-1" [disableAll]="isInactive" *ngIf="athleteDetail.signupDocuments">
                         <div class="ml-1 font-17">SignUp Documents</div>
                         <div class="col-md-12" style="display: flex;">
                             <div *ngFor="let doc of athleteDetail.signupDocuments" class="col pad5 width20p height-130">
@@ -1193,7 +1193,7 @@
                             </ngx-datatable>
                         </div>
                         <!-- Pagination -->
-                        <div class="col-md-12 tab-header bg-col-ffffff plr0">
+                        <div class="col-md-12 tab-header bg-col-ffffff plr0" *ngIf="tabListArr[selectedTabIndx] !== 'Upcoming Events'">
                             <select class='form-control pull-right width160px height35px mb13 mlr15' name="limit"
                                 id="limit" (change)="onRowLimitChange($event.target.value)" style="height: 35px;">
                                 <option [selected]='currentRowLimit === 5' value="5">5 rows per page</option>
