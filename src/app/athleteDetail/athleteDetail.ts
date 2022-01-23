@@ -1008,7 +1008,7 @@ export class AthleteDetailComponent {
         this.filterQuery = {
             "pagination": {
                 "page": 0,
-                "limit": 50,
+                "limit": 0,
                 "index": 0
             },
             "filters": {
