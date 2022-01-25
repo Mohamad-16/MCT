@@ -148,7 +148,7 @@
                                     <button class="btn-approve font-13">Enable</button>
                                 </confirmDelete>
                             </li>
-                            <li *ngIf="!staffDetail.isRegisterd && staffDetail.isActive && staffDetail.isAReceptionist && activeSeason?._id && season!=activeSeason?._id" >
+                            <li *ngIf="staffDetail.isActive && staffDetail.isAReceptionist && activeSeason?._id && season!=activeSeason?._id" >
                                 <confirmDelete (emitFun)="assignNewSeason()" [arrIndex]="cIndex+1"
                                     *ngIf="!isNewDoc">
                                     <button class="btn-approve font-13">Assign to Current Active Season</button>
