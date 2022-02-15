@@ -12,7 +12,6 @@
 [class^="micon"], [class*=" micon"] {
   /* use !important to prevent issues with browser extensions that change fonts */
   font-family: 'icomoon' !important;
-  speak: none;
   font-style: normal;
   font-weight: normal;
   font-variant: normal;
@@ -73,6 +72,11 @@
 }
 .miconsettings:before {
   content: "\e903";
+}
+.miconpayment:before {
+  content: "\0024";
+  font-size: 30px;
+  font-weight: 600;
 }
 .miconStaff:before {
   content: "\e904";

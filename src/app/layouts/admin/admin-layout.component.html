@@ -69,7 +69,6 @@
       <md-nav-list appAccordion class="navigation">
         <md-list-item appAccordionLink *ngFor="let menuitem of tempMenuArr" group="{{menuitem.state}}"
           [ngClass]="menuitem.state+'_state'" mdTooltip="{{menuitem.info | translate}}" [mdTooltipPosition]="'right'">
-          <!--[ngClass]="menuitem.activeClass? open:'inActive'"-->
           <a appAccordionToggle class="relative" md-ripple [routerLink]="['/', menuitem.state]"
             *ngIf="menuitem.type === 'link'">
             <!--<md-icon>{{ menuitem.icon }}</md-icon>-->
@@ -78,51 +77,9 @@
             <span fxFlex></span>
             <span class="menu-badge mat-{{ badge.type }}" *ngFor="let badge of menuitem.badge">{{ badge.value }}</span>
           </a>
-          <!-- <a appAccordionToggle class="relative" md-ripple href="{{menuitem.state}}" *ngIf="menuitem.type === 'extLink'">
-            <md-icon>{{ menuitem.icon }}</md-icon>
-            <span>{{ menuitem.name | translate }}</span>
-            <span fxFlex></span>
-            <span class="menu-badge mat-{{ badge.type }}" *ngFor="let badge of menuitem.badge">{{ badge.value }}</span>
-          </a>-->
-          <!--<a appAccordionToggle class="relative" md-ripple href="{{menuitem.state}}" target="_blank" *ngIf="menuitem.type === 'extTabLink'">
-            <md-icon>{{ menuitem.icon }}</md-icon>
-            <span>{{ menuitem.name | translate }}</span>
-            <span fxFlex></span>
-            <span class="menu-badge mat-{{ badge.type }}" *ngFor="let badge of menuitem.badge">{{ badge.value }}</span>
-          </a>-->
-          <!--<a appAccordionToggle class="relative" md-ripple href="javascript:;" *ngIf="menuitem.type === 'sub'">
-            <md-icon>{{ menuitem.icon }}</md-icon>
-            <span>{{ menuitem.name | translate }}</span>
-            <span fxFlex></span>
-            <span class="menu-badge mat-{{ badge.type }}" *ngFor="let badge of menuitem.badge">{{ badge.value }}</span>
-            <md-icon class="menu-caret">arrow_drop_down</md-icon>
-          </a>-->
-          <!--<md-nav-list class="sub-menu" *ngIf="menuitem.type === 'sub'">
-            <md-list-item *ngFor="let childitem of menuitem.children" routerLinkActive="open" >
-              <a [routerLink]="['/', menuitem.state, childitem.state ]" class="relative" md-ripple>{{ childitem.name | translate }}</a>
-            </md-list-item>
-          </md-nav-list>-->
         </md-list-item>
-        <!-- <md-divider></md-divider>
-        <md-list-item>
-          <a (click)="addMenuItem()">
-            <md-icon>add</md-icon>
-            <span>Add</span>
-          </a>
-        </md-list-item>-->
       </md-nav-list>
     </md-sidenav>
-
-    <!--<md-sidenav #end align="end" class="chat-panel" mode="over" opened="false">-->
-    <!--<md-tab-group [selectedIndex]="1" md-stretch-tabs>-->
-    <!--<md-tab>-->
-    <!--<ng-template md-tab-label>Notifications</ng-template>-->
-    <!--<div class="scroll text-center pos-rel top-50">-->
-    <!--coming soon...-->
-    <!--</div>-->
-    <!--</md-tab>-->
-    <!--</md-tab-group>-->
-    <!--</md-sidenav>-->
 
     <md-sidenav #endTab align="end" class="chat-panel right-side-nav-br-radius" mode="over" opened="false">
       <div *ngIf="tabMode == 'notifi'" class="tab-container-chat-noti scroll  pos-rel" infinite-scroll
@@ -156,7 +113,7 @@
           </md-tab>
         </md-tab-group>
         <label style="padding: 17px 10px 11px;">Season</label>
-        <select [(ngModel)]="seasonName" class="form-control-duplicate-season width220px form-control-duplicate-season"
+        <select class="form-control-duplicate-season width220px form-control-duplicate-season"
           (change)="changeSeason($event.target.value)" mdTooltip="Filter your season" [mdTooltipPosition]="'below'">
           <option [selected]="seasonId == 'All Season'">All Season</option>
           <option *ngFor="let season of seasonData" [selected]="seasonId == season._id" [value]="season._id">
