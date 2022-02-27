@@ -97,9 +97,6 @@ export class NewTeamComponent {
         this.loadData()
     }
     async loadData() {
-
-        //console.log("this.selectedSeasonId", this.selectedSeasonId);
-
         this.errorMap = new MapService();
         $('.mat-list-item').removeClass('open');  // remoce active class
         $('.Teams_state').addClass('open');
@@ -142,7 +139,7 @@ export class NewTeamComponent {
         else {
             this.selectedSeasonId = localStorage.getItem('selectedSeasonId')
             this.selectedSeason = this.seasonData.find(season => season._id == this.selectedSeasonId)
-            this.seasonEndDateYearEnd = moment(this.selectedSeason.endDate).endOf("year")
+            this.seasonEndDateYearEnd = !_.isEmpty(this.selectedSeason) ? moment(this.selectedSeason.endDate).endOf("year") : null
             this.tabListArr = ['Athletes', 'Coaches', 'Events'];
             if (this.seasonData.length > 0) {
                 this.teamdata.season = this.selectedSeasonId != "All Season"
@@ -157,7 +154,7 @@ export class NewTeamComponent {
             "filters": []
         };
         this.allArrList = ['athleteListArr', 'coachListArr'];
-        let AgeLabel = `Age (as on ${moment(this.seasonEndDateYearEnd).format('ll')})`
+        let AgeLabel = !_.isEmpty(this.seasonEndDateYearEnd) ? `Age (as on ${moment(this.seasonEndDateYearEnd).format('ll')})` : ''
         this.metaColumnList = [
             {
                 mycolumn: [
