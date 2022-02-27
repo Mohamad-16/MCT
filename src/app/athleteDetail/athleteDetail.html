@@ -57,23 +57,23 @@
                 <div class="col-md-8 plr0 right-panel">
                     <ul class="li-inline plr0 mb0 pull-right">
                         <li *ngIf="athleteDetail.isDeactivaeReq">
-                            <confirmDelete (emitFun)="respondToDeactivationRequest(false)" [arrIndex]="cIndex+1">
+                            <confirmDelete (emitFun)="respondToDeactivationRequest(false)">
                                 <button class="btn-deActivation font-13 ">Cancel Membership</button>
                             </confirmDelete>
                         </li>
                         <li *ngIf="athleteDetail.isDeactivaeReq">
-                            <confirmDelete (emitFun)="respondToDeactivationRequest(true)" [arrIndex]="cIndex+1">
+                            <confirmDelete (emitFun)="respondToDeactivationRequest(true)">
                                 <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Undo Cancel Membership
                                 </button>
                             </confirmDelete>
                         </li>
                         <li *ngIf="param.requestId">
-                            <confirmDelete (emitFun)="respondToScopeRequest(true)" [arrIndex]="cIndex+1">
+                            <confirmDelete (emitFun)="respondToScopeRequest(true)">
                                 <button class="btn-approve font-13">Approve</button>
                             </confirmDelete>
                         </li>
                         <li *ngIf="param.requestId">
-                            <confirmDelete (emitFun)="respondToScopeRequest(false)" [arrIndex]="cIndex+1">
+                            <confirmDelete (emitFun)="respondToScopeRequest(false)">
                                 <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Reject</button>
                             </confirmDelete>
                         </li>
@@ -96,14 +96,14 @@
                         </li> -->
                         <li
                             *ngIf="!this.athleteDetail.isRejected && !athleteDetail.isRegisterd && !param.requestId && !param.preApprovalReqId && !isInactive">
-                            <confirmDelete (emitFun)="changeStatusFalse($event, list,false)" [arrIndex]="cIndex+1">
+                            <confirmDelete (emitFun)="changeStatusFalse($event,false)">
                                 <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15"
                                     [disabled]="athleteDetail.isRegisterd">Reject</button>
                             </confirmDelete>
                         </li>
                         <li
                             *ngIf="!this.athleteDetail.isRejected && !athleteDetail.isRegisterd && !param.requestId && !param.preApprovalReqId && !isInactive">
-                            <confirmDelete (emitFun)="changeStatusTrue($event, list,true)" [arrIndex]="cIndex+1">
+                            <confirmDelete (emitFun)="changeStatusTrue($event,true)">
                                 <button class="btn-approve font-13"
                                     [disabled]="athleteDetail.isRegisterd">Approve</button>
                             </confirmDelete>
@@ -114,12 +114,12 @@
                         </li> -->
                         <li
                             *ngIf="athleteDetail.isRegisterd && athleteDetail.isActive && !athleteDetail.isDeactivaeReq && !param.preApprovalReqId">
-                            <confirmDelete (emitFun)="respondToDeactivationRequest(false)" [arrIndex]="cIndex+1">
+                            <confirmDelete (emitFun)="respondToDeactivationRequest(false)">
                                 <button class="btn-deActivation font-13 ">Cancel Membership</button>
                             </confirmDelete>
                         </li>
                         <li *ngIf="athleteDetail.isRegisterd && !athleteDetail.isActive && !param.preApprovalReqId">
-                            <confirmDelete (emitFun)="activateDeactivate(true)" [arrIndex]="cIndex+1">
+                            <confirmDelete (emitFun)="activateDeactivate(true)">
                                 <button class="btn-approve font-13">Activate</button>
                             </confirmDelete>
                         </li>
@@ -276,7 +276,7 @@
                                 (emitFun)="deleteContact(clist)" [valueShowData]="10">
                                 <span class="pos-absolute deleteIcon cursorPt miconcloseX" style='z-index: 2'></span>
                             </confirmBack>
-                            <newfamily (emitfun)="updateContact($event , res)" [myindex]="ix" [data]="clist"
+                            <newfamily (emitfun)="updateContact($event)" [myindex]="ix" [data]="clist"
                                 *ngIf="!param.requestId" [readOnly]="param.requestId || isInactive">
                                 <p class="width100 mb0 ptextColor">
                                     <span class="max-width90 ellipsis">
@@ -320,7 +320,7 @@
 
                         </div>
                         <div class="col-md-2 address-add-box" *ngIf="!(isInactive || param.requestId)">
-                            <newfamily (emitfun)="updateContact($event , res)" [myindex]="'new'"
+                            <newfamily (emitfun)="updateContact($event)" [myindex]="'new'"
                                 [age]="athleteDetail.age">
                                 <div class="row plusIcon">
                                     <p class="ptextColor">
@@ -389,7 +389,7 @@
                                         <span class="tagText" *ngIf="athleteDetail.prefLocationId.length == 0">No location mapped.</span>-->
                                         <div *ngIf="!isInactive">
                                             <new_location_c [selectedLocation]="athleteDetail.prefLocationId"
-                                            (emitfun)="updateLocation($event ,res)">
+                                            (emitfun)="updateLocation($event)">
                                             <span class=" pl10 clr-primary font-13 cursorPt newLocation">
                                                 + New Location
                                             </span>
@@ -708,23 +708,23 @@
 
 
                             <span *ngIf=" tabListArr[selectedTabIndx]=='Family Unit'">
-                                <newfamily2 (emitfun)=" addNewFamily2($event, res)">
+                                <newfamily2 (emitfun)=" addNewFamily2($event)">
                                     <button class="addBtn pull-right mtb13">+ New Family</button>
                                 </newfamily2>
                             </span>
                             <newTeam [dob]="athleteDetail.dob" [forAthletes]="true"
                                 *ngIf="tabListArr[selectedTabIndx] == 'Teams'" [alreadySelectedTeam]="rows"
-                                [atheleteSeason]="atheleteSeason" (emitfun)="addNewTeam($event, res)"
+                                [atheleteSeason]="atheleteSeason" (emitfun)="addNewTeam($event)"
                                 [atheleteLocation]="atheleteLocation">
                                 <button class="addBtn pull-right mtb13">+ New Team</button>
                             </newTeam>
                             <newClass *ngIf="tabListArr[selectedTabIndx] == 'Upcoming Events'"
                                 [filter]="filterForAddingEvents" [alreadySelectedClass]="rows"
-                                (emitfun)="addNewClass($event, res)">
+                                (emitfun)="addNewClass($event)">
                                 <button class="addBtn pull-right mtb13">+ Add To An Event</button>
                             </newClass>
                             <newClass *ngIf="tabListArr[selectedTabIndx] == 'Classes'" [filter]="filterForAddingClass"
-                                [alreadySelectedClass]="rows" (emitfun)="addNewClass($event, res)">
+                                [alreadySelectedClass]="rows" (emitfun)="addNewClass($event)">
                                 <button class="addBtn pull-right mtb13">+ Add To A Class</button>
                             </newClass>
 
@@ -1014,15 +1014,15 @@
                                                 <select class="form-control" (ngModel)="selectedHistoryType"
                                                     (change)="onHistoryTypeSelect($event.target.value)">
                                                     <option [value]="historyTypes.membershipHistory"
-                                                        [selected]="selectedHistoryType==historyTypes.membershipHistory">
+                                                        [selected]="selectedHistoryType==historyTypes['membershipHistory']">
                                                         Membership History
                                                     </option>
                                                     <option [value]="historyTypes.teamHistory"
-                                                        [selected]="selectedHistoryType==historyTypes.teamHistory">
+                                                        [selected]="selectedHistoryType==historyTypes['membershipHistory']">
                                                         Team History
                                                     </option>
                                                     <option [value]="historyTypes.eventHistory"
-                                                        [selected]="selectedHistoryType==historyTypes.eventHistory">
+                                                        [selected]="selectedHistoryType==historyTypes['membershipHistory']">
                                                         Event History
                                                     </option>
                                                 </select>
@@ -1167,7 +1167,7 @@
                                         *ngIf="list?.key == 'season'">
 
                                         <div *ngIf="selectedTabIndx == 8">
-                                            {{fgs}} {{row[list.key]}}
+                                            {{row[list.key]}}
                                         </div>
 
                                     </ng-template>
@@ -1193,7 +1193,7 @@
                             </ngx-datatable>
                         </div>
                         <!-- Pagination -->
-                        <div class="col-md-12 tab-header bg-col-ffffff plr0" *ngIf="tabListArr[selectedTabIndx] !== 'Upcoming Events'">
+                        <!-- <div class="col-md-12 tab-header bg-col-ffffff plr0" *ngIf="tabListArr[selectedTabIndx] !== 'Upcoming Events'">
                             <select class='form-control pull-right width160px height35px mb13 mlr15' name="limit"
                                 id="limit" (change)="onRowLimitChange($event.target.value)" style="height: 35px;">
                                 <option [selected]='currentRowLimit === 5' value="5">5 rows per page</option>
@@ -1201,7 +1201,7 @@
                                 <option [selected]='currentRowLimit === 50' value="50">50 rows per page</option>
                                 <option [selected]='currentRowLimit === 100' value="100">100 rows per page</option>
                             </select>
-                        </div>
+                        </div> -->
                     </div>
 
                 </div>
