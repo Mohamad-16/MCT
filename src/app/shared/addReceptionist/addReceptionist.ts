@@ -158,18 +158,19 @@ export class AddReceptionistDialogueComponet {
             this.showErrorMessage("Please enter a valid email ID")
             return false
         }
-        else if (!this.receptionistDetail.contact || this.receptionistDetail.contact == "") {
-            this.showErrorMessage("Please enter phone number")
-            return false
-        }
-        else if (this.receptionistDetail.contact && !phoneNumberRegex.test(this.receptionistDetail.contact)) {
-            this.showErrorMessage("Please enter a valid phone number")
-            return false
-        }
-        else if (this.receptionistDetail.contacts.length == 0) {
-            this.showErrorMessage("Please add at least one emergency contact")
-            return false
-        }
+        // contacts not mandotary for receptionist
+        // else if (!this.receptionistDetail.contact || this.receptionistDetail.contact == "") {
+        //     this.showErrorMessage("Please enter phone number")
+        //     return false
+        // }
+        // else if (this.receptionistDetail.contact && !phoneNumberRegex.test(this.receptionistDetail.contact)) {
+        //     this.showErrorMessage("Please enter a valid phone number")
+        //     return false
+        // }
+        // else if (this.receptionistDetail.contacts.length == 0) {
+        //     this.showErrorMessage("Please add at least one emergency contact")
+        //     return false
+        // }
         return true
     }
 
