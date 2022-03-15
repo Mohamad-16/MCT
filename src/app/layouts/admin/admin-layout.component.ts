@@ -164,12 +164,17 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
             this.chatListCopy = this.chatList
           },
           err => {
-
+            this.teamListLoading = false;
+            let showerror = JSON.parse(err._body);
+            this.ErrorshowService.Showerror(showerror);
           }
         )
       },
       err => {
-
+        //console.log("err++", err)
+        this.teamListLoading = false;
+        let showerror = JSON.parse(err._body);
+        this.ErrorshowService.Showerror(showerror);
       }
     )
   }
