@@ -1,0 +1,31 @@
+variables:
+  BASE_IMAGE_NAME: registry.digitalocean.com/hmport/mycheertribe/webapp
+
+before_script:
+  - docker login -u $DO_CRED -p $DO_CRED registry.digitalocean.com
+
+build:staging:
+  only:
+    - STAGE
+  script:
+    - export VERSION=$(date +%d.%m.%y)
+    - echo " $CI_COMMIT_REF_NAME "
+    - npm i && npm run build:stage
+    - docker build -t $BASE_IMAGE_NAME:stage-$VERSION .
+    - docker tag  $BASE_IMAGE_NAME:stage-$VERSION  $BASE_IMAGE_NAME:stage-latest
+    - docker push $BASE_IMAGE_NAME:stage-$VERSION
+    - docker push $BASE_IMAGE_NAME:stage-latest
+  tags: [mct]
+
+build:production:
+  only:
+    - LIVE
+  script:
+    - export VERSION=$(date +%d.%m.%y)
+    - echo " $CI_COMMIT_REF_NAME "
+    - npm i && npm run build:prod
+    - docker build -t $BASE_IMAGE_NAME:live-$VERSION .
+    - docker tag  $BASE_IMAGE_NAME:live-$VERSION  $BASE_IMAGE_NAME:live-latest
+    - docker push $BASE_IMAGE_NAME:live-$VERSION
+    - docker push $BASE_IMAGE_NAME:live-latest
+  tags: [mct]
