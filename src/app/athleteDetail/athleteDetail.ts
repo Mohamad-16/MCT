@@ -1952,22 +1952,22 @@ export class AthleteDetailComponent {
 
     async validateForSave() {
 
-        const hasAgeViolatingTeams = this.hasAgeViolatingTeams()
-        if (hasAgeViolatingTeams.yes) {
-            var promises = []
-            for (const team of hasAgeViolatingTeams.violatingTeams) {
-                let reqObj = {
-                    "teamId": team._id,
-                    "athletsIds": [
-                        this.athleteDetail._id
-                    ]
-                }
-                promises.push(this.deleteAthleteFromTeams(reqObj));
-            }
-            this.listLoader = true
-            await Promise.all(promises);
-            this.listLoader = false
-        }
+        // const hasAgeViolatingTeams = this.hasAgeViolatingTeams()
+        // if (hasAgeViolatingTeams.yes) {
+        //     var promises = []
+        //     for (const team of hasAgeViolatingTeams.violatingTeams) {
+        //         let reqObj = {
+        //             "teamId": team._id,
+        //             "athletsIds": [
+        //                 this.athleteDetail._id
+        //             ]
+        //         }
+        //         promises.push(this.deleteAthleteFromTeams(reqObj));
+        //     }
+        //     this.listLoader = true
+        //     await Promise.all(promises);
+        //     this.listLoader = false
+        // }
         if (this.isValidationSuccess()) {
             this.askForSaveConfirmation()
         }
