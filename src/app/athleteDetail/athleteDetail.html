@@ -539,11 +539,6 @@
                                             Registration payment
                                         </span>
                                     </p>
-                                    <!-- <p class="mtb0 formStatus hidden-content text-center"
-                                                                    [ngClass]="athleteDetail.filledAthleteMembershipForm ? 'Downloaded' : ''">
-                                                                    {{athleteDetail.filledAthleteMembershipForm ? "Submitted": "Not Submitted"}}
-                                                                </p> -->
-
                                     <select class="mtb0 hidden-content text-center"
                                         [ngClass]="athleteDetail.isRegPaid ? 'greenText' : 'redText'"
                                         [(ngModel)]="athleteDetail.isRegPaid">
@@ -551,6 +546,25 @@
                                             Yes
                                         </option>
                                         <option [ngValue]='false' [selected]="!athleteDetail.isRegPaid">
+                                            No
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col width20p pad15 height-130">
+                                <div class="centerText">
+                                    <p class="width100 mb0 ptextColor text-center">
+                                        <span class="max-width90 ellipsis">
+                                            Attendance Policy
+                                        </span>
+                                    </p>
+                                    <select class="mtb0 hidden-content text-center"
+                                        [ngClass]="athleteDetail.attendancePolicy ? 'greenText' : 'redText'"
+                                        [(ngModel)]="athleteDetail.attendancePolicy">
+                                        <option [ngValue]='true' [selected]="athleteDetail.attendancePolicy">
+                                            Yes
+                                        </option>
+                                        <option [ngValue]='false' [selected]="!athleteDetail.attendancePolicy">
                                             No
                                         </option>
                                     </select>
