@@ -803,6 +803,7 @@ export class AthleteDetailComponent {
             "deactivateReason": athleteDetail.deactivationReason,
             "filledAASCFParticipantWaiverForm": athleteDetail.filledAASCFParticipantWaiverForm ? athleteDetail.filledAASCFParticipantWaiverForm : false,
             "filledAthleteMembershipForm": athleteDetail.filledAthleteMembershipForm ? athleteDetail.filledAthleteMembershipForm : false,
+            "attendancePolicy": athleteDetail.attendancePolicy ? athleteDetail.attendancePolicy : false,
             "payment": !_.isUndefined(athleteDetail.payment) ? athleteDetail.payment : false,
             "invoice": !_.isUndefined(athleteDetail.invoice) ? athleteDetail.invoice : false,
             "isRegPaid": !_.isUndefined(athleteDetail.isRegPaid) ? athleteDetail.isRegPaid : false,
@@ -1791,6 +1792,7 @@ export class AthleteDetailComponent {
             requestId: this.param.preApprovalReqId,
             filledAASCFParticipantWaiverForm: this.athleteDetail.filledAASCFParticipantWaiverForm,
             filledAthleteMembershipForm: this.athleteDetail.filledAthleteMembershipForm,
+            attendancePolicy: this.athleteDetail.attendancePolicy,
             payment: this.athleteDetail.payment,
             invoice: this.athleteDetail.invoice,
             isRegPaid: this.athleteDetail.isRegPaid
@@ -2057,6 +2059,10 @@ export class AthleteDetailComponent {
             this.showErrorMessage("Please choose AASCF Waiver")
             return false
         }
+        else if (!_.isBoolean(this.athleteDetail.attendancePolicy)) {
+            this.showErrorMessage("Please choose Attendance Policy")
+            return false
+        }
         else if (!_.isBoolean(this.athleteDetail.filledAthleteMembershipForm)) {
             this.showErrorMessage("Please choose AASCF Membership")
             return false
@@ -2137,6 +2143,7 @@ export class AthleteDetailComponent {
             adminNotes: this.athleteDetail.adminNotes,
             filledAASCFParticipantWaiverForm: this.athleteDetail.filledAASCFParticipantWaiverForm,
             filledAthleteMembershipForm: this.athleteDetail.filledAthleteMembershipForm,
+            attendancePolicy: this.athleteDetail.attendancePolicy,
             payment: this.athleteDetail.payment,
             invoice: this.athleteDetail.invoice,
             isRegPaid: this.athleteDetail.isRegPaid,
@@ -3035,6 +3042,7 @@ export class AthleteDetailComponent {
             "deactivateReason": athleteDetail.user[0].deactivationReason,
             "filledAASCFParticipantWaiverForm": athleteDetail.user[0].filledAASCFParticipantWaiverForm ? athleteDetail.user[0].filledAASCFParticipantWaiverForm : false,
             "filledAthleteMembershipForm": athleteDetail.user[0].filledAthleteMembershipForm ? athleteDetail.user[0].filledAthleteMembershipForm : false,
+            "attendancePolicy": athleteDetail.user[0].attendancePolicy ? athleteDetail.user[0].attendancePolicy : false,
             "payment": !_.isUndefined(athleteDetail.user[0].payment) ? athleteDetail.user[0].payment : false,
             "invoice": !_.isUndefined(athleteDetail.user[0].invoice) ? athleteDetail.user[0].invoice : false,
             "isRegPaid": !_.isUndefined(athleteDetail.user[0].isRegPaid) ? athleteDetail.user[0].isRegPaid : false,
@@ -3202,6 +3210,10 @@ export class AthleteDetailComponent {
         }
         else if (!_.isBoolean(this.athleteDetail.filledAthleteMembershipForm)) {
             this.showErrorMessage("Please choose AASCF Membership")
+            return false
+        }
+        else if (!_.isBoolean(this.athleteDetail.attendancePolicy)) {
+            this.showErrorMessage("Please choose Attendance Policy")
             return false
         }
         else if (!_.isBoolean(this.athleteDetail.invoice)) {
