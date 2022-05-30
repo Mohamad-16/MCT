@@ -77,23 +77,6 @@
                                 <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Reject</button>
                             </confirmDelete>
                         </li>
-                        <!-- 
-                        <li *ngIf="param.preApprovalReqId && !athleteDetail.isRegisterd">
-                            <confirmDelete (emitFun)="respondToPreApprovalReqest(true)" [arrIndex]="cIndex+1">
-                                <button class="btn-approve font-13">Approve</button>
-                            </confirmDelete>
-                        </li>
-                        <li *ngIf="param.preApprovalReqId && !athleteDetail.isRegisterd">
-                            <confirmDelete (emitFun)="respondToPreApprovalReqest(false)" [arrIndex]="cIndex+1">
-                                <button class="btn-deleteClr btn-basic font-13 ptb5  plr25 mr15">Reject</button>
-                            </confirmDelete>
-                        </li> -->
-                        <!-- <li class="resetPass cursorPt">
-                            <confirmDelete (emitFun)="resetPass()"
-                                *ngIf="athleteDetail.email && athleteDetail.email != ''">
-                                Reset Password
-                            </confirmDelete>
-                        </li> -->
                         <li
                             *ngIf="!this.athleteDetail.isRejected && !athleteDetail.isRegisterd && !param.requestId && !param.preApprovalReqId && !isInactive">
                             <confirmDelete (emitFun)="changeStatusFalse($event,false)">
@@ -108,10 +91,6 @@
                                     [disabled]="athleteDetail.isRegisterd">Approve</button>
                             </confirmDelete>
                         </li>
-                        <!-- <li
-                            *ngIf="athleteDetail.isRegisterd && !athleteDetail.isDeactivaeReq && athleteDetail.isActive && !param.preApprovalReqId">
-                            <button class="btn-approve font-13" (click)="validateForSave()">Save</button>
-                        </li> -->
                         <li
                             *ngIf="athleteDetail.isRegisterd && athleteDetail.isActive && !athleteDetail.isDeactivaeReq && !param.preApprovalReqId">
                             <confirmDelete (emitFun)="respondToDeactivationRequest(false)">

@@ -195,6 +195,7 @@ export class DashboardComponent implements OnDestroy {
     uniqueAthletes = 0;
     getImageUrl = getImageUrl
     getCDNUrl = getCDNUrl
+    isEmpty = _.isEmpty
 
     constructor(private _lighboxConfig: LightboxConfig, private _lightbox: Lightbox,
         private atp: AmazingTimePickerService, public CalenderService: CalenderService,
