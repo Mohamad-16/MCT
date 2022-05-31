@@ -138,10 +138,6 @@ export class NewTeamModelDialoueComponet {
             // "sort": [
             //     ""
             // ],
-            "pagination": {
-                "page": 0,
-                "limit": 0
-            },
             "filters": {
                 "type": "VALUE",
                 "valueFilters": []
