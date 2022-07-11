@@ -29,6 +29,7 @@ import { LocationRefreshService } from './services/locationRefreshService';
 import { ChatRefreshService } from "./services/chatRefreshService";
 import { loginService } from "./services/login.service";
 import { SettingService } from './services/settingService';
+import { SubscriptionService } from './services/subscription.service';
 import { CalenderService } from './services/calenderService';
 import { TeamService } from './services/team.service';
 import { MessagingService } from './services/message.service';
@@ -118,6 +119,7 @@ export class CustomOption extends ToastOptions {
     VerificationService,
     AthleteService,
     StaffService,
+    SubscriptionService,
     FileServices,
     { provide: ToastOptions, useClass: CustomOption },
   ],

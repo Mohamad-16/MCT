@@ -1,12 +1,8 @@
 <div class="app" #root="$implicit" dir="ltr"
   [ngClass]="{'app-dark': dark, 'boxed': boxed, 'collapsed-sidebar': collapseSidebar, 'compact-sidebar': compactSidebar}">
   <md-toolbar class="main-header">
-    <!-- (click)="sidemenu.toggle()" -->
     <div class="col-sm-12" style="display: flex;align-items: center">
       <div class="col-sm-4" style="display: flex;align-items: center">
-        <!-- <button md-icon-button>
-              <img class="width30px" src="../../../assets/cheerTribeImages/meniIcon_outlaws.png">
-            </button> -->
         <div style="padding-bottom: 7px">
           <img class="headerlogo" src="../../assets/cheerTribeImages/cheerTribeLogo4.png">
         </div>
@@ -46,14 +42,6 @@
             <md-icon>settings</md-icon>
             Change Password
           </button>
-          <!-- <button md-menu-item>
-            <md-icon>notifications_off</md-icon>
-            Disable notifications
-          </button> -->
-          <!-- <button md-menu-item (click)="navigateComponent('create')">
-            <md-icon>account_box</md-icon>
-            Create Tenant
-          </button> -->
           <button md-menu-item (click)="signOut()">
             <md-icon>exit_to_app</md-icon>
             Sign Out
@@ -69,60 +57,15 @@
       <md-nav-list appAccordion class="navigation">
         <md-list-item appAccordionLink *ngFor="let menuitem of tempMenuArr" group="{{menuitem.state}}"
           [ngClass]="menuitem.state+'_state'" mdTooltip="{{menuitem.info | translate}}" [mdTooltipPosition]="'right'">
-          <!--[ngClass]="menuitem.activeClass? open:'inActive'"-->
           <a appAccordionToggle class="relative" md-ripple [routerLink]="['/', menuitem.state]"
             *ngIf="menuitem.type === 'link'">
-            <!--<md-icon>{{ menuitem.icon }}</md-icon>-->
             <span class="{{ menuitem.icon }}"> </span>
-            <!--<span class="menuTile">{{ menuitem.name | translate }}</span>-->
             <span fxFlex></span>
             <span class="menu-badge mat-{{ badge.type }}" *ngFor="let badge of menuitem.badge">{{ badge.value }}</span>
           </a>
-          <!-- <a appAccordionToggle class="relative" md-ripple href="{{menuitem.state}}" *ngIf="menuitem.type === 'extLink'">
-            <md-icon>{{ menuitem.icon }}</md-icon>
-            <span>{{ menuitem.name | translate }}</span>
-            <span fxFlex></span>
-            <span class="menu-badge mat-{{ badge.type }}" *ngFor="let badge of menuitem.badge">{{ badge.value }}</span>
-          </a>-->
-          <!--<a appAccordionToggle class="relative" md-ripple href="{{menuitem.state}}" target="_blank" *ngIf="menuitem.type === 'extTabLink'">
-            <md-icon>{{ menuitem.icon }}</md-icon>
-            <span>{{ menuitem.name | translate }}</span>
-            <span fxFlex></span>
-            <span class="menu-badge mat-{{ badge.type }}" *ngFor="let badge of menuitem.badge">{{ badge.value }}</span>
-          </a>-->
-          <!--<a appAccordionToggle class="relative" md-ripple href="javascript:;" *ngIf="menuitem.type === 'sub'">
-            <md-icon>{{ menuitem.icon }}</md-icon>
-            <span>{{ menuitem.name | translate }}</span>
-            <span fxFlex></span>
-            <span class="menu-badge mat-{{ badge.type }}" *ngFor="let badge of menuitem.badge">{{ badge.value }}</span>
-            <md-icon class="menu-caret">arrow_drop_down</md-icon>
-          </a>-->
-          <!--<md-nav-list class="sub-menu" *ngIf="menuitem.type === 'sub'">
-            <md-list-item *ngFor="let childitem of menuitem.children" routerLinkActive="open" >
-              <a [routerLink]="['/', menuitem.state, childitem.state ]" class="relative" md-ripple>{{ childitem.name | translate }}</a>
-            </md-list-item>
-          </md-nav-list>-->
         </md-list-item>
-        <!-- <md-divider></md-divider>
-        <md-list-item>
-          <a (click)="addMenuItem()">
-            <md-icon>add</md-icon>
-            <span>Add</span>
-          </a>
-        </md-list-item>-->
       </md-nav-list>
     </md-sidenav>
-
-    <!--<md-sidenav #end align="end" class="chat-panel" mode="over" opened="false">-->
-    <!--<md-tab-group [selectedIndex]="1" md-stretch-tabs>-->
-    <!--<md-tab>-->
-    <!--<ng-template md-tab-label>Notifications</ng-template>-->
-    <!--<div class="scroll text-center pos-rel top-50">-->
-    <!--coming soon...-->
-    <!--</div>-->
-    <!--</md-tab>-->
-    <!--</md-tab-group>-->
-    <!--</md-sidenav>-->
 
     <md-sidenav #endTab align="end" class="chat-panel right-side-nav-br-radius" mode="over" opened="false">
       <div *ngIf="tabMode == 'notifi'" class="tab-container-chat-noti scroll  pos-rel" infinite-scroll
@@ -142,11 +85,6 @@
           <div *ngIf="!notificationLoader">
             <div class="notificLoader"></div>
           </div>
-          <!-- <div>
-            <div *ngIf="notificationList.length == 0" class="centerText font-18">
-              No Notifications
-            </div>
-          </div> -->
         </div>
       </div>
       <div *ngIf="tabMode=='chat'" class="tab-container-chat-noti">
@@ -156,7 +94,7 @@
           </md-tab>
         </md-tab-group>
         <label style="padding: 17px 10px 11px;">Season</label>
-        <select [(ngModel)]="seasonName" class="form-control-duplicate-season width220px form-control-duplicate-season"
+        <select class="form-control-duplicate-season width220px form-control-duplicate-season"
           (change)="changeSeason($event.target.value)" mdTooltip="Filter your season" [mdTooltipPosition]="'below'">
           <option [selected]="seasonId == 'All Season'">All Season</option>
           <option *ngFor="let season of seasonData" [selected]="seasonId == season._id" [value]="season._id">
@@ -199,12 +137,6 @@
     <div class="modal-body" style="text-align:center">
       <img [src]="getImageUrl(profileImage)" placeholderImg="admin" style="width:120px;border-radius: 50%;">
       <br>
-      <!-- <fileUpload1 (emitfun)="upload_Profile($event ,res)" [filetypes]="coverImgTypes" [fileSizes]="fileSizes">
-            <p class=" brdr-rds-15 dis-inline-blk pad10">
-                <i class="fa fa-edit"></i>
-            </p> -->
-      <!-- </fileUpload1> -->
-      <!-- {{loginUser|json}} -->
       <h5>{{loginUser.name.firstName}} {{loginUser.name.lastName}}</h5>
       <h5>{{loginUser.emailId}}</h5>
       <h5>{{loginUser.role}}</h5>

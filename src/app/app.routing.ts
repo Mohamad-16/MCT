@@ -109,6 +109,11 @@ export const AppRoutes: Routes = [{
     canActivate: [AuthServiceCheck]
   },
   {
+    path: 'Payment',
+    loadChildren: './payment/payment.module#PaymentModule',
+    canActivate: [AuthServiceCheck]
+  },
+  {
     path: 'editTeam/:teamlId',
     loadChildren: './newTeam/newTeam.module#NewTeamModule',
     canActivate: [AuthServiceCheck]

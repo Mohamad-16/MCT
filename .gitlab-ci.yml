@@ -29,3 +29,16 @@ build:production:
     - docker push $BASE_IMAGE_NAME:live-$VERSION
     - docker push $BASE_IMAGE_NAME:live-latest
   tags: [mct]
+
+build:development:
+  only:
+    - development
+  script:
+    - export VERSION=$(date +%d.%m.%y)
+    - echo " $CI_COMMIT_REF_NAME "
+    - npm i && npm run build:qa
+    - docker build -t $BASE_IMAGE_NAME:development-$VERSION .
+    - docker tag  $BASE_IMAGE_NAME:development-$VERSION  $BASE_IMAGE_NAME:development-latest
+    - docker push $BASE_IMAGE_NAME:development-$VERSION
+    - docker push $BASE_IMAGE_NAME:development-latest
+  tags: [mct]

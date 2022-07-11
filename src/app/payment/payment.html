@@ -1,0 +1,57 @@
+<div class="myChreesTribContainer height-100p">
+    <div class="atheleteContainer">
+        <div class="row mlr0">
+            <div class="col-md-6 greetin-row mlr0 ptb15">
+                Payment
+            </div>
+            <div class="tab-container setTopBrdrRadius">
+                <div class=" col-md-12 search-container">
+                    <div class="row bg-header-detail brdr-btm-black-1 ptb15 brdr-rds-top-10">
+                        <div class="col-md-6 athlete-label font-w-500 font-15 clr-blck-opcty7 font-color-ffffff">
+                            Manage Payment
+                        </div>
+                    </div>
+                </div>
+                <div class="row mlr0 table-container" *ngIf="loading">
+                    <div class="overlay">
+                        <div class="loaderImage"><img src="../../assets/images/star.png" /></div>
+                    </div>
+                </div>
+                <div class="payment-content">
+                    <div class="subscriptions">
+                        <div class="current-subscription">
+                            <div class="sub-title" style="background-color: rgba(163, 163, 255, 0.9) !important;">
+                                <div class="title">Current Subscription Status</div>
+                                <div class="primaryBtn" style="padding-left: 20px;">
+                                    <button class="exportBtn">{{button}}</button>
+                                </div>
+                            </div>
+                            <div class="subscription-details">
+                                <div class="info">Total Athletes: {{tenantInfo.maxAthletes}} </div>
+                                <div class="info">Total Locations: {{tenantInfo.maxLocations}} </div>
+                            </div>
+                        </div>
+                        <div class="addons">
+                            <div class="athleteAddon" #athlete_addon>
+                                <div class="title">Athlete Add on</div>
+                            </div>
+                            <div class="locationaddon" #location_addon>
+                                <div class="title">Location Add on</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="subscription-history">
+                        <div class="sub-title" style="background-color: rgba(163, 163, 255, 0.9) !important; font-size: x-large;">
+                            History
+                        </div>
+                    </div>
+                </div>
+                <div class="subscriptions" *ngIf="showSubscription">
+                    <div class="locationaddon" #subscription>
+                        <div class="title">Location Add on</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
