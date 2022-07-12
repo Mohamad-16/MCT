@@ -979,6 +979,7 @@ export class AthleteDetailComponent {
         this.listLoader = false
         this.athleteDetailTabChange();
         this.getTeamsForCurrentUser();
+        console.log(":::::", this.athleteDetail);
     }
     getAccessType(athlete){
         let accessType ='CHILD'

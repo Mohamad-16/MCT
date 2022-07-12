@@ -560,9 +560,9 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row mlr0 pt10 brdr-btm-ccc-1" [disableAll]="isInactive" *ngIf="athleteDetail.signupDocuments">
+                    <div class="row mlr0 pt10 brdr-btm-ccc-1 mb10" [disableAll]="isInactive">
                         <div class="ml-1 font-17">SignUp Documents</div>
-                        <div class="col-md-12" style="display: flex;">
+                        <div class="col-md-12" style="display: flex;" *ngIf="athleteDetail.signupDocuments; else noData">
                             <div *ngFor="let doc of athleteDetail.signupDocuments" class="col pad5 width20p height-130">
                                 <div class="centerText">
                                     <p class="width100 mb0 ptextColor text-center">
