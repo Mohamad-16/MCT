@@ -32,4 +32,9 @@ export class SubscriptionService {
         return this.http.get(respData.url, { headers: respData.headers }).map(res => res.json());
     }
 
+    getSubscriptionStatus() {
+        var respData = CommonService.authReq('web/api/admin/subscription-status');
+        return this.http.get(respData.url, { headers: respData.headers }).map(res => res.json());
+    }
+
 }

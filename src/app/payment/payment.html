@@ -23,7 +23,7 @@
                             <div class="sub-title" style="background-color: rgba(163, 163, 255, 0.9) !important;">
                                 <div class="title">Current Subscription Status</div>
                                 <div class="primaryBtn" style="padding-left: 20px;">
-                                    <button class="exportBtn">{{button}}</button>
+                                    <button class="exportBtn">{{buttonString}}</button>
                                 </div>
                             </div>
                             <div class="subscription-details">
@@ -32,11 +32,31 @@
                             </div>
                         </div>
                         <div class="addons">
-                            <div class="athleteAddon" #athlete_addon>
-                                <div class="title">Athlete Add on</div>
+                            <div class="athleteAddon">
+                                <h5 style="border-bottom: 1px solid white;" class="pb5">Athlete Add on</h5>
+                                <div>
+                                    <h5>$ {{athlete_addon.pricing[0].value}} (AUD)</h5>
+                                    <span>/ month</span>
+                                    <div class="desc">
+                                        for {{athlete_addon.maxAthletes}} athletes
+                                    </div>
+                                </div>
+                                <div class="paypal-btn">
+                                    <span #athlete_addon_el></span>
+                                </div>
                             </div>
-                            <div class="locationaddon" #location_addon>
-                                <div class="title">Location Add on</div>
+                            <div class="locationAddon">
+                                <h5 style="border-bottom: 1px solid white;" class="pb5">Location Add on</h5>
+                                <div>
+                                    <h5>$ {{location_addon.pricing[0].value}} (AUD)</h5>
+                                    <span>/ month</span>
+                                    <div class="desc">
+                                        for {{location_addon.maxLocations}} location
+                                    </div>
+                                </div>
+                                <div class="paypal-btn">
+                                    <span #location_addon_el></span>
+                                </div>
                             </div>
                         </div>
                     </div>

@@ -88,7 +88,40 @@ datatable-body-cell{
   flex-direction: row;
   align-content: center;
   justify-content: space-between;
-  padding: 20px
+  padding: 20px;
+  height: 40%;
+
+  .addons{
+    display: flex;
+    justify-content: space-around;
+    width: 50%;
+
+    .athleteAddon{
+      background: #A3A3FF;
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      padding: 10px;
+      width: 40%;
+    }
+    .locationAddon{
+      background: #A3A3FF;
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      padding: 10px;
+      width: 40%;
+    }
+  }
+  
 }
 .sub-title{
   display: flex;
@@ -102,4 +135,10 @@ datatable-body-cell{
   font-size: 13px;
   font-weight: 400;
   padding: 7px 35px;
+}
+.subscription-history{
+  .sub-title{
+    color: #ffffff;
+    padding-left: 20px
+  }
 }

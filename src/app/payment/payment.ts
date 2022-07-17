@@ -11,25 +11,64 @@ import { ErrorshowService } from '../services/error_show.service'
 })
 export class PaymentComponent implements OnInit {
   tenantInfo: any = {
-    maxAthletes: 75,
-    maxLocations: 1,
-    subscribed: true
+    currentAthletes: 0,
+    maxAthletes: 0,
+    currentLocations: 0,
+    maxLocations: 0,
+    currentPlan: [],
   }
   subscriptionHistory: Array<any> = []
   subscriptionPaypal
   athletePaypal
   locationPaypal
   loading: boolean = false
-  plan_id: string
+  planId: string
   athlete_addonCount: number = 1
   location_addonCount: number = 1
   showSubscription: boolean = false
   subscription_plans: Array<any> = []
-  @ViewChild('athlete_addon') athlete_addon: ElementRef
-  @ViewChild('location_addon') location_addon: ElementRef
-  button: string = 'Buy'
+  @ViewChild('athlete_addon_el') athlete_addon_el: ElementRef
+  @ViewChild('location_addon_el') location_addon_el: ElementRef
+  buttonString: string = 'Buy'
+  athlete_addon: {
+    pricing: [
+      {
+        currency: 'AUD',
+        value: 0
+      }
+    ],
+    maxAthletes: 0
+  }
+  location_addon: {
+    pricing: [
+      {
+        currency: 'AUD',
+        value: 0
+      }
+    ],
+    maxLocations: 0
+  }
 
-  constructor(public ErrorshowService: ErrorshowService, public subscriptionService: SubscriptionService) {}
+  constructor(public ErrorshowService: ErrorshowService, public subscriptionService: SubscriptionService) {
+    this.athlete_addon = {
+      pricing: [
+        {
+          currency: 'AUD',
+          value: 0
+        }
+      ],
+      maxAthletes: 0
+    }
+    this.location_addon = {
+      pricing: [
+        {
+          currency: 'AUD',
+          value: 0
+        }
+      ],
+      maxLocations: 0
+    }
+  }
 
   async ngOnInit() {
     this.loading = true
@@ -38,9 +77,24 @@ export class PaymentComponent implements OnInit {
     this.initiateAthleteAddon()
     this.initialLocationAddon()
     this.loading = false
-    if(this.tenantInfo.subscribed){
-      this.button = 'Update'
+    if (this.tenantInfo.subscribed) {
+      this.buttonString = 'Update'
     }
+  }
+
+  async getTenantSubscriptionStatus (){
+    this.subscriptionService.getSubscriptionStatus().subscribe(
+      (res) => {
+        this.tenantInfo = res.result
+      },
+      (err) => {
+        this.ErrorshowService.showRespMesg({
+          statusCode: 400,
+          statusMessage: 'Error',
+          result: 'Error while fetching tenant info.'
+        })
+      }
+    )
   }
 
   async initiateSubscriptionPaypal() {
@@ -56,7 +110,7 @@ export class PaymentComponent implements OnInit {
           .Buttons({
             createOrder: async () => {
               this.loading = true
-              let res = await this.subscriptionService.createOrder({ planId: '61e4383b2e569c0370c06ce1' }).toPromise()
+              let res = await this.subscriptionService.createOrder({ planId: this.planId }).toPromise()
               console.log('res:::', res)
               this.loading = false
               return res.result.order_id
@@ -68,6 +122,7 @@ export class PaymentComponent implements OnInit {
               return actions.order
                 .capture()
                 .then(async (details) => {
+                  details.planId = this.planId
                   this.subscriptionService.addSubscription(details).subscribe(
                     (res) => {
                       console.log('details::::', details)
@@ -83,7 +138,7 @@ export class PaymentComponent implements OnInit {
                       this.loading = false
                       this.ErrorshowService.showRespMesg({
                         statusCode: 400,
-                        statusMessage: 'Success',
+                        statusMessage: 'Error',
                         result: 'Problem with processing payment'
                       })
                     }
@@ -93,9 +148,12 @@ export class PaymentComponent implements OnInit {
                   console.log(error)
                   this.loading = false
                 })
+            },
+            style: {
+              shape: 'pill'
             }
           })
-          .render(this.athlete_addon.nativeElement)
+          .render(this.athlete_addon_el.nativeElement)
       } catch (error) {
         console.error('failed to render the PayPal Buttons', error)
       }
@@ -114,7 +172,10 @@ export class PaymentComponent implements OnInit {
           .Buttons({
             createOrder: async () => {
               this.loading = true
-              let res = await this.subscriptionService.createOrder({ planId: '62b1136ac1a7df3b8ceccbea' }).toPromise()
+              let res = await this.subscriptionService
+                .createOrder({ planId: '62b1136ac1a7df3b8ceccbea' })
+                .toPromise()
+                .catch(() => (this.loading = false))
               console.log('res:::', res)
               this.loading = false
               return res.result.order_id
@@ -126,6 +187,7 @@ export class PaymentComponent implements OnInit {
               return actions.order
                 .capture()
                 .then(async (details) => {
+                  details.planId = '62b1136ac1a7df3b8ceccbea'
                   this.subscriptionService.addSubscription(details).subscribe(
                     (res) => {
                       console.log('details::::', details)
@@ -151,9 +213,12 @@ export class PaymentComponent implements OnInit {
                   console.log(error)
                   this.loading = false
                 })
+            },
+            style: {
+              shape: 'pill'
             }
           })
-          .render(this.athlete_addon.nativeElement)
+          .render(this.athlete_addon_el.nativeElement)
       } catch (error) {
         console.error('failed to render the PayPal Buttons', error)
       }
@@ -183,6 +248,7 @@ export class PaymentComponent implements OnInit {
               return actions.order
                 .capture()
                 .then(async (details) => {
+                  details.planId = '62b113b6c1a7df3b8ceccbeb'
                   this.subscriptionService.addSubscription(details).subscribe(
                     (res) => {
                       console.log('details::::', details)
@@ -208,9 +274,12 @@ export class PaymentComponent implements OnInit {
                   console.log(error)
                   this.loading = false
                 })
+            },
+            style: {
+              shape: 'pill'
             }
           })
-          .render(this.location_addon.nativeElement)
+          .render(this.location_addon_el.nativeElement)
       } catch (error) {
         console.error('failed to render the PayPal Buttons', error)
       }
@@ -220,10 +289,23 @@ export class PaymentComponent implements OnInit {
   async getSubscriptionPlans() {
     this.subscriptionService.getSubscriptionPlan().subscribe(
       (res) => {
-        this.subscription_plans = res.data
+        res.result.forEach(e => {
+          if(e.type == 'SUBSCRIPTION') this.subscription_plans.push(e)
+          else if(e.type == 'ADDON' && e.code == 'AAO') this.athlete_addon = e
+          else if(e.type == 'ADDON' && e.code == 'LAO') this.location_addon = e 
+        });
+        console.log('plans:::::',this.subscription_plans);
+        console.log('AAO:::::',this.athlete_addon);
+        console.log('LAO:::::',this.location_addon);
+        
       },
       (err) => {
         this.subscription_plans = []
+        this.ErrorshowService.showRespMesg({
+          statusCode: 400,
+          statusMessage: 'Error',
+          result: 'Error while fetching subscription plans!'
+        })
       }
     )
   }
@@ -235,6 +317,11 @@ export class PaymentComponent implements OnInit {
       },
       (err) => {
         this.subscriptionHistory = []
+        this.ErrorshowService.showRespMesg({
+          statusCode: 400,
+          statusMessage: 'Error',
+          result: 'Error while fetching subscription history!'
+        })
       }
     )
   }
