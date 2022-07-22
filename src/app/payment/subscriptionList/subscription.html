@@ -1,0 +1,35 @@
+<div *ngIf="loading">
+  <div class="rightloader-position rightloader"></div>
+</div>
+
+<div class="exportDialougeContainer" style="overflow: hidden;">
+  <div class="row mlr0 dialouge-header">
+      <div class="col-md-12 ptb10">
+          <span class="dialouge-title font-w-500">
+              Subscription Plans</span>
+          <span class="pull-right miconcloseX closeX pos-rel top5 cursorPt" (click)="closeModel()"></span>
+      </div>
+  </div>
+  <div class="row mlr0 tab-container ">
+    <div class="plans">
+      <div class="plan" *ngFor="let plan of subscription_plans">
+        <div class="locationAddon">
+          <h5 style="border-bottom: 1px solid white;" class="pb5">Location Add on</h5>
+          <div>
+              <h5>$ {{plan.pricing[0].value}} (AUD)</h5>
+              <span>/ month</span>
+              <div class="desc">
+                  for {{plan.maxLocations}} location
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+      <div class="row mlr0 model-footer-custom">
+          <div class="col-md-12 brdr-top-ccc-1 pad15 mlr0">
+            <div class="ptb5 pull-right" #subscription_el></div>
+            <button class="btn-myCheer-cancel ptb5 plr25 pull-right mr15" (click)="closeModel()">Cancel</button>
+          </div>
+      </div>
+  </div>
+</div>

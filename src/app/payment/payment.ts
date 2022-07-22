@@ -1,8 +1,10 @@
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core'
 import { loadScript } from '@paypal/paypal-js'
+import { MdDialog, MdDialogRef, MdDialogConfig, MdTooltip } from '@angular/material';
 
 import { SubscriptionService } from 'app/services/subscription.service'
 import { ErrorshowService } from '../services/error_show.service'
+import { SubscriptionList } from "./subscriptionList/subscriptionlist";
 
 @Component({
   templateUrl: './payment.html',
@@ -18,6 +20,7 @@ export class PaymentComponent implements OnInit {
     currentPlan: [],
   }
   subscriptionHistory: Array<any> = []
+  addLoadScript = loadScript
   subscriptionPaypal
   athletePaypal
   locationPaypal
@@ -25,10 +28,11 @@ export class PaymentComponent implements OnInit {
   planId: string
   athlete_addonCount: number = 1
   location_addonCount: number = 1
-  showSubscription: boolean = false
+  showSubscription: boolean = true
   subscription_plans: Array<any> = []
   @ViewChild('athlete_addon_el') athlete_addon_el: ElementRef
   @ViewChild('location_addon_el') location_addon_el: ElementRef
+  @ViewChild('subscription_paypal_el') subscription_paypal_el: ElementRef
   buttonString: string = 'Buy'
   athlete_addon: {
     pricing: [
@@ -72,10 +76,11 @@ export class PaymentComponent implements OnInit {
 
   async ngOnInit() {
     this.loading = true
-    await this.getSubscriptionPlans()
     // await this.getsubscriptionHistory()
     this.initiateAthleteAddon()
     this.initialLocationAddon()
+    this.initiateSubscriptionPaypal()
+    await this.getSubscriptionPlans()
     this.loading = false
     if (this.tenantInfo.subscribed) {
       this.buttonString = 'Update'
@@ -97,68 +102,10 @@ export class PaymentComponent implements OnInit {
     )
   }
 
-  async initiateSubscriptionPaypal() {
-    // this.getSubscriptionPlans()
-    this.subscriptionPaypal = await loadScript({
-      'client-id': 'AQo3Ru0WWU2qBJqLCZstNrQIioCIe-jI4i8FLXK_vKvPhXrl-FBP5EYX2FuYGIvSJxFUC8kQXkMvWV1g',
-      currency: 'AUD',
-      'disable-funding': 'card'
-    })
-    if (this.subscriptionPaypal) {
-      try {
-        await this.subscriptionPaypal
-          .Buttons({
-            createOrder: async () => {
-              this.loading = true
-              let res = await this.subscriptionService.createOrder({ planId: this.planId }).toPromise()
-              console.log('res:::', res)
-              this.loading = false
-              return res.result.order_id
-            },
-            onApprove: (data, actions) => {
-              this.loading = true
-              console.log('data', data)
-              console.log('actions', actions)
-              return actions.order
-                .capture()
-                .then(async (details) => {
-                  details.planId = this.planId
-                  this.subscriptionService.addSubscription(details).subscribe(
-                    (res) => {
-                      console.log('details::::', details)
-                      this.loading = false
-                      this.ErrorshowService.showRespMesg({
-                        statusCode: 200,
-                        statusMessage: 'Success',
-                        result: 'Payment Processed Successfully'
-                      })
-                    },
-                    (err) => {
-                      console.log('details::::', details)
-                      this.loading = false
-                      this.ErrorshowService.showRespMesg({
-                        statusCode: 400,
-                        statusMessage: 'Error',
-                        result: 'Problem with processing payment'
-                      })
-                    }
-                  )
-                })
-                .catch((error) => {
-                  console.log(error)
-                  this.loading = false
-                })
-            },
-            style: {
-              shape: 'pill'
-            }
-          })
-          .render(this.athlete_addon_el.nativeElement)
-      } catch (error) {
-        console.error('failed to render the PayPal Buttons', error)
-      }
-    }
+  showTooltip(){
+
   }
+
   async initiateAthleteAddon() {
     // this.getSubscriptionPlans()
     this.athletePaypal = await loadScript({
@@ -216,6 +163,9 @@ export class PaymentComponent implements OnInit {
             },
             style: {
               shape: 'pill'
+            },
+            onInit: (data, actions) => {
+              if(!this.tenantInfo.subscribed) actions.disable()
             }
           })
           .render(this.athlete_addon_el.nativeElement)
@@ -277,9 +227,74 @@ export class PaymentComponent implements OnInit {
             },
             style: {
               shape: 'pill'
+            },
+            onInit: (data, actions) => {
+              if(!this.tenantInfo.subscribed) actions.disable()
             }
           })
           .render(this.location_addon_el.nativeElement)
+      } catch (error) {
+        console.error('failed to render the PayPal Buttons', error)
+      }
+    }
+  }
+  async initiateSubscriptionPaypal() {
+    // this.getSubscriptionPlans()
+    this.subscriptionPaypal = await this.addLoadScript({
+      'client-id': 'AQo3Ru0WWU2qBJqLCZstNrQIioCIe-jI4i8FLXK_vKvPhXrl-FBP5EYX2FuYGIvSJxFUC8kQXkMvWV1g',
+      currency: 'AUD',
+      'disable-funding': 'card'
+    })
+    if (this.subscriptionPaypal) {
+      try {
+        await this.subscriptionPaypal
+          .Buttons({
+            createOrder: async () => {
+              this.loading = true
+              let res = await this.subscriptionService.createOrder({ planId: this.planId }).toPromise()
+              console.log('res:::', res)
+              this.loading = false
+              return res.result.order_id
+            },
+            onApprove: (data, actions) => {
+              this.loading = true
+              console.log('data', data)
+              console.log('actions', actions)
+              return actions.order
+                .capture()
+                .then(async (details) => {
+                  details.planId = this.planId
+                  this.subscriptionService.addSubscription(details).subscribe(
+                    (res) => {
+                      console.log('details::::', details)
+                      this.loading = false
+                      this.ErrorshowService.showRespMesg({
+                        statusCode: 200,
+                        statusMessage: 'Success',
+                        result: 'Payment Processed Successfully'
+                      })
+                    },
+                    (err) => {
+                      console.log('details::::', details)
+                      this.loading = false
+                      this.ErrorshowService.showRespMesg({
+                        statusCode: 400,
+                        statusMessage: 'Error',
+                        result: 'Problem with processing payment'
+                      })
+                    }
+                  )
+                })
+                .catch((error) => {
+                  console.log(error)
+                  this.loading = false
+                })
+            },
+            style: {
+              shape: 'pill'
+            }
+          })
+          .render(this.subscription_paypal_el.nativeElement)
       } catch (error) {
         console.error('failed to render the PayPal Buttons', error)
       }
@@ -324,5 +339,10 @@ export class PaymentComponent implements OnInit {
         })
       }
     )
+  }
+
+  openSubscription(){
+    console.log(this.showSubscription);
+    this.showSubscription = true
   }
 }

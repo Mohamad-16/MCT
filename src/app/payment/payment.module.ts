@@ -1,22 +1,26 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { MdMenuModule } from '@angular/material';
+import { MdMenuModule, MdTooltipModule } from '@angular/material';
 
 
 import {CoreModule} from '../core.module';
 import { PaymentComponent } from "./payment";
 import { PaymentRoutes } from "./payment.routing";
+import {SubscriptionList, Subscription} from './subscriptionList/subscriptionlist'
 
 @NgModule({
   imports: [
     CommonModule,
-    CoreModule,
     RouterModule.forChild(PaymentRoutes),
-    MdMenuModule
+    MdMenuModule,
+    MdTooltipModule
   ],
   declarations: [
-    PaymentComponent
-  ]
+    PaymentComponent,
+    SubscriptionList,
+    Subscription
+  ],
+  entryComponents: [Subscription]
 })
 export class PaymentModule { }

@@ -23,7 +23,9 @@
                             <div class="sub-title" style="background-color: rgba(163, 163, 255, 0.9) !important;">
                                 <div class="title">Current Subscription Status</div>
                                 <div class="primaryBtn" style="padding-left: 20px;">
-                                    <button class="exportBtn">{{buttonString}}</button>
+                                    <SubscriptionList>
+                                        <button (click)="openSubscription()" class="exportBtn">{{buttonString}}</button>
+                                    </SubscriptionList>
                                 </div>
                             </div>
                             <div class="subscription-details">
@@ -54,23 +56,37 @@
                                         for {{location_addon.maxLocations}} location
                                     </div>
                                 </div>
-                                <div class="paypal-btn">
+                                <div class="paypal-btn" (mouseover)="showTooltip()">
                                     <span #location_addon_el></span>
                                 </div>
                             </div>
                         </div>
                     </div>
+                    
                     <div class="subscription-history">
                         <div class="sub-title" style="background-color: rgba(163, 163, 255, 0.9) !important; font-size: x-large;">
                             History
                         </div>
                     </div>
                 </div>
-                <div class="subscriptions" *ngIf="showSubscription">
-                    <div class="locationaddon" #subscription>
+                <!-- <div class="subscriptions-list" *ngIf="showSubscription">
+                    <div class="subsc" #subscription>
                         <div class="title">Location Add on</div>
+                        <div class="locationAddon">
+                            <h5 style="border-bottom: 1px solid white;" class="pb5">Location Add on</h5>
+                            <div>
+                                <h5>$ {{location_addon.pricing[0].value}} (AUD)</h5>
+                                <span>/ month</span>
+                                <div class="desc">
+                                    for {{location_addon.maxLocations}} location
+                                </div>
+                            </div>
+                            <div class="paypal-btn">
+                                <span #subscription_paypal_el></span>
+                            </div>
+                        </div>
                     </div>
-                </div>
+                </div> -->
             </div>
         </div>
     </div>
