@@ -68,7 +68,7 @@ export class AthleteComponent implements OnDestroy {
     @ViewChild('searchText') searchText: ElementRef;
     @ViewChild('allergyExport') exportAllergyModel: ExportFile
     filterApplied: boolean;
-    currentRowLimit = 500 // Default number of rows per page as per client's requirement
+    currentRowLimit = 100 // Default number of rows per page as per client's requirement
     casualClassSort: string[];
     seasonId;
     seasonName;

@@ -2718,7 +2718,7 @@ export class StaffDetailComponent {
             ],
             "pagination": {
                 "page": 0,
-                "limit": 10
+                "limit": 1000
             }
         }
         if (mainType == "TEAM" || mainType == "CALENDER") {
