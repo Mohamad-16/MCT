@@ -19,6 +19,7 @@ build:staging:
 
 build:production:
   only:
+    - tags
     - LIVE
   script:
     - export VERSION=$(date +%d.%m.%y)
