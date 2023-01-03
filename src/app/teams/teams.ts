@@ -50,7 +50,7 @@ export class TeamComponent implements OnDestroy {
         totalPages: 0,
         pageNumber: 0
     }
-    currentRowLimit = 10 // Default number of rows per page as per client's requirement
+    currentRowLimit = 100 // Default number of rows per page as per client's requirement
 
     addLocFilter
     locFilter

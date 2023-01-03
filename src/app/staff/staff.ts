@@ -56,7 +56,7 @@ export class StaffComponent implements OnDestroy {
     @ViewChild('myTable') myTable;
     @ViewChild('searchText') searchText: ElementRef;
     filterApplied: boolean;
-    currentRowLimit = 50 // Default number of rows per page as per client's requirement
+    currentRowLimit = 100 // Default number of rows per page as per client's requirement
     historyFilter: any;
     idArray: any = [];
     exportResult: any = [];
